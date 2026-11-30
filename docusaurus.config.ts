@@ -6,6 +6,8 @@ import type { Config } from '@docusaurus/types';
 import { themes as prismThemes } from 'prism-react-renderer';
 
 const { skipStaticMarkdownImages } = require('./plugins/static-image-exclude-plugin');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const { buildSitemapMetadata } = require('./plugins/article-dates');
 
 function geti18nTitle() {
   switch (process.env.DOCUSAURUS_CURRENT_LOCALE) {
@@ -96,10 +98,54 @@ const config: Config = {
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
         },
+        sitemap: {
+          lastmod: 'date',
+          changefreq: 'weekly',
+          priority: 0.5,
+          ignorePatterns: ['/search', '/en/search', '/tags/**', '/en/tags/**'],
+          filename: 'sitemap.xml',
+          createSitemapItems: async (params) => {
+            const { defaultCreateSitemapItems, ...rest } = params;
+            const items = await defaultCreateSitemapItems(rest);
+            const { permalinkDates } = buildSitemapMetadata(__dirname);
+            const versionPrefixRe = /^\/(?:en\/)?\d+\.\d+\.x(?:\/|$)/;
+            const highPriorityRe = /^\/(?:en\/)?(?:preface|quick(?:\/|$)|ai(?:\/|$))/;
+            return items.map((item) => {
+              let pathname = '/';
+              try {
+                pathname = new URL(item.url).pathname;
+              } catch {
+                pathname = '/';
+              }
+              const normalized =
+                pathname.length > 1 && pathname.endsWith('/')
+                  ? pathname.slice(0, -1)
+                  : pathname;
+              const dates = permalinkDates.get(normalized);
+              let priority = item.priority;
+              if (normalized === '/' || normalized === '/en') {
+                priority = 1.0;
+              } else if (versionPrefixRe.test(normalized)) {
+                priority = 0.3;
+              } else if (highPriorityRe.test(normalized)) {
+                priority = 0.8;
+              } else if (dates) {
+                priority = 0.7;
+              }
+              return {
+                ...item,
+                priority,
+                ...(dates?.updated ? { lastmod: dates.updated } : {}),
+              };
+            });
+          },
+        },
       } satisfies Preset.Options,
     ],
   ],
   plugins: [
+    require.resolve('./plugins/article-dates'),
+    require.resolve('./plugins/ai-ready'),
     require.resolve('docusaurus-plugin-image-zoom'),
     [
       'ideal-image',

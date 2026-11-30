@@ -39,9 +39,13 @@ jobs:
         run: |
           bash .github/workflows/generate-changelog.sh
 
-      - name: Build website and llms.txt
+      - name: Build website and AI assets
         run: |
           make build
+
+      - name: Verify AI assets
+        run: |
+          make verify-ai
 
       # https://github.com/appleboy/scp-action
       # - name: Deploy to main domain server

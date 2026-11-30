@@ -34,6 +34,10 @@ jobs:
         run: |
           yarn
 
-      - name: Build website and llms.txt
+      - name: Build website and AI assets
         run: |
           make build
+
+      - name: Verify AI assets
+        run: |
+          make verify-ai

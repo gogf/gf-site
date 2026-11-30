@@ -1,0 +1,35 @@
+.docItemContainer header + *,
+.docItemContainer article > *:first-child {
+  margin-top: 0;
+}
+
+.docTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.breadcrumbsWrap {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.breadcrumbsWrap :global(.theme-doc-breadcrumbs) {
+  margin-bottom: 0;
+}
+
+.docActions {
+  flex: 0 0 auto;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (min-width: 997px) {
+  .docItemCol {
+    max-width: 75% !important;
+  }
+}

@@ -4,17 +4,17 @@
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
-    "start": "cross-env NODE_OPTIONS=--max-old-space-size=8192 docusaurus start --locale zh-Hans",
-    "start-en": "cross-env NODE_OPTIONS=--max-old-space-size=8192 docusaurus start --locale en",
+    "start": "cross-env NODE_OPTIONS=--max-old-space-size=8192 docusaurus start --locale zh-Hans --port 3001",
+    "start-en": "cross-env NODE_OPTIONS=--max-old-space-size=8192 docusaurus start --locale en --port 3001",
     "build": "cross-env NODE_OPTIONS=--max-old-space-size=8192 docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
-    "serve": "docusaurus serve",
+    "serve": "docusaurus serve --port 3001",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
     "version": "node version.js",
-    "llms": "node scripts/generate-llms.mjs --out build",
+    "verify-ai": "node scripts/verify-ai-assets.js",
     "typecheck": "tsc"
   },
   "dependencies": {

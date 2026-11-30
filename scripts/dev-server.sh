@@ -5,7 +5,7 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 
-port=3000
+port="${DEV_PORT:-3001}"
 pid_file="$root/temp/dev.pid"
 log_file="$root/temp/dev.log"
 
@@ -105,7 +105,7 @@ cmd_start() {
 
 	# Own process group so stop can tear down yarn, cross-env, and docusaurus together.
 	set -m
-	nohup yarn start >"$log_file" 2>&1 &
+	nohup yarn start --port "$port" --no-open >"$log_file" 2>&1 &
 	echo $! >"$pid_file"
 	pid="$(cat "$pid_file")"
 	sleep 1

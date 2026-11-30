@@ -1,7 +1,49 @@
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import StructuredData from '@site/src/components/StructuredData';
 import ContributorsSVG from '@site/static/img/contributors.svg';
 import Layout from '@theme/Layout';
+
+const HOME_STRUCTURED_DATA = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'WebSite',
+            name: 'GoFrame Documentation',
+            alternateName: 'GoFrame',
+            url: 'https://goframe.org/en',
+            inLanguage: 'en-US',
+            description:
+                'GoFrame is a modular, high-performance, enterprise-grade Go framework offering rich components for full projects or standalone use.',
+            publisher: {
+                '@type': 'Organization',
+                name: 'GoFrame',
+                url: 'https://goframe.org',
+                logo: {
+                    '@type': 'ImageObject',
+                    url: 'https://goframe.org/img/logo2.png',
+                },
+            },
+            potentialAction: {
+                '@type': 'SearchAction',
+                target: 'https://goframe.org/en/search?q={search_term_string}',
+                'query-input': 'required name=search_term_string',
+            },
+        },
+        {
+            '@type': 'SoftwareApplication',
+            name: 'GoFrame',
+            applicationCategory: 'DeveloperApplication',
+            operatingSystem: 'Linux, macOS, Windows',
+            programmingLanguage: 'Go',
+            url: 'https://goframe.org/en',
+            codeRepository: 'https://github.com/gogf/gf',
+            license: 'https://github.com/gogf/gf/blob/master/LICENSE',
+            description:
+                'GoFrame is a modular, high-performance, enterprise-grade Go framework with ORM, Web Server, Microservices, OpenTelemetry Observability, and CLI code generation.',
+        },
+    ],
+};
 
 function HomepageHeader() {
     const githubImage = useBaseUrl('/img/github.svg');
@@ -312,6 +354,7 @@ function isMobileDevice() {
 export default function Home(): JSX.Element {
     return (
         <Layout>
+            <StructuredData data={HOME_STRUCTURED_DATA} />
             <HomepageHeader />
             <Features />
             <Users />

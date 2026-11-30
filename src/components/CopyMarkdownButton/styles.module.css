@@ -1,0 +1,219 @@
+.pill {
+  display: inline-flex;
+  align-items: stretch;
+  height: 28px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 7px;
+  background: var(--ifm-background-surface-color);
+  box-shadow: 0 1px 2px rgba(23, 43, 77, 0.04);
+  font-size: 12.5px;
+  line-height: 1;
+  overflow: visible;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.pill:hover {
+  border-color: rgba(47, 128, 237, 0.48);
+  box-shadow: 0 1px 3px rgba(47, 128, 237, 0.1);
+}
+
+.pillCopied {
+  border-color: rgba(22, 163, 74, 0.45);
+  background: rgba(240, 253, 244, 0.96);
+}
+
+.pillError {
+  border-color: rgba(220, 38, 38, 0.45);
+}
+
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0 0.58rem;
+  border: 0;
+  border-radius: 6px 0 0 6px;
+  background: transparent;
+  color: var(--ifm-color-emphasis-800);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.copyBtn:hover {
+  color: var(--ifm-color-primary);
+  background: rgba(47, 128, 237, 0.06);
+}
+
+.copyBtn:disabled {
+  cursor: wait;
+  opacity: 0.8;
+}
+
+.copyBtn:focus-visible,
+.rawLink:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+.icon {
+  flex: 0 0 auto;
+  color: var(--ifm-color-primary);
+  opacity: 0.88;
+}
+
+.copyBtn:hover .icon {
+  opacity: 1;
+}
+
+.iconCopied {
+  color: #16a34a;
+  opacity: 1;
+}
+
+.label {
+  letter-spacing: 0.01em;
+}
+
+.divider {
+  width: 1px;
+  align-self: stretch;
+  margin: 6px 0;
+  background: var(--ifm-color-emphasis-300);
+  flex: 0 0 auto;
+}
+
+.rawLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.48rem;
+  border-radius: 0 6px 6px 0;
+  color: var(--ifm-color-emphasis-700) !important;
+  text-decoration: none !important;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.rawLink:hover {
+  color: var(--ifm-color-primary) !important;
+  background: rgba(47, 128, 237, 0.06);
+}
+
+.rawLink::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 7px);
+  right: -2px;
+  z-index: 60;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #172b4d;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(23, 43, 77, 0.22);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 80ms ease 0ms, visibility 0ms linear 80ms;
+}
+
+.rawLink::before {
+  content: '';
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  border: 5px solid transparent;
+  border-bottom-color: #172b4d;
+  border-top: 0;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 80ms ease 0ms, visibility 0ms linear 80ms;
+}
+
+.rawLink:hover::after,
+.rawLink:hover::before,
+.rawLink:focus-visible::after,
+.rawLink:focus-visible::before {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 80ms ease 0ms, visibility 0ms linear 0ms;
+}
+
+.spin {
+  animation: copyMdSpin 800ms linear infinite;
+}
+
+@keyframes copyMdSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+[data-theme='dark'] .pill {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme='dark'] .pill:hover {
+  border-color: rgba(89, 153, 238, 0.55);
+}
+
+[data-theme='dark'] .pillCopied {
+  border-color: rgba(74, 222, 128, 0.45);
+  background: rgba(22, 101, 52, 0.24);
+}
+
+[data-theme='dark'] .copyBtn {
+  color: var(--ifm-color-emphasis-800);
+}
+
+[data-theme='dark'] .divider {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme='dark'] .rawLink::after {
+  background: #2b3240;
+}
+
+[data-theme='dark'] .rawLink::before {
+  border-bottom-color: #2b3240;
+}
+
+@media (max-width: 576px) {
+  .pill {
+    height: 27px;
+    font-size: 12px;
+  }
+
+  .copyBtn {
+    padding: 0 0.48rem;
+  }
+
+  .rawLink {
+    padding: 0 0.42rem;
+  }
+}
+
+@media print {
+  .pill {
+    display: none !important;
+  }
+}

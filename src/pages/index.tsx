@@ -1,7 +1,49 @@
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import StructuredData from '@site/src/components/StructuredData';
 import ContributorsSVG from '@site/static/img/contributors.svg';
 import Layout from '@theme/Layout';
+
+const HOME_STRUCTURED_DATA = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'WebSite',
+            name: 'GoFrame 官方文档',
+            alternateName: 'GoFrame',
+            url: 'https://goframe.org',
+            inLanguage: 'zh-Hans',
+            description:
+                'GoFrame是一款高性能、模块化的Go语言企业级开发框架，提供丰富的组件支持，可快速构建稳定的Web应用和微服务。',
+            publisher: {
+                '@type': 'Organization',
+                name: 'GoFrame',
+                url: 'https://goframe.org',
+                logo: {
+                    '@type': 'ImageObject',
+                    url: 'https://goframe.org/img/logo2.png',
+                },
+            },
+            potentialAction: {
+                '@type': 'SearchAction',
+                target: 'https://goframe.org/search?q={search_term_string}',
+                'query-input': 'required name=search_term_string',
+            },
+        },
+        {
+            '@type': 'SoftwareApplication',
+            name: 'GoFrame',
+            applicationCategory: 'DeveloperApplication',
+            operatingSystem: 'Linux, macOS, Windows',
+            programmingLanguage: 'Go',
+            url: 'https://goframe.org',
+            codeRepository: 'https://github.com/gogf/gf',
+            license: 'https://github.com/gogf/gf/blob/master/LICENSE',
+            description:
+                'GoFrame 是一款模块化、高性能、企业级的 Go 语言开发框架，涵盖工程规范、ORM、Web Server、微服务、OpenTelemetry 可观测性与 CLI 代码生成工具链。',
+        },
+    ],
+};
 
 function HomepageHeader() {
     const githubImage = useBaseUrl('/img/github.svg');
@@ -312,6 +354,7 @@ function isMobileDevice() {
 export default function Home(): JSX.Element {
     return (
         <Layout>
+            <StructuredData data={HOME_STRUCTURED_DATA} />
             <HomepageHeader />
             <Features />
             <Users />
