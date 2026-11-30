@@ -1,3 +1,17 @@
+---
+title: "Model Query - Join"
+url: "https://goframe.org/en/docs/core/gdb-chaining-query-join"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-query-join.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作 / ORM链式操作-数据查询"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "How to use ORM for LeftJoin, RightJoin, and InnerJoin queries in the GoFrame framework, including different associated query methods and their application scenarios. The article emphasizes caution in using Join operations in scenarios with large data volume and high concurrency, recommending code-based data aggregation. It also provides examples of join queries using custom table aliases and field operators, along with specific usage methods combined with dao."
+keywords: ["ORM Query", "LeftJoin", "RightJoin", "InnerJoin", "GoFrame", "Associated Query", "Table Alias", "Field Operator", "Join Query", "Data Aggregation"]
+---
+
 # Model Query - Join
 
 ## `*Join` Series Methods
@@ -5,14 +19,12 @@
 1. `LeftJoin` Left associative query.
 2. `RightJoin` Right associative query.
 3. `InnerJoin` Inner associative query.
-
-**Note**
-
+:::note
 Actually, we do not recommend using `Join` for join queries, especially in scenarios with large data volumes and high concurrent request volumes, as it can easily cause performance issues and increase maintenance complexity. It is recommended to use it when necessary.
-Additionally, you can refer to
-[Model Association - ScanList](https://goframe.org/en/docs/core/gdb-chaining-relation-scan-list.md)
+Additionally, you can refer to 
+[Model Association - ScanList](https://goframe.org/en/docs/core/gdb-chaining-relation-scan-list) 
 section where the database is responsible only for storing data and performing simple single-table operations, with data aggregation being implemented at the code level using the functionalities provided by `ORM`.
-
+:::
 Example usage:
 
 ```go
@@ -125,5 +137,3 @@ if req.Key != "" {
 // Resource items.
 err = orm.Distinct().FieldsPrefix(rTable, "*").Order(req.Order, req.OrderDirection).Limit(req.Offset, req.Limit).Scan(&res.Items)
 ```
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-query-join

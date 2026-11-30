@@ -1,3 +1,17 @@
+---
+title: "自定义状态码处理"
+url: "https://goframe.org/docs/web/senior-status-handler"
+markdown_url: "https://goframe.org/docs/web/senior-status-handler.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 高级特性"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架中实现自定义状态码处理。通过使用BindStatusHandler方法，开发者可以为WebServer指定的状态码如404、403、500等进行自定义处理，包括展示自定义错误信息或页面内容，以及实现错误页面的重定向。示例代码演示了如何进行基本设置和批量状态码处理。"
+keywords: ["GoFrame", "GoFrame框架", "状态码处理", "自定义状态码", "WebServer", "错误页面", "页面跳转", "状态码回调", "r.RedirectTo", "BindStatusHandler"]
+---
+
 # 自定义状态码处理
 
 我们可以对WebServer指定的状态码进行自定义处理，例如针对常见的 `404/403/500` 等错误，我们可以展示自定义的错误信息、页面内容，或者跳转到一个特定的页面。
@@ -91,5 +105,3 @@ func main() {
 ## 注意事项
 
 在自定义状态码处理方法中如果涉及到内容的输出，往往需要使用 `r.Response.ClearBuffer()` 方法将原本缓冲区的输出内容清空。
-
-> 页面: https://goframe.org/docs/web/senior-status-handler

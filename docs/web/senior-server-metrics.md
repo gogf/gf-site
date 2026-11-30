@@ -1,3 +1,17 @@
+---
+title: "HTTPServer-监控指标"
+url: "https://goframe.org/docs/web/senior-server-metrics"
+markdown_url: "https://goframe.org/docs/web/senior-server-metrics.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 高级特性"
+published: "2024-10-21"
+updated: "2024-11-08"
+description: "该文档介绍了如何在GoFrame框架中启用HTTP Server的监控指标功能，提供了详细的指标和属性列表，帮助用户实现HTTP服务器性能的监控与优化。通过启用metric特性，可以跟踪请求执行时间、请求总数以及传输字节大小等关键性能指标。"
+keywords: ["GoFrame", "GoFrame框架", "HTTP Server", "监控指标", "性能优化", "请求执行时间", "请求总数", "正在执行请求", "字节大小", "服务端口"]
+---
+
 # HTTPServer-监控指标
 
 `HTTP Server` 支持监控指标能力，默认是关闭的不影响性能，只有在 `metric` 特性全局开启时该组件才会默认开启监控指标计算和生成功能。
@@ -25,5 +39,3 @@
 | `http.request.method` | 请求的方法名称。 | `GET`; `POST`; `DELETE` |
 | `error.code` | 请求返回的业务自定义错误码，字符串类型以提高兼容性。 | `-1`; `0`; `51` |
 | `http.response.status_code` | 处理返回的 `HTTP` 状态码。 | `200` |
-
-> 页面: https://goframe.org/docs/web/senior-server-metrics

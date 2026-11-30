@@ -1,3 +1,17 @@
+---
+title: "时间维护-布尔字段"
+url: "https://goframe.org/docs/core/gdb-chaining-soft-time-bool-fields"
+markdown_url: "https://goframe.org/docs/core/gdb-chaining-soft-time-bool-fields.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM链式操作 / ORM链式操作-时间维护"
+published: "2024-11-13"
+updated: "2024-11-20"
+description: "介绍GoFrame框架中时间字段为布尔字段的支持，通过示例展示如何使用布尔类型的deleted_at字段进行数据软删除。提供MySQL表结构定义以及在GoFrame中使用ORM组件进行创建记录和软删除操作的示例。"
+keywords: ["GoFrame", "GoFrame框架", "时间字段", "布尔字段", "ORM组件", "自动识别", "MySQL表结构", "软删除", "deleted_at", "debug模式"]
+---
+
 # 时间维护-布尔字段
 
 从`v2.8`版本开始，
@@ -21,9 +35,9 @@ CREATE TABLE `user` (
 
 我们建议使用`bit(1)`来表示字段的`bool`类型，而非`tinyint(1)`或者`int(1)`。因为`tinyint(1)/int(1)`字段类型表示的范围是`-127~127`，通常可能会被用作状态字段类型。而`bit(1)`的类型范围为`0/1`，可以很好的表示`bool`类型的两个值`false/true`。
 
-**提示**
-
-如果您尝试测试查看`ORM`操作执行的`SQL`语句，建议您打开`debug`模式（相关文档：[调试模式](https://goframe.org/docs/core/gdb-senior-debugging.md)），`SQL`语句将会自动打印到日志输出。
+:::tip
+如果您尝试测试查看`ORM`操作执行的`SQL`语句，建议您打开`debug`模式（相关文档：[调试模式](https://goframe.org/docs/core/gdb-senior-debugging)），`SQL`语句将会自动打印到日志输出。
+:::
 
 ## `created_at` 写入时间
 
@@ -45,5 +59,3 @@ g.Model("user").Where("id", 10).Delete()
 // SELECT * FROM `user` WHERE (id>1) AND `deleted_at`=0
 g.Model("user").Where("id>?", 1).All()
 ```
-
-> 页面: https://goframe.org/docs/core/gdb-chaining-soft-time-bool-fields

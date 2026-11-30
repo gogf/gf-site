@@ -1,3 +1,17 @@
+---
+title: "定时任务-基本使用"
+url: "https://goframe.org/docs/components/os-gcron-example"
+markdown_url: "https://goframe.org/docs/components/os-gcron-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关 / 定时任务-gcron"
+published: "2024-10-21"
+updated: "2024-11-13"
+description: "在GoFrame框架中使用gcron来管理定时任务。你将学习如何添加、启动、停止、删除和搜索定时任务。此外，还涵盖了单例定时任务、单次定时任务以及运行指定次数的任务等高级功能。这些功能帮助开发者更高效地管理和调试应用内的定时任务，提高应用的性能和可靠性。"
+keywords: ["定时任务", "GoFrame", "GoFrame框架", "gcron", "单例定时任务", "单次定时任务", "指定次数任务", "任务搜索", "任务停止", "任务删除"]
+---
+
 # 定时任务-基本使用
 
 ## 基本使用
@@ -337,10 +351,9 @@ func main() {
 1 1
 ```
 
-
-**说明**
-
+:::info
 `Stop`方法会对定时任务做暂停标记，并立即返回，并不会等待正在执行的定时任务结束。但在某些场景下，我们可能需要等待当前正在执行的定时任务完成后再退出。从`v2.8`版本开始，提供了`StopGracefully`方法，用于优雅地暂停定时任务。该方法会阻塞等待正在执行的定时任务完成后再返回。
+:::
 
 ## `Remove`停止并删除任务
 
@@ -412,5 +425,3 @@ func main() {
 0 1
 1 0
 ```
-
-> 页面: https://goframe.org/docs/components/os-gcron-example

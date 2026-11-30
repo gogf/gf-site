@@ -1,10 +1,24 @@
+---
+title: "Error Handling - i18n Support"
+url: "https://goframe.org/en/docs/core/gerror-i18n"
+markdown_url: "https://goframe.org/en/docs/core/gerror-i18n.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Error Handling"
+published: "2026-01-27"
+updated: "2026-01-27"
+description: "The internationalization support feature for error handling provided by the GoFrame framework. Implements multi-language translation of error messages through the ITextArgs interface. Details how to use this interface to obtain error message templates and parameters, and implement internationalization of error information to meet the needs of multi-language application scenarios."
+keywords: ["GoFrame", "Error Handling", "Internationalization", "i18n", "ITextArgs", "Multi-language", "Error Translation", "gerror", "Error Messages", "Localization"]
+---
+
 # Error Handling - i18n Support
 
 ## Basic Introduction
 
-**Tip**: Version Support
-
+:::tip Version Support
 This feature is supported starting from version `v2.10.0`.
+:::
 
 When developing multi-language applications, internationalization of error messages is a common requirement. The `gerror` component of the `GoFrame` framework, starting from version `v2.10.0`, provides the `ITextArgs` interface to support internationalization scenarios for error information.
 
@@ -324,5 +338,3 @@ func main() {
 	fmt.Println(translated)
 }
 ```
-
-> Page: https://goframe.org/en/docs/core/gerror-i18n

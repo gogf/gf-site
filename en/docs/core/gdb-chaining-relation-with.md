@@ -1,14 +1,28 @@
+---
+title: "Model Association - With"
+url: "https://goframe.org/en/docs/core/gdb-chaining-relation-with"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-relation-with.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作 / ORM链式操作-模型关联"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "The With feature in the GoFrame framework demonstrates how to achieve model association and data queries through examples. It introduces data structure definition, transaction operations, data writing and querying, helping developers better understand and use the GoFrame framework for efficient development."
+keywords: ["GoFrame", "With Feature", "ORM", "Model Association", "Data Query", "Transaction Operation", "Data Structure", "Go Language", "Database", "SQL"]
+---
+
 # Model Association - With
 
 ## 1. Design Background
 
-Everyone knows that usability and maintainability have always been the focus of `goframe`, and it's also a significant difference between `goframe` and other frameworks and components. `goframe` does not adopt other common `ORM` model association designs like `BelongsTo`, `HasOne`, `HasMany`, `ManyToMany`, which are cumbersome to maintain due to foreign key constraints, additional tag annotations, etc., imposing a certain cognitive load on developers. Therefore, the framework is inclined not to inject overly complex tag content, associated attributes, or methods into model structures and consistently tries to simplify the design with the goal of making model association queries as understandable and easy to use as possible. Before learning more about the `With` feature, it is recommended to first understand [Model Association - ScanList](https://goframe.org/en/docs/core/gdb-chaining-relation-scan-list.md).
+Everyone knows that usability and maintainability have always been the focus of `goframe`, and it's also a significant difference between `goframe` and other frameworks and components. `goframe` does not adopt other common `ORM` model association designs like `BelongsTo`, `HasOne`, `HasMany`, `ManyToMany`, which are cumbersome to maintain due to foreign key constraints, additional tag annotations, etc., imposing a certain cognitive load on developers. Therefore, the framework is inclined not to inject overly complex tag content, associated attributes, or methods into model structures and consistently tries to simplify the design with the goal of making model association queries as understandable and easy to use as possible. Before learning more about the `With` feature, it is recommended to first understand [Model Association - ScanList](https://goframe.org/en/docs/core/gdb-chaining-relation-scan-list).
 
 Through a series of project practices, we found that although `ScanList` maintains model associations from a runtime business logic perspective, this association maintenance is not as straightforward as expected. Therefore, we continue to improve and introduce the `With` model association feature, which can easily maintain the association relationships through models. Of course, this feature is still dedicated to enhancing the usability and maintainability of the overall framework, and it can be seen as a combination and improvement of `ScanList` and model association maintenance.
 
-**Warning**
-
+:::warning
 The `With` feature is currently experimental.
+:::
 
 ## 2. An Example
 
@@ -353,7 +367,7 @@ type UserDetail struct {
 }
 ```
 
-Within the `GoFrame` framework, there are many such small component packages for implementing specific functions. The `gmeta` package is mainly used to embed into user-defined structures, and using tags to mark the struct (like `g.Meta`) in the `gmeta` package with custom tag content (such as `` `orm:"table:user_detail"` ``), and can dynamically obtain these custom tag contents with specific methods at runtime. For more details, refer to the chapter: [Metadata](https://goframe.org/en/docs/components/util-gmeta.md).
+Within the `GoFrame` framework, there are many such small component packages for implementing specific functions. The `gmeta` package is mainly used to embed into user-defined structures, and using tags to mark the struct (like `g.Meta`) in the `gmeta` package with custom tag content (such as `` `orm:"table:user_detail"` ``), and can dynamically obtain these custom tag contents with specific methods at runtime. For more details, refer to the chapter: [Metadata](https://goframe.org/en/docs/components/util-gmeta).
 
 Therefore, embedding `g.Meta` here is to label the data table name associated with the struct.
 
@@ -728,5 +742,3 @@ type User struct {
 ## 7. Future Improvements
 
 - Currently, the `With` feature is only implemented for query operations and does not support write or update operations.
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-relation-with

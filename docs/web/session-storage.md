@@ -1,3 +1,17 @@
+---
+title: "Session-Storage接口开发"
+url: "https://goframe.org/docs/web/session-storage"
+markdown_url: "https://goframe.org/docs/web/session-storage.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / Session"
+published: "2024-10-21"
+updated: "2025-02-27"
+description: "在GoFrame框架中使用gsession组件进行Session-Storage接口开发。通过组件内置的Storage实现，可以满足大部分业务场景的需求。开发者还可以根据特定情况，自定义Session存储。文中详细描述了Storage接口的定义及调用时机，为提高Session性能，建议使用gmap容器类型。本指南将帮助开发者更好地实现和优化存储接口。"
+keywords: ["GoFrame", "GoFrame框架", "gsession", "Session-Storage", "自定义存储", "接口开发", "Storage接口", "TTL", "gmap", "session管理"]
+---
+
 # Session-Storage接口开发
 
 大部分场景下，通过 `gsession` 组件内置提供的常见 `Storage` 实现已经能够满足需求。如果有特殊的场景需要制定不易开发 `Storage` 当然也是支持的，因为 `gsession` 的功能都采用了接口化设计。
@@ -62,6 +76,4 @@ type Storage interface {
 ## 注意事项
 
 - `Storage` 接口中，并不是所有的接口方法都需要实现，开发者仅需要根据业务需要，实现特定调用时机的一些接口即可。
-- 为了提高 `Session` 的执行性能，接口有 `gmap.StrAnyMap` 容器类型的使用，开发时可以参考一下章节： [字典类型-gmap](https://goframe.org/docs/components/container-gmap.md)
-
-> 页面: https://goframe.org/docs/web/session-storage
+- 为了提高 `Session` 的执行性能，接口有 `gmap.StrAnyMap` 容器类型的使用，开发时可以参考一下章节： [字典类型-gmap](https://goframe.org/docs/components/container-gmap)

@@ -1,8 +1,22 @@
+---
+title: "WebSocket服务"
+url: "https://goframe.org/docs/web/senior-websocket"
+markdown_url: "https://goframe.org/docs/web/senior-websocket.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 高级特性"
+published: "2024-10-21"
+updated: "2025-05-08"
+description: "使用GoFrame框架开发WebSocket服务，包括HTML5客户端、WebSocket服务端、HTTPS支持和安全校验等内容。通过示例代码，展示了WebSocket的连接与信息传递机制，并详细说明了服务端与客户端之间的通信流程和数据处理方法，让读者能够快速上手并实现功能齐全的WebSocket服务。"
+keywords: ["WebSocket", "GoFrame", "WebSocket服务", "GoFrame框架", "WebSocket开发", "WebSocket客户端", "HTTPS支持", "WebSocket安全", "WebSocket连接", "GoFrame示例"]
+---
+
 # WebSocket服务
 
 使用 `goframe` 框架进行 `websocket` 开发相当简单。我们以下通过实现一个简单的 `echo服务器` 来演示 `goframe` 框架的 `websocket` 的使用（客户端使用`HTML5`实现）。
 
-示例代码：[Websocket Example](https://goframe.org/examples/httpserver/websocket.md)
+示例代码：[Websocket Example](https://goframe.org/examples/httpserver/websocket)
 
 ## HTML5客户端
 
@@ -250,6 +264,8 @@ func main() {
 
 我们首先执行示例代码 `main.go`，随后访问页面 [http://127.0.0.1:8199/](http://127.0.0.1:8199/)，随意输入请求内容并提交，随后在服务端关闭程序。可以看到，页面会回显提交的内容信息，并且即时展示 `websocket` 的连接状态的改变，当服务端关闭时，客户端也会即时地打印出关闭信息。
 
+![](https://goframe.org/markdown/670be5bdaae78e5cd183fade39dc20e7.png)
+
 ## Websocket安全校验
 
 `GoFrame` 框架的 `websocket` 模块并不会做同源检查( `origin`)，也就是说，这种条件下的`websocket`允许完全跨域。
@@ -308,5 +324,3 @@ func main() {
     }
 }
 ```
-
-> 页面: https://goframe.org/docs/web/senior-websocket

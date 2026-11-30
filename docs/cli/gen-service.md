@@ -1,12 +1,25 @@
+---
+title: "模块规范-gen service"
+url: "https://goframe.org/docs/cli/gen-service"
+markdown_url: "https://goframe.org/docs/cli/gen-service.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "开发工具"
+category: "开发工具 / 代码生成-gen"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "GoFrame框架的业务模块规范化管理工具，通过分析logic业务逻辑层代码自动生成service接口定义和模块注册代码，实现业务逻辑实现与接口定义的自动化分离。该工具采用包管理方式组织业务模块，通过接口化设计实现模块间解耦，支持从具体实现直接生成接口定义，降低重复编码工作量，提高模块间透明度和调用便捷性。需要注意该方式为可选的代码管理方式，框架同样支持标准的先定义接口后编码实现的开发模式，适用于不同团队的开发习惯和项目场景。"
+keywords: ["GoFrame", "Golang", "业务逻辑", "模块管理", "接口定义", "代码生成", "循环依赖", "服务注册", "编译器", "微服务"]
+---
+
 # 模块规范-gen service
 
-**注意**
-
+:::warning
 该功能特性为 **实验性特性**。建议开发者以 `logic` 下的模块划分为主，梳理模块间关联关系，避免循环依赖，充分利用 `Golang` 编译器的循环依赖检测特性编写更高质量的项目代码。
-
-**提示**
-
+:::
+:::tip
 该功能特性从 `v2.1` 版本开始提供。
+:::
 
 ## 基本介绍
 
@@ -28,24 +41,22 @@
 3. 可以按照一定的编码规范，从 `logic` 业务逻辑代码生成 `service` 接口定义代码。同时，也允许人工维护这部分 `service` 接口。
 
 ## 注意事项
-
-**注意**
-
+:::warning
 再次提醒，通过 `logic` 实现去生成 `service` 接口 **并不是一个代码管理的标准化做法**，只是提供另一个 **可供选择的**、便捷的代码管理方式。这种管理方式有优点也有缺点，优点是针对微服务场景的业务模块的接口自动生成比较方便；缺点是无法识别语法继承关系、无法生成父级嵌套类型的方法、抛弃了 `Golang` 编译时检测循环依赖的特性。
-
+:::
 **框架的工程管理当然也支持标准的接口代码管理方式**，即支持先定义 `service` 接口，再编码 `logic` 具体实现。需要注意的是，这个 `service` 的源代码中不能出现顶部工具的注释信息（工具依靠这个注释来判断该文件是否可覆盖😈），很多同学复制粘贴的时候把文件顶部注释保留了，就会引起手动维护接口文件失效。具体见截图注释：
+
+![](https://goframe.org/markdown/f4b70fc856dfcb17c4680839e32bb78b.png)
 
 ## 命令使用
 
 该命令通过分析给定的 `logic` 业务逻辑模块目录下的代码，自动生成 `service` 目录接口代码。
-
-**说明**
-
+:::info
 需要注意：
 
 1. 由于该命令是根据业务模块生成 `service` 接口，因此只会解析二级目录下的 `go` 代码文件，并不会无限递归分析代码文件。以 `logic` 目录为例，该命令只会解析 `logic/xxx/*.go` 文件。因此，需要 `logic` 层代码结构满足一定规范。
 2. 不同业务模块中定义的结构体名称在生成的 `service` 接口名称时可能会重复覆盖，因此需要在设计业务模块时保证名称不能冲突。
-
+:::
 该命令的示例项目请参考： [https://github.com/gogf/gf-demo-user](https://github.com/gogf/gf-demo-user)
 
 ### 手动模式
@@ -83,11 +94,9 @@ EXAMPLE
     gf gen service
     gf gen service -f Snake
 ```
-
-**提示**
-
+:::tip
 如果使用框架推荐的项目工程脚手架，并且系统安装了 `make` 工具，也可以使用 `make service` 快捷指令。
-
+:::
 参数说明：
 
 | 名称 | 必须 | 默认值 | 含义 |
@@ -113,6 +122,8 @@ EXAMPLE
 
 如果您是使用的 `GolandIDE`，那么可以使用我们提供的配置文件： [watchers.xml](gen-service-watchers.xml)  自动监听代码文件修改时自动生成接口文件。使用方式，如下图：
 
+![](https://goframe.org/markdown/447830160c7c3f14c1ce09b34906047f.png)
+
 #### `Visual Studio Code`
 
 如果您是使用的 `Visual Studio Code`，那么可以安装插件 [RunOnSave](https://marketplace.visualstudio.com/items?itemName=emeraldwalk.RunOnSave) 随后配置插件：
@@ -137,21 +148,31 @@ EXAMPLE
 
 ### Step2：编写您的业务逻辑代码
 
+![](https://goframe.org/markdown/84a59977f8a236410b20573a9377ed9b.png)
+
 ### Step3：生成接口及服务注册文件
 
 如果您已经按照 `Step1` 做好了配置，那么这一步可以忽略。因为在您编写代码的时候， `service` 便同时生成了接口定义文件。
 
 否则，每一次在您开发/更新完成 `logic` 业务模块后，您需要手动执行一下 `gf gen service` 命令。
 
+![](https://goframe.org/markdown/8f5ee2dc2c553ee9dd169930ff50003d.png)
+
 ### Step4：注意服务的实现注入部分（仅一次）
 
 只有在生成完成接口文件后，您才能在每个业务模块中加上接口的具体实现注入。该方法每个业务模块加一次即可。
+
+![](https://goframe.org/markdown/aebae0b3b3055119b3818da0515e0c28.png)
 
 ### Step5：在启动文件中引用接口实现注册（仅一次）
 
 可以发现，该命令除了生成接口文件之外，还生成了一个接口实现注册文件。该文件用于在程序启动时，将接口的具体实现在启动时执行注册。
 
+![](https://goframe.org/markdown/ceddac49d9a4585f334902157d542e0d.png)
+
 该文件的引入需要在 `main` 包的最顶部引入，需要注意 `import` 的顺序，放到最顶部，后面加一个空行。如果同时存在 `packed` 包的引入，那么放到 `packed` 包后面。像这样：
+
+![](https://goframe.org/markdown/864c4ad138cca78ac03d7e2d3fbf7a02.png)
 
 ### Step6：Start&Enjoy
 
@@ -169,6 +190,8 @@ EXAMPLE
 
 \> 这里我推荐使用 `Goland IDE`，有个很棒的接口实现定位功能，具体如图。找到接口定义后，点击左边的小图标可快速定位具体的实现。如果Goland不显示小图标，可以尝试升级使用最新版本的 `Goland` 哈。
 
+![](https://goframe.org/markdown/bbcc72eb46954b60c49be42a8ecebe35.png)
+
 或者在左侧没有小图标的时候，可以右键选择 `Go To → Implementation(s)`
 
-> 页面: https://goframe.org/docs/cli/gen-service
+![](https://goframe.org/markdown/4168ae8d0afee067e885e603eda37ccf.png)

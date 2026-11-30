@@ -1,3 +1,17 @@
+---
+title: "Mono-Repo Management"
+url: "https://goframe.org/en/docs/design/project-mono-repo"
+markdown_url: "https://goframe.org/en/docs/design/project-mono-repo.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Framework Design"
+category: "Framework Design / 工程开发设计"
+published: "2024-11-24"
+updated: "2025-02-28"
+description: "GoFrame framework's support for microservices-mono-repo management mode, detailing how to conduct code development and service collaboration in this mode. Discusses the pros and cons of mono-repo management and how to optimize microservice collaboration by dividing repository responsibilities, managing code visibility, unifying image repositories, and more. Also, provides relevant framework commands to help developers efficiently manage and deploy microservice projects."
+keywords: ["GoFrame", "Microservices", "Single Repo Management", "Code Development", "Permission Management", "Service Collaboration", "Large Repo Management", "Code Repository", "Containerization Support", "Framework Commands"]
+---
+
 # Mono-Repo Management
 
 This article aims to introduce `GoFrame` framework's support for microservices-mono-repo management mode, guiding developers on how to conduct code development and collaboration in a microservices-mono-repo management mode.
@@ -7,11 +21,9 @@ This article aims to introduce `GoFrame` framework's support for microservices-m
 Before starting this chapter, it is recommended to first understand the basic concepts and respective pros and cons of monolith repositories (`monolith`), microservices-multi-repo management (`multi-repo`), and microservices-mono-repo management (`mono-repo`): [What are the advantages and disadvantages of monolith and multi-repo, and which solution is better for microservices?](https://johng.cn/management/monorepo-vs-multirepo)
 
 Management constraints of code repositories do not belong to the framework’s responsibilities. The `GoFrame` framework's scaffold itself also supports commands to initialize two kinds of repository projects - single repository (`mono-repo`) and multiple repositories (`monolith/multi-repo`), to meet the needs of different teams. The specific choice of code repository management mode is decided by the development team based on their own needs, scenarios, and habits.
-
-**Tip**
-
+:::tip
 To simplify and clarify the description of microservices-mono-repo management (`mono-repo`), we will refer to it as **large repo management** moving forward.
-
+:::
 ## 2. Large Repo Management
 
 ### 1. Division of Repository Responsibilities
@@ -26,22 +38,26 @@ As noted in the pre-reading article, there's no silver bullet in the world, and 
 #### 2) When cooperation frequency is high between multiple teams
 
 If the number of business microservices is high, and interactions and collaborations between services are frequent, merging these services into a large repository for management can significantly improve collaboration efficiency. This typically occurs when microservices are within the same product line, across teams but not across centers or departments. Since this involves collaboration across multiple teams, it requires certain managerial authorization to drive.
-
-**Tip**
-
+:::tip
 Microservice management is not only about code organization but also about organizational management.
-
+:::
 ### 2. How Microservices Collaborate in a Large Repo
 
 #### 1) Management of Code Visibility
 
 The only thing that can be exposed between services is the interface, namely the `API`. The internal logic of each service should not be visible externally. Go language has a beneficial `internal` feature which can satisfy visibility management requirements. As shown in the large repo code example below, several services are managed under the `app` directory, each exposing its own `api` directory for direct reference by other services (enhancing collaboration efficiency), but the internal business logic is contained in the `internal` directory, not visible (and therefore inaccessible) to other services.
 
+![](https://goframe.org/markdown/f9028ffb7bc51e7496f1d55b79091f73.png)
+
 #### 2) Service Interface Invocation
 
 Protocol files should be maintained separately in each service's directory. If the protocol file requires compilation, the compiled file should also be stored in its own service directory. The caller does not need to recompile and manage the target service's protocol files separately. For instance, with `HTTP API` interface definitions, the caller can directly reference the target service's `API` interface definition (in the following screenshot, `khaos-shark` is the caller, `khaos-oss` is the service provider).
 
+![](https://goframe.org/markdown/b0035d25d52202b3f1b38d18980bf3ff.png)
+
 The same logic applies to `RPC` interface calls between microservices (in the following screenshot, `user-api` is the caller, `user-rpc` is the service provider).
+
+![](https://goframe.org/markdown/f02efd1e4c03b3cb111cb7b9015290ee.png)
 
 #### 3) Strict Compatibility Requirements
 
@@ -59,6 +75,8 @@ Key points for ensuring compatibility in code design:
 
 Scattered image repositories can reduce efficiency in service containerization management and maintenance. To facilitate unified service containerization management, we recommend using a unified image repository for services under a large repo. The image repository address is maintained in the tool configuration files for each service:
 
+![](https://goframe.org/markdown/424878f3a64d0cca7899c6fd13a8b9c7.png)
+
 #### 2) Unified Compile, Submit Commands
 
 The framework provides commonly used commands to compile programs, build images, and submit images.
@@ -67,7 +85,7 @@ The framework provides commonly used commands to compile programs, build images,
 
 Compiles the program to generate binary files.
 
-For more information, please refer to the documentation: [Cross-Compiling](https://goframe.org/en/docs/cli/build.md)
+For more information, please refer to the documentation: [Cross-Compiling](https://goframe.org/en/docs/cli/build)
 
 - `make image`
 
@@ -75,7 +93,7 @@ Compiles the program and builds the image, generating a `Docker` image.
 
 Use `make image TAG=xxx` to specify the tag name of the compiled image.
 
-For more information, please refer to the documentation: [Image Building](https://goframe.org/en/docs/cli/docker.md)
+For more information, please refer to the documentation: [Image Building](https://goframe.org/en/docs/cli/docker)
 
 - `make image.push`
 
@@ -90,6 +108,8 @@ The framework offers common commands for containerized deployment of `Kubernetes
 - `make deploy TAG=xxx`
 
 Deploys the current service to a `kubernetes` cluster connected via local `kubeconfig`, where `TAG` is used to specify the `overlays` directory under the `deploy` directory. Deployment `yaml` file management uses the industry-standard `kustomize` tool. For detailed documentation, please refer to: [https://kubernetes.io/zh-cn/docs/tasks/manage-kubernetes-objects/kustomization/](https://kubernetes.io/zh-cn/docs/tasks/manage-kubernetes-objects/kustomization/)
+
+![](https://goframe.org/markdown/353b86069be6e3cb8834aab4aad32e84.png)
 
 - `make image.push deploy TAG=xxx`
 
@@ -107,28 +127,26 @@ Used to upgrade the local framework `CLI` to the latest stable version.
 
 Used to upgrade the local framework to the latest stable version in the community.
 
-For more information, please refer to the documentation: [Version Upgrade](https://goframe.org/en/docs/cli/up.md)
+For more information, please refer to the documentation: [Version Upgrade](https://goframe.org/en/docs/cli/up)
 
 #### 3) `make dao`
 
 Used to generate `DAO/Entity/DO` code files.
 
-For more information, please refer to the documentation: [Dao/Do/Entity Generating](https://goframe.org/en/docs/cli/gen-dao.md)
+For more information, please refer to the documentation: [Dao/Do/Entity Generating](https://goframe.org/en/docs/cli/gen-dao)
 
 #### 4) `make service`
 
 Parses the `logic` directory and automatically generates internal call interfaces. In `Goland IDE`, this command is often used in conjunction with an automated `Watcher` file change to auto-generate content; see the official documentation for details.
 
-For more information, please refer to the documentation: [Service Generating](https://goframe.org/en/docs/cli/gen-service.md)
+For more information, please refer to the documentation: [Service Generating](https://goframe.org/en/docs/cli/gen-service)
 
 #### 5) `make enums`
 
 Used to parse specified code directories (default is `api` directory) and auto-generate `enums` load code.
 
-For more information, please refer to the documentation: [Enums Maintenance](https://goframe.org/en/docs/cli/gen-enums.md)
+For more information, please refer to the documentation: [Enums Maintenance](https://goframe.org/en/docs/cli/gen-enums)
 
 #### 6) More Commands
 
-For more command support, please refer to the framework's official tools introduction section: [CLI Tool](https://goframe.org/en/docs/cli.md)
-
-> Page: https://goframe.org/en/docs/design/project-mono-repo
+For more command support, please refer to the framework's official tools introduction section: [CLI Tool](https://goframe.org/en/docs/cli)

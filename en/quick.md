@@ -1,15 +1,27 @@
+---
+title: "Quick Start"
+url: "https://goframe.org/en/quick"
+markdown_url: "https://goframe.org/en/quick.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Quick Start"
+category: "Quick Start"
+published: "2024-11-24"
+updated: "2025-05-06"
+description: "Through this quick start guide, master the basic steps and techniques for web development using the GoFrame framework. This article provides a detailed project setup process and important API references to help developers quickly get started with the GoFrame framework and enhance programming efficiency."
+keywords: ["quick start", "GoFrame framework", "GoFrame tutorial", "web development", "framework usage", "API reference", "development guide", "project setup", "programming introduction", "technical documentation"]
+---
+
 # Quick Start
 
-This page is a section index:
+## Directory Index
 
-- [Installation](https://goframe.org/en/quick/install.md)
-- [Hello World](https://goframe.org/en/quick/hello-world.md)
-- [Parameters Retrieving](https://goframe.org/en/quick/request-input.md)
-- [Parameters Structure](https://goframe.org/en/quick/request-struct.md)
-- [Standard Routing](https://goframe.org/en/quick/strict-router.md)
-- [Using Middleware](https://goframe.org/en/quick/middleware.md)
-- [Response Structure](https://goframe.org/en/quick/common-response.md)
-- [API Documentation](https://goframe.org/en/quick/api-doc.md)
-- [What's Next](https://goframe.org/en/quick-next.md)
-
-> Page: https://goframe.org/en/quick
+- [Installation](https://goframe.org/en/quick/install.md): Quick start guide for the GoFrame framework. GoFrame is a modular, low coupling design development framework that…
+- [Hello World](https://goframe.org/en/quick/hello-world.md): Building a simple 'Hello World' Web Server using the GoFrame framework. GoFrame is a modular Go language framework that…
+- [Parameters Retrieving](https://goframe.org/en/quick/request-input.md): Retrieve request parameters submitted by the client in a Web Server using the GoFrame framework, focusing on handling…
+- [Parameters Structure](https://goframe.org/en/quick/request-struct.md): Resolving the hardcoding problem of parameter names through data structuring, this introduces how to define request…
+- [Standard Routing](https://goframe.org/en/quick/strict-router.md): Use standard routing in the GoFrame framework to simplify route registration, focusing on business logic. Standardize…
+- [Using Middleware](https://goframe.org/en/quick/middleware.md): Use middleware in the GoFrame framework to intercept requests and return results, and implement custom processing logic…
+- [Response Structure](https://goframe.org/en/quick/common-response.md): Use the GoFrame framework to unify API response structures to return data in JSON format, define API data structures…
+- [API Documentation](https://goframe.org/en/quick/api-doc.md): Using the GoFrame framework, standard-compliant API documentation can be easily generated. This article introduces how…
+- [What's Next](https://goframe.org/en/quick-next.md): Quickly understand the development process and features of the Web Server API by viewing the Documents sections to…

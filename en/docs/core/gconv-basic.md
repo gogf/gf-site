@@ -1,13 +1,25 @@
+---
+title: "Type Conversion - Types"
+url: "https://goframe.org/en/docs/core/gconv-basic"
+markdown_url: "https://goframe.org/en/docs/core/gconv-basic.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Type Conversion"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The method of common basic type conversion using the GoFrame framework. Focuses on the application of the gconv package in converting integers, floating-point numbers, booleans, strings, etc. Provides simple and understandable code examples demonstrating how to use these conversion functions for efficient type conversion in actual development."
+keywords: ["GoFrame", "GoFrame framework", "type conversion", "basic types", "gconv", "Int conversion", "Uint conversion", "Float conversion", "Bool conversion", "string conversion"]
+---
+
 # Type Conversion - Types
 
 The conversion methods for common basic types are relatively simple. We will demonstrate the usage and effects of conversion methods with an example here.
 
 ## Basic Example
-
-**Tip**
-
+:::tip
 For more type conversion methods, please refer to the API documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/util/gconv](https://pkg.go.dev/github.com/gogf/gf/v2/util/gconv)
-
+:::
 ```go
 package main
 
@@ -72,5 +84,3 @@ Number conversion methods such as `gconv.Int/Uint`, etc., will automatically rec
 ### Hexadecimal Conversion
 
 `gconv` treats numeric strings starting with `0x` as hexadecimal conversions. For example, `gconv.Int("0xff")` will return `255`.
-
-> Page: https://goframe.org/en/docs/core/gconv-basic

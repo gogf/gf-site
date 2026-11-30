@@ -1,13 +1,25 @@
+---
+title: "PProf Performance Analysis"
+url: "https://goframe.org/en/docs/web/senior-pprof"
+markdown_url: "https://goframe.org/en/docs/web/senior-pprof.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Advanced Features"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Utilizing the pprof tool for performance analysis in a Web Server built with the GoFrame framework. The GoFrame framework integrates pprof, allowing for easy activation of performance analysis through the EnablePProf method. It also explores how to set up an independent PProf Server to effectively monitor key metrics such as memory usage, goroutine behavior, and CPU performance. The document provides concrete command line examples and analysis."
+keywords: ["GoFrame", "PProf", "Performance Analysis", "Web Server", "pprof tool", "EnablePProf", "PProf Server", "GoFrame framework", "Performance Optimization", "Go tool"]
+---
+
 # PProf Performance Analysis
 
 The `GoFrame` framework's `Web Server` offers a very robust and easy-to-use service performance analysis feature. It is perfectly integrated with the `pprof` performance analysis tool, which can be activated anytime via the `EnablePProf` method. You can also customize the route address for the performance analysis tool; if not provided, the default URI is `/debug/pprof`.
 
 ## `PProf` Activation
-
-**Warning**
-
+:::warning
 The activation of the `PProf` feature will have some impact on program performance. The specific degree of influence should be compared before and after the `PProf` is enabled based on the current business scenario.
-
+:::
 ### `EnablePProf`
 
 Let's look at a simple example:
@@ -108,16 +120,20 @@ For simple performance analysis, directly accessing the `/debug/pprof` address i
 
 1. `pprof` page
 
+![](https://goframe.org/markdown/0c6356506eecaa796495070aab32fcb6.png)
+
 2. Heap Usage
+
+![](https://goframe.org/markdown/990043747df320652c2ab0944f259f73.png)
 
 3. Details of `goroutines` in the current process
 
+![](https://goframe.org/markdown/4aad1989545e9fe67cf46de3b06686aa.png)
+
 ## Performance Data Collection and Analysis🔥
-
-**Tip**
-
+:::tip
 The screenshots in the examples below are sourced from sample projects and are for reference only.
-
+:::
 For detailed performance analysis, the `go tool pprof` command-line tool is indispensable. After enabling performance analysis support, you can perform performance data collection and analysis with the following command:
 
 ```bash
@@ -141,14 +157,16 @@ The command line performance analysis result in this example is as follows:
 $ go tool pprof -http :8080 "http://127.0.0.1:8199/debug/pprof/profile"
 Serving web UI on http://localhost:8080
 ```
-
-**Tip**
-
+:::tip
 To display `pprof` graphically, the `Graphviz` graphical tool needs to be installed. For my current system, `Ubuntu`, install by executing `sudo apt-get install graphviz` (for `MacOS`, use `brew install Graphviz`).
-
+:::
 After running, it will open the following graphical API using the default browser, displaying the CPU cost path captured during this period:
 
+![](https://goframe.org/markdown/56387af30ed4e111df652c5918f36313.png)
+
 You can also view the flame graph, which might be more illustrative:
+
+![](https://goframe.org/markdown/69a078ee228fa5ae63e91ea8bd45b6db.png)
 
 ### Memory Usage Analysis
 
@@ -161,7 +179,11 @@ Serving web UI on http://localhost:8080
 
 The graphical display is similar to this:
 
+![](https://goframe.org/markdown/3740981520744e6a3831ba5f2c811e23.png)
+
 Again, you can view the flame graph, which might be more illustrative:
+
+![](https://goframe.org/markdown/8f5ef1007b9eaddab88adadfff9f6101.png)
 
 ### Goroutine Usage Analysis
 
@@ -174,4 +196,4 @@ Serving web UI on http://localhost:8080
 
 The graphical display is similar to this, and usually, when looking at `goroutines`, this graph is sufficient, although there is also a flame graph available.
 
-> Page: https://goframe.org/en/docs/web/senior-pprof
+![](https://goframe.org/markdown/adbc81d2a903ede5454eeb85c2ca5743.png)

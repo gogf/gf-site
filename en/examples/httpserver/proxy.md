@@ -1,4 +1,18 @@
-# Proxy
+---
+title: "Proxy"
+url: "https://goframe.org/en/examples/httpserver/proxy"
+markdown_url: "https://goframe.org/en/examples/httpserver/proxy.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / httpserver / proxy"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates reverse proxy server implementation using GoFrame for request forwarding and load distribution. This example showcases reverse proxy setup and configuration with target backend servers, HTTP request and response forwarding with header preservation, custom header manipulation and transformation, connection pooling and keepalive management, error handling and failover logic, and integration with GoFrame's middleware system. Features include flexible proxy configuration, transparent request forwarding, response streaming support, custom routing rules, load balancing integration, and production-ready patterns. Ideal for building API gateways and service proxies, implementing microservices routing, adding authentication and rate limiting layers, enabling A/B testing and canary deployments, and creating development proxy servers."
+keywords: ["http", "server", "proxy", "reverse", "goframe"]
+---
+
+# HTTP Server Proxy
 
 Github Source: https://github.com/gogf/examples/tree/main/httpserver/proxy
 
@@ -83,5 +97,3 @@ The implementation includes:
 - The proxy server modifies the request URL path before forwarding
 - All HTTP methods are supported
 - Backend server errors result in a 502 Bad Gateway response
-
-> Page: https://goframe.org/en/examples/httpserver/proxy

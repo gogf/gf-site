@@ -1,3 +1,17 @@
+---
+title: "并发安全环-方法介绍"
+url: "https://goframe.org/docs/components/container-gring-funcs"
+markdown_url: "https://goframe.org/docs/components/container-gring-funcs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 并发安全环-gring"
+published: "2024-10-21"
+updated: "2026-01-27"
+description: "GoFrame框架gring并发安全环的常用方法介绍，包括传统方式和泛型方式的完整API说明。"
+keywords: ["并发安全环", "gring", "方法介绍", "API文档", "泛型", "TRing", "环形队列", "GoFrame"]
+---
+
 # 并发安全环-方法介绍
 
 以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档：[https://pkg.go.dev/github.com/gogf/gf/v2/container/gring](https://pkg.go.dev/github.com/gogf/gf/v2/container/gring)
@@ -29,9 +43,9 @@ func ExampleNew() {
 
 ### `NewTRing`
 
-**提示**
-
+:::tip
 版本要求：`v2.10.0`
+:::
 
 - 说明：`NewTRing` 创建并返回泛型环形结构。可选参数 `safe` 指定是否在并发安全中使用此结构，默认情况下为 `false`。
 - 格式：
@@ -46,10 +60,10 @@ NewTRing[T any](cap int, safe ...bool) *TRing[T]
 func ExampleNewTRing() {
     // Create a non-concurrent-safe ring with type int
     r1 := gring.NewTRing[int](10)
-
+    
     // Create a concurrent-safe ring with type string
     r2 := gring.NewTRing[string](10, true)
-
+    
     // Create a ring with custom type
     type User struct {
         ID   int
@@ -572,11 +586,11 @@ func ExampleRing_SliceNext() {
 func ExampleTRing_SliceNext() {
     r := gring.NewTRing[string](5)
     words := []string{"Go", "Frame", "is", "awesome", "!"}
-
+    
     for _, word := range words {
         r.Put(word)
     }
-
+    
     r.Move(-5)
     fmt.Println(r.SliceNext())
 
@@ -626,5 +640,3 @@ func ExampleTRing_SlicePrev() {
     // [0 9 8 7 6 5 4 3 2 1]
 }
 ```
-
-> 页面: https://goframe.org/docs/components/container-gring-funcs

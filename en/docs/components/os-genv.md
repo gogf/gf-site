@@ -1,3 +1,17 @@
+---
+title: "Environment"
+url: "https://goframe.org/en/docs/components/os-genv"
+markdown_url: "https://goframe.org/en/docs/components/os-genv.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The genv environment variable management component in the GoFrame framework, including how to batch set environment variables and how to obtain environment variables through command-line options. When an environment variable does not exist, it supports reading from command-line options. Additionally, it covers adding, deleting, and naming conversion rules for environment variables."
+keywords: ["GoFrame", "Environment Variable Management", "genv", "SetMap", "GetWithCmd", "GoFrame Framework", "Environment Variable Setting", "Command Line Options", "Delete Environment Variables", "Batch Setting of Environment Variables"]
+---
+
 # Environment
 
 Environment variable management component.
@@ -104,5 +118,3 @@ func Build(m map[string]string) []string
 ```
 
 This method constructs and returns the `map` parameter in the form of an array.
-
-> Page: https://goframe.org/en/docs/components/os-genv

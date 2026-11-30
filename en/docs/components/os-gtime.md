@@ -1,13 +1,25 @@
+---
+title: "Time"
+url: "https://goframe.org/en/docs/components/os-gtime"
+markdown_url: "https://goframe.org/en/docs/components/os-gtime.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System / 时间管理-gtime"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "The gtime module is a general time management module of the GoFrame framework, which extends the functionality of Golang's standard library time. It provides custom date formatting syntax and has good compatibility with PHP's date function format, making it more convenient for PHP developers to implement time management in Go."
+keywords: ["GoFrame", "GoFrame Framework", "Time Management", "gtime", "Date Formatting", "PHP date", "General Time Module", "Time Extension", "Time Date Method", "Custom Format"]
+---
+
 # Time
 
 ## Introduction
 
 The general time management module encapsulates commonly used time/date-related methods and serves as a functional extension to the standard library `time`, providing more features. It supports custom date formatting syntax, which is inspired by the `PHP` `date` function syntax ( [http://php.net/manual/zh/function.date.php](http://php.net/manual/zh/function.date.php) ).
-
-**Tip**
-
+:::tip
 The `gtime` time format syntax is very friendly for developers familiar with `PHP`.
-
+:::
 **Usage**:
 
 ```go
@@ -20,12 +32,10 @@ import "github.com/gogf/gf/v2/os/gtime"
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [Time - Format](https://goframe.org/en/docs/components/os-gtime-format.md)
-- [Time - Object](https://goframe.org/en/docs/components/os-gtime-time.md)
-- [Time - Examples](https://goframe.org/en/docs/components/os-gtime-common-funcs.md)
-- [Time - Time Zone](https://goframe.org/en/docs/components/os-gtime-timezone.md)
-- [Time - Methods](https://goframe.org/en/docs/components/os-gtime-funcs.md)
-
-> Page: https://goframe.org/en/docs/components/os-gtime
+- [Time - Format](https://goframe.org/en/docs/components/os-gtime-format.md): The time management module in the GoFrame framework focuses on the custom time format feature of the gtime.Time object.…
+- [Time - Object](https://goframe.org/en/docs/components/os-gtime-time.md): Create and manage time objects with GoFrame, including methods to create gtime.Time objects using standard library time…
+- [Time - Examples](https://goframe.org/en/docs/components/os-gtime-common-funcs.md): Time management utility methods using the GoFrame framework, including methods to get the current timestamp, date, and…
+- [Time - Time Zone](https://goframe.org/en/docs/components/os-gtime-timezone.md): Use the gtime component in the GoFrame framework for global time zone settings, explain the usage limitations and…
+- [Time - Methods](https://goframe.org/en/docs/components/os-gtime-funcs.md): Methods related to time management in the GoFrame framework, including how to create time objects, format time, set…

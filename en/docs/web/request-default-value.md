@@ -1,3 +1,17 @@
+---
+title: "Request - Default Value"
+url: "https://goframe.org/en/docs/web/request-default-value"
+markdown_url: "https://goframe.org/en/docs/web/request-default-value.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Request Input"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Functionality in GoFrame framework to bind default values to request input object attributes using struct tags. It demonstrates, through examples, how to define parameter objects and set default values for their attributes, as well as how to process and validate request parameters on the server-side. It particularly emphasizes that default values will take effect when parameters are not submitted, but will be ignored when parameters are submitted (even if empty). Additionally, it provides some suggestions on default value parameter binding considerations."
+keywords: ["GoFrame", "GoFrame Framework", "Request Input", "Default Value Binding", "struct tag", "Parameter Object", "Pagination", "Server-side", "Middleware", "ghttp"]
+---
+
 # Request - Default Value
 
 From version `v1.15`, the `Request` object supports binding default values to properties of the input object via `struct tag`. The name of the default value `struct tag` is `d` (it can also be `default`).
@@ -97,5 +111,3 @@ As observed, when the client side does not pass or passes an empty `page` parame
 ## Considerations
 
 The default value parameter binding is determined by whether the client **has not submitted the parameter** to identify if the default value is enabled. If the client has submitted the parameter, **even if the parameter value is an empty string**, it will be treated as the client having passed a specific value, and the default value tag on the server-side data structure will not take effect.
-
-> Page: https://goframe.org/en/docs/web/request-default-value

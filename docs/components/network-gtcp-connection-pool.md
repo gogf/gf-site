@@ -1,3 +1,17 @@
+---
+title: "TCP组件-连接池特性"
+url: "https://goframe.org/docs/components/network-gtcp-connection-pool"
+markdown_url: "https://goframe.org/docs/components/network-gtcp-connection-pool.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 网络组件 / TCP组件"
+published: "2024-10-21"
+updated: "2024-11-14"
+description: "GoFrame框架中的gtcp模块连接池特性，通过gtcp.PoolConn实现的连接池具有600秒的固定存活时间，并具备数据发送时的断开重连机制，适用于频繁短链接操作和高连接并发的场景。文章提供了两个示例，演示了连接池的基础使用及断开重连操作，帮助用户深刻理解连接池在网络编程中的实际应用。"
+keywords: ["GoFrame", "GoFrame框架", "TCP连接池", "gtcp模块", "连接池特性", "短链接操作", "高并发", "断开重连", "数据发送", "示例程序"]
+---
+
 # TCP组件-连接池特性
 
 `gtcp` 模块提供了连接池的特性，由 `gtcp.PoolConn` 对象实现，连接池缓存固定存活时间为600秒，且内部实现了数据发送时的断开重连机制。连接池非常适合于频繁的短链接操作且连接并发量大的场景。我们接下来使用两个示例来演示一下连接池的作用。
@@ -164,5 +178,3 @@ EOF
 在这个示例中，Server每处理完毕一条请求之后便关闭链接。Client在第一条请求发送完毕后，由于连接池的IO复用特性，下一次获取到的将是同一个连接对象，由于Server链接已主动关闭，第二次请求写入成功（其实并未成功发送到Server端，需要通过下一次的读取操作才能检测到链接错误），但是读取却失败了（ `EOF` 表示目标连接关闭），因此这个时候Client执行 `Close` 时将会销毁该连接操作对象，而不是进一步复用。下一次再通过 `gtcp.NewPoolConn` 获得连接对象时，Client将会与Server创建一个新的连接进行数据通信。所以你看到Client的端口一直在变化，那是因为该 `gtcp.Conn` 对象已经是一个新的连接对象，之前的连接对象已经被销毁。
 
 连接对象的IO复用涉及到十分微妙的连接状态变化问题，由于点对点网络通信本身是比较复杂的环境，连接对象的状态随时可能被动发生着变化，因此，在使用gtcp连接池特性时，需要注意当通信错误产生时的连接对象重建机制，一旦产生错误，立即丢弃（ `Close`）该对象( `gtcp.PoolConn`)并重建（ `gtcp.NewPoolConn`）。
-
-> 页面: https://goframe.org/docs/components/network-gtcp-connection-pool

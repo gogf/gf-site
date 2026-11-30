@@ -1,3 +1,17 @@
+---
+title: "查询时避免返回对象初始化及sql.ErrNoRows判断"
+url: "https://goframe.org/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error"
+markdown_url: "https://goframe.org/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM最佳实践"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "在使用GoFrame框架进行SQL查询时，避免对象初始化以及sql.ErrNoRows错误判断问题。通过不初始化查询结果对象，使用指针为nil判断的方法，统一项目中对空查询结果的处理逻辑，从而降低代码对错误处理的复杂度。"
+keywords: ["GoFrame", "GoFrame框架", "SQL查询", "对象初始化", "sql.ErrNoRows", "错误处理", "指针判断", "ORM结果处理", "对象内存", "代码复杂度"]
+---
+
 # 查询时避免返回对象初始化及sql.ErrNoRows判断
 
 ## 查询时避免返回对象初始化及 `sql.ErrNoRows` 判断
@@ -36,11 +50,7 @@ func (s *Service) GetOne(ctx context.Context, id uint64) (out *entity.ResourceTa
     return
 }
 ```
-
-**注意**
-
+:::warning
 注意代码中 `&out` 的使用。
-
-更多的介绍请参考： [ORM结果处理-为空判断](https://goframe.org/docs/core/gdb-result-empty-check.md)
-
-> 页面: https://goframe.org/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error
+:::
+更多的介绍请参考： [ORM结果处理-为空判断](https://goframe.org/docs/core/gdb-result-empty-check)

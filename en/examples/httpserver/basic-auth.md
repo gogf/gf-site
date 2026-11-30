@@ -1,4 +1,18 @@
-# Basic Authentication
+---
+title: "Basic Authentication"
+url: "https://goframe.org/en/examples/httpserver/basic-auth"
+markdown_url: "https://goframe.org/en/examples/httpserver/basic-auth.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / httpserver / basic-auth"
+published: "2025-06-05"
+updated: "2026-02-11"
+description: "Demonstrates HTTP Basic Authentication implementation in GoFrame for simple credential-based access control. This example showcases Basic Authentication middleware setup and configuration, username and password validation against configured credentials, Base64 credential encoding and decoding, WWW-Authenticate header handling for browser prompts, protected route implementation, custom authentication failure responses, and integration with GoFrame's middleware system. Features include simple authentication without external dependencies, browser-compatible authentication dialogs, credential validation patterns, secure credential storage recommendations, custom realm configuration, and production-ready error handling. Ideal for internal tools and admin panels, simple API protection, development and testing environments, legacy system integration, and applications requiring lightweight authentication without complex infrastructure."
+keywords: ["http", "server", "basic auth", "authentication", "goframe"]
+---
+
+# HTTP Server Basic Authentication
 
 Github Source: https://github.com/gogf/examples/tree/main/httpserver/basic-auth
 
@@ -96,5 +110,3 @@ if r.BasicAuth("user", "pass", "Please enter username and password") {
 - Basic Authentication transmits credentials in base64 encoding, which is not secure over plain HTTP
 - For production use, always combine Basic Authentication with HTTPS
 - The credentials in this example are hardcoded for demonstration purposes; in a real application, you should use a secure credential store
-
-> Page: https://goframe.org/en/examples/httpserver/basic-auth

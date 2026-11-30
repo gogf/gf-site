@@ -1,3 +1,17 @@
+---
+title: "ORM链式操作-数据库切换"
+url: "https://goframe.org/docs/core/gdb-chaining-schema"
+markdown_url: "https://goframe.org/docs/core/gdb-chaining-schema.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM链式操作"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在使用GoFrame框架进行ORM链式操作时切换数据库。我们通过不同的配置分组、运行时更改单例对象的数据库配置、使用Schema方法进行链式操作，以及通过表名中带数据库名称来实现多种数据库切换方案。这些方法为开发者提供了灵活的数据库操作方式。"
+keywords: ["GoFrame", "GoFrame框架", "ORM", "链式操作", "数据库切换", "DB对象", "Model对象", "配置分组", "Schema方法", "跨域操作"]
+---
+
 # ORM链式操作-数据库切换
 
 我们知道数据库的配置中有支持对默认数据库的配置，因此 `DB` 对象及 `Model` 对象在初始化的时候已经绑定到了特定的数据库上。运行时切换数据库有几种方案（假如我们的数据库有 `user` 用户数据库和 `order` 订单数据库）：
@@ -20,15 +34,11 @@
    g.Model("user").Schema("user-schema").All()
    g.Model("order").Schema("order-schema").All()
    ```
-
-**提示**
-
+   :::tip
    注意两种使用方式的差别，前一种方式来自于 `Schema` 对象创建 `Model` 对象后执行操作；后一种方式是通过修改当前 `Model` 对象操作的数据库名称达到切换数据库的目的。
-
+   :::
 5. 此外，假如当前数据库操作配置的用户有权限，那么可以直接通过表名中带数据库名称实现跨域操作，甚至跨域关联查询：
    ```go
    // SELECT * FROM `order`.`order` o LEFT JOIN `user`.`user` u ON (o.uid=u.id) WHERE u.id=1 LIMIT 1
    g.Model("order.order o").LeftJoin("user.user u", "o.uid=u.id").Where("u.id", 1).One()
    ```
-
-> 页面: https://goframe.org/docs/core/gdb-chaining-schema

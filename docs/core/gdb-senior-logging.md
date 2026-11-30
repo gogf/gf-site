@@ -1,10 +1,23 @@
+---
+title: "ORM高级特性-日志输出"
+url: "https://goframe.org/docs/core/gdb-senior-logging"
+markdown_url: "https://goframe.org/docs/core/gdb-senior-logging.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM高级特性"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "GoFrame框架中ORM组件的日志输出功能，重点讲解了如何通过SetLogger和GetLogger方法设置日志，以及如何在配置文件中启用日志输出功能。文中示例展示了SQL语句的调试过程，包括日志级别、执行耗时、SQL语句等详细信息，帮助用户更好地理解和调试应用程序中的数据库操作。"
+keywords: ["GoFrame", "GoFrame框架", "ORM日志", "SQL调试", "日志配置", "事务ID", "数据库驱动", "SQL语句", "日志输出", "调试工具"]
+---
+
 # ORM高级特性-日志输出
 
-**警告**
-
+:::danger
 `ORM` 日志的输出，是在提交底层数据库 `driver` 之前， `ORM` 将链式操作或者 `SQL` 构成的模板与执行参数进行格式化打印展示，供人工阅读调试。由于底层 `driver` 可能会对提交参数进行二次的转换，所以这里的日志输出仅供参考，并不完全是底层真正执行的 `SQL` 语句。
-
-日志输出往往是打印一些调试或者 `SQL` 语句，日志对象可以通过 `SetLogger/GetLogger` 方法来设置，也可以通过配置文件来做配置，日志的配置请查看 `ORM` 的 [ORM使用配置](https://goframe.org/docs/core/gdb-config.md) 章节。以下是一个开启了日志输出的配置示例：
+:::
+日志输出往往是打印一些调试或者 `SQL` 语句，日志对象可以通过 `SetLogger/GetLogger` 方法来设置，也可以通过配置文件来做配置，日志的配置请查看 `ORM` 的 [ORM使用配置](https://goframe.org/docs/core/gdb-config) 章节。以下是一个开启了日志输出的配置示例：
 
 ```yaml
 database:
@@ -16,11 +29,9 @@ database:
   - link:  "mysql:root:12345678@tcp(127.0.0.1:3306)/user"
     debug: true
 ```
-
-**注意**
-
+:::warning
 需要注意这里使用关键字 `logger` 作为 `ORM` 的日志配置项名称，因此您无法使用该名字作为数据库配置分组。
-
+:::
 `ORM` 组件输出的日志相当详尽，我们来看一个示例：
 
 ```html
@@ -38,8 +49,6 @@ database:
 1. 日期及时间，精确到毫秒。
 2. 日志级别。因为 `SQL` 日志主要用于功能调试/问题排查，生产环境往往需要关闭掉，因此日志级别固定为 `DEBUG` 级别。
 3. 当前 `SQL` 执行耗时。从客户端发起请求到接收到数据的时间，单位为毫秒。当执行时间不足 `1` 毫秒时，展示为 `0` 毫秒。
-4. 当前 `SQL` 所处的数据库配置分组，默认为 `default`。关于配置分组的介绍具体请参考章节： [ORM使用配置](https://goframe.org/docs/core/gdb-config.md)。
-5. 当前 `SQL` 所属的 **事务ID**。如果当前 `SQL` 不属于事务操作时，不存在该字段。关于事务ID的介绍请参考章节： [ORM事务处理](https://goframe.org/docs/core/gdb-transaction.md)。
+4. 当前 `SQL` 所处的数据库配置分组，默认为 `default`。关于配置分组的介绍具体请参考章节： [ORM使用配置](https://goframe.org/docs/core/gdb-config)。
+5. 当前 `SQL` 所属的 **事务ID**。如果当前 `SQL` 不属于事务操作时，不存在该字段。关于事务ID的介绍请参考章节： [ORM事务处理](https://goframe.org/docs/core/gdb-transaction)。
 6. 具体执行的 `SQL` 语句。需要注意的是，由于底层使用的是 `SQL` 预处理，这里的 `SQL` 语句是通过组件自动拼接的结果，仅供参考。
-
-> 页面: https://goframe.org/docs/core/gdb-senior-logging

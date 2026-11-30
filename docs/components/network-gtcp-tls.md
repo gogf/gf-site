@@ -1,3 +1,17 @@
+---
+title: "TCP组件-TLS加密"
+url: "https://goframe.org/docs/components/network-gtcp-tls"
+markdown_url: "https://goframe.org/docs/components/network-gtcp-tls.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 网络组件 / TCP组件"
+published: "2024-10-21"
+updated: "2025-02-27"
+description: "使用GoFrame框架的gtcp模块在安全性要求较高的环境中实现TLS加密通信。通过提供的示例代码，我们讲解了如何创建TLS服务端和客户端，如何使用证书进行数据加密传输，以及如何处理可能出现的证书过期问题。这对于需要安全传输数据的开发者来说至关重要。"
+keywords: ["GoFrame", "GoFrame框架", "gtcp", "TLS加密", "网络通信", "Go语言", "服务器", "客户端", "安全通信", "网络安全"]
+---
+
 # TCP组件-TLS加密
 
 `gtcp` 模块支持 `TLS` 加密通信服务端及客户端，在对安全要求比较高的场景中非常必要。 `TLS` 服务端创建可以通过 `NewServerTLS` 或者 `NewServerKeyCrt` 方法实现。 `TLS` 客户端创建可以通过 `NewConnKeyCrt` 或者 `NewConnTLS` 方法实现。
@@ -143,5 +157,3 @@ Stack:
 ```
 
 其中客户端在 `5` 秒后关闭了连接，因此服务端在接收数据时获取到了一个 `EOF` 错误，这种错误在正式使用中我们直接忽略，报错时服务端直接关闭客户端连接即可。
-
-> 页面: https://goframe.org/docs/components/network-gtcp-tls

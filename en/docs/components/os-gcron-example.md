@@ -1,3 +1,17 @@
+---
+title: "Cron Job - Usage"
+url: "https://goframe.org/en/docs/components/os-gcron-example"
+markdown_url: "https://goframe.org/en/docs/components/os-gcron-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System / 定时任务-gcron"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Manage cron jobs using gcron in the GoFrame framework. Learn how to add, start, stop, remove, and search cron jobs. Also covers advanced features like singleton cron jobs, one-time cron jobs, and running specified times jobs. These features help developers efficiently manage and debug in-app cron jobs, enhancing application performance and reliability."
+keywords: ["cron jobs", "GoFrame", "GoFrame framework", "gcron", "singleton cron job", "one-time cron job", "specified times job", "job search", "job stop", "job remove"]
+---
+
 # Cron Job - Usage
 
 ## Basic Usage
@@ -337,10 +351,9 @@ After execution, the output is:
 1 1
 ```
 
-
-**Info**
-
+:::info  
 The `Stop` method marks a cron job as paused and returns immediately without waiting for the current execution to end. In some scenarios, you might need to wait for the current execution to finish before exiting. Starting from version `v2.8`, the `StopGracefully` method has been introduced to gracefully pause cron jobs. This method blocks until the current execution completes before returning.
+:::
 
 ## `Remove` Stop and Delete a Job
 
@@ -412,5 +425,3 @@ After execution, the output is:
 0 1
 1 0
 ```
-
-> Page: https://goframe.org/en/docs/components/os-gcron-example

@@ -1,9 +1,22 @@
+---
+title: "日志组件-Rotate特性"
+url: "https://goframe.org/docs/core/glog-rotate"
+markdown_url: "https://goframe.org/docs/core/glog-rotate.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 日志组件"
+published: "2024-10-21"
+updated: "2025-09-23"
+description: "GoFrame框架中glog组件的日志滚动切分特性，包括通过设置日志文件名称按照日期输出、通过设置RotateSize和RotateExpire进行日志滚动切分、支持日志文件压缩与备份、配置示例，以及注意事项等内容。提供详细的配置项说明和示例代码，帮助开发者更好地管理日志文件。"
+keywords: ["GoFrame", "GoFrame框架", "glog", "日志组件", "日志切分", "日志滚动", "日志压缩", "日志配置", "文件格式", "日志备份"]
+---
+
 # 日志组件-Rotate特性
 
-**注意**
-
+:::warning
 滚动切分目前属于实验性特性，如有问题请随时反馈。
-
+:::
 之前的章节中我们知道， `glog` 组件支持通过设置日志文件名称的方式，使得日志文件按照日期进行输出。从 `GoFrame v1.12` 版本开始， `glog` 组件也支持对日志文件进行滚动切分的特性，该特性涉及到日志对象配置属性中的以下几个配置项：
 
 ```go
@@ -90,5 +103,3 @@ logger:
 
 1. 通过 `g.Log("order").Print(xxx)` 输出订单日志。生成的日志文件例如： `/var/log/order.log`。
 2. 通过 `g.Log("promo").Print(xxx)` 输出促销日志。生成的日志文件例如： `/var/log/promo.log`。
-
-> 页面: https://goframe.org/docs/core/glog-rotate

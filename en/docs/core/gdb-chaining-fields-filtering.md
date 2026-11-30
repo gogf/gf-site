@@ -1,3 +1,17 @@
+---
+title: "ORM Model - Fields Filtering"
+url: "https://goframe.org/en/docs/core/gdb-chaining-fields-filtering"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-fields-filtering.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "How to perform field filtering when operating databases with the GoFrame framework. It describes in detail the purposes and examples of the Fields and FieldsEx methods, and explores how the OmitEmpty and OmitNil features help filter out empty data during database writing. Additionally, it discusses the impact of null values on query conditions."
+keywords: ["GoFrame", "GoFrame Framework", "ORM", "Field Filtering", "Fields", "FieldsEx", "OmitEmpty", "OmitNil", "GoFrame DAO", "Table"]
+---
+
 # ORM Model - Fields Filtering
 
 ## `Fields/FieldsEx` Field Filtering
@@ -52,7 +66,6 @@
     g.Model(table).FieldsEx("uid").Data(m).Insert()
     // INSERT INTO `user`(`nickname`,`passport`,`password`) VALUES('John Guo','john','123456')
     ```
-
 
 ## `OmitEmpty` Empty Value Filtering
 
@@ -109,11 +122,9 @@ user := User{
 g.Model("user").OmitEmpty().Data(user).Insert()
 // INSERT INTO `user`(`id`,`nickname`,`update_time`) VALUES(1,'john','2019-10-01 12:00:00')
 ```
-
-**Warning**
-
+:::warning
 Note that in batch insert/update operations, the `OmitEmpty` method will be ineffective because fields for each inserted record must be consistent.
-
+:::
 Regarding the `omitempty` tag and the `OmitEmpty` method:
 
 1. For empty value filtering in `struct`, people might think of the `omitempty` tag. This tag is commonly used for filtering empty values in `json` conversion and in some third-party `ORM` libraries for filtering out `struct` fields with empty values, meaning when a property is empty, it is not converted.
@@ -224,13 +235,9 @@ r, err := g.Model("user").Filter().Data(g.Map{
 ```
 
 ~~Here, `id` is a non-existent field, and it will be filtered out during data insertion to prevent execution errors in the constructed SQL.~~
-
-**Tip**
-
+:::tip
 ~~The database is not designed to automatically filter for the `Data` method. Instead, developers need to specify filtering manually by calling the `Filter` method. This aims to kindly remind developers of possible mistakes/wrongly passed field names. Automatically filtering may cause unpredictable business logic anomalies, for example, the `Filter` method can cause the automatic filtering of essential fields due to incorrect spelling of field names, leading to incomplete data in the database.~~
-
-**Warning**
-
+:::
+:::warning
 From version `GoFrame v1.15.7`, based on overall community feedback, to enhance component usability, the `filter` feature is enabled by default and no longer needs to be explicitly called, making the `Filter` method deprecated.
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-fields-filtering
+:::

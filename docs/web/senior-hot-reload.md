@@ -1,3 +1,17 @@
+---
+title: "平滑重启特性"
+url: "https://goframe.org/docs/web/senior-hot-reload"
+markdown_url: "https://goframe.org/docs/web/senior-hot-reload.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 高级特性"
+published: "2024-10-21"
+updated: "2025-03-08"
+description: "在使用GoFrame框架时启用和管理平滑重启特性。通过该功能，WebServer在更新版本或者重启时，无需中断已有请求，从而提高服务稳定性和用户体验。支持在*nix系统下的平滑重启和Windows系统下的完整重启，并提供Web和命令行的管理方法。还展示了具体的使用示例，包括基本使用、HTTPS支持和多服务多端口场景的平滑管理。"
+keywords: ["平滑重启", "热重启", "GoFrame", "WebServer", "服务管理", "框架支持", "命令行终端", "特性开启", "多服务管理", "HTTPS支持"]
+---
+
 # 平滑重启特性
 
 `平滑重启`( `热重启`)是指 `WebServer` 在重启的时候不会中断已有请求的执行。该特性在不同的项目版本发布的时候特别有用，例如，当需要先后发布两个版本： `A`、 `B`，那么在 `A` 执行的过程当中，我们可以将 `B` 的程序发布 **直接覆盖** `A` 的程序， 并使用平滑重启特性(使用 `Web` 或者 `命令行`)无缝地将请求过渡到新版本的服务中。
@@ -6,12 +20,10 @@
 
 ## 特性开启
 
-默认情况下平滑重启特性是关闭的，可以通过 `graceful` 配置选项打开，具体请查看 `WebServer` 的配置管理章节： [服务配置-配置文件模板](https://goframe.org/docs/web/server-config-file-template.md)
-
-**提示**
-
+默认情况下平滑重启特性是关闭的，可以通过 `graceful` 配置选项打开，具体请查看 `WebServer` 的配置管理章节： [服务配置-配置文件模板](https://goframe.org/docs/web/server-config-file-template)
+:::tip
 目前平滑重启特性需要在本地随机打开一个端口的 `tcp` 监听服务用于新老进程通信交换状态信息。
-
+:::
 ## 注意事项
 
 - 该特性仅限于 `*nix` 系统( `Linux/Unix/FreeBSD` 等等)，在 `Windows` 下仅支持完整重启功能（请求无法平滑过渡）。
@@ -25,7 +37,7 @@
 ```go
 func (s *Server) Restart(newExeFilePath ...string) error
 func (s *Server) Shutdown() error
-func (s *Server) EnableAdmin(pattern ...string)
+func (s *Server) EnableAdmin(pattern ...string) 
 ```
 
 `Restart` 用于重启服务（ `*nix` 系统下为平滑重启， `windows` 下为完整重启）， `Shutdown` 用于关闭服务， `EnableAdmin` 用于将管理页面注册到指定的路由规则上，默认地址是 `/debug/admin`(我们可以指定一个私密的管理地址，也可以使用中间件来对该页面进行鉴权)。
@@ -79,11 +91,19 @@ func main() {
 
 1. 访问 [http://127.0.0.1:8199/pid](http://127.0.0.1:8199/pid) 查看当前进程的pid
 
+![](https://goframe.org/markdown/7b28a1e44a96f3410e3e9a6d53a59523.png)
+
 2. 访问 [http://127.0.0.1:8199/sleep](http://127.0.0.1:8199/sleep)，这个页面将会执行10秒，用于测试重启时该页面请求执行是否会断掉
+
+![](https://goframe.org/markdown/1f7d22a5a51104abc7ad80b2181e3fc6.png)
 
 3. 访问 [http://127.0.0.1:8199/debug/admin](http://127.0.0.1:8199/debug/admin)，这是 `s.EnableAdmin` 后默认注册的一个WebServer管理页面
 
+![](https://goframe.org/markdown/8e54c1d520f7856a88e951e3391e1f3b.png)
+
 4. 随后我们点击 `restart` 管理链接，WebServer将会立即平滑重启( `*nix` 系统下)
+
+![](https://goframe.org/markdown/67eeff6f5cd3e726e24dfc17a5128db4.png)
 
 同时在终端也会输出以下信息:
 
@@ -95,6 +115,8 @@ func main() {
 ```
 
 5. 我们可以发现在整个操作中， `sleep` 页面的执行并没有被中断，继续等待几秒，当 `sleep` 执行完成后，页面输出内容为：
+
+![](https://goframe.org/markdown/e21dfd1e4d9c4cd0a8e4ce042dc5dcaf.png)
 
 6. 可以发现， `sleep` 页面输出的进程pid和之前的不一样了，代表请求的执行被新的进程平滑接管，旧的服务进程也随之销毁；
 
@@ -205,5 +227,3 @@ kill -SIGTERM 进程ID
 ## 其他管理方式
 
 由于 `GoFrame` 框架的 `WebServer` 采用了单例设计，因此任何地方都可以通过 `g.Server(名称)` 来获得对应 `Server` 的单例对象，随后通过 `Restart` 和 `Shutdown` 方法可以实现对该 `Server` 的管理。
-
-> 页面: https://goframe.org/docs/web/senior-hot-reload

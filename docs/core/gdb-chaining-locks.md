@@ -1,3 +1,17 @@
+---
+title: "ORM链式操作-悲观锁 & 乐观锁"
+url: "https://goframe.org/docs/core/gdb-chaining-locks"
+markdown_url: "https://goframe.org/docs/core/gdb-chaining-locks.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM链式操作"
+published: "2024-10-21"
+updated: "2026-01-27"
+description: "在GoFrame框架中如何通过链式操作实现悲观锁和乐观锁。悲观锁用于在每次数据访问时上锁以避免冲突，常用于高并发场景；而乐观锁则通过版本号机制检查数据更新，适用于多读少写的场合。详细分析了适用场景、实现方法及锁机制的优缺点，帮助开发者优化数据库性能。"
+keywords: ["悲观锁", "乐观锁", "GoFrame", "GoFrame框架", "链式操作", "SQL", "共享锁", "FOR UPDATE", "LOCK IN SHARE MODE", "事务"]
+---
+
 # ORM链式操作-悲观锁 & 乐观锁
 
 `悲观锁（Pessimistic Lock）`，顾名思义，就是很悲观，每次去拿数据的时候都认为别人会修改，所以每次在拿数据的时候都会上锁，这样别人想拿这个数据就会阻塞直到它拿到锁。传统的关系型数据库里边就用到了很多这种锁机制，比如行锁、表锁、读锁、写锁等，都是在做操作之前先上锁。
@@ -40,9 +54,9 @@ SELECT * FROM `users` WHERE `votes` > 100 FOR UPDATE
 
 #### 跳过已锁定的行（Skip Locked）
 
-**提示**
-
+:::tip
 版本要求：`v2.10.0`
+:::
 
 从 `v2.10.0` 版本开始，新增了 `LockUpdateSkipLocked` 方法，支持在高并发场景下跳过已被锁定的行，避免等待，提升系统吞吐量。
 
@@ -79,7 +93,7 @@ import (
 
 func main() {
     ctx := gctx.New()
-
+    
     // 开启事务
     err := g.DB().Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
         // 获取未被锁定的待处理任务
@@ -91,7 +105,7 @@ func main() {
         if err != nil {
             return err
         }
-
+        
         // 处理任务...
         for _, record := range records {
             // 更新任务状态为处理中
@@ -103,10 +117,10 @@ func main() {
                 return err
             }
         }
-
+        
         return nil
     })
-
+    
     if err != nil {
         g.Log().Error(ctx, err)
     }
@@ -121,9 +135,9 @@ func main() {
 - `MySQL 8.0+`
 - `MariaDB 10.6+`
 
-**注意**
-
+:::warning
 使用 `LockUpdateSkipLocked()` 前请确认您的数据库版本支持该特性，否则会导致`SQL`执行错误。
+:::
 
 **性能对比：**
 
@@ -146,5 +160,3 @@ func main() {
 ### 锁机制总结
 
 两种锁各有优缺点，不可认为一种好于另一种，像乐观锁适用于写比较少的情况下，即冲突真的很少发生的时候，这样可以省去了锁的开销，加大了系统的整个吞吐量。但如果经常产生冲突，上层应用会不断的进行重试，这样反倒是降低了性能，所以这种情况下用悲观锁就比较合适。
-
-> 页面: https://goframe.org/docs/core/gdb-chaining-locks

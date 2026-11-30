@@ -1,4 +1,18 @@
-# Polaris
+---
+title: "Polaris"
+url: "https://goframe.org/en/examples/config/polaris"
+markdown_url: "https://goframe.org/en/examples/config/polaris.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / config / polaris"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates seamless integration of Tencent Cloud Polaris configuration center with GoFrame applications for service mesh configuration management. This example showcases Polaris client setup and initialization, configuration adapter implementation for GoFrame's config component, dynamic configuration loading and hot-reloading, real-time configuration watch and synchronization, namespace and file group management, error handling and logging mechanisms, and secure configuration value retrieval. Features include centralized configuration management through Polaris, support for multiple namespaces and configuration groups, automatic configuration refresh capabilities, integration with Polaris service mesh for unified service governance, type-safe configuration access, and production-ready monitoring. Ideal for building cloud-native microservices on Tencent Cloud or using Polaris mesh requiring dynamic configuration, service discovery, traffic management, and unified configuration governance."
+keywords: ["config", "polaris", "goframe"]
+---
+
+# `Polaris` Configuration Center Example
 
 Github Source: https://github.com/gogf/examples/tree/main/config/polaris
 
@@ -127,5 +141,3 @@ The example showcases the following features:
 - Log files are stored in the specified log directory
 - Configuration path points to the Polaris server configuration file
 - Watch mode enables dynamic configuration updates
-
-> Page: https://goframe.org/en/examples/config/polaris

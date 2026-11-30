@@ -1,4 +1,18 @@
-# Meter Attributes
+---
+title: "Meter Attributes"
+url: "https://goframe.org/en/examples/observability/metric/meter_attributes"
+markdown_url: "https://goframe.org/en/examples/observability/metric/meter_attributes.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / observability / metric / meter_attributes"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates meter-level attribute management in GoFrame using OpenTelemetry and Prometheus for scoped metric labeling. This example showcases meter-specific attribute configuration, attribute scoping within meters, isolated metric labeling, meter-level metadata management, attribute inheritance from meters to metrics, and fine-grained attribute control. Features include creating meters with custom attributes, scoping attributes to specific metric groups, isolated attribute namespaces, automatic attribute application to meter metrics, meter-based multi-tenancy, and production-ready patterns. Ideal for organizing metrics by module or component, implementing scoped metric labeling, managing multiple metric namespaces, isolating attributes between metric groups, building modular monitoring systems, and establishing hierarchical metric organization for complex applications."
+keywords: ["metrics", "meter attributes", "prometheus", "opentelemetry", "goframe"]
+---
+
+# Metric - Meter Attributes Example
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/metric/meter_attributes
 
@@ -54,7 +68,7 @@ The example showcases the following features:
    ```bash
    # Using curl
    curl http://localhost:8000/metrics
-
+   
    # Or open in browser
    http://localhost:8000/metrics
    ```
@@ -63,7 +77,7 @@ The example showcases the following features:
    ```text
    # HELP goframe_metric_demo_counter This is a simple demo for Counter usage
    goframe_metric_demo_counter{const_attr_1="1",meter_label_1="1",meter_label_2="2"} 11
-
+   
    # HELP goframe_metric_demo_observable_counter This is a simple demo for ObservableCounter usage
    goframe_metric_demo_observable_counter{const_attr_2="2",meter_label_1="1",meter_label_2="2"} 10
    ```
@@ -87,5 +101,3 @@ The example demonstrates:
 - Default port is 8000
 - Metrics endpoint is at /metrics
 - Consider performance impact of many attributes
-
-> Page: https://goframe.org/en/examples/observability/metric/meter_attributes

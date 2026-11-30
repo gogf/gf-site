@@ -1,8 +1,22 @@
+---
+title: "Configuration - Methods"
+url: "https://goframe.org/en/docs/core/gcfg-funcs"
+markdown_url: "https://goframe.org/en/docs/core/gcfg-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Configuration"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Common methods in configuration management using the GoFrame framework, including how to obtain configuration data from environmental variables and command line, the Data method for acquiring and assembling configuration data, and the use of configuration adapters. Through example code, help developers better grasp the technical key points related to configuration management."
+keywords: ["GoFrame", "Configuration Management", "GetWithEnv", "GetWithCmd", "MustGetWithCmd", "Data Method", "Golang Configuration", "Environmental Variables", "Command Line Acquisition", "GoFrame Framework"]
+---
+
 # Configuration - Methods
 
-**Tip**
-
+:::tip
 The following common method list may lag behind code updates in the documentation. For more methods and examples, please refer to the code documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/os/gcfg](https://pkg.go.dev/github.com/gogf/gf/v2/os/gcfg)
+:::
 
 ## `GetWithEnv`
 
@@ -313,7 +327,7 @@ array = [1,2,3]
 
 ## `GetAdapter`
 
-- Description: The `GetAdapter` method retrieves the current running `gcfg` adapter information. For more about adapters, you can click here [Configuration - Interface](https://goframe.org/en/docs/core/gcfg-interface.md)
+- Description: The `GetAdapter` method retrieves the current running `gcfg` adapter information. For more about adapters, you can click here [Configuration - Interface](https://goframe.org/en/docs/core/gcfg-interface)
 - Format:
 
 ```go
@@ -339,7 +353,7 @@ func ExampleConfig_GetAdapter() {
 
 ## `SetAdapter`
 
-- Description: The `SetAdapter` method sets the current running `gcfg` adapter information. For more about adapters, you can click here [Configuration - Interface](https://goframe.org/en/docs/core/gcfg-interface.md)
+- Description: The `SetAdapter` method sets the current running `gcfg` adapter information. For more about adapters, you can click here [Configuration - Interface](https://goframe.org/en/docs/core/gcfg-interface)
 - Format:
 
 ```go
@@ -363,5 +377,3 @@ func ExampleConfig_SetAdapter() {
       // &{config.toml 0xc00014d720 0xc000371880 false}
 }
 ```
-
-> Page: https://goframe.org/en/docs/core/gcfg-funcs

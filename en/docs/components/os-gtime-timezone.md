@@ -1,3 +1,17 @@
+---
+title: "Time - Time Zone"
+url: "https://goframe.org/en/docs/components/os-gtime-timezone"
+markdown_url: "https://goframe.org/en/docs/components/os-gtime-timezone.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System / 时间管理-gtime"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use the gtime component in the GoFrame framework for global time zone settings, explain the usage limitations and precautions of the SetTimeZone method, and provide code examples to demonstrate how to correctly manage and convert time in programs, especially in business scenarios involving multiple time zones."
+keywords: ["GoFrame", "Time Zone Settings", "SetTimeZone", "Time Management", "gtime", "Standard Library", "Time Conversion", "Log Output", "Global Settings", "Programming Guide"]
+---
+
 # Time - Time Zone
 
 ## `SetTimeZone` Setting Global Time Zone
@@ -106,5 +120,3 @@ func main() {
     fmt.Println(time.Now().String())
 }
 ```
-
-> Page: https://goframe.org/en/docs/components/os-gtime-timezone

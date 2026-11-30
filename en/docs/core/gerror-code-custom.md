@@ -1,3 +1,17 @@
+---
+title: "Error Code - Implementation"
+url: "https://goframe.org/en/docs/core/gerror-code-custom"
+markdown_url: "https://goframe.org/en/docs/core/gerror-code-custom.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Error Handling / 错误处理-错误码特性"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Custom implementation of business error codes in the GoFrame framework. By implementing the gcode.Code interface, complex error codes can be defined; code examples for error handling are provided, showing how to use custom error codes in conjunction with middleware."
+keywords: ["GoFrame", "GoFrame framework", "error handling", "error code", "custom error code", "gcode", "business error code", "HttpCode", "middleware", "code example"]
+---
+
 # Error Code - Implementation
 
 When the business requires more complex error code definitions, we can customize the implementation of business error codes by simply implementing the `gcode.Code` related interface.
@@ -87,5 +101,3 @@ func ResponseHandler(r *ghttp.Request) {
     })
 }
 ```
-
-> Page: https://goframe.org/en/docs/core/gerror-code-custom

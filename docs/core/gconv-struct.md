@@ -1,3 +1,17 @@
+---
+title: "类型转换-Struct转换"
+url: "https://goframe.org/docs/core/gconv-struct"
+markdown_url: "https://goframe.org/docs/core/gconv-struct.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 类型转换"
+published: "2024-10-21"
+updated: "2025-03-17"
+description: "使用GoFrame的gconv模块进行结构体转换，包括从各种数据类型到结构体的映射、自动创建对象、递归转换以及映射规则等实用功能，帮助开发者提升编码效率和项目维护能力。"
+keywords: ["GoFrame", "gconv", "结构体转换", "数据映射", "struct转换", "自动创建对象", "递归转换", "映射规则", "结构体", "Go框架"]
+---
+
 # 类型转换-Struct转换
 
 项目中我们经常会遇到大量 `struct` 的使用，以及各种数据类型到 `struct` 的转换/赋值（特别是 `json`/ `xml`/各种协议编码转换）。为提高编码及项目维护效率， `gconv` 模块为各位开发者带来了极大的福利，为数据解析提供了更高的灵活度。
@@ -26,11 +40,9 @@ func Struct(params interface{}, pointer interface{}, mapping ...map[string]strin
 1. `params` 为需要转换到 `struct` 的变量参数，可以为任意数据类型，常见的数据类型为 `map`。
 2. `pointer` 为需要执行转的目标 `struct` 对象，这个参数必须为该 `struct` 的对象指针，转换成功后该对象的属性将会更新。
 3. `mapping` 为自定义的 `map键名` 到 `strcut属性` 之间的映射关系，此时 `params` 参数必须为 `map` 类型，否则该参数无意义。大部分场景下使用可以不用提供该参数，直接使用默认的转换规则即可。
-
-**提示**
-
+:::tip
 更多的 `struct` 相关转换方法请参考接口文档： [https://pkg.go.dev/github.com/gogf/gf/v2/util/gconv](https://pkg.go.dev/github.com/gogf/gf/v2/util/gconv)
-
+:::
 ## 转换规则
 
 `gconv` 模块的 `struct` 转换特性非常强大，支持任意数据类型到 `struct` 属性的映射转换。在没有提供自定义 `mapping` 转换规则的情况下，默认的转换规则如下：
@@ -60,9 +72,9 @@ func Struct(params interface{}, pointer interface{}, mapping ...map[string]strin
 
 提示
 
-**注意**
-
+:::warning
 没有特殊情况，请尽量满足前三条规则，第四条规则性能较差
+:::
 
 以下是几个 `map` 键名与 `struct` 属性名称的示例：
 
@@ -311,5 +323,3 @@ func main() {
     },
 }
 ```
-
-> 页面: https://goframe.org/docs/core/gconv-struct

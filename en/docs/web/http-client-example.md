@@ -1,3 +1,17 @@
+---
+title: "HTTPClient - Examples"
+url: "https://goframe.org/en/docs/web/http-client-example"
+markdown_url: "https://goframe.org/en/docs/web/http-client-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / HTTPClient"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use the GoFrame framework to send GET, POST, DELETE requests through basic HTTP client operations and process the return values. This article also discusses how to send JSON data with the POST method, use multiple parameters, and map type parameters for requests. Additionally, it provides a brief introduction to *Bytes, *Content, and *Var methods to help developers handle HTTP requests and responses more conveniently."
+keywords: ["HTTP", "GoFrame", "GoFrame framework", "HTTP client", "GET request", "POST request", "JSON data", "DELETE request", "ghttp client", "network request"]
+---
+
 # HTTPClient - Examples
 
 The most basic usage of an `HTTP` client is to send requests using several operation methods named after the `HTTP Method`. **It's important to note that the resulting object returned needs to execute `Close` to prevent memory overflow**. Let's look at some simple examples of `HTTP` client requests.
@@ -141,5 +155,3 @@ g.Client().GetVar(ctx, url).Scan(&user)
 var users []*User
 g.Client().GetVar(ctx, url).Scan(&users)
 ```
-
-> Page: https://goframe.org/en/docs/web/http-client-example

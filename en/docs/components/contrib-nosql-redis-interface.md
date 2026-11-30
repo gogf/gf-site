@@ -1,3 +1,17 @@
+---
+title: "Redis - Interface"
+url: "https://goframe.org/en/docs/components/contrib-nosql-redis-interface"
+markdown_url: "https://goframe.org/en/docs/components/contrib-nosql-redis-interface.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / NoSQL Redis"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Implement an interface-designed Redis component using gredis in the GoFrame framework, which has strong flexibility and extensibility. By implementing a custom Redis Adapter, you can easily override the default implementation methods. The text provides detailed examples showing how to achieve log printing in the custom Do method and use it in business operations."
+keywords: ["Redis", "Interface Design", "GoFrame", "GoFrame Framework", "gredis", "Custom Redis Adapter", "Extend Redis Methods", "Redis Community Component", "SetAdapter Method", "GetAdapter Method"]
+---
+
 # Redis - Interface
 
 `gredis` adopts an interface-based design, offering strong flexibility and extensibility.
@@ -84,5 +98,3 @@ MyRedis Do: Set [key value]
 MyRedis Do: Get [key]
 value
 ```
-
-> Page: https://goframe.org/en/docs/components/contrib-nosql-redis-interface

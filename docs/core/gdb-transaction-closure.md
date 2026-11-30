@@ -1,3 +1,17 @@
+---
+title: "ORM事务处理-闭包操作"
+url: "https://goframe.org/docs/core/gdb-transaction-closure"
+markdown_url: "https://goframe.org/docs/core/gdb-transaction-closure.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM事务处理"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架中使用闭包操作进行ORM事务处理的优点，包括减少冗余代码、降低操作风险和简化嵌套事务，实现自动提交和回滚功能，并介绍了上下文参数在嵌套事务管理中的作用，确保事务处理的安全性和简便性。"
+keywords: ["GoFrame", "GoFrame框架", "ORM事务处理", "闭包操作", "事务管理", "代码简化", "嵌套事务", "自动提交", "自动回滚", "上下文参数"]
+---
+
 # ORM事务处理-闭包操作
 
 ## 一、痛点描述
@@ -17,11 +31,9 @@ func (db DB) Transaction(ctx context.Context, f func(ctx context.Context, tx TX)
 ```
 
 当给定的闭包方法返回的 `error` 为 `nil` 时，那么闭包执行结束后当前事务自动执行 `Commit` 提交操作；否则自动执行 `Rollback` 回滚操作。闭包中的 `context.Context` 参数为 `goframe v1.16` 版本后新增的上下文变量，主要用于链路跟踪传递以及嵌套事务管理。由于上下文变量是嵌套事务管理的重要参数，因此上下文变量通过显示的参数传递定义。
-
-**提示**
-
+:::tip
 如果闭包内部操作产生 `panic` 中断，该事务也将自动进行回滚，以保证操作安全。
-
+:::
 使用示例：
 
 ```go
@@ -52,6 +64,4 @@ g.DB().Transaction(context.TODO(), func(ctx context.Context, tx gdb.TX) error {
 })
 ```
 
-通过闭包操作的方式可以很简便地实现嵌套事务，且对上层业务开发同学来说无感知，具体可以继续阅读章节： [ORM事务处理-嵌套事务](https://goframe.org/docs/core/gdb-transaction-nested.md)
-
-> 页面: https://goframe.org/docs/core/gdb-transaction-closure
+通过闭包操作的方式可以很简便地实现嵌套事务，且对上层业务开发同学来说无感知，具体可以继续阅读章节： [ORM事务处理-嵌套事务](https://goframe.org/docs/core/gdb-transaction-nested)

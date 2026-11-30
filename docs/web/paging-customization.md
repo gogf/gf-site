@@ -1,3 +1,17 @@
+---
+title: "分页管理-自定义分页"
+url: "https://goframe.org/docs/web/paging-customization"
+markdown_url: "https://goframe.org/docs/web/paging-customization.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 分页管理"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架中实现自定义分页样式和标签。通过分页对象公开的属性和方法，开发者可以通过正则匹配替换或自行组织分页内容的方式进行自定义，实现更高的灵活性和个性化。"
+keywords: ["自定义分页", "分页管理", "GoFrame", "GoFrame框架", "标签替换", "分页样式", "网页开发", "正则匹配", "go语言", "框架使用"]
+---
+
 # 分页管理-自定义分页
 
 由于分页对象预定义的样式比较有限，有的时候我们想自定义分页的样式或者标签，由于分页对象的的所有属性和方法都是公开的，这便为开发者自定义分页样式提供了非常高的灵活度。开发者可以通过以下方式实现自定义分页内容：
@@ -59,6 +73,8 @@ func main() {
 
 执行后，页面输出结果为：
 
+![](https://goframe.org/markdown/e3f0fff04f626c752f342e6f37ff88fa.png)
+
 ## 定义分页标签名称
 
 ```go
@@ -113,4 +129,4 @@ func main() {
 
 执行后，页面输出结果为：
 
-> 页面: https://goframe.org/docs/web/paging-customization
+![](https://goframe.org/markdown/adca49269555fe04d83b277c38c656ef.png)

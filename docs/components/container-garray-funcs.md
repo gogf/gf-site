@@ -1,9 +1,22 @@
+---
+title: "数组类型-方法介绍"
+url: "https://goframe.org/docs/components/container-garray-funcs"
+markdown_url: "https://goframe.org/docs/components/container-garray-funcs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 数组类型-garray"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "全面介绍`GoFrame`框架`garray`数组类型的常用方法，包括`Append`尾部追加、`At`索引访问、`Chunk`数组分割、`Clear`清空数据、`Clone`克隆数组、`Contains`包含判断等核心方法。每个方法都配有详细的参数说明、使用示例和输出结果，帮助开发者快速掌握数组操作技巧。提示文档更新可能滞后，更多方法和示例请参考官方API文档。适用于字符串数组、整数数组和泛型数组的各种处理场景。"
+keywords: ["GoFrame", "数组操作", "方法介绍", "字符串处理", "数据结构", "数组优化", "编程技巧", "代码示例", "Go编程", "实例教程"]
+---
+
 # 数组类型-方法介绍
 
-**提示**
-
+:::tip
 以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： [https://pkg.go.dev/github.com/gogf/gf/v2/container/garray](https://pkg.go.dev/github.com/gogf/gf/v2/container/garray)
-
+:::
 ## `Append`
 
 - 说明：向数组的尾部追加数据，可以添加任意数量字符串。`Append`的方法是`PushRight`的别名
@@ -27,7 +40,6 @@ func ExampleStrArray_Append() {
 }
 ```
 
-
 ## `At`
 
 - 说明：返回数组指定索引的数据
@@ -50,7 +62,6 @@ func ExampleStrArray_At() {
 }
 ```
 
-
 ## `Chunk`
 
 - 说明：把指定数组按指定的大小`Size`，分割成多个数组，返回值为`[][]string`。最后一个数组包含数据的数量可能小于`Size`
@@ -72,7 +83,6 @@ func ExampleStrArray_Chunk() {
       // [[a b c] [d e f] [g h]]
 }
 ```
-
 
 ## `Clear`
 
@@ -100,7 +110,6 @@ func ExampleStrArray_Clear() {
 }
 ```
 
-
 ## `Clone`
 
 - 说明：克隆当前的数组。返回一个与当前数组相同的数组拷贝
@@ -126,7 +135,6 @@ func ExampleStrArray_Clone() {
 }
 ```
 
-
 ## `Contains`
 
 - 说明：判断一个数组是否包含给定的`String`值。字符串严格区分大小写。返回值为`bool`
@@ -150,7 +158,6 @@ func ExampleStrArray_Contains() {
       // false
 }
 ```
-
 
 ## `ContainsI`
 
@@ -176,7 +183,6 @@ func ExampleStrArray_ContainsI() {
 }
 ```
 
-
 ## `CountValues`
 
 - 说明：统计每个值在数组中出现的次数。返回值为 `map[string]int`
@@ -197,7 +203,6 @@ func ExampleStrArray_CountValues() {
       // map[a:1 b:1 c:3 d:2]
 }
 ```
-
 
 ## `Fill`
 
@@ -221,7 +226,6 @@ func ExampleStrArray_Fill() {
 }
 ```
 
-
 ## `FilterEmpty`
 
 - 说明：过滤指定数组中的空字符串
@@ -242,7 +246,6 @@ func ExampleStrArray_FilterEmpty() {
       // ["a","b","c","d"]
 }
 ```
-
 
 ## `Get`
 
@@ -265,7 +268,6 @@ func ExampleStrArray_Get() {
       // fans true
 }
 ```
-
 
 ## `InsertAfter`
 
@@ -290,7 +292,6 @@ func ExampleStrArray_InsertAfter() {
 }
 ```
 
-
 ## `InsertBefore`
 
 - 说明：在数组中指定 `index` 的位置之前插入值 `value`，返回值为 `error`
@@ -313,7 +314,6 @@ func ExampleStrArray_InsertBefore() {
       // [a here b c d]
 }
 ```
-
 
 ## `Interfaces`
 
@@ -338,7 +338,6 @@ func ExampleStrArray_Interfaces() {
 }
 ```
 
-
 ## `IsEmpty`
 
 - 说明：判断当前数组是不是空数组，如果是空数组，则返回 `true`，如果不是空数组，则返回 `false`
@@ -362,7 +361,6 @@ func ExampleStrArray_IsEmpty() {
       // true
 }
 ```
-
 
 ## `Iterator`
 
@@ -390,7 +388,6 @@ func ExampleStrArray_Iterator() {
 }
 ```
 
-
 ## `IteratorAsc`
 
 - 说明：根据给定的回调函数 `f`，按升序对数组进行遍历，如果 `f` 返回 `true`，则继续进行遍历，否则停止遍历
@@ -416,7 +413,6 @@ func ExampleStrArray_Iterator() {
       // 2 c
 }
 ```
-
 
 ## `IteratorDesc`
 
@@ -444,7 +440,6 @@ func ExampleStrArray_IteratorDesc() {
 }
 ```
 
-
 ## `Join`
 
 - 说明：将数组元素根据给定的字符串连接符 `gule`，连接起来
@@ -465,7 +460,6 @@ func ExampleStrArray_Join() {
       // a,b,c
 }
 ```
-
 
 ## `Len`
 
@@ -488,7 +482,6 @@ func ExampleStrArray_Len() {
       // 8
 }
 ```
-
 
 ## `LockFunc`
 
@@ -513,7 +506,6 @@ func ExampleStrArray_LockFunc() {
       // ["a","b","GF fans"]
 }
 ```
-
 
 ## `MarshalJSON`
 
@@ -546,7 +538,6 @@ func ExampleStrArray_MarshalJSON() {
 }
 ```
 
-
 ## `Merge`
 
 - 说明：合并数组，将指定数组中的内容合并到当前数组中。参数 `array` 可以是任意 `garray` 或 `slice` 类型。 `Merge` 和 `Append` 的主要区别是 `Append` 仅仅支持 `slice` 类型， `Merge` 则支持更多的参数类型
@@ -571,7 +562,6 @@ func ExampleStrArray_Merge() {
       // ["a","b","c","d","e","f"]
 }
 ```
-
 
 ## `NewStrArray`
 
@@ -598,7 +588,6 @@ func ExampleNewStrArray() {
 }
 ```
 
-
 ## `NewStrArrayFrom`
 
 - 说明：根据给定的数组内容，创建一个新数组。 `safe` 为非必需参数，布尔型，是并发安全的开关，缺省值为 `False`
@@ -620,7 +609,6 @@ func ExampleNewStrArrayFrom() {
 }
 ```
 
-
 ## `NewStrArrayFromCopy`
 
 - 说明：根据给定的数组内容的拷贝，创建一个新数组。 `safe` 为非必需参数，布尔型，是并发安全的开关，缺省值为 `False`
@@ -641,7 +629,6 @@ func ExampleNewStrArrayFromCopy() {
       // [We are GF fans !] 5 5
 }
 ```
-
 
 ## `NewStrArraySize`
 
@@ -668,7 +655,6 @@ func ExampleNewStrArraySize() {
 }
 ```
 
-
 ## `Pad`
 
 - 说明：填充指定大小为 `size` 的值 `value` 到数组中。如果大小 `size` 是正数，则从数组的右边开始填充。如果 `size` 是负数，则从数组的左边开始填充。如果 `size` 的大小正好等于数组的长度，那么将不会填充任何数据。
@@ -694,7 +680,6 @@ func ExampleStrArray_Pad() {
 }
 ```
 
-
 ## `PopLeft`
 
 - 说明：从数组的左侧将一个字符串数据出栈，返回值 `value` 为出栈的字符串数据。更新后的数组数据为剩余数据。当数组为空时， `found` 为 `false。`
@@ -717,7 +702,6 @@ func ExampleStrArray_PopLeft() {
       // [b c d]
 }
 ```
-
 
 ## `PopLefts`
 
@@ -744,7 +728,6 @@ func ExampleStrArray_PopLefts() {
 }
 ```
 
-
 ## `PopRand`
 
 - 说明：从数组中随机出栈1个数据，返回值为出栈的字符串数据。如果数组 `为空`，那么 `found` 将返回 `false`
@@ -767,7 +750,6 @@ func ExampleStrArray_PopRand() {
       // e
 }
 ```
-
 
 ## `PopRands`
 
@@ -792,7 +774,6 @@ func ExampleStrArray_PopRands() {
 }
 ```
 
-
 ## `PopRight`
 
 - 说明：从数组的右侧将一个字符串数据出栈，返回值 `value` 为出栈的字符串数据。更新后的数组数据为剩余数据。当数组为空时， `found` 为 `false。`
@@ -815,7 +796,6 @@ func ExampleStrArray_PopRight() {
       // [a b c]
 }
 ```
-
 
 ## `PopRights`
 
@@ -842,7 +822,6 @@ func ExampleStrArray_PopRights() {
 }
 ```
 
-
 ## `PushLeft`
 
 - 说明：从数组的左侧入栈一个或多个字符串
@@ -865,7 +844,6 @@ func ExampleStrArray_PushLeft() {
       // [We are GF fans a b c d]
 }
 ```
-
 
 ## `PushRight`
 
@@ -890,7 +868,6 @@ func ExampleStrArray_PushRight() {
 }
 ```
 
-
 ## `Rand`
 
 - 说明：从数组中随机取出1个字符串（非删除式）
@@ -912,7 +889,6 @@ func ExampleStrArray_Rand() {
 }
 ```
 
-
 ## `Rands`
 
 - 说明：从数组中随机取出 `size` 个字符串（非删除式）
@@ -933,7 +909,6 @@ func ExampleStrArray_Rands() {
       // [e h e]
 }
 ```
-
 
 ## `Range`
 
@@ -958,7 +933,6 @@ func ExampleStrArray_Range() {
 }
 ```
 
-
 ## `Remove`
 
 - 说明：从数组中移除位置在 `index` 处的数据。如果 `index` 超过数组的边界，则 `found` 返回 `false`
@@ -982,7 +956,6 @@ func ExampleStrArray_Remove() {
 }
 ```
 
-
 ## `RemoveValue`
 
 - 说明：从数组中移除指定的数据 `value`。如果 `value` 在数组中被找到，则 `found` 返回 `true`，否则 `found` 返回 `false`
@@ -1005,7 +978,6 @@ func ExampleStrArray_RemoveValue() {
       // [a c d]
 }
 ```
-
 
 ## `Replace`
 
@@ -1032,7 +1004,6 @@ func ExampleStrArray_Replace() {
 }
 ```
 
-
 ## `Reverse`
 
 - 说明：将整个数组反转，例如：["qaz","wsx","edc","rfv"] => ["rfv","edc","wsx","qaz"]。
@@ -1053,7 +1024,6 @@ func ExampleStrArray_Reverse() {
       // ["c","m","a"]
 }
 ```
-
 
 ## `RLockFunc`
 
@@ -1084,7 +1054,6 @@ func ExampleStrArray_RLockFunc() {
 }
 ```
 
-
 ## `Search`
 
 - 说明：在数组中搜索指定的字符串，返回值为该值在数组中的 `index`，如果没有查询到，则返回 `-1`
@@ -1108,7 +1077,6 @@ func ExampleStrArray_Search() {
       // -1
 }
 ```
-
 
 ## `Set`
 
@@ -1135,7 +1103,6 @@ func ExampleStrArray_Set() {
 }
 ```
 
-
 ## `SetArray`
 
 - 说明：根据给定的 `slice` 数组内容给数组赋值
@@ -1158,7 +1125,6 @@ func ExampleStrArray_SetArray() {
 }
 ```
 
-
 ## `Shuffle`
 
 - 说明：将数组中的内容进行乱序排列
@@ -1179,7 +1145,6 @@ func ExampleStrArray_Shuffle() {
       // ["a","c","e","d","b","g","f","h"]
 }
 ```
-
 
 ## `Slice`
 
@@ -1203,7 +1168,6 @@ func ExampleStrArray_Slice() {
 }
 ```
 
-
 ## `Sort`
 
 - 说明：对数组内容进行升序排序。 `reverse` 控制排序的方向，默认为 `true` 升序， `false` 为降序
@@ -1226,7 +1190,6 @@ func ExampleStrArray_Sort() {
       // ["a","b","c","d"]
 }
 ```
-
 
 ## `SortFunc`
 
@@ -1259,7 +1222,6 @@ func ExampleStrArray_SortFunc() {
 }
 ```
 
-
 ## `String`
 
 - 说明：将当前的数组转换成 `string`，
@@ -1280,7 +1242,6 @@ func ExampleStrArray_String() {
       // ["a","b","c"]
 }
 ```
-
 
 ## `Subslice`
 
@@ -1305,7 +1266,6 @@ func ExampleStrArray_SubSlice() {
 }
 ```
 
-
 ## `Sum`
 
 - 说明：对数组中的整数值进行求和
@@ -1329,7 +1289,6 @@ func ExampleStrArray_Sum() {
 }
 ```
 
-
 ## `Unique`
 
 - 说明：对数组中的数据进行去重处理
@@ -1351,7 +1310,6 @@ func ExampleStrArray_Unique() {
       // ["a","b","c","d"]
 }
 ```
-
 
 ## `UnmarshalJSON`
 
@@ -1380,7 +1338,6 @@ func ExampleStrArray_UnmarshalJSON() {
       // {1 john ["Math","English","Sport"]}
 }
 ```
-
 
 ## `UnmarshalValue`
 
@@ -1419,7 +1376,6 @@ func ExampleStrArray_UnmarshalValue() {
 }
 ```
 
-
 ## `Walk`
 
 - 说明：通过自定义函数 `f`，对数组内容进行遍历修改
@@ -1447,5 +1403,3 @@ func ExampleStrArray_Walk() {
       // [gf_user gf_user_detail]
 }
 ```
-
-> 页面: https://goframe.org/docs/components/container-garray-funcs

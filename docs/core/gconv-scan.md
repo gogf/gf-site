@@ -1,3 +1,17 @@
+---
+title: "类型转换-Scan转换"
+url: "https://goframe.org/docs/core/gconv-scan"
+markdown_url: "https://goframe.org/docs/core/gconv-scan.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 类型转换"
+published: "2024-10-21"
+updated: "2026-01-27"
+description: "了解如何使用GoFrame框架中强大的Scan方法实现任意参数到struct、struct数组、map、map数组的自动识别转换。本文介绍Scan方法的定义及其在Go语言中的应用，同时提供多个编程示例帮助快速理解和掌握此功能，为开发者提供高效便捷的类型转换解决方案。"
+keywords: ["GoFrame", "GoFrame框架", "类型转换", "Scan方法", "struct转换", "map转换", "Go语言", "自动识别", "参数转换", "编程示例"]
+---
+
 # 类型转换-Scan转换
 
 前面关于复杂类型的转换功能如果大家觉得还不够的话，那么您可以了解下 `Scan` 转换方法，该方法可以实现对任意参数到 `基础数据类型/struct/struct数组/map/map数组` 的转换，并且根据开发者输入的转换目标参数自动识别执行转换。
@@ -38,14 +52,14 @@ func main() {
         panic(err)
     }
     g.Dump(num) // 输出: 123
-
+    
     // 浮点数转整数
     var num2 int
     if err := gconv.Scan(123.45, &num2); err != nil {
         panic(err)
     }
     g.Dump(num2) // 输出: 123
-
+    
     // 布尔值转整数
     var num3 int
     if err := gconv.Scan(true, &num3); err != nil {
@@ -72,14 +86,14 @@ func main() {
         panic(err)
     }
     g.Dump(str) // 输出: "123"
-
+    
     // 浮点数转字符串
     var str2 string
     if err := gconv.Scan(123.45, &str2); err != nil {
         panic(err)
     }
     g.Dump(str2) // 输出: "123.45"
-
+    
     // 布尔值转字符串
     var str3 string
     if err := gconv.Scan(true, &str3); err != nil {
@@ -106,14 +120,14 @@ func main() {
         panic(err)
     }
     g.Dump(b1) // 输出: true
-
+    
     // 字符串转布尔值
     var b2 bool
     if err := gconv.Scan("true", &b2); err != nil {
         panic(err)
     }
     g.Dump(b2) // 输出: true
-
+    
     // 0值转布尔值
     var b3 bool
     if err := gconv.Scan(0, &b3); err != nil {
@@ -142,7 +156,7 @@ func main() {
         panic(err)
     }
     g.Dump(numPtr)  // 输出: 123 (指针指向的值)
-
+    
     // 指针转指针
     var num = 456
     var numPtr2 *int
@@ -519,5 +533,3 @@ func main() {
     Email: "wangwu@example.com", // 保持原值，因为源值为 nil
 }
 ```
-
-> 页面: https://goframe.org/docs/core/gconv-scan

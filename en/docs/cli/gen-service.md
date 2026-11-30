@@ -1,12 +1,25 @@
+---
+title: "Service Generating"
+url: "https://goframe.org/en/docs/cli/gen-service"
+markdown_url: "https://goframe.org/en/docs/cli/gen-service.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Development Tools"
+category: "Development Tools / 代码生成-gen"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Encapsulate and manage business logic in the GoFrame framework by generating module API definitions and registration code to simplify the implementation process of separating business logic from interfaces. Improve module transparency through structured coding of logic and interfaces while avoiding circular dependencies. Provides both manual and automated implementation modes suitable for different development environments."
+keywords: ["GoFrame", "Golang", "Business Logic", "Module Management", "API Definition", "Code Generation", "Circular Dependencies", "Service Registration", "Compiler", "Microservices"]
+---
+
 # Service Generating
 
-**Warning**
-
+:::warning
 This feature is an **experimental feature**. It is recommended for developers to focus on module division under `logic`, streamline inter-module relationship, avoid circular dependencies, and fully utilize the circular dependency detection feature of the `Golang` compiler to write higher quality project code.
-
-**Tip**
-
+:::
+:::tip
 This feature is available from version `v2.1`.
+:::
 
 ## Introduction
 
@@ -28,24 +41,22 @@ In a standard software design process, dependencies between modules first clarif
 3. Based on certain coding specifications, `service` API definition code can be generated from the `logic` business logic code. It also allows for manual maintenance of this part of the `service` interface.
 
 ## Things to Note
-
-**Warning**
-
+:::warning
 Again, implementing `service` interfaces through `logic` is **not a standardized code management practice** but provides another **optional**, convenient code management method. This management method has both advantages and disadvantages. The advantage is that it is more convenient for business module interface auto-generation in microservice scenarios; the disadvantage is that it cannot recognize syntax inheritance relationships, cannot generate parent nested type methods, and disregards the `Golang` compile-time detection of circular dependencies.
-
+:::
 **The framework's project management also supports the standard interface code management approach**, i.e., defining `service` interfaces first, then coding `logic` for concrete implementation. Note that the `service` source code must not contain top comment information used by the tool (the tool uses this comment to determine if the file can be overwritten 😈). Many colleagues kept the comment at the top when copying and pasting files, rendering manual interface file maintenance invalid. See screenshot annotation:
+
+![](https://goframe.org/markdown/f4b70fc856dfcb17c4680839e32bb78b.png)
 
 ## Command Usage
 
 This command analyzes the code under the given `logic` business logic module directory to automatically generate `service` directory interface code.
-
-**Info**
-
+:::info
 Please note:
 
 1. Since this command generates `service` interfaces based on business modules, it only parses `go` code files in secondary directories and does not recursively analyze code files indefinitely. Taking `logic` directory as an example, this command only parses `logic/xxx/*.go` files. Thus, the `logic` layer code structure needs to meet specific specifications.
 2. Struct names defined in different business modules may overlap when generating `service` interface names, so it is necessary to ensure that names do not conflict when designing business modules.
-
+:::
 For a sample project using this command, please refer to: [https://github.com/gogf/gf-demo-user](https://github.com/gogf/gf-demo-user)
 
 ### Manual Mode
@@ -83,11 +94,9 @@ EXAMPLE
     gf gen service
     gf gen service -f Snake
 ```
-
-**Tip**
-
+:::tip
 If using the framework's recommended project scaffold and the `make` tool is installed on the system, the `make service` shortcut command can also be used.
-
+:::
 Parameter Description:
 
 | Name | Required | Default | Meaning |
@@ -113,6 +122,8 @@ Parameter Description:
 
 If you are using `GolandIDE`, you can use the configuration file we provide: [watchers.xml](gen-service-watchers.xml) to automatically monitor code file modifications and automatically generate interface files. Usage is shown in the picture below:
 
+![](https://goframe.org/markdown/447830160c7c3f14c1ce09b34906047f.png)
+
 #### `Visual Studio Code`
 
 If you are using `Visual Studio Code`, you can install the plugin [RunOnSave](https://marketplace.visualstudio.com/items?itemName=emeraldwalk.RunOnSave) and then configure the plugin:
@@ -137,21 +148,31 @@ We recommend using the configuration file: [watchers.xml](gen-service-watchers.x
 
 ### Step2: Write Your Business Logic Code
 
+![](https://goframe.org/markdown/84a59977f8a236410b20573a9377ed9b.png)
+
 ### Step3: Generate Interface and Service Registration Files
 
 If you have done the configuration in `Step1`, you can ignore this step. Because when you write code, `service` will generate the API definition file at the same time.
 
 Otherwise, every time you finish developing/updating the `logic` business module, you need to manually execute the `gf gen service` command.
 
+![](https://goframe.org/markdown/8f5ee2dc2c553ee9dd169930ff50003d.png)
+
 ### Step4: Pay Attention to the Service Implementation Injection Part (Only Once)
 
 Only after the interface files are generated can you add the specific implementation injection of the interface in each business module. This method is added once per business module.
+
+![](https://goframe.org/markdown/aebae0b3b3055119b3818da0515e0c28.png)
 
 ### Step5: Reference Interface Implementation Registration in the Startup File (Only Once)
 
 It can be noticed that besides generating interface files, this command also generates an interface implementation registration file. This file is used to register the specific implementation of the interface during program startup.
 
+![](https://goframe.org/markdown/ceddac49d9a4585f334902157d542e0d.png)
+
 The introduction of this file needs to be at the top of the `main` package import, and note the order of `import`, placing it at the top with a blank line behind. If the `packed` package is also imported, place it after the `packed` package. Like this:
+
+![](https://goframe.org/markdown/864c4ad138cca78ac03d7e2d3fbf7a02.png)
 
 ### Step6: Start & Enjoy
 
@@ -169,6 +190,8 @@ In such cases, it is recommended to manually maintain the `service` API definiti
 
 \> Here, I recommend using `Goland IDE`, which has an excellent interface implementation locating feature, as shown in the figure. After finding the API definition, click the small icon on the left to quickly locate the specific implementations. If Goland doesn't show the small icon, try upgrading to the latest version of `Goland`.
 
+![](https://goframe.org/markdown/bbcc72eb46954b60c49be42a8ecebe35.png)
+
 Alternatively, if there is no small icon on the left, you can right-click to select `Go To → Implementation(s)`.
 
-> Page: https://goframe.org/en/docs/cli/gen-service
+![](https://goframe.org/markdown/4168ae8d0afee067e885e603eda37ccf.png)

@@ -1,3 +1,17 @@
+---
+title: "Static File Service"
+url: "https://goframe.org/en/docs/web/senior-static-server"
+markdown_url: "https://goframe.org/en/docs/web/senior-static-server.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Advanced Features"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Learn how to configure and use static file services in the GoFrame framework, including setting up static file directories, enabling static file service conditions, mapping URIs to static directories, customizing URI rewrite rules, and cross-origin configuration examples, to help developers effectively manage and optimize static resource access in their projects."
+keywords: ["GoFrame", "Static File Service", "Static File Configuration", "File Service Enablement", "Static File Directory", "Static File Mapping", "URI Rewrite", "Cross-Origin Support", "Static Directory Priority", "Directory Listing"]
+---
+
 # Static File Service
 
 ## Static File Service Configuration
@@ -41,11 +55,11 @@ Brief introduction:
 5. `AddStaticPath` adds mapping relationships between `URI` and directory paths, allowing customization of static file directory access URI rules.
 6. `SetRewrite`/`SetRewriteMap` sets rewrite rules (similar to `nginx` `rewrite`), which technically apply not only to static file services but also support dynamic route registration `rewrite`.
 
-**Tip**
-
+:::tip
 When setting the directory path for the static file service, you can use either absolute or relative paths. For example, to set the current running directory to provide static file services, use `SetServerRoot(".")`.
 
 Developers can set multiple file directories to provide static file services and prioritize directories and URIs. However, if the static service is disabled via `SetFileServerEnabled`, all static file/directory access will become invalid.
+:::
 
 ## Example 1, Basic Usage
 
@@ -168,5 +182,3 @@ func main() {
 ```
 
 ```
-
-> Page: https://goframe.org/en/docs/web/senior-static-server

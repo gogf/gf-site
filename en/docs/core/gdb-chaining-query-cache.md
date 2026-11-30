@@ -1,3 +1,17 @@
+---
+title: "ORM Model - Query Cache"
+url: "https://goframe.org/en/docs/core/gdb-chaining-query-cache"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-query-cache.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作"
+published: "2024-11-24"
+updated: "2026-01-26"
+description: "Performing query cache operations using the ORM in the GoFrame framework. It supports caching to optimize query results, suitable for scenarios with more reads and fewer writes. The article provides a detailed introduction to cache management and adaptation, especially how to implement distributed caching using Redis. It also provides sample code showing table structures and their caching effects, demonstrating query cache implementation and cache clearing functions."
+keywords: ["GoFrame", "ORM", "query cache", "chained operations", "cache management", "Redis", "database", "cache clearing", "cache adaptation", "table structure"]
+---
+
 # ORM Model - Query Cache
 
 ## Query Cache
@@ -48,7 +62,7 @@ redisCache := gcache.NewAdapterRedis(g.Redis())
 g.DB().GetCache().SetAdapter(redisCache)
 ```
 
-For more information, refer to: [Caching - Redis](https://goframe.org/en/docs/core/gcache-redis.md)
+For more information, refer to: [Caching - Redis](https://goframe.org/en/docs/core/gcache-redis)
 
 ### Management Methods
 
@@ -156,5 +170,3 @@ It can be observed that:
 3. Note that a custom name `vip-user` is set for caching the query, facilitating subsequent cache clearing upon update. If cache clearing is not needed, a cache name does not need to be set.
 4. The cache with a specified name is cleared when the `Update` operation is executed.
 5. The query is executed again to re-cache the new data.
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-query-cache

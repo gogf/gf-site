@@ -1,3 +1,17 @@
+---
+title: "ORM Senior - Connection Pool"
+url: "https://goframe.org/en/docs/core/gdb-senior-connection-pool"
+markdown_url: "https://goframe.org/en/docs/core/gdb-senior-connection-pool.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM高级特性"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use GoFrame framework's `DB.Stats` method to obtain the connection pool status of ORM objects. Through example code, developers can understand how to configure database connections and obtain detailed connection pool status information via GoFrame. Additionally, the specific fields of the connection pool status output and their meanings are introduced."
+keywords: ["GoFrame", "GoFrame Framework", "ORM", "Connection Pool", "DB Stats", "Database Connection", "gdb", "mysql", "GoFrame database", "GoFrame gdb"]
+---
+
 # ORM Senior - Connection Pool
 
 We can obtain the connection pool status of an `orm` object using the `DB.Stats` method. Let's look at an example:
@@ -79,5 +93,3 @@ After execution, the terminal output is as follows, showing each database node a
     },
 ]
 ```
-
-> Page: https://goframe.org/en/docs/core/gdb-senior-connection-pool

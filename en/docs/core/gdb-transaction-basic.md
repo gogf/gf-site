@@ -1,11 +1,23 @@
+---
+title: "ORM Transaction - Methods"
+url: "https://goframe.org/en/docs/core/gdb-transaction-basic"
+markdown_url: "https://goframe.org/en/docs/core/gdb-transaction-basic.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM事务处理"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Basic operations for ORM transaction handling in the GoFrame framework, including how to use the Begin, Commit, and Rollback methods to start, commit, and rollback transactions. It is particularly important to close transactions promptly after use to avoid resource leaks, and it is recommended to use the Transaction closure method for safe transaction operations."
+keywords: ["transaction operations", "Begin", "Commit", "Rollback", "GoFrame", "database operations", "Transaction", "closure method", "gdb.Tx", "chain operations"]
+---
+
 # ORM Transaction - Methods
 
 The usual transaction operation methods are `Begin/Commit/Rollback`, with each method specifying a specific transaction operation. A transaction operation can be initiated by executing the `db.Begin` method, which returns an interface for transaction operations, with the type `gdb.Tx`. You can perform subsequent database operations through this object, and you can submit changes with `tx.Commit` or rollback changes with `tx.Rollback`.
-
-**Warning**
-
-Common Issues to Note: After initiating a transaction operation, be sure to close the transaction when no longer needed using `Commit`/`Rollback` operations. It is advisable to make good use of the `defer` method. If the transaction is not closed after use, it can lead to uncontrolled growth in goroutines on the application side and saturation of transaction threads on the database side, causing subsequent transaction requests to timeout. Furthermore, it is recommended to use the `Transaction` closure method introduced later for safely implementing transaction operations: [ORM Transaction - Closure](https://goframe.org/en/docs/core/gdb-transaction-closure.md)
-
+:::warning
+Common Issues to Note: After initiating a transaction operation, be sure to close the transaction when no longer needed using `Commit`/`Rollback` operations. It is advisable to make good use of the `defer` method. If the transaction is not closed after use, it can lead to uncontrolled growth in goroutines on the application side and saturation of transaction threads on the database side, causing subsequent transaction requests to timeout. Furthermore, it is recommended to use the `Transaction` closure method introduced later for safely implementing transaction operations: [ORM Transaction - Closure](https://goframe.org/en/docs/core/gdb-transaction-closure)
+:::
 ## 1. Initiating a Transaction
 
 ```go
@@ -62,6 +74,4 @@ if tx, err := db.Begin(); err == nil {
 }
 ```
 
-For other chain operations, please refer to the [ORM - Model 🔥](https://goframe.org/en/docs/core/gdb-chaining.md) section.
-
-> Page: https://goframe.org/en/docs/core/gdb-transaction-basic
+For other chain operations, please refer to the [ORM - Model 🔥](https://goframe.org/en/docs/core/gdb-chaining) section.

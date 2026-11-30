@@ -1,12 +1,26 @@
+---
+title: "基本介绍"
+url: "https://goframe.org/quick/scaffold-index"
+markdown_url: "https://goframe.org/quick/scaffold-index.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "项目脚手架"
+category: "项目脚手架"
+published: "2024-11-04"
+updated: "2026-02-09"
+description: "使用GoFrame框架的脚手架来构建一个简单且完整的业务项目。内容涵盖框架工具的安装与验证、创建工程项目模板、项目模板的运行以及如何升级框架版本等重要步骤。项目模板默认支持HTTP Web Server，并提供接口文档展示与Swagger页面查看功能。"
+keywords: ["GoFrame", "GoFrame框架", "业务项目", "脚手架", "安装工具", "工程目录", "项目模板", "运行项目", "接口文档", "版本升级"]
+---
+
 # 基本介绍
 
 从本章节开始，我们主要主要以完整的业务项目为主，介绍如何使用框架提供的脚手架完成一个简单的接口项目。
 
-**注意**
-
+:::warning
 **在进一步开始之前请您注意**，由于 `GoFrame` 算得上真正意义的 `Golang` 企业级、工程化的开发框架，她设计严谨、易于使用、文档丰富且社区活跃， **一旦您学习并掌握了框架的使用，您将难以回到过去刀耕火种的开发年代**。
 
 如果您在快速开始的任何章节中遇到任何问题，欢迎在评论区留言💬，我们将尽可能及时为您提供解答🌟🌟。
+:::
 
 ## 安装框架工具
 
@@ -19,7 +33,6 @@
 ```bash
 go install github.com/gogf/gf/cmd/gf/v2@latest
 ```
-
 
 ### 方式二：预编译安装
 
@@ -36,7 +49,7 @@ wget -O gf "https://github.com/gogf/gf/releases/latest/download/gf_$(go env GOOS
 - 如果当前系统没有安装 `wget` 命令，那么请使用 `brew install wget` 安装后继续执行该命令。
 - 🔥如果您使用的是 `zsh` 终端，可能会存在 `gf` 别名冲突（ `git fetch` 快捷指令），那么安装后（至少执行一次）请 **重启终端软件** 来继续使用。
 - 您的`Golang`
-开发环境未准备好，缺少`GOOS`或`GOARCH`环境变量，建议您先查阅环境安装文档：[环境安装](https://goframe.org/docs/install-go.md)。
+开发环境未准备好，缺少`GOOS`或`GOARCH`环境变量，建议您先查阅环境安装文档：[环境安装](https://goframe.org/docs/install-go)。
 - 若无法解决的其他问题，那么可以使用后续的【源码编译安装】方式。
 
 #### `Linux` 环境
@@ -76,9 +89,9 @@ Others Detail:
 
 注意其中的 `Go/GF Version` 是当前编译的二进制文件使用的 `Golang` 及 `GoFrame` 框架版本，其中的 `GoFrame Version` 是当前项目使用的 `GoFrame` 框架版本（自动检测当前目录下的 `go.mod`）。
 
-**说明**
-
+:::info
 常见问题注意事项：🔥如果您使用的是 `zsh` 终端，可能会存在 `gf` 别名冲突（ `git fetch` 快捷指令），那么安装后（至少执行一次）请 **重启终端软件** 来继续使用。
+:::
 
 ## 创建项目模板
 
@@ -87,9 +100,11 @@ gf init demo -u
 ```
 
 该命令创建一个工程脚手架目录，项目名称是 `demo`，其中的 `-u` 参数用户指定是否更新项目中使用的 `goframe` 框架为最新版本。
-`GoFrame`框架有独特的项目工程结构，工程目录结构介绍具体请参考： [工程目录设计](https://goframe.org/docs/design/project-structure.md)。
+`GoFrame`框架有独特的项目工程结构，工程目录结构介绍具体请参考： [工程目录设计](https://goframe.org/docs/design/project-structure)。
 
 框架的脚手架目录是按照通用性设计的，可以满足WEB、终端、微服务等业务开发场景。默认会生成一个 `HTTP Web Server` 的模板项目。在理解完成目录含义后，如果其中有不需要的目录，可以自行删除。
+
+![](https://goframe.org/markdown/4590d75ced1c7976fb64103d7b543758.png)
 
 ## 运行项目模板
 
@@ -129,7 +144,11 @@ build running pid: 76159
 
 默认路由： [http://127.0.0.1:8000/hello](http://127.0.0.1:8000/hello)
 
+![](https://goframe.org/markdown/b5926140d8b840d44e15996bd019677a.png)
+
 `Swagger` 接口文档页面：
+
+![](https://goframe.org/markdown/e59aa12576f6d575b2abf0fb8ebbf19d.png)
 
 ## 升级框架版本
 
@@ -139,11 +158,8 @@ build running pid: 76159
 gf up -a
 ```
 
-
 ## 学习小结
 
 通过本章节的学习，我们知道如何下载和安装脚手架的`cli`工具，并通过该工具创建一个脚手架项目模板。
 
 在下一章节，我们简单介绍一下这个脚手架项目模板的项目启动流程。
-
-> 页面: https://goframe.org/quick/scaffold-index

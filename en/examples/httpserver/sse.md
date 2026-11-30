@@ -1,3 +1,17 @@
+---
+title: "Server-Sent Events(SSE)"
+url: "https://goframe.org/en/examples/httpserver/sse"
+markdown_url: "https://goframe.org/en/examples/httpserver/sse.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / httpserver / sse"
+published: "2025-03-30"
+updated: "2026-02-11"
+description: "Demonstrates Server-Sent Events (SSE) implementation using GoFrame for real-time server-to-client streaming. This example showcases SSE server setup with persistent connections, event stream formatting with data, event types and IDs, automatic client reconnection handling with Last-Event-ID, sending real-time updates and notifications, proper content-type and headers configuration, and connection lifecycle management. Features include unidirectional streaming from server to client, automatic reconnection support, event-driven architecture, lightweight compared to WebSocket, heartbeat and keepalive support, and production-ready patterns. Ideal for building real-time notifications and updates, implementing live dashboards and monitoring, creating chat and messaging features, enabling server push without WebSocket, and building event-driven applications."
+keywords: ["http", "server", "sse", "server-sent events", "streaming", "goframe"]
+---
+
 # Server-Sent Events(SSE)
 
 Github Source: https://github.com/gogf/examples/tree/main/httpserver/sse
@@ -77,5 +91,3 @@ The SSE implementation includes:
 - The server must flush the response buffer after each message
 - For production use, consider implementing reconnection logic and event IDs
 - `SSE` works over regular `HTTP/HTTPS` and supports automatic reconnection in browsers
-
-> Page: https://goframe.org/en/examples/httpserver/sse

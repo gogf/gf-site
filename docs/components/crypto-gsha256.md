@@ -1,3 +1,17 @@
+---
+title: "SHA256算法-gsha256"
+url: "https://goframe.org/docs/components/crypto-gsha256"
+markdown_url: "https://goframe.org/docs/components/crypto-gsha256.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 加密解密"
+published: "2026-01-27"
+updated: "2026-01-27"
+description: "在GoFrame框架中使用SHA256算法进行哈希计算。gsha256组件提供完整的SHA256哈希功能，支持字符串、字节数组、文件的哈希计算，以及HMAC-SHA256签名验证，适用于数据完整性校验、密码存储、数字签名等场景。"
+keywords: ["GoFrame", "GoFrame框架", "SHA256算法", "哈希计算", "gsha256", "HMAC-SHA256", "数据摘要", "密码学哈希", "数据完整性"]
+---
+
 # SHA256算法-gsha256
 
 ## 基本介绍
@@ -106,11 +120,11 @@ func main() {
     // 使用密钥生成HMAC-SHA256签名
     data := "Hello, GoFrame!"
     key := "my-secret-key"
-
+    
     // 生成HMAC签名
     signature := gsha256.MustEncryptHmac(data, key)
     fmt.Println("HMAC-SHA256 Signature:", signature)
-
+    
     // 验证签名（比较哈希值是否相同）
     expectedSignature := gsha256.MustEncryptHmac(data, key)
     if signature == expectedSignature {
@@ -132,7 +146,7 @@ import (
 func main() {
     data := []byte("Hello, GoFrame!")
     key := []byte("my-secret-key")
-
+    
     // 生成字节形式的HMAC签名
     signature := gsha256.MustEncryptHmacBytes(data, key)
     fmt.Printf("HMAC-SHA256 Signature: %x\n", signature)
@@ -156,22 +170,22 @@ import (
 func main() {
     // 用户密码
     password := "myPassword123"
-
+    
     // 生成随机盐值
     salt := grand.S(16)
-
+    
     // 计算密码+盐值的哈希
     passwordHash := gsha256.Encrypt(password + salt)
-
+    
     fmt.Println("Salt:", salt)
     fmt.Println("Password Hash:", passwordHash)
-
+    
     // 存储 salt 和 passwordHash 到数据库
-
+    
     // 验证密码时
     inputPassword := "myPassword123"
     computedHash := gsha256.Encrypt(inputPassword + salt)
-
+    
     if computedHash == passwordHash {
         fmt.Println("Password is correct!")
     } else {
@@ -193,25 +207,25 @@ import (
 
 func main() {
     filePath := "/path/to/important/file.dat"
-
+    
     // 计算原始文件的哈希值
     originalHash, err := gsha256.EncryptFile(filePath)
     if err != nil {
         panic(err)
     }
     fmt.Println("Original Hash:", originalHash)
-
+    
     // 保存哈希值用于后续验证
     gfile.PutContents(filePath+".sha256", originalHash)
-
+    
     // 稍后验证文件完整性
     currentHash, err := gsha256.EncryptFile(filePath)
     if err != nil {
         panic(err)
     }
-
+    
     savedHash := gfile.GetContents(filePath + ".sha256")
-
+    
     if currentHash == savedHash {
         fmt.Println("File integrity verified!")
     } else {
@@ -241,18 +255,18 @@ func main() {
         "timestamp": "1609459200",
         "action":    "get_user_info",
     }
-
+    
     // API密钥
     apiSecret := "my-api-secret-key"
-
+    
     // 生成签名
     signature := generateSignature(params, apiSecret)
     fmt.Println("API Signature:", signature)
-
+    
     // 验证签名
     receivedSignature := signature // 从请求中获取
     computedSignature := generateSignature(params, apiSecret)
-
+    
     if receivedSignature == computedSignature {
         fmt.Println("Signature is valid!")
     } else {
@@ -268,14 +282,14 @@ func generateSignature(params map[string]interface{}, secret string) string {
         keys = append(keys, k)
     }
     sort.Strings(keys)
-
+    
     // 2. 拼接参数字符串
     var parts []string
     for _, k := range keys {
         parts = append(parts, fmt.Sprintf("%s=%s", k, gconv.String(params[k])))
     }
     signString := strings.Join(parts, "&")
-
+    
     // 3. 使用HMAC-SHA256生成签名
     return gsha256.MustEncryptHmac(signString, secret)
 }
@@ -294,7 +308,7 @@ import (
 func main() {
     // 使用哈希值去重大量数据
     seen := make(map[string]bool)
-
+    
     data := []string{
         "data1",
         "data2",
@@ -302,20 +316,20 @@ func main() {
         "data3",
         "data2", // 重复
     }
-
+    
     var uniqueData []string
-
+    
     for _, item := range data {
         // 计算数据的哈希值
         hash := gsha256.Encrypt(item)
-
+        
         // 检查是否已经存在
         if !seen[hash] {
             seen[hash] = true
             uniqueData = append(uniqueData, item)
         }
     }
-
+    
     fmt.Println("Unique Data:", uniqueData)
     // 输出: Unique Data: [data1 data2 data3]
 }
@@ -353,5 +367,3 @@ func main() {
 | `SHA-1` | `160位` | 理论破解 | 较快 | 不推荐用于安全场景 |
 | **`SHA-256`** | **`256位`** | **安全** | **中等** | **推荐用于大多数场景** |
 | `SHA-512` | `512位` | 非常安全 | 稍慢 | 高安全性要求场景 |
-
-> 页面: https://goframe.org/docs/components/crypto-gsha256

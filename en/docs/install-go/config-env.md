@@ -1,3 +1,17 @@
+---
+title: "Configuration"
+url: "https://goframe.org/en/docs/install-go/config-env"
+markdown_url: "https://goframe.org/en/docs/install-go/config-env.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "References"
+category: "References / 准备开发环境"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Configuration of the development environment under the GoFrame framework, mainly including the environment variable settings of Go language and tool configuration in Goland. It provides detailed instructions on how to set environment variables like GOROOT, GOPATH, and PATH, along with specific configuration steps for both *nix and Windows systems. Additionally, it introduces methods for integrating and configuring tools like go fmt, golangci-lint, goimports, and golint in Goland to help developers improve code quality and development efficiency."
+keywords: ["GoFrame", "GoFrame Framework", "Development Environment Configuration", "Go Environment Variables", "Golang", "go build", "Goland", "IDE Tool Configuration", "golint", "golangci-lint"]
+---
+
 # Configuration
 
 ## Go Environment Variables
@@ -23,6 +37,8 @@ There is also a detailed explanation of Go's environment variables in the offici
 Other than the `$PATH` environment, other environment variables are optional.
 
 Why is this step optional? Because future versions of `Go` are gradually beginning to remove support for `$GOPATH`/`$GOROOT`. In addition, there is a `Terminal` function integrated into the `Goland` IDE where the environment variables are already set.
+
+![Image](https://goframe.org/markdown/ba5f3276cff792caf62056ba0ee5987d.png)
 
 ### Setting Environment Variables on `*nix`
 
@@ -55,7 +71,11 @@ Since these three tools are built into `Goland`, the configuration is relatively
 
 1. In the `Goland` settings, select `Tools` - `File Watchers`, then choose to add
 
+![Image](https://goframe.org/markdown/beffdaf59725b7091d27c05db1cbef06.jpg)
+
 2. Add these 3 tools in turn by clicking, and use the default configuration
+
+![Image](https://goframe.org/markdown/23d9056527febe75f82dcc8117f086fd.jpg)
 
 3. Subsequently, while writing code, these 3 tools will be automatically triggered for detection when you save the code files.
 
@@ -84,17 +104,21 @@ After a successful installation, you will see the automatically generated `golin
 
 1. Then in the `Tools` - `File Watchers` configuration of `Goland`, by copying the configuration of `go fmt`
 
+![Image](https://goframe.org/markdown/d6e625d79c63024347705acfc013463c.jpg)
+
 2. Modify the three settings `Name`, `Program`, and `Arguments`, where `Arguments` needs to add the `-set_exit_status` parameter, as shown in the figure:
+
+![Image](https://goframe.org/markdown/219fe697e559aa6980100557996686a0.jpg)
 
 3. Save, and the `golint` tool will be automatically triggered for detection when saving the code during writing.
 
 ### Configuring `golangci-lint` (Optional)
 
-1.  Then in the `Tools` - `File Watchers` configuration of `Goland`, by copying the `go fmt` configuration
-2. Modify the `Name`, `Program`, and `Arguments` settings, where `Arguments` needs to add the `run $FileDir$` parameter. Note: The options in `\`Advanced Options\`` can be deselected if the machine is relatively slow, as shown in the figure:
+1.  Then in the `Tools` - `File Watchers` configuration of `Goland`, by copying the `go fmt` configuration![](https://goframe.org/markdown/267c777a8db90758dd8bad6013f60d7e.png)
+2. Modify the `Name`, `Program`, and `Arguments` settings, where `Arguments` needs to add the `run $FileDir$` parameter. Note: The options in `\`Advanced Options\`` can be deselected if the machine is relatively slow, as shown in the figure:![](https://goframe.org/markdown/5bf774ae9e6d123efa9010dd223a618a.png)
 3. Save, and the `golangci-lint` tool will be automatically triggered for detection when saving the code during writing.
-4. Manage the configuration of `golangci-lint` tools through the `go Linter` plugin. Below is the installation and configuration of `go Linter`.
+4. Manage the configuration of `golangci-lint` tools through the `go Linter` plugin. Below is the installation and configuration of `go Linter`.![](https://goframe.org/markdown/0f0fbd2a3a937573cdc317bbe005a6cf.png)![](https://goframe.org/markdown/1c10390d9bfca56c0528f43f122b9ebd.png)
 
 ## IDE Code Style Configuration
 
-> Page: https://goframe.org/en/docs/install-go/config-env
+![Image](https://goframe.org/markdown/b63649f6d3ac9d3a9eaadb2c94d00cb8.png)![Image](https://goframe.org/markdown/1f470b73547b12cd36ff1d4c7328f847.png)

@@ -1,3 +1,17 @@
+---
+title: "链路跟踪-GRPC示例"
+url: "https://goframe.org/docs/obs/tracing-grpc-example"
+markdown_url: "https://goframe.org/docs/obs/tracing-grpc-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "服务可观测性"
+category: "服务可观测性 / 服务链路跟踪"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "使用GoFrame框架开发一个简单的GRPC服务端和客户端，并为GRPC微服务增加链路跟踪特性。示例代码说明了如何初始化Jaeger，用Redis适配器实现缓存，以及在客户端与服务端间进行链路信息传递。"
+keywords: ["GoFrame", "GRPC", "链路跟踪", "微服务", "客户端", "服务端", "缓存适配器", "数据库", "Jaeger", "protobuf"]
+---
+
 # 链路跟踪-GRPC示例
 
 在本章节中，我们将之前介绍 `HTTP Client&Server` 的示例修改为 `GRPC` 微服务，并演示如何使用 `GoFrame` 框架开发一个简单的 `GRPC` 服务端和客户端，并且为 `GRPC` 微服务增加链路跟踪特性。
@@ -5,6 +19,8 @@
 本章节的示例代码位于： [https://github.com/gogf/gf/tree/master/example/trace/grpc\_with\_db](https://github.com/gogf/gf/tree/master/example/trace/grpc_with_db)
 
 ## 目录结构
+
+![](https://goframe.org/markdown/e9fe7410038348854e83de6cb3e35e32.png)
 
 ## Protobuf
 
@@ -248,15 +264,27 @@ func StartRequests() {
 
 **启动服务端：**
 
+![](https://goframe.org/markdown/3470e30ff88d5fdafcaaa175ed5d40a6.png)
+
 **启动客户端：**
+
+![](https://goframe.org/markdown/3730fb2264d7e19a4990cdf8470c3998.png)
 
 这里客户端的执行最后报了一个错误，那是我们 **故意为之**，目的是演示 `GRPC` 报错时的链路信息展示。我们打开 `jaeger` 查看一下链路跟踪信息：
 
+![](https://goframe.org/markdown/933c5a2bda5208eaf0b92231923a8334.png)
+
 可以看到本次请求涉及到两个服务： `tracing-grpc-client` 和 `tracing-grpc-server`，即客户端和服务端。整个请求链路涉及到 `17` 个 `span`，客户端 `5` 个 `span`，服务端 `12` 个 `span`，并且产生了 `2` 个错误。我们点击查看详情：
+
+![](https://goframe.org/markdown/4ebecd20a7894a222dfacffe33ccf262.png)
 
 我们点击查看一下最后接口调用错误的 `span` 情况：
 
+![](https://goframe.org/markdown/f0e9b3892dbbb628757686a311e8bbf0.png)
+
 看起来像个参数校验错误，点击查看 `Events/Logs` 中的请求参数：
+
+![](https://goframe.org/markdown/a9c5cdcd7e86c22f926fd20a141f3d68.png)
 
 查看 `Process` 中的 `Log` 信息可以看到，是由于传递的参数为 `-1`，不满足校验规则，因此在数据校验的时候报错返回了。
 
@@ -265,6 +293,8 @@ func StartRequests() {
 由于 `orm`、 `redis`、 `logging` 组件在之前的章节中已经介绍过链路信息，因此我们这里主要介绍 `GRPC Client&Server` 的链路信息。
 
 #### Attributes
+
+![](https://goframe.org/markdown/273442cb521050b63863e94ac9334d68.png)
 
 | Attribute/Tag | 说明 |
 | --- | --- |
@@ -277,6 +307,8 @@ func StartRequests() {
 
 #### Events/Logs
 
+![](https://goframe.org/markdown/3ee7778da75473938eb5acd4459304a5.png)
+
 | Event/Log | 说明 |
 | --- | --- |
 | `grpc.metadata.outgoing` | `GRPC` 客户端请求提交的 `Metadata` 信息，可能会比较大。 |
@@ -288,10 +320,12 @@ func StartRequests() {
 
 #### Attributes
 
+![](https://goframe.org/markdown/b6a1d35aebb050058c9305cfb49a4bff.png)
+
 `GRPC Server` 端的 `Attributes` 含义同 `GRPC Client`，在同一请求中，打印的数据基本一致。
 
 #### Events
 
-`GRPC Server` 端的 `Events` 与 `GRPC Client` 不同的是，在同一请求中，服务端接收到的 `metadata` 为 `grpc.metadata.incoming`，其他同 `GRPC Client`。
+![](https://goframe.org/markdown/88e292828c1785d7e6bd1ba5af191414.png)
 
-> 页面: https://goframe.org/docs/obs/tracing-grpc-example
+`GRPC Server` 端的 `Events` 与 `GRPC Client` 不同的是，在同一请求中，服务端接收到的 `metadata` 为 `grpc.metadata.incoming`，其他同 `GRPC Client`。

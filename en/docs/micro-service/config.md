@@ -1,3 +1,17 @@
+---
+title: "GRPC Server Configuration"
+url: "https://goframe.org/en/docs/micro-service/config"
+markdown_url: "https://goframe.org/en/docs/micro-service/config.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Microservices"
+category: "Microservices"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Server configuration methods, including how to read and manage configuration files through the GoFrame Framework. Provides a complete configuration template example covering service name, service listening address, log storage directory, error log recording, and access log recording settings. The configuration aligns with the framework's automatic reading logic, ensuring convenient service deployment and efficient log management, as well as how to set up and use parameter log component configurations for independent grpc server log management."
+keywords: ["GoFrame", "GoFrame Framework", "Configuration Management", "Server Configuration", "GrpcServerConfig", "Log Configuration", "Log Component", "Server Listening", "Automatic Mapping", "Error Logging"]
+---
+
 # GRPC Server Configuration
 
 ## Introduction
@@ -20,7 +34,7 @@ type GrpcServerConfig struct {
 }
 ```
 
-The logic for automatic reading of configuration files is consistent with the framework. For detailed information, please refer to the section: [Configuration](https://goframe.org/en/docs/core/gcfg.md)
+The logic for automatic reading of configuration files is consistent with the framework. For detailed information, please refer to the section: [Configuration](https://goframe.org/en/docs/core/gcfg)
 
 ## Configuration Template
 
@@ -52,8 +66,6 @@ grpc:
 
 ```
 
-The log configuration here is consistent with the `http server` and can use independent log component configuration items to configure the `grpc server` logs. For detailed information about the log component configuration, please refer to this document: [Logging - Configuration](https://goframe.org/en/docs/core/glog-config.md)
+The log configuration here is consistent with the `http server` and can use independent log component configuration items to configure the `grpc server` logs. For detailed information about the log component configuration, please refer to this document: [Logging - Configuration](https://goframe.org/en/docs/core/glog-config)
 
 In case the `address` is not configured, the `grpc server` will start using all `ip` addresses of the local network card with a **random free port** (default configuration `:0`). If you want to specify the `ip` but use a random free port to start the `grpc server`, you can configure the `address` using the format `ip:0`, for example: `192.168.1.1:0, 10.0.1.1:0`.
-
-> Page: https://goframe.org/en/docs/micro-service/config

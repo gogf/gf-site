@@ -1,3 +1,17 @@
+---
+title: "Go Module"
+url: "https://goframe.org/en/docs/install-go/go-module"
+markdown_url: "https://goframe.org/en/docs/install-go/go-module.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "References"
+category: "References / 准备开发环境"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The usage of the Go Module package management tool, covering how to perform dependency management through Goland IDE and the command line, and providing practical guidance on setting up the go.mod file and using a proxy to download the GoFrame framework. By enabling the Go Module feature and choosing the appropriate proxy address, you can efficiently manage project package dependencies, thereby improving development efficiency."
+keywords: ["Go Module", "GoFrame", "package management tool", "dependency management", "go.mod", "Goland IDE", "vgo", "package", "GOPROXY", "go get"]
+---
+
 # Go Module
 
 `Go Module` is an official package management tool provided since Go version `1.11.1`, used for package management and dependencies in Go projects, similar to PHP's `composer` and Node.js's `npm`. This chapter introduces some commonly used commands/settings for `Go Module`. For more detailed information, please refer to the official documentation: [https://github.com/golang/go/wiki/Modules](https://github.com/golang/go/wiki/Modules)
@@ -33,6 +47,8 @@ Using `go.mod` means managing project dependencies with `go.mod`. We have two **
 
 1. Set `Goland` to enable `vgo`
 
+![](https://goframe.org/markdown/f3f9552ca0703fb4e88ae2958b58815c.png)
+
 If your local environment already has `VPN` functionality, you can ignore setting the `proxy`.
 
 Enter the proxy address to download dependency packages, or choose `direct` to not use a proxy. Available reverse proxy addresses include:
@@ -50,17 +66,17 @@ Make sure to select an input proxy address here.
 ```go
 module my-hello
 
-
 require github.com/gogf/gf latest
 ```
 
 Adding the dependency on the `GoFrame` framework, where `latest` means using the latest version, the IDE will immediately update and download the framework code. Upon success, the IDE will modify the `go.mod` file and generate a `go.sum` dependency analysis file.
 
+![](https://goframe.org/markdown/cb698537b6d68707fb4c1284530d9f90.png)
+
 3. Subsequently, the `go.mod` file is automatically updated to:
 
 ```go
 module my-hello
-
 
 require github.com/gogf/gf v1.6.13
 ```
@@ -69,9 +85,15 @@ Where `v1.6.13` represents the latest framework version detected by vgo.
 
 4. If the following situation occurs after downloading the latest code framework: [https://www.jetbrains.com/help/go/create-a-project-with-vgo-integration.html](https://www.jetbrains.com/help/go/create-a-project-with-vgo-integration.html)
 
+![](https://goframe.org/markdown/6c6bad791c9e0eee3c740f9cda0ea5c4.png)
+
 5. Press the shortcut `⌥(option)+↩(return)` or right-click and choose `Sync packages of my-hello`
 
+![](https://goframe.org/markdown/cf02717043547f5e1bf0a14b31d40b1c.png)
+
 6. After waiting a few seconds, you can see the left `Go Module` with content, and the terminal automatically outputs the downloaded framework version.
+
+![](https://goframe.org/markdown/955367cd46f617411d664c5baa8af9ce.png)
 
 ### Using the Command Line
 
@@ -87,15 +109,14 @@ This command will immediately download the latest stable version of the `GoFrame
 - `https://goproxy.io`
 - `https://mirrors.aliyun.com/goproxy`
 
+![](https://goframe.org/markdown/2274104a3ec3a6d2ac7ea35ad374c85c.png)
+
 2. Subsequently, the `go.mod` file content is automatically updated to:
 
 ```go
 module my-hello
 
-
 require github.com/gogf/gf v1.6.13 // indirect
 ```
 
 And generates a new `go.sum` dependency analysis file, which is essentially a temporary file and not very meaningful for our daily development work.
-
-> Page: https://goframe.org/en/docs/install-go/go-module

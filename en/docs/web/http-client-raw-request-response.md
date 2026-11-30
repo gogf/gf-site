@@ -1,3 +1,17 @@
+---
+title: "HTTPClient - Raw"
+url: "https://goframe.org/en/docs/web/http-client-raw-request-response"
+markdown_url: "https://goframe.org/en/docs/web/http-client-raw-request-response.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / HTTPClient"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use the HTTP client feature in the GoFrame framework to obtain and print raw input and output information of HTTP requests. The main methods include Raw, RawDump, RawRequest, and RawResponse, which are useful for debugging HTTP requests. The example demonstrates the method of sending POST requests using the GoFrame framework and printing the request and response."
+keywords: ["GoFrame", "GoFrame Framework", "HTTP Client", "Request Information Printing", "Raw Request", "Debugging", "Response Information", "HTTP Request", "Go Language", "Web Development"]
+---
+
 # HTTPClient - Raw
 
 ## Introduction
@@ -68,5 +82,3 @@ Expires: Thu, 01 Jan 1970 00:00:00 GMT
 Server: nginx
 ...
 ```
-
-> Page: https://goframe.org/en/docs/web/http-client-raw-request-response

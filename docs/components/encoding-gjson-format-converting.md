@@ -1,3 +1,17 @@
+---
+title: "通用编解码-数据格式转换"
+url: "https://goframe.org/docs/components/encoding-gjson-format-converting"
+markdown_url: "https://goframe.org/docs/components/encoding-gjson-format-converting.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 编码解码 / 通用编解码-gjson"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "使用GoFrame框架进行数据格式转换，包括JSON、XML、YAML、TOML等多种格式的相互转换，并提供一个示例代码。使用gjson库，可以利用Must*方法确保数据格式的安全转换。"
+keywords: ["GoFrame", "GoFrame框架", "数据格式转换", "gjson", "JSON", "XML", "YAML", "TOML", "编解码", "接口文档"]
+---
+
 # 通用编解码-数据格式转换
 
 数据格式转换有很多方法，具体请查看接口文档： [https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gjson](https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gjson)
@@ -55,5 +69,3 @@ if j, err := gjson.DecodeToJson(data); err != nil {
 ```
 
 `gjson` 支持将 `JSON` 转换为其他常见的数据格式，目前支持： `JSON`、 `XML`、 `INI`、 `YAML/YML`、 `TOML`、 `PROPERTIES`、 `Struct` 数据格式之间的相互转换。
-
-> 页面: https://goframe.org/docs/components/encoding-gjson-format-converting

@@ -1,8 +1,22 @@
+---
+title: "Template Engine - Variables"
+url: "https://goframe.org/en/docs/core/gview-variable"
+markdown_url: "https://goframe.org/en/docs/core/gview-variable.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Template Engine"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "How to use custom objects as template variables in the template engine, and access object properties and call methods within the template. This is explained in detail through examples, illustrating how to implement template content parsing in the GoFrame framework, as well as the differences between using object pointers and object variables, and the rules for method calls, helping developers better master the templating technology in the GoFrame framework."
+keywords: ["Template Engine", "Template Variables", "Custom Objects", "Object Properties", "Object Methods", "GoFrame", "GoFrame Framework", "Template Parsing", "WebServer Built-in Variables", "GoFrame Tutorial"]
+---
+
 # Template Engine - Variables
 
 ## Built-in Variables
 
-Please refer to the [Response - Template Parsing](https://goframe.org/en/docs/web/response-template.md) section for `WebServer` built-in variables.
+Please refer to the [Response - Template Parsing](https://goframe.org/en/docs/web/response-template) section for `WebServer` built-in variables.
 
 ## Variable Objects
 
@@ -49,5 +63,3 @@ After execution, the output is:
 ```
 Hello there, my name's John. This is test.
 ```
-
-> Page: https://goframe.org/en/docs/core/gview-variable

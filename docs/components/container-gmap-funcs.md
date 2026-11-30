@@ -1,9 +1,22 @@
+---
+title: "字典类型-方法介绍"
+url: "https://goframe.org/docs/components/container-gmap-funcs"
+markdown_url: "https://goframe.org/docs/components/container-gmap-funcs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 字典类型-gmap"
+published: "2024-10-21"
+updated: "2026-01-27"
+description: "GoFrame框架中AnyAnyMap的各种方法，包括创建、克隆、迭代、设置、删除和合并等操作。同时，还提供了代码示例以帮助理解这些方法的使用方式确保代码的并发安全性，更详细内容可参考GoFrame框架文档。"
+keywords: ["GoFrame", "GoFrame框架", "AnyAnyMap", "gmap", "map操作", "并发安全", "map方法", "GoFrame文档", "map迭代", "map复制"]
+---
+
 # 字典类型-方法介绍
 
-**提示**
-
+:::tip
 以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： [https://pkg.go.dev/github.com/gogf/gf/v2/container/gmap](https://pkg.go.dev/github.com/gogf/gf/v2/container/gmap)
-
+:::
 ## `New`
 
 - 说明： `New` 创建并返回一个空的 `AnyAnyMap`。参数 `safe` 用于指定是否使用并发安全的 `map`，默认情况下为 `false`。
@@ -79,7 +92,6 @@ func ExampleNew() {
 }
 ```
 
-
 ## `NewFrom`
 
 - 说明： `NewFrom` 使用给定 `map` 的数据创建并返回 `AnyAnyMap`。
@@ -109,7 +121,6 @@ func ExampleNewFrom() {
       // {"key1":"val1"}
 }
 ```
-
 
 ## `Iterator`
 
@@ -147,7 +158,6 @@ func ExampleAnyAnyMap_Iterator() {
 }
 ```
 
-
 ## `Clone`
 
 - 说明： `Clone` 返回一个新的 `AnyAnyMap`，其中包含当前 `map` 数据的副本。
@@ -175,7 +185,6 @@ func ExampleAnyAnyMap_Clone() {
       // {"key1":"val1"}
 }
 ```
-
 
 ## `Map`
 
@@ -223,7 +232,6 @@ func ExampleAnyAnyMap_Map() {
 }
 ```
 
-
 ## `MapCopy`
 
 - 说明： `MapCopy` 返回 `map` 的数据的副本。
@@ -253,7 +261,6 @@ func ExampleAnyAnyMap_MapCopy() {
 }
 ```
 
-
 ## `MapStrAny`
 
 - 说明： `MapStrAny` 以 `map[string]interface{}` 的形式返回 `map` 的数据的副本。
@@ -279,7 +286,6 @@ func ExampleAnyAnyMap_MapStrAny() {
       // map[1001:val1 1002:val2]
 }
 ```
-
 
 ## `FilterEmpty`
 
@@ -309,7 +315,6 @@ func ExampleAnyAnyMap_FilterEmpty() {
 }
 ```
 
-
 ## `FilterNil`
 
 - 说明： `FilterNil` 删除其值为 `nil` 的所有键值对。
@@ -338,7 +343,6 @@ func ExampleAnyAnyMap_FilterNil() {
 }
 ```
 
-
 ## `Set`
 
 - 说明： `Set` 为 `map` 设置 `key/value`。
@@ -362,7 +366,6 @@ func ExampleAnyAnyMap_Set() {
       // {"key1":"val1"}
 }
 ```
-
 
 ## `Sets`
 
@@ -392,7 +395,6 @@ func ExampleAnyAnyMap_Sets() {
       // {"key1":"val1","key2":"val2","key3":"val3"}
 }
 ```
-
 
 ## `Search`
 
@@ -427,9 +429,7 @@ func ExampleAnyAnyMap_Search() {
       // key2 not find
 }
 
-
 ```
-
 
 ## `Get`
 
@@ -457,7 +457,6 @@ func ExampleAnyAnyMap_Get() {
       // key2 value: <nil>
 }
 ```
-
 
 ## `Pop`
 
@@ -487,7 +486,6 @@ func ExampleAnyAnyMap_Pop() {
       // k1 v1
 }
 ```
-
 
 ## `Pops`
 
@@ -530,7 +528,6 @@ func ExampleAnyAnyMap_Pops() {
 }
 ```
 
-
 ## `GetOrSet`
 
 - 说明： `GetOrSet` 如 `key` 存在，则返回 `value`，如 `key` 不存在，使用 `key` 和 `value` 给 `map` 设置键值，然后返回该值。
@@ -556,7 +553,6 @@ func ExampleAnyAnyMap_GetOrSet() {
       // val2
 }
 ```
-
 
 ## `GetOrSetFunc`
 
@@ -587,7 +583,6 @@ func ExampleAnyAnyMap_GetOrSetFunc() {
       // NotExistValue
 }
 ```
-
 
 ## `GetOrSetFuncLock`
 
@@ -621,7 +616,6 @@ func ExampleAnyAnyMap_GetOrSetFuncLock() {
 }
 ```
 
-
 ## `GetVar`
 
 - 说明： `GetVar` 根据键名 `key` 查询并返回对应的键值，键值使用泛型类型 `*gvar.Var` 返回。
@@ -648,7 +642,6 @@ func ExampleAnyAnyMap_GetVar() {
 }
 ```
 
-
 ## `GetVarOrSet`
 
 - 说明： `GetVarOrSet` 根据键名 `key` 查询并返回对应的键值。当对应的键值不存在时，使用 `value` 设置该键值，并返回查询/设置的键值。键值使用泛型类型 `*gvar.Var` 返回。
@@ -674,7 +667,6 @@ func ExampleAnyAnyMap_GetVarOrSet() {
       // val2
 }
 ```
-
 
 ## `GetVarOrSetFunc`
 
@@ -705,7 +697,6 @@ func ExampleAnyAnyMap_GetVarOrSetFunc() {
       // NotExistValue
 }
 ```
-
 
 ## `GetVarOrSetFuncLock`
 
@@ -738,7 +729,6 @@ func ExampleAnyAnyMap_GetVarOrSetFuncLock() {
 }
 ```
 
-
 ## `SetIfNotExist`
 
 - 说明：如果 `key` 不存在，则 `SetIfNotExist` 为 `map` 设置值键值对 `key/value`，并且返回 `true`。如果 `key` 存在，则返回 `false`，而 `value` 将被忽略。
@@ -764,7 +754,6 @@ func ExampleAnyAnyMap_SetIfNotExist() {
       // map[k1:v1]
 }
 ```
-
 
 ## `SetIfNotExistFunc`
 
@@ -795,7 +784,6 @@ func ExampleAnyAnyMap_SetIfNotExistFunc() {
       // map[k1:v1]
 }
 ```
-
 
 ## `SetIfNotExistFuncLock`
 
@@ -829,7 +817,6 @@ func ExampleAnyAnyMap_SetIfNotExistFuncLock() {
 }
 ```
 
-
 ## `Remove`
 
 - 说明：按给定的 `key` 从 `map` 中删除 `value`，并返回此删除的 `value`。
@@ -855,7 +842,6 @@ func ExampleAnyAnyMap_Remove() {
       // <nil>
 }
 ```
-
 
 ## `Removes`
 
@@ -892,7 +878,6 @@ func ExampleAnyAnyMap_Removes() {
 }
 ```
 
-
 ## `Keys`
 
 - 说明： `Keys` 将 `map` 的所有 `key` 作为 `slice` 返回。
@@ -921,7 +906,6 @@ func ExampleAnyAnyMap_Keys() {
 }
 ```
 
-
 ## `Values`
 
 - 说明： `Values` 将 `map` 的所有 `value` 作为 `slice` 返回。
@@ -949,7 +933,6 @@ func ExampleAnyAnyMap_Values() {
       // [v1 v2 v3 v4]
 }
 ```
-
 
 ## `Contains`
 
@@ -982,7 +965,6 @@ func ExampleAnyAnyMap_Contains() {
 }
 ```
 
-
 ## `Size`
 
 - 说明： `Size` 返回 `map` 的大小。
@@ -1012,7 +994,6 @@ func ExampleAnyAnyMap_Size() {
 }
 ```
 
-
 ## `IsEmpty`
 
 - 说明： `IsEmpty` 检查 `map` 是否为空。如果 `map` 为空，则返回 `true`，否则返回 `false`。
@@ -1038,7 +1019,6 @@ func ExampleAnyAnyMap_IsEmpty() {
       // false
 }
 ```
-
 
 ## `Clear`
 
@@ -1070,7 +1050,6 @@ func ExampleAnyAnyMap_Clear() {
       // map[]
 }
 ```
-
 
 ## `Replace`
 
@@ -1111,7 +1090,6 @@ func ExampleAnyAnyMap_Replace() {
 }
 ```
 
-
 ## `LockFunc`
 
 - 说明： `LockFunc` 在写锁中执行函数 `f`。
@@ -1146,7 +1124,6 @@ func ExampleAnyAnyMap_LockFunc() {
       // totalValue: 10
 }
 ```
-
 
 ## `RLockFunc`
 
@@ -1183,7 +1160,6 @@ func ExampleAnyAnyMap_RLockFunc() {
 }
 ```
 
-
 ## `Flip`
 
 - 说明： `Flip` 将 `map` 的 `key` 与 `value` 进行交换。
@@ -1210,7 +1186,6 @@ func ExampleAnyAnyMap_Flip() {
 }
 ```
 
-
 ## `Merge`
 
 - 说明： `Merge` 合并两个AnyAnyMap。入参 `map` 将合并到原 `map` 中。
@@ -1235,7 +1210,6 @@ func ExampleAnyAnyMap_Merge() {
       // map[key1:val1 key2:val2]
 }
 ```
-
 
 ## `String`
 
@@ -1262,7 +1236,6 @@ func ExampleAnyAnyMap_String() {
       // {"k1":"v1"}
 }
 ```
-
 
 ## `MarshalJSON`
 
@@ -1295,7 +1268,6 @@ func ExampleAnyAnyMap_MarshalJSON() {
       // {"k1":"v1","k2":"v2","k3":"v3","k4":"v4"}
 }
 ```
-
 
 ## `UnmarshalJSON`
 
@@ -1331,7 +1303,6 @@ func ExampleAnyAnyMap_UnmarshalJSON() {
 }
 ```
 
-
 ## `UnmarshalValue`
 
 - 说明： `UnmarshalValue` 是一个接口实现，它通过任意类型的变量初始化当前 `map`。
@@ -1363,5 +1334,3 @@ func ExampleAnyAnyMap_UnmarshalValue() {
       // map[k1:v1 k2:v2 k3:v3 k4:v4]
 }
 ```
-
-> 页面: https://goframe.org/docs/components/container-gmap-funcs

@@ -1,4 +1,18 @@
-# 全局属性
+---
+title: "全局属性"
+url: "https://goframe.org/examples/observability/metric/global_attributes"
+markdown_url: "https://goframe.org/examples/observability/metric/global_attributes.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / observability / metric / global_attributes"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "演示在GoFrame中使用OpenTelemetry和Prometheus管理全局指标属性以实现一致的指标标签。本示例展示了全局属性配置和管理、跨所有指标自动应用属性、服务级元数据(service.name、service.version)、环境识别属性、一致的指标标签、以及属性继承模式。主要功能包括:集中式属性管理、自动属性传播、语义约定支持、多租户标签、部署环境标签、生产级模式。非常适合实现一致的指标标签、管理服务元数据、实现跨服务的指标聚合、支持多环境部署、便于指标过滤和分组、以及建立企业监控标准。通过本示例可以学习全局属性管理、一致性标签实践、以及企业级监控规范。"
+keywords: ["指标", "全局属性", "prometheus", "opentelemetry", "goframe"]
+---
+
+# 指标收集 - 全局属性
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/metric/global_attributes
 
@@ -58,7 +72,7 @@ Github Source: https://github.com/gogf/examples/tree/main/observability/metric/g
    ```bash
    # 使用curl
    curl http://localhost:8000/metrics
-
+   
    # 或在浏览器中打开
    http://localhost:8000/metrics
    ```
@@ -67,7 +81,7 @@ Github Source: https://github.com/gogf/examples/tree/main/observability/metric/g
    ```text
    # HELP goframe_metric_demo_counter 这是Counter使用的简单演示
    goframe_metric_demo_counter{const_attr_1="1",global_attr_1="1"} 11
-
+   
    # HELP goframe_metric_demo_observable_counter 这是ObservableCounter使用的简单演示
    goframe_metric_demo_observable_counter{const_attr_2="2",global_attr_1="1"} 10
    ```
@@ -106,5 +120,3 @@ Github Source: https://github.com/gogf/examples/tree/main/observability/metric/g
        return nil
    }, observableCounter)
    ```
-
-> 页面: https://goframe.org/examples/observability/metric/global_attributes

@@ -1,3 +1,17 @@
+---
+title: "ORM链式操作-查询缓存"
+url: "https://goframe.org/docs/core/gdb-chaining-query-cache"
+markdown_url: "https://goframe.org/docs/core/gdb-chaining-query-cache.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM链式操作"
+published: "2024-10-21"
+updated: "2026-01-26"
+description: "使用GoFrame框架中的ORM进行查询缓存操作。它支持对查询结果进行缓存优化，适用于多读少写场景。文中详细介绍了缓存管理和适配，特别是如何通过Redis实现分布式缓存。还提供了示例代码展示数据表结构及其缓存效果，演示了查询缓存的实现与缓存清理功能。"
+keywords: ["GoFrame", "ORM", "查询缓存", "链式操作", "缓存管理", "Redis", "数据库", "缓存清理", "缓存适配", "数据表结构"]
+---
+
 # ORM链式操作-查询缓存
 
 ## 查询缓存
@@ -48,7 +62,7 @@ redisCache := gcache.NewAdapterRedis(g.Redis())
 g.DB().GetCache().SetAdapter(redisCache)
 ```
 
-更多介绍请参考： [缓存管理-Redis缓存](https://goframe.org/docs/core/gcache-redis.md)
+更多介绍请参考： [缓存管理-Redis缓存](https://goframe.org/docs/core/gcache-redis)
 
 ### 管理方法
 
@@ -156,5 +170,3 @@ func main() {
 3. 注意这里为该查询的缓存设置了一个自定义的名称 `vip-user`，以便于后续清空更新缓存。如果缓存不需要清理，那么可以不用设置缓存名称。
 4. 当执行 `Update` 更新操作时，同时根据名称清空指定的缓存。
 5. 随后再执行 `One` 方法数据查询，这时重新缓存新的数据。
-
-> 页面: https://goframe.org/docs/core/gdb-chaining-query-cache

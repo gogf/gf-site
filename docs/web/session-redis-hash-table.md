@@ -1,3 +1,17 @@
+---
+title: "Session-Redis-HashTable"
+url: "https://goframe.org/docs/web/session-redis-hash-table"
+markdown_url: "https://goframe.org/docs/web/session-redis-hash-table.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / Session"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架中使用RedisHashTableStorage进行Session管理，区别于RedisKeyValueStorage，该方法直接通过Redis服务进行操作，无需全量拉取。通过示例代码，展示了基本的Session设置、获取和删除操作，以及如何在GoFrame中集成这个功能。"
+keywords: ["GoFrame", "GoFrame框架", "RedisHashTableStorage", "Session", "Redis存储", "Session管理", "Go开发", "Web开发", "Session过期", "Session示例"]
+---
+
 # Session-Redis-HashTable
 
 ## RedisHashTableStorage
@@ -45,5 +59,3 @@ func main() {
 2. 随后，访问 [http://127.0.0.1:8199/get](http://127.0.0.1:8199/get) 可以看到该 `Session` 变量已经设置并成功获取；
 3. 接着，我们停止程序，并重新启动，再次访问 [http://127.0.0.1:8199/get](http://127.0.0.1:8199/get)，可以看到 `Session` 变量已经从 `Redis` 存储中恢复；如果我们手动修改 `Redis` 中的对应键值数据，页面刷新时也会读取到最新的值；
 4. 等待1分钟后，再次访问 [http://127.0.0.1:8199/get](http://127.0.0.1:8199/get) 可以看到已经无法获取该 `Session`，因为该 `Session` 已经过期；
-
-> 页面: https://goframe.org/docs/web/session-redis-hash-table

@@ -1,3 +1,17 @@
+---
+title: "Type Conversion - Struct"
+url: "https://goframe.org/en/docs/core/gconv-struct"
+markdown_url: "https://goframe.org/en/docs/core/gconv-struct.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Type Conversion"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using the gconv module of GoFrame for struct conversion, including mapping from various data types to structs, automatic object creation, recursive conversion, and mapping rules, among other practical features, to help developers enhance coding efficiency and project maintenance capabilities."
+keywords: ["GoFrame", "gconv", "struct conversion", "data mapping", "struct conversion", "automatic object creation", "recursive conversion", "mapping rules", "struct", "Go framework"]
+---
+
 # Type Conversion - Struct
 
 In projects, we frequently encounter the use of a large number of `struct`, and conversions/assignments from various data types to `struct` (especially `json`/`xml`/various protocol encoding conversions). To improve coding and project maintenance efficiency, the `gconv` module provides developers with substantial benefits by offering greater flexibility in data parsing.
@@ -27,9 +41,9 @@ Where:
 2. `pointer` is the target `struct` object for conversion. This parameter must be a pointer to the `struct` object; the object's attributes will be updated upon successful conversion.
 3. `mapping` is a custom mapping between `map key name` and `struct attribute`. In this case, the `params` parameter must be of `map` type, otherwise the parameter is meaningless. In most cases, this parameter can be omitted, using the default conversion rules instead.
 
-**Tip**
-
+:::tip
 For more `struct` related conversion methods, please refer to the interface documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/util/gconv](https://pkg.go.dev/github.com/gogf/gf/v2/util/gconv)
+:::
 
 ## Conversion Rules
 
@@ -54,9 +68,9 @@ The `gconv` module's `struct` conversion feature is powerful, supporting mapping
 
 Tip
 
-**Warning**
-
+:::warning
 Unless there are special circumstances, please try to satisfy the first three rules as the fourth rule is less performant.
+:::
 
 Here are some examples of `map` key names and `struct` attribute names:
 
@@ -305,5 +319,3 @@ After execution, the output is:
     },
 }
 ```
-
-> Page: https://goframe.org/en/docs/core/gconv-struct

@@ -1,9 +1,22 @@
+---
+title: "树形类型-方法介绍"
+url: "https://goframe.org/docs/components/container-gtree-funcs"
+markdown_url: "https://goframe.org/docs/components/container-gtree-funcs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 树形类型-gtree"
+published: "2024-10-21"
+updated: "2026-01-27"
+description: "GoFrame框架中树形结构的多种操作方法，包括NewBTree、Clone、Set、Get等，详细的示例展示了如何使用这些方法进行节点的添加、查找、删除等操作，同时支持并发安全的设置，用户可以通过本文档快速掌握树形结构的使用技巧。"
+keywords: ["GoFrame", "树形结构", "BTree", "节点管理", "并发安全", "键值操作", "高度计算", "查找", "树迭代", "数据操作"]
+---
+
 # 树形类型-方法介绍
 
-**提示**
-
+:::tip
 以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： [https://pkg.go.dev/github.com/gogf/gf/v2/container/gtree](https://pkg.go.dev/github.com/gogf/gf/v2/container/gtree)
-
+:::
 ## `NewBTree`
 
 - 说明： `NewBTree` 使用 `m`(最大子节点数量)和自定义的比较方法创建 `BTree`。参数 `safe` 用于指定是否使用并发安全的 `tree`，默认情况下为 `false`。
@@ -29,7 +42,6 @@ func ExampleNewBTree() {
       // map[key0:val0 key1:val1 key2:val2 key3:val3 key4:val4 key5:val5]
 }
 ```
-
 
 ## `NewBTreeFrom`
 
@@ -58,7 +70,6 @@ func ExampleNewBTreeFrom() {
       // map[key0:val0 key1:val1 key2:val2 key3:val3 key4:val4 key5:val5]
 }
 ```
-
 
 ## `Clone`
 
@@ -90,7 +101,6 @@ func ExampleBTree_Clone() {
 }
 ```
 
-
 ## `Set`
 
 - 说明： `Set` 为 `tree` 设置 `key/value`。
@@ -118,7 +128,6 @@ func ExampleBTree_Set() {
       // 6
 }
 ```
-
 
 ## `Sets`
 
@@ -150,7 +159,6 @@ func ExampleBTree_Sets() {
 }
 ```
 
-
 ## `Get`
 
 - 说明： `Get` 返回参数 `key` 对应的值 `value`，如 `key` 不存在，则返回 `Nil`。
@@ -179,7 +187,6 @@ func ExampleBTree_Get() {
 }
 ```
 
-
 ## `GetOrSet`
 
 - 说明： `GetOrSet` 如 `key` 存在，则返回 `value`，如 `key` 不存在，使用 `key` 和 `value` 设置键值，然后返回该值。
@@ -207,7 +214,6 @@ func ExampleBTree_GetOrSet() {
       // val6
 }
 ```
-
 
 ## `GetOrSetFunc`
 
@@ -240,7 +246,6 @@ func ExampleBTree_GetOrSetFunc() {
       // val6
 }
 ```
-
 
 ## `GetOrSetFuncLock`
 
@@ -275,7 +280,6 @@ func ExampleBTree_GetOrSetFuncLock() {
 }
 ```
 
-
 ## `GetVar`
 
 - 说明： `GetVar` 根据键名 `key` 查询并返回对应的键值，类型为 `*gvar.Var`。
@@ -302,7 +306,6 @@ func ExampleBTree_GetVar() {
       // val1
 }
 ```
-
 
 ## `GetVarOrSet`
 
@@ -332,7 +335,6 @@ func ExampleBTree_GetVarOrSet() {
       // val6
 }
 ```
-
 
 ## `GetVarOrSetFunc`
 
@@ -365,7 +367,6 @@ func ExampleBTree_GetVarOrSetFunc() {
       // val6
 }
 ```
-
 
 ## `GetVarOrSetFuncLock`
 
@@ -400,7 +401,6 @@ func ExampleBTree_GetVarOrSetFuncLock() {
 }
 ```
 
-
 ## `SetIfNotExist`
 
 - 说明：如果 `key` 不存在，则 `SetIfNotExist` 为 `map` 设置值键值对 `key/value`，并且返回 `true`。如果 `key` 存在，则返回 `false`，而 `value` 将被忽略。
@@ -428,7 +428,6 @@ func ExampleBTree_SetIfNotExist() {
       // true
 }
 ```
-
 
 ## `SetIfNotExistFunc`
 
@@ -461,7 +460,6 @@ func ExampleBTree_SetIfNotExistFunc() {
       // true
 }
 ```
-
 
 ## `SetIfNotExistFuncLock`
 
@@ -496,7 +494,6 @@ func ExampleBTree_SetIfNotExistFuncLock() {
 }
 ```
 
-
 ## `Contains`
 
 - 说明： `Contains` 检查 `key` 在 `tree` 中是否存在。如果 `key` 存在，则返回 `true`，否则返回 `false`。
@@ -524,7 +521,6 @@ func ExampleBTree_Contains() {
       // false
 }
 ```
-
 
 ## `Remove`
 
@@ -555,7 +551,6 @@ func ExampleBTree_Remove() {
       // map[key0:val0 key2:val2 key3:val3 key4:val4 key5:val5]
 }
 ```
-
 
 ## `Removes`
 
@@ -589,7 +584,6 @@ func ExampleBTree_Removes() {
 }
 ```
 
-
 ## `IsEmpty`
 
 - 说明： `IsEmpty` 检查 `tree` 是否为空。如果 `tree` 为空，则返回 `true`，否则返回 `false`。
@@ -619,7 +613,6 @@ func ExampleBTree_IsEmpty() {
       // false
 }
 ```
-
 
 ## `Size`
 
@@ -651,7 +644,6 @@ func ExampleBTree_Size() {
 }
 ```
 
-
 ## `Keys`
 
 - 说明： `Keys` 按升序返回所有的 `key`。
@@ -677,7 +669,6 @@ func ExampleBTree_Keys() {
       // [key1 key2 key3 key4 key5 key6]
 }
 ```
-
 
 ## `Values`
 
@@ -705,7 +696,6 @@ func ExampleBTree_Values() {
 }
 ```
 
-
 ## `Map`
 
 - 说明： `Map` 以 `map` 的形式返回所有的 `key/value`。
@@ -732,7 +722,6 @@ func ExampleBTree_Map() {
 }
 ```
 
-
 ## `MapStrAny`
 
 - 说明： `MapStrAny` 以 `map[string]interface{}` 的形式返回所有的 `key/value`。
@@ -758,7 +747,6 @@ func ExampleBTree_MapStrAny() {
       // map[1000:val0 1001:val1 1002:val2 1003:val3 1004:val4 1005:val5]
 }
 ```
-
 
 ## `Clear`
 
@@ -788,7 +776,6 @@ func ExampleBTree_Clear() {
       // 0
 }
 ```
-
 
 ## `Replace`
 
@@ -827,7 +814,6 @@ func ExampleBTree_Replace() {
 }
 ```
 
-
 ## `Height`
 
 - 说明： `Height` 返回 `tree` 的高度。
@@ -852,7 +838,6 @@ func ExampleBTree_Height() {
       // 6
 }
 ```
-
 
 ## `Left`
 
@@ -883,7 +868,6 @@ func ExampleBTree_Left() {
 }
 ```
 
-
 ## `Right`
 
 - 说明： `Left` 返回最右边（最大）的类型为 `*BTreeEntry` 的 `node`，如果 `tree` 是空的，则返回 `nil`。
@@ -912,7 +896,6 @@ func ExampleBTree_Right() {
       // <nil>
 }
 ```
-
 
 ## `String`
 
@@ -945,7 +928,6 @@ func ExampleBTree_String() {
 }
 ```
 
-
 ## `Search`
 
 - 说明： `Search` 使用参数 `key` 搜索 `tree`。如果找到 `key`，则返回其对应的键值，并且返回参数 `found` 为 `true`，否则为 `false`。
@@ -973,7 +955,6 @@ func ExampleBTree_Search() {
       // <nil> false
 }
 ```
-
 
 ## `Print`
 
@@ -1005,7 +986,6 @@ func ExampleBTree_Print() {
       //     key5
 }
 ```
-
 
 ## `Iterator`
 
@@ -1043,7 +1023,6 @@ func ExampleBTree_Iterator() {
 }
 ```
 
-
 ## `IteratorFrom`
 
 - 说明： `IteratorFrom` 等同于 `IteratorAscFrom` 。
@@ -1077,7 +1056,6 @@ func ExampleBTree_IteratorFrom() {
       // key: 5 , value: 50
 }
 ```
-
 
 ## `IteratorAsc`
 
@@ -1116,7 +1094,6 @@ func ExampleBTree_IteratorAsc() {
       // key: 9 , value: 1
 }
 ```
-
 
 ## `IteratorAscFrom`
 
@@ -1191,7 +1168,6 @@ func ExampleBTree_IteratorAscFrom_NoExistKeyAndMatchFalse() {
 }
 ```
 
-
 ## `IteratorDesc`
 
 - 说明： `IteratorDesc` 使用自定义回调函数 `f` 以只读方式按降序迭代 `tree`。如果 `f` 返回 `true`，则继续迭代，返回 `false` 则停止。
@@ -1230,7 +1206,6 @@ func ExampleBTree_IteratorDesc() {
 }
 ```
 
-
 ## `IteratorDescFrom`
 
 - 说明： `IteratorDescFrom` 使用自定义回调函数 `f` 以只读方式按降序迭代 `tree`。参数 `key` 指定从哪个 `key` 开始迭代。参数 `match` 为 `true` 时，从 `key` 完全匹配时开始迭代，否则使用索引搜索迭代。如果 `f` 返回 `true`，则继续迭代，返回 `false` 则停止。
@@ -1265,7 +1240,6 @@ func ExampleBTree_IteratorDescFrom() {
 }
 ```
 
-
 ## `MarshalJson`
 
 - 说明： `MarshalJSON` 实现 `json.Marshal` 的接口。
@@ -1294,5 +1268,3 @@ func ExampleBTree_MarshalJSON() {
       // {"key0":"val0","key1":"val1","key2":"val2","key3":"val3","key4":"val4","key5":"val5"}
 }
 ```
-
-> 页面: https://goframe.org/docs/components/container-gtree-funcs

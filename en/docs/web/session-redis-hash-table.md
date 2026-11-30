@@ -1,3 +1,17 @@
+---
+title: "Session - Redis-HashTable"
+url: "https://goframe.org/en/docs/web/session-redis-hash-table"
+markdown_url: "https://goframe.org/en/docs/web/session-redis-hash-table.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Session"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "In the GoFrame framework, use RedisHashTableStorage for session management. Unlike RedisKeyValueStorage, this method operates directly through the Redis service without needing a full data fetch. The example code illustrates basic session setting, retrieval, and deletion operations, and how to integrate this feature in GoFrame."
+keywords: ["GoFrame", "GoFrame Framework", "RedisHashTableStorage", "Session", "Redis Storage", "Session Management", "Go Development", "Web Development", "Session Expiration", "Session Example"]
+---
+
 # Session - Redis-HashTable
 
 ## RedisHashTableStorage
@@ -45,5 +59,3 @@ In this example, to conveniently observe expiration, the session expiration time
 2. Then, visit [http://127.0.0.1:8199/get](http://127.0.0.1:8199/get) to see the session variable has been set and successfully retrieved;
 3. Next, stop the program, restart it, and visit [http://127.0.0.1:8199/get](http://127.0.0.1:8199/get) again. You can see that the session variable has been restored from the Redis storage. If we manually modify the corresponding key-value data in Redis, the page refresh will read the latest value;
 4. After waiting for 1 minute, visit [http://127.0.0.1:8199/get](http://127.0.0.1:8199/get) again and see that the session cannot be retrieved because it has expired.
-
-> Page: https://goframe.org/en/docs/web/session-redis-hash-table

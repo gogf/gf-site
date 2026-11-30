@@ -1,3 +1,17 @@
+---
+title: "Configuration - File"
+url: "https://goframe.org/en/docs/web/server-config-file"
+markdown_url: "https://goframe.org/en/docs/web/server-config-file.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Server Configuration"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Utilize the Server object of the GoFrame framework for service configuration, supporting configuration through a configuration file, including address, log settings, and upload limits, etc. It provides detailed explanations on how to obtain configurations for singleton objects, default values, and methods for multi-configuration management, helping users optimize service configuration strategies."
+keywords: ["Service Configuration", "Configuration File", "GoFrame", "Server Object", "Singleton", "http server", "Upload Limit", "Log Configuration", "Configuration File Example", "ServerConfig"]
+---
+
 # Configuration - File
 
 `Server` objects support convenient configuration through configuration files. Please refer to the API documentation for supported configuration options and explanations; the documentation provides detailed information, and the following sections will not introduce configuration options.
@@ -15,11 +29,9 @@ server:
 ```
 
 Later, you can use `g.Server()` to automatically obtain and set this configuration when acquiring the default singleton object.
-
-**Warning**
-
+:::warning
 If `address` is not configured, the `http server` will start using all `ip` addresses of the local network card plus a **random free port** (default configuration `:0`). If you want to specify an `ip` but start the `http server` with a random free port, you can configure `address` in the format of `ip:0`, for example: `192.168.1.1:0, 10.0.1.1:0`.
-
+:::
 ## Example 2, Multiple Configuration Items
 
 Example for multiple `Server` configurations:
@@ -84,11 +96,9 @@ server:
     session_MaxAge:   "24h"
     DumpRouterMap:    false
 ```
-
-**Tip**
-
+:::tip
 We recommend using camelCase format for configuration item names in configuration files.
-
+:::
 ## Upload Limit
 
 `Server` has size limits for data submitted by clients, controlled by two main configuration parameters:
@@ -124,6 +134,4 @@ server:
         rotateCheckInterval:  "24h"
 ```
 
-For detailed information on the `logger` item, please refer to the section [Logging - Configuration](https://goframe.org/en/docs/core/glog-config.md).
-
-> Page: https://goframe.org/en/docs/web/server-config-file
+For detailed information on the `logger` item, please refer to the section [Logging - Configuration](https://goframe.org/en/docs/core/glog-config).

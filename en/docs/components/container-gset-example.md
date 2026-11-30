@@ -1,3 +1,17 @@
+---
+title: "Set - Usage"
+url: "https://goframe.org/en/docs/components/container-gset-example"
+markdown_url: "https://goframe.org/en/docs/components/container-gset-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 集合类型-gset"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using set types and their basic operation methods in the GoFrame framework, including creating, adding, deleting, and traversing sets, as well as exploring advanced operations such as intersection, difference, union, and complement. In addition, the article also provides detailed explanations on inclusion judgment, set item popping, subset judgment, conditional writing, and demonstrates JSON serialization and deserialization with code examples."
+keywords: ["GoFrame", "GoFrame framework", "set", "gset", "intersection", "difference", "union", "complement", "concurrent safety", "serialization"]
+---
+
 # Set - Usage
 
 ## Basic Usage
@@ -315,13 +329,11 @@ After execution, the terminal output is:
 ```go
 package main
 
-
 import (
        "encoding/json"
        "fmt"
        "github.com/gogf/gf/v2/container/gset"
 )
-
 
 func main() {
        b := []byte(`{"Id":1,"Name":"john","Scores":[100,99,98]}`)
@@ -341,5 +353,3 @@ After execution, the output is:
 ```
 {1 john [100,99,98]}
 ```
-
-> Page: https://goframe.org/en/docs/components/container-gset-example

@@ -1,3 +1,17 @@
+---
+title: "Graceful Restart"
+url: "https://goframe.org/en/docs/web/senior-hot-reload"
+markdown_url: "https://goframe.org/en/docs/web/senior-hot-reload.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Advanced Features"
+published: "2024-11-24"
+updated: "2025-03-08"
+description: "Enable and manage graceful restart features while using the GoFrame framework. This feature allows the WebServer to update or restart without interrupting existing requests, improving service stability and user experience. It supports graceful restart on *nix systems and complete restart on Windows systems, and provides management methods via web and command line. It also demonstrates specific usage examples, including basic usage, HTTPS support, and smooth management in multi-service and multi-port scenarios."
+keywords: ["Graceful Restart", "Hot Reload", "GoFrame", "WebServer", "Service Management", "Framework Support", "Command Line Terminal", "Feature Activation", "Multi-Service Management", "HTTPS Support"]
+---
+
 # Graceful Restart
 
 `Smooth restart` (`hot reload`) means the `WebServer` can restart without interrupting existing request execution. This feature is especially useful during different project version releases. For instance, when needing to release two versions: `A` and `B`, during the execution of `A`, we can directly overwrite `A`'s program with `B` and use the graceful restart feature (using `Web` or `command line`) to seamlessly transition requests to the new version of the service.
@@ -6,12 +20,10 @@ The `GoFrame` framework supports very convenient `web management features`, whic
 
 ## Feature Activation
 
-By default, the graceful restart feature is disabled, and it can be turned on via the `graceful` configuration option. Please refer to the `WebServer` configuration management section for details: [Configuration - File Template](https://goframe.org/en/docs/web/server-config-file-template.md)
-
-**Tip**
-
+By default, the graceful restart feature is disabled, and it can be turned on via the `graceful` configuration option. Please refer to the `WebServer` configuration management section for details: [Configuration - File Template](https://goframe.org/en/docs/web/server-config-file-template)
+:::tip
 Currently, the graceful restart feature requires randomly opening a TCP listening service on a local port for communication and state information exchange between new and old processes.
-
+:::
 ## Notes
 
 - This feature is limited to `*nix` systems (`Linux/Unix/FreeBSD`, etc.), and on `Windows`, it only supports complete restart (requests cannot transition smoothly).
@@ -25,7 +37,7 @@ First, let's look at the management methods involved in the WebServer:
 ```go
 func (s *Server) Restart(newExeFilePath ...string) error
 func (s *Server) Shutdown() error
-func (s *Server) EnableAdmin(pattern ...string)
+func (s *Server) EnableAdmin(pattern ...string) 
 ```
 
 `Restart` is used to restart the service (graceful restart on `*nix` systems, complete restart on `Windows`), `Shutdown` is used to close the service, and `EnableAdmin` is used to register the management page with the specified routing rules. The default address is `/debug/admin` (we can specify a private management address or use middleware to authenticate the page).
@@ -79,11 +91,19 @@ We test graceful restart through the following steps:
 
 1. Visit [http://127.0.0.1:8199/pid](http://127.0.0.1:8199/pid) to view the current process pid
 
+![](https://goframe.org/markdown/7b28a1e44a96f3410e3e9a6d53a59523.png)
+
 2. Visit [http://127.0.0.1:8199/sleep](http://127.0.0.1:8199/sleep), this page will execute for 10 seconds, used for testing whether the page request execution will be interrupted during a restart
+
+![](https://goframe.org/markdown/1f7d22a5a51104abc7ad80b2181e3fc6.png)
 
 3. Visit [http://127.0.0.1:8199/debug/admin](http://127.0.0.1:8199/debug/admin), which is a WebServer management page registered by default after `s.EnableAdmin`
 
+![](https://goframe.org/markdown/8e54c1d520f7856a88e951e3391e1f3b.png)
+
 4. Then we click the `restart` management link, and the WebServer will immediately smoothly restart (on `*nix` systems)
+
+![](https://goframe.org/markdown/67eeff6f5cd3e726e24dfc17a5128db4.png)
 
 Meanwhile, the terminal will output the following information:
 
@@ -95,6 +115,8 @@ Meanwhile, the terminal will output the following information:
 ```
 
 5. We can observe that during the entire operation, the execution of the `sleep` page was not interrupted, and after waiting a few seconds, when the `sleep` execution is finished, the page output is:
+
+![](https://goframe.org/markdown/e21dfd1e4d9c4cd0a8e4ce042dc5dcaf.png)
 
 6. It can be found that the process pid output on the `sleep` page is different from before, indicating that the request's execution was smoothly taken over by the new process, and the old service process was subsequently destroyed;
 
@@ -205,5 +227,3 @@ kill -SIGTERM process ID
 ## Other Management Methods
 
 Since the `WebServer` of the `GoFrame` framework adopts a singleton design, the corresponding `Server` singleton object can be obtained anywhere through `g.Server(name)`, and then managed using the `Restart` and `Shutdown` methods.
-
-> Page: https://goframe.org/en/docs/web/senior-hot-reload

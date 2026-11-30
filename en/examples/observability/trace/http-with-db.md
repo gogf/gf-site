@@ -1,4 +1,18 @@
-# HTTP with Database
+---
+title: "HTTP with Database"
+url: "https://goframe.org/en/examples/observability/trace/http-with-db"
+markdown_url: "https://goframe.org/en/examples/observability/trace/http-with-db.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / observability / trace / http-with-db"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates comprehensive distributed tracing in HTTP services with database operations using GoFrame and OpenTelemetry. This example showcases end-to-end trace instrumentation from HTTP requests through database queries, automatic database operation tracing including MySQL and Redis operations, trace context propagation through the entire request lifecycle, span relationships between HTTP handlers and database calls, performance monitoring for database queries, and integration with GoFrame's ORM and cache components. Features include full-stack trace visibility, automatic database query instrumentation, slow query detection, connection pool monitoring, cache operation tracing, and production-ready observability. Ideal for monitoring full-stack application performance, debugging database-related issues, optimizing query performance, ensuring end-to-end observability in data-driven applications, and building comprehensive monitoring solutions."
+keywords: ["trace", "http", "database", "goframe"]
+---
+
+# Tracing - HTTP with Database
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/trace/http-with-db
 
@@ -184,5 +198,3 @@ The example demonstrates:
    - Check if server is running: `curl http://localhost:8000/ping`
    - Verify request format matches API specification
    - Check server logs for detailed error messages
-
-> Page: https://goframe.org/en/examples/observability/trace/http-with-db

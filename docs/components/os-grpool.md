@@ -1,3 +1,17 @@
+---
+title: "协程管理-grpool"
+url: "https://goframe.org/docs/components/os-grpool"
+markdown_url: "https://goframe.org/docs/components/os-grpool.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "Go语言中轻量级的协程管理工具grpool，讨论其在高并发下的性能优势和资源复用。通过池化技术，对大量goroutine进行管理，以降低内存占用和优化全局调度，适用于异步任务和内存使用率要求高的场景。"
+keywords: ["GoFrame", "GoFrame框架", "goroutine", "协程池", "高并发", "grpool", "任务队列", "资源管理", "异步执行", "内存优化"]
+---
+
 # 协程管理-grpool
 
 ## 基本介绍
@@ -371,5 +385,3 @@ goroutine:
 ```
 
 可以看到池化过后，执行相同数量的任务， `goroutine` 数量减少很多，相对的内存也降低了一倍以上，CPU时间耗时也勉强可以接受。
-
-> 页面: https://goframe.org/docs/components/os-grpool

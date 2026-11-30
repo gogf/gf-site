@@ -1,3 +1,17 @@
+---
+title: "Modular Design"
+url: "https://goframe.org/en/docs/design/modular"
+markdown_url: "https://goframe.org/en/docs/design/modular.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Framework Design"
+category: "Framework Design"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The principles of software modular design and reuse, with a detailed explanation of principles like Reuse/Release Equivalency, Common Closure Principle, and Common Reuse Principle. Through the GoFrame framework's modular design case study, emphasis is placed on the importance of maintainability and the strategy for balancing module design. Modular design helps improve development efficiency and code quality, ensuring software stability and ease of maintenance."
+keywords: ["Modular Design", "Software Decoupling", "Code Reuse", "GoFrame Framework", "Golang Modules", "Software Development Principles", "Module Reuse", "Compiled Language", "Monorepo Package Design", "Module Aggregation"]
+---
+
 # Modular Design
 
 In this chapter, we will first discuss some design and reuse principles of modularity in software design, and then introduce the modular design of the `GoFrame` framework to better understand the philosophy behind `GoFrame's` modular design.
@@ -33,6 +47,8 @@ You might have experienced integrating module A, but module A depends on modules
 ### Competition Between Reuse Principles
 
 There is a **competition** between the principles of `REP`, `CCP`, and `CRP`. `REP` and `CCP` are **adhesive principles**, which make modules larger, while `CRP` is an **exclusive principle**, which makes modules smaller. Adhering to `REP` and `CCP` while ignoring `CRP` will lead to dependencies on many unused modules and classes, resulting in your module undergoing too many unnecessary releases due to changes in these modules or classes; adhering to `REP` and `CRP` while ignoring `CCP`, because the modules are split too narrowly, a change request might require changing `n` modules, incurring significant costs.
+
+![image](https://goframe.org/markdown/bcfbb9253aefc770b284cc0c67ae68b8.png)
 
 Figure 2. Tension Diagram of Competition Between Module Reuse Principles
 
@@ -88,7 +104,7 @@ For those who have developed slightly complex business projects using `Golang`, 
 - Numerous modules achieving the same functional logic, increasing selection cost
 - Excessive module dependencies affecting a project's overall stability
 - Excessive module dependencies causing confusion over whether to upgrade these modules
-- Modules being scattered in design, lacking a unified structure. Refer to the section: [Unified Framework Design](https://goframe.org/en/docs/design/unified.md)
+- Modules being scattered in design, lacking a unified structure. Refer to the section: [Unified Framework Design](https://goframe.org/en/docs/design/unified)
 
 A case in point from personal experience.
 
@@ -135,6 +151,8 @@ require (
 
 This is not an issue for compiled languages, as **source file downloads at the file level are not directly related to logical coupling between modules**. The root cause of this issue stems from differing perspectives on understanding **compiled languages** versus **interpreted languages**. In the internet age, interpreted languages have thrived, while Golang stands distinctively popular yet unique in this era.
 
+![image](https://goframe.org/markdown/7b9d58a737b0340d95454312801c3c0e.png)
+
 - **Compiled Languages**: (taking static compilation as an example) typically start from the `main` package as the entry point. The compiler automatically analyzes the source code and compiles and processes resources of all logically dependent modules to ultimately generate static binary files for release. Source files, including those of dependent modules (logical dependencies), are used only during the compilation phase and are not directly relied upon for release, such as C/C++, Golang, Rust, etc.
 - **Interpreted Languages**: typically package their own source files (or bytecode) along with the source files (or bytecode) of dependent modules for release, e.g., PHP, Java, NodeJS, Python, etc. In this case, the size of dependent module source code significantly impacts project release. Furthermore, module dependencies encoded in package configuration files result in all specified modules being included during packaging, regardless of logical dependencies. If a module contains 100,000 functions and only one function is utilized, all functions within that module are packed for release, as interpreted languages do not undergo "compile-assemble-link" stages before deployment, requiring full parsing at runtime for both source code and module dependencies. Particularly for those transitioning from PHP/Java to Go, this mindset needs adaptation.
 
@@ -151,12 +169,13 @@ First, they are **foundational modules**, typically residing at the lowest level
 Second, the vast majority of projects (the 80-20 rule) would rely on common foundational modules, which can be considered core modules.
 
 Finally, these modules do not encompass specific **business logic implementations**. Counter-examples include modules related to WeChat official accounts/weapp, CMS/CRM, blockchain, etc., which are specific business logic packages.
-
-**Tip**
-
+:::tip
 A fully accurate assessment of module universality is unattainable. To keep the core concise, the framework adopts a conservative stance and iteratively adjusts based on actual needs.
+:::
 
 Here is a reference for module layering:
+
+![image](https://goframe.org/markdown/f48e08aa60bb126bb41953bcbe98b438.png)
 
 Reference for Module Layering
 
@@ -175,5 +194,3 @@ Doing something less frequently doesn't inherently ensure better quality; there'
 ### 5. Because the framework includes numerous modules, I think the performance of each module is generally not high.
 
 Haha.
-
-> Page: https://goframe.org/en/docs/design/modular

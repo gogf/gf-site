@@ -1,3 +1,17 @@
+---
+title: "General Codec - FAQ"
+url: "https://goframe.org/en/docs/components/encoding-gjson-faq"
+markdown_url: "https://goframe.org/en/docs/components/encoding-gjson-faq.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Encoding & Decoding / 通用编解码-gjson"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The potential issue of loss of large number precision when handling JSON data with the GoFrame framework, along with specific solution example code. By adjusting gjson options, precision loss can be avoided to ensure data accuracy. Additionally, related links are provided for further reference."
+keywords: ["GoFrame", "GoFrame Framework", "JSON", "Encoding", "Decoding", "Large Number Precision", "gjson", "Go Language", "FAQ", "Problem Solving"]
+---
+
 # General Codec - FAQ
 
 ## Precision Loss of Large Numbers in JSON
@@ -53,5 +67,3 @@ The output is:
 ### Related Links
 
 - [https://github.com/gogf/gf/issues/1603](https://github.com/gogf/gf/issues/1603)
-
-> Page: https://goframe.org/en/docs/components/encoding-gjson-faq

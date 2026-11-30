@@ -1,3 +1,17 @@
+---
+title: "ORM Model - Handler"
+url: "https://goframe.org/en/docs/core/gdb-chaining-handler"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-handler.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using ORM chaining operations in the GoFrame framework to implement the Handler feature, examples demonstrate how to reuse common query logic and pagination operations, simplifying code and improving development efficiency. The Handler feature allows developers to define common logic and apply it to database models, achieving a cleaner and more maintainable code structure."
+keywords: ["GoFrame", "GoFrame Framework", "ORM Chaining Operation", "Handler Feature", "Query Example", "Pagination Example", "Code Reuse", "Database Operations", "Go Language", "gdb Library"]
+---
+
 # ORM Model - Handler
 
 The `Handler` feature allows you to easily reuse common logic.
@@ -65,5 +79,3 @@ func Paginate(r *ghttp.Request) func(m *gdb.Model) *gdb.Model {
 m.Handler(Paginate(r)).Scan(&users)
 m.Handler(Paginate(r)).Scan(&articles)
 ```
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-handler

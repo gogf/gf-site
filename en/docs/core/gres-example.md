@@ -1,3 +1,17 @@
+---
+title: "Resource - Examples"
+url: "https://goframe.org/en/docs/core/gres-example"
+markdown_url: "https://goframe.org/en/docs/core/gres-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Resource Management"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "An example of resource management using the GoFrame framework, demonstrating its application in the static service of a WebServer, configuration management, and template engine. By importing resource files, convenient resource management is achieved without extra code setup."
+keywords: ["GoFrame", "GoFrame Framework", "Resource Management", "WebServer", "Static Service", "Configuration Management", "Template Engine", "Resource Files", "Example", "Programming"]
+---
+
 # Resource - Examples
 
 Let's look at a usage example, which demonstrates the use of resource management in the static service, configuration management, and template engine of a `WebServer`.
@@ -103,5 +117,3 @@ Hello GoFrame!
 ```
 
 You can see that the `index.html` static file and the `index.tpl` template file were both accessed successfully.
-
-> Page: https://goframe.org/en/docs/core/gres-example

@@ -1,3 +1,17 @@
+---
+title: "规范路由-常见问题"
+url: "https://goframe.org/docs/web/router-registering-strict-router-faq"
+markdown_url: "https://goframe.org/docs/web/router-registering-strict-router-faq.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 路由管理 / 路由管理-路由注册 / 路由注册-规范路由"
+published: "2024-10-21"
+updated: "2025-08-14"
+description: "在使用GoFrame框架的规范路由下，如何支持同一接口的多种HTTP Method提交方式。在设计RESTful接口时，每个API应有明确的HTTP Method对应，如创建用户、获取用户列表等。如果需要一个接口支持多个HTTP Method，可以通过Meta标签设置。此外，介绍如何使用类型别名让Response结构体的Data字段返回数组形式。"
+keywords: ["GoFrame", "GoFrame框架", "规范路由", "HTTP Method", "RESTful接口", "API设计", "用户接口", "CRUD操作", "Meta标签", "Response结构体"]
+---
+
 # 规范路由-常见问题
 
 ## 在规范路由下，同一接口如何支持多种 `HTTP Method` 提交方式
@@ -30,8 +44,8 @@ type SaveReq struct {
 
 使用类型别名即可。
 
-源码地址：[JSON数组响应](https://goframe.org/examples/httpserver/response-json-array.md)
+源码地址：[JSON数组响应](https://goframe.org/examples/httpserver/response-json-array)
 
 结果示例：
 
-> 页面: https://goframe.org/docs/web/router-registering-strict-router-faq
+![](https://goframe.org/markdown/ad6f068521ad869d5b9c9f4be3f44681.png)

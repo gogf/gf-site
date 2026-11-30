@@ -1,3 +1,17 @@
+---
+title: "Nacos"
+url: "https://goframe.org/en/examples/config/nacos"
+markdown_url: "https://goframe.org/en/examples/config/nacos.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / config / nacos"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates seamless integration of Alibaba Nacos configuration center with GoFrame applications for dynamic configuration management. This example showcases Nacos client initialization and configuration, configuration adapter implementation for GoFrame, dynamic configuration loading and hot-reloading, real-time configuration listening and updates, namespace and group management, error handling and logging, and secure configuration value retrieval. Features include centralized configuration management through Nacos, support for multiple environments and namespaces, automatic configuration refresh without service restart, configuration versioning and rollback, type-safe configuration access, and production-ready monitoring. Ideal for building cloud-native microservices in Alibaba Cloud or on-premises environments requiring dynamic configuration, service discovery, and configuration sharing across distributed systems."
+keywords: ["config", "nacos", "goframe"]
+---
+
 # Nacos
 
 ## `Nacos` Configuration Center Example
@@ -102,5 +116,3 @@ The example showcases the following features:
    ```bash
    go run main.go
    ```
-
-> Page: https://goframe.org/en/examples/config/nacos

@@ -1,3 +1,17 @@
+---
+title: "ORM Senior - RawSQL"
+url: "https://goframe.org/en/docs/core/gdb-senior-raw-sql"
+markdown_url: "https://goframe.org/en/docs/core/gdb-senior-raw-sql.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM高级特性"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using the RawSQL feature of ORM in the GoFrame framework, by employing the gdb.Raw type, you can embed custom SQL fragments in generated SQL statements for more flexible database operations. This document provides a detailed explanation of using RawSQL in Insert, Update, and Select operations, along with examples to ensure the security and flexibility of SQL statements."
+keywords: ["GoFrame", "ORM", "RawSQL", "SQL injection", "gdb.Raw", "data insertion", "data updating", "data querying", "prepared mode", "SQL statement"]
+---
+
 # ORM Senior - RawSQL
 
 Due to the security assurance of `ORM`, all input parameters are executed in a prepared mode at the underlying level to prevent common `SQL` injection risks. In certain scenarios, we expect to embed custom SQL statements in the generated execution SQL statements, then we can use the `RawSQL` feature of `ORM` through the `gdb.Raw` type. Let's look at a few examples.
@@ -67,5 +81,3 @@ After refactoring with `gdb.Raw`:
 // SELECT * FROM `user` WHERE `created_at`<now()
 g.Model("user").WhereLT("created_at", gdb.Raw("now()")).All()
 ```
-
-> Page: https://goframe.org/en/docs/core/gdb-senior-raw-sql

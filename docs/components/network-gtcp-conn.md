@@ -1,3 +1,17 @@
+---
+title: "TCP组件-连接对象"
+url: "https://goframe.org/docs/components/network-gtcp-conn"
+markdown_url: "https://goframe.org/docs/components/network-gtcp-conn.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 网络组件 / TCP组件 / TCP组件-连接对象"
+published: "2024-10-21"
+updated: "2024-11-14"
+description: "此页面介绍了GoFrame框架中的gtcp模块及其提供的TCP连接对象的使用方法。包括如何使用gtcp.Conn进行可靠的TCP通信，处理数据的发送和接收。文中还描述了超时处理机制以及通过简单示例演示如何使用这些功能，展示如何在GoFrame环境下灵活进行网络编程。"
+keywords: ["GoFrame", "GoFrame框架", "gtcp", "TCP通信", "连接对象", "超时处理", "数据写入", "数据读取", "网络编程", "错误重试"]
+---
+
 # TCP组件-连接对象
 
 `gtcp` 模块提供了简便易用的 `gtcp.Conn` 链接操作对象。
@@ -119,7 +133,6 @@ func main() {
     2018-07-11 22:11:19.653 11
     ...
 ```
-
 
 ### 示例2，回显服务
 
@@ -260,10 +273,3 @@ Server: BWS/1.1
 ...
 (略)
 ```
-
-子页面：
-
-- [连接对象-消息包处理](https://goframe.org/docs/components/network-gtcp-conn-package.md)
-- [连接对象-通信开发进阶](https://goframe.org/docs/components/network-gtcp-conn-senior.md)
-
-> 页面: https://goframe.org/docs/components/network-gtcp-conn

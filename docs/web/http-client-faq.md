@@ -1,3 +1,17 @@
+---
+title: "HTTPClient-常见问题"
+url: "https://goframe.org/docs/web/http-client-faq"
+markdown_url: "https://goframe.org/docs/web/http-client-faq.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / HTTPClient"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "解释如何有效使用GoFrame框架中的gclient.Client对象，以提高效率和降低资源使用。包含gclient.Client对象复用的建议以及如何处理非法字符问题，通过示例演示设置正确的ContentType。"
+keywords: ["HTTPClient", "GoFrame", "GoFrame框架", "gclient.Client", "连接池", "高效", "资源使用", "短连接请求", "表单请求", "ContentType"]
+---
+
 # HTTPClient-常见问题
 
 ## 是否需要保存复用创建的 `gclient.Client` 对象
@@ -37,5 +51,3 @@ curl -X POST -H "Content-Type: application/json" localhost:8000/Execute -d '{
     "Password": ""
 }'
 ```
-
-> 页面: https://goframe.org/docs/web/http-client-faq

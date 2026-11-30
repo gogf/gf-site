@@ -1,4 +1,18 @@
-# Multi-Process Example
+---
+title: "Multi-Process Example"
+url: "https://goframe.org/en/examples/observability/trace/processes"
+markdown_url: "https://goframe.org/en/examples/observability/trace/processes.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / observability / trace / processes"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates comprehensive distributed tracing across multiple processes using GoFrame's process management approaches including gcmd and gproc. This example showcases inter-process trace context propagation, process spawning and lifecycle management with tracing, distributed span relationships across process boundaries, trace correlation in multi-process architectures, different process communication patterns with tracing support, and integration with GoFrame's command and process components. Features include multi-process trace visibility, automatic context propagation between processes, parent-child process span relationships, process isolation with trace continuity, production-ready multi-process patterns, and enterprise architecture support. Ideal for building multi-process applications with observability, implementing distributed task processing, monitoring daemon and worker processes, ensuring trace continuity in complex process topologies, and creating scalable multi-process systems with comprehensive tracing."
+keywords: ["trace", "processes", "gcmd", "gproc", "goframe"]
+---
+
+# Multi-Process Tracing Examples
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/trace/processes
 
@@ -143,5 +157,3 @@ Both examples demonstrate:
    - Check Go environment setup
    - Verify GoFrame installation
    - Review application logs
-
-> Page: https://goframe.org/en/examples/observability/trace/processes

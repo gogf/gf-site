@@ -1,12 +1,25 @@
+---
+title: "Redis-高级特性"
+url: "https://goframe.org/docs/components/contrib-nosql-redis-conn"
+markdown_url: "https://goframe.org/docs/components/contrib-nosql-redis-conn.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / NoSQL Redis"
+published: "2024-10-21"
+updated: "2026-01-30"
+description: "在GoFrame框架中使用Redis的Conn对象进行长链接操作，如订阅发布等功能。通过使用连接池获取连接对象进行操作，同时注意连接对象超时问题以及使用后的关闭操作。示例代码展示了通过Conn实现订阅发布模式，程序将在终端打印从Redis Server获取的数据。"
+keywords: ["GoFrame", "GoFrame框架", "Redis", "Conn对象", "订阅发布", "连接池", "长链接", "连接超时", "订阅模式", "发布模式"]
+---
+
 # Redis-高级特性
 
 ## `Conn` 对象
 
 如果需要实现长链接性的 `Redis` 操作（例如订阅发布），那么我们可以使用 `Conn` 方法从连接池中获取一个连接对象，随后使用该连接对象进行操作。但需要注意的是，该连接对象不再使用时，应当显式调用 `Close` 方法进行关闭（丢回连接池）。
-
-**注意**
-
+:::warning
 由于该 `Conn` 是个连接对象，注意该对象存在连接超时的限制，超时和服务端配置有关。
+:::
 
 ### 订阅/发布
 
@@ -88,7 +101,7 @@ import (
 func ExampleUsage(ctx context.Context, redis *gredis.Redis) error {
     // 获取原始客户端
     client := redis.Client()
-
+    
     // 类型断言为 UniversalClient
     universalClient, ok := client.(goredis.UniversalClient)
     if !ok {
@@ -100,18 +113,18 @@ func ExampleUsage(ctx context.Context, redis *gredis.Redis) error {
     pipe.Set(ctx, "key1", "value1", 0)
     pipe.Set(ctx, "key2", "value2", 0)
     pipe.Get(ctx, "key1")
-
+    
     // 执行管道中的所有命令
     results, err := pipe.Exec(ctx)
     if err != nil {
         return err
     }
-
+    
     // 处理结果
     for _, result := range results {
         fmt.Println(result.Val())
     }
-
+    
     return nil
 }
 ```
@@ -123,8 +136,6 @@ func ExampleUsage(ctx context.Context, redis *gredis.Redis) error {
 - **Lua脚本**：执行自定义的 Lua 脚本
 - **高级特性**：访问 go-redis 库的其他高级功能
 
-**提示**
-
+:::tip
 原始客户端的使用需要了解 `github.com/redis/go-redis/v9` 库的相关 API，建议在需要进行高级操作时才使用此方法。
-
-> 页面: https://goframe.org/docs/components/contrib-nosql-redis-conn
+:::

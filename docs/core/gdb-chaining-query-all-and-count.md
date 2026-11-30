@@ -1,3 +1,17 @@
+---
+title: "ORM查询-AllAndCount"
+url: "https://goframe.org/docs/core/gdb-chaining-query-all-and-count"
+markdown_url: "https://goframe.org/docs/core/gdb-chaining-query-all-and-count.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM链式操作 / ORM链式操作-数据查询"
+published: "2024-10-21"
+updated: "2026-01-26"
+description: "该文档介绍了GoFrame框架中从v2.5.0版本开始提供的AllAndCount方法，该方法用于在分页查询场景中同时检索数据记录列表及总数量，简化查询逻辑。通过在查询时忽略Limit/Page操作，AllAndCount方法能够提供一种便捷的方式对数据进行检索和计数。"
+keywords: ["GoFrame", "GoFrame框架", "ORM查询", "AllAndCount", "分页查询", "数据查询", "总数量查询", "v2.5.0", "记录列表", "查询逻辑简化"]
+---
+
 # ORM查询-AllAndCount
 
 ## 基本介绍
@@ -39,5 +53,3 @@ all, count, err := Model("user").Fields("uid", "name").Where("status", "deleted"
 // SELECT COUNT(1) FROM `user` WHERE `status`='deleted'
 all, count, err := Model("user").Fields("uid", "name").Where("status", "deleted").Limit(0, 10).AllAndCount(false)
 ```
-
-> 页面: https://goframe.org/docs/core/gdb-chaining-query-all-and-count

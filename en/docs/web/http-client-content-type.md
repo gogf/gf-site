@@ -1,3 +1,17 @@
+---
+title: "HTTPClient - ContentType"
+url: "https://goframe.org/en/docs/web/http-client-content-type"
+markdown_url: "https://goframe.org/en/docs/web/http-client-content-type.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / HTTPClient"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use HTTPClient in GoFrame framework to customize the request's ContentType. Through different operations like ContentJson and ContentXml, you can set the request's Content-Type to application/json and application/xml respectively. It also provides examples of customizing ContentType, helping developers flexibly set request parameters and encoding methods to meet different API request needs."
+keywords: ["GoFrame", "GoFrame Framework", "HTTPClient", "ContentType", "Json Request", "Xml Request", "Custom ContentType", "PostContent", "url encode", "web request"]
+---
+
 # HTTPClient - ContentType
 
 ## Example 1, Submit `Json` Request
@@ -82,5 +96,3 @@ Submitted parameters are as follows:
 ```
 category=1&sku_id=10000
 ```
-
-> Page: https://goframe.org/en/docs/web/http-client-content-type

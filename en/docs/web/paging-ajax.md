@@ -1,3 +1,17 @@
+---
+title: "Pagination - Ajax Paging"
+url: "https://goframe.org/en/docs/web/paging-ajax"
+markdown_url: "https://goframe.org/en/docs/web/paging-ajax.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Pagination"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Technical details on implementing pagination management using the Ajax method. Unlike traditional pagination, Ajax pagination dynamically retrieves and renders pagination content using Javascript methods for a smoother user experience. The sample code demonstrates how to integrate Ajax pagination functionality in the GoFrame framework, providing a practical backend pagination solution."
+keywords: ["Ajax Pagination", "Pagination Management", "Javascript Pagination", "GoFrame", "GoFrame Framework", "Golang", "Page Rendering", "Front-end Development", "Dynamic Pagination", "Web Development"]
+---
+
 # Pagination - Ajax Paging
 
 The difference between `Ajax` pagination and other pagination methods is that the pagination links are implemented using `Javascript` methods. This `Javascript` method is the pagination method, with fixed parameters for the pagination `URL` address corresponding to the pagination. This `Javascript` method retrieves the pagination content corresponding to the `URL` link via `Ajax` and renders it onto the page.
@@ -63,5 +77,3 @@ function DoAjax(url) {
      });
 }
 ```
-
-> Page: https://goframe.org/en/docs/web/paging-ajax

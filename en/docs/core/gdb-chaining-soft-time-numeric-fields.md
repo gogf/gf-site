@@ -1,3 +1,17 @@
+---
+title: "Time Fields - Integer Fields"
+url: "https://goframe.org/en/docs/core/gdb-chaining-soft-time-numeric-fields"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-soft-time-numeric-fields.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作 / ORM链式操作-时间维护"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "If time fields such as created_at, updated_at, and deleted_at are integer fields, GoFrame's ORM component will automatically recognize and write second-level timestamps. During insertion, created_at is automatically updated, but updates and deletions do not change created_at. The Replace method will update all time fields. In the case of soft deletion, all queries automatically include the condition deleted_at=0."
+keywords: ["GoFrame", "Time Maintenance", "Integer Fields", "created_at", "updated_at", "deleted_at", "Soft Delete", "ORM Component", "Insert", "Update"]
+---
+
 # Time Fields - Integer Fields
 
 Since version `v2.8`, if the time fields `created_at`, `updated_at`, and `deleted_at` are integer fields, the ORM component will automatically recognize and support them, writing **second-level timestamp** values.
@@ -24,24 +38,22 @@ CREATE TABLE IF NOT EXISTS `user_detail` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
 
-
-**Tip**
-
-If you try to test viewing the `SQL` statements executed by `ORM` operations, it's recommended to enable `debug` mode (related documentation: [ORM Senior - Debug Mode](https://goframe.org/en/docs/core/gdb-senior-debugging.md)), the `SQL` statements will be automatically printed to log output.
+:::tip
+If you try to test viewing the `SQL` statements executed by `ORM` operations, it's recommended to enable `debug` mode (related documentation: [ORM Senior - Debug Mode](https://goframe.org/en/docs/core/gdb-senior-debugging)), the `SQL` statements will be automatically printed to log output.
+:::
 
 ## `created_at` Writing Time
 
 When executing the `Insert/InsertIgnore/BatchInsert/BatchInsertIgnore` methods, this time is automatically written. Subsequent update/delete operations will not change the content of the `created_at` field.
 
-**Warning**
-
+:::warning
 It should be noted that the `Replace` method will also update this field because this operation is equivalent to deleting the existing old data and writing a new data record.
-
+:::
 ```go
 // INSERT INTO `user`(`name`,`created_at`,`updated_at`,`deleted_at`) VALUES('john',1731481488,1731481488,0)
 g.Model("user").Data(g.Map{"name": "john"}).Insert()
 
-// INSERT IGNORE INTO `user`(`id`,`name`,`created_at`,`updated_at`,`deleted_at`) VALUES(10000,'john',1731481518,1731481518,0)
+// INSERT IGNORE INTO `user`(`id`,`name`,`created_at`,`updated_at`,`deleted_at`) VALUES(10000,'john',1731481518,1731481518,0) 
 g.Model("user").Data(g.Map{"id": 10000, "name": "john"}).InsertIgnore()
 
 // REPLACE INTO `user`(`id`,`name`,`created_at`,`updated_at`,`deleted_at`) VALUES(10000,'john',1731481747,1731481747,0)
@@ -73,10 +85,9 @@ You can see that when the `deleted_at` field exists in the data table, all query
 
 When executing the `Save/Update` methods, this time is automatically written. It should be noted that the `Replace` method will also update this field because it is equivalent to deleting the existing old data and writing a new data record.
 
-**Info**
-
+:::info
 If the `deleted_at` soft delete field also exists, the update operation statement will also contain the `deleted_at` condition.
-
+:::
 ```go
 // UPDATE `user` SET `name`='john guo',`updated_at`=1731481821 WHERE (`name`='john') AND `deleted_at`=0
 g.Model("user").Data(g.Map{"name" : "john guo"}).Where("name", "john").Update()
@@ -99,6 +110,4 @@ g.Model("user", "u").LeftJoin("user_detail", "ud", "ud.id=u.id").Where("u.id", 1
 
 ## Control the Granularity of Time Writing
 
-The time field value writing in this chapter is by default in seconds-level timestamp. But if we want to control the granularity of time writing such as writing a millisecond-level timestamp, how do we do it? We can use [Time Fields - SoftTimeOption](https://goframe.org/en/docs/core/gdb-chaining-soft-time-option.md).
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-soft-time-numeric-fields
+The time field value writing in this chapter is by default in seconds-level timestamp. But if we want to control the granularity of time writing such as writing a millisecond-level timestamp, how do we do it? We can use [Time Fields - SoftTimeOption](https://goframe.org/en/docs/core/gdb-chaining-soft-time-option).

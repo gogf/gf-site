@@ -1,3 +1,17 @@
+---
+title: "数据校验-可选校验"
+url: "https://goframe.org/docs/core/gvalid-optional-rule"
+markdown_url: "https://goframe.org/docs/core/gvalid-optional-rule.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据校验"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细讲解`GoFrame`框架数据校验组件中的可选校验规则使用方法。当校验规则中不包含`required*`规则时，对于`nil`或空字符串将忽略校验。通过空字符串、空指针属性、空整型属性和`map`传参四个实际代码示例，帮助开发者理解可选校验的处理逻辑及注意事项，需要特别注意`0`和`false`值仍会被校验。"
+keywords: ["GoFrame", "GoFrame框架", "数据校验", "可选校验", "校验规则", "示例", "校验组件", "参数校验", "编程", "GoFrame框架"]
+---
+
 # 数据校验-可选校验
 
 ## 可选校验规则
@@ -152,5 +166,3 @@ func main() {
     },
 }
 ```
-
-> 页面: https://goframe.org/docs/core/gvalid-optional-rule

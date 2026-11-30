@@ -1,13 +1,25 @@
+---
+title: "ORM使用配置-配置文件"
+url: "https://goframe.org/docs/core/gdb-config-file"
+markdown_url: "https://goframe.org/docs/core/gdb-config-file.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM使用配置"
+published: "2024-11-01"
+updated: "2026-01-27"
+description: "使用GoFrame框架的配置组件来管理数据库配置，包括推荐使用的yaml格式配置文件。通过g对象轻松获取数据库操作的单例对象，支持多种数据格式下的配置和简化的连接配置方式，实现集群模式与日志输出功能。"
+keywords: ["GoFrame", "GoFrame框架", "数据库配置", "配置文件", "ORM", "数据库管理", "yaml配置", "数据格式", "集群模式", "日志配置"]
+---
+
 # ORM使用配置-配置文件
 
 我们推荐使用配置组件来管理数据库配置，并使用 `g` 对象管理模块中的 `g.DB("数据库分组名称")` 方法获取数据库操作对象，数据库对象将会自动读取配置组件中的相应配置项，并自动初始化该数据库操作的单例对象。数据库配置管理功能使用的是配置管理组件实现（配置组件采用接口化设计默认使用文件系统实现），同样支持多种数据格式如： `toml/yaml/json/xml/ini/properties`。默认并且推荐的配置文件数据格式为 `yaml`。
 
 ## 简单配置
-
-**提示**
-
+:::tip
 从 `v2.2.0` 版本开始，使用 `link` 进行数据库配置时，数据库组件统一了不同数据库类型的配置格式，以简化配置管理。
-
+:::
 简化配置通过配置项 `link` 指定，格式如下：
 
 ```text
@@ -53,10 +65,9 @@ database:
 | `dm` | ```dm:root:12345678@tcp(127.0.0.1:5236)/test``` | [dm](https://gitee.com/chunanyong/dm) |
 | `gaussdb` | ```gaussdb:root:12345678@tcp(127.0.0.1:5432)/test``` (`v2.10.0+`) | [openGauss-connector-go-pq](https://gitee.com/opengauss/openGauss-connector-go-pq) |
 
-**提示**
-
+:::tip
 更多框架支持的数据库类型请参考： [https://github.com/gogf/gf/tree/master/contrib/drivers](https://github.com/gogf/gf/tree/master/contrib/drivers)
-
+:::
 ## 完整配置
 
 完整的 `config.yaml` 数据库配置项的数据格式形如下：
@@ -94,10 +105,9 @@ database:
     deletedAt: "deleted_at"     # (可选)软删除时间字段名称
     timeMaintainDisabled: false # (可选)是否完全关闭时间更新特性，为true时CreatedAt/UpdatedAt/DeletedAt都将失效
 ```
-
-**备注**
-
+:::note
 使用该配置方式时， **为保证数据库安全，默认底层不支持多行 `SQL` 语句执行**。为了得到更多配置项控制，请参考推荐的`link`简化配置，并了解清楚简化配置项中每个连接参数的功能作用，以及对应驱动的官方额外配置参数。
+:::
 
 配置示例：
 ```yaml
@@ -159,10 +169,7 @@ database:
 ```
 
 其中 `database.logger` 即为 `gdb` 的日志配置，这是一项特殊的配置项，当该配置不存在时，将会使用日志组件的默认配置，
-具体请参考 [日志组件-配置管理](https://goframe.org/docs/core/glog-config.md) 章节。
-
-**注意**
-
+具体请参考 [日志组件-配置管理](https://goframe.org/docs/core/glog-config) 章节。
+:::warning
 需要注意哦：由于 `ORM` 底层都是采用安全的预处理执行方式，提交到底层的 `SQL` 与参数其实是分开的，因此日志中记录的完整 `SQL` 仅作参考方便人工阅读，并不是真正提交到底层的 `SQL` 语句。
-
-> 页面: https://goframe.org/docs/core/gdb-config-file
+:::

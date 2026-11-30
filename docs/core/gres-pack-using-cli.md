@@ -1,6 +1,20 @@
+---
+title: "资源管理-工具打包"
+url: "https://goframe.org/docs/core/gres-pack-using-cli"
+markdown_url: "https://goframe.org/docs/core/gres-pack-using-cli.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 资源管理"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细介绍如何使用`GoFrame`框架的`gf`命令行工具进行资源文件打包。通过`gf pack`命令可将项目的`config`、`public`、`template`等目录打包成`Go`文件，生成的文件会通过`gres.Add`方法将压缩后的`BASE64`字符串资源添加到默认资源管理器。详细讲解在`boot`包中引入`packed`资源包的正确顺序，以及在`main`包中引入`boot`包的方式。提供了`gres.Dump()`方法来打印资源文件列表以便验证打包结果。"
+keywords: ["GoFrame", "GoFrame框架", "gf命令行工具", "资源打包", "gres模块", "Go文件生成", "项目目录结构", "资源管理", "命令行工具", "Goland IDE"]
+---
+
 # 资源管理-工具打包
 
-我们可以通过`gf`命令行工具的`pack`命令实现对任意文件/目录的打包，关于`gf`命令行工具的安装和使用具体请查看[资源打包-pack](https://goframe.org/docs/cli/pack.md)章节。由于通过命令行工具进行打包比较简便，因此也是推荐的打包方式。
+我们可以通过`gf`命令行工具的`pack`命令实现对任意文件/目录的打包，关于`gf`命令行工具的安装和使用具体请查看[资源打包-pack](https://goframe.org/docs/cli/pack)章节。由于通过命令行工具进行打包比较简便，因此也是推荐的打包方式。
 
 ## `gf pack`生成`Go`文件
 
@@ -89,5 +103,3 @@ import (
 ```
 
 需要注意的是，在使用资源管理器中的资源文件时，需要严格按照其路径进行检索获取。
-
-> 页面: https://goframe.org/docs/core/gres-pack-using-cli

@@ -1,3 +1,17 @@
+---
+title: "Session - Storage Interface"
+url: "https://goframe.org/en/docs/web/session-storage"
+markdown_url: "https://goframe.org/en/docs/web/session-storage.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Session"
+published: "2024-11-24"
+updated: "2025-02-27"
+description: "Developing Session-Storage interfaces using the gsession component in the GoFrame framework. The built-in Storage implementation within the component can meet the needs of most business scenarios. Developers can also customize session storage according to specific cases. The article describes in detail the definition of the Storage interface and its invocation timing. To improve session performance, it is recommended to use the gmap container type. This guide will help developers better implement and optimize storage interfaces."
+keywords: ["GoFrame", "GoFrame Framework", "gsession", "Session-Storage", "custom storage", "interface development", "Storage interface", "TTL", "gmap", "session management"]
+---
+
 # Session - Storage Interface
 
 In most scenarios, the common `Storage` implementations provided by the built-in `gsession` component are sufficient to meet requirements. If there are special scenarios that require the customization of `Storage`, it is certainly supported, as the functionality of `gsession` is designed with interfaces in mind.
@@ -62,6 +76,4 @@ The timing of each method's invocation is explained in detail within the comment
 ## Considerations
 
 - In the `Storage` interface, not all interface methods need to be implemented. Developers only need to implement some interfaces according to the specific invocation timing required by their business needs.
-- To enhance the execution performance of `Session`, the interface uses the `gmap.StrAnyMap` container type. During development, you can refer to this section: [Map](https://goframe.org/en/docs/components/container-gmap.md)
-
-> Page: https://goframe.org/en/docs/web/session-storage
+- To enhance the execution performance of `Session`, the interface uses the `gmap.StrAnyMap` container type. During development, you can refer to this section: [Map](https://goframe.org/en/docs/components/container-gmap)

@@ -1,9 +1,22 @@
+---
+title: "Request - Parameters"
+url: "https://goframe.org/en/docs/web/request-parameters"
+markdown_url: "https://goframe.org/en/docs/web/request-parameters.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Request Input"
+published: "2024-11-24"
+updated: "2025-03-03"
+description: "In applications built with the GoFrame framework, complex parameter transmission is achieved through Query or Form parameters. The document details the submission formats and server-side parsing methods for parameters with the same name, array parameters, and Map parameters, along with code examples. It is recommended to manage and maintain complex parameter transmission using JSON data encoding whenever possible."
+keywords: ["GoFrame", "GoFrame Framework", "Complex Parameters", "Request Input", "Query Parameters", "Form Parameters", "JSON Data", "HTTP Server", "Array Parameters", "Map Parameters"]
+---
+
 # Request - Parameters
 
-**Tip**
-
+:::tip
 The parameters in this chapter are aimed at traditional `Query` or `Form` parameter transmission. As these methods are not elegantly managed and maintained for complex parameters, we recommend using `JSON` data encoding for management and maintenance whenever encountering complex parameter transmission scenarios.
-
+:::
 ## Parameters
 
 The `ghttp.Request` object supports intelligent parameter type parsing (irrespective of request submission method and type). Below are examples of submitted parameters and the corresponding server-side variable types:
@@ -67,11 +80,9 @@ func main() {
 ```
 
 After execution, when accessing [http://127.0.0.1:8199/?array\[\]=john&array\[\]=smith](http://127.0.0.1:8199/?array[]=john&array[]=smith), the returned value will be `["john","smith"]`.
-
-**Warning**
-
+:::warning
 Note: If the passed parameters contain brackets and **index numbers**, the parameters will be converted into a `map` according to the previously introduced rules for converting complex parameters. For example, `array[0]=john&array[1]=smith` will be converted to `map{"0":"john","1":"smith"}`.
-
+:::
 ## `Map` Parameters
 
 `Map` parameters are submitted in the format: `k[a]=m&k[b]=n`, and support multi-level `Map`, for example: `k[a][a]=m&k[a][b]=n`.
@@ -101,5 +112,3 @@ Let's try a multi-level `Map`. Manually visit the following address:
 [http://127.0.0.1:8199/?map\[user1\]\[id\]=1&map\[user1\]\[name\]=john&map\[user2\]\[id\]=2&map\[user2\]\[name\]=smith](http://127.0.0.1:8199/?map[user1][id]=1&map[user1][name]=john&map[user2][id]=2&map[user2][name]=smith)
 
 The returned value will be `{"user1":{"id":"1","name":"john"},"user2":{"id":"2","name":"smith"}}`.
-
-> Page: https://goframe.org/en/docs/web/request-parameters

@@ -1,3 +1,17 @@
+---
+title: "下载与使用"
+url: "https://goframe.org/quick/install"
+markdown_url: "https://goframe.org/quick/install.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "快速开始"
+category: "快速开始"
+published: "2024-11-04"
+updated: "2025-02-14"
+description: "GoFrame框架的快速开始指南。GoFrame是一款模块化、低耦合设计的开发框架，包含常用基础组件和开发工具，适用于完整业务项目和独立组件库。内容涵盖GoFrame的下载与安装、运行基本操作，并介绍如何开发简易Web Server接口应用。"
+keywords: ["GoFrame", "GoFrame框架", "安装GoFrame", "模块化框架", "低耦合设计", "Web Server接口开发", "Go语言环境", "项目框架", "基础组件", "HTTP Server"]
+---
+
 # 下载与使用
 
 大家好，欢迎访问 `GoFrame` 框架的快速开始章节！
@@ -5,12 +19,12 @@
 
 我们本章节从框架的下载安装使用开始，到指导大家完成一个较完善的`Web Server`接口开发。
 
-**说明**
-
-如果您还未准备好`Go`开发环境，建议您在进一步开始之前，先查阅环境安装文档：[环境安装](https://goframe.org/docs/install-go.md)
+:::info
+如果您还未准备好`Go`开发环境，建议您在进一步开始之前，先查阅环境安装文档：[环境安装](https://goframe.org/docs/install-go)
 了解一些基础的`Go`语言知识再进行下一步。
 
 如果您在快速开始的任何章节中遇到任何问题，欢迎在评论区留言💬，我们将尽可能及时为您提供解答🌟🌟。
+:::
 
 ## 限制
 
@@ -60,5 +74,3 @@ Hello GoFrame: v2.8.3
 恭喜您！这表示您已经成功引用了`GoFrame`到当前项目中。
 
 下一步，我们将使用`GoFrame`开发一个简单的`HTTP Server`服务。
-
-> 页面: https://goframe.org/quick/install

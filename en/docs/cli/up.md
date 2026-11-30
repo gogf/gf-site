@@ -1,9 +1,22 @@
+---
+title: "Version Upgrade"
+url: "https://goframe.org/en/docs/cli/up"
+markdown_url: "https://goframe.org/en/docs/cli/up.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Development Tools"
+category: "Development Tools"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use the GoFrame framework's gf up command for version upgrades. The gf up command can update both the main framework and the CLI tool versions and automatically fix incompatible code changes during the upgrade process. This article provides detailed usage, command options, and examples to help users complete the upgrade process safely and efficiently."
+keywords: ["GoFrame", "GoFrame Framework", "CLI Tools", "Version Update", "Auto Fix", "Incompatible Changes", "Main Framework", "Community Components", "Command Line Options", "Code Upgrade"]
+---
+
 # Version Upgrade
 
-**Tip**
-
+:::tip
 This command is available starting from framework version `v2.3`.
-
+:::
 ## Usage
 
 ```text
@@ -68,5 +81,3 @@ done!
 ## Precautions
 
 Please commit local modifications or back up the directory with `git` before running the command.
-
-> Page: https://goframe.org/en/docs/cli/up

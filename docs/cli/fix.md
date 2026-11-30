@@ -1,9 +1,22 @@
+---
+title: "兼容修复-fix"
+url: "https://goframe.org/docs/cli/fix"
+markdown_url: "https://goframe.org/docs/cli/fix.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "开发工具"
+category: "开发工具"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "GoFrame提供的gf fix命令用于自动修复GoFrame版本升级过程中的代码兼容性问题。该命令从v2.3版本开始提供，可自动检测项目中使用的GoFrame版本，并应用相应的兼容性修复规则，支持重复执行且无副作用。在框架难以保证完全向下兼容时，此命令可有效帮助开发者快速完成代码更新。"
+keywords: ["GoFrame", "GoFrame框架", "兼容修复", "CLI使用", "代码更新", "版本升级", "向下兼容", "gf fix", "命令行工具", "自动修正"]
+---
+
 # 兼容修复-fix
 
-**提示**
-
+:::tip
 该命令从框架 `v2.3` 版本开始提供。
-
+:::
 ## 使用场景
 
 GoFrame框架在版本升级时会尽最大努力保证向下兼容性。当遇到以下情况时，可使用 `gf fix` 命令自动修复兼容性问题：
@@ -40,5 +53,3 @@ OPTION
 - 或对执行目录进行完整备份
 
 该命令会直接修改源代码文件，虽然可重复执行，但建议在有版本控制的情况下使用。
-
-> 页面: https://goframe.org/docs/cli/fix

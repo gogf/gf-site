@@ -1,9 +1,22 @@
+---
+title: "Data Validation - Methods"
+url: "https://goframe.org/en/docs/core/gvalid-funcs"
+markdown_url: "https://goframe.org/en/docs/core/gvalid-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Data Validation"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The data validation function in the GoFrame framework, detailing the use of common validation methods including New, Run, Clone, I18n, Bail, and Ci. Through specific examples, it explains how to effectively use these methods for data validation and provides ways to customize validation rules and error messages to help developers better complete data validation tasks for their applications."
+keywords: ["GoFrame Framework", "Validator", "Data Validation", "Validation Rules", "Custom Validation", "I18N Internationalization", "Field Comparison", "Validation Methods", "Validation Examples", "Error Messages"]
+---
+
 # Data Validation - Methods
 
-**Tip**
-
+:::tip
 The following list of common methods in the document may be delayed compared to new features in the code. For more methods and examples, please refer to the code documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/util/gvalid](https://pkg.go.dev/github.com/gogf/gf/v2/util/gvalid)
-
+:::
 ## `New`
 
 - Description: `New` creates and returns a new object of `Validator`.
@@ -28,7 +41,6 @@ func ExampleNew() {
       // The value `16` must be equal or greater than 18
 }
 ```
-
 
 ## `Run`
 
@@ -88,7 +100,6 @@ func ExampleValidator_Run() {
 }
 ```
 
-
 ## `Clone`
 
 - Description: Clone creates and returns a value copy object of the current Validator.
@@ -118,7 +129,6 @@ func ExampleValidator_Clone() {
       // Check Success!
 }
 ```
-
 
 ## I18n
 
@@ -155,7 +165,6 @@ func ExampleValidator_I18n() {
       // 字段值`16`字段最小值应当为18
 }
 ```
-
 
 ## Bail
 
@@ -201,7 +210,6 @@ func ExampleValidator_Bail() {
 }
 ```
 
-
 ## `Ci`
 
 - Description: The `Ci` method is used to set case-insensitive comparison when requiring value comparison in rules.
@@ -246,7 +254,6 @@ func ExampleValidator_Ci() {
 }
 ```
 
-
 ## Data
 
 - Description: The `Data` method is used to provide data that needs to be jointly validated.
@@ -281,7 +288,6 @@ func ExampleValidator_Data() {
       // The Password2 value `gofra` is not a valid password format
 }
 ```
-
 
 ## Assoc
 
@@ -323,7 +329,6 @@ func ExampleValidator_Assoc() {
 }
 ```
 
-
 ## Rules
 
 - Description: The `Rules` method is used to provide custom validation rules for the current chain operation validation.
@@ -348,7 +353,6 @@ func ExampleValidator_Rules() {
 }
 ```
 
-
 ## `Message`
 
 - Description: The `Messages` method is used to provide custom error messages for the current chain operation validation.
@@ -371,7 +375,6 @@ func ExampleValidator_Messages() {
       // Can not regist, Age is less then 18!
 }
 ```
-
 
 ## RuleFunc
 
@@ -441,7 +444,6 @@ func ExampleValidator_RuleFunc() {
 }
 ```
 
-
 ## RuleFuncMap
 
 - Description: `RuleFuncMap` registers multiple custom validation rule functions to the current `Validator`.
@@ -498,5 +500,3 @@ func ExampleValidator_RuleFuncMap() {
       // Value Length Error!; Pass is not Same!
 }
 ```
-
-> Page: https://goframe.org/en/docs/core/gvalid-funcs

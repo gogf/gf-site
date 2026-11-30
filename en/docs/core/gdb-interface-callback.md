@@ -1,8 +1,22 @@
+---
+title: "ORM Interface - Callback"
+url: "https://goframe.org/en/docs/core/gdb-interface-callback"
+markdown_url: "https://goframe.org/en/docs/core/gdb-interface-callback.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM接口开发"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "When developing ORM interfaces using the GoFrame framework, custom callback handling is used to log or authenticate SQL statements. By implementing and overriding interface methods like DoQuery, DoExec, etc., developers can inject custom logic into the default implementation. The example demonstrates how to customize a MySQL driver to log executed SQL statements and configure gdb to use that driver."
+keywords: ["GoFrame", "ORM Interface", "SQL Statements", "Custom Callback", "Logging", "Authentication Operations", "Database Driver", "MySQL Driver", "gdb Interface", "Framework Override"]
+---
+
 # ORM Interface - Callback
 
 ## Introduction
 
-Custom callback handling is the most common implementation in interface development, where it involves **replacing and modifying** some methods in the interface to inject custom logic into the default implementation of the driver. By referring to the interface relationship diagram ([ORM - Interface](https://goframe.org/en/docs/core/gdb-interface.md)), we understand that all `SQL` statement executions will pass through the `DoQuery`, `DoExec`, or `DoFilter` interfaces. Depending on the requirements, you can **implement and override** the relevant interface methods in the custom driver to achieve the desired functionality.
+Custom callback handling is the most common implementation in interface development, where it involves **replacing and modifying** some methods in the interface to inject custom logic into the default implementation of the driver. By referring to the interface relationship diagram ([ORM - Interface](https://goframe.org/en/docs/core/gdb-interface)), we understand that all `SQL` statement executions will pass through the `DoQuery`, `DoExec`, or `DoFilter` interfaces. Depending on the requirements, you can **implement and override** the relevant interface methods in the custom driver to achieve the desired functionality.
 
 A common use case is to perform **log recording or unified security checks** on `SQL` at the `ORM` lower layer.
 
@@ -71,11 +85,9 @@ func (d *MyDriver) DoCommit(ctx context.Context, in gdb.DoCommitInput) (out gdb.
 ```
 
 We see that a custom driver is registered with a unique name in the package initialization function `init` using `gdb.Register("MyDriver", &MyDriver{})`. We can also override the existing framework `mysql` driver with our own driver using `gdb.Register("mysql", &MyDriver{})`.
-
-**Tip**
-
+:::tip
 The driver name `mysql` is the default name for the framework's `DriverMysql`.
-
+:::
 Since we are using a new driver name `MyDriver`, it is necessary to specify this driver name in the `type` field in the `gdb` configuration. Below is an example configuration:
 
 ```yaml
@@ -87,5 +99,3 @@ database:
 ## Notes
 
 In the implementation of interface methods, use the `Link` input object parameter to operate on the database. Using the `g.DB` method to get a database object for operations may lead to deadlock issues.
-
-> Page: https://goframe.org/en/docs/core/gdb-interface-callback

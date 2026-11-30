@@ -1,3 +1,17 @@
+---
+title: "命令管理-基本概念"
+url: "https://goframe.org/docs/core/gcmd-intro"
+markdown_url: "https://goframe.org/docs/core/gcmd-intro.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 命令管理"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细讲解命令行管理中参数(`Argument`)和选项(`Option`)的基本概念及区别，阐述参数的顺序性、选项的无序性及命名规则。介绍`gcmd`组件对选项位置的灵活支持、等号连接符的使用以及默认解析规则，帮助开发者理解命令行输入的解析机制。"
+keywords: ["GoFrame", "GoFrame框架", "命令行参数", "选项管理", "参数和选项", "命令行解析", "gcmd组件", "命令行优化", "选项位置", "gf命令"]
+---
+
 # 命令管理-基本概念
 
 ## 基本概念
@@ -59,5 +73,3 @@ gf build main.go -a amd64 -o linux -n app -yes
 
 - `gf`/ `build`/ `main.go` 是参数，索引分别为 `0`, `1`, `2。`
 - `a`/ `o`/ `n`/ `yes` 将会被解析为选项，并且 `yes` 为无数据选项。
-
-> 页面: https://goframe.org/docs/core/gcmd-intro

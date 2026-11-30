@@ -1,8 +1,22 @@
+---
+title: "日志组件-文件目录"
+url: "https://goframe.org/docs/core/glog-file-folder"
+markdown_url: "https://goframe.org/docs/core/glog-file-folder.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 日志组件"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "介绍`GoFrame`框架日志组件中如何设置日志文件的名称和输出目录。通过`SetFile`方法可以自定义日志文件名称格式，支持`gtime`时间格式变量，方便按日期分割日志文件。通过`SetPath`方法可以指定日志输出目录，利用`gfpool`文件指针池实现高效的文件写入操作。默认日志文件名称格式为`YYYY-MM-DD.log`，目录不存在时会自动递归创建。"
+keywords: ["GoFrame", "日志组件", "文件目录", "日志文件", "SetFile方法", "gtime时间格式", "链式操作", "SetPath方法", "gfpool文件指针池", "日志目录"]
+---
+
 # 日志组件-文件目录
 
 ## 日志文件
 
-默认情况下，日志文件名称以当前时间日期命名，格式为`YYYY-MM-DD.log`，我们可以使用`SetFile`方法来设置文件名称的格式，并且文件名称格式支持[时间管理-gtime](https://goframe.org/docs/components/os-gtime.md)时间格式。简单示例：
+默认情况下，日志文件名称以当前时间日期命名，格式为`YYYY-MM-DD.log`，我们可以使用`SetFile`方法来设置文件名称的格式，并且文件名称格式支持[时间管理-gtime](https://goframe.org/docs/components/os-gtime)时间格式。简单示例：
 
 ```go
 package main
@@ -92,5 +106,3 @@ func main() {
 ```
 
 当通过`SetPath`设置日志的输出目录，如果目录不存在时，将会递归创建该目录路径。可以看到，执行`Println`之后，在`/tmp`下创建了日志目录`glog`，并且在其下生成了日志文件。同时，我们也可以看见日志内容不仅输出到了文件，默认情况下也输出到了终端，我们可以通过`SetStdoutPrint(false)`方法来关闭终端的日志输出，这样日志内容仅会输出到日志文件中。
-
-> 页面: https://goframe.org/docs/core/glog-file-folder

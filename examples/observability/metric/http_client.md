@@ -1,4 +1,18 @@
-# HTTP客户端
+---
+title: "HTTP客户端"
+url: "https://goframe.org/examples/observability/metric/http_client"
+markdown_url: "https://goframe.org/examples/observability/metric/http_client.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / observability / metric / http_client"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "演示在GoFrame中使用OpenTelemetry和Prometheus收集全面的HTTP客户端指标以监控出站HTTP请求。本示例展示了自动HTTP客户端埋点、请求持续时间直方图、按状态码和方法分类的请求计数指标、错误率跟踪、连接池指标、以及重试尝试监控。主要功能包括:无需代码更改的自动指标收集、详细的请求/响应属性、与GoFrame HTTP客户端集成、可自定义的指标标签、Prometheus导出器配置、生产级可观测性模式。非常适合监控外部API调用、跟踪HTTP客户端性能、调试连接问题、分析请求模式、以及确保微服务架构中出站HTTP通信的可靠性。通过本示例可以学习如何监控HTTP客户端、分析外部依赖、以及优化API调用性能。"
+keywords: ["指标", "http客户端", "prometheus", "opentelemetry", "goframe"]
+---
+
+# 指标收集 - HTTP客户端
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/metric/http_client
 
@@ -58,7 +72,7 @@ Github Source: https://github.com/gogf/examples/tree/main/observability/metric/h
    ```bash
    # 使用curl
    curl http://localhost:8000/metrics
-
+   
    # 或在浏览器中打开
    http://localhost:8000/metrics
    ```
@@ -67,10 +81,10 @@ Github Source: https://github.com/gogf/examples/tree/main/observability/metric/h
    ```text
    # HELP goframe_http_client_request_duration_seconds HTTP请求的持续时间
    goframe_http_client_request_duration_seconds_bucket{method="GET",status="200",url="https://goframe.org",le="0.1"} 1
-
+   
    # HELP goframe_http_client_requests_total HTTP请求的总数
    goframe_http_client_requests_total{method="GET",status="200",url="https://goframe.org"} 1
-
+   
    # HELP goframe_http_client_response_size_bytes HTTP响应的大小
    goframe_http_client_response_size_bytes{method="GET",status="200",url="https://goframe.org"} 12345
    ```
@@ -106,5 +120,3 @@ Github Source: https://github.com/gogf/examples/tree/main/observability/metric/h
    url := `https://goframe.org`
    content := g.Client().GetContent(ctx, url)  // 发起HTTP GET请求
    ```
-
-> 页面: https://goframe.org/examples/observability/metric/http_client

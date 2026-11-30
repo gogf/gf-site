@@ -1,4 +1,18 @@
-# MVC开发实例
+---
+title: "MVC开发实例"
+url: "https://goframe.org/docs/practices/mvc-demo-chat"
+markdown_url: "https://goframe.org/docs/practices/mvc-demo-chat.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / practices / mvc-demo-chat"
+published: "2026-02-11"
+updated: "2026-02-11"
+description: "基于GoFrame v2.10.0 MVC模式构建的实时聊天应用，展示WebSocket双向通信、会话管理、HTML模板渲染、昵称唯一性验证和消息限流等功能。"
+keywords: ["GoFrame", "MVC模式", "WebSocket", "实时聊天", "会话管理", "模板引擎", "HTML渲染", "WebSocket聊天", "消息广播", "昵称验证", "限流", "消息节流", "并发安全", "缓存管理", "前后端集成", "全栈应用", "Go Web框架", "交互式应用", "用户管理", "实时通信"]
+---
+
+# MVC开发示例
 
 Github Source: https://github.com/gogf/examples/tree/main/practices/mvc-demo-chat
 
@@ -288,5 +302,3 @@ logger:
 - **JavaScript**：`WebSocket`客户端逻辑和`DOM`操作
 - **Images**：图标和头像
 - **Plugins**：第三方前端库
-
-> 页面: https://goframe.org/docs/practices/mvc-demo-chat

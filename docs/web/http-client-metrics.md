@@ -1,3 +1,17 @@
+---
+title: "HTTPClient-监控指标"
+url: "https://goframe.org/docs/web/http-client-metrics"
+markdown_url: "https://goframe.org/docs/web/http-client-metrics.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / HTTPClient"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "HTTP客户端的监控指标功能，默认情况下是关闭状态，以免影响性能。它提供了多种指标供用户参考，如请求执行的时间开销、连接创建时间以及请求的字节总大小等，只有在metric特性全局开启时才会启用这些指标，帮助用户更好地进行性能分析。"
+keywords: ["HTTP客户端", "监控指标", "性能优化", "请求时间", "GoFrame", "连接时间", "请求总数", "请求大小", "GoFrame框架", "返回大小"]
+---
+
 # HTTPClient-监控指标
 
 `HTTP` 客户端支持监控指标能力，默认是关闭的不影响性能，只有在 `metric` 特性全局开启时该组件才会默认开启监控指标计算和生成功能。
@@ -24,5 +38,3 @@
 | `http.response.status_code` | 处理返回的 `HTTP` 状态码。 | `200` |
 | `url.schema` | 使用的请求协议。 | `http`<br />`https` |
 | `network.protocol.version` | 请求协议版本。 | `1.0`<br />`1.1` |
-
-> 页面: https://goframe.org/docs/web/http-client-metrics

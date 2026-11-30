@@ -1,3 +1,17 @@
+---
+title: "Time Fields - Intro"
+url: "https://goframe.org/en/docs/core/gdb-chaining-soft-time-example"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-soft-time-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作 / ORM链式操作-时间维护"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "This article introduces the basic methods for managing database time fields using the GoFrame framework, including the mechanisms for writing and updating fields like created_at, updated_at, and deleted_at, and the impact of soft delete features on query and update operations. It also demonstrates methods for join queries and ignoring time features with Unscoped. Through these examples, you can effectively manage soft deletion and timestamps, ensuring the accuracy of database records."
+keywords: ["GoFrame", "Time Maintenance", "Soft Delete", "created_at", "updated_at", "deleted_at", "Database Operations", "Join Query", "Unscoped", "Time Fields"]
+---
+
 # Time Fields - Intro
 
 In the following examples, it is assumed that the sample data tables include the fields `created_at`, `updated_at`, and `deleted_at`, and that the field type is `datetime`.
@@ -22,20 +36,17 @@ CREATE TABLE IF NOT EXISTS `user_detail` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
 
-
-**Tip**
-
+:::tip
 - If you choose to use the time field type, you need to set the field to allow `NULL`, so that soft delete can take effect.
-- If you try to test and view the `SQL` statements executed by `ORM` operations, it is recommended to enable `debug` mode (related document: [ORM Senior - Debug Mode](https://goframe.org/en/docs/core/gdb-senior-debugging.md)), and `SQL` statements will be automatically printed to the log output.
+- If you try to test and view the `SQL` statements executed by `ORM` operations, it is recommended to enable `debug` mode (related document: [ORM Senior - Debug Mode](https://goframe.org/en/docs/core/gdb-senior-debugging)), and `SQL` statements will be automatically printed to the log output.
+:::
 
 ## `created_at` Writing Time
 
 This time is automatically written when executing the `Insert/InsertIgnore/BatchInsert/BatchInsertIgnore` methods, and subsequent update/delete operations will not change the content of the `created_at` field.
-
-**Warning**
-
+:::warning
 It should be noted that the `Replace` method will also update this field, as this operation is equivalent to deleting the existing old data and writing a new record.
-
+:::
 ```go
 // INSERT INTO `user`(`name`,`created_at`,`updated_at`) VALUES('john', `2020-06-06 21:00:00`, `2020-06-06 21:00:00`)
 g.Model("user").Data(g.Map{"name": "john"}).Insert()
@@ -71,11 +82,9 @@ As you can see, when the `deleted_at` field exists in the data table, all query 
 ## `updated_at` Updating Time
 
 This time is automatically written when executing the `Save/Update` methods.
-
-**Warning**
-
+:::warning
 It should be noted that the `Replace` method will also update this field, as this operation is equivalent to deleting the existing old data and writing a new record.
-
+:::
 ```go
 // UPDATE `user` SET `name`='john guo',`updated_at`='2020-06-06 21:00:00' WHERE name='john' AND `deleted_at` IS NULL
 g.Model("user").Data(g.Map{"name" : "john guo"}).Where("name", "john").Update()
@@ -107,5 +116,3 @@ g.Model("user").Unscoped().Where("id>?", 1).All()
 // SELECT * FROM `user` AS `u` LEFT JOIN `user_detail` AS `ud` ON (ud.id=u.id) WHERE u.id=10 LIMIT 1
 g.Model("user", "u").LeftJoin("user_detail", "ud", "ud.id=u.id").Where("u.id", 10).Unscoped().One()
 ```
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-soft-time-example

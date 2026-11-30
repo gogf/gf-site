@@ -1,3 +1,17 @@
+---
+title: "通用编解码-对象创建"
+url: "https://goframe.org/docs/components/encoding-gjson-creation"
+markdown_url: "https://goframe.org/docs/components/encoding-gjson-creation.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 编码解码 / 通用编解码-gjson"
+published: "2024-10-21"
+updated: "2024-11-13"
+description: "使用GoFrame框架的gjson模块创建Json对象。支持多种数据格式如JSON、XML等，并提供了New和Load*方法供使用者调用。详细展示了通过JSON、XML和结构体对象创建Json对象的方法，并提供了示例代码帮助开发者理解和应用。"
+keywords: ["GoFrame", "GoFrame框架", "gjson", "对象创建", "JSON", "XML", "数据格式", "结构体对象", "Go开发", "数据解析"]
+---
+
 # 通用编解码-对象创建
 
 `gjson` 模块除了最基础支持的 `JSON` 数据格式创建 `Json` 对象，还支持常用的数据格式内容创建 `Json` 对象。支持的数据格式为： `JSON`, `XML`, `INI`, `YAML`, `TOML`, `PROPERTIES`。此外，也支持直接通过 `struct` 对象创建 `Json` 对象。
@@ -99,7 +113,6 @@ fmt.Println(j.Get("Title"))
     fmt.Println(j.Get("doc.score"))
 ```
 
-
 #### 通过 `LoadContent` 创建
 
 ```go
@@ -111,5 +124,3 @@ fmt.Println(j.Get("score"))
 // john
 // 100
 ```
-
-> 页面: https://goframe.org/docs/components/encoding-gjson-creation

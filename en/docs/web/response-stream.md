@@ -1,3 +1,17 @@
+---
+title: "Response - Streaming"
+url: "https://goframe.org/en/docs/web/response-stream"
+markdown_url: "https://goframe.org/en/docs/web/response-stream.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Response Output"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Implement HTTP streaming data returns using the GoFrame framework, suitable for framework versions less than v2.4 and above. Achieve efficient streaming data transmission with simplified code, applicable for scenarios requiring long connections and continuous data updates, and provides notices and references."
+keywords: ["GoFrame", "GoFrame Framework", "HTTP Streaming Data Return", "Streaming Data", "v2.4", "SSE", "Data Return", "Stream Processing", "Event Stream", "Go Language"]
+---
+
 # Response - Streaming
 
 We can easily implement HTTP streaming data return.
@@ -81,6 +95,8 @@ func main() {
 
 After execution, visiting [http://127.0.0.1:8999/](http://127.0.0.1:8999/) shows data continuously returned to the caller in a streaming manner.
 
+![](https://goframe.org/markdown/1a8b7fecfb331ebe454633ac06b27592.png)
+
 ## Precautions
 
 - If used in a controller, the `Request` object can be acquired through the `g.RequestFromCtx(ctx)` method.
@@ -89,5 +105,3 @@ After execution, visiting [http://127.0.0.1:8999/](http://127.0.0.1:8999/) shows
 ## References
 
 [Server-Sent Events (SSE)](https://www.ruanyifeng.com/blog/2017/05/server-sent_events.html)
-
-> Page: https://goframe.org/en/docs/web/response-stream

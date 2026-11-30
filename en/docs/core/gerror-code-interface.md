@@ -1,3 +1,17 @@
+---
+title: "Error Code - Interface"
+url: "https://goframe.org/en/docs/core/gerror-code-interface"
+markdown_url: "https://goframe.org/en/docs/core/gerror-code-interface.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Error Handling / 错误处理-错误码特性"
+published: "2024-11-24"
+updated: "2024-12-17"
+description: "The error code interface in the GoFrame framework is used for error handling, primarily describing the interface design and high scalability of the error code component gcode. By implementing the Code interface, developers can customize error codes. The framework provides a default implementation, but developers can also extend and implement their own error code logic as needed."
+keywords: ["GoFrame", "GoFrame Framework", "gcode", "Error Handling", "Error Code Interface", "Interface Definition", "High Scalability", "Error Code Component", "Custom Error Code", "Interface Design"]
+---
+
 # Error Code - Interface
 
 ## Introduction
@@ -60,5 +74,3 @@ The framework provides a default implementation structure for `gcode.Code`. Deve
     ```
 
 If developers find that the framework's default implementation structure for `gcode.Code` does not meet their needs, they can define their own implementation as long as they implement `gcode.Code`.
-
-> Page: https://goframe.org/en/docs/core/gerror-code-interface

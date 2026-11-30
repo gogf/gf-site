@@ -1,3 +1,17 @@
+---
+title: "Redis-使用示例"
+url: "https://goframe.org/docs/components/contrib-nosql-redis-example"
+markdown_url: "https://goframe.org/docs/components/contrib-nosql-redis-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / NoSQL Redis"
+published: "2024-10-21"
+updated: "2026-01-30"
+description: "使用GoFrame框架在Redis中执行基本操作的示例，包括Set/Get、SetEx、HSet/HGetAll和HMSet/HMGet操作。这些代码示例展示了如何通过GoFrame框架的Redis模块进行数据存储和检索，适用于初学者学习如何在GoFrame框架环境中实现Redis功能。本示例同时提醒用户在Redis版本4.0.0及以上中HMSET已弃用，应使用HSET。"
+keywords: ["Redis示例", "GoFrame框架", "NoSQL数据库", "Set操作", "Get操作", "SetEx操作", "HSet操作", "HMSet操作", "HGetAll操作", "HMGet操作"]
+---
+
 # Redis-使用示例
 
 ## `Set/Get` 操作
@@ -30,7 +44,7 @@ func main() {
 
 执行后，终端输出：
 
-```bash 
+```bash  
 value
 ```
 
@@ -189,5 +203,3 @@ func main() {
 `As per Redis 4.0.0, HMSET is considered deprecated. Please use HSET in new code. `
 
 根据 `Redis 4.0.0`， `HMSET` 被视为已弃用。请在新代码中使用 `HSET`。
-
-> 页面: https://goframe.org/docs/components/contrib-nosql-redis-example

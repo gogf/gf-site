@@ -1,3 +1,17 @@
+---
+title: "Process - Tracing"
+url: "https://goframe.org/en/docs/components/os-gproc-tracing"
+markdown_url: "https://goframe.org/en/docs/components/os-gproc-tracing.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System / 进程管理-gproc"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Methods for process management and tracinging using the GoFrame framework. By utilizing the OpenTelemetry specification, it supports cross-process tracinging features, making it very suitable for temporarily running processes. The example code demonstrates how to start a subprocess in the main process and pass trace information, showcasing the powerful capabilities of the GoFrame framework in process management."
+keywords: ["GoFrame", "GoFrame Framework", "Process Management", "Tracing", "OpenTelemetry", "Cross-Process", "Main Process", "Subprocess", "gproc", "os-gproc-tracing"]
+---
+
 # Process - Tracing
 
 ## Introduction
@@ -57,5 +71,3 @@ $ go run main.go
 ```
 
 As you can see, the trace information has been automatically passed to the subprocess.
-
-> Page: https://goframe.org/en/docs/components/os-gproc-tracing

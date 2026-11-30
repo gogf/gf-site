@@ -1,3 +1,17 @@
+---
+title: "ORM查询-Where条件"
+url: "https://goframe.org/docs/core/gdb-chaining-query-where"
+markdown_url: "https://goframe.org/docs/core/gdb-chaining-query-where.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM链式操作 / ORM链式操作-数据查询"
+published: "2024-10-21"
+updated: "2025-03-17"
+description: "GoFrame框架中ORM组件提供的多种条件查询方法，详细阐述了Where、WhereOr、Wheref等方法的使用方式，及它们如何进行条件组合作用。通过示例展示了如何利用这些方法进行复杂数据库查询，并探讨了使用主键查询的优势。"
+keywords: ["GoFrame", "ORM", "查询", "Where条件", "条件查询", "数据库", "条件方法", "Go语言", "数据处理", "GoFrame框架"]
+---
+
 # ORM查询-Where条件
 
 `ORM` 组件提供了一些常用的条件查询方法，并且条件方法支持多种数据类型输入。`Where`条件方法比较多，本章节方法更新可能会不及时，完整的接口列表请参考接口文档：https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb#Model
@@ -35,7 +49,7 @@ func (m *Model) WhereOrNotLike(column string, like interface{}) *Model
 func (m *Model) WhereOrNotIn(column string, in interface{}) *Model
 func (m *Model) WhereOrNotNull(columns ...string) *Model
 
-func (m *Model) WhereExists(subQuery *Model) *Model
+func (m *Model) WhereExists(subQuery *Model) *Model 
 func (m *Model) WhereNotExists(subQuery *Model) *Model
 ```
 
@@ -310,5 +324,3 @@ m := g.Model("auth")
 m.Where("status", g.Slice{}).Where("uid", 1).OmitEmpty().All()
 // SELECT * FROM `auth` WHERE `uid`=1
 ```
-
-> 页面: https://goframe.org/docs/core/gdb-chaining-query-where

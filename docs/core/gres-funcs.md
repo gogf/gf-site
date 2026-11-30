@@ -1,9 +1,22 @@
+---
+title: "资源管理-方法介绍"
+url: "https://goframe.org/docs/core/gres-funcs"
+markdown_url: "https://goframe.org/docs/core/gres-funcs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 资源管理"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "全面介绍`GoFrame`框架资源管理组件`gres`的常用方法。详细讲解`Add`方法用于添加压缩内容到资源对象，`Load`方法用于加载文件数据，`Get`方法返回指定路径文件，`GetWithIndex`用于目录索引文件搜索（适用于`HTTP`静态服务），`GetContent`直接返回文件内容，`Contains`检查资源是否存在，`ScanDir`等方法用于扫描目录中的文件。每个方法都提供了完整的函数签名和实际代码示例，帮助开发者掌握资源管理操作。"
+keywords: ["GoFrame", "资源管理", "方法介绍", "Add", "Load", "Get", "GetWithIndex", "GetContent", "Contains", "ScanDir"]
+---
+
 # 资源管理-方法介绍
 
-**提示**
-
+:::tip
 以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： [https://pkg.go.dev/github.com/gogf/gf/v2/os/gres](https://pkg.go.dev/github.com/gogf/gf/v2/os/gres)
-
+:::
 ## Add
 
 - 说明：`Add`将`content`解压并添加到默认资源对象中。`prefix`是非必要参数，表示存储到当前资源对象中的每个文件的前缀。
@@ -28,7 +41,6 @@ func main() {
 }
 ```
 
-
 ## `Load`
 
 - 说明：`Load`加载、解压并将路径为`path`的文件数据读取到默认资源对象中。`prefix`是非必要参数，表示存储到当前资源对象中的每个文件的前缀。
@@ -52,7 +64,6 @@ func main() {
       }
 }
 ```
-
 
 ## `Get`
 
@@ -87,7 +98,6 @@ func main() {
 }
 ```
 
-
 ## `GetWithIndex`
 
 - 说明： `GetWithIndex` 用给定路径path搜索文件，如果文件是目录，那么它会在这个目录下进行索引文件搜索。 `GetWithIndex` 通常用于http静态文件服务。
@@ -121,7 +131,6 @@ func main() {
 }
 ```
 
-
 ## `GetContent`
 
 - 说明：`GetContent` 在默认资源对象中直接返回路径为 `path` 的内容。
@@ -147,7 +156,6 @@ func main() {
       fmt.Println("Get File Content:", fileContent)
 }
 ```
-
 
 ## `Contains`
 
@@ -177,7 +185,6 @@ func main() {
       }
 }
 ```
-
 
 ## `IsEmpty`
 
@@ -212,7 +219,6 @@ func main() {
 }
 ```
 
-
 ## `ScanDir`
 
 - 说明：`ScanDir` 返回给定路径下的文件，参数 `path` 应该是文件夹类型。参数 `pattern` 支持多个文件名模式，使用 `，` 符号分隔多个模式。如果参数 `recursive` 为 `true`，它会递归地扫描目录。
@@ -242,7 +248,6 @@ func main() {
       }
 }
 ```
-
 
 ## `ScanDirFile`
 
@@ -275,7 +280,6 @@ func main() {
 }
 ```
 
-
 ## `Export`
 
 - 说明：`Export` 将指定路径 `src` 及其所有子文件递归保存到指定的系统路径 `dst`。
@@ -304,7 +308,6 @@ func main() {
 }
 ```
 
-
 ## `Dump`
 
 - 说明：`Dump` 打印默认资源对象的文件。
@@ -330,5 +333,3 @@ func main() {
       gres.Dump()
 }
 ```
-
-> 页面: https://goframe.org/docs/core/gres-funcs

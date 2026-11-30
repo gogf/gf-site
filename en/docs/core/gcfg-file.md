@@ -1,3 +1,17 @@
+---
+title: "Configuration - File"
+url: "https://goframe.org/en/docs/core/gcfg-file"
+markdown_url: "https://goframe.org/en/docs/core/gcfg-file.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Configuration"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "The gcfg component in the GoFrame framework supports multiple configuration file formats such as JSON, XML, YAML, etc., and offers flexible directory configuration and hierarchical access capabilities. It uses an interface-based design, allowing configuration items to be dynamically modified through environment variables and command line parameters. The unique caching mechanism and auto-detect update feature ensure configuration efficiency and real-time capability, making it an ideal choice for configuration management."
+keywords: ["GoFrame", "GoFrame framework", "gcfg", "configuration management", "file configuration", "auto detect update", "directory configuration", "multi-format support", "hierarchical access", "caching mechanism"]
+---
+
 # Configuration - File
 
 The `gcfg` component uses an interface-based design, with the default implementation based on the file system. Supported data file formats include: `JSON/XML/YAML(YML)/TOML/INI/PROPERTIES`. Developers can flexibly choose their familiar configuration file format for configuration management.
@@ -20,9 +34,9 @@ g.Cfg().Get(ctx, "database")
 
 ### Default File Modification
 
-**Tip**
-
+:::tip
 The file can be a specific file name or a complete absolute file path.
+:::
 
 We can modify the default file name in multiple ways:
 
@@ -82,9 +96,9 @@ When the `gcfg` configuration manager initializes, it automatically adds the fol
 
 ### Default Directory Modification
 
-**Warning**
-
+:::warning
 Note that the parameter modified here must be a directory, not a file path.
+:::
 
 We can modify the configuration file search directory of the configuration manager in the following way. The configuration management object will only perform configuration file searches in the specified directory:
 
@@ -134,7 +148,7 @@ It is important to note that this configuration takes effect globally and has a 
 
 ## Hierarchical Access
 
-With the default file system interface implementation, the `gcfg` component supports accessing configuration data by hierarchy. Hierarchical access is specified by the English `.` by default, where the `pattern` parameter is consistent with the `pattern` parameter of [General Codec](https://goframe.org/en/docs/components/encoding-gjson.md). For example, the following configuration (`config.yaml`):
+With the default file system interface implementation, the `gcfg` component supports accessing configuration data by hierarchy. Hierarchical access is specified by the English `.` by default, where the `pattern` parameter is consistent with the `pattern` parameter of [General Codec](https://goframe.org/en/docs/components/encoding-gjson). For example, the following configuration (`config.yaml`):
 
 ```yaml
 server:
@@ -203,5 +217,3 @@ fmt.Println(g.Cfg().MustGet(ctx, "slice").Slice())
 ## Detecting Updates
 
 The configuration manager uses a **caching mechanism**. When a configuration file is read for the first time, it is cached in memory. The next read will directly fetch it from the cache to improve performance. Meanwhile, the configuration manager provides an **auto-detect update mechanism**. When the configuration file is modified externally, the configuration manager can immediately refresh the cached content of the configuration file.
-
-> Page: https://goframe.org/en/docs/core/gcfg-file

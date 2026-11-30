@@ -1,9 +1,22 @@
+---
+title: "Code Layering"
+url: "https://goframe.org/en/docs/design/project-layer"
+markdown_url: "https://goframe.org/en/docs/design/project-layer.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Framework Design"
+category: "Framework Design / 工程开发设计"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "The code layering design of the GoFrame framework, including the MVC design pattern and the 3-tier architecture design. The MVC design pattern is suitable for business scenarios requiring server-side rendered pages, while the 3-tier architecture design emphasizes the idea of high cohesion and low coupling by separating the business logic layer from the data access layer, improving the project's maintainability and flexibility."
+keywords: ["GoFrame Framework", "Code Layering Design", "MVC Design Pattern", "3-Tier Architecture", "Business Logic Layer", "Data Access Layer", "Presentation Layer UI", "Model Definition Layer", "Software Architecture", "Decoupling"]
+---
+
 # Code Layering
 
-**Tip**
-
+:::tip
 The significance of code layering lies in further decoupling program logic, designing data flow and dependency relationships between layers as a unidirectional link, making the system architecture more flexible and extensible.
-
+:::
 ## 1. Introduction
 
 `GoFrame`, as a fully engineered foundational development framework, has its unique framework design concepts. In this chapter, we introduce its code layering design. In the server-side business code layering design pattern, we most commonly see the `MVC` design pattern and the 3-tier architecture design pattern (`3-Tier Architecture`).
@@ -11,6 +24,8 @@ The significance of code layering lies in further decoupling program logic, desi
 ## 2. `MVC` Design Pattern
 
 Let's first review the classic `MVC` design pattern.
+
+![MVC Design Pattern](https://goframe.org/markdown/d90094b0f7ec2edb2220ffc0204a1c2d.png)
 
 Figure 1. MVC Design Pattern
 
@@ -37,9 +52,13 @@ For business scenarios where the business logic isn't particularly complex, `MVC
 
 The GoFrame framework recommends the 3-tier architecture design pattern for code layering (3-Tier Architecture), but with some modifications in specific implementations. 3-tier architecture design effectively embodies the design philosophy of software design being "high cohesion, low coupling."
 
+![](https://goframe.org/markdown/8b93ee429f05737e03dfc58bdfe04905.png)
+
 Figure 2. 3-Tier Architecture Design Pattern
 
 The traditional 3-tier architecture design, as shown above, divides project code into three layers, each with its distinct responsibility boundary. However, in most scenarios, we often see the following layered structure, where the data structure model is further extracted for unified maintenance.
+
+![3-Tier Architecture Design Model](https://goframe.org/markdown/fe9aea78ab05dc6db3b34d021a05ee76.png)
 
 Figure 3. Common 3-Tier Architecture Design Model
 
@@ -65,16 +84,14 @@ It is important to distinguish that the `Model` here is significantly different 
 
 As `MVC` is also a three-tier structure, some might generally categorize `MVC` within the 3-tier architecture design. At face value, this may not seem problematic. However, there are distinctions between the two.
 
+![](https://goframe.org/markdown/2c6cfc087687cca60b1f4d23b78705c4.png)
+
 Figure 4. Comparison between 3-Tier Architecture and MVC
 
 As can be seen, in the 3-tier architecture design, the `UI` presentation layer is equivalent to the `View` and `Controller` layers in `MVC`. Originally, in `MVC`, the logic for these two layers should be relatively "lightweight," so merging them into one layer for unified management is understandable. An essential point is that `Model` in `MVC` is split into `BLL` and `DAL`, separating business logic from data access and decoupling the originally bloated `Model`, beneficial for better project maintenance.
-
-**Tip**
-
+:::tip
 The evolution of software architecture, especially of internet software architecture, is essentially a process of continuously decoupling business logic.
-
+:::
 ## 4. Further Understanding
 
-The concept of code layering is the most fundamental aspect of engineering design. We need to implement the layering idea into practice, specifically refer to: [Project Structure🔥](https://goframe.org/en/docs/design/project-structure.md)
-
-> Page: https://goframe.org/en/docs/design/project-layer
+The concept of code layering is the most fundamental aspect of engineering design. We need to implement the layering idea into practice, specifically refer to: [Project Structure🔥](https://goframe.org/en/docs/design/project-structure)

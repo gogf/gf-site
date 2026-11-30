@@ -1,3 +1,17 @@
+---
+title: "Safe Type - Performance"
+url: "https://goframe.org/en/docs/components/container-gtype-benchmark"
+markdown_url: "https://goframe.org/en/docs/components/container-gtype-benchmark.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 安全类型-gtype"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The performance benchmark results of safe types in the gtype package of the GoFrame framework are presented, analyzing the execution efficiency of different data type methods through detailed test data comparison, providing a reference for Go language developers to enhance data processing capabilities in concurrent programming."
+keywords: ["GoFrame", "GoFrame framework", "benchmark", "performance testing", "safe types", "concurrent programming", "data types", "Go language", "code optimization", "test results"]
+---
+
 # Safe Type - Performance
 
 The benchmark test results are as follows:
@@ -38,5 +52,3 @@ BenchmarkAtomicValue_Load-4   2000000000          0.73 ns/op        0 B/op      
 PASS
 ok   github.com/gogf/gf/v2/container/gtype 49.454s
 ```
-
-> Page: https://goframe.org/en/docs/components/container-gtype-benchmark

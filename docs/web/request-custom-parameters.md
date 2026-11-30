@@ -1,11 +1,23 @@
+---
+title: "请求输入-自定义参数"
+url: "https://goframe.org/docs/web/request-custom-parameters"
+markdown_url: "https://goframe.org/docs/web/request-custom-parameters.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 请求输入"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架中设置和获取自定义请求参数。自定义变量具有最高优先级，可覆盖客户端提交的参数，适用于请求流程中的变量共享。本教程还提供实际代码示例，展示如何在中间件中使用SetParam和GetParam方法来管理请求参数。"
+keywords: ["自定义参数", "请求变量", "参数覆盖", "GoFrame", "变量共享", "中间件", "SetParam", "GetParam", "请求处理", "GoFrame框架"]
+---
+
 # 请求输入-自定义参数
 
 开发者可以在请求中自定义一些变量设置，自定义变量的获取优先级是最高的，可以覆盖原有的客户端提交参数。
-
-**提示**
-
+:::tip
 自定义变量往往也可以做请求流程的变量共享，但是需要注意的是该变量会成为请求参数的一部分，是对业务执行流程公开的变量。
-
+:::
 方法列表：
 
 ```go
@@ -66,5 +78,3 @@ set name
 set site
 GoFrame: https://goframe.org
 ```
-
-> 页面: https://goframe.org/docs/web/request-custom-parameters

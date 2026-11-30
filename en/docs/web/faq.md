@@ -1,3 +1,17 @@
+---
+title: "FAQ"
+url: "https://goframe.org/en/docs/web/faq"
+markdown_url: "https://goframe.org/en/docs/web/faq.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Answer common questions about frequent context cancel errors on the server side when using the GoFrame framework. This error is usually caused by the client actively canceling the request. The article introduces a way to handle this issue through custom middleware, allowing the server to ignore client cancellations and continue execution."
+keywords: ["GoFrame", "GoFrame framework", "context cancel", "Golang", "http server", "client request", "middleware", "NeverDoneCtx", "custom middleware", "error handling"]
+---
+
 # FAQ
 
 ## Frequent `context cancel` Errors on the Server Side
@@ -11,5 +25,3 @@ func MiddlewareNeverDoneCtx(r *Request) {
     r.Middleware.Next()
 }
 ```
-
-> Page: https://goframe.org/en/docs/web/faq

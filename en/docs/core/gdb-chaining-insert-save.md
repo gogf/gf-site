@@ -1,3 +1,17 @@
+---
+title: "ORM Model - Insert/Save"
+url: "https://goframe.org/en/docs/core/gdb-chaining-insert-save"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-insert-save.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Insert, Replace, Save methods usage in GoFrame's ORM chained operations, supporting automatic single or batch data insertion across various database environments. Detailed examples demonstrate how to use these methods with the Data method for data operations."
+keywords: ["ORM Chained Operations", "Data Insertion", "GoFrame", "Insert", "Replace", "Save", "Database", "Batch Operations", "SQL", "RawSQL"]
+---
+
 # ORM Model - Insert/Save
 
 ## Common Methods
@@ -7,7 +21,7 @@
 These chained operation methods are used for data insertion and support automatic single or batch data insertion, with differences as follows:
 
 1. `Insert`
-
+   
     Uses the `INSERT INTO` statement for database insertion. If the inserted data contains a primary key or unique index, it returns failure; otherwise, a new record is inserted.
 
 2. `Replace`
@@ -26,7 +40,7 @@ These chained operation methods are used for data insertion and support automati
     }).OnConflict("id").Save()
     ```
 
-> Some database types do not support `Replace/Save` methods. Refer to the [ORM - Model 🔥](https://goframe.org/en/docs/core/gdb-chaining.md) section for details.
+> Some database types do not support `Replace/Save` methods. Refer to the [ORM - Model 🔥](https://goframe.org/en/docs/core/gdb-chaining) section for details.
 
 These methods need to be used in conjunction with the `Data` method, which is used to pass data parameters for data insertion/updating and other write operations.
 
@@ -151,7 +165,7 @@ g.Model("user").Data(g.List{
 
 ## `RawSQL` Statement Embedding
 
-`gdb.Raw` is a string type whose parameters will be directly embedded as `SQL` fragments into the final `SQL` statement submitted to the underlying database, not automatically converted to string parameter types, nor treated as preprocessed parameters. For more details, refer to the section: [ORM Senior - RawSQL](https://goframe.org/en/docs/core/gdb-senior-raw-sql.md). For example:
+`gdb.Raw` is a string type whose parameters will be directly embedded as `SQL` fragments into the final `SQL` statement submitted to the underlying database, not automatically converted to string parameter types, nor treated as preprocessed parameters. For more details, refer to the section: [ORM Senior - RawSQL](https://goframe.org/en/docs/core/gdb-senior-raw-sql). For example:
 
 ```go
 // INSERT INTO `user`(`id`,`passport`,`password`,`nickname`,`create_time`) VALUES('id+2','john','123456','now()')
@@ -177,5 +191,3 @@ g.Model("user").Data(g.Map{
     "create_time": gdb.Raw("now()"),
 }).Insert()
 ```
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-insert-save

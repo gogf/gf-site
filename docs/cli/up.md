@@ -1,9 +1,22 @@
+---
+title: "框架升级-up"
+url: "https://goframe.org/docs/cli/up"
+markdown_url: "https://goframe.org/docs/cli/up.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "开发工具"
+category: "开发工具"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "GoFrame框架提供的一键升级命令工具，从v2.3版本开始提供。通过gf up命令可以将项目中的GoFrame主框架和社区组件同时升级至最新版本，并且能够智能识别和自动修复版本升级过程中的不兼容代码变更。支持多种升级选项：单独升级框架版本、同时升级CLI工具、开启自动代码修复等。升级前建议git提交或备份代码，以便必要时回滚。该工具特别适合需要频繁更新框架版本的项目，能够大大简化版本迁移和升级流程。"
+keywords: ["GoFrame", "GoFrame框架", "CLI工具", "版本更新", "自动修复", "不兼容变更", "主框架", "社区组件", "命令行选项", "代码升级"]
+---
+
 # 框架升级-up
 
-**提示**
-
+:::tip
 该命令从框架 `v2.3` 版本开始提供。
-
+:::
 ## 使用方式
 
 ```text
@@ -68,5 +81,3 @@ done!
 ## 注意事项
 
 命令执行前请 `git` 提交本地修改内容或执行目录备份。
-
-> 页面: https://goframe.org/docs/cli/up

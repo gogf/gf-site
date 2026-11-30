@@ -1,3 +1,17 @@
+---
+title: "General Codec - Creation"
+url: "https://goframe.org/en/docs/components/encoding-gjson-creation"
+markdown_url: "https://goframe.org/en/docs/components/encoding-gjson-creation.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Encoding & Decoding / 通用编解码-gjson"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using the gjson module of the GoFrame framework to create JSON objects. Supports multiple data formats such as JSON and XML, and provides New and Load* methods for users to call. Demonstrates methods for creating JSON objects from JSON, XML, and struct objects with sample code to help developers understand and apply."
+keywords: ["GoFrame", "GoFrame Framework", "gjson", "Object Creation", "JSON", "XML", "Data Format", "Struct Objects", "Go Development", "Data Parsing"]
+---
+
 # General Codec - Creation
 
 The `gjson` module not only supports creating `Json` objects from the basic `JSON` data format but also supports creating `Json` objects from common data formats. Supported data formats include: `JSON`, `XML`, `INI`, `YAML`, `TOML`, `PROPERTIES`. Additionally, it also supports creating `Json` objects directly from `struct` objects.
@@ -110,5 +124,3 @@ fmt.Println(j.Get("score"))
 // john
 // 100
 ```
-
-> Page: https://goframe.org/en/docs/components/encoding-gjson-creation

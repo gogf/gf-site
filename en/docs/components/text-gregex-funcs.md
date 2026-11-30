@@ -1,9 +1,22 @@
+---
+title: "Regular Expressions - Methods"
+url: "https://goframe.org/en/docs/components/text-gregex-funcs"
+markdown_url: "https://goframe.org/en/docs/components/text-gregex-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Text Processing / 正则表达式-gregex"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using GoFrame framework for regular expression matching, including common methods such as IsMatch, Match, MatchAll, and more, with function definitions and examples. The GoFrame framework is used in various regex processing scenarios for its efficient execution performance. This document provides teaching through specific examples to help you better understand and apply these features."
+keywords: ["GoFrame", "GoFrame framework", "regular expressions", "IsMatch", "Match", "MatchAll", "Quote", "Replace", "ReplaceFunc", "ReplaceFuncMatch", "Split"]
+---
+
 # Regular Expressions - Methods
 
-**Tip**
-
+:::tip
 The following is a list of common methods. Documentation updates may lag behind new code features. For more methods and examples, please refer to the code documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/text/gregex](https://pkg.go.dev/github.com/gogf/gf/v2/text/gregex)
-
+:::
 > When the function name contains `All`, it will continue to search for non-overlapping follow-ups and return a `slice`.
 >
 > When the function name contains `String`, the parameters and return values are `string`, otherwise they are `[]byte`.
@@ -35,7 +48,6 @@ func ExampleIsMatch() {
 }
 ```
 
-
 ## `Match/MatchString`
 
 - Description: Used to match substrings. `Match` only returns the first matching result. Unlike native regex methods, `gregex` wraps `FindSubmatch` to directly return a `slice` of the first sub-pattern result.
@@ -66,7 +78,6 @@ func ExampleMatch() {
       // <nil>
 }
 ```
-
 
 ## `MatchAll/MatchAllString`
 
@@ -128,7 +139,6 @@ func ExampleMatchAllString() {
 }
 ```
 
-
 ## `Quote`
 
 - Description: Escapes specific symbols in the given regular expression.
@@ -149,7 +159,6 @@ func ExampleQuote() {
       // "\[1-9\]\\d\+"
 }
 ```
-
 
 ## `Replace/ReplaceString`
 
@@ -179,7 +188,6 @@ func ExampleReplace() {
       // "hello GoFrame 2021!"
 }
 ```
-
 
 ## `ReplaceFunc/ReplaceStringFunc`
 
@@ -224,7 +232,6 @@ func ExampleReplaceFunc() {
       // <nil>
 }
 ```
-
 
 ## `ReplaceFuncMatch/ReplaceStringFuncMatch`
 
@@ -280,7 +287,6 @@ func ExampleReplaceStringFuncMatch() {
 }
 ```
 
-
 ## `Split`
 
 - Description: Splits the text content using the specified regular expression. Without metacharacters, equivalent to `strings.SplitN`.
@@ -306,7 +312,6 @@ func ExampleSplit() {
       // ]
 }
 ```
-
 
 ## `Validate`
 
@@ -334,5 +339,3 @@ func ExampleValidate() {
       // }
 }
 ```
-
-> Page: https://goframe.org/en/docs/components/text-gregex-funcs

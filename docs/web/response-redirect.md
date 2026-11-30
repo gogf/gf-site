@@ -1,3 +1,17 @@
+---
+title: "数据返回-Redirect"
+url: "https://goframe.org/docs/web/response-redirect"
+markdown_url: "https://goframe.org/docs/web/response-redirect.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 数据返回"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架中使用RedirectTo和RedirectBack方法实现页面跳转功能。通过Location Header实现页面之间的跳转，包括跳转到指定地址和返回到上一页面。本示例演示了如何在本地服务中设置页面重定向，帮助开发者理解HTTP地址处理及Referer Header的应用。"
+keywords: ["GoFrame", "GoFrame框架", "数据返回", "页面跳转", "RedirectTo", "RedirectBack", "Location Header", "网页重定向", "HTTP地址", "Referer Header"]
+---
+
 # 数据返回-Redirect
 
 我们可以通过 `RedirectTo/RedirectBack` 来实现页面之间的跳转，该功能通过 `Location Header` 实现。相关方法：
@@ -60,5 +74,3 @@ func main() {
 ```
 
 运行后，我们通过浏览器访问 [http://127.0.0.1:8199/page](http://127.0.0.1:8199/page) 点击页面的 `back` 连接 ，可以发现点击后页面随后又跳转了回来。
-
-> 页面: https://goframe.org/docs/web/response-redirect

@@ -1,3 +1,17 @@
+---
+title: "时间维护-基本使用"
+url: "https://goframe.org/docs/core/gdb-chaining-soft-time-example"
+markdown_url: "https://goframe.org/docs/core/gdb-chaining-soft-time-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM链式操作 / ORM链式操作-时间维护"
+published: "2024-10-21"
+updated: "2024-11-13"
+description: "本文介绍了使用GoFrame框架管理数据库时间字段的基本方法，包括created_at、updated_at和deleted_at字段的写入和更新机制，以及软删除特性对查询和更新操作的影响，同时展示了联表查询和忽略时间特性Unscoped的方法。通过这些示例，可以有效管理数据的软删除和时间戳，确保数据库记录的准确性。"
+keywords: ["GoFrame", "时间维护", "软删除", "created_at", "updated_at", "deleted_at", "数据库操作", "联表查询", "Unscoped", "时间字段"]
+---
+
 # 时间维护-基本使用
 
 以下的示例中，我们默认示例中的数据表均包含了`created_at`、 `updated_at`、 `deleted_at`这3个字段，并且字段类型为`datetime`。
@@ -22,20 +36,17 @@ CREATE TABLE IF NOT EXISTS `user_detail` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
 
-
-**提示**
-
+:::tip
 - 如果您选择使用时间字段类型，那么您需要将该字段设置为允许为`NULL`，这样软删除才能起作用。
-- 如果您尝试测试查看`ORM`操作执行的`SQL`语句，建议您打开`debug`模式（相关文档：[调试模式](https://goframe.org/docs/core/gdb-senior-debugging.md)），`SQL`语句将会自动打印到日志输出。
+- 如果您尝试测试查看`ORM`操作执行的`SQL`语句，建议您打开`debug`模式（相关文档：[调试模式](https://goframe.org/docs/core/gdb-senior-debugging)），`SQL`语句将会自动打印到日志输出。
+:::
 
 ## `created_at` 写入时间
 
 在执行 `Insert/InsertIgnore/BatchInsert/BatchInsertIgnore` 方法时自动写入该时间，随后的更新/删除操作不会引起`created_at`字段内容的改变。
-
-**注意**
-
+:::warning
 需要注意的是 `Replace` 方法也会更新该字段，因为该操作相当于删除已存在的旧数据并重新写一条数据。
-
+:::
 ```go
 // INSERT INTO `user`(`name`,`created_at`,`updated_at`) VALUES('john', `2020-06-06 21:00:00`, `2020-06-06 21:00:00`)
 g.Model("user").Data(g.Map{"name": "john"}).Insert()
@@ -71,11 +82,9 @@ g.Model("user").Where("id>?", 1).All()
 ## `updated_at` 更新时间
 
 在执行 `Save/Update` 方法时自动写入该时间。
-
-**注意**
-
+:::warning
 需要注意的是 `Replace` 方法也会更新该字段，因为该操作相当于删除已存在的旧数据并重新写一条数据。
-
+:::
 ```go
 // UPDATE `user` SET `name`='john guo',`updated_at`='2020-06-06 21:00:00' WHERE name='john' AND `deleted_at` IS NULL
 g.Model("user").Data(g.Map{"name" : "john guo"}).Where("name", "john").Update()
@@ -107,5 +116,3 @@ g.Model("user").Unscoped().Where("id>?", 1).All()
 // SELECT * FROM `user` AS `u` LEFT JOIN `user_detail` AS `ud` ON (ud.id=u.id) WHERE u.id=10 LIMIT 1
 g.Model("user", "u").LeftJoin("user_detail", "ud", "ud.id=u.id").Where("u.id", 10).Unscoped().One()
 ```
-
-> 页面: https://goframe.org/docs/core/gdb-chaining-soft-time-example

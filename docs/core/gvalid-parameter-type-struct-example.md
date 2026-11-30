@@ -1,3 +1,17 @@
+---
+title: "Struct校验-基本使用"
+url: "https://goframe.org/docs/core/gvalid-parameter-type-struct-example"
+markdown_url: "https://goframe.org/docs/core/gvalid-parameter-type-struct-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据校验 / 数据校验-参数类型 / 数据校验-Struct校验"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "全面讲解`GoFrame`框架`gvalid`组件中Struct类型数据的校验方法。详细介绍校验tag规则格式：`[属性别名@]校验规则[#错误提示]`，包括属性别名、校验规则（使用`|`组合多个规则）和自定义错误提示的使用。通过完整代码示例展示tag使用、使用`map`指定校验规则、以及结构体递归校验（嵌套校验）的实现方式。"
+keywords: ["Struct校验", "GoFrame框架", "gvalid", "参数校验", "属性别名", "校验规则", "链式操作", "嵌套校验", "递归校验", "Go"]
+---
+
 # Struct校验-基本使用
 
 `Struct`校验常使用以下链式操作方式：
@@ -215,6 +229,4 @@ func main() {
 }
 ```
 
-更多递归校验的介绍，请参考章节： [数据校验-递归校验](https://goframe.org/docs/core/gvalid-recursive-validating.md)
-
-> 页面: https://goframe.org/docs/core/gvalid-parameter-type-struct-example
+更多递归校验的介绍，请参考章节： [数据校验-递归校验](https://goframe.org/docs/core/gvalid-recursive-validating)

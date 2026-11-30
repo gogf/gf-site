@@ -1,3 +1,17 @@
+---
+title: "GoFrame Skills"
+url: "https://goframe.org/ai/goframe-skills"
+markdown_url: "https://goframe.org/ai/goframe-skills.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "AI 辅助开发"
+category: "AI 辅助开发 / vibe-coding"
+published: "2026-02-28"
+updated: "2026-02-28"
+description: "GoFrame Skills 是专为 GoFrame 框架定制的 AI 技能集，帮助 AI 编辑器深度理解 GoFrame 的规范与最佳实践，从而生成高质量、生产就绪的代码。本文介绍如何安装、更新 GoFrame Skills，支持哪些主流 AI 编辑器，以及代码生成、代码优化、问题解答等常见使用场景，助力开发者显著提升 GoFrame 项目开发效率。"
+keywords: ["GoFrame", "Skills", "AI编程", "AI编辑器", "代码生成", "代码优化", "问题解答", "Claude Code", "Cursor", "GitHub Copilot", "Windsurf", "Cline", "Continue", "OpenCode", "Codex", "agent-skills", "npx skills", "安装", "更新", "最佳实践"]
+---
+
 # GoFrame Skills
 
 ## 关于GoFrame Skills
@@ -8,9 +22,9 @@
 - **丰富的实战示例**：包含`HTTP`服务、`gRPC`微服务、服务注册发现、配置中心集成、可观测性、`JWT`认证、文件上传、限流、反向代理等多种项目类型的完整代码示例。
 - **`AI`驱动开发**：赋能`AI`深度理解`GoFrame`约定与最佳实践，生成符合框架规范的高质量代码。
 
-**说明**：提示
-
+:::info 提示
 目前`GoFrame Skills`处于`Beta`阶段，欢迎通过 [Issues](https://github.com/gogf/skills/issues) 和 [Pull Requests](https://github.com/gogf/skills/pulls) 参与贡献。
+:::
 
 ## 支持的 AI 编辑器
 
@@ -154,5 +168,3 @@ npx skills update
 
 - `GoFrame Skills`仓库：[https://github.com/gogf/skills](https://github.com/gogf/skills)
 - 通用`skills`安装工具：[https://github.com/vercel-labs/skills](https://github.com/vercel-labs/skills)
-
-> 页面: https://goframe.org/ai/goframe-skills

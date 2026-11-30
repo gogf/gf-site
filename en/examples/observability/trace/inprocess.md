@@ -1,4 +1,18 @@
-# In-Process Service (HTTP Exporter)
+---
+title: "In-Process Service (HTTP Exporter)"
+url: "https://goframe.org/en/examples/observability/trace/inprocess"
+markdown_url: "https://goframe.org/en/examples/observability/trace/inprocess.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / observability / trace / inprocess"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates distributed tracing implementation in single-process applications using GoFrame with HTTP-based OpenTelemetry exporter for simplified observability. This example showcases in-process function call tracing with HTTP OTLP exporter configuration, span creation and management for internal operations, trace context propagation within a single process, HTTP-based trace data export to OpenTelemetry collectors, parent-child span relationships for nested function calls, and simplified deployment without gRPC dependencies. Features include lightweight HTTP exporter setup, automatic span instrumentation, in-memory trace context, firewall-friendly HTTP export, development-friendly configuration, and production-ready patterns. Ideal for monolithic application observability, development and testing environments, simplified trace data export, applications with HTTP-only infrastructure, and learning distributed tracing concepts."
+keywords: ["trace", "inprocess", "goframe", "otlp-http"]
+---
+
+# Tracing - In-Process Service (HTTP Exporter)
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/trace/inprocess
 
@@ -137,5 +151,3 @@ For user ID 100:
 For non-existent user IDs:
 ```go
 {}
-
-> Page: https://goframe.org/en/examples/observability/trace/inprocess

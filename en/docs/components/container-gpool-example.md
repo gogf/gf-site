@@ -1,3 +1,17 @@
+---
+title: "Pool - Usage"
+url: "https://goframe.org/en/docs/components/container-gpool-example"
+markdown_url: "https://goframe.org/en/docs/components/container-gpool-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 对象复用-gpool"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using gpool for object reuse in the GoFrame framework. In the example, we create and operate an object pool, demonstrating methods for obtaining, returning, and handling expired objects. This method is very effective for managing short-lived resources and can significantly improve program performance and resource utilization."
+keywords: ["object reuse", "GoFrame", "GoFrame framework", "gpool", "object pool", "Go language", "golang", "network connection", "resource management", "programming tutorial"]
+---
+
 # Pool - Usage
 
 ## Basic Usage
@@ -82,5 +96,3 @@ Server: bfe/1.0.8.18
 
 2019-05-29 19:23:24.732 expired
 ```
-
-> Page: https://goframe.org/en/docs/components/container-gpool-example

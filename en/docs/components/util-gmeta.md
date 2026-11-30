@@ -1,3 +1,17 @@
+---
+title: "Metadata"
+url: "https://goframe.org/en/docs/components/util-gmeta"
+markdown_url: "https://goframe.org/en/docs/components/util-gmeta.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Utilities"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use the gmeta package in the GoFrame framework to add metadata tags to user-defined structs and dynamically retrieve these tags at runtime using specific methods, including how to use the Data method and Get method to obtain metadata tag information of a specified object."
+keywords: ["GoFrame", "GoFrame framework", "gmeta", "metadata", "tag", "dynamic retrieval", "struct", "API documentation", "data method", "retrieve method"]
+---
+
 # Metadata
 
 ## Introduction
@@ -46,10 +60,9 @@ func main() {
 }
 ```
 
-
-**Tip**
-
+:::tip
 Most of the time, in struct definitions, we use the alias `g.Meta` for `gmeta.Meta`.
+:::
 
 After execution, the terminal outputs:
 
@@ -90,5 +103,3 @@ After execution, the terminal outputs:
 user
 mysql
 ```
-
-> Page: https://goframe.org/en/docs/components/util-gmeta

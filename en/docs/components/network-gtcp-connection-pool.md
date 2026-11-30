@@ -1,3 +1,17 @@
+---
+title: "TCP - Connection Pool"
+url: "https://goframe.org/en/docs/components/network-gtcp-connection-pool"
+markdown_url: "https://goframe.org/en/docs/components/network-gtcp-connection-pool.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Networking / TCP组件"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The connection pool feature in the gtcp module of the GoFrame framework, implemented via gtcp.PoolConn, has a fixed lifespan of 600 seconds, with a reconnect mechanism upon data transmission. It is suitable for scenarios with frequent short connection operations and high connection concurrency. The article provides two examples demonstrating the basic use of the connection pool and the reconnect mechanism, helping users deeply understand the practical application of connection pool in network programming."
+keywords: ["GoFrame", "GoFrame Framework", "TCP Connection Pool", "gtcp Module", "Connection Pool Feature", "Short Connection Operations", "High Concurrency", "Reconnect", "Data Transmission", "Example Program"]
+---
+
 # TCP - Connection Pool
 
 The `gtcp` module offers a connection pool feature, implemented by the `gtcp.PoolConn` object, where the connection pool's cached fixed lifespan is 600 seconds and internally implements a reconnect mechanism during data transmission. The connection pool is particularly suitable for scenarios involving frequent short connection operations and high connection concurrency. Next, we'll demonstrate the capabilities of the connection pool using two examples.
@@ -164,5 +178,3 @@ EOF
 In this example, the Server closes the connection after processing each request. The Client, after sending the first request, due to the IO reuse feature of the connection pool, will obtain the same connection object for the next request. As the Server connection has been actively closed, the second request write succeeds (actually hasn't been successfully sent to the Server, needing another read operation to detect the link error), but the read fails (`EOF` indicates the target connection is closed). Therefore, at this point, when the Client executes `Close`, it will destroy the connection operation object instead of further reusing it. The next time it gets a connection object through `gtcp.NewPoolConn`, the Client will establish a new connection with the Server for data communication. So you see, the Client's port is constantly changing because the `gtcp.Conn` object is a new connection object, and the previous connection object has been destroyed.
 
 The IO reuse of connection objects involves very subtle changes in connection states. Since point-to-point network communication itself is a complex environment, the state of connection objects may change passively at any time. Therefore, when using the gtcp connection pool feature, it is crucial to pay attention to the reconstruction mechanism of the connection object when a communication error occurs. As soon as an error occurs, immediately discard (`Close`) the object (`gtcp.PoolConn`) and rebuild (`gtcp.NewPoolConn`).
-
-> Page: https://goframe.org/en/docs/components/network-gtcp-connection-pool

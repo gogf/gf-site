@@ -1,3 +1,17 @@
+---
+title: "Command"
+url: "https://goframe.org/en/docs/core/gcmd"
+markdown_url: "https://goframe.org/en/docs/core/gcmd.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Command Line"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "The command line management component gcmd in the GoFrame framework. gcmd provides powerful command line management features, including flexible parameter management, custom parsing, multi-level command management, automatic type conversion, parameter validation, reading configuration component parameters, tracing, and automatic generation of command line help information."
+keywords: ["GoFrame", "GoFrame Framework", "gcmd", "Command Line Management", "Command Line Parameters", "Command Line Parsing", "Cobra", "Parameter Validation", "Tracing", "Command Line Help"]
+---
+
 # Command
 
 ## Introduction
@@ -42,14 +56,12 @@ When compared to `Cobra`, the `gcmd` command line component of the `GoFrame` fra
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [Command - Concepts](https://goframe.org/en/docs/core/gcmd-intro.md)
-- [Command - Methods](https://goframe.org/en/docs/core/gcmd-funcs.md)
-- [Command - Args Parsing](https://goframe.org/en/docs/core/gcmd-parser.md)
-- [Command - Object](https://goframe.org/en/docs/core/gcmd-command.md)
-- [Command - Structure](https://goframe.org/en/docs/core/gcmd-struct.md)
-- [Command - Interaction](https://goframe.org/en/docs/core/gcmd-scan.md)
-- [Command - Tracing](https://goframe.org/en/docs/core/gcmd-tracing.md)
-
-> Page: https://goframe.org/en/docs/core/gcmd
+- [Command - Concepts](https://goframe.org/en/docs/core/gcmd-intro.md): Basic concepts of command line arguments and options in the GoFrame framework, discussing the definition and…
+- [Command - Methods](https://goframe.org/en/docs/core/gcmd-funcs.md): Basic functions of the gcmd component in the GoFrame framework, including how to retrieve command line arguments and…
+- [Command - Args Parsing](https://goframe.org/en/docs/core/gcmd-parser.md): The command line parsing feature of the GoFrame framework, focusing on the Parser parsing method of the gcmd component.…
+- [Command - Object](https://goframe.org/en/docs/core/gcmd-command.md): Manage command line objects and commands using the gcmd library in the GoFrame framework, covering the definition of…
+- [Command - Structure](https://goframe.org/en/docs/core/gcmd-struct.md): Structured parameter processing for command line management through the GoFrame framework. Manage parent and child…
+- [Command - Interaction](https://goframe.org/en/docs/core/gcmd-scan.md): The gcmd component in the GoFrame framework is used for interacting with users in a terminal environment. It primarily…
+- [Command - Tracing](https://goframe.org/en/docs/core/gcmd-tracing.md): Using the command management component of the GoFrame framework for tracing. Through the OpenTelemetry specification,…

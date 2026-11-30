@@ -1,3 +1,17 @@
+---
+title: "树形类型-基本使用"
+url: "https://goframe.org/docs/components/container-gtree-example"
+markdown_url: "https://goframe.org/docs/components/container-gtree-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 树形类型-gtree"
+published: "2024-10-21"
+updated: "2026-01-27"
+description: "在GoFrame框架中使用树形类型的数据结构进行基本操作。通过示例代码展示了如何创建和操作RedBlackTree和AVL树，包括节点的添加、删除和遍历等功能，使开发者能够轻松实现高效的数据存储和查找。"
+keywords: ["GoFrame", "GoFrame框架", "树形结构", "RedBlackTree", "AVL树", "gtree", "数据结构", "遍历", "基本使用", "示例"]
+---
+
 # 树形类型-基本使用
 
 ## 基本使用
@@ -84,7 +98,6 @@ true
 true
 ```
 
-
 ## 前序/后续遍历
 
 ```go
@@ -157,12 +170,11 @@ DESC:
 0 0
 ```
 
-
 ## 泛型使用示例
 
-**提示**
-
+:::tip
 版本要求：`v2.10.0`
+:::
 
 从 `v2.10.0` 版本开始，`gtree` 提供了泛型版本，无需类型断言，更加类型安全。
 
@@ -331,5 +343,3 @@ func main() {
     fmt.Printf("ID=0 的用户是否存在: %v\n", found) // false，因为被视为 nil
 }
 ```
-
-> 页面: https://goframe.org/docs/components/container-gtree-example

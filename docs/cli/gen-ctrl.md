@@ -1,9 +1,22 @@
+---
+title: "接口规范-gen ctrl"
+url: "https://goframe.org/docs/cli/gen-ctrl"
+markdown_url: "https://goframe.org/docs/cli/gen-ctrl.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "开发工具"
+category: "开发工具 / 代码生成-gen"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "GoFrame提供的gf gen ctrl命令用于根据API接口定义自动生成控制器和SDK代码。该命令规范了API定义与控制器的命名和关联关系，支持按照/api/模块/版本/定义文件的目录结构组织代码，可自动生成控制器接口、初始化代码和HTTP SDK，支持File Watch自动化生成模式，有效减少重复性代码工作，降低多人协作时的代码冲突概率，提高团队开发效率。"
+keywords: ["GoFrame", "API接口", "HTTP开发", "GRPC", "控制器生成", "SDK自动化", "代码规范", "多人协作", "代码生成", "项目管理"]
+---
+
 # 接口规范-gen ctrl
 
-**提示**
-
+:::tip
 该功能特性从 `v2.5` 版本开始提供。该命令目前仅支持 `HTTP` 接口开发， `GRPC` 部分请参考 `gen pb` 命令。未来会考虑 `HTTP` 及 `GRPC` 统一使用该命令生成控制器及 `SDK` 源代码。
-
+:::
 ## 基本介绍
 
 ### 解决痛点
@@ -37,6 +50,8 @@
   - **操作**：当前 `API` 模块的操作名称，通常对应 `CRUD` 是：`Create`、`Read`、`Update`、`Delete`。
 
 以下是项目工程模板中的 `Hello` 接口示例：
+
+![](https://goframe.org/markdown/71be1e0ac8d8eaa7794a476086c110c2.png)
 
 ### 建议性的命名
 
@@ -78,11 +93,9 @@ EXAMPLE
     gf gen ctrl
 
 ```
-
-**提示**
-
+:::tip
 如果使用框架推荐的项目工程脚手架，并且系统安装了 `make` 工具，也可以使用 `make ctrl` 快捷指令。
-
+:::
 参数说明：
 
 | 名称 | 必须 | 默认值 | 含义 |
@@ -100,17 +113,31 @@ EXAMPLE
 
 如果您是使用的 `GolandIDE`，那么可以使用我们提供的配置文件：[watchers.xml](gen-ctrl-watchers.xml)  自动监听代码文件修改时自动生成接口文件。使用方式，如下图：
 
+![](https://goframe.org/markdown/7d15b228b1ee57f8f34254a0413f4fc0.png)
+
 ## 使用示例
 
 ### 自动生成的接口定义文件
 
+![](https://goframe.org/markdown/636aedc34da9bad1f84545dcfbeb38e6.png)
+
 ### 自动生成的控制器代码文件
 
+![](https://goframe.org/markdown/cff8e2509fc89f6f4c4c0c82bb753334.png)
+
+![](https://goframe.org/markdown/e2219959e53c38a80d37254cd3e9e9de.png)
+
 ### 自动生成的 `HTTP SDK` 代码文件
+
+![](https://goframe.org/markdown/f2f5c6793e4aef5ea3c2004ce67edf7b.png)
+
+![](https://goframe.org/markdown/dd2dac2338ebf838ba317f64b32f5a5f.png)
 
 ## 常见问题
 
 ### 为什么每一个 `api` 接口生成一个 `controller` 文件而不是合并到一个 `controller` 文件中
+
+![](https://goframe.org/assets/images/image2023-6-15_16-29-12-7c6b22a6514d8d9e6f12a8fd8581f868.png)
 
 当然，针对小型项目或者个人简单项目、一个 `api` 模块只有几个接口的项目而言，管理的方式并不会成为什么问题，可以根据个人喜好维护代码文件即可。我们这里以较复杂的业务项目，或者企业级项目，在一个 `api` 模块的接口比较多的场景来展开描述一下。
 
@@ -132,10 +159,10 @@ _看完以上关于对此的设计后，如果您仍然想使用单源码文件�
 
 **例如**：
 
+![](https://goframe.org/markdown/a5b84cce8be1a8b3d563102e7a4c81dd.png)
+
 **说明**：
 
 每个 `api` 模块会生成一个空的该模块 `controller` 下的 `go` 文件，该文件只会生成一次，用户可以在里面填充必要的预定义代码内容，例如，该模块 `controller` 内部使用的变量、常量、数据结构定义，或者包初始化 `init` 方法定义等等。 _我们提倡好的代码管理习惯，模块下的 **预定义内容** 尽量统一维护到该模块下以模块名称命名的 `go` 文件中（ `模块.go`），而不是分散到各个 `go` 文件中，以便于更好地维护代码。_
 
 如果该 `controller` 目前没有需要自定义填充的代码内容，那么保留该文件为空即可，为未来预留扩展能力。
-
-> 页面: https://goframe.org/docs/cli/gen-ctrl

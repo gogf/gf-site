@@ -1,3 +1,17 @@
+---
+title: "Array - Usage"
+url: "https://goframe.org/en/docs/components/container-garray-example"
+markdown_url: "https://goframe.org/en/docs/components/container-garray-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 数组类型-garray"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using array types in the GoFrame framework, including creating concurrency-safe arrays, sorted arrays, array traversal and modification, as well as random access and popping operations. The basic array operations are demonstrated through example code, providing advanced usages such as sorting, filtering, and reversing arrays, helping developers better understand and master the array handling capabilities in the GoFrame framework."
+keywords: ["GoFrame", "array", "Go language", "concurrency-safe", "sorted array", "array traversal", "pop", "random access", "containment check", "null value filtering"]
+---
+
 # Array - Usage
 
 ### Ordinary Array
@@ -454,13 +468,11 @@ After execution, the output is:
 ```go
 package main
 
-
 import (
        "encoding/json"
        "fmt"
        "github.com/gogf/gf/v2/container/garray"
 )
-
 
 func main() {
        b := []byte(`{"Id":1,"Name":"john","Scores":[100,99,98]}`)
@@ -480,5 +492,3 @@ After execution, the output is:
 ```
 {1 john [100,99,98]}
 ```
-
-> Page: https://goframe.org/en/docs/components/container-garray-example

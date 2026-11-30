@@ -1,6 +1,22 @@
+---
+title: "Try to use JSON for complex types for storage, facilitating automatic conversion to objects upon scanning, avoiding custom parsing"
+url: "https://goframe.org/en/docs/core/gdb-practice-using-json-for-complicated-field"
+markdown_url: "https://goframe.org/en/docs/core/gdb-practice-using-json-for-complicated-field.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM最佳实践"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The advantages of storing complex type data using JSON format in database design, primarily achieving automatic conversion through the GoFrame framework, thereby simplifying code. Taking product sale specifications as an example, the creation, deletion, updating, and querying of the database is realized by defining and using Go structs, avoiding the complexity of custom parsing. Additionally, it details how to write and query data in a Go application, ensuring an efficient data handling process."
+keywords: ["GoFrame", "JSON Storage", "Data Automatic Conversion", "Complex Types", "Database Design", "ORM Component", "Go Language", "Product Sale Specification", "Data Query", "Data Structure"]
+---
+
 # Try to use JSON for complex types for storage, facilitating automatic conversion to objects upon scanning, avoiding custom parsing
 
 Here's an example. Suppose we need to implement a product sale specification list that includes selectable shard numbers, shard capacity, and replica numbers, as shown in the image below (non-production code, for example learning only):
+
+![](https://goframe.org/markdown/9876558f2195bcdad4d03060e9a15161.png)
 
 Our table design is as follows:
 
@@ -71,5 +87,3 @@ Data querying, the `ORM` component will automatically convert records in the dat
 var items []v1.SellSpecItem
 err = dao.SellSpec.Ctx(ctx).Scan(&items)
 ```
-
-> Page: https://goframe.org/en/docs/core/gdb-practice-using-json-for-complicated-field

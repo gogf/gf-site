@@ -1,3 +1,17 @@
+---
+title: "泛型类型-基本使用"
+url: "https://goframe.org/docs/components/container-gvar-example"
+markdown_url: "https://goframe.org/docs/components/container-gvar-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 泛型类型-gvar"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在使用GoFrame框架时，利用gvar.Var容器进行泛型类型的基本使用，包括基本类型转换和slice转换。还展示了如何实现JSON格式的数据序列化和反序列化操作，借助GoFrame框架提供的接口，用户能够轻松操作复杂数据结构，实现高效的数据处理。"
+keywords: ["GoFrame", "GoFrame框架", "泛型类型", "JSON序列化", "JSON反序列化", "基本类型转换", "slice转换", "gvar.Var", "Marshal", "Unmarshal"]
+---
+
 # 泛型类型-基本使用
 
 ### 基本使用
@@ -72,7 +86,6 @@ func main() {
     }
 ```
 
-
 执行后，输出结果：
 
 ```bash
@@ -103,11 +116,8 @@ func main() {
     }
 ```
 
-
 执行后，输出结果：
 
 ```bash
     {1 john [100,99,98]}
 ```
-
-> 页面: https://goframe.org/docs/components/container-gvar-example

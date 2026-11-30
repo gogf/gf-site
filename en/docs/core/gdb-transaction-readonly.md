@@ -1,3 +1,17 @@
+---
+title: "ORM Transactions - Read-Only Mode"
+url: "https://goframe.org/en/docs/core/gdb-transaction-readonly"
+markdown_url: "https://goframe.org/en/docs/core/gdb-transaction-readonly.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM事务处理"
+published: "2025-03-17"
+updated: "2025-03-17"
+description: "A comprehensive guide to GoFrame ORM transaction read-only mode, including basic concepts, advantages, application scenarios, and code examples to help developers improve database operation safety and performance."
+keywords: ["Transaction", "Read-Only Mode", "ReadOnly", "ORM", "Database", "Transaction Safety", "Data Consistency"]
+---
+
 # ORM Transactions - Read-Only Mode
 
 ## Basic Introduction
@@ -72,18 +86,18 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
     // Execute query operations
     users, err := tx.Model("user").Where("status", "active").All()
     // SQL: SELECT * FROM user WHERE status='active'
-
+    
     if err != nil {
         return err
     }
-
+    
     // Process query results
     fmt.Println("Active users count:", len(users))
-
+    
     // Attempting to execute a modification operation will fail and automatically roll back the transaction
     _, err = tx.Model("user").Data(g.Map{"login_time": gtime.Now()}).Where("id", 1).Update()
     // In a read-only transaction, this will return an error
-
+    
     return err // Returning nil will automatically commit the transaction, returning an error will automatically roll back
 })
 ```
@@ -128,24 +142,24 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
     // 1. Query total sales
     totalSales, err := tx.Model("order").Where("status", "completed").Sum("amount")
     // SQL: SELECT SUM(amount) FROM order WHERE status='completed'
-
+    
     if err != nil {
         return err
     }
-
+    
     // 2. Query product sales information
     productSales, err := tx.Model("order_item")
         .Fields("product_id, SUM(quantity) as total_quantity, SUM(amount) as total_amount")
         .Group("product_id")
         .Order("total_amount DESC")
         .All()
-    // SQL: SELECT product_id, SUM(quantity) as total_quantity, SUM(amount) as total_amount
+    // SQL: SELECT product_id, SUM(quantity) as total_quantity, SUM(amount) as total_amount 
     //      FROM order_item GROUP BY product_id ORDER BY total_amount DESC
-
+    
     if err != nil {
         return err
     }
-
+    
     // 3. Query top customers
     topCustomers, err := tx.Model("order")
         .Fields("customer_id, COUNT(*) as order_count, SUM(amount) as total_spent")
@@ -153,11 +167,11 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
         .Order("total_spent DESC")
         .Limit(10)
         .All()
-    // SQL: SELECT customer_id, COUNT(*) as order_count, SUM(amount) as total_spent
+    // SQL: SELECT customer_id, COUNT(*) as order_count, SUM(amount) as total_spent 
     //      FROM order GROUP BY customer_id ORDER BY total_spent DESC LIMIT 10
-
+    
     // Report generation logic...
-
+    
     return nil // Returning nil automatically commits the transaction
 })
 ```
@@ -172,34 +186,34 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
     // Query basic user information
     users, err := tx.Model("user").All()
     // SQL: SELECT * FROM user
-
+    
     if err != nil {
         return err
     }
-
+    
     // Query detailed information for each user
     for _, user := range users {
         userId := user["id"]
-
+        
         // Query user address
         address, err := tx.Model("user_address").Where("user_id", userId).One()
         // SQL: SELECT * FROM user_address WHERE user_id=?
-
+        
         if err != nil {
             return err
         }
-
+        
         // Query user orders
         orders, err := tx.Model("order").Where("user_id", userId).All()
         // SQL: SELECT * FROM order WHERE user_id=?
-
+        
         if err != nil {
             return err
         }
-
+        
         // Export data logic...
     }
-
+    
     return nil
 })
 ```
@@ -218,11 +232,11 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
         .Group("user_id")
         .Order("activity_count DESC")
         .All()
-
+    
     if err != nil {
         return err
     }
-
+    
     // 2. Query product popularity
     productPopularity, err := tx.Model("product_view")
         .Fields("product_id, COUNT(*) as view_count")
@@ -231,40 +245,40 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
         .Order("view_count DESC")
         .Limit(20)
         .All()
-
+    
     if err != nil {
         return err
     }
-
+    
     // 3. Calculate conversion rates
     conversionRates, err := tx.Raw(`
-        SELECT
+        SELECT 
             p.category_id,
             COUNT(DISTINCT pv.user_id) as viewers,
             COUNT(DISTINCT o.user_id) as buyers,
             COUNT(DISTINCT o.user_id) / COUNT(DISTINCT pv.user_id) * 100 as conversion_rate
-        FROM
+        FROM 
             product_view pv
-        JOIN
+        JOIN 
             product p ON pv.product_id = p.id
-        LEFT JOIN
+        LEFT JOIN 
             order_item oi ON oi.product_id = p.id
-        LEFT JOIN
+        LEFT JOIN 
             order o ON oi.order_id = o.id
-        WHERE
+        WHERE 
             pv.view_time > '2023-01-01'
-        GROUP BY
+        GROUP BY 
             p.category_id
-        ORDER BY
+        ORDER BY 
             conversion_rate DESC
     `).All()
-
+    
     if err != nil {
         return err
     }
-
+    
     // Data analysis logic...
-
+    
     return nil
 })
 ```
@@ -283,9 +297,9 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
 }, func(ctx context.Context, tx gdb.TX) error {
     // Execute read operations with Repeatable Read isolation level
     // This ensures consistent reads without allowing any modifications
-
+    
     // ... query operations ...
-
+    
     return nil
 })
 ```
@@ -298,17 +312,17 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
     ReadOnly: true,
 }, func(ctx context.Context, tx gdb.TX) error {
     // Execute some read operations
-
+    
     // Nested transaction with specific propagation behavior
     // Since the outer transaction is read-only, the nested transaction will also be read-only
     err := tx.TransactionWithOptions(ctx, gdb.TxOptions{
         Propagation: gdb.PropagationRequired,
     }, func(ctx context.Context, tx2 gdb.TX) error {
         // Execute more read operations
-
+        
         return nil
     })
-
+    
     return err
 })
 ```
@@ -327,9 +341,9 @@ If you need similar functionality but don't want to use read-only transactions, 
            if err != nil {
                return err
            }
-
+           
            // Process result...
-
+           
            return nil
        })
    }
@@ -342,7 +356,7 @@ If you need similar functionality but don't want to use read-only transactions, 
      default:
        dryrun: true
    ```
-
+   
    ```go
    // The database will only print SQL without executing it
    _, err := db.Model("user").Data(g.Map{"name": "John"}).Insert()
@@ -353,7 +367,7 @@ If you need similar functionality but don't want to use read-only transactions, 
    ```go
    // Configure a read-only database connection
    g.DB("readonly")
-
+   
    // Use it for read operations
    result, err := g.DB("readonly").Model("user").All()
    ```
@@ -363,5 +377,3 @@ If you need similar functionality but don't want to use read-only transactions, 
 Read-only transaction mode is a powerful feature in `GoFrame ORM` that enhances both security and performance for read-intensive operations. By explicitly declaring a transaction as read-only, developers can prevent accidental data modifications and allow the database to optimize query execution. This feature is particularly valuable in reporting, data export, and analysis scenarios where data consistency is important but no modifications are needed.
 
 When designing applications with complex data access patterns, consider using read-only transactions for operations that don't require data modifications to improve both safety and performance.
-
-> Page: https://goframe.org/en/docs/core/gdb-transaction-readonly

@@ -1,3 +1,17 @@
+---
+title: "Response - File Downloading"
+url: "https://goframe.org/en/docs/web/response-file-downloading"
+markdown_url: "https://goframe.org/en/docs/web/response-file-downloading.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Response Output"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Implement file downloading in applications built with the GoFrame framework through the Response object. The ServeFile method can display file contents, while the ServeFileDownload method guides the client to download the specified file path, fully utilizing streaming download technology to reduce memory usage and improve performance."
+keywords: ["GoFrame", "GoFrame framework", "file downloading", "ServeFile", "ServeFileDownload", "response file downloading", "Go language", "ghttp", "server", "streaming download"]
+---
+
 # Response - File Downloading
 
 The `Response` object supports file downloading.
@@ -15,6 +29,7 @@ With the given file path `path`, the `ServeFile` method will automatically recog
 
 Example usage:
 
+![](https://goframe.org/markdown/2bb757548c004e021cf802495fe8d2be.png)
 
 ```go
 package main
@@ -59,5 +74,3 @@ func main() {
 ```
 
 Visit [http://127.0.0.1:8999](http://127.0.0.1:8999) to see that the file is guided to download rather than displaying the page content.
-
-> Page: https://goframe.org/en/docs/web/response-file-downloading

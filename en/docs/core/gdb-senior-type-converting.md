@@ -1,8 +1,22 @@
+---
+title: "ORM Senior - Type Conversion"
+url: "https://goframe.org/en/docs/core/gdb-senior-type-converting"
+markdown_url: "https://goframe.org/en/docs/core/gdb-senior-type-converting.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM高级特性"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Using the gdb module in the GoFrame framework to achieve advanced ORM features, focusing on the data type conversion function of database record results. The gdb module flexibly supports multiple data type conversions and demonstrates with examples how to retrieve and process product information from database tables in Go code."
+keywords: ["GoFrame", "GoFrame Framework", "ORM", "Type Conversion", "gdb", "gvar.Var", "Database Operations", "Data Structures", "Product Table", "Data Type Conversion"]
+---
+
 # ORM Senior - Type Conversion
 
 The data record result (`Value`) of `gdb` supports very flexible type conversion and has built-in support for dozens of common data types.
 
-> The `Value` type is an alias for the `*gvar.Var` type, so you can use all the conversion methods of the `gvar.Var` data type. For details, please refer to the [Generic](https://goframe.org/en/docs/components/container-gvar.md) section.
+> The `Value` type is an alias for the `*gvar.Var` type, so you can use all the conversion methods of the `gvar.Var` data type. For details, please refer to the [Generic](https://goframe.org/en/docs/components/container-gvar) section.
 
 Example usage:
 
@@ -45,5 +59,3 @@ goods    id: 1
 goods title: IPhoneX
 goods proce: 5999.99
 ```
-
-> Page: https://goframe.org/en/docs/core/gdb-senior-type-converting

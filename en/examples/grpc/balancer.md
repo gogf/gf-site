@@ -1,4 +1,18 @@
-# Load Balancing
+---
+title: "Load Balancing"
+url: "https://goframe.org/en/examples/grpc/balancer"
+markdown_url: "https://goframe.org/en/examples/grpc/balancer.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / grpc / balancer"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates comprehensive gRPC load balancing implementation in GoFrame for building resilient distributed systems. This example showcases how to configure gRPC load balancers with multiple strategies, implement client-side load balancing for optimal performance, integrate with service discovery mechanisms like etcd, handle automatic failover and service health checks, distribute requests across multiple server instances, and manage connection pooling. Features include multiple load balancing algorithms (round-robin, weighted, least-connection), automatic service instance discovery, health-based routing, connection state management, retry policies, and production-ready error handling. Perfect for building highly available microservices, implementing fault-tolerant distributed systems, scaling gRPC services horizontally, and ensuring optimal resource utilization across service instances."
+keywords: ["grpc", "load balancing", "service discovery", "goframe"]
+---
+
+# `gRPC` - Load Balancing
 
 Github Source: https://github.com/gogf/examples/tree/main/grpc/balancer
 
@@ -59,7 +73,7 @@ The example showcases the following features:
    ```bash
    # For macOS
    brew install protobuf
-
+   
    # Install protoc-gen-go and protoc-gen-go-grpc
    go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
    go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
@@ -78,7 +92,7 @@ The example showcases the following features:
    cd server
    # Start first instance on a random free port
    go run server.go
-
+   
    # Start second instance on a random free port
    go run server.go
    ```
@@ -96,5 +110,3 @@ The example demonstrates:
 2. Service registration process
 3. Connection management
 4. Load balancing strategies
-
-> Page: https://goframe.org/en/examples/grpc/balancer

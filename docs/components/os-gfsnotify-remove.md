@@ -1,3 +1,17 @@
+---
+title: "文件监控-移除监控"
+url: "https://goframe.org/docs/components/os-gfsnotify-remove"
+markdown_url: "https://goframe.org/docs/components/os-gfsnotify-remove.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关 / 文件监控-gfsnotify"
+published: "2024-11-13"
+updated: "2024-11-17"
+description: "本文档详细介绍如何在GoFrame框架中使用Remove方法和RemoveCallback方法来移除对文件和目录的监控回调功能，通过示例代码说明了如何添加和移除监控回调，从而提高系统资源的利用效率，确保文件操作监控的灵活性和可控性。"
+keywords: ["文件监控", "移除监控", "GoFrame", "Remove方法", "RemoveCallback", "文件回调", "目录监控", "gfsnotify", "回调移除", "GoFrame框架"]
+---
+
 # 文件监控-移除监控
 
 移除监控我们可以使用 `Remove` 方法，会移除对整个文件/目录的监控。
@@ -88,5 +102,3 @@ func main() {
     select {}
 }
 ```
-
-> 页面: https://goframe.org/docs/components/os-gfsnotify-remove

@@ -1,3 +1,17 @@
+---
+title: "数据校验-校验结果"
+url: "https://goframe.org/docs/core/gvalid-result-handling"
+markdown_url: "https://goframe.org/docs/core/gvalid-result-handling.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据校验"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细介绍`GoFrame`框架数据校验的结果处理，描述`gvalid.Error`接口的实现及各种方法的使用。包括`Code`、`Error`、`Current`、`Items`、`Map`、`Maps`、`String`等方法的详细说明，通过不同方法获取校验错误信息。讨论顺序性和非顺序性校验对错误信息获取的影响，并演示如何通过`gerror.Current`获取第一条错误信息。"
+keywords: ["GoFrame框架", "数据校验", "校验结果", "Error接口", "gvalid.Error", "GoFrame v2", "校验方法", "错误信息", "gerror.Current", "顺序性校验"]
+---
+
 # 数据校验-校验结果
 
 ## 基本介绍
@@ -21,11 +35,9 @@ type Error interface {
 ```
 
 可以结合后续的示例理解这个数据结构。我们可以通过`Maps()`方法获得该原始错误信息数据结构`map`。但在大多数时候我们可以通过`Error`接口的其他方法来方便地获取特定的错误信息。
-
-**提示**
-
+:::tip
 大多数情况下，我们不关心具体出错的校验规则，可以使用`Error/String`方法直接返回所有的错误信息即可。大部分的方法获取错误信息时根据校验规则的顺序性与否，返回的结果顺序会不太一样。
-
+:::
 **简要说明：**
 
 获取校验结果的值可以通过多个校验结果方法获取，为让各位开发者有充分的理解，详细说明以下：
@@ -88,9 +100,6 @@ func main() {
 }
 "请输入用户姓名"
 ```
-
-**注意**
-
+:::warning
 需要注意的是，数据校验时存在 **顺序性校验** 和 **非顺序性校验**，这会对获取第一条错误信息的结果产生影响。关于顺序与非顺序性校验，具体可以参考后续章节介绍。
-
-> 页面: https://goframe.org/docs/core/gvalid-result-handling
+:::

@@ -1,9 +1,22 @@
+---
+title: "Map - Methods"
+url: "https://goframe.org/en/docs/components/container-gmap-funcs"
+markdown_url: "https://goframe.org/en/docs/components/container-gmap-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 字典类型-gmap"
+published: "2024-11-24"
+updated: "2026-01-26"
+description: "Various methods of the AnyAnyMap in the GoFrame framework, including operations such as creation, cloning, iteration, setting, deletion, and merging. Code examples are provided to help understand the use of these methods to ensure concurrency safety. For more detailed information, refer to the GoFrame Framework documentation."
+keywords: ["GoFrame", "GoFrame Framework", "AnyAnyMap", "gmap", "map operations", "concurrency safety", "map methods", "GoFrame Documentation", "map iteration", "map copy"]
+---
+
 # Map - Methods
 
-**Tip**
-
+:::tip
 The following list of common methods may lag behind the features of the code in the documentation update. Please refer to the code documentation for more methods and examples: [https://pkg.go.dev/github.com/gogf/gf/v2/container/gmap](https://pkg.go.dev/github.com/gogf/gf/v2/container/gmap)
-
+:::
 ## `New`
 
 - Description: `New` creates and returns an empty `AnyAnyMap`. The parameter `safe` is used to specify whether to use a concurrency-safe `map`, which is `false` by default.
@@ -79,7 +92,6 @@ func ExampleNew() {
 }
 ```
 
-
 ## `NewFrom`
 
 - Description: `NewFrom` creates and returns an `AnyAnyMap` with the data of the given `map`.
@@ -109,7 +121,6 @@ func ExampleNewFrom() {
       // {"key1":"val1"}
 }
 ```
-
 
 ## `Iterator`
 
@@ -147,7 +158,6 @@ func ExampleAnyAnyMap_Iterator() {
 }
 ```
 
-
 ## `Clone`
 
 - Description: `Clone` returns a new `AnyAnyMap`, which contains a copy of the current `map` data.
@@ -175,7 +185,6 @@ func ExampleAnyAnyMap_Clone() {
       // {"key1":"val1"}
 }
 ```
-
 
 ## `Map`
 
@@ -223,7 +232,6 @@ func ExampleAnyAnyMap_Map() {
 }
 ```
 
-
 ## `MapCopy`
 
 - Description: `MapCopy` returns a copy of the data in the `map`.
@@ -253,7 +261,6 @@ func ExampleAnyAnyMap_MapCopy() {
 }
 ```
 
-
 ## MapStrAny
 
 - Description: `MapStrAny` returns a copy of the `map`'s data in the form of `map[string]interface{}`.
@@ -279,7 +286,6 @@ func ExampleAnyAnyMap_MapStrAny() {
       // map[1001:val1 1002:val2]
 }
 ```
-
 
 ## `FilterEmpty`
 
@@ -309,7 +315,6 @@ func ExampleAnyAnyMap_FilterEmpty() {
 }
 ```
 
-
 ## FilterNil
 
 - Description: `FilterNil` removes all key-value pairs where the value is `nil`.
@@ -338,7 +343,6 @@ func ExampleAnyAnyMap_FilterNil() {
 }
 ```
 
-
 ## Set
 
 - Description: `Set` sets the `key/value` for the `map`.
@@ -362,7 +366,6 @@ func ExampleAnyAnyMap_Set() {
       // {"key1":"val1"}
 }
 ```
-
 
 ## Sets
 
@@ -392,7 +395,6 @@ func ExampleAnyAnyMap_Sets() {
       // {"key1":"val1","key2":"val2","key3":"val3"}
 }
 ```
-
 
 ## `Search`
 
@@ -427,9 +429,7 @@ func ExampleAnyAnyMap_Search() {
       // key2 not find
 }
 
-
 ```
-
 
 ## `Get`
 
@@ -457,7 +457,6 @@ func ExampleAnyAnyMap_Get() {
       // key2 value: <nil>
 }
 ```
-
 
 ## `Pop`
 
@@ -487,7 +486,6 @@ func ExampleAnyAnyMap_Pop() {
       // k1 v1
 }
 ```
-
 
 ## Pops
 
@@ -530,7 +528,6 @@ func ExampleAnyAnyMap_Pops() {
 }
 ```
 
-
 ## GetOrSet
 
 - Description: `GetOrSet` returns `value` if `key` exists. If `key` does not exist, it sets the key-value to the `map` and then returns the value.
@@ -556,7 +553,6 @@ func ExampleAnyAnyMap_GetOrSet() {
       // val2
 }
 ```
-
 
 ## `GetOrSetFunc`
 
@@ -587,7 +583,6 @@ func ExampleAnyAnyMap_GetOrSetFunc() {
       // NotExistValue
 }
 ```
-
 
 ## GetOrSetFuncLock
 
@@ -621,7 +616,6 @@ func ExampleAnyAnyMap_GetOrSetFuncLock() {
 }
 ```
 
-
 ## GetVar
 
 - Description: `GetVar` queries and returns the key-value corresponding to the key name `key`, with the key value returned using the generic type `*gvar.Var`.
@@ -648,7 +642,6 @@ func ExampleAnyAnyMap_GetVar() {
 }
 ```
 
-
 ## `GetVarOrSet`
 
 - Description: `GetVarOrSet` queries and returns the key-value corresponding to the key name `key`. If the corresponding key-value does not exist, it uses `value` to set that key-value and returns the queried/settled key-value. The key-value is returned using the generic type `*gvar.Var`.
@@ -674,7 +667,6 @@ func ExampleAnyAnyMap_GetVarOrSet() {
       // val2
 }
 ```
-
 
 ## GetVarOrSetFunc
 
@@ -705,7 +697,6 @@ func ExampleAnyAnyMap_GetVarOrSetFunc() {
       // NotExistValue
 }
 ```
-
 
 ## GetVarOrSetFuncLock
 
@@ -739,7 +730,6 @@ func ExampleAnyAnyMap_GetVarOrSetFuncLock() {
 }
 ```
 
-
 ## `SetIfNotExist`
 
 - Description: If the `key` does not exist, `SetIfNotExist` sets the key-value pair `key/value` for the `map` and returns `true`. If the `key` exists, it returns `false`, and the `value` will be ignored.
@@ -765,7 +755,6 @@ func ExampleAnyAnyMap_SetIfNotExist() {
       // map[k1:v1]
 }
 ```
-
 
 ## SetIfNotExistFunc
 
@@ -796,7 +785,6 @@ func ExampleAnyAnyMap_SetIfNotExistFunc() {
       // map[k1:v1]
 }
 ```
-
 
 ## `SetIfNotExistFuncLock`
 
@@ -830,7 +818,6 @@ func ExampleAnyAnyMap_SetIfNotExistFuncLock() {
 }
 ```
 
-
 ## Remove
 
 - Description: Delete `value` from the `map` by the given `key`, and return the deleted `value`.
@@ -856,7 +843,6 @@ func ExampleAnyAnyMap_Remove() {
       // <nil>
 }
 ```
-
 
 ## Removes
 
@@ -893,7 +879,6 @@ func ExampleAnyAnyMap_Removes() {
 }
 ```
 
-
 ## Keys
 
 - Description: `Keys` returns all the `key` of the `map` as `slice`.
@@ -922,7 +907,6 @@ func ExampleAnyAnyMap_Keys() {
 }
 ```
 
-
 ## Values
 
 - Description: `Values` returns all the `value` of the `map` as `slice`.
@@ -950,7 +934,6 @@ func ExampleAnyAnyMap_Values() {
       // [v1 v2 v3 v4]
 }
 ```
-
 
 ## Contains
 
@@ -983,7 +966,6 @@ func ExampleAnyAnyMap_Contains() {
 }
 ```
 
-
 ## `Size`
 
 - Description: `Size` returns the size of the `map`.
@@ -1013,7 +995,6 @@ func ExampleAnyAnyMap_Size() {
 }
 ```
 
-
 ## `IsEmpty`
 
 - Description: `IsEmpty` checks whether the `map` is empty. If the `map` is empty, it returns `true`, otherwise it returns `false`.
@@ -1039,7 +1020,6 @@ func ExampleAnyAnyMap_IsEmpty() {
       // false
 }
 ```
-
 
 ## Clear
 
@@ -1071,7 +1051,6 @@ func ExampleAnyAnyMap_Clear() {
       // map[]
 }
 ```
-
 
 ## `Replace`
 
@@ -1112,7 +1091,6 @@ func ExampleAnyAnyMap_Replace() {
 }
 ```
 
-
 ## `LockFunc`
 
 - Description: `LockFunc` executes the function `f` in the write lock.
@@ -1147,7 +1125,6 @@ func ExampleAnyAnyMap_LockFunc() {
       // totalValue: 10
 }
 ```
-
 
 ## `RLockFunc`
 
@@ -1184,7 +1161,6 @@ func ExampleAnyAnyMap_RLockFunc() {
 }
 ```
 
-
 ## `Flip`
 
 - Description: `Flip` exchanges the `key` and `value` of the `map`.
@@ -1211,7 +1187,6 @@ func ExampleAnyAnyMap_Flip() {
 }
 ```
 
-
 ## `Merge`
 
 - Description: `Merge` merges two AnyAnyMaps. The input parameter `map` will be merged into the original `map`.
@@ -1236,7 +1211,6 @@ func ExampleAnyAnyMap_Merge() {
       // map[key1:val1 key2:val2]
 }
 ```
-
 
 ## `String`
 
@@ -1263,7 +1237,6 @@ func ExampleAnyAnyMap_String() {
       // {"k1":"v1"}
 }
 ```
-
 
 ## `MarshalJSON`
 
@@ -1296,7 +1269,6 @@ func ExampleAnyAnyMap_MarshalJSON() {
       // {"k1":"v1","k2":"v2","k3":"v3","k4":"v4"}
 }
 ```
-
 
 ## `UnmarshalJSON`
 
@@ -1332,7 +1304,6 @@ func ExampleAnyAnyMap_UnmarshalJSON() {
 }
 ```
 
-
 ## `UnmarshalValue`
 
 - Description: `UnmarshalValue` is an interface implementation that initializes the current `map` through a variable of any type.
@@ -1364,5 +1335,3 @@ func ExampleAnyAnyMap_UnmarshalValue() {
       // map[k1:v1 k2:v2 k3:v3 k4:v4]
 }
 ```
-
-> Page: https://goframe.org/en/docs/components/container-gmap-funcs

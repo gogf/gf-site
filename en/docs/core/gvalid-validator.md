@@ -1,3 +1,17 @@
+---
+title: "Data Validation - Object"
+url: "https://goframe.org/en/docs/core/gvalid-validator"
+markdown_url: "https://goframe.org/en/docs/core/gvalid-validator.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Data Validation"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Using the data validation component in the GoFrame framework for data validation, including configuration management and chained operations of the validation object. Detailed examples show single data validation, struct, and map data validation methods to help developers quickly master data validation techniques."
+keywords: ["GoFrame", "GoFrame Framework", "Data Validation", "Validator Object", "Validator", "Chained Operations", "Internationalization", "Custom Validation", "Error Messages", "Data Association"]
+---
+
 # Data Validation - Object
 
 ## Validator Object
@@ -33,11 +47,9 @@ type Validator
 7. The `Data` method is used to pass the data set for joint validation, often `map` type or `struct` type.
 8. The `Rules` method is used to pass custom validation rules for the current chained operation, often using `[]string` type or `map` type.
 9. The `Messages` method is used to pass custom error messages for the current chained operation, often using `map` type for passing; see subsequent code examples for details.
-
-**Tip**
-
-Since the validator object is also a very commonly used object, the `g` module defines the `Validator` method for quickly creating validator objects. In most scenarios, we recommend using the `g` module's `g.Validator()` method to quickly create a validator object. For an introduction to the `g` module, refer to the section: [Objects](https://goframe.org/en/docs/core/g.md)
-
+:::tip
+Since the validator object is also a very commonly used object, the `g` module defines the `Validator` method for quickly creating validator objects. In most scenarios, we recommend using the `g` module's `g.Validator()` method to quickly create a validator object. For an introduction to the `g` module, refer to the section: [Objects](https://goframe.org/en/docs/core/g)
+:::
 ## Usage Examples
 
 ### Single Data Validation
@@ -141,5 +153,3 @@ After execution, the terminal output is:
     }
 }
 ```
-
-> Page: https://goframe.org/en/docs/core/gvalid-validator

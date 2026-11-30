@@ -1,3 +1,17 @@
+---
+title: "Error Handling - Methods"
+url: "https://goframe.org/en/docs/core/gerror-funcs"
+markdown_url: "https://goframe.org/en/docs/core/gerror-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Error Handling"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Common methods for error handling in the GoFrame framework, including error creation, error wrapping, and functions related to error codes, providing multiple ways to create and wrap custom error messages to help developers effectively manage errors and debug code when using the GoFrame framework."
+keywords: ["GoFrame", "GoFrame Framework", "Error Handling", "Error Creation", "New", "Wrap", "NewSkip", "Error Code", "gerror", "Stack Information"]
+---
+
 # Error Handling - Methods
 
 This chapter only introduces some commonly used methods. For a complete list of error methods, please refer to the interface documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/errors/gerror](https://pkg.go.dev/github.com/gogf/gf/v2/errors/gerror)
@@ -15,7 +29,6 @@ This chapter only introduces some commonly used methods. For a complete list of 
     Newf(format string, args ...interface{}) error
     ```
 
-
 ## `Wrap/Wrapf`
 
 - Description: Used to wrap other `error` objects, constructing multi-level error messages, including stack information.
@@ -31,7 +44,6 @@ This chapter only introduces some commonly used methods. For a complete list of 
     // Note that it does not lose the error code of wrapped error, as it inherits the error code from it.
     func Wrapf(err error, format string, args ...interface{}) error
     ```
-
 
 ## `NewSkip/NewSkipf`
 
@@ -57,12 +69,10 @@ This chapter only introduces some commonly used methods. For a complete list of 
     // WrapSkip wraps error with text. It returns nil if given err is nil.
     // The parameter `skip` specifies the stack callers skipped amount.
     // Note that it does not lose the error code of wrapped error, as it inherits the error code from it.
-    func WrapSkip(skip int, err error, text string) error
+    func WrapSkip(skip int, err error, text string) error 
 
     // WrapSkipf wraps error with text that is formatted with given format and args. It returns nil if given err is nil.
     // The parameter `skip` specifies the stack callers skipped amount.
     // Note that it does not lose the error code of wrapped error, as it inherits the error code from it.
     func WrapSkipf(skip int, err error, format string, args ...interface{}) error
     ```
-
-> Page: https://goframe.org/en/docs/core/gerror-funcs

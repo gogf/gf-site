@@ -1,3 +1,17 @@
+---
+title: "规范路由-如何使用"
+url: "https://goframe.org/docs/web/router-registering-strict-router-usage"
+markdown_url: "https://goframe.org/docs/web/router-registering-strict-router-usage.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 路由管理 / 路由管理-路由注册 / 路由注册-规范路由"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架下定义路由方法、管理和注册路由，以及请求对象和返回对象的规范化结构。通过使用分组路由的Bind方法和基本的BindHandler方法，我们可以有效地管理路由。还包括如何进行输入数据校验以及使用统一的后置中间件进行数据处理。"
+keywords: ["GoFrame", "GoFrame框架", "路由方法定义", "请求对象", "响应对象", "规范化路由", "Bind方法", "BindHandler", "数据校验", "OpenAPIv3"]
+---
+
 # 规范路由-如何使用
 
 ## 路由方法定义
@@ -23,6 +37,8 @@ func Handler(ctx context.Context, req *Request) (res *Response, err error)
 
 我们推荐使用对象化的方式来管理所有路由方法，并通过 **分组路由** 的 `Bind` 方法执行统一注册。需要注意的是，在规范化路由方式下，路由地址以及请求方式将由请求结构体在 `g.Meta` 元数据对象中通过标签定义，通过分组路由可以定义分组下的所有路由前缀。
 
+![](https://goframe.org/markdown/9ecfa0a73fc10e3810e7ff80ddbedc92.png)
+
 ### `BindHandler` 方法
 
 我们也可以通过基础的 `BindHandler` 方法来注册规范路由，但是该方法只能注册一个路由函数。使用示例：
@@ -39,19 +55,17 @@ s.BindHandler("/user/{uid}", func(ctx context.Context, req *SaveReq) (res *SaveR
 在规范化路由注册中，非常重要的是请求/返回参数结构体的定义，在该结构体不仅仅包含了输入参数的定义，也包含了接口的定义，特别是路由地址、请求方法、接口描述等信息。通过结构体方式的数据结构参数维护，更有利于更丰富的接口能力扩展、团队间的接口交互、长期的接口维护、自动化的接口文档生成。
 
 为保证命名规范化，输入数据结构以`XxxReq`方式命名，输出数据结构以`XxxRes`方式命名。即便输入或者输出参数为空，也需要定义相应的数据结构，这样的目的一个是便于后续扩展，另一个是便于接口信息的管理。关于结构体中涉及到 `OpenAPIv3` 协议的标签介绍请查看后续章节。
-
-**提示**
-
+:::tip
 请求参数自动转换到请求数据结构，字段映射转换不区分大小写，也会自动忽略特殊字符。
+:::
+#### ![](https://goframe.org/markdown/43ccaf0d2e204185da41deddc05246ff.png)
 
 ## 输入数据校验
 
-请求结构体在进入 `API` 接口执行前将会被自动执行校验，如果其中一条规则校验失败，那么将终止后续规则的校验（自动使用了 `bail` 校验修饰规则）。校验功能使用的是框架统一的校验组件，具体请参考： [数据校验](https://goframe.org/docs/core/gvalid.md)
-
-**注意**
-
+请求结构体在进入 `API` 接口执行前将会被自动执行校验，如果其中一条规则校验失败，那么将终止后续规则的校验（自动使用了 `bail` 校验修饰规则）。校验功能使用的是框架统一的校验组件，具体请参考： [数据校验](https://goframe.org/docs/core/gvalid)
+:::warning
 需要特别注意：如果参数校验存在多条校验规则，并且规则中存在 `required*` 规则时，那么建议将 `required*` 校验规则放置于所有规则之前，否则规范路由中内置启用的 `bail` 校验规则的特性（校验失败即停止后续校验）有可能会引起后续规则的 `required*` 规则不生效。
-
+:::
 ## 统一返回中间件
 
 接口的数据返回处理需要设置 **统一的后置中间件**，当然也可以使用 `Server` 默认提供的数据返回中间件。开发者自定义中间件时可以参考 `Server` 默认提供的中间件 `MiddlewareHandlerResponse`。
@@ -69,7 +83,7 @@ func (r *Request) GetHandlerResponse() interface{}
 
 ### `OpenAPIv3` 协议
 
-`Server` 组件自动生成的接口文档使用的是最新的 `OpenAPIv3` 协议。更多介绍请参考章节： [接口文档](https://goframe.org/docs/web/api-document.md)
+`Server` 组件自动生成的接口文档使用的是最新的 `OpenAPIv3` 协议。更多介绍请参考章节： [接口文档](https://goframe.org/docs/web/api-document)
 
 ### `Ctx` 中的 `Request` 对象
 
@@ -89,5 +103,3 @@ func (c *cHello) Hello(ctx context.Context, req *apiv1.HelloReq) (res *apiv1.Hel
     return
 }
 ```
-
-> 页面: https://goframe.org/docs/web/router-registering-strict-router-usage

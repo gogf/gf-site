@@ -1,3 +1,17 @@
+---
+title: "ORM查询-分组排序过滤"
+url: "https://goframe.org/docs/core/gdb-chaining-query-group-order-having"
+markdown_url: "https://goframe.org/docs/core/gdb-chaining-query-group-order-having.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM链式操作 / ORM链式操作-数据查询"
+published: "2024-10-21"
+updated: "2024-11-15"
+description: "使用GoFrame框架的ORM进行查询操作，包括分组、排序和条件过滤。通过Group方法实现数据分组，通过Order方法进行排序，以及通过Having方法对查询结果进行条件过滤，提供了详细的代码示例和方法说明，帮助用户更好地掌握数据库操作技能。"
+keywords: ["GoFrame", "GoFrame框架", "ORM", "Group", "Order", "Having", "排序", "分组查询", "条件过滤", "数据库查询"]
+---
+
 # ORM查询-分组排序过滤
 
 ## `Group/Order` 分组与排序
@@ -47,5 +61,3 @@ g.Model("user").Fields("COUNT(*) total,age").Group("age").Having("total>100").Al
 // SELECT * FROM `student` ORDER BY class HAVING score>60
 g.Model("student").Order("class").Having("score>?", 60).All()
 ```
-
-> 页面: https://goframe.org/docs/core/gdb-chaining-query-group-order-having

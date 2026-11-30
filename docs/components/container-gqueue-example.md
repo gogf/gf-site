@@ -1,3 +1,17 @@
+---
+title: "队列类型-基本使用"
+url: "https://goframe.org/docs/components/container-gqueue-example"
+markdown_url: "https://goframe.org/docs/components/container-gqueue-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 队列类型-gqueue"
+published: "2024-10-21"
+updated: "2026-01-27"
+description: "使用GoFrame框架中的gqueue组件进行基本的队列操作，包括元素的入队和出队、队列长度的获取以及队列的关闭。v2.10版本新增泛型队列TQueue，提供类型安全的队列操作。详细演示了通过Push和Pop方法管理队列元素，并展示了队列与glist链表的关系，确保在GoFrame框架下高效构建并发安全的程序逻辑。"
+keywords: ["GoFrame", "GoFrame框架", "队列", "gqueue", "gtimer", "Pop", "Push", "队列长度", "队列关闭", "glist", "泛型队列", "TQueue"]
+---
+
 # 队列类型-基本使用
 
 ## 泛型队列（推荐使用）
@@ -17,19 +31,19 @@ import (
 func main() {
     // 创建一个string类型的泛型队列
     q := gqueue.NewTQueue[string]()
-
+    
     // 入队
     q.Push("apple")
     q.Push("banana")
     q.Push("orange")
-
+    
     // 获取队列长度
     fmt.Println("Length:", q.Len()) // 输出: Length: 3
-
+    
     // 出队
     fmt.Println("Pop:", q.Pop()) // 输出: Pop: apple
     fmt.Println("Pop:", q.Pop()) // 输出: Pop: banana
-
+    
     // 获取剩余队列长度
     fmt.Println("Length:", q.Len()) // 输出: Length: 1
 }
@@ -83,9 +97,9 @@ func main() {
 3. **并发安全**：内置并发安全机制，适合多goroutine场景。
 4. **动态大小**：支持动态队列大小，也可以设置固定大小。
 
-**提示**
-
+:::tip
 推荐在新项目中使用泛型队列 `TQueue[T]`，它提供了更好的类型安全性和开发体验。
+:::
 
 ## 传统队列类型
 
@@ -265,5 +279,3 @@ func main() {
 `gqueue` 的底层基于 `glist` 链表实现动态大小特性，在队列满写入数据或在队列空时读取数据会产生阻塞。
 
 `glist` 是一个并发安全的链表，并可以允许在关闭并发安全特性的时和一个普通的 `list` 链表无异，在存储和读取数据时不会发生阻塞。
-
-> 页面: https://goframe.org/docs/components/container-gqueue-example

@@ -1,3 +1,17 @@
+---
+title: "Array"
+url: "https://goframe.org/en/docs/components/container-garray"
+markdown_url: "https://goframe.org/en/docs/components/container-garray.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 数组类型-garray"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "Array type garray in the GoFrame framework and its basic functions. Through the garray module, users can use concurrency-safe array containers, supporting regular arrays and sorted arrays, providing data item uniqueness correction, int/string/interface{} data type support, and detailed interface documentation."
+keywords: ["GoFrame", "GoFrame Framework", "garray", "array container", "concurrent safe", "sorted array", "interface documentation", "data type", "toolkit", "data item uniqueness"]
+---
+
 # Array
 
 ## Introduction
@@ -29,9 +43,7 @@ Brief Description:
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [Array - Usage](https://goframe.org/en/docs/components/container-garray-example.md)
-- [Array - Methods](https://goframe.org/en/docs/components/container-garray-funcs.md)
-
-> Page: https://goframe.org/en/docs/components/container-garray
+- [Array - Usage](https://goframe.org/en/docs/components/container-garray-example.md): Using array types in the GoFrame framework, including creating concurrency-safe arrays, sorted arrays, array traversal…
+- [Array - Methods](https://goframe.org/en/docs/components/container-garray-funcs.md): Methods for handling array types using the GoFrame framework, including commonly used methods such as Append, At, Chunk…

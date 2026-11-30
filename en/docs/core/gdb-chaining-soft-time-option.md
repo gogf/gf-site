@@ -1,6 +1,20 @@
+---
+title: "Time Fields - SoftTimeOption"
+url: "https://goframe.org/en/docs/core/gdb-chaining-soft-time-option"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-soft-time-option.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作 / ORM链式操作-时间维护"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Introduction on how to use SoftTimeOption in the GoFrame framework to control time writing granularity, converting from second-level to millisecond-level timestamps, and providing relevant MySQL table structures and example code to help developers flexibly configure time fields, supporting multiple time granularity options to meet different project needs, and inserting data through ORM methods"
+keywords: ["GoFrame", "Time Maintenance", "SoftTimeOption", "Database Operation", "Time Granularity", "Millisecond Timestamp", "MySQL Table Structure", "ORM Operation", "Time Field", "Big Integer Storage"]
+---
+
 # Time Fields - SoftTimeOption
 
-In the previous [Time Fields - Integer Fields](https://goframe.org/en/docs/core/gdb-chaining-soft-time-numeric-fields.md) example, the time fields are written with second-level timestamps. But what if we want to control the granularity of time writing and write millisecond-level timestamps? We can use `SoftTimeOption` to control the granularity of the written time values.
+In the previous [Time Fields - Integer Fields](https://goframe.org/en/docs/core/gdb-chaining-soft-time-numeric-fields) example, the time fields are written with second-level timestamps. But what if we want to control the granularity of time writing and write millisecond-level timestamps? We can use `SoftTimeOption` to control the granularity of the written time values.
 
 ## Example SQL
 Here's the `MySQL` table structure used in the following example code. Since we need to write values with a granularity finer than seconds, the field type uses `big int` for storage.
@@ -17,10 +31,9 @@ CREATE TABLE `user` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
 
-
-**Tip**
-
-If you try to test and view the `SQL` statements executed by `ORM` operations, it is recommended to enable `debug` mode (Documents: [ORM Senior - Debug Mode](https://goframe.org/en/docs/core/gdb-senior-debugging.md)), and the `SQL` statements will automatically be printed in the log output.
+:::tip
+If you try to test and view the `SQL` statements executed by `ORM` operations, it is recommended to enable `debug` mode (Documents: [ORM Senior - Debug Mode](https://goframe.org/en/docs/core/gdb-senior-debugging)), and the `SQL` statements will automatically be printed in the log output.
+:::
 
 ## `created_at` Write Time
 
@@ -42,5 +55,3 @@ const (
     SoftTimeTypeTimestampNano  SoftTimeType = 5 // In unix nanoseconds.
 )
 ```
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-soft-time-option

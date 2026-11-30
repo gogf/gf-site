@@ -1,13 +1,25 @@
+---
+title: "Logging - Asynchronous Output"
+url: "https://goframe.org/en/docs/core/glog-async"
+markdown_url: "https://goframe.org/en/docs/core/glog-async.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Logging"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use the GoFrame framework for asynchronous log output to improve logging efficiency. You can set asynchronous output using SetAsync or chaining methods. Asynchronous output can reduce resource usage, but be aware of potential log disorder issues."
+keywords: ["GoFrame", "Log Component", "Asynchronous Output", "glog", "goroutine", "SetAsync", "SetFlags", "Chaining", "Log Optimization", "Resource Usage"]
+---
+
 # Logging - Asynchronous Output
 
 For log output with low immediacy requirements, you can output logs asynchronously. Asynchronous output allows logging calls to return immediately, thus being more efficient. `glog` certainly supports asynchronous output features and uses a `goroutine` pool internally to manage asynchronous log printing tasks, which can significantly reduce resource usage.
 
 Asynchronous output can be implemented through the `SetAsync`/ `SetFlags` methods of the log object or through the chaining operation `Async` method. However, note that if you set asynchronous output through the object setting methods, all subsequent log outputs will be asynchronous; if you output asynchronously through chaining, only the current log output will be asynchronous.
-
-**Warning**
-
+:::warning
 If both synchronous and asynchronous printing are used for the same file log output, please note the log file content may become disordered, which should be avoided as much as possible.
-
+:::
 ### `SetAsync`
 
 Let's look at an example of implementing asynchronous printing using the `SetAsync` method.
@@ -111,5 +123,3 @@ After execution, the terminal output is:
 2022-01-05 15:00:44.101 normal log
 2022-01-05 15:00:44.103 normal log
 ```
-
-> Page: https://goframe.org/en/docs/core/glog-async

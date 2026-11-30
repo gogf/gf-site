@@ -1,3 +1,17 @@
+---
+title: "Error Handling - Comparison"
+url: "https://goframe.org/en/docs/core/gerror-comparison"
+markdown_url: "https://goframe.org/en/docs/core/gerror-comparison.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Error Handling"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Comparison methods in error handling within the GoFrame framework, including the usage of Equal and Is methods. The Equal method is used to determine if two error objects are the same, while the Is method is used to determine if a given error is in a specified error chain. Interface definitions and usage examples are provided to help developers better understand and apply these methods."
+keywords: ["GoFrame", "GoFrame Framework", "Error Handling", "Error Comparison", "Equal Method", "Is Method", "Error Object", "Interface Definition", "Error Component", "Standard Library"]
+---
+
 # Error Handling - Comparison
 
 ## `Equal` Comparison Method
@@ -24,11 +38,9 @@ type IEqual interface {
 ```
 
 Error objects created by the `GoFrame` framework's error component already implement this interface, and the component's default comparison logic checks the error code and error message.
-
-**Info**
-
+:::info
 Note that if both errors do not carry error codes and their error messages are the same, the component considers the two errors to be the same.
-
+:::
 ### Usage Example
 
 ```go
@@ -73,5 +85,3 @@ func ExampleIs() {
     // false
 }
 ```
-
-> Page: https://goframe.org/en/docs/core/gerror-comparison

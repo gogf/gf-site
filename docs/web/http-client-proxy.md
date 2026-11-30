@@ -1,3 +1,17 @@
+---
+title: "HTTPClient-代理Proxy设置"
+url: "https://goframe.org/docs/web/http-client-proxy"
+markdown_url: "https://goframe.org/docs/web/http-client-proxy.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / HTTPClient"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架的HTTP客户端中设置代理服务器地址，支持http和socks5两种形式。通过SetProxy和Proxy方法，用户可以轻松配置代理，实现对外网资源的访问，包括普通调用示例和链式调用示例，帮助用户快速掌握代理功能的使用。"
+keywords: ["GoFrame", "GoFrame框架", "HTTP客户端", "代理设置", "SetProxy", "Proxy方法", "http代理", "socks5代理", "链式调用", "HTTP请求"]
+---
+
 # HTTPClient-代理Proxy设置
 
 ## 代理 `Proxy` 设置
@@ -40,5 +54,3 @@ if err != nil {
 }
 fmt.Println(response.RawResponse())
 ```
-
-> 页面: https://goframe.org/docs/web/http-client-proxy

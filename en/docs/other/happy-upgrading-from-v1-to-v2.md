@@ -1,3 +1,17 @@
+---
+title: "Happily Upgrade from v1 to v2"
+url: "https://goframe.org/en/docs/other/happy-upgrading-from-v1-to-v2"
+markdown_url: "https://goframe.org/en/docs/other/happy-upgrading-from-v1-to-v2.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "References"
+category: "References"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "GoFrame framework has released version v2, and it is recommended to upgrade from v1 to v2 for new features and increased stability. Be sure to adjust import paths and handle potential code changes. The gredis component now supports clustering, leading to configuration changes. The CLI tool has also undergone significant updates and simplifications; refer to the guide for a smooth transition."
+keywords: ["GoFrame", "GoFrame Framework", "Upgrade Guide", "Compatibility", "Import Paths", "gredis", "v1", "v2", "Project Directory", "CLI Tool"]
+---
+
 # Happily Upgrade from v1 to v2
 
 ## Preliminary Remarks
@@ -29,6 +43,8 @@ Globally replace the source code as follows:
 
 Like this:
 
+![](https://goframe.org/markdown/6e0a32d42cc581bd2f4220d721714f41.png)
+
 ## Download the Latest v2 Version
 
 ```bash
@@ -37,7 +53,7 @@ go get -u github.com/gogf/gf/v2@latest
 
 ## Project Directory Adjustments
 
-If you are using the officially recommended project directory structure of `GoFrame`, you can manually adjust to the latest directory structure: [Project Structure🔥](https://goframe.org/en/docs/design/project-structure.md)
+If you are using the officially recommended project directory structure of `GoFrame`, you can manually adjust to the latest directory structure: [Project Structure🔥](https://goframe.org/en/docs/design/project-structure)
 
 Note that the latest `cli` tool no longer supports the creation of projects with the old directory structure.
 
@@ -57,5 +73,3 @@ If you're unsure how to modify, leave a comment on this document, and our commun
 1. The `gf-cli` repository has been moved to the main `gf` repository for maintenance, ensuring tools and framework versions are in sync. The original repository is no longer maintained. For details, see: [https://github.com/gogf/gf/tree/master/cmd/gf](https://github.com/gogf/gf/tree/master/cmd/gf)
 2. Core framework components adopt an interface design to ensure wide applicability of interfaces, with some minor reductions in exposed methods.
 3. Extensive use of the `gvar` generic in core framework components enhances usability, masking specific type implementations at the lower level. For stability and usability, the framework will not consider using the official `Golang` generics within the next `2-3` years. The official generics have value for modification in certain features of some framework components.
-
-> Page: https://goframe.org/en/docs/other/happy-upgrading-from-v1-to-v2

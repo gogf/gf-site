@@ -1,3 +1,17 @@
+---
+title: "经典哈希函数-ghash"
+url: "https://goframe.org/docs/components/encoding-ghash"
+markdown_url: "https://goframe.org/docs/components/encoding-ghash.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 编码解码"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "经典哈希函数在Go语言中的实现，并提供了用于uint32及uint64类型的哈希函数的使用方式。通过GoFrame框架，用户可以更高效地实现哈希功能，文档中包括了详细的接口文档和基准测试结果，帮助用户优化和理解编码性能。同时，通过简单的重复性测试，展示了不同哈希函数的特性和表现。"
+keywords: ["GoFrame", "GoFrame框架", "哈希函数", "Go语言", "ghash", "编码", "基准测试", "重复测试", "uint32", "uint64"]
+---
+
 # 经典哈希函数-ghash
 
 ## 基本介绍
@@ -101,5 +115,3 @@ func main() {
 | `PJW64` | `2` |  |
 | `RS64` | - | 32G Memory OOM |
 | `SDBM64` | - | 32G Memory OOM |
-
-> 页面: https://goframe.org/docs/components/encoding-ghash

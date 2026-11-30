@@ -1,3 +1,17 @@
+---
+title: "Utilizing Pointer Properties and Do Objects for Flexible Modification Interfaces"
+url: "https://goframe.org/en/docs/core/gdb-practice-using-pointer-and-do-for-update-api"
+markdown_url: "https://goframe.org/en/docs/core/gdb-practice-using-pointer-and-do-for-update-api.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM最佳实践"
+published: "2024-11-24"
+updated: "2024-12-10"
+description: "Utilizing pointer and do objects in the GoFrame framework to implement flexible modification interface APIs. By using attributes with pointer types and do objects, developers can easily perform user information modification operations, including updates to fields like password, nickname, and status, effectively simplifying the complexity of database updates."
+keywords: ["GoFrame", "GoFrame framework", "do objects", "pointer", "API", "user information modification", "database update", "request parameters", "business logic", "automatic filtering"]
+---
+
 # Utilizing Pointer Properties and Do Objects for Flexible Modification Interfaces
 
 It is well known that the framework's built-in development tools can generate `do` object code, primarily used for operations such as query, modification, and writing that automatically filter `nil` operation fields.
@@ -84,5 +98,3 @@ func (c *Controller) Update(ctx context.Context, req *v1.UpdateReq) (res *v1.Upd
     return
 }
 ```
-
-> Page: https://goframe.org/en/docs/core/gdb-practice-using-pointer-and-do-for-update-api

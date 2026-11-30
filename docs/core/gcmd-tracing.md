@@ -1,3 +1,17 @@
+---
+title: "命令管理-链路跟踪"
+url: "https://goframe.org/docs/core/gcmd-tracing"
+markdown_url: "https://goframe.org/docs/core/gcmd-tracing.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 命令管理"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细介绍`GoFrame`框架命令管理组件的跨进程链路跟踪功能，基于`OpenTelemetry`规范实现主进程与子进程之间的链路信息自动传递，特别适用于临时运行的进程场景，通过`gctx.GetInitCtx()`获取初始化上下文实现链路信息的传递。"
+keywords: ["GoFrame", "GoFrame框架", "命令管理", "链路跟踪", "OpenTelemetry", "主进程", "子进程", "gcmd", "gproc", "gctx"]
+---
+
 # 命令管理-链路跟踪
 
 ## 基本介绍
@@ -82,5 +96,3 @@ $ go run main.go
 ```
 
 可以看到，链路信息已经自动传递给了子进程。
-
-> 页面: https://goframe.org/docs/core/gcmd-tracing

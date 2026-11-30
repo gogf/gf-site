@@ -1,3 +1,17 @@
+---
+title: "脚手架模块"
+url: "https://goframe.org/docs/micro-service/scaffold"
+markdown_url: "https://goframe.org/docs/micro-service/scaffold.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "微服务开发"
+category: "微服务开发"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "介绍 GoFrame 框架 grpcx 脚手架组件的完整功能，包括 Server 服务端对象的创建与维护、Client 客户端的服务名称访问、Ctx 上下文的 Incoming/Outgoing 数据传递、Balancer 负载均衡策略（随机、轮询等）、Resolver 服务注册发现（支持 etcd 等组件），帮助开发者快速构建和管理 gRPC 微服务应用。"
+keywords: ["GoFrame", "微服务", "GRPC", "脚手架", "服务端", "客户端", "上下文", "负载均衡", "注册发现", "etcd"]
+---
+
 # 脚手架模块
 
 `GoFrame` 框架包含多个微服务组件，并提供了易用的 `gRPC` 脚手架模块和工具。脚手架由 `grpcx` 社区包实现： [https://github.com/gogf/gf/tree/master/contrib/rpc/grpcx](https://github.com/gogf/gf/tree/master/contrib/rpc/grpcx) 包含多个模块。
@@ -6,7 +20,7 @@
 
 服务端由 `grpcx.Server` 模块维护，用于实现服务端对象的创建与维护。使用示例： [https://github.com/gogf/gf/blob/master/example/rpc/grpcx/basic/server/main.go](https://github.com/gogf/gf/blob/master/example/rpc/grpcx/basic/server/main.go)
 
-服务端的创建往往结合配置文件一起使用，关于服务端配置文件的介绍请参考章节： [服务端配置](https://goframe.org/docs/micro-service/config.md)
+服务端的创建往往结合配置文件一起使用，关于服务端配置文件的介绍请参考章节： [服务端配置](https://goframe.org/docs/micro-service/config)
 
 ```go
 package main
@@ -53,15 +67,13 @@ func main() {
     g.Log().Debug(ctx, "Response:", res.Message)
 }
 ```
-
-**注意**
-
+:::warning
 常见问题
 
 **是否需要保存复用创建的 `Client` 对象？**
 
 每个 `gRPC Client` 对象实际上对应一个目标服务的访问连接。在应用中，应该将该对象保存下来复用，而不是每次请求都新建 `Client` 对象。这样可以提高效率、降低资源使用、减轻 `GC` 压力。
-
+:::
 ## 上下文- `Ctx`
 
 上下文由 `grpcx.Ctx` 模块维护，用于实现客户端与服务端之间、服务与服务之间的自定义数据传递。包含以下常用方法：
@@ -177,7 +189,7 @@ $ go run client.go
 
 ## 负载均衡- `Balancer`
 
-负载均衡由 `grpcx.Balancer` 模块维护，用于实现当服务端存在多个访问地址时，客户端根据何种策略进行请求。当客户端未设置负载均衡策略时，默认使用轮询策略。关于负载均衡的详细介绍请参考章节： [服务负载均衡](https://goframe.org/docs/micro-service/load-balance.md)
+负载均衡由 `grpcx.Balancer` 模块维护，用于实现当服务端存在多个访问地址时，客户端根据何种策略进行请求。当客户端未设置负载均衡策略时，默认使用轮询策略。关于负载均衡的详细介绍请参考章节： [服务负载均衡](https://goframe.org/docs/micro-service/load-balance)
 
 以下使用**随机策略**作为示例。使用随机策略时，各个服务端实例接收到的请求数分布不一定均衡，但从概率角度上能够实现负载分散。
 
@@ -369,5 +381,3 @@ $ go run client.go
 2023-03-15 20:02:29.308 [DEBU] client conn updated with addresses [{"Addr":"10.35.12.81:55066","ServerName":"demo","Attributes":{},"BalancerAttributes":null,"Type":0,"Metadata":null}]
 2023-03-15 20:02:29.310 [DEBU] {88c4c04e0e964c17dddec53b1adb54f7} Response: Hello World
 ```
-
-> 页面: https://goframe.org/docs/micro-service/scaffold

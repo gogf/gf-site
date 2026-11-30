@@ -1,3 +1,17 @@
+---
+title: "Data Validation - Optional Rule"
+url: "https://goframe.org/en/docs/core/gvalid-optional-rule"
+markdown_url: "https://goframe.org/en/docs/core/gvalid-optional-rule.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Data Validation"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using the GoFrame framework for data validation, especially focusing on the use of optional validation rules. When the validation rules do not include 'required', optional validation rules do not enforce validation on empty strings or nil values. The document provides multiple practical code examples to demonstrate the process and considerations for implementing optional data validation with the GoFrame framework in Go language, suitable for developers to apply in projects."
+keywords: ["GoFrame", "GoFrame Framework", "Data Validation", "Optional Validation", "Validation Rules", "Example", "Validation Component", "Parameter Validation", "Programming", "GoFrame Framework"]
+---
+
 # Data Validation - Optional Rule
 
 ## Optional Validation Rules
@@ -152,5 +166,3 @@ After execution, the terminal outputs:
     },
 }
 ```
-
-> Page: https://goframe.org/en/docs/core/gvalid-optional-rule

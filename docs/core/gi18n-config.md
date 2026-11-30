@@ -1,10 +1,24 @@
+---
+title: "I18N国际化-配置管理"
+url: "https://goframe.org/docs/core/gi18n-config"
+markdown_url: "https://goframe.org/docs/core/gi18n-config.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / I18N国际化"
+published: "2024-10-21"
+updated: "2024-11-08"
+description: "I18N国际化组件是GoFrame框架的核心组件之一，支持多种配置文件格式如xml、ini、yaml、toml等，并兼容多种目录结构和文件格式，开发者可通过配置实现多语言支持。系统自动识别语言文件，支持自定义路径设置，推荐使用标准国际化语言码进行文件命名，确保程序多语言兼容性。"
+keywords: ["I18N国际化", "配置管理", "GoFrame框架", "文件格式", "国际化组件", "配置文件", "目录结构", "资源管理器", "智能识别", "语言码"]
+---
+
 # I18N国际化-配置管理
 
 作为框架的核心组件之一，传承 `goframe` 一贯的便捷化设计思想， `I18N` 国际化组件的配置管理非常简便。
 
 ## 文件格式
 
-`gi18n` 国际化组件支持框架通用的五种配置文件格式： `xml/ini/yaml/toml/json/properties`（更详细的文件支持列表具体以配置管理章节为主： [配置管理](https://goframe.org/docs/core/gcfg.md)）。同样的，和配置管理模块一样，框架推荐使用 `toml` 文件格式。
+`gi18n` 国际化组件支持框架通用的五种配置文件格式： `xml/ini/yaml/toml/json/properties`（更详细的文件支持列表具体以配置管理章节为主： [配置管理](https://goframe.org/docs/core/gcfg)）。同样的，和配置管理模块一样，框架推荐使用 `toml` 文件格式。
 
 ## 读取路径
 
@@ -18,11 +32,9 @@
 ## 文件存储
 
 在 `i18n` 目录下可以直接按照国际化名称命名的文件如： `en.toml`/ `ja.toml`/ `zh-CN.toml`；也可以给定国际化名称目录，目录下随意自定义配置文件，如： `en/editor.toml`/ `en/user.toml`、 `zh-CN/editor.toml`/ `zh-CN/user.toml`。您使用纯文件管理或者增加一级目录管理都是可以的， `gi18n` 可以智能识别加载。
-
-**提示**
-
+:::tip
 国际化的文件/目录名称都是开发者可自行定义和维护的，该名称主要用于程序中设置和使用。建议按照标准化的国际化地区语言码进行命名，具体请参考WIKI： [https://zh.wikipedia.org/wiki/ISO\_639-1](https://zh.wikipedia.org/wiki/ISO_639-1)
-
+:::
 例如，以下的 `i18n` 目录结构以及文件格式都是支持的。
 
 **通过单独的 `i18n` 文件区分不同的语言**
@@ -70,6 +82,4 @@
 
 ## 资源管理器
 
-`gi18n` 默认支持资源管理器（详情请参考章节： [资源管理](https://goframe.org/docs/core/gres.md)），默认情况下会从 `gres` 配置管理器中检索 `manifest/i18n` 及 `i18n` 目录，或者开发者设置的 `i18n` 目录路径。
-
-> 页面: https://goframe.org/docs/core/gi18n-config
+`gi18n` 默认支持资源管理器（详情请参考章节： [资源管理](https://goframe.org/docs/core/gres)），默认情况下会从 `gres` 配置管理器中检索 `manifest/i18n` 及 `i18n` 目录，或者开发者设置的 `i18n` 目录路径。

@@ -1,11 +1,23 @@
+---
+title: "全链路跟踪设计"
+url: "https://goframe.org/docs/design/tracing"
+markdown_url: "https://goframe.org/docs/design/tracing.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "框架设计"
+category: "框架设计"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "介络GoFrame框架的全链路跟踪设计，包括对OpenTelemetry(OTEL)标准的完整支持、统一框架下的标准落地、日志组件的链路跟踪支持、规范检测工具的自动链路丢失检测，解决了项目实践中第三方组件未严格执行标准、组件杂乱无章、业务逻辑易丢失链路等常见痛点，保障项目质量和问题定位效率。"
+keywords: ["GoFrame", "全链路跟踪", "OpenTelemetry", "可观测性", "OTEL", "Golang", "链路传递", "日志支持", "框架", "第三方组件"]
+---
+
 # 全链路跟踪设计
 
 可观测性是很重要的，目前已经有比较不错的 `OpenTelemetry` 标准，各个第三方组件以及厂商都按照这套标准库来暴露和对接观测数据将会更加简便。我们本次聊到的，是链路跟踪，它是可观测性中很重要的一项指标。
-
-**提示**
-
+:::tip
 `GoFrame` 框架具有很高的前瞻性，在 `OpenTelemetry` 标准草稿阶段便开始持续关注，并在发布 `OTEL` 标准发布了 `alpha` 版本时，框架便开始支持。目前 `OTEL` 的 `Golang` 实现已经稳定。 `GoFrame` 是目前众多"框架"中对 `OTEL` 标准及实现支持得最好的框架，使用 `GoFrame` 框架即隐式自带链路跟踪特性。并且可观测性也是框架未来发展的重点特性。
-
+:::
 ## 一、项目实践的痛点
 
 在项目实践中，实现链路跟踪往往会遇到以下常见的痛点。
@@ -43,5 +55,3 @@
 ### 5、链路传递支持
 
 链路的传递也需要统一组件。目前比较常见的协议是 `HTTP/GRPC` 协议，因此框架也提供了 `HTTP Client/Server` 以及 `GRPC Client/Server` 组件来保障链路的传递。并且为提高介入性和易用性，屏蔽复杂的底层功能细节，这种链路传递是底层 **隐式实现** 的，使用者对此事完全无感知的。
-
-> 页面: https://goframe.org/docs/design/tracing

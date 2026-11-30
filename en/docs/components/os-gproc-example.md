@@ -1,3 +1,17 @@
+---
+title: "Process - Usage"
+url: "https://goframe.org/en/docs/components/os-gproc-example"
+markdown_url: "https://goframe.org/en/docs/components/os-gproc-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System / 进程管理-gproc"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Process management under the GoFrame framework, including how to execute Shell commands, determine the relationship between the main process and the subprocess, and the basic usage of multi-process management. Demonstrates the use of the gproc package through example code, such as creating subprocesses, managing existing processes, and implementing monitoring and control of specific processes in a Linux environment."
+keywords: ["GoFrame", "GoFrame framework", "process management", "Shell commands", "main process", "subprocess", "gproc", "multi-process management", "golang", "programming examples"]
+---
+
 # Process - Usage
 
 ## Execute Shell Commands
@@ -110,5 +124,3 @@ After execution, `gedit` is closed, and the terminal output is:
 ```
 28536 was killed
 ```
-
-> Page: https://goframe.org/en/docs/components/os-gproc-example

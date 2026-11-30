@@ -1,4 +1,18 @@
-# gRPC Service
+---
+title: "gRPC Service"
+url: "https://goframe.org/en/examples/practices/user-grpc-service"
+markdown_url: "https://goframe.org/en/examples/practices/user-grpc-service.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / practices / user-grpc-service"
+published: "2026-02-11"
+updated: "2026-02-11"
+description: "Demonstrates a gRPC-based user management microservice with CRUD operations. Features Protocol Buffers definitions, MySQL integration, DAO pattern data access, and service layer business logic. Ideal for learning GoFrame gRPC microservices and microservice architecture."
+keywords: ["grpc", "user", "service", "crud", "mysql", "dao", "goframe", "microservice", "protobuf", "database", "user management", "authentication", "rest api", "backend service", "web service", "dependency injection", "business logic", "data access", "model", "entity"]
+---
+
+# User gRPC Service Practice
 
 Github Source: https://github.com/gogf/examples/tree/main/practices/user-grpc-service
 
@@ -354,5 +368,3 @@ make deploy
 - The service uses port `8000` by default
 - Protocol buffer files are in `manifest/protobuf`
 - SQL schema is in `manifest/sql/create.sql`
-
-> Page: https://goframe.org/en/examples/practices/user-grpc-service

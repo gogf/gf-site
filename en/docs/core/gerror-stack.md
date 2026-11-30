@@ -1,3 +1,17 @@
+---
+title: "Error Handling - Stack"
+url: "https://goframe.org/en/docs/core/gerror-stack"
+markdown_url: "https://goframe.org/en/docs/core/gerror-stack.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Error Handling"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Error handling stack features in the GoFrame framework, implemented through the gerror module to trace error stacks and enhance the readability and maintainability of error information. The article explains in detail how to use the Wrap method to layer error information, the HasStack method to check error stacks, the Stack method to get stack information, and methods to access error information at different levels."
+keywords: ["GoFrame", "error handling", "stack features", "gerror", "Go language", "error tracing", "stack recording", "Wrap method", "error information", "call chain"]
+---
+
 # Error Handling - Stack
 
 ## Error Stack
@@ -57,10 +71,9 @@ reading configuration failed: configuration file opening failed: permission deni
         /Users/john/Workspace/Go/GOPATH/src/github.com/gogf/gf/v2/geg/errors/gerror/gerror2.go:25
 ```
 
-
-**Tip**
-
+:::tip
 The error stack path printed is the code path executed locally by the author.
+:::
 
 As you can see, the caller can use the `Wrap` method to layer the underlying error information while including complete error stack information.
 
@@ -89,10 +102,9 @@ As you can see, the caller can use the `Wrap` method to layer the underlying err
     }
     ```
 
-
-**Warning**
-
+:::warning
 Currently, this method is implemented by checking if the error object implements the `gerror.IStack` interface. If the error object does not implement this interface, it cannot determine if it includes stack information.
+:::
 
 ## `Stack` Get Stack Information
 
@@ -127,10 +139,9 @@ Currently, this method is implemented by checking if the error object implements
     3. sql error
     ```
 
-
-**Warning**
-
+:::warning
 Currently, this method is implemented by retrieving the error object's implementation of the `gerror.IStack` interface. If the error object does not implement this interface, this method will return an empty string.
+:::
 
 ## `Current` Get the Current `error`
 
@@ -159,7 +170,6 @@ Currently, this method is implemented by retrieving the error object's implement
         // api calling failed
     }
     ```
-
 
 ## `Unwrap` Get the Next Level `error`
 
@@ -211,7 +221,6 @@ Currently, this method is implemented by retrieving the error object's implement
     }
     ```
 
-
 ## `Cause` Get the Root Error `error`
 
 - Description: The `Cause` method allows us to obtain the root error information (original error) of the `error` object.
@@ -251,5 +260,3 @@ Currently, this method is implemented by retrieving the error object's implement
     // Output:
     // permission denied
     ```
-
-> Page: https://goframe.org/en/docs/core/gerror-stack

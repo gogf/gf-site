@@ -1,3 +1,17 @@
+---
+title: "Goroutine"
+url: "https://goframe.org/en/docs/components/os-grpool"
+markdown_url: "https://goframe.org/en/docs/components/os-grpool.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "A lightweight coroutine management tool in Go, grpool, discussing its performance advantages and resource reuse under high concurrency. Through pooling technology, it manages a large number of goroutines to reduce memory usage and optimize global scheduling, suitable for scenarios requiring asynchronous tasks and high memory usage."
+keywords: ["GoFrame", "GoFrame Framework", "goroutine", "coroutine pool", "high concurrency", "grpool", "task queue", "resource management", "asynchronous execution", "memory optimization"]
+---
+
 # Goroutine
 
 ## Introduction
@@ -369,5 +383,3 @@ goroutine:
 ```
 
 It's clear that after pooling, the number of goroutines and memory usage for executing the same number of tasks have reduced significantly. CPU time consumption is also reasonably acceptable.
-
-> Page: https://goframe.org/en/docs/components/os-grpool

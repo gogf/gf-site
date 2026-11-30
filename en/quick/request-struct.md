@@ -1,3 +1,17 @@
+---
+title: "Parameters Structure"
+url: "https://goframe.org/en/quick/request-struct"
+markdown_url: "https://goframe.org/en/quick/request-struct.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Quick Start"
+category: "Quick Start"
+published: "2024-11-24"
+updated: "2024-11-26"
+description: "Resolving the hardcoding problem of parameter names through data structuring, this introduces how to define request objects to receive client parameters, achieving parameter mapping and validation through the GoFrame framework to improve code maintainability. Additionally, the example program demonstrates methods to avoid redundant validation logic and explores more concise solutions."
+keywords: ["GoFrame", "GoFrame Framework", "Request Data Structure", "Structured Request", "Parameter Mapping", "Data Validation", "Web Server", "Request Object", "Hardcoding Parameter Names", "API Optimization"]
+---
+
 # Parameters Structure
 
 In this chapter, we'll improve upon our previous example by introducing structured data handling to eliminate hardcoded parameter names.
@@ -5,7 +19,7 @@ In this chapter, we'll improve upon our previous example by introducing structur
 ## Request Structure
 
 Let's define a structure to handle client parameters:
-```go
+```go 
 type HelloReq struct {
     Name string // User's name
     Age  int    // User's age
@@ -64,7 +78,11 @@ Key improvements in this version:
 
 When we visit http://127.0.0.1:8000/?name=john&age=18, we get the expected response:
 
+![img.png](https://goframe.org/en/assets/images/img-0c2fc34c17e9ca5ab24ca490b332cc85.png)
+
 Let's test the validation by making a request without parameters to http://127.0.0.1:8000/:
+
+![img_2.png](https://goframe.org/en/assets/images/img_2-d1bceea3752c3a5f31dab695c6bc36ec.png)
 
 ## Room for Improvement
 
@@ -74,5 +92,3 @@ While we've made progress by using structured data, there are still several area
 - The manual validation using multiple `if` statements can become unwieldy as the number of parameters grows
 
 Can we make this code more elegant and maintainable? Absolutely! In the next chapter, we'll explore a more streamlined approach to handle these concerns.
-
-> Page: https://goframe.org/en/quick/request-struct

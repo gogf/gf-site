@@ -1,11 +1,23 @@
-# 工程目录设计
+---
+title: "工程目录设计🔥"
+url: "https://goframe.org/docs/design/project-structure"
+markdown_url: "https://goframe.org/docs/design/project-structure.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "框架设计"
+category: "框架设计 / 工程开发设计"
+published: "2024-10-21"
+updated: "2026-02-09"
+description: "GoFrame框架工程目录设计，基于三层架构模型并结合现代工程实践进行改进，为复杂业务项目提供通用且灵活的目录结构设计。目录组件包含api、internal、dao和service等模块，支持多种业务场景，同时鼓励开发者灵活增减目录，用于业务实现中各类具体应用。"
+keywords: ["GoFrame", "工程目录设计", "代码分层", "框架设计", "业务逻辑", "目录结构", "项目开发", "三层架构", "数据访问", "模块化"]
+---
 
-工程目录设计是代码分层设计的进一步落地，建议您先仔细阅读： [代码分层设计](https://goframe.org/docs/design/project-layer.md)
+# 工程目录设计🔥
 
-**提示**
-
+工程目录设计是代码分层设计的进一步落地，建议您先仔细阅读： [代码分层设计](https://goframe.org/docs/design/project-layer)
+:::tip
 这是 `GoFrame` 框架针对 **业务项目** 的目录设计，主体的思想来源于三层架构，但在具体实现中，对其进行了一定的改进和细化使其更符合工程实践和时代进步。
-
+:::
 ## 一、工程目录结构
 
 `GoFrame` 业务项目基本目录结构如下（以 `Single Repo` 为例）：
@@ -29,11 +41,9 @@
 ├── go.mod
 └── main.go
 ```
-
-**说明**：提示
-
+:::info 提示
 框架的工程目录采用了 **通用化的设计**，以满足不同复杂程度业务项目的需求，但实际项目中可以根据项目需要 **适当增减默认的目录**。
-
+:::
 | 目录/文件名称    | 说明     | 描述                                                                                      |
 | ---------------- | -------- | ----------------------------------------------------------------------------------------- |
 | `api`            | 对外接口 | 对外提供服务的输入/输出数据结构定义。考虑到版本管理需要，往往以 `api/xxx/v1...` 存在。    |
@@ -80,7 +90,6 @@ service
 └── ...    # 其他业务模块
 ```
 
-
 ### 结构模型 - `model`
 
 `model` 包的职责类似于三层架构中的 `Model` 模型定义层。模型定义代码层中仅包含全局的、公共的数据结构定义，供项目中所有的业务模块共同引用。。
@@ -101,9 +110,13 @@ service
 
 `dao` 包的职责类似于三层架构中的 `DAL` 数据访问层，数据访问层负责所有的数据访问收口。
 
+![](https://goframe.org/markdown/1e1bb98778823124dc5bf35c57e8f4cb.png)
+
 三层架构设计与框架代码分层映射关系
 
 ## 二、请求分层流转
+
+![GoFrame请求分层流转](https://goframe.org/assets/images/image-d7b8c9541e9ec84f2d19aafa5f5e9fe1.png)
 
 ### cmd
 
@@ -123,7 +136,7 @@ service
 
 ### service
 
-`service` 层的业务逻辑需要通过调用 `dao` 来实现数据的操作，调用 `dao` 时需要传递 `do` 数据结构对象，用于传递查询条件、输入数据。
+`service` 层的业务逻辑需要通过调用 `dao` 来实现数据的操作，调用 `dao` 时需要传递 `do` 数据结构对象，用于传递查询条件、输入数据。 
 
 ### dao
 
@@ -146,6 +159,8 @@ service
 **如果两者出现重复的数据结构、常量、枚举类型等，建议将数据结构定义到 `api` 层中**。服务内部逻辑可以直接访问 `api` 层的数据结构。 `model` 层的数据结构也可以直接引用 `api` 层的数据结构，但是反之则不行。
 
 我们来看一个示例，便于更好地理解：
+
+![](https://goframe.org/markdown/4d95fb64e06bb72a5456fb684704b891.png)![](https://goframe.org/markdown/36794a54e02c2be6c0edbcf07bb8821a.png)
 
 ### 如何清晰界定和管理 `service` 和 `controller` 的分层职责
 
@@ -170,5 +185,3 @@ service
 ### 为什么要使用 `internal` 目录包含业务代码
 
 `internal` 目录是 `Golang` 语言专有的特性，防止同级目录外的其他目录引用其下面的内容。业务项目中存在该目录的目的，是避免若项目中存在多个子项目（特别是大仓管理模式时），多个项目之间无限制随意访问，造成难以避免的多项目不同包之间耦合。
-
-> 页面: https://goframe.org/docs/design/project-structure

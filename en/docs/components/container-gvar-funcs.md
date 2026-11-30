@@ -1,9 +1,22 @@
+---
+title: "Generic - Methods"
+url: "https://goframe.org/en/docs/components/container-gvar-funcs"
+markdown_url: "https://goframe.org/en/docs/components/container-gvar-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 泛型类型-gvar"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Common methods in the GoFrame framework, including operations such as creating new variables, cloning variables, setting variables, and getting variable values. The usage of each method is explained through example code to help users better understand and apply these methods."
+keywords: ["Method Introduction", "Generic Type", "GoFrame", "Method Usage", "gvar Package", "Data Type Conversion", "Example Code", "Variable Operation", "GoFrame Framework", "GoFrame Application"]
+---
+
 # Generic - Methods
 
-**Tip**
-
+:::tip
 The following list of common methods may become outdated compared to new features in the code. For more methods and examples, please refer to the code documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/container/gvar](https://pkg.go.dev/github.com/gogf/gf/v2/container/gvar)
-
+:::
 ### `New`
 
 - Description: `New` creates and returns a new `Var` with the given `value`. The optional parameter `safe` specifies whether to use `Var` in a concurrent-safe manner, with a default value of `false`.
@@ -1476,5 +1489,3 @@ func ExampleVar_Scan() {
       // }
 }
 ```
-
-> Page: https://goframe.org/en/docs/components/container-gvar-funcs

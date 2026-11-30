@@ -1,3 +1,17 @@
+---
+title: "Request - Parameter Binding"
+url: "https://goframe.org/en/docs/web/request-struct-converting"
+markdown_url: "https://goframe.org/en/docs/web/request-struct-converting.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Request Input"
+published: "2024-11-24"
+updated: "2024-11-26"
+description: "This document details how to handle request parameter binding in the GoFrame framework. By binding request parameters to struct objects, it facilitates structured parameter handling. The document introduces default and custom parameter binding rules, and how to perform convenient parameter binding and data validation through the Parse method of the Request object."
+keywords: ["parameter binding", "request parsing", "struct binding", "GoFrame framework", "parameter mapping", "custom binding", "data validation", "route registration", "JSON response", "Go language"]
+---
+
 # Request - Parameter Binding
 
 ## Parameter Binding
@@ -33,7 +47,7 @@ nick_name    Nick_Name        match
 nick name    Nick_Name        match
 ```
 
-Since the underlying parameter binding implementation uses the `gconv` module, it also supports `c/gconv/json` tags. For more detailed rules, please refer to the [Type Conversion - Struct](https://goframe.org/en/docs/core/gconv-struct.md) chapter.
+Since the underlying parameter binding implementation uses the `gconv` module, it also supports `c/gconv/json` tags. For more detailed rules, please refer to the [Type Conversion - Struct](https://goframe.org/en/docs/core/gconv-struct) chapter.
 
 ### Custom Rules
 
@@ -55,11 +69,9 @@ Here we use the `p` tag to specify which parameter should bind to which property
 ## `Parse` Binding
 
 We can use the `Parse` method to implement parameter binding to structs. This method is a convenient method that will automatically perform binding and data validation internally, but if there are no validation `tags` bound in the `struct`, validation logic will not be executed.
-
-**Warning**
-
-Starting from `GoFrame v2`, we recommend using a structured approach to define routing methods for easier management of request/response structures and their parameter binding. Please refer to: [Standard Router](https://goframe.org/en/docs/web/router-registering-strict-router.md)
-
+:::warning
+Starting from `GoFrame v2`, we recommend using a structured approach to define routing methods for easier management of request/response structures and their parameter binding. Please refer to: [Standard Router](https://goframe.org/en/docs/web/router-registering-strict-router)
+:::
 Usage example:
 
 ```go
@@ -119,5 +131,3 @@ $ curl -d "name=john&password1=123&password2=456" -X POST "http://127.0.0.1:8199
 ```
 
 We used both `GET` and `POST` submission methods for testing, and we can see that the server can perfectly bind the submitted parameters to the struct object.
-
-> Page: https://goframe.org/en/docs/web/request-struct-converting

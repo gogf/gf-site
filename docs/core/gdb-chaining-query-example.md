@@ -1,3 +1,17 @@
+---
+title: "ORM查询-常用操作示例"
+url: "https://goframe.org/docs/core/gdb-chaining-query-example"
+markdown_url: "https://goframe.org/docs/core/gdb-chaining-query-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM链式操作 / ORM链式操作-数据查询"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "使用GoFrame框架进行ORM查询的常用操作示例，包括IN、LIKE、MIN/MAX/AVG/SUM等操作，同时介绍了WhereIn、WhereNotIn、WhereBetween等链式查询方法的使用，通过案例帮助理解不同的查询策略和参数过滤方式。"
+keywords: ["GoFrame", "ORM查询", "数据库操作", "链式查询", "常用条件", "统计方法", "字段唯一性", "查询示例", "GoFrame框架", "参数过滤"]
+---
+
 # ORM查询-常用操作示例
 
 ## `in` 查询
@@ -271,5 +285,3 @@ g.Model("user").Where("created_at>?", gtime.New("2021-05-01")).WhereOrNotNull("i
 // SELECT * FROM `user` WHERE (`created_at`>'2021-05-01 00:00:00') AND (`inviter` IS NULL) AND (`creator` IS NULL)
 g.Model("user").Where("created_at>?", gtime.New("2021-05-01")).WhereNull("inviter", "creator").All()
 ```
-
-> 页面: https://goframe.org/docs/core/gdb-chaining-query-example

@@ -1,3 +1,17 @@
+---
+title: "工具安装-install"
+url: "https://goframe.org/docs/cli/install"
+markdown_url: "https://goframe.org/docs/cli/install.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "开发工具"
+category: "开发工具"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "GoFrame框架命令行工具gf的安装指南，提供多种安装方式包括预编译二进制文件下载和通过go install命令安装。支持MacOS、Linux和Windows等多种操作系统，对于Mac/Linux系统提供一键快捷下载命令。install命令用于将gf工具安装到系统环境变量路径中，使用户可在任意目录下直接使用gf命令。文档详细说明了不同版本（v2/v1）的下载和安装方法，并提供了完整的安装示例和注意事项，包括MacOS zsh别名冲突的解决方案。"
+keywords: ["工具安装", "GoFrame", "GoFrame框架", "gf工具", "命令行工具", "预编译二进制", "系统环境变量", "MacOS", "Windows安装", "go install"]
+---
+
 # 工具安装-install
 
 该命令仅针对于预编译二进制下载安装。如果通过 `go install` 命名安装的工具的话，不需要手动再使用 `install` 命令安装 `gf` 工具。
@@ -61,11 +75,11 @@ go install github.com/gogf/gf/cmd/gf/v2@v2.5.5
 
 该命令往往是在 `gf` 命令行工具下载到本地后执行（注意执行权限），用于将 `gf` 命令安装到系统环境变量默认支持的目录路径中，以便于在系统任何的地方直接可以使用 `gf` 工具。
 
-**备注**
-
+:::note
 部分系统需要管理员权限支持。
 
 如果是 `MacOS` 下使用 `zsh` 的小伙伴可能会遇到别名冲突问题，可以通过 `alias gf=gf` 来解决，运行一次之后 `gf` 工具会自动修改 `profile` 中的别名设置，用户重新登录（或者重开终端）就好了。
+:::
 
 ## 使用示例
 
@@ -80,5 +94,3 @@ I found some installable paths for you(from $PATH):
 please choose one installation destination [default 0]:
 gf binary is successfully installed to: /usr/local/bin
 ```
-
-> 页面: https://goframe.org/docs/cli/install

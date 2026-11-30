@@ -1,11 +1,23 @@
+---
+title: "Type Conversion - Interface"
+url: "https://goframe.org/en/docs/core/gconv-unmarshal-value"
+markdown_url: "https://goframe.org/en/docs/core/gconv-unmarshal-value.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Type Conversion"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use the gconv module in the GoFrame framework for type conversions, especially custom conversions through the UnmarshalValue interface. A detailed discussion on the application of reflection features in complex type conversions and their performance impact, along with multiple code examples, including custom struct conversion and TCP data unpacking, to help developers optimize conversion efficiency."
+keywords: ["GoFrame", "GoFrame Framework", "gconv", "UnmarshalValue", "type conversion", "custom conversion", "struct conversion", "interface definition", "performance optimization", "reflection"]
+---
+
 # Type Conversion - Interface
 
 Of course, you might have already guessed that the `gconv` module actually uses reflection for conversions involving complex types such as `struct`. While it provides a great convenience for developers, it does come at the cost of performance. For `struct` conversions, if developers have clearly defined conversion rules and are concerned about performance costs, they can implement the `UnmarshalValue` interface for specific `structs` to achieve **custom conversion**. When using the `gconv` module for conversion, whether the `struct` is directly the conversion object or a property of the conversion object, `gconv` will automatically recognize the implemented `UnmarshalValue` interface and use it for type conversion instead of using reflection.
-
-**Tip**
-
+:::tip
 Common deserialization interfaces in the standard library, such as `UnmarshalText(text []byte) error`, are also supported, and they are used in a similar manner to `UnmarshalValue`, with different parameters.
-
+:::
 ## Interface Definition
 
 ```go
@@ -17,9 +29,7 @@ type apiUnmarshalValue interface {
 ```
 
 As you can see, custom types can implement the `UnmarshalValue` method for custom type conversion. The input parameter here is of `interface{}` type, and developers can use type assertions or other methods for type conversion in practical use cases.
-
-**Warning**
-
+:::warning
 It's important to note that because the `UnmarshalValue` type conversion modifies the properties of the current object, the receiver of the interface implementation must be a pointer type.
 
 Correct interface implementation example (using pointer receiver):
@@ -33,7 +43,7 @@ func (c *Receiver) UnmarshalValue(interface{}) error
 ```go
 func (c Receiver) UnmarshalValue(interface{}) error
 ```
-
+:::
 ## Usage Examples
 
 ### 1. Custom Data Table Query Result `struct` Conversion
@@ -194,11 +204,9 @@ After execution, the terminal output:
     },
 ]
 ```
-
-**Tip**
-
+:::tip
 As you can see, the custom `UnmarshalValue` type conversion method does not use reflection, which greatly improves conversion performance. You can try increasing the data volume (e.g., `1 million`) and compare the time cost of type conversion without `UnmarshalValue`.
-
+:::
 ### 2. Custom Binary TCP Data Unpacking
 
 An example of unpacking a TCP communication data packet.
@@ -278,5 +286,3 @@ After execution, the terminal output:
 &{9 2286445522 [49 50 51]}
 &{9 2286445522 [49 50 51]}
 ```
-
-> Page: https://goframe.org/en/docs/core/gconv-unmarshal-value

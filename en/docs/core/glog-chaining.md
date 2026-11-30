@@ -1,3 +1,17 @@
+---
+title: "Logging - Chaining Operations"
+url: "https://goframe.org/en/docs/core/glog-chaining"
+markdown_url: "https://goframe.org/en/docs/core/glog-chaining.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Logging"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The glog module in the GoFrame framework supports chaining operations for logging functionality. This includes setting log output paths, log file categorization, log levels, enabling trace printing, and more. Additionally, it provides examples of setting file backtrack values and implementing asynchronous log output, optimizing the logging experience comprehensively."
+keywords: ["GoFrame", "GoFrame Framework", "Log Component", "Chaining Operations", "glog", "Log Output", "Log Level", "File Backtrack", "Terminal Output", "Asynchronous Log"]
+---
+
 # Logging - Chaining Operations
 
 For a complete method list, refer to the API documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/os/glog](https://pkg.go.dev/github.com/gogf/gf/v2/os/glog)
@@ -123,5 +137,3 @@ After execution, the terminal output is:
 2019-05-23 19:30:10.984 glog_line2.go:13: line number with skip: just test
 2019-05-23 19:30:10.984 glog_line2.go:9: line number without skip: just test
 ```
-
-> Page: https://goframe.org/en/docs/core/glog-chaining

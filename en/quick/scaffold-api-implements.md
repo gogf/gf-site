@@ -1,3 +1,17 @@
+---
+title: "Step5 - Implement API Logic"
+url: "https://goframe.org/en/quick/scaffold-api-implements"
+markdown_url: "https://goframe.org/en/quick/scaffold-api-implements.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Project Scaffold"
+category: "Project Scaffold / 接口开发"
+published: "2024-11-24"
+updated: "2024-12-09"
+description: "Use GoFrame framework to complete API logic implementation. By using the project scaffolding, pre-generate code unrelated to project business logic and focus on business logic implementation. The specific implementation process of CRUD operations, including creation, update, deletion, and retrieval of APIs, is introduced. It elaborates on parameter validation, form data insertion and update, intelligent data mapping, validation mechanism, and efficiently utilizing GoFrame framework functionalities during data operations."
+keywords: ["GoFrame", "CRUD Logic", "API Creation", "Parameter Validation", "Update API", "Delete API", "Retrieve API", "Database Operations", "Scaffold Tool", "Business Logic Implementation"]
+---
+
 # Step5 - Implement API Logic
 
 As you can see, with the project scaffold tool, a lot of code unrelated to the project's business logic has already been pre-generated, so we only need to focus on the business logic implementation. Let's take a look at how to implement the specific `CRUD` logic.
@@ -53,11 +67,9 @@ type CreateRes struct {
 The `required/length/between` validation rules here are automatically executed by the `GoFrame` framework's `Server` before calling the route function `Create`.
 If the request parameter validation fails, an error will be returned immediately, and the route function will not be executed. This mechanism of the `GoFrame` framework greatly simplifies the development process,
 developers only need to focus on the business logic implementation in this route function.
-
-**Info**
-
+:::info
 Of course, if there are some additional, customized business logic validations, they need to be implemented in the route function by yourself.
-
+:::
 ## `Delete`
 
 ```go title="internal/controller/user/user_v1_delete.go"
@@ -154,5 +166,3 @@ As you can see, using the `GoFrame` database `ORM` component can very quickly an
 The improvement in development efficiency is not only due to the scaffold tool automatically generating the `dao` and `controller` code but also thanks to the powerful database `ORM` component. As you can see, when we operate the database table, the code is very concise and elegant, but the internal design of the database `ORM` component involves a lot of fine design, strict code testing, and the result of years of functional iteration.
 
 With the API logic development completed, in the next step, we need to perform some database configuration and route registration operations, which is also very simple. Let's take a look together.
-
-> Page: https://goframe.org/en/quick/scaffold-api-implements

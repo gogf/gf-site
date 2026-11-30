@@ -1,3 +1,17 @@
+---
+title: "Logging - Context"
+url: "https://goframe.org/en/docs/core/glog-context"
+markdown_url: "https://goframe.org/en/docs/core/glog-context.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Logging"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Usage of glog log component in the GoFrame framework, particularly how to achieve log printing through Context variables. The article provides a detailed explanation on configuring and using custom CtxKeys, and offers functionalities supporting trace. Additionally, it covers the implementation of the log Handler to help developers better integrate logging features."
+keywords: ["GoFrame", "GoFrame framework", "glog", "log component", "Context", "CtxKeys", "log output", "OpenTelemetry", "trace", "Handler"]
+---
+
 # Logging - Context
 
 Starting from version `v2`, the `glog` component uses the `ctx` context variable as a necessary parameter for log printing.
@@ -62,12 +76,14 @@ Stack:
 
 ### Log Example
 
+![](https://goframe.org/markdown/d9b17863576dca859b0b13b98041130e.png)
+
 ## Delivery to `Handler`
 
-If a developer customizes a `Handler` for the log object, each `ctx` context variable passed during log printing will be delivered to the `Handler`. For an introduction to log `Handler`, please refer to the section: [Logging - Handler](https://goframe.org/en/docs/core/glog-handler.md)
+If a developer customizes a `Handler` for the log object, each `ctx` context variable passed during log printing will be delivered to the `Handler`. For an introduction to log `Handler`, please refer to the section: [Logging - Handler](https://goframe.org/en/docs/core/glog-handler)
 
 ## Trace Support
 
-The `glog` component supports the OpenTelemetry standard trace feature, which is built-in and requires no setup from the developer. For more information, please refer to the section: [Service Tracing](https://goframe.org/en/docs/obs/tracing.md)
+The `glog` component supports the OpenTelemetry standard trace feature, which is built-in and requires no setup from the developer. For more information, please refer to the section: [Service Tracing](https://goframe.org/en/docs/obs/tracing)
 
-> Page: https://goframe.org/en/docs/core/glog-context
+![](https://goframe.org/markdown/a6ade54c58ba067b6be203a6e17b15e5.png)

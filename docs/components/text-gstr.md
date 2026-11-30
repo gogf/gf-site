@@ -1,3 +1,17 @@
+---
+title: "字符串处理-gstr"
+url: "https://goframe.org/docs/components/text-gstr"
+markdown_url: "https://goframe.org/docs/components/text-gstr.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 文本处理"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "gstr提供了强大便捷的文本处理组件，包含字符串判断、大小写转换、字符串比较、切分组合、命名转换等多种功能，相较于Golang标准库更加全面丰富。"
+keywords: ["GoFrame", "字符串处理", "文本处理组件", "字符串判断", "大小写转换", "字符串比较", "切分组合", "命名转换", "GoFrame框架", "字符串转换"]
+---
+
 # 字符串处理-gstr
 
 `gstr` 提供了强大便捷的文本处理组件，组件内置了大量常用的字符串处理方法，比较于 `Golang` 标准库更加全面丰富，可应对绝大部分业务场景。
@@ -11,11 +25,9 @@ import "github.com/gogf/gf/v2/text/gstr"
 **接口文档**：
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/text/gstr](https://pkg.go.dev/github.com/gogf/gf/v2/text/gstr)
-
-**提示**
-
+:::tip
 以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： [https://pkg.go.dev/github.com/gogf/gf/v2/text/gstr](https://pkg.go.dev/github.com/gogf/gf/v2/text/gstr)
-
+:::
 ## 字符串判断
 
 ### `IsNumeric`
@@ -41,7 +53,6 @@ func ExampleIsNumeric() {
       // false
 }
 ```
-
 
 ## 字符串长度
 
@@ -69,7 +80,6 @@ func ExampleLenRune() {
       // 9
 }
 ```
-
 
 ## 字符串创建
 
@@ -99,7 +109,6 @@ func ExampleRepeat() {
 }
 ```
 
-
 ## 大小写转换
 
 ### `ToLower`
@@ -127,7 +136,6 @@ func ExampleToLower() {
 }
 ```
 
-
 ### `ToUpper`
 
 - 说明：`ToUpper` 将 `s` 中所有 `Unicode` 字符都变为大写并返回其副本。
@@ -152,7 +160,6 @@ func ExampleToUpper() {
       // GOFRAME
 }
 ```
-
 
 ### `UcFirst`
 
@@ -179,7 +186,6 @@ func ExampleUcFirst() {
 }
 ```
 
-
 ### `LcFirst`
 
 - 说明： `LcFirst` 将 `s` 中首字符变为小写并返回其副本。
@@ -204,7 +210,6 @@ func ExampleLcFirst() {
       // goframe
 }
 ```
-
 
 ### `UcWords`
 
@@ -231,7 +236,6 @@ func ExampleUcWords() {
 }
 ```
 
-
 ### `IsLetterLower`
 
 - 说明：`IsLetterLower` 验证给定的字符 `b` 是否是小写字符。
@@ -255,7 +259,6 @@ func ExampleIsLetterLower() {
 }
 ```
 
-
 ### `IsLetterUpper`
 
 - 说明：`IsLetterUpper` 验证字符 `b` 是否是大写字符。
@@ -278,7 +281,6 @@ func ExampleIsLetterUpper() {
       // false
 }
 ```
-
 
 ## 字符串比较
 
@@ -307,7 +309,6 @@ func ExampleCompare() {
 }
 ```
 
-
 ### `Equal`
 
 - 说明： `Equal` 返回 `a` 和 `b` 在不区分大小写的情况下是否相等。
@@ -332,7 +333,6 @@ func ExampleEqual() {
       // false
 }
 ```
-
 
 ## 切分组合
 
@@ -362,7 +362,6 @@ func ExampleSplit() {
 }
 ```
 
-
 ### `SplitAndTrim`
 
 - 说明：`SplitAndTrim` 使用 `delimiter` 将 `str` 拆分为 `[]string`，并对 `[]string` 的每个元素调用 `Trim`，并忽略在 `Trim` 之后为空的元素。
@@ -388,7 +387,6 @@ func ExampleSplitAndTrim() {
       // []string{"a", "b", "c", "d"}
 }
 ```
-
 
 ### `Join`
 
@@ -416,7 +414,6 @@ func ExampleJoin() {
 }
 ```
 
-
 ### `JoinAny`
 
 - 说明： `JoinAny` 将 `array` 中的每一个元素连接并生成一个新的字符串。参数 `sep` 会作为新字符串的分隔符。参数 `array` 可以是任意的类型。
@@ -442,7 +439,6 @@ func ExampleJoinAny() {
       // 99,73,85,66
 }
 ```
-
 
 ### `Explode`
 
@@ -470,7 +466,6 @@ func ExampleExplode() {
 }
 ```
 
-
 ### `Implode`
 
 - 说明： `Implode` 使用 `glue` 连接 `pieces` 字符串数组的每一个元素。
@@ -496,7 +491,6 @@ func ExampleImplode() {
       // goframe is very easy to use
 }
 ```
-
 
 ### `ChunkSplit`
 
@@ -525,7 +519,6 @@ func ExampleChunkSplit() {
 }
 ```
 
-
 ### `Fields`
 
 - 说明： `Fields` 以 `[]string` 的形式返回字符串中的每个单词。
@@ -550,7 +543,6 @@ func ExampleFields() {
       // []string{"Hello", "World"}
 }
 ```
-
 
 ## 转义处理
 
@@ -580,7 +572,6 @@ func ExampleAddSlashes() {
 }
 ```
 
-
 ### `StripSlashes`
 
 - 说明： `StripSlashes` 去掉字符串 `str` 中的转义字符 `'\'`。
@@ -605,7 +596,6 @@ func ExampleStripSlashes() {
       // C:\windows\GoFrame\test
 }
 ```
-
 
 ### `QuoteMeta`
 
@@ -643,7 +633,6 @@ func ExampleQuoteMeta() {
 }
 ```
 
-
 ## 统计计数
 
 ### `Count`
@@ -676,7 +665,6 @@ func ExampleCount() {
 }
 ```
 
-
 ### `CountI`
 
 - 说明：`Count` 计算 `substr` 在 `s` 中出现的次数，不区分大小写。  如果在 `s` 中没有找到 `substr`，则返回 `0`。
@@ -707,7 +695,6 @@ func ExampleCountI() {
 }
 ```
 
-
 ### `CountWords`
 
 - 说明：`CountWords` 以 `map[string]int` 的形式返回 `str` 中使用的单词的统计信息。
@@ -733,7 +720,6 @@ func ExampleCountWords() {
 }
 ```
 
-
 ### `CountChars`
 
 - 说明：`CountChars` 以 `map[string]int` 的形式返回 `str` 中使用的字符的统计信息。 `noSpace` 参数可以控制是否计算空格。
@@ -758,7 +744,6 @@ func ExampleCountChars() {
       // map[a:1 e:1 f:1 g:1 m:1 o:1 r:1]
 }
 ```
-
 
 ## 数组处理
 
@@ -788,7 +773,6 @@ func ExampleSearchArray() {
 }
 ```
 
-
 ### `InArray`
 
 - 说明：`InArray校验` `[]string 'a'` 中是否有字符串 `' s '`。
@@ -814,7 +798,6 @@ func ExampleInArray() {
       // true
 }
 ```
-
 
 ### `PrefixArray`
 
@@ -843,7 +826,6 @@ func ExamplePrefixArray() {
 }
 ```
 
-
 ## 命名转换
 
 ### `CaseCamel`
@@ -871,7 +853,6 @@ func ExampleCaseCamel() {
 }
 ```
 
-
 ### `CaseCamelLower`
 
 - 说明： `CaseCamelLower` 将字符串转换为小驼峰形式(首字母小写)。
@@ -896,7 +877,6 @@ func ExampleCaseCamelLower() {
       // helloWorld
 }
 ```
-
 
 ### `CaseSnake`
 
@@ -923,7 +903,6 @@ func ExampleCaseSnake() {
 }
 ```
 
-
 ### `CaseSnakeScreaming`
 
 - 说明： `CaseSnakeScreaming` 把字符串中的符号(下划线,空格,点,中横线),全部替换为下划线 `'_'`,并将所有英文字母转为大写。
@@ -948,7 +927,6 @@ func ExampleCaseSnakeScreaming() {
       // HELLO_WORLD
 }
 ```
-
 
 ### `CaseSnakeFirstUpper`
 
@@ -975,7 +953,6 @@ func ExampleCaseSnakeFirstUpper() {
 }
 ```
 
-
 ### `CaseKebab`
 
 - 说明： `CaseKebab` 将字符串转换中的符号(下划线,空格,点,)用中横线 `'-'` 替换,并全部转换为小写字母。
@@ -1000,7 +977,6 @@ func ExampleCaseKebab() {
       // hello-world
 }
 ```
-
 
 ### `CaseKebabScreaming`
 
@@ -1027,7 +1003,6 @@ func ExampleCaseKebabScreaming() {
 }
 ```
 
-
 ### `CaseDelimited`
 
 - 说明： `CaseDelimited` 将字符串转换中的符号进行替换。
@@ -1053,7 +1028,6 @@ func ExampleCaseDelimited() {
       // hello-world
 }
 ```
-
 
 ### `CaseDelimitedScreaming`
 
@@ -1091,7 +1065,6 @@ func ExampleCaseDelimitedScreaming() {
       // hello-world
 }
 ```
-
 
 ## 包含判断
 
@@ -1132,7 +1105,6 @@ func ExampleContains() {
 }
 ```
 
-
 ### `ContainsI`
 
 - 说明：`ContainsI` 校验 `substr` 是否在 `str` 中，不区分大小写。
@@ -1161,7 +1133,6 @@ func ExampleContainsI() {
       // true
 }
 ```
-
 
 ### `ContainsAny`
 
@@ -1200,7 +1171,6 @@ func ExampleContainsAny() {
 }
 ```
 
-
 ## 字符串转换
 
 ### `Chr`
@@ -1228,7 +1198,6 @@ func ExampleChr() {
 }
 ```
 
-
 ### `Ord`
 
 - 说明：`Ord` 将字符串的第一个字节转换为 `0-255` 之间的值。
@@ -1255,7 +1224,6 @@ func ExampleOrd() {
 }
 ```
 
-
 ### `OctStr`
 
 - 说明：`OctStr` 将字符串 `str` 中的八进制字符串转换为其原始字符串。
@@ -1281,7 +1249,6 @@ func ExampleOctStr() {
 }
 ```
 
-
 ### `Reverse`
 
 - 说明：`Reverse` 返回 `str` 的反转字符串。
@@ -1306,7 +1273,6 @@ func ExampleReverse() {
       // 654321
 }
 ```
-
 
 ### `NumberFormat`
 
@@ -1339,7 +1305,6 @@ func ExampleNumberFormat() {
 }
 ```
 
-
 ### `Shuffle`
 
 - 说明：`Shuffle` 返回将 `str` 随机打散后的字符串。
@@ -1364,7 +1329,6 @@ func ExampleShuffle() {
       // 563214
 }
 ```
-
 
 ### `HideStr`
 
@@ -1392,7 +1356,6 @@ func ExampleHideStr() {
       // 138****8000
 }
 ```
-
 
 ### `Nl2Br`
 
@@ -1424,7 +1387,6 @@ use`
       // goframe<br>is<br>very<br>easy<br>to<br>use
 }
 ```
-
 
 ### `WordWrap`
 
@@ -1471,7 +1433,6 @@ func ExampleWordWrap() {
 }
 ```
 
-
 ## 域名处理
 
 ### `IsSubDomain`
@@ -1499,9 +1460,7 @@ func ExampleIsSubDomain() {
       // true
 }
 
-
 ```
-
 
 ## 参数解析
 
@@ -1569,7 +1528,6 @@ func ExampleParse() {
 }
 ```
 
-
 ## 位置查找
 
 ### `Pos`
@@ -1597,7 +1555,6 @@ func ExamplePos() {
       // 6
 }
 ```
-
 
 ### `PosRune`
 
@@ -1628,7 +1585,6 @@ func ExamplePosRune() {
 }
 ```
 
-
 ### `PosI`
 
 - 说明：`PosI` 返回 `needle` 在 `haystack` 中第一次出现的位置，不区分大小写。 如果没有找到，则返回-1。
@@ -1657,7 +1613,6 @@ func ExamplePosI() {
       // 17
 }
 ```
-
 
 ### `PosRuneI`
 
@@ -1698,7 +1653,6 @@ func ExamplePosIRune() {
 }
 ```
 
-
 ### `PosR`
 
 - 说明：`PosR` 返回 `needle` 在 `haystack` 中最后一次出现的位置，区分大小写。 如果没有找到，则返回-1。
@@ -1727,7 +1681,6 @@ func ExamplePosR() {
       // 17
 }
 ```
-
 
 ### `PosRuneR`
 
@@ -1758,7 +1711,6 @@ func ExamplePosRRune() {
 }
 ```
 
-
 ### `PosRI`
 
 - 说明：`PosRI` 返回 `needle` 在 `haystack` 中最后一次出现的位置，不区分大小写。 如果没有找到，则返回-1。
@@ -1787,7 +1739,6 @@ func ExamplePosRI() {
       // 17
 }
 ```
-
 
 ### `PosRIRune`
 
@@ -1818,7 +1769,6 @@ func ExamplePosRIRune() {
 }
 ```
 
-
 ## 查找替换
 
 ### `Replace`
@@ -1848,7 +1798,6 @@ func ExampleReplace() {
 }
 ```
 
-
 ### `ReplaceI`
 
 - 说明： `ReplaceI` 返回 `origin` 字符串中, `search` 被 `replace` 替换后的新字符串。 `search` 不区分大小写。
@@ -1875,7 +1824,6 @@ func ExampleReplaceI() {
       // goframe is very nice!
 }
 ```
-
 
 ### `ReplaceByArray`
 
@@ -1914,7 +1862,6 @@ func ExampleReplaceByArray() {
 }
 ```
 
-
 ### `ReplaceIByArray`
 
 - 说明：`ReplaceIByArray` 返回 `origin` 被一个切片按两个一组 `(search, replace)` 顺序替换的新字符串，不区分大小写。
@@ -1941,7 +1888,6 @@ func ExampleReplaceIByArray() {
       // goframe is very nice
 }
 ```
-
 
 ### `ReplaceByMap`
 
@@ -1985,7 +1931,6 @@ func ExampleReplaceByMap() {
 }
 ```
 
-
 ### `ReplaceIByMap`
 
 - 说明：`ReplaceIByMap` 返回 `origin` 中 `map` 的 `key` 替换为 `value` 的新字符串，不区分大小写。
@@ -2013,7 +1958,6 @@ func ExampleReplaceIByMap() {
       // goframe is very nice
 }
 ```
-
 
 ## 子串截取
 
@@ -2043,7 +1987,6 @@ func ExampleStr() {
 }
 ```
 
-
 ### `StrEx`
 
 - 说明： `StrEx` 返回从 `needle` 第一次出现的位置开始，到 `haystack` 结尾的字符串（不包含 `needle` 本身）。
@@ -2069,7 +2012,6 @@ func ExampleStrEx() {
       // a=1&b=2
 }
 ```
-
 
 ### `StrTill`
 
@@ -2097,7 +2039,6 @@ func ExampleStrTill() {
 }
 ```
 
-
 ### `StrTillEx`
 
 - 说明： `StrTillEx` 返回从 `haystack` 字符串开始到 `needle` 第一次出现的位置的字符串（不包含 `needle` 本身）。
@@ -2123,7 +2064,6 @@ func ExampleStrTillEx() {
       // https://goframe.org/index.html
 }
 ```
-
 
 ### `SubStr`
 
@@ -2152,7 +2092,6 @@ func ExampleSubStr() {
 }
 ```
 
-
 ### `SubStrRune`
 
 - 说明：`SubStrRune` 返回 `unicode` 字符串 `str` 从 `start` 开始，长度为 `length` 的新字符串。 参数 `length` 是可选的，它默认使用 `str` 的长度。
@@ -2179,7 +2118,6 @@ func ExampleSubStrRune() {
       // 高性能
 }
 ```
-
 
 ### `StrLimit`
 
@@ -2208,7 +2146,6 @@ func ExampleStrLimit() {
 }
 ```
 
-
 ### `StrLimitRune`
 
 - 说明： `StrLimitRune` 取 `unicode` 字符串 `str` 开始，长度为 `length` 的字符串，加上 `suffix...` 后返回新的字符串。
@@ -2236,7 +2173,6 @@ func ExampleStrLimitRune() {
 }
 ```
 
-
 ### `SubStrFrom`
 
 - 说明：`SubStrFrom` 返回字符串 `str` 从第一次出现 `need` 到 `str` 的结尾的字符串（包含 `need`）。
@@ -2262,7 +2198,6 @@ func ExampleSubStrFrom() {
       // 爱GoFrameGood
 }
 ```
-
 
 ### `SubStrFromEx`
 
@@ -2290,7 +2225,6 @@ func ExampleSubStrFromEx() {
 }
 ```
 
-
 ### `SubStrFromR`
 
 - 说明：`SubStrFromR` 返回字符串 `str` 从最后一次出现 `need` 到 `str` 的结尾的字符串（包含 `need`）。
@@ -2317,7 +2251,6 @@ func ExampleSubStrFromR() {
 }
 ```
 
-
 ### `SubStrFromREx`
 
 - 说明：`SubStrFromREx` 返回字符串 `str` 从最后一次出现 `need` 到 `str` 的结尾的字符串（不包含 `need`）。
@@ -2343,7 +2276,6 @@ func ExampleSubStrFromREx() {
       // od
 }
 ```
-
 
 ## 字符/子串过滤
 
@@ -2373,7 +2305,6 @@ func ExampleTrim() {
 }
 ```
 
-
 ### `TrimStr`
 
 - 说明：`TrimStr` 从字符串的开头和结尾去掉所有 `cut` 字符串（不会删除开头或结尾的空白）。
@@ -2401,7 +2332,6 @@ func ExampleTrimStr() {
 }
 ```
 
-
 ### `TrimLeft`
 
 - 说明：`TrimLeft` 将字符串开头的空格(或其他字符)删除。
@@ -2427,7 +2357,6 @@ func ExampleTrimLeft() {
       // Hello World*
 }
 ```
-
 
 ### `TrimLeftStr`
 
@@ -2456,7 +2385,6 @@ func ExampleTrimLeftStr() {
 }
 ```
 
-
 ### `TrimRight`
 
 - 说明： `TrimRight` 从字符串的末尾去掉空白(或其他字符)。
@@ -2482,7 +2410,6 @@ func ExampleTrimRight() {
       // **Hello Worl
 }
 ```
-
 
 ### `TrimRightStr`
 
@@ -2511,7 +2438,6 @@ func ExampleTrimRightStr() {
 }
 ```
 
-
 ### `TrimAll`
 
 - 说明： `TrimAll` 删除字符串 `str` 中的所有空格(或其他字符)以及 `characterMask` 字符。
@@ -2537,7 +2463,6 @@ func ExampleTrimAll() {
       // HelloWorld
 }
 ```
-
 
 ### `HasPrefix`
 
@@ -2565,7 +2490,6 @@ func ExampleHasPrefix() {
 }
 ```
 
-
 ### `HasSuffix`
 
 - 说明： `HasSuffix` 返回 `s` 是否以 `suffix` 结束。
@@ -2591,7 +2515,6 @@ func ExampleHasSuffix() {
       // true
 }
 ```
-
 
 ## 版本比较
 
@@ -2620,7 +2543,6 @@ func ExampleCompareVersion() {
 }
 ```
 
-
 ### `CompareVersionGo`
 
 - 说明： `CompareVersionGo` 将 `a` 和 `b` 作为标准的 `Golang` 版本进行比较。
@@ -2648,7 +2570,6 @@ func ExampleCompareVersionGo() {
       // -1
 }
 ```
-
 
 ## 相似计算
 
@@ -2681,7 +2602,6 @@ func ExampleLevenshtein() {
 }
 ```
 
-
 ### `SimilarText`
 
 - 说明： `SimilarText` 计算两个字符串之间的相似度。
@@ -2709,7 +2629,6 @@ func ExampleSimilarText() {
 }
 ```
 
-
 ### `Soundex`
 
 - 说明： `Soundex` 用于计算字符串的 `Soundex` 键。
@@ -2736,5 +2655,3 @@ func ExampleSoundex() {
       // H400 H400
 }
 ```
-
-> 页面: https://goframe.org/docs/components/text-gstr

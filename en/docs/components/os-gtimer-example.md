@@ -1,3 +1,17 @@
+---
+title: "Timer - Usage"
+url: "https://goframe.org/en/docs/components/os-gtimer-example"
+markdown_url: "https://goframe.org/en/docs/components/os-gtimer-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System / 定时器-gtimer"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using the timer component in the GoFrame framework, including basic usage, singleton tasks, delayed tasks, and scheduled operations through SetTimeout and SetInterval methods. Detailed explanation of the implementation and execution results of these scheduled tasks, and demonstration of how to use the Exit method to exit timed tasks."
+keywords: ["Timer", "Basic Usage", "Singleton Task", "Delayed Task", "SetTimeout", "SetInterval", "Task Exit", "GoFrame", "GoFrame Framework", "gtimer"]
+---
+
 # Timer - Usage
 
 ## Basic Example
@@ -212,5 +226,3 @@ After execution, the terminal output is:
 ```
 exit: 2021-05-27 13:31:24
 ```
-
-> Page: https://goframe.org/en/docs/components/os-gtimer-example

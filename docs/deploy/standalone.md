@@ -1,3 +1,17 @@
+---
+title: "独立部署"
+url: "https://goframe.org/docs/deploy/standalone"
+markdown_url: "https://goframe.org/docs/deploy/standalone.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "项目部署"
+category: "项目部署"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "介绍如何独立部署使用GoFrame框架开发的应用程序，适用于*nix系列服务器（Linux、MacOS、*BSD）和Windows系统。详细讲解在Ubuntu等Linux系统上使用nohup、tmux、supervisor、systemctl、screen等工具设置后台守护进程和进程管理的方法，以及在Windows系统上使用NSSM工具的相关配置。这种独立部署模式常用于简单的API服务项目，通过各种工具实现应用程序的后台运行、自动重启和状态监控。"
+keywords: ["GoFrame", "GoFrame框架", "独立部署", "服务器部署", "nix服务器", "Ubuntu部署", "后台守护进程", "进程管理", "Linux", "Windows"]
+---
+
 # 独立部署
 
 使用 `GoFrame` 开发的应用程序可以独立地部署到服务器上，设置为后台守护进程运行即可。这种模式常用在简单的API服务项目中。
@@ -126,5 +140,3 @@ WantedBy=multi-user.target
 ### 1. `NSSM`
 
 [小巧又实用的NSSM封装windows服务工具介绍 - 知乎 (zhihu.com)](https://zhuanlan.zhihu.com/p/455904037)
-
-> 页面: https://goframe.org/docs/deploy/standalone

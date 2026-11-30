@@ -1,3 +1,17 @@
+---
+title: "Deployment - Proxy"
+url: "https://goframe.org/en/docs/deploy/proxy"
+markdown_url: "https://goframe.org/en/docs/deploy/proxy.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Deployment"
+category: "Deployment"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Deploy GoFrame applications using Nginx as a reverse proxy front-end access layer. By configuring static file extensions or directories, you can effectively separate static and dynamic requests to improve performance. Configuration examples show how to forward requests to a Golang application for a professional WebServer deployment solution."
+keywords: ["Proxy Deployment", "GoFrame", "Reverse Proxy", "Nginx", "Static Files", "Golang Application", "WebServer", "Dynamic Requests", "Load Balancing", "Domain Configuration"]
+---
+
 # Deployment - Proxy
 
 Proxy deployment involves placing a layer of third-party `WebServer` server in front to handle all requests, selectively forwarding some requests (often dynamically processed requests) to the backend `Golang` applications for execution. The backend-deployed `Golang` applications can be configured with multiple instances. This approach is commonly used in complex `WebServer` configurations, such as scenarios requiring static file separation, multiple domain and certificate configurations, custom load balancing layers, and more.
@@ -81,5 +95,3 @@ server {
 Here, `8199` is the local `golang` application `WebServer` listening port.
 
 For example, under this configuration, you can access static files via `http://goframe.org/public/my.png`.
-
-> Page: https://goframe.org/en/docs/deploy/proxy

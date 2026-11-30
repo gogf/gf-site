@@ -1,13 +1,25 @@
+---
+title: "日志组件-配置管理"
+url: "https://goframe.org/docs/core/glog-config"
+markdown_url: "https://goframe.org/docs/core/glog-config.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 日志组件"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细介绍`GoFrame`框架日志组件的配置管理功能，包括通过配置文件和配置方法两种方式管理`Logger`对象。配置文件支持多种格式和配置中心，可设置日志路径、文件格式、输出级别、终端显示、滚动切分等多项配置。支持多个`Logger`单例配置，日志级别支持字符串和常量两种方式设置。模块化设计使得各组件日志配置独立管理。"
+keywords: ["GoFrame", "日志组件", "配置管理", "日志输出", "日志级别", "配置文件", "Logger", "模块化", "日志切分", "日志格式"]
+---
+
 # 日志组件-配置管理
 
 日志组件是`GoFrame`框架核心的组件之一，支持非常方便的配置管理能力。
 
 ## 配置文件（推荐）
-
-**提示**
-
-日志的配置使用的是框架统一的配置组件，支持多种文件格式，也支持配置中心、接口化扩展等特性，更多细节请参考章节： [配置管理](https://goframe.org/docs/core/gcfg.md)
-
+:::tip
+日志的配置使用的是框架统一的配置组件，支持多种文件格式，也支持配置中心、接口化扩展等特性，更多细节请参考章节： [配置管理](https://goframe.org/docs/core/gcfg)
+:::
 日志组件支持配置文件，当使用 `g.Log(单例名称)` 获取 `Logger` 单例对象时，将会自动通过默认的配置管理对象获取对应的 `Logger` 配置。默认情况下会读取 `logger.单例名称` 配置项，当该配置项不存在时，将会读取默认的 `logger` 配置项。配置项请参考配置对象结构定义： [https://pkg.go.dev/github.com/gogf/gf/v2/os/glog#Config](https://pkg.go.dev/github.com/gogf/gf/v2/os/glog#Config)
 
 完整配置文件配置项及说明如下，其中配置项名称不区分大小写：
@@ -32,7 +44,7 @@ logger:
   writerColorEnable:     false                 # 日志文件是否带上颜色。默认false，表示不带颜色
 ```
 
-其中，`level`配置项使用字符串配置，按照日志级别支持以下配置：`DEBU` < `INFO` < `NOTI` < `WARN` < `ERRO` < `CRIT`，也支持`ALL`、`DEV`、`PROD`常见部署模式配置名称。`level`配置项字符串不区分大小写。关于日志级别的详细介绍请查看[日志组件-日志级别](https://goframe.org/docs/core/glog-level.md)章节。
+其中，`level`配置项使用字符串配置，按照日志级别支持以下配置：`DEBU` < `INFO` < `NOTI` < `WARN` < `ERRO` < `CRIT`，也支持`ALL`、`DEV`、`PROD`常见部署模式配置名称。`level`配置项字符串不区分大小写。关于日志级别的详细介绍请查看[日志组件-日志级别](https://goframe.org/docs/core/glog-level)章节。
 
 ### 示例1，默认配置项
 
@@ -89,7 +101,7 @@ l4 := g.Log()
 2. 也可以使用`Logger`对象的`Set*`方法进行特定配置的设置。
 3. 主要注意的是，配置项在`Logger`对象执行日志输出之前设置，避免并发安全问题。
 
-我们可以使用`SetConfigWithMap`方法通过`Key-Value`键值对来设置/修改`Logger`的特定配置，其余的配置使用默认配置即可。其中`Key`的名称即是`Config`这个`struct`中的属性名称，并且不区分大小写，单词间也支持使用`-`/`_`/`空格`符号连接，具体可参考[类型转换-Struct转换](https://goframe.org/docs/core/gconv-struct.md)章节的转换规则。
+我们可以使用`SetConfigWithMap`方法通过`Key-Value`键值对来设置/修改`Logger`的特定配置，其余的配置使用默认配置即可。其中`Key`的名称即是`Config`这个`struct`中的属性名称，并且不区分大小写，单词间也支持使用`-`/`_`/`空格`符号连接，具体可参考[类型转换-Struct转换](https://goframe.org/docs/core/gconv-struct)章节的转换规则。
 
 简单示例：
 
@@ -111,5 +123,3 @@ logger.Print("test")
 常见问题：如日志组件的配置为何没有对`HTTP Server`、`GRPC Server`、`ORM`组件打印的日志生效。
 
 `GoFrame`框架采用了模块化设计，日志组件是框架独立的组件，本章节介绍的配置均只对独立使用日志组件的方式生效，例如使用`g.Log()`或者`glog.New()`方法创建的日志组件。其他组件的日志配置有专门的配置项，或者日志对象设置方法来实现日志的配置，请具体查看对应的组件文档和`API`。
-
-> 页面: https://goframe.org/docs/core/glog-config

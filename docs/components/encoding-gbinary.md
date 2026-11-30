@@ -1,3 +1,17 @@
+---
+title: "二进制编解码-gbinary"
+url: "https://goframe.org/docs/components/encoding-gbinary"
+markdown_url: "https://goframe.org/docs/components/encoding-gbinary.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 编码解码"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细介绍`GoFrame`框架`gbinary`包的二进制数据编解码功能，用于各种数据类型与`[]byte`二进制类型间的相互转换。支持整型数据的精准按位处理，广泛应用于网络通信数据编码/解码和数据文件操作。提供丰富的编解码接口：`Encode`/`Decode`基本类型转换、`EncodeInt/Uint`系列整数编码、`EncodeFloat`浮点数编码、`EncodeBits`按位处理等。自动识别变量长度，确保数据在不同类型和平台间的高效转换。包含完整示例展示基本操作、整数编解码和字符串处理。"
+keywords: ["GoFrame", "GoFrame框架", "gbinary", "二进制编解码", "数据转换", "网络通信", "数据编码", "解码", "整型处理", "位操作"]
+---
+
 # 二进制编解码-gbinary
 
 ## 基本介绍
@@ -173,5 +187,3 @@ I'm string!
 在二进制类型的解析操作中，二进制的长度( `[ ]byte` 的长度)是非常重要的，只有给定正确的长度才能执行正确的解析，因此 `gbinary.Decode` 方法给定的变量长度必须为确定长度类型的变量，例如： `int8/16/32/64`、 `uint8/16/32/64`、 `float32/64`，而如果给定的第二个变量地址对应的变量类型为 `int/uint`，无法确定长度，因此解析会失败。
 
 此外， `gbinary` 包也提供了一系列 `gbinary.DecodeTo*` 的方法，用于将二进制转换为特定的数据类型。其中， `gbinary.DecodeToInt/gbinary.DecodeToUint` 方法会对二进制长度进行自动识别解析，支持的二进制参数长度范围 `1-8`。
-
-> 页面: https://goframe.org/docs/components/encoding-gbinary

@@ -1,3 +1,17 @@
+---
+title: "Step1 - 设计数据表"
+url: "https://goframe.org/quick/scaffold-api-sql"
+markdown_url: "https://goframe.org/quick/scaffold-api-sql.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "项目脚手架"
+category: "项目脚手架 / 接口开发"
+published: "2024-11-15"
+updated: "2024-12-10"
+description: "设计和应用MySQL数据表。我们通过定义用户信息的数据表结构并结合Docker运行MySQL进行数据表的实践操作，包括创建表结构和应用SQL语句，帮助您快速掌握数据库操作技能。"
+keywords: ["GoFrame", "数据表设计", "MySQL数据库", "Docker", "SQL语句", "InnoDB", "自动增量", "varchar", "数据库连接", "用户状态"]
+---
+
 # Step1 - 设计数据表
 
 ## 设计数据表
@@ -30,7 +44,7 @@ docker run -d --name mysql \
 ```text
 $ mysql -h 127.0.0.1 -P 3306 -u root -p
 mysql: [Warning] Using a password on the command line interface can be insecure.
-Enter password:
+Enter password: 
 Welcome to the MySQL monitor.  Commands end with ; or \g.
 Your MySQL connection id is 57
 Server version: 9.0.1 Homebrew
@@ -54,14 +68,11 @@ mysql> CREATE TABLE `user` (
     -> ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 Query OK, 0 rows affected, 2 warnings (0.02 sec)
 
-mysql>
+mysql> 
 ```
-
 
 ## 学习小结
 
 在接口开发之前先设计数据库表是比较好的开发习惯。这里我们使用的是`mysql`数据库，是需要先搭建/运行数据库服务。
 
 在设计完成数据库表后，我们下一步可以使用脚手架工具自动去生成对应的数据库操作相关文件。
-
-> 页面: https://goframe.org/quick/scaffold-api-sql

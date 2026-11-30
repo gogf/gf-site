@@ -1,3 +1,17 @@
+---
+title: "Pagination - Dynamic Paging"
+url: "https://goframe.org/en/docs/web/paging-dynamic"
+markdown_url: "https://goframe.org/en/docs/web/paging-dynamic.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Pagination"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "This document introduces how to use dynamic paging in the GoFrame framework by passing paging configuration through GET parameters, with the default parameter name being 'page'. Through the provided sample code, users can learn how to integrate four predefined paging styles on a webpage and implement the paging management process."
+keywords: ["dynamic paging", "GoFrame", "paging management", "GET parameters", "QueryString", "paging example", "ghttp", "gview", "GoFrame framework", "web application"]
+---
+
 # Pagination - Dynamic Paging
 
 Dynamic paging passes paging parameters through `GET` parameters (via `QueryString`), with the default paging parameter name being `page`.
@@ -47,4 +61,4 @@ func main() {
 
 In this example, we demonstrate four predefined paging styles and pass paging parameters via `GET`. After execution, the output is shown as below:
 
-> Page: https://goframe.org/en/docs/web/paging-dynamic
+![](https://goframe.org/markdown/4e021b3d29b1d1789b1cb03959833c33.png)

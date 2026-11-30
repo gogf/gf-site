@@ -1,9 +1,22 @@
+---
+title: "Resource - Packing With Method"
+url: "https://goframe.org/en/docs/core/gres-pack-using-funcs"
+markdown_url: "https://goframe.org/en/docs/core/gres-pack-using-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Resource Management"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Resource management and method packing using the GoFrame framework. Implement custom methods for packaging and unpacking files and directories, supporting binary and Go code files. The examples also demonstrate how to protect resource file contents through custom encryption and decryption, providing detailed interface documentation and implementation details."
+keywords: ["GoFrame", "Resource Management", "Method Packing", "File Packing", "Binary File", "Encryption and Decryption", "Pack Method", "Unpack Method", "ScanDir", "ScanDirFile"]
+---
+
 # Resource - Packing With Method
 
-**Tip**
-
+:::tip
 The examples in this chapter demonstrate encryption/decryption while performing packing/unpacking. Most business projects do not actually require encryption/decryption, so direct use of tools for packing is sufficient.
-
+:::
 In the previous chapter, we introduced how to use the `gf` toolchain for file/directory packing and generate `Go` files compiled into executables. In this chapter, we introduce the methods involved in resource management and demonstrate a custom packing/unpacking feature through an example of binary resource file packing/unpacking. We also show how to use custom encryption and decryption to protect our resource file contents.
 
 **Interface Documentation:**
@@ -83,5 +96,3 @@ func main() {
 ```
 
 Finally, we use `gres.Dump()` to print out the list of successfully added files to see if the resource files are added successfully.
-
-> Page: https://goframe.org/en/docs/core/gres-pack-using-funcs

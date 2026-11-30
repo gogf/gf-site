@@ -1,3 +1,17 @@
+---
+title: "ORM Result - Empty Check"
+url: "https://goframe.org/en/docs/core/gdb-result-empty-check"
+markdown_url: "https://goframe.org/en/docs/core/gdb-result-empty-check.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM结果处理"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Using the GoFrame framework for empty checks in ORM result processing. This includes handling data sets, multiple data records, data field values, as well as result processing methods for Struct objects and Struct arrays. By using methods like IsEmpty and IsNil, you can easily determine if the query result is empty."
+keywords: ["GoFrame", "GoFrame Framework", "ORM", "Result Processing", "Empty Check", "Data Set", "Data Record", "Data Field Value", "Struct Object", "Struct Array"]
+---
+
 # ORM Result - Empty Check
 
 Using `GoFrame ORM` for checking if the returned result is empty is very simple. In most scenarios, you can directly check if the returned data is `nil` or has a length of `0`, or use the `IsEmpty/IsNil` methods.
@@ -108,11 +122,9 @@ if err == sql.ErrNoRows {
     // Result is empty
 }
 ```
-
-**Tip**
-
+:::tip
 Therefore, we recommend that developers do not pass an already initialized object to `ORM`, but rather pass a pointer to a pointer of the object (`**struct` type). Internally, `ORM` will smartly perform automatic initialization based on the query result.
-
+:::
 ## VI. `Struct` Array
 
 When the passed object array is initially an empty array (length `0`), if data is found, it will be automatically assigned internally to the array. If no data is found, the empty array remains an empty array, and no internal handling is done.
@@ -140,10 +152,7 @@ if err == sql.ErrNoRows {
     // Result is empty
 }
 ```
-
-**Warning**
-
+:::warning
 Due to `Golang` reflection features employed in `struct` conversion, there is a certain performance overhead. If you are dealing with conversions of large numbers of query result data into `struct` array objects and need to improve conversion performance, please refer to the custom implementation of the corresponding `struct` `UnmarshalValue` method:
-[Type Conversion - Interface](https://goframe.org/en/docs/core/gconv-unmarshal-value.md)
-
-> Page: https://goframe.org/en/docs/core/gdb-result-empty-check
+[Type Conversion - Interface](https://goframe.org/en/docs/core/gconv-unmarshal-value)
+:::

@@ -1,3 +1,17 @@
+---
+title: "Session"
+url: "https://goframe.org/en/docs/web/session"
+markdown_url: "https://goframe.org/en/docs/web/session.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Session"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "The Session management features in the GoFrame framework, including the basic concepts of Session, the implementation of the gsession module, and its applications in different scenarios. The document discusses in detail the methods of SessionId transmission, initialization, destruction, and provides four common Session storage implementations and their characteristics, offering a rich set of tools for developers in Session management in HTTP and other service environments."
+keywords: ["GoFrame", "GoFrame framework", "Session management", "gsession", "HTTP service", "SessionId", "Concurrency safety", "ghttp.Request", "gsession module", "Session storage"]
+---
+
 # Session
 
 The `GoFrame` framework provides comprehensive `Session` management capabilities, implemented by the `gsession` component. Since the `Session` mechanism is most commonly used in `HTTP` services, the subsequent chapters will focus on the use of `Session` in the context of `HTTP` services.
@@ -26,10 +40,10 @@ The management functionality of `Session` is implemented by the independent `gse
 
 | Storage | Distributed Support | Persistence Support | Memory Usage | Execution Efficiency | Brief Introduction |
 | --- | --- | --- | --- | --- | --- |
-| `StorageFile` | No | Yes | Medium | Medium | Based on file storage (default). A more efficient persistent storage method under single-node deployment: [Session - File](https://goframe.org/en/docs/web/session-file.md) |
-| `StorageMemory` | No | No | High | High | Based on pure memory storage. Single-node deployment, highest performance, but cannot be persisted, and is lost on restart: [Session - Memory](https://goframe.org/en/docs/web/session-memory.md) |
-| `StorageRedis` | Yes | Yes | Medium | Medium | Based on `Redis` storage (`Key-Value`). Remote `Redis` node stores `Session` data, supporting multi-node deployment: [Session - Redis-KeyValue](https://goframe.org/en/docs/web/session-redis-key-value.md) |
-| `StorageRedisHashTable` | Yes | Yes | Low | Low | Based on `Redis` storage (`HashTable`). Remote `Redis` node stores `Session` data, supporting multi-node deployment: [Session - Redis-HashTable](https://goframe.org/en/docs/web/session-redis-hash-table.md) |
+| `StorageFile` | No | Yes | Medium | Medium | Based on file storage (default). A more efficient persistent storage method under single-node deployment: [Session - File](https://goframe.org/en/docs/web/session-file) |
+| `StorageMemory` | No | No | High | High | Based on pure memory storage. Single-node deployment, highest performance, but cannot be persisted, and is lost on restart: [Session - Memory](https://goframe.org/en/docs/web/session-memory) |
+| `StorageRedis` | Yes | Yes | Medium | Medium | Based on `Redis` storage (`Key-Value`). Remote `Redis` node stores `Session` data, supporting multi-node deployment: [Session - Redis-KeyValue](https://goframe.org/en/docs/web/session-redis-key-value) |
+| `StorageRedisHashTable` | Yes | Yes | Low | Low | Based on `Redis` storage (`HashTable`). Remote `Redis` node stores `Session` data, supporting multi-node deployment: [Session - Redis-HashTable](https://goframe.org/en/docs/web/session-redis-hash-table) |
 
 Each method has its advantages and disadvantages. For detailed introductions, please refer to the corresponding sections.
 
@@ -43,13 +57,11 @@ When a user's `Session` is no longer needed, for instance, when a user logs out,
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [Session - File](https://goframe.org/en/docs/web/session-file.md)
-- [Session - Memory](https://goframe.org/en/docs/web/session-memory.md)
-- [Session - Redis-KeyValue](https://goframe.org/en/docs/web/session-redis-key-value.md)
-- [Session - Redis-HashTable](https://goframe.org/en/docs/web/session-redis-hash-table.md)
-- [Session - Storage Interface](https://goframe.org/en/docs/web/session-storage.md)
-- [Session - RegenerateId](https://goframe.org/en/docs/web/session-regenerate-id.md)
-
-> Page: https://goframe.org/en/docs/web/session
+- [Session - File](https://goframe.org/en/docs/web/session-file.md): Using the ghttp.Server of the GoFrame framework to implement file storage for sessions. By default, session storage…
+- [Session - Memory](https://goframe.org/en/docs/web/session-memory.md): Use memory storage to implement Session functionality in the GoFrame framework. Memory storage is simple and efficient,…
+- [Session - Redis-KeyValue](https://goframe.org/en/docs/web/session-redis-key-value.md): Using Redis in the GoFrame framework for Session KeyValue storage to solve the issue of Session sharing across multiple…
+- [Session - Redis-HashTable](https://goframe.org/en/docs/web/session-redis-hash-table.md): In the GoFrame framework, use RedisHashTableStorage for session management. Unlike RedisKeyValueStorage, this method…
+- [Session - Storage Interface](https://goframe.org/en/docs/web/session-storage.md): Developing Session-Storage interfaces using the gsession component in the GoFrame framework. The built-in Storage…
+- [Session - RegenerateId](https://goframe.org/en/docs/web/session-regenerate-id.md): Session ID regeneration functionality in the GoFrame framework, preventing session fixation attacks through…

@@ -1,3 +1,17 @@
+---
+title: "ORM结果处理-为空判断"
+url: "https://goframe.org/docs/core/gdb-result-empty-check"
+markdown_url: "https://goframe.org/docs/core/gdb-result-empty-check.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM结果处理"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "使用GoFrame框架进行ORM结果处理中的为空判断。包括处理数据集合、多条数据记录、数据字段值，以及Struct对象和Struct数组的结果处理方法。通过使用IsEmpty和IsNil等方法，可以轻松地判断查询结果是否为空。"
+keywords: ["GoFrame", "GoFrame框架", "ORM", "结果处理", "为空判断", "数据集合", "数据记录", "数据字段值", "Struct对象", "Struct数组"]
+---
+
 # ORM结果处理-为空判断
 
 使用 `GoFrame ORM` 对返回结果为空判断非常简便，大部分场景下直接判断返回的数据是否为 `nil` 或者长度为 `0`，或者使用 `IsEmpty/IsNil` 方法。
@@ -108,11 +122,9 @@ if err == sql.ErrNoRows {
     // 结果为空
 }
 ```
-
-**提示**
-
+:::tip
 所以我们推荐开发者不要传递一个初始化过后的对象给 `ORM`，而是直接传递一个对象的指针的指针类型（ `**struct` 类型）， `ORM` 内部会根据查询结果智能地做自动初始化。
-
+:::
 ## 六、 `Struct` 数组
 
 当传递的对象数组本身是一个空数组（长度为 `0`），如果查询到数据，那么会在内部自动赋值给数组；如果没有查询到数据，那么这个空数组仍旧是一个空数组，内部并不会做任何处理。
@@ -140,10 +152,7 @@ if err == sql.ErrNoRows {
     // 结果为空
 }
 ```
-
-**注意**
-
+:::warning
 由于 `struct` 转换利用了 `Golang` 反射特性，执行性能会有一定的损耗。如果您涉及到大量查询结果数据的 `struct` 数组对象转换，并且需要提高转换性能，请参考自定义实现对应 `struct` 的 `UnmarshalValue` 方法：
-[类型转换-UnmarshalValue](https://goframe.org/docs/core/gconv-unmarshal-value.md)
-
-> 页面: https://goframe.org/docs/core/gdb-result-empty-check
+[类型转换-UnmarshalValue](https://goframe.org/docs/core/gconv-unmarshal-value)
+:::

@@ -1,3 +1,17 @@
+---
+title: "Template Engine - Layout"
+url: "https://goframe.org/en/docs/core/gview-layout"
+markdown_url: "https://goframe.org/en/docs/core/gview-layout.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Template Engine"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The layout template layout method of the gview template engine in the GoFrame framework. gview supports two layout methods: content block management through define and template tags, and template embedding through include tags. Both methods support the transfer of template variables. The sample code demonstrates how to use these template engine techniques in the GoFrame framework."
+keywords: ["GoFrame", "GoFrame Framework", "gview", "Template Engine", "layout", "define", "template", "include", "Template Layout", "Template Variables"]
+---
+
 # Template Engine - Layout
 
 The `gview` template engine supports two types of `layout` template layouts:
@@ -11,13 +25,15 @@ Both methods support passing template variables.
 
 Since `gview` uses `ParseFiles` in the underlying layer to parse template files in bulk, you can use the `define` tag to define template content blocks and use the `template` tag to introduce specified template content blocks in any other template files. The `template` tag supports cross-template referencing, meaning that the template content block defined by the `define` tag may be in other template files, and the `template` can be freely introduced as well.
 
-**Warning**
-
+:::warning
 Note:
 - When passing template variables to a nested child template, use the syntax: `{{template "xxx" .}}`.
 - The file extension of the template file should be consistent with the `define template` file extension.
+:::
 
 Example Usage:
+
+![](https://goframe.org/markdown/5c50dcf4b78634b414c3857035097292.png)
 
 1. `layout.html`
 ```html
@@ -84,15 +100,19 @@ func main() {
 
 After execution, visit [http://127.0.0.1:8199](http://127.0.0.1:8199/) and the result is as follows:
 
+![](https://goframe.org/markdown/8826a2512ed91b4c9e7b77eabad4ae2c.png)
+
 ### `include` Template Embedding
 
 Of course, we can also use the `include` tag to achieve page layout.
 
-**Warning**
-
+:::warning
 Note: When passing template variables to a nested child template, use the syntax: `{{include "xxx" .}}`.
+:::
 
 Example Usage:
+
+![](https://goframe.org/markdown/21b9ad277927db37879d5513766557c2.png)
 
 1. `layout.html`
 ```html
@@ -151,6 +171,8 @@ After execution, visiting different route addresses will show different results:
 
 1. [http://127.0.0.1:8199/main1](http://127.0.0.1:8199/main1)
 
+![](https://goframe.org/markdown/88d87dc79a4aa226d1c20312c3aeaff0.png)
+
 2. [http://127.0.0.1:8199/main2](http://127.0.0.1:8199/main2)
 
-> Page: https://goframe.org/en/docs/core/gview-layout
+![](https://goframe.org/markdown/8db789d456e0422ca3796242b89b8b44.png)

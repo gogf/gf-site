@@ -1,3 +1,17 @@
+---
+title: "Binary"
+url: "https://goframe.org/en/docs/components/encoding-gbinary"
+markdown_url: "https://goframe.org/en/docs/components/encoding-gbinary.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Encoding & Decoding"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The gbinary package in the GoFrame framework provides encoding and decoding functionality for converting between binary data and various data types. It is widely used in network communication and data file operations. It supports precise bit processing for integer data and offers a range of encoding and decoding interfaces to ensure efficient data conversion across different types and platforms."
+keywords: ["GoFrame", "GoFrame Framework", "gbinary", "binary encoding/decoding", "data conversion", "network communication", "data encoding", "decoding", "integer processing", "bit manipulation"]
+---
+
 # Binary
 
 ## Introduction
@@ -173,5 +187,3 @@ The `gbinary` package also provides a series of `gbinary.Encode*` methods for co
 In binary type parsing operations, the length of the binary (`[]byte` length) is crucial. Only with the correct length can correct parsing be executed. Therefore, the length of the variables given to `gbinary.Decode` must be of a specific length type, such as `int8/16/32/64`, `uint8/16/32/64`, or `float32/64`. If the second variable address given corresponds to the `int/uint` variable type, which has an indeterminate length, parsing will fail.
 
 Furthermore, the `gbinary` package also provides a series of `gbinary.DecodeTo*` methods for converting binary to specific data types. Importantly, the `gbinary.DecodeToInt/gbinary.DecodeToUint` methods automatically recognize and parse the binary length, supporting binary parameter lengths in the range of `1-8`.
-
-> Page: https://goframe.org/en/docs/components/encoding-gbinary

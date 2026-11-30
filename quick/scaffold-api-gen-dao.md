@@ -1,3 +1,17 @@
+---
+title: "Step2 - 生成/dao/do/entity"
+url: "https://goframe.org/quick/scaffold-api-gen-dao"
+markdown_url: "https://goframe.org/quick/scaffold-api-gen-dao.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "项目脚手架"
+category: "项目脚手架 / 接口开发"
+published: "2024-11-15"
+updated: "2025-03-17"
+description: "使用GoFrame框架中的脚手架工具进行数据访问对象的自动生成，确保CLI工具配置正确，然后通过命令执行代码生成，创建数据库表后生成相应的dao、do和entity文件，以简化数据表的CRUD操作。展示了具体的文件结构和使用方式，以及不同类型文件的生成原理。"
+keywords: ["GoFrame", "CLI工具", "数据访问对象", "自动化生成", "数据模型", "数据库配置", "Make命令", "数据转换", "代码生成", "ORM组件"]
+---
+
 # Step2 - 生成/dao/do/entity
 
 ## 检查工具配置
@@ -17,7 +31,7 @@ gfcli:
     tagPrefixes:
     - my.image.pub/my-app
 ```
-- 其中的`dao`部分配置即本次将要执行的命令的配置，其中的`link`为需要连接的数据库配置。`descriptionTag`表示为生成的`entity`代码文件增加字段描述到`description`标签中，如果数据表的`entity`对象被用到了接口`api`定义中，该标签则可作为参数描述。我们需要将此`link`配置改为我们的数据库连接地址。关于`link`配置项的详细介绍请参考章节 [ORM使用配置-配置文件](https://goframe.org/docs/core/gdb-config-file.md)。
+- 其中的`dao`部分配置即本次将要执行的命令的配置，其中的`link`为需要连接的数据库配置。`descriptionTag`表示为生成的`entity`代码文件增加字段描述到`description`标签中，如果数据表的`entity`对象被用到了接口`api`定义中，该标签则可作为参数描述。我们需要将此`link`配置改为我们的数据库连接地址。关于`link`配置项的详细介绍请参考章节 [ORM使用配置-配置文件](https://goframe.org/docs/core/gdb-config-file)。
 - 其中`docker`配置项是模板默认提供的配置，用于镜像编译。这里不做详解，感兴趣可以参考开发手册中开发工具相关章节。
 
 ## 执行代码生成
@@ -32,21 +46,22 @@ generated: /Users/john/Temp/demo/internal/model/entity/user.go
 done!
 ```
 
-
-**提示**
-
+:::tip
 `make`命令是在`*nix`系统下默认提供的指令，包括`Linux/MacOS`系统。如果是其他系统，例如`Windows`，默认不支持`make`命令，可以使用`gf gen dao`命令来替换。
+:::
+
+![goframe dao、do、entity](https://goframe.org/assets/images/QQ_1731806701346-b70b959cf011d7121091eea7a931fa63.png)
 
 每张表将会生成三类`Go`文件：
 - `dao`：通过对象方式访问底层数据源，底层基于`ORM`组件实现。
 - `do`：数据转换模型，用于业务模型到数据模型的转换，由工具维护，用户不能修改。工具每次生成代码文件将会覆盖该目录。
 - `entity`：数据模型，由工具维护，用户不能修改。工具每次生成代码文件将会覆盖该目录。
 
-更详细的介绍请参考章节 [数据规范-gen dao](https://goframe.org/docs/cli/gen-dao.md)
+更详细的介绍请参考章节 [数据规范-gen dao](https://goframe.org/docs/cli/gen-dao)
 
-**说明**
-
+:::info
 由脚手架工具生成的代码中，都会带有顶部文件注释。如果文件注释中带有`Code generated and maintained by GoFrame CLI tool. DO NOT EDIT.`的注释描述，那么表示该文件是由脚手架工具维护，每一次代码生成都会覆盖它。
+:::
 
 ### dao
 生成的`dao`文件有两个：
@@ -87,7 +102,6 @@ var (
 // Fill with you ideas below.
 
 ```
-
 
 ### do
 
@@ -142,5 +156,3 @@ type User struct {
 可以感受到，使用`GoFrame`框架便捷的脚手架工具，我们从一些重复性的代码劳动中解放了出来，极大地提高了生产效率。针对数据库的操作将会变得非常简单。
 
 在下一步，我们将设计`CRUD`接口，一起看看在`GoFrame`框架中是如何快速定义接口的吧。
-
-> 页面: https://goframe.org/quick/scaffold-api-gen-dao

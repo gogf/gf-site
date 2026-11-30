@@ -1,10 +1,24 @@
+---
+title: "Model Association - ScanList"
+url: "https://goframe.org/en/docs/core/gdb-chaining-relation-scan-list"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-relation-scan-list.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作 / ORM链式操作-模型关联"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "How the GoFrame framework handles model association design by simplifying tag content and association attributes, reducing cognitive load. It provides a detailed explanation of how to use the ScanList method for dynamic association of data structures, demonstrating 1:1 and 1:N relationships between users, user details, and user credits, and provides sample Go code for data queries and insertion operations, including implementation methods for transaction handling and data binding."
+keywords: ["GoFrame", "Dynamic Association", "ScanList", "Data Insertion", "Data Query", "Data Model", "Transaction Handling", "Binding Data", "Association", "Data Structure"]
+---
+
 # Model Association - ScanList
 
 The `ORM` of `gf` does not adopt common model association designs such as `BelongsTo`, `HasOne`, `HasMany`, `ManyToMany` found in other `ORMs`. Such association maintenance is quite cumbersome, involving foreign key constraints, additional tag annotations, etc., imposing a cognitive burden on developers. Therefore, the `gf` framework doesn't favor injecting complex tag content, association attributes, or methods into model structs. It consistently strives to simplify the design, aiming to make model association queries as easy to understand and useful as possible.
 
-**Warning**
-
+:::warning
 The following implementation of model association provided by `gf ORM` is available from `GoFrame v1.13.6` and is currently an experimental feature.
+:::
 
 Let's introduce the model association provided by `gf ORM` with an example.
 
@@ -230,5 +244,3 @@ The difference between `ListItemValuesUnique` and `ListItemValues` is that the f
 
 - `gdb.ListItemValuesUnique(users, "Uid")` is used to obtain every `Uid` attribute from the `users` array, constructing it into a `[]interface{}` array to return. This facilitates constructing a `SELECT...IN...` query based on `uid`.
 - `gdb.ListItemValuesUnique(users, "User", "Uid")` is used to obtain every `Uid` attribute from the `User` property item in the `users` array, constructing it into a `[]interface{}` array to return. This facilitates constructing a `SELECT...IN...` query based on `uid`.
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-relation-scan-list

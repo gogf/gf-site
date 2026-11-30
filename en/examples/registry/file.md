@@ -1,4 +1,18 @@
-# File
+---
+title: "File"
+url: "https://goframe.org/en/examples/registry/file"
+markdown_url: "https://goframe.org/en/examples/registry/file.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / registry / file"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates file-based service registry implementation in GoFrame for simple service discovery without external dependencies. This example showcases service registration using file system storage, service discovery by reading configuration files, simple service endpoint management, configuration file watching for dynamic updates, no external service dependency requirement, and integration with GoFrame's server and client components. Features include lightweight service registry, file-based configuration, automatic file watching, development and testing friendly setup, zero infrastructure requirement, and simple deployment patterns. Ideal for development environments and proof-of-concepts, small-scale deployments without complex infrastructure, testing service discovery patterns, and applications requiring simple service registration without external dependencies."
+keywords: ["registry", "file", "service discovery", "goframe"]
+---
+
+# Registry - `File` Integration
 
 Github Source: https://github.com/gogf/examples/tree/main/registry/file
 
@@ -89,5 +103,3 @@ The example demonstrates:
 - Implement proper error handling
 - Monitor file system usage
 - Clean up old registrations
-
-> Page: https://goframe.org/en/examples/registry/file

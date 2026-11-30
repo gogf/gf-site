@@ -1,3 +1,17 @@
+---
+title: "Time - Examples"
+url: "https://goframe.org/en/docs/components/os-gtime-common-funcs"
+markdown_url: "https://goframe.org/en/docs/components/os-gtime-common-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System / 时间管理-gtime"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Time management utility methods using the GoFrame framework, including methods to get the current timestamp, date, and time settings such as Timestamp, Date, and SetTimeZone, as well as how to parse common time format strings into the gtime.Time object through StrToTime. With the GoFrame framework, developers can conveniently perform various time format conversions and timezone settings."
+keywords: ["time management", "GoFrame", "timestamp", "date processing", "global timezone", "time format parsing", "gtime object", "utility methods", "time conversion", "time output example"]
+---
+
 # Time - Examples
 
 Interface Documentation:
@@ -200,5 +214,3 @@ In this example, some time strings are converted to `gtime.Time` objects using t
 2018-10-31 16:00:00
 2018-11-01 00:00:00 +0800 CST
 ```
-
-> Page: https://goframe.org/en/docs/components/os-gtime-common-funcs

@@ -1,3 +1,17 @@
+---
+title: "Template Engine - Others"
+url: "https://goframe.org/en/docs/core/gview-more"
+markdown_url: "https://goframe.org/en/docs/core/gview-more.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Template Engine"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using different features of the template engine in the GoFrame framework, including support for I18N features and implementation in Http objects and controllers. Through example code, we demonstrate template parsing syntax and data isolation management in multi-threaded environments. Also includes usage notes on non-recommended controller registration methods."
+keywords: ["GoFrame", "GoFrame Framework", "Template Engine", "I18N Support", "HTTP Object View", "Controller View Management", "GoFrame Framework", "gview", "Template Parsing", "WebServer"]
+---
+
 # Template Engine - Others
 
 ## `I18N` Support
@@ -82,11 +96,9 @@ Cookie:default, Session:john
 ## Controller View Management
 
 The `goframe` framework provides good template engine support for the routing controller registration method, managed by the `gmvc.View` view object, providing good data `isolation`. The controller view is designed for concurrency safety, allowing asynchronous operations in multi-threading.
-
-**Warning**
-
+:::warning
 The controller registration method is similar to the PHP execution process and relatively inefficient, so it is not recommended for future use.
-
+:::
 ```go
 func (view *View) Assign(key string, value interface{})
 func (view *View) Assigns(data gview.Params)
@@ -207,5 +219,3 @@ After executing, visiting [http://127.0.0.1:8199/template/info](http://127.0.0.1
     </body>
 </html>
 ```
-
-> Page: https://goframe.org/en/docs/core/gview-more

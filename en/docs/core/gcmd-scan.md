@@ -1,3 +1,17 @@
+---
+title: "Command - Interaction"
+url: "https://goframe.org/en/docs/core/gcmd-scan"
+markdown_url: "https://goframe.org/en/docs/core/gcmd-scan.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Command Line"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The gcmd component in the GoFrame framework is used for interacting with users in a terminal environment. It primarily offers two core methods, Scan and Scanf, which facilitate convenient reading of user input from the terminal and interactive display in the command line interface. These practical features are suitable for the development of command-line programs that require interaction with user data input."
+keywords: ["GoFrame", "GoFrame Framework", "Command Management", "Terminal Interaction", "gcmd Component", "User Input", "Scan Method", "Scanf Method", "Terminal Reading", "Interaction Example"]
+---
+
 # Command - Interaction
 
 ## Introduction
@@ -65,5 +79,3 @@ john
 18
 > john's age is: 18
 ```
-
-> Page: https://goframe.org/en/docs/core/gcmd-scan

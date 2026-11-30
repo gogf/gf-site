@@ -1,9 +1,22 @@
+---
+title: "Controller Generating"
+url: "https://goframe.org/en/docs/cli/gen-ctrl"
+markdown_url: "https://goframe.org/en/docs/cli/gen-ctrl.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Development Tools"
+category: "Development Tools / 代码生成-gen"
+published: "2024-11-24"
+updated: "2024-12-10"
+description: "Generate API interface controllers and SDK code using GoFrame to help developers reduce repetitive code work, standardize API and controller code structure, and improve collaborative development efficiency. Additionally, it offers the functionality to generate HTTP SDK code for easy internal and external service calls. Code generation can be performed using command-line mode and automatic generation mode, and detailed command parameter instructions and usage examples are provided."
+keywords: ["GoFrame", "API interface", "HTTP development", "GRPC", "controller generation", "SDK automation", "code specification", "collaborative development", "code generation", "project management"]
+---
+
 # Controller Generating
 
-**Tip**
-
+:::tip
 This feature is available from version `v2.5`. Currently, this command only supports `HTTP` interface development; for `GRPC` parts, please refer to the `gen pb` command. In the future, `HTTP` and `GRPC` may be unified to use this command to generate controller and `SDK` source code.
-
+:::
 ## Introduction
 
 ### Pain Points Solved
@@ -37,6 +50,8 @@ One of the purposes of this command is to standardize `api` code writing, which 
   - The operation refers to the current `API` module's operation name, typically corresponding to `CRUD` as: `Create`, `Read`, `Update`, `Delete`.
 
 Below is a `Hello` interface example in the project template:
+
+![](https://goframe.org/markdown/71be1e0ac8d8eaa7794a476086c110c2.png)
 
 ### Suggested Naming
 
@@ -78,11 +93,9 @@ EXAMPLE
     gf gen ctrl
 
 ```
-
-**Tip**
-
+:::tip
 If using the project's recommended framework scaffolding and `make` tool is installed, `make ctrl` shortcut can also be used.
-
+:::
 Parameter explanation:
 
 | Name | Required | Default Value | Meaning |
@@ -100,17 +113,31 @@ Parameter explanation:
 
 If using `GolandIDE`, the provided configuration file, [watchers.xml](gen-ctrl-watchers.xml), can be used for automatically generating interface files when code file modifications are detected. The usage is shown in the image below:
 
+![](https://goframe.org/markdown/7d15b228b1ee57f8f34254a0413f4fc0.png)
+
 ## Usage Example
 
 ### Automatically generated API definition files
 
+![](https://goframe.org/markdown/636aedc34da9bad1f84545dcfbeb38e6.png)
+
 ### Automatically generated controller code files
 
+![](https://goframe.org/markdown/cff8e2509fc89f6f4c4c0c82bb753334.png)
+
+![](https://goframe.org/markdown/e2219959e53c38a80d37254cd3e9e9de.png)
+
 ### Automatically generated `HTTP SDK` code files
+
+![](https://goframe.org/markdown/f2f5c6793e4aef5ea3c2004ce67edf7b.png)
+
+![](https://goframe.org/markdown/dd2dac2338ebf838ba317f64b32f5a5f.png)
 
 ## FAQ
 
 ### Why does each `api` interface generate a `controller` file instead of merging into one `controller` file?
+
+![](https://goframe.org/en/assets/images/image2023-6-15_16-29-12-7c6b22a6514d8d9e6f12a8fd8581f868.png)
 
 For small or personal simple projects, or projects with only a few interfaces in an `api` module, this management style might not be an issue, and code files can be maintained according to personal preference. Here, we describe the scenario for more complex business projects or enterprise-level projects where an `api` module has many interfaces.
 
@@ -127,16 +154,16 @@ For small or personal simple projects, or projects with only a few interfaces in
 
 If there are too many interface files in an `api` module, consider further splitting complex `api` modules into sub-modules. This can decouple complex `api` modules, and maintaining `api` API definitions and `controller` interface implementation files through multiple directories will make the structure clearer and facilitate better collaboration and version management.
 
-After reviewing the design, if you still prefer managing all interfaces using a single source file, consider the `merge` parameter.
+After reviewing the design, if you still prefer managing all interfaces using a single source file, consider the `merge` parameter. 
 
 ### Why is there an empty `go` file in the corresponding `controller` module generated from the `api` module?
 
 **For Example**:
+
+![](https://goframe.org/markdown/a5b84cce8be1a8b3d563102e7a4c81dd.png)
 
 **Explanation**:
 
 Each `api` module generates an empty `go` file under the module's `controller`. This file is generated only once, allowing users to fill in necessary pre-defined code content, such as internal variable definitions, constants, data structures, or package initialization `init` method definitions, etc., within that module `controller`. _We advocate for good code management practices, suggesting module **pre-defined content** should be consolidated in the module-named `go` file (`module.go`) rather than scattered across different `go` files, to better maintain the code._
 
 If there is currently no need for custom code content in the `controller`, just leave the file empty for future extensions.
-
-> Page: https://goframe.org/en/docs/cli/gen-ctrl

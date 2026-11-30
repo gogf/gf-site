@@ -1,3 +1,17 @@
+---
+title: "Cookie"
+url: "https://goframe.org/docs/web/cookie"
+markdown_url: "https://goframe.org/docs/web/cookie.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发"
+published: "2024-10-21"
+updated: "2024-11-13"
+description: "在GoFrame框架中使用Cookie进行会话管理。通过ghttp.Request对象，开发者可以轻松获取、设置和删除Cookie。还讨论了SessionId的获取和设置，Cookie的过期时间处理，以及在控制器中继承和使用会话对象的简易方法。这些功能为Web开发者提供了强大的工具来管理用户会话，确保Web应用的灵活性和应变能力。"
+keywords: ["Cookie", "GoFrame", "GoFrame框架", "ghttp", "SessionId", "接口文档", "SetCookie", "HTTP Server", "Session", "web开发"]
+---
+
 # Cookie
 
 ## 基本介绍
@@ -30,11 +44,9 @@ type Cookie
 2. `Cookie.SetSessionId(id string)` 用于自定义设置 `SessionId` 到 `Cookie` 中，返回给客户端（往往是浏览器）存储，随后客户端每一次请求在 `Cookie` 中可带上该 `SessionId`。
 
 在设置 `Cookie` 变量的时候可以给定过期时间，该时间为可选参数，默认的 `Cookie` 过期时间为一年。
-
-**提示**
-
+:::tip
 默认的 `SessionId` 在 `Cookie` 中的存储名称为 `gfsession`。
-
+:::
 ## 使用示例
 
 ```go
@@ -79,10 +91,10 @@ type Controller struct {
 
 `Cookie` 的有效期默认是1年，如果我们期望Cookie随着用户的浏览会话过期，像这样：
 
+![](https://goframe.org/markdown/6aca8ffefa9db267e2a4ecf1423ba6be.png)
+
 那么我们仅需要通过 `SetCookie` 来设置 `Cookie` 键值对并将 `maxAge` 参数设置为 `0` 即可。像这样：
 
 ```
 r.Cookie.SetCookie("MyCookieKey", "MyCookieValue", "", "/", 0)
 ```
-
-> 页面: https://goframe.org/docs/web/cookie

@@ -1,3 +1,17 @@
+---
+title: "ORM Sharding - Database Sharding"
+url: "https://goframe.org/en/docs/core/gdb-sharding-schema"
+markdown_url: "https://goframe.org/en/docs/core/gdb-sharding-schema.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM分库分表"
+published: "2025-03-17"
+updated: "2025-03-17"
+description: "GoFrame ORM Database Sharding provides flexible and efficient database partitioning functionality, supporting custom sharding rules to easily implement horizontal database scaling."
+keywords: ["Database Sharding", "Horizontal Sharding", "Schema Sharding", "sharding", "database sharding"]
+---
+
 # ORM Sharding - Database Sharding
 
 ## Basic Introduction
@@ -313,7 +327,7 @@ model := db.Model("user").Hook(gdb.HookHandler{
 })
 ```
 
-For more information about the `Hook` feature, please refer to the chapter: [ORM Chain Operations-Hook Feature](https://goframe.org/en/docs/core/gdb-chaining-hook.md)
+For more information about the `Hook` feature, please refer to the chapter: [ORM Chain Operations-Hook Feature](https://goframe.org/en/docs/core/gdb-chaining-hook)
 
 ## Important Considerations
 
@@ -328,5 +342,3 @@ For more information about the `Hook` feature, please refer to the chapter: [ORM
 The database sharding feature of `GoFrame ORM` provides a flexible and powerful horizontal database partitioning solution suitable for scenarios requiring large-scale data processing capabilities. By properly configuring database sharding strategies, you can significantly improve system performance and scalability. Whether using the built-in default database sharding rules or implementing custom sharding logic, `GoFrame` provides flexible API support.
 
 In practical applications, it is recommended to choose appropriate database sharding strategies based on business characteristics and data distribution, and pay attention to handling cross-database queries and transaction issues.
-
-> Page: https://goframe.org/en/docs/core/gdb-sharding-schema

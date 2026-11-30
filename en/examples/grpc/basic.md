@@ -1,4 +1,18 @@
-# Basic Usage
+---
+title: "Basic Usage"
+url: "https://goframe.org/en/examples/grpc/basic"
+markdown_url: "https://goframe.org/en/examples/grpc/basic.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / grpc / basic"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates fundamental gRPC implementation in GoFrame applications covering protocol buffer definitions, service creation, and client-server communication. This example showcases how to create gRPC servers and clients using GoFrame, define and compile protocol buffers for service contracts, implement service handlers with business logic, make synchronous and asynchronous RPC calls, handle errors and status codes, and integrate with GoFrame's configuration and logging systems. Features include complete server and client setup, protocol buffer integration, service interface implementation, request-response patterns, error handling best practices, and production-ready code structure. Ideal for developers new to gRPC, building microservices with GoFrame, learning protocol buffer usage, and implementing inter-service communication patterns."
+keywords: ["grpc", "basic", "goframe"]
+---
+
+# `gRPC` - Basic Usage
 
 Github Source: https://github.com/gogf/examples/tree/main/grpc/basic
 
@@ -60,7 +74,7 @@ The example showcases the following features:
    ```bash
    # For macOS
    brew install protobuf
-
+   
    # Install protoc-gen-go and protoc-gen-go-grpc
    go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
    go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
@@ -91,5 +105,3 @@ The example showcases the following features:
 The example demonstrates:
 1. Service definition using `gRPC` and protocol buffers
 2. Client/server implementation with `GoFrame` integration
-
-> Page: https://goframe.org/en/examples/grpc/basic

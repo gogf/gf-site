@@ -1,4 +1,18 @@
-# Prometheus集成
+---
+title: "Prometheus集成"
+url: "https://goframe.org/examples/observability/metric/prometheus"
+markdown_url: "https://goframe.org/examples/observability/metric/prometheus.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / observability / metric / prometheus"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "演示在GoFrame中不使用OpenTelemetry直接集成Prometheus指标以实现轻量级监控解决方案。本示例展示了原生Prometheus客户端库的使用、直接向Prometheus注册表注册指标、counter、gauge、histogram和summary指标类型、自定义指标收集器、用于/metrics端点暴露的HTTP处理器、以及标签管理。主要功能包括:零OpenTelemetry依赖、简单的指标创建和注册、原生Prometheus指标类型、灵活的指标标签、内置HTTP指标端点、生产级模式。非常适合轻量级监控需求、传统Prometheus设置、简化的指标收集、仅需要Prometheus集成的应用、最小依赖占用、以及不需要或不希望使用OpenTelemetry的环境。通过本示例可以学习Prometheus原生API、简化的监控方案、以及轻量级指标收集。"
+keywords: ["指标", "prometheus", "直接集成", "goframe"]
+---
+
+# 指标收集 - Prometheus直接集成
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/metric/prometheus
 
@@ -54,7 +68,7 @@ Github Source: https://github.com/gogf/examples/tree/main/observability/metric/p
    ```bash
    # 生成一些指标值
    curl http://localhost:8000/
-
+   
    # 查看指标
    curl http://localhost:8000/metrics
    ```
@@ -64,7 +78,7 @@ Github Source: https://github.com/gogf/examples/tree/main/observability/metric/p
    # HELP demo_counter 这是一个演示计数器
    # TYPE demo_counter counter
    demo_counter 1
-
+   
    # HELP demo_gauge 这是一个演示仪表盘
    # TYPE demo_gauge gauge
    demo_gauge 42
@@ -117,5 +131,3 @@ Github Source: https://github.com/gogf/examples/tree/main/observability/metric/p
    // 暴露指标的处理器
    s.BindHandler("/metrics", ghttp.WrapH(promhttp.Handler()))
    ```
-
-> 页面: https://goframe.org/examples/observability/metric/prometheus

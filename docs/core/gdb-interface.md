@@ -1,3 +1,17 @@
+---
+title: "ORM接口开发"
+url: "https://goframe.org/docs/core/gdb-interface"
+markdown_url: "https://goframe.org/docs/core/gdb-interface.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM接口开发"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "GoFrame框架中gdb模块的ORM接口开发，通过灵活的接口设计，开发者可以方便地自定义数据库操作实现。DB接口作为核心接口，提供了数据库连接创建、查询与执行等方法，而Driver接口则允许用户定义自己的驱动实现。详细的接口文档和方法说明将帮助您快速上手并进行二次开发。"
+keywords: ["GoFrame", "GoFrame框架", "ORM接口", "gdb模块", "数据库操作", "接口设计", "Open方法", "Driver接口", "自定义实现", "SQL提交"]
+---
+
 # ORM接口开发
 
 `gdb` 模块使用了非常灵活且扩展性强的接口设计，接口设计允许开发者可以非常方便地自定义实现和替换接口定义中的任何方法。
@@ -14,6 +28,8 @@
 4. 其他接口方法详见接口文档或者源码文件。
 
 ## `DB` 接口关系
+
+![](https://goframe.org/markdown/1f5e48cc947e21dbed2745f69254935a.png)
 
 `GoFrame ORM Relations`
 
@@ -35,9 +51,7 @@ type Driver interface {
 
 ## 相关文档
 
-子页面：
+## 目录导航
 
-- [ORM接口开发-回调处理](https://goframe.org/docs/core/gdb-interface-callback.md)
-- [ORM接口开发-驱动开发](https://goframe.org/docs/core/gdb-interface-driver.md)
-
-> 页面: https://goframe.org/docs/core/gdb-interface
+- [ORM接口开发-回调处理](https://goframe.org/docs/core/gdb-interface-callback.md)：在使用GoFrame框架进行ORM接口开发时，通过自定义回调处理来对SQL语句进行日志记录或鉴权。通过实现并覆盖DoQuery、DoExec等接口方法，开发者可以注入自定义逻辑到默认实现中。示例中展示了如何自定义MySQL驱动以记录执行的…
+- [ORM接口开发-驱动开发](https://goframe.org/docs/core/gdb-interface-driver.md)：在GoFrame框架中进行ORM接口开发，特别是数据库驱动的开发和注册。通过实现gdb模块的接口，可以新增GoFrame默认不支持的第三方数据库驱动或对已有支持的驱动进行定制化修改，实现上层业务操作的一致性。本文档提供了详细的步骤和示例代…

@@ -1,3 +1,17 @@
+---
+title: "Time - Object"
+url: "https://goframe.org/en/docs/components/os-gtime-time"
+markdown_url: "https://goframe.org/en/docs/components/os-gtime-time.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System / 时间管理-gtime"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Create and manage time objects with GoFrame, including methods to create gtime.Time objects using standard library time.Time objects, Unix timestamps, and time strings. It also explains how to format time using custom and standard library formats, and demonstrates examples of chained operations with time objects to help developers process time data more efficiently."
+keywords: ["time management", "time object", "GoFrame", "timestamp", "formatting", "standard library", "custom time", "time string", "chained operations", "gtime"]
+---
+
 # Time - Object
 
 ## Time Object
@@ -157,5 +171,3 @@ The output is:
 ```
 
 This example is straightforward and needs no further elaboration.
-
-> Page: https://goframe.org/en/docs/components/os-gtime-time

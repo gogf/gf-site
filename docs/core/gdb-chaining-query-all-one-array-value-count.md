@@ -1,3 +1,17 @@
+---
+title: "ORM查询-常用查询方法"
+url: "https://goframe.org/docs/core/gdb-chaining-query-all-one-array-value-count"
+markdown_url: "https://goframe.org/docs/core/gdb-chaining-query-all-one-array-value-count.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM链式操作 / ORM链式操作-数据查询"
+published: "2024-10-21"
+updated: "2025-09-22"
+description: "使用GoFrame框架中的五个常用数据查询方法：All、One、Array、Value和Count。这些方法允许您轻松地从数据库中获取多条或单条记录，并支持条件参数的直接输入。通过示例代码，您将学习如何在GoFrame中有效地进行数据库操作。"
+keywords: ["GoFrame", "GoFrame框架", "ORM", "数据查询", "All方法", "One方法", "Array方法", "Value方法", "Count方法", "CountColumn方法"]
+---
+
 # ORM查询-常用查询方法
 
 ## 基本介绍
@@ -40,5 +54,3 @@ Model("user").Fields("name").Where("uid", 1).Value()
 // SELECT COUNT(1) FROM `user` WHERE `status` IN(1,2,3)
 Model("user").Where("status", g.Slice{1,2,3}).Count()
 ```
-
-> 页面: https://goframe.org/docs/core/gdb-chaining-query-all-one-array-value-count

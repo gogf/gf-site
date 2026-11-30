@@ -1,3 +1,17 @@
+---
+title: "中间件初试用"
+url: "https://goframe.org/quick/middleware"
+markdown_url: "https://goframe.org/quick/middleware.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "快速开始"
+category: "快速开始"
+published: "2024-11-04"
+updated: "2025-02-19"
+description: "在GoFrame框架中使用中间件来拦截请求和返回结果，通过前置和后置中间件实现自定义的处理逻辑。示例代码展示了如何定义错误处理中间件，并在路由中绑定。中间件使得请求错误处理和输出格式统一化变得灵活且强大。"
+keywords: ["GoFrame", "中间件", "Web Server", "ErrorHandler", "请求拦截", "前置中间件", "后置中间件", "自定义错误处理", "GoFrame框架", "请求流程控制"]
+---
+
 # 中间件初试用
 
 为了解决上一章节遗留的疑问：如何捕获返回的错误对象并作自定义的错误处理。
@@ -13,7 +27,7 @@
 
 ```go
 func Middleware(r *ghttp.Request) {
-    // 前置中间件处理逻辑
+    // 前置中间件处理逻辑 
     r.Middleware.Next()
     // 后置中间件处理逻辑
 }
@@ -87,16 +101,20 @@ func main() {
 2024-11-06 22:30:06.927 [INFO] pid[35434]: http server started listening on [:8000]
 2024-11-06 22:30:06.927 [INFO] {905637567a67051830833b2189796dda} openapi specification is disabled
 
-  ADDRESS | METHOD | ROUTE |      HANDLER      |    MIDDLEWARE
+  ADDRESS | METHOD | ROUTE |      HANDLER      |    MIDDLEWARE      
 ----------|--------|-------|-------------------|--------------------
-  :8000   | GET    | /     | main.(*Hello).Say | main.ErrorHandler
+  :8000   | GET    | /     | main.(*Hello).Say | main.ErrorHandler  
 ----------|--------|-------|-------------------|--------------------
 ```
 这里的`MIDDLEWARE`部分多了一个`main.ErrorHandler`方法，表示该路由绑定的中间件名称。
 
 我们访问 http://127.0.0.1:8000/?name=john&age=18 可以看到，页面输出结果符合预期。
 
+![img.png](https://goframe.org/assets/images/img-0c2fc34c17e9ca5ab24ca490b332cc85.png)
+
 我们尝试一下错误的参数请求 http://127.0.0.1:8000/ 可以看到，页面也输出了错误的提示信息。
+
+![img_4.png](https://goframe.org/assets/images/img_4-c5e48f95cc3ef344f366af9225b6078d.png)
 
 ## 学习小结
 
@@ -105,5 +123,3 @@ func main() {
 
 试想一下，假如我们的项目中有很多接口，通常这些接口的输出格式都是固定的，例如都是`json`格式。
 那么能否直接通过中间件的方式，统一错误处理以及返回的数据结构呢？答案当然是肯定的，我们将在下一章节介绍。
-
-> 页面: https://goframe.org/quick/middleware

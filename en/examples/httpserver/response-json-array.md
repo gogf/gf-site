@@ -1,4 +1,18 @@
-# Response with JSON Array
+---
+title: "Response with JSON Array"
+url: "https://goframe.org/en/examples/httpserver/response-json-array"
+markdown_url: "https://goframe.org/en/examples/httpserver/response-json-array.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / httpserver / response-json-array"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates JSON array response handling in GoFrame HTTP servers for RESTful API development. This example showcases returning JSON arrays as HTTP responses, proper content-type header configuration, array serialization with custom formatting, pagination support for large datasets, efficient memory management for large arrays, and integration with GoFrame's response writing system. Features include automatic JSON marshaling, proper HTTP status codes, empty array handling, streaming support for large datasets, error response formatting, and RESTful API patterns. Ideal for building REST APIs returning collections, implementing list and search endpoints, handling bulk data responses, ensuring consistent API response formats, and optimizing JSON serialization performance."
+keywords: ["http", "server", "json", "array", "goframe"]
+---
+
+# HTTP Server Response with JSON Array
 
 Github Source: https://github.com/gogf/examples/tree/main/httpserver/response-json-array
 
@@ -45,7 +59,7 @@ The example implements a `/user` endpoint that returns a list of users in JSON a
    ```bash
    # Get user list
    curl "http://127.0.0.1:8000/user"
-
+   
    # View API documentation
    # Open in browser: http://127.0.0.1:8000/swagger
    ```
@@ -71,5 +85,3 @@ Key components:
 - Swagger UI is available at `/swagger`
 - Response data is automatically wrapped by the middleware
 - All responses are properly documented in OpenAPI format
-
-> Page: https://goframe.org/en/examples/httpserver/response-json-array

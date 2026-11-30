@@ -1,14 +1,28 @@
+---
+title: "并发安全环-基本使用"
+url: "https://goframe.org/docs/components/container-gring-example"
+markdown_url: "https://goframe.org/docs/components/container-gring-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 并发安全环-gring"
+published: "2024-10-21"
+updated: "2026-01-27"
+description: "GoFrame框架中gring并发安全环的基本使用示例，包括约瑟夫问题的经典实现和泛型版本的类型安全实现。"
+keywords: ["并发安全环", "GoFrame", "gring", "约瑟夫问题", "环形队列", "循环链表", "泛型", "类型安全", "示例代码"]
+---
+
 # 并发安全环-基本使用
 
 ## 约瑟夫问题
 
 我们使用 `gring` 来模拟一下 [约瑟夫问题](https://baike.baidu.com/item/%E7%BA%A6%E7%91%9F%E5%A4%AB%E9%97%AE%E9%A2%98/3857719)：
 
-**说明**
-
+:::info
 著名犹太历史学家`Josephus`有过以下的故事：在罗马人占领乔塔帕特后，`39`个犹太人与`Josephus`及他的朋友躲到一个洞中，`39`个犹太人决定宁愿死也不要被敌人抓到，于是决定了一个自杀方式，`41`个人排成一个圆圈，由第`1`个人开始报数，每报数到第`3`人该人就必须自杀，然后再由下一个重新报数，直到所有人都自杀身亡为止。
 
 然而`Josephus`和他的朋友并不想遵从。首先从一个人开始，越过`k-2`个人（因为第一个人已经被越过），并杀掉第`k`个人。接着，再越过`k-1`个人，并杀掉第`k`个人。这个过程沿着圆圈一直进行，直到最终只剩下一个人留下，这个人就可以继续活着。问题是，给定了和，一开始要站在什么地方才能避免被处决？
+:::
 
 ### 传统方式实现
 
@@ -121,9 +135,9 @@ Player 31 died!
 
 ## 泛型版本实现
 
-**提示**
-
+:::tip
 版本要求：`v2.10.0`
+:::
 
 从 `v2.10.0` 版本开始，可以使用泛型版本的 `TRing[T]` 实现相同功能，代码更简洁且类型安全。
 
@@ -175,7 +189,7 @@ func main() {
 
         // 无需类型断言，直接使用
         player := r.Val()
-
+        
         // 如果是活着的人，则报数
         if player.Alive {
             counter++
@@ -375,7 +389,7 @@ func main() {
     // 传统方式 - 需要类型断言
     r1 := gring.New(5)
     r1.Put(&User{ID: 1, Name: "Alice"})
-
+    
     // 需要类型断言，运行时可能 panic
     user1 := r1.Val().(*User)
     fmt.Printf("User1: %+v\n", user1)
@@ -383,7 +397,7 @@ func main() {
     // 泛型方式 - 类型安全
     r2 := gring.NewTRing[*User](5)
     r2.Put(&User{ID: 2, Name: "Bob"})
-
+    
     // 无需类型断言，编译时检查
     user2 := r2.Val()
     fmt.Printf("User2: %+v\n", user2)
@@ -396,5 +410,3 @@ func main() {
 - 泛型版本在编译时进行类型检查，避免了运行时的类型断言开销
 - 环形结构使用固定内存，不会产生额外的内存分配
 - 推荐在新项目中使用泛型版本，提升代码安全性和可维护性
-
-> 页面: https://goframe.org/docs/components/container-gring-example

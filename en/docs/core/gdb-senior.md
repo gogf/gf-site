@@ -1,17 +1,29 @@
+---
+title: "ORM - Senior Features"
+url: "https://goframe.org/en/docs/core/gdb-senior"
+markdown_url: "https://goframe.org/en/docs/core/gdb-senior.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM高级特性"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Advanced features of the GoFrame framework's ORM, mainly including advanced functions for database management and operations. These features help developers handle data modeling more efficiently, optimize query performance, and simplify data manipulation processes, thereby improving the efficiency and quality of development using the GoFrame framework."
+keywords: ["GoFrame", "GoFrame Framework", "ORM", "Advanced Features", "Database Management", "gdb", "Go Development", "Data Manipulation", "Modeling", "Query Optimization"]
+---
+
 # ORM - Senior Features
 
-This page is a section index:
+## Directory Index
 
-- [ORM Senior - RawSQL](https://goframe.org/en/docs/core/gdb-senior-raw-sql.md)
-- [ORM Senior - SQL Capture](https://goframe.org/en/docs/core/gdb-senior-catch-sql.md)
-- [ORM Senior - Debug Mode](https://goframe.org/en/docs/core/gdb-senior-debugging.md)
-- [ORM Senior - Logging](https://goframe.org/en/docs/core/gdb-senior-logging.md)
-- [ORM Senior - Field Mapping](https://goframe.org/en/docs/core/gdb-senior-fields-mapping.md)
-- [ORM Senior - Dry Run](https://goframe.org/en/docs/core/gdb-senior-dry-run.md)
-- [ORM Senior - Type Recognition](https://goframe.org/en/docs/core/gdb-senior-type-recognization.md)
-- [ORM Senior - Type Conversion](https://goframe.org/en/docs/core/gdb-senior-type-converting.md)
-- [ORM Senior - Connection Pool](https://goframe.org/en/docs/core/gdb-senior-connection-pool.md)
-- [ORM Senior - Embedded Struct](https://goframe.org/en/docs/core/gdb-senior-nested-struct-support.md)
-- [ORM Senior - UnmarshalValue](https://goframe.org/en/docs/core/gdb-senior-custom-type-converting.md)
-
-> Page: https://goframe.org/en/docs/core/gdb-senior
+- [ORM Senior - RawSQL](https://goframe.org/en/docs/core/gdb-senior-raw-sql.md): Using the RawSQL feature of ORM in the GoFrame framework, by employing the gdb.Raw type, you can embed custom SQL…
+- [ORM Senior - SQL Capture](https://goframe.org/en/docs/core/gdb-senior-catch-sql.md): Advanced ORM features in the GoFrame framework, focusing on SQL capture and translation functions. Through CatchSQL and…
+- [ORM Senior - Debug Mode](https://goframe.org/en/docs/core/gdb-senior-debugging.md): Using debugging mode with ORM advanced features in GoFrame framework. During development, you can enable debugging mode…
+- [ORM Senior - Logging](https://goframe.org/en/docs/core/gdb-senior-logging.md): The log output functionality of the ORM component in the GoFrame framework is highlighted, explaining how to set logs…
+- [ORM Senior - Field Mapping](https://goframe.org/en/docs/core/gdb-senior-fields-mapping.md): Through the advanced ORM features of the GoFrame framework, automatic field mapping and recognition can be achieved.…
+- [ORM Senior - Dry Run](https://goframe.org/en/docs/core/gdb-senior-dry-run.md): The ORM dry run feature in the GoFrame framework can be enabled through the DryRun configuration, which allows…
+- [ORM Senior - Type Recognition](https://goframe.org/en/docs/core/gdb-senior-type-recognization.md): In advanced features of GoFrame framework ORM queries, - Type Recognition. Through the GoFrame framework, field values…
+- [ORM Senior - Type Conversion](https://goframe.org/en/docs/core/gdb-senior-type-converting.md): Using the gdb module in the GoFrame framework to achieve advanced ORM features, focusing on the data type conversion…
+- [ORM Senior - Connection Pool](https://goframe.org/en/docs/core/gdb-senior-connection-pool.md): Use GoFrame framework's `DB.Stats` method to obtain the connection pool status of ORM objects. Through example code,…
+- [ORM Senior - Embedded Struct](https://goframe.org/en/docs/core/gdb-senior-nested-struct-support.md): The ORM component in the GoFrame framework supports advanced features for embedded structs, including parameter passing…
+- [ORM Senior - UnmarshalValue](https://goframe.org/en/docs/core/gdb-senior-custom-type-converting.md): Utilize the custom type conversion features of ORM in the GoFrame framework to transform query results into desired…

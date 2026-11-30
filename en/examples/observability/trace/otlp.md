@@ -1,4 +1,18 @@
-# OpenTelemetry Example
+---
+title: "OpenTelemetry Example"
+url: "https://goframe.org/en/examples/observability/trace/otlp"
+markdown_url: "https://goframe.org/en/examples/observability/trace/otlp.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / observability / trace / otlp"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates comprehensive OpenTelemetry trace data export methods in GoFrame using OTLP protocol with both gRPC and HTTP exporters. This example showcases OTLP (OpenTelemetry Protocol) configuration for trace export, gRPC and HTTP exporter setup and comparison, trace data serialization and transmission, connection management and retry logic, batch processing and performance optimization, and integration with OpenTelemetry collectors. Features include flexible exporter configuration, efficient trace data transmission, automatic batching and compression, error handling and retry mechanisms, production-ready export patterns, and protocol selection guidance. Ideal for implementing production trace export, choosing appropriate export protocols, optimizing trace data transmission, ensuring reliable trace delivery, and building enterprise observability infrastructure with OpenTelemetry standard compliance."
+keywords: ["trace", "otlp", "grpc", "http", "goframe"]
+---
+
+# OpenTelemetry Tracing Examples
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/trace/otlp
 
@@ -152,5 +166,3 @@ Both examples demonstrate:
    - Verify Jaeger is running
    - Check network connectivity
    - Review application logs
-
-> Page: https://goframe.org/en/examples/observability/trace/otlp

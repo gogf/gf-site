@@ -1,3 +1,17 @@
+---
+title: "服务端配置"
+url: "https://goframe.org/docs/micro-service/config"
+markdown_url: "https://goframe.org/docs/micro-service/config.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "微服务开发"
+category: "微服务开发"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细介绍GoFrame框架gRPC服务端的配置管理方法和最佳实践。系统讲解GrpcServerConfig配置对象的各个参数含义和使用方式，包括服务名称、监听地址、日志存储目录、错误日志记录、访问日志记录等核心配置项。提供完整的YAML格式配置模板示例，涵盖基础配置和日志组件扩展配置的详细参数说明。阐述配置文件的自动读取和映射机制，以及访问端口配置、服务注册地址配置等重要注意事项，帮助开发者实现灵活高效的gRPC服务端配置管理和日志管理。"
+keywords: ["GoFrame", "GoFrame框架", "配置管理", "服务端配置", "GrpcServerConfig", "日志配置", "日志组件", "服务监听", "自动映射", "错误日志", "gRPC服务", "配置文件", "访问日志", "服务注册"]
+---
+
 # 服务端配置
 
 ## 基本介绍
@@ -21,7 +35,7 @@ type GrpcServerConfig struct {
 }
 ```
 
-配置文件的自动读取逻辑与框架一致，详细介绍请参考章节： [配置管理](https://goframe.org/docs/core/gcfg.md)
+配置文件的自动读取逻辑与框架一致，详细介绍请参考章节： [配置管理](https://goframe.org/docs/core/gcfg)
 
 ## 配置模板
 
@@ -54,7 +68,7 @@ grpc:
 
 ```
 
-其中的日志配置与 `HTTP Server` 保持一致，可以独立使用日志组件的配置项来配置 `gRPC Server` 的日志。关于日志组件的详细配置说明，请参考文档： [日志组件-配置管理](https://goframe.org/docs/core/glog-config.md)
+其中的日志配置与 `HTTP Server` 保持一致，可以独立使用日志组件的配置项来配置 `gRPC Server` 的日志。关于日志组件的详细配置说明，请参考文档： [日志组件-配置管理](https://goframe.org/docs/core/glog-config)
 
 ## 注意事项
 
@@ -67,5 +81,3 @@ grpc:
 服务注册地址用于对外提供服务发现和访问，可以通过 `endpoints` 配置项自定义服务注册地址。
 
 在没有配置 `endpoints` 的情况下， `gRPC Server` 将会使用 `address` 的地址来注册服务。如果没有指定 `address` 配置，或者使用的是 `0.0.0.0` 的 `address` 配置，那么将会自动获取本机的所有局域网 `IP` 地址作为服务注册的地址。如果您对注册的地址有特定要求，可以通过 `endpoints` 自定义服务注册的地址。
-
-> 页面: https://goframe.org/docs/micro-service/config

@@ -1,3 +1,17 @@
+---
+title: "Error Handling - Best Practices"
+url: "https://goframe.org/en/docs/core/gerror-practice"
+markdown_url: "https://goframe.org/en/docs/core/gerror-practice.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Error Handling"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Effectively handle errors in the GoFrame framework, including printing stack information of error objects and correctly using the Wrap method to encapsulate error objects, avoiding duplication of error messages. Through specific code examples, demonstrate how to optimize error handling and improve the stability of GoFrame framework applications."
+keywords: ["GoFrame", "GoFrame Framework", "Error Handling", "Best Practices", "Error Stack", "Wrap Method", "Error Object", "Golang", "Print Error", "Error Message"]
+---
+
 # Error Handling - Best Practices
 
 ## Print Stack Information in Error Objects
@@ -107,5 +121,3 @@ After execution, the terminal output:
 ```text
 err: error occurred: json.Marshal failed: json: unsupported type: func()
 ```
-
-> Page: https://goframe.org/en/docs/core/gerror-practice

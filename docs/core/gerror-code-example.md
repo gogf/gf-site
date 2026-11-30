@@ -1,3 +1,17 @@
+---
+title: "错误处理-错误码使用"
+url: "https://goframe.org/docs/core/gerror-code-example"
+markdown_url: "https://goframe.org/docs/core/gerror-code-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 错误处理 / 错误处理-错误码特性"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "全面讲解`GoFrame`框架`gerror`组件中带错误码的`error`对象创建和操作方法。包括创建方法：`NewCode/NewCodef`用于创建带错误码和堆栈信息的错误对象；包裹方法：`WrapCode/WrapCodef`用于包裹现有错误并添加错误码；高级方法：`NewCodeSkip/WrapCodeSkip`可忽略部分堆栈信息；`Code`方法用于递归获取错误对象中的错误码。提供详细代码示例帮助开发者掌握错误码的实际应用。"
+keywords: ["GoFrame", "GoFrame框架", "错误处理", "错误码", "堆栈信息", "NewCode", "WrapCode", "error", "gerror", "gcode"]
+---
+
 # 错误处理-错误码使用
 
 ## 创建带错误码的`error`
@@ -38,7 +52,6 @@
         // 10000
     }
     ```
-
 
 ### `WrapCode/WrapCodef`
 
@@ -81,7 +94,6 @@
     }
     ```
 
-
 ### `NewCodeSkip/NewCodeSkipf`
 
 - 说明：功能同`NewCode/NewCodef`，用于创建一个带错误码的`error`对象，但忽略部分堆栈信息（按照当前调用方法位置往上忽略）。
@@ -114,21 +126,19 @@
     func WrapCodeSkipf(code gcode.Code, skip int, err error, format string, args ...interface{}) error
     ```
 
-
 ## `Code`
 
 - 说明：获取错误对象中的错误码。该方法会递归获取，如果当前错误对象不存在错误码时，该方法会追溯查找其上一级错误对象的错误码，以此类推。当给定的`error`参数不带有错误码信息时，该方法返回预定义的错误码`gcode.CodeNil`。
 - 格式：
-
+  
     ```go
     // Code returns the error code of `current error`.
     // It returns `CodeNil` if it has no error code neither it does not implement interface Code.
     func Code(err error) gcode.Code
     ```
 
-
 - 示例：
-
+  
     ```go
     func ExampleCode() {
         err1 := gerror.NewCode(gcode.CodeInternalError, "permission denied")
@@ -146,15 +156,14 @@
 
 - 说明：该方法判断给定的错误对象中是否包含指定的错误码。与`Code`方法类似，该方法也会追溯查找上一级错误的错误码。
 - 格式：
-
+  
     ```go
     // HasCode checks and reports whether `err` has `code` in its chaining errors.
     func HasCode(err error, code gcode.Code) bool
     ```
 
-
 - 示例：
-
+  
     ```go
     func ExampleHasCode() {
         err1 := gerror.NewCode(gcode.CodeInternalError, "permission denied")
@@ -167,5 +176,3 @@
         // true
     }
     ```
-
-> 页面: https://goframe.org/docs/core/gerror-code-example

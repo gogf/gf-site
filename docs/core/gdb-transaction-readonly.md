@@ -1,3 +1,17 @@
+---
+title: "ORM事务处理-只读模式"
+url: "https://goframe.org/docs/core/gdb-transaction-readonly"
+markdown_url: "https://goframe.org/docs/core/gdb-transaction-readonly.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM事务处理"
+published: "2025-03-17"
+updated: "2025-03-17"
+description: "GoFrame ORM 事务只读模式详解，包括基本概念、优势、应用场景以及代码示例，帮助开发者提高数据库操作的安全性和性能。"
+keywords: ["事务", "只读模式", "ReadOnly", "ORM", "数据库", "事务安全", "数据一致性"]
+---
+
 # ORM事务处理-只读模式
 
 ## 基本介绍
@@ -74,18 +88,18 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
     // 执行查询操作
     users, err := tx.Model("user").Where("status", "active").All()
     // SQL: SELECT * FROM user WHERE status='active'
-
+    
     if err != nil {
         return err
     }
-
+    
     // 处理查询结果
     fmt.Println("Active users count:", len(users))
-
+    
     // 尝试执行修改操作会失败并自动回滚事务
     _, err = tx.Model("user").Data(g.Map{"login_time": gtime.Now()}).Where("id", 1).Update()
     // 在只读事务中，这将返回错误
-
+    
     return err // 返回nil会自动提交事务，返回错误会自动回滚
 })
 ```
@@ -130,24 +144,24 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
     // 1. 查询总销售额
     totalSales, err := tx.Model("order").Where("status", "completed").Sum("amount")
     // SQL: SELECT SUM(amount) FROM order WHERE status='completed'
-
+    
     if err != nil {
         return err
     }
-
+    
     // 2. 查询各产品销售情况
     productSales, err := tx.Model("order_item")
         .Fields("product_id, SUM(quantity) as total_quantity, SUM(amount) as total_amount")
         .Group("product_id")
         .Order("total_amount DESC")
         .All()
-    // SQL: SELECT product_id, SUM(quantity) as total_quantity, SUM(amount) as total_amount
+    // SQL: SELECT product_id, SUM(quantity) as total_quantity, SUM(amount) as total_amount 
     //      FROM order_item GROUP BY product_id ORDER BY total_amount DESC
-
+    
     if err != nil {
         return err
     }
-
+    
     // 3. 查询热门客户
     topCustomers, err := tx.Model("order")
         .Fields("customer_id, COUNT(*) as order_count, SUM(amount) as total_spent")
@@ -155,11 +169,11 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
         .Order("total_spent DESC")
         .Limit(10)
         .All()
-    // SQL: SELECT customer_id, COUNT(*) as order_count, SUM(amount) as total_spent
+    // SQL: SELECT customer_id, COUNT(*) as order_count, SUM(amount) as total_spent 
     //      FROM order GROUP BY customer_id ORDER BY total_spent DESC LIMIT 10
-
+    
     // 生成报表逻辑...
-
+    
     return nil // 返回nil自动提交事务
 })
 ```
@@ -174,41 +188,41 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
     // 查询用户基本信息
     users, err := tx.Model("user").All()
     // SQL: SELECT * FROM user
-
+    
     if err != nil {
         return err
     }
-
+    
     // 对每个用户查询其详细信息
     for _, user := range users {
         userId := user["id"]
-
+        
         // 查询用户地址
         address, err := tx.Model("user_address").Where("user_id", userId).One()
         // SQL: SELECT * FROM user_address WHERE user_id=?
-
+        
         if err != nil {
             return err
         }
-
+        
         // 查询用户订单
         orders, err := tx.Model("order").Where("user_id", userId).All()
         // SQL: SELECT * FROM order WHERE user_id=?
-
+        
         if err != nil {
             return err
         }
-
+        
         // 导出数据处理逻辑...
     }
-
+    
     return nil
 })
 ```
 
 ## 事务只读模式与`DryRun`特性的区别
 
-`GoFrame ORM`除了提供事务的只读模式外，还提供了`DryRun`特性（相关章节 [ORM高级特性-空跑特性](https://goframe.org/docs/core/gdb-senior-dry-run.md)）。
+`GoFrame ORM`除了提供事务的只读模式外，还提供了`DryRun`特性（相关章节 [ORM高级特性-空跑特性](https://goframe.org/docs/core/gdb-senior-dry-run)）。
 虽然这两个特性都能防止数据修改，但它们在实现机制、应用场景和影响范围上有明显区别：
 
 ### 实现机制
@@ -280,11 +294,11 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
          debug: true
          dryRun: true
    ```
-
+   
    ```bash
    # 或通过命令行参数启用
    $ ./app --gf.gdb.dryrun=true
-
+   
    # 或通过环境变量启用
    $ export GF_GDB_DRYRUN=true
    $ ./app
@@ -310,5 +324,3 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
 - 需要利用数据库只读副本的场景
 
 合理使用只读事务可以显著提高系统的安全性、性能和可扩展性。与`DryRun`特性相比，只读事务更适合生产环境中的实际业务需求，而`DryRun`则更适合开发和测试阶段的调试工作。
-
-> 页面: https://goframe.org/docs/core/gdb-transaction-readonly

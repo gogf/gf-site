@@ -1,4 +1,18 @@
-# 负载均衡
+---
+title: "负载均衡"
+url: "https://goframe.org/examples/grpc/balancer"
+markdown_url: "https://goframe.org/examples/grpc/balancer.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / grpc / balancer"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "演示在GoFrame中实现全面的gRPC负载均衡以构建弹性分布式系统。本示例展示了如何使用多种策略配置gRPC负载均衡器、实现客户端负载均衡以获得最佳性能、与etcd等服务发现机制集成、处理自动故障转移和服务健康检查、在多个服务器实例间分发请求、以及管理连接池。主要功能包括:多种负载均衡算法(轮询、加权、最少连接)、自动服务实例发现、基于健康状态的路由、连接状态管理、重试策略、生产级错误处理。非常适合构建高可用微服务、实现容错分布式系统、水平扩展gRPC服务、确保跨服务实例的最佳资源利用。通过本示例可以学习如何在分布式环境中实现gRPC负载均衡、服务发现与负载均衡的协同工作、以及构建高可用高性能微服务架构的最佳实践。"
+keywords: ["grpc", "负载均衡", "服务发现", "goframe"]
+---
+
+# `gRPC` - 负载均衡
 
 Github Source: https://github.com/gogf/examples/tree/main/grpc/balancer
 
@@ -21,7 +35,6 @@ Github Source: https://github.com/gogf/examples/tree/main/grpc/balancer
 ├── go.mod          # Go 模块文件
 └── go.sum          # Go 模块校验和
 ```
-
 
 ## 环境要求
 
@@ -49,5 +62,3 @@ Github Source: https://github.com/gogf/examples/tree/main/grpc/balancer
    cd client
    go run client.go
    ```
-
-> 页面: https://goframe.org/examples/grpc/balancer

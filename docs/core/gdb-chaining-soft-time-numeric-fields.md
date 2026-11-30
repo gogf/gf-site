@@ -1,3 +1,17 @@
+---
+title: "时间维护-整型字段"
+url: "https://goframe.org/docs/core/gdb-chaining-soft-time-numeric-fields"
+markdown_url: "https://goframe.org/docs/core/gdb-chaining-soft-time-numeric-fields.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM链式操作 / ORM链式操作-时间维护"
+published: "2024-11-13"
+updated: "2024-11-15"
+description: "如果时间字段如created_at、updated_at、deleted_at为整型字段，GoFrame框架的ORM组件会自动识别并写入秒级时间戳。插入操作时created_at自动更新，但更新和删除不改变created_at。使用Replace方法会更新所有时间字段。在软删除情况下，所有查询自动包含deleted_at=0条件。"
+keywords: ["GoFrame", "时间维护", "整型字段", "created_at", "updated_at", "deleted_at", "软删除", "ORM组件", "Insert", "Update"]
+---
+
 # 时间维护-整型字段
 
 从`v2.8`版本开始，如果时间字段`created_at`、 `updated_at`、 `deleted_at`为整型字段，ORM组件会自动识别支持，并写入**秒级的时间戳**数值。
@@ -23,24 +37,21 @@ CREATE TABLE IF NOT EXISTS `user_detail` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
 
-
-**提示**
-
-如果您尝试测试查看`ORM`操作执行的`SQL`语句，建议您打开`debug`模式（相关文档：[调试模式](https://goframe.org/docs/core/gdb-senior-debugging.md)），`SQL`语句将会自动打印到日志输出。
+:::tip
+如果您尝试测试查看`ORM`操作执行的`SQL`语句，建议您打开`debug`模式（相关文档：[调试模式](https://goframe.org/docs/core/gdb-senior-debugging)），`SQL`语句将会自动打印到日志输出。
+:::
 
 ## `created_at` 写入时间
 
 在执行 `Insert/InsertIgnore/BatchInsert/BatchInsertIgnore` 方法时自动写入该时间，随后的更新/删除操作不会引起`created_at`字段内容的改变。
-
-**注意**
-
+:::warning
 需要注意的是 `Replace` 方法也会更新该字段，因为该操作相当于删除已存在的旧数据并重新写一条数据。
-
+:::
 ```go
 // INSERT INTO `user`(`name`,`created_at`,`updated_at`,`deleted_at`) VALUES('john',1731481488,1731481488,0)
 g.Model("user").Data(g.Map{"name": "john"}).Insert()
 
-// INSERT IGNORE INTO `user`(`id`,`name`,`created_at`,`updated_at`,`deleted_at`) VALUES(10000,'john',1731481518,1731481518,0)
+// INSERT IGNORE INTO `user`(`id`,`name`,`created_at`,`updated_at`,`deleted_at`) VALUES(10000,'john',1731481518,1731481518,0) 
 g.Model("user").Data(g.Map{"id": 10000, "name": "john"}).InsertIgnore()
 
 // REPLACE INTO `user`(`id`,`name`,`created_at`,`updated_at`,`deleted_at`) VALUES(10000,'john',1731481747,1731481747,0)
@@ -71,11 +82,9 @@ g.Model("user").Where("id>?", 1).All()
 ## `updated_at` 更新时间
 
 在执行 `Save/Update` 方法时自动写入该时间。需要注意的是 `Replace` 方法也会更新该字段，因为该操作相当于删除已存在的旧数据并重新写一条数据。
-
-**说明**
-
+:::info
 如果同时存在`deleted_at`软删除字段，那么更新操作语句中同样会出现`deleted_at` 的条件。
-
+:::
 ```go
 // UPDATE `user` SET `name`='john guo',`updated_at`=1731481821 WHERE (`name`='john') AND `deleted_at`=0
 g.Model("user").Data(g.Map{"name" : "john guo"}).Where("name", "john").Update()
@@ -86,7 +95,6 @@ g.Model("user").Data("status", 1).OrderAsc("id").Limit(10).Update()
 // INSERT INTO `user`(`id`,`name`,`created_at`,`updated_at`,`deleted_at`) VALUES(1,'john guo',1731481915,1731481915,0) ON DUPLICATE KEY UPDATE `id`=VALUES(`id`),`name`=VALUES(`name`),`updated_at`=VALUES(`updated_at`),`deleted_at`=VALUES(`deleted_at`)
 g.Model("user").Data(g.Map{"id": 1, "name": "john guo"}).Save()
 ```
-
 
 ## 联表查询的场景
 
@@ -99,6 +107,4 @@ g.Model("user", "u").LeftJoin("user_detail", "ud", "ud.id=u.id").Where("u.id", 1
 
 ## 控制写入时间粒度
 
-本章节的时间字段数值写入默认是秒级时间戳，但如果我们想要控制时间写入的粒度，写入毫秒级时间戳怎么做呢？我们可以使用[SoftTimeOption](https://goframe.org/docs/core/gdb-chaining-soft-time-option.md)。
-
-> 页面: https://goframe.org/docs/core/gdb-chaining-soft-time-numeric-fields
+本章节的时间字段数值写入默认是秒级时间戳，但如果我们想要控制时间写入的粒度，写入毫秒级时间戳怎么做呢？我们可以使用[SoftTimeOption](https://goframe.org/docs/core/gdb-chaining-soft-time-option)。

@@ -1,8 +1,22 @@
+---
+title: "Logging - File Directory"
+url: "https://goframe.org/en/docs/core/glog-file-folder"
+markdown_url: "https://goframe.org/en/docs/core/glog-file-folder.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Logging"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Use the logging component in the GoFrame framework to set the name and directory path of log files. Through the SetFile method, users can customize the format of log files and support gtime time format. Through the SetPath method, users can write log content to a specified directory and use gfpool to optimize file writing efficiency."
+keywords: ["GoFrame", "Log Component", "File Directory", "Log File", "SetFile Method", "gtime Time Format", "Chained Operation", "SetPath Method", "gfpool File Pointer Pool", "Log Directory"]
+---
+
 # Logging - File Directory
 
 ## Log Files
 
-By default, log file names are named with the current date and time, formatted as `YYYY-MM-DD.log`. We can use the `SetFile` method to set the format of the file name, and the file name format supports [Time](https://goframe.org/en/docs/components/os-gtime.md) time format. Simple example:
+By default, log file names are named with the current date and time, formatted as `YYYY-MM-DD.log`. We can use the `SetFile` method to set the format of the file name, and the file name format supports [Time](https://goframe.org/en/docs/components/os-gtime) time format. Simple example:
 
 ```go
 package main
@@ -92,5 +106,3 @@ After execution, the output is:
 ```
 
 When setting the output directory of the log through `SetPath`, if the directory does not exist, it will recursively create the directory path. As you can see, after executing `Println`, the log directory `glog` was created under `/tmp`, and a log file was generated under it. Also, we can see that the log content is output not only to the file but by default also to the terminal. We can disable terminal log output using the `SetStdoutPrint(false)` method, so the log content will only be output to the log file.
-
-> Page: https://goframe.org/en/docs/core/glog-file-folder

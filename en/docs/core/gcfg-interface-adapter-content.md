@@ -1,3 +1,17 @@
+---
+title: "Configuration - AdapterContent"
+url: "https://goframe.org/en/docs/core/gcfg-interface-adapter-content"
+markdown_url: "https://goframe.org/en/docs/core/gcfg-interface-adapter-content.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Configuration / 配置管理-接口化设计"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use the AdapterContent interface in the GoFrame framework to manage configurations. Users can generate the corresponding Adapter interface object by providing specific configuration content, supporting multiple formats. Example code demonstrates how to use the g.Cfg singleton for file-based configuration management."
+keywords: ["GoFrame", "GoFrame Framework", "Configuration Management", "AdapterContent", "Configuration Content", "Configuration Format", "g.Cfg Singleton", "gcfg", "Configuration Example", "Golang Framework"]
+---
+
 # Configuration - AdapterContent
 
 ## `AdapterContent`
@@ -49,5 +63,3 @@ After running, the terminal outputs:
 :8888
 map[debug:true link:mysql:root:12345678@tcp(127.0.0.1:3306)/test]
 ```
-
-> Page: https://goframe.org/en/docs/core/gcfg-interface-adapter-content

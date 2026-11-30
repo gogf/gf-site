@@ -1,3 +1,17 @@
+---
+title: "Data Type - Value"
+url: "https://goframe.org/en/docs/core/gvalid-parameter-type-basic"
+markdown_url: "https://goframe.org/en/docs/core/gvalid-parameter-type-basic.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Data Validation / 数据校验-参数类型"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "How to perform single data validation in the GoFrame framework. It discusses the usage of the Data method to specify the data to be validated and the Rule method to specify validation rules. Examples demonstrate different validation scenarios such as validating data length, data type, and size, and regex validation, including how to apply multiple custom error messages."
+keywords: ["GoFrame", "GoFrame Framework", "Data Validation", "Single Data Validation", "Validation Rules", "Error Messages", "Data Length", "Validation Types", "Regex Validation", "Custom Tips"]
+---
+
 # Data Type - Value
 
 We can treat a given variable as a complete parameter for validation, i.e., single data validation. If a variable is a complex type like `Struct/Map`, and we need to validate its internal attributes/key-value pairs, this scenario will be introduced in later chapters. Single data validation must specify the data to be validated through the `Data` method and the validation rules through the `Rule` method. Single data validation is relatively straightforward. Let's look at some examples.
@@ -133,5 +147,3 @@ After execution, the terminal output:
 ```
 The value `abcde6` must be in regex of: \d{6,}|\D{6,}
 ```
-
-> Page: https://goframe.org/en/docs/core/gvalid-parameter-type-basic

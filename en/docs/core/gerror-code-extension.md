@@ -1,3 +1,17 @@
+---
+title: "Error Code - Extension"
+url: "https://goframe.org/en/docs/core/gerror-code-extension"
+markdown_url: "https://goframe.org/en/docs/core/gerror-code-extension.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Error Handling / 错误处理-错误码特性"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Error handling in the GoFrame framework, especially the extension of error codes. By using the Detail parameter of error codes, error codes can be customized according to business needs. In specific scenarios, we can flexibly create new error codes using the WithCode method and apply and handle them in middleware. This solution not only enhances the flexibility of business logic but also provides detailed error information for upper layers."
+keywords: ["GoFrame", "GoFrame Framework", "Error Handling", "Error Code Extension", "Business Logic", "Middleware", "Custom Extension", "Error Code Definition", "WithCode Method", "gcode"]
+---
+
 # Error Code - Extension
 
 When business requirements call for complex error code definitions, it is recommended to flexibly use the `Detail` parameter of error codes for extending error code functionality.
@@ -76,9 +90,6 @@ func ResponseHandler(r *ghttp.Request) {
     })
 }
 ```
-
-**Tip**
-
+:::tip
 The `Detail` data is automatically printed in the default logs of the `Server` framework.
-
-> Page: https://goframe.org/en/docs/core/gerror-code-extension
+:::

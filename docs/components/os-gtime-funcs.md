@@ -1,9 +1,22 @@
+---
+title: "时间管理-方法介绍"
+url: "https://goframe.org/docs/components/os-gtime-funcs"
+markdown_url: "https://goframe.org/docs/components/os-gtime-funcs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关 / 时间管理-gtime"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "GoFrame框架中与时间管理相关的方法，包括如何创建时间对象、格式化时间、设置时区与获取时间戳等多种功能的实现，可以帮助开发者更加方便地进行时间操作与管理。"
+keywords: ["时间管理", "GoFrame", "时间对象", "时间格式", "时区设置", "时间戳", "时间操作", "时间比较", "闰年判断", "日期时间"]
+---
+
 # 时间管理-方法介绍
 
-**提示**
-
+:::tip
 以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： [https://pkg.go.dev/github.com/gogf/gf/v2/os/gtime](https://pkg.go.dev/github.com/gogf/gf/v2/os/gtime)
-
+:::
 ## `New`
 
 - 说明： `New` 创建并返回一个具有给定参数的 `Time` 对象。
@@ -12,7 +25,6 @@
 ```go
 func New(param ...interface{}) *Time
 ```
-
 
 - 示例：创建时间对象。
 
@@ -31,7 +43,6 @@ func ExampleNew() {
       // 2018-08-08 08:08:08
       // 2018-08-08 08:08:08
 ```
-
 
 ## `Now`
 
@@ -54,7 +65,6 @@ func ExampleNow() {
 }
 ```
 
-
 ## `Format`
 
 - 说明: 格式化输出时间
@@ -64,7 +74,7 @@ func ExampleNow() {
 func (t *Time) Format(format string) string
 ```
 
-- 示例：格式化输出时间。完整的时间格式可查阅 [时间管理-时间格式](https://goframe.org/docs/components/os-gtime-format.md)。
+- 示例：格式化输出时间。完整的时间格式可查阅 [时间管理-时间格式](https://goframe.org/docs/components/os-gtime-format)。
 
 ```go
 func ExampleTime_Format() {
@@ -86,7 +96,6 @@ func ExampleTime_Format() {
       // Wed Aug 8 8:08:08 CST 2018
 }
 ```
-
 
 ## `String`
 
@@ -112,7 +121,6 @@ func ExampleTime_String() {
       // string
 }
 ```
-
 
 ## `Timestamp`
 
@@ -145,7 +153,6 @@ func ExampleTime_Timestamp() {
 }
 ```
 
-
 ## `ToZone`
 
 - 说明:  设置时区。
@@ -172,7 +179,6 @@ func ExampleTime_ToZone() {
 }
 ```
 
-
 ## `SetTimeZone`
 
 - 说明:  设置时区。
@@ -197,7 +203,6 @@ func ExampleSetTimeZone() {
 }
 ```
 
-
 ## `StrToTime`
 
 - 说明:  时间字符串转成时间对象。
@@ -218,7 +223,6 @@ func ExampleStrToTime() {
       // 2006-01-02 15:04:05
 }
 ```
-
 
 ## `Add`
 
@@ -243,7 +247,6 @@ func ExampleTime_Add() {
 }
 ```
 
-
 ## `StartOfDay`
 
 - 说明:  返回今天最开始的时间对象。类似的还有 `StartOfHalf/StartOfHour/StartOfMonth/StartOfMinute/StartOfQuarter` 等。
@@ -266,7 +269,6 @@ func ExampleTime_StartOfDay() {
 }
 ```
 
-
 ## `EndOfDay`
 
 - 说明:  返回今天结束的时间对象。类似的还有 `EndOfHalf/EndOfHour/EndOfMonth/EndOfMinute/EndOfQuarter` 等。
@@ -288,7 +290,6 @@ func ExampleTime_EndOfDay() {
       // 2018-08-08 23:59:59
 }
 ```
-
 
 ## `Month`
 
@@ -313,7 +314,6 @@ func ExampleTime_Month() {
 }
 ```
 
-
 ## `Second`
 
 - 说明:  返回当前分钟的秒数。例如，10:10:08 对应的秒数为8。
@@ -337,7 +337,6 @@ func ExampleTime_Second() {
 }
 ```
 
-
 ## `IsZero`
 
 - 说明:  判断时间是否等于 `0001-01-01 00:00:00`。注意不代表时间戳为0, 时间戳为0是 `1970-01-01 08:00:00`
@@ -359,7 +358,6 @@ func ExampleTime_IsZero() {
       // true
 }
 ```
-
 
 ## `AddDate`
 
@@ -389,7 +387,6 @@ func ExampleTime_AddDate() {
 }
 ```
 
-
 ## `Equal`
 
 - 说明:  判断两个时间对象是否相等。
@@ -412,7 +409,6 @@ func ExampleTime_Equal() {
       // true
 }
 ```
-
 
 ## `Before`
 
@@ -437,7 +433,6 @@ func ExampleTime_Before() {
 }
 ```
 
-
 ## `After`
 
 - 说明:  判断两个时间对象前后顺序。
@@ -461,7 +456,6 @@ func ExampleTime_After() {
 }
 ```
 
-
 ## `Layout`
 
 - 说明:  格式化输出时间。
@@ -483,7 +477,6 @@ func ExampleTime_Layout() {
       // 2018-08-08
 }
 ```
-
 
 ## `IsLeapYear`
 
@@ -507,7 +500,6 @@ func ExampleTime_IsLeapYear() {
 }
 ```
 
-
 ## `Date`
 
 - 说明:  获取日期。
@@ -527,7 +519,6 @@ func ExampleDate() {
       // 2006-01-02
 }
 ```
-
 
 ## `Datetime`
 
@@ -549,7 +540,6 @@ func ExampleDatetime() {
 }
 ```
 
-
 ## `ISO8601`
 
 - 说明:  以ISO8601的格式返回时间
@@ -570,7 +560,6 @@ func ExampleISO8601() {
 }
 ```
 
-
 ## `RFC822`
 
 - 说明:  以RFC822的格式返回时间
@@ -590,7 +579,6 @@ func ExampleRFC822() {
       // Mon, 02 Jan 06 15:04 MST
 }
 ```
-
 
 ## `StrToTimeFormat`
 
@@ -613,7 +601,6 @@ func ExampleStrToTimeFormat() {
 }
 ```
 
-
 ## `StrToTimeLayout`
 
 - 说明:  `StrToTimeLayout` 根据传入的时间字符串以及格式返回时间对象
@@ -634,7 +621,6 @@ func ExampleStrToTimeLayout() {
       // 2018-08-08 00:00:00
 }
 ```
-
 
 ## `MarshalJSON`
 
@@ -664,7 +650,6 @@ func ExampleTime_MarshalJSON() {
 }
 ```
 
-
 ## `UnmarshalJSON`
 
 - 说明:  `UnmarshalJSON` 重载 `json.Unmarshal` 中的方法。
@@ -693,7 +678,6 @@ func ExampleTime_MarshalJSON() {
 }
 ```
 
-
 ## `WeekOfYear`
 
 - 说明:  `WeekOfYear` 返回当前周处于全年第几周，从1开始计算。类似的还有 `DayOfYear/DaysInMonth`
@@ -715,5 +699,3 @@ func ExampleTime_WeeksOfYear() {
       // 2
 }D
 ```
-
-> 页面: https://goframe.org/docs/components/os-gtime-funcs

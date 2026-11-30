@@ -1,3 +1,17 @@
+---
+title: "Session"
+url: "https://goframe.org/docs/web/session"
+markdown_url: "https://goframe.org/docs/web/session.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / Session"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "GoFrame框架中Session管理的相关功能，包括Session的基本概念、gsession模块的实现方式及其在不同场景中的应用。详细讨论了SessionId的传递方式和Session的初始化、销毁等操作，提供了四种常见的Session存储实现方式及其特点，为开发者在HTTP等多种服务环境下的Session管理提供了丰富的工具支持。"
+keywords: ["GoFrame", "GoFrame框架", "Session管理", "gsession", "HTTP服务", "SessionId", "并发安全", "ghttp.Request", "gsession模块", "Session存储"]
+---
+
 # Session
 
 `GoFrame` 框架提供了完善的 `Session` 管理能力，由 `gsession` 组件实现。由于 `Session` 机制在 `HTTP` 服务中最常用，因此后续章节中将着重以 `HTTP` 服务为示例介绍 `Session` 的使用。
@@ -26,10 +40,10 @@
 
 | Storage | 支持分布式 | 支持持久化 | 内存占用 | 执行效率 | 简要介绍 |
 | --- | --- | --- | --- | --- | --- |
-| `StorageFile` | 否 | 是 | 中 | 中 | 基于文件存储（默认）。单节点部署方式下比较高效的持久化存储方式： [Session-File](https://goframe.org/docs/web/session-file.md) |
-| `StorageMemory` | 否 | 否 | 高 | 高 | 基于纯内存存储。单节点部署，性能最高效，但是无法持久化保存，重启即丢失： [Session-Memory](https://goframe.org/docs/web/session-memory.md) |
-| `StorageRedis` | 是 | 是 | 中 | 中 | 基于 `Redis` 存储（ `Key-Value`）。远程 `Redis` 节点存储 `Session` 数据，支持应用多节点部署： [Session-Redis-KeyValue](https://goframe.org/docs/web/session-redis-key-value.md) |
-| `StorageRedisHashTable` | 是 | 是 | 低 | 低 | 基于 `Redis` 存储（ `HashTable`）。远程 `Redis` 节点存储 `Session` 数据，支持应用多节点部署： [Session-Redis-HashTable](https://goframe.org/docs/web/session-redis-hash-table.md) |
+| `StorageFile` | 否 | 是 | 中 | 中 | 基于文件存储（默认）。单节点部署方式下比较高效的持久化存储方式： [Session-File](https://goframe.org/docs/web/session-file) |
+| `StorageMemory` | 否 | 否 | 高 | 高 | 基于纯内存存储。单节点部署，性能最高效，但是无法持久化保存，重启即丢失： [Session-Memory](https://goframe.org/docs/web/session-memory) |
+| `StorageRedis` | 是 | 是 | 中 | 中 | 基于 `Redis` 存储（ `Key-Value`）。远程 `Redis` 节点存储 `Session` 数据，支持应用多节点部署： [Session-Redis-KeyValue](https://goframe.org/docs/web/session-redis-key-value) |
+| `StorageRedisHashTable` | 是 | 是 | 低 | 低 | 基于 `Redis` 存储（ `HashTable`）。远程 `Redis` 节点存储 `Session` 数据，支持应用多节点部署： [Session-Redis-HashTable](https://goframe.org/docs/web/session-redis-hash-table) |
 
 四种方式各有优劣，详细介绍请查看对应章节。
 
@@ -43,13 +57,11 @@
 
 ## 相关文档
 
-子页面：
+## 目录导航
 
-- [Session-File](https://goframe.org/docs/web/session-file.md)
-- [Session-Memory](https://goframe.org/docs/web/session-memory.md)
-- [Session-Redis-KeyValue](https://goframe.org/docs/web/session-redis-key-value.md)
-- [Session-Redis-HashTable](https://goframe.org/docs/web/session-redis-hash-table.md)
-- [Session-Storage接口开发](https://goframe.org/docs/web/session-storage.md)
-- [Session-RegenerateId](https://goframe.org/docs/web/session-regenerate-id.md)
-
-> 页面: https://goframe.org/docs/web/session
+- [Session-File](https://goframe.org/docs/web/session-file.md)：使用GoFrame框架的ghttp.Server实现Session的文件存储。默认情况下，Session存储采用内存和文件结合的方式，通过StorageFile实现持久化管理。得益于gcache模块，Session数据操作高效，特别适合读…
+- [Session-Memory](https://goframe.org/docs/web/session-memory.md)：在GoFrame框架中使用内存存储实现Session功能。内存存储方式简单高效，但不支持持久化，因此在应用程序重启后Session数据会丢失。通过示例代码，详细说明了如何设置Session的过期时间以及如何存储和获取Session数据。
+- [Session-Redis-KeyValue](https://goframe.org/docs/web/session-redis-key-value.md)：在GoFrame框架中使用Redis进行Session的KeyValue存储，以解决多节点部署下Session共享的问题。通过使用StorageRedis对象实现Redis存储，提高执行效率，适合单个用户Session数据量较小的场景，并…
+- [Session-Redis-HashTable](https://goframe.org/docs/web/session-redis-hash-table.md)：在GoFrame框架中使用RedisHashTableStorage进行Session管理，区别于RedisKeyValueStorage，该方法直接通过Redis服务进行操作，无需全量拉取。通过示例代码，展示了基本的Session设置、…
+- [Session-Storage接口开发](https://goframe.org/docs/web/session-storage.md)：在GoFrame框架中使用gsession组件进行Session-Storage接口开发。通过组件内置的Storage实现，可以满足大部分业务场景的需求。开发者还可以根据特定情况，自定义Session存储。文中详细描述了Storage接口…
+- [Session-RegenerateId](https://goframe.org/docs/web/session-regenerate-id.md)：GoFrame框架中的Session ID重新生成功能，通过RegenerateId和MustRegenerateId方法防止会话固定攻击，提高Web应用的安全性。详细介绍了会话固定攻击的原理、危害以及防范方法，并提供了完整的代码示例和安…

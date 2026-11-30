@@ -1,4 +1,18 @@
-# JWT Authentication
+---
+title: "JWT Authentication"
+url: "https://goframe.org/en/examples/httpserver/jwt"
+markdown_url: "https://goframe.org/en/examples/httpserver/jwt.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / httpserver / jwt"
+published: "2025-01-24"
+updated: "2026-02-11"
+description: "Demonstrates comprehensive JWT (JSON Web Token) authentication implementation in GoFrame HTTP servers for secure API access control. This example showcases JWT token generation with custom claims and expiration, token validation and verification middleware, secure token signing using HS256/RS256 algorithms, refresh token mechanism for extended sessions, protected route implementation with authentication middleware, error handling for invalid or expired tokens, and integration with GoFrame's middleware system. Features include user login and token issuance, stateless authentication, token refresh patterns, role-based access control (RBAC) integration, secure token storage recommendations, and production-ready security practices. Ideal for building REST APIs with authentication, implementing microservices security, mobile app backends requiring stateless auth, and applications needing scalable authentication without server-side sessions."
+keywords: ["http", "server", "jwt", "authentication", "goframe"]
+---
+
+# JWT Authentication Example with GoFrame
 
 Github Source: https://github.com/gogf/examples/tree/main/httpserver/jwt
 
@@ -77,5 +91,3 @@ jwt/
 
 For more detailed information about JWT implementation, please refer to the third-party component documentation:
 - [github.com/golang-jwt/jwt](https://github.com/golang-jwt/jwt)
-
-> Page: https://goframe.org/en/examples/httpserver/jwt

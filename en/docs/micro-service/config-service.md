@@ -1,3 +1,17 @@
+---
+title: "Service Configuration"
+url: "https://goframe.org/en/docs/micro-service/config-service"
+markdown_url: "https://goframe.org/en/docs/micro-service/config-service.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Microservices"
+category: "Microservices"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using the configuration management component in the GoFrame framework, it supports various third-party configuration centers like Polaris, Apollo, Nacos, Consul, etc., through decoupled design. Detailed code is provided to showcase how to initialize and enable the Polaris configuration client, including usage examples and error handling methods."
+keywords: ["GoFrame", "configuration management", "microservices", "Polaris", "Apollo", "Nacos", "Consul", "Kubernetes", "container orchestration", "configuration center"]
+---
+
 # Service Configuration
 
 ## Introduction
@@ -149,6 +163,10 @@ So let's add some test data in the `polaris` backend and try again.
 
 Log in to [http://127.0.0.1:8080/#/login](http://127.0.0.1:8080/#/login) with default username `polaris` and password `polaris`.
 
+![](https://goframe.org/markdown/b6aa368b0594187558a778aa54a428a2.png)
+
+![](https://goframe.org/markdown/acaecb43af69ec5f149e1fbe8f74dc4b.png)
+
 ### Run the example again
 
 ```bash
@@ -166,5 +184,3 @@ true
 ```
 
 We can see that the configuration data in `polaris` has been correctly retrieved.
-
-> Page: https://goframe.org/en/docs/micro-service/config-service

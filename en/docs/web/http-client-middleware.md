@@ -1,3 +1,17 @@
+---
+title: "HTTPClient - Middleware"
+url: "https://goframe.org/en/docs/web/http-client-middleware"
+markdown_url: "https://goframe.org/en/docs/web/http-client-middleware.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / HTTPClient"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The HTTPClient interceptor/middleware feature in the GoFrame framework can be used for global request interception and parameter validation. Through middleware, developers can insert custom logic in the pre and post phases of requests, modify submitted parameters or returned parameters, implement signature parameter injection, and more, ensuring the security of API parameters."
+keywords: ["GoFrame", "GoFrame Framework", "HTTPClient", "Interceptor", "Middleware", "Client Request", "Parameter Validation", "Signature Generation", "API Security", "Request Interception"]
+---
+
 # HTTPClient - Middleware
 
 ## Introduction
@@ -51,11 +65,9 @@ Let's use a code example to better illustrate usage. This example adds an interc
 ### Server
 
 The server logic is straightforward, it parses the client's submitted `JSON` parameters as a `map` and then constructs a `JSON` string to return to the client.
-
-**Note**
-
+:::note
 Often, the server also needs to perform signature validation through middleware, but here I've taken a shortcut and directly returned the data submitted by the client. Please understand the documentation maintainer😸.
-
+:::
 ```go
 package main
 
@@ -173,5 +185,3 @@ $
 ```
 
 You can see that the server received parameters with several additional items, including `appid/nonce/timestamp/signature`, which are often parameters required by the signature verification algorithm.
-
-> Page: https://goframe.org/en/docs/web/http-client-middleware

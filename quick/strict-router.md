@@ -1,3 +1,17 @@
+---
+title: "使用规范路由"
+url: "https://goframe.org/quick/strict-router"
+markdown_url: "https://goframe.org/quick/strict-router.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "快速开始"
+category: "快速开始"
+published: "2024-11-04"
+updated: "2025-02-14"
+description: "在GoFrame框架中使用规范路由，以简化路由注册，聚焦业务逻辑。通过定义请求和响应的数据结构，标准化路由注册，并使用对象化的方式管理路由，提升代码的可维护性。提供了完整的示例代码和执行结果指导读者在实际项目中应用。"
+keywords: ["GoFrame", "GoFrame框架", "规范路由", "路由注册", "数据结构", "路由对象管理", "Go语言", "web server", "HTTP方法", "路由回调"]
+---
+
 # 使用规范路由
 
 为了简化路由注册方式，避免一些繁琐的参数处理细节，
@@ -8,7 +22,7 @@
 
 在规范路由中，我们同样定义一个请求的数据结构来接收客户端提交的参数信息，但同时需要定义一个返回对象。
 目的是为了未来返回参数扩展的需要，以及未来标准化接口文档生成的需要。
-```go
+```go 
 type HelloReq struct {
     g.Meta `path:"/" method:"get"`
     Name   string `v:"required" dc:"姓名"`
@@ -25,9 +39,9 @@ type HelloRes struct {}
   - `v`：表示校验规则，为`valid`的缩写，用于自动校验该参数。这里使用`v:"required"`表示该参数为必需参数，如果客户端未传递该参数时，服务端将会校验失败。
   - `dc`：表示参数描述信息，为`description`的缩写，用于描述该参数的含义。
 
-**说明**
-
+:::info
 在开发手册的对应章节中，有关于全部标签信息以及校验组件的详细讲解，这里只需要了解其作用即可，不做过多介绍。
+:::
 
 ## 路由对象管理
 
@@ -104,6 +118,8 @@ func main() {
 
 运行后，我们访问 http://127.0.0.1:8000/?name=john&age=18 可以看到，页面输出结果符合预期。
 
+![img.png](https://goframe.org/assets/images/img-0c2fc34c17e9ca5ab24ca490b332cc85.png)
+
 我们尝试一下错误的参数请求 http://127.0.0.1:8000/ 但我们发现，页面没有输出任何的结果？
 **这是由于参数校验失败，并未进入到我们的路由函数中，而是被`Server`直接返回了。**
 
@@ -112,5 +128,3 @@ func main() {
 在本章节我们学会了规范的路由注册方式，但是还缺少对返回结果，特别是产生错误之后的统一处理控制。
 
 那么，我们应该如何捕获校验失败错误并自定义返回数据呢？我们将在下一章节更进一步介绍。
-
-> 页面: https://goframe.org/quick/strict-router

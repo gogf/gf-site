@@ -1,3 +1,17 @@
+---
+title: "Memory Lock"
+url: "https://goframe.org/en/docs/components/os-gmlock"
+markdown_url: "https://goframe.org/en/docs/components/os-gmlock.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The memory lock module provides dynamic mutex lock functionality based on the GoFrame framework, supporting concurrent safety and the TryLock feature by dynamically generating locks for given key names. Methods provided by GoFrame can be conveniently applied in scenarios requiring dynamic creation of a large number of mutex locks, such as effectively managing locks in multi-goroutine concurrent processing to ensure safe access to resources."
+keywords: ["memory lock", "dynamic mutex lock", "GoFrame", "gmlock", "concurrency safety", "TryLock", "Remove method", "dynamic creation of mutex locks", "GoFrame framework", "lock management"]
+---
+
 # Memory Lock
 
 The memory lock module, also known as the `dynamic mutex lock` module, supports `dynamically generating mutex locks` based on given key names, ensuring concurrency safety and supporting the `Try*Lock` feature.
@@ -140,5 +154,3 @@ After execution, the output is:
 2018-10-16 00:01:59.172 false
 2018-10-16 00:01:59.176 false
 ```
-
-> Page: https://goframe.org/en/docs/components/os-gmlock

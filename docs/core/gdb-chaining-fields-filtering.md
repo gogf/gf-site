@@ -1,3 +1,17 @@
+---
+title: "ORM链式操作-字段过滤"
+url: "https://goframe.org/docs/core/gdb-chaining-fields-filtering"
+markdown_url: "https://goframe.org/docs/core/gdb-chaining-fields-filtering.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM链式操作"
+published: "2024-10-21"
+updated: "2024-11-13"
+description: "在使用GoFrame框架进行数据库操作时如何进行字段过滤。详细描述了Fields和FieldsEx方法的用途与示例，并深入探讨了OmitEmpty及OmitNil特性如何帮助在数据库写入过程中过滤空值数据。此外，还探讨了在数据查询过程中空值对条件参数的影响。"
+keywords: ["GoFrame", "GoFrame框架", "ORM", "字段过滤", "Fields", "FieldsEx", "OmitEmpty", "OmitNil", "GoFrame DAO", "数据表"]
+---
+
 # ORM链式操作-字段过滤
 
 ## `Fields/FieldsEx` 字段过滤
@@ -52,7 +66,6 @@
     g.Model(table).FieldsEx("uid").Data(m).Insert()
     // INSERT INTO `user`(`nickname`,`passport`,`password`) VALUES('John Guo','john','123456')
     ```
-
 
 ## `OmitEmpty` 空值过滤
 
@@ -109,11 +122,9 @@ user := User{
 g.Model("user").OmitEmpty().Data(user).Insert()
 // INSERT INTO `user`(`id`,`nickname`,`update_time`) VALUES(1,'john','2019-10-01 12:00:00')
 ```
-
-**注意**
-
+:::warning
 注意哟，批量写入/更新操作中 `OmitEmpty` 方法将会失效，因为在批量操作中，必须保证每个写入记录的字段是统一的。
-
+:::
 关于 `omitempty` 标签与 `OmitEmpty` 方法：
 
 1. 针对于 `struct` 的空值过滤大家会想到 `omitempty` 的标签。该标签常用于 `json` 转换的空值过滤，也在某一些第三方的 `ORM` 库中用作 `struct` 到数据表字段的空值过滤，即当属性为空值时不做转换。
@@ -224,13 +235,9 @@ r, err := g.Model("user").Filter().Data(g.Map{
 ```
 
 ~~其中 `id` 为不存在的字段，在写入数据时将会被过滤掉，不至于被构造成写入SQL中产生执行错误。~~
-
-**提示**
-
+:::tip
 ~~数据库没有设计为 `Data` 方法做自动过滤，而是需要开发者调用 `Filter` 方法来手动指定过滤，目的是友好地提醒开发者可能误写/传递错误了字段名称。如果强制性的自动过滤可能会引起难以预料的业务逻辑异常，例如，由于字段名称拼写错误导致自动过滤了本来需要输入的字段，导致写入数据库的数据不完整。~~
-
-**注意**
-
+:::
+:::warning
 从 `GoFrame v1.15.7` 版本开始，根据社区整体反馈，为提高组件易用性， `filter` 特性被设置为默认开启，不再需要显示调用， `Filter` 方法已被标记废弃。
-
-> 页面: https://goframe.org/docs/core/gdb-chaining-fields-filtering
+:::

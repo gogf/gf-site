@@ -1,3 +1,17 @@
+---
+title: "Step6 - 配置与路由"
+url: "https://goframe.org/quick/scaffold-api-config-and-route"
+markdown_url: "https://goframe.org/quick/scaffold-api-config-and-route.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "项目脚手架"
+category: "项目脚手架 / 接口开发"
+published: "2024-11-16"
+updated: "2024-12-09"
+description: "引入mysql数据库驱动、添加数据库配置和路由注册步骤。详细说明了脚手架项目模板中的配置，包括工具配置和业务配置，以及如何进行配置文件的修改。"
+keywords: ["GoFrame", "GoFrame框架", "数据库驱动", "mysql", "路由", "配置", "API", "服务器配置", "日志模块", "业务模块"]
+---
+
 # Step6 - 配置与路由
 
 ## 引入数据库驱动
@@ -24,17 +38,16 @@ func main() {
 }
 ```
 数据库的驱动，项目只需要引入这一次即可，后续都不需要做调整。
-更多关于数据库驱动的支持以及详细介绍，请参考章节 [数据库ORM](https://goframe.org/docs/core/gdb.md)。
+更多关于数据库驱动的支持以及详细介绍，请参考章节 [数据库ORM](https://goframe.org/docs/core/gdb)。
 
 如果在没有引入数据库驱动的情况下执行数据库操作，数据库ORM组件会报如下的错误提示：
 ```text
 cannot find database driver for specified database type "mysql", did you misspell type name "mysql" or forget importing the database driver? possible reference: https://github.com/gogf/gf/tree/master/contrib/drivers
 ```
 
-
-**提示**
-
+:::tip
 在脚手架项目模板`main.go`的`import`中有一段`_ "demo/internal/packed"`，表示`GoFrame`框架的资源管理，这是一个高级特性。该特性可以将任何资源打包进二进制文件，这样我们在发布的时候，仅需要发布一个二进制文件即可。我们这里没有用到该特性，因此大家了解即可，感兴趣可以后续查阅开发手册相关章节。
+:::
 
 ## 添加数据库配置
 
@@ -71,13 +84,15 @@ database:
 - `logger`：默认日志组件的配置。这里的日志级别是所有日志都会打印，并且都会输出到标准输出。
 - `database`：数据库组件的配置。这只是一个模板，需要我们根据实际情况修改链接地址。
 
-每一项组件配置的注释上提供了官网文档的配置参考链接。我们这里需要修改数据库配置中的链接信息，为我们真实可用的链接信息。关于数据库的配置详细介绍，感兴趣请参考章节：[ORM使用配置-配置文件](https://goframe.org/docs/core/gdb-config-file.md)
+每一项组件配置的注释上提供了官网文档的配置参考链接。我们这里需要修改数据库配置中的链接信息，为我们真实可用的链接信息。关于数据库的配置详细介绍，感兴趣请参考章节：[ORM使用配置-配置文件](https://goframe.org/docs/core/gdb-config-file)
 
 示例源码：https://github.com/gogf/quick-demo/blob/main/manifest/config/config.yaml
 
 ## 添加路由注册
 
 添加我们新填写的`api`到路由非常简单，如下：
+
+![goframe路由注册](https://goframe.org/assets/images/QQ_1731680426319-9a62c618b048b96f0bb8976f999b334b.png)
 
 在分组路由的`group.Bind`方法中，通过`user.NewV1()`添加我们的路由对象即可。
 
@@ -98,5 +113,3 @@ database:
 - 简单的配置和路由注册
 
 下一步，我们启动程序看看效果吧。
-
-> 页面: https://goframe.org/quick/scaffold-api-config-and-route

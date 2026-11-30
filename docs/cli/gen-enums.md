@@ -1,9 +1,22 @@
+---
+title: "枚举维护-gen enums"
+url: "https://goframe.org/docs/cli/gen-enums"
+markdown_url: "https://goframe.org/docs/cli/gen-enums.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "开发工具"
+category: "开发工具 / 代码生成-gen"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "GoFrame框架提供的枚举维护命令工具，通过自动分析项目源码生成规范化的枚举值定义和Go代码文件，主要用于完善OpenAPIv3文档中的枚举值维护。该工具能够有效解决API文档中枚举值类型参数展示不全、代码与文档脱节等问题，通过AST语法树解析技术自动识别和注册枚举值，显著降低手工维护成本，避免枚举值遗漏，提高前后端协作效率和开发质量。"
+keywords: ["GoFrame", "GoFrame框架", "枚举维护", "OpenAPIv3", "API文档", "枚举值", "源码分析", "命令行工具", "开发效率", "数据校验"]
+---
+
 # 枚举维护-gen enums
 
-**提示**
-
+:::tip
 该功能特性为 **实验性特性**，从 `v2.4` 版本开始提供。
-
+:::
 ## 基本介绍
 
 该命令用于分析指定代码目录源码，按照规范生成枚举值信息以及 `Go` 代码文件， **主要用以完善 `OpenAPIv3` 文档中的枚举值维护**。
@@ -17,11 +30,15 @@
 
 > 例如，以下接口定义中，任务包含多种状态，这些状态都是枚举值，如果后端来维护成本比较高，并且容易遗漏状态的维护，造成状态枚举值不完整。
 
+![](https://goframe.org/markdown/3e2d58612c094dcf26ed2f17371ae482.png)
+
 ### 痛点解决
 
 通过工具解析源码，将枚举值解析生成到启动包 `Go` 文件中，在服务运行时自动加载枚举值，降低手工维护成本，避免枚举值遗漏维护问题。
 
 > 例如，在以下接口定义中，通过工具来维护枚举值，提高了开发效率。
+
+![](https://goframe.org/markdown/4f5b0d82a3fa65b8c83fcd3f93a8c02a.png)
 
 ## 命令使用
 
@@ -51,9 +68,9 @@ EXAMPLE
 | `path` | 否 | `internal/boot/boot_enums.go` | 指定生成的枚举值注册Go代码文件路径 |
 | `prefixes` | 否 | - | 只会生成包名称前缀的带有指定关键字的枚举值，支持多个前缀配置 |
 
-**说明**
-
+:::info
 该命令底层使用了`AST`解析实现，将会递归分析所有依赖包的`enums`定义。如果业务项目依赖较复杂，生成`enums`可能会比较多，但绝大部分时候我们只关心自身项目或者个别依赖包的`enums`定义，那么这个时候可以使用`prefixes`参数来控制只生成特定包名前缀的`enums`。
+:::
 
 工具配置项`yaml`格式示例：
 ```yaml title="hack/config.yaml"
@@ -62,11 +79,10 @@ gfcli:
     enums:
       src:  "api"
       path: "internal/boot/boot_enums.go"
-      prefixes:
+      prefixes: 
       - github.com/gogf
       - myexample/project
 ```
-
 
 ## 生成文件的使用
 
@@ -82,10 +98,8 @@ import (
 
 ### 如何规范定义枚举值
 
-请参考章节： [Golang枚举值管理](https://goframe.org/docs/design/enums.md)
+请参考章节： [Golang枚举值管理](https://goframe.org/docs/design/enums)
 
 ### 如何对枚举值进行校验
 
-如果规范化定义了枚举值，并且通过命令生成了枚举值维护文件，那么在参数校验中可以使用 `enums` 规则对枚举值字段进行校验，具体规则介绍请参考章节： [数据校验-校验规则](https://goframe.org/docs/core/gvalid-rules.md)
-
-> 页面: https://goframe.org/docs/cli/gen-enums
+如果规范化定义了枚举值，并且通过命令生成了枚举值维护文件，那么在参数校验中可以使用 `enums` 规则对枚举值字段进行校验，具体规则介绍请参考章节： [数据校验-校验规则](https://goframe.org/docs/core/gvalid-rules)

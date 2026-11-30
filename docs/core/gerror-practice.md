@@ -1,3 +1,17 @@
+---
+title: "错误处理-最佳实践"
+url: "https://goframe.org/docs/core/gerror-practice"
+markdown_url: "https://goframe.org/docs/core/gerror-practice.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 错误处理"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "总结`GoFrame`框架`gerror`组件的错误处理最佳实践，重点讲解两个核心要点：使用`%+v`格式化符号打印完整的错误堆栈信息以便调试；在使用`Wrap`方法包裹错误时避免将原错误信息再次打印到错误字符串中，防止错误信息重复显示。通过正确和错误的代码示例对比，帮助开发者掌握正确的错误处理方式。"
+keywords: ["GoFrame", "GoFrame框架", "错误处理", "最佳实践", "错误堆栈", "Wrap方式", "错误对象", "Golang", "打印错误", "错误信息"]
+---
+
 # 错误处理-最佳实践
 
 ## 打印错误对象中的堆栈信息
@@ -107,5 +121,3 @@ func main() {
 ```text
 err: error occurred: json.Marshal failed: json: unsupported type: func()
 ```
-
-> 页面: https://goframe.org/docs/core/gerror-practice

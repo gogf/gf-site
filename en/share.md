@@ -1,0 +1,26 @@
+---
+title: "Community Exchange"
+url: "https://goframe.org/en/share"
+markdown_url: "https://goframe.org/en/share.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Community"
+category: "Community / 社区交流"
+published: "2024-11-23"
+updated: "2024-11-23"
+---
+
+# Community Exchange
+
+## Directory Index
+
+- [Online Chat Group](https://goframe.org/en/share/group.md): Join the technical exchange group of the GoFrame framework, participate in the GoFrame practical group and WeChat group…
+### 技术分享交流
+
+- [2021-03-12 First Meeting](https://goframe.org/en/share/2021-03-12.md): This GoFrame technical sharing introduces its framework design concepts and modular design, including unified framework…
+- [2021-04-17 GoCN Gopher Meetup](https://goframe.org/en/share/2021-04-17.md): A technical sharing event in the Golang field held by GoCN and Tap4Fun in Chengdu on April 17, 2021, mainly focused on…
+- [2021-06-24 GoFrame ORM Component Design](https://goframe.org/en/share/2021-06-24.md): The theme of this sharing session "GoFrame ORM Component Design" mainly introduces the design and related features of…
+- [2022-01-27 Let's GoFrame](https://goframe.org/en/share/2022-01-27.md): The core design, functional features, and practical applications of the GoFrame framework. GoFrame is a modular,…
+- [2022-05-17 GoFrame Contribution Guide & Q&A](https://goframe.org/en/share/2022-05-17.md): GoFrame framework contribution guide and usage Q&A, sharing how to contribute to the GoFrame open source project and…
+- [2022-06-22 GoFrame v2.1 Features & Q&A](https://goframe.org/en/share/2022-06-22.md): The GoFrame v2.1 feature sharing session held on June 22, 2022, introduced new version features and provided usage Q&A…
+- [2022-09-14 ORM Driven Development](https://goframe.org/en/share/2022-09-14.md): Detailed content about ORM driven development with the GoFrame framework, including interface design, interface…

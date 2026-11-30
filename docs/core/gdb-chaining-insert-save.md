@@ -1,3 +1,17 @@
+---
+title: "ORM链式操作-写入保存"
+url: "https://goframe.org/docs/core/gdb-chaining-insert-save"
+markdown_url: "https://goframe.org/docs/core/gdb-chaining-insert-save.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM链式操作"
+published: "2024-10-21"
+updated: "2025-03-17"
+description: "GoFrame框架中ORM链式操作的写入保存方法，包括Insert、Replace、Save等方法的使用。这些方法支持自动单条或批量的数据写入，适用于多种数据库环境，并提供详细示例帮助理解如何结合使用Data方法进行数据操作。"
+keywords: ["ORM链式操作", "数据写入", "GoFrame", "Insert", "Replace", "Save", "数据库", "批量操作", "SQL", "RawSQL"]
+---
+
 # ORM链式操作-写入保存
 
 ## 常用方法
@@ -7,7 +21,7 @@
 这几个链式操作方法用于数据的写入，并且支持自动的单条或者批量的数据写入，区别如下：
 
 1. `Insert`
-
+   
     使用 `INSERT INTO` 语句进行数据库写入，如果写入的数据中存在主键或者唯一索引时，返回失败，否则写入一条新数据。
 
 2. `Replace`
@@ -26,8 +40,7 @@
     }).OnConflict("id").Save()
     ```
 
-
-> 在部分数据库类型中，并不支持 `Replace/Save` 方法，具体请参考 [链式操作](https://goframe.org/docs/core/gdb-chaining.md) 介绍章节。
+> 在部分数据库类型中，并不支持 `Replace/Save` 方法，具体请参考 [链式操作](https://goframe.org/docs/core/gdb-chaining) 介绍章节。
 
 这几个方法需要结合 `Data` 方法使用，该方法用于传递数据参数，用于数据写入/更新等写操作。
 
@@ -170,7 +183,7 @@ g.Model("user").Data(g.List{
 
 ## `RawSQL` 语句嵌入
 
-`gdb.Raw` 是字符串类型，该类型的参数将会直接作为 `SQL` 片段嵌入到提交到底层的 `SQL` 语句中，不会被自动转换为字符串参数类型、也不会被当做预处理参数。更详细的介绍请参考章节： [ORM高级特性-RawSQL](https://goframe.org/docs/core/gdb-senior-raw-sql.md)。例如：
+`gdb.Raw` 是字符串类型，该类型的参数将会直接作为 `SQL` 片段嵌入到提交到底层的 `SQL` 语句中，不会被自动转换为字符串参数类型、也不会被当做预处理参数。更详细的介绍请参考章节： [ORM高级特性-RawSQL](https://goframe.org/docs/core/gdb-senior-raw-sql)。例如：
 
 ```go
 // INSERT INTO `user`(`id`,`passport`,`password`,`nickname`,`create_time`) VALUES('id+2','john','123456','now()')
@@ -196,5 +209,3 @@ g.Model("user").Data(g.Map{
     "create_time": gdb.Raw("now()"),
 }).Insert()
 ```
-
-> 页面: https://goframe.org/docs/core/gdb-chaining-insert-save

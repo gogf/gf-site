@@ -1,3 +1,17 @@
+---
+title: "互斥锁-gmutex"
+url: "https://goframe.org/docs/components/os-gmutex"
+markdown_url: "https://goframe.org/docs/components/os-gmutex.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关"
+published: "2024-10-21"
+updated: "2025-02-27"
+description: "GoFrame框架中的gmutex互斥锁，该锁支持并发读写控制，与标准库sync.RWMutex类似。其特点是包含Try*方法和*Func方法，用于非阻塞锁机制和特定作用域锁控制。通过示例代码展示了其便捷的使用方式，以及与标准库锁的基准测试对比，展示了其性能优势。适用于需要高效锁机制的并发编程场景。"
+keywords: ["GoFrame框架", "gmutex互斥锁", "互斥锁教程", "并发读写控制", "锁机制优化", "TryLock方法", "Func方法示例", "基准测试", "并发安全", "Go编程"]
+---
+
 # 互斥锁-gmutex
 
 `gmutex.Mutex` 互斥锁对象支持读写控制，互斥锁功能逻辑与标准库 `sync.RWMutex` 类似，可并发读但不可并发写。
@@ -145,5 +159,3 @@ func main() {
 ```
 
 可以看到，使用 `*Func` 方法实现特定作用域的锁控制非常方便。
-
-> 页面: https://goframe.org/docs/components/os-gmutex

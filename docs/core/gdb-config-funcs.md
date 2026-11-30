@@ -1,9 +1,22 @@
+---
+title: "ORM使用配置-配置方法"
+url: "https://goframe.org/docs/core/gdb-config-funcs"
+markdown_url: "https://goframe.org/docs/core/gdb-config-funcs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM使用配置"
+published: "2024-11-01"
+updated: "2026-01-27"
+description: "在GoFrame框架中配置管理gdb数据库模块。主要涵盖了数据结构设计、配置特点、以及具体的配置方法。通过配置ConfigNode和ConfigGroup，开发者可以灵活地管理多节点数据库集群，实现高效的负载均衡和读写分离。此外，还提供了一些默认的分组和自定义全局配置的示例。"
+keywords: ["GoFrame", "ORM使用配置", "数据库节点管理", "连接属性配置", "数据库集群", "关系型数据库", "读写分离", "负载均衡", "配置管理特点", "GoFrame框架"]
+---
+
 # ORM使用配置-配置方法
 
-**提示**
-
+:::tip
 以下为数据库底层管理配置介绍，如果您对数据库的底层配置管理比较感兴趣，可继续阅读后续章节。
-
+:::
 ## 数据结构
 
 `gdb` 数据库管理模块的内部配置管理数据结构如下：
@@ -141,11 +154,11 @@ import (
 func main() {
     // 获取所有数据库配置
     allConfig := gdb.GetAllConfig()
-
+    
     // 遍历所有配置分组
     for groupName, configGroup := range allConfig {
         fmt.Printf("数据库分组: %s\n", groupName)
-
+        
         // 遍历分组中的所有节点
         for i, node := range configGroup {
             fmt.Printf("  节点 %d:\n", i+1)
@@ -167,5 +180,3 @@ func main() {
 2. **配置导出**：将当前数据库配置导出到文件或其他存储介质。
 3. **监控和诊断**：在运行时检查数据库配置，用于故障排查。
 4. **配置管理界面**：为管理后台提供配置查看和编辑功能。
-
-> 页面: https://goframe.org/docs/core/gdb-config-funcs

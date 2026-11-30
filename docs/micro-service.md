@@ -1,3 +1,17 @@
+---
+title: "微服务开发"
+url: "https://goframe.org/docs/micro-service"
+markdown_url: "https://goframe.org/docs/micro-service.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "微服务开发"
+category: "微服务开发"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "全面介绍GoFrame框架的微服务开发能力与特性。从v2.4版本开始，框架提供了完整的微服务组件支持，包括HTTP和gRPC两种通信协议的实现方式。详细讲解微服务的基本概念、低耦合组件化设计思想、服务注册发现机制的使用方法，以及内置的分布式链路跟踪能力。通过HTTP和gRPC两个完整的实战示例，演示服务端和客户端的开发流程，涵盖protobuf协议文件定义、服务注册配置、接口实现、服务启动和客户端调用等关键环节，帮助开发团队快速掌握GoFrame微服务架构的开发与应用。"
+keywords: ["GoFrame", "微服务", "HTTP协议", "gRPC协议", "组件化", "服务发现", "注册组件", "链路跟踪", "protobuf", "开发教程", "gsvc", "grpcx"]
+---
+
 # 微服务开发
 
 ## 基本介绍
@@ -45,9 +59,9 @@ gsvc.SetRegistry(file.New(gfile.Temp("gsvc")))
 
 这行代码用于启用并配置当前服务使用的服务注册发现组件。在该示例中使用的 `file.New(gfile.Temp("gsvc"))` 是基于本地文件系统的服务注册发现组件，其中的 `gfile.Temp("gsvc")` 指定了存放服务信息文件的路径。例如在 `Linux`/ `MacOS` 系统下，该路径指向 `/tmp/gsvc` 目录。
 
-**注意**
-
+:::warning
 基于文件系统的注册发现组件仅适用于本地开发和测试，不支持跨节点通信。
+:::
 
 在生产环境中，我们需要使用分布式的服务注册发现组件，例如 `etcd`、 `polaris`、 `zookeeper` 等。框架的社区组件库中已经提供了这些常用服务注册发现组件的实现。
 
@@ -285,15 +299,13 @@ $ go run client.go
 
 ## 相关文档
 
-子页面：
+## 目录导航
 
-- [环境准备](https://goframe.org/docs/micro-service/prepare-environment.md)
-- [工程管理](https://goframe.org/docs/micro-service/structure.md)
-- [脚手架模块](https://goframe.org/docs/micro-service/scaffold.md)
-- [服务端配置](https://goframe.org/docs/micro-service/config.md)
-- [拦截器组件](https://goframe.org/docs/micro-service/interceptor.md)
-- [服务注册发现](https://goframe.org/docs/micro-service/registry-discovery.md)
-- [服务负载均衡](https://goframe.org/docs/micro-service/load-balance.md)
-- [服务配置管理](https://goframe.org/docs/micro-service/config-service.md)
-
-> 页面: https://goframe.org/docs/micro-service
+- [环境准备](https://goframe.org/docs/micro-service/prepare-environment.md)：介绍GoFrame微服务开发的环境准备工作，包括gRPC协议的依赖安装指南、protoc工具的配置方法、protoc-gen-go和protoc-gen-go-grpc插件的安装，以及GoFrame框架CLI工具（v2.4+版本）的准备工…
+- [工程管理](https://goframe.org/docs/micro-service/structure.md)：详细介绍GoFrame框架微服务开发的工程管理规范，包括统一的工程目录结构设计、协议文件的组织管理、接口文件的生成和存放规则。系统讲解如何使用框架内置的gf gen pbentity命令自动生成数据表对应的protobuf协议文件，以及如…
+- [脚手架模块](https://goframe.org/docs/micro-service/scaffold.md)：介绍 GoFrame 框架 grpcx 脚手架组件的完整功能，包括 Server 服务端对象的创建与维护、Client 客户端的服务名称访问、Ctx 上下文的 Incoming/Outgoing 数据传递、Balancer 负载均衡策略（…
+- [服务端配置](https://goframe.org/docs/micro-service/config.md)：详细介绍GoFrame框架gRPC服务端的配置管理方法和最佳实践。系统讲解GrpcServerConfig配置对象的各个参数含义和使用方式，包括服务名称、监听地址、日志存储目录、错误日志记录、访问日志记录等核心配置项。提供完整的YAML格…
+- [拦截器组件](https://goframe.org/docs/micro-service/interceptor.md)：详细介绍GoFrame框架中gRPC拦截器的使用方法和内置拦截器功能。讲解如何在服务端和客户端灵活配置和使用拦截器，包括使用grpcx.Server.ChainUnary添加服务端拦截器和grpcx.Client.ChainUnary添加…
+- [服务注册发现](https://goframe.org/docs/micro-service/registry-discovery.md)：全面介绍GoFrame框架微服务架构中服务注册发现组件的使用方法和实现机制。详细讲解由gsvc组件管理的服务注册发现接口定义和社区实现，包括etcd、zookeeper、polaris、consul、nacos等多种主流注册中心的集成方式…
+- [服务负载均衡](https://goframe.org/docs/micro-service/load-balance.md)：深入讲解GoFrame框架中客户端负载均衡组件gsel的使用方法和策略配置。详细介绍框架内置的四种负载均衡策略：LeastConnection（最小连接数）、Random（随机访问）、RoundRobin（轮询访问）和Weight（权重访…
+- [服务配置管理](https://goframe.org/docs/micro-service/config-service.md)：全面介绍GoFrame框架的配置管理组件及其在微服务架构中的应用。详细讲解框架的解耦化和接口化设计，支持灵活对接多种第三方配置管理中心，包括Polaris、Apollo、Nacos、Consul等主流配置中心，以及Kubernetes…

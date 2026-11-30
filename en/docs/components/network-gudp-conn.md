@@ -1,3 +1,17 @@
+---
+title: "UDP - Object"
+url: "https://goframe.org/en/docs/components/network-gudp-conn"
+markdown_url: "https://goframe.org/en/docs/components/network-gudp-conn.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Networking / UDP组件"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using the GoFrame framework for UDP component development, specifically the use of the gudp.Conn connection object. The article provides detailed function interface descriptions and a complete example code for client-server communication, helping developers quickly master the specific operations and application scenarios of the UDP connection object."
+keywords: ["GoFrame", "GoFrame Framework", "gudp.Conn", "UDP Component", "UDP Connection", "gudp Module", "Network Programming", "Go Language", "Data Communication", "Programming Example"]
+---
+
 # UDP - Object
 
 The `gudp` module provides a very simple and easy-to-use `gudp.Conn` link operation object.
@@ -83,5 +97,3 @@ After execution, the output is as follows:
 > 2018-07-21 23:13:37 127.0.0.1:52359 127.0.0.1:8999
 ...
 ```
-
-> Page: https://goframe.org/en/docs/components/network-gudp-conn

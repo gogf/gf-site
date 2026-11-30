@@ -1,3 +1,17 @@
+---
+title: "Custom Rule - Input Object"
+url: "https://goframe.org/en/docs/core/gvalid-custom-rules-handle-input-parameters"
+markdown_url: "https://goframe.org/en/docs/core/gvalid-custom-rules-handle-input-parameters.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Data Validation / 数据校验-自定义规则"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use custom rules in the GoFrame framework to perform complete data validation on structs. By adding the metadata g.Meta to a struct, you can register and use custom validation rules such as UserCreateReq to validate user creation requests. Sample code demonstrates how to implement and apply custom validation methods to ensure data uniqueness and validity."
+keywords: ["GoFrame", "Custom Rule", "Complete Data Validation", "UserCreateReq", "Validation Component", "Struct Validation", "GoFrame Framework", "gvalid", "Data Validation", "Validation Rule"]
+---
+
 # Custom Rule - Input Object
 
 ## Introduction
@@ -66,5 +80,3 @@ After executing the above example, the terminal output:
 ```
 The name "john" is already taken
 ```
-
-> Page: https://goframe.org/en/docs/core/gvalid-custom-rules-handle-input-parameters

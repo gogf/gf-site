@@ -1,6 +1,20 @@
+---
+title: "CORS"
+url: "https://goframe.org/en/docs/web/senior-cors"
+markdown_url: "https://goframe.org/en/docs/web/senior-cors.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Advanced Features"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Handling CORS cross-domain requests using the GoFrame framework, setting cross-domain rules with routing management and middleware, allowing WebSocket cross-domain access. Provides CORS object and its configuration parameters, including default and restricted Origin settings. Additionally, it demonstrates basic usage methods, authorizing cross-domain Origin, and custom detection methods to achieve more flexible cross-domain request management."
+keywords: ["CORS", "Cross-Domain Requests", "GoFrame", "Middleware", "AJAX", "Origin", "CORSOptions", "Cross-Domain Access", "GoFrame Framework", "WebSocket"]
+---
+
 # CORS
 
-Allowing cross-domain access to APIs often requires using it in conjunction with [Middleware - Intro](https://goframe.org/en/docs/web/router-middleware-intro.md) to uniformly set which API under certain routing rules can be accessed cross-domain. This method is also used to allow cross-domain access for `WebSocket` requests.
+Allowing cross-domain access to APIs often requires using it in conjunction with [Middleware - Intro](https://goframe.org/en/docs/web/router-middleware-intro) to uniformly set which API under certain routing rules can be accessed cross-domain. This method is also used to allow cross-domain access for `WebSocket` requests.
 
 Related methods: [https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#Response](https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#Response)
 
@@ -91,6 +105,8 @@ $.get("http://localhost:8199/api.v1/order", function(result){
 
 The result is as follows:
 
+![](https://goframe.org/markdown/06b316cb2a487071cf4be67a3481dac3.png)
+
 It returned an error indicating that cross-domain requests are not allowed. Next, we modify the server-side API test code as follows:
 
 ```go
@@ -124,6 +140,8 @@ func main() {
 We added the pre-middleware `MiddlewareCORS` for the route `/api.v1`, which will be called before all services are executed. By calling the `CORSDefault` method, we use the default cross-domain settings to allow cross-domain requests. The bound event routing rule uses a fuzzy matching rule, indicating that all API addresses starting with `/api.v1` allow cross-domain requests.
 
 Returning to the Baidu homepage, executing the `AJAX` request again, this time it succeeds:
+
+![](https://goframe.org/markdown/46045bd28217115525ef3db08eec309b.png)
 
 Of course, we can also set more cross-domain request settings using the `CORSOptions` object and `CORS` method.
 
@@ -200,5 +218,3 @@ func main() {
     s.Run()
 }
 ```
-
-> Page: https://goframe.org/en/docs/web/senior-cors

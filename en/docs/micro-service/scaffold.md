@@ -1,3 +1,17 @@
+---
+title: "Scaffold Components"
+url: "https://goframe.org/en/docs/micro-service/scaffold"
+markdown_url: "https://goframe.org/en/docs/micro-service/scaffold.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Microservices"
+category: "Microservices"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "The scaffold module in the GoFrame framework provides convenient implementations of GRPC server and client, including features like context, load balancing, and service discovery. With the grpcx component, users can easily build and manage microservice applications, supporting a variety of load balancing strategies and etcd as a registry center, simplifying inter-service communication and data transfer."
+keywords: ["GoFrame", "Microservices", "GRPC", "Scaffold", "Server", "Client", "Context", "Load Balancing", "Service Discovery", "etcd"]
+---
+
 # Scaffold Components
 
 The `GoFrame` framework includes multiple microservice components and provides an easy-to-use `GRPC` scaffold module and tools. The scaffold is implemented by the `grpcx` community package: [https://github.com/gogf/gf/tree/master/contrib/rpc/grpcx](https://github.com/gogf/gf/tree/master/contrib/rpc/grpcx) which contains multiple modules.
@@ -6,7 +20,7 @@ The `GoFrame` framework includes multiple microservice components and provides a
 
 The server is maintained by the `grpcx.Server` module, used for creating and maintaining server objects. Example usage: [https://github.com/gogf/gf/blob/master/example/rpc/grpcx/basic/server/main.go](https://github.com/gogf/gf/blob/master/example/rpc/grpcx/basic/server/main.go)
 
-The creation of the server often involves using configuration files. For an introduction to server configuration files, please refer to the chapter: [GRPC Server Configuration](https://goframe.org/en/docs/micro-service/config.md)
+The creation of the server often involves using configuration files. For an introduction to server configuration files, please refer to the chapter: [GRPC Server Configuration](https://goframe.org/en/docs/micro-service/config)
 
 ```go
 package main
@@ -53,14 +67,13 @@ func main() {
     g.Log().Debug(ctx, "Response:", res.Message)
 }
 ```
-
-**Warning**
-
+:::warning
 Common Issue
 
 **Should the `Client` object that is created and reused be saved?**
 
 Each `grpc Client` object actually corresponds to access to a target service. This object should be saved and reused, rather than creating a new `Client` object each time, as this can improve efficiency, reduce resource usage, and be GC-friendly.
+:::
 
 ## Context - `Ctx`
 
@@ -177,7 +190,7 @@ $ go run client.go
 
 ## Load Balancer - `Balancer`
 
-Load balancing is maintained by the `grpcx.Balancer` module, used to implement how requests are made when the server has multiple access addresses. If the client does not set a load balancing strategy, the default round-robin strategy is used. For detailed information about load balancing, please refer to the chapter: [Service Load Balancing](https://goframe.org/en/docs/micro-service/load-balance.md)
+Load balancing is maintained by the `grpcx.Balancer` module, used to implement how requests are made when the server has multiple access addresses. If the client does not set a load balancing strategy, the default round-robin strategy is used. For detailed information about load balancing, please refer to the chapter: [Service Load Balancing](https://goframe.org/en/docs/micro-service/load-balance)
 
 Here, we use the **random strategy** as an example, where the random strategy will make the number of requests received by different servers relatively random.
 
@@ -369,5 +382,3 @@ $ go run client.go
 2023-03-15 20:02:29.308 [DEBU] client conn updated with addresses [{"Addr":"10.35.12.81:55066","ServerName":"demo","Attributes":{},"BalancerAttributes":null,"Type":0,"Metadata":null}]
 2023-03-15 20:02:29.310 [DEBU] {88c4c04e0e964c17dddec53b1adb54f7} Response: Hello World
 ```
-
-> Page: https://goframe.org/en/docs/micro-service/scaffold

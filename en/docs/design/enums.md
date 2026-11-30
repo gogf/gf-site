@@ -1,3 +1,17 @@
+---
+title: "Golang Enums"
+url: "https://goframe.org/en/docs/design/enums"
+markdown_url: "https://goframe.org/en/docs/design/enums.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Framework Design"
+category: "Framework Design"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Implementing enum values in Go. Although Go itself doesn't support enum definition, it can simulate enum types using const. This method is widely used in Kubernetes projects. Additionally, this article explores how to efficiently maintain enum values in cross-service calls and front-end and back-end collaboration, providing methods using OpenAPI standard protocols and related tools."
+keywords: ["GoFrame framework", "Go language", "enum implementation", "Kubernetes enum", "Go constants", "cross-service enum", "OpenAPI enum", "enumeration in Go", "API development", "SDK generation"]
+---
+
 # Golang Enums
 
 ## Implementing Enum Values in Go
@@ -35,6 +49,4 @@ const (
 
 It is relatively simple to use enum values internally within a project, as they can be defined and used internally. However, when it comes to cross-service calls or front-end and back-end collaboration, efficiency tends to be lower. When services need to demonstrate interface capabilities to external callers, an `API` interface document (or interface definition file, such as `proto`) often needs to be generated, and the client `SDK` for calling is often generated based on the interface document (file).
 
-If it's an interface definition file, like `proto`, the problem can often be resolved by directly viewing the source code, so it's not a big issue. Here, we mainly discuss the problem of maintaining enum values in interface documents, particularly when maintaining enum values through the `OpenAPI` standard protocol during front-end and back-end collaboration. We provide specialized tools for maintaining these enum values, please refer to the chapter: [Enums Maintenance](https://goframe.org/en/docs/cli/gen-enums.md)
-
-> Page: https://goframe.org/en/docs/design/enums
+If it's an interface definition file, like `proto`, the problem can often be resolved by directly viewing the source code, so it's not a big issue. Here, we mainly discuss the problem of maintaining enum values in interface documents, particularly when maintaining enum values through the `OpenAPI` standard protocol during front-end and back-end collaboration. We provide specialized tools for maintaining these enum values, please refer to the chapter: [Enums Maintenance](https://goframe.org/en/docs/cli/gen-enums)

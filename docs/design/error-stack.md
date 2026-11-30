@@ -1,3 +1,17 @@
+---
+title: "全错误堆栈设计"
+url: "https://goframe.org/docs/design/error-stack"
+markdown_url: "https://goframe.org/docs/design/error-stack.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "框架设计"
+category: "框架设计"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "介绍 GoFrame 框架的全错误堆栈设计，包括统一的错误处理组件、统一的错误处理方案、全组件对带有错误堆栈的 error 返回支持、关键组件的错误堆栈打印功能。解决了项目实践中缺少统一错误处理方案、日志打桩随处可见、错误堆栈缺失难以定位、第三方组件错误不带堆栈等常见痛点，降低错误排查和维护成本。"
+keywords: ["GoFrame", "GoFrame框架", "错误处理", "错误堆栈", "统一错误处理", "日志打桩", "错误组件", "堆栈信息", "第三方组件", "错误返回"]
+---
+
 # 全错误堆栈设计
 
 ## 一、项目错误处理痛点
@@ -11,6 +25,8 @@
 ### 2、请求执行报错后缺少错误堆栈，难以快速定位问题
 
 如下，当底层出现 `error` 级别的错误时，在顶层看到的就一个错误信息，请问如何排查？
+
+![](https://goframe.org/markdown/d0a2ecfa83e3b3107e38a519bacf0f17.png)
 
 一张真实的现网案例排查截图
 
@@ -34,6 +50,8 @@
 
 在统一的错误处理方案下，项目中所有的方法调用将会以 `error` 返回值作为执行成功与否的依据。如果 `error` 不为 `nil` 时，及时返回，并将其层层往上传递，在最顶层统一做错误处理。并且，在框架的关键组件已经提供了默认的错误处理逻辑。
 
+![](https://goframe.org/markdown/0237be84e57c222bd476dad67a883253.png)
+
 ### 3、全组件支持堆栈错误
 
 🔥 `GoFrame` 框架 **所有基础组件** 的 `error` 返回对象均带有错误堆栈！🔥
@@ -49,5 +67,3 @@
 ### 4、关键组件支持错误堆栈打印
 
 在框架的关键组件中，提供了对错误堆栈打印的 **默认处理**，以提高易用性，简化使用者负担。这些关键的组件是程序的入口，如 `HTTP/GRPC Server`、 `Command` 命令行。
-
-> 页面: https://goframe.org/docs/design/error-stack

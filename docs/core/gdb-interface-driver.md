@@ -1,3 +1,17 @@
+---
+title: "ORM接口开发-驱动开发"
+url: "https://goframe.org/docs/core/gdb-interface-driver"
+markdown_url: "https://goframe.org/docs/core/gdb-interface-driver.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM接口开发"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架中进行ORM接口开发，特别是数据库驱动的开发和注册。通过实现gdb模块的接口，可以新增GoFrame默认不支持的第三方数据库驱动或对已有支持的驱动进行定制化修改，实现上层业务操作的一致性。本文档提供了详细的步骤和示例代码，帮助开发者快速上手。"
+keywords: ["GoFrame", "GoFrame框架", "数据库驱动", "自定义驱动", "接口开发", "驱动开发", "数据库组件", "gdb模块", "Driver接口", "ORM"]
+---
+
 # ORM接口开发-驱动开发
 
 框架数据库组件的驱动意义在于，数据库上层业务使用的各种方法操作不用变化，只需要修改配置中的数据库类型即可切换支持到新的数据库。
@@ -46,5 +60,3 @@ func (d *DriverMysql) New(core *Core, node *ConfigNode) (DB, error) {
 | `GetChars` | 用于获取该数据库的安全/转义符号。 |
 | `Tables` | 返回当前/指定数据库的数据表列表。 |
 | `TableFields` | 返回指定数据表的字段列表信息。 |
-
-> 页面: https://goframe.org/docs/core/gdb-interface-driver

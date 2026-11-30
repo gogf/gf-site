@@ -1,4 +1,18 @@
-# 服务发现
+---
+title: "服务发现"
+url: "https://goframe.org/examples/grpc/resolver"
+markdown_url: "https://goframe.org/examples/grpc/resolver.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / grpc / resolver"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "演示在GoFrame中实现gRPC服务解析器并集成etcd以实现动态服务发现和解析。本示例展示了如何使用etcd作为服务注册中心配置服务解析器、通过自动心跳向etcd注册gRPC服务、使用解析器API动态发现和解析服务、自动处理服务实例的更新和移除、实现客户端服务发现、以及管理服务健康监控。主要功能包括:基于etcd的服务注册中心、自动服务注册和注销、动态服务解析、健康检查集成、服务变更时的自动故障转移、生产级连接管理。非常适合构建具有动态服务发现的云原生微服务、实现服务网格模式、无需客户端重新配置即可扩展服务、通过自动服务解析确保高可用性。通过本示例可以学习如何在gRPC中实现服务发现和解析、etcd在微服务架构中的应用、以及构建动态可扩展的分布式系统的最佳实践。"
+keywords: ["grpc", "服务发现", "etcd", "goframe"]
+---
+
+# `gRPC` - 服务发现
 
 Github Source: https://github.com/gogf/examples/tree/main/grpc/resolver
 
@@ -21,7 +35,6 @@ Github Source: https://github.com/gogf/examples/tree/main/grpc/resolver
 ├── go.mod               # Go 模块文件
 └── go.sum               # Go 模块校验和
 ```
-
 
 ## 环境要求
 
@@ -49,5 +62,3 @@ Github Source: https://github.com/gogf/examples/tree/main/grpc/resolver
    cd client
    go run client.go
    ```
-
-> 页面: https://goframe.org/examples/grpc/resolver

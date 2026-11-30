@@ -1,4 +1,18 @@
-# Request
+---
+title: "Request 🔥"
+url: "https://goframe.org/en/docs/web/request"
+markdown_url: "https://goframe.org/en/docs/web/request.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Request Input"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "In the GoFrame framework, request input processing is implemented through the ghttp.Request object. The parameter retrieval methods are rich, including common methods like Get, GetQuery, GetForm, and others, supporting various submission types and automatic conversion of parameter types. The documentation also discusses the issue of case sensitivity in parameter names and its impact on API object parameter acceptance, providing complete usage examples to help developers better understand and apply them."
+keywords: ["GoFrame", "GoFrame framework", "ghttp.Request", "parameter retrieval", "route parameters", "GET request", "POST request", "request methods", "frontend development", "backend integration"]
+---
+
+# Request 🔥
 
 Request input relies on the `ghttp.Request` object, which inherits from the underlying `http.Request` object. The `ghttp.Request` contains a corresponding response output object `Response` for the current request, used for data return processing.
 
@@ -16,7 +30,7 @@ As you can see, the **parameter retrieval methods** of the `Request` object are 
 | `GetRequest` | Retrieves all parameters submitted by the client, covering parameters based on priority without distinguishing submission methods. |
 | `Get*Struct` | Binds all request parameters of a specified submission type to a specified `struct` object. Note that the given parameter is a pointer to an object. In most scenarios, the `Parse` method is often used to convert request data into a request object, as detailed in subsequent chapters. |
 | `GetBody/GetBodyString` | Retrieves the raw data submitted by the client; this data is the raw data written into the `body` by the client, regardless of `HTTP Method`, for instance, when the client submits `JSON/XML` data format, this method can be used to get the original submitted data. |
-| `GetJson` | Automatically parses the original request information into a `gjson.Json` object pointer and returns it. The `gjson.Json` object is specifically introduced in the chapter [General Codec](https://goframe.org/en/docs/components/encoding-gjson.md). |
+| `GetJson` | Automatically parses the original request information into a `gjson.Json` object pointer and returns it. The `gjson.Json` object is specifically introduced in the chapter [General Codec](https://goframe.org/en/docs/components/encoding-gjson). |
 | `Exit*` | Used for request flow control exit, as detailed in the subsequent explanations in this chapter. |
 
 ## Submission Method
@@ -36,11 +50,9 @@ Under the `GoFrame` framework, there are several submission types:
 ## Parameter Type
 
 The parameter retrieval methods can **automatically convert types** of data with specified keys, for example: `http://127.0.0.1:8199/?amount=19.66`, retrieving with `Get(xxx).String()` will return the string type `19.66`, while `Get(xxx).Float32()`/`Get(xxx).Float64()` will respectively return the `float32` and `float64` numeric type `19.66`. However, `Get(xxx).Int()`/`Get(xxx).Uint()` will return `19` (if the parameter is a string of float type, it will be converted to integer by **rounding down**).
-
-**Tip**
-
+:::tip
 Smart of you to notice that all retrieved parameters are **generic variables**, and based on these generic variables, you can call corresponding methods to convert them into respective data types according to your needs.
-
+:::
 Usage example:
 
 ```go
@@ -202,15 +214,13 @@ This means the parameters are all values submitted in `Body`, not the values fro
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [Request - Parameters](https://goframe.org/en/docs/web/request-parameters.md)
-- [Request - Parameter Binding](https://goframe.org/en/docs/web/request-struct-converting.md)
-- [Request - Validation](https://goframe.org/en/docs/web/request-validation.md)
-- [Request - JSON/XML](https://goframe.org/en/docs/web/request-json-xml-parameter.md)
-- [Request - Default Value](https://goframe.org/en/docs/web/request-default-value.md)
-- [Request - Custom Parameters](https://goframe.org/en/docs/web/request-custom-parameters.md)
-- [Request - Context](https://goframe.org/en/docs/web/request-context.md)
-- [Request - File Uploading](https://goframe.org/en/docs/web/request-file-uploading.md)
-
-> Page: https://goframe.org/en/docs/web/request
+- [Request - Parameters](https://goframe.org/en/docs/web/request-parameters.md): In applications built with the GoFrame framework, complex parameter transmission is achieved through Query or Form…
+- [Request - Parameter Binding](https://goframe.org/en/docs/web/request-struct-converting.md): This document details how to handle request parameter binding in the GoFrame framework. By binding request parameters…
+- [Request - Validation](https://goframe.org/en/docs/web/request-validation.md): In the GoFrame framework, request input validation is implemented for struct attributes through the v tag. In the…
+- [Request - JSON/XML](https://goframe.org/en/docs/web/request-json-xml-parameter.md): GoFrame framework's native support for JSON and XML data formats, detailing how to handle client-submitted data formats…
+- [Request - Default Value](https://goframe.org/en/docs/web/request-default-value.md): Functionality in GoFrame framework to bind default values to request input object attributes using struct tags. It…
+- [Request - Custom Parameters](https://goframe.org/en/docs/web/request-custom-parameters.md): Set and retrieve custom request parameters in the GoFrame framework. Custom variables have the highest priority and can…
+- [Request - Context](https://goframe.org/en/docs/web/request-context.md): Using the Context object in the GoFrame framework to handle context variable sharing in the request process. By…
+- [Request - File Uploading](https://goframe.org/en/docs/web/request-file-uploading.md): The basic steps and methods for implementing file uploads in the GoFrame framework. With the information provided in…

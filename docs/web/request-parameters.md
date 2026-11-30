@@ -1,8 +1,22 @@
+---
+title: "请求输入-参数处理"
+url: "https://goframe.org/docs/web/request-parameters"
+markdown_url: "https://goframe.org/docs/web/request-parameters.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 请求输入"
+published: "2024-10-21"
+updated: "2026-01-27"
+description: "在使用GoFrame框架构建的应用中，通过Query或Form参数实现复杂参数传递。文中详细阐述了同名参数、数组参数及Map参数的提交格式及其在服务端的解析方式，并给出相应的代码示例。建议在遇到复杂参数传递场景时，尽量使用JSON数据编码进行管理和维护。同时介绍了GetHeader方法获取请求头信息及默认值的使用。"
+keywords: ["GoFrame", "GoFrame框架", "复杂参数", "请求输入", "Query参数", "Form参数", "JSON数据", "HTTP Server", "数组参数", "Map参数", "Header参数"]
+---
+
 # 请求输入-参数处理
 
-**提示**
-
+:::tip
 本章节的复杂参数针对于传统的 `Query` 或者 `Form` 参数传递，由于这两种参数传递方式对复杂参数传递的管理维护不是很优雅，因为我们推荐大家遇到复杂参数传递的场景尽量使用 `JSON` 数据编码来管理维护。
+:::
 
 ## 复杂参数
 
@@ -42,9 +56,9 @@ func main() {
 
 执行后，我们访问 [http://127.0.0.1:8199/?name=john&name=smith](http://127.0.0.1:8199/?name=john&name=smith) 后，将会得到返回值 `smith` 。
 
-**注意**
-
+:::warning
 注意：框架的 `HTTP Server` 在这块的处理逻辑参考 `PHP`，会和 `Go` 标准库的处理逻辑有所差异。在 `Go` 标准库 `net/http` 处理中，提交的同名参数将会被转换为字符串数组。
+:::
 
 ## 数组参数
 
@@ -70,9 +84,9 @@ func main() {
 
 执行后，我们访问 [http://127.0.0.1:8199/?array\[\]=john&array\[\]=smith](http://127.0.0.1:8199/?array[]=john&array[]=smith) 后，将会得到返回值 `["john","smith"]` 。
 
-**注意**
-
+:::warning
 注意：如果传递的参数带有中括号以及 **索引号**，那么该参数按照前面介绍的复杂参数转换规则将会被转换为 `map`。例如， `array[0]=john&array[1]=smith`，将会被转换为 `map{"0":"john","1":"smith"}`。
+:::
 
 ## Map参数
 
@@ -133,10 +147,10 @@ func main() {
     s.BindHandler("/header", func(r *ghttp.Request) {
         // 获取请求头，如果不存在则返回空字符串
         userAgent := r.GetHeader("User-Agent")
-
+        
         // 获取请求头，如果不存在则返回默认值
         customHeader := r.GetHeader("X-Custom-Header", "default-value")
-
+        
         r.Response.Writef("User-Agent: %s\n", userAgent)
         r.Response.Writef("X-Custom-Header: %s\n", customHeader)
     })
@@ -158,5 +172,3 @@ X-Custom-Header: default-value
 ```
 
 可以看到，当客户端没有传递 `X-Custom-Header` 请求头时，`GetHeader` 方法返回了我们设置的默认值 `default-value`。
-
-> 页面: https://goframe.org/docs/web/request-parameters

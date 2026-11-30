@@ -1,3 +1,17 @@
+---
+title: "并发安全环-gring"
+url: "https://goframe.org/docs/components/container-gring"
+markdown_url: "https://goframe.org/docs/components/container-gring.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 并发安全环-gring"
+published: "2024-10-21"
+updated: "2026-01-27"
+description: "GoFrame框架中的并发安全环gring的基本功能和使用场景，包括环形队列、循环双向链表等特性。gring在底层开发中用于并发锁控制、缓冲区控制等场景，支持固定大小的环形结构，当数据超过容量时新值将覆盖旧值。"
+keywords: ["并发安全环", "GoFrame", "GoFrame框架", "gring", "环形队列", "循环链表", "并发安全", "Ring", "数据结构", "缓冲区"]
+---
+
 # 并发安全环-gring
 
 ## 基本介绍
@@ -18,15 +32,15 @@ import "github.com/gogf/gf/v2/container/gring"
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/container/gring](https://pkg.go.dev/github.com/gogf/gf/v2/container/gring)
 
-**提示**
-
+:::tip
 `gring` 支持链式操作。
+:::
 
 ## 泛型支持
 
-**提示**
-
+:::tip
 版本要求：`v2.10.0`
+:::
 
 从 `v2.10.0` 版本开始，`gring` 提供了泛型类型 `TRing[T]`，提供类型安全的环形队列操作。
 
@@ -45,15 +59,15 @@ import (
 func main() {
     // 创建一个容量为 10 的整型环
     r := gring.NewTRing[int](10)
-
+    
     // 向环中添加元素
     for i := 0; i < 5; i++ {
         r.Put(i)
     }
-
+    
     fmt.Println("Len:", r.Len()) // 输出: Len: 5
     fmt.Println("Cap:", r.Cap()) // 输出: Cap: 10
-
+    
     // 移动到起始位置并获取值
     r.Move(-5)
     fmt.Println("Val:", r.Val()) // 输出: Val: 0
@@ -95,7 +109,7 @@ type Player struct {
 func main() {
     // 创建玩家环
     r := gring.NewTRing[*Player](10)
-
+    
     // 添加玩家
     for i := 1; i <= 10; i++ {
         r.Put(&Player{
@@ -104,11 +118,11 @@ func main() {
             Alive:    true,
         })
     }
-
+    
     // 遍历环中的所有玩家
     r.Move(-10) // 移动到起始位置
     r.RLockIteratorNext(func(player *Player) bool {
-        fmt.Printf("Position: %d, Name: %s, Alive: %v\n",
+        fmt.Printf("Position: %d, Name: %s, Alive: %v\n", 
             player.Position, player.Name, player.Alive)
         return true
     })
@@ -129,9 +143,9 @@ import (
 func main() {
     // 创建并发安全的泛型环
     r := gring.NewTRing[int](10, true)
-
+    
     var wg sync.WaitGroup
-
+    
     // 并发写入
     for i := 0; i < 5; i++ {
         wg.Add(1)
@@ -140,9 +154,9 @@ func main() {
             r.Put(n * 10)
         }(i)
     }
-
+    
     wg.Wait()
-
+    
     fmt.Println("Len:", r.Len())
     fmt.Println("Values:", r.SliceNext())
 }
@@ -182,11 +196,11 @@ import (
 func main() {
     r := gring.NewTRing[string](5)
     words := []string{"GoFrame", "is", "awesome", "and", "powerful"}
-
+    
     for _, word := range words {
         r.Put(word)
     }
-
+    
     // 向后遍历 - 类型安全，无需断言
     r.Move(-5)
     r.RLockIteratorNext(func(word string) bool {
@@ -202,10 +216,3 @@ func main() {
 - 环形结构在固定大小的缓冲场景下性能优异，避免了频繁的内存分配
 - 泛型版本在保持相同性能的同时，提供了更好的类型安全性
 - 推荐在需要循环缓冲、滑动窗口等场景使用
-
-子页面：
-
-- [并发安全环-基本使用](https://goframe.org/docs/components/container-gring-example.md)
-- [并发安全环-方法介绍](https://goframe.org/docs/components/container-gring-funcs.md)
-
-> 页面: https://goframe.org/docs/components/container-gring

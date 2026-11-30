@@ -1,3 +1,17 @@
+---
+title: "Tracing - Intro"
+url: "https://goframe.org/en/docs/obs/tracing-intro"
+markdown_url: "https://goframe.org/en/docs/obs/tracing-intro.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Observability"
+category: "Observability / 服务链路跟踪"
+published: "2024-11-24"
+updated: "2025-02-28"
+description: "The background and important concepts of the OpenTelemetry project, including components like TracerProvider, Tracer, Span, Attributes, Events, SpanContext, and Propagator, as well as the support of GoFrame framework in these technologies and how to use the gtrace module to implement tracing. Additionally, it lists GoFrame core components that support the OpenTelemetry standard, such as HTTP client, HTTP server, gRPC client and server, Logging, ORM, and NoSQL Redis."
+keywords: ["OpenTelemetry", "Distributed Tracing", "OpenTracing", "OpenCensus", "Tracer", "Span", "Attributes", "Events", "GoFrame", "Propagator"]
+---
+
 # Tracing - Intro
 
 ## OpenTelemetry
@@ -14,12 +28,16 @@ Thus, our tracing technology solution is implemented based on the `OpenTelemetry
 
 Other third-party frameworks and systems (such as `Jaeger/Prometheus/Grafana`) also adhere to standardized protocols to integrate with `OpenTelemetry`, significantly reducing development and maintenance costs.
 
+![](https://goframe.org/markdown/63ac4d816e08ea5dd6d986f4119d03e1.jpg)
+
 ## Key Concepts
 
-Let's first look at the architecture diagram of `OpenTelemetry`.
-We won't introduce it in full, only the commonly used concepts. For an introduction to the internal technical architecture of `OpenTelemetry`,
-you can refer to [OpenTelemetry Architecture](https://johng.cn/observability/opentelemetry-architecture),
+Let's first look at the architecture diagram of `OpenTelemetry`. 
+We won't introduce it in full, only the commonly used concepts. For an introduction to the internal technical architecture of `OpenTelemetry`, 
+you can refer to [OpenTelemetry Architecture](https://johng.cn/observability/opentelemetry-architecture), 
 and for semantic conventions, please refer to: [https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/trace/api.md](https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/trace/api.md)
+
+![](https://goframe.org/en/assets/images/8fbc65f937aaac8c9b6947faa89a6964-e0357fb79deac85993c99b0c8df4fc15.png)
 
 ### TracerProvider
 
@@ -127,11 +145,9 @@ defaultTextMapPropagator = propagation.NewCompositeTextMapPropagator(
 ```
 
 ## Supported Components
-
-**Tip**
-
+:::tip
 The core components of `GoFrame` have fully supported the `OpenTelemetry` standard and **automatically enable** the tracing feature, with no need for developers to explicitly call or use it. Without injecting an external `TracerProvider`, the framework will use the default `TracerProvider`, which will only automatically create a `TraceID` and `SpanID` to facilitate tracing the request log and will not execute complex logic.
-
+:::
 Including but not limited to the following core components:
 
 | Components with Auto Tracing Support | Component Name | Description |
@@ -151,5 +167,3 @@ Including but not limited to the following core components:
 - [https://opencensus.io](https://opencensus.io/)
 - [https://opentelemetry.io](https://opentelemetry.io/)
 - [https://github.com/open-telemetry/opentelemetry-specification/tree/main/specification](https://github.com/open-telemetry/opentelemetry-specification/tree/main/specification)
-
-> Page: https://goframe.org/en/docs/obs/tracing-intro

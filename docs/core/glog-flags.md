@@ -1,3 +1,17 @@
+---
+title: "日志组件-Flags特性"
+url: "https://goframe.org/docs/core/glog-flags"
+markdown_url: "https://goframe.org/docs/core/glog-flags.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 日志组件"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细介绍`GoFrame`框架`glog`日志组件的`Flags`特性，通过常量组合控制日志输出的额外特性。包括`F_ASYNC`异步输出、`F_FILE_LONG`和`F_FILE_SHORT`调用行号信息打印（完整路径或仅文件名）、`F_TIME_DATE`日期、`F_TIME_TIME`时间、`F_TIME_MILLI`毫秒时间、`F_TIME_STD`默认格式（日期+时间+毫秒）。提供完整示例展示如何使用`SetFlags`方法组合配置日志输出格式，帮助开发者实现灵活的日志记录和调试。"
+keywords: ["GoFrame", "GoFrame框架", "glog", "日志组件", "Flags特性", "日志异步输出", "调用行号信息", "时间格式", "日期时间", "毫秒"]
+---
+
 # 日志组件-Flags特性
 
 `flags`用于控制日志组件的额外特性开关，这些属性使用常量进行组合控制，包括：
@@ -45,5 +59,3 @@ PS C:\hailaz\test> go run .\main.go
 2022-01-05 16:05:35.109 C:/hailaz/test/main.go:17: standard time format and long line number
 
 ```
-
-> 页面: https://goframe.org/docs/core/glog-flags

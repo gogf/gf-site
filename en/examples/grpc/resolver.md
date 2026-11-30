@@ -1,4 +1,18 @@
-# Service Resolver
+---
+title: "Service Resolver"
+url: "https://goframe.org/en/examples/grpc/resolver"
+markdown_url: "https://goframe.org/en/examples/grpc/resolver.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / grpc / resolver"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates gRPC service resolver implementation with etcd integration in GoFrame for dynamic service discovery and resolution. This example showcases how to configure service resolver with etcd as the service registry, register gRPC services to etcd with automatic heartbeat, discover and resolve services dynamically using resolver API, handle service instance updates and removals automatically, implement client-side service discovery, and manage service health monitoring. Features include etcd-based service registry, automatic service registration and deregistration, dynamic service resolution, health check integration, automatic failover on service changes, and production-ready connection management. Ideal for building cloud-native microservices with dynamic service discovery, implementing service mesh patterns, scaling services without client reconfiguration, and ensuring high availability through automatic service resolution."
+keywords: ["grpc", "resolver", "etcd", "goframe"]
+---
+
+# `gRPC` - Service Resolver
 
 Github Source: https://github.com/gogf/examples/tree/main/grpc/resolver
 
@@ -66,7 +80,7 @@ The example showcases the following features:
    ```bash
    # For macOS
    brew install protobuf
-
+   
    # Install protoc-gen-go and protoc-gen-go-grpc
    go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
    go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
@@ -97,5 +111,3 @@ The example showcases the following features:
 The example demonstrates:
 1. Service registration with `etcd`
 2. Service discovery using resolver
-
-> Page: https://goframe.org/en/examples/grpc/resolver

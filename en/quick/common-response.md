@@ -1,3 +1,17 @@
+---
+title: "Response Structure"
+url: "https://goframe.org/en/quick/common-response"
+markdown_url: "https://goframe.org/en/quick/common-response.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Quick Start"
+category: "Quick Start"
+published: "2024-11-24"
+updated: "2024-11-26"
+description: "Use the GoFrame framework to unify API response structures to return data in JSON format, define API data structures and route callback functions, handle execution results using middleware, and provide complete example code. By applying these methods, you can achieve a unified data format encapsulation in business projects, simplifying the API documentation generation and maintenance process."
+keywords: ["GoFrame Framework", "Unified Response Structure", "JSON Format", "API Data Structure", "Route Callback Function", "Middleware Definition", "Execution Result", "Error Handling", "Example Code", "API Documentation Generation"]
+---
+
 # Response Structure
 
 In this chapter, we'll implement a standardized response format for our API endpoints. All responses, whether successful or not, will be returned in a consistent JSON format.
@@ -147,12 +161,14 @@ func main() {
 
 Let's test with valid parameters at http://127.0.0.1:8000/?name=john&age=18:
 
+![img_3.png](https://goframe.org/en/assets/images/img_3-95068b619441aaedcbb89a74335dc5ed.png)
+
 And with missing parameters at http://127.0.0.1:8000/:
+
+![img_5.png](https://goframe.org/en/assets/images/img_5-b3c9d57ba55f7ed62917ba8002b38769.png)
 
 ## Looking Ahead
 
-We've successfully implemented a standardized JSON response format, which is crucial for maintaining consistency across large APIs.
+We've successfully implemented a standardized JSON response format, which is crucial for maintaining consistency across large APIs. 
 
 Notice how we've structured everything - from input parameters to response formats - with clear types, descriptions, and validation rules. This structured approach opens up interesting possibilities: could we automatically generate API documentation from these definitions? Indeed we can, and that's exactly what we'll explore in the next chapter.
-
-> Page: https://goframe.org/en/quick/common-response

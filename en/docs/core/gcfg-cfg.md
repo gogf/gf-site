@@ -1,3 +1,17 @@
+---
+title: "Configuration - Object"
+url: "https://goframe.org/en/docs/core/gcfg-cfg"
+markdown_url: "https://goframe.org/en/docs/core/gcfg-cfg.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Configuration"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use the GoFrame framework for configuration management, acquiring configuration objects through the singleton pattern. With g.Cfg() and gcfg.Instance methods, it's easy to read global configurations like database connection info and template engine directory settings. Supports auto-searching and caching configuration files by file extension to enhance development efficiency."
+keywords: ["GoFrame", "Configuration Management", "Global Configuration", "Singleton Pattern", "g.Cfg", "gcfg.Instance", "MySQL Database", "Configuration Reading", "Auto Search", "Template Engine"]
+---
+
 # Configuration - Object
 
 We recommend using the singleton pattern to obtain the configuration management object. We can conveniently get the default global configuration management object through `g.Cfg()`. Additionally, we can get the configuration management object singleton through the `gcfg.Instance` package method.
@@ -72,5 +86,3 @@ func main() {
 When a singleton object is created, it will automatically search for configuration files based on file extensions `toml/yaml/yml/json/ini/xml/properties`. By default, it will automatically search and cache configuration files like `config.toml/yaml/yml/json/ini/xml/properties`. When a configuration file is modified externally, the cache will automatically refresh.
 
 To facilitate calls to configuration files in multi-file scenarios, simplify usage, and enhance development efficiency, the singleton object will automatically use the **singleton name** for file searching upon creation. For instance, the singleton object obtained with `g.Cfg("redis")` will automatically search for `redis.toml/yaml/yml/json/ini/xml/properties`. If the search is successful, the file will be loaded into memory cache, and the next time, it will be read directly from memory. If the file does not exist, the default configuration file (`config.toml`) is used.
-
-> Page: https://goframe.org/en/docs/core/gcfg-cfg

@@ -1,4 +1,18 @@
-# Apollo
+---
+title: "Apollo"
+url: "https://goframe.org/en/examples/config/apollo"
+markdown_url: "https://goframe.org/en/examples/config/apollo.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / config / apollo"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates seamless integration of Apollo configuration center with GoFrame applications for centralized configuration management. This example showcases Apollo client initialization and setup, configuration adapter implementation, dynamic configuration loading and parsing, real-time configuration updates, error handling and logging mechanisms, and configuration value retrieval. Features include centralized configuration management through Apollo, support for multiple environments and namespaces, automatic configuration refresh capabilities, type-safe configuration access using GoFrame's config component, and production-ready error handling. Ideal for building microservices that require centralized configuration management, dynamic configuration updates without service restart, and configuration versioning and rollback capabilities."
+keywords: ["config", "apollo", "goframe"]
+---
+
+# `Apollo` Configuration Center Example
 
 Github Source: https://github.com/gogf/examples/tree/main/config/apollo
 
@@ -152,5 +166,3 @@ The example showcases the following features:
    - Check application logs
    - Verify dependencies
    - Review error messages
-
-> Page: https://goframe.org/en/examples/config/apollo

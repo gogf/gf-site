@@ -1,3 +1,17 @@
+---
+title: "模板引擎-其他使用"
+url: "https://goframe.org/docs/core/gview-more"
+markdown_url: "https://goframe.org/docs/core/gview-more.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 模板引擎"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "介绍`GoFrame`框架模板引擎的高级使用场景。包括模板引擎对`i18n`国际化特性的支持，可通过上下文注入不同语言实现多语言页面渲染。讲解`WebServer`的`HTTP`对象视图中的`WriteTpl`和`WriteTplContent`方法用于模板文件输出和内容解析。介绍控制器视图管理的并发安全设计和数据隔离特性，提供了视图对象的赋值、解析和显示等方法的使用示例，但由于性能原因不再推荐使用控制器注册方式。"
+keywords: ["GoFrame", "GoFrame框架", "模板引擎", "I18N支持", "HTTP对象视图", "控制器视图管理", "GoFrame框架", "gview", "模板解析", "WebServer"]
+---
+
 # 模板引擎-其他使用
 
 ## `I18N`支持
@@ -82,11 +96,9 @@ Cookie:default, Session:john
 ## 控制器视图管理
 
 `GoFrame`为路由控制器注册方式提供了良好的模板引擎支持，由`gmvc.View`视图对象进行管理，提供了良好的数据`隔离性`。控制器视图是并发安全设计的，允许在多线程中异步操作。
-
-**注意**
-
+:::warning
 控制器注册方式类似于PHP执行流程，相对来说性能比较低效，因此未来不再推荐使用控制器注册方式。
-
+:::
 ```go
 func (view *View) Assign(key string, value interface{})
 func (view *View) Assigns(data gview.Params)
@@ -207,5 +219,3 @@ func main() {
     </body>
 </html>
 ```
-
-> 页面: https://goframe.org/docs/core/gview-more

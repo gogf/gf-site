@@ -1,4 +1,18 @@
-# HTTP Server
+---
+title: "HTTP Server"
+url: "https://goframe.org/en/examples/observability/metric/http_server"
+markdown_url: "https://goframe.org/en/examples/observability/metric/http_server.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / observability / metric / http_server"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates comprehensive HTTP server metrics collection in GoFrame using OpenTelemetry and Prometheus for monitoring inbound HTTP requests. This example showcases automatic HTTP server instrumentation, request latency histograms, throughput metrics by endpoint and method, HTTP status code distribution, concurrent request tracking, and error rate monitoring. Features include automatic metric collection through middleware, detailed request attributes (path, method, status), integration with GoFrame's HTTP server, customizable metric buckets, Prometheus endpoint exposure, and production-ready monitoring patterns. Ideal for monitoring API performance, tracking service health, analyzing traffic patterns, identifying performance bottlenecks, implementing SLA monitoring, and ensuring high availability of HTTP services in production environments."
+keywords: ["metrics", "http server", "prometheus", "opentelemetry", "goframe"]
+---
+
+# Metric - HTTP Server Example
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/metric/http_server
 
@@ -63,10 +77,10 @@ The example showcases the following endpoints and metrics:
    ```bash
    # Basic request
    curl http://localhost:8000/
-
+   
    # Error request
    curl http://localhost:8000/error
-
+   
    # Slow request
    curl http://localhost:8000/sleep
    ```
@@ -75,7 +89,7 @@ The example showcases the following endpoints and metrics:
    ```bash
    # Using curl
    curl http://localhost:8000/metrics
-
+   
    # Or open in browser
    http://localhost:8000/metrics
    ```
@@ -84,10 +98,10 @@ The example showcases the following endpoints and metrics:
    ```text
    # HELP goframe_http_server_requests_total Total number of HTTP requests made
    goframe_http_server_requests_total{method="GET",path="/",status="200"} 1
-
+   
    # HELP goframe_http_server_request_duration_seconds Duration of HTTP requests
    goframe_http_server_request_duration_seconds_bucket{method="GET",path="/sleep",status="200",le="5.0"} 1
-
+   
    # HELP goframe_http_server_panics_total Total number of HTTP requests that caused a panic
    goframe_http_server_panics_total{method="GET",path="/error"} 1
    ```
@@ -112,5 +126,3 @@ The example demonstrates:
 - Metrics endpoint is at /metrics
 - Consider security when exposing metrics
 - High cardinality paths are normalized
-
-> Page: https://goframe.org/en/examples/observability/metric/http_server

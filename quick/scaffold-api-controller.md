@@ -1,3 +1,17 @@
+---
+title: "Step4 - 生成controller代码"
+url: "https://goframe.org/quick/scaffold-api-controller"
+markdown_url: "https://goframe.org/quick/scaffold-api-controller.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "项目脚手架"
+category: "项目脚手架 / 接口开发"
+published: "2024-11-15"
+updated: "2024-11-20"
+description: "根据API定义生成控制器代码，包括API接口文件、路由对象管理及路由实现代码等内容，利用GoFrame框架的命令工具快速生成相关代码模板，确保接口的完整实现，并展示如何通过一个个文件实现具体业务逻辑。"
+keywords: ["GoFrame", "API代码生成", "控制器代码", "生成控制器", "代码自动生成", "接口实现", "GoFrame框架", "路由对象管理", "接口路由实现", "代码模板"]
+---
+
 # Step4 - 生成controller代码
 
 ## 根据`api`生成代码
@@ -17,6 +31,7 @@ generated: /Users/john/Temp/demo/internal/controller/user/user_v1_get_list.go
 done!
 ```
 
+![goframe api interface controller](https://goframe.org/assets/images/QQ_1731678085194-a0391f874abac07b097c3e537a376098.png)
 
 生成的代码主要包含`3`类文件。
 
@@ -92,13 +107,13 @@ func NewV1() user.IUserV1 {
 ```
 这两个文件都只会生成一次，随后开发者可以随意修改、扩展。
 
-**提示**
-
+:::tip
 如果后续我们需要定义`v2`接口，`make ctrl`命令会类似生成`type ControllerV2 struct{}`结构体定义，以及`func NewV2() user.IUserV2`初始化方法。
+:::
 
 ## `controller`路由实现代码
 
-用于具体的`api`接口实现的代码文件。默认情况下，会按照一个`api`接口一个源码文件的形式生成代码。当然，也可以控制按照`api`文件定义的接口聚合生成到对应的一个源码文件中。具体的命令介绍及配置请参考章节 [接口规范-gen ctrl](https://goframe.org/docs/cli/gen-ctrl.md)。
+用于具体的`api`接口实现的代码文件。默认情况下，会按照一个`api`接口一个源码文件的形式生成代码。当然，也可以控制按照`api`文件定义的接口聚合生成到对应的一个源码文件中。具体的命令介绍及配置请参考章节 [接口规范-gen ctrl](https://goframe.org/docs/cli/gen-ctrl)。
 
 ```text
 generated: /Users/john/Temp/demo/internal/controller/user/user_v1_create.go
@@ -139,5 +154,3 @@ func (c *ControllerV1) Create(ctx context.Context, req *v1.CreateReq) (res *v1.C
 这样的开发方式简直太方便了，不要太舒爽！你以为这就是全部了吗？当然不是，在快速开始章节我们只会介绍部分入门级功能。当你深入地接触她，你会发现她更多的好、她的善解人意。
 
 下一步，我们将完成接口的业务逻辑实现，感受下`GoFrame`数据库`ORM`组件的魅力。
-
-> 页面: https://goframe.org/quick/scaffold-api-controller

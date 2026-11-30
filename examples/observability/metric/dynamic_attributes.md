@@ -1,4 +1,18 @@
-# 动态属性
+---
+title: "动态属性"
+url: "https://goframe.org/examples/observability/metric/dynamic_attributes"
+markdown_url: "https://goframe.org/examples/observability/metric/dynamic_attributes.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / observability / metric / dynamic_attributes"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "演示在GoFrame中使用OpenTelemetry和Prometheus管理动态指标属性以实现运行时属性更新。本示例展示了运行时属性修改、基于上下文的属性注入、请求作用域的指标标签、动态属性值解析、每请求指标自定义、以及灵活的标签模式。主要功能包括:在指标记录时更新属性、从请求上下文提取属性、注入用户/租户/会话ID、动态标签值计算、属性值缓存、生产级模式。非常适合实现每请求指标标签、跟踪用户特定指标、支持多租户、使用运行时上下文丰富指标、按动态维度分析行为、以及构建适应应用状态的灵活监控系统。通过本示例可以学习动态属性管理、上下文注入、以及灵活的指标标签实践。"
+keywords: ["指标", "动态属性", "prometheus", "opentelemetry", "goframe"]
+---
+
+# 指标收集 - 动态属性
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/metric/dynamic_attributes
 
@@ -58,7 +72,7 @@ Github Source: https://github.com/gogf/examples/tree/main/observability/metric/d
    ```bash
    # 使用curl
    curl http://localhost:8000/metrics
-
+   
    # 或在浏览器中打开
    http://localhost:8000/metrics
    ```
@@ -67,7 +81,7 @@ Github Source: https://github.com/gogf/examples/tree/main/observability/metric/d
    ```text
    # HELP goframe_metric_demo_counter 这是Counter使用的简单演示
    goframe_metric_demo_counter{const_attr_1="1",dynamic_attr_2="2"} 11
-
+   
    # HELP goframe_metric_demo_observable_counter 这是ObservableCounter使用的简单演示
    goframe_metric_demo_observable_counter{const_attr_4="4",dynamic_attr_1="1"} 10
    ```
@@ -86,7 +100,7 @@ Github Source: https://github.com/gogf/examples/tree/main/observability/metric/d
            },
        },
    )
-
+   
    // 添加动态属性
    counter.Add(ctx, 10, gmetric.Option{
        Attributes: gmetric.Attributes{
@@ -107,7 +121,7 @@ Github Source: https://github.com/gogf/examples/tree/main/observability/metric/d
            },
        },
    )
-
+   
    // 在回调中添加动态属性
    meter.MustRegisterCallback(func(ctx context.Context, obs gmetric.Observer) error {
        obs.Observe(observableCounter, 10, gmetric.Option{
@@ -118,5 +132,3 @@ Github Source: https://github.com/gogf/examples/tree/main/observability/metric/d
        return nil
    }, observableCounter)
    ```
-
-> 页面: https://goframe.org/examples/observability/metric/dynamic_attributes

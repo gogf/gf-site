@@ -1,3 +1,17 @@
+---
+title: "链路跟踪-准备工作"
+url: "https://goframe.org/docs/obs/tracing-prepare"
+markdown_url: "https://goframe.org/docs/obs/tracing-prepare.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "服务可观测性"
+category: "服务可观测性 / 服务链路跟踪"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "介绍在 GoFrame 框架中使用 Jaeger 实现链路追踪的准备工作。包括 Jaeger 的基本介绍和快速部署方法（使用 Docker all-in-one 镜像）、GoFrame 框架中示例代码的位置、以及已封装好的 Jaeger、OTLP HTTP、OTLP GRPC 注册模块的使用方法，帮助开发者快速搭建 OpenTelemetry 分布式链路追踪环境。"
+keywords: ["GoFrame", "GoFrame框架", "OpenTelemetry", "Jaeger", "分布式追踪", "链路跟踪", "docker", "OTLP HTTP", "OTLP GRPC", "示例代码"]
+---
+
 # 链路跟踪-准备工作
 
 对 `OpenTelemetry` 的概念有初步了解后，我们接着以 `Jaeger` 为例来演示如何在程序中使用实现链路追踪。
@@ -5,6 +19,8 @@
 ## Jaeger
 
 [Jaeger](https://www.jaegertracing.io/) \\u02c8yā-gər\\ 是 Uber 开源的分布式追踪系统，是支持 `OpenTelemetry` 的系统之一，也是 `CNCF` 项目。本篇将使用 `Jaeger` 来演示如何在系统中引入分布式追踪。以下是 `OpenTracing + Jaeger` 的架构图，针对于使用 `OpenTelemetry` 也是如此。
+
+![](https://goframe.org/markdown/cd8d6734e501e9ac4917920666cb0867.png)
 
 ## 准备工作
 
@@ -31,6 +47,8 @@ docker run --rm --name jaeger \
 
 镜像启动后，通过 [http://localhost:16686](http://localhost:16686/) 可以打开 `Jaeger UI`。
 
+![](https://goframe.org/markdown/870c4c69cfd848787f88b074f0879519.png)
+
 ## 示例代码地址
 
 我们的示例代码在 `gf` 主库中，地址： [https://github.com/gogf/gf/tree/master/example/trace](https://github.com/gogf/gf/tree/master/example/trace)
@@ -48,5 +66,3 @@ docker run --rm --name jaeger \
 ## OTLP GRPC 注册封装
 
 为方便开发者使用，我们通过社区模块的形式封装好了对 `OTLP GRPC` 的初始化逻辑，代码地址：[https://github.com/gogf/gf/tree/master/contrib/trace/otlpgrpc](https://github.com/gogf/gf/tree/master/contrib/trace/otlpgrpc)
-
-> 页面: https://goframe.org/docs/obs/tracing-prepare

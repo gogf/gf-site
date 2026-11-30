@@ -1,3 +1,17 @@
+---
+title: "缓存管理"
+url: "https://goframe.org/docs/core/gcache"
+markdown_url: "https://goframe.org/docs/core/gcache.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 缓存管理"
+published: "2024-10-21"
+updated: "2025-01-23"
+description: "GoFrame框架中的gcache模块，它提供了统一的缓存管理功能，包括内存缓存适配实现。gcache支持自定义键名的数据类型和存储任意的数据类型，通过泛型对象进行类型转换，避免直接使用类型断言带来的风险。此外，gcache还提供了缓存过期时间设置，灵活适用于各种缓存应用场景。"
+keywords: ["GoFrame", "GoFrame框架", "gcache", "缓存管理", "内存缓存", "缓存适配", "键值对", "接口设计", "数据类型转换", "适配器接口"]
+---
+
 # 缓存管理
 
 ## 基本介绍
@@ -115,11 +129,9 @@ func main() {
 
 ## 相关文档
 
-子页面：
+## 目录导航
 
-- [缓存管理-接口设计](https://goframe.org/docs/core/gcache-interface.md)
-- [缓存管理-内存缓存](https://goframe.org/docs/core/gcache-memory.md)
-- [缓存管理-Redis缓存](https://goframe.org/docs/core/gcache-redis.md)
-- [缓存管理-方法介绍](https://goframe.org/docs/core/gcache-funcs.md)
-
-> 页面: https://goframe.org/docs/core/gcache
+- [缓存管理-接口设计](https://goframe.org/docs/core/gcache-interface.md)：详细介绍`GoFrame`框架缓存管理组件的接口化设计。通过`Adapter`接口，开发者可以灵活地自定义和扩展缓存管理对象。任何实现了`Adapter`接口的对象都可注册到缓存管理中，实现不同缓存策略的无缝接入。讲解`SetAdapte…
+- [缓存管理-内存缓存](https://goframe.org/docs/core/gcache-memory.md)：全面介绍`GoFrame`框架高速内存缓存组件`gcache`的使用方法。该缓存组件操作效率极高，`CPU`性能损耗在纳秒级别。讲解基本使用方法包括设置缓存、获取缓存值、删除键值、关闭缓存对象等操作。详细演示过期控制功能，如`SetIfN…
+- [缓存管理-Redis缓存](https://goframe.org/docs/core/gcache-redis.md)：GoFrame框架中的缓存管理模块，重点讲解Redis缓存的适配实现及其使用方法，通过示例展示如何在多节点环境下确保数据一致性。文中提供了设置Redis客户端和使用Redis缓存适配器的详细步骤，同时探讨了Clear和Size方法在多对象…
+- [缓存管理-方法介绍](https://goframe.org/docs/core/gcache-funcs.md)：全面介绍`GoFrame`框架缓存管理组件`gcache`的常用方法。详细讲解`Set`用于设置键值对缓存，`SetAdapter`用于更改底层适配器，`SetIfNotExist`用于条件性写入，`SetMap`用于批量设置等功能。每个…

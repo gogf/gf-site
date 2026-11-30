@@ -1,3 +1,17 @@
+---
+title: "Template Funcs - Built-In"
+url: "https://goframe.org/en/docs/core/gview-funcs-builtin"
+markdown_url: "https://goframe.org/en/docs/core/gview-funcs-builtin.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Template Engine / 模板引擎-模板函数"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Introduction to the built-in functions used in templates within the GoFrame framework. These functions can be used for mathematical calculations, HTML and URL escaping, string processing, date formatting, and data format conversion, including functions like plus, minus, times, divide, enhancing development efficiency."
+keywords: ["GoFrame", "template functions", "built-in functions", "plus function", "minus function", "times function", "divide function", "string operations", "date formatting", "URL escaping"]
+---
+
 # Template Funcs - Built-In
 
 ## `plus/minus/times/divide`
@@ -85,7 +99,7 @@ Decodes the `URL` encoded `url` variable. Example:
 {{date .format}}
 ```
 
-Formats the `timestamp` variable into a date and time, similar to PHP's `date` method. The `format` parameter supports [PHP date](http://php.net/manual/en/function.date.php) format. Additionally, refer to [Time](https://goframe.org/en/docs/components/os-gtime.md).
+Formats the `timestamp` variable into a date and time, similar to PHP's `date` method. The `format` parameter supports [PHP date](http://php.net/manual/en/function.date.php) format. Additionally, refer to [Time](https://goframe.org/en/docs/components/os-gtime).
 
 When `timestamp` is `null` (or `0`), the current time is used as the timestamp parameter.
 
@@ -295,5 +309,3 @@ Converts a template variable to `[]map[string]interface{}` type, commonly used f
 | `yaml` | Converts a template variable to a `YAML` formatted string. | `{{yaml .var}}` |
 | `yamli` | Converts a template variable to a `YAML` formatted string with custom indentation. | `{{yamli .var .indent}}` |
 | `toml` | Converts a template variable to a `TOML` formatted string. | `{{toml .var}}` |
-
-> Page: https://goframe.org/en/docs/core/gview-funcs-builtin

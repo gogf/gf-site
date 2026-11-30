@@ -1,3 +1,17 @@
+---
+title: "HTTPClient-自定义Header"
+url: "https://goframe.org/docs/web/http-client-header"
+markdown_url: "https://goframe.org/docs/web/http-client-header.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / HTTPClient"
+published: "2024-10-21"
+updated: "2024-11-08"
+description: "通过GoFrame框架的HTTPClient功能，用户可以自定义HTTP请求的Header信息。本文介绍了如何利用SetHeader、SetHeaderMap和SetHeaderRaw等方法设置和发送Header，从而实现自定义链路跟踪信息，如Span-Id和Trace-Id。通过简单的代码示例，展示了客户端如何与服务端交互并返回结果。"
+keywords: ["HTTPClient", "自定义Header", "GoFrame", "GoFrame框架", "SetHeader", "Header方法", "Span-Id", "Trace-Id", "HTTP请求", "客户端"]
+---
+
 # HTTPClient-自定义Header
 
 HTTP客户端发起请求时可以自定义发送给服务端的 `Header` 内容，该特性使用 `SetHeader*` 相关方法实现。
@@ -103,5 +117,3 @@ func main() {
 ```
 Span-Id:0.0.1,Trace-Id:NBC56410N97LJ016FQA
 ```
-
-> 页面: https://goframe.org/docs/web/http-client-header

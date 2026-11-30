@@ -1,3 +1,17 @@
+---
+title: "ORM Model - Hook"
+url: "https://goframe.org/en/docs/core/gdb-chaining-hook"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-hook.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using the Hook feature in the GoFrame framework to bind CRUD hooks to Model objects, thereby enhancing and optimizing database operations. The article provides a detailed introduction to relevant definitions, Hook registration methods, and usage examples, demonstrating query operations through hook functions."
+keywords: ["GoFrame framework", "ORM chaining operation", "Hook feature", "CRUD hooks", "Model", "database query", "gdb", "Go language", "programming examples", "code optimization"]
+---
+
 # ORM Model - Hook
 
 The `Hook` feature allows us to bind `CRUD` hooks to the `Model` of the feature.
@@ -58,5 +72,3 @@ model := g.Model("user").Hook(hook)
 // The hook function takes effect on each ORM operation when using the `model`.
 all, err := model.Where("status", "online").OrderAsc(`id`).All()
 ```
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-hook

@@ -1,3 +1,17 @@
+---
+title: "日志组件-链式操作"
+url: "https://goframe.org/docs/core/glog-chaining"
+markdown_url: "https://goframe.org/docs/core/glog-chaining.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 日志组件"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细介绍`GoFrame`框架日志组件的链式操作功能，支持通过一系列链式方法灵活设置日志输出参数。包括设置输出目录、文件分类、日志级别、开启堆栈打印、终端输出、异步输出等功能。通过多个实际代码示例展示了如何使用`Path`、`Cat`、`Line`、`Skip`等链式方法组合实现灵活的日志管理，包括文件回溯设置、调用行号打印等高级功能。"
+keywords: ["GoFrame", "GoFrame框架", "日志组件", "链式操作", "glog", "日志输出", "日志级别", "文件回溯", "终端输出", "异步日志"]
+---
+
 # 日志组件-链式操作
 
 完整的方法列表可参考接口文档：[https://pkg.go.dev/github.com/gogf/gf/v2/os/glog](https://pkg.go.dev/github.com/gogf/gf/v2/os/glog)
@@ -123,5 +137,3 @@ func main() {
 2019-05-23 19:30:10.984 glog_line2.go:13: line number with skip: just test
 2019-05-23 19:30:10.984 glog_line2.go:9: line number without skip: just test
 ```
-
-> 页面: https://goframe.org/docs/core/glog-chaining

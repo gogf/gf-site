@@ -1,15 +1,28 @@
+---
+title: "模型关联-静态关联-With特性"
+url: "https://goframe.org/docs/core/gdb-chaining-relation-with"
+markdown_url: "https://goframe.org/docs/core/gdb-chaining-relation-with.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM链式操作 / ORM链式操作-模型关联"
+published: "2024-10-21"
+updated: "2024-11-21"
+description: "GoFrame框架中的With特性，通过示例展示了如何使用With特性实现模型关联、数据查询，介绍了数据结构定义、事务操作、数据写入与查询等方面的内容，帮助开发者更好地理解和使用GoFrame框架进行高效开发。"
+keywords: ["GoFrame", "With特性", "ORM", "模型关联", "数据查询", "事务操作", "数据结构", "Go语言", "数据库", "SQL"]
+---
+
 # 模型关联-静态关联-With特性
 
 ## 一、设计背景
 
-大家都知道易用性和易维护性一直是 `goframe` 一直努力建设的，也是 `goframe` 有别其他框架和组件比较大的一点差异。 `goframe` 没有采用其他 `ORM` 常见的 `BelongsTo`,`HasOne`,`HasMany`,`ManyToMany` 这样的模型关联设计，这样的关联关系维护较繁琐，例如外键约束、额外的标签备注等，对开发者有一定的心智负担。因此框架不倾向于通过向模型结构体中注入过多复杂的标签内容、关联属性或方法，并一如既往地尝试着简化设计，目标是使得模型关联查询尽可能得易于理解、使用便捷。因此在之前推出了 `ScanList` 方案，建议大家在继续了解 `With` 特性之前先了解一下 [模型关联-动态关联-ScanList](https://goframe.org/docs/core/gdb-chaining-relation-scan-list.md) 。
+大家都知道易用性和易维护性一直是 `goframe` 一直努力建设的，也是 `goframe` 有别其他框架和组件比较大的一点差异。 `goframe` 没有采用其他 `ORM` 常见的 `BelongsTo`,`HasOne`,`HasMany`,`ManyToMany` 这样的模型关联设计，这样的关联关系维护较繁琐，例如外键约束、额外的标签备注等，对开发者有一定的心智负担。因此框架不倾向于通过向模型结构体中注入过多复杂的标签内容、关联属性或方法，并一如既往地尝试着简化设计，目标是使得模型关联查询尽可能得易于理解、使用便捷。因此在之前推出了 `ScanList` 方案，建议大家在继续了解 `With` 特性之前先了解一下 [模型关联-动态关联-ScanList](https://goframe.org/docs/core/gdb-chaining-relation-scan-list) 。
 
 经过一系列的项目实践，我们发现 `ScanList` 虽然从运行时业务逻辑的角度来维护了模型关联关系，但是这种关联关系维护也不如期望的简便。因此，我们继续改进推出了可以通过模型简单维护关联关系的 `With` 模型关联特性，当然，这种特性仍然致力于提升整体框架的易用性和维护性，可以把 `With` 特性看做 `ScanList` 与模型关联关系维护的一种结合和改进。
 
-**注意**
-
+:::warning
 `With` 特性目前属于实验性特性。
-
+:::
 ## 二、举个例子
 
 我们先来一个简单的示例，便于大家更好理解 `With` 特性，该示例来自于之前的 `ScanList` 章节的相同示例，改进版。
@@ -351,7 +364,7 @@ type UserDetail struct {
 }
 ```
 
-其实在 `GoFrame` 框架中有很多这种小组件包用以实现特定的便捷功能。 `gmeta` 包的作用主要用于嵌入到用户自定义的结构体中，并且通过标签的形式给 `gmeta` 包的结构体（例如这里的 `g.Meta`）打上自定义的标签内容（列如这里的 `` `orm:"table:user_detail"` ``），并在运行时可以特定方法动态获取这些自定义的标签内容。详情请参考章节： [元数据-gmeta](https://goframe.org/docs/components/util-gmeta.md)
+其实在 `GoFrame` 框架中有很多这种小组件包用以实现特定的便捷功能。 `gmeta` 包的作用主要用于嵌入到用户自定义的结构体中，并且通过标签的形式给 `gmeta` 包的结构体（例如这里的 `g.Meta`）打上自定义的标签内容（列如这里的 `` `orm:"table:user_detail"` ``），并在运行时可以特定方法动态获取这些自定义的标签内容。详情请参考章节： [元数据-gmeta](https://goframe.org/docs/components/util-gmeta)
 
 因此，这里嵌入 `g.Meta` 的目的是为了标记该结构体关联的数据表名称。
 
@@ -726,5 +739,3 @@ type User struct {
 ## 七、后续改进
 
 - 目前 `With` 特性仅实现了查询操作，还不支持写入更新等操作。
-
-> 页面: https://goframe.org/docs/core/gdb-chaining-relation-with

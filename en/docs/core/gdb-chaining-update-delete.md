@@ -1,9 +1,22 @@
+---
+title: "ORM Model - Update/Delete"
+url: "https://goframe.org/en/docs/core/gdb-chaining-update-delete"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-update-delete.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Performing ORM chaining operations for data update and delete in the GoFrame framework. Emphasizes the importance of using the Update and Delete methods with Where conditions. Additionally, explores the feature of using Counter parameters to increase or decrease field values, and using the Increment and Decrement methods for field operations. It also explains techniques for embedding native SQL statements and implementing soft delete to ensure flexibility and security in data processing."
+keywords: ["GoFrame", "GoFrame framework", "ORM chaining operations", "data update", "data delete", "Counter feature", "increment operation", "decrement operation", "RawSQL", "soft delete"]
+---
+
 # ORM Model - Update/Delete
 
-**Warning**
-
+:::warning
 For security assurance and to prevent mistakes, the `Update` and `Delete` methods must have `Where` conditions to be executed; otherwise, an error will return with a message like: `there should be WHERE condition statement for XXX operation`. `goframe` is an enterprise-grade framework with rigorous module design and detailed handling of engineering practices.
-
+:::
 ## `Update` Method
 
 `Update` is used for data updates and often needs to be used in conjunction with `Data` and `Where` methods. The `Data` method specifies the data to be updated, while the `Where` method specifies the condition range for the update. The `Update` method also supports directly passing data and condition parameters.
@@ -99,7 +112,7 @@ g.Model("article").Where("id", 1).Decrement("views", 10000)
 
 ## `RawSQL` Statement Embedding
 
-`gdb.Raw` is a string type, and the parameter of this type will be directly embedded as an `SQL` fragment into the SQL statement submitted to the underlying layer. It will not be automatically converted to a string parameter type, nor treated as a pre-processing parameter. For more detailed introduction, please refer to the chapter: [ORM Senior - RawSQL](https://goframe.org/en/docs/core/gdb-senior-raw-sql.md). For example:
+`gdb.Raw` is a string type, and the parameter of this type will be directly embedded as an `SQL` fragment into the SQL statement submitted to the underlying layer. It will not be automatically converted to a string parameter type, nor treated as a pre-processing parameter. For more detailed introduction, please refer to the chapter: [ORM Senior - RawSQL](https://goframe.org/en/docs/core/gdb-senior-raw-sql). For example:
 
 ```go
 // UPDATE `user` SET login_count='login_count+1',update_time='now()' WHERE id=1
@@ -144,6 +157,4 @@ g.Model("user").Delete("score < ", 60)
 
 ## Soft Delete Feature
 
-For soft delete feature details, please refer to the chapter: [ORM Model - Time Fields](https://goframe.org/en/docs/core/gdb-chaining-soft-time.md)
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-update-delete
+For soft delete feature details, please refer to the chapter: [ORM Model - Time Fields](https://goframe.org/en/docs/core/gdb-chaining-soft-time)

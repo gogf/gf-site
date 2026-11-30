@@ -1,14 +1,24 @@
+---
+title: "Metric"
+url: "https://goframe.org/en/examples/observability/metric"
+markdown_url: "https://goframe.org/en/examples/observability/metric.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / observability / metric"
+published: "2025-01-23"
+updated: "2025-01-23"
+---
+
 # Metric
 
-This page is a section index:
+## Directory Index
 
-- [Basic](https://goframe.org/en/examples/observability/metric/basic.md)
-- [Callback](https://goframe.org/en/examples/observability/metric/callback.md)
-- [Dynamic Attributes](https://goframe.org/en/examples/observability/metric/dynamic_attributes.md)
-- [Global Attributes](https://goframe.org/en/examples/observability/metric/global_attributes.md)
-- [HTTP Client](https://goframe.org/en/examples/observability/metric/http_client.md)
-- [HTTP Server](https://goframe.org/en/examples/observability/metric/http_server.md)
-- [Meter Attributes](https://goframe.org/en/examples/observability/metric/meter_attributes.md)
-- [Prometheus Integration](https://goframe.org/en/examples/observability/metric/prometheus.md)
-
-> Page: https://goframe.org/en/examples/observability/metric
+- **[Basic](https://goframe.org/en/examples/observability/metric/basic.md)** (1 docs): Demonstrates comprehensive basic metric types and their usage in GoFrame with OpenTelemetry and Prometheus integration.…
+- **[Callback](https://goframe.org/en/examples/observability/metric/callback.md)** (1 docs): Demonstrates callback-based metric collection in GoFrame using OpenTelemetry and Prometheus for asynchronous metric…
+- **[Dynamic Attributes](https://goframe.org/en/examples/observability/metric/dynamic_attributes.md)** (1 docs): Demonstrates dynamic metric attribute management in GoFrame using OpenTelemetry and Prometheus for runtime attribute…
+- **[Global Attributes](https://goframe.org/en/examples/observability/metric/global_attributes.md)** (1 docs): Demonstrates global metric attributes management in GoFrame using OpenTelemetry and Prometheus for consistent metric…
+- **[HTTP Client](https://goframe.org/en/examples/observability/metric/http_client.md)** (1 docs): Demonstrates comprehensive HTTP client metrics collection in GoFrame using OpenTelemetry and Prometheus for monitoring…
+- **[HTTP Server](https://goframe.org/en/examples/observability/metric/http_server.md)** (1 docs): Demonstrates comprehensive HTTP server metrics collection in GoFrame using OpenTelemetry and Prometheus for monitoring…
+- **[Meter Attributes](https://goframe.org/en/examples/observability/metric/meter_attributes.md)** (1 docs): Demonstrates meter-level attribute management in GoFrame using OpenTelemetry and Prometheus for scoped metric labeling.…
+- **[Prometheus Integration](https://goframe.org/en/examples/observability/metric/prometheus.md)** (1 docs): Demonstrates direct Prometheus metrics integration in GoFrame without OpenTelemetry for lightweight monitoring…

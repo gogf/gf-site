@@ -1,3 +1,17 @@
+---
+title: "API Document - Extending Response"
+url: "https://goframe.org/en/docs/web/api-document-extendable-response"
+markdown_url: "https://goframe.org/en/docs/web/api-document-extendable-response.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / API Documentation"
+published: "2025-03-17"
+updated: "2025-03-17"
+description: "Response extension functionality for OpenAPIv3 API documentation in the GoFrame framework, supporting custom HTTP status codes, response structures, and example data. By implementing the IEnhanceResponseStatus interface, developers can add multiple response statuses to APIs, enhancing the completeness and readability of API documentation, making it more compliant with RESTful API design specifications."
+keywords: ["OpenAPIv3", "Swagger", "Response", "Status Code", "API Documentation", "GoFrame", "IEnhanceResponseStatus"]
+---
+
 # API Document - Extending Response
 
 ## I. Overview
@@ -362,7 +376,7 @@ import (
 func main() {
     // Package resource files
     gres.Dump()
-
+    
     // Initialize server
     s := g.Server()
     // ...other configurations
@@ -452,5 +466,3 @@ The `IEnhanceResponseStatus` interface of `GoFrame` provides a flexible and powe
 4. Maintain consistency between documentation and code, improving development efficiency and collaboration quality.
 
 By properly using the `IEnhanceResponseStatus` interface, the quality and completeness of API documentation can be significantly improved, providing a better development experience for frontend and backend developers.
-
-> Page: https://goframe.org/en/docs/web/api-document-extendable-response

@@ -1,4 +1,18 @@
-# Polaris
+---
+title: "Polaris"
+url: "https://goframe.org/examples/registry/polaris"
+markdown_url: "https://goframe.org/examples/registry/polaris.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / registry / polaris"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "演示在GoFrame中全面集成腾讯云Polaris服务注册中心实现服务网格和流量管理。本示例展示了使用高级配置选项向Polaris注册服务、与熔断器和限流集成的服务发现、健康检查配置和自动实例隔离、服务路由和流量管理、与Polaris网格集成实现统一治理、以及无缝的GoFrame组件集成。主要功能包括:服务网格注册中心、流量控制策略、熔断器模式、基于健康的路由、金丝雀部署支持、生产级模式。适合在腾讯云上构建云原生微服务、实现服务网格架构、通过流量管理确保高可用性、以及实现带统一控制面板的高级服务治理。"
+keywords: ["注册中心", "polaris", "服务发现", "goframe"]
+---
+
+# 注册中心 - `Polaris` 集成
 
 Github Source: https://github.com/gogf/examples/tree/main/registry/polaris
 
@@ -110,5 +124,3 @@ Github Source: https://github.com/gogf/examples/tree/main/registry/polaris
 3. 建议开启日志记录便于调试
 4. 合理配置熔断和限流参数
 5. 注意监控服务健康状态
-
-> 页面: https://goframe.org/examples/registry/polaris

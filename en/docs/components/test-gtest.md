@@ -1,3 +1,17 @@
+---
+title: "Unit Testing"
+url: "https://goframe.org/en/docs/components/test-gtest"
+markdown_url: "https://goframe.org/en/docs/components/test-gtest.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Unit Testing"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The usage of the gtest module under the GoFrame framework, providing convenient and lightweight unit testing methods. gtest extends the functionality of the standard library testing, adding multiple testing features such as test case isolation and common assertion methods. It is suitable for most unit testing scenarios and can be combined with third-party testing frameworks like testify and goconvey for more complex testing."
+keywords: ["GoFrame", "unit testing", "gtest", "test assertions", "GoFrame framework", "test framework", "test cases", "Assert", "goconvey", "testify"]
+---
+
 # Unit Testing
 
 ## Introduction
@@ -7,11 +21,9 @@ The `gtest` module offers simplified, lightweight, and commonly used unit testin
 - Addition of a series of commonly used test assertion methods.
 - Assertion methods support various common format assertions, increasing usability.
 - Unified formatting of error messages when test failures occur.
-
-**Tip**
-
+:::tip
 `gtest` is designed to be simple and easy to use, capable of meeting the vast majority of unit testing scenarios. For more complex testing scenarios, consider third-party testing frameworks such as `testify` and `goconvey`.
-
+:::
 **Usage**：
 
 ```go
@@ -19,7 +31,7 @@ import "github.com/gogf/gf/v2/test/gtest"
 ```
 
 **API Documentation**：
-This chapter may not be updated in a timely manner; for a more comprehensive introduction to the API, please refer to the API documentation.
+This chapter may not be updated in a timely manner; for a more comprehensive introduction to the API, please refer to the API documentation.  
 [https://pkg.go.dev/github.com/gogf/gf/v2/test/gtest](https://pkg.go.dev/github.com/gogf/gf/v2/test/gtest)
 
 ```go
@@ -96,5 +108,3 @@ A unit test case can contain multiple `C`, and a `C` can perform multiple assert
 --- FAIL: Test_Trim (0.00s)
 FAIL
 ```
-
-> Page: https://goframe.org/en/docs/components/test-gtest

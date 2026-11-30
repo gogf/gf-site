@@ -1,3 +1,17 @@
+---
+title: "如何从v1愉快升级到v2"
+url: "https://goframe.org/docs/other/happy-upgrading-from-v1-to-v2"
+markdown_url: "https://goframe.org/docs/other/happy-upgrading-from-v1-to-v2.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "其他资料"
+category: "其他资料"
+published: "2024-10-21"
+updated: "2026-01-30"
+description: "GoFrame框架发布了v2版本，推荐从v1升级至v2以获取新功能和稳定性提升。注意调整import路径并处理可能的代码修改。gredis组件集群化支持带来配置变化，CLI工具亦有重要更新和精简，建议参考指南实现顺利过渡。"
+keywords: ["GoFrame", "GoFrame框架", "升级指导", "兼容性", "import路径", "gredis", "v1", "v2", "工程目录", "CLI工具"]
+---
+
 # 如何从v1愉快升级到v2
 
 ## 写在前面
@@ -29,6 +43,8 @@
 
 像这样：
 
+![](https://goframe.org/markdown/6e0a32d42cc581bd2f4220d721714f41.png)
+
 ## 下载最新v2版本
 
 ```bash
@@ -37,7 +53,7 @@ go get -u github.com/gogf/gf/v2@latest
 
 ## 工程目录的调整
 
-如果您使用的是 `GoFrame` 官方推荐的工程目录结构，可以参考最新的工程目录结构手动调整即可： [工程目录设计🔥](https://goframe.org/docs/design/project-structure.md)
+如果您使用的是 `GoFrame` 官方推荐的工程目录结构，可以参考最新的工程目录结构手动调整即可： [工程目录设计🔥](https://goframe.org/docs/design/project-structure)
 
 需要注意的是，最新的 `cli` 工具不再支持旧版工程目录的项目创建。
 
@@ -57,5 +73,3 @@ go get -u github.com/gogf/gf/v2@latest
 1. `gf-cli` 的仓库已经搬迁到了 `gf` 主库维护，便于保证工具与框架版本同步。原有仓库不再维护。具体请查看说明： [https://github.com/gogf/gf/tree/master/cmd/gf](https://github.com/gogf/gf/tree/master/cmd/gf)
 2. 框架核心组件采用了接口化设计，为保证接口通用性，对外暴露的方法有个别删减。
 3. 框架核心组件大量使用了 `gvar` 泛型，以提高易用性、屏蔽底层的具体类型实现。为保证稳定性和易用性，框架在未来 `2-3` 年内不会考虑使用 `Golang` 官方泛型。官方泛型在框架部分组件的部分特性下有改造价值。
-
-> 页面: https://goframe.org/docs/other/happy-upgrading-from-v1-to-v2

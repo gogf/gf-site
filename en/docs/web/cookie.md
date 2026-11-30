@@ -1,3 +1,17 @@
+---
+title: "Cookie"
+url: "https://goframe.org/en/docs/web/cookie"
+markdown_url: "https://goframe.org/en/docs/web/cookie.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use Cookie for session management in the GoFrame framework. Developers can easily get, set, and delete cookies through the ghttp.Request object. It also discusses obtaining and setting SessionId, handling cookie expiration, and simple methods to inherit and use session objects in controllers. These features provide powerful tools for web developers to manage user sessions, ensuring the flexibility and adaptability of web applications."
+keywords: ["Cookie", "GoFrame", "GoFrame Framework", "ghttp", "SessionId", "API Documentation", "SetCookie", "HTTP Server", "Session", "Web Development"]
+---
+
 # Cookie
 
 ## Introduction
@@ -31,9 +45,9 @@ Additionally, `Cookie` encapsulates two methods related to `SessionId`:
 
 When setting the `Cookie` variable, an expiration time can be given, which is an optional parameter. The default `Cookie` expiration time is one year.
 
-**Tip**
-
+:::tip
 The default storage name for `SessionId` in `Cookie` is `gfsession`.
+:::
 
 ## Usage Example
 
@@ -79,10 +93,10 @@ Since `Cookie` is already a very familiar component to web developers, and the r
 
 The default validity period for `Cookie` is 1 year. If we want the Cookie to expire with the user's browsing session, like this:
 
+![](https://goframe.org/markdown/6aca8ffefa9db267e2a4ecf1423ba6be.png)
+
 Then we only need to set the `Cookie` key-value pair via `SetCookie` and set the `maxAge` parameter to `0`. Like this:
 
 ```
 r.Cookie.SetCookie("MyCookieKey", "MyCookieValue", "", "/", 0)
 ```
-
-> Page: https://goframe.org/en/docs/web/cookie

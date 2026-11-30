@@ -1,3 +1,17 @@
+---
+title: "Deployment - Standalone"
+url: "https://goframe.org/en/docs/deploy/standalone"
+markdown_url: "https://goframe.org/en/docs/deploy/standalone.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Deployment"
+category: "Deployment"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Standalone deployment of applications developed using the GoFrame framework, suitable for *nix series servers like Linux and MacOS. The article provides detailed explanations on setting up and managing background daemon processes on Ubuntu systems using tools like nohup, tmux, supervisor, systemctl, and screen. Additionally, it includes guidance on using the NSSM tool on Windows systems."
+keywords: ["GoFrame", "GoFrame framework", "standalone deployment", "server deployment", "nix server", "Ubuntu deployment", "background daemon process", "process management", "Linux", "Windows"]
+---
+
 # Deployment - Standalone
 
 Applications developed using `GoFrame` can be independently deployed on servers to run as background daemon processes. This mode is commonly used in simple API service projects.
@@ -126,5 +140,3 @@ Installation:
 ### 1. `NSSM`
 
 [Small and Practical NSSM Packaging Windows Service Tool Introduction - Zhihu (zhihu.com)](https://zhuanlan.zhihu.com/p/455904037)
-
-> Page: https://goframe.org/en/docs/deploy/standalone

@@ -1,3 +1,17 @@
+---
+title: "Quick Demo"
+url: "https://goframe.org/en/docs/practices/quick-demo"
+markdown_url: "https://goframe.org/en/docs/practices/quick-demo.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / practices / quick-demo"
+published: "2026-02-11"
+updated: "2026-02-11"
+description: "Quick-start HTTP RESTful API with GoFrame v2.10.0, featuring user CRUD operations, MySQL integration, OpenAPI/Swagger documentation, and standard project structure for rapid development."
+keywords: ["GoFrame", "Quick Start", "HTTP Server", "RESTful API", "MySQL", "CRUD Operations", "OpenAPI", "Swagger", "DAO Pattern", "ORM", "Web Development", "Go Framework", "API Development", "Database Integration", "Auto Code Generation", "Project Template", "Standard Structure", "Configuration Management", "Middleware", "Response Handling"]
+---
+
 # Quick Demo
 
 Github Source: https://github.com/gogf/examples/tree/main/practices/quick-demo
@@ -279,5 +293,3 @@ database:
   default:
     link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
 ```
-
-> Page: https://goframe.org/en/docs/practices/quick-demo

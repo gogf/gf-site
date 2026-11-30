@@ -1,3 +1,17 @@
+---
+title: "Object Information"
+url: "https://goframe.org/en/docs/components/os-gstructs"
+markdown_url: "https://goframe.org/en/docs/components/os-gstructs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The gstructs component is a low-level utility in the GoFrame framework used for obtaining structure information. It is mainly used in framework, basic library, and middleware writing, supporting the Fields method to get structure field information and the TagMapName method to retrieve fields through tags. It is suitable for developers to use this component for field operations and retrieval when building Go applications."
+keywords: ["GoFrame", "GoFrame Framework", "gstructs", "Structure Information", "Field Retrieval", "TagMapName", "Fields Method", "GoFrame Framework", "Middleware Writing", "Underlying Components"]
+---
+
 # Object Information
 
 ## Introduction
@@ -130,5 +144,3 @@ func main() {
       "pass": "Pass",
 }
 ```
-
-> Page: https://goframe.org/en/docs/components/os-gstructs

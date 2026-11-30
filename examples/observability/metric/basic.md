@@ -1,4 +1,18 @@
-# 基础用法
+---
+title: "基础用法"
+url: "https://goframe.org/examples/observability/metric/basic"
+markdown_url: "https://goframe.org/examples/observability/metric/basic.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / observability / metric / basic"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "演示在GoFrame中使用OpenTelemetry和Prometheus集成的全面基础指标类型及其用法。本示例展示了用于跟踪事件发生的计数器指标、用于测量分布的直方图指标、用于当前值的仪表指标、以及用于双向计数的UpDownCounter。主要功能包括:指标创建和注册、属性配置和标签、指标值记录和观察、与Prometheus导出器集成、OpenTelemetry指标管道设置、生产级埋点模式。非常适合学习基本指标类型、实现应用可观测性、监控服务性能、构建自定义指标仪表板、以及为GoFrame应用建立基准监控。通过本示例可以学习指标的基础概念、OpenTelemetry指标API、以及如何构建完整的监控系统。"
+keywords: ["指标", "基础", "prometheus", "opentelemetry", "goframe"]
+---
+
+# 指标收集 - 基础用法
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/metric/basic
 
@@ -65,7 +79,7 @@ Github Source: https://github.com/gogf/examples/tree/main/observability/metric/b
    ```bash
    # 使用curl
    curl http://localhost:8000/metrics
-
+   
    # 或在浏览器中打开
    http://localhost:8000/metrics
    ```
@@ -74,7 +88,7 @@ Github Source: https://github.com/gogf/examples/tree/main/observability/metric/b
    ```text
    # HELP goframe_metric_demo_counter 这是Counter使用的简单演示
    goframe_metric_demo_counter{const_attr_1="1"} 11
-
+   
    # HELP goframe_metric_demo_histogram 这是histogram使用的简单演示
    goframe_metric_demo_histogram_bucket{const_attr_3="3",le="0"} 0
    goframe_metric_demo_histogram_bucket{const_attr_3="3",le="10"} 1
@@ -136,5 +150,3 @@ Github Source: https://github.com/gogf/examples/tree/main/observability/metric/b
        return nil
    }, observableGauge)
    ```
-
-> 页面: https://goframe.org/examples/observability/metric/basic

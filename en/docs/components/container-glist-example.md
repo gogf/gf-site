@@ -1,3 +1,17 @@
+---
+title: "List - Usage"
+url: "https://goframe.org/en/docs/components/container-glist-example"
+markdown_url: "https://goframe.org/en/docs/components/container-glist-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 链表类型-glist"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use the glist container in the GoFrame framework to perform linked list operations, including basic usage, list traversal, element push and pop, insertion and movement, concatenation and removal operations, and JSON serialization and deserialization. The example code demonstrates different operations in non-concurrent and concurrent safe scenarios to help understand the application of linked lists in Go language."
+keywords: ["GoFrame", "GoFrame Framework", "Linked List", "glist", "Concurrent Safety", "Data Structure", "JSON Serialization", "Go Language", "Container Operations", "Programming Example"]
+---
+
 # List - Usage
 
 ### Basic Usage
@@ -321,19 +335,16 @@ func main() {
 }
 ```
 
-
 - `Unmarshal`
 
 ```go
 package main
-
 
 import (
       "encoding/json"
       "fmt"
       "github.com/gogf/gf/v2/container/glist"
 )
-
 
 func main() {
       b := []byte(`{"Id":1,"Name":"john","Scores":[100,99,98]}`)
@@ -350,5 +361,3 @@ func main() {
       // {1 john [100,99,98]}
 }
 ```
-
-> Page: https://goframe.org/en/docs/components/container-glist-example

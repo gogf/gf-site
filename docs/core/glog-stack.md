@@ -1,3 +1,17 @@
+---
+title: "日志组件-堆栈打印"
+url: "https://goframe.org/docs/core/glog-stack"
+markdown_url: "https://goframe.org/docs/core/glog-stack.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 日志组件"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "介绍`GoFrame`框架日志组件的堆栈打印功能，该功能可自动打印出错误日志调用方法的完整堆栈信息。支持通过`Notice`、`Warning`、`Error`等错误级别日志方法自动触发堆栈输出，也可以通过`GetStack`和`PrintStack`方法主动获取或打印堆栈信息。特别支持`gerror`错误类型的堆栈信息打印，详细展示错误发生的完整调用链路，极大方便错误调试和问题定位。"
+keywords: ["GoFrame", "GoFrame框架", "日志组件", "堆栈打印", "glog", "GetStack", "PrintStack", "gerror", "错误日志", "调试"]
+---
+
 # 日志组件-堆栈打印
 
 错误日志信息支持`Stack`特性，该特性可以自动打印出当前调用日志组件方法的堆栈信息，该堆栈信息可以通过`Notice*`/`Warning*`/`Error*`/`Critical*`/`Panic*`/`Fatal*`等错误日志输出方法触发，也可以通过`GetStack`/`PrintStack`获取/打印。错误信息的`stack`信息对于调试来说相当有用。
@@ -137,5 +151,3 @@ Stack:
 2. main.main
    /home/john/Workspace/Go/GOPATH/src/github.com/gogf/gf/v2/geg/os/glog/glog_gerror.go:25
 ```
-
-> 页面: https://goframe.org/docs/core/glog-stack

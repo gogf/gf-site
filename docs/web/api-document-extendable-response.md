@@ -1,3 +1,17 @@
+---
+title: "接口文档-扩展Response"
+url: "https://goframe.org/docs/web/api-document-extendable-response"
+markdown_url: "https://goframe.org/docs/web/api-document-extendable-response.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 接口文档"
+published: "2025-03-17"
+updated: "2025-03-17"
+description: "GoFrame框架中OpenAPIv3接口文档的Response扩展功能，支持自定义HTTP状态码、响应结构体和示例数据。通过实现IEnhanceResponseStatus接口，开发者可以为API添加多种响应状态，增强接口文档的完整性和可读性，使文档更符合RESTful API设计规范。"
+keywords: ["OpenAPIv3", "Swagger", "Response", "状态码", "接口文档", "GoFrame", "IEnhanceResponseStatus"]
+---
+
 # 接口文档-扩展Response
 
 ## 一、概述
@@ -362,7 +376,7 @@ import (
 func main() {
     // 打包资源文件
     gres.Dump()
-
+    
     // 初始化服务器
     s := g.Server()
     // ...其他配置
@@ -452,5 +466,3 @@ func main() {
 4. 保持文档与代码的一致性，提高开发效率和协作质量。
 
 通过合理使用 `IEnhanceResponseStatus` 接口，可以显著提升`API`文档的质量和完整性，为前后端开发者提供更好的开发体验。
-
-> 页面: https://goframe.org/docs/web/api-document-extendable-response

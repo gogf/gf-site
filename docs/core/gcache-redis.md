@@ -1,3 +1,17 @@
+---
+title: "缓存管理-Redis缓存"
+url: "https://goframe.org/docs/core/gcache-redis"
+markdown_url: "https://goframe.org/docs/core/gcache-redis.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 缓存管理"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "GoFrame框架中的缓存管理模块，重点讲解Redis缓存的适配实现及其使用方法，通过示例展示如何在多节点环境下确保数据一致性。文中提供了设置Redis客户端和使用Redis缓存适配器的详细步骤，同时探讨了Clear和Size方法在多对象连接情况下的操作注意事项，并建议针对不同业务配置独立的Redis db。"
+keywords: ["GoFrame", "GoFrame框架", "缓存管理", "Redis缓存", "gcache", "redis适配", "Session共享", "数据库查询缓存", "redis db", "缓存对象"]
+---
+
 # 缓存管理-Redis缓存
 
 ## 基本介绍
@@ -52,5 +66,3 @@ func ExampleCache_SetAdapter() {
 ### 建议使用不同的 `redis db` 区分业务缓存类型
 
 另外，建议大家在使用 `Redis` 缓存时，单独配置不同的 `db` 来使用，而不是和其他的业务数据共用一个 `db`。
-
-> 页面: https://goframe.org/docs/core/gcache-redis

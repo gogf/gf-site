@@ -1,3 +1,17 @@
+---
+title: "HTTPServer - Metrics"
+url: "https://goframe.org/en/docs/web/senior-server-metrics"
+markdown_url: "https://goframe.org/en/docs/web/senior-server-metrics.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Advanced Features"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "This document introduces how to enable the monitoring metrics feature of the HTTP Server in the GoFrame framework, providing a detailed list of metrics and attributes to help users monitor and optimize HTTP server performance. By enabling the metric feature, you can track key performance indicators such as request execution time, total requests, and byte size transmitted."
+keywords: ["GoFrame", "GoFrame Framework", "HTTP Server", "Monitoring Metrics", "Performance Optimization", "Request Execution Time", "Total Requests", "Active Requests", "Byte Size", "Server Port"]
+---
+
 # HTTPServer - Metrics
 
 The `HTTP Server` supports monitoring metrics capabilities. By default, these are disabled to avoid affecting performance. They are only enabled globally when the `metric` feature is turned on, which will activate the calculation and generation of monitoring metrics.
@@ -25,5 +39,3 @@ The `HTTP Server` supports monitoring metrics capabilities. By default, these ar
 | `http.request.method` | The method name of the request. | `GET`; `POST`; `DELETE` |
 | `error.code` | The custom business error code returned by the request, as a string for compatibility. | `-1`; `0`; `51` |
 | `http.response.status_code` | The `HTTP` status code of the response. | `200` |
-
-> Page: https://goframe.org/en/docs/web/senior-server-metrics

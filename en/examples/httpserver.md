@@ -1,17 +1,27 @@
+---
+title: "HTTP Server"
+url: "https://goframe.org/en/examples/httpserver"
+markdown_url: "https://goframe.org/en/examples/httpserver.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / httpserver"
+published: "2025-01-23"
+updated: "2025-01-23"
+---
+
 # HTTP Server
 
-This page is a section index:
+## Directory Index
 
-- [JWT Authentication](https://goframe.org/en/examples/httpserver/jwt.md)
-- [Basic Authentication](https://goframe.org/en/examples/httpserver/basic-auth.md)
-- [GoFrame MCP HTTP Example](https://goframe.org/en/examples/httpserver/mcp-http.md)
-- [GoFrame MCP SSE Example](https://goframe.org/en/examples/httpserver/mcp-sse.md)
-- [Proxy](https://goframe.org/en/examples/httpserver/proxy.md)
-- [Rate Limit](https://goframe.org/en/examples/httpserver/rate-limit.md)
-- [Response with JSON Array](https://goframe.org/en/examples/httpserver/response-json-array.md)
-- [Server-Sent Events(SSE)](https://goframe.org/en/examples/httpserver/sse.md)
-- [Swagger Auth](https://goframe.org/en/examples/httpserver/swagger-auth.md)
-- [File Upload Example](https://goframe.org/en/examples/httpserver/upload-file.md)
-- [WebSocket](https://goframe.org/en/examples/httpserver/websocket.md)
-
-> Page: https://goframe.org/en/examples/httpserver
+- **[JWT Authentication](https://goframe.org/en/examples/httpserver/jwt.md)** (1 docs): Demonstrates comprehensive JWT (JSON Web Token) authentication implementation in GoFrame HTTP servers for secure API…
+- **[Basic Authentication](https://goframe.org/en/examples/httpserver/basic-auth.md)** (1 docs): Demonstrates HTTP Basic Authentication implementation in GoFrame for simple credential-based access control. This…
+- **[GoFrame MCP HTTP Example](https://goframe.org/en/examples/httpserver/mcp-http.md)** (1 docs): Demonstrates Model Context Protocol (MCP) server implementation using GoFrame with HTTP streaming for AI model…
+- **[GoFrame MCP SSE Example](https://goframe.org/en/examples/httpserver/mcp-sse.md)** (1 docs): Demonstrates Model Context Protocol (MCP) server implementation using GoFrame with Server-Sent Events (SSE) for…
+- **[Proxy](https://goframe.org/en/examples/httpserver/proxy.md)** (1 docs): Demonstrates reverse proxy server implementation using GoFrame for request forwarding and load distribution. This…
+- **[Rate Limit](https://goframe.org/en/examples/httpserver/rate-limit.md)** (1 docs): Demonstrates rate limiting implementation in GoFrame HTTP servers for API protection and traffic control. This example…
+- **[Response with JSON Array](https://goframe.org/en/examples/httpserver/response-json-array.md)** (1 docs): Demonstrates JSON array response handling in GoFrame HTTP servers for RESTful API development. This example showcases…
+- **[Server-Sent Events(SSE)](https://goframe.org/en/examples/httpserver/sse.md)** (1 docs): Demonstrates Server-Sent Events (SSE) implementation using GoFrame for real-time server-to-client streaming. This…
+- **[Swagger Auth](https://goframe.org/en/examples/httpserver/swagger-auth.md)** (1 docs): Demonstrates Swagger API documentation with Basic Authentication integration using GoFrame for secure API documentation…
+- **[File Upload Example](https://goframe.org/en/examples/httpserver/upload-file.md)** (1 docs): Demonstrates file upload handling in GoFrame HTTP servers for multipart form data processing. This example showcases…
+- **[WebSocket](https://goframe.org/en/examples/httpserver/websocket.md)** (1 docs): Demonstrates WebSocket server and client implementation using GoFrame for bidirectional real-time communication. This…

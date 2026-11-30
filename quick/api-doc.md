@@ -1,3 +1,17 @@
+---
+title: "生成接口文档"
+url: "https://goframe.org/quick/api-doc"
+markdown_url: "https://goframe.org/quick/api-doc.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "快速开始"
+category: "快速开始"
+published: "2024-11-04"
+updated: "2025-02-14"
+description: "使用GoFrame框架，可以轻松生成标准化的接口文档。本文介绍了如何通过完善接口定义，结合OpenAPIv3协议和Swagger UI，自动生成和展示接口文档。在代码示例中详细讲解了接口的数据结构定义、路由中间件的设置以及如何使用GoFrame框架特性优化接口文档生成过程。"
+keywords: ["GoFrame", "GoFrame框架", "接口文档生成", "OpenAPIv3", "Swagger UI", "自动化接口文档", "接口数据结构", "GoFrame教程", "web开发", "API文档"]
+---
+
 # 生成接口文档
 
 使用`GoFrame`框架自动化生成接口文档非常简单。
@@ -21,9 +35,9 @@ type HelloRes struct {
 - `tags`: 该接口属于哪个分类，或者接口模块。
 - `summary`: 接口描述。
 
-**说明**
-
+:::info
 这些标签都是`OpenAPIv3`标准接口协议的规范字段，在开发手册对应章节有关于接口文档生成以及标签的详细讲解，我们这里不作过多介绍。
+:::
 
 ## 完整代码示例
 
@@ -122,13 +136,13 @@ func main() {
 2024-10-28 21:56:42.747 [INFO] {d84db2976ea202187ba40f5d0657e4d7} swagger ui is serving at address: http://127.0.0.1:8000/swagger/
 2024-10-28 21:56:42.747 [INFO] {d84db2976ea202187ba40f5d0657e4d7} openapi specification is serving at address: http://127.0.0.1:8000/api.json
 
-  ADDRESS | METHOD |   ROUTE    |                        HANDLER                        |    MIDDLEWARE
+  ADDRESS | METHOD |   ROUTE    |                        HANDLER                        |    MIDDLEWARE      
 ----------|--------|------------|-------------------------------------------------------|--------------------
-  :8000   | GET    | /          | main.(*Hello).Say                                     | main.Middleware
+  :8000   | GET    | /          | main.(*Hello).Say                                     | main.Middleware    
 ----------|--------|------------|-------------------------------------------------------|--------------------
-  :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec |
+  :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec |                    
 ----------|--------|------------|-------------------------------------------------------|--------------------
-  :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI   | HOOK_BEFORE_SERVE
+  :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI   | HOOK_BEFORE_SERVE  
 ----------|--------|------------|-------------------------------------------------------|--------------------
 ```
 
@@ -141,6 +155,8 @@ func main() {
 
 我们点击`swagger`地址 http://127.0.0.1:8000/swagger/ 查看：
 
+![alt text](https://goframe.org/assets/images/QQ_1730124029804-1835ad61671d5cffe9307bcde763ff02.png)
+
  - 由于我们只定义了一个接口，所以`Swagger`页面只看一个接口定义，在`Test`分类下展示的具体的接口名称`Hello world test case`。
 
 - 在接口详情中，展示了接口的输入与输出数据结构。甚至对于输入的数据结构，`GoFrame`生成的接口文档能够自动识别其校验规则，比如是否必需参数。并展示了各个参数的数据类型、参数描述。
@@ -150,5 +166,3 @@ func main() {
 通过本章节的学习，我们学习到了以下几点知识：
 - 通过对路由接口进行规范化的输入输出数据结构定义，可以很好地维护接口，特别是业务较复杂、接口比较多的项目。
 - 通过`GoFrame`框架自动化接口文档生成特性，可以很方便地生成基于`OpenAPIv3`标准化的接口文档、`Swagger UI`展示页面，极大降低接口维护成本、提高服务间协作效率。
-
-> 页面: https://goframe.org/quick/api-doc

@@ -1,3 +1,17 @@
+---
+title: "日志组件-Context"
+url: "https://goframe.org/docs/core/glog-context"
+markdown_url: "https://goframe.org/docs/core/glog-context.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 日志组件"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细讲解`GoFrame`框架`glog`日志组件如何通过`Context`上下文变量实现日志打印（`v2+`版本`ctx`为必选参数）。重点介绍自定义`CtxKeys`配置，通过配置文件指定需要从`context.Context`中读取并输出的键名（如`RequestId`、`UserId`）。说明不能使用自定义类型作为Key的注意事项，内置支持`OpenTelemetry`标准的链路跟踪特性，以及Context会传递给自定义`Handler`。"
+keywords: ["GoFrame", "GoFrame框架", "glog", "日志组件", "Context", "CtxKeys", "日志输出", "OpenTelemetry", "链路跟踪", "Handler"]
+---
+
 # 日志组件-Context
 
 从`v2`版本开始，`glog`组件将`ctx`上下文变量作为日志打印的必需参数。
@@ -62,12 +76,14 @@ Stack:
 
 ### 日志示例
 
+![](https://goframe.org/markdown/d9b17863576dca859b0b13b98041130e.png)
+
 ## 传递给 `Handler`
 
-如果开发者自定义了日志对象的 `Handler`，那么每个日志打印传递的 `ctx` 上下文变量将会传递给 `Handler` 中。关于日志 `Handler` 的介绍请参考章节： [日志组件-Handler](https://goframe.org/docs/core/glog-handler.md)
+如果开发者自定义了日志对象的 `Handler`，那么每个日志打印传递的 `ctx` 上下文变量将会传递给 `Handler` 中。关于日志 `Handler` 的介绍请参考章节： [日志组件-Handler](https://goframe.org/docs/core/glog-handler)
 
 ## 链路跟踪支持
 
-`glog` 组件支持 `OpenTelemetry` 标准的链路跟踪特性，该支持是内置的，无需开发者做任何设置，具体请参考章节： [服务链路跟踪](https://goframe.org/docs/obs/tracing.md)
+`glog` 组件支持 `OpenTelemetry` 标准的链路跟踪特性，该支持是内置的，无需开发者做任何设置，具体请参考章节： [服务链路跟踪](https://goframe.org/docs/obs/tracing)
 
-> 页面: https://goframe.org/docs/core/glog-context
+![](https://goframe.org/markdown/a6ade54c58ba067b6be203a6e17b15e5.png)

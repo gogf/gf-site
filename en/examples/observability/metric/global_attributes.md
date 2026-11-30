@@ -1,4 +1,18 @@
-# Global Attributes
+---
+title: "Global Attributes"
+url: "https://goframe.org/en/examples/observability/metric/global_attributes"
+markdown_url: "https://goframe.org/en/examples/observability/metric/global_attributes.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / observability / metric / global_attributes"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates global metric attributes management in GoFrame using OpenTelemetry and Prometheus for consistent metric labeling. This example showcases global attribute configuration and management, automatic attribute application across all metrics, service-level metadata (service.name, service.version), environment identification attributes, consistent metric labeling, and attribute inheritance patterns. Features include centralized attribute management, automatic attribute propagation, semantic convention support, multi-tenancy labeling, deployment environment tags, and production-ready patterns. Ideal for implementing consistent metric labeling, managing service metadata, enabling metric aggregation across services, supporting multi-environment deployments, facilitating metric filtering and grouping, and establishing enterprise monitoring standards."
+keywords: ["metrics", "global attributes", "prometheus", "opentelemetry", "goframe"]
+---
+
+# Metric - Global Attributes Example
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/metric/global_attributes
 
@@ -54,7 +68,7 @@ The example showcases the following features:
    ```bash
    # Using curl
    curl http://localhost:8000/metrics
-
+   
    # Or open in browser
    http://localhost:8000/metrics
    ```
@@ -63,7 +77,7 @@ The example showcases the following features:
    ```text
    # HELP goframe_metric_demo_counter This is a simple demo for Counter usage
    goframe_metric_demo_counter{const_attr_1="1",global_attr_1="1"} 11
-
+   
    # HELP goframe_metric_demo_observable_counter This is a simple demo for ObservableCounter usage
    goframe_metric_demo_observable_counter{const_attr_2="2",global_attr_1="1"} 10
    ```
@@ -86,5 +100,3 @@ The example demonstrates:
 - Consider attribute cardinality impact
 - Default port is 8000
 - Metrics endpoint is at /metrics
-
-> Page: https://goframe.org/en/examples/observability/metric/global_attributes

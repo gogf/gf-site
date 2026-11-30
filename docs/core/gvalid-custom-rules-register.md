@@ -1,3 +1,17 @@
+---
+title: "自定义规则-规则注册"
+url: "https://goframe.org/docs/core/gvalid-custom-rules-register"
+markdown_url: "https://goframe.org/docs/core/gvalid-custom-rules-register.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据校验 / 数据校验-自定义规则"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "全面讲解`GoFrame`框架`gvalid`组件的自定义校验规则注册机制，包括规则函数定义、输入参数数据结构`RuleFuncInput`和`RuleFunc`类型说明。详细介绍全局规则和局部规则两种注册方式，内置`i18n`支持。提供两个实用示例：订单ID存在性校验和用户名唯一性校验，帮助开发者实现复杂的业务校验逻辑。"
+keywords: ["GoFrame", "GoFrame框架", "自定义规则", "数据校验", "规则注册", "全局校验规则", "局部校验规则", "i18n特性", "validation", "gvalid"]
+---
+
 # 自定义规则-规则注册
 
 ## 相关数据结构
@@ -33,11 +47,9 @@ type RuleFunc func(ctx context.Context, in RuleFuncInput) error
    - `Message`参数表示在校验失败后返回的校验错误提示信息。
    - `Value`参数表示被校验的数据值，注意类型是一个`*gvar.Var`泛型，因此您可以传递任意类型的参数。
    - `Data`参数表示校验时传递的参数，例如校验的是一个`map`或者`struct`时，往往在联合校验时有用。需要注意的是，这个值是运行时输入的，值可能是`nil`。
-
-**提示**
-
+:::tip
 自定义错误默认情况下已支持`i18n`特性，因此您只需要按照`gf.gvalid.rule.自定义规则名称`配置`i18n`转译信息即可，该信息在校验失败时会自动从`i18n`管理器获取后，通过`Message`参数传入给您注册的自定义校验方法中。
-
+:::
 ## 全局校验规则注册
 
 自定义规则分为两种：全局规则注册和局部规则注册。
@@ -61,11 +73,9 @@ func RegisterRuleByMap(m map[string]RuleFunc) {
 ```
 
 您需要按照`RuleFunc`类型的方法定义，实现一个您需要的校验方法，随后使用`RegisterRule`注册到`gvalid`模块中全局管理。该注册逻辑往往是在程序初始化时执行。该方法在对数据进行校验时将会被自动调用，方法返回`nil`表示校验通过，否则应当返回一个非空的`error`类型值。
-
-**注意**
-
+:::warning
 注意事项：自定义规则的注册方法不支持并发调用，您需要在程序启动时进行注册（例如在`boot`包中处理），无法在运行时动态注册，否则会产生并发安全问题。
-
+:::
 ### 示例1，订单ID存在校验
 
 在电商业务中，当我们对订单进行操作时，可以通过自定义规则校验给定的订单ID是否存在，因此我们可以注册一个 `order-exist` 的全局规则来实现。
@@ -278,5 +288,3 @@ func main() {
     fmt.Println(err)
 }
 ```
-
-> 页面: https://goframe.org/docs/core/gvalid-custom-rules-register

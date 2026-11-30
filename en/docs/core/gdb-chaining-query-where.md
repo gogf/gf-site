@@ -1,3 +1,17 @@
+---
+title: "Model Query - Where"
+url: "https://goframe.org/en/docs/core/gdb-chaining-query-where"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-query-where.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作 / ORM链式操作-数据查询"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "A detailed discussion of the various conditional query methods provided by the ORM component in the GoFrame framework, including ways to use methods like Where, WhereOr, Wheref, etc., and how they perform conditional grouping. Through examples, it demonstrates how to use these methods for complex database queries and explores the advantages of using primary key queries."
+keywords: ["GoFrame", "ORM", "query", "Where conditions", "condition queries", "database", "conditional methods", "Go language", "data processing", "GoFrame framework"]
+---
+
 # Model Query - Where
 
 The `ORM` component provides some commonly used conditional query methods, and the conditional methods support multiple data type inputs.
@@ -239,5 +253,3 @@ m := g.Model("auth")
 m.Where("status", g.Slice{}).Where("uid", 1).OmitEmpty().All()
 // SELECT * FROM `auth` WHERE `uid`=1
 ```
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-query-where

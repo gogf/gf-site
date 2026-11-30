@@ -1,11 +1,23 @@
+---
+title: "Type Conversion - Map"
+url: "https://goframe.org/en/docs/core/gconv-map"
+markdown_url: "https://goframe.org/en/docs/core/gconv-map.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Type Conversion"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use the gconv.Map method in the GoFrame framework for type conversion, including converting any map or struct/*struct type to a map[string]interface{} type. It supports property tags and custom tags, and can achieve recursive conversion through the MapDeep method to parse out the detailed structure of nested objects, suitable for multi-layer data processing."
+keywords: ["GoFrame", "Type Conversion", "Map Conversion", "GoFrame Framework", "Property Tags", "Recursive Conversion", "Custom Tags", "MapDeep", "struct Conversion", "gconv"]
+---
+
 # Type Conversion - Map
 
 `gconv.Map` supports converting any `map` or `struct`/ `*struct` type to the commonly used `map[string]interface{}` type. When the conversion parameter is of type `struct`/ `*struct`, it automatically recognizes the `c/gconv/json` tags of `struct`, and you can specify custom conversion tags and the priority of multiple tag parsing via the second parameter `tags` of the `Map` method. If the conversion fails, it returns `nil`.
-
-**Tip**
-
+:::tip
 Property Tags: When converting `struct`/ `*struct` types, it supports `c/gconv/json` property tags, as well as `-` and `omitempty` tag properties. When using the `-` tag property, it means that the property will not be converted. When using the `omitempty` tag property, it means that the conversion will not be performed when the property is empty (nil pointer, number `0`, string `""`, empty array `[]`, etc.). Please refer to the examples below for details.
-
+:::
 Common conversion methods:
 
 ```go
@@ -14,11 +26,9 @@ func MapDeep(value interface{}, tags ...string) map[string]interface{}
 ```
 
 Among them, `MapDeep` supports recursive conversion, which will recursively convert the `struct`/ `*struct` objects within the properties.
-
-**Tip**
-
+:::tip
 For more map-related conversion methods, please refer to the interface documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/util/gconv](https://pkg.go.dev/github.com/gogf/gf/v2/util/gconv)
-
+:::
 ## Basic Example
 
 ```go
@@ -213,5 +223,3 @@ map[string]interface {}
 ```
 
 Can you see the difference?
-
-> Page: https://goframe.org/en/docs/core/gconv-map

@@ -1,3 +1,17 @@
+---
+title: "Model Query - Group/Order"
+url: "https://goframe.org/en/docs/core/gdb-chaining-query-group-order-having"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-query-group-order-having.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作 / ORM链式操作-数据查询"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use GoFrame framework's ORM for query operations including grouping, sorting, and condition filtering. Implement data grouping with the Group method, sorting with the Order method, and condition filtering on query results with the Having method. Provides detailed code examples and method explanations to help users better master database operation skills."
+keywords: ["GoFrame", "GoFrame Framework", "ORM", "Group", "Order", "Having", "Sorting", "Group Query", "Condition Filter", "Database Query"]
+---
+
 # Model Query - Group/Order
 
 ## `Group/Order` Grouping and Sorting
@@ -47,5 +61,3 @@ g.Model("user").Fields("COUNT(*) total,age").Group("age").Having("total>100").Al
 // SELECT * FROM `student` ORDER BY class HAVING score>60
 g.Model("student").Order("class").Having("score>?", 60).All()
 ```
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-query-group-order-having

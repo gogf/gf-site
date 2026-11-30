@@ -1,8 +1,22 @@
+---
+title: "模板引擎-模板变量"
+url: "https://goframe.org/docs/core/gview-variable"
+markdown_url: "https://goframe.org/docs/core/gview-variable.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 模板引擎"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细讲解`GoFrame`框架模板引擎中如何使用自定义对象作为模板变量。介绍了在模板中访问对象属性和调用对象方法的语法规则，说明对象指针和对象变量在方法调用上的区别。通过完整代码示例展示了如何定义带方法的结构体、如何在模板中调用这些方法，以及模板变量的传递和解析过程。特别指出方法接收器类型（指针或值）对方法调用的影响，帮助开发者避免常见错误。"
+keywords: ["模板引擎", "模板变量", "自定义对象", "对象属性", "对象方法", "GoFrame", "GoFrame框架", "模板解析", "WebServer内置变量", "GoFrame教程"]
+---
+
 # 模板引擎-模板变量
 
 ## 内置变量
 
-`WebServer`内置变量请参考[数据返回-模板解析](https://goframe.org/docs/web/response-template.md)章节。
+`WebServer`内置变量请参考[数据返回-模板解析](https://goframe.org/docs/web/response-template)章节。
 
 ## 变量对象
 
@@ -49,5 +63,3 @@ func main() {
 ```
 Hello there, my name's John. This is test.
 ```
-
-> 页面: https://goframe.org/docs/core/gview-variable

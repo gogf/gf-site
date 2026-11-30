@@ -1,4 +1,18 @@
-# gRPC带数据库
+---
+title: "gRPC带数据库"
+url: "https://goframe.org/examples/observability/trace/grpc-with-db"
+markdown_url: "https://goframe.org/examples/observability/trace/grpc-with-db.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / observability / trace / grpc-with-db"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "演示在GoFrame中使用OpenTelemetry实现gRPC服务与数据库操作的全面分布式跟踪。本示例展示了从gRPC调用到数据库查询的端到端trace埋点、自动gRPC方法和数据库操作跟踪、RPC通信中的trace上下文传播、服务调用与数据库操作之间的span关系、与tracing集成的服务发现、以及分布式系统的性能监控。主要功能包括:全栈gRPC trace可见性、自动数据库查询埋点、服务网格可观测性、分布式事务跟踪、跨服务trace关联、生产级模式。非常适合监控微服务架构性能、调试分布式gRPC系统、优化数据库查询性能、确保服务网格环境的可观测性、以及构建企业级监控解决方案。通过本示例可以学习如何实现gRPC全链路跟踪、分布式系统性能优化、以及构建高可观测的微服务架构。"
+keywords: ["链路跟踪", "grpc", "数据库", "opentelemetry", "goframe"]
+---
+
+# 链路跟踪 - gRPC带数据库
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/trace/grpc-with-db
 
@@ -35,7 +49,6 @@ Github Source: https://github.com/gogf/examples/tree/main/observability/trace/gr
 ├── go.mod          # Go模块文件
 └── go.sum          # Go模块校验和
 ```
-
 
 ## 前置条件
 
@@ -82,7 +95,7 @@ Github Source: https://github.com/gogf/examples/tree/main/observability/trace/gr
    ```bash
    # macOS
    brew install protobuf
-
+   
    # 安装protoc-gen-go和protoc-gen-go-grpc
    go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
    go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
@@ -149,7 +162,7 @@ redis:
 
    // 初始化跟踪
    shutdown, err := otlpgrpc.Init(serviceName, endpoint, traceToken)
-
+   
    // 配置Redis作为ORM缓存适配器
    g.DB().GetCache().SetAdapter(gcache.NewAdapterRedis(g.Redis()))
    ```
@@ -166,5 +179,3 @@ redis:
    // 创建gRPC客户端
    client := user.NewUserClient(grpcx.Client.MustNewGrpcClientConn("demo"))
    ```
-
-> 页面: https://goframe.org/examples/observability/trace/grpc-with-db

@@ -1,4 +1,18 @@
-# User HTTP Service
+---
+title: "User HTTP Service"
+url: "https://goframe.org/en/examples/practices/user-http-service"
+markdown_url: "https://goframe.org/en/examples/practices/user-http-service.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / practices / user-http-service"
+published: "2026-02-11"
+updated: "2026-02-11"
+description: "Demonstrates an HTTP RESTful API-based user management service with registration, login, and logout functionality. Features Session management, middleware authentication, OpenAPI documentation, MySQL integration, and DAO pattern. Ideal for learning GoFrame web API development and authentication systems."
+keywords: ["http", "user", "service", "crud", "mysql", "dao", "goframe", "rest api", "authentication", "session", "middleware", "swagger", "openapi", "web service", "backend", "registration", "login", "authorization", "jwt", "user management", "api documentation"]
+---
+
+# User HTTP Service Practice
 
 Github Source: https://github.com/gogf/examples/tree/main/practices/user-http-service
 
@@ -467,5 +481,3 @@ This is a demonstration project. For production use, consider:
 - Implementing proper logging and monitoring
 - Adding input sanitization
 - Using JWT tokens for stateless authentication
-
-> Page: https://goframe.org/en/examples/practices/user-http-service

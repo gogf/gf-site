@@ -1,11 +1,23 @@
+---
+title: "Data Validation - Rules"
+url: "https://goframe.org/en/docs/core/gvalid-rules"
+markdown_url: "https://goframe.org/en/docs/core/gvalid-rules.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Data Validation"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Data validation rules and their applications in the GoFrame framework. The GoFrame framework comes with multiple commonly used validation rules, assisting developers in parameter validation and struct validation when processing data. The article provides a detailed explanation of how to use various validation rules in different scenarios, including required parameters, date formats, numeric ranges, enumeration validation, etc., offering developers a flexible validation mechanism."
+keywords: ["GoFrame", "data validation", "validation rules", "GoFrame framework", "validation logic", "format", "parameter validation", "built-in rules", "joint validation", "intelligent matching"]
+---
+
 # Data Validation - Rules
 
 The `GoFrame` framework's validation component comes with dozens of common validation rules. The validation component is one of the most frequently used core components by developers.
-
-**Info**
-
+:::info
 When the validation rules involve scenarios of joint validation, the **parameter name** associated in the rules will be automatically intelligently matched in a case-insensitive manner and ignoring special characters. In the following example codes, we use the common struct validation method, where the `v` tag in the struct property stands for `validation` abbreviation, used to set the validation specifications for that property.
-
+:::
 ## Modifier Rules
 
 Modifier rules have no validation logic themselves but modify the implementation logic of subsequent functional rules.
@@ -38,7 +50,6 @@ Modifier rules have no validation logic themselves but modify the implementation
         // output:
     }
     ```
-
 
 ### `bail`
 
@@ -75,7 +86,6 @@ Special attention is needed: If there are multiple validation rules for paramete
     }
     ```
 
-
 ### `foreach`
 
 - Format: `foreach`
@@ -104,7 +114,6 @@ Special attention is needed: If there are multiple validation rules for paramete
         // The Value2 value `4` is not in acceptable range: 1,2,3
     }
     ```
-
 
 ## Functional Rules
 
@@ -136,7 +145,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The Name field is required
     }
     ```
-
 
 ### `required-if`
 
@@ -201,7 +209,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `required-unless`
 
 - Format: `required-unless:field,value,...`
@@ -233,7 +240,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The WifeName field is required; The HusbandName field is required
     }
     ```
-
 
 ### `required-with`
 
@@ -268,7 +274,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `required-with-all`
 
 - Format: `required-with-all:field1,field2,...`
@@ -302,7 +307,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `required-without`
 
 - Format: `required-without:field1,field2,...`
@@ -335,7 +339,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `required-without-all`
 
 - Format: `required-without-all:field1,field2,...`
@@ -366,7 +369,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The HusbandName field is required
     }
     ```
-
 
 ### `date`
 
@@ -405,7 +407,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `datetime`
 
 - Format: `datetime`
@@ -441,11 +442,10 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `date-format`
 
 - Format: `date-format:format`
-- Description: Checks whether the date is in the specified date/time format, with the `format` parameter in `gtime` date format (can include date and time), format description refer to section: [Time](https://goframe.org/en/docs/components/os-gtime.md)
+- Description: Checks whether the date is in the specified date/time format, with the `format` parameter in `gtime` date format (can include date and time), format description refer to section: [Time](https://goframe.org/en/docs/components/os-gtime)
 - Example: `date-format:Y-m-d H:i:s`
 
     ```go
@@ -476,13 +476,12 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `before`
 
 - Format: `before:field`
 - Description: Checks whether the given date/time is before the date/time of the specified field.
 - Version: Framework version `>=v2.2.0`
-
+  
     ```go
     func Example_Rule_Before() {
         type BizReq struct {
@@ -506,7 +505,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The Time2 value `2022-09-03` must be before field Time3 value `2022-09-03`
     }
     ```
-
 
 ### `before-equal`
 
@@ -538,7 +536,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `after`
 
 - Format: `after:field`
@@ -569,7 +566,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `after-equal`
 
 - Format: `after-equal:field`
@@ -599,7 +595,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The Time2 value `2022-09-01` must be after or equal to field Time1 value `2022-09-02`
     }
     ```
-
 
 ### `array`
 
@@ -633,11 +628,10 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `enums`
 
 - Format: `enums`
-- Description: Validates whether the submitted parameter is within the enum values of the field type. This rule needs to be used in conjunction with the `gf gen enums` command, for more details refer to: [Enums Maintenance](https://goframe.org/en/docs/cli/gen-enums.md)
+- Description: Validates whether the submitted parameter is within the enum values of the field type. This rule needs to be used in conjunction with the `gf gen enums` command, for more details refer to: [Enums Maintenance](https://goframe.org/en/docs/cli/gen-enums)
 
     ```go
     func ExampleRule_Enums() {
@@ -668,7 +662,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The Status value `Pending` should be in enums of: ["Running","Offline"]
     }
     ```
-
 
 ### `email`
 
@@ -702,7 +695,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The MailAddr4 value `gf#goframe.org` is not a valid email address
     }
     ```
-
 
 ### `phone`
 
@@ -738,7 +730,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `phone-loose`
 
 - Format: `phone`
@@ -772,7 +763,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `telephone`
 
 - Format: `telephone`
@@ -805,7 +795,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The Telephone4 value `775421451` is not a valid telephone number
     }
     ```
-
 
 ### `passport`
 
@@ -841,7 +830,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `password`
 
 - Format: `password`
@@ -869,7 +857,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The Password2 value `gofra` is not a valid password format
     }
     ```
-
 
 ### `password2`
 
@@ -905,7 +892,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `password3`
 
 - Format: `password3`
@@ -936,7 +922,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The Password3 value `Goframe123` is not a valid password format
     }
     ```
-
 
 ### `postcode`
 
@@ -969,7 +954,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `resident-id`
 
 - Format: resident-id
@@ -996,7 +980,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `bank-card`
 
 - Format: `bank-card`
@@ -1022,7 +1005,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The BankCard1 value `6225760079930218` is not a valid bank card number
     }
     ```
-
 
 ### `qq`
 
@@ -1054,7 +1036,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The QQ3 value `514258412a` is not a valid QQ number
     }
     ```
-
 
 ### `ip`
 
@@ -1089,7 +1070,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `ipv4`
 
 - Format: `ipv4`
@@ -1117,7 +1097,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The IP2 value `520.255.255.255` is not a valid IPv4 address
     }
     ```
-
 
 ### `ipv6`
 
@@ -1147,7 +1126,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `mac`
 
 - Format: `mac`
@@ -1175,7 +1153,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The Mac2 value `Z0-CC-6A-D6-B1-1A` is not a valid MAC address
     }
     ```
-
 
 ### `url`
 
@@ -1207,7 +1184,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The URL3 value `ws://goframe.org` is not a valid URL address
     }
     ```
-
 
 ### `domain`
 
@@ -1243,7 +1219,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `size`
 
 - Format: `size:size`
@@ -1271,7 +1246,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The Size2 value `goframe` length must be 5
     }
     ```
-
 
 ### `length`
 
@@ -1301,7 +1275,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `min-length`
 
 - Format: `min-length:min`
@@ -1330,7 +1303,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `max-length`
 
 - Format: `max-length:max`
@@ -1358,7 +1330,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The MaxLength2 value `goframe` length must be equal or lesser than 5
     }
     ```
-
 
 ### `between`
 
@@ -1393,7 +1364,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `min`
 
 - Format: `min:min`
@@ -1426,7 +1396,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The Score1 value `9.8` must be equal or greater than 10
     }
     ```
-
 
 ### `max`
 
@@ -1461,7 +1430,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `json`
 
 - Format: `json`
@@ -1489,7 +1457,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The JSON2 value `{"name":"goframe","author":"郭强","test"}` is not a valid JSON string
     }
     ```
-
 
 ### `integer`
 
@@ -1522,7 +1489,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `float`
 
 - Format: `float`
@@ -1552,7 +1518,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The Str value `goframe` is invalid
     }
     ```
-
 
 ### `boolean`
 
@@ -1591,7 +1556,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `same`
 
 - Format: `same:field`
@@ -1621,7 +1585,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The Password value `goframe.org` must be the same as field Password2
     }
     ```
-
 
 ### `different`
 
@@ -1653,7 +1616,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `eq`
 
 - Format: `eq:field`
@@ -1683,7 +1645,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The Password value `goframe.org` must be equal to field Password2 value `goframe.net`
     }
     ```
-
 
 ### `not-eq`
 
@@ -1715,7 +1676,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `gt`
 
 - Format: `gt:field`
@@ -1745,7 +1705,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The Value2 value `1` must be greater than field Value1 value `1`
     }
     ```
-
 
 ### `gte`
 
@@ -1777,7 +1736,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `lt`
 
 - Format: `lt:field`
@@ -1807,7 +1765,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The Value3 value `2` must be lesser than field Value1 value `2`
     }
     ```
-
 
 ### `lte`
 
@@ -1839,7 +1796,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `in`
 
 - Format: `in:value1,value2,...`
@@ -1869,7 +1825,6 @@ Functional rules implement specific validation logic, with the framework providi
         // The Gender value `3` is not in acceptable range: 0,1,2
     }
     ```
-
 
 ### `not-in`
 
@@ -1901,7 +1856,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `regex`
 
 - Format: `regex:pattern`
@@ -1932,7 +1886,6 @@ Functional rules implement specific validation logic, with the framework providi
     }
     ```
 
-
 ### `not-regex`
 
 - Format: `not-regex:pattern`
@@ -1960,5 +1913,3 @@ Functional rules implement specific validation logic, with the framework providi
         // The Regex2 value `1234` should not be in regex of: \d{4}
     }
     ```
-
-> Page: https://goframe.org/en/docs/core/gvalid-rules

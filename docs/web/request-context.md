@@ -1,3 +1,17 @@
+---
+title: "请求输入-Context"
+url: "https://goframe.org/docs/web/request-context"
+markdown_url: "https://goframe.org/docs/web/request-context.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 请求输入"
+published: "2024-10-21"
+updated: "2024-11-23"
+description: "在GoFrame框架中使用Context对象处理请求流程中的上下文变量共享。通过提供必要的方法，开发者可以在请求开始时设置自定义变量，并在后续的处理中访问它们。此外，本文包含了如何集成第三方组件以增强功能的示例代码和详细步骤。"
+keywords: ["GoFrame", "GoFrame框架", "请求上下文", "Context对象", "上下文变量", "中间件", "路由服务", "模块方法", "context.Context接口", "Golang"]
+---
+
 # 请求输入-Context
 
 ## 基本介绍
@@ -103,5 +117,3 @@ func main() {
 ```text
 HBm876TFCde435Tgf
 ```
-
-> 页面: https://goframe.org/docs/web/request-context

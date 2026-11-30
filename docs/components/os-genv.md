@@ -1,3 +1,17 @@
+---
+title: "环境变量-genv"
+url: "https://goframe.org/docs/components/os-genv"
+markdown_url: "https://goframe.org/docs/components/os-genv.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "GoFrame框架中的genv环境变量管理组件，包括如何批量设置环境变量，以及如何通过命令行选项获取环境变量。当某个环境变量不存在时，支持从命令行选项读取。此外，还涵盖了环境变量的添加、删除、及其命名转换规则等内容。"
+keywords: ["GoFrame", "环境变量管理", "genv", "SetMap", "GetWithCmd", "GoFrame框架", "环境变量设置", "命令行选项", "删除环境变量", "批量设置环境变量"]
+---
+
 # 环境变量-genv
 
 环境变量管理组件。
@@ -104,5 +118,3 @@ func Build(m map[string]string) []string
 ```
 
 该方法将 `map` 的参数以数组的形式构建并且返回。
-
-> 页面: https://goframe.org/docs/components/os-genv

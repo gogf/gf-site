@@ -1,3 +1,17 @@
+---
+title: "Model Query - Methods"
+url: "https://goframe.org/en/docs/core/gdb-chaining-query-all-one-array-value-count"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-query-all-one-array-value-count.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作 / ORM链式操作-数据查询"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Five common data query methods in the GoFrame framework: All, One, Array, Value, and Count. These methods allow you to easily retrieve multiple or single records from the database and support direct input of conditional parameters. Through example code, you'll learn how to efficiently perform database operations in GoFrame."
+keywords: ["GoFrame", "GoFrame Framework", "ORM", "Data Query", "All Method", "One Method", "Array Method", "Value Method", "Count Method", "CountColumn Method"]
+---
+
 # Model Query - Methods
 
 ## Introduction
@@ -40,5 +54,3 @@ Model("user").Fields("name").Where("uid", 1).Value()
 // SELECT COUNT(1) FROM `user` WHERE `status` IN(1,2,3)
 Model("user").Where("status", g.Slice{1,2,3}).Count()
 ```
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-query-all-one-array-value-count

@@ -1,3 +1,17 @@
+---
+title: "定时器-基本使用"
+url: "https://goframe.org/docs/components/os-gtimer-example"
+markdown_url: "https://goframe.org/docs/components/os-gtimer-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关 / 定时器-gtimer"
+published: "2024-10-21"
+updated: "2024-11-13"
+description: "在GoFrame框架中使用定时器组件，包括基本使用、单例任务、延迟任务以及通过SetTimeout和SetInterval方法进行定时操作。详细讲解了这些定时任务的实现方式和执行结果，并展示了如何使用Exit方法退出定时任务。"
+keywords: ["定时器", "基本使用", "单例任务", "延迟任务", "SetTimeout", "SetInterval", "任务退出", "GoFrame", "GoFrame框架", "gtimer"]
+---
+
 # 定时器-基本使用
 
 ## 基本示例
@@ -213,5 +227,3 @@ func main() {
 ```
 exit: 2021-05-27 13:31:24
 ```
-
-> 页面: https://goframe.org/docs/components/os-gtimer-example

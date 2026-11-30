@@ -1,9 +1,22 @@
+---
+title: "缓存管理-方法介绍"
+url: "https://goframe.org/docs/core/gcache-funcs"
+markdown_url: "https://goframe.org/docs/core/gcache-funcs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 缓存管理"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "全面介绍`GoFrame`框架缓存管理组件`gcache`的常用方法。详细讲解`Set`用于设置键值对缓存，`SetAdapter`用于更改底层适配器，`SetIfNotExist`用于条件性写入，`SetMap`用于批量设置等功能。每个方法都提供了完整的函数签名和实际代码示例，帮助开发者理解如何使用这些方法进行高效的缓存管理操作。文档包括各种场景下的使用示例和输出结果，便于开发者快速掌握。"
+keywords: ["GoFrame", "缓存管理", "数据存储", "方法介绍", "高效缓存", "Go语言", "接口实现", "缓存适配器", "数据处理", "缓存更新"]
+---
+
 # 缓存管理-方法介绍
 
-**提示**
-
+:::tip
 以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： [https://pkg.go.dev/github.com/gogf/gf/v2/os/gcache](https://pkg.go.dev/github.com/gogf/gf/v2/os/gcache)
-
+:::
 ## `Set`
 
 - 说明：使用`key-value`键值对设置缓存，键值可以是任意类型。
@@ -12,7 +25,6 @@
 ```go
 Set(ctx context.Context, key interface{}, value interface{}, duration time.Duration) error
 ```
-
 
 - 示例：将`slice`切片设置到键名`k1`的缓存中。
 
@@ -26,7 +38,6 @@ func ExampleCache_Set() {
       // [1,2,3,4,5,6,7,8,9] <nil>
 }
 ```
-
 
 ## `SetAdapter`
 
@@ -51,7 +62,6 @@ func ExampleCache_SetAdapters() {
       // [1,2,3,4,5,6,7,8,9] <nil>
 }
 ```
-
 
 ## `SetIfNotExist`
 
@@ -97,7 +107,6 @@ func ExampleCache_SetIfNotExist() {
 }
 ```
 
-
 ## `SetMap`
 
 - 说明: 批量设置键值对，输入参数类型为 `map[interface{}]interface{}`。
@@ -132,7 +141,6 @@ func ExampleCache_SetMap() {
 }
 ```
 
-
 ## `Size`
 
 - 说明: `Size` 返回缓存中的 `项数`。
@@ -161,7 +169,6 @@ func ExampleCache_Size() {
       // 10
 }
 ```
-
 
 ## `Update`
 
@@ -211,7 +218,6 @@ func ExampleCache_Update() {
 }
 ```
 
-
 ## `UpdateExpire`
 
 - 说明: `UpdateExpire` 更新 `key` 的过期时间并返回旧的 `过期时间值`。如果缓存中不存在 `key`，则返回 `-1`。
@@ -241,7 +247,6 @@ func ExampleCache_UpdateExpire() {
 }
 ```
 
-
 ## `Values`
 
 - 说明: 通过 `Values` 获取缓存中的所有值，以切片方式返回。
@@ -267,7 +272,6 @@ func ExampleCache_Values() {
       // [map[k1:v1 k2:v2]]
 }
 ```
-
 
 ## `Close`
 
@@ -301,7 +305,6 @@ func ExampleCache_Close() {
 }
 ```
 
-
 ## `Contains`
 
 - 说明: 如果缓存中存在指定的 `key`，则 `Contains` 返回 `true`，否则返回 `false`。
@@ -333,7 +336,6 @@ func ExampleCache_Contains() {
 }
 ```
 
-
 ## `Data`
 
 - 说明: 数据以 `map` 类型返回缓存中所有 `键值对('key':'value')` 的拷贝。
@@ -360,7 +362,6 @@ func ExampleCache_Data() {
 }
 ```
 
-
 ## `Get`
 
 - 说明: `Get` 检索并返回给定 `key` 的关联值。如果它不存在、值为零或已过期，则返回 `nil`。
@@ -385,7 +386,6 @@ func ExampleCache_Get() {
       // v1
 }
 ```
-
 
 ## `GetExpire`
 
@@ -413,7 +413,6 @@ func ExampleCache_GetExpire() {
 }
 ```
 
-
 ## `GetOrSet`
 
 - 说明: 检索并返回 `key` 的值，或者设置 `key-value` 对，如果缓存中不存在 `key`，则直接设置。
@@ -440,7 +439,6 @@ func ExampleCache_GetOrSet() {
       // v
 }
 ```
-
 
 ## `GetOrSetFunc`
 
@@ -473,7 +471,6 @@ func ExampleCache_GetOrSetFunc() {
       // v1
 }
 ```
-
 
 ## `GetOrSetFuncLock`
 
@@ -510,7 +507,6 @@ func ExampleCache_GetOrSetFuncLock() {
 }
 ```
 
-
 ## `Keys`
 
 - 说明: 缓存中所有的 `key` 所有键名并以 `切片格式(Slice)` 返回。
@@ -536,7 +532,6 @@ func ExampleCache_Keys() {
       // [k1]
 }
 ```
-
 
 ## `KeyStrings`
 
@@ -570,7 +565,6 @@ func ExampleCache_KeyStrings() {
 }
 ```
 
-
 ## `Remove`
 
 - 说明: 移除从缓存中 `删除一个或多个键`，并返回最后一个删除的键值。
@@ -597,7 +591,6 @@ func ExampleCache_Remove() {
       // map[k2:v2]
 }
 ```
-
 
 ## `Removes`
 
@@ -629,7 +622,6 @@ func ExampleCache_Removes() {
 }
 ```
 
-
 ## `Clear`
 
 - 说明: 清除 `所有缓存`。
@@ -656,7 +648,6 @@ func ExampleCache_Clear() {
       // map[]
 }
 ```
-
 
 ## `MustGet`
 
@@ -692,7 +683,6 @@ func ExampleCache_MustGet() {
       //
 }
 ```
-
 
 ## `MustGetOrSet`
 
@@ -732,7 +722,6 @@ func ExampleCache_MustGetOrSet() {
 }
 ```
 
-
 ## `MustGetOrSetFunc`
 
 - 说明: 检索并返回 `key` 的值，如果 `key` 对应的值不存在则使用函数 `func` 的结果设置 `key`，如果缓存中存在 `key`，则返回其结果。如果 `err` 返回不为空则会 `panic(err)`。
@@ -771,7 +760,6 @@ func ExampleCache_MustGetOrSetFunc() {
       //
 }
 ```
-
 
 ## `MustGetOrSetFuncLock`
 
@@ -813,7 +801,6 @@ func ExampleCache_MustGetOrSetFuncLock() {
 }
 ```
 
-
 ## `MustContains`
 
 - 说明: 如果缓存中存在指定的 `key`，则 `Contains` 返回 `true`，否则返回 `false`。如果 `err` 返回不为空则会 `panic(err)`。
@@ -854,7 +841,6 @@ func ExampleCache_MustContains() {
 }
 ```
 
-
 ## `MustGetExpire`
 
 - 说明:  `MustGetExpire` 检索并返回缓存中 `key` 的过期时间。注意，如果 `key` 为永不过期，则返回 `0`。如果缓存中不存在 `key`，则返回 `-1`，如果 `err` 返回不为空则会 `panic(err)`。
@@ -887,7 +873,6 @@ func ExampleCache_MustGetExpire() {
       // 10s
 }
 ```
-
 
 ## `MustSize`
 
@@ -923,7 +908,6 @@ func ExampleCache_MustSize() {
       // 10
 }
 ```
-
 
 ## `MustData`
 
@@ -962,7 +946,6 @@ func ExampleCache_MustData() {
 }
 ```
 
-
 ## `MustKeys`
 
 - 说明: `MustKeys` 以 `(slice)切片` 的形式返回缓存中的所有键，如果 `err` 返回不为空则会 `panic(err)`。
@@ -995,7 +978,6 @@ func ExampleCache_MustKeys() {
 
 }
 ```
-
 
 ## `MustKeyStrings`
 
@@ -1030,7 +1012,6 @@ func ExampleCache_MustKeyStrings() {
 }
 ```
 
-
 ## `MustValues`
 
 - 说明: `MustValues` 以 `(slice)切片` 的形式返回缓存中的所有值，如果 `err` 返回不为空则会 `panic(err)`。
@@ -1063,5 +1044,3 @@ func ExampleCache_MustValues() {
       // [v1]
 }
 ```
-
-> 页面: https://goframe.org/docs/core/gcache-funcs

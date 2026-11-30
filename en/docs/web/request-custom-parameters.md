@@ -1,11 +1,23 @@
+---
+title: "Request - Custom Parameters"
+url: "https://goframe.org/en/docs/web/request-custom-parameters"
+markdown_url: "https://goframe.org/en/docs/web/request-custom-parameters.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Request Input"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Set and retrieve custom request parameters in the GoFrame framework. Custom variables have the highest priority and can override client-submitted parameters, making them suitable for variable sharing throughout the request process. This tutorial also provides real code examples demonstrating how to use the SetParam and GetParam methods within middleware to manage request parameters."
+keywords: ["custom parameters", "request variables", "parameter override", "GoFrame", "variable sharing", "middleware", "SetParam", "GetParam", "request handling", "GoFrame framework"]
+---
+
 # Request - Custom Parameters
 
 Developers can customize some variables in the request, with custom variables having the highest priority, able to override the originally submitted client parameters.
-
-**Tip**
-
+:::tip
 Custom variables can often be used for variable sharing throughout the request process, but it is important to note that these variables become part of the request parameters and are publicly exposed to the execution flow of the business.
-
+:::
 Method list:
 
 ```go
@@ -66,5 +78,3 @@ set name
 set site
 GoFrame: https://goframe.org
 ```
-
-> Page: https://goframe.org/en/docs/web/request-custom-parameters

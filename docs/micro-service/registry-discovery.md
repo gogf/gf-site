@@ -1,3 +1,17 @@
+---
+title: "服务注册发现"
+url: "https://goframe.org/docs/micro-service/registry-discovery"
+markdown_url: "https://goframe.org/docs/micro-service/registry-discovery.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "微服务开发"
+category: "微服务开发"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "全面介绍GoFrame框架微服务架构中服务注册发现组件的使用方法和实现机制。详细讲解由gsvc组件管理的服务注册发现接口定义和社区实现，包括etcd、zookeeper、polaris、consul、nacos等多种主流注册中心的集成方式。通过HTTP和gRPC两种协议的完整示例，演示如何配置和使用服务注册发现功能，实现微服务的自动注册、服务发现和动态路由。阐述注册发现组件的启用方式、全局设置方法以及与框架各组件的协作机制，帮助开发者构建高可用、可扩展的分布式微服务系统。"
+keywords: ["GoFrame框架", "服务注册", "服务发现", "微服务架构", "gsvc组件", "etcd", "zookeeper", "polaris", "consul", "nacos", "灵活性", "可扩展性", "服务治理"]
+---
+
 # 服务注册发现
 
 ## 基本介绍
@@ -122,10 +136,9 @@ $ go run client.go
 
 ### `GRPC`
 
-**注意**
-
+:::warning
 对于 `gRPC` 协议，必须使用 `grpcx.Resolver` 模块来设置服务注册发现组件。当服务端在 `config.yaml` 中没有设置 `grpc.name` 时，默认服务名称为 `default`。
-
+:::
 `server.go`
 
 代码中的 `etcd.New` 方法通过社区组件创建一个 `gsvc.Registry` 接口的实现对象，然后通过 `grpcx.Resolver.Register` 方法设置为全局的 `gRPC` 注册发现组件。
@@ -212,5 +225,3 @@ $ go run client.go
 2023-03-15 21:07:04.953 [DEBU] client conn updated with addresses [{"Addr":"10.35.12.81:61978","ServerName":"demo","Attributes":{},"BalancerAttributes":null,"Type":0,"Metadata":null}]
 2023-03-15 21:07:04.955 [DEBU] {08f0aead94994c1731591d2b653ddc18} Response: Hello World
 ```
-
-> 页面: https://goframe.org/docs/micro-service/registry-discovery

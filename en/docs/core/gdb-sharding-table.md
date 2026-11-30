@@ -1,3 +1,17 @@
+---
+title: "ORM Sharding - Table Sharding"
+url: "https://goframe.org/en/docs/core/gdb-sharding-table"
+markdown_url: "https://goframe.org/en/docs/core/gdb-sharding-table.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM分库分表"
+published: "2025-03-17"
+updated: "2025-03-17"
+description: "GoFrame ORM Table Sharding provides a simple and efficient table partitioning feature, supporting custom sharding rules to easily handle large data volume scenarios."
+keywords: ["Table Sharding", "Horizontal Sharding", "Table Partitioning", "sharding", "table sharding"]
+---
+
 # ORM Sharding - Table Sharding
 
 ## Basic Introduction
@@ -278,12 +292,10 @@ model := db.Model("log").Hook(gdb.HookHandler{
 })
 ```
 
-For more information about the `Hook` feature, please refer to the chapter: [ORM Chain Operations-Hook Feature](https://goframe.org/en/docs/core/gdb-chaining-hook.md)
+For more information about the `Hook` feature, please refer to the chapter: [ORM Chain Operations-Hook Feature](https://goframe.org/en/docs/core/gdb-chaining-hook)
 
 ## Conclusion
 
 The table sharding feature of `GoFrame ORM` provides a simple yet powerful data partitioning solution suitable for handling large-scale data scenarios. By properly configuring sharding strategies, you can significantly improve system performance and scalability. Whether using the built-in default sharding rules or implementing custom sharding logic, `GoFrame` provides flexible API support.
 
 In practical applications, it is recommended to choose appropriate sharding keys and strategies based on business characteristics, and pay attention to handling cross-shard queries and transaction issues.
-
-> Page: https://goframe.org/en/docs/core/gdb-sharding-table

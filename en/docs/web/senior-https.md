@@ -1,3 +1,17 @@
+---
+title: "HTTPS & TLS"
+url: "https://goframe.org/en/docs/web/senior-https"
+markdown_url: "https://goframe.org/en/docs/web/senior-https.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Advanced Features"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Build an HTTPS service using the GoFrame framework, including preparation, example code, and how to obtain a free SSL certificate via Let's Encrypt. Additionally, it discusses methods to support both HTTP and HTTPS access protocols under the same WebServer, ensuring your application is more secure."
+keywords: ["GoFrame", "HTTPS", "TLS", "WebServer", "Certbot", "Let’s Encrypt", "SSL证书", "ghttp", "自动续期", "证书生成"]
+---
+
 # HTTPS & TLS
 
 ## HTTPS Service
@@ -96,9 +110,15 @@ func main() {
 
 As you can see, we directly pass the addresses of the previously generated certificate and key files to `EnableHTTPS`, and set the HTTPS service port using `s.SetPort(8199)`. Of course, we can also use `s.SetHTTPSPort(8199)` to achieve this. In a single service, there is no difference between the two, but when `WebServer` needs to support both `HTTP` and `HTTPS` services simultaneously, their roles are different. We will introduce this feature later. Afterward, we visit the page [https://127.0.0.1:8199/](https://127.0.0.1:8199/) to see the effect:
 
+![](https://goframe.org/markdown/5dc4bd89fa1808fd5bd803fbb51d8436.png)
+
 You can see the browser gives a prompt, mainly because the certificate we generated is private, not provided by a third-party trusted company. Browsers usually come with some third-party trusted HTTPS certificate authorities. HTTPS certificates provided by these authorities are considered authoritative and trustworthy by the browser, which is why this prompt does not appear. Generally, this kind of third-party trusted authority certificate cost ranges from a few thousand to tens of thousands of RMB per year. Interested friends can learn more through search engines.
 
+![](https://goframe.org/markdown/cf2c20d3a4af3e5f3efe850b5fa89bc1.png)
+
 Here, we directly click `Advanced`, then click `Proceed to 127.0.0.1 (unsafe)`, and finally, you can see the expected result output on the page:
+
+![](https://goframe.org/markdown/725593f084b193851698d89a35a2bc40.png)
 
 ## Support for `HTTPS` and `HTTP`
 
@@ -256,5 +276,3 @@ To prevent potential failures of the `certbot renew` command leading to `nginx` 
 0 3 * * * service nginx stop && certbot renew --quiet --renew-hook "service nginx start"
 5 3 * * * service nginx start
 ```
-
-> Page: https://goframe.org/en/docs/web/senior-https

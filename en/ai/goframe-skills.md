@@ -1,3 +1,17 @@
+---
+title: "GoFrame Skills"
+url: "https://goframe.org/en/ai/goframe-skills"
+markdown_url: "https://goframe.org/en/ai/goframe-skills.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "AI Assisted Development"
+category: "AI Assisted Development / vibe-coding"
+published: "2026-02-28"
+updated: "2026-02-28"
+description: "GoFrame Skills is a curated AI skill set tailored specifically for the GoFrame framework, enabling AI editors to deeply understand GoFrame conventions and best practices so they can generate high-quality, production-ready code. This guide covers how to install and update GoFrame Skills, which mainstream AI editors are supported, and common usage scenarios such as code generation, code optimization, and problem-solving — helping developers significantly boost their GoFrame project development efficiency."
+keywords: ["GoFrame", "Skills", "AI programming", "AI editor", "code generation", "code optimization", "problem solving", "Claude Code", "Cursor", "GitHub Copilot", "Windsurf", "Cline", "Continue", "OpenCode", "Codex", "agent-skills", "npx skills", "installation", "update", "best practices"]
+---
+
 # GoFrame Skills
 
 ## About GoFrame Skills
@@ -8,9 +22,9 @@
 - **Rich real-world examples**: Includes code examples for various project types such as `HTTP` services and `gRPC` microservices, helping developers get up to speed quickly.
 - **`AI`-driven development**: Empowers `AI` to deeply understand `GoFrame` conventions and best practices, generating code that adheres to framework standards.
 
-**Info**: Note
-
+:::info Note
 `GoFrame Skills` is currently in `Beta`. Contributions via [Issues](https://github.com/gogf/skills/issues) and [Pull Requests](https://github.com/gogf/skills/pulls) are warmly welcome.
+:::
 
 ## Supported AI Editors
 
@@ -143,5 +157,3 @@ using GoFrame's recommended testing approach and covering both the happy path an
 - `GoFrame Skills` repository: [https://github.com/gogf/skills](https://github.com/gogf/skills)
 - General `skills` installation tool: [https://github.com/vercel-labs/skills](https://github.com/vercel-labs/skills)
 - Supported editors list: [Supported Agents](https://github.com/vercel-labs/skills?tab=readme-ov-file#supported-agents)
-
-> Page: https://goframe.org/en/ai/goframe-skills

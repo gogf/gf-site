@@ -1,3 +1,17 @@
+---
+title: "Deployment - Container"
+url: "https://goframe.org/en/docs/deploy/container"
+markdown_url: "https://goframe.org/en/docs/deploy/container.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Deployment"
+category: "Deployment"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Deploy Golang applications using Dockerization, exploring cross-compilation technology, and how to build and distribute Docker images on Alpine images. In enterprise environments, it's recommended to combine with Kubernetes or Docker Swarm for container orchestration to improve system scalability and reliability."
+keywords: ["container deployment", "docker", "golang", "cross-compilation", "static compilation", "alpine", "Dockerfile", "image distribution", "kubernetes", "docker swarm"]
+---
+
 # Deployment - Container
 
 Container deployment refers to deploying Golang applications using Dockerization, the most popular and recommended deployment method in the cloud service era.
@@ -78,5 +92,3 @@ In enterprise-level production environments, Docker containers often need to be 
 
 - [https://kubernetes.io/](https://kubernetes.io/)
 - [https://docs.docker.com/swarm/](https://docs.docker.com/swarm/)
-
-> Page: https://goframe.org/en/docs/deploy/container

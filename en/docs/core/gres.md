@@ -1,3 +1,17 @@
+---
+title: "Resource"
+url: "https://goframe.org/en/docs/core/gres"
+markdown_url: "https://goframe.org/en/docs/core/gres.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Resource Management"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "Resource management through the GoFrame framework, which packages any file or directory into a Golang source file for efficient memory operations. Resource files support custom encryption, decryption, and compression, making file operations quicker as they can serve as standalone binary resource files."
+keywords: ["Resource Management", "GoFrame", "GoFrame Framework", "Golang", "File Management", "Memory Operations", "Binary Resources", "IO Efficiency", "embed.FS", "Engineering Management"]
+---
+
 # Resource
 
 ## Introduction
@@ -30,18 +44,16 @@ The `gres` resource management component has the following notable features:
 
 ## Comparison with `embed.FS`
 
-Starting from `Golang v1.16`, the official release provides a static file embedding feature `embed.FS`. The overall underlying design is similar to the `gres` component, with comparable compression rates and execution efficiency, although there are significant differences in usage design and engineering management. The `GoFrame` resource management component is more feature-rich, and the core components of the framework have been fully integrated with the `gres` resource management component. Under GoFrame's standard engineering management, developers can seamlessly use the resource management features without being aware of them. For details, see the chapter [Resource - Best Practices](https://goframe.org/en/docs/core/gres-practice.md).
+Starting from `Golang v1.16`, the official release provides a static file embedding feature `embed.FS`. The overall underlying design is similar to the `gres` component, with comparable compression rates and execution efficiency, although there are significant differences in usage design and engineering management. The `GoFrame` resource management component is more feature-rich, and the core components of the framework have been fully integrated with the `gres` resource management component. Under GoFrame's standard engineering management, developers can seamlessly use the resource management features without being aware of them. For details, see the chapter [Resource - Best Practices](https://goframe.org/en/docs/core/gres-practice).
 
 In the future, the GoFrame base framework will not consider built-in support for the `embed.FS` component. `embed.FS` and the `gres` component can be independently used without affecting each other.
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [Resource - Packing With Tool](https://goframe.org/en/docs/core/gres-pack-using-cli.md)
-- [Resource - Packing With Method](https://goframe.org/en/docs/core/gres-pack-using-funcs.md)
-- [Resource - Methods](https://goframe.org/en/docs/core/gres-funcs.md)
-- [Resource - Examples](https://goframe.org/en/docs/core/gres-example.md)
-- [Resource - Best Practices](https://goframe.org/en/docs/core/gres-practice.md)
-
-> Page: https://goframe.org/en/docs/core/gres
+- [Resource - Packing With Tool](https://goframe.org/en/docs/core/gres-pack-using-cli.md): Use the gf command line tool in the GoFrame framework for resource packaging. The gf pack command can package the…
+- [Resource - Packing With Method](https://goframe.org/en/docs/core/gres-pack-using-funcs.md): Resource management and method packing using the GoFrame framework. Implement custom methods for packaging and…
+- [Resource - Methods](https://goframe.org/en/docs/core/gres-funcs.md): Methods for resource management in the GoFrame framework, including how to add resources, load resource files, get…
+- [Resource - Examples](https://goframe.org/en/docs/core/gres-example.md): An example of resource management using the GoFrame framework, demonstrating its application in the static service of a…
+- [Resource - Best Practices](https://goframe.org/en/docs/core/gres-practice.md): Best practices for resource management in the GoFrame framework. By using the engineering directory structure and CLI…

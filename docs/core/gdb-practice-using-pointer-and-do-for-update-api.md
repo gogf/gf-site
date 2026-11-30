@@ -1,3 +1,17 @@
+---
+title: "利用指针属性和do对象实现灵活的修改接口"
+url: "https://goframe.org/docs/core/gdb-practice-using-pointer-and-do-for-update-api"
+markdown_url: "https://goframe.org/docs/core/gdb-practice-using-pointer-and-do-for-update-api.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM最佳实践"
+published: "2024-10-21"
+updated: "2024-12-24"
+description: "利用GoFrame框架中的指针和do对象实现灵活的修改接口API。通过指针类型的属性参数和do对象，开发者可以轻松实现用户信息的修改操作，包括密码、昵称、状态等字段的更新，从而有效简化数据库更新的复杂度。"
+keywords: ["GoFrame", "GoFrame框架", "do对象", "指针", "API", "用户信息修改", "数据库更新", "请求参数", "业务逻辑", "自动过滤"]
+---
+
 # 利用指针属性和do对象实现灵活的修改接口
 
 大家都知道框架自带的开发工具可以生成 `do` 对象代码，该 `do` 对象主要用于查询、修改、写入等操作时对操作字段的自动 `nil` 过滤。
@@ -84,5 +98,3 @@ func (c *Controller) Update(ctx context.Context, req *v1.UpdateReq) (res *v1.Upd
     return
 }
 ```
-
-> 页面: https://goframe.org/docs/core/gdb-practice-using-pointer-and-do-for-update-api

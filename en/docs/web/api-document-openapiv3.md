@@ -1,9 +1,22 @@
+---
+title: "API Document - OpenAPIv3"
+url: "https://goframe.org/en/docs/web/api-document-openapiv3"
+markdown_url: "https://goframe.org/en/docs/web/api-document-openapiv3.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / API Documentation"
+published: "2024-11-24"
+updated: "2024-12-03"
+description: "Use the OpenAPIv3 protocol in the GoFrame framework to standardize the generation of API documentation. By embedding the g.Meta metadata structure, you can automatically generate API information with protocol tags. Additionally, the article shows how to customize extension tags and manually improve the API documentation."
+keywords: ["OpenAPIv3", "GoFrame", "API Documentation", "Standard Routing", "g.Meta", "swagger", "API", "Framework", "Metadata", "Protocol"]
+---
+
 # API Document - OpenAPIv3
 
-**Tip**
-
-The `OpenAPIv3` protocol is mainly used in standardized routing. Before reading the introduction to the API documentation protocol, please familiarize yourself with the standardized routing: [Standard Router](https://goframe.org/en/docs/web/router-registering-strict-router.md)
-
+:::tip
+The `OpenAPIv3` protocol is mainly used in standardized routing. Before reading the introduction to the API documentation protocol, please familiarize yourself with the standardized routing: [Standard Router](https://goframe.org/en/docs/web/router-registering-strict-router)
+:::
 ## I. `OpenAPIv3`
 
 For a detailed introduction to the `OpenAPIv3` protocol, please refer to: [https://swagger.io/specification/](https://swagger.io/specification/)
@@ -12,7 +25,7 @@ For a detailed introduction to the `OpenAPIv3` protocol, please refer to: [https
 
 API metadata information can be implemented by embedding the `g.Meta` structure in the input struct and using its attribute tags.
 
-For an introduction to the metadata component, please refer to the section: [Metadata](https://goframe.org/en/docs/components/util-gmeta.md)
+For an introduction to the metadata component, please refer to the section: [Metadata](https://goframe.org/en/docs/components/util-gmeta)
 
 ## III. Common Protocol Tags
 
@@ -36,10 +49,9 @@ Commonly used basic tags include:
 | `default` | Default value for the parameter | Abbreviation `d` |
 | `mime` | The `MIME` type of the API, such as `multipart/form-data`, generally set globally, defaults to `application/json`. | Used for `g.Meta` to mark API metadata |
 | `type` | The type of the parameter, generally not needed, special parameters may require manual setting, such as `file` | Only applicable to parameter attributes |
-
-**Tip**
-
+:::tip
 For more tags, please refer to the standard `OpenAPIv3` protocol: [https://swagger.io/specification/](https://swagger.io/specification/)
+:::
 
 In addition to the above tags, the `g.Meta` of the response structure also supports additional tags to set more detailed documentation information:
 
@@ -459,6 +471,8 @@ As you can see, the default response status code has been changed to `201`, and 
 
 The core API information has already been automatically generated. If developers want to further complete the API information, they can obtain the `OpenAPIv3` struct object via `s.GetOpenApi()` and manually fill in the corresponding attribute content. Let's look at an example where we design a common data structure around each API:
 
+![](https://goframe.org/markdown/452372a121db73abd8c5027077b3026e.png)
+
 From this, we can see that with the general `OpenAPIv3` object, we can customize its content and generate various other types of custom API documentation based on it.
 
 ## VI、Add api.json(swagger) custom authentication
@@ -481,5 +495,3 @@ func openApiBasicAuth(r *ghttp.Request) {
 }
 
 ```
-
-> Page: https://goframe.org/en/docs/web/api-document-openapiv3

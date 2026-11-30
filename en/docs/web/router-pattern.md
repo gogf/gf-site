@@ -1,3 +1,17 @@
+---
+title: "Router - Route Patterns"
+url: "https://goframe.org/en/docs/web/router-pattern"
+markdown_url: "https://goframe.org/en/docs/web/router-pattern.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Routing"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Powerful routing functionality and optimization features in the GoFrame framework, including various routing rules such as named matching, fuzzy matching, and field matching. Demonstrates through example code how to manage and match different URLs using these rules. Additionally, it elaborates on how to efficiently control route priorities by combining exact matching rules with dynamic matching rules."
+keywords: ["GoFrame", "GoFrame framework", "route management", "route patterns", "named matching rules", "fuzzy matching rules", "field matching rules", "route priority", "dynamic routing", "routing features"]
+---
+
 # Router - Route Patterns
 
 The `GoFrame` framework has built-in powerful routing capabilities and offers superior routing features compared to similar frameworks. It supports popular named matching rules, fuzzy matching rules, and field matching rules, along with an excellent priority management mechanism.
@@ -67,11 +81,9 @@ The `pattern` is a route registration rule string, used in other route registrat
 ```
 
 In which `HTTPMethod` (`GET/PUT/POST/DELETE/PATCH/HEAD/CONNECT/OPTIONS/TRACE`) and `@Domain` are **optional parameters**. In most scenarios, you can directly provide the route rule parameter, and `BindHandler` will automatically bind **all** request methods. If `HTTPMethod` is specified, the route rule will only be valid for that request method. By specifying `@Domain`, the rule will only be valid under that domain.
-
-**Tip**
-
-`BindHandler` is the most native method for registering routes. In most scenarios, we usually use **group routing** to manage reasons, which will be introduced in later chapters: [Registration - Group Routing](https://goframe.org/en/docs/web/router-registering-group.md).
-
+:::tip
+`BindHandler` is the most native method for registering routes. In most scenarios, we usually use **group routing** to manage reasons, which will be introduced in later chapters: [Registration - Group Routing](https://goframe.org/en/docs/web/router-registering-group).
+:::
 #### `handler` Parameter
 
 The `handler` parameter is usually used to specify the route function. Our most basic examples use a function to register routes; a route function needs to meet the following definition, meaning it only needs to be able to receive the request object `ghttp.Request`:
@@ -337,5 +349,3 @@ Let's see examples (the rule on the left has a higher priority than the one on t
 /src/path/del            >            /src/path/:action
 /src/path/*any           >            /src/path
 ```
-
-> Page: https://goframe.org/en/docs/web/router-pattern

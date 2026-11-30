@@ -1,0 +1,5204 @@
+# GoFrame — 框架设计、CLI 开发工具、部署与 FAQ
+
+> 涵盖 GoFrame 工程架构设计思想、gf CLI 代码生成与构建工具（gen dao/service/ctrl/pb）、项目部署、开发环境准备与常见问题
+> 站点主页: https://goframe.org
+> 全站索引: https://goframe.org/llms.txt
+> 文档版本: 2.10.x(Latest)
+> 包含文档数: 47
+
+================================================================================
+TITLE: 常见问题(FAQ)
+URL: https://goframe.org/docs/faq
+MARKDOWN: https://goframe.org/docs/faq.md
+CATEGORY: 常见问题
+PUBLISHED: 2024-10-21
+UPDATED: 2025-08-21
+KEYWORDS: GoFrame, GoFrame框架, Golang, 程序异常处理, goroutine, json输出, 兼容性问题, 环境配置, glog错误, 多环境配置
+================================================================================
+
+寄语：
+
+- 请使用页面右上角的搜索功能，全文快速检索常见问题。
+- 欢迎大家积极参与编辑，把自己遇到的坑怎么填的记录起来。 **众人拾柴火焰高**
+
+## 一、Golang基础
+
+### 1、程序产生异常，但是程序直接崩溃未被框架自动捕获
+
+使用 `GoFrame` 框架是严谨和安全的，如果程序产生了异常，会默认被框架捕获。如果未被自动捕获，那么可能是由于程序逻辑自行开了新的 `goroutine`，在新的 `goroutine` 中产生了异常。因此这里有两个方案可供大家选择：
+
+- 不建议在请求中再开 `goroutine` 来处理请求，这样或使得 `goroutine` 快速膨胀，当 `goroutine` 多了之后也会在 `Go` 引擎层面影响程序的整体调度。
+- 如果实在有必要新开 `goroutine` 的场景下，可以考虑使用 `grpool.AddWithRecover` 来创建新的 `goroutine`，见名知意，它会自动捕获异常。更详细的介绍请参考： [协程管理-grpool](https://goframe.org/docs/components/os-grpool)
+
+### 2、 `json` 输出时屏蔽掉一些字段
+
+可以通过结构体嵌套的方式实现，通过使用 `*struct{}` 类型不占用空间以及 `omitempty` 字段为空不输出字段的特性
+
+```go
+type User struct {
+    Pwd string `json:"pwd"`
+    Age int    `json:"age"`
+}
+
+type UserOut struct {
+    User
+    Pwd *struct{} `json:"pwd,omitempty"`// 这里的字段json名需要和嵌套的字段json名一致，否则无效
+}
+
+func TestJson(t *testing.T) {
+    u := User{Pwd: "123", Age: 1}
+    bb := UserOut{User: u}
+    b, _ := json.MarshalIndent(bb, "", "    ")
+    t.Log(string(b))
+}
+```
+
+## 二、兼容性相关
+
+### 1、 `client_tracing.go:73:3: undefined: attribute.Any`
+
+以下错误：
+
+```bash
+D:\Program Files\Go\bin\pkg\mod\github.com\gogf\gf@v1.16.6\net\ghttp\internal\client\client_tracing.go:73:3: undefined: attribute.Any
+D:\Program Files\Go\bin\pkg\mod\github.com\gogf\gf@v1.16.6\net\ghttp\internal\client\client_tracing_tracer.go:150:3: undefined: attribute.Any
+D:\Program Files\Go\bin\pkg\mod\github.com\gogf\gf@v1.16.6\net\ghttp\internal\client\client_tracing_tracer.go:151:3: undefined: attribute.Any
+```
+
+导致该错误的原因在于目前您正在使用的 `goframe` 依赖的 `otel` 包版本过低（ `otel` 包是 `OpenTelemetry` 使用 `Golang` 实现的第三方包，比较常用，很多第三方基础组件都会依赖），而项目中其他的第三方依赖的 `otel` 包过高，按照 `Golang module` 的管理策略，项目将会使用最新的 `otel` 包，于是导致了版本不兼容。
+
+根因还是在于 `otel` 的包在迭代中出现了不兼容升级导致，不过目前 `otel` 包已经较稳定，出现不兼容的可能性降低。
+
+解决的办法是只有升级 `goframe` 的版本， `goframe` 最新版本已经更新使用了稳定的 `otel` 包。如果您使用的已经是 `v1` 的最新版本（ `v1.16`），那么请升级为 `v2` 版本解决。
+
+### 2、使用 `gf` 依赖 `v1.16.2` 时 `go mod tidy` 失败
+
+`found (v0.36.0), but does not contain package go.opentelemetry.io/otel/metric/registry`
+
+![](https://goframe.org/markdown/08e4b24634f2819f4e6439c9cf9e08a8.png)
+
+解决办法，升级 `gf` 依赖到 `v1.16.9` 再 `go mod tidy`
+
+### 3、升级引起兼容性报错 ..\..\net\ghttp\ghttp_server.go:300:9: table.SetHeader undefined (type *tablewriter.Table has no field or method SetHeader)
+
+使用`go get -u`导致间接依赖版本提升，出现如下的报错。
+>..\..\net\ghttp\ghttp_server.go:300:9: table.SetHeader undefined (type *tablewriter.Table has no field or method SetHeader)
+..\..\net\ghttp\ghttp_server.go:301:9: table.SetRowLine undefined (type *tablewriter.Table has no field or method SetRowLine)
+..\..\net\ghttp\ghttp_server.go:302:9: table.SetBorder undefined (type *tablewriter.Table has no field or method SetBorder)
+..\..\net\ghttp\ghttp_server.go:303:9: table.SetCenterSeparator undefined (type *tablewriter.Table has no field or method SetCenterSeparator)
+
+原因：
+
+使用`go get -u`命令升级了，如"github.com/gogf/gf/contrib/drivers/mysql/v2"这样的依赖了"github.com/gogf/gf/v2"主库的组件，会导致间接依赖被同时升级到最新版本。
+
+间接依赖被升级到最新版本后，如果间接依赖不兼容的旧版就会报错。
+
+解决方式：
+```bash
+// linux
+go list -m -f '{{if and .Indirect (not .Main)}}{{.Path}}{{end}}' all | xargs -I {} go mod edit -droprequire={} && go mod tidy
+
+// windows cmd
+(FOR /F "tokens=*" %G IN ('go list -m -f "{{if and .Indirect (not .Main)}}{{.Path}}{{end}}" all') DO @go mod edit -droprequire=%G) & go mod tidy
+
+// 以上方式还不能解决的时候，手动修改 go.mod 的版本号降级，然后执行 go mod tidy
+// 例如
+// 将 go.mod 文件中的 tablewriter 依赖版本从较高版本降级为 v0.0.5：
+// 修改前（go.mod 部分）:
+// github.com/olekukonko/tablewriter v1.0.9 // indirect
+// 修改后（go.mod 部分）:
+// github.com/olekukonko/tablewriter v0.0.5 // indirect
+// 保存 go.mod 后，执行 go mod tidy 以更新依赖。
+```
+
+## 三、数据库相关
+
+请参考章节： [ORM常见问题](https://goframe.org/docs/core/gdb-faq)
+
+## 四、使用相关
+
+### 1、不同环境如何，加载不同的配置文件?
+
+不同环境指的是：开发环境/测试环境/预发环境/生产环境等。
+
+- 首先，在一些互联网项目中，特别是分布式或者微服务化的架构下，一般会使用配置管理中心，不同的环境会对应不同的配置管理中心，所以这样的场景不会存在这样的问题。
+- 其次，如果是传统的项目管理方式下，可能会将配置文件放到代码仓库中共同管理，这样的方式是不推荐的。如果您仍然想要这么做，您可以通过系统环境变量或者命令行启动参数，让程序自动选择配置文件或者指定配置目录，参考 [配置管理](https://goframe.org/docs/core/gcfg) 章节。例如： `./app --gf.gcfg.file config-prod.toml ` 则通过命令行启动参数的方式将默认读取的配置文件修改为了 `config-prod.toml` 文件。
+
+我们不建议您在程序中通过代码逻辑来区分和读取不同环境的配置文件。
+
+### 2、 `glog with "ERROR: logging before flag.Parse"`
+
+`Golang` 官方有个简单的日志库包名也叫做 `glog`，检查你文件顶部 `import` 的包名，将 `github.com/golang/glog` 修改为框架的日志组件即可，日志组件使用请参考： [日志组件](https://goframe.org/docs/core/glog)
+
+### 3、 `gcron` 与 `http` 如何同时使用?
+
+```go
+func main() {
+    //定时任务1
+    gcron.AddSingleton("*/5 * * * * *", func() {
+        task.Test()
+        glog.Debug("gcron1")
+    })
+
+    //定时任务2
+    gcron.AddSingleton("*/10 * * * * *", func() {
+        glog.Debug("gcron2")
+    })
+
+    //接收http请求
+    g.Server().Run()
+}
+```
+
+注意, `gcron` 一定要在 `g.Server().Run` 的前面。
+
+### 4、 `GoFrame` 的 `struct tag`(标签) 有哪些？
+
+参数请求、数据校验、 `OpenAPIv3`、命令管理、数据库ORM。
+
+| Tag(简写) | 全称 | 描述 | 相关文档 |
+| --- | --- | --- | --- |
+| `v` | `valid` | 数据校验标签。 | [Struct校验-基本使用](https://goframe.org/docs/core/gvalid-parameter-type-struct-example) |
+| `p` | `param` | 自定义请求参数匹配。 | [请求输入-对象处理](https://goframe.org/docs/web/request-struct-converting) |
+| `d` | `default` | 请求参数默认值绑定。 | [请求输入-默认值绑定](https://goframe.org/docs/web/request-default-value) |
+| `orm` | `orm` | ORM标签，用于指定表名、关联关系。 | [数据规范-gen dao](https://goframe.org/docs/cli/gen-dao)<br />[模型关联-静态关联-With特性](https://goframe.org/docs/core/gdb-chaining-relation-with) |
+| `dc` | `description` | 通用结构体属性描述，ORM和接口都用到。属于框架默认的属性描述标签。 |  |
+
+其他：
+
+- 命令行结构化管理参数： [命令管理-结构化参数](https://goframe.org/docs/core/gcmd-struct)
+- 框架常用标签标签集中管理到了 `gtag` 组件下： [https://github.com/gogf/gf/blob/master/util/gtag/gtag.go](https://github.com/gogf/gf/blob/master/util/gtag/gtag.go)
+- 在接口文档章节，由于采用了标签形式生成 `OpenAPI` 文档，因此标签比较多，具体请参考章节： [接口文档](https://goframe.org/docs/web/api-document)
+
+### 5、 `HTTP Server` 出现 `context cancel` 报错
+
+从框架 `v2.5` 版本开始，框架的 `HTTP Server` 的 `Request` 对象将会直接继承与标准库的 `http.Request` 对象，
+其中就包括其中的 `context` 上下文对象。当客户端例如浏览器、 `HTTP Client` 取消请求时，
+服务端会接收到 `context cancel` 操作( `context.Done`)，但是服务端并不会直接报出 `context cancel` 的错误。
+这种错误往往在业务逻辑调用了底层的数据库、消息组件等组件时，由这些组件识别到 `context cancel` 操作，
+将会停止执行并往上抛出 `context cancel` 错误提醒上层已经终止执行。
+
+这是符合标准库设计的行为，客户端终止请求后，服务端也没有继续执行下去的必要。
+
+[服务端频繁出现contextcancel错误](https://goframe.org/docs/web/faq)
+
+## 五、环境相关
+
+### 1、 `Linux` 下执行 `go build main.go` 提示连接超时 `connection timed out`
+
+```bash
+go: github.com/gogf/gf@v1.14.6-0.20201214132204-c685876e6f67: Get "https://proxy.golang.org/github.com/gogf/gf/@v/v1.14.6-0.20201214132204-c685876e6f67.mod":
+dial tcp 172.217.160.113:443:
+connect: connection timed out
+```
+
+解决办法：
+
+```bash
+export GO111MODULE=on
+export GOPROXY=https://goproxy.cn
+```
+
+具体请看：
+
+- [Go Module](https://goframe.org/docs/install-go/go-module)
+- [https://goproxy.cn](https://goproxy.cn)
+
+### 2、 `Linux` 下安装 `gf` 提示命令不存在 `command not found`
+
+```bash
+./gf install
+安装后
+执行gf -v
+提示gf: command not found
+且/usr/bin目录下并没有gf文件
+
+解决方法:
+拷贝sh文件到 /usr/bin目录
+cp gf /usr/bin
+
+然后执行
+gf -v
+
+就会看到
+GoFrame CLI Tool v1.15.4, https://goframe.org
+Install Path: /bin/gf
+Build Detail:
+Go Version: go1.16.2
+GF Version: v1.15.3
+Git Commit: 22011e76dc3e14006936164cc89e2d4c9190a36d
+Build Time: 2021-03-30 15:43:22
+```
+
+### 3、 `Win10` 提示 `gf` 命令不存在
+
+解决办法：安装 `gf.exe` 参考： [开发工具](https://goframe.org/docs/cli)
+
+================================================================================
+TITLE: 模块规范-gen service
+URL: https://goframe.org/docs/cli/gen-service
+MARKDOWN: https://goframe.org/docs/cli/gen-service.md
+CATEGORY: 开发工具 / 代码生成-gen
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, Golang, 业务逻辑, 模块管理, 接口定义, 代码生成, 循环依赖, 服务注册, 编译器, 微服务
+================================================================================
+
+:::warning
+该功能特性为 **实验性特性**。建议开发者以 `logic` 下的模块划分为主，梳理模块间关联关系，避免循环依赖，充分利用 `Golang` 编译器的循环依赖检测特性编写更高质量的项目代码。
+:::
+:::tip
+该功能特性从 `v2.1` 版本开始提供。
+:::
+
+## 基本介绍
+
+### 设计背景
+
+在业务项目实践中，业务逻辑封装往往是最复杂的部分，同时，业务模块之间的依赖十分复杂、边界模糊，较难采用 `Golang` 包管理的形式。如何有效管理项目中的业务逻辑封装部分，对于每个采用 `Golang` 开发的项目都是必定会遇到的难题。
+
+在标准的软件设计流程中，模块与模块之间的依赖会先明确接口定义，在软件开发的实施过程中再通过代码来具体实现。但在大部分高节奏的互联网工程下，并没有严谨的软件设计流程，甚至开发人员的质量水平也参差不齐，大部分开发人员首先关心的是如何去实现需求场景对应的功能逻辑，尽可能地提高开发效率。
+
+### 设计目标
+
+1. 提供一种代码管理方式，可以通过具体模块实现直接生成模块接口定义、模块注册代码。
+2. 简化业务逻辑实现与接口分离的实现，降低模块方法与接口定义的重复操作，提高模块与模块之间的透明度与调用便捷性。
+
+### 设计实现
+
+1. 增加 `logic` 分类目录，将所有业务逻辑代码迁移到 `logic` 分类目录下，采用包管理形式来管理业务模块。
+2. 业务模块之间的依赖通过接口化解耦，将原有的 `service` 分类调整为接口目录。这样每个业务模块将会各自维护、更加灵活。
+3. 可以按照一定的编码规范，从 `logic` 业务逻辑代码生成 `service` 接口定义代码。同时，也允许人工维护这部分 `service` 接口。
+
+## 注意事项
+:::warning
+再次提醒，通过 `logic` 实现去生成 `service` 接口 **并不是一个代码管理的标准化做法**，只是提供另一个 **可供选择的**、便捷的代码管理方式。这种管理方式有优点也有缺点，优点是针对微服务场景的业务模块的接口自动生成比较方便；缺点是无法识别语法继承关系、无法生成父级嵌套类型的方法、抛弃了 `Golang` 编译时检测循环依赖的特性。
+:::
+**框架的工程管理当然也支持标准的接口代码管理方式**，即支持先定义 `service` 接口，再编码 `logic` 具体实现。需要注意的是，这个 `service` 的源代码中不能出现顶部工具的注释信息（工具依靠这个注释来判断该文件是否可覆盖😈），很多同学复制粘贴的时候把文件顶部注释保留了，就会引起手动维护接口文件失效。具体见截图注释：
+
+![](https://goframe.org/markdown/f4b70fc856dfcb17c4680839e32bb78b.png)
+
+## 命令使用
+
+该命令通过分析给定的 `logic` 业务逻辑模块目录下的代码，自动生成 `service` 目录接口代码。
+:::info
+需要注意：
+
+1. 由于该命令是根据业务模块生成 `service` 接口，因此只会解析二级目录下的 `go` 代码文件，并不会无限递归分析代码文件。以 `logic` 目录为例，该命令只会解析 `logic/xxx/*.go` 文件。因此，需要 `logic` 层代码结构满足一定规范。
+2. 不同业务模块中定义的结构体名称在生成的 `service` 接口名称时可能会重复覆盖，因此需要在设计业务模块时保证名称不能冲突。
+:::
+该命令的示例项目请参考： [https://github.com/gogf/gf-demo-user](https://github.com/gogf/gf-demo-user)
+
+### 手动模式
+
+如果是手动执行命令行，直接在项目根目录下执行 `gf gen service` 即可。
+
+```text
+$ gf gen service -h
+USAGE
+    gf gen service [OPTION]
+
+OPTION
+    -s, --srcFolder         source folder path to be parsed. default: internal/logic
+    -d, --dstFolder         destination folder path storing automatically generated go files. default: internal/service
+    -f, --dstFileNameCase   destination file name storing automatically generated go files, cases are as follows:
+                            | Case            | Example            |
+                            |---------------- |--------------------|
+                            | Lower           | anykindofstring    |
+                            | Camel           | AnyKindOfString    |
+                            | CamelLower      | anyKindOfString    |
+                            | Snake           | any_kind_of_string | default
+                            | SnakeScreaming  | ANY_KIND_OF_STRING |
+                            | SnakeFirstUpper | rgb_code_md5       |
+                            | Kebab           | any-kind-of-string |
+                            | KebabScreaming  | ANY-KIND-OF-STRING |
+    -w, --watchFile         used in file watcher, it re-generates all service go files only if given file is under
+                            srcFolder
+    -a, --stPattern         regular expression matching struct name for generating service. default: ^s([A-Z]\\w+)$
+    -p, --packages          produce go files only for given source packages
+    -i, --importPrefix      custom import prefix to calculate import path for generated importing go file of logic
+    -l, --clear             delete all generated go files that are not used any further
+    -h, --help              more information about this command
+
+EXAMPLE
+    gf gen service
+    gf gen service -f Snake
+```
+:::tip
+如果使用框架推荐的项目工程脚手架，并且系统安装了 `make` 工具，也可以使用 `make service` 快捷指令。
+:::
+参数说明：
+
+| 名称 | 必须 | 默认值 | 含义 |
+| --- | --- | --- | --- |
+| `srcFolder` | 是 | `internal/logic` | 指向logic代码目录地址 |
+| `dstFolder` | 是 | `internal/service` | 指向生成的接口文件存放目录 |
+| `dstFileNameCase` | 否 | `Snake` | 生成的文件名名称格式 |
+| `stPattern` | 否 | `s([A-A]\w+)` | 使用正则指定业务模块结构体定义格式，便于解析业务接口定义名称。在默认的正则下，所有小写 `s` 开头，大写字母随后的结构体都将被当做业务模块接口名称。例如：
+
+| logic结构体名称 | service接口名称 |
+| --- | --- |
+| `sUser` | `User` |
+| `sMetaData` | `MetaData` | |
+| `watchFile` |  |  | 用在代码文件监听中，代表当前改变的代码文件路径 |
+| `packages` |  |  | 仅生成指定包名的接口文件，给定字符串数组，通过命令行传参则给定 `JSON` 字符串，命令行组件自动转换数据类型 |
+| `importPrefix` |  |  | 指定生成业务引用文件中的引用包名前缀 |
+| `overwrite` |  | `true` | 生成代码文件时是否覆盖已有文件 |
+| `clear` |  | `false` | 自动删除 `logic` 中不存在的接口文件（仅删除自动维护的文件） |
+
+### 自动模式
+
+#### `Goland/Idea`
+
+如果您是使用的 `GolandIDE`，那么可以使用我们提供的配置文件： [watchers.xml](gen-service-watchers.xml)  自动监听代码文件修改时自动生成接口文件。使用方式，如下图：
+
+![](https://goframe.org/markdown/447830160c7c3f14c1ce09b34906047f.png)
+
+#### `Visual Studio Code`
+
+如果您是使用的 `Visual Studio Code`，那么可以安装插件 [RunOnSave](https://marketplace.visualstudio.com/items?itemName=emeraldwalk.RunOnSave) 随后配置插件：
+
+```json
+"emeraldwalk.runonsave": {
+    "commands": [
+        {
+            "match": ".*logic.*go",
+            "isAsync": true,
+            "cmd": "gf gen service"
+        }
+    ]
+}
+```
+
+## 具体使用手摸手
+
+### Step1：引入我们提供的配置
+
+我们建议您在使用 `Goland IDE` 时，使用我们提供的配置文件： [watchers.xml](gen-service-watchers.xml)
+
+### Step2：编写您的业务逻辑代码
+
+![](https://goframe.org/markdown/84a59977f8a236410b20573a9377ed9b.png)
+
+### Step3：生成接口及服务注册文件
+
+如果您已经按照 `Step1` 做好了配置，那么这一步可以忽略。因为在您编写代码的时候， `service` 便同时生成了接口定义文件。
+
+否则，每一次在您开发/更新完成 `logic` 业务模块后，您需要手动执行一下 `gf gen service` 命令。
+
+![](https://goframe.org/markdown/8f5ee2dc2c553ee9dd169930ff50003d.png)
+
+### Step4：注意服务的实现注入部分（仅一次）
+
+只有在生成完成接口文件后，您才能在每个业务模块中加上接口的具体实现注入。该方法每个业务模块加一次即可。
+
+![](https://goframe.org/markdown/aebae0b3b3055119b3818da0515e0c28.png)
+
+### Step5：在启动文件中引用接口实现注册（仅一次）
+
+可以发现，该命令除了生成接口文件之外，还生成了一个接口实现注册文件。该文件用于在程序启动时，将接口的具体实现在启动时执行注册。
+
+![](https://goframe.org/markdown/ceddac49d9a4585f334902157d542e0d.png)
+
+该文件的引入需要在 `main` 包的最顶部引入，需要注意 `import` 的顺序，放到最顶部，后面加一个空行。如果同时存在 `packed` 包的引入，那么放到 `packed` 包后面。像这样：
+
+![](https://goframe.org/markdown/864c4ad138cca78ac03d7e2d3fbf7a02.png)
+
+### Step6：Start&Enjoy
+
+启动 `main.go` 即可。
+
+## 常见问题FAQ
+
+### 当 `logic` 中的结构体存在嵌套时，无法自动生成嵌套类型的方法
+
+这种场景建议手动维护 `service` 接口定义，不使用工具的自动生成。手动维护的接口定义文件不会被工具覆盖，手动和自动可以同时使用。
+
+### 快速定位接口的具体实现
+
+**项目业务模块采用接口化解耦后体验非常棒！但是我在开发和调试过程中，想要快速找到指定接口的具体实现有点困难，能给点指导思路吗？**
+
+\> 这里我推荐使用 `Goland IDE`，有个很棒的接口实现定位功能，具体如图。找到接口定义后，点击左边的小图标可快速定位具体的实现。如果Goland不显示小图标，可以尝试升级使用最新版本的 `Goland` 哈。
+
+![](https://goframe.org/markdown/bbcc72eb46954b60c49be42a8ecebe35.png)
+
+或者在左侧没有小图标的时候，可以右键选择 `Go To → Implementation(s)`
+
+![](https://goframe.org/markdown/4168ae8d0afee067e885e603eda37ccf.png)
+
+================================================================================
+TITLE: 工具安装-install
+URL: https://goframe.org/docs/cli/install
+MARKDOWN: https://goframe.org/docs/cli/install.md
+CATEGORY: 开发工具
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: 工具安装, GoFrame, GoFrame框架, gf工具, 命令行工具, 预编译二进制, 系统环境变量, MacOS, Windows安装, go install
+================================================================================
+
+该命令仅针对于预编译二进制下载安装。如果通过 `go install` 命名安装的工具的话，不需要手动再使用 `install` 命令安装 `gf` 工具。
+
+## 下载安装
+
+### 最新版下载
+
+#### `Mac`&`Linux`  快捷下载命令
+
+```bash
+wget -O gf https://github.com/gogf/gf/releases/latest/download/gf_$(go env GOOS)_$(go env GOARCH) && chmod +x gf && ./gf install -y && rm ./gf
+```
+
+#### Windows 需手动下载
+
+确定自己当前项目的 `goframe` 依赖版本，查看自己的系统信息：
+
+```bash
+go env GOOS
+go env GOARCH
+```
+
+下载地址： [releases](https://github.com/gogf/gf/releases)
+
+### 通过 `go install` 安装
+
+注意：需要将 `$GOPATH/bin` 加入到系统环境变量中，通过 `go env GOPATH` 查看。
+
+#### 最新版本
+
+```bash
+go install github.com/gogf/gf/cmd/gf/v2@latest
+```
+
+#### 指定版本(版本需要 >= v2.5.5)
+
+```bash
+go install github.com/gogf/gf/cmd/gf/v2@v2.5.5
+```
+
+### 其它版本下载
+
+#### v2 版本
+
+预编译二进制下载： [releases](https://github.com/gogf/gf/releases)
+
+源码：[gf/cmd/gf](https://github.com/gogf/gf/tree/master/cmd/gf)
+
+#### v1 版本
+
+预编译二进制下载： [releases](https://github.com/gogf/gf-cli/releases)
+
+源码： [gogf/gf-cli](https://github.com/gogf/gf-cli)
+
+## 使用方式
+
+项目地址： [https://github.com/gogf/gf/tree/master/cmd/gf](https://github.com/gogf/gf/tree/master/cmd/gf)
+
+使用方式： `./gf install`
+
+该命令往往是在 `gf` 命令行工具下载到本地后执行（注意执行权限），用于将 `gf` 命令安装到系统环境变量默认支持的目录路径中，以便于在系统任何的地方直接可以使用 `gf` 工具。
+
+:::note
+部分系统需要管理员权限支持。
+
+如果是 `MacOS` 下使用 `zsh` 的小伙伴可能会遇到别名冲突问题，可以通过 `alias gf=gf` 来解决，运行一次之后 `gf` 工具会自动修改 `profile` 中的别名设置，用户重新登录（或者重开终端）就好了。
+:::
+
+## 使用示例
+
+```bash
+$ ./gf_darwin_amd64 install
+I found some installable paths for you(from $PATH):
+  Id | Writable | Installed | Path
+   0 |     true |      true | /usr/local/bin
+   1 |     true |     false | /Users/john/Workspace/Go/GOPATH/bin
+   2 |     true |     false | /Users/john/.gvm/bin
+   4 |     true |     false | /Users/john/.ft
+please choose one installation destination [default 0]:
+gf binary is successfully installed to: /usr/local/bin
+```
+
+================================================================================
+TITLE: 版本查看-version
+URL: https://goframe.org/docs/cli/version
+MARKDOWN: https://goframe.org/docs/cli/version.md
+CATEGORY: 开发工具
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, gf命令行, 版本查看, gf version, CLI工具, Golang版本, 技术文档, 代码编译, 环境配置
+================================================================================
+
+## 使用方式
+
+- `gf -v`
+- `gf version`
+
+用以查看当前 `gf` 命令行工具编译时的版本信息。
+
+## 使用示例
+
+### `>= v2.5.7`
+
+```text
+$ gf version
+v2.7.2
+Welcome to GoFrame!
+Env Detail:
+  Go Version: go1.22.2 linux/amd64
+  GF Version(go.mod):
+    github.com/gogf/gf/contrib/drivers/mysql/v2@v2.7.2
+    github.com/gogf/gf/v2@v2.7.2
+CLI Detail:
+  Installed At: /data/home/v_hlaghuang/go/bin/gf
+  Built Go Version: go1.20.8
+  Built GF Version: v2.7.2
+  Git Commit: 2024-06-26 10:08:04 b11caba5b03ed54fbb1415151f7d62b6d913179d
+  Built Time: 2024-06-26 10:09:50
+Others Detail:
+  Docs: https://goframe.org
+  Now : 2024-07-17T15:48:57+08:00
+```
+
+### `< v2.5.6`
+
+```text
+$ gf version
+GoFrame CLI Tool v2.0.0, https://goframe.org
+GoFrame Version: v2.0.0-beta.0.20211214160159-19c9f0a48845 in current go.mod
+CLI Installed At: /Users/john/Workspace/Go/GOPATH/src/github.com/gogf/gf-cli/main
+CLI Built Detail:
+  Go Version:  go1.16.3
+  GF Version:  v2.0.0-beta
+  Git Commit:  2021-12-15 22:43:12 7884058b5df346d34ebab035224e415afb556c19
+  Build Time:  2021-12-15 23:00:43
+```
+
+## 注意事项
+
+在打印的版本信息中会自动检测当前项目使用的 `GoFrame` 版本（自动解析 `go.mod`），并以 `GoFrame Version` 的信息打印出来。
+
+在 `CLI Built Detail` 信息中展示的是当前二进制编译时使用的各种 `Golang` 版本以及 `GoFrame` 版本信息，编译时的 `Git` 提交版本、当前二进制文件的编译时间。
+:::warning
+大家请勿将 `GoFrame Version` 和 `CLI Built Detail` 中的 `GF Version` 混淆。
+:::
+
+================================================================================
+TITLE: 接口规范-gen ctrl
+URL: https://goframe.org/docs/cli/gen-ctrl
+MARKDOWN: https://goframe.org/docs/cli/gen-ctrl.md
+CATEGORY: 开发工具 / 代码生成-gen
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, API接口, HTTP开发, GRPC, 控制器生成, SDK自动化, 代码规范, 多人协作, 代码生成, 项目管理
+================================================================================
+
+:::tip
+该功能特性从 `v2.5` 版本开始提供。该命令目前仅支持 `HTTP` 接口开发， `GRPC` 部分请参考 `gen pb` 命令。未来会考虑 `HTTP` 及 `GRPC` 统一使用该命令生成控制器及 `SDK` 源代码。
+:::
+## 基本介绍
+
+### 解决痛点
+
+在开发项目时，通常需要先根据业务需求设计 API 接口，使用 `proto` 或 `golang struct` 定义 API 的输入输出，然后创建对应的控制器实现，最后可能还需要提供 SDK（同为 Golang 语言条件下）供内外部服务调用。开发过程中会遇到以下痛点：
+
+- **重复性的代码工作繁琐**。在 `api` 中创建输入输出定义文件后，还需要在控制器目录下创建对应的文件、编写控制器初始化代码、从 `api` 代码中反复拷贝输入输出结构名称，过程繁琐。
+- **API与控制器之间的关联缺乏可靠规范约束**。除了 `API` 有一定的命名约束外，控制器的创建和方法命名灵活度较高，`API` 的结构名称与控制器方法名称难以约束对应，当接口越来越多时维护成本增加。
+- **团队开发多人协作时代码文件冲突概率大**。多人同时修改同一个文件时，文件冲突概率增大，处理这种冲突的精力开销毫无意义。
+- **缺少API的HTTP SDK自动生成工具**。开发完 `API` 后，往往需要立即给内部或外部调用，缺少便捷的 `SDK` 生成工具，手动维护 `SDK` 代码的成本很高。
+
+### 命令特性
+
+- 规范了 `API` 定义与控制器文件命名、控制器方法命名。
+- 规范了 `API` 定义与控制器代码之间的关联关系，便于快速定位 `API` 实现。
+- 根据 `API` 定义自动生成控制器接口、初始化文件及代码、接口初始化代码。
+- 根据 `API` 定义自动生成易用的 `HTTP SDK` 代码。该功能可配置，默认关闭。
+- 支持 `File Watch` 自动化生成模式：当 `API` 结构定义文件发生变化时，自动增量更新对应的控制器、`SDK` 代码。
+
+## 前置约定
+
+### 重要规范🔥
+
+该命令的目的之一是规范化 `api` 代码编写，以下是必须遵守的重要规范（否则无法生成代码）：
+
+- `api` 层的接口定义文件路径需要满足 `/api/模块/版本/定义文件.go`，例如：`/api/user/v1/user.go`、`/api/user/v1/user_delete.go`等。
+  - **模块**：指 `API` 的模块划分，可以按照不同的 **业务属性** 拆分，方便聚合维护。也可以将模块理解为具体的业务资源。
+  - **版本**：通常使用 `v1`/`v2` 等形式定义，用于 `API` 兼容性的版本控制。当相同的 `API` 出现兼容性更新时，需要通过不同版本号区分。默认使用 `v1` 管理第一个版本。
+  - **定义文件**：指 `API` 的输入输出定义文件，通常每个 `API` 需要单独定义一个 `go` 文件来独立维护。也支持将多个 `API` 放到一个 `go` 文件中统一维护。
+- `api` 定义的结构体名称需要满足 `操作+Req` 及 `操作+Res` 的命名方式。例如：`GetOneReq/GetOneRes`、`GetListReq/GetListRes`、`DeleteReq/DeleteRes` 等。
+  - **操作**：当前 `API` 模块的操作名称，通常对应 `CRUD` 是：`Create`、`Read`、`Update`、`Delete`。
+
+以下是项目工程模板中的 `Hello` 接口示例：
+
+![](https://goframe.org/markdown/71be1e0ac8d8eaa7794a476086c110c2.png)
+
+### 建议性的命名
+
+我们对一些常用的接口定义做了一些建议性的命名，供大家参考：
+
+| 操作名称 | 建议命名 | 备注 |
+| --- | --- | --- |
+| **查询列表** | `GetListReq/Res` | 通常是从数据库中分页查询数据记录 |
+| **查询详情** | `GetOneReq/Res` | 通常接口需要传递主键条件，从数据库中查询记录详情 |
+| **创建资源** | `CreateReq/Res` | 通常是往数据表中插入一条或多条数据记录 |
+| **修改资源** | `UpdateReq/Res` | 通常是按照一定条件修改数据表中的一条或多条数据记录 |
+| **删除资源** | `DeleteReq/Res` | 通常是按照一定条件删除数据表中的一条或多条数据记录 |
+
+## 命令使用
+
+该命令通过分析给定的 `api` 接口定义目录下的代码，自动生成对应的控制器/ `SDK Go` 代码文件。
+
+### 手动模式
+
+如果是手动执行命令行，直接在项目根目录下执行 `gf gen ctrl` 即可，她将完整扫描 `api` 接口定义目录，并生成对应代码。
+
+```text
+$ gf gen ctrl -h
+USAGE
+    gf gen ctrl [OPTION]
+
+OPTION
+    -s, --srcFolder       source folder path to be parsed. default: api
+    -d, --dstFolder       destination folder path storing automatically generated go files. default: internal/controller
+    -w, --watchFile       used in file watcher, it re-generates go files only if given file is under srcFolder
+    -k, --sdkPath         also generate SDK go files for api definitions to specified directory
+    -v, --sdkStdVersion   use standard version prefix for generated sdk request path
+    -n, --sdkNoV1         do not add version suffix for interface module name if version is v1
+    -c, --clear           auto delete generated and unimplemented controller go files if api definitions are missing
+    -m, --merge           generate all controller files into one go file by name of api definition source go file
+    -h, --help            more information about this command
+
+EXAMPLE
+    gf gen ctrl
+
+```
+:::tip
+如果使用框架推荐的项目工程脚手架，并且系统安装了 `make` 工具，也可以使用 `make ctrl` 快捷指令。
+:::
+参数说明：
+
+| 名称 | 必须 | 默认值 | 含义 |
+| --- | --- | --- | --- |
+| `srcFolder` | 否 | `api` | 指向 `api` 接口定义文件目录地址 |
+| `dstFolder` | 否 | `internal/controller` | 指向生成的控制器文件存放目录 |
+| `watchFile` | 否 |  | 用在IDE的文件监控中，用于根据当文件发生变化时自动执行生成操作 |
+| `sdkPath` | 否 |  | 如果需要生成 `HTTP SDK`，该参数用于指定生成的SDK代码目录存放路径 |
+| `sdkStdVersion` | 否 | `false` | 生成的 `HTTP SDK` 是否使用标准的版本管理。标准的版本管理将自动根据 `API` 版本增加请求的路由前缀。例如 `v1` 版本的API将会自动增加 `/api/v1` 的请求路由前缀。 |
+| `sdkNoV1` | 否 | `false` | 生成的 `HTTP SDK` 中，当接口为 `v1` 版本时，接口模块名称是否不带 `V1` 后缀。 |
+| `clear` | 否 | `false` | 是否删除 `controller` 中与 `api` 层定义不存在的控制器接口文件。 |
+| `merge` | 否 | `false` | **用以控制生成的 `ctrl` 控制器代码文件按照 `api` 层的文件生成，而不是默认按照 `api` 接口拆分为不同的接口实现文件。** |
+
+### 自动模式（推荐）
+
+如果您是使用的 `GolandIDE`，那么可以使用我们提供的配置文件：[watchers.xml](gen-ctrl-watchers.xml)  自动监听代码文件修改时自动生成接口文件。使用方式，如下图：
+
+![](https://goframe.org/markdown/7d15b228b1ee57f8f34254a0413f4fc0.png)
+
+## 使用示例
+
+### 自动生成的接口定义文件
+
+![](https://goframe.org/markdown/636aedc34da9bad1f84545dcfbeb38e6.png)
+
+### 自动生成的控制器代码文件
+
+![](https://goframe.org/markdown/cff8e2509fc89f6f4c4c0c82bb753334.png)
+
+![](https://goframe.org/markdown/e2219959e53c38a80d37254cd3e9e9de.png)
+
+### 自动生成的 `HTTP SDK` 代码文件
+
+![](https://goframe.org/markdown/f2f5c6793e4aef5ea3c2004ce67edf7b.png)
+
+![](https://goframe.org/markdown/dd2dac2338ebf838ba317f64b32f5a5f.png)
+
+## 常见问题
+
+### 为什么每一个 `api` 接口生成一个 `controller` 文件而不是合并到一个 `controller` 文件中
+
+![](https://goframe.org/assets/images/image2023-6-15_16-29-12-7c6b22a6514d8d9e6f12a8fd8581f868.png)
+
+当然，针对小型项目或者个人简单项目、一个 `api` 模块只有几个接口的项目而言，管理的方式并不会成为什么问题，可以根据个人喜好维护代码文件即可。我们这里以较复杂的业务项目，或者企业级项目，在一个 `api` 模块的接口比较多的场景来展开描述一下。
+
+- 首先，开发 `api` 接口时，查找 `api` 接口实现更加清晰，而不是在一个动则上千行的代码文件中查找。
+- 其次，在多人协作的项目中，如果多人同时修改同一个 `controller` 文件在版本管理中容易出现文件冲突。一个 `api` 接口对应一个 `controller` 实现文件的维护方式能最大减少代码协作时的文件冲突概率，大部分开发者也不希望花费自己宝贵的时间一次又一次地解决文件冲突上。
+- 最后， `controller` 层的代码有它自身的职责：
+  - 校验输入参数：客户端提交的参数都是不可信任的，大部分场景下都需要做数据校验。
+  - 实现接口逻辑：直接在 `controller` 中实现接口逻辑，或者调用一个或多个 `service` 接口、第三方服务接口来实现接口逻辑。注意事项，不能在 `service` 层的接口中去实现 `api` 接口逻辑，因为 `api` 接口是与具体的业务场景绑定的，无法复用。💀 **大部分常见的错误是 `controller` 直接把请求透传给 `service` 接口来实现 `api` 接口逻辑，造成了 `controller` 看起来可有可无、 `service` 层的实现越来越重且无法复用。** 💀
+  - 生成返回数据：组织内部产生的结果数据，生成接口定义的返回数据接口。
+- 这些职责也就意味着 `controller` 的代码也是比较复杂，分开维护能减少开发者心智负担、易于清晰维护 `api` 接口实现逻辑。
+
+**一些建议**：
+
+如果一个 `api` 模块下的接口文件太多，建议将复杂的 `api` 模块进一步划分为子模块。这样可以对复杂的 `api` 模块进行解耦，也能通过多目录的方式来维护 `api` 接口定义和 `controller` 接口实现文件。目录结构会更清晰，更利于多人协作和版本管理。
+
+_看完以上关于对此的设计后，如果您仍然想使用单源码文件来管理所有接口，可以参考 `merge` 参数。_
+
+### 根据 `api` 模块生成对应的 `controller` 模块中为何存在一个空的 `go` 文件
+
+**例如**：
+
+![](https://goframe.org/markdown/a5b84cce8be1a8b3d563102e7a4c81dd.png)
+
+**说明**：
+
+每个 `api` 模块会生成一个空的该模块 `controller` 下的 `go` 文件，该文件只会生成一次，用户可以在里面填充必要的预定义代码内容，例如，该模块 `controller` 内部使用的变量、常量、数据结构定义，或者包初始化 `init` 方法定义等等。 _我们提倡好的代码管理习惯，模块下的 **预定义内容** 尽量统一维护到该模块下以模块名称命名的 `go` 文件中（ `模块.go`），而不是分散到各个 `go` 文件中，以便于更好地维护代码。_
+
+如果该 `controller` 目前没有需要自定义填充的代码内容，那么保留该文件为空即可，为未来预留扩展能力。
+
+================================================================================
+TITLE: 数据规范-gen dao
+URL: https://goframe.org/docs/cli/gen-dao
+MARKDOWN: https://goframe.org/docs/cli/gen-dao.md
+CATEGORY: 开发工具 / 代码生成-gen
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, gen dao, 数据访问对象, 数据转化模型, Go代码生成, 配置文件管理, 命令行工具, 数据库连接, ORM配置, 项目工程规范
+================================================================================
+
+`gen dao` 命令是 `CLI` 中最频繁使用、也是框架工程规范能否准确落地的关键命令。该命令用于生成 `dao`（数据访问对象）、`do`（数据转化模型）及 `entity`（实体数据模型）的 Go 代码文件。由于该命令的参数、选项较多，推荐使用配置文件来管理生成规则。
+:::tip
+关于框架项目工程规范介绍请查看 [代码分层设计](https://goframe.org/docs/design/project-layer) 章节。
+:::
+## 使用方式
+
+大部分场景下，进入项目根目录执行 `gf gen dao` 即可。以下为命令行帮助信息：
+
+```text
+$ gf gen dao -h
+USAGE
+    gf gen dao [OPTION]
+
+OPTION
+    -p, --path                  directory path for generated files (default: "internal")
+    -l, --link                  database configuration, the same as the ORM configuration of GoFrame
+    -t, --tables                generate models only for given tables, multiple table names separated with ','        
+    -x, --tablesEx              generate models excluding given tables, multiple table names separated with ','       
+    -sp, --shardingPattern      sharding pattern for table name, e.g. "users_?" will be replace tables "users_001,    
+                                users_002,..." to "users" dao
+    -g, --group                 specifying the configuration group name of database for generated ORM instance,       
+                                it's not necessary and the default value is "default" (default: "default")
+    -f, --prefix                add prefix for all table of specified link/database tables
+    -r, --removePrefix          remove specified prefix of the table, multiple prefix separated with ','
+    -rf, --removeFieldPrefix    remove specified prefix of the field, multiple prefix separated with ','
+    -j, --jsonCase              generated json tag case for model struct, cases are as follows:
+                                | Case            | Example            |
+                                |---------------- |--------------------|
+                                | Camel           | AnyKindOfString    |
+                                | CamelLower      | anyKindOfString    |
+                                | Snake           | any_kind_of_string |
+                                | SnakeScreaming  | ANY_KIND_OF_STRING |
+                                | SnakeFirstUpper | rgb_code_md5       |
+                                | Kebab           | any-kind-of-string |
+                                | KebabScreaming  | ANY-KIND-OF-STRING | (default: "CamelLower")
+    -i, --importPrefix          custom import prefix for generated go files
+    -d, --daoPath               directory path for storing generated dao files under path (default: "dao")
+    -tp, --tablePath            directory path for storing generated table files under path (default: "table")        
+    -o, --doPath                directory path for storing generated do files under path (default: "model/do")        
+    -e, --entityPath            directory path for storing generated entity files under path (default: "model/entity")
+    -t0, --tplDaoTablePath      template file path for dao table file
+    -t1, --tplDaoIndexPath      template file path for dao index file
+    -t2, --tplDaoInternalPath   template file path for dao internal file
+    -t3, --tplDaoDoPath         template file path for dao do file
+    -t4, --tplDaoEntityPath     template file path for dao entity file
+    -s, --stdTime               use time.Time from stdlib instead of gtime.Time for generated time/date fields of tables
+    -w, --withTime              add created time for auto produced go files
+    -n, --gJsonSupport          use gJsonSupport to use *gjson.Json instead of string for generated json fields of    
+                                tables
+    -v, --overwriteDao          overwrite all dao files both inside/outside internal folder
+    -c, --descriptionTag        add comment to description tag for each field
+    -k, --noJsonTag             no json tag will be added for each field
+    -m, --noModelComment        no model comment will be added for each field
+    -a, --clear                 delete all generated go files that do not exist in database
+    -gt, --genTable             generate table files
+    -y, --typeMapping           custom local type mapping for generated struct attributes relevant to fields of table 
+    -fm, --fieldMapping         custom local type mapping for generated struct attributes relevant to specific fields of
+                                table
+    -/--genItems
+    -h, --help                  more information about this command
+
+EXAMPLE
+    gf gen dao
+    gf gen dao -l "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+    gf gen dao -p ./model -g user-center -t user,user_detail,user_login
+    gf gen dao -r user_
+
+CONFIGURATION SUPPORT
+    Options are also supported by configuration file.
+    It's suggested using configuration file instead of command line arguments making producing.
+    The configuration node name is "gfcli.gen.dao", which also supports multiple databases, for example(config.yaml): 
+    gfcli:
+      gen:
+        dao:
+        - link:     "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+          tables:   "order,products"
+          jsonCase: "CamelLower"
+        - link:   "mysql:root:12345678@tcp(127.0.0.1:3306)/primary"
+          path:   "./my-app"
+          prefix: "primary_"
+          tables: "user, userDetail"
+          typeMapping:
+            decimal:
+              type:   decimal.Decimal
+              import: github.com/shopspring/decimal
+            numeric:
+              type: string
+          fieldMapping:
+            table_name.field_name:
+              type:   decimal.Decimal
+              import: github.com/shopspring/decimal
+```
+:::tip
+如果使用框架推荐的项目工程脚手架，并且系统安装了 `make` 工具，也可以使用 `make dao` 快捷指令。
+:::
+## 配置示例
+
+文件配置示例：
+
+```yaml title="hack/config.yaml"
+gfcli:
+  gen:
+    dao:
+    - link:     "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+      tables:   "order,products"
+      jsonCase: "CamelLower"
+
+    - link:   "mysql:root:12345678@tcp(127.0.0.1:3306)/primary"
+      path:   "./my-app"
+      prefix: "primary_"
+      tables: "user, userDetail"
+
+    # sqlite需要自行编译带sqlite驱动的gf，下载库代码后修改路径文件（gf\cmd\gf\internal\cmd\cmd_gen_dao.go）的import包，取消注释即可。sqlite驱动依赖了gcc
+    - link: "sqlite:./file.db"
+```
+
+## 参数说明
+
+| 名称 | 默认值 | 含义 | 示例 |
+| --- | --- | --- | --- |
+| `gfcli.gen.dao` |  | `dao` 代码生成配置项，可以有多个配置项构成数组，支持多个数据库生成。不同的数据库可以设置不同的生成规则，例如可以生成到不同的位置或者文件。 | - |
+| `link`|  | **必须参数**。分为两部分，第一部分表示你连接的数据库类型 `mysql`, `postgresql` 等, 第二部分就是连接数据库的 `dsn` 信息。具体请参考 [ORM使用配置](https://goframe.org/docs/core/gdb-config) 章节。 | - |
+| `path` | `internal` | 生成 `dao` 和 `model` 文件的存储 **目录** 地址。 | `./app` |
+| `group` | `default` | 在数据库配置中的数据库分组名称。只能配置一个名称。数据库在配置文件中的分组名称往往确定之后便不再修改。 | `default`<br />`order`<br />`user` |
+| `prefix` |  | 生成数据库对象及文件的前缀，以便区分不同数据库或者不同数据库中的相同表名，防止数据表同名覆盖。 | `order_`<br />`user_` |
+| `removePrefix` |  | 删除数据表的指定前缀名称。多个前缀以 `,` 号分隔。 | `gf_` |
+| `removeFieldPrefix` |  | 删除字段名称的指定前缀名称。多个前缀以 `,` 号分隔。 | `f_` |
+| `tables` |  | 指定当前数据库中需要执行代码生成的数据表。如果为空，表示数据库的所有表都会生成。**从版本v2.10.0开始，支持通配符模式**，可以使用 `*` 和 `?` 通配符匹配多个表名，例如 `user_*` 匹配所有以 `user_` 开头的表，`user_*, order_*` 匹配多组表。 | `user, user_detail`<br />`user_*, order_*` |
+| `tablesEx` |  | `Tables Excluding`，指定当前数据库中需要排除代码生成的数据表。**从版本v2.10.0开始，支持通配符模式**，可以使用 `*` 匹配任意数量字符（包括空字符），使用 `?` 匹配单个字符，例如 `temp_*` 排除所有以 `temp_` 开头的临时表，`test_?` 排除如 `test_1`、`test_a` 等单字符后缀的表。 | `product, order`<br />`temp_*, test_?` |
+| `jsonCase` | `CamelLower` | 指定 `model` 中生成的数据实体对象中 `json` 标签名称规则，参数不区分大小写。参数可选为： `Camel`、 `CamelLower`、 `Snake`、 `SnakeScreaming`、 `SnakeFirstUpper`、 `Kebab`、 `KebabScreaming`。具体介绍请参考命名行帮助示例。 | `Snake` |
+| `stdTime` | `false` | 当数据表字段类型为时间类型时，代码生成的属性类型使用标准库的 `time.Time` 而不是框架的 `*gtime.Time` 类型。 | `true` |
+| `withTime` | `false` | 为每个自动生成的代码文件增加生成时间注释 |  |
+| `gJsonSupport` | `false` | 当数据表字段类型为 `JSON` 类型时，代码生成的属性类型使用 `*gjson.Json` 类型。 | `true` |
+| `overwriteDao` | `false` | 每次生成 `dao` 代码时是否重新生成覆盖 `dao/internal` 目录外层的文件。注意 `dao/internal` 目录外层的文件可能由开发者自定义扩展了功能，覆盖可能会产生风险。 | `true` |
+| `importPrefix` | 通过 `go.mod` 自动检测 | 用于指定生成 `Go` 文件的 `import` 路径前缀。特别是针对于不是在项目根目录下使用 `gen dao` 命令，或者想要将代码文件生成到自定义的其他目录，这个时候配置该参数十分必要。 | `github.com/gogf/gf` |
+| `descriptionTag` | `false` | 用于指定是否为数据模型结构体属性增加 `description` 的标签，内容为对应的数据表字段注释。 | `true` |
+| `noJsonTag` | `false` | 生成的数据模型中，字段不带有json标签 |  |
+| `noModelComment` | `false` | 用于指定是否关闭数据模型结构体属性的注释自动生成，内容为数据表对应字段的注释。 | `true` |
+| `clear` | `false` | 自动删除数据库中不存在对应数据表的本地 `dao/do/entity` 代码文件。请谨慎使用该参数！ |  |
+| `daoPath` | `dao` | 代码生成的 `DAO` 文件存放目录 |  |
+| `doPath` | `model/do` | 代码生成 `DO` 文件存放目录 |  |
+| `entityPath` | `model/entity` | 代码生成的 `Entity` 文件存放目录 |  |
+| `tablePath` | `table` | 代码生成的 `Table` 文件存放目录 |  |
+| `tplDaoIndexPath` |  | 自定义 `DAO Index` 代码生成模板文件路径，使用该参数请参考源码 |  |
+| `tplDaoInternalPath` |  | 自定义 `DAO Internal` 代码生成模板文件路径，使用该参数请参考源码 |  |
+| `tplDaoDoPath` |  | 自定义 `DO` 代码生成模板文件路径，使用该参数请参考源码 |  |
+| `tplDaoEntityPath` |  | 自定义 `Entity` 代码生成模板文件路径，使用该参数请参考源码 |  |
+| `tplDaoTablePath` |  | 自定义 `Table` 代码生成模板文件路径，使用该参数请参考源码 |  |
+| `typeMapping` |  | **从版本v2.5开始支持**。用于自定义数据表字段类型到生成的Go文件中对应属性类型映射。 |  |
+| `fieldMapping` |   | **从版本v2.8开始支持**。用于自定义数据表具体字段到生成的Go文件中对应属性类型映射。|    | 
+| `shardingPattern` |   | **从版本v2.9开始支持**。用于自定义数据表分表规则。|    | 
+| `genTable` | `false` | **从版本v2.9.5开始支持**。用于控制是否生成数据库表字段定义文件。 每个表会生成一个对应的 `Go` 文件，文件中包含了该表所有字段的详细定义，如字段名、类型、索引、是否为空等信息。这些生成的文件主要用于 `gdb` 内部理解表结构，每张表都有一个 `SetXxxTableFields` 函数，可以将表字段定义注册到数据库实例中| `true` |
+
+### 参数：`tables`
+
+参数`tables`用于指定需要生成代码的数据表。**从版本v2.10.0开始，支持通配符模式**，可以使用通配符来匹配多个表名，简化配置。
+
+#### 通配符支持
+
+支持的通配符：
+- `*`：匹配任意数量的字符（包括空字符）
+- `?`：匹配单个字符
+
+#### 使用场景
+
+当数据库中存在大量具有相同前缀或模式的表时，使用通配符可以避免逐一列举表名，简化配置并提高维护效率。例如：
+- 用户相关表：`user_info`、`user_profile`、`user_settings` 等
+- 订单相关表：`order_main`、`order_detail`、`order_log` 等
+- 产品相关表：`product_category`、`product_item`、`product_stock` 等
+
+#### 配置示例
+
+**单个通配符模式：**
+```yaml
+gfcli:
+  gen:
+    dao:
+    - link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+      tables: "user_*"  # Match all tables starting with 'user_'
+```
+
+**多个通配符模式：**
+```yaml
+gfcli:
+  gen:
+    dao:
+    - link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+      tables: "user_*, order_*, product_*"  # Match multiple table groups
+```
+
+**混合使用：**
+```yaml
+gfcli:
+  gen:
+    dao:
+    - link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+      tables: "user_*, order_main, product_?"  # Mix wildcards and exact names
+```
+
+#### 通配符示例
+
+假设数据库中有以下表：
+```text
+user_info
+user_profile
+user_settings
+order_main
+order_detail
+product_a
+product_b
+admin_log
+```
+
+不同通配符配置的匹配结果：
+
+| 配置 | 匹配的表 |
+| --- | --- |
+| `user_*` | `user_info`, `user_profile`, `user_settings` |
+| `order_*` | `order_main`, `order_detail` |
+| `product_?` | `product_a`, `product_b` |
+| `user_*, order_*` | `user_info`, `user_profile`, `user_settings`, `order_main`, `order_detail` |
+| `*_log` | `admin_log` |
+
+#### 注意事项
+
+1. **版本要求**：通配符模式支持需要`GoFrame CLI`版本 >= `v2.10.0`。
+2. **区别于分表**：通配符模式与 `shardingPattern` 参数不同。通配符用于选择需要生成代码的表，每个匹配的表都会生成独立的 `DAO` 文件；而 `shardingPattern` 用于将多个分片表识别为一个逻辑表，只生成一个 `DAO` 文件。
+3. **优先级**：如果同时配置了 `tables` 和 `tablesEx`，会先匹配 `tables` 的通配符，然后排除 `tablesEx` 指定的表。
+4. **性能考虑**：通配符模式会扫描数据库中的所有表进行匹配，如果数据库表数量非常多，建议使用更具体的模式以提高性能。
+
+### 参数：`typeMapping`
+
+参数`typeMapping`支持配置数据库字段类型对应的`Go`数据类型，默认值为：
+```yaml
+decimal:
+  type: float64
+money:
+  type: float64
+numeric:
+  type: float64
+smallmoney:
+  type: float64
+```
+该配置支持通过`import`配置项引入第三方包，例如：
+```yaml
+decimal:
+  type:   decimal.Decimal
+  import: github.com/shopspring/decimal
+```
+
+### 参数：`fieldMapping`
+
+参数`fieldMapping`提供细粒度的字段类型映射配置，支持配置指定数据库字段生成的`Go`数据类型。除了配置名称不一样外，配置内容与`typeMapping`一致。配置示例：
+```yaml
+paid_orders.amount:
+  type:   decimal.Decimal
+  import: github.com/shopspring/decimal
+```
+示例中，`paid_orders`为表名称，`amount`为字段名称，`type`表示生成的`Go`代码中对应的数据类型名称，`import`表示生成的代码中需要引入第三方包。
+
+### 参数：`shardingPattern`
+
+参数`shardingPattern`用于配置分库分表规则。该参数在`v2.9`版本中新增，用于识别和处理分片表（`Sharding Tables`）。分片表是指按照某种规则拆分的多个具有相同结构的数据表，例如按照时间分片的`orders_202301`、`orders_202302`等表，或者按照用户ID分片的`users_0001`、`users_0002`等表。
+
+#### 参数说明
+
+- 类型：字符串数组
+- 格式：使用`?`作为通配符来匹配表名中的分片部分
+- 作用：将多个匹配同一模式的表识别为同一个逻辑表，并生成支持分片的`DAO`代码
+
+#### 工作原理
+
+当使用`shardingPattern`参数时，`gen dao`命令会：
+
+1. 根据提供的模式匹配数据库中的表名
+2. 将匹配同一模式的多个表识别为同一个逻辑表
+3. 移除表名中的分片标识符部分
+4. 为该逻辑表生成支持分片的`DAO`代码
+
+#### 参数示例
+
+假设数据库中有以下表：
+
+```text
+users_0001
+users_0002
+users_0003
+products
+```
+
+使用以下`shardingPattern`配置：
+
+```yaml
+gendao:
+  - link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+    shardingPattern:
+      - "users_?"
+```
+
+生成的结果将包含：
+
+1. 一个名为`users.go`的`DAO`文件，而不是为每个分片表生成单独的`DAO`文件
+2. 该`DAO`文件中会包含分片配置代码，自动处理对不同分片表的操作
+3. 产品表会正常生成`products.go`的`DAO`文件
+
+生成的`DAO`文件示例：
+```go
+// ...
+
+type usersDao struct {
+    *internal.UsersDao
+}
+
+var (
+    // Users is a globally accessible object for table users_0001 operations.
+    Users = usersDao{internal.NewUsersDao(userShardingHandler)}
+)
+
+// userShardingHandler is the handler for sharding operations.
+// You can fill this sharding handler with your custom implementation.
+func userShardingHandler(m *gdb.Model) *gdb.Model {
+    m = m.Sharding(gdb.ShardingConfig{
+        Table: gdb.ShardingTableConfig{
+            Enable: true,
+            Prefix: "",
+            // Replace Rule field with your custom sharding rule.
+            // Or you can use "&gdb.DefaultShardingRule{}" for default sharding rule.
+            Rule: nil,
+        },
+        Schema: gdb.ShardingSchemaConfig{},
+    })
+    return m
+}
+
+// ...
+```
+其中，您需要自行设定`DAO`文件中的`userShardingHandler`函数中`Sharding`的分表规则，也可以设定分库规则。如果生成分表`DAO`文件但是未手动设置分表规则，直接调用`DAO`对象将会报错。
+
+#### 多个分片模式
+
+可以同时指定多个分片模式的配置示例：
+
+```yaml
+gendao:
+  - link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+    shardingPattern:
+      - "users_?"
+      - "orders_?"
+```
+
+这将同时处理`users_`和`orders_`前缀的分片表，生成`users.go`和`orders.go`的`DAO`文件。
+
+#### 注意事项
+
+1. 分片表必须具有相同的表结构。
+2. 分片标识符可以是数字、日期或其他格式，只要能用`?`通配符匹配即可。
+3. 生成的`DAO`代码会自动包含所有匹配的分片表，如果后续添加新的分片表，需要重新生成`DAO`代码。
+4. 你需要在生成的`DAO`文件中，为每个分片表添加`Sharding`方法，用于指定分表规则，具体请参考章节：[ORM分库分表-分表特性](https://goframe.org/docs/core/gdb-sharding-table)。
+
+### 参数：`genTable`
+
+参数`genTable`用于控制是否生成数据库表字段定义文件。该参数在`v2.9.5`版本中新增，每个表会生成一个对应的 `Go` 文件，文件中包含了该表所有字段的详细定义，如字段名、类型、索引、是否为空等信息。这些生成的文件主要用于 `gdb` 内部理解表结构，其中包含一个 `SetXxxTableFields` 函数。
+
+向数据库实例中注册表字段信息可以让`gdb`构建`sql`不再依赖于实体数据库连接，方便用户使用`ToSQL`和`CatchSQL`直接获取最终`sql`。
+
+生成`Table`文件示例：
+```go
+// =================================================================================
+// This file is auto-generated by the GoFrame CLI tool. You may modify it as needed.
+// =================================================================================
+
+package table
+
+import (
+	"context"
+
+	"github.com/gogf/gf/v2/database/gdb"
+)
+
+// User defines the fields of table "user" with their properties.
+// This map is used internally by GoFrame ORM to understand table structure.
+var User = map[string]*gdb.TableField{
+	"id": {
+		Index:   0,
+		Name:    "id",
+		Type:    "bigint",
+		Null:    false,
+		Key:     "PRI",
+		Default: nil,
+		Extra:   "auto_increment",
+		Comment: "",
+	},
+	"tenant_id": {
+		Index:   1,
+		Name:    "tenant_id",
+		Type:    "varchar(64)",
+		Null:    false,
+		Key:     "MUL",
+		Default: nil,
+		Extra:   "",
+		Comment: "",
+	},
+	"username": {
+		Index:   2,
+		Name:    "username",
+		Type:    "varchar(100)",
+		Null:    false,
+		Key:     "",
+		Default: nil,
+		Extra:   "",
+		Comment: "",
+	},
+	"email": {
+		Index:   3,
+		Name:    "email",
+		Type:    "varchar(150)",
+		Null:    true,
+		Key:     "",
+		Default: nil,
+		Extra:   "",
+		Comment: "",
+	},
+	"created_at": {
+		Index:   4,
+		Name:    "created_at",
+		Type:    "datetime(3)",
+		Null:    false,
+		Key:     "",
+		Default: "CURRENT_TIMESTAMP(3)",
+		Extra:   "DEFAULT_GENERATED",
+		Comment: "",
+	},
+	"updated_at": {
+		Index:   5,
+		Name:    "updated_at",
+		Type:    "datetime(3)",
+		Null:    false,
+		Key:     "",
+		Default: "CURRENT_TIMESTAMP(3)",
+		Extra:   "DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3)",
+		Comment: "",
+	},
+	"deleted_at": {
+		Index:   6,
+		Name:    "deleted_at",
+		Type:    "datetime(3)",
+		Null:    true,
+		Key:     "MUL",
+		Default: nil,
+		Extra:   "",
+		Comment: "",
+	},
+}
+
+// SetUserTableFields registers the table fields definition to the database instance.
+// db: database instance that implements gdb.DB interface.
+// schema: optional schema/namespace name, especially for databases that support schemas.
+func SetUserTableFields(ctx context.Context, db gdb.DB, schema ...string) error {
+	return db.GetCore().SetTableFields(ctx, "user", User, schema...)
+}
+
+```
+
+## 使用示例
+
+仓库地址： [https://github.com/gogf/focus-single](https://github.com/gogf/focus-single)
+
+![](https://goframe.org/markdown/a02af38b70bb31224361565570e40789.png)
+
+1、以下 `3` 个目录的文件由 `dao` 命令生成：
+
+| 路径 | 说明 | 详细介绍 |
+| --- | --- | --- |
+| `/internal/dao` | 数据操作对象 | 通过对象方式访问底层数据源，底层基于 `ORM` 组件实现。往往需要结合 `entity` 和 `do` 共同使用。该目录下的文件开发者可扩展修改。 |
+| `/internal/model/do` | 数据转换模型 | 数据转换模型用于业务模型到数据模型的转换，由工具维护，用户不能修改。工具每次生成代码文件将会覆盖该目录。关于 `do` 文件的介绍请参考：<br />- [数据模型与业务模型](https://goframe.org/docs/design/project-models)<br />- [DAO-工程痛点及改进](https://goframe.org/docs/design/project-dao-improvement)<br />- [利用指针属性和do对象实现灵活的修改接口](https://goframe.org/docs/core/gdb-practice-using-pointer-and-do-for-update-api) |
+| `/internal/model/entity` | 数据模型 | 数据模型由工具维护，用户不能修改。工具每次生成代码文件将会覆盖该目录。 |
+
+2、 `model` 中的模型分为两类： **数据模型** 和 **业务模型**。
+
+**数据模型：** 通过 `CLI` 工具自动生成 `model/entity` 目录文件，数据库的数据表都会生成到该目录下，这个目录下的文件对应的模型为数据模型。数据模型即与数据表一一对应的数据结构，开发者往往不需要去修改并且也不应该去修改，数据模型只有在数据表结构变更时通过 `CLI` 工具自动更新。数据模型由 `CLI` 工具生成及统一维护。
+
+**业务模型：** 业务模型即是与业务相关的数据结构，按需定义，例如 `service` 的输入输出数据结构定义、内部的一些数据结构定义等。业务模型由开发者根据业务需要自行定义维护，定义到 `model` 目录下。
+
+3、 `dao` 中的文件按照数据表名称进行命名，一个数据表一个文件及其一个对应的 `DAO` 对象。操作数据表即是通过 `DAO` 对象以及相关操作方法实现。 `dao` 操作采用规范化设计，必须传递 `ctx` 参数，并在生成的代码中必须通过 `Ctx` 或者 `Transaction` 方法创建对象来链式操作数据表。
+
+![](https://goframe.org/markdown/f0da330685c6cfd82ba1c0254dfdbe39.png)
+
+## 注意事项
+
+### 需要手动编译的数据库类型
+
+`gen dao` 命令涉及到数据访问相关代码生成时，默认支持常用的若干类型数据库。如果需要 `Oracle` 数据库类型支持，需要开发者自己修改源码文件后自行本地手动编译生成 `CLI` 工具随后安装，因为这两个数据库的驱动需要 `CGO` 支持，无法预编译生成给大家直接使用。
+
+![](https://goframe.org/markdown/7f849959c13d224393b93d6b371e8ae0.png)
+
+### 关于 `bool` 类型对应的数据表字段
+
+由于大部分数据库类型都没有 `bool` 类型的数据表字段类型，
+我们推荐使用`bit(1)`来表示字段的`bool`类型，而非`tinyint(1)`或者`int(1)`。因为`tinyint(1)/int(1)`字段类型表示的范围是`-127~127`，通常可能会被用作状态字段类型。而`bit(1)`的类型范围为`0/1`，可以很好的表示`bool`类型的两个值`false/true`。
+
+例如，表字段：
+
+![](https://goframe.org/markdown/50992d00a792555d2946d294975e9ec4.png)
+
+生成的属性：
+
+![](https://goframe.org/markdown/4bb766d64e607a33c1a6fbf20c742924.png)
+
+================================================================================
+TITLE: 枚举维护-gen enums
+URL: https://goframe.org/docs/cli/gen-enums
+MARKDOWN: https://goframe.org/docs/cli/gen-enums.md
+CATEGORY: 开发工具 / 代码生成-gen
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, 枚举维护, OpenAPIv3, API文档, 枚举值, 源码分析, 命令行工具, 开发效率, 数据校验
+================================================================================
+
+:::tip
+该功能特性为 **实验性特性**，从 `v2.4` 版本开始提供。
+:::
+## 基本介绍
+
+该命令用于分析指定代码目录源码，按照规范生成枚举值信息以及 `Go` 代码文件， **主要用以完善 `OpenAPIv3` 文档中的枚举值维护**。
+
+## 解决痛点
+
+### 痛点描述
+
+- `API` 文档中枚举值类型参数不展示枚举值可选项的问题。
+- `API` 文档中的枚举值维护困难的问题，代码与文档脱离维护的问题。降低了与调用端，特别是前后端的协作效率
+
+> 例如，以下接口定义中，任务包含多种状态，这些状态都是枚举值，如果后端来维护成本比较高，并且容易遗漏状态的维护，造成状态枚举值不完整。
+
+![](https://goframe.org/markdown/3e2d58612c094dcf26ed2f17371ae482.png)
+
+### 痛点解决
+
+通过工具解析源码，将枚举值解析生成到启动包 `Go` 文件中，在服务运行时自动加载枚举值，降低手工维护成本，避免枚举值遗漏维护问题。
+
+> 例如，在以下接口定义中，通过工具来维护枚举值，提高了开发效率。
+
+![](https://goframe.org/markdown/4f5b0d82a3fa65b8c83fcd3f93a8c02a.png)
+
+## 命令使用
+
+```text
+$ gf gen enums -h
+USAGE
+    gf gen enums [OPTION]
+
+OPTION
+    -s, --src        source folder path to be parsed
+    -p, --path       output go file path storing enums content
+    -x, --prefixes   only exports packages that starts with specified prefixes
+    -h, --help       more information about this command
+
+EXAMPLE
+    gf gen enums
+    gf gen enums -p internal/boot/boot_enums.go
+    gf gen enums -p internal/boot/boot_enums.go -s .
+    gf gen enums -x github.com/gogf
+```
+
+参数说明：
+
+| 名称 | 必须 | 默认值 | 含义 |
+| --- | --- | --- | --- |
+| `src` | 否 | `.` | 指定分析的源码目录路径，默认为当前项目根目录 |
+| `path` | 否 | `internal/boot/boot_enums.go` | 指定生成的枚举值注册Go代码文件路径 |
+| `prefixes` | 否 | - | 只会生成包名称前缀的带有指定关键字的枚举值，支持多个前缀配置 |
+
+:::info
+该命令底层使用了`AST`解析实现，将会递归分析所有依赖包的`enums`定义。如果业务项目依赖较复杂，生成`enums`可能会比较多，但绝大部分时候我们只关心自身项目或者个别依赖包的`enums`定义，那么这个时候可以使用`prefixes`参数来控制只生成特定包名前缀的`enums`。
+:::
+
+工具配置项`yaml`格式示例：
+```yaml title="hack/config.yaml"
+gfcli:
+  gen:
+    enums:
+      src:  "api"
+      path: "internal/boot/boot_enums.go"
+      prefixes: 
+      - github.com/gogf
+      - myexample/project
+```
+
+## 生成文件的使用
+
+执行 `gf gen enums` 命令生成枚举分析文件 `internal/boot/boot_enums.go`，生成文件之后，需要在项目入口文件匿名引入：
+
+```go
+import (
+    _ "项目模块名/internal/boot"
+)
+```
+
+## 扩展阅读
+
+### 如何规范定义枚举值
+
+请参考章节： [Golang枚举值管理](https://goframe.org/docs/design/enums)
+
+### 如何对枚举值进行校验
+
+如果规范化定义了枚举值，并且通过命令生成了枚举值维护文件，那么在参数校验中可以使用 `enums` 规则对枚举值字段进行校验，具体规则介绍请参考章节： [数据校验-校验规则](https://goframe.org/docs/core/gvalid-rules)
+
+================================================================================
+TITLE: 协议编译-gen pb
+URL: https://goframe.org/docs/cli/gen-pb
+MARKDOWN: https://goframe.org/docs/cli/gen-pb.md
+CATEGORY: 开发工具 / 代码生成-gen
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, 协议编译, protobuf, GoFrame gen pb, 协议文件, 控制器文件, 命令行工具, 生成Go文件, CLI工具
+================================================================================
+
+:::tip
+该功能特性从 `v2.4` 版本开始提供。
+:::
+## 基本介绍
+
+该命令用于编译 `proto` 文件，生成对应的 `protobuf go` 文件以及对应的控制器文件。
+
+## 命令使用
+
+```text
+$ gf gen pb -h
+USAGE
+    gf gen pb [OPTION]
+
+OPTION
+    -p, --path   protobuf file folder path
+    -a, --api    output folder path storing generated go files of api
+    -c, --ctrl   output folder path storing generated go files of controller
+    -h, --help   more information about this command
+
+EXAMPLE
+    gf gen pb
+    gf gen pb -p . -a . -p .
+```
+:::tip
+如果使用框架推荐的项目工程脚手架，并且系统安装了 `make` 工具，也可以使用 `make pb` 快捷指令。
+:::
+参数说明：
+
+| 名称 | 必须 | 默认值 | 含义 |
+| --- | --- | --- | --- |
+| `path` | 否 | `manifest/protobuf` | 指向 `proto` 协议定义文件 |
+| `api` | 否 | `api` | 指向生成的接口文件存放目录 |
+| `ctrl` | 否 | `internal/controller` | 指向生成的控制器文件存放目录 |
+
+## 注意事项
+
+- 在生成控制器文件时，会自动识别是否已经存在对应的接口实现方法，如果已经存在则不再重复生成对应的接口方法，防止覆盖。
+- 如果在 `proto` 目录执行该命令，并且指定的 `path` 目录不存在时，那么将会自动编译本地 `proto` 文件，且编译后的文件生成到当前目录，并自动关闭控制器文件的生成功能。
+
+================================================================================
+TITLE: 代码生成-gen(🔥重点🔥)
+URL: https://goframe.org/docs/cli/gen
+MARKDOWN: https://goframe.org/docs/cli/gen.md
+CATEGORY: 开发工具 / 代码生成-gen
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: 代码生成, GoFrame, CLI工具, 项目开发, 企业级项目, 代码规范, 团队协作, 开发效率, ORM模型, protobuf文件
+================================================================================
+
+:::info
+从 `v2` 版本开始，最新的 `CLI` 工具版本功能会随着 `GoFrame` 框架的最新版本编译，引入如果本地的 `CLI` 工具自动化生成的代码与项目的 `GoFrame` 框架版本出现兼容性问题时，建议升级项目框架版本，或者自定义安装旧版本的 `CLI` 工具。旧版本CLI工具安装方式参考仓库首页介绍： [https://github.com/gogf/gf-cli](https://github.com/gogf/gf-cli)
+:::
+## 重要说明🔥
+
+- `CLI` 工具提供的代码生成功能，目的是 **规范化项目代码编写**、 **简化项目开发复杂度**， **让开发者能够把精力聚焦于业务逻辑本身**。
+- `CLI` 工具本身会需要有一定前置的学习和理解成本（尽量理解为什么），但在熟练之后，大家的开发工作将会事半功倍。
+- `CLI` 工具的代码生成功能针对于企业级项目、多成员的团队性项目中收益会非常高。但针对于单人小型项目，开发者可根据个人意愿评估是否选择使用。 `GoFrame` 框架本身只是提供了基础组件，采用了组件化的灵活设计，不会对项目代码做严格的要求；但 `CLI` 工具会有一定的条框限制，目的是使得团队中每个成员的步调和风格一致，不会使得开发者的代码编写过于随意。
+
+## 使用方式
+
+```text
+$ gf gen -h
+USAGE
+    gf gen COMMAND [OPTION]
+
+COMMAND
+    ctrl        parse api definitions to generate controller/sdk go files
+    dao         automatically generate go files for dao/do/entity
+    enums       parse go files in current project and generate enums go file
+    pb          parse proto files and generate protobuf go files
+    pbentity    generate entity message files in protobuf3 format
+    service     parse struct and associated functions from packages to generate service go file
+
+DESCRIPTION
+    The "gen" command is designed for multiple generating purposes.
+    It's currently supporting generating go files for ORM models, protobuf and protobuf entity files.
+    Please use "gf gen dao -h" for specified type help.
+```
+
+## 相关文档
+
+## 目录导航
+
+- [接口规范-gen ctrl](https://goframe.org/docs/cli/gen-ctrl.md)：GoFrame提供的gf gen ctrl命令用于根据API接口定义自动生成控制器和SDK代码。该命令规范了API定义与控制器的命名和关联关系，支持按照/api/模块/版本/定义文件的目录结构组织代码，可自动生成控制器接口、初始化代码和H…
+- [数据规范-gen dao](https://goframe.org/docs/cli/gen-dao.md)：GoFrame框架的gf gen dao命令用于自动生成dao数据访问对象、do数据转化模型和entity实体数据模型的Go代码文件。该命令是框架工程规范落地的关键工具，支持通过命令行参数或配置文件管理生成规则，适用于MySQL、Post…
+- [模块规范-gen service](https://goframe.org/docs/cli/gen-service.md)：GoFrame框架的业务模块规范化管理工具，通过分析logic业务逻辑层代码自动生成service接口定义和模块注册代码，实现业务逻辑实现与接口定义的自动化分离。该工具采用包管理方式组织业务模块，通过接口化设计实现模块间解耦，支持从具体实…
+- [枚举维护-gen enums](https://goframe.org/docs/cli/gen-enums.md)：GoFrame框架提供的枚举维护命令工具，通过自动分析项目源码生成规范化的枚举值定义和Go代码文件，主要用于完善OpenAPIv3文档中的枚举值维护。该工具能够有效解决API文档中枚举值类型参数展示不全、代码与文档脱节等问题，通过AST语…
+- [协议编译-gen pb](https://goframe.org/docs/cli/gen-pb.md)：GoFrame框架的协议编译命令工具，用于编译protobuf协议文件并自动生成相应的Go语言接口代码和控制器文件。该命令支持自定义接口文件和控制器文件的输出路径配置，能够智能识别已存在的接口实现方法并避免重复生成，有效防止代码覆盖。通过…
+- [数据表PB-gen pbentity](https://goframe.org/docs/cli/gen-pbentity.md)：GoFrame框架提供的数据表结构至protobuf文件的自动转换工具，通过gf gen pbentity命令读取数据库表结构生成对应的proto数据结构定义文件。该工具与gen dao模块生成的entity不同，pbentity主要用于…
+
+================================================================================
+TITLE: 数据表PB-gen pbentity
+URL: https://goframe.org/docs/cli/gen-pbentity
+MARKDOWN: https://goframe.org/docs/cli/gen-pbentity.md
+CATEGORY: 开发工具 / 代码生成-gen
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, Golang实体对象, proto数据结构, GRPC服务, 数据库配置, GF命令行工具, 数据表生成, entity文件生成, pbentity, 命名格式
+================================================================================
+
+:::tip
+该功能特性从 `v2.4` 版本开始提供。
+:::
+## 基本介绍
+
+该命令用于读取配置的数据库，根据数据表生成对应的 `proto` 数据结构文件。
+
+## 命令使用
+
+```text
+$ gf gen pbentity -h
+USAGE
+    gf gen pbentity [OPTION]
+
+OPTION
+    -p, --path                 directory path for generated files storing
+    -k, --package              package path for all entity proto files
+    -l, --link                 database configuration, the same as the ORM configuration of GoFrame
+    -t, --tables               generate models only for given tables, multiple table names separated with ','
+    -f, --prefix               add specified prefix for all entity names and entity proto files
+    -r, --removePrefix         remove specified prefix of the table, multiple prefix separated with ','
+    -rf, --removeFieldPrefix   remove specified prefix of the field, multiple prefix separated with ','
+    -n, --nameCase             case for message attribute names, default is "Camel":
+                               | Case            | Example            |
+                               |---------------- |--------------------|
+                               | Camel           | AnyKindOfString    |
+                               | CamelLower      | anyKindOfString    | default
+                               | Snake           | any_kind_of_string |
+                               | SnakeScreaming  | ANY_KIND_OF_STRING |
+                               | SnakeFirstUpper | rgb_code_md5       |
+                               | Kebab           | any-kind-of-string |
+                               | KebabScreaming  | ANY-KIND-OF-STRING |
+    -j, --jsonCase             case for message json tag, cases are the same as "nameCase", default "CamelLower".
+                               set it to "none" to ignore json tag generating.
+    -o, --option               extra protobuf options
+    -h, --help                 more information about this command
+
+EXAMPLE
+    gf gen pbentity
+    gf gen pbentity -l "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+    gf gen pbentity -p ./protocol/demos/entity -t user,user_detail,user_login
+    gf gen pbentity -r user_ -k github.com/gogf/gf/example/protobuf
+    gf gen pbentity -r user_
+
+CONFIGURATION SUPPORT
+    Options are also supported by configuration file.
+    It's suggested using configuration file instead of command line arguments making producing.
+    The configuration node name is "gf.gen.pbentity", which also supports multiple databases, for example(config.yaml):
+    gfcli:
+      gen:
+      - pbentity:
+            link:    "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+            path:    "protocol/demos/entity"
+            tables:  "order,products"
+            package: "demos"
+      - pbentity:
+            link:    "mysql:root:12345678@tcp(127.0.0.1:3306)/primary"
+            path:    "protocol/demos/entity"
+            prefix:  "primary_"
+            tables:  "user, userDetail"
+            package: "demos"
+            option:  |
+              option go_package    = "protobuf/demos";
+              option java_package  = "protobuf/demos";
+              option php_namespace = "protobuf/demos";
+            typeMapping:
+              json:
+                type: google.protobuf.Value
+                import: google/protobuf/struct.proto
+              jsonb:
+                type: google.protobuf.Value
+                import: google/protobuf/struct.proto
+```
+:::tip
+如果使用框架推荐的项目工程脚手架，并且系统安装了 `make` 工具，也可以使用 `make pbentity` 快捷指令。
+:::
+参数说明：
+
+| 名称 | 默认值 | 含义 | 示例 |
+| --- | --- | --- | --- |
+| `gfcli.gen.pbentity` |  | 代码生成配置项，可以有多个配置项构成数组，支持多个数据库生成。不同的数据库可以设置不同的生成规则，例如可以生成到不同的位置或者文件。 | - |
+| `path` | `manifest/protobuf/pbentity` | 生成 `proto` 文件的存储 **目录** 地址。 | `protobuf/pbentity` |
+| `package` | 自动识别 `go.mod` | 生成的 `proto` 文件中的 `go_package` 路径，并自动识别 `package` 名称 | - |
+| `link` |  | 分为两部分，第一部分表示你连接的数据库类型 `mysql`, `postgresql` 等, 第二部分就是连接数据库的 `dsn` 信息。具体请参考 [ORM使用配置](https://goframe.org/docs/core/gdb-config) 章节。 | - |
+| `prefix` |  | 生成数据库对象及文件的前缀，以便区分不同数据库或者不同数据库中的相同表名，防止数据表同名覆盖。 | `order_`<br />`user_` |
+| `removePrefix` |  | 删除数据表的指定前缀名称。多个前缀以 `,` 号分隔。 | `gf_` |
+| `removeFieldPrefix` |  | 删除字段名称的指定前缀名称。多个前缀以 `,` 号分隔。 | `f_` |
+| `tables` |  | 指定当前数据库中需要执行代码生成的数据表。如果为空，表示数据库的所有表都会生成。 | `user, user_detail` |
+| `nameCase` | `CamelLower` | 生成的 `message` 属性字段名称格式。参数可选为： `Camel`、 `CamelLower`、 `Snake`、 `SnakeScreaming`、 `SnakeFirstUpper`、 `Kebab`、 `KebabScreaming`。具体介绍请参考命名行帮助示例。 | `Snake` |
+| `option` |  | 额外的 `proto option` 配置列表 |  |
+| `typeMapping` |  | 用于自定义数据表字段类型到生成的Go文件中对应属性类型映射 |  |
+| `fieldMapping` |  | 用于自定义数据表具体字段到生成的Go文件中对应属性类型映射 |  |
+
+### 参数：`typeMapping`
+
+参数`typeMapping`支持配置数据库字段类型对应的`Go`数据类型，默认值为：
+```yaml
+decimal:
+  type: float64
+money:
+  type: float64
+numeric:
+  type: float64
+smallmoney:
+  type: float64
+```
+该配置支持通过`import`配置项引入第三方包，例如：
+```yaml
+decimal:
+  type:   decimal.Decimal
+  import: github.com/shopspring/decimal
+```
+
+### 参数：`fieldMapping`
+
+参数`fieldMapping`提供细粒度的字段类型映射配置，支持配置指定数据库字段生成的`Go`数据类型。除了配置名称不一样外，配置内容与`typeMapping`一致。配置示例：
+```yaml
+paid_orders.amount:
+  type:   decimal.Decimal
+  import: github.com/shopspring/decimal
+```
+示例中，`paid_orders`为表名称，`amount`为字段名称，`type`表示生成的`Go`代码中对应的数据类型名称，`import`表示生成的代码中需要引入第三方包。
+
+## 与 `gen dao` 中的 `entity` 差别
+
+### 相同之处
+
+- 两者生成的内容都是 `entity` 内容，即从数据集合（数据库表）中生成对应的 `Golang` 实体对象供程序方便使用。并且都是单向生成，即只能从数据集合生成实体对象代码，以保证实体对象数据结构的同步。
+- `gen dao` 生成的 `entity` 数据实体对象是对于 `Golang` 语言来说是通用的，但目前主要为 `HTTP` 协议服务。在 `HTTP` 服务中， `gen dao` 中生成的 `entity` 虽然是在 `internal` 目录下，但最终也会作为 `HTTP API` 返回的一部分服务客户端。
+
+### 不同之处
+
+- 在 `GRPC` 服务中， `gen dao` 生成的 `entity` 数据结构无法提供给 `GRPC` 接口使用，因为 `GRPC` 的数据结构需要使用 `proto` 文件来定义。因此，在 `GRPC` 服务中就需要使用到 `gen pbentity` 中生成的 `pbentity proto` 文件。同时，在 `GRPC` 微服务开发中， `gen dao` 生成的 `entity` 已经没有具体作用。
+- 取名 `pbentity` 而不是 `entity` 的名称，是为了防止和 `gen dao` 中的 `entity` 含义冲突。
+
+================================================================================
+TITLE: 框架升级-up
+URL: https://goframe.org/docs/cli/up
+MARKDOWN: https://goframe.org/docs/cli/up.md
+CATEGORY: 开发工具
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, CLI工具, 版本更新, 自动修复, 不兼容变更, 主框架, 社区组件, 命令行选项, 代码升级
+================================================================================
+
+:::tip
+该命令从框架 `v2.3` 版本开始提供。
+:::
+## 使用方式
+
+```text
+$ gf up -h
+USAGE
+    gf up [OPTION]
+
+OPTION
+    -a, --all    upgrade both version and cli, auto fix codes
+    -c, --cli    also upgrade CLI tool
+    -f, --fix    auto fix codes(it only make sense if cli is to be upgraded)
+    -h, --help   more information about this command
+
+EXAMPLE
+    gf up
+    gf up -a
+    gf up -c
+    gf up -cf
+```
+
+用以实现版本更新，同时更新主框架版本、社区组件版本到最新版本。
+
+选项说明：
+
+| 名称 | 含义 |
+| --- | --- |
+| `all` | 同时更新 `cli` 工具版本，并且自动修复本地代码在升级中的不兼容变更 |
+| `fix` | 升级时自动修复本地代码在升级中的不兼容变更 |
+| `cli` | 升级时同时更新 `cli` 工具版本 |
+
+## 使用示例
+
+```text
+$ gf up -a
+start upgrading version...
+upgrading "github.com/gogf/gf/contrib/drivers/mysql/v2" from "v2.2.4" to "latest"
+go: upgraded github.com/BurntSushi/toml v1.1.0 => v1.2.1
+go: upgraded github.com/cespare/xxhash/v2 v2.1.2 => v2.2.0
+go: upgraded github.com/clbanning/mxj/v2 v2.5.6 => v2.5.7
+go: upgraded github.com/fsnotify/fsnotify v1.5.4 => v1.6.0
+go: upgraded github.com/go-sql-driver/mysql v1.6.0 => v1.7.0
+go: upgraded github.com/gogf/gf/contrib/drivers/mysql/v2 v2.2.4 => v2.2.6
+go: upgraded github.com/gogf/gf/v2 v2.2.4 => v2.2.6
+go: upgraded github.com/magiconair/properties v1.8.6 => v1.8.7
+go: upgraded github.com/mattn/go-colorable v0.1.12 => v0.1.13
+go: upgraded github.com/mattn/go-isatty v0.0.14 => v0.0.17
+go: upgraded github.com/mattn/go-runewidth v0.0.13 => v0.0.14
+go: upgraded github.com/rivo/uniseg v0.2.0 => v0.4.3
+go: upgraded go.opentelemetry.io/otel v1.7.0 => v1.11.2
+go: upgraded go.opentelemetry.io/otel/sdk v1.7.0 => v1.11.2
+go: upgraded golang.org/x/net v0.0.0-20220621193019-9d032be2e588 => v0.5.0
+go: upgraded golang.org/x/sys v0.0.0-20220615213510-4f61da869c0c => v0.4.0
+go: upgraded golang.org/x/text v0.3.8-0.20220509174342-b4bca84b0361 => v0.6.0
+go: upgraded golang.org/x/tools v0.1.11-0.20220504162446-54c7ba520b92 => v0.1.12
+
+upgrading "github.com/gogf/gf/v2" from "v2.2.4" to "latest"
+
+auto fixing path "/Users/john/Workspace/Go/GOPATH/src/github.com/Khaos/eros"...
+done!
+```
+
+## 注意事项
+
+命令执行前请 `git` 提交本地修改内容或执行目录备份。
+
+================================================================================
+TITLE: 开发工具
+URL: https://goframe.org/docs/cli
+MARKDOWN: https://goframe.org/docs/cli.md
+CATEGORY: 开发工具
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, gf命令行工具, 开发工具, CLI工具, 框架设计规范, 命令行参数, 配置文件, 调试模式, 代码生成
+================================================================================
+
+`GoFrame` 框架提供了功能强大的 `gf` 命令行开发辅助工具，是框架发展的一个重要组成部分，工具地址：
+
+- [https://github.com/gogf/gf/tree/master/cmd/gf](https://github.com/gogf/gf/tree/master/cmd/gf)
+
+工具安装请参考仓库页面。工具安装成功后，可以通过 `gf` 或者 `gf -h` 查看所有支持的命令。复杂的命令可以通过 `gf COMMAND -h` 查看更详细的使用帮助信息，例如： `gf gen -h`。
+
+## 工具职责
+
+1. 简化工程开发，提高开发效率
+2. 支持框架工程设计规范准确落地
+
+## 注意事项
+
+1. 部分命令需要您先安装好 `Golang` 基础的开发环境，环境安装具体请参考 [环境安装](https://goframe.org/docs/install-go/index) 章节。
+2. 最新的 `CLI` 工具版本会随着最新的框架版本走。
+
+## 配置支持
+
+**工具的所有命令均同时支持命令行及配置文件配置参数，以提高易用性。当给定命令行参数时优先读取命令行参数，如果命令行参数不存在时，自动读取配置文件中对应的参数名称。**
+
+配置文件路径优先查找当前目录下的 `hack` 目录（ `hack/config.yaml`），其次按照框架默认的配置路径检索配置文件。框架默认的配置文件检索路径请参考章节： [配置管理-文件配置](https://goframe.org/docs/core/gcfg-file)
+
+配置文件的格式示例：
+
+```yaml
+# GoFrame CLI tool configuration.
+gfcli:
+  gen:
+    dao:
+    - link:            "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+      tables:          "user"
+      removePrefix:    "gf_"
+      descriptionTag:  true
+      noModelComment:  true
+
+  docker:
+    build: "-a amd64 -s linux -p temp"
+    tagPrefixes:
+    - ccr.ccs.tencentyun.com/xxx
+    - hkccr.ccs.tencentyun.com/xxx
+    - sgccr.ccs.tencentyun.com/xxx
+```
+
+注意以上配置示例仅供参考，具体配置项请参考具体命令帮助。
+
+## 工具调试
+
+当在工具的使用中遇到问题时，可以尝试打开工具的调试模式获得更详细的工具执行日志信息，打开工具调试模式可以通过 `debug` 命令行选项开启，例如：
+
+```bash
+gf build main.go --debug
+```
+
+由于 `gf` 工具也是使用 `GoFrame` 框架开发，因此调试信息的开启也是同框架方式一致，更详细的介绍请参考框架介绍文档： [调试模式](https://goframe.org/docs/core/debugging)
+
+## 命令总览
+
+当前帮助文档以 `gf cli v2.0.0` 版本为例进行简单的介绍，详细的介绍信息请查看命令行帮助信息。本章内容信息可能会有滞后，最新的具体详细介绍请查看工具帮助信息。
+
+```text
+$ gf
+USAGE
+   gf COMMAND [OPTION]
+
+COMMAND
+   env        show current Golang environment variables
+   run        running go codes with hot-compiled-like feature
+   gen        automatically generate go files for dao/dto/entity/pb/pbentity...
+   init       create and initialize an empty GoFrame project
+   pack       packing any file/directory to a resource file, or a go file
+   build      cross-building go project for lots of platforms
+   docker     build docker image for current GoFrame project
+   install    install gf binary to system (might need root/admin permission)
+   version    show version information of current binary
+
+OPTION
+   -y, --yes        all yes for all command without prompt ask
+   -v, --version    show version information of current binary
+   -d, --debug      show internal detailed debugging information
+   -h, --help       more information about this command
+
+ADDITIONAL
+    Use "gf COMMAND -h" for details about a command.
+```
+
+## 相关文档
+
+## 目录导航
+
+- [工具安装-install](https://goframe.org/docs/cli/install.md)：GoFrame框架命令行工具gf的安装指南，提供多种安装方式包括预编译二进制文件下载和通过go install命令安装。支持MacOS、Linux和Windows等多种操作系统，对于Mac/Linux系统提供一键快捷下载命令。instal…
+- [版本查看-version](https://goframe.org/docs/cli/version.md)：GoFrame命令行工具的版本信息查看命令，通过gf -v或gf version查看gf工具的详细版本信息。命令会显示多项关键信息：CLI工具本身的编译版本、当前项目go.mod中使用的GoFrame框架版本、Go编译器版本、Git提交版…
+- [框架升级-up](https://goframe.org/docs/cli/up.md)：GoFrame框架提供的一键升级命令工具，从v2.3版本开始提供。通过gf up命令可以将项目中的GoFrame主框架和社区组件同时升级至最新版本，并且能够智能识别和自动修复版本升级过程中的不兼容代码变更。支持多种升级选项：单独升级框架版…
+- [项目创建-init](https://goframe.org/docs/cli/init.md)：GoFrame框架提供的项目初始化命令工具，通过gf init命令快速创建标准化的GoFrame项目脚手架。从v2版本开始，项目模板已内置于工具二进制文件中，创建速度极快。支持创建SingleRepo单仓项目、MonoRepo大仓项目和M…
+- [交叉编译-build](https://goframe.org/docs/cli/build.md)：GoFrame提供的gf build命令是go build的强大封装工具，支持多平台多架构的交叉编译。该命令可自动嵌入编译变量（Go版本、GoFrame版本、Git Commit、编译时间等），支持配置文件和命令行参数，支持资源文件打包，…
+- **[代码生成-gen(🔥重点🔥)](https://goframe.org/docs/cli/gen.md)** (7 篇)：GoFrame框架CLI工具的核心代码生成功能模块，从v2版本开始提供的自动化代码生成能力，包含dao/do/entity数据模型生成、protobuf协议编译、接口控制器生成、业务服务接口生成、枚举值维护等多种代码生成命令。该工具旨在规…
+- [自动编译-run](https://goframe.org/docs/cli/run.md)：GoFrame框架提供的自动编译运行命令工具，通过gf run命令实现类似热编译的开发体验。需要注意Golang本身不支持真正的热编译，gf run实际是通过监控项目go文件变化来自动触发重新编译和运行，从而避免手动停止、编译、启动的重复…
+- [资源打包-pack](https://goframe.org/docs/cli/pack.md)：GoFrame框架提供的资源打包命令工具，通过gf pack命令将项目中的任意文件或目录（如静态资源、模板文件、配置文件等）打包成二进制资源文件或Go代码文件。打包后的资源文件可以嵌入到可执行文件中，实现单一可执行文件部署，无需另外携带资…
+- [镜像编译-docker](https://goframe.org/docs/cli/docker.md)：GoFrame提供的gf docker命令用于将Go项目编译并打包成Docker镜像。该命令支持自动执行二进制编译、镜像构建和推送等操作，支持通过命令行参数或配置文件管理构建选项。从v2.5版本起，推荐使用Makefile脚本组合gf…
+- [兼容修复-fix](https://goframe.org/docs/cli/fix.md)：GoFrame提供的gf fix命令用于自动修复GoFrame版本升级过程中的代码兼容性问题。该命令从v2.3版本开始提供，可自动检测项目中使用的GoFrame版本，并应用相应的兼容性修复规则，支持重复执行且无副作用。在框架难以保证完全向…
+- [工具帮助-help](https://goframe.org/docs/cli/help.md)：GoFrame命令行工具的帮助命令使用指南，通过gf -h查看gf工具的所有命令列表和基本使用说明，通过gf [COMMAND] -h查看特定命令的详细帮助信息和参数说明。帮助命令是快速掌握工具使用方法的最佳途径，对于初学者或遇到使用问题…
+
+================================================================================
+TITLE: 项目创建-init
+URL: https://goframe.org/docs/cli/init
+MARKDOWN: https://goframe.org/docs/cli/init.md
+CATEGORY: 开发工具
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, 项目创建, gf init, MonoRepo, SingleRepo, MonoRepoApp, GoFrame空框架, 代码分层设计, go module, 资源管理, 微服务大仓管理模式, 远程模板, 交互式模式, 项目脚手架
+================================================================================
+
+:::tip
+从`v2`版本开始，项目的创建不再依赖远端获取，仓库模板已经通过 [资源管理](https://goframe.org/docs/core/gres) 的方式内置到了工具二进制文件中，因此项目创建速度非常迅速，无需网络访问。
+:::
+
+## 使用方式
+
+```bash
+$ gf init -h
+USAGE
+    gf init ARGUMENT [OPTION]
+
+ARGUMENT
+    NAME    name for the project. It will create a folder with NAME in current directory.
+            The NAME will also be the module name for the project.
+
+OPTION
+    -m, --mono          initialize a mono-repo instead a single-repo
+    -a, --monoApp       initialize a mono-repo-app instead a single-repo
+    -u, --update        update to the latest goframe version
+    -g, --module        custom go module
+    -r, --repo          remote repository URL for template download
+    -s, --select        enable interactive version selection for remote template
+    -i, --interactive   enable interactive mode to select template
+    -h, --help          more information about this command
+
+EXAMPLE
+    gf init my-project
+    gf init my-mono-repo -m
+    gf init my-mono-repo -a
+    gf init my-project -u
+    gf init my-project -g "github.com/myorg/myproject"
+    gf init -r github.com/gogf/template-single my-project
+    gf init -r github.com/gogf/examples/httpserver/jwt my-jwt
+    gf init -r github.com/gogf/gf/cmd/gf/v2@v2.9.7 mygf
+    gf init -r github.com/gogf/gf/cmd/gf/v2 mygf -s
+    gf init -i
+```
+
+我们可以使用`init`命令在当前目录生成一个示例的`GoFrame`空框架项目，并可给定项目名称参数。生成的项目目录结构根据业务项目具体情况可自行调整。生成的目录结构详细介绍请参考 [工程目录设计](https://goframe.org/docs/design/project-structure) 章节。
+
+:::tip 提示
+- `GoFrame`框架开发推荐统一使用官方的`go module`特性进行依赖包管理，因此空项目根目录下也有一个`go.mod`文件。
+
+- 工程目录采用了通用化的设计，实际项目中可以根据项目需要适当增减模板给定的目录。例如，没有`kubernetes`部署需求的场景，直接删除对应`deploy`目录即可。
+:::
+
+## 选项说明
+
+| 选项 | 缩写 | 说明 |
+|---|---|---|
+| `--mono` | `-m` | 创建`MonoRepo`（大仓）项目，而非默认的`SingleRepo`项目 |
+| `--monoApp` | `-a` | 在`MonoRepo`大仓中创建一个子应用项目 |
+| `--update` | `-u` | 项目创建后自动升级`GoFrame`依赖到最新版本 |
+| `--module` | `-g` | 自定义`Go`模块路径，不指定时默认使用项目名称 |
+| `--repo` | `-r` | 指定远程仓库`URL`作为项目模板来源 |
+| `--select` | `-s` | 配合`-r`使用，启用交互式版本选择 |
+| `--interactive` | `-i` | 启用完整的交互式引导模式创建项目 |
+
+## 模板类型
+
+`gf init`命令支持三种内置项目模板：
+
+| 模板类型 | 选项 | 说明 |
+|---|---|---|
+| `SingleRepo` | 默认 | 单仓项目，适用于大多数独立项目开发场景 |
+| `MonoRepo` | `-m` | 大仓项目，适用于微服务架构的统一仓库管理 |
+| `MonoRepoApp` | `-a` | 大仓子应用，在已有`MonoRepo`仓库中创建新的子服务 |
+
+## 使用示例
+
+### 在当前目录下初始化项目
+
+使用`.`作为项目名称，直接在当前目录下初始化项目，模块名称默认使用当前目录名称。
+
+```bash
+$ gf init .
+initializing...
+initialization done!
+you can now run 'gf run main.go' to start your journey, enjoy!
+```
+
+### 创建一个指定名称的项目
+
+指定项目名称后，会在当前目录下创建一个同名文件夹，模块名称默认与项目名称一致。
+
+```bash
+$ gf init myapp
+initializing...
+initialization done!
+you can now run 'cd myapp && gf run main.go' to start your journey, enjoy!
+```
+
+### 创建一个`MonoRepo`项目
+
+默认情况下创建的是`SingleRepo`项目，若有需要也可以创建一个`MonoRepo`（大仓）项目，通过使用`-m`选项即可。
+
+```bash
+$ gf init mymono -m
+initializing...
+initialization done!
+```
+
+关于大仓的介绍请参考章节： [微服务大仓管理模式](https://goframe.org/docs/design/project-mono-repo)
+
+### 创建一个`MonoRepoApp`项目
+
+若需要在`MonoRepo`（大仓）下创建一个子应用，在大仓项目根目录下，给定需要生成的项目路径，并使用`-a`选项即可。
+
+```bash
+$ gf init app/user -a
+initializing...
+initialization done!
+```
+
+### 自定义`Go`模块路径
+
+默认情况下项目的`go.mod`中的模块名称(`module`)与项目文件夹名称一致。如果需要自定义`Go`模块路径（例如使用完整的仓库地址），可以通过`-g`选项指定。
+
+```bash
+$ gf init myapp -g "github.com/myorg/myproject"
+initializing...
+initialization done!
+you can now run 'cd myapp && gf run main.go' to start your journey, enjoy!
+```
+
+执行后生成的`go.mod`文件中模块路径为`github.com/myorg/myproject`，项目中所有相关的`import`路径也会自动替换为该模块路径。
+
+### 创建项目并升级`GoFrame`版本
+
+使用`-u`选项可以在项目创建完成后自动将`GoFrame`依赖升级到**最新版本**，并执行`go mod tidy`。
+
+```bash
+$ gf init myapp -u
+initializing...
+initialization done!
+you can now run 'cd myapp && gf run main.go' to start your journey, enjoy!
+```
+
+## 远程模板
+
+除了使用内置模板外，`gf init`还支持从远程仓库拉取模板来创建项目，通过`-r`选项指定远程仓库地址。远程模板支持以下两种来源：
+
+- **`Go`模块**：通过`Go`模块代理下载，支持使用`@version`语法指定版本。
+- **`Git`仓库子目录**：通过`git sparse checkout`下载指定子目录，适合从示例仓库中提取特定项目。
+
+:::tip 注意
+使用远程模板时需要确保本地已安装`Go`环境。如果使用`Git`仓库子目录方式，还需要安装`git`工具。远程模板模式下，目标目录必须为空，否则会返回错误。
+:::
+
+### 使用远程`Go`模块模板
+
+```bash
+$ gf init -r github.com/gogf/template-single my-project
+```
+
+### 使用远程仓库子目录模板
+
+可以从一个`Git`仓库的子目录中提取模板，适合从示例仓库中获取特定类型的项目模板。
+
+```bash
+$ gf init -r github.com/gogf/examples/httpserver/jwt my-jwt
+```
+
+### 指定模板版本
+
+可以通过`@version`语法指定模板的版本号。
+
+```bash
+$ gf init -r github.com/gogf/gf/cmd/gf/v2@v2.9.7 mygf
+```
+
+### 交互式选择模板版本
+
+使用`-s`选项配合`-r`选项，可以在命令执行时列出可用版本供用户选择。工具会展示最新的版本列表（按版本号倒序排列），用户可以通过编号选择或直接输入版本号。
+
+```bash
+$ gf init -r github.com/gogf/gf/cmd/gf/v2 mygf -s
+```
+
+## 交互式模式
+
+使用`-i`选项可以启用完整的交互式引导模式，工具会分步引导用户完成项目创建的所有配置。
+
+```bash
+$ gf init -i
+```
+
+交互式模式分为两个阶段：
+
+**第一步：选择初始化方式**
+
+- **内置模板**（默认）：使用工具内置的模板快速创建项目，无需网络访问。
+- **远程模板**：从远程仓库拉取模板创建项目。
+
+**第二步（内置模板方式）：**
+
+- 选择项目类型：`SingleRepo`/`MonoRepo`/`MonoRepoApp`
+- 输入项目名称
+- 输入`Go`模块路径（可选，默认使用项目名称）
+- 选择是否升级到最新`GoFrame`版本
+
+**第二步（远程模板方式）：**
+
+- 选择预设模板（`template-single`、`template-mono`）或输入自定义仓库`URL`
+- 输入项目名称
+- 输入`Go`模块路径（可选）
+- 选择是否升级依赖
+
+:::info
+交互式模式对新手用户非常友好，如果不确定各参数的用法，推荐使用该模式完成项目创建。
+:::
+
+## 注意事项
+
+- 当目标目录已存在且非空时，使用内置模板会提示是否覆盖；使用远程模板则会直接报错，要求目标目录为空。
+- 使用`.`作为项目名称时，会直接在当前目录下初始化项目，模块名默认取当前目录名称。
+- `-u`选项在内置模板模式下会升级`GoFrame`相关依赖；在远程模板模式下会升级所有依赖并执行`go mod tidy`。
+- 项目创建完成后，所有生成的`.go`文件中的`import`路径会自动替换为实际的模块路径。
+
+================================================================================
+TITLE: 交叉编译-build
+URL: https://goframe.org/docs/cli/build
+MARKDOWN: https://goframe.org/docs/cli/build.md
+CATEGORY: 开发工具
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: 交叉编译, GoFrame, 编译变量, 编译配置, 内置变量, 构建信息, gf build, 编译选项, 内置编译, 项目生态
+================================================================================
+
+## 使用方式
+
+`gf build` 命令用于 Go 项目的交叉编译，是 `go build` 的强大封装。
+
+使用 `gf build -h` 查看完整帮助信息。支持为多种操作系统和架构编译可执行文件。
+
+## 内置编译变量
+
+`gf build` 命令在编译时会自动嵌入一组内置变量到二进制文件中，开发者也可以自定义这些变量。运行时可通过 `gbuild` 组件读取这些变量。
+
+默认嵌入的变量包括（可通过 `gf -v` 查看）：
+
+- 当前 `Go` 版本
+- 当前 `GoFrame` 版本
+- 当前 `Git Commit`（如果存在）
+- 当前编译时间
+
+这些信息有助于版本管理和问题追溯。
+
+## 编译配置文件
+
+`gf build` 支持从命令行参数和配置文件两种方式指定编译选项。GoFrame 的配置管理采用统一的配置组件，默认配置文件及使用方法请参考 [配置管理](https://goframe.org/docs/core/gcfg)。
+
+以下是一个配置文件示例：
+
+```yaml
+gfcli:
+  build:
+    name:     "gf"
+    arch:     "all"
+    system:   "all"
+    mod:      "none"
+    packSrc:  "resource,manifest"
+    version:  "v1.0.0"
+    output:   "./bin"
+    extra:    ""
+```
+
+配置选项与命令行同名参数含义一致。各配置项说明如下：
+
+| 名称 | 默认值 | 含义 | 示例 |
+| --- | --- | --- | --- |
+| `name` | 与程序入口 `go` 文件同名 | 生成的可执行文件名称。如果是 `windows` 平台，那么默认会加上 `.exe` 后缀 | `gf` |
+| `arch` | 当前系统架构 | 编译架构，多个以 `,` 号分隔，如果是 `all` 表示编译所有支持架构 | `386,amd64,arm` [更多](https://golang.google.cn/doc/install/source#environment) |
+| `system` | `当前系统平台` | 编译平台，多个以 `,` 号分隔，如果是 `all` 表示编译所有支持平台 | `linux,darwin,windows` [更多](https://golang.google.cn/doc/install/source#environment) |
+| `path` | `./bin` | 编译可执行文件存储的 **目录地址** | `./bin` |
+| `mod` |  | 同 `go build -mod` 编译选项，不常用 | `none` |
+| `cgo` | `false` | 是否开启 `CGO`，默认是关闭的。如果开启，那么交叉编译可能会有问题。 |  |
+| `packSrc` |  | 需要打包的目录，多个以 `,` 号分隔，生成到 `internal/packed/build_pack_data.go` | `public,template,manifest` |
+| `packDst` | `internal/packed/build_pack_data.go` | 打包后生成的 `Go` 文件路径，一般使用相对路径指定到本项目目录中 |  |
+| `version` |  | 程序版本，如果指定版本信息，那么程序生成的路径中会多一层以版本名称的目录 | `v1.0.0` |
+| `output` |  | 输出的可执行文件路径，当该参数指定时， `name` 和 `path` 参数失效，常用于编译单个可执行文件。 | `./bin/gf.exe` |
+| `extra` |  | 额外自定义的编译参数，会直接传递给 `go build` 命令 |  |
+| `varMap` |  | 自定义的内置变量键值对，构建的二进制中可以通过 `gbuild` 包获取编译信息。 | ```<br />gfcli:<br />  build:<br />    name:     "gf"<br />    arch:     "all"<br />    system:   "all"<br />    mod:      "none"<br />    cgo:      0<br />    varMap:<br />      k1: v1<br />      k2: v2<br />``` |
+| `exitWhenError` | `false` | 当编译发生错误时，立即停止后续执行，并退出编译流程（使用 `os.Exit(1)`） |  |
+| `dumpEnv` | `false` | 每次编译之前在终端打印当前编译环境的环境变量信息 |  |
+:::tip
+编译时的内置变量可以在运行时通过 `gbuild` 包 [构建信息-gbuild](https://goframe.org/docs/components/os-gbuild) 获取。
+:::
+
+## 使用示例
+
+```text
+$ gf build
+2020-12-31 00:35:25.562 start building...
+2020-12-31 00:35:25.562 go build -o ./bin/darwin_amd64/gf main.go
+2020-12-31 00:35:28.381 go build -o ./bin/freebsd_386/gf main.go
+2020-12-31 00:35:30.650 go build -o ./bin/freebsd_amd64/gf main.go
+2020-12-31 00:35:32.957 go build -o ./bin/freebsd_arm/gf main.go
+2020-12-31 00:35:35.824 go build -o ./bin/linux_386/gf main.go
+2020-12-31 00:35:38.082 go build -o ./bin/linux_amd64/gf main.go
+2020-12-31 00:35:41.076 go build -o ./bin/linux_arm/gf main.go
+2020-12-31 00:35:44.369 go build -o ./bin/linux_arm64/gf main.go
+2020-12-31 00:35:47.352 go build -o ./bin/linux_ppc64/gf main.go
+2020-12-31 00:35:50.293 go build -o ./bin/linux_ppc64le/gf main.go
+2020-12-31 00:35:53.166 go build -o ./bin/linux_mips/gf main.go
+2020-12-31 00:35:55.840 go build -o ./bin/linux_mipsle/gf main.go
+2020-12-31 00:35:58.423 go build -o ./bin/linux_mips64/gf main.go
+2020-12-31 00:36:01.062 go build -o ./bin/linux_mips64le/gf main.go
+2020-12-31 00:36:03.502 go build -o ./bin/netbsd_386/gf main.go
+2020-12-31 00:36:06.280 go build -o ./bin/netbsd_amd64/gf main.go
+2020-12-31 00:36:09.332 go build -o ./bin/netbsd_arm/gf main.go
+2020-12-31 00:36:11.811 go build -o ./bin/openbsd_386/gf main.go
+2020-12-31 00:36:14.140 go build -o ./bin/openbsd_amd64/gf main.go
+2020-12-31 00:36:17.859 go build -o ./bin/openbsd_arm/gf main.go
+2020-12-31 00:36:20.327 go build -o ./bin/windows_386/gf.exe main.go
+2020-12-31 00:36:22.994 go build -o ./bin/windows_amd64/gf.exe main.go
+2020-12-31 00:36:25.795 done!
+```
+
+================================================================================
+TITLE: 自动编译-run
+URL: https://goframe.org/docs/cli/run
+MARKDOWN: https://goframe.org/docs/cli/run.md
+CATEGORY: 开发工具
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, 自动编译, 热编译特性, go文件自动监控, 命令行参数, 编译运行, 二进制文件, 文件路径监听, GoFrame框架, gf run 命令
+================================================================================
+
+## 注意事项
+
+由于 `Go` 是不支持热编译特性的，每一次代码变更后都要重新手动停止、编译、运行代码文件。 `run` 命令也不是实现热编译功能，而是提供了自动编译功能，当开发者修改了项目中的 `go` 文件时，该命令将会自动编译当前程序，并停止原有程序，运行新版的程序。
+:::tip
+`run` 命令会递归监控 **当前运行目录** 的所有 `go` 文件变化来实现自动编译。
+:::
+## 使用帮助
+
+```text
+$ gf run -h
+USAGE
+    gf run FILE [OPTION]
+
+ARGUMENT
+    FILE    building file path.
+
+OPTION
+    -p, --path         output directory path for built binary file. it's "./" in default
+    -e, --extra        the same options as "go run"/"go build" except some options as follows defined
+    -a, --args         custom arguments for your process
+    -w, --watchPaths   watch additional paths for live reload, separated by ",". i.e. "manifest/config/*.yaml"
+    -h, --help         more information about this command
+
+EXAMPLE
+    gf run main.go
+    gf run main.go --args "server -p 8080"
+    gf run main.go -mod=vendor
+    gf run main.go -w "manifest/config/*.yaml"
+
+DESCRIPTION
+    The "run" command is used for running go codes with hot-compiled-like feature,
+    which compiles and runs the go codes asynchronously when codes change.
+
+```
+
+配置文件格式示例：
+
+```yaml
+gfcli:
+  run:
+    path:  "./bin"
+    extra: ""
+    args:  "all"
+    watchPaths:
+    - api/*.go
+    - internal/controller/*.go
+```
+
+参数介绍：
+
+| 名称 | 默认值 | 含义 | 示例 |
+| --- | --- | --- | --- |
+| `path` | `./` | 指定编译后生成的二进制文件存放目录。 |  |
+| `extra` |  | 指定用于底层 `go build` 的命令参数 |  |
+| `args` |  | 指定启动运行二进制文件的命令行参数 |  |
+| `watchPath` |  | 指定本地项目文件监听的文件路径格式，支持多个路径使用 `,` 覆盖分隔。该参数的格式同标准库的 `filepath.Match` 方法参数 | `internal/*.go` |
+
+## 使用示例
+
+一般 `gf run main.go` 即可
+
+```text
+$ gf run main.go --swagger
+2020-12-31 00:40:16.948 build: main.go
+2020-12-31 00:40:16.994 producing swagger files...
+2020-12-31 00:40:17.145 done!
+2020-12-31 00:40:17.216 gf pack swagger packed/swagger.go -n packed -y
+2020-12-31 00:40:17.279 done!
+2020-12-31 00:40:17.282 go build -o bin/main  main.go
+2020-12-31 00:40:18.696 go file changes: "/Users/john/Workspace/Go/GOPATH/src/github.com/gogf/gf-demos/packed/swagger.go": WRITE
+2020-12-31 00:40:18.696 build: main.go
+2020-12-31 00:40:18.775 producing swagger files...
+2020-12-31 00:40:18.911 done!
+2020-12-31 00:40:19.045 gf pack swagger packed/swagger.go -n packed -y
+2020-12-31 00:40:19.136 done!
+2020-12-31 00:40:19.144 go build -o bin/main  main.go
+2020-12-31 00:40:21.367 bin/main
+2020-12-31 00:40:21.372 build running pid: 40954
+2020-12-31 00:40:21.437 [DEBU] [ghttp] SetServerRoot path: /Users/john/Workspace/Go/GOPATH/src/github.com/gogf/gf-demos/public
+2020-12-31 00:40:21.440 40954: http server started listening on [:8199]
+...
+```
+
+## 常见问题
+
+[too many open files on macOS](https://github.com/fsnotify/fsnotify/issues/129)
+
+================================================================================
+TITLE: 资源打包-pack
+URL: https://goframe.org/docs/cli/pack
+MARKDOWN: https://goframe.org/docs/cli/pack.md
+CATEGORY: 开发工具
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, 资源打包, CLI工具, gf pack, 资源文件, go代码文件, 文件打包, 命令行工具, 源码管理
+================================================================================
+
+## 使用方式
+
+```text
+$ gf pack -h
+USAGE
+    gf pack SRC DST
+
+ARGUMENT
+    SRC    source path for packing, which can be multiple source paths.
+    DST    destination file path for packed file. if extension of the filename is ".go" and "-n" option is given,
+           it enables packing SRC to go file, or else it packs SRC into a binary file.
+
+OPTION
+    -n, --name       package name for output go file, it's set as its directory name if no name passed
+    -p, --prefix     prefix for each file packed into the resource file
+    -k, --keepPath   keep the source path from system to resource file, usually for relative path
+    -h, --help       more information about this command
+
+EXAMPLE
+    gf pack public data.bin
+    gf pack public,template data.bin
+    gf pack public,template packed/data.go
+    gf pack public,template,config packed/data.go
+    gf pack public,template,config packed/data.go -n=packed -p=/var/www/my-app
+    gf pack /var/www/public packed/data.go -n=packed
+```
+
+该命令用以将任意的文件打包为资源文件或者 `Go` 代码文件，可将任意文件打包后随着可执行文件一同发布。此外，在 `build` 命令中支持打包+编译一步进行，具体请查看 `build` 命令帮助信息。关于资源管理的介绍请参考 [资源管理](https://goframe.org/docs/core/gres) 章节。
+
+## 使用示例
+
+```text
+$ gf pack public,template packed/data.go
+done!
+$ ll packed
+total 184
+-rw-r--r--  1 john  staff    89K Dec 31 00:44 data.go
+```
+
+## 延伸阅读
+
+- [资源管理-最佳实践](https://goframe.org/docs/core/gres-practice)
+
+================================================================================
+TITLE: 镜像编译-docker
+URL: https://goframe.org/docs/cli/docker
+MARKDOWN: https://goframe.org/docs/cli/docker.md
+CATEGORY: 开发工具
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame框架, Docker镜像编译, gf docker, Makefile构建, 二进制构建, gf build, gf gen enums, 命令组合, 自动推送, 配置文件管理
+================================================================================
+
+:::tip
+从 `v2.5` 版本开始，为提高命令解耦性，`gf docker` 命令默认不再执行二进制编译。推荐使用 `Makefile` 构建脚本组合 `gf build`、`gf gen enums`、`gf docker` 等命令（工程项目中提供了 `make build`、`make enums`、`make docker` 命令），这种方式更灵活且易于维护。
+:::
+## 使用方式
+
+```text
+$ gf docker -h
+USAGE
+    gf docker [MAIN] [OPTION]
+
+ARGUMENT
+    MAIN    main file path for "gf build", it's "main.go" in default. empty string for no binary build
+
+OPTION
+    -f, --file           file path of the Dockerfile. it's "manifest/docker/Dockerfile" in default
+    -s, --shell          path of the shell file which is executed before docker build
+    -b, --build          binary build options before docker image build, it's "-a amd64 -s linux" in default
+    -tn, --tagName       tag name for this docker, pattern like "image:tag". this option is required with TagPrefixes
+    -tp, --tagPrefixes   tag prefixes for this docker, which are used for docker push. this option is required with
+                         TagName
+    -p, --push           auto push the docker image to docker registry if "-t" option passed
+    -e, --extra          extra build options passed to "docker image"
+    -h, --help           more information about this command
+
+EXAMPLE
+    gf docker
+    gf docker -t hub.docker.com/john/image:tag
+    gf docker -p -t hub.docker.com/john/image:tag
+    gf docker main.go
+    gf docker main.go -t hub.docker.com/john/image:tag
+    gf docker main.go -t hub.docker.com/john/image:tag
+    gf docker main.go -p -t hub.docker.com/john/image:tag
+
+DESCRIPTION
+    The "docker" command builds the GF project to a docker images.
+    It runs "gf build" firstly to compile the project to binary file.
+    It then runs "docker build" command automatically to generate the docker image.
+    You should have docker installed, and there must be a Dockerfile in the root of the project.
+```
+
+自动编译并生成 Docker 镜像。`MAIN` 参数为可选的编译文件路径，默认为 `main.go`。`OPTIONS` 参数为可选的 `docker build` 命令参数及选项。
+
+该命令会自动完成以下流程：
+1. 执行 `gf build` 编译项目为二进制文件
+2. 执行 `docker build` 生成镜像
+3. 可选执行 `docker push` 推送镜像到仓库
+
+前提条件：
+- 系统已安装 Docker
+- 项目根目录存在 Dockerfile 文件
+
+## 使用示例
+
+```text
+$ gf docker main.go -p -tn loads/gf-demos:test
+2020-12-31 00:47:28.207 start building...
+2020-12-31 00:47:28.207 go build -o ./bin/linux_amd64/main main.go
+2020-12-31 00:47:35.894 done!
+Sending build context to Docker daemon  37.63MB
+Step 1/10 : FROM loads/alpine:3.8
+ ---> f9fb622e6db2
+Step 2/10 : LABEL maintainer="john@goframe.org"
+ ---> Using cache
+ ---> da238418d031
+Step 3/10 : ENV WORKDIR /var/www/gf-demos
+ ---> Using cache
+ ---> 3e7129c087c9
+Step 4/10 : ADD ./bin/linux_amd64/main   $WORKDIR/main
+ ---> 3661a9dea494
+Step 5/10 : RUN chmod +x $WORKDIR/main
+ ---> Running in 1d49d5d91080
+Removing intermediate container 1d49d5d91080
+ ---> a03ee04e3380
+Step 6/10 : ADD public   $WORKDIR/public
+ ---> 63dd06d0e1a3
+Step 7/10 : ADD config   $WORKDIR/config
+ ---> fa7a57eba577
+Step 8/10 : ADD template $WORKDIR/template
+ ---> 7075609b0447
+Step 9/10 : WORKDIR $WORKDIR
+ ---> Running in a34ef38e1031
+Removing intermediate container a34ef38e1031
+ ---> 580077998eaf
+Step 10/10 : CMD ./main
+ ---> Running in ed286b518ad9
+Removing intermediate container ed286b518ad9
+ ---> fbbc05842901
+Successfully built fbbc05842901
+Successfully tagged loads/gf-demos:test
+The push refers to repository [docker.io/loads/gf-demos]
+b4025b95a79f: Preparing
+9e0369a57507: Preparing
+46c68dcc8e12: Preparing
+59adbc083ee5: Preparing
+10e0b999ba57: Preparing
+8e850d7b086e: Waiting
+d5e057db20a2: Waiting
+92e898fd7f84: Waiting
+d9ff549177a9: Waiting
+...
+```
+
+## 配置文件示例
+
+推荐使用配置文件管理工具配置，在 `hack/config.yaml` 文件中维护。`docker` 命令配置示例：
+
+```yaml
+gfcli:
+  docker:
+    build: "-a amd64 -s linux -p temp -ew"
+    tagPrefixes:
+    - ccr.ccs.tencentyun.com/cdb.khaos.eros
+```
+
+================================================================================
+TITLE: 兼容修复-fix
+URL: https://goframe.org/docs/cli/fix
+MARKDOWN: https://goframe.org/docs/cli/fix.md
+CATEGORY: 开发工具
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, 兼容修复, CLI使用, 代码更新, 版本升级, 向下兼容, gf fix, 命令行工具, 自动修正
+================================================================================
+
+:::tip
+该命令从框架 `v2.3` 版本开始提供。
+:::
+## 使用场景
+
+GoFrame框架在版本升级时会尽最大努力保证向下兼容性。当遇到以下情况时，可使用 `gf fix` 命令自动修复兼容性问题：
+
+1. 框架升级涉及较小的不兼容变更
+2. 新增大版本号成本较高的场景
+3. 需要批量更新代码适配新版本
+
+该命令可重复执行，不会产生副作用。
+
+## 使用方式
+
+```text
+$ gf fix -h
+USAGE
+    gf fix
+
+OPTION
+    -/--path     directory path, it uses current working directory in default
+    -h, --help   more information about this command
+```
+
+用于在低版本（当前 `go.mod` 中的 `GoFrame` 版本）升级到高版本（当前 `CLI` 使用的 `GoFrame` 版本）时，自动更新本地代码的不兼容变更。
+
+命令会自动检测项目中使用的GoFrame版本，并应用相应的修复规则。主要修复内容包括：
+- 结构体到接口的类型变更（如 `*gdb.TX` 到 `gdb.TX`）
+- 函数名称变更（如网络包函数重命名）
+- API调整和废弃接口替换
+
+## 注意事项
+
+**执行命令前务必做好代码备份：**
+- 使用 `git` 提交本地修改内容
+- 或对执行目录进行完整备份
+
+该命令会直接修改源代码文件，虽然可重复执行，但建议在有版本控制的情况下使用。
+
+================================================================================
+TITLE: 工具帮助-help
+URL: https://goframe.org/docs/cli/help
+MARKDOWN: https://goframe.org/docs/cli/help.md
+CATEGORY: 开发工具
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, CLI工具, gf命令, 帮助文档, 命令行工具, 软件帮助, 工具使用, sidebar位置
+================================================================================
+
+使用方式：
+
+- `gf -h`
+- `gf [COMMAND] -h`
+
+任何不懂的，就用 `help` 看看吧。
+
+================================================================================
+TITLE: 代码分层设计
+URL: https://goframe.org/docs/design/project-layer
+MARKDOWN: https://goframe.org/docs/design/project-layer.md
+CATEGORY: 框架设计 / 工程开发设计
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame框架, 代码分层设计, MVC设计模式, 三层架构, 业务逻辑层, 数据访问层, 表示层UI, 模型定义层, 软件架构, 解耦
+================================================================================
+
+:::tip
+代码分层的意义在于将程序逻辑进一步解耦，将层级之间的数据流和依赖关系设计为单向链路，使得系统架构更加灵活易扩展。
+:::
+## 一、基本介绍
+
+`GoFrame` 作为一款工程化完备的基础开发框架，有其独特的框架设计理念，这一章节我们来介绍一下她的代码分层设计。对于服务端业务代码的分层设计模式中，我们比较常见的是 `MVC` 设计模式和三层架构设计模式( `3-Tier Architecture`)。
+
+## 二、 `MVC` 设计模式
+
+我们先来回顾一下经典的 `MVC` 设计模式。
+
+![MVC设计模式](https://goframe.org/markdown/d90094b0f7ec2edb2220ffc0204a1c2d.png)
+
+图1\. MVC设计模式
+
+### 简要介绍
+
+`M` 代表模型( `Model`)，表示业务规则封装。在 `MVC` 的三个部件中，模型拥有最多的处理任务。被模型返回的数据是中立的，模型与数据格式无关，这样一个模型能为多个视图提供数据，由于应用于模型的代码只需写一次就可以被多个视图重用，所以减少了代码的重复性。
+
+`V` 代表视图( `View`)，用户看到并与之交互的界面。比如由 `HTML` 元素组成的网页界面，或者软件的客户端界面。 `MVC` 的好处之一在于它能为应用程序处理很多不同的视图。在视图中其实没有真正的处理发生，它只是作为一种输出数据并允许用户操纵的方式。
+
+`C` 代表控制器( `Controller`)，接受用户的输入并调用模型和视图去完成用户的需求，控制器本身不输出任何东西和做任何处理。它只是接收请求并决定调用哪个模型构件去处理请求，然后再确定用哪个视图来显示返回的数据。
+
+这种设计模式比较简单，比较合适于需要服务端渲染页面的业务场景，对于 `SEO` 来说也比较友好。但随着 `MVVM` 开发模式的兴起，以及前端技术的快速发展，特别是一些前端开发框架如 `Vue`、 `React`、 `Angular` 之类的项目出现，服务端的 `MVC` 设计模式使用场景变得越来越少。
+
+### 痛点描述
+
+针对于业务逻辑并不是特别复杂的业务场景项目， `MVC` 还能游刃有余，但随着业务逻辑变得庞大复杂， `MVC` 设计模式的项目维护成本上升的问题变得越来越明显。特别是随着互联网项目微服务架构的发展， `MVC` 设计模式在大部分的互联网项目开发中变得越来越鸡肋。究其原因，主要的几点：
+
+- 视图展示与数据操作方式的进一步剥离，特别是移动端的发展，前端 `MVVM` 框架的发展，我们大多数场景下已不再需要服务端渲染 `View`。
+- `MVC` 的代码分层设计模式其实粒度较粗：
+  - `Model` 层级的代码既维护着数据，也封装着业务逻辑，随着业务逻辑变得越来越复杂，这一层功能逻辑会变得越来越臃肿不易维护。
+  - 对于团队管理来讲， `Controller` 和 `Model` 的职责边界比较模糊，对于开发人员写好代码的要求会比较高。概念看似简单，但是却难以适应工业化的软件生产。
+
+## 三、 `3-Tier Architecture`
+
+`GoFrame` 框架推荐的代码分层设计模式为三层架构设计（ `3-Tier Architecture`），但在具体的实现中，对这种结构设计模式进行了一定的改进。三层架构设计能够很好地体现出软件设计"高内聚，低耦合"的设计思想。
+
+![](https://goframe.org/markdown/8b93ee429f05737e03dfc58bdfe04905.png)
+
+图2\. 三层架构设计模式
+
+传统的三层架构设计如上图，将项目代码划分了三层，每一层有其独自的职责边界。但在大多数的场景中，我们常看到的是以下的分层结构，将数据结构模型再进一步地抽离了出来统一维护。
+
+![三层架构设计模式](https://goframe.org/markdown/fe9aea78ab05dc6db3b34d021a05ee76.png)
+
+图3\. 常见三层架构设计模型
+
+### 表示层 \- `UI`
+
+`User Interface` 位于三层构架的最上层，与用户直接接触，主要是 `B/S` 中的 `WEB` 页面，也可以是 `API` 接口。表示层的主要功能是实现系统数据的传入与输出，在此过程中不需要借助逻辑判断操作就可以将数据传送到 `BLL` 系统中进行数据处理，处理后会将处理结果反馈到表示层中。换句话说，表示层就是实现用户界面/ `API` 接口功能，将用户的需求传达和反馈，并用 `BLL` 或者是 `Model` 进行调试，保证用户体验。
+
+### 业务逻辑层 - `BLL`
+
+`Business Logic Layer` 的功能是对具体问题进行逻辑判断与执行操作，接收到表现层 `UI` 的用户指令后，会连接数据访问层 `DAL`，业务逻辑层在三层构架中位于表示层与数据层中间位置，同时也是表示层与数据层的桥梁，实现三层之间的数据连接和指令传达，可以对接收数据进行逻辑处理，实现数据的增删改查等功能，并将处理结果反馈到表示层 `UI` 中，实现软件功能。
+
+### 数据访问层 - `DAL`
+
+`Data Access Layer` 是数据库的主要操控系统，实现数据的增删改查等操作，并将操作结果反馈到业务逻辑层 `BLL`。在实际运行的过程中，数据访问层没有逻辑判断能力，为了实现代码编写的严谨性，提高代码阅读程度，一般软件开发人员会在该层中实现通用数据能力进行封装（例如通过 `ORM` 组件）来保证数据访问层 `DAL` 数据处理功能。
+
+### 模型定义层 - `Model`
+
+模型定义也常用 `Entity` 实体对象来表示，主要用于数据库表的映射对象，在信息系统软件实际开发的过程中，要建立对象实例，将关系数据库表采用对象实体化的方式表现出来，辅助软件开发中对各个系统功能的控制与操作执行。建立实体类库，进而实现各个结构层的参数传输，提高代码的阅读性。从本质上看，实体类库主要服务于表示层、业务逻辑层以及数据访问层，在三层之间进行数据参数传输，强化数据表示的简约性。
+
+需要注意区分的是，这里的 `Model` 和 `MVC` 设计模式中的 `Model` 虽然都是一个名字但是差别巨大，职责完全不同。
+
+### 三层架构设计与 `MVC`
+
+由于 `MVC` 也是三层结构，因此有的同学也会将 `MVC` 笼统地归纳于三层架构设计中，从字面意义上来讲似乎也没什么问题。不过两者还是存在一定的区别。
+
+![](https://goframe.org/markdown/2c6cfc087687cca60b1f4d23b78705c4.png)
+
+图4\. 三层架构设计与MVC
+
+可以看到，在三层架构设计中， `UI` 表示层即相当于 `MVC` 的 `View` 和 `Controller` 层，原本在 `MVC` 中这两层的逻辑应当是比较"轻量"的，因此被合并为一层进行统一管理也可以理解。比较重要的一点是，原本 `MVC` 中的 `Model` 被拆分为了 `BLL` 和 `DAL`，即将业务逻辑与数据访问进行分离，将原本臃肿的 `Model` 进行了进一步的解耦，有利于项目的更好维护。
+:::tip
+软件架构的演变过程，特别是互联网软件架构的演变过程，本质也就是将业务逻辑不断解耦的过程。
+:::
+## 四、更进一步了解
+
+代码分层思想是最基础的工程设计入门，我们需要将分层思想进行落地，具体请参考： [工程目录设计🔥](https://goframe.org/docs/design/project-structure)
+
+================================================================================
+TITLE: 工程目录设计🔥
+URL: https://goframe.org/docs/design/project-structure
+MARKDOWN: https://goframe.org/docs/design/project-structure.md
+CATEGORY: 框架设计 / 工程开发设计
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-09
+KEYWORDS: GoFrame, 工程目录设计, 代码分层, 框架设计, 业务逻辑, 目录结构, 项目开发, 三层架构, 数据访问, 模块化
+================================================================================
+
+工程目录设计是代码分层设计的进一步落地，建议您先仔细阅读： [代码分层设计](https://goframe.org/docs/design/project-layer)
+:::tip
+这是 `GoFrame` 框架针对 **业务项目** 的目录设计，主体的思想来源于三层架构，但在具体实现中，对其进行了一定的改进和细化使其更符合工程实践和时代进步。
+:::
+## 一、工程目录结构
+
+`GoFrame` 业务项目基本目录结构如下（以 `Single Repo` 为例）：
+
+```text
+/
+├── api
+├── hack
+├── internal
+│   ├── cmd
+│   ├── consts
+│   ├── controller
+│   ├── dao
+│   ├── model
+│   |   ├── do
+│   │   └── entity
+│   └── service
+├── manifest
+├── resource
+├── utility
+├── go.mod
+└── main.go
+```
+:::info 提示
+框架的工程目录采用了 **通用化的设计**，以满足不同复杂程度业务项目的需求，但实际项目中可以根据项目需要 **适当增减默认的目录**。
+:::
+| 目录/文件名称    | 说明     | 描述                                                                                      |
+| ---------------- | -------- | ----------------------------------------------------------------------------------------- |
+| `api`            | 对外接口 | 对外提供服务的输入/输出数据结构定义。考虑到版本管理需要，往往以 `api/xxx/v1...` 存在。    |
+| `hack`           | 工具脚本 | 存放项目开发工具、脚本等内容。例如， `CLI` 工具的配置，各种 `shell/bat` 脚本等文件。      |
+| `internal`       | 内部逻辑 | 业务逻辑存放目录。通过 `Golang internal` 特性对外部隐藏可见性。                           |
+| `  - cmd`        | 入口指令 | 命令行管理目录。可以管理维护多个命令行。                                                  |
+| `  - consts`     | 常量定义 | 项目所有常量定义。                                                                        |
+| `  - controller` | 接口处理 | 接收/解析用户输入参数的入口/接口层。                                                      |
+| `  - dao`        | 数据访问 | 数据访问对象，这是一层抽象对象，用于和底层数据库交互，仅包含最基础的 `CRUD` 方法          |
+| `  - model`      | 结构模型 | 数据结构管理模块，管理数据实体对象，以及输入与输出数据结构定义。                          |
+| `    - do`       | 领域对象 | 用于 `dao` 数据操作中业务模型与实例模型转换，由工具维护，用户不能修改。                   |
+| `    - entity`   | 数据模型 | 数据模型是模型与数据集合的一对一关系，由工具维护，用户不能修改。                          |
+| `  - service`    | 业务实现 | 业务逻辑的具体实现和封装，如`service/user`用户模块、`service/order`订单模块等。                       |
+| `manifest`       | 交付清单 | 包含程序编译、部署、运行、配置的文件。常见内容如下：                                      |
+| `  - config`     | 配置管理 | 配置文件存放目录。                                                                        |
+| `  - docker`     | 镜像文件 | `Docker` 镜像相关依赖文件，脚本文件等等。                                                 |
+| `  - deploy`     | 部署文件 | 部署相关的文件。默认提供了 `Kubernetes` 集群化部署的 `Yaml` 模板，通过 `kustomize` 管理。 |
+| `  - protobuf`   | 协议文件 | `GRPC` 协议时使用的 `protobuf` 协议定义文件，协议文件编译后生成 `go` 文件到 `api` 目录。  |
+| `resource`       | 静态资源 | 静态资源文件。这些文件往往可以通过 资源打包/镜像编译 的形式注入到发布文件中。             |
+| `go.mod`         | 依赖管理 | 使用 `Go Module` 包管理的依赖描述文件。                                                   |
+| `main.go`        | 入口文件 | 程序入口文件。                                                                            |
+
+### 对外接口 - `api` + `controller`
+
+对外接口包含两部分：接口定义（ `api`）+接口实现（ `controller`）。
+
+服务接口的职责类似于三层架构设计中的 `UI` 表示层，负责接收并响应客户端的输入与输出，包括对输入参数的过滤、转换、校验，对输出数据结构的维护，并调用 `service` 实现业务逻辑处理。
+
+#### 接口定义 - `api`
+
+`api` 包用于与客户端约定的数据结构输入输出定义，往往与具体的业务场景强绑定。
+
+#### 接口实现 - `controller`
+
+`controller` 用于接收 `api` 的输入，可以直接在 `controller` 中实现业务逻辑，或者调用一个或多个 `service` 包实现业务逻辑，将执行结果封装为约定的 `api` 输出数据结构。
+
+### 业务实现 - `service`
+
+业务实现的职责类似于三层架构设计中的 `BLL` 业务逻辑层，负责具体业务逻辑的实现以及封装。在该目录下，具体的业务模块使用子目录独立封装维护，如下示例：
+```bash
+service
+├── user   # 用户模块
+├── order  # 订单模块
+└── ...    # 其他业务模块
+```
+
+### 结构模型 - `model`
+
+`model` 包的职责类似于三层架构中的 `Model` 模型定义层。模型定义代码层中仅包含全局的、公共的数据结构定义，供项目中所有的业务模块共同引用。。
+
+#### 数据模型 - `entity`
+
+与数据集合绑定的程序数据结构定义，通常和数据表一一对应，字段类型与数据表字段类型一致。
+
+#### 领域模型 - `do`
+
+字段与数据表字段一一对应的程序数据结构定义，主要用于 `dao` 数据访问层中数据的输入输出定义，供 `service` 层调用使用。
+
+#### 业务模型 - `model`
+
+与业务相关的通用数据结构定义，供项目中所有的业务模块共同引用。
+
+### 数据访问 - `dao`
+
+`dao` 包的职责类似于三层架构中的 `DAL` 数据访问层，数据访问层负责所有的数据访问收口。
+
+![](https://goframe.org/markdown/1e1bb98778823124dc5bf35c57e8f4cb.png)
+
+三层架构设计与框架代码分层映射关系
+
+## 二、请求分层流转
+
+![GoFrame请求分层流转](https://goframe.org/assets/images/image-d7b8c9541e9ec84f2d19aafa5f5e9fe1.png)
+
+### cmd
+
+`cmd` 层负责引导程序启动，显著的工作是初始化逻辑、注册路由对象、启动 `server` 监听、阻塞运行程序直至 `server` 退出。
+
+### api
+
+上层 `server` 服务接收客户端请求，转换为 `api` 中定义的 `Req` 接收对象、执行请求参数到 `Req` 对象属性的类型转换、执行 `Req` 对象中绑定的基础校验并转交 `Req` 请求对象给 `controller` 层。
+
+### controller
+
+`controller` 层负责接收 `Req` 请求对象后做一些业务逻辑校验，可以直接在 `controller` 中实现业务逻辑，或者调用一个或多个 `service` 实现业务逻辑，将执行结果封装为约定的 `Res` 数据结构对象返回。
+
+### model
+
+`model` 层中维护了所有公共的业务模型数据结构。
+
+### service
+
+`service` 层的业务逻辑需要通过调用 `dao` 来实现数据的操作，调用 `dao` 时需要传递 `do` 数据结构对象，用于传递查询条件、输入数据。 
+
+### dao
+
+`dao` 层通过框架的 `ORM` 抽象层组件与底层真实的数据库交互。
+
+## 三、常见问题解答
+
+### 框架是否支持常见的 `MVC` 开发模式
+
+**当然！**
+
+作为一款模块化设计的基础开发框架， `GoFrame` 不会局限代码设计模式，并且框架提供了非常强大的模板引擎核心组件，可快速用于 `MVC` 模式中常见的模板渲染开发。相比较 `MVC` 开发模式，在复杂业务场景中，我们更推荐使大家用三层架构设计模式。
+
+### 当 `api` 与 `model` 层存在重复数据结构时如何维护
+
+在 `api` 中定义的数据结构是 **对外使用的**，与具体的业务场景绑定（如具体的页面交互逻辑、单一的接口功能），数据结构是由上层展示层前置决定的； `model` 中定义的数据结构是 **服务内部公共使用的**，并且 `model` 中的数据结构可以随意在内部修改而并不会影响对外 `api` 接口的兼容性。
+
+**注意 `model` 中的数据结构不应该直接暴露给外部使用**，并且在框架的工程设计中刻意将 `model` 目录放到了 `internal` 目录下。也不应该在 `api` 层中对 `model` 中的数据结构进行 **别名类型定义** 供外部访问。一旦将 `model` 中的数据结构应用到了 `api` 层中，内部 `model` 数据结构的修改会直接影响到 `api` 接口的兼容性。
+
+**如果两者出现重复的数据结构、常量、枚举类型等，建议将数据结构定义到 `api` 层中**。服务内部逻辑可以直接访问 `api` 层的数据结构。 `model` 层的数据结构也可以直接引用 `api` 层的数据结构，但是反之则不行。
+
+我们来看一个示例，便于更好地理解：
+
+![](https://goframe.org/markdown/4d95fb64e06bb72a5456fb684704b891.png)![](https://goframe.org/markdown/36794a54e02c2be6c0edbcf07bb8821a.png)
+
+### 如何清晰界定和管理 `service` 和 `controller` 的分层职责
+
+`controller` 层处理 `Req/Res` 外部接口请求。负责接收、校验请求参数，可以直接在 `controller` 中实现业务处理逻辑，或者调用 **一个或多个** `service` 来实现业务逻辑处理，将执行结果封装为约定的 `api` 输出数据结构返回。 `service` 层处理 `Input/Output` 内部方法调用。负责内部 **可复用** 的业务逻辑封装，封装的方法粒度往往比较细。
+
+**通常来讲，开发接口时只需要编写 `controller` 层中的接口实现业务逻辑即可，当存在重复代码逻辑时，再从各个 `controller` 接口实现逻辑中抽象沉淀到 `service` 层**。如果从 `controller` 层直接透传 `Req` 对象给 `service`，同时 `service` 直接返回 `Res` 数据结构对象，该方法也就与外部接口耦合，仅面向外部接口服务，难以复用，这样会增加技术债务成本。
+
+### 如何清晰界定和管理 `service` 和 `dao` 的分层职责
+
+这是一个很经典的问题。
+
+**痛点：**
+
+常见的，开发者易把 **数据相关的业务逻辑实现** 封装到 `dao` 代码层中，而 `service` 代码层只是简单的 `dao` 调用，这么做的话会使得原本负责维护数据的 `dao` 层代码越来越繁重，反而业务逻辑 `service` 层代码显得比较轻。开发者存在困惑，我写的业务逻辑代码到底应该放到 `dao` 还是 `service` 中？
+
+业务逻辑其实绝大部分时候都是对数据的 `CRUD` 处理，这样做会使得几乎所有的业务逻辑会逐步沉淀在 `dao` 层中，业务逻辑的改变其实会频繁对 `dao` 层的代码产生修改。例如：数据查询需求，在初期的时候可能只是简单的逻辑，目前代码放到 `dao` 好像也没问题，但是查询需求增加或变化变得复杂之后，那么必定会继续维护修改原有的 `dao` 代码，同时 `service` 代码也可能同时做更新。原本仅限于 `service` 层的业务逻辑代码职责与 `dao` 层代码职责模糊不清、耦合较重，原本只需要修改 `service` 代码的需求变成了同时修改 `service` + `dao`，使得项目中后期的开发维护成本大大增加。
+
+**建议：**
+
+我们的建议。 `dao` 层的代码应该尽量保证通用性，并且大部分场景下不需要增加额外方法，只需要使用一些通用的链式操作方法拼凑即可满足。业务逻辑、包括看似只是简单的数据操作的逻辑都应当封装到 `service` 中。 `service` 中包含多个业务模块，每个模块独自管理自己的 `dao` 对象。理想情况下， `service` 与 `service` 之间通过相互调用方法来实现数据通信，而不是随意去调用其他 `service` 模块的 `dao` 对象。
+
+### 为什么要使用 `internal` 目录包含业务代码
+
+`internal` 目录是 `Golang` 语言专有的特性，防止同级目录外的其他目录引用其下面的内容。业务项目中存在该目录的目的，是避免若项目中存在多个子项目（特别是大仓管理模式时），多个项目之间无限制随意访问，造成难以避免的多项目不同包之间耦合。
+
+================================================================================
+TITLE: 工程开发设计(🔥重点🔥)
+URL: https://goframe.org/docs/design/project
+MARKDOWN: https://goframe.org/docs/design/project.md
+CATEGORY: 框架设计 / 工程开发设计
+PUBLISHED: 2024-10-21
+UPDATED: 2026-01-30
+KEYWORDS: GoFrame, GoFrame框架, 工程开发, 设计实践, 微服务项目, 模块化设计, 工具库, 开箱即用, 项目踩坑, 开发团队
+================================================================================
+
+## 基本介绍
+
+由于模块化的设计方式， `GoFrame` 框架既可以当做工具库使用，也可以直接用于完整的开发业务项目。
+
+考虑到大家使用框架大部分场景下是用于开发业务项目（微服务项目），因此框架也提供了工程开发的一些设计和实践，便于大家直接开箱即用。
+
+## 注意事项
+
+工程开发设计是很复杂的"学问"，不同的团队有不同的设计风格，甚至某些场景下还和团队 `leader` 喜好有较大关系。
+
+框架官网提供的工程开发设计，是基于编写该章节的作者经验，以及通过 `Go` 实践的项目踩坑而来。她能帮助各位解决常见的工程开发难题，但我们不认为她能符合所有的开发团队的喜好。
+
+查阅这里所有的设计章节，理解每一块设计本身的背景和思路，比直接使用框架组件和工具劳动更有价值。
+
+## 相关文档
+
+## 目录导航
+
+- [代码分层设计](https://goframe.org/docs/design/project-layer.md)：GoFrame框架的代码分层设计，包括MVC设计模式和三层架构设计。MVC设计模式适合需要服务端渲染页面的业务场景，而三层架构设计强调高内聚低耦合的思想，通过将业务逻辑层与数据访问层进行分离，提高项目的维护性和灵活性。
+- [工程目录设计🔥](https://goframe.org/docs/design/project-structure.md)：GoFrame框架工程目录设计，基于三层架构模型并结合现代工程实践进行改进，为复杂业务项目提供通用且灵活的目录结构设计。目录组件包含api、internal、dao和service等模块，支持多种业务场景，同时鼓励开发者灵活增减目录，用于…
+- **[DAO封装设计](https://goframe.org/docs/design/project-dao.md)** (2 篇)：在GoFrame框架中进行DAO封装设计，详细探讨了数据访问对象设计的各种模式和方法，帮助开发者实现高效的代码封装和数据库操作，提升软件架构的模块化和可维护性。
+- [结构化编程设计](https://goframe.org/docs/design/project-struct-parameter.md)：在GoFrame框架下如何通过结构化编程改善代码设计，详细分析了在controller和service层出现的非结构化问题，并提供了使用结构体管理参数的优点和示例。通过结构化管理接口输入和输出，不仅简化了参数接收、校验和转换的过程，还提高…
+- [数据模型与业务模型](https://goframe.org/docs/design/project-models.md)：GoFrame框架中的数据模型与业务模型，包括MySQL、Redis等数据库的数据模型，以及用于接口交互的输入/输出模型。详细讲述业务输入/输出模型的定义和使用，特别介绍特殊的业务模型DO与ORM组件集成，简化DAO数据访问操作。
+- [微服务大仓管理模式](https://goframe.org/docs/design/project-mono-repo.md)：GoFrame框架对微服务-单仓管理模式的支持，详细描述如何在这种模式下进行代码开发和服务协作。讨论了单仓管理的优缺点，以及如何通过划分仓库职责、管理代码可见性、统一镜像仓库等方法优化微服务协作。同时，提供了相关的框架指令，帮助开发者更高…
+
+================================================================================
+TITLE: 结构化编程设计
+URL: https://goframe.org/docs/design/project-struct-parameter
+MARKDOWN: https://goframe.org/docs/design/project-struct-parameter.md
+CATEGORY: 框架设计 / 工程开发设计
+PUBLISHED: 2024-10-21
+UPDATED: 2026-01-30
+KEYWORDS: GoFrame框架, 结构化编程, 参数管理, 代码设计, 接口优化, 自动化文档生成, 代码维护, 参数校验, 生产力提升, 错误机制
+================================================================================
+
+## 一、基本介绍
+
+结构化编程，简单来理解，就是通过定义结构体传递和返回参数。
+
+我们建议在必要的场景下使用结构化定义来管理输入/输出，尤其是在 `controller` 和 `service` 两层的代码设计中。
+
+### 1、 `controller` 非结构化痛点
+
+![](https://goframe.org/markdown/e76d9687eb2d840494ce98a644e05d95.png)
+
+- 难以确定接口输入/输出数据结构，大多数的场景是在代码中硬编码参数接收名称，易把名称写错造成不可预料的问题
+- 接口参数往往只定义一个 `HttpRequest/HttpContext` 对象指针，执行结果直接写入到对象，难以确定接口是否成功/失败
+- 参数接收、校验、转换处理工作繁琐
+- 接口文档生成以及维护极为困难
+
+### 2、 `service` 非结构化痛点
+
+![](https://goframe.org/markdown/f8434f1243e4d9dace23021f0f2132a4.png)
+
+- 当方法参数较多的时，定义丑陋，使用别扭
+- 当方法参数数量、类型不太确定时，任意的参数变化都是非兼容的(例如新增参数)，会引起较高的修改成本
+- 方法参数注释不简便，以至于绝大部分业务项目都不会有方法参数注释
+
+## 二、结构化编程
+
+### 1、 `controller` 结构化改进
+
+**结构化优点：**
+
+- 通过结构化管理接口输入/输出参数，参数接收不再需要硬编码参数名称，降低维护成本，避免参数名称硬编码错误问题
+- 可以做到自动化的参数接收、转换、校验，提高生产力
+- 可以规范化接口编写
+- 使得接口管理能够像普通的函数管理那么方便，通过返回 `error` 来判断接口处理结果，并可以规范化统一错误机制
+- 使得自动化的接口文档生成变为了可能，并保障了接口结构定义和接口文档同步维护
+
+**结构化示例：**
+
+结构定义：
+
+![](https://goframe.org/markdown/686ee75e775a1076387154615c40e868.png)
+
+方法使用：
+
+![](https://goframe.org/markdown/6f0cd9333bb1c514a1047c0e17024997.png)
+
+### 2、 `service` 结构化改进
+
+**结构化优点：**
+
+- 当方法参数较多的时，通过结构体优雅管理参数
+- 当方法参数数量、类型不太确定时，参数的增加对方法调用来说都是兼容性的
+- 对结构体属性的注释描述更加便捷，提高代码维护质量
+
+**结构化示例：**
+
+![](https://goframe.org/markdown/37a0eecf7f1c45bf99bdd98ec205eea0.png)
+
+## 三、注意事项
+
+- `service` 层的方法在使用结构化管理输入/输出参数时，结构体中任意参数都将会被看做非必需参数。因此需要根据业务场景合理评估可行性。
+
+================================================================================
+TITLE: 数据模型与业务模型
+URL: https://goframe.org/docs/design/project-models
+MARKDOWN: https://goframe.org/docs/design/project-models.md
+CATEGORY: 框架设计 / 工程开发设计
+PUBLISHED: 2024-10-21
+UPDATED: 2026-01-30
+KEYWORDS: GoFrame, 数据模型, 业务模型, 接口输入输出模型, 业务输入输出模型, ORM组件, DAO操作, CLI工具, 实体模型, 模块调用
+================================================================================
+
+在之前的章节 [代码分层设计](https://goframe.org/docs/design/project-layer) 有提及到" **模型**"的概念。
+
+这一章节，我们集中介绍一下在 `GoFrame` 中关于模型的定义以及对应的管理。
+
+## 一、数据模型
+
+**数据模型** 又叫做 **实体模型**，主要是来自于底层持久化数据库的数据结构，例如： `MySQL`、 `Redis`、 `MongoDB`、 `Kafka` 等等。这部分数据结构是由第三方系统维护的，可以通过工具对其集合数据结构进行识别，并自动化生成对应的程序数据模型代码。这部分数据模型的代码位于 `/internal/model/entity` 目录下。开发者不需要手动在程序中维护数据模型，在 `GoFrame` 框架规范中，数据模型统一使用 `CLI` 工具统一维护，代码自动生成。
+
+![](https://goframe.org/markdown/0126798ec8cb70d798fc2260afb2f9a9.png)
+
+数据模型示例
+
+## 二、业务模型
+
+业务模型主要包含两类： **接口输入/输出模型** 与 **业务输入/输出模型**。
+
+### 接口输入/输出模型
+
+接口输入/输出模型用于系统/服务间的接口交互，定义在 `api` 接口层中，供工程项目所有的层级调用，例如 `controller, service, model` 中均可以调用 `api` 层的输入输出模型，但是 `api` 层仅用于与外部服务的接口交互，该模型中不能调用或者引用内部的模型如 `model` 模型。在 `GoFrame` 框架规范中，这部分输出输出模型名称以 `XxxReq` 和 `XxxRes` 格式命名。
+
+![](https://goframe.org/markdown/8c037d2e08ddf5b8cb758cefd706b5ea.png)
+
+接口输入模型示例
+
+### 业务输入/输出模型
+
+**业务输入/输出模型** 用于服务 **内部** 模块/组件之间的方法调用交互，特别是 `controller->service` 或者 `service->service` 之间的调用。这部分模型定义在 `model` 模型层中。在 `GoFrame` 框架规范中，这部分输入输出模型名称通常以 `XxxInput` 和 `XxxOutput` 格式命名。
+
+![](https://goframe.org/markdown/b23a0dab9a4f4ac63c51c166248d9779.png)
+
+业务输入模型与业务输出模型示例
+
+### 特殊的业务模型 `DO`
+
+在 `GoFrame` 有一类特殊的业务模型 `DO`，介于业务模型与数据模型之间，主要用于结合框架强大的 `ORM` 组件大大简便 `DAO` 数据访问操作。
+
+![](https://goframe.org/markdown/d08e7808de1c18c306e05157dd899992.png)
+
+DO主要用于DAO数据访问操作
+
+## 三、其他模型
+
+还有内部私有的模型，用于模块内部调用，例如在 `service` 各个业务模块内部定义的模型，用于内部逻辑，不对外公开。
+
+================================================================================
+TITLE: 微服务大仓管理模式
+URL: https://goframe.org/docs/design/project-mono-repo
+MARKDOWN: https://goframe.org/docs/design/project-mono-repo.md
+CATEGORY: 框架设计 / 工程开发设计
+PUBLISHED: 2024-10-21
+UPDATED: 2025-04-01
+KEYWORDS: GoFrame, 微服务, 单仓管理, 代码开发, 权限管理, 服务协作, 大仓管理, 代码仓库, 容器化支持, 框架指令
+================================================================================
+
+本文旨在介绍 `GoFrame` 框架对微服务-单仓管理( `mono-repo`)模式的支持，指导开发者如何在微服务-单仓管理( `mono-repo`)模式下进行代码开发和分工协作。
+
+## 一、前置阅读
+
+在开始本章节之前，建议先了解一下单体仓库( `monolith`)、微服务-多仓管理( `multi-repo`)、
+微服务-单仓管理( `mono-repo`)的基本概念以及各自的优缺点： 
+[单体仓库与多仓库都有哪些优势劣势，微服务选择哪种方案比较好？](https://johng.cn/management/monorepo-vs-multirepo)
+
+代码仓库的管理约束并不属于框架职责的一部分， `GoFrame` 框架的脚手架本身也支持两种仓库项目初始化的命令 \- 单仓库( `mono-repo`)、多仓库( `monolith/multi-repo`)，以满足不同团队的需求。具体选择哪种代码仓库管理模式由开发团队根据自身需求、场景、习惯来自行选择。
+:::tip
+为简化和清晰微服务-单仓管理( `mono-repo`)的描述，后续我们统一以 **大仓管理** 来指代微服务-单仓管理( `mono-repo`)模式。
+:::
+## 二、大仓管理
+
+### 1、仓库职责范围的划分
+
+通过前置阅读的文章大家也知道，这个世界上没有银弹，大仓有优点也有缺点，其中最明显的缺点就是 **权限的管控** 以及 **仓库的膨胀**。为了更好地管理代码仓库，避免这两点缺陷带来更高的成本，我们建议尽可能减小大仓中的微服务规模。至于仓库中需要维护哪些微服务，需要根据服务之间的协作频率来决定。
+
+#### 1）当团队内部的协作频率高于团队间协作频率时
+
+- 典型的场景是针对 **非微服务化架构的产品**，可以将服务管理的权限职责按照各个业务团队进行划分。这样团队内部可以将分散的若干服务通过统一的代码仓库维护起来，充分利用大仓管理的优势，提高团队内部的开发和维护效率。
+- 另外一种场景是业务的微服务数量本身不多（例如 `50` 个以内），这个时候也可以合并成一个大仓进行管理。需要注意，大仓管理的服务数量并不是由组织架构中的人员数量来决定的。
+
+#### 2）当多个团队之间的多个服务协作频率非常高时
+
+当业务的微服务数量比较多，并且各个服务之间的交互协作比较频繁，那么可以考虑将这些服务合并到大仓中进行管理，可以极大提高协作效率。这种情况大部分出现在微服务在同一产品线、跨团队但不跨中心或部门的情况下。但由于涉及跨多个团队的协作，这对人员的组织架构管理有一定要求，需要由一定权限的管理者来推动。
+:::tip
+微服务的管理并不仅是代码的组织管理，更是人员组织架构的管理。
+:::
+### 2、大仓下的微服务间如何协作
+
+#### 1）代码可见性的管理
+
+服务与服务之间能够暴露的仅仅是接口，也就是 `API`。各个服务内部的逻辑应当对外不可见。在 `Golang` 里面有很好的 `internal` 特性，正好可以满足可见性管理的要求。如下图大仓代码示例，在 `app` 目录下管理了若干的服务，每一个服务暴露了自身的 `api` 目录，供其他服务直接引用（提高服务间协作效率），但内部的业务逻辑包含在了 `internal` 目录下，对其他服务不可见（也就无法引用）。
+
+![](https://goframe.org/markdown/f9028ffb7bc51e7496f1d55b79091f73.png)
+
+#### 2）服务间接口的调用
+
+协议文件单独维护到各自服务目录下，如果涉及到协议文件编译，那么编译的文件也存放到自身的服务目录下。调用端不需要单独再对目标服务的协议文件重新编译管理。以 `HTTP API` 的接口定义为例，调用端可以直接引用目标端服务的 `API` 接口定义：（以下截图中 `khaos-shark` 为调用端， `khaos-oss` 为服务端）
+
+![](https://goframe.org/markdown/b0035d25d52202b3f1b38d18980bf3ff.png)
+
+针对于微服务间的 `RPC` 接口调用也是同样的道理：（以下截图中 `user-api` 为调用端， `user-rpc` 为服务端）
+
+![](https://goframe.org/markdown/f02efd1e4c03b3cb111cb7b9015290ee.png)
+
+#### 3）兼容性的严格要求
+
+通过以上介绍可以发现，通过大仓的代码管理，使得大仓中所有服务的版本保持一致，每当依赖的服务 `API` 更新时，调用端服务（使用的 `SDK`）也将自动得到更新。这就要求仓库中所有服务的接口设计， **必须严格保证兼容性**，否则接口间调用将会出现问题：轻者调用端服务编译失败需要调整代码，重者编译成功但运行时报错影响业务。此外，公共引用的大仓基础组件也会受到兼容性的影响。
+
+保证兼容性代码设计的几个要点：
+
+- **不随意删减接口参数，修改参数名称、参数类型、参数校验逻辑。**
+- **当接口必须要进行非兼容更新时，应当使用接口版本号来管理（如 `v1, v2, v3...`）。**
+- **公共组件尽量使用稳定成熟的外部组件，如果是必要的自定义组件，需要保证对外暴露方法的兼容性。** _举个例子：一些很基础的功能，比如说 `json.Marshal&Unmarshal`，有的人封装了一些库/函数，但是后面的人可能都不知道这个库，也不太信任这个函数，就会又重新写一个...久而久之这些库/函数却又无人维护。_
+
+### 3、大仓下的微服务容器化支持
+
+#### 1）镜像仓库的统一管理
+
+分散的镜像仓库将会降低服务容器化的管理维护效率。为便于统一服务容器化管理，我们建议大仓下的服务使用统一的镜像仓库。镜像仓库的地址统一维护到各个服务下的工具配置文件中：
+
+![](https://goframe.org/markdown/424878f3a64d0cca7899c6fd13a8b9c7.png)
+
+#### 2）统一编译、提交指令
+
+框架提供了常用的指令来实现程序的编译、镜像的编译、镜像的提交。
+
+- `make build`
+
+编译程序，生成二进制文件。
+
+更多介绍请参考文档： [交叉编译-build](https://goframe.org/docs/cli/build)
+
+- `make image`
+
+编译程序并编译镜像，生成 `Docker` 镜像。
+
+通过 `make image TAG=xxx` 可以指定编译生成的镜像标签名称。
+
+更多介绍请参考文档： [镜像编译-docker](https://goframe.org/docs/cli/docker)
+
+- `make image.push`
+
+编译程序、编译镜像并推送镜像到已配置好的镜像仓库。
+
+通过 `make image.push TAG=xxx` 可以指定编译生成的镜像标签名称。
+
+#### 3）统一部署、调试指令
+
+框架提供了常用的指令来实现 `Kubernetes` 集群的容器化部署，以及一体化编译部署的开发指令。
+
+- `make deploy TAG=xxx`
+
+部署当前服务到本地 `kubeconfig` 已连接的 `kubernetes` 集群中，其中的 `TAG` 用于指定 `deploy` 目录下的 `overlays` 目录。管理部署 `yaml` 文件使用的是行业内常用的 `kustomize` 工具，具体介绍文档请参考： [https://kubernetes.io/zh-cn/docs/tasks/manage-kubernetes-objects/kustomization/](https://kubernetes.io/zh-cn/docs/tasks/manage-kubernetes-objects/kustomization/)
+
+![](https://goframe.org/markdown/353b86069be6e3cb8834aab4aad32e84.png)
+
+- `make image.push deploy TAG=xxx`
+
+该命令是开发调试指令，用于一条指令 编译二进制文件、编译并推送 `Docker` 镜像、部署 `Kubernetes` 应用并重启应用。
+
+### 4、大仓下的框架其他指令
+
+框架针对于项目工程管理提供了丰富的工具指令支持，这些指令往往需要再特定的服务目录下执行，例如 `./app/服务名称`
+
+#### 1） `make cli`
+
+用于升级本地的框架 `CLI` 到最新稳定版本。
+
+#### 2） `make up`
+
+用于升级本地的框架到最新社区稳定版本。
+
+更多介绍请参考文档： [框架升级-up](https://goframe.org/docs/cli/up)
+
+#### 3） `make dao`
+
+用于生成 `DAO/Entity/DO` 代码文件。
+
+更多介绍请参考文档： [数据规范-gen dao](https://goframe.org/docs/cli/gen-dao)
+
+#### 4） `make enums`
+
+用于解析指定代码目录（默认为 `api` 目录）并自动生成 `enums` 加载代码。
+
+更多介绍请参考文档： [枚举维护-gen enums](https://goframe.org/docs/cli/gen-enums)
+
+#### 5）更多指令
+
+更多的指令支持请参考框架官网工具介绍章节： [开发工具](https://goframe.org/docs/cli)
+
+================================================================================
+TITLE: DAO-组件痛点及改进
+URL: https://goframe.org/docs/design/project-dao-pain
+MARKDOWN: https://goframe.org/docs/design/project-dao-pain.md
+CATEGORY: 框架设计 / 工程开发设计 / DAO封装设计
+PUBLISHED: 2024-10-21
+UPDATED: 2026-01-30
+KEYWORDS: DAO, GoFrame, 数据访问对象, ORM, GRPC, 数据库优化, 代码封装, 自动映射, SQL日志, 代码生成
+================================================================================
+
+关于 `DAO` 数据访问对象设计其实是关于 `GoFrame` 框架工程化实践中比较重要一块设计。
+
+`DAO` 设计结合 `GoFrame` 的 `ORM` 组件性能和易用性都很强，可以极大提高开发和维护效率。看完本章节内容之后，小伙伴们应该能够理解并体会到使用 `DAO` 数据库访问对象设计的优点。
+
+:::info
+我每年都会来回重新审视这篇文章，看看是否可以删除一些地方。可是每次都倍感失望，因为这篇文章对当今现状仍旧适用。并且今年，我还新增了内容。
+:::
+
+## 一、现有 `ORM` 使用示例
+
+### 1、需要定义模型
+
+![](https://goframe.org/markdown/77daf5d299eabade856d950ab3161f94.png)用户基础表（仅作演示，真实的表有数十个字段）
+
+![](https://goframe.org/markdown/f4e8c70ee25ec329f2b64bb3a53ff503.png)医生信息表（仅作演示，真实的表有上百个字段）
+
+### 2、 `GRPC` 接口实现示例
+
+一个简单的 `GRPC` 查询信息接口。
+
+![](https://goframe.org/markdown/b45b3af0a0bdc9ad30f739e31d0039ae.png)一个简单的 `GRPC` 数据查询接口
+
+## 二、现有痛点描述
+
+### 1、必须要定义 `tag` 关联表结构与 `struct` 属性，无法做到自动映射
+
+表字段与实体对象属性名称之间原本就有一定的关联规则，没有必要定义和维护大量的 `tag` 定义。
+
+![](https://goframe.org/markdown/f1bb2d203d4fe4f2c44bbc7e14b7832a.png)
+
+大量非必要的 `tag` 定义，用于指定数据表字段到实体对象属性映射
+
+### 2、不支持通过返回对象指定需要查询的字段
+
+无法通过返回的对象数据结构指定查询字段，要么只能 `SELECT *` ，要么只能通过额外的方法手动录入查询字段，效率很低下。
+
+![](https://goframe.org/markdown/70e01c869632543b846b04a1696e9737.png)
+
+常见的 `SELECT *` 操作，无法根据接口对象指定查询字段
+
+### 3、无法对输入对象属性名称进行自动字段过滤
+
+定义了输入与输出数据结构，输出的数据结构已经包含我们需要查询的字段名称。开发者输入定义的返回对象，期望在查询的时候仅查询我需要的字段名称，多余的属性则不会执行查询，自动过滤掉。
+
+### 4、需要创建中间查询结果对象执行赋值转换
+
+查询结果不支持 `struct` 智能转换，需要额外定义一个中间 `model` 模型，再通过其他工具进行复制，效率低。
+
+![](https://goframe.org/markdown/05bf7722da09a27e7ca82bf6e0f89271.png)
+
+存在中间临时的模型对象，用于承接查询结果及返回结构对象赋值转换
+
+### 5、需要提前初始化返回对象，不管有无查询到数据
+
+这种方式不仅不优雅，对性能也有影响，还对 `GC` 不太友好。期望查询到数据时再自动创建返回对象，没有查询到数据时什么都不要做。
+
+![](https://goframe.org/markdown/239f4b75b4b77e85bca523371a7dd1b4.png)
+
+需要预先初始化返回对象，不管有无查询到数据
+
+### 6、项目通篇使用底层裸 `DB` 对象操作，没有对象封装操作
+
+大部分的 `Golang` 初学者似乎都倾向于使用一个全局的 `DB` 对象，在查询的时候通过 `DB` 对象生成特定表的 `Model` 对象再执行 `CRUD` 操作，这是一种面向过程的使用方式。这种方式并没有代码分层的设计可言， **使得数据操作和业务逻辑高度耦合**。
+
+![](https://goframe.org/markdown/d73fdaa5b76b831db0a2c1069742c218.png)
+
+原始数据库对象操作方式，没有 `DAO` 封装
+
+### 7、随处可见的字符串硬编码，如表名和字段的硬编码
+
+举个例子， `userId` 这个字段假如一不小心写成了 `UserId` 或者 `userid`，测试的时候如果没有完全覆盖到，在一定的条件下才触发查询操作，是不是会造成新的一场事故呢？
+
+![](https://goframe.org/markdown/46d8aae38995327c6ce26832d21f628b.png)
+
+大量的字符串硬编码
+
+### 8、底层ORM引起太多的指针属性定义
+
+指针属性对象为业务逻辑处理埋下隐患，开发者在代码逻辑中需要在指针与属性之间来回切换，特别是一些基础类型往往需要通过重新取值的方式传递参数。如果输入参数是 `interface{}` 类型，那么更容易引起 `BUG`。
+
+![](https://goframe.org/markdown/620c8a9a4a47de0243748d588aa0bb51.png)
+
+`BUG` 示例，指针属性使用不当，引起地址比较逻辑错误。
+
+![](https://goframe.org/markdown/daa08ad1e9102f4ac964a8176a80e061.png)
+
+同时也影响了业务模型结构体定义设计，对开发者造成了错误习惯引导（上层业务模型的指针属性往往是为了迎合底层数据表实体对象，方便数据传递）。
+
+![](https://goframe.org/markdown/bba716ea66e03727826ae6401ce01b2d.png)
+
+值得注意一个常见错误，就是将底层数据实体模型当做顶层业务模型使用。特别是在底层数据实体对象使用指针属性的场景下，该问题十分明显。
+
+### 9、可观测性的支持：Tracing、Metrics、Logging
+
+数据库ORM作为业务项目最关键核心的组件，可观测性的支持至关重要。
+
+### 10、数据集合与代码数据实体结构不一致
+
+当通过人工维护数据实体结构时，数据集合与代码数据实体结构往往会出现不一致的风险，开发和维护成本高。
+
+## 三、改进方案设计
+
+1、查询结果对象无需特殊标签定义，全自动关联映射
+
+2、支持根据指定对象自动识别查询字段，而不是全部 `SELECT *`
+
+3、支持根据指定对象自动过滤不存在的字段内容
+
+4、使用 `DAO` 对象封装代码设计，通过对象方式操作数据表
+
+5、 `DAO` 对象将关联的表名及字段名进行封装，避免字符串硬编码
+
+6、无需提前定义实体对象接受返回结果，无需创建中间实体对象用于接口返回对象的赋值转换
+
+7、查询结果对象无需提前初始化，查询到数据时才会自动创建
+
+8、内置支持 `OpenTelemetry` 标准，实现可观测性，极大提高维护效率、降低成本
+
+9、支持 `SQL` 日志输出能力，支持开关功能
+
+10、数据模型、数据操作、业务逻辑解耦，支持 `Dao` 及 `Model` 代码工具化自动生成，保证数据集合与代码数据结构一致，提高开发效率，便于规范落地
+
+11、等等。
+
+![](https://goframe.org/markdown/90537635dc3b5623060fa9edfc49948a.png)
+
+采用 `DAO` 设计改进后的代码示例
+
+================================================================================
+TITLE: DAO-工程痛点及改进
+URL: https://goframe.org/docs/design/project-dao-improvement
+MARKDOWN: https://goframe.org/docs/design/project-dao-improvement.md
+CATEGORY: 框架设计 / 工程开发设计 / DAO封装设计
+PUBLISHED: 2024-10-21
+UPDATED: 2026-01-30
+KEYWORDS: GoFrame, GoFrame框架, DAO改进, 数据库操作, 数据模型, 业务模型, ORM抽象, 工程化设计, 数据权限, 自动化代码生成
+================================================================================
+
+## 一、基本介绍
+
+我们都知道，开发业务项目离不开数据库操作组件的使用，数据库是绝大部分业务项目的核心，这也是"CRUD工程师"戏称的由来。业务项目在进行数据库操作时，比较 `low` 的方式是直接 `Open/New` 然后各种 `SQL` 字符串操作一把梭。稍微正常一点的项目可能会考虑物色或者自己封装一层ORM抽象，提高CRUD效率，降低数据操作风险。再严谨一点的项目可能会在项目工程管理上考虑下，再进一步增加 `DAO/DTO/VO` 之类的设计模式和概念。
+
+信息时代，数据是十分重要的，数据操作是十分敏感的，因此 `GoFrame` 框架对于数据操作管理的工程化思路是严谨的。我们提供了必要的ORM抽象、必要的DAO封装、必要的工程化规范约束。同时，我们并不会采用八股文设计，而是依旧保持简便、灵活、易扩展的工程设计思路。
+
+## 二、工程化痛点
+
+在一些严谨的业务项目中，已经有了 `ORM&DAO` 抽象、并且项目已有初步工程化设计的前提，依旧存在以下常见的痛点。
+
+### 1、数据集合与代码结构不同步
+
+当在代码中手动维护数据集合对应的数据结构时，这个坑就算挖好了，就看后面谁掉进去了。
+
+### 2、数据模型与业务模型模糊不清
+
+混淆了数据模型与业务的职责，并将数据模型与业务逻辑、接口定义形成了耦合，耦合越大，相关方法、接口维护的成本越高，对数据模型改动产生的风险也越大。常见痛点：
+
+- 在 `model` 中既有业务相关的数据结构（业务模型），又有数据集合对应的数据结构（数据模型），如何高效隔离和管理呢？
+- 在业务流程中，将数据模型当做业务流程的 **输入参数** 使用。甚至，将数据模型直接嵌入到API接口输入数据结构定义中（总是想法设法将数据模型用到业务模型中）。
+
+### 3、DAO层沉淀太多的业务逻辑封装
+
+您是否有一种感觉，只要是数据操作，都有理由往 `DAO` 里面丢？
+
+### 4、将数据模型作为ORM/DAO操作的参数
+
+您有可能认为这么做是对的，但是不明确的数据结构都意味着成本和风险。任何的操作，都应当能够明确输入/输出，否则都是不严谨的，对待数据的操作尤其应当严谨。
+
+### 5、数据操作权限开放，项目任何地方都可以随意调用
+
+数据的操作权限应当尽可能收口，如果过于开放那么当业务及人员复杂之后，项目的维护成本和风险都会曲线增加。
+
+### 6、从顶层业务到底层数据集合操作，通篇使用同一个数据结构
+
+常见的问题，是设计一个大的结构体，例如数据模型（更有甚者，将属性全部设计为指针或者 `interface{}`），从顶层业务到底层数据操作层层透传，方法逻辑根据是否输入特定的属性来判断传参。会造成什么问题呢：
+
+- 方法参数定义不明确，不明确的定义意味着会增加额外的协作成本，额外的不明确风险
+- 同一数据结构与多数方法形成耦合，数据结构的任一变动将会影响所有相关方法
+- 相关方法无法充分复用（特别是 `service` 层的方法）
+
+## 三、工程化改进
+
+### 1、自动化的数据模型管理
+
+通过工具自动化实现数据集合到数据模型的代码生成，避免人工维护造成的不同步。
+
+### 2、数据与业务模型的隔离
+
+将数据模型通过 `entity` 包维护，业务模型通过 `model` 包维护，通过不同的包职责来做区分。数据模型由工具化维护，业务模型根据业务场景由开发者定义和维护。
+
+### 3、自动化的DAO代码管理
+
+通过工具自动化实现数据集合的 `DAO` 代码生成，提高生产效率。 `DAO` 中只有自动化生成的基础数据操作，不封装特定业务逻辑。
+
+### 4、DO数据转换模型的引入
+
+避免数据模型直接被当做 `DAO` 参数使用，避免踩坑。 `GoFrame` 框架引入了 `DO` 包，在 `DAO` 操作时自动化转换为数据集合对应的数据结构，提高 `DAO` 操作的效率，降低操作风险。
+
+### 5、对数据操作权限进行收口
+
+由于数据操作已经由 `DAO` 包进行了统一维护，可以将 `DAO` 包迁移到了对应 `service` 层业务模块的 `internal` 目录下，实现项目工程下仅仅只有 `service` 层的对应业务逻辑代码可以通过 `DAO` 执行数据操作。
+
+这是一个较严格的使用限制，由开发者根据需要选择性使用，框架默认的项目模板以及工具没有对数据操作权限收口。可通过框架开发工具配置来实现生成 `dao` 代码到不同的 `service` 业务模块位置下。
+
+================================================================================
+TITLE: 模块化设计
+URL: https://goframe.org/docs/design/modular
+MARKDOWN: https://goframe.org/docs/design/modular.md
+CATEGORY: 框架设计
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: 模块化设计, 软件解耦, 代码复用, GoFrame框架, Golang模块, 软件开发原则, 模块复用, 编译型语言, 单仓库包设计, 模块聚合
+================================================================================
+
+本章节我们先讲一讲在软件设计中，模块化的一些设计和复用原则，然后再介绍 `GoFrame` 框架的模块化设计，以便于大家更好地了解 `GoFrame` 框架模块化设计的思想。
+
+## 一、什么是模块
+
+**模块** 也称作 **组件**，是软件系统中可复用的功能逻辑封装单位。在不同的软件架构层次，模块的概念会有些不太一样。在开发框架层面，模块是某一类功能逻辑的最小封装单位。在 `Golang` 代码层面中，我们也可以将 `package` 称作模块。
+
+## 二、模块化的目标
+
+软件进行模块化设计的目的，是为了使得软件功能逻辑尽可能的 **解耦** 和 **复用**，终极目标也是为了保证软件开发维护的效率和质量。
+
+## 三、模块复用原则
+
+### `REP` 复用/发布等同原则
+
+**复用/发布等同原则**（ `Reuse/Release Equivalency Principle`）：软件复用的最小粒度应等同于其发布的最小粒度。
+
+直白地说，就是要复用一段代码就把它抽成模块。
+
+### `CCP` 共同闭包原则
+
+**共同闭包原则**（ `Common Closure Principle`）：为了相同目的而同时修改的类，应该放在同一个模块中。
+
+对大部分应用程序而言， **可维护性** 的重要性远远大于 **可复用性**，由同一个原因引起的代码修改，最好在同一个模块中，如果分散在多个模块中，那么开发、提交、部署的成本都会上升。
+
+### `CRP` 共同复用原则
+
+**共同复用原则**（ `Common Reuse Principle`）：不要强迫一个模块依赖它不需要的东西。
+
+相信你一定有这种经历，集成了模块A，但模块A依赖了模块B、C。即使模块B、C 你完全用不到，也不得不集成进来。这是因为你只用到了模块A的部分能力，模块A中额外的能力带来了额外的依赖。如果遵循共同复用原则，你需要把A拆分，只保留你要用的部分。
+
+### 复用原则竞争关系
+
+`REP`、 `CCP`、 `CRP` 三个原则之间存在 **彼此竞争** 的关系。 `REP` 和 `CCP` 是 **黏合性原则**，它们会让模块变得更大，而 `CRP` 原则是 **排除性原则**，它会让模块变小。遵守 `REP`、 `CCP` 而忽略 `CRP` ，就会依赖了太多没有用到的模块和类，而这些模块或类的变动会导致你自己的模块进行太多不必要的发布；遵守 `REP` 、 `CRP` 而忽略 `CCP`，因为模块拆分的太细了，一个需求变更可能要改 `n` 个模块，带来的成本也是巨大的。
+
+![](https://goframe.org/markdown/bcfbb9253aefc770b284cc0c67ae68b8.png)
+
+图2\. 模块复用原则竞争关系张力图
+
+优秀的架构师应该能在上述三角形张力区域中定位一个最适合目前研发团队状态的位置，例如在项目早期， `CCP` 比 `REP` 更重要，随着项目的发展，这个最合适的位置也要不停调整。
+
+## 四、框架模块设计
+
+经过前面关于模块设计原则和复用原则的介绍，我们应该对模块开发和管理这块的原则有了大概的了解，那么我们接着介绍框架的模块化设计就比较容易理解了。
+
+### 单仓库包设计
+
+根据 `REP` 原则我们了解到，一个可复用的模块是支持独立版本管理的，单仓库包设计也正是如此。 `Golang` 中很多这样的单仓库包，一个包就是一个独立的模块。单仓库包根据 `CRP` 原则可以再进一步的细化解耦拆分。我们来举个例子，在开发复杂的业务项目场景下，常见的包依赖情况，类似于这样的：
+
+```go
+module business
+
+go 1.16
+
+require (
+    business.com/golang/strings v1.0.0
+    business.com/golang/config v1.15.0
+    business.com/golang/container v1.1.0
+    business.com/golang/encoding v1.2.0
+    business.com/golang/files v1.2.1
+    business.com/golang/cache v1.7.3
+    business.com/framework/utils v1.30.1
+    github.com/pkg/errors v0.9.0
+    github.com/goorm/orm v1.2.1
+    github.com/goredis/redis v1.7.4
+    github.com/gokafka/kafka v0.1.0
+    github.com/gometrics/metrics v0.3.5
+    github.com/gotracing/tracing v0.8.2
+    github.com/gohttp/http v1.18.1
+    github.com/google/grpc v1.16.1
+    github.com/smith/env v1.0.2
+    github.com/htbj/command v1.1.1
+    github.com/kmlevel1/pool v1.1.4
+    github.com/anolog/logging v1.16.2
+    github.com/bgses123/session v1.5.1
+    github.com/gomytmp/template v1.3.4
+    github.com/govalidation/validate v1.19.2
+    github.com/yetme1/goi18n v0.10.0
+    github.com/convman/convert v1.20.0
+    github.com/google/uuid v1.1.2
+    // ...
+)
+```
+
+示例中的模块依赖，都是一些通用模块，大部分业务项目都会涉及到。模块地址是便于演示而写的随意地址，并不一定真实存在。
+
+使用 `Golang` 开发过复杂一点的业务项目的小伙伴们，对于这样的场景大家一定不会陌生。一个正常的软件企业，往往至少有数百个这样的项目，真实的模块依赖关系比这里的例子更加复杂。在 `Golang` 项目开发中，对于模块依赖的维护性挑战是比较大的，我们往往会遇到一些痛点，主要的几点：
+
+- 实现相同功能逻辑的模块较多，选择成本增加
+- 项目依赖的模块过多，项目整体的稳定性会受到影响
+- 项目依赖的模块过多，项目无从下手是否应当升级这些模块版本
+- 模块分散设计，不成体系，难以统一。具体请参考章节： [统一框架设计](https://goframe.org/docs/design/unified)
+
+现身说法举例。
+
+本厂的自研模块有数十个，这些模块已经被频繁使用遍布到数百个业务项目中。有一次，我们提交了对几个模块的 `bug fix`，其中有两个还是比较重要的 `bug`，紧接着，我们要求所有业务项目全部升级一下对应模块的版本号，并且这些版本号填写得务必小心。当然，这肯定也不是唯一的一次，随后相同的场景各位同学可以自行脑补。
+
+我们也可以选择，不去主动推进所有业务项目升级模块，只要项目还没有触发这些 `bug`，那么就等着业务项目踩到了坑再由项目组自行去升级。领导如果听到这种解决方案......各位同学再自行脑补一下和谐的场景。
+
+其实这种问题主要的原因，还是来源于模块的不稳定，模块也是需要不停迭代改进的。项目使用到这些模块，那么就与这些模块建立了 **耦合关系**，耦合模块的变化，必然会影响到依赖的相关项目。越底层的基础模块，顶层模块则对其依赖的越多，影响面也就越大。那是不是只要模块稳定了，就不会存在这样的问题了呢？风险依旧是存在的。 `Golang` 标准库大家觉得算稳定吧，但是它也是在不断的迭代改进过程中，也是不断有 `bug` 出现，只是大家幸运没踩上去而已，风险相对较低。
+
+好的软件设计，并不是一成不变，而是能够做到快速响应变化，根据变化快速改进完善。模块的设计和管理，亦是如此。寻求能够快速改进模块逻辑、有效维护模块依赖的方案，比编写更加稳定的功能模块，更加高效和务实。
+
+### 模块聚合设计
+
+`GoFrame` 的模块化管理思想更偏重于 `CCP` 原则，看重 **可维护性** 比 **可复用性** 更多。由于 `GoFrame` 是基于 **开发框架** 层面的出发点考虑，因此整体框架的设计不是单点设计的，而是自顶向下设计的。前面有提到，越底层的基础模块，顶层模块则对其依赖的越多，影响面也就越大。因此，框架将一些 **通用性的核心模块** 进行统一维护，这样做的目的是使得这些模块共同形成闭包，保证基础模块的稳定性，并通过统一的版本管理，提高开发效率和可维护性，降低接入和维护成本。
+
+站在 `GoFrame` 框架模块化设计的角度，前面例子中的依赖情况应当变成以下的样子：
+
+```go
+module business
+
+go 1.16
+
+require (
+    github.com/gogf/gf v1.16.0
+    github.com/goorm/orm v1.15.1
+    github.com/goredis/redis v1.7.4
+    github.com/gokafka/kafka v0.1.0
+    github.com/google/grpc v1.16.1
+    // ...
+)
+```
+
+`GoFrame` 只维护一些通用性的核心模块，其他非通用核心模块或者稳定性较高的模块，依旧建议使用单仓库包的形式进行依赖引入，正如 `REP` 和 `CRP` 模块复用原则倡导的那样。在这种设计模式下：
+
+- 框架核心维护较全面的通用基础模块，降低基础模块选择成本
+- 我们只需要维护一个统一的框架版本，而不是数十个模块版本
+- 我们只需要了解一个框架的内容变化，而不是数十个模块的内容变化
+- 升级的时候只需要升级一个框架版本，而不是数十个模块版本的升级
+- 减轻开发人员的心智负担，提高模块可维护性，更容易保证各业务项目的模块版本一致性
+
+## 五、常见问题解答
+
+### 1、虽然每一个模块都按照低耦合设计，模块虽然可以选择性引入，但在使用时也得全量下载完整框架代码
+
+这对编译型开发语言来说并不是问题， **文件层面的源文件下载与模块之间的逻辑耦合没有直接关系**。这个问题的根因，主要是来源于我们对 **编译型语言** 和 **解释型语言** 理解的思路不一样。在互联网时代，解释型语言大行其道，而Golang语言在这个时代广受欢迎的同时却又独树旗帜。
+
+![](https://goframe.org/markdown/7b9d58a737b0340d95454312801c3c0e.png)
+
+- **编译型语言**：（以静态编译为例）往往以 `main` 包为入口，编译器会自动分析源码并将所有逻辑依赖模块中对应的资源进行编译处理，最终生成为静态二进制文件进行发布，自身源文件以及依赖模块（逻辑依赖）的源文件只在编译阶段使用，源码文件并不会直接用于发布，如：C/C++、Golang、Rust等。
+- **解释型语言**：往往会将自身源文件（或中间码）以及依赖模块的源文件（或中间码）全部进行打包发布，例如：PHP、Java、NodeJS、Python等。这个时候，依赖模块的源码大小对于项目发布来说影响会比较大。并且，打包时候的模块依赖处理并不会检查"逻辑依赖"，只要依赖配置文件中存在指定模块，那么该模块都会被共同打包发布。假如模块中有10万个函数，即使其中只有一个函数被使用到，该模块所有函数将被共同打包发布。因为解释型语言在代码发布前并没有"编译-汇编-链接"等阶段，只能在运行时对源码及模块依赖做完整解析处理。特别是PHP/Java转Go的同学，这一块的思维需要转变适应。
+
+### 2、框架中任一模块的版本变更都会引起框架版本的发布，框架的发布频次是否会变高？
+
+当然，框架的模块设计也会充分考虑稳定性因素，仅会将一些 **通用性的核心模块** 按照 `CCP` 进行管理，并不会包含特定业务的逻辑封装，因为涉及到特定业务的功能逻辑实现将会为框架模块带来更多的不稳定变化。
+
+在保证一定的稳定性前提下，模块的版本发布按照框架统一的迭代开发计划进行，除了必要的 `hot fix` 之外，版本发布设置有固定的时间窗口，以保证框架核心的稳定性。因此，框架通过模块聚合的方式进行版本管理，不仅没有增加框架的版本发布频次，反而降低了框架的版本发布频次，使得框架中的模块版本更加稳定。
+
+### 3、框架聚合并维护通用性的核心模块，通用性的核心模块定义是什么？
+
+首先，它们是 **基础模块**，往往位于模块依赖链的最底层，这部分的模块变化对项目稳定性影响最大。
+
+其次，绝大部分项目（二八定律）都会依赖的通用性基础模块，可以称作核心模块。
+
+最后，这部分模块不包含具体的 **业务封装实现**。反例如：微信公众号/小程序、CMS/CRM、区块链等相关模块都是具体业务实现封装。
+:::tip
+关于模块通用性的评估无法完全准确，框架为保证核心精简会尽可能持保守态度，并且会根据实际情况在未来的迭代中逐步做调整。
+:::
+以下为可供参考的模块分层：
+
+![](https://goframe.org/markdown/f48e08aa60bb126bb41953bcbe98b438.png)
+
+模块分层参考
+
+**业务实现模块**：特定业务项目逻辑实现，这里包含业务项目进一步的代码分层。
+
+**通用业务模块**：可复用的业务逻辑封装，例如微信公众号/小程序、CMS/CRM、区块链等相关业务逻辑封装模块。
+
+**通用基础模块**：标准库不提供或者基于标准库封装扩展的基础模块，例如：配置、校验、缓存、ORM、I18N等等。
+
+**标准基础模块**：Golang标准库。
+
+### 4、框架中包含的模块多，人的精力有限，我觉得每个模块肯定没有github上其他单包的项目更好
+
+一件事情做得少并不就能做得"好"，这两个逻辑之间没有必然关系。
+
+### 5、框架中包含的模块多，我觉得每个模块的性能往往就不会高
+
+哈哈。
+
+================================================================================
+TITLE: 统一框架设计
+URL: https://goframe.org/docs/design/unified
+MARKDOWN: https://goframe.org/docs/design/unified.md
+CATEGORY: 框架设计
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, 开发框架, 软件架构, 技术体系化, 开发规范化, 组件统一化, 版本一致性, 解决方案沉淀, 资源浪费避免
+================================================================================
+
+软件行业和建筑行业比较像，如果说我们的产品是一栋高楼大厦，那么程序代码就是建筑高楼的砖坯（我们每天的工作就像是在不停"搬砖"）。如果说软件架构是高屋建瓴，那么程序代码是软件架构能够准确落地的关键构成。
+
+![](https://goframe.org/markdown/8f8075c3f449ab501c9d25ce5050db52.png)
+
+程序代码如此重要，那么开发框架的重要性不言而喻。开发框架着力于代码层面，解决通用性的技术问题，目的是使得开发人员能够将精力关注于业务本身、辅助软件架构能够快速响应业务变化、提高软件的整体开发和维护效率。
+
+本章节我们主要介绍统一开发框架建设的意义和必要性。
+
+> 在开始本章节之前，建议您先了解一下框架的： [模块化设计](https://goframe.org/docs/design/modular) ，部分灵感和同感来源于： [小马的经验分享](https://goframe.org/articles/framework-comparison-goframe-beego-iris-gin)
+
+## 一、技术体系化
+
+![](https://goframe.org/markdown/2b04e46ddf26d0d9233f84c9ba69c6f3.png)
+
+体系化更关注的是框架整体战斗力，而不是每个模块本身
+
+框架体系化设计的显著特点：
+
+- 体系完善、组件丰富
+- 规范统一、风格一致
+- 统一抽象、设计严密
+- 执行高效，无重复逻辑
+
+我们这里的体系化是指微观层面的代码开发框架自顶向下统一设计，使得整个框架的设计思想是一体的，而不是分散的。从技术上，解决一个具体的问题比较简单，开发一个特定的模块也比较容易，但是如何将共性的问题进行抽象沉淀、将各个独立的模块按照统一的设计思想组织协调，并产生强大的综合战斗力却不是一件简单的事情。这要求框架的设计师具备一定的技术底蕴、经验沉淀、格局和前瞻性，而不是眼界只关注于单个模块本身。
+
+例如，我们即使没有开发过框架，但是应该或多或少使用过，知道一个框架至少会包含哪些模块。当我们需要写日志的时候，我们知道这种组件框架必定提供，那么会去框架中寻找并从官网获得使用帮助。当我们需要WebServer、数据库访问、模板引擎等等能力的时候，我们也可以预料得到，这种组件框架必定会有提供，那么也会去框架中寻找并从官网获得使用帮助。
+
+再例如，我们在使用框架中各种模块的时候，虽然各个模块都是低耦合设计，按需引入使用，但是发现她们的配置管理方式都是一致的，都是结构化的配置管理对象，通过相同的配置管理模块，通过固定的配置项到配置对象属性映射规则，通过 `Get`/ `Set` 开头的方法进行读取和设置（所有组件的参数获取和设置也是 `Get`/ `Set` 开头的方法），全局的环境变量/启动参数设置也是类同的。这使得开发者能够快速认知到框架行为，做到快速接入、降低学习成本的目的。
+
+再例如，在框架层面有一个非常棒的特性 \- 全错误堆栈特性，框架所有组件的 `error` 返回均带有错误堆栈，便于顶层业务在出错时通过错误堆栈快速定位问题。目前 `Golang` 开发语言下仅 `GoFrame` 框架有此能力。
+
+以上只是举的几点简单示例，如果您感兴趣，可以从框架中发现更多有趣的点。
+
+最后，我们可以想一想，为什么我们潜意识中能够认知到框架的行为、框架能够提供极高的便捷性和极低的接入成本、框架模块在"高内聚，低耦合"的设计思想下却整体有着非常高的组织协调性。为什么会造成这样的现象？其实这就是框架采用体系化设计，还是"东拼西凑"封装 的差异。
+:::tip
+举个比较贴切的比喻： `GoFrame` 是一支纪律性、凝聚力和战斗力极强的"正规军"，而不是"东拼西凑"的"散兵游勇"。
+:::
+## 二、开发规范化
+
+![](https://goframe.org/markdown/5f76d7bd6d1a06dce9641fec0c497b77.png)
+
+代码层面也是需要有一系列的开发规范，如基本的 代码结构、分层模型、封装设计等，具体请参考： [工程开发设计(🔥重点🔥)](https://goframe.org/docs/design/project)。统一的框架设计，将会使得所有的业务项目按照统一的代码设计进行编码，形成统一的开发规范。此外，框架的开发工具链也会使得开发规范更容易快速推广和落地实施： [开发工具](https://goframe.org/docs/cli) 。
+
+## 三、组件统一化
+
+![](https://goframe.org/markdown/19cac91617dc457b461391e208b675b3.png)
+
+> 这里的统一化有两层概念：
+>
+> - 多个相同功能组件统一为一个组件。
+> - 多个不同功能组件统一到框架管理。
+
+另一个痛点就是开发组件的百花齐放：
+
+- 实现相同功能逻辑的模块较多，选择成本增加
+- 项目依赖的模块过多，项目整体的稳定性会受到影响
+- 项目依赖的模块过多，项目无从下手是否应当升级这些模块版本
+- 项目依赖的模块过多，容易出现不同模块依赖同一第三方模块不同版本，引发版本兼容问题
+- 各个模块孤立设计，单独看待每个模块可替换性很高，开发体系难以建立，开发规范难以统一
+
+![](https://goframe.org/markdown/1c16c5ec1bae23caaf9509673f782d0a.png)
+
+统一的开发框架才能将各个模块" **各自为政**"的状态收归到" **统一管理**"：
+
+- 框架自顶向下设计，形成体系化、统一化的模块设计，更有利于开发规范化的实施
+- 框架核心维护较全面的通用基础模块，降低基础模块选择成本
+- 我们只需要维护一个统一的框架版本，而不是数十个模块版本
+- 我们只需要了解一个框架的内容变化，而不是数十个模块的内容变化
+- 升级的时候只需要升级一个框架版本，而不是数十个模块版本的升级
+- 统一的模块化设计可以减少不必要的逻辑实现，提高模块性能及易用性
+- 减轻开发人员的心智负担，提高模块可维护性，更容易保证各业务项目的模块版本一致性
+
+## 四、版本一致性
+
+版本一致性问题主要来源于项目依赖的模块过多、版本过多，造成版本很难以统一维护和升级。开发框架将模块统一化管理后，更容易保证项目模块的版本一致性。但是需要注意的是，这种一致性不是强一致性，只是降低了模块及版本的维护复杂度，但是不一致性的问题依然存在。关于痛点和改进我们在之前的章节也有介绍过，同时也可以参考章节： [模块化设计](https://goframe.org/docs/design/modular) 。这里不再赘述。
+
+> 行业内也有一些 **版本强一致性** 的代码管理方案，例如采用 `Monorepo` **大仓** 的代码管理方式，却各有利弊，可自行了解，这里不赘述。
+
+## 五、解决方案沉淀
+
+![](https://goframe.org/markdown/642e90cfc4809a4f237073c7e80f25d5.png)
+
+基于统一的开发框架，更容易形成解决方案沉淀，企业与社区形成良性循环。解决方案的沉淀优先采用工具以及代码形式，而不是文档。
+
+## 六、避免资源浪费
+
+当每个团队都在试图自己创造轮子时，不仅无法形成统一的开发规范，而且会出现非常多的资源浪费。
+
+> 这在 `Golang` 语言流行的初期，或者一个初创公司技术体系不完善的初期，现象比较明显。
+
+![](https://goframe.org/markdown/fb5e4135a82ff9ca41c79db9a4c6b89c.jpeg)
+
+让项目组把精力更多的投入到业务中，相信这是大多数技术公司的共识。使用统一的开发架构，可以把共性的技术问题提炼出来，并形成通用的解决方案。避免每个项目都独自去解决遇到的各种各样的技术难题，有效的把精力释放出来。
+
+================================================================================
+TITLE: 全链路跟踪设计
+URL: https://goframe.org/docs/design/tracing
+MARKDOWN: https://goframe.org/docs/design/tracing.md
+CATEGORY: 框架设计
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, 全链路跟踪, OpenTelemetry, 可观测性, OTEL, Golang, 链路传递, 日志支持, 框架, 第三方组件
+================================================================================
+
+可观测性是很重要的，目前已经有比较不错的 `OpenTelemetry` 标准，各个第三方组件以及厂商都按照这套标准库来暴露和对接观测数据将会更加简便。我们本次聊到的，是链路跟踪，它是可观测性中很重要的一项指标。
+:::tip
+`GoFrame` 框架具有很高的前瞻性，在 `OpenTelemetry` 标准草稿阶段便开始持续关注，并在发布 `OTEL` 标准发布了 `alpha` 版本时，框架便开始支持。目前 `OTEL` 的 `Golang` 实现已经稳定。 `GoFrame` 是目前众多"框架"中对 `OTEL` 标准及实现支持得最好的框架，使用 `GoFrame` 框架即隐式自带链路跟踪特性。并且可观测性也是框架未来发展的重点特性。
+:::
+## 一、项目实践的痛点
+
+在项目实践中，实现链路跟踪往往会遇到以下常见的痛点。
+
+### 1、组件没有严格执行标准
+
+虽然已经有 `OTEL` 标准，但是第三方组件没有严格执行。例如，在日志和 `ORM` 组件中，没有严格约束传递 `ctx` 上下文变量。
+
+### 2、第三方组件杂乱无章
+
+业务项目拼凑使用的第三方组件众多，有的组件没有实现链路跟踪支持，更别提 `OTEL` 标准。例如，命令管理、配置管理、缓存管理、数据校验、定时任务等等常用组件，表象就是没有提供 `ctx` 上下文变量传递。当使用到的组件不支持链路传递时，链路信息便丢失。
+
+### 3、业务逻辑易丢失链路
+
+业务项目中，链路跟踪没有检测手段，也就是写着写着，链路跟踪不小心就弄丢了。例如在链路传递中新建 `ctx` 或者传递 `nil` 的 `ctx`。当战略设计在战术实施时遭遇到了猪队友，遇到问题需要定位时就GG。特别是在 `toB` 业务中，遇到工单限时会很抓狂。
+
+## 二、框架全链路跟踪
+
+### 1、统一框架
+
+由于 `GoFrame` 是一款工程完备的基础框架，提供了项目所需的通用核心基础组件，因此可以非常方便统一地的基础组件实现链路跟踪标准。
+
+### 2、标准落地
+
+在框架的核心组件中均增加了对 `ctx` 上下文变量的支持，并严格执行 `OTEL` 标准，保障标准的顺利落地。
+
+### 3、日志支持
+
+在工程实践中，日志对于链路跟踪来说是非常重要的组件，在大部分的业务场景中，我们需要通过链路跟踪和日志内容来排查和定位具体问题。`GoFrame` 框架的日志组件也支持并且严格执行 `OTEL` 标准，因此只要使用框架的日志组件，那么也会自动打印链路相关信息。
+
+### 4、规范检测工具
+
+框架通过开发工具提供工程规范检测功能，可以自动检测出业务项目中的链路丢失问题，进一步推进 `OTEL` 标准落地，保障项目质量。
+
+### 5、链路传递支持
+
+链路的传递也需要统一组件。目前比较常见的协议是 `HTTP/GRPC` 协议，因此框架也提供了 `HTTP Client/Server` 以及 `GRPC Client/Server` 组件来保障链路的传递。并且为提高介入性和易用性，屏蔽复杂的底层功能细节，这种链路传递是底层 **隐式实现** 的，使用者对此事完全无感知的。
+
+================================================================================
+TITLE: 全错误堆栈设计
+URL: https://goframe.org/docs/design/error-stack
+MARKDOWN: https://goframe.org/docs/design/error-stack.md
+CATEGORY: 框架设计
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, 错误处理, 错误堆栈, 统一错误处理, 日志打桩, 错误组件, 堆栈信息, 第三方组件, 错误返回
+================================================================================
+
+## 一、项目错误处理痛点
+
+我们在业务项目中，经常会遇到以下痛点。
+
+### 1、缺少统一错误处理方案，代码中随处可见的日志打桩
+
+为了方便接口出错时定位问题，代码中随处可见的日志打桩，并将其看做是一件理所当然的事，然而毫无章法的庞大日志量除了提高维护的工作量，却通常难以达到它该有的目的。
+
+### 2、请求执行报错后缺少错误堆栈，难以快速定位问题
+
+如下，当底层出现 `error` 级别的错误时，在顶层看到的就一个错误信息，请问如何排查？
+
+![](https://goframe.org/markdown/d0a2ecfa83e3b3107e38a519bacf0f17.png)
+
+一张真实的现网案例排查截图
+
+### 3、第三方组件执行返回的错误，本身不带有堆栈信息
+
+不仅仅是第三方组件，连标准库所有方法返回的 `error` 都不带有堆栈，这对业务层统一错误处理造成了很大的挑战。几乎所有业务层代码调用返回的错误，都需要自行使用类似于 `Wrap` 方法再包裹一层，以便于业务层自己可以实现错误堆栈返回。这样的维护成本比较大，几乎只能靠 `CodeReview` 来人肉保障，一不小心可能会漏掉 `Wrap` 处理。
+
+### 4、错误组件多样，自身项目往往还想当然再封装一层
+
+错误处理的第三方组件也比较多，如何选择？甚至业务项目往往也想自己再封装一层，进一步提高错误处理组件的维护成本。
+
+## 二、框架全错误堆栈设计
+
+### 1、统一错误组件
+
+`GoFrame` 框架提供了业内功能最强大的错误处理组件，并且该组件也是框架内部广泛使用的错误组件，降低业务团队的选择成本。
+
+### 2、统一错误处理方案
+
+`GoFrame` 框架提供了强大的工程设计规范，其中包含了必要的统一的错误处理方案。按照统一框架的工程设计，一些通用性的痛点已通过组件、工具的方式得以解决，使得业务团队能够将精力聚焦于业务本身，开发工作将会事半功倍。
+
+在统一的错误处理方案下，项目中所有的方法调用将会以 `error` 返回值作为执行成功与否的依据。如果 `error` 不为 `nil` 时，及时返回，并将其层层往上传递，在最顶层统一做错误处理。并且，在框架的关键组件已经提供了默认的错误处理逻辑。
+
+![](https://goframe.org/markdown/0237be84e57c222bd476dad67a883253.png)
+
+### 3、全组件支持堆栈错误
+
+🔥 `GoFrame` 框架 **所有基础组件** 的 `error` 返回对象均带有错误堆栈！🔥
+
+🔥 `GoFrame` 框架 **所有基础组件** 的 `error` 返回对象均带有错误堆栈！🔥
+
+🔥 `GoFrame` 框架 **所有基础组件** 的 `error` 返回对象均带有错误堆栈！🔥
+
+🔥重要的事情说三遍！🔥
+
+这是一件很难做到的事情，因为框架提供的组件几乎能够覆盖了大部分业务项目的所有需求，但是框架确实做到了。虽然框架在这块投入的成本比较大（单独一个版本来实现了这个特性），但却是前期一次性投入、长期收益的事情。这也就意味着，如果业务项目在使用统一的 `GoFrame` 基础框架下，错误处理将会更加简便，错误堆栈丢失的风险得到了极大的降低，项目将会更加稳健、易于快速排错。
+
+### 4、关键组件支持错误堆栈打印
+
+在框架的关键组件中，提供了对错误堆栈打印的 **默认处理**，以提高易用性，简化使用者负担。这些关键的组件是程序的入口，如 `HTTP/GRPC Server`、 `Command` 命令行。
+
+================================================================================
+TITLE: 接口化与泛型设计
+URL: https://goframe.org/docs/design/interface-generic
+MARKDOWN: https://goframe.org/docs/design/interface-generic.md
+CATEGORY: 框架设计
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, 接口化, 泛型设计, 框架组件, 灵活性, 扩展性, Adapter, gsession, Storage实现, 数据类型转换
+================================================================================
+
+## 一、基本介绍
+
+接口化是更高层次的抽象。框架组件的设计尽可能使用了接口化，而不是尽可能提供具体实现。接口化设计的最大的好处，是允许使用者自定义实现，来替换组件底层的接口层，以实现很强的灵活性和扩展性。
+
+## 二、组件接口化
+
+`GoFrame` 框架的核心组件均采用了接口化设计，举个例子，如下图展示了部分组件的接口化实现概览：
+
+![](https://goframe.org/markdown/f7c64eb343963d83adee0800a7774045.png)
+
+大部分的组件，使用了 `Adapter` 作为自身接口层的名字，通过 `SetAdapter` 方法来设置当前的接口实现，通过 `GetAdapter` 方法获取当前组件的接口实现对象。此外，为了提高易用性，组件都会提供一些默认的 `Adapter` 实现，可供使用者选择。拿 `gsession` 组件举例：
+
+![](https://goframe.org/markdown/5b6e3ff29277e5e5bd32707d9a29bf4c.png)
+
+底层接口采用了 `Storage` 进行定义，并提供了 `File/Memory/Redis/RedisHashTable` 四种实现供选择，默认实现为 `File`。
+
+## 三、接口化与泛型
+
+组件的接口化设计可扩展性是很高的，但是在具体落地的时候需要结合泛型来实现更灵活的使用。同样拿 `gsession` 组件举例，参数的返回均采用了泛型，在业务使用时根据需要再转换为对应的数据类型。
+
+### 提高参数灵活性、简化使用复杂度
+
+在不使用泛型的情况下，我们的接口要么提供各种类型的方法、要么使用 `interface{}` 类型返回，使用的复杂度都比较高。统一通过泛型的数据类型返回，使得参数类型更加灵活，极大地降低了使用复杂度。
+
+![](https://goframe.org/markdown/b8a2950b795cf7cb987cbfa7a305ff72.png)
+
+泛型支持转换为各种类型：
+
+![](https://goframe.org/markdown/76fcb2211bfb4d98a88bdb9d1288b574.png)
+
+根据业务场景需要转换为对应的数据类型。类型转换使用了框架统一的类型转换组件，底层会优先使用断言进行类型识别，以保证转换的效率。
+
+![](https://goframe.org/markdown/4605ec6822024dd52fe79ea75d6497d9.png)
+
+### 统一使用方式、屏蔽底层影响
+
+针对于一些复杂类型的接口化场景，接口的底层实现上可能会存在外部存储的情况、更会产生序列化/反序列化操作，可能会改变/丢失数据类型。使用泛型将能够通过统一的使用方式屏蔽底层实现的影响。例如以下示例，无论底层 `Session` 实现如何变化，上层使用均通过泛型的 `Scan` 方法转换为目标对象。
+
+![](https://goframe.org/markdown/de4f942e624d5e30a40f7d9d087c35fc.png)
+
+## 四、注意事项
+
+虽然框架提供了泛型设计，但是并不推荐在业务中广泛使用泛型。业务层的数据结构设计，包括接口和业务模型数据结构，应当是准确的、确定的。
+
+================================================================================
+TITLE: 隐式与显式初始化
+URL: https://goframe.org/docs/design/initialization
+MARKDOWN: https://goframe.org/docs/design/initialization.md
+CATEGORY: 框架设计
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, 隐式初始化, 显式初始化, Golang, 服务器配置, 数据库配置, 模块初始化, 错误定位, 初始化逻辑
+================================================================================
+
+我们知道在程序启动时会需要执行一些"初始化"的逻辑操作，例如： `Server` 配置、各种数据库（ `MySQL`、 `Redis`、 `Kafka` 等）配置、业务对象配置等等。绝大多数场景下，我们有两种初始化方式：隐式初始化和显式初始化。
+
+## 一、隐式初始化
+:::warning
+特别注意：在 `Golang v1.21` 版本后， `init` 的初始化执行顺序发生了变化，并且可能会引起依赖 `init` 来执行初始化逻辑的包的问题。因此，不建议在 `init` 中执行 **复杂的初始化逻辑**， **建议是通过显式调用方式来实现模块复杂的初始化逻辑**。
+:::
+隐式初始化一般通过包初始化方法 `init` 执行初始化。需要注意的是，如果初始化逻辑存在错误的可能，由于 `init` 方法的错误无法被上层捕获，初始化出错时往往直接终止程序启动。例如：
+
+![](https://goframe.org/markdown/9190e5a8e2acf34a70442c6814a52327.png)
+
+隐式初始化出错时往往直接终止程序启动
+
+隐式初始化的好处是不需要手动调用初始化方法，对于开发者隐藏了初始化细节，因此开发者没有心智负担。但是缺点也同样如此，开发者不知道初始化细节，一旦出现错误时，很难快速定位错误原因。因此使用隐式初始化时，往往要求在初始化出错时将详细的错误以及堆栈信息打印出来便于错误定位。
+
+`GoFrame` 框架的很多模块都采用了隐式初始化，隐藏模块的初始化细节，减少开发者的心智负担。例如：
+
+![](https://goframe.org/markdown/d019031d40a93f6318a933271d63c503.png)
+
+`GoFrame` 中的模块普遍存在隐式初始化设计
+
+![](https://goframe.org/markdown/b0b839a86595ee57f2c5a1b39c559df0.png)
+
+使用 `GoFrame` 框架的 `main` 包隐式 `imports`
+
+关于包 `init` 方法的初始化流程：
+
+![](https://goframe.org/markdown/40b3b7c2b75dcb36be348c840ca0eb3e.png)
+
+## 二、显式初始化
+
+显式初始化要求开发在程序启动时，如在 `main` 或者 `boot` 模块中，调用特定的方法来执行初始化操作。一般来说，基础组件的初始化往往采用隐式初始化多一些，因为对于使用者来讲并不关心底层基础模块的初始化逻辑，而业务模块的初始化大多数会采用显式初始化。例如：
+
+![](https://goframe.org/markdown/0124c249f03cd1f9fd78fe0970ffbda6.png)在 `boot` 包中按照顺序执行显式初始化
+
+![](https://goframe.org/markdown/8417caae0e203d44d43c6bca369b3023.png)在 `main` 包调用 `boot.Boot()` 方法执行初始化
+
+## 三、如何选择
+
+在业务场景下，非特殊必要，我们建议大家采用 **显式初始化** 的方式，以保证更好的可维护性。
+
+================================================================================
+TITLE: Golang枚举值管理
+URL: https://goframe.org/docs/design/enums
+MARKDOWN: https://goframe.org/docs/design/enums.md
+CATEGORY: 框架设计
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-13
+KEYWORDS: GoFrame框架, Go语言, 枚举实现, Kubernetes枚举, Go常量, 跨服务枚举, OpenAPI枚举, enumeration in Go, API开发, SDK生成
+================================================================================
+
+## Go实现枚举值
+
+`Go` 语言并没有提供 `enum` 的定义，我们可以使用 `const` 来模拟枚举类型，这也是 `Go` 语言中约定俗成的方式。
+
+例如，在 `Kubernetes` 项目中，有大量的以常量形式定义的"枚举值"：
+
+```go
+// PodPhase is a label for the condition of a pod at the current time.
+type PodPhase string
+
+// These are the valid statuses of pods.
+const (
+    // PodPending means the pod has been accepted by the system, but one or more of the containers
+    // has not been started. This includes time before being bound to a node, as well as time spent
+    // pulling images onto the host.
+    PodPending PodPhase = "Pending"
+    // PodRunning means the pod has been bound to a node and all of the containers have been started.
+    // At least one container is still running or is in the process of being restarted.
+    PodRunning PodPhase = "Running"
+    // PodSucceeded means that all containers in the pod have voluntarily terminated
+    // with a container exit code of 0, and the system is not going to restart any of these containers.
+    PodSucceeded PodPhase = "Succeeded"
+    // PodFailed means that all containers in the pod have terminated, and at least one container has
+    // terminated in a failure (exited with a non-zero exit code or was stopped by the system).
+    PodFailed PodPhase = "Failed"
+    // PodUnknown means that for some reason the state of the pod could not be obtained, typically due
+    // to an error in communicating with the host of the pod.
+    PodUnknown PodPhase = "Unknown"
+)
+```
+
+## 如何跨服务高效维护枚举值
+
+如果只是项目内部使用枚举值比较简单，定义完了内部使用即可，但涉及到跨服务之间调用，或者前后端协作时，效率就比较低了。当服务需要给外部调用者展示接口能力时，往往需要生成 `API` 接口文档（或者接口定义文件，例如 `proto`），往往也需要根据接口文档（文件）生成调用的客户端 `SDK`。
+
+如果是接口定义文件，例如 `proto`，往往可以直接查看源码来解决这个问题，问题不大。我们这里主要讨论的是接口文档维护枚举值的问题，特别是前后端协作时通过 `OpenAPI` 标准协议来维护枚举值的问题。这里我们提供了专门的工具来维护这些枚举值，具体请参考章节： [枚举维护-gen enums](https://goframe.org/docs/cli/gen-enums)
+
+================================================================================
+TITLE: Context共享变量
+URL: https://goframe.org/docs/design/context-variable
+MARKDOWN: https://goframe.org/docs/design/context-variable.md
+CATEGORY: 框架设计
+PUBLISHED: 2024-10-21
+UPDATED: 2026-01-30
+KEYWORDS: GoFrame, GoFrame框架, Context, 上下文变量, 共享变量, 异步IO, HTTP请求, Session管理, 用户信息, 中间件
+================================================================================
+
+`Context` 指的是标准库的 `context.Context`，是一个接口对象，常用于 **异步 `IO` 控制** 以及 **上下文流程变量的传递**。本文将要介绍的，是如何使用 `Context` 传递流程间共享变量。
+
+在 `Go` 的执行流程中，特别是 `HTTP/RPC` 执行流程中，不存在”全局变量”获取请求参数的方式，只有将上下文 `Context` 变量传递到后续流程的方法中，而 `Context` 上下文变量即包含了所有需要传递的共享变量。并且该 `Context` 中的共享变量应当是事先约定的，并且往往存储为对象指针形式。
+
+通过 `Context` 上下文共享变量非常简单，以下我们通过一个项目中的示例来展示如何在实战化项目中传递和使用通用的共享变量。
+
+## 一、结构定义
+
+上下文对象中往往存储一些需要共享的变量，这些变量通常使用结构化的对象来存储，以方便维护。例如，我们在 `model` 定义一个上下文中的共享变量：
+
+```go
+const (
+    // 上下文变量存储键名，前后端系统共享
+    ContextKey = "ContextKey"
+)
+
+// 请求上下文结构
+type Context struct {
+    Session *ghttp.Session // 当前Session管理对象
+    User    *ContextUser   // 上下文用户信息
+    Data    g.Map          // 自定KV变量，业务模块根据需要设置，不固定
+}
+
+// 请求上下文中的用户信息
+type ContextUser struct {
+    Id       uint   // 用户ID
+    Passport string // 用户账号
+    Nickname string // 用户名称
+    Avatar   string // 用户头像
+}
+```
+
+其中：
+
+1. `model.ContextKey` 常量表示存储在 `context.Context` 上下文变量中的键名，该键名用于从传递的 `context.Context` 变量中存储/获取业务自定义的共享变量。
+2. `model.Context` 结构体中的 `Session` 表示当前请求的 `Session` 对象，在 `GoFrame` 框架中每个 `HTTP` 请求对象中都会有一个空的 `Session` 对象，该对象采用了懒初始化设计，只有在真正执行读写操作时才会初始化。
+3. `model.Context` 结构体中的 `User` 表示当前登录的用户基本信息，只有在用户登录后才有数据，否则是 `nil`。
+4. `model.Context` 结构体中的 `Data` 属性用于存储自定义的 `KV` 变量，因此一般来说开发者无需再往 `context.Context` 上下文变量中增加自定义的键值对，而是直接使用 `model.` `Context` 对象的这个 `Data` 属性即可。详见后续介绍。
+
+## 二、逻辑封装
+
+由于该上下文对象也是和业务逻辑相关的，因此我们需要通过 `service` 对象将上下文变量封装起来以方便其他模块使用。
+
+```go
+// 上下文管理服务
+var Context = new(contextService)
+
+type contextService struct{}
+
+// 初始化上下文对象指针到上下文对象中，以便后续的请求流程中可以修改。
+func (s *contextService) Init(r *ghttp.Request, customCtx *model.Context) {
+    r.SetCtxVar(model.ContextKey, customCtx)
+}
+
+// 获得上下文变量，如果没有设置，那么返回nil
+func (s *contextService) Get(ctx context.Context) *model.Context {
+    value := ctx.Value(model.ContextKey)
+    if value == nil {
+        return nil
+    }
+    if localCtx, ok := value.(*model.Context); ok {
+        return localCtx
+    }
+    return nil
+}
+
+// 将上下文信息设置到上下文请求中，注意是完整覆盖
+func (s *contextService) SetUser(ctx context.Context, ctxUser *model.ContextUser) {
+    s.Get(ctx).User = ctxUser
+}
+```
+
+## 三、上下文变量注入
+
+上下文的变量必须在请求一开始便注入到请求流程中，以便于其他方法调用。在 `HTTP` 请求中我们可以使用 `GoFrame` 的中间件来实现。在 `GRPC` 请求中我们也可以使用拦截器来实现。在 `service` 层的 `middleware` 管理对象中，我们可以这样来定义：
+
+```go
+// 自定义上下文对象
+func (s *middlewareService) Ctx(r *ghttp.Request) {
+    // 初始化，务必最开始执行
+    customCtx := &model.Context{
+        Session: r.Session,
+        Data:    make(g.Map),
+    }
+    service.Context.Init(r, customCtx)
+    if userEntity := Session.GetUser(r.Context()); userEntity != nil {
+        customCtx.User = &model.ContextUser{
+            Id:       userEntity.Id,
+            Passport: userEntity.Passport,
+            Nickname: userEntity.Nickname,
+            Avatar:   userEntity.Avatar,
+        }
+    }
+    // 将自定义的上下文对象传递到模板变量中使用
+    r.Assigns(g.Map{
+        "Context": customCtx,
+    })
+    // 执行下一步请求逻辑
+    r.Middleware.Next()
+}
+```
+
+该中间件初始化了用户执行流程共享的对象，并且存储到 `context.Context` 变量中的对象是指针类型 `*model.Context`。这样任何一个地方获取到这个指针，既可以获取到里面的数据，也能够直接修改里面的数据。
+
+其中，如果 `Session` 中存在用户登录后的存储信息，那么也会将需要共享的用户基本信息写入到 `*model.Context` 中。
+
+## 四、上下文变量使用
+
+### 方法定义
+
+约定俗成的，方法定义的第一个输入参数往往预留给 `context.Context` 类型参数使用，以便接受上下文变量，特别是 `service` 层的方法。例如：
+
+```go
+// 执行用户登录
+func (s *userService) Login(ctx context.Context, loginReq *define.UserServiceLoginReq) error {
+    ...
+}
+
+// 查询内容列表
+func (s *contentService) GetList(ctx context.Context, r *define.ContentServiceGetListReq) (*define.ContentServiceGetListRes, error) {
+    ...
+}
+
+// 创建回复内容
+func (s *replyService) Create(ctx context.Context, r *define.ReplyServiceCreateReq) error {
+    ...
+}
+
+```
+
+此外，约定俗成的，方法的最后一个返回参数往往是 `error` 类型。如果您确定此方法内部永不会产生 `error`，那么可以忽略。
+
+### `Context` 对象获取
+
+通过 `service` 中封装的以下方法，将 `context.Context` 上下文变量传递进去即可。 `context.Context` 上下文变量在 `GoFrame` 框架的 `HTTP` 请求中可以通过 `r.Context()` 方法获取，在 `GRPC` 请求中，编译生成的 `pb` 文件中执行方法的第一个参数即固定是 `context.Context`。
+
+```go
+service.Context.Get(ctx)
+```
+
+### 自定义 `Key-Value`
+
+通过以下方式设置/获取自定义的 `key-value` 键值对。
+
+```go
+// 设置自定义键值对
+service.Context.Get(ctx).Data[key] = value
+
+...
+
+// 获取自定义键值对
+service.Context.Get(ctx).Data[key]
+```
+
+## 五、注意事项
+
+1. 上下文变量只传递必须的链路参数数据，不要什么参数都往里面塞。特别是一些方法参数传参的数据，别往里面塞，而应当显示传递方法参数。
+2. 上下文变量仅用作运行时临时使用，不可持久化存储长期使用。例如将 `ctx` 序列化后存储到数据库，并再下一次请求中读取出来反序列化使用是错误做法。
+
+================================================================================
+TITLE: 框架设计
+URL: https://goframe.org/docs/design
+MARKDOWN: https://goframe.org/docs/design.md
+CATEGORY: 框架设计
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, 框架设计, 设计思想, 内功心法, 组件使用, 独特设计, 技巧性框架, 理解设计, 使用指南
+================================================================================
+
+设计思想是 GoFrame 框架的灵魂，同时对于使用者来讲，是不可或缺的内功心法。
+
+授人予鱼不如授人以渔，比起技巧性的框架、组件使用，我们想尽可能地告诉大家为什么这样、为什么那样。
+
+`GoFrame` 有其独特的设计思想，理解了 `GoFrame` 的设计思想，您就理解了 `GoFrame` 的全部。
+
+## 目录导航
+
+- [模块化设计](https://goframe.org/docs/design/modular.md)：介绍软件模块化设计的核心原则和 GoFrame 框架的模块化实践，包括模块的定义、模块化目标（解耦和复用）、模块复用三大原则（REP 复用/发布等同原则、CCP 共同闭包原则、CRP 共同复用原则）及其竞争关系。GoFrame 框架采用模…
+- [统一框架设计](https://goframe.org/docs/design/unified.md)：介绍GoFrame统一框架设计的意义和必要性，包括技术体系化（体系完善、组件丰富、规范统一、设计严密）、开发规范化（代码结构、分层模型、封装设计）、组件统一化（收归统一管理、降低选择成本）、版本一致性（降低维护复杂度）、解决方案沉淀（工具…
+- **[工程开发设计(🔥重点🔥)](https://goframe.org/docs/design/project.md)** (8 篇)：GoFrame框架是一个模块化设计的工具库，适用于开发业务项目特别是微服务项目。本文档提供了工程开发设计和实践，通过丰富的经验帮助开发者解决常见难题，同时强调理解设计背景和思路对推动团队开发的价值。
+- [全链路跟踪设计](https://goframe.org/docs/design/tracing.md)：介络GoFrame框架的全链路跟踪设计，包括对OpenTelemetry(OTEL)标准的完整支持、统一框架下的标准落地、日志组件的链路跟踪支持、规范检测工具的自动链路丢失检测，解决了项目实践中第三方组件未严格执行标准、组件杂乱无章、业务…
+- [全错误堆栈设计](https://goframe.org/docs/design/error-stack.md)：介绍 GoFrame 框架的全错误堆栈设计，包括统一的错误处理组件、统一的错误处理方案、全组件对带有错误堆栈的 error 返回支持、关键组件的错误堆栈打印功能。解决了项目实践中缺少统一错误处理方案、日志打桩随处可见、错误堆栈缺失难以定位…
+- [接口化与泛型设计](https://goframe.org/docs/design/interface-generic.md)：介绍 GoFrame 框架的接口化与泛型设计理念，核心组件均采用接口化设计，允许使用者自定义实现替换底层接口，实现强大的灵活性和扩展性。通过 Adapter 模式实现组件接口层设计，提供多种默认实现供选择。泛型设计提高参数灵活性、简化使用…
+- [隐式与显式初始化](https://goframe.org/docs/design/initialization.md)：介绍程序启动时的初始化操作，包括隐式初始化和显式初始化两种方式。隐式初始化通过包的 init 方法执行，隐藏初始化细节但出错时难以定位。Golang v1.21 后 init 执行顺序发生变化，建议复杂初始化逻辑使用显式调用。显式初始化要…
+- [Golang枚举值管理](https://goframe.org/docs/design/enums.md)：在Go语言中实现枚举值，虽然Go语言本身不支持enum定义，但是可以通过const来模拟枚举类型。这种方法在Kubernetes项目中广泛使用。此外，本文还探讨了如何在跨服务调用和前后端协作中高效维护枚举值的问题，并提供了使用OpenAP…
+- [Context共享变量](https://goframe.org/docs/design/context-variable.md)：通过使用GoFrame框架中的Context传递和管理上下文流程中的共享变量。在Go网络应用中，尤其是HTTP/RPC服务中，Context是传递异步IO控制和上下文变量的关键工具。通过结构化对象的共享，本文展示了如何在请求过程中实现变量…
+
+================================================================================
+TITLE: 如何从v1愉快升级到v2
+URL: https://goframe.org/docs/other/happy-upgrading-from-v1-to-v2
+MARKDOWN: https://goframe.org/docs/other/happy-upgrading-from-v1-to-v2.md
+CATEGORY: 其他资料
+PUBLISHED: 2024-10-21
+UPDATED: 2026-01-30
+KEYWORDS: GoFrame, GoFrame框架, 升级指导, 兼容性, import路径, gredis, v1, v2, 工程目录, CLI工具
+================================================================================
+
+## 写在前面
+
+`GoFrame` 框架发布了 `v2` 版本，这是一个里程碑版本，包含了很多新功能特性和大量改进，并且发布了一些开创性的特性。
+
+如果是新用户，请直接使用 `v2` 起飞。如果是老用户，墙裂推荐从 `v1` 升级为 `v2`，更加稳定可靠。
+
+`v2` 升级的几点重要说明：
+
+1. 为保证兼容性，按照 `Golang` 官方 `module` 管理的规范，我们将 `import` 路径变化了，因此需要全局替换 `import` 路径。
+2. 由于是大版本升级，因此存在部分方法删减、更新的情况，大家放心一切都有更好的方案提供啦。
+3. 一般来说升级后重新编译，根据编译错误提示修改代码即可完成升级。
+4. `gredis` 组件由于支持集群化，因此配置发生了变化，这块需要注意。
+
+我们没有提供升级工具，因为我们觉得提供升级指导即可。
+
+## v1与v2的兼容性
+
+为了保证项目兼容性，能够同时依赖 `v1` 和 `v2` 版本，因此我们发布了 `v1` 最后一个版本 `v1.16.7`，大家有需要可以升级。并且解决了 `client_tracing.go:73:3: undefined: attribute.Any` 的常见问题。但同时依赖两个版本的 `GoFrame` 可能会降低项目维护性，因此建议大家尽快升级到 `v2` 版本。
+
+## 将依赖替换为v2
+
+全局替换源代码即可，规则如下：
+
+```go
+"github.com/gogf/gf/ => "github.com/gogf/gf/v2/
+```
+
+像这样：
+
+![](https://goframe.org/markdown/6e0a32d42cc581bd2f4220d721714f41.png)
+
+## 下载最新v2版本
+
+```bash
+go get -u github.com/gogf/gf/v2@latest
+```
+
+## 工程目录的调整
+
+如果您使用的是 `GoFrame` 官方推荐的工程目录结构，可以参考最新的工程目录结构手动调整即可： [工程目录设计🔥](https://goframe.org/docs/design/project-structure)
+
+需要注意的是，最新的 `cli` 工具不再支持旧版工程目录的项目创建。
+
+## 编译运行修改
+
+运行您的项目，如果遇到编译问题，根据错误提示进行手动修改，如此循环。
+
+如果您不知道如何修改，请在本文档评论，我们的社区团队小伙伴将会及时给与升级帮助。
+
+## CLI的重要变化
+
+1. 去掉了 `swagger` 命令。 `v1` 版本的 `gf swagger` 命令时通过自动安装第三方的 `swag` 工具，解析源代码中的注释生成的 `swagger` 文档。这种文档的管理维护方式会有一些问题：仅支持 `Swagger2.0` 协议、使用体验很差、注释难以和代码同步维护，造成接口文档与代码不一致的问题。新版本有了规范路由，该命令即废弃掉了。如果需要继续使用该命令的功能，可以手动安装使用第三方 `swag` 工具： [https://github.com/swaggo/swag](https://github.com/swaggo/swag)
+2. 去掉了 `update` 命令。 `v2` 版本开始， `CLI` 工具的安装下载统一走 `github`，以减少 `CLI` 工具的维护工作量。后续可能会重新增加该命令。
+
+## 一些重要说明
+
+1. `gf-cli` 的仓库已经搬迁到了 `gf` 主库维护，便于保证工具与框架版本同步。原有仓库不再维护。具体请查看说明： [https://github.com/gogf/gf/tree/master/cmd/gf](https://github.com/gogf/gf/tree/master/cmd/gf)
+2. 框架核心组件采用了接口化设计，为保证接口通用性，对外暴露的方法有个别删减。
+3. 框架核心组件大量使用了 `gvar` 泛型，以提高易用性、屏蔽底层的具体类型实现。为保证稳定性和易用性，框架在未来 `2-3` 年内不会考虑使用 `Golang` 官方泛型。官方泛型在框架部分组件的部分特性下有改造价值。
+
+================================================================================
+TITLE: 格式化打印占位符
+URL: https://goframe.org/docs/other/printing-format
+MARKDOWN: https://goframe.org/docs/other/printing-format.md
+CATEGORY: 其他资料
+PUBLISHED: 2024-10-21
+UPDATED: 2026-01-30
+KEYWORDS: GoFrame, GoFrame框架, 格式化打印, printf, 占位符, 数据类型, Go语法, 布尔型, 整型, 浮点数
+================================================================================
+
+`*printf` 系列函数都支持 `format` 格式化参数，在这里我们按照占位符将被替换的变量类型划分，方便查询和记忆。
+
+## 占位符列表
+
+| 分类 | 占位符 | 说明 |
+| --- | --- | --- |
+| **通用占位符** | `%v` | 值的默认格式表示 |
+| `%+v` | 类似 `%v`，但输出结构体时会添加字段名 |
+| `%#v` | 值的Go语法表示 |
+| `%T` | 打印值的类型 |
+| `%%` | 百分号 |
+| **布尔型** | `%t` | `true` 或 `false` |
+| **整型** | `%b` | 表示为二进制 |
+| `%c` | 该值对应的 `Unicode` 码值 |
+| `%d` | 表示为十进制 |
+| `%o` | 表示为八进制 |
+| `%x` | 表示为十六进制，使用 `a-f` |
+| `%X` | 表示为十六进制，使用 `A-F` |
+| `%U` | 表示为 `Unicode` 格式： `U+1234`，等价于 `U+%04X` |
+| `%q` | 该值对应的单引号括起来的Go语法字符字面值，必要时会采用安全的转义表示 |
+| **浮点数与复数** | `%b` | 无小数部分、二进制指数的科学计数法，如： `-123456p-78` |
+| `%e` | 科学计数法，如： `-1234.456e+78` |
+| `%E` | 科学计数法，如： `-1234.456E+78` |
+| `%f` | 有小数部分但无指数部分，如： `123.456` |
+| `%F` | 等价于 `%f` |
+| `%g` | 根据实际情况采用 `%e` 或 `%f` 格式（以获得更简洁、准确的输出） |
+| `%G` | 根据实际情况采用 `%E` 或 `%F` 格式（以获得更简洁、准确的输出） |
+| **字符串和\[\]byte** | `%s` | 直接输出字符串或者 `[]byte` |
+| `%q` | 该值对应的双引号括起来的Go语法字符串字面值，必要时会采用安全的转义表示 |
+| `%x` | 每个字节用两字符十六进制数表示（使用 `a-f`） |
+| `%X` | 每个字节用两字符十六进制数表示（使用 `A-F`） |
+| **指针** | `%p` | 表示为十六进制，并加上前导的 `0x` |
+| **宽度标识符** | `%f` | 默认宽度，默认精度 |
+| `%9f` | 宽度9，默认精度 |
+| `%.2f` | 默认宽度，精度2 |
+| `%9.2f` | 宽度9，精度2 |
+| `%9.f` | 宽度9，精度0 |
+| **占位修饰符** | `+` | 总是输出数值的正负号；对 `%q`（ `%+q`）会生成全部是ASCII字符的输出（通过转义） |
+| ` ` | 空格，对数值，正数前加空格而负数前加负号；对字符串采用 `%x` 或 `%X` 时（ `% x` 或 `% X`）会给各打印的字节之间加空格 |
+| `-` | 在输出右边填充空白而不是默认的左边（即从默认的右对齐切换为左对齐） |
+| `#` | 八进制数前加 `0`（ `%#o`），十六进制数前加 `0x`（ `%#x`）或 `0X`（ `%#X`），指针去掉前面的 `0x`（ `%#p`）对 `%q`（ `%#q`），对 `%U`（ `%#U`）会输出空格和单引号括起来的Go字面值 |
+| `0` | 使用 `0` 而不是空格填充，对于数值类型会把填充的 `0` 放在正负号后面 |
+|  |  |  |
+
+## 参考资料
+
+- [https://pkg.go.dev/fmt](https://pkg.go.dev/fmt)
+- [https://www.liwenzhou.com/posts/Go/go\_fmt/](https://www.liwenzhou.com/posts/Go/go_fmt/)
+
+================================================================================
+TITLE: 附录：系统信号列表
+URL: https://goframe.org/docs/other/system-signals
+MARKDOWN: https://goframe.org/docs/other/system-signals.md
+CATEGORY: 其他资料
+PUBLISHED: 2024-10-21
+UPDATED: 2026-01-30
+KEYWORDS: 系统信号, Linux信号, Windows信号, 信号处理, SIGHUP, SIGINT, SIGTERM, GoFrame, 信号编程, 信号列表
+================================================================================
+
+## Linux
+
+| 信号 | 取值 | 默认动作 | 含义（发出信号的原因） |
+| --- | --- | --- | --- |
+| `SIGHUP` | 1 | Term | 终端的挂断或进程死亡 |
+| `SIGINT` | 2 | Term | 来自键盘的中断信号 |
+| `SIGQUIT` | 3 | Core | 来自键盘的离开信号 |
+| `SIGILL` | 4 | Core | 非法指令 |
+| `SIGABRT` | 6 | Core | 来自 abort 的异常信号 |
+| `SIGFPE` | 8 | Core | 浮点例外 |
+| `SIGKILL` | 9 | Term | 杀死 |
+| `SIGSEGV` | 11 | Core | 段非法错误 (内存引用无效) |
+| `SIGPIPE` | 13 | Term | 管道损坏：向一个没有读进程的管道写数据 |
+| `SIGALRM` | 14 | Term | 来自 alarm 的计时器到时信号 |
+| `SIGTERM` | 15 | Term | 终止 |
+| `SIGUSR1` | 30,10,16 | Term | 用户自定义信号 1 |
+| `SIGUSR2` | 31,12,17 | Term | 用户自定义信号 2 |
+| `SIGCHLD` | 20,17,18 | Ign | 子进程停止或终止 |
+| `SIGCONT` | 19,18,25 | Cont | 如果停止，继续执行 |
+| `SIGSTOP` | 17,19,23 | Stop | 非来自终端的停止信号 |
+| `SIGTSTP` | 18,20,24 | Stop | 来自终端的停止信号 |
+| `SIGTTIN` | 21,21,26 | Stop | 后台进程读终端 |
+| `SIGTTOU` | 22,22,27 | Stop | 后台进程写终端 |
+| `SIGBUS` | 10,7,10 | Core | 总线错误（内存访问错误） |
+| `SIGPOLL` |  | Term | Pollable 事件发生 (Sys V)，与 SIGIO 同义 |
+| `SIGPROF` | 27,27,29 | Term | 统计分布图用计时器到时 |
+| `SIGSYS` | 12,-,12 | Core | 非法系统调用 (SVr4) |
+| `SIGTRAP` | 5 | Core | 跟踪 / 断点自陷 |
+| `SIGURG` | 16,23,21 | Ign | socket 紧急信号 (4.2BSD) |
+| `SIGVTALRM` | 26,26,28 | Term | 虚拟计时器到时 (4.2BSD) |
+| `SIGXCPU` | 24,24,30 | Core | 超过 CPU 时限 (4.2BSD) |
+| `SIGXFSZ` | 25,25,31 | Core | 超过文件长度限制 (4.2BSD) |
+| `SIGIOT` | 6 | Core | IOT 自陷，与 SIGABRT 同义 |
+| `SIGEMT` | 7,-,7 |  | Term |
+| `SIGSTKFLT` | -,16,- | Term | 协处理器堆栈错误 (不使用) |
+| `SIGIO` | 23,29,22 | Term | 描述符上可以进行 I/O 操作 |
+| `SIGCLD` | -,-,18 | Ign | 与 SIGCHLD 同义 |
+| `SIGPWR` | 29,30,19 | Term | 电力故障 (System V) |
+| `SIGINFO` | 29,-,- |  | 与 SIGPWR 同义 |
+| `SIGLOST` | -,-,- | Term | 文件锁丢失 |
+| `SIGWINCH` | 28,28,20 | Ign | 窗口大小改变 (4.3BSD, Sun) |
+| `SIGUNUSED` | -,31,- | Term | 未使用信号 (will be SIGSYS) |
+
+## Window
+
+| 信号 | 说明 |
+| --- | --- |
+| **`SIGABRT`** | 异常终止 |
+| **`SIGFPE`** | 浮点错误 |
+| **`SIGILL`** | 非法指令 |
+| **`SIGINT`** | Ctrl+C 信号 |
+| **`SIGSEGV`** | 非法存储区访问 |
+| **`SIGTERM`** | 终止请求 |
+
+================================================================================
+TITLE: 环境安装
+URL: https://goframe.org/docs/install-go/index
+MARKDOWN: https://goframe.org/docs/install-go/index.md
+CATEGORY: 其他资料 / 准备开发环境
+PUBLISHED: 2024-10-27
+UPDATED: 2026-01-30
+KEYWORDS: GoFrame, Go开发, Golang安装, Go环境配置, Goland, VSCode, IDE设置, JetBrains, Go程序, GoFrame框架
+================================================================================
+
+该章节为手摸手安装 `Golang` 开发环境及 `IDE` 配置教程，仅针对 `Golang` 萌新，老司机请忽略。
+
+## Go开发环境安装
+
+### Step1 - 下载Go开发包
+
+访问`Go`国内镜像站下载页面 [https://golang.google.cn/dl/](https://golang.google.cn/dl/)，并在页面最上方的版本中选择你当前的系统版本，会下载最新版本的`Go`开发包:
+
+![](https://goframe.org/markdown/d3ce7f0e43ebf678adea8db4c46662d5.png)
+
+### Step2 - 安装引导
+
+访问官方安装介绍页面 [https://golang.google.cn/doc/install](https://golang.google.cn/doc/install)，按照当前系统版本执行对应的安装流程即可。
+
+Windows( `msi`)和MacOS( `pkg`)推荐使用安装包的方式来安装。作者当前MacOS安装包( `pkg`)安装过程如下图所示：
+
+![](https://goframe.org/markdown/80729ac6360ac646a39b696d32778d66.png)
+
+![](https://goframe.org/markdown/afc21d8598a0bef86c1a53c8e6784bb6.png)
+
+![](https://goframe.org/markdown/f3f59daf118e34e16a920bcdcf6391de.png)
+
+`Go`的开发包升级也是同样的过程。
+
+## IDE开发环境安装
+
+目前 `Go` 的 `IDE` 有两款比较流行，一款是 `VSCode+Plugins`（免费），另一款是 `JetBrains` 公司的 `Goland`（收费）。由于 `JetBrains` 也是 `GoFrame` 框架的赞助商，因此我们这里优先推荐使用 `Goland` 来作为开发IDE，下载及注册请参考网上教程（ [百度](https://www.baidu.com/s?wd=goland%20安装) 或 [Google](https://www.google.com/search?q=goland+安装)）。
+
+`JetBrains` 的官方网站为： [https://www.jetbrains.com](https://www.jetbrains.com/?from=GoFrame)
+
+### Goland的使用
+
+我们来创建第一个 `Go` 程序吧，老规矩，上 `hello world`。
+
+#### Step1. 打开IDE
+
+![](https://goframe.org/markdown/53e952d14b92225b865b2bca6aab7cd2.png)
+
+#### Step2. 创建项目
+
+这里需要注意的是 `Go` 安装文件的路径( `SDK`)， [官方安装文档](https://golang.google.cn/doc/install) 有详细说明，请仔细阅读。
+
+其中的 `Location` 随意选择一个本地路径即可。
+
+![alt text](https://goframe.org/assets/images/QQ_1733020124554-f03a566143ecc642f52d6a9f9ff1e029.png)
+
+#### Step3. 创建程序
+
+编辑 `main.go`，并输入以下代码:
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    fmt.Println("hello world!")
+}
+```
+
+![alt text](https://goframe.org/assets/images/QQ_1733020331260-6dcfc230cebdbebe770e98e1285b830a.png)
+
+#### Step4. 执行运行
+
+菜单栏 `Run` - `Run` - `go build hello.go`。
+
+![alt text](https://goframe.org/assets/images/QQ_1733020422698-820b07c1fd7f976e2597bd28db0c0701.png)
+
+![alt text](https://goframe.org/assets/images/QQ_1733020474019-d84d57ae83bf72822dea0e8b2f515a56.png)
+
+![alt text](https://goframe.org/assets/images/QQ_1733020511081-641e796b85aafd28e7bd493db1312910.png)
+
+恭喜你，第一个 `Go` 程序便成功了！
+
+### VSCode的使用
+
+#### [Step1 - 下载安装](https://code.visualstudio.com/)
+
+#### [Step2 - 安装Go扩展](https://docs.microsoft.com/zh-cn/learn/modules/go-get-started/4-install-visual-studio-code?ns-enrollment-type=learningpath&ns-enrollment-id=learn.languages.go-first-steps)
+
+#### [Step3 - Hello World](https://docs.microsoft.com/zh-cn/learn/modules/go-get-started/5-hello-world)
+
+================================================================================
+TITLE: Go Module
+URL: https://goframe.org/docs/install-go/go-module
+MARKDOWN: https://goframe.org/docs/install-go/go-module.md
+CATEGORY: 其他资料 / 准备开发环境
+PUBLISHED: 2024-10-27
+UPDATED: 2026-01-30
+KEYWORDS: Go Module, GoFrame, 包管理工具, 依赖管理, go.mod, Goland IDE, vgo, package, GOPROXY, go get
+================================================================================
+
+`Go Module` 是从 Go 版本 `1.11.1` 开始官方提供的包管理工具，用于解决`Go`项目的包管理及依赖，类似于`PHP`的 `composer`、`Nodejs`的 `npm`。
+
+本章节会对 `Go Module` 的一些常用的实用的命令/设置进行介绍，更详细的介绍请查看官方文档： [https://go.dev/wiki/Modules](https://go.dev/wiki/Modules)
+
+## 关于 `go.mod`
+
+`go.mod` 是 Go 项目的依赖描述文件，该文件主要用来描述两个事情：
+
+1. 当前项目名( `module`)是什么。每个项目都应该设置一个名称，当前项目中的包( `package`)可以使用该名称进行相互调用。
+2. 当前项目依赖的第三方包名称。项目运行时会自动分析项目中的代码依赖，生成 `go.sum` 依赖分析结果，随后 go 编译器会去下载这些第三方包，然后再编译运行。
+
+我们可以看到之前的 `hello world` 项目下有一个自动生成的 `go.mod` 文件，其内容如下：
+
+```go
+module hello
+```
+
+其中， `hello` 为当前项目的名称，在我们初始化项目的时候`Goland IDE`自动帮助我们生成了该文件，默认情况下该`module`的名称为目录的名称，该名称可以随意设置。
+
+## 关于GOPROXY
+
+`GOPROXY` 是一个环境变量，用于设置代理地址加速下载依赖或下载自己的私有依赖。
+
+详见 Go 官网说明： [https://go.dev/wiki/Modules](https://go.dev/wiki/Modules#are-there-always-on-module-repositories-and-enterprise-proxies)
+
+常见的公共`GOPROXY`反向代理地址有：
+   - [`https://goproxy.cn`](https://goproxy.cn)
+   - [`https://goproxy.io`](https://goproxy.io)
+   - [`https://mirrors.aliyun.com/goproxy/`](https://developer.aliyun.com/mirror/goproxy)
+
+## 使用 `go.mod`
+
+### 使用 Goland IDE
+
+1. 设置 `Goland` 启用 `Go Module`特性
+
+   ![alt text](https://goframe.org/assets/images/QQ_1733020920028-06c5fb0792d9b510ea12c9dd406d80b1.png)
+
+   在下载第三方依赖包时，您需要科学上网。笔者本地设置了一个环境变量`GOPROXY`用于科学上网拉取依赖：
+
+   ```bash
+   GOPROXY=https://goproxy.cn
+   ```
+
+   如果您本地环境已经有 `VPN` 功能，那么可以忽略 `GOPROXY` 的设置，可以添加`direct` 后缀表示不使用代理。
+
+   ```bash
+   GOPROXY=https://goproxy.cn,direct
+   ```
+
+2. 手动修改 `go.mod` 文件如下：
+
+   ```go
+   module hello
+
+   require github.com/gogf/gf/v2 latest
+   ```
+
+   增加 `GoFrame` 框架的依赖，其中 `latest` 表示使用`github.com/gogf/gf/v2`最新版本，`IDE`将会立即去更新下载框架代码。成功后，`IDE`将会修改 `go.mod` 文件并生成 `go.sum` 依赖分析文件。该`go.sum`文件为该项目所有的第三方依赖，通常也应该推送到版本管理仓库中。
+
+3. 随后 `go.mod` 文件被自动更新为：
+
+   ```go
+   module hello
+
+   require github.com/gogf/gf/v2 v2.8.1
+   ```
+
+   其中 `v2.8.1` 表示`Go Module`检测到的最新框架版本。
+
+### 使用命令行
+
+1. 打开 `Terminal`，在项目根目录下执行:
+
+   ```bash
+   go env -w GO111MODULE=on
+   go env -w GOPROXY=https://goproxy.cn,direct
+   go get -u github.com/gogf/gf/v2
+   ```
+
+   推荐使用`go env -w`的方式设置Go的环境变量（其他方式请[参考](https://goproxy.cn/#usage)），以上命令将会使用代理立即下载最新稳定版本的 `GoFrame` 框架。
+  
+
+2. 随后 `go.mod` 文件内容被自动更新为：
+
+   ```go
+   module hello
+
+   require github.com/gogf/gf/v2 v2.8.1
+   ```
+
+   且生成了新的 `go.sum` 依赖分析文件。
+
+================================================================================
+TITLE: 开发环境配置
+URL: https://goframe.org/docs/install-go/config-env
+MARKDOWN: https://goframe.org/docs/install-go/config-env.md
+CATEGORY: 其他资料 / 准备开发环境
+PUBLISHED: 2024-10-27
+UPDATED: 2026-01-30
+KEYWORDS: GoFrame, GoFrame框架, 开发环境配置, Go环境变量, Golang, go build, Goland, IDE工具配置, golint, golangci-lint
+================================================================================
+
+## Go环境变量
+
+为方便开发，在开发环境往往需要设置三个环境变量:
+
+1. `$GOROOT`： `go` 的安装目录，配置后不会再更改;
+2. `$GOPATH`： `go` 项目在本地的开发环境的的项目根路径(以便项目编译， `go build`, `go install`)，不同的项目在编译的时候该环境变量可以不同;
+3. `$PATH`（重要）：需要将 `go` 的 `bin` 目录添加到系统 `$PATH` 中以便方便使用go的相关命令，配置后也不会再更改;
+
+`Go`的环境变量在官方文档中也有详情的说明，请参考链接： [https://golang.google.cn/doc/install/source](https://golang.google.cn/doc/install/source)
+
+:::tip
+环境变量中的 `$GOOS` 和 `$GOARCH` 是比较实用的两个变量，可以用在不同平台的交叉编译中，只需要在 `go build` 之前设置这两个变量即可，这也是`Go`语言的优势之一：可以编译生成跨平台运行的可执行文件。例如，在 `Linux amd64` 架构下编译 `Windows x86` 的可执行文件，可以使用如下命令:
+
+```
+CGO_ENABLED=0 GOOS=windows GOARCH=386 go build hello.go
+```
+
+遗憾的是交叉编译暂不支持 `cgo` 方式，因此需要将环境变量 `$CGO_ENABLED` 设置为`0`，这样执行之后会在当前目录生成一个 `hello.exe` 的 `windows x86` 架构的可执行文件。
+:::
+
+### 环境变量设置
+
+除了 `$PATH` 环境外，其他环境变量都是可选的。
+
+为什么说这个步骤可选呢？因为未来的 `Go` 版本慢慢开始移除对 `$GOPATH`/ `$GOROOT` 的支持。此外，在 `Goland` 这个`IDE`中集成有 `Terminal` 功能，直接使用这个功能中已经设置好了环境变量。
+
+![alt text](https://goframe.org/assets/images/QQ_1733023014586-29d0a47c2235721de95825b147a9d6e7.png)
+
+### `*nix` 下设置环境变量
+
+在 `*nix` 系统下(`Linux/Unix/MacOS/*BSD` 等等)，需要在 `/etc/profile` 中增加以下环境变量设置后，执行命令 `#source /etc/profile` 重新加载profile配置文件（或重新登录），将以下变量添加到用户的环境变量中:
+
+```bash
+export GOROOT=/usr/local/go
+export GOPATH=/Users/john/Workspace/Go/GOPATH
+export PATH=$GOPATH/bin:$GOROOT/bin:$PATH
+```
+
+### `Windows` 下设置环境变量
+
+`Windows`如何修改系统环境变量，以及修改环境变量 `PATH`，请参考网上教程（ [百度](https://www.baidu.com/s?wd=Windows%20%E4%BF%AE%E6%94%B9%E7%B3%BB%E7%BB%9F%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%20PATH) 或 [Google](https://www.google.com/search?q=Windows+修改系统环境变量+PATH)）。
+
+## IDE工具配置
+
+本文以 `Goland` 开发工具为基础，介绍在该IDE下的常用工具配置。
+
+常用的工具包括：
+
+1. `go fmt` : 统一的代码格式化工具（必须）。
+2. `golangci-lint` : 静态代码质量检测工具，用于包的质量分析（推荐）。
+3. `goimports` : 自动 `import` 依赖包工具（可选）。
+4. `golint` : 代码规范检测，并且也检测单文件的代码质量，比较出名的Go质量评估站点 [Go Report](https://goreportcard.com) 在使用（可选）。
+
+### `go fmt`, `goimports`, `golangci-lint`
+
+由于这三个工具是 `Goland` 自带的，因此配置比较简单，参考以下图文操作示例：
+
+1. 在 `Goland` 的设置中，选择 `Tools` - `File Watchers`，随后选择添加
+
+    ![](https://goframe.org/markdown/beffdaf59725b7091d27c05db1cbef06.jpg)
+
+2. 依次点击添加这3个工具，使用默认的配置即可
+
+    ![](https://goframe.org/markdown/23d9056527febe75f82dcc8117f086fd.jpg)
+
+3. 随后在撸代码的过程中保存代码文件时将会自动触发这3个工具的自动检测。
+
+### `golint` 工具的安装及配置(可选)
+
+#### `golint` 的安装
+
+由于 `Goland` 没有自带 `golint` 工具，因此首先要自己去下载安装该工具。
+
+**如果有goproxy配置了**，可以直接 `go install golang.org/x/lint/golint@latest` 安装，就不需要使用下方命令了。
+
+使用以下命令安装：
+
+```bash
+mkdir -p $GOPATH/src/golang.org/x/
+cd $GOPATH/src/golang.org/x/
+git clone https://github.com/golang/lint.git
+git clone https://github.com/golang/tools.git
+cd $GOPATH/src/golang.org/x/lint/golint
+go install
+```
+
+安装成功之后将会在 `$GOPATH/bin` 目录下看到自动生成了 `golint` 二进制工具文件。
+
+#### `golint` 的配置
+
+1. 随后在 `Goland` 的 `Tools` - `File Watchers` 配置下，通过复制 `go fmt` 的配置
+
+    ![](https://goframe.org/markdown/d6e625d79c63024347705acfc013463c.jpg)
+
+2. 修改 `Name`, `Program`, `Arguments` 三项配置，其中 `Arguments` 需要加上 `-set_exit_status` 参数，如图所示:
+
+    ![](https://goframe.org/markdown/219fe697e559aa6980100557996686a0.jpg)
+
+3. 保存即可，随后在代码编写中执行保存操作时将会自动触发 `golint` 工具检测。
+
+### `golangci-lint` 的配置(可选)
+
+1.  随后在 `Goland` 的 `Tools` \- `File Watchers` 配置下，通过复制 `go fmt` 的配置
+    ![](https://goframe.org/markdown/267c777a8db90758dd8bad6013f60d7e.png)
+2. 修改 `Name`, `Program`, `Arguments` 三项配置，其中 `Arguments` 需要加上 `run $FileDir$` 参数， `注意：` 如 `Advanced Options`的选项可以在机器比较慢的时取消选择，如图所示：
+    ![](https://goframe.org/markdown/5bf774ae9e6d123efa9010dd223a618a.png)
+
+3. 保存即可，随后在代码编写中执行保存操作时将会自动触发 `golangci-lint` 工具检测。
+
+4. 通过 `go Linter` 插件管理 `golangci-lint` 工具的配置，如下是 `go Linter` 的安装以及配置。
+    ![](https://goframe.org/markdown/0f0fbd2a3a937573cdc317bbe005a6cf.png)
+
+    ![](https://goframe.org/markdown/1c10390d9bfca56c0528f43f122b9ebd.png)
+
+## IDE代码风格配置
+
+![](https://goframe.org/markdown/b63649f6d3ac9d3a9eaadb2c94d00cb8.png)![](https://goframe.org/markdown/1f470b73547b12cd36ff1d4c7328f847.png)
+
+================================================================================
+TITLE: 私有依赖管理
+URL: https://goframe.org/docs/install-go/private-go-module
+MARKDOWN: https://goframe.org/docs/install-go/private-go-module.md
+CATEGORY: 其他资料 / 准备开发环境
+PUBLISHED: 2024-10-27
+UPDATED: 2026-01-30
+KEYWORDS: 私有依赖管理, Go Modules, 最小版本选择算法, GoFrame, 第三方包, GOPRIVATE, 模块依赖, 私有库, Go Module 安装, Golang
+================================================================================
+
+## 版本选择算法
+
+当项目中存在同一个第三方包依赖，并且依赖版本不一致时， `Go Modules` 使用的“最小版本选择算法”( `The minimal version selection algorithm`: [https://github.com/golang/go/wiki/Modules#version-selection](https://github.com/golang/go/wiki/Modules#version-selection) )。
+
+例如，如果您的模块依赖于具有 `require D v1.0.0` 的模块A，并且您的模块还依赖于具有 `require D v1.1.1` 的模块B，则最小版本选择将会选择D的 `v1.1.1` 版本用以构建（使用最高版本）。
+
+> 请不要问我为什么这个算法名字叫“最小版本选择算法”，然而内容却是“最高版本选择算法”，若有纠结于此的同学欢迎向官方提issue： [https://github.com/golang/go/issues](https://github.com/golang/go/issues)
+
+## 私有依赖管理
+
+如果你可以通过 `go.mod` 完美地管理当前的项目包依赖，那么可以忽略该章节。如果你在处理项目的包依赖管理中遇到了问题，那么建议你继续阅读该章节，可以找到解决问题的灵感。
+
+前面章节我们非常详细、图文并茂地介绍了基本的开发环境安装/配置、 `Go Module` 安装使用，在实际的项目开发中，你会发现更多的问题，常见的：
+
+1. 虽然 `GoFrame` 足够强大，但多数时候依赖的包不仅仅是 `GoFrame`，还包括一些额外的第三方包，特别是 `golang.org` 的包，需要自带梯子翻墙下载，即使本地方便处理，但是在自动部署系统上可能会稍麻烦；
+2. 一些自研开发的第三方包，特别是一些业务依赖包，是不允许公开下载的（私有库），并且版本库也可能不支持 `HTTPS` 协议，因此无法使用 `go get` 或者 `go.mod` 进行下载和管理；
+3. 等等；
+
+如果你遇到了上面所提到的问题，我们建议的解决方案：通过 `GOPRIVATE` 的方式设置私有包有效域名。
+
+例如以下命令行方式：
+
+```bash
+export GOPROXY=https://goproxy.cn
+export GOPRIVATE=git.xxx.com
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o main main.go
+```
+
+> 该特性需要 `Go v1.13` 以上版本支持。
+
+在 `Goland` 中这么设置：
+
+![](https://goframe.org/markdown/9bab70ea1f17890c926592e79ca4a929.png)
+
+================================================================================
+TITLE: 独立部署
+URL: https://goframe.org/docs/deploy/standalone
+MARKDOWN: https://goframe.org/docs/deploy/standalone.md
+CATEGORY: 项目部署
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, 独立部署, 服务器部署, nix服务器, Ubuntu部署, 后台守护进程, 进程管理, Linux, Windows
+================================================================================
+
+使用 `GoFrame` 开发的应用程序可以独立地部署到服务器上，设置为后台守护进程运行即可。这种模式常用在简单的API服务项目中。
+
+服务器我们推荐使用 `*nix` 服务器系列(包括: `Linux`, `MacOS`, `*BSD`)，以下使用 `Ubuntu` 系统为例，介绍如何部署使用 `GoFrame` 框架开发的项目。
+
+## \*nix
+
+### 1\. `nohup`
+
+我们可以使用简单的 `nohup` 命令来运行应用程序，使其作为后台守护进程运行，即使远程连接的SSH断开也不会影响程序的执行。在流行的Linux发行版中往往都默认安装好了 `nohup` 命令工具。 命令如下：
+
+```bash
+nohup ./gf-app &
+```
+
+### 2\. `tmux`
+
+`tmux` 是一款 `Linux` 下的终端复用工具，可以开启不同的终端窗口来将应用程序作为后台守护进程执行，即使远程连接的 `SSH` 断开也不会影响程序的执行。 在 `ubuntu` 系统下直接使用 `sudo apt-get install tmux` 安装即可。使用以下步骤将应用程序后台运行。
+
+1. `tmux new -s gf-app`；
+2. 在新终端窗口中执行 `./gf-app` 即可；
+3. 使用 `ctrl` \+ `B & D` 快捷键可以退出当前终端窗口；
+4. 使用 `tmux attach -t gf-app` 可进入到之前的终端窗口；
+
+### 3\. `supervisor`
+
+`supervisor` 是用 `Python` 开发的一套通用的进程管理程序，能将一个普通的命令行进程变为后台 `daemon`，并监控进程状态，异常退出时能自动重启。官方网站： [http://supervisord.org/](http://supervisord.org/) 常见配置如下：
+
+```ini
+[program:gf-app]
+user           = root
+directory      = /var/www
+command        = /var/www/main
+stdout_logfile = /var/log/gf-app-stdout.log
+stderr_logfile = /var/log/gf-app-stderr.log
+autostart      = true
+autorestart    = true
+```
+
+使用步骤如下：
+
+1. 使用 `sudo service supervisor start` 启动 `supervisor` 服务；
+2. 创建应用配置文件 `/etc/supervisor/conf.d/gf-app.conf`, 内容如上;
+3. 使用 `sudo supervisorctl` 进入 `supervisor` 管理终端；
+4. 使用 `reload` 重新读取配置文件并重启当前 `supoervisor` 管理的所有进程；
+5. 也可以使用 `update` 重新加载配置(默认不重启)，随后使用 `start gf-app` 启动指定的应用程序；
+6. 随后可以使用 `status` 指令查看当前 `supervisor` 管理的进程状态；
+
+踩坑分享经验：
+
+1. `conf` 配置文件变更后需要在 `supervisorctl` 中执行 `reload` 才能更新使用到最新的配置。
+2. `directory` 配置一般是不能缺少的，指定当前的工作目录路径，且必须配置在 `command` 之前。
+3. `command` 命令需要使用绝对路径，否则会找不到执行文件。
+
+### 4\. `systemctl`
+
+`Systemd` 是 `Linux` 系统工具，用来启动守护进程，已成为大多数发行版的标准配置。
+
+而 `systemctl` 是 `Systemd` 的主命令，用于管理系统。可以参考 [阮一峰对于 Systemd 的解读](http://www.ruanyifeng.com/blog/2016/03/systemd-tutorial-commands.html) ，文章的第四、五章节。
+
+其实我们大部分服务都有使用 `systemctl` 管理，比如 `MySQL、Nginx` 等等。
+
+常见配置如下：
+
+```ini
+[Unit]
+# 单元描述
+Description=GF APP
+# 在什么服务启动之后再执行本程序
+After=mysql.service
+
+[Service]
+Type=simple
+# 程序执行的目录
+WorkingDirectory=/data/server/gfapp/
+# 启动的脚本命令
+ExecStart=/data/server/gfapp/gfapp
+# 重启条件
+Restart=always
+# 几秒后重启
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+```
+
+使用方法：
+
+1. 创建应用配置文件 `/etc/systemd/system/gfapp.service`, 内容如上;
+2. 使用 `systemctl daemon-reload` 重新加载服务;
+3. 执行 `systemctl start gfapp` 来启动服务;
+4. 最后执行 `systemctl status gfapp` 来查看服务运行的状态信息;
+5. 执行 `systemctl enable gfapp` 将服务添加到开机启动项;
+6. 注意：执行的 `gfapp` 是使用文件名作为服务名;
+7. 常见的命令有: `start(启动), stop(停止), restart(重启), status(查看运行状态), enable(添加到开机启动项), disable(将程序从开机启动中移除)`
+
+### 5\. `screen`
+
+`Screen` 是一款由 `GNU` 计划开发的用于命令行终端切换的自由软件。用户可以通过该软件同时连接多个本地或远程的命令行会话，并在其间自由切换。 `GNU Screen` 可以看作是窗口管理器的命令行界面版本。它提供了统一的管理多个会话的界面和相应的功能。
+
+安装方式:
+
+`sudo apt install -y screen `( `debian` 系列)
+
+`sudo yum install -y screen`  ( `centos`)
+
+**常用参数:**
+
+1. `screen -S yourname` -\> 新建一个叫 yourname 的 session
+2. `screen -ls` -\> 列出当前所有的 session
+3. `screen -r yourname` -\> 回到 yourname 这个 session
+4. `screen -d yourname` -\> 远程detach某个 session
+5. `screen -d -r yourname` -\> 结束当前 session 并回到 yourname 这个 session
+
+**使用方法:**
+
+1. 使用命令 `screen -S gfapp` 创建一个 session;
+2. 在新终端窗口中执行 `./gf-app` 即可；
+3. 执行 `ctrl-a, ctrl-d` 暂时离开当前session;
+4. 执行 `screen -r gfapp` 返回命令窗口; 若返回不成功, 可能是该窗口被占用( `Attached`)了, 可以尝试使用 `screen -Dr gfapp`;
+5. 执行 `screen -X -S gfapp quit` 结束程序;
+
+## windows
+
+### 1. `NSSM`
+
+[小巧又实用的NSSM封装windows服务工具介绍 - 知乎 (zhihu.com)](https://zhuanlan.zhihu.com/p/455904037)
+
+================================================================================
+TITLE: 代理部署
+URL: https://goframe.org/docs/deploy/proxy
+MARKDOWN: https://goframe.org/docs/deploy/proxy.md
+CATEGORY: 项目部署
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: 代理部署, GoFrame, 反向代理, Nginx, 静态文件, Golang应用, WebServer, 动态请求, 负载均衡, 域名配置
+================================================================================
+
+代理部署即前置一层第三方的 `WebServer` 服务器处理所有的请求，将部分请求(往往是动态处理请求)有选择性地转交给后端的 `Golang` 应用程序执行，后端部署的 `Golang` 应用程序可以配置有多个。这种模式常用在复杂的 `WebServer` 配置中，常见的场景例如：需要静态文件分离、需要配置多个域名及证书、需要自建负载均衡层，等等。
+
+虽然 `Golang` 实现的 `WebServer` 也能够处理静态文件，但是相比较于专业性的 `WebServer` 如 `nginx`/ `apache` 来说比较简单，性能也较弱。因此不推荐使用 `Golang WebServer` 作为前端服务直接处理静态文件请求。
+
+## `Nginx`
+
+我们推荐使用 `Nginx` 作为反向代理的前端接入层，有两种配置方式实现动静态请求的拆分。
+
+### 静态文件后缀
+
+这种方式通过文件名后缀区分，将指定的静态文件转交给 `nginx` 处理，其他的请求转交给 `golang` 应用。 配置示例如下：
+
+```conf
+server {
+    listen       80;
+    server_name  goframe.org;
+
+    access_log   /var/log/gf-app-access.log;
+    error_log    /var/log/gf-app-error.log;
+
+    location ~ .*\.(gif|jpg|jpeg|png|js|css|eot|ttf|woff|svg|otf)$ {
+        access_log off;
+        expires    1d;
+        root       /var/www/gf-app/public;
+        try_files  $uri @backend;
+    }
+
+    location / {
+        try_files $uri @backend;
+    }
+
+    location @backend {
+        proxy_pass                 http://127.0.0.1:8199;
+        proxy_redirect             off;
+        proxy_set_header           Host             $host;
+        proxy_set_header           X-Real-IP        $remote_addr;
+        proxy_set_header           X-Forwarded-For  $proxy_add_x_forwarded_for;
+    }
+}
+```
+
+其中， `8199` 为本地的 `golang` 应用 `WebServer` 监听端口。
+
+例如，在该配置下，我们可以通过 `http://goframe.org/my.png` 访问到指定的静态文件。
+
+### 静态文件目录
+
+这种方式通过文件目录区分，将指定目录的访问请求转交给 `nginx` 处理，其他的请求转交给 `golang` 应用。 配置示例如下：
+
+```conf
+server {
+    listen       80;
+    server_name  goframe.org;
+
+    access_log   /var/log/gf-app-access.log;
+    error_log    /var/log/gf-app-error.log;
+
+    location ^~ /public {
+        access_log off;
+        expires    1d;
+        root       /var/www/gf-app;
+        try_files  $uri @backend;
+    }
+
+    location / {
+        try_files $uri @backend;
+    }
+
+    location @backend {
+        proxy_pass                 http://127.0.0.1:8199;
+        proxy_redirect             off;
+        proxy_set_header           Host             $host;
+        proxy_set_header           X-Real-IP        $remote_addr;
+        proxy_set_header           X-Forwarded-For  $proxy_add_x_forwarded_for;
+    }
+}
+```
+
+其中， `8199` 为本地的 `golang` 应用 `WebServer` 监听端口。
+
+例如，在该配置下，我们可以通过 `http://goframe.org/public/my.png` 访问静态文件。
+
+================================================================================
+TITLE: 容器部署
+URL: https://goframe.org/docs/deploy/container
+MARKDOWN: https://goframe.org/docs/deploy/container.md
+CATEGORY: 项目部署
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: 容器部署, docker, golang, 交叉编译, 静态编译, alpine, Dockerfile, 镜像分发, kubernetes, docker swarm
+================================================================================
+
+容器部署即使用 `docker` 化部署 `golang` 应用程序，这是在云服务时代最流行的部署方式，也是最推荐的部署方式。
+
+> 在以下我们的示例中，统一使用 `main` 作为项目名称。
+
+## 1\. 编译程序
+
+跨平台交叉编译是 `golang` 的特点之一，可以非常方便地编译出我们需要的目标服务器平台的版本，而且是静态编译，非常容易地解决了运行依赖问题。
+
+使用以下指令可以静态编译 `Linux` 平台 `amd64` 架构的可执行文件：
+
+```bash
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o main main.go
+```
+
+生成的 `main` 便是我们静态编译的，可部署于 `Linux amd64` 上的可执行文件。
+
+## 2\. 编译镜像
+
+我们需要将该可执行文件 `main` 编译生成 `docker` 镜像，以便于分发及部署。 `Golang` 的运行环境推荐使用 `alpine` 基础系统镜像，编译出的容器镜像约为 `20MB` 左右。
+
+一个参考的 `Dockerfile` 文件如下：
+
+```dockerfile
+FROM loads/alpine:3.8
+
+LABEL maintainer="john@goframe.org"
+
+###############################################################################
+#                                INSTALLATION
+###############################################################################
+
+# 设置固定的项目路径
+ENV WORKDIR /app/main
+
+# 添加应用可执行文件，并设置执行权限
+ADD ./main   $WORKDIR/main
+RUN chmod +x $WORKDIR/main
+
+# 添加静态资源文件
+ADD resource $WORKDIR/resource
+
+###############################################################################
+#                                   START
+###############################################################################
+WORKDIR $WORKDIR
+CMD ./main
+```
+
+其中，我们的基础镜像使用了 `loads/alpine:3.8`，中国国内的用户推荐使用该基础镜像，基础镜像的 `Dockerfile` 地址： [https://github.com/gqcn/dockerfiles](https://github.com/gqcn/dockerfiles) ，仓库地址： [https://hub.docker.com/u/loads](https://hub.docker.com/u/loads)
+
+随后使用 `docker build -t main .` 指令编译生成名为 `main` 的 `docker` 镜像。
+
+**注意事项**
+
+需要注意的是，在某些项目的架构设计中， **静态文件** 和 **配置文件** 可能不会随着镜像进行编译发布，而是分开进行管理和发布。
+
+例如，使用 `MVVM` 模式的项目中(例如使用 `vue` 框架)，往往是前后端非常独立的，因此在镜像中往往并不会包含 `public` 目录。而使用了 `配置管理中心`(例如使用 `consul`/ `etcd`/ `zookeeper`)的项目中，也往往并不需要 `config` 目录。
+
+因此对于以上示例的 `Dockerfile` 的使用，仅作参考，根据实际情况请进行必要的调整。
+
+## 3\. 运行镜像
+
+使用以下指令可直接运行刚才编译成的镜像：
+
+```bash
+docker run main
+```
+
+## 4\. 镜像分发
+
+容器的分发可以使用 `docker` 官方的平台： [https://hub.docker.com/](https://hub.docker.com/) ，国内也可以考虑使用阿里云： [https://www.aliyun.com/product/acr](https://www.aliyun.com/product/acr) 。
+
+## 5\. 容器编排
+
+在企业级生产环境中， `docker` 容器往往需要结合 `kubernetes` 或者 `docker swarm` 容器编排工具一起使用。 容器编排涉及到的内容比较多，感兴趣的同学可以参考以下资料：
+
+- [https://kubernetes.io/](https://kubernetes.io/)
+- [https://docs.docker.com/swarm/](https://docs.docker.com/swarm/)
+
+================================================================================
+TITLE: 文档更新记录
+URL: https://goframe.org/docs/changelog
+MARKDOWN: https://goframe.org/docs/changelog.md
+CATEGORY: 文档
+================================================================================
+
+- [11-27 09:59](https://github.com/gogf/gf-site/commit/c7ec6570b27dcdae3b61ee302f879b19a49a0ebb) - [John] - feat: update .gitignore to include localdocs and add new article on GoFrame's contribution to Golang tools
+
+- [11-20 16:12](https://github.com/gogf/gf-site/commit/f93a16dbb62b447ab2abe67e7d52182d92e39b68) - [码到功成] - Docs/v2.10.x release notes (#334)
+    - [v2.10.1 2026-05-14](https://goframe.org/release/v2.10.1)
+    - [v2.10.2 2026-05-14](https://goframe.org/release/v2.10.2)
+    - [v2.10.3 2026-08-26](https://goframe.org/release/v2.10.3)
+    - [v2.10.4 2026-10-28](https://goframe.org/release/v2.10.4)
+    - [v2.10.5 2026-11-20](https://goframe.org/release/v2.10.5)
+
+- [11-20 11:18](https://github.com/gogf/gf-site/commit/90123ee1bb5e2f1cf7ea0b23d027293f8fa2bc12) - [码到功成] - docs: add Go 1.27 release notes (2026-08-19) (#329)
+
+- [10-28 15:15](https://github.com/gogf/gf-site/commit/65d6fdd546ba99bb157fcb246c549206c3f36d23) - [lonevle] - docs(gcfg): require SetReuseTargetStruct(true) for Loader default values (#328)
+    - [配置管理-Loader加载器](https://goframe.org/docs/core/gcfg-loader)
+
+- [07-13 09:54](https://github.com/gogf/gf-site/commit/78187d9bc7d94dfc1c626d4cae84d12b51af3411) - [John] - feat: add new donation entry for user ༄༊࿆中二ོྂཾ࿆࿐
+    - [Warm Coffee☕️](https://goframe.org/supportus/donate)
+
+- [06-09 16:30](https://github.com/gogf/gf-site/commit/535403f14f05ffd9bb2a241fe6d53456ba9e3594) - [John] - fix: update donor name for clarity
+    - [Warm Coffee☕️](https://goframe.org/supportus/donate)
+
+- [02-28 19:28](https://github.com/gogf/gf-site/commit/53165cc0c6ba93c88e46458e91fbd3b8b6997b18) - [John] - ai docs update
+    - [GoFrame Skills](https://goframe.org/ai/goframe-skills)
+
+- [02-28 10:42](https://github.com/gogf/gf-site/commit/4360ff2eac6572dbecd6d26c3310c1f93272329e) - [John] - add ai docs
+    - [GoFrame Skills](https://goframe.org/ai/goframe-skills)
+    - [AI Vibe Coding](https://goframe.org/ai/vibe-coding)
+
+- [02-11 15:54](https://github.com/gogf/gf-site/commit/a54beeb9a900502e40cde8e6b81e9f3341468f1f) - [John Guo] - docs update for agent skills purpose (#310)
+    - [交叉编译-build](https://goframe.org/docs/cli/build)
+    - [代码生成-gen(🔥重点🔥)](https://goframe.org/docs/cli/gen)
+    - [协议编译-gen pb](https://goframe.org/docs/cli/gen-pb)
+    - [接口规范-gen ctrl](https://goframe.org/docs/cli/gen-ctrl)
+    - [数据表PB-gen pbentity](https://goframe.org/docs/cli/gen-pbentity)
+    - [数据规范-gen dao](https://goframe.org/docs/cli/gen-dao)
+    - [枚举维护-gen enums](https://goframe.org/docs/cli/gen-enums)
+    - [模块规范-gen service](https://goframe.org/docs/cli/gen-service)
+    - [兼容修复-fix](https://goframe.org/docs/cli/fix)
+    - [工具安装-install](https://goframe.org/docs/cli/install)
+    - [工具帮助-help](https://goframe.org/docs/cli/help)
+    - [开发工具](https://goframe.org/docs/cli)
+    - [框架升级-up](https://goframe.org/docs/cli/up)
+    - [版本查看-version](https://goframe.org/docs/cli/version)
+    - [自动编译-run](https://goframe.org/docs/cli/run)
+    - [资源打包-pack](https://goframe.org/docs/cli/pack)
+    - [镜像编译-docker](https://goframe.org/docs/cli/docker)
+    - [项目创建-init](https://goframe.org/docs/cli/init)
+    - [工程管理](https://goframe.org/docs/micro-service/structure)
+    - [微服务开发](https://goframe.org/docs/micro-service)
+    - [拦截器组件](https://goframe.org/docs/micro-service/interceptor)
+    - [服务注册发现](https://goframe.org/docs/micro-service/registry-discovery)
+    - [服务端配置](https://goframe.org/docs/micro-service/config)
+    - [服务负载均衡](https://goframe.org/docs/micro-service/load-balance)
+    - [服务配置管理](https://goframe.org/docs/micro-service/config-service)
+    - [环境准备](https://goframe.org/docs/micro-service/prepare-environment)
+    - [脚手架模块](https://goframe.org/docs/micro-service/scaffold)
+    - [服务可观测性](https://goframe.org/docs/obs)
+    - [服务监控告警](https://goframe.org/docs/obs/metrics)
+    - [监控告警-内置指标](https://goframe.org/docs/obs/metrics-builtin)
+    - [监控告警-基本介绍](https://goframe.org/docs/obs/metrics-intro)
+    - [监控告警-基本使用](https://goframe.org/docs/obs/metrics-example)
+    - [监控告警-指标属性](https://goframe.org/docs/obs/metrics-attributes)
+    - [监控告警-组件指标](https://goframe.org/docs/obs/metrics-components)
+    - [服务链路跟踪](https://goframe.org/docs/obs/tracing)
+    - [链路跟踪-准备工作](https://goframe.org/docs/obs/tracing-prepare)
+    - [链路跟踪-基本示例](https://goframe.org/docs/obs/tracing-example)
+    - [链路跟踪-TraceID注入和获取](https://goframe.org/docs/obs/tracing-practice-inject-traceid)
+    - [链路跟踪-背景知识](https://goframe.org/docs/obs/tracing-intro)
+    - [命令管理-命令行对象](https://goframe.org/docs/core/gcmd-command)
+    - [命令管理-基本概念](https://goframe.org/docs/core/gcmd-intro)
+    - [命令管理-基础方法](https://goframe.org/docs/core/gcmd-funcs)
+    - [命令管理-终端交互](https://goframe.org/docs/core/gcmd-scan)
+    - [命令管理-结构化参数](https://goframe.org/docs/core/gcmd-struct)
+    - [命令管理-链路跟踪](https://goframe.org/docs/core/gcmd-tracing)
+    - [命令管理](https://goframe.org/docs/core/gcmd)
+    - [对象管理](https://goframe.org/docs/core/g)
+    - [查询时避免返回对象初始化及sql.ErrNoRows判断](https://goframe.org/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error)
+    - [Map校验-基本使用](https://goframe.org/docs/core/gvalid-parameter-type-map-example)
+    - [Map校验-校验顺序性](https://goframe.org/docs/core/gvalid-parameter-type-map-sequence)
+    - [数据校验-Map校验](https://goframe.org/docs/core/gvalid-parameter-type-map)
+    - [Struct校验-Assoc关联](https://goframe.org/docs/core/gvalid-parameter-type-struct-assoc)
+    - [Struct校验-基本使用](https://goframe.org/docs/core/gvalid-parameter-type-struct-example)
+    - [数据校验-Struct校验](https://goframe.org/docs/core/gvalid-parameter-type-struct)
+    - [数据校验-单数据校验](https://goframe.org/docs/core/gvalid-parameter-type-basic)
+    - [数据校验-参数类型](https://goframe.org/docs/core/gvalid-parameter-type)
+    - [数据校验-可选校验](https://goframe.org/docs/core/gvalid-optional-rule)
+    - [数据校验-常见问题](https://goframe.org/docs/core/gvalid-faq)
+    - [数据校验-方法介绍](https://goframe.org/docs/core/gvalid-funcs)
+    - [数据校验-校验对象](https://goframe.org/docs/core/gvalid-validator)
+    - [数据校验-校验结果](https://goframe.org/docs/core/gvalid-result-handling)
+    - [数据校验-校验规则](https://goframe.org/docs/core/gvalid-rules)
+    - [数据校验-自定义规则](https://goframe.org/docs/core/gvalid-custom-rules)
+    - [自定义规则-完整数据校验](https://goframe.org/docs/core/gvalid-custom-rules-handle-input-parameters)
+    - [自定义规则-规则注册](https://goframe.org/docs/core/gvalid-custom-rules-register)
+    - [数据校验-自定义错误](https://goframe.org/docs/core/gvalid-custom-validating-message)
+    - [数据校验-递归校验](https://goframe.org/docs/core/gvalid-recursive-validating)
+    - [数据校验](https://goframe.org/docs/core/gvalid)
+    - [日志组件-Context](https://goframe.org/docs/core/glog-context)
+    - [日志组件-Flags特性](https://goframe.org/docs/core/glog-flags)
+    - [日志组件-堆栈打印](https://goframe.org/docs/core/glog-stack)
+    - [日志组件-常见问题](https://goframe.org/docs/core/glog-faq)
+    - [日志组件-异步输出](https://goframe.org/docs/core/glog-async)
+    - [日志组件-文件目录](https://goframe.org/docs/core/glog-file-folder)
+    - [日志组件-日志级别](https://goframe.org/docs/core/glog-level)
+    - [日志组件-调试信息](https://goframe.org/docs/core/glog-debug)
+    - [日志组件-配置管理](https://goframe.org/docs/core/glog-config)
+    - [日志组件-链式操作](https://goframe.org/docs/core/glog-chaining)
+    - [日志组件-颜色打印](https://goframe.org/docs/core/glog-color)
+    - [日志组件](https://goframe.org/docs/core/glog)
+    - [核心组件(🔥重点🔥)](https://goframe.org/docs/core)
+    - [模板引擎-其他使用](https://goframe.org/docs/core/gview-more)
+    - [模板函数-内置函数](https://goframe.org/docs/core/gview-funcs-builtin)
+    - [模板函数-基础函数](https://goframe.org/docs/core/gview-funcs-index)
+    - [模板函数-自定义函数](https://goframe.org/docs/core/gview-funcs-custom)
+    - [模板引擎-模板函数](https://goframe.org/docs/core/gview-funcs)
+    - [模板引擎-模板变量](https://goframe.org/docs/core/gview-variable)
+    - [模板引擎-模板布局](https://goframe.org/docs/core/gview-layout)
+    - [模板引擎-模板标签](https://goframe.org/docs/core/gview-tags)
+    - [模板引擎-模板配置](https://goframe.org/docs/core/gview-config)
+    - [类型转换-Converter](https://goframe.org/docs/core/gconv-converter)
+    - [类型转换-基本类型](https://goframe.org/docs/core/gconv-basic)
+    - [类型转换-性能测试](https://goframe.org/docs/core/gconv-benchmark)
+    - [类型转换-自定义类型转换](https://goframe.org/docs/core/gconv-register-converter-func)
+    - [缓存管理-内存缓存](https://goframe.org/docs/core/gcache-memory)
+    - [缓存管理-接口设计](https://goframe.org/docs/core/gcache-interface)
+    - [缓存管理-方法介绍](https://goframe.org/docs/core/gcache-funcs)
+    - [调试模式](https://goframe.org/docs/core/debugging)
+    - [资源管理-使用示例](https://goframe.org/docs/core/gres-example)
+    - [资源管理-工具打包](https://goframe.org/docs/core/gres-pack-using-cli)
+    - [资源管理-方法介绍](https://goframe.org/docs/core/gres-funcs)
+    - [资源管理-方法打包](https://goframe.org/docs/core/gres-pack-using-funcs)
+    - [资源管理-最佳实践](https://goframe.org/docs/core/gres-practice)
+    - [配置管理-常用方法](https://goframe.org/docs/core/gcfg-funcs)
+    - [配置管理-AdapterContent](https://goframe.org/docs/core/gcfg-interface-adapter-content)
+    - [配置管理-AdapterFile](https://goframe.org/docs/core/gcfg-interface-adapter-file)
+    - [配置管理-接口化设计](https://goframe.org/docs/core/gcfg-interface)
+    - [配置管理-文件配置](https://goframe.org/docs/core/gcfg-file)
+    - [配置管理-配置对象](https://goframe.org/docs/core/gcfg-cfg)
+    - [配置管理-配置监听回调](https://goframe.org/docs/core/gcfg-watcher)
+    - [错误处理-其他特性](https://goframe.org/docs/core/gerror-other)
+    - [错误处理-国际化支持](https://goframe.org/docs/core/gerror-i18n)
+    - [错误处理-堆栈特性](https://goframe.org/docs/core/gerror-stack)
+    - [错误处理-常用方法](https://goframe.org/docs/core/gerror-funcs)
+    - [错误处理-性能测试](https://goframe.org/docs/core/gerror-benchmark)
+    - [错误处理-最佳实践](https://goframe.org/docs/core/gerror-practice)
+    - [错误处理-错误比较](https://goframe.org/docs/core/gerror-comparison)
+    - [错误处理-内置错误码](https://goframe.org/docs/core/gerror-code-builtin)
+    - [错误处理-错误码实现](https://goframe.org/docs/core/gerror-code-custom)
+    - [错误处理-错误码扩展](https://goframe.org/docs/core/gerror-code-extension)
+    - [错误处理-错误码接口](https://goframe.org/docs/core/gerror-code-interface)
+    - [错误处理-错误码使用](https://goframe.org/docs/core/gerror-code-example)
+    - [错误处理-错误码特性](https://goframe.org/docs/core/gerror-code)
+    - [全链路跟踪设计](https://goframe.org/docs/design/tracing)
+    - [全错误堆栈设计](https://goframe.org/docs/design/error-stack)
+    - [接口化与泛型设计](https://goframe.org/docs/design/interface-generic)
+    - [框架设计](https://goframe.org/docs/design)
+    - [模块化设计](https://goframe.org/docs/design/modular)
+    - [统一框架设计](https://goframe.org/docs/design/unified)
+    - [隐式与显式初始化](https://goframe.org/docs/design/initialization)
+    - [数组类型-garray](https://goframe.org/docs/components/container-garray)
+    - [数组类型-基本使用](https://goframe.org/docs/components/container-garray-example)
+    - [数组类型-方法介绍](https://goframe.org/docs/components/container-garray-funcs)
+    - [命令管理-gcmd](https://goframe.org/docs/components/os-gcmd)
+    - [构建信息-gbuild](https://goframe.org/docs/components/os-gbuild)
+    - [缓存管理-gcache](https://goframe.org/docs/components/os-gcache)
+    - [配置管理-gcfg](https://goframe.org/docs/components/os-gcfg)
+    - [组件列表](https://goframe.org/docs/components)
+    - [二进制编解码-gbinary](https://goframe.org/docs/components/encoding-gbinary)
+    - [压缩/解压-gcompress](https://goframe.org/docs/components/encoding-gcompress)
+    - [字符集转换-gcharset](https://goframe.org/docs/components/encoding-gcharset)
+    - [错误码接口-gcode](https://goframe.org/docs/components/error-gcode)
+    - [代理部署](https://goframe.org/docs/deploy/proxy)
+    - [容器部署](https://goframe.org/docs/deploy/container)
+    - [独立部署](https://goframe.org/docs/deploy/standalone)
+    - [项目部署](https://goframe.org/docs/deploy)
+    - [MVC开发实例](https://goframe.org/docs/practices/mvc-demo-chat)
+    - [快速开发示例](https://goframe.org/docs/practices/quick-demo)
+
+- [02-11 10:55](https://github.com/gogf/gf-site/commit/0c83db0d4add08819d650c57b9cffc7aca1cf368) - [hailaz] - docs: 添加 Go 1.26 发布说明文档 (#312)
+
+- [02-11 09:58](https://github.com/gogf/gf-site/commit/8fa04f0a00d4d241c7e4cbe618795d0dcebf8af2) - [hailaz] - fix: 修复重复图片问题 (#311)
+    - [Warm Coffee☕️](https://goframe.org/supportus/donate)
+    - [技术交流群](https://goframe.org/share/group)
+    - [社区投稿](https://goframe.org/articles)
+
+- [02-09 15:03](https://github.com/gogf/gf-site/commit/c439fb2c3c4dbffed40d10f05df4989e40e6cc9a) - [John] - docs update
+    - [工程目录设计🔥](https://goframe.org/docs/design/project-structure)
+    - [基本介绍](https://goframe.org/quick/scaffold-index)
+    - [项目启动](https://goframe.org/quick/scaffold-boost)
+
+- [01-30 15:29](https://github.com/gogf/gf-site/commit/168e28776e1a6e78a55d804314000f2e8ff7146f) - [John] - add notSkillReference frontmatter for some docs
+    - [其他资料](https://goframe.org/docs/other)
+    - [Go Module](https://goframe.org/docs/install-go/go-module)
+    - [准备开发环境](https://goframe.org/docs/install-go)
+    - [开发环境配置](https://goframe.org/docs/install-go/config-env)
+    - [环境安装](https://goframe.org/docs/install-go/index)
+    - [私有依赖管理](https://goframe.org/docs/install-go/private-go-module)
+    - [如何从v1愉快升级到v2](https://goframe.org/docs/other/happy-upgrading-from-v1-to-v2)
+    - [格式化打印占位符](https://goframe.org/docs/other/printing-format)
+    - [附录：系统信号列表](https://goframe.org/docs/other/system-signals)
+    - [Context共享变量](https://goframe.org/docs/design/context-variable)
+    - [全链路跟踪设计](https://goframe.org/docs/design/tracing)
+    - [全错误堆栈设计](https://goframe.org/docs/design/error-stack)
+    - [DAO-工程痛点及改进](https://goframe.org/docs/design/project-dao-improvement)
+    - [DAO-组件痛点及改进](https://goframe.org/docs/design/project-dao-pain)
+    - [工程开发设计(🔥重点🔥)](https://goframe.org/docs/design/project)
+    - [数据模型与业务模型](https://goframe.org/docs/design/project-models)
+    - [结构化编程设计](https://goframe.org/docs/design/project-struct-parameter)
+    - [接口化与泛型设计](https://goframe.org/docs/design/interface-generic)
+    - [框架设计](https://goframe.org/docs/design)
+    - [模块化设计](https://goframe.org/docs/design/modular)
+    - [统一框架设计](https://goframe.org/docs/design/unified)
+    - [隐式与显式初始化](https://goframe.org/docs/design/initialization)
+    - [NoSQL Redis](https://goframe.org/docs/components/contrib-nosql-redis)
+    - [Redis-高级特性](https://goframe.org/docs/components/contrib-nosql-redis-conn)
+    - [Redis-使用示例](https://goframe.org/docs/components/contrib-nosql-redis-example)
+    - [Redis-命令交互](https://goframe.org/docs/components/contrib-nosql-redis-do-and-serialization)
+    - [Redis-接口化设计](https://goframe.org/docs/components/contrib-nosql-redis-interface)
+    - [Redis-配置管理](https://goframe.org/docs/components/contrib-nosql-redis-config)
+    - [分页管理-gpage](https://goframe.org/docs/components/util-gpage)
+    - [Redis客户端-gredis](https://goframe.org/docs/components/database-gredis)
+    - [数据库ORM-gdb](https://goframe.org/docs/components/database-gdb)
+    - [组件列表](https://goframe.org/docs/components)
+    - [写在最前](https://goframe.org/preface)
+
+- [01-29 13:36](https://github.com/gogf/gf-site/commit/a1be77e24b2e1d8615666b50d396c9bd632dcbb1) - [John] - articles updates
+
+- [01-28 17:24](https://github.com/gogf/gf-site/commit/a49c6915e1ffee10809752c4678f970956e5874e) - [John] - release v2.10.0 updates
+    - [v2.10 2026-01-28](https://goframe.org/release/v2.10.0)
+
+- [01-27 10:27](https://github.com/gogf/gf-site/commit/523c96e0a6ab42c6be9d61a03bf4a90b6ed68c45) - [John Guo] - new version v2.10.0 (#301)
+    - [分页管理](https://goframe.org/docs/web/paging)
+    - [请求输入-参数处理](https://goframe.org/docs/web/request-parameters)
+    - [数据规范-gen dao](https://goframe.org/docs/cli/gen-dao)
+    - [ORM使用配置-配置文件](https://goframe.org/docs/core/gdb-config-file)
+    - [ORM使用配置-配置方法](https://goframe.org/docs/core/gdb-config-funcs)
+    - [ORM链式操作-悲观锁 & 乐观锁](https://goframe.org/docs/core/gdb-chaining-locks)
+    - [数据校验-校验规则](https://goframe.org/docs/core/gvalid-rules)
+    - [类型转换-Scan转换](https://goframe.org/docs/core/gconv-scan)
+    - [配置管理-Loader加载器](https://goframe.org/docs/core/gcfg-loader)
+    - [配置管理-配置监听回调](https://goframe.org/docs/core/gcfg-watcher)
+    - [错误处理-其他特性](https://goframe.org/docs/core/gerror-other)
+    - [错误处理-国际化支持](https://goframe.org/docs/core/gerror-i18n)
+    - [错误处理-性能测试](https://goframe.org/docs/core/gerror-benchmark)
+    - [错误处理-最佳实践](https://goframe.org/docs/core/gerror-practice)
+    - [AES算法-gaes](https://goframe.org/docs/components/crypto-gaes)
+    - [CRC32算法-gcrc32](https://goframe.org/docs/components/crypto-gcrc32)
+    - [DES算法-gdes](https://goframe.org/docs/components/crypto-gdes)
+    - [MD5算法-gmd5](https://goframe.org/docs/components/crypto-gmd5)
+    - [RSA算法-grsa](https://goframe.org/docs/components/crypto-grsa)
+    - [SHA1算法-gsha1](https://goframe.org/docs/components/crypto-gsha1)
+    - [SHA256算法-gsha256](https://goframe.org/docs/components/crypto-gsha256)
+    - [分页管理-gpage](https://goframe.org/docs/components/util-gpage)
+    - [字典类型-gmap](https://goframe.org/docs/components/container-gmap)
+    - [字典类型-基本使用](https://goframe.org/docs/components/container-gmap-example)
+    - [字典类型-方法介绍](https://goframe.org/docs/components/container-gmap-funcs)
+    - [对象复用-gpool](https://goframe.org/docs/components/container-gpool)
+    - [对象复用-基本使用](https://goframe.org/docs/components/container-gpool-example)
+    - [并发安全环-gring](https://goframe.org/docs/components/container-gring)
+    - [并发安全环-基本使用](https://goframe.org/docs/components/container-gring-example)
+    - [并发安全环-方法介绍](https://goframe.org/docs/components/container-gring-funcs)
+    - [数组类型-garray](https://goframe.org/docs/components/container-garray)
+    - [数组类型-基本使用](https://goframe.org/docs/components/container-garray-example)
+    - [树形类型-gtree](https://goframe.org/docs/components/container-gtree)
+    - [树形类型-基本使用](https://goframe.org/docs/components/container-gtree-example)
+    - [树形类型-方法介绍](https://goframe.org/docs/components/container-gtree-funcs)
+    - [链表类型-glist](https://goframe.org/docs/components/container-glist)
+    - [链表类型-基本使用](https://goframe.org/docs/components/container-glist-example)
+    - [队列类型-gqueue](https://goframe.org/docs/components/container-gqueue)
+    - [队列类型-基本使用](https://goframe.org/docs/components/container-gqueue-example)
+    - [集合类型-gset](https://goframe.org/docs/components/container-gset)
+    - [集合类型-基本使用](https://goframe.org/docs/components/container-gset-example)
+    - [文件管理-gfile](https://goframe.org/docs/components/os-gfile)
+    - [v2.1 2022-06-22](https://goframe.org/release/v2.1.0)
+    - [v2.10 2026-01-28](https://goframe.org/release/v2.10.0)
+
+- [01-26 17:24](https://github.com/gogf/gf-site/commit/962300efb33358fd225f37687cb789326bbe32f1) - [hailaz] - fix: Redis-使用示例.md (#299)
+    - [Redis-使用示例](https://goframe.org/docs/components/contrib-nosql-redis-example)
+
+- [01-26 11:52](https://github.com/gogf/gf-site/commit/6dc1640f740ce1fef58448a7400a91cf86dae5ca) - [John Guo] - Revert "docs(container): 添加 NilChecker 与 typed nil 支持文档 (#295)" (#297)
+    - [ORM查询-AllAndCount](https://goframe.org/docs/core/gdb-chaining-query-all-and-count)
+    - [ORM查询-ScanAndCount](https://goframe.org/docs/core/gdb-chaining-query-scan-and-count)
+    - [ORM链式操作-查询缓存](https://goframe.org/docs/core/gdb-chaining-query-cache)
+    - [字典类型-gmap](https://goframe.org/docs/components/container-gmap)
+    - [字典类型-方法介绍](https://goframe.org/docs/components/container-gmap-funcs)
+    - [树形类型-gtree](https://goframe.org/docs/components/container-gtree)
+    - [树形类型-方法介绍](https://goframe.org/docs/components/container-gtree-funcs)
+    - [集合类型-gset](https://goframe.org/docs/components/container-gset)
+    - [集合类型-方法介绍](https://goframe.org/docs/components/container-gset-funcs)
+
+- [01-22 17:50](https://github.com/gogf/gf-site/commit/c1cf21b75411a74346c34f352d90f7d7f4817448) - [Lance Add] - docs(container): 添加 NilChecker 与 typed nil 支持文档 (#295)
+    - [ORM查询-AllAndCount](https://goframe.org/docs/core/gdb-chaining-query-all-and-count)
+    - [ORM查询-ScanAndCount](https://goframe.org/docs/core/gdb-chaining-query-scan-and-count)
+    - [ORM链式操作-查询缓存](https://goframe.org/docs/core/gdb-chaining-query-cache)
+    - [字典类型-gmap](https://goframe.org/docs/components/container-gmap)
+    - [字典类型-方法介绍](https://goframe.org/docs/components/container-gmap-funcs)
+    - [树形类型-gtree](https://goframe.org/docs/components/container-gtree)
+    - [树形类型-方法介绍](https://goframe.org/docs/components/container-gtree-funcs)
+    - [集合类型-gset](https://goframe.org/docs/components/container-gset)
+    - [集合类型-方法介绍](https://goframe.org/docs/components/container-gset-funcs)
+
+- [01-15 14:21](https://github.com/gogf/gf-site/commit/6b2c257e8c2413565dc9ff509a6e033786ed524f) - [Hunk Zhu] - Add UUID type support section to ORM FAQ (#293)
+    - [ORM常见问题](https://goframe.org/docs/core/gdb-faq)

@@ -1,3 +1,17 @@
+---
+title: "HTTPClient - Cookie"
+url: "https://goframe.org/en/docs/web/http-client-cookie"
+markdown_url: "https://goframe.org/en/docs/web/http-client-cookie.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / HTTPClient"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Customize the Cookie content sent to the server using the HTTP client in the GoFrame framework, mainly implemented through the SetCookie and SetCookieMap methods. Demonstrated with simple server and client examples on how to set and receive custom Cookie parameters, achieving personalized HTTP client requests."
+keywords: ["HTTPClient", "Custom Cookie", "GoFrame", "GoFrame Framework", "SetCookie", "SetCookieMap", "HTTP Client", "ghttp", "Cookie", "Server"]
+---
+
 # HTTPClient - Cookie
 
 When an HTTP client initiates a request, it can customize the `Cookie` content sent to the server. This feature is implemented using the `SetCookie*` related methods.
@@ -98,5 +112,3 @@ map[name:john score:100]
 ```
 
 As you can see, the server has received the custom `Cookie` parameters from the client.
-
-> Page: https://goframe.org/en/docs/web/http-client-cookie

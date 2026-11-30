@@ -1,3 +1,17 @@
+---
+title: "Registration - Function"
+url: "https://goframe.org/en/docs/web/router-registering-callback"
+markdown_url: "https://goframe.org/en/docs/web/router-registering-callback.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Routing / 路由管理-路由注册"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "In the GoFrame framework, route registration mainly explores the flexibility of function registration methods. Through examples, it demonstrates how to use package methods and object methods for route function registration and how to ensure concurrent safety. Examples include generating a simple 'Hello World' and calculating the total number of visits, implementing access count maintenance through the use of the concurrent-safe type gtype.Int."
+keywords: ["GoFrame", "GoFrame Framework", "Route Registration", "Function Registration", "Object Methods", "Package Methods", "ghttp", "Instantiated Methods", "Concurrent Safety", "Framework Examples"]
+---
+
 # Registration - Function
 
 ## Function Registration
@@ -98,5 +112,3 @@ func main() {
 ```
 
 This example achieves the same effect as Example 1, but we use an object to encapsulate the variables needed for business logic, registering the corresponding object methods flexibly through route function registration.
-
-> Page: https://goframe.org/en/docs/web/router-registering-callback

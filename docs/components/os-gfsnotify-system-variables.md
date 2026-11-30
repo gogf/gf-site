@@ -1,3 +1,17 @@
+---
+title: "文件监控-系统参数"
+url: "https://goframe.org/docs/components/os-gfsnotify-system-variables"
+markdown_url: "https://goframe.org/docs/components/os-gfsnotify-system-variables.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关 / 文件监控-gfsnotify"
+published: "2024-11-13"
+updated: "2024-11-13"
+description: "在Linux系统下gfsnotify模块通过inotify特性实现文件和目录监控，受限于系统内核参数如fs.inotify.max_user_instances和fs.inotify.max_user_watches，通过命令行可以查看和修改这些参数以适应不同的监控需求。"
+keywords: ["GoFrame", "GoFrame框架", "gfsnotify", "文件监控", "inotify", "系统参数", "linux", "监控实例", "用户实例限制", "文件队列大小"]
+---
+
 # 文件监控-系统参数
 
 ## 系统参数影响
@@ -28,5 +42,3 @@ fs.inotify.max_user_instances=1024
 ```bash
 sudo sysctl -p
 ```
-
-> 页面: https://goframe.org/docs/components/os-gfsnotify-system-variables

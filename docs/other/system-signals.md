@@ -1,3 +1,17 @@
+---
+title: "附录：系统信号列表"
+url: "https://goframe.org/docs/other/system-signals"
+markdown_url: "https://goframe.org/docs/other/system-signals.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "其他资料"
+category: "其他资料"
+published: "2024-10-21"
+updated: "2026-01-30"
+description: "列举了Linux和Windows系统中的常见信号及其含义，包括如何处理这些信号。特别是对于开发者，理解各个信号的作用和反应机制是至关重要的，尤其是在使用GoFrame框架进行编程时。本文提供了一个方便的参考，可帮助快速定位并理解信号的用途。"
+keywords: ["系统信号", "Linux信号", "Windows信号", "信号处理", "SIGHUP", "SIGINT", "SIGTERM", "GoFrame", "信号编程", "信号列表"]
+---
+
 # 附录：系统信号列表
 
 ## Linux
@@ -53,5 +67,3 @@
 | **`SIGINT`** | Ctrl+C 信号 |
 | **`SIGSEGV`** | 非法存储区访问 |
 | **`SIGTERM`** | 终止请求 |
-
-> 页面: https://goframe.org/docs/other/system-signals

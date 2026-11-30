@@ -1,3 +1,17 @@
+---
+title: "TCP Object - Package"
+url: "https://goframe.org/en/docs/components/network-gtcp-conn-package"
+markdown_url: "https://goframe.org/en/docs/components/network-gtcp-conn-package.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Networking / TCP组件 / TCP组件-连接对象"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Solve the TCP message protocol's sticky packet problem using the gtcp module and its packaging and unpacking features. By using GoFrame's simple lightweight data interaction protocol, developers can more easily engage in message package interaction without worrying about the complexities of packaging and unpacking. Additionally, the documentation provides several examples to help developers better understand and implement message transmission with custom data structures."
+keywords: ["TCP", "Sticky Packet", "gtcp", "GoFrame", "Data Protocol", "Pack and Unpack", "Message Package", "Network Communication", "Simple Protocol", "Message Interaction"]
+---
+
 # TCP Object - Package
 
 `gtcp` provides many convenient native methods for connecting and operating data. However, in most application scenarios, developers need to design their own data structures and perform packaging/unpacking. Since the `TCP` message protocol does not have message boundary protection, sticky packets can easily occur in complex network communication environments. Therefore, `gtcp` also provides a simple data protocol, making it easy for developers to interact with message packages without worrying about processing details, including packaging/unpacking, as all these complex logics have been handled by `gtcp`.
@@ -14,11 +28,9 @@ Data Length (16bit) | Data Field (variable length)
 2. Data Field: Variable length. With data length, the maximum data length cannot exceed `0xFFFF = 65535 bytes = 64 KB`;
 
 The simple protocol is implemented by `gtcp`. If both the client's and server's developers use the `gtcp` module for communication, then there is no need to worry about protocol implementation, and they can focus on implementing/enclosing the `Data` field. If interfacing with other development languages is involved, it only requires implementation according to this protocol, as the simple protocol is very lightweight, leading to low interfacing costs.
-
-**Tip**
-
+:::tip
 The Data field can also be empty, meaning no length at all.
-
+:::
 ## Operation Methods
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp](https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp)
@@ -107,11 +119,9 @@ receive: [51]
 In most scenarios, we need to customize the data structure for the messages sent. Developers can use the `Data` field to transmit any message content.
 
 Below is a simple example of a custom data structure for a client to report the current memory and CPU usage of the host node. In this example, the `Data` field uses `JSON` data format for customization, making data encoding/decoding easier.
-
-**Tip**
-
+:::tip
 In practical scenarios, developers often need to customize package parsing protocols or adopt more general `protobuf` binary package encapsulation/parsing protocols.
-
+:::
 1. `types/types.go`
 
 Data structure definition.
@@ -232,5 +242,3 @@ func main() {
        2019-05-03 13:33:25.710 &{66.66 localhost map[eth1:114.114.10.11 etho:192.168.1.100] 15560320 16333788 1556861605}
        2019-05-03 13:33:25.710 client closed
      ```
-
-> Page: https://goframe.org/en/docs/components/network-gtcp-conn-package

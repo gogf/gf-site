@@ -1,3 +1,17 @@
+---
+title: "通用编解码-FAQ"
+url: "https://goframe.org/docs/components/encoding-gjson-faq"
+markdown_url: "https://goframe.org/docs/components/encoding-gjson-faq.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 编码解码 / 通用编解码-gjson"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在使用GoFrame框架处理JSON数据时可能遇到的大数字精度丢失问题，并提供了具体的解决方案示例代码。通过调整gjson选项，可以避免精度丢失，确保数据的准确性。同时，文中还提供了相关链接供进一步参考。"
+keywords: ["GoFrame", "GoFrame框架", "JSON", "编码", "解码", "大数字精度", "gjson", "Go语言", "FAQ", "问题解决"]
+---
+
 # 通用编解码-FAQ
 
 ## JSON中的大数字精度丢失问题
@@ -53,5 +67,3 @@ func main() {
 ### 相关连接
 
 - [https://github.com/gogf/gf/issues/1603](https://github.com/gogf/gf/issues/1603)
-
-> 页面: https://goframe.org/docs/components/encoding-gjson-faq

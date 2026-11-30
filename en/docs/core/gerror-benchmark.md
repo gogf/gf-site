@@ -1,3 +1,17 @@
+---
+title: "Error Handling - Performance"
+url: "https://goframe.org/en/docs/core/gerror-benchmark"
+markdown_url: "https://goframe.org/en/docs/core/gerror-benchmark.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Error Handling"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Covers benchmark performance testing for error handling using the GoFrame framework, providing performance comparison results of commonly used methods. These performance tests allow developers to better understand and optimize error handling efficiency in Go programming, thereby enhancing the overall performance of applications. Data is sourced from the open-source GoFrame project on GitHub, listing detailed performance results of different error handling methods under various configurations for developers' reference."
+keywords: ["GoFrame", "GoFrame framework", "error handling", "performance testing", "benchmark testing", "performance optimization", "Go language", "programming framework", "code efficiency", "Go development"]
+---
+
 # Error Handling - Performance
 
 Benchmark performance tests of commonly used methods: [https://github.com/gogf/gf/blob/master/errors/gerror/gerror\_z\_bench\_test.go](https://github.com/gogf/gf/blob/master/errors/gerror/gerror_z_bench_test.go)
@@ -19,5 +33,3 @@ Benchmark_NewCodeSkipf-4         1524495               779 ns/op             324
 Benchmark_WrapCode-4             1972147               603 ns/op             256 B/op          1 allocs/op
 Benchmark_WrapCodef-4            1651316               735 ns/op             324 B/op          3 allocs/op
 ```
-
-> Page: https://goframe.org/en/docs/core/gerror-benchmark

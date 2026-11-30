@@ -1,3 +1,17 @@
+---
+title: "Redis - Examples"
+url: "https://goframe.org/en/docs/components/contrib-nosql-redis-example"
+markdown_url: "https://goframe.org/en/docs/components/contrib-nosql-redis-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / NoSQL Redis"
+published: "2024-11-24"
+updated: "2026-01-26"
+description: "Examples of performing basic operations in Redis using the GoFrame framework, including Set/Get, SetEx, HSet/HGetAll, and HMSet/HMGet operations. These code examples demonstrate how to store and retrieve data through the Redis module of the GoFrame framework, suitable for beginners to learn how to implement Redis functions in the GoFrame framework environment. This example also reminds users that HMSET has been deprecated in Redis version 4.0.0 and above; HSET should be used."
+keywords: ["Redis example", "GoFrame framework", "NoSQL database", "Set operation", "Get operation", "SetEx operation", "HSet operation", "HMSet operation", "HGetAll operation", "HMGet operation"]
+---
+
 # Redis - Examples
 
 ## `Set/Get` Operation
@@ -187,5 +201,3 @@ After execution, terminal output:
 ```
 
 As per Redis 4.0.0, HMSET is considered deprecated. Please use HSET in new code.
-
-> Page: https://goframe.org/en/docs/components/contrib-nosql-redis-example

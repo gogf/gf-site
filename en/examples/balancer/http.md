@@ -1,4 +1,18 @@
-# HTTP Service
+---
+title: "HTTP Service"
+url: "https://goframe.org/en/examples/balancer/http"
+markdown_url: "https://goframe.org/en/examples/balancer/http.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / balancer / http"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates HTTP service load balancing implementation using GoFrame with etcd-based service registration and discovery. This example showcases client-side load balancing with round-robin strategy, automatic service discovery, and distributed request routing across multiple HTTP server instances. Features include service registration using etcd, dynamic service discovery, configurable load balancing strategies, and seamless integration with GoFrame's HTTP server and client components for building scalable microservices architectures."
+keywords: ["load balancer", "http", "service discovery", "goframe"]
+---
+
+# Load Balancer - HTTP Service Example
 
 Github Source: https://github.com/gogf/examples/tree/main/balancer/http
 
@@ -83,5 +97,3 @@ This example demonstrates how to implement HTTP service load balancing with `GoF
 - Round-robin load balancing is implemented for demonstration
 - The client automatically handles service discovery and load balancing
 - Multiple server instances can be started to demonstrate load distribution
-
-> Page: https://goframe.org/en/examples/balancer/http

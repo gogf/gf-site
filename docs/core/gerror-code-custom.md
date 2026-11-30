@@ -1,3 +1,17 @@
+---
+title: "错误处理-错误码实现"
+url: "https://goframe.org/docs/core/gerror-code-custom"
+markdown_url: "https://goframe.org/docs/core/gerror-code-custom.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 错误处理 / 错误处理-错误码特性"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细讲解`GoFrame`框架中如何自定义实现复杂的业务错误码。通过实现`gcode.Code`接口，定义包含`code`、`message`和自定义`detail`的错误码结构体`BizCode`。示例展示了如何定义业务错误码（如`CodeNotFound`、`CodeInternal`）并在中间件中使用，将HTTP状态码和自定义错误信息结合返回给客户端，实现灵活的错误处理机制。"
+keywords: ["GoFrame", "GoFrame框架", "错误处理", "错误码", "自定义错误码", "gcode", "业务错误码", "HttpCode", "中间件", "代码示例"]
+---
+
 # 错误处理-错误码实现
 
 当业务需要更复杂的错误码定义时，我们可以自定义实现业务的错误码，只需要实现`gcode.Code`相关的接口即可。
@@ -87,5 +101,3 @@ func ResponseHandler(r *ghttp.Request) {
     })
 }
 ```
-
-> 页面: https://goframe.org/docs/core/gerror-code-custom

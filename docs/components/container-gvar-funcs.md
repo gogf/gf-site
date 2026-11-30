@@ -1,9 +1,22 @@
+---
+title: "泛型类型-方法介绍"
+url: "https://goframe.org/docs/components/container-gvar-funcs"
+markdown_url: "https://goframe.org/docs/components/container-gvar-funcs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 泛型类型-gvar"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "GoFrame框架中的常用方法，包括创建新变量、克隆变量、设置变量、获取变量值等操作。通过示例代码讲解每个方法的使用方式，帮助用户更好地理解和应用这些方法。"
+keywords: ["方法介绍", "泛型类型", "GoFrame", "方法使用", "gvar包", "数据类型转换", "示例代码", "变量操作", "GoFrame框架", "GoFrame应用"]
+---
+
 # 泛型类型-方法介绍
 
-**提示**
-
+:::tip
 以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： [https://pkg.go.dev/github.com/gogf/gf/v2/container/gvar](https://pkg.go.dev/github.com/gogf/gf/v2/container/gvar)
-
+:::
 ### `New`
 
 - 说明：`New`创建并返回一个带有给定`value`的新 `Var`。可选参数 `safe`指定是否在并发安全中使用 `Var`,其默认值是`false`。
@@ -25,7 +38,6 @@ func ExampleVarNew() {
       // "400"
 }
 ```
-
 
 ### `Clone`
 
@@ -52,7 +64,6 @@ func ExampleVar_Clone() {
 }
 ```
 
-
 ### `Set`
 
 - 说明： `Set` 将 `v` 的值设置为 `value` 并返回`v`的旧值。
@@ -77,7 +88,6 @@ func ExampleVar_Set() {
 }
 ```
 
-
 ### `Val`
 
 - 说明：`Val`返回 `v` 的当前值，类型为 `interface{}`。
@@ -99,7 +109,6 @@ func ExampleVar_Val() {
       // float64(100)
 }
 ```
-
 
 ### `Interface`
 
@@ -123,7 +132,6 @@ func ExampleVar_Interface() {
 }
 ```
 
-
 ### `Bytes`
 
 - 说明：`Bytes`将`v`转换为字节数组。
@@ -145,7 +153,6 @@ func ExampleVar_Bytes() {
       // []byte(7) "GoFrame"
 }
 ```
-
 
 ### `String`
 
@@ -169,7 +176,6 @@ func ExampleVar_String() {
 }
 ```
 
-
 ### `Bool`
 
 - 说明：`Bool`将`v`转换为布尔值。
@@ -191,7 +197,6 @@ func ExampleVar_Bool() {
       // bool(true)
 }
 ```
-
 
 ### `Int`
 
@@ -215,7 +220,6 @@ func ExampleVar_Int() {
 }
 ```
 
-
 ### `Uint`
 
 - 说明： `Uint` 将 `v` 转换为无符号整型。
@@ -237,7 +241,6 @@ func ExampleVar_Uint() {
       // uint(1000)
 }
 ```
-
 
 ### `Float32`
 
@@ -261,7 +264,6 @@ func ExampleVar_Float32() {
 }
 ```
 
-
 ### `Float64`
 
 - 说明： `Float64` 将 `v` 转换为 `64位` 浮点型。
@@ -283,7 +285,6 @@ func ExampleVar_Float64() {
       // float64(100)
 }
 ```
-
 
 ### `Time`
 
@@ -307,7 +308,6 @@ func ExampleVar_Time() {
 }
 ```
 
-
 ### `GTime`
 
 - 说明： `G``Time` 将 `v` 转换为 `*gtime.Time`。参数`format`用`gtime` 指定时间字符串的格式，例如： `Y-m-d H:i:s`。
@@ -330,7 +330,6 @@ func ExampleVar_GTime() {
 }
 ```
 
-
 ### `Duration`
 
 - 说明： `Duration`将 `v` 转换为 `time.Duration`。如果 `v` 的值是字符串，那么它使用 `time.ParseDuration`进行转换。
@@ -352,7 +351,6 @@ func ExampleVar_Duration() {
       // time.Duration(4) "5m0s"
 }
 ```
-
 
 ### `MarshalJSON`
 
@@ -385,7 +383,6 @@ func ExampleVar_MarshalJSON() {
       // []byte(42) "{"code":"0001","count":10,"name":"Golang"}"
 }
 ```
-
 
 ### `UnmarshalJSON`
 
@@ -420,7 +417,6 @@ func ExampleVar_UnmarshalJSON() {
 }
 ```
 
-
 ### `UnmarshalValue`
 
 - 说明：`UnmarshalValue`是一个接口实现，它为 `Var` 设置任何类型的值。
@@ -453,7 +449,6 @@ func ExampleVar_UnmarshalValue() {
 }
 ```
 
-
 ### `IsNil`
 
 - 说明：`IsNil`判断 `v` 是否为 `nil`，为 `nil` 返回 `true`，反之返回 `false`。
@@ -482,7 +477,6 @@ func ExampleVar_IsNil() {
 }
 ```
 
-
 ### `IsEmpty`
 
 - 说明：`IsEmpty` 判断 `v` 是否为空，为空返回 `true`，反之返回 `false`。
@@ -509,7 +503,6 @@ func ExampleVar_IsEmpty() {
       // false
 }
 ```
-
 
 ### `IsInt`
 
@@ -538,7 +531,6 @@ func ExampleVar_IsInt() {
 }
 ```
 
-
 ### `IsUint`
 
 - 说明： `IsUint`判断 `v` 是否为 `uint` 类型，如果是 `uint` 类型返回 `true`，反之返回 `false`。
@@ -563,7 +555,6 @@ func ExampleVar_IsUint() {
       // false
 }
 ```
-
 
 ### `IsFloat`
 
@@ -590,7 +581,6 @@ func ExampleVar_IsFloat() {
 }
 ```
 
-
 ### `IsSlice`
 
 - 说明：`IsSlice` 判断 `v` 是否为切片类型，如果是 `slice` 类型返回 `true`，反之返回 `false`。
@@ -613,7 +603,6 @@ func ExampleVar_IsSlice() {
       // true
 }
 ```
-
 
 ### `IsMap`
 
@@ -639,7 +628,6 @@ func ExampleVar_IsMap() {
       // false
 }
 ```
-
 
 ### `IsStruct`
 
@@ -670,7 +658,6 @@ func ExampleVar_IsStruct() {
 }
 ```
 
-
 ### `ListItemValues`
 
 - 说明：`ListItemValues`用键 `key` 检索并返回所有项结构/映射的元素。注意，参数 `list` 应该是切片类型，其中包含`map`或`struct`的元素，否则它会返回一个空切片。
@@ -699,7 +686,6 @@ func ExampleVar_ListItemValues() {
       // [100 0 <nil>]
 }
 ```
-
 
 ### `ListItemValuesUnique`
 
@@ -732,7 +718,6 @@ func ExampleVar_ListItemValuesUnique() {
       // [100 <nil>]
 }
 ```
-
 
 ### `Struct`
 
@@ -769,7 +754,6 @@ func ExampleVar_Struct() {
       // }
 }
 ```
-
 
 ### `Structs`
 
@@ -820,7 +804,6 @@ func ExampleVar_Structs() {
 }
 ```
 
-
 ### `Ints`
 
 - 说明：`Ints`将 `v` 转换为 `[]int`。
@@ -846,7 +829,6 @@ func ExampleVar_Ints() {
       // [1 2 3 4 5]
 }
 ```
-
 
 ### `Int64s`
 
@@ -874,7 +856,6 @@ func ExampleVar_Int64s() {
 }
 ```
 
-
 ### `Uints`
 
 - 说明： `Uints`将 `v` 转换为`[]uint`。
@@ -899,7 +880,6 @@ func ExampleVar_Uints() {
       // [1 2 3 4 5]
 }
 ```
-
 
 ### `Uint64s`
 
@@ -927,7 +907,6 @@ func ExampleVar_Uint64s() {
 }
 ```
 
-
 ### `Floats`
 
 - 说明： `Floats``Float64s`的别名。
@@ -953,7 +932,6 @@ func ExampleVar_Floats() {
       // [1 2 3 4 5]
 }
 ```
-
 
 ### `Float64s`
 
@@ -981,7 +959,6 @@ func ExampleVar_Float64s() {
 }
 ```
 
-
 ### `Float32s`
 
 - 说明： `Float32s`将 `v` 转换为 `[]float32`。
@@ -1008,7 +985,6 @@ func ExampleVar_Float32s() {
 }
 ```
 
-
 ### `Strings`
 
 - 说明： `Strings`将 `v` 转换为`[]string`。
@@ -1033,7 +1009,6 @@ func ExampleVar_Strings() {
       // [GoFrame Golang]
 }
 ```
-
 
 ### `Interfaces`
 
@@ -1061,7 +1036,6 @@ func ExampleVar_Interfaces() {
 }
 ```
 
-
 ### `Slice`
 
 - 说明： `Slice``Interfaces` 的别名。
@@ -1088,7 +1062,6 @@ func ExampleVar_Slice() {
 }
 ```
 
-
 ### `Array`
 
 - 说明： `Array``Interfaces` 的别名。
@@ -1113,7 +1086,6 @@ func ExampleVar_Array() {
       // [GoFrame Golang]
 }
 ```
-
 
 ### `Vars`
 
@@ -1140,7 +1112,6 @@ func ExampleVar_Vars() {
       // [GoFrame Golang]
 }
 ```
-
 
 ### `Map`
 
@@ -1169,7 +1140,6 @@ func ExampleVar_Map() {
 }
 ```
 
-
 ### `MapStrAny`
 
 - 说明： `MapStrAny`类似于 `Map` 函数，但是实现了 `MapStrAny` 接口。
@@ -1196,7 +1166,6 @@ func ExampleVar_MapStrAny() {
       // 100 1
 }
 ```
-
 
 ### `MapStrStr`
 
@@ -1225,7 +1194,6 @@ func ExampleVar_MapStrStr() {
 }
 ```
 
-
 ### `MapStrVar`
 
 - 说明： `MapStrVar`将 `v` 转换为 `map[string]*Var`。
@@ -1252,7 +1220,6 @@ func ExampleVar_MapStrVar() {
       // 10000
 }
 ```
-
 
 ### `MapDeep`
 
@@ -1282,7 +1249,6 @@ func ExampleVar_MapDeep() {
 }
 ```
 
-
 ### `MapStrStrDeep`
 
 - 说明： `MapStrStrDeep`将 `v` 递归转换为 `map[string]string`。
@@ -1310,7 +1276,6 @@ func ExampleVar_MapStrStrDeep() {
       // {"id":1,"price":100}
 }
 ```
-
 
 ### `MapStrVarDeep`
 
@@ -1340,7 +1305,6 @@ func ExampleVar_MapStrVarDeep() {
 }
 ```
 
-
 ### `Maps`
 
 - 说明： `Maps`将 `v` 转换为 `map[string]interface{}`。
@@ -1362,7 +1326,6 @@ func ExampleVar_Maps() {
       // []map[string]interface {}{map[string]interface {}{"0":100, "1":200}, map[string]interface {}{"0":300, "1":400}}
 }
 ```
-
 
 ### `MapsDeep`
 
@@ -1391,7 +1354,6 @@ func ExampleVar_MapsDeep() {
       // []map[string]interface {}{map[string]interface {}{"product":map[string]interface {}{"id":1, "price":100}}, map[string]interface {}{"product":map[string]interface {}{"id":2, "price":200}}}
 }
 ```
-
 
 ### `MapToMap`
 
@@ -1423,7 +1385,6 @@ func ExampleVar_MapToMap() {
       // map[string]string{"0":"100", "1":"200"}
 }
 ```
-
 
 ### `MapToMaps`
 
@@ -1457,7 +1418,6 @@ func ExampleVar_MapToMaps() {
 }
 ```
 
-
 ### `MapToMapsDeep`
 
 - 说明： `MapToMaps`将 `v` 递归地转换为`pointer`指定的 `map` 类型，`mapping` 为指定的映射规则。
@@ -1487,7 +1447,6 @@ func ExampleVar_MapToMapDeep() {
       // map[string]interface {}{"product":map[string]interface {}{"id":1, "price":100}}
 }
 ```
-
 
 ### `Scan`
 
@@ -1532,5 +1491,3 @@ func ExampleVar_Scan() {
       // }
 }
 ```
-
-> 页面: https://goframe.org/docs/components/container-gvar-funcs

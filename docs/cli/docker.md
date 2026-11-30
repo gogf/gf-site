@@ -1,9 +1,22 @@
+---
+title: "镜像编译-docker"
+url: "https://goframe.org/docs/cli/docker"
+markdown_url: "https://goframe.org/docs/cli/docker.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "开发工具"
+category: "开发工具"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "GoFrame提供的gf docker命令用于将Go项目编译并打包成Docker镜像。该命令支持自动执行二进制编译、镜像构建和推送等操作，支持通过命令行参数或配置文件管理构建选项。从v2.5版本起，推荐使用Makefile脚本组合gf build、gf gen enums、gf docker等命令，提供更灵活的镜像构建方案。"
+keywords: ["GoFrame框架", "Docker镜像编译", "gf docker", "Makefile构建", "二进制构建", "gf build", "gf gen enums", "命令组合", "自动推送", "配置文件管理"]
+---
+
 # 镜像编译-docker
 
-**提示**
-
+:::tip
 从 `v2.5` 版本开始，为提高命令解耦性，`gf docker` 命令默认不再执行二进制编译。推荐使用 `Makefile` 构建脚本组合 `gf build`、`gf gen enums`、`gf docker` 等命令（工程项目中提供了 `make build`、`make enums`、`make docker` 命令），这种方式更灵活且易于维护。
-
+:::
 ## 使用方式
 
 ```text
@@ -114,5 +127,3 @@ gfcli:
     tagPrefixes:
     - ccr.ccs.tencentyun.com/cdb.khaos.eros
 ```
-
-> 页面: https://goframe.org/docs/cli/docker

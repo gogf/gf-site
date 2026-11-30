@@ -1,3 +1,17 @@
+---
+title: "Model Query - Scan"
+url: "https://goframe.org/en/docs/core/gdb-chaining-query-scan"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-query-scan.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作 / ORM链式操作-数据查询"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Techniques for using the Scan method for ORM queries in the GoFrame framework, mainly including how to convert query results to struct objects and struct arrays. Illustrated with example code demonstrating the usage of the Scan method, such as converting a single record to a struct object and multiple records to a struct array, helping users effectively handle database query results."
+keywords: ["GoFrame", "GoFrame framework", "ORM query", "Scan method", "struct conversion", "struct array", "gdb", "query result", "struct object", "Go framework"]
+---
+
 # Model Query - Scan
 
 The `Scan` method supports converting query results into a struct or struct array. The `Scan` method will automatically identify the type of conversion to execute based on the given parameter type.
@@ -49,5 +63,3 @@ Or
 var users []*User
 g.Model("user").Scan(&users)
 ```
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-query-scan

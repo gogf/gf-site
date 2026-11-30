@@ -1,4 +1,18 @@
-# MVC Demo Chat
+---
+title: "MVC Demo Chat"
+url: "https://goframe.org/en/docs/practices/mvc-demo-chat"
+markdown_url: "https://goframe.org/en/docs/practices/mvc-demo-chat.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / practices / mvc-demo-chat"
+published: "2026-02-11"
+updated: "2026-02-11"
+description: "Real-time chat application built with GoFrame v2.10.0 MVC pattern, featuring WebSocket communication, session management, HTML template rendering, unique nickname validation, and message throttling."
+keywords: ["GoFrame", "MVC Pattern", "WebSocket", "Real-time Chat", "Session Management", "Template Engine", "HTML Rendering", "WebSocket Chat", "Message Broadcasting", "Nickname Validation", "Rate Limiting", "Message Throttling", "Concurrent Safe", "Cache Management", "Frontend Backend Integration", "Full Stack Application", "Go Web Framework", "Interactive Application", "User Management", "Live Communication"]
+---
+
+# MVC Project Demo
 
 Github Source: https://github.com/gogf/examples/tree/main/practices/mvc-demo-chat
 
@@ -288,5 +302,3 @@ The application uses static resources served from `resource/public/`:
 - **JavaScript**: WebSocket client logic and DOM manipulation
 - **Images**: Icons and avatars
 - **Plugins**: Third-party frontend libraries
-
-> Page: https://goframe.org/en/docs/practices/mvc-demo-chat

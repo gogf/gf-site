@@ -1,3 +1,17 @@
+---
+title: "Utility Functions"
+url: "https://goframe.org/en/docs/components/util-gutil"
+markdown_url: "https://goframe.org/en/docs/components/util-gutil.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Utilities"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The gutil component is a module in the GoFrame framework used to encapsulate commonly used development utility methods. It provides a series of convenient functions to support friendly output of data structures, such as Dump and DumpWithType. Developers can introduce the gutil component through the GitHub repository to improve Go language project development efficiency."
+keywords: ["GoFrame", "GoFrame Framework", "gutil", "utility methods", "Go language", "development components", "data formatting", "API documentation", "Dump function", "DumpWithType"]
+---
+
 # Utility Functions
 
 ## Introduction
@@ -95,7 +109,6 @@ func main() {
 ]
 ```
 
-
 ### `DumpWithType`
 
 - Description: `DumpWithType` is similar to `Dump` but includes type information.
@@ -175,7 +188,6 @@ func main() {
 ]
 ```
 
-
 ### `DumpTo`
 
 - Description: `DumpTo` writes `value` to `writer` in a customized output format.
@@ -242,5 +254,3 @@ I'm Start!
 }
 I'm End!
 ```
-
-> Page: https://goframe.org/en/docs/components/util-gutil

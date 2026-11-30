@@ -1,4 +1,18 @@
-# gRPC项目示例
+---
+title: "gRPC项目示例"
+url: "https://goframe.org/examples/practices/user-grpc-service"
+markdown_url: "https://goframe.org/examples/practices/user-grpc-service.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / practices / user-grpc-service"
+published: "2026-02-11"
+updated: "2026-02-11"
+description: "演示基于gRPC的用户管理微服务，包含用户增删改查操作。展示Protocol Buffers协议定义、MySQL数据库集成、DAO模式数据访问、Service层业务逻辑封装等特性。适合学习GoFrame框架构建gRPC微服务和掌握微服务架构的开发者。"
+keywords: ["grpc", "用户", "服务", "crud", "mysql", "dao", "goframe", "微服务", "protobuf", "数据库", "用户管理", "认证", "接口", "后端服务", "web服务", "依赖注入", "业务逻辑", "数据访问", "模型", "实体"]
+---
+
+# 用户 gRPC 服务实践
 
 Github Source: https://github.com/gogf/examples/tree/main/practices/user-grpc-service
 
@@ -354,5 +368,3 @@ make deploy
 - 服务默认使用端口`8000`
 - `Protocol Buffer`文件位于`manifest/protobuf`
 - `SQL Schema`位于`manifest/sql/create.sql`
-
-> 页面: https://goframe.org/examples/practices/user-grpc-service

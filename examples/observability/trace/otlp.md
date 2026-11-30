@@ -1,4 +1,18 @@
-# OpenTelemetry示例
+---
+title: "OpenTelemetry示例"
+url: "https://goframe.org/examples/observability/trace/otlp"
+markdown_url: "https://goframe.org/examples/observability/trace/otlp.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / observability / trace / otlp"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "演示在GoFrame中使用OTLP协议通过gRPC和HTTP导出器实现全面的OpenTelemetry链路跟踪数据导出方法。本示例展示了用于trace导出的OTLP（OpenTelemetry协议）配置、gRPC和HTTP导出器的设置与比较、trace数据的序列化和传输、连接管理和重试逻辑、批处理和性能优化、以及与OpenTelemetry收集器的集成。主要功能包括:灵活的导出器配置、高效的trace数据传输、自动批处理和压缩、错误处理和重试机制、生产级导出模式、协议选择指导。非常适合实现生产trace导出、选择合适的导出协议、优化trace数据传输、确保可靠的trace交付、以及构建符合OpenTelemetry标准的企业级可观测性基础设施。通过本示例可以学习OTLP协议的使用、导出器选型、以及构建高效的trace数据导出系统。"
+keywords: ["链路跟踪", "otlp", "grpc", "http", "goframe"]
+---
+
+# OpenTelemetry链路跟踪示例
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/trace/otlp
 
@@ -157,5 +171,3 @@ Github Source: https://github.com/gogf/examples/tree/main/observability/trace/ot
        path        = "adapt_******_******/api/otlp/traces"
    )
    ```
-
-> 页面: https://goframe.org/examples/observability/trace/otlp

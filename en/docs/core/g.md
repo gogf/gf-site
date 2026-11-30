@@ -1,11 +1,23 @@
+---
+title: "Objects"
+url: "https://goframe.org/en/docs/core/g"
+markdown_url: "https://goframe.org/en/docs/core/g.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The GoFrame framework provides a series of commonly used data types and object acquisition methods. Through the g module, it is easy to obtain commonly used objects, including HTTP client, data validation, configuration management, log management, template engine, WEB server, database ORM, Redis client, etc., to achieve simple and efficient object management to meet the needs of different application scenarios."
+keywords: ["GoFrame", "Object Management", "Data Types", "Common Objects", "Singleton Pattern", "Configuration Management", "Log Management", "Template Engine", "WEB Server", "Redis Client"]
+---
+
 # Objects
 
 The `GoFrame` framework encapsulates some commonly used data types and object acquisition methods, which can be obtained through the `g.*` method.
-
-**Tip**
-
+:::tip
 `g` is a highly coupled module aimed at providing convenience to developers when frequently using certain types/objects.
-
+:::
 **Usage:**
 
 ```go
@@ -72,11 +84,9 @@ type (
 ## Common Objects
 
 Common objects are often managed through the `singleton pattern`, where specific object instances can be obtained according to different singleton names, and corresponding configuration items in the configuration file will be automatically retrieved during object initialization. For specific configuration items, please refer to the respective object's chapter introduction.
-
-**Info**
-
+:::info
 Note: During runtime, every time a singleton object is obtained through the `g` module, there will be an internal global lock mechanism to ensure concurrent safety of operations and data. In theory, there may be lock competition in scenarios with high concurrency, but in most business scenarios, developers do not need to overly worry about the performance loss caused by lock competition. Additionally, developers can also save the obtained singleton objects into internal variables of specific modules for reuse, thereby avoiding runtime lock competition situations.
-
+:::
 ### `HTTP` Client Object
 
 ```go
@@ -194,5 +204,3 @@ func Res(name ...string) *gres.Resource
 ```go
 func I18n(name ...string) *gi18n.Manager
 ```
-
-> Page: https://goframe.org/en/docs/core/g

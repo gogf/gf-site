@@ -1,3 +1,17 @@
+---
+title: "ORM Transaction - Nested"
+url: "https://goframe.org/en/docs/core/gdb-transaction-nested"
+markdown_url: "https://goframe.org/en/docs/core/gdb-transaction-nested.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM事务处理"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using the ORM functionality in the GoFrame framework to handle nested transactions. The article explains in detail the basic principles, methods, and log information of nested transactions, provides examples of regular operations and closure operations, and points out potential issues. Finally, a reference example of nested transactions in a project is provided to help developers understand how to apply this in real-world projects."
+keywords: ["GoFrame", "GoFrame Framework", "ORM", "Nested Transactions", "Transaction Handling", "Database", "SQL", "Transaction Save Point", "Rollback", "Closure"]
+---
+
 # ORM Transaction - Nested
 
 The `GoFrame ORM` supports database nested transactions, which are commonly used in business projects, especially in mutual calls between business modules, to ensure that the database operations of each business module are within a transaction. This is achieved by implicitly passing and associating the same transaction object through the `context`. It should be noted that database services often do not support nested transactions but rely on the `ORM` component layer to implement this using the `Transaction Save Point` feature. Similarly, we recommend using the `Transaction` closure method to implement nested transactions. For completeness, we will still introduce nested transaction operations starting from the most basic transaction operation methods here.
@@ -134,9 +148,7 @@ If you have enabled `SQL` logging, you will see the following log information di
 2021-05-22 21:18:46.676 [DEBU] [  1 ms] [default] [txid:1] ROLLBACK
 ```
 
-
-**Warning**
-
+:::warning
 If the `ctx` context variable is not passed through each layer, the nested transaction will fail. Let's look at an erroneous example:
 
 ```go
@@ -176,7 +188,7 @@ Open the `SQL` execution log, and after execution, you will see the following lo
 ```
 
 You can see that the second `INSERT` operation ``INSERT INTO `user`(`id`,`name`) VALUES(2,'smith') `` has no transaction ID printed, indicating it was not used within a transaction and hence will be truly committed to the database execution and cannot be rolled back.
-
+:::
 ## 4. `SavePoint/RollbackTo`
 
 Developers can also flexibly use the `Transaction Save Point` feature and implement custom `SavePoint` naming and designated `Point` rollback operations.
@@ -309,5 +321,3 @@ func (*userService) Signup(ctx context.Context, r *model.UserServiceSignupReq) {
 ### `dao`
 
 The code for the `dao` layer can be fully automated and maintained by `goframe cli` tools.
-
-> Page: https://goframe.org/en/docs/core/gdb-transaction-nested

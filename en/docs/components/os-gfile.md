@@ -1,3 +1,17 @@
+---
+title: "File"
+url: "https://goframe.org/en/docs/components/os-gfile"
+markdown_url: "https://goframe.org/en/docs/components/os-gfile.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The gfile component provides rich file and directory operations for the GoFrame framework, including file content reading, caching mechanism, file copying and moving, directory scanning, and file permission settings. It supports flexible path operations and content replacement, optimizing file management and processing efficiency, making it an ideal library for developers performing file operations."
+keywords: ["GoFrame", "gfile", "file management", "caching mechanism", "file operations", "directory scanning", "file copying", "permission settings", "path operations", "content replacement"]
+---
+
 # File
 
 ## Introduction
@@ -13,11 +27,9 @@ import "github.com/gogf/gf/v2/os/gfile"
 **Interface Documentation**:
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/os/gfile](https://pkg.go.dev/github.com/gogf/gf/v2/os/gfile)
-
-**Tip**
-
+:::tip
 The following list includes commonly used methods, and the documentation may lag behind new features in the code. For more methods and examples, please refer to the code documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/os/gfile](https://pkg.go.dev/github.com/gogf/gf/v2/os/gfile)
-
+:::
 ## Content Management
 
 ### `GetContents`
@@ -51,7 +63,6 @@ func ExampleGetContents() {
       // goframe example content
 }
 ```
-
 
 ### `GetContentsWithCache`
 
@@ -95,7 +106,6 @@ func ExampleGetContentsWithCache() {
 }
 ```
 
-
 ### `GetBytesWithCache`
 
 - Description: Reads the file content with caching, allowing for cache timeout settings. The cache is automatically cleared when the file changes, and the content is returned as a byte slice.
@@ -138,7 +148,6 @@ func ExampleGetBytesWithCache() {
 }
 ```
 
-
 ### `GetBytes`
 
 - Description: Reads the content of the specified file path and returns it as a byte slice.
@@ -170,7 +179,6 @@ func ExampleGetBytes() {
       // [103 111 102 114 97 109 101 32 101 120 97 109 112 108 101 32 99 111 110 116 101 110 116]
 }
 ```
-
 
 ### `GetBytesTilChar`
 
@@ -209,7 +217,6 @@ func ExampleGetBytesTilChar() {
 }
 ```
 
-
 ### `GetBytesByTwoOffsets`
 
 - Description: Reads the file content from the specified range and returns it as a byte slice.
@@ -245,7 +252,6 @@ func ExampleGetBytesByTwoOffsets() {
 }
 ```
 
-
 ### `PutContents`
 
 - Description: Writes string content to the specified file path. If the file does not exist, it will be created recursively.
@@ -278,7 +284,6 @@ func ExamplePutContents() {
 }
 ```
 
-
 ### `PutBytes`
 
 - Description: Writes bytes to the specified file path. If the file does not exist, it will be created recursively.
@@ -309,7 +314,6 @@ func ExamplePutBytes() {
       // goframe example content
 }
 ```
-
 
 ### `PutContentsAppend`
 
@@ -350,7 +354,6 @@ func ExamplePutContentsAppend() {
 }
 ```
 
-
 ### `PutBytesAppend`
 
 - Description: Appends byte content to the specified file. If the file does not exist, it will be created recursively.
@@ -389,7 +392,6 @@ func ExamplePutBytesAppend() {
 }
 ```
 
-
 ### `GetNextCharOffset`
 
 - Description: Gets the index of the specified character from a certain offset in the file.
@@ -425,7 +427,6 @@ func ExampleGetNextCharOffset() {
 }
 ```
 
-
 ### `GetNextCharOffsetByPath`
 
 - Description: Gets the index of the specified character from a certain offset in the file.
@@ -458,7 +459,6 @@ func ExampleGetNextCharOffsetByPath() {
 }
 ```
 
-
 ### `GetBytesTilCharByPath`
 
 - Description: Reads the file content up to a specified character and returns the content as a byte slice.
@@ -490,7 +490,6 @@ func ExampleGetBytesTilCharByPath() {
 }
 ```
 
-
 ### `GetBytesByTwoOffsetsByPath`
 
 - Description: Reads the content of the specified file between two offsets and returns it as a byte slice.
@@ -521,7 +520,6 @@ func ExampleGetBytesByTwoOffsetsByPath() {
       // [103 111 102 114 97 109 101]
 }
 ```
-
 
 ### `ReadLines`
 
@@ -559,7 +557,6 @@ func ExampleReadLines() {
 }
 ```
 
-
 ### `ReadLinesBytes`
 
 - Description: Reads file content line by line as bytes.
@@ -596,7 +593,6 @@ func ExampleReadLinesBytes() {
 }
 ```
 
-
 ### `Truncate`
 
 - Description: Truncates the file to the specified size.
@@ -632,7 +628,6 @@ func ExampleTruncate(){
       // 0
 }
 ```
-
 
 ## Content Replacement
 
@@ -672,7 +667,6 @@ func ExampleReplaceFile() {
       // goframe example replace word
 }
 ```
-
 
 ### `ReplaceFileFunc`
 
@@ -715,7 +709,6 @@ func ExampleReplaceFileFunc() {
 }
 ```
 
-
 ### `ReplaceDir`
 
 - Description: Scans the specified directory and replaces the specified content in matching files with new content.
@@ -753,7 +746,6 @@ func ExampleReplaceDir() {
       // goframe example replace word
 }
 ```
-
 
 ### `ReplaceDirFunc`
 
@@ -796,7 +788,6 @@ func ExampleReplaceDirFunc() {
 }
 ```
 
-
 ## File Time
 
 ### `MTime`
@@ -820,7 +811,6 @@ func ExampleMTime() {
 }
 ```
 
-
 ### `MTimestamp`
 
 - Description: Gets the modification timestamp (seconds) of the path.
@@ -842,7 +832,6 @@ func ExampleMTimestamp() {
 }
 ```
 
-
 ### `MTimestampMilli`
 
 - Description: Gets the modification timestamp (milliseconds) of the path.
@@ -863,7 +852,6 @@ func ExampleMTimestampMilli() {
       // 1635838529330
 }
 ```
-
 
 ## File Size
 
@@ -896,7 +884,6 @@ func ExampleSize() {
 }
 ```
 
-
 ### `SizeFormat`
 
 - Description: Gets the size of the path and formats it as a disk capacity.
@@ -925,7 +912,6 @@ func ExampleSizeFormat() {
       // 10.00B
 }
 ```
-
 
 ### `ReadableSize`
 
@@ -956,7 +942,6 @@ func ExampleReadableSize() {
 }
 ```
 
-
 ### `StrToSize`
 
 - Description: Converts a disk capacity size string to a size integer.
@@ -977,7 +962,6 @@ func ExampleStrToSize() {
       // 104857600
 }
 ```
-
 
 ### `FormatSize`
 
@@ -1005,7 +989,6 @@ func ExampleFormatSize() {
       // 888.18P
 }
 ```
-
 
 ## File Sorting
 
@@ -1041,7 +1024,6 @@ func ExampleSortFiles() {
 }
 ```
 
-
 ## File Search
 
 ### `Search`
@@ -1075,7 +1057,6 @@ func ExampleSearch() {
       // gfile_example.txt
 }
 ```
-
 
 ## Directory Scanning
 
@@ -1119,7 +1100,6 @@ func ExampleScanDir() {
 }
 ```
 
-
 ### `ScanDirFile`
 
 - Description: Scans the files in the specified directory, supporting recursive scanning.
@@ -1158,7 +1138,6 @@ func ExampleScanDirFile() {
       // gfile_example.txt
 }
 ```
-
 
 ### `ScanDirFunc`
 
@@ -1203,7 +1182,6 @@ func ExampleScanDirFunc() {
       // sub_dir
 }
 ```
-
 
 ### `ScanDirFileFunc`
 
@@ -1254,7 +1232,6 @@ func ExampleScanDirFileFunc() {
 }
 ```
 
-
 ## Common Directories
 
 ### `Pwd`
@@ -1278,7 +1255,6 @@ func ExamplePwd() {
 }
 ```
 
-
 ### `Home`
 
 - Description: Gets the home directory of the executing user.
@@ -1300,7 +1276,6 @@ func ExampleHome() {
       // C:\Users\hailaz
 }
 ```
-
 
 ### `Temp`
 
@@ -1331,7 +1306,6 @@ func ExampleTempDir() {
 }
 ```
 
-
 ### `SelfPath`
 
 - Description: Gets the absolute path of the current running program.
@@ -1354,7 +1328,6 @@ func ExampleSelfPath() {
       // xxx/___github_com_gogf_gf_v2_os_gfile__ExampleSelfPath
 }
 ```
-
 
 ## Type Judgment
 
@@ -1386,7 +1359,6 @@ func ExampleIsDir() {
 }
 ```
 
-
 ### `IsFile`
 
 - Description: Checks if the given path is a file.
@@ -1414,7 +1386,6 @@ func ExampleIsFile() {
       // false
 }
 ```
-
 
 ## Permission Operations
 
@@ -1445,7 +1416,6 @@ func ExampleIsReadable() {
 }
 ```
 
-
 ### `IsWritable`
 
 - Description: Checks if the specified path is writable. If the path is a directory, a temporary file is created to check if it is writable. If it is a file, it is checked if it can be opened.
@@ -1472,7 +1442,6 @@ func ExampleIsWritable() {
       // true
 }
 ```
-
 
 ### `Chmod`
 
@@ -1515,7 +1484,6 @@ func ExampleChmod() {
 }
 ```
 
-
 ## File/Directory Operations
 
 ### `Mkdir`
@@ -1546,7 +1514,6 @@ func ExampleMkdir() {
       // true
 }
 ```
-
 
 ### `Create`
 
@@ -1598,7 +1565,6 @@ func ExampleCreate() {
 }
 ```
 
-
 ### `Open`
 
 - Description: Opens a file/directory in read-only mode.
@@ -1630,7 +1596,6 @@ func ExampleOpen() {
       // hello goframe
 }
 ```
-
 
 ### `OpenFile`
 
@@ -1671,7 +1636,6 @@ func ExampleOpenFile() {
       // hello goframe test open file
 }
 ```
-
 
 ### `OpenWithFalg`
 
@@ -1714,7 +1678,6 @@ func ExampleOpenWithFlag() {
 }
 ```
 
-
 ### `OpenWithFalgPerm`
 
 - Description: Opens a file/directory with the specified `flag` and `perm`.
@@ -1756,7 +1719,6 @@ func ExampleOpenWithFlagPerm() {
 }
 ```
 
-
 ### `Stat`
 
 - Description: Gets the file information of the given path.
@@ -1792,7 +1754,6 @@ func ExampleStat() {
       // &{16777220 33261 1 8597857090 501 20 0 [0 0 0 0] {1638414088 192363490} {1638414087 261441694} {1638414087 261441694} {1638413480 485068275} 38 8 4096 0 0 0 [0 0]}
 }
 ```
-
 
 ### `Copy`
 
@@ -1846,7 +1807,6 @@ func ExampleCopy() {
 }
 ```
 
-
 ### `CopyFile`
 
 - Description: Copies a file.
@@ -1884,7 +1844,6 @@ func ExampleCopyFile() {
       // goframe example copy
 }
 ```
-
 
 ### `CopyDir`
 
@@ -1928,7 +1887,6 @@ func ExampleCopyDir() {
 }
 ```
 
-
 ### `Move`
 
 - Description: Renames `src` to `dst`.
@@ -1965,7 +1923,6 @@ func ExampleMove() {
       // true
 }
 ```
-
 
 ### `Rename`
 
@@ -2004,7 +1961,6 @@ func ExampleRename() {
 }
 ```
 
-
 ### `Remove`
 
 - Description: Deletes the file or directory at the given path.
@@ -2038,7 +1994,6 @@ func ExampleRemove() {
       // false
 }
 ```
-
 
 ### `IsEmpty`
 
@@ -2074,7 +2029,6 @@ func ExampleIsEmpty() {
 }
 ```
 
-
 ### `DirNames`
 
 - Description: Gets the list of files under the given path and returns them as a slice.
@@ -2102,7 +2056,6 @@ func ExampleDirNames() {
       // [file1]
 }
 ```
-
 
 ### `Glob`
 
@@ -2139,7 +2092,6 @@ func ExampleGlob() {
 }
 ```
 
-
 ### `Exists`
 
 - Description: Checks if the given path exists.
@@ -2164,7 +2116,6 @@ func ExampleExists() {
       // true
 }
 ```
-
 
 ### `Chdir`
 
@@ -2198,7 +2149,6 @@ func ExampleChdir() {
 }
 ```
 
-
 ## Path Operations
 
 ### `Join`
@@ -2230,7 +2180,6 @@ func ExampleJoin() {
 }
 ```
 
-
 ### `Abs`
 
 - Description: Returns the absolute path of the given path.
@@ -2257,7 +2206,6 @@ func ExampleAbs() {
       // /tmp/gfile_example_basic_dir/file1
 }
 ```
-
 
 ### `RealPath`
 
@@ -2291,7 +2239,6 @@ func ExampleRealPath() {
 }
 ```
 
-
 ### `SelfName`
 
 - Description: Gets the name of the current running program.
@@ -2314,7 +2261,6 @@ func ExampleSelfName() {
       // ___github_com_gogf_gf_v2_os_gfile__ExampleSelfName
 }
 ```
-
 
 ### `Basename`
 
@@ -2343,7 +2289,6 @@ func ExampleBasename() {
 }
 ```
 
-
 ### `Name`
 
 - Description: Gets the last element of the given path, excluding the extension.
@@ -2370,7 +2315,6 @@ func ExampleName() {
       // file
 }
 ```
-
 
 ### `Dir`
 
@@ -2399,7 +2343,6 @@ func ExampleDir() {
 }
 ```
 
-
 ### `Ext`
 
 - Description: Gets the extension of the given path, including `.`.
@@ -2427,7 +2370,6 @@ func ExampleExt() {
 }
 ```
 
-
 ### `ExtName`
 
 - Description: Gets the extension of the given path, excluding `.`.
@@ -2454,7 +2396,6 @@ func ExampleExtName() {
       // log
 }
 ```
-
 
 ### `MainPkgPath`
 
@@ -2491,5 +2432,3 @@ $ ./testDemo
 main pkg path on main : /xxx/xx/xxx/xx
 main pkg path on goroutine : /xxx/xx/xxx/xx
 ```
-
-> Page: https://goframe.org/en/docs/components/os-gfile

@@ -1,3 +1,17 @@
+---
+title: "Map - Usage"
+url: "https://goframe.org/en/docs/components/container-gmap-example"
+markdown_url: "https://goframe.org/en/docs/components/container-gmap-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 字典类型-gmap"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Basic usage of the gmap module under the GoFrame framework, including switching operations of concurrent security features, setting, querying, and deleting key-value pairs, as well as ordered traversal, serialization and deserialization of data structures, with detailed code examples and execution results."
+keywords: ["GoFrame", "GoFrame Framework", "gmap", "Concurrent Safety", "Data Structure", "Key-Value Operations", "Ordered Traversal", "JSON Serialization", "Dictionary Type", "Switch Parameter"]
+---
+
 # Map - Usage
 
 ## Concurrent Safety
@@ -383,5 +397,3 @@ After execution, the output is:
 ```
 map[name:john score:100]
 ```
-
-> Page: https://goframe.org/en/docs/components/container-gmap-example

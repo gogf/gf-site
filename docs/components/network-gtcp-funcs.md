@@ -1,3 +1,17 @@
+---
+title: "TCP组件-工具方法"
+url: "https://goframe.org/docs/components/network-gtcp-funcs"
+markdown_url: "https://goframe.org/docs/components/network-gtcp-funcs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 网络组件 / TCP组件"
+published: "2024-10-21"
+updated: "2024-11-14"
+description: "GoFrame框架中的gtcp模块和一些常用的工具方法，通过这些方法可以实现TCP连接的创建、TLS安全加密通信以及数据发送和接收的功能，并提供了一个具体示例展示如何通过TCP访问指定的Web站点。"
+keywords: ["GoFrame", "GoFrame框架", "TCP组件", "gtcp模块", "Go语言", "网络编程", "TLS加密", "数据通信", "短链接", "工具方法"]
+---
+
 # TCP组件-工具方法
 
 `gtcp` 模块也提供了一些常用的工具方法。
@@ -61,5 +75,3 @@ Date: Tue, 04 Jun 2019 15:53:09 GMT
 Etag: "54d9749e-460b"
 Server: bfe/1.0.8.18
 ```
-
-> 页面: https://goframe.org/docs/components/network-gtcp-funcs

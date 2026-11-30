@@ -1,3 +1,17 @@
+---
+title: "Registration - Object"
+url: "https://goframe.org/en/docs/web/router-registering-struct"
+markdown_url: "https://goframe.org/en/docs/web/router-registering-struct.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Routing / 路由管理-路由注册"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Object registering executes route registration through an instantiated object. Each request is handled by the object, remaining in memory without being released. This document introduces methods related to object registering in the GoFrame framework, such as BindObject, BindObjectMethod, and BindObjectRest, and explains how objects are registered following RESTful design. Additionally, it discusses built-in route variables, naming conventions, and Init and Shut constructor and destructor methods."
+keywords: ["route registering", "object registering", "GoFrame", "GoFrame framework", "bind method", "RESTful", "route variables", "naming conventions", "constructor method", "destructor method"]
+---
+
 # Registration - Object
 
 **Object Registering** uses an instantiated object to execute route registration, with every request handled by this object (same object), which **remains in memory without being released**.
@@ -67,11 +81,9 @@ SERVER | DOMAIN  | ADDRESS | METHOD |     ROUTE     |         HANDLER          |
 ```
 
 You can then view the effect via [http://127.0.0.1:8199/object/show](http://127.0.0.1:8199/object/show).
-
-**Tip**
-
+:::tip
 The `Index` method in the controller is a special method; for example, when the registered route rule is `/user`, an HTTP request to `/user` will automatically map to the controller's `Index` method. That is, accessing `/user` and `/user/index` will have the same execution effect.
-
+:::
 ### Built-In Route Variables
 
 When using the `BindObject` method for object registration, two built-in variables can be used in the route rule: `{.struct}` and `{.method}`. The former represents the current **object name**, and the latter the current registered **method name**. Let's take a look at an example:
@@ -254,11 +266,9 @@ SERVER | DOMAIN  | ADDRESS | METHOD |    ROUTE     |         HANDLER         | M
 ## Binding Route Methods - `BindObjectMethod`
 
 We can bind specified routes to specific methods ( **method names are case-sensitive** ) using the `BindObjectMethod`.
-
-**Tip**
-
+:::tip
 The difference between `BindObjectMethod` and `BindObject` is that `BindObjectMethod` binds a specific method of the object to the specified route rule, with the third `method` parameter able to specify only one method name. In contrast, when registering with `BindObject`, all routes are generated according to rules based on object method names, and the third `methods` parameter can specify multiple method names for registration.
-
+:::
 Here's an example:
 
 ```go
@@ -300,11 +310,9 @@ SERVER | DOMAIN  | ADDRESS | METHOD | ROUTE |         HANDLER         | MIDDLEWA
 ## `RESTful` Object Registering - `BindObjectRest`
 
 Controllers designed with the `RESTful` approach are typically used for `API` services. **In this mode, the `HTTP` Method maps to the corresponding method name in the controller**, for instance, the `POST` method will map to the `Post` method in the controller (public method, starting with an uppercase letter), and the `DELETE` method will map to the `Delete` method in the controller, and so on. Other methods not named using `HTTP Method` conventions, even if defined as public methods, will not be automatically registered and will be invisible to the application. Of course, if the controller does not define a method corresponding to the `HTTP Method`, the request under that `Method` will return `HTTP Status 404`.
-
-**Warning**
-
+:::warning
 `GoFrame's` `RESTful` object registration method is a strict `REST` route registration method. We can consider the controller's object as the resource in `REST`, and the `HTTP Method` methods as the resource operation methods in the `REST` specification. If you are not very familiar with the `REST` specification or do not want a very strict `RESTful` routing design, please ignore this section.
-
+:::
 We can complete the `REST` object registration using the `BindObjectRest` method, as shown in the example:
 
 ```go
@@ -437,5 +445,3 @@ As shown, `Init` and `Shut` are not automatically registered as route methods, a
 Hello
 Shut
 ```
-
-> Page: https://goframe.org/en/docs/web/router-registering-struct

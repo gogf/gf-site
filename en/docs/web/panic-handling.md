@@ -1,3 +1,17 @@
+---
+title: "Exception Handling"
+url: "https://goframe.org/en/docs/web/panic-handling"
+markdown_url: "https://goframe.org/en/docs/web/panic-handling.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "The strategy for handling HTTP request exceptions in the GoFrame framework. When an exception occurs during a request, GoFrame automatically captures the panic to prevent process crashes and logs it to a file. Developers can customize middleware for exception capture and handling, obtaining detailed exception stack information to better pinpoint issues. This article provides multiple code examples to help readers understand the correct usage of exception handling."
+keywords: ["Exception Handling", "GoFrame", "WebServer", "HTTP Request", "Panic Capture", "Logging", "Middleware", "Error Stack", "Error Handling", "gerror"]
+---
+
 # Exception Handling
 
 As this question is frequently asked, here is a dedicated section for you.
@@ -15,11 +29,9 @@ When a `panic` occurs during the `HTTP` execution process, it is logged to the `
 ### Relevant Methods
 
 Exceptions are captured using the `GetError` method in the `Request` object.
-
-**Tip**
-
+:::tip
 Developers cannot capture exceptions using the `recover` method because the `Server` in the `goframe` framework has already done so. To ensure exceptions do not crash the process by default, they are not re-thrown upwards.
-
+:::
 ```go
 // GetError returns the error that occurs during the request procedure.
 // It returns nil if there's no error.
@@ -31,14 +43,12 @@ This method is often used in flow control components, such as post-middleware or
 ### Usage Example
 
 Here, we use a global post-middleware to capture exceptions. When an exception occurs, it is captured and written to a designated log file, and a fixed friendly message is returned to avoid exposing sensitive error information to the client.
-
-**Tip**
-
+:::tip
 Please note:
 
 - Even if developers capture and log exceptions themselves, the `Server` will still print them to its own error log file. Logs outputted by API methods are business logs (related to the business), while self-managed logs by the `Server` are service logs (similar to `nginx`'s `error.log`).
-- Since most low-level errors in the `goframe` framework include stack information of the error, if you are interested in specific stack information (call chain, error file path, source code line number, etc.), you can use `gerror` to retrieve it. For details, please refer to the section [Error Handling - Stack](https://goframe.org/en/docs/core/gerror-stack.md). If the exception includes stack information, it is printed by default to the `Server`'s `error` log file.
-
+- Since most low-level errors in the `goframe` framework include stack information of the error, if you are interested in specific stack information (call chain, error file path, source code line number, etc.), you can use `gerror` to retrieve it. For details, please refer to the section [Error Handling - Stack](https://goframe.org/en/docs/core/gerror-stack). If the exception includes stack information, it is printed by default to the `Server`'s `error` log file.
+:::
 ```go
 package main
 
@@ -124,7 +134,7 @@ func main() {
 }
 ```
 
-You can see that we use the `%+v` formatted print to retrieve the stack information from the exception error; for the specific principle, please refer to the chapter: [Error Handling - Stack](https://goframe.org/en/docs/core/gerror-stack.md). After execution, we will test it with the `curl` tool:
+You can see that we use the `%+v` formatted print to retrieve the stack information from the exception error; for the specific principle, please refer to the chapter: [Error Handling - Stack](https://goframe.org/en/docs/core/gerror-stack). After execution, we will test it with the `curl` tool:
 
 ```bash
 $ curl "http://127.0.0.1:8199/api.v2/user/list"
@@ -270,5 +280,3 @@ UpdateData error: DbOperation error: sql is xxxxxxx
    15). github.com/gogf/gf/v2/net/ghttp.(*Server).ServeHTTP
         /Users/john/Workspace/Go/GOPATH/src/github.com/gogf/gf/v2/net/ghttp/ghttp_server_handler.go:122
 ```
-
-> Page: https://goframe.org/en/docs/web/panic-handling

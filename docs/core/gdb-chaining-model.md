@@ -1,3 +1,17 @@
+---
+title: "ORM链式操作-模型创建"
+url: "https://goframe.org/docs/core/gdb-chaining-model"
+markdown_url: "https://goframe.org/docs/core/gdb-chaining-model.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM链式操作"
+published: "2024-10-21"
+updated: "2025-09-23"
+description: "使用GoFrame框架中的ORM工具进行链式操作，重点讲解了模型创建、Model对象的使用以及实现链式安全的几种方式。通过使用Model、Raw方法，在默认和切换的数据库配置上创建模型对象，并探讨链式安全的实现，包括默认非链式安全、Clone方法克隆、Safe方法设置链式安全等操作技巧。"
+keywords: ["GoFrame", "GoFrame框架", "链式操作", "模型创建", "Model对象", "g.Model", "Raw方法", "链式安全", "Clone方法", "Safe方法"]
+---
+
 # ORM链式操作-模型创建
 
 ## 模型创建
@@ -71,12 +85,10 @@ n, err := user.Count()
 
 可以看到，如果是分开执行链式操作，链式的每一个操作都会修改已有的 `Model` 对象，查询条件会自动叠加，因此 `user` 对象不可重复使用，否则条件会不停叠加。并且在这种使用方式中，每次我们需要操作 `user` 用户表，都得使用 `g.DB().Model("user")` 这样的语法创建一个新的 `user` 模型对象，相对来说会比较繁琐。
 
-默认情况下，基于性能以及GC优化考虑，模型对象为 `非链式安全`，防止产生过多的临时模型对象。
-
-**提示**
-
+默认情况下，基于性能以及GC优化考虑，模型对象为 `非链式安全`，防止产生过多的临时模型对象。![(微笑)](https://goframe.org/markdown/1f7ee2ac67fc5de100b8fc690d7438ea.svg)
+:::tip
 不过需要注意的是，如果使用的是cli工具 `gen dao` 生成的 `dao`，如 `user := dao.User.Ctx(ctx)`，此时获取到的 `user` `Model` 对象默认是链式安全的（已自动调用过 `.Safe()`）。
-
+:::
 ### `Clone` 方法
 
 此外，我们也可以手动调动 `Clone` 方法克隆当前模型，创建一个新的模型来实现链式安全，由于是新的模型对象，因此并不担心会修改已有的模型对象的问题。例如：
@@ -130,9 +142,6 @@ n, err := m.Count()
 ```
 
 可以看到，示例中的用户模型单例对象 `user` 可以重复使用，而不用担心被“污染”的问题。在这种链式安全的方式下，我们可以创建一个用户单例对象 `user`，并且可以重复使用到后续的各种查询中。但是存在多个查询条件时，条件的叠加需要通过模型赋值操作（ `m = m.xxx`）来实现。
-
-**提示**
-
+:::tip
 使用 `Safe` 方法标记之后，每一个链式操作都将会创建一个新的临时模型对象（内部自动使用 `Clone` 实现模型克隆），从而实现链式安全。这种使用方式在模型操作中比较常见。
-
-> 页面: https://goframe.org/docs/core/gdb-chaining-model
+:::

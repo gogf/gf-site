@@ -1,4 +1,18 @@
-# Polaris Integration
+---
+title: "Polaris Integration"
+url: "https://goframe.org/en/examples/balancer/polaris"
+markdown_url: "https://goframe.org/en/examples/balancer/polaris.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / balancer / polaris"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates HTTP service load balancing implementation using GoFrame integrated with Polaris service mesh platform. This example showcases service registration and discovery using Polaris, client-side load balancing with round-robin strategy, local cache configuration for improved performance, and centralized logging. Features include Polaris-based service registry, configurable TTL (Time To Live) for service heartbeat, automatic service discovery, dynamic request routing, and seamless integration with GoFrame's HTTP server and client components for building cloud-native microservices architectures with advanced traffic management capabilities."
+keywords: ["load balancer", "polaris", "service discovery", "goframe"]
+---
+
+# Load Balancer - `Polaris` Integration Example
 
 Github Source: https://github.com/gogf/examples/tree/main/balancer/polaris
 
@@ -94,5 +108,3 @@ The example uses the following `Polaris` configurations:
 - The client automatically handles service discovery and load balancing
 - Local cache is used to improve performance
 - Logging is configured for better debugging
-
-> Page: https://goframe.org/en/examples/balancer/polaris

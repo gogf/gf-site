@@ -1,3 +1,17 @@
+---
+title: "HTTPClient - Header"
+url: "https://goframe.org/en/docs/web/http-client-header"
+markdown_url: "https://goframe.org/en/docs/web/http-client-header.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / HTTPClient"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "With the HTTPClient feature of the GoFrame framework, users can customize the Header information of HTTP requests. This article introduces how to set and send Headers using methods like SetHeader, SetHeaderMap, and SetHeaderRaw, thus implementing custom tracing information such as Span-Id and Trace-Id. Simple code examples demonstrate how the client interacts with the server and returns results."
+keywords: ["HTTPClient", "Custom Header", "GoFrame", "GoFrame Framework", "SetHeader", "Header Method", "Span-Id", "Trace-Id", "HTTP Request", "Client"]
+---
+
 # HTTPClient - Header
 
 When the HTTP client sends a request, it can customize the `Header` content sent to the server, a feature implemented using the `SetHeader*` related methods.
@@ -103,5 +117,3 @@ After executing the client code, the terminal will print the result returned by 
 ```
 Span-Id:0.0.1,Trace-Id:NBC56410N97LJ016FQA
 ```
-
-> Page: https://goframe.org/en/docs/web/http-client-header

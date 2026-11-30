@@ -1,3 +1,17 @@
+---
+title: "Generic - Usage"
+url: "https://goframe.org/en/docs/components/container-gvar-example"
+markdown_url: "https://goframe.org/en/docs/components/container-gvar-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 泛型类型-gvar"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "When using the GoFrame framework, utilize the gvar.Var container for the basic usage of generic types, including basic type conversion and slice conversion. It also demonstrates how to perform JSON format data serialization and deserialization operations. With the interfaces provided by the GoFrame framework, users can easily manipulate complex data structures to achieve efficient data processing."
+keywords: ["GoFrame", "GoFrame Framework", "Generic Type", "JSON Serialization", "JSON Deserialization", "Basic Type Conversion", "slice Conversion", "gvar.Var", "Marshal", "Unmarshal"]
+---
+
 # Generic - Usage
 
 ### Basic Usage
@@ -107,5 +121,3 @@ After execution, the output is:
 ```bash
     {1 john [100,99,98]}
 ```
-
-> Page: https://goframe.org/en/docs/components/container-gvar-example

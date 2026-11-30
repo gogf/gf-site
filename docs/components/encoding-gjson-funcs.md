@@ -1,9 +1,22 @@
+---
+title: "通用编解码-方法介绍"
+url: "https://goframe.org/docs/components/encoding-gjson-funcs"
+markdown_url: "https://goframe.org/docs/components/encoding-gjson-funcs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 编码解码 / 通用编解码-gjson"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "使用GoFrame框架进行通用编解码的多种方法，包括Json对象的创建、数据访问和格式转换等。提供了包括New、Load、Encode、Decode等方法的详细说明和示例代码，有助于理解如何在GoFrame中高效处理各种数据格式。"
+keywords: ["GoFrame", "Json对象", "编解码", "gjson方法", "GoFrame框架", "数据层级访问", "并发安全", "NewWithTag", "代码示例", "内容格式"]
+---
+
 # 通用编解码-方法介绍
 
-**提示**
-
+:::tip
 以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： [https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gjson](https://pkg.go.dev/github.com/gogf/gf/v2/os/gres)
-
+:::
 ### `New`
 
 - 说明： `New` 可以用任意类型的值 `data` 创建一个 `Json` 对象，但是由于数据访问的关系， `data` 应该是一个 `map` 或者 `slice`，否则是无意义的。
@@ -29,7 +42,6 @@ func ExampleNew() {
       // 100
 }
 ```
-
 
 ### `NewWithTag`
 
@@ -68,7 +80,6 @@ func ExampleNewWithTag() {
       // engineer
 }
 ```
-
 
 ### `NewWithOptions`
 
@@ -131,7 +142,6 @@ func ExampleNewWithOptions_UTF8BOM() {
 }
 ```
 
-
 ### `Load`
 
 - 说明：`Load` 从指定的文件 `path` 中加载内容，并将其内容创建一个 `Json` 对象。
@@ -170,7 +180,6 @@ func ExampleLoad_Xml() {
 }
 ```
 
-
 ### `LoadJson`
 
 - 说明： `LoadJson` 用给定的 `JSON` 格式的内容创建一个 `Json` 对象。
@@ -195,7 +204,6 @@ func ExampleLoadJson() {
       // 100
 }
 ```
-
 
 ### `LoadXml`
 
@@ -226,7 +234,6 @@ func ExampleLoadXml() {
 }
 ```
 
-
 ### LoadIni
 
 - 说明： `LoadIni` 用给定的 `INI` 格式的内容创建一个 `Json` 对象。
@@ -255,7 +262,6 @@ func ExampleLoadIni() {
       // 100
 }
 ```
-
 
 ### `LoadYaml`
 
@@ -286,7 +292,6 @@ func ExampleLoadYaml() {
 }
 ```
 
-
 ### `LoadToml`
 
 - 说明： `LoadToml` 用给定的 `TOML` 格式的内容创建一个 `Json` 对象。
@@ -315,7 +320,6 @@ func ExampleLoadToml() {
       // 100
 }
 ```
-
 
 ### `LoadContent`
 
@@ -384,7 +388,6 @@ func ExampleLoadContent_Xml() {
 }
 ```
 
-
 ### LoadContentType
 
 - 说明：`LoadContentType` 根据给定的内容和类型创建一个 `Json` 对象，支持的内容类型如下: `Json, XML, INI, YAML和TOML`。
@@ -424,7 +427,6 @@ func ExampleLoadContentType() {
 }
 ```
 
-
 ### `IsValidDataType`
 
 - 说明：`IsValidDataType` 检查给定的 `dataType` 是否是可以用于加载的有效数据内容。
@@ -460,7 +462,6 @@ func ExampleIsValidDataType() {
 }
 ```
 
-
 ### `Valid`
 
 - 说明：`Valid` 检查 `data` 是否为有效的 `JSON` 数据类型。 参数 `data` 指定 `JSON` 格式数据，可以是 `bytes` 或 `string` 类型。
@@ -485,7 +486,6 @@ func ExampleValid() {
       // false
 }
 ```
-
 
 ### Marshal
 
@@ -528,7 +528,6 @@ func ExampleMarshal() {
 }
 ```
 
-
 ### `MarshalIndent`
 
 - 说明：`MarshalIndent` 是 `json.``MarshalIndent` 的别名 。
@@ -564,7 +563,6 @@ func ExampleMarshalIndent() {
 }
 ```
 
-
 ### Unmarshal
 
 - 说明： `Unmarshal` 是 `DecodeTo` 的别名。
@@ -594,7 +592,6 @@ func ExampleUnmarshal() {
       // {Name:john Score:100}
 }
 ```
-
 
 ### Encode
 
@@ -628,7 +625,6 @@ func ExampleEncode() {
 }
 ```
 
-
 ### `MustEncode`
 
 - 说明：`MustEncode` 执行 `Encode` 操作，但如果发生任何错误，它会 `panic`。
@@ -660,7 +656,6 @@ func ExampleMustEncode() {
       // {"Name":"John","Age":18}
 }
 ```
-
 
 ### `EncodeString`
 
@@ -694,7 +689,6 @@ func ExampleEncodeString() {
 }
 ```
 
-
 ### `MustEncodeString`
 
 - 说明： `MustEncodeString` 将任意类型 `value` 序列化为内容为 `JSON` 的 `string`，但如果发生任何错误，它会 `panic`。
@@ -727,7 +721,6 @@ func ExampleMustEncodeString() {
 }
 ```
 
-
 ### `Decode`
 
 - 说明：`Decode` 将 `JSON` 格式的内容 `data` 解码为 `interface{}`。 参数 `data` 可以是 `[]byte` 或 `string`。
@@ -750,7 +743,6 @@ func ExampleDecode() {
       // map[name:john score:100]
 }
 ```
-
 
 ### DecodeTo
 
@@ -782,7 +774,6 @@ func ExampleDecodeTo() {
 }
 ```
 
-
 ### `DecodeToJson`
 
 - 说明：`DecodeToJson` 将 `JSON` 格式的数据 `data` 编码为 `json` 对象。参数 `data` 可以是 `[]byte` 或 `string`。
@@ -805,9 +796,7 @@ func ExampleDecodeToJson() {
       // map[name:john score:100]
 }
 
-
 ```
-
 
 ### `SetSplitChar`
 
@@ -844,7 +833,6 @@ func ExampleJson_SetSplitChar() {
 }
 ```
 
-
 ### `SetViolenceCheck`
 
 - 说明： `SetViolenceCheck` 启用/禁用数据层级访问的暴力检查。
@@ -876,7 +864,6 @@ func ExampleJson_SetViolenceCheck() {
       // Users Count: 101
 }
 ```
-
 
 ### `ToJson`
 
@@ -911,7 +898,6 @@ func ExampleJson_ToJson() {
 }
 ```
 
-
 ### `ToJsonString`
 
 - 说明： `ToJsonString` 返回类型为 `string` 的 `JSON` 内容。
@@ -944,7 +930,6 @@ func ExampleJson_ToJsonString() {
       // {"Age":18,"Name":"John"}
 }
 ```
-
 
 ### ToJsonIndent
 
@@ -982,7 +967,6 @@ func ExampleJson_ToJsonIndent() {
 }
 ```
 
-
 ### `ToJsonIndentString`
 
 - 说明： `ToJsonIndentString` 返回类型为 `string` 的带缩进格式的 `JSON` 内容。
@@ -1019,7 +1003,6 @@ func ExampleJson_ToJsonIndentString() {
 }
 ```
 
-
 ### MustToJson
 
 - 说明： `MustToJson` 返回类型为 `[]byte` 的 `JSON` 内容，如果发生任何错误，会发生 `panic`。
@@ -1053,7 +1036,6 @@ func ExampleJson_MustToJson() {
 }
 ```
 
-
 ### `MustToJsonString`
 
 - 说明： `MustToJsonString` 返回类型为 `string` 的 `JSON` 内容，如果发生任何错误，会发生 `panic`。
@@ -1086,7 +1068,6 @@ func ExampleJson_MustToJsonString() {
       // {"Age":18,"Name":"John"}
 }
 ```
-
 
 ### MustToJsonIndent
 
@@ -1124,7 +1105,6 @@ func ExampleJson_MustToJsonIndent() {
 }
 ```
 
-
 ### `MustToJsonIndentString`
 
 - 说明： `MustToJsonStringIndent` 返回类型为 `string` 的带缩进格式的 `JSON` 内容，如果发生任何错误，会发生 `panic`。
@@ -1161,7 +1141,6 @@ func ExampleJson_MustToJsonIndentString() {
 }
 ```
 
-
 ### ToXml
 
 - 说明： `ToXml` 返回类型为 `[]byte` 格式为 `XML` 的内容。
@@ -1195,7 +1174,6 @@ func ExampleJson_ToXml() {
 }
 ```
 
-
 ### `ToXmlString`
 
 - 说明： `ToXmlString` 返回类型为 `string` 格式为 `XML` 的内容。
@@ -1228,7 +1206,6 @@ func ExampleJson_ToXmlString() {
       // <doc><Age>18</Age><Name>John</Name></doc>
 }
 ```
-
 
 ### ToXmlIndent
 
@@ -1266,7 +1243,6 @@ func ExampleJson_ToXmlIndent() {
 }
 ```
 
-
 ### `ToXmlIndentString`
 
 - 说明： `ToXmlIndentString` 返回类型为 `string` 的带缩进格式的 `XML` 内容。
@@ -1303,7 +1279,6 @@ func ExampleJson_ToXmlIndentString() {
 }
 ```
 
-
 ### MustToXml
 
 - 说明： `MustToXml` 返回类型为 `[]byte` 格式为 `XML` 的内容。如果发生任何错误，会发生 `panic`。
@@ -1337,7 +1312,6 @@ func ExampleJson_MustToXml() {
 }
 ```
 
-
 ### `MustToXmlString`
 
 - 说明： `MustToXmlString` 返回类型为 `string` 格式为 `XML` 的内容。如果发生任何错误，会发生 `panic`。
@@ -1370,7 +1344,6 @@ func ExampleJson_MustToXmlString() {
       // <doc><Age>18</Age><Name>John</Name></doc>
 }
 ```
-
 
 ### MustToXmlIndent
 
@@ -1408,7 +1381,6 @@ func ExampleJson_MustToXmlIndent() {
 }
 ```
 
-
 ### `MustToXmlIndentString`
 
 - 说明： `MustToXmlStringIndentString` 返回类型为 `string` 带缩进格式的 `XML` 内容。如果发生任何错误，会发生 `panic`。
@@ -1445,7 +1417,6 @@ func ExampleJson_MustToXmlIndentString() {
 }
 ```
 
-
 ### ToYaml
 
 - 说明： `ToYaml` 返回类型为 `[]byte` 格式为 `YAML` 的内容。
@@ -1479,7 +1450,6 @@ func ExampleJson_ToYaml() {
       //Name: John
 }
 ```
-
 
 ### ToYamlIndent
 
@@ -1515,7 +1485,6 @@ func ExampleJson_ToYamlIndent() {
 }
 ```
 
-
 ### `ToYamlString`
 
 - 说明： `ToYamlString` 返回类型为 `string` 格式为 `YAML` 的内容。
@@ -1549,7 +1518,6 @@ func ExampleJson_ToYamlString() {
       //Name: John
 }
 ```
-
 
 ### `MustToYaml`
 
@@ -1585,7 +1553,6 @@ func ExampleJson_MustToYaml() {
 }
 ```
 
-
 ### MustToYamlString
 
 - 说明： `MustToYamlString` 返回类型为 `string` 格式为 `YAML` 的内容。如果发生任何错误，会发生 `panic`。
@@ -1619,7 +1586,6 @@ func ExampleJson_MustToYamlString() {
       //Name: John
 }
 ```
-
 
 ### `ToToml`
 
@@ -1655,7 +1621,6 @@ func ExampleJson_ToToml() {
 }
 ```
 
-
 ### ToTomlString
 
 - 说明： `ToTomlString` 返回类型为 `string` 格式为 `TOML` 的内容。
@@ -1689,7 +1654,6 @@ func ExampleJson_ToTomlString() {
       //Name = "John"
 }
 ```
-
 
 ### `MustToToml`
 
@@ -1725,7 +1689,6 @@ func ExampleJson_MustToToml() {
 }
 ```
 
-
 ### MustToTomlString
 
 - 说明： `MustToTomlString` 返回类型为 `string` 格式为 `TOML` 的内容。如果发生任何错误，会发生 `panic`。
@@ -1759,7 +1722,6 @@ func ExampleJson_MustToTomlString() {
       //Name = "John"
 }
 ```
-
 
 ### `ToIni`
 
@@ -1795,7 +1757,6 @@ func ExampleJson_ToIni() {
 }
 ```
 
-
 ### ToIniString
 
 - 说明： `ToIniString` 返回类型为 `string` 格式为 `INI` 的内容。
@@ -1826,7 +1787,6 @@ func ExampleJson_ToIniString() {
       //Name=John
 }
 ```
-
 
 ### `MustToIni`
 
@@ -1859,7 +1819,6 @@ func ExampleJson_MustToIni() {
 }
 ```
 
-
 ### MustToIniString
 
 - 说明： `MustToIniString` 返回类型为 `string` 格式为 `INI` 的内容。如果发生任何错误，会发生 `panic`。
@@ -1890,7 +1849,6 @@ func ExampleJson_MustToIniString() {
       //Name=John
 }
 ```
-
 
 ### MarshalJSON
 
@@ -1925,7 +1883,6 @@ func ExampleJson_MarshalJSON() {
 }
 ```
 
-
 ### UnmarshalJSON
 
 - 说明： `UnmarshalJSON 实现了` `json.Unmarshal 的接口` `UnmarshalJSON`。
@@ -1950,7 +1907,6 @@ func ExampleJson_UnmarshalJSON() {
       // map[Age:18 Name:John]
 }
 ```
-
 
 ### `UnmarshalValue`
 
@@ -1993,7 +1949,6 @@ func ExampleJson_UnmarshalValue_Xml() {
 }
 ```
 
-
 ### `MapStrAny`
 
 - 说明： `MapStrAny` 实现了接口方法 `MapStrAny()`。
@@ -2025,7 +1980,6 @@ func ExampleJson_MapStrAny() {
       // map[Age:18 Name:John]
 }
 ```
-
 
 ### Interfaces
 
@@ -2065,7 +2019,6 @@ func ExampleJson_Interfaces() {
 }
 ```
 
-
 ### `Interface`
 
 - 说明： `Interface` 返回 `Json` 对象的值。
@@ -2102,7 +2055,6 @@ func ExampleJson_Interface() {
 }
 ```
 
-
 ### `Var`
 
 - 说明： `Var` 返回类型为 `*gvar.Var` 的 `Json` 对象的值。
@@ -2137,7 +2089,6 @@ func ExampleJson_Var() {
 }
 ```
 
-
 ### IsNil
 
 - 说明： `IsNil` 检查Json对象值是否为 `nil`。
@@ -2166,7 +2117,6 @@ func ExampleJson_IsNil() {
       // true
 }
 ```
-
 
 ### `Get`
 
@@ -2207,7 +2157,6 @@ func ExampleJson_Get() {
 }
 ```
 
-
 ### `GetJson`
 
 - 说明：`GetJson` 通过指定的 `pattern` 获取值，并将其转换为一个非并发安全的 `Json` 对象。
@@ -2238,7 +2187,6 @@ func ExampleJson_GetJson() {
       // [John Ming]
 }
 ```
-
 
 ### GetJsons
 
@@ -2274,7 +2222,6 @@ func ExampleJson_GetJsons() {
       // map[Age:20 Name:Tom]
 }
 ```
-
 
 ### `GetJsonMap`
 
@@ -2315,7 +2262,6 @@ func ExampleJson_GetJsonMap() {
 }
 ```
 
-
 ### `Set`
 
 - 说明：`Set` 设置指定 `pattern` 的值。 它默认支持通过字符 `'.'` 进行数据层级访问。
@@ -2350,7 +2296,6 @@ func ExampleJson_Set() {
 }
 ```
 
-
 ### `MustSet`
 
 - 说明：`MustSet` 执行 `Set`，但如果有任何错误，会发生 `panic`。
@@ -2383,7 +2328,6 @@ func ExampleJson_MustSet() {
       // {"Addr":"ChengDu","Age":18,"Name":"John"}
 }
 ```
-
 
 ### `Remove`
 
@@ -2418,7 +2362,6 @@ func ExampleJson_Remove() {
 }
 ```
 
-
 ### MustRemove
 
 - 说明：`MustRemove` 执行`Remove`，但如果有任何错误，会发生 `panic`。
@@ -2451,7 +2394,6 @@ func ExampleJson_MustRemove() {
       // {"Name":"John"}
 }
 ```
-
 
 ### `Contains`
 
@@ -2486,7 +2428,6 @@ func ExampleJson_Contains() {
       // false
 }
 ```
-
 
 ### Len
 
@@ -2526,7 +2467,6 @@ func ExampleJson_Len() {
 }
 ```
 
-
 ### `Append`
 
 - 说明：`Append` 通过指定的 `pattern` 将值追加到 `Json` 对象中。 `pattern` 的值的类型应该是 `slice`。
@@ -2560,7 +2500,6 @@ func ExampleJson_Append() {
 }
 ```
 
-
 ### MustAppend
 
 - 说明：`MustAppend` 执行 `Append`，但如果有任何错误，会发生 `panic`。
@@ -2593,7 +2532,6 @@ func ExampleJson_MustAppend() {
       // [John Ming Lily]
 }
 ```
-
 
 ### Map
 
@@ -2630,7 +2568,6 @@ func ExampleJson_Map() {
 }
 ```
 
-
 ### Array
 
 - 说明：`Array` 将当前 `Json` 对象转换为 `[]interface{}`。 如果失败，则返回 `nil`。
@@ -2661,7 +2598,6 @@ func ExampleJson_Array() {
       // ["John","Ming"]
 }
 ```
-
 
 ### `Scan`
 
@@ -2696,7 +2632,6 @@ func ExampleJson_Scan() {
 }
 ```
 
-
 ### Dump
 
 - 说明： `Dump` 以可读性更高的方式打印 `Json` 对象。
@@ -2723,5 +2658,3 @@ func ExampleJson_Dump() {
       //}
 }
 ```
-
-> 页面: https://goframe.org/docs/components/encoding-gjson-funcs

@@ -1,4 +1,18 @@
-# WebSocket
+---
+title: "WebSocket"
+url: "https://goframe.org/en/examples/httpserver/websocket"
+markdown_url: "https://goframe.org/en/examples/httpserver/websocket.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / httpserver / websocket"
+published: "2025-02-20"
+updated: "2026-02-11"
+description: "Demonstrates WebSocket server and client implementation using GoFrame for bidirectional real-time communication. This example showcases WebSocket server setup with connection handling, client connection establishment and management, bidirectional message sending and receiving, connection lifecycle management (connect, disconnect, error), protocol upgrade from HTTP to WebSocket, and integration with GoFrame's server components. Features include full-duplex communication, automatic ping/pong heartbeat, connection pooling and broadcasting, message framing and encoding, TLS/SSL support for secure WebSocket (wss://), and production-ready patterns. Ideal for building real-time chat and messaging applications, implementing live notifications and updates, creating multiplayer game servers, enabling collaborative editing features, and building real-time data streaming applications."
+keywords: ["websocket", "server", "client", "goframe", "https"]
+---
+
+# `WebSocket` Server and Client
 
 Github Source: https://github.com/gogf/examples/tree/main/httpserver/websocket
 
@@ -87,7 +101,7 @@ websocket/
 
 3. Access the demo page in browser:
 
-   Open `http://127.0.0.1:8000` in your browser to see the `WebSocket` demo in action.
+   Open `http://127.0.0.1:8000` in your browser to see the `WebSocket` demo in action. 
    The page provides a simple chat interface where you can send and receive messages in real-time.
 
 ### HTTPS WebSocket
@@ -105,7 +119,7 @@ websocket/
    ```
 
 3. Access the demo page in browser:
-   Open `https://127.0.0.1:8000` in your browser to see the `WebSocket` demo in action.
+   Open `https://127.0.0.1:8000` in your browser to see the `WebSocket` demo in action. 
    Note: Since we're using a self-signed certificate, your browser may show a security warning, which is normal.
 
 ## Implementation Details
@@ -135,5 +149,3 @@ websocket/
 For more details about `WebSocket` implementation, please refer to:
 - [GoFrame WebSocket Guide](https://goframe.org/docs/web/senior-websocket)
 - [Gorilla WebSocket Documentation](https://github.com/gorilla/websocket)
-
-> Page: https://goframe.org/en/examples/httpserver/websocket

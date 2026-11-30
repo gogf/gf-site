@@ -1,3 +1,17 @@
+---
+title: "Map Validation - Sequence"
+url: "https://goframe.org/en/docs/core/gvalid-parameter-type-map-sequence"
+markdown_url: "https://goframe.org/en/docs/core/gvalid-parameter-type-map-sequence.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Data Validation / 数据校验-参数类型 / 数据校验-Map校验"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Implementing the order of Map validation in the GoFrame framework. By modifying the rule parameter type to []string, the order of the returned error messages can be consistent with the set rules, solving the issue of non-fixed validation results caused by the unordered nature of map types in golang. This tutorial provides detailed example code and execution results to help users understand how to perform order validation using GoFrame."
+keywords: ["Map Validation", "Validation Order", "GoFrame", "Parameter Validation", "golang", "map Type", "Rule Order", "Validation Error Information", "gogf", "Data Validation"]
+---
+
 # Map Validation - Sequence
 
 ## Introduction
@@ -48,6 +62,4 @@ passport map[length:账号长度应当在6到16之间 required:账号不能为�
 账号不能为空
 ```
 
-As you can see, if we want the validation results to maintain order, we just need to change the type of the `rules` parameter to `[]string` and set them according to a certain rule. Furthermore, the `msgs` parameter can be defined directly in the `rules` parameter or passed separately (using a third parameter). For detailed rules on writing validation rules in `rules`, please refer to the chapter [Struct Validation - Example](https://goframe.org/en/docs/core/gvalid-parameter-type-struct-example.md).
-
-> Page: https://goframe.org/en/docs/core/gvalid-parameter-type-map-sequence
+As you can see, if we want the validation results to maintain order, we just need to change the type of the `rules` parameter to `[]string` and set them according to a certain rule. Furthermore, the `msgs` parameter can be defined directly in the `rules` parameter or passed separately (using a third parameter). For detailed rules on writing validation rules in `rules`, please refer to the chapter [Struct Validation - Example](https://goframe.org/en/docs/core/gvalid-parameter-type-struct-example).

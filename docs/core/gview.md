@@ -1,3 +1,17 @@
+---
+title: "模板引擎"
+url: "https://goframe.org/docs/core/gview"
+markdown_url: "https://goframe.org/docs/core/gview.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 模板引擎"
+published: "2024-10-21"
+updated: "2024-11-12"
+description: "GoFrame框架的模板引擎提供了简单、易用、强大的功能，支持多模板目录搜索、layout模板设计以及模板文件自动更新等特性。通过gview模块实现通用视图管理，支持模板对象单例模式及视图对象管理器的使用，方便进行模板目录配置和模板变量、函数渲染。"
+keywords: ["GoFrame", "GoFrame框架", "模板引擎", "gview", "模板管理", "缓存机制", "自动检测更新", "模板目录", "模板变量", "模板函数"]
+---
+
 # 模板引擎
 
 ## 模板引擎特点
@@ -30,11 +44,9 @@
 5. `BindFunc` 用于绑定模板函数，具体使用方法参考后续示例程序；
 6. `Parse/ParseContent` 用于解析模板文件/内容，可以在解析时给定临时的模板变量及模板函数；
 7. `SetDelimiters` 用于设置该模板引擎对象的模板解析分隔符号，默认为 `{{ }}`（与 `vuejs` 前端框架有冲突）；
-
-**注意**
-
+:::warning
 需要注意，从 `goframe v1.16` 版本开始，所有模板的解析方法都额外增加了第一个输入参数为 `Context` 上下文变量的传递。
-
+:::
 ### 示例1，解析模板文件
 
 `index.tpl`
@@ -187,14 +199,12 @@ g.View().SetPath("/opt/template")
 
 ## 相关文档
 
-子页面：
+## 目录导航
 
-- [模板引擎-模板配置](https://goframe.org/docs/core/gview-config.md)
-- [模板引擎-模板标签](https://goframe.org/docs/core/gview-tags.md)
-- [模板引擎-模板变量](https://goframe.org/docs/core/gview-variable.md)
-- [模板引擎-模板布局](https://goframe.org/docs/core/gview-layout.md)
-- [模板引擎-XSS处理](https://goframe.org/docs/core/gview-xss.md)
-- [模板引擎-其他使用](https://goframe.org/docs/core/gview-more.md)
-- [模板引擎-模板函数](https://goframe.org/docs/core/gview-funcs.md)
-
-> 页面: https://goframe.org/docs/core/gview
+- **[模板引擎-模板函数](https://goframe.org/docs/core/gview-funcs.md)** (3 篇)：介绍`GoFrame`框架`gview`模板引擎的模板函数系统，作为文档导航页面引导开发者掌握模板函数的使用。涵盖基础函数、内置函数和自定义函数三大类别，通过丰富的模板函数实现动态模板渲染和视图处理，支持函数扩展提升Web应用程序开发的灵…
+- [模板引擎-模板配置](https://goframe.org/docs/core/gview-config.md)：详细介绍`GoFrame`框架视图组件的配置管理功能。通过配置文件可以管理视图组件的模板文件搜索目录、默认解析文件、变量分隔符、`XSS`编码等配置项。支持单个和多个`View`对象配置，使用`g.View()`方法可自动获取对应配置。讲…
+- [模板引擎-模板标签](https://goframe.org/docs/core/gview-tags.md)：全面讲解`GoFrame`框架模板引擎的标签语法和使用方法。介绍如何通过`SetDelimiters`自定义模板闭合标签，使用`.`访问局部变量、`$`访问全局变量。详细说明`pipeline`管道机制在函数调用和值传递中的应用，`if.…
+- [模板引擎-模板变量](https://goframe.org/docs/core/gview-variable.md)：详细讲解`GoFrame`框架模板引擎中如何使用自定义对象作为模板变量。介绍了在模板中访问对象属性和调用对象方法的语法规则，说明对象指针和对象变量在方法调用上的区别。通过完整代码示例展示了如何定义带方法的结构体、如何在模板中调用这些方法，…
+- [模板引擎-模板布局](https://goframe.org/docs/core/gview-layout.md)：全面介绍`GoFrame`框架`gview`模板引擎的两种布局方式。第一种是使用`define`和`template`标签组合，通过`define`定义模板内容块、`template`标签跨文件引入内容块实现模块化布局。第二种是使用`in…
+- [模板引擎-XSS处理](https://goframe.org/docs/core/gview-xss.md)：在使用GoFrame框架的模板引擎时进行XSS处理。默认情况下，输出变量未进行HTML转码，可能导致XSS漏洞，但GoFrame框架提供了灵活的配置参数，通过AutoEncode或SetAutoEncode方法控制转义效果，以增强输出安全…
+- [模板引擎-其他使用](https://goframe.org/docs/core/gview-more.md)：介绍`GoFrame`框架模板引擎的高级使用场景。包括模板引擎对`i18n`国际化特性的支持，可通过上下文注入不同语言实现多语言页面渲染。讲解`WebServer`的`HTTP`对象视图中的`WriteTpl`和`WriteTplCont…

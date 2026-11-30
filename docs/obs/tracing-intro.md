@@ -1,3 +1,17 @@
+---
+title: "链路跟踪-背景知识"
+url: "https://goframe.org/docs/obs/tracing-intro"
+markdown_url: "https://goframe.org/docs/obs/tracing-intro.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "服务可观测性"
+category: "服务可观测性 / 服务链路跟踪"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "OpenTelemetry项目的背景和重要概念，包括TracerProvider、Tracer、Span、Attributes、Events、SpanContext和Propagator等组件，并说明了GoFrame框架在这些技术上的支持，以及如何使用gtrace模块实现链路跟踪。此外，还列举了支持OpenTelemetry标准的GoFrame核心组件，如HTTP客户端、HTTP服务端、gRPC客户端和服务端、Logging、ORM和NoSQL Redis等。"
+keywords: ["OpenTelemetry", "分布式链路跟踪", "OpenTracing", "OpenCensus", "Tracer", "Span", "Attributes", "Events", "GoFrame", "传播器"]
+---
+
 # 链路跟踪-背景知识
 
 ## OpenTelemetry
@@ -14,11 +28,15 @@
 
 其他第三方的框架和系统（如 `Jaeger/Prometheus/Grafana` 等）也会按照标准化的规范来对接 `OpenTelemetry`，使得系统的开发和维护成本大大降低。
 
+![](https://goframe.org/markdown/63ac4d816e08ea5dd6d986f4119d03e1.jpg)
+
 ## 重要概念
 
 我们先看看 `OpenTelemetry` 的架构图，我们这里不会完整介绍，只会介绍其中大家常用的几个概念。
 关于 `OpenTelemetry` 的内部技术架构设计介绍，可以参考 [OpenTelemetry架构](https://johng.cn/observability/opentelemetry-architecture) ，
 关于语义约定请参考： [https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/trace/api.md](https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/trace/api.md)
+
+![](https://goframe.org/assets/images/8fbc65f937aaac8c9b6947faa89a6964-e0357fb79deac85993c99b0c8df4fc15.png)
 
 ### TracerProvider
 
@@ -125,11 +143,9 @@ defaultTextMapPropagator = propagation.NewCompositeTextMapPropagator(
 ```
 
 ## 支持组件
-
-**提示**
-
+:::tip
 `GoFrame` 的核心组件都已经全面支持 `OpenTelemetry` 标准，并且 **自动开启** 了链路跟踪特性，开发者无需显示调用、使用无感知。在没有注入外部 `TracerProvider` 的情况下，框架会使用默认的 `TracerProvider`，该 `TracerProvider` 只会自动创建 `TraceID` 及 `SpanID`，以便打通请求日志的链路，并不会执行复杂逻辑。
-
+:::
 包括但不限于以下核心组件：
 
 | 自动支持链路跟踪特性的组件 | 组件名 | 描述 |
@@ -149,5 +165,3 @@ defaultTextMapPropagator = propagation.NewCompositeTextMapPropagator(
 - [https://opencensus.io](https://opencensus.io/)
 - [https://opentelemetry.io](https://opentelemetry.io/)
 - [https://github.com/open-telemetry/opentelemetry-specification/tree/main/specification](https://github.com/open-telemetry/opentelemetry-specification/tree/main/specification)
-
-> 页面: https://goframe.org/docs/obs/tracing-intro

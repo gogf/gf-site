@@ -1,8 +1,22 @@
+---
+title: "ORM接口开发-回调处理"
+url: "https://goframe.org/docs/core/gdb-interface-callback"
+markdown_url: "https://goframe.org/docs/core/gdb-interface-callback.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM接口开发"
+published: "2024-10-21"
+updated: "2025-12-01"
+description: "在使用GoFrame框架进行ORM接口开发时，通过自定义回调处理来对SQL语句进行日志记录或鉴权。通过实现并覆盖DoQuery、DoExec等接口方法，开发者可以注入自定义逻辑到默认实现中。示例中展示了如何自定义MySQL驱动以记录执行的SQL语句，并配置gdb以使用该驱动。"
+keywords: ["GoFrame", "ORM接口", "SQL语句", "自定义回调", "日志记录", "鉴权操作", "数据库驱动", "MySQL驱动", "gdb接口", "框架覆盖"]
+---
+
 # ORM接口开发-回调处理
 
 ## 基本介绍
 
-自定义回调处理是最常见的接口开发实现，开发中只需要对接口中的部分方法进行 **替换与修改**，在驱动默认实现逻辑中注入自定义逻辑。参考接口关系图（ [ORM接口开发](https://goframe.org/docs/core/gdb-interface.md)）我们可以知道，所有的 `SQL` 语句执行必定会通过 `DoQuery` 或者 `DoExec` 或者 `DoFilter` 接口，根据需求在自定义的驱动中 **实现并覆盖** 相关接口方法实现所需功能即可。
+自定义回调处理是最常见的接口开发实现，开发中只需要对接口中的部分方法进行 **替换与修改**，在驱动默认实现逻辑中注入自定义逻辑。参考接口关系图（ [ORM接口开发](https://goframe.org/docs/core/gdb-interface)）我们可以知道，所有的 `SQL` 语句执行必定会通过 `DoQuery` 或者 `DoExec` 或者 `DoFilter` 接口，根据需求在自定义的驱动中 **实现并覆盖** 相关接口方法实现所需功能即可。
 
 其中，最常见的使用场景是在 `ORM` 底层实现对 `SQL` 的 **日志记录或者鉴权等统一判断操作**。
 
@@ -71,11 +85,9 @@ func (d *MyDriver) DoCommit(ctx context.Context, in gdb.DoCommitInput) (out gdb.
 ```
 
 我们看到，这里在包初始化方法 `init` 中使用了 `gdb.Register("MyDriver", &MyDriver{})` 来注册了了一个自定义名称的驱动。我们也可以通过 `gdb.Register("mysql", &MyDriver{})` 来覆盖已有的框架 `mysql` 驱动为自己的驱动。
-
-**提示**
-
+:::tip
 驱动名称 `mysql` 为框架默认的 `DriverMysql` 驱动的名称。
-
+:::
 由于这里我们使用了一个新的驱动名称 `MyDriver`，因此在 `gdb` 配置中的 `type` 数据库类型时，需要填写该驱动名称。以下是一个使用配置的示例：
 
 ```yaml
@@ -87,5 +99,3 @@ database:
 ## 注意事项
 
 在接口方法实现中，需要使用接口的 `Link` 输入对象参数来操作数据库，如果使用 `g.DB` 方法获取数据库对象来操作可能会引起死锁问题。
-
-> 页面: https://goframe.org/docs/core/gdb-interface-callback

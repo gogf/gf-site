@@ -1,3 +1,17 @@
+---
+title: "缓存管理-内存缓存"
+url: "https://goframe.org/docs/core/gcache-memory"
+markdown_url: "https://goframe.org/docs/core/gcache-memory.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 缓存管理"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "全面介绍`GoFrame`框架高速内存缓存组件`gcache`的使用方法。该缓存组件操作效率极高，`CPU`性能损耗在纳秒级别。讲解基本使用方法包括设置缓存、获取缓存值、删除键值、关闭缓存对象等操作。详细演示过期控制功能，如`SetIfNotExist`、`GetOrSet`等方法的使用。介绍`GetOrSetFunc`函数在并发场景下的高效执行机制，以及`LRU`缓存淘汰控制的配置和使用。"
+keywords: ["GoFrame", "GoFrame框架", "缓存管理", "内存缓存", "高效缓存", "gcache", "Go语言", "性能优化", "LRU淘汰", "并发控制"]
+---
+
 # 缓存管理-内存缓存
 
 缓存组件默认提供了一个高速的内存缓存，操作效率非常高效，`CPU`性能损耗在`ns`纳秒级别。
@@ -295,5 +309,3 @@ Benchmark_IntMapWithLockRemove-4          50000000       33.1 ns/op        0 B/o
 PASS
 ok   command-line-arguments 47.503s
 ```
-
-> 页面: https://goframe.org/docs/core/gcache-memory

@@ -1,3 +1,17 @@
+---
+title: "Logging - Stack Printing"
+url: "https://goframe.org/en/docs/core/glog-stack"
+markdown_url: "https://goframe.org/en/docs/core/glog-stack.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Logging"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The stack printing feature in the GoFrame framework log component allows developers to automatically print the stack information of logging method invocations. This feature can be triggered by various error log output methods like Notice*/Warning*/Error*/Critical*/Panic*/Fatal*, or obtained/printed via GetStack/PrintStack. This stack information is very useful for debugging error log information, especially in handling complex applications. This article helps developers better understand and apply the stack printing features of the log component through code examples."
+keywords: ["GoFrame", "GoFrame framework", "log component", "stack printing", "glog", "GetStack", "PrintStack", "gerror", "error log", "debugging"]
+---
+
 # Logging - Stack Printing
 
 Error log information supports the `Stack` feature, which can automatically print the stack information of the current invocation of log component methods. This stack information can be triggered by error log output methods like `Notice*/Warning*/Error*/Critical*/Panic*/Fatal*`, or obtained/printed via `GetStack/PrintStack`. The `stack` information of error messages is quite useful for debugging.
@@ -137,5 +151,3 @@ Stack:
 2. main.main
    /home/john/Workspace/Go/GOPATH/src/github.com/gogf/gf/v2/geg/os/glog/glog_gerror.go:25
 ```
-
-> Page: https://goframe.org/en/docs/core/glog-stack

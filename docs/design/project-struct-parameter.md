@@ -1,3 +1,17 @@
+---
+title: "结构化编程设计"
+url: "https://goframe.org/docs/design/project-struct-parameter"
+markdown_url: "https://goframe.org/docs/design/project-struct-parameter.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "框架设计"
+category: "框架设计 / 工程开发设计"
+published: "2024-10-21"
+updated: "2026-01-30"
+description: "在GoFrame框架下如何通过结构化编程改善代码设计，详细分析了在controller和service层出现的非结构化问题，并提供了使用结构体管理参数的优点和示例。通过结构化管理接口输入和输出，不仅简化了参数接收、校验和转换的过程，还提高了生产力，降低了维护成本，实现了更便捷的接口文档生成和更规范的错误处理机制。"
+keywords: ["GoFrame框架", "结构化编程", "参数管理", "代码设计", "接口优化", "自动化文档生成", "代码维护", "参数校验", "生产力提升", "错误机制"]
+---
+
 # 结构化编程设计
 
 ## 一、基本介绍
@@ -8,12 +22,16 @@
 
 ### 1、 `controller` 非结构化痛点
 
+![](https://goframe.org/markdown/e76d9687eb2d840494ce98a644e05d95.png)
+
 - 难以确定接口输入/输出数据结构，大多数的场景是在代码中硬编码参数接收名称，易把名称写错造成不可预料的问题
 - 接口参数往往只定义一个 `HttpRequest/HttpContext` 对象指针，执行结果直接写入到对象，难以确定接口是否成功/失败
 - 参数接收、校验、转换处理工作繁琐
 - 接口文档生成以及维护极为困难
 
 ### 2、 `service` 非结构化痛点
+
+![](https://goframe.org/markdown/f8434f1243e4d9dace23021f0f2132a4.png)
 
 - 当方法参数较多的时，定义丑陋，使用别扭
 - 当方法参数数量、类型不太确定时，任意的参数变化都是非兼容的(例如新增参数)，会引起较高的修改成本
@@ -35,7 +53,11 @@
 
 结构定义：
 
+![](https://goframe.org/markdown/686ee75e775a1076387154615c40e868.png)
+
 方法使用：
+
+![](https://goframe.org/markdown/6f0cd9333bb1c514a1047c0e17024997.png)
 
 ### 2、 `service` 结构化改进
 
@@ -47,8 +69,8 @@
 
 **结构化示例：**
 
+![](https://goframe.org/markdown/37a0eecf7f1c45bf99bdd98ec205eea0.png)
+
 ## 三、注意事项
 
 - `service` 层的方法在使用结构化管理输入/输出参数时，结构体中任意参数都将会被看做非必需参数。因此需要根据业务场景合理评估可行性。
-
-> 页面: https://goframe.org/docs/design/project-struct-parameter

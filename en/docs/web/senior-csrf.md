@@ -1,3 +1,17 @@
+---
+title: "CSRF"
+url: "https://goframe.org/en/docs/web/senior-csrf"
+markdown_url: "https://goframe.org/en/docs/web/senior-csrf.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Advanced Features"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Explains how to protect web application security through CSRF defense settings in the GoFrame framework. We will introduce the use of token verification mechanisms and implement plugin-based protection through middleware. Includes installation and configuration of plugins, as well as key steps and code examples for front-end integration to help developers effectively resist CSRF attacks."
+keywords: ["CSRF Defense", "GoFrame Framework", "Cross-Site Request Forgery", "CSRF Attack", "XSRF", "Token Verification", "Middleware", "Plugin Batch Processing", "Network Security", "Web Application Security"]
+---
+
 # CSRF
 
 **Cross-Site Request Forgery** (abbreviated as **CSRF** or **XSRF**), also known as **one-click attack** or **session riding**, is an attack method that coerces a user to perform unintended actions on a currently authenticated web application. Compared to Cross-Site Scripting (`XSS`), **XSS** exploits the trust a user has in a particular site, while `CSRF` exploits the trust that a site has in a user's web browser.
@@ -113,5 +127,3 @@ func main() {
 ## Experience the Effect Through Request
 
 [http://localhost:8199/api.v2/csrf](http://localhost:8199/api.v2/csrf)
-
-> Page: https://goframe.org/en/docs/web/senior-csrf

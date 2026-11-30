@@ -1,3 +1,17 @@
+---
+title: "Map校验-基本使用"
+url: "https://goframe.org/docs/core/gvalid-parameter-type-map-example"
+markdown_url: "https://goframe.org/docs/core/gvalid-parameter-type-map-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据校验 / 数据校验-参数类型 / 数据校验-Map校验"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细讲解`GoFrame`框架`gvalid`组件中对Map类型数据进行校验的基本使用方法。包括两个实用示例：使用默认错误提示进行校验，以及使用自定义错误提示进行校验。展示如何定义`rules`和`messages`参数，对`passport`、`password`等字段应用`required`、`length`、`same`等校验规则，演示错误信息的返回格式和处理方式。"
+keywords: ["GoFrame", "GoFrame框架", "参数校验", "Map校验", "自定义错误提示", "默认错误提示", "框架使用", "验证规则", "代码示例", "数据验证"]
+---
+
 # Map校验-基本使用
 
 ## 默认错误提示
@@ -97,5 +111,3 @@ func main() {
     }
 }
 ```
-
-> 页面: https://goframe.org/docs/core/gvalid-parameter-type-map-example

@@ -1,3 +1,17 @@
+---
+title: "TCP"
+url: "https://goframe.org/en/docs/components/network-gtcp"
+markdown_url: "https://goframe.org/en/docs/components/network-gtcp.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Networking / TCP组件"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "The gtcp module in the GoFrame framework implements an easy-to-use, lightweight TCPServer. By using gtcp, users can easily create and manage TCP services, supporting high concurrency connections. The documentation provides simple code examples to demonstrate how to create a basic echo server using the gtcp module."
+keywords: ["GoFrame", "GoFrame Framework", "gtcp", "TCPServer", "Server", "Programming", "Network Connection", "Lightweight", "Concurrency", "Example"]
+---
+
 # TCP
 
 ## Introduction
@@ -74,11 +88,9 @@ For each TCP connection initiated by a client, TCPServer creates a `goroutine` t
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [TCP - Methods](https://goframe.org/en/docs/components/network-gtcp-funcs.md)
-- [TCP - TLS](https://goframe.org/en/docs/components/network-gtcp-tls.md)
-- [TCP - Connection Pool](https://goframe.org/en/docs/components/network-gtcp-connection-pool.md)
-- [TCP - Object](https://goframe.org/en/docs/components/network-gtcp-conn.md)
-
-> Page: https://goframe.org/en/docs/components/network-gtcp
+- **[TCP - Object](https://goframe.org/en/docs/components/network-gtcp-conn.md)** (3 docs): This page introduces the usage of gtcp module and its TCP connection object provided by the GoFrame framework. It…
+- [TCP - Methods](https://goframe.org/en/docs/components/network-gtcp-funcs.md): The gtcp module in the GoFrame framework and some common utility methods allow for the creation of TCP connections, TLS…
+- [TCP - TLS](https://goframe.org/en/docs/components/network-gtcp-tls.md): Using GoFrame framework's gtcp module to implement TLS encrypted communication in environments with high security…
+- [TCP - Connection Pool](https://goframe.org/en/docs/components/network-gtcp-connection-pool.md): The connection pool feature in the gtcp module of the GoFrame framework, implemented via gtcp.PoolConn, has a fixed…

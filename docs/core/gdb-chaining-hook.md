@@ -1,3 +1,17 @@
+---
+title: "ORM链式操作-Hook特性"
+url: "https://goframe.org/docs/core/gdb-chaining-hook"
+markdown_url: "https://goframe.org/docs/core/gdb-chaining-hook.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM链式操作"
+published: "2024-10-21"
+updated: "2024-12-09"
+description: "在GoFrame框架中使用Hook特性，为Model对象绑定CRUD钩子，从而实现对数据库操作的增强和优化。文中详细介绍了相关定义、Hook注册方法以及使用示例，通过挂钩函数对查询操作进行了演示。"
+keywords: ["GoFrame框架", "ORM链式操作", "Hook特性", "CRUD钩子", "模型", "数据库查询", "gdb", "Go语言", "编程示例", "代码优化"]
+---
+
 # ORM链式操作-Hook特性
 
 `Hook` 特性允许我们对特性的 `Model` 绑定 `CRUD` 钩子处理。
@@ -58,5 +72,3 @@ model := g.Model("user").Hook(hook)
 // The hook function takes effect on each ORM operation when using the `model`.
 all, err := model.Where("status", "online").OrderAsc(`id`).All()
 ```
-
-> 页面: https://goframe.org/docs/core/gdb-chaining-hook

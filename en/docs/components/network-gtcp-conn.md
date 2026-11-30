@@ -1,3 +1,17 @@
+---
+title: "TCP - Object"
+url: "https://goframe.org/en/docs/components/network-gtcp-conn"
+markdown_url: "https://goframe.org/en/docs/components/network-gtcp-conn.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Networking / TCP组件 / TCP组件-连接对象"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "This page introduces the usage of gtcp module and its TCP connection object provided by the GoFrame framework. It includes how to use gtcp.Conn for reliable TCP communication and handling data sending and receiving. The text also describes the timeout handling mechanism and demonstrates with simple examples how to use these features, showing how to flexibly perform network programming in the GoFrame environment."
+keywords: ["GoFrame", "GoFrame framework", "gtcp", "TCP communication", "connection object", "timeout handling", "data writing", "data reading", "network programming", "error retry"]
+---
+
 # TCP - Object
 
 The `gtcp` module provides an easy-to-use `gtcp.Conn` link operation object.
@@ -259,10 +273,3 @@ Server: BWS/1.1
 ...
 (truncated)
 ```
-
-Child pages:
-
-- [TCP Object - Package](https://goframe.org/en/docs/components/network-gtcp-conn-package.md)
-- [TCP Object - Senior](https://goframe.org/en/docs/components/network-gtcp-conn-senior.md)
-
-> Page: https://goframe.org/en/docs/components/network-gtcp-conn

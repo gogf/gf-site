@@ -1,3 +1,17 @@
+---
+title: "请求数据结构"
+url: "https://goframe.org/quick/request-struct"
+markdown_url: "https://goframe.org/quick/request-struct.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "快速开始"
+category: "快速开始"
+published: "2024-11-04"
+updated: "2025-02-14"
+description: "通过数据结构化解决参数名称硬编码问题，介绍了如何定义请求对象以接收客户端参数，通过GoFrame框架实现参数映射与校验，提高代码可维护性。同时，示例程序展示了避免冗余校验逻辑的方法，探讨了更简洁的解决方案。"
+keywords: ["GoFrame", "GoFrame框架", "请求数据结构", "结构化请求", "参数映射", "数据校验", "Web Server", "请求对象", "参数名称硬编码", "接口优化"]
+---
+
 # 请求数据结构
 
 在本示例，我们尝试通过数据结构化的方式，解决上一章节的**参数名称硬编码**问题。
@@ -5,7 +19,7 @@
 ## 请求对象
 
 我们定义一个请求的数据结构来接收客户端提交的参数信息：
-```go
+```go 
 type HelloReq struct {
     Name string // 名称
     Age  int    // 年龄
@@ -64,7 +78,11 @@ func main() {
 
 运行后，我们访问 http://127.0.0.1:8000/?name=john&age=18 可以看到，页面输出结果符合预期。
 
+![img.png](https://goframe.org/assets/images/img-0c2fc34c17e9ca5ab24ca490b332cc85.png)
+
 我们尝试一下错误的参数请求 http://127.0.0.1:8000/ 可以看到，参数被按照预期校验，页面输出结果同样符合预期
+
+![img_2.png](https://goframe.org/assets/images/img_2-d1bceea3752c3a5f31dab695c6bc36ec.png)
 
 ## 学习小结
 
@@ -78,5 +96,3 @@ func main() {
 - 针对数据校验，如果接口的参数比较多，进行大量的`if`数据校验操作太过于繁琐。
 
 是否有更好的方式来简化并解决这些问题呢？答案是肯定的，我们下一个章节解决这一问题。
-
-> 页面: https://goframe.org/quick/request-struct

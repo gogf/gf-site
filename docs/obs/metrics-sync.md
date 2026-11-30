@@ -1,3 +1,17 @@
+---
+title: "监控告警-同步指标"
+url: "https://goframe.org/docs/obs/metrics-sync"
+markdown_url: "https://goframe.org/docs/obs/metrics-sync.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "服务可观测性"
+category: "服务可观测性 / 服务监控告警"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架中使用同步指标，通过gmetric提供的Counter、UpDownCounter和Histogram等类型快速暴露和记录HTTP请求的相关数据。利用Prometheus协议实现指标输出，以供外部监控工具抓取和分析，达到有效的性能监控和管理。"
+keywords: ["GoFrame", "监控", "同步指标", "Counter", "UpDownCounter", "Histogram", "Prometheus", "OpenTelemetry", "指标导出", "性能监控"]
+---
+
 # 监控告警-同步指标
 
 ## 基本介绍
@@ -107,6 +121,6 @@ otelmetric.StartPrometheusMetricsServer(8000, "/metrics")
 
 执行后，访问 [http://127.0.0.1:8000/metrics](http://127.0.0.1:8000/metrics) 查看暴露的指标：
 
-我们这里只关注本次示例中的指标，其他自动暴露的指标在后续章节介绍。
+![](https://goframe.org/markdown/50c5c45e521aa19633873aa9f9186ac3.png)
 
-> 页面: https://goframe.org/docs/obs/metrics-sync
+我们这里只关注本次示例中的指标，其他自动暴露的指标在后续章节介绍。

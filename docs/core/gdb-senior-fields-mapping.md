@@ -1,13 +1,25 @@
+---
+title: "ORM高级特性-字段映射"
+url: "https://goframe.org/docs/core/gdb-senior-fields-mapping"
+markdown_url: "https://goframe.org/docs/core/gdb-senior-fields-mapping.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM高级特性"
+published: "2024-10-21"
+updated: "2024-11-08"
+description: "通过GoFrame框架的ORM高级特性，可实现自动化字段映射和识别。使用Map或Struct类型参数时，可自动匹配数据表字段名称，大幅减少开发者在数据字段与业务属性间人工匹配的工作量。此外，通过设计接口并在内存中缓存字段信息，提升数据操作效率。本文还展示了如何通过实际示例实现用户和医生信息的高效查询。"
+keywords: ["ORM高级特性", "字段映射", "数据表自动识别", "GoFrame框架", "接口设计", "字段缓存管理", "Protobuf接口", "用户信息查询", "字段匹配规则", "SQL查询优化"]
+---
+
 # ORM高级特性-字段映射
 
 ## 基本介绍
 
 在对数据进行写入、更新使用诸如 `Fields/Data/Scan` 方法时，如果给定的参数为 `map/struct` 类型，给定参数的键名/属性名称将会自动按照忽略大小写及特殊字符的方式与数据表的字段进行自动识别映射。
-
-**提示**
-
+:::tip
 这也是为什么使用数据库组件执行数据库操作时会出现 ``SHOW FULL COLUMNS FROM `xxx` `` 语句的原因，该语句每张表只会执行一次，随后缓存结果到内存。
-
+:::
 匹配规则的示例：
 
 ```html
@@ -156,5 +168,3 @@ SELECT `id`,`name`,`hospital`,`section`,`title` FROM `doctor_user` WHERE `id`=1
 
 - 使用 `Fields` 方法时，参数类型为 `struct` 或者 `*struct`， `ORM` 将会自动将 `struct` 的属性名称与数据表的字段名称做自动映射匹配，当映射匹配成功时只会查询特定字段数据，而不存在的属性字段将会被自动过滤。
 - 使用 `Scan` 方法时（也可以用 `Struct`/ `Structs`），参数类型为 `*struct` 或者 `**struct`，查询结果将会自动与 `struct` 的属性做自动映射匹配，当映射匹配成功时会自动做转换赋值，否则不会对参数的属性做任何处理。
-
-> 页面: https://goframe.org/docs/core/gdb-senior-fields-mapping

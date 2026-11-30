@@ -1,3 +1,17 @@
+---
+title: "Configuration - Loader"
+url: "https://goframe.org/en/docs/core/gcfg-loader"
+markdown_url: "https://goframe.org/en/docs/core/gcfg-loader.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Configuration"
+published: "2026-01-27"
+updated: "2026-01-27"
+description: "The Loader configuration loader of the GoFrame framework provides functionality similar to Spring Boot's @ConfigurationProperties, supporting automatic configuration binding, configuration watching, and updates. Uses Go generics to implement type-safe configuration management, supporting custom converters and callback handling, making it a powerful tool for managing application configurations."
+keywords: ["GoFrame", "Configuration Management", "Loader", "Config Loader", "Auto Binding", "Config Watching", "Type Safety", "Generic Config", "Spring Boot", "ConfigurationProperties"]
+---
+
 # Configuration - Loader
 
 `Loader` is a universal configuration manager provided by the `gcfg` component, available starting from version `v2.10.0`. It provides configuration loading, monitoring, updating, and management functionality similar to Spring Boot's `@ConfigurationProperties`.
@@ -46,13 +60,13 @@ type DBConfig struct {
 
 func main() {
     ctx := gctx.New()
-
+    
     // Create Loader instance using global configuration
     loader := gcfg.NewLoader[AppConfig](g.Cfg(), "")
-
+    
     // Load and watch configuration
     loader.MustLoadAndWatch(ctx, "app-config-watcher")
-
+    
     // Get configuration
     config := loader.Get()
     fmt.Printf("Application Name: %s\n", config.Name)
@@ -84,19 +98,19 @@ type ServerConfig struct {
 
 func main() {
     ctx := gctx.New()
-
+    
     // Create independent configuration file adapter
     adapter, err := gcfg.NewAdapterFile("config.yaml")
     if err != nil {
         panic(err)
     }
-
+    
     // Use adapter to create Loader
     loader := gcfg.NewLoaderWithAdapter[AppConfig](adapter, "")
-
+    
     // Load and watch configuration
     loader.MustLoadAndWatch(ctx, "app-watcher")
-
+    
     // Get configuration
     config := loader.Get()
     fmt.Printf("Application: %s v%s\n", config.Name, config.Version)
@@ -156,12 +170,12 @@ loader := gcfg.NewLoader[AppConfig](g.Cfg(), "")
 // Set configuration change callback
 loader.OnChange(func(updated AppConfig) error {
     fmt.Printf("Configuration updated, new application name: %s\n", updated.Name)
-
+    
     // Additional logic can be executed here, such as:
     // - Reconnect to database
     // - Update cache
     // - Notify other services
-
+    
     return nil
 })
 
@@ -180,17 +194,17 @@ loader := gcfg.NewLoader[AppConfig](g.Cfg(), "")
 loader.SetConverter(func(data any, target *AppConfig) error {
     // Custom conversion logic
     // For example: decrypt encrypted configuration items, format special fields, etc.
-
+    
     // Use default conversion
     if err := gconv.Scan(data, target); err != nil {
         return err
     }
-
+    
     // Additional processing
     if target.Server.Port == 0 {
         target.Server.Port = 8080 // Set default port
     }
-
+    
     return nil
 })
 
@@ -374,7 +388,7 @@ import (
     "context"
     "fmt"
     "time"
-
+    
     "github.com/gogf/gf/v2/frame/g"
     "github.com/gogf/gf/v2/os/gcfg"
     "github.com/gogf/gf/v2/os/gctx"
@@ -415,39 +429,39 @@ type RedisConfig struct {
 
 func main() {
     ctx := gctx.New()
-
+    
     // Create Loader
     loader := gcfg.NewLoader[AppConfig](g.Cfg(), "")
-
+    
     // Set configuration change callback
     loader.OnChange(func(updated AppConfig) error {
         g.Log().Infof(ctx, "Configuration updated: %s v%s", updated.App.Name, updated.App.Version)
         return nil
     })
-
+    
     // Set error handler
     loader.SetWatchErrorHandler(func(ctx context.Context, err error) {
         g.Log().Errorf(ctx, "Configuration loading failed: %v", err)
     })
-
+    
     // Load and watch configuration
     loader.MustLoadAndWatch(ctx, "app-config")
-
+    
     // Get and use configuration
     config := loader.Get()
-
+    
     fmt.Printf("Application Info:\n")
     fmt.Printf("  Name: %s\n", config.App.Name)
     fmt.Printf("  Version: %s\n", config.App.Version)
     fmt.Printf("  Debug Mode: %v\n", config.App.Debug)
-
+    
     fmt.Printf("\nServer Configuration:\n")
     fmt.Printf("  Address: %s:%d\n", config.Server.Host, config.Server.Port)
-
+    
     fmt.Printf("\nDatabase Configuration:\n")
     fmt.Printf("  Address: %s:%d\n", config.Database.Host, config.Database.Port)
     fmt.Printf("  Database: %s\n", config.Database.Database)
-
+    
     // Keep program running to monitor configuration changes
     select {}
 }
@@ -491,5 +505,3 @@ redis:
 5. **Default Values**: Set reasonable default values for critical configuration items to improve application robustness.
 
 6. **Callback Functions**: Execute necessary resource update operations in configuration change callbacks, such as rebuilding connection pools, clearing caches, etc.
-
-> Page: https://goframe.org/en/docs/core/gcfg-loader

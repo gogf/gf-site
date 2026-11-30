@@ -1,3 +1,17 @@
+---
+title: "路由注册-函数注册"
+url: "https://goframe.org/docs/web/router-registering-callback"
+markdown_url: "https://goframe.org/docs/web/router-registering-callback.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 路由管理 / 路由管理-路由注册"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架中进行路由注册，主要探讨了函数注册方法的灵活性。通过实例展示了如何利用包方法和对象方法进行路由函数的注册，以及如何确保并发安全。示例包括生成简单的“Hello World”和计算总访问量的方法，实现了通过并发安全类型gtype.Int的使用来维护访问计数。"
+keywords: ["GoFrame", "GoFrame框架", "路由注册", "函数注册", "对象方法", "包方法", "ghttp", "实例化方法", "并发安全", "框架示例"]
+---
+
 # 路由注册-函数注册
 
 ## 函数注册
@@ -98,5 +112,3 @@ func main() {
 ```
 
 该示例与示例1的实现的效果一致，但我们使用了对象来封装业务逻辑所需的变量，使用路由函数注册来灵活注册对应的对象方法。
-
-> 页面: https://goframe.org/docs/web/router-registering-callback

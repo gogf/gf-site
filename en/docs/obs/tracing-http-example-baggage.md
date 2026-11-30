@@ -1,3 +1,17 @@
+---
+title: "Tracing HTTP - Baggage"
+url: "https://goframe.org/en/docs/obs/tracing-http-example-baggage"
+markdown_url: "https://goframe.org/en/docs/obs/tracing-http-example-baggage.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Observability"
+category: "Observability / 服务链路跟踪 / 链路跟踪-HTTP示例"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using the GoFrame framework for tracing, focusing on demonstrating the method of transmitting Baggage data between services through an HTTP example. It provides a detailed explanation of client and server code implementation, including how to set and get Baggage, and offers a way to view link information through Jaeger, providing a practical guide for developers to achieve efficient tracing in distributed systems."
+keywords: ["GoFrame", "GoFrame framework", "tracing", "HTTP example", "Baggage", "client", "server", "Jaeger", "OTLP", "TraceId"]
+---
+
 # Tracing HTTP - Baggage
 
 ## `baggage` Link Data Transmission
@@ -107,17 +121,25 @@ Brief explanation of server code:
 
 **Start the server:**
 
+![](https://goframe.org/markdown/54c448f0e2863c1159a5470adc52aac8.png)
+
 **Start the client:**
+
+![](https://goframe.org/markdown/8237ff1b02be36ce1b4e9c160be80d26.png)
 
 As you can see, the `baggage` submitted by the client has been successfully received and printed by the server. Also, the client outputs the `TraceId` information when logging. `TraceId` is a unique ID for a link, and it can be used to retrieve all log information for that link as well as query the detailed call chain on the `Jaeger` system.
 
 View the link information on `Jaeger`:
+
+![](https://goframe.org/markdown/83cd3fa37aab22f429df13682afdbe30.png)
 
 As seen here, there are two service names: `tracing-http-client` and `tracing-http-server`, indicating that this request involves two services, specifically the HTTP request client and server, and each service involves `2` `span` link nodes.
 
 When clicking on the details of this `trace`, you can see the hierarchical relationship of the call chain. Additionally, you can find the client's request address, the server's received route, and the server route function names. Let's introduce the `Attributes` and `Events` information of the client, or the `Tags` and `Process` information shown in `Jaeger`.
 
 ### HTTP Client Attributes
+
+![](https://goframe.org/markdown/dcbb5e8e0444a4ce3b433aaa4308222c.png)
 
 | Attribute/Tag | Description |
 | --- | --- |
@@ -146,6 +168,8 @@ When clicking on the details of this `trace`, you can see the hierarchical relat
 
 ### HTTP Client Events
 
+![](https://goframe.org/markdown/9d35a850c1713efc19d56ec3ac990013.png)
+
 | Event/Log | Description |
 | --- | --- |
 | `http.request.headers` | `Header` information submitted by the HTTP client request, which may be large. |
@@ -156,10 +180,12 @@ When clicking on the details of this `trace`, you can see the hierarchical relat
 
 ### HTTP Server Attributes
 
+![](https://goframe.org/markdown/4df0d3d8e5de018788b9b134ea13d535.png)
+
 The `Attributes` of the `HTTP Server` side are the same as those of the `HTTP Client`, and similar data is printed in the same request.
 
 ### HTTP Server Events
 
-The `Events` of the `HTTP Server` side are the same as those of the `HTTP Client`, and similar data is printed in the same request.
+![](https://goframe.org/markdown/f951072d1f5f116b90350788ad71bc89.png)
 
-> Page: https://goframe.org/en/docs/obs/tracing-http-example-baggage
+The `Events` of the `HTTP Server` side are the same as those of the `HTTP Client`, and similar data is printed in the same request.

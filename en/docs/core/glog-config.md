@@ -1,13 +1,25 @@
+---
+title: "Logging - Configuration"
+url: "https://goframe.org/en/docs/core/glog-config"
+markdown_url: "https://goframe.org/en/docs/core/glog-config.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Logging"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Configuration management functionality of the log component in the GoFrame framework, including how to manage Logger objects through configuration files and configuration methods. The log component supports multiple configuration formats, and its modular design allows independent log output configuration. Configuration items cover log paths, output levels, and terminal displays, with log levels supporting multiple modes to ensure flexible recording of information at each level."
+keywords: ["GoFrame", "log component", "configuration management", "log output", "log levels", "configuration files", "Logger", "modular", "log splitting", "log format"]
+---
+
 # Logging - Configuration
 
 The log component is one of the core components of the `GoFrame` framework, supporting convenient configuration management capabilities.
 
 ## Configuration File (Recommended)
-
-**Tip**
-
-The log configuration uses the unified configuration component of the framework, supporting multiple file formats, as well as configuration centers and interface-based extensions. For more details, please refer to the section: [Configuration](https://goframe.org/en/docs/core/gcfg.md)
-
+:::tip
+The log configuration uses the unified configuration component of the framework, supporting multiple file formats, as well as configuration centers and interface-based extensions. For more details, please refer to the section: [Configuration](https://goframe.org/en/docs/core/gcfg)
+:::
 The log component supports configuration files. When using `g.Log(instance name)` to obtain the `Logger` instance object, it will automatically obtain the corresponding `Logger` configuration through the default configuration management object. By default, it will read the `logger.instance name` configuration item. If this configuration item does not exist, it will read the default `logger` configuration item. Please refer to the configuration object structure definition for configuration items: [https://pkg.go.dev/github.com/gogf/gf/v2/os/glog#Config](https://pkg.go.dev/github.com/gogf/gf/v2/os/glog#Config)
 
 The complete configuration file configuration items and descriptions are as follows, with configuration item names being case-insensitive:
@@ -32,7 +44,7 @@ logger:
   writerColorEnable:     false                 # Whether the log file is colored. Default is false, indicating no color
 ```
 
-Among them, the `level` configuration item is configured using a string and supports the following configurations according to log levels: `DEBU` < `INFO` < `NOTI` < `WARN` < `ERRO` < `CRIT`, and also supports common deployment mode configuration names such as `ALL`, `DEV`, `PROD`. The `level` configuration item string is not case-sensitive. For a detailed introduction to log levels, please refer to the section [Logging - Log Level](https://goframe.org/en/docs/core/glog-level.md).
+Among them, the `level` configuration item is configured using a string and supports the following configurations according to log levels: `DEBU` < `INFO` < `NOTI` < `WARN` < `ERRO` < `CRIT`, and also supports common deployment mode configuration names such as `ALL`, `DEV`, `PROD`. The `level` configuration item string is not case-sensitive. For a detailed introduction to log levels, please refer to the section [Logging - Log Level](https://goframe.org/en/docs/core/glog-level).
 
 ### Example 1, Default Configuration Items
 
@@ -89,7 +101,7 @@ Brief explanation:
 2. You can also use the `Set*` methods of the `Logger` object for specific configurations.
 3. It should be noted that configuration items should be set before the `Logger` object executes log output to avoid concurrent safety issues.
 
-We can use the `SetConfigWithMap` method to set/modify specific configurations of the `Logger` through `Key-Value` pairs, while other configurations use the default configuration. The name of the `Key` is the attribute name in the `Config` `struct`, and it is case-insensitive, supporting `-`/ `_`/ space symbols between words. For details, please refer to the conversion rules in the section [Type Conversion - Struct](https://goframe.org/en/docs/core/gconv-struct.md).
+We can use the `SetConfigWithMap` method to set/modify specific configurations of the `Logger` through `Key-Value` pairs, while other configurations use the default configuration. The name of the `Key` is the attribute name in the `Config` `struct`, and it is case-insensitive, supporting `-`/ `_`/ space symbols between words. For details, please refer to the conversion rules in the section [Type Conversion - Struct](https://goframe.org/en/docs/core/gconv-struct).
 
 Simple example:
 
@@ -111,5 +123,3 @@ Here `StStatus` indicates whether stack printing is enabled, set to `0` to disab
 Common issues: such as why the log component configuration does not take effect for logs printed by `HTTP Server`, `GRPC Server`, `ORM` components.
 
 The `GoFrame` framework adopts a modular design, and the log component is an independent component of the framework. The configurations introduced in this chapter only take effect for independently using the log component, such as using `g.Log()` or `glog.New()`. The log configuration of other components has their own configuration items or log object setting methods to achieve log configuration. Please refer specifically to the corresponding component documentation and `API`.
-
-> Page: https://goframe.org/en/docs/core/glog-config

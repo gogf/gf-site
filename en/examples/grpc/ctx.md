@@ -1,4 +1,18 @@
-# Context Usage
+---
+title: "Context Usage"
+url: "https://goframe.org/en/examples/grpc/ctx"
+markdown_url: "https://goframe.org/en/examples/grpc/ctx.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / grpc / ctx"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates advanced context and metadata management in gRPC services using GoFrame for request tracking and data propagation. This example showcases how to pass metadata through gRPC context for cross-cutting concerns, handle context values and deadlines for request cancellation, manage request context across service boundaries, process and extract context metadata, implement distributed tracing integration, and propagate authentication tokens and correlation IDs. Features include metadata injection and extraction, context timeout and cancellation handling, custom metadata keys and values, interceptor-based metadata processing, distributed tracing support, and request correlation patterns. Perfect for implementing observability in microservices, tracking requests across distributed systems, implementing authentication and authorization, managing request timeouts and cancellation, and building production-ready gRPC services with proper context management."
+keywords: ["grpc", "context", "metadata", "goframe"]
+---
+
+# `gRPC` - Context Usage
 
 Github Source: https://github.com/gogf/examples/tree/main/grpc/ctx
 
@@ -60,7 +74,7 @@ The example showcases the following features:
    ```bash
    # For macOS
    brew install protobuf
-
+   
    # Install protoc-gen-go and protoc-gen-go-grpc
    go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
    go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
@@ -91,5 +105,3 @@ The example showcases the following features:
 The example demonstrates:
 1. Context propagation in `gRPC`
 2. Metadata handling with `GoFrame`
-
-> Page: https://goframe.org/en/examples/grpc/ctx

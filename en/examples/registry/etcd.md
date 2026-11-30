@@ -1,4 +1,18 @@
-# Etcd
+---
+title: "Etcd"
+url: "https://goframe.org/en/examples/registry/etcd"
+markdown_url: "https://goframe.org/en/examples/registry/etcd.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / registry / etcd"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates comprehensive Etcd service registry integration with GoFrame for distributed service discovery and registration. This example showcases service registration with Etcd using automatic heartbeat mechanism, service discovery and watching for real-time updates, TTL-based service health management, service metadata and endpoint configuration, automatic service deregistration on shutdown, and integration with GoFrame's server and client components. Features include distributed service registry, real-time service updates via watch mechanism, health check integration, load balancer integration, automatic failover support, and production-ready patterns. Ideal for building cloud-native microservices requiring dynamic service discovery, implementing service mesh architectures, ensuring high availability through automatic service registration, and enabling zero-downtime deployments with service discovery."
+keywords: ["registry", "etcd", "service discovery", "goframe"]
+---
+
+# Registry - `Etcd` Integration
 
 Github Source: https://github.com/gogf/examples/tree/main/registry/etcd
 
@@ -119,5 +133,3 @@ The example demonstrates:
 - Implement proper error handling
 - Watch for service changes
 - Manage leases properly
-
-> Page: https://goframe.org/en/examples/registry/etcd

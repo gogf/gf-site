@@ -1,3 +1,17 @@
+---
+title: "Redis-接口化设计"
+url: "https://goframe.org/docs/components/contrib-nosql-redis-interface"
+markdown_url: "https://goframe.org/docs/components/contrib-nosql-redis-interface.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / NoSQL Redis"
+published: "2024-10-21"
+updated: "2026-01-30"
+description: "使用GoFrame框架中的gredis实现一个接口化设计的Redis组件，具备强大灵活性和扩展性。通过实现自定义Redis Adapter，可以轻松覆盖默认实现的方法。文中提供了详细示例，展示了如何在自定义Do方法中实现日志打印，并在业务中使用。"
+keywords: ["Redis", "接口化设计", "GoFrame", "GoFrame框架", "gredis", "自定义Redis Adapter", "扩展Redis方法", "Redis社区组件", "SetAdapter方法", "GetAdapter方法"]
+---
+
 # Redis-接口化设计
 
 `gredis` 采用接口化设计，具有强大的灵活性和扩展性。
@@ -84,5 +98,3 @@ MyRedis Do: Set [key value]
 MyRedis Do: Get [key]
 value
 ```
-
-> 页面: https://goframe.org/docs/components/contrib-nosql-redis-interface

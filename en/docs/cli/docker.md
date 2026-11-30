@@ -1,9 +1,22 @@
+---
+title: "Image Building"
+url: "https://goframe.org/en/docs/cli/docker"
+markdown_url: "https://goframe.org/en/docs/cli/docker.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Development Tools"
+category: "Development Tools"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use the gf docker command of the GoFrame framework to compile and generate Docker images. After version 2.5, it is recommended to use gf build, gf gen enums, gf docker commands together through Makefile scripts for more flexibility and easier maintenance. Detailed examples and configuration file management suggestions are provided in the text."
+keywords: ["GoFrame Framework", "Docker Image Compilation", "gf docker", "Makefile Build", "Binary Build", "gf build", "gf gen enums", "Command Combination", "Automatic Push", "Configuration File Management"]
+---
+
 # Image Building
 
-**Tip**
-
+:::tip
 Starting from version `v2.5`, considering the decoupling of various tool commands, the `gf docker` tool command no longer performs binary compilation by default. Instead, it is recommended to use the `Makefile` build script to organize the use of `gf build, gf gen enums, gf docker` and other commands in combination (the corresponding `make build, make enums, make docker` commands are provided in the project). Combined usage is more flexible and easier to maintain.
-
+:::
 ## Usage
 
 ```text
@@ -105,5 +118,3 @@ gfcli:
     tagPrefixes:
     - ccr.ccs.tencentyun.com/cdb.khaos.eros
 ```
-
-> Page: https://goframe.org/en/docs/cli/docker

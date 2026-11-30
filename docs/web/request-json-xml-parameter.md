@@ -1,3 +1,17 @@
+---
+title: "请求输入-JSON/XML"
+url: "https://goframe.org/docs/web/request-json-xml-parameter"
+markdown_url: "https://goframe.org/docs/web/request-json-xml-parameter.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 请求输入"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "GoFrame框架对JSON和XML数据格式的原生支持，详细描述了如何通过GoFrame框架的Request对象来处理客户端提交的数据格式，提高开发效率。文档中包括示例代码演示如何解析和验证提交的数据，以及如何进行数据格式转换，为开发者提供了便捷的数据获取和处理能力。"
+keywords: ["GoFrame", "GoFrame框架", "请求输入", "JSON", "XML", "数据格式", "GoFrame文档", "数据验证", "接口开发", "web框架"]
+---
+
 # 请求输入-JSON/XML
 
 从 `GoFrame v1.11` 版本开始， `Request` 对象提供了对客户端提交的 `JSON/XML` 数据格式的原生支持，为开发者提供了更便捷的数据获取特性，以进一步提高开发效率。
@@ -51,11 +65,9 @@ name: john, pass: 123
 $ curl -d '<?xml version="1.0" encoding="UTF-8"?><doc><name>john</name><pass>123</pass></doc>' "http://127.0.0.1:8199/"
 name: john, pass: 123
 
-
 $ curl -d '<doc><name>john</name><pass>123</pass></doc>' "http://127.0.0.1:8199/"
 name: john, pass: 123
 ```
-
 
 ## 示例2，对象转换及校验
 
@@ -116,7 +128,6 @@ func main() {
 $ curl -d '{"username":"johngcn","password1":"123456","password2":"123456"}' "http://127.0.0.1:8199/register"
 {"code":0,"error":"","data":{"Name":"johngcn","Pass":"123456","Pass2":"123456"}}
 
-
 $ curl -d '{"username":"johngcn","password1":"123456","password2":"1234567"}' "http://127.0.0.1:8199/register"
 {"code":1,"error":"两次密码不一致","data":null}
 ```
@@ -129,11 +140,8 @@ $ curl -d '{"username":"johngcn","password1":"123456","password2":"1234567"}' "h
 $ curl -d '<?xml version="1.0" encoding="UTF-8"?><doc><username>johngcn</username><password1>123456</password1><password2>123456</password2></doc>' "http://127.0.0.1:8199/register"
 {"code":0,"error":"","data":{"Name":"johngcn","Pass":"123456","Pass2":"123456"}}
 
-
 $ curl -d '<?xml version="1.0" encoding="UTF-8"?><doc><username>johngcn</username><password1>123456</password1><password2>1234567</password2></doc>' "http://127.0.0.1:8199/register"
 {"code":1,"error":"两次密码不一致","data":null}
 ```
 
 可以看到，我们提交的 `XML` 内容也被 `Parse` 方法智能地转换为了结构体对象。
-
-> 页面: https://goframe.org/docs/web/request-json-xml-parameter

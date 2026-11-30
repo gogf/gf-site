@@ -1,3 +1,17 @@
+---
+title: "Caching"
+url: "https://goframe.org/en/docs/core/gcache"
+markdown_url: "https://goframe.org/en/docs/core/gcache.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Caching"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "The gcache module in the GoFrame framework provides unified cache management functions, including in-memory cache adapter implementation. gcache supports custom key data types and stores any data type, using generic objects for type conversion to avoid risks from direct type assertions. Additionally, gcache offers cache expiration settings, making it flexibly suitable for various caching scenarios."
+keywords: ["GoFrame", "GoFrame Framework", "gcache", "cache management", "in-memory cache", "cache adapter", "key-value pair", "interface design", "data type conversion", "adapter interface"]
+---
+
 # Caching
 
 ## Introduction
@@ -114,11 +128,9 @@ After execution, the console outputs:
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [Caching - Interface](https://goframe.org/en/docs/core/gcache-interface.md)
-- [Caching - In-Memory](https://goframe.org/en/docs/core/gcache-memory.md)
-- [Caching - Redis](https://goframe.org/en/docs/core/gcache-redis.md)
-- [Caching - Methods](https://goframe.org/en/docs/core/gcache-funcs.md)
-
-> Page: https://goframe.org/en/docs/core/gcache
+- [Caching - Interface](https://goframe.org/en/docs/core/gcache-interface.md): The interface design and implementation of the cache management component in the GoFrame framework provide the Adapter…
+- [Caching - In-Memory](https://goframe.org/en/docs/core/gcache-memory.md): Using in-memory caching with the GoFrame framework for efficient cache management, including basic usage, expiration…
+- [Caching - Redis](https://goframe.org/en/docs/core/gcache-redis.md): The cache management module in the GoFrame framework focuses on the implementation and usage of the Redis cache adapter…
+- [Caching - Methods](https://goframe.org/en/docs/core/gcache-funcs.md): Methods for using cache management in the GoFrame framework, including basic set and get operations, adapter setup…

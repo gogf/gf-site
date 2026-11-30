@@ -1,3 +1,17 @@
+---
+title: "数据返回-文件下载"
+url: "https://goframe.org/docs/web/response-file-downloading"
+markdown_url: "https://goframe.org/docs/web/response-file-downloading.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 数据返回"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在使用GoFrame框架构建的应用程序中通过Response对象实现文件下载功能。通过ServeFile方法可以展示文件内容，而通过ServeFileDownload方法则可以引导客户端下载指定路径的文件，充分利用流式下载技术以减少内存占用，提升性能。"
+keywords: ["GoFrame", "GoFrame框架", "文件下载", "ServeFile", "ServeFileDownload", "响应文件下载", "Go语言", "ghttp", "服务器", "流式下载"]
+---
+
 # 数据返回-文件下载
 
 `Response` 对象支持文件下载。
@@ -15,6 +29,7 @@ func (r *Response) ServeFileDownload(path string, name ...string)
 
 使用示例：
 
+![](https://goframe.org/markdown/2bb757548c004e021cf802495fe8d2be.png)
 
 ```go
 package main
@@ -59,5 +74,3 @@ func main() {
 ```
 
 访问 [http://127.0.0.1:8999](http://127.0.0.1:8999) 可以发现文件被引导下载，而不是展示页面内容。
-
-> 页面: https://goframe.org/docs/web/response-file-downloading

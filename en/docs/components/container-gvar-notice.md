@@ -1,3 +1,17 @@
+---
+title: "Generic - Precautions"
+url: "https://goframe.org/en/docs/components/container-gvar-notice"
+markdown_url: "https://goframe.org/en/docs/components/container-gvar-notice.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 泛型类型-gvar"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Precautions for using generic types in the GoFrame framework. Although generics improve development convenience, they may affect long-term maintenance in complex business projects. It is recommended to use generics in foundational components and middleware projects while clearly defining the data types of business models to leverage the advantages of compiled languages."
+keywords: ["GoFrame", "GoFrame framework", "generic types", "business models", "long-term maintenance", "foundational components", "middleware projects", "compiled languages", "data types", "type checking"]
+---
+
 # Generic - Precautions
 
 ## Precautions
@@ -32,5 +46,3 @@ While this approach allows the program to run normally and covers business scena
 
 - Generics are more frequently used in foundational components and middleware projects.
 - If a field has multiple meanings or types in a business scenario, generics can be used instead of types like `interface{}`.
-
-> Page: https://goframe.org/en/docs/components/container-gvar-notice

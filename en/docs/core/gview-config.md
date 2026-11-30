@@ -1,3 +1,17 @@
+---
+title: "Template Engine - Configuration"
+url: "https://goframe.org/en/docs/core/gview-config"
+markdown_url: "https://goframe.org/en/docs/core/gview-config.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Template Engine"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "The view component of the GoFrame framework is one of its cores, supporting convenient configuration management. This article provides a detailed introduction on managing view components through configuration files, including the definitions and examples of configuration items. It also explains how to use the SetConfigWithMap method for specific configuration settings to ensure proper template parsing."
+keywords: ["GoFrame", "GoFrame Framework", "Template Engine", "Configuration Management", "View Component", "Template Configuration", "gview", "Template Parsing", "XSS Encoding", "Singleton Object"]
+---
+
 # Template Engine - Configuration
 
 The view component is one of the core components of the `GoFrame` framework, and it also supports very convenient configuration management.
@@ -82,7 +96,7 @@ Brief introduction:
 
 ### `SetConfigWithMap` Method
 
-We can use the `SetConfigWithMap` method to set/modify specific configurations of the `View` using `Key-Value` pairs, while the remaining configurations use the default configuration. The `Key` name is the attribute name in the `Config` struct, which is case-insensitive, and it supports using `-`/ `_`/ `space` symbols between words. Refer to the [Type Conversion - Struct](https://goframe.org/en/docs/core/gconv-struct.md) section for conversion rules.
+We can use the `SetConfigWithMap` method to set/modify specific configurations of the `View` using `Key-Value` pairs, while the remaining configurations use the default configuration. The `Key` name is the attribute name in the `Config` struct, which is case-insensitive, and it supports using `-`/ `_`/ `space` symbols between words. Refer to the [Type Conversion - Struct](https://goframe.org/en/docs/core/gconv-struct) section for conversion rules.
 
 Simple example:
 
@@ -122,5 +136,3 @@ Here, `DefaultFile` represents the default template file for parsing. The key na
 It's common for users to ask, why isn't my template parsing effective? Why does the page directly display the tags I wrote as is?
 
 At this time, please check whether your configuration file has set the template tags. A common scenario is setting `delimiters` to `["${", "}"]`, but using `["{{", "}}"]` in the template.
-
-> Page: https://goframe.org/en/docs/core/gview-config

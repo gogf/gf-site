@@ -1,4 +1,18 @@
-# Basic
+---
+title: "Basic"
+url: "https://goframe.org/en/examples/observability/metric/basic"
+markdown_url: "https://goframe.org/en/examples/observability/metric/basic.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / observability / metric / basic"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates comprehensive basic metric types and their usage in GoFrame with OpenTelemetry and Prometheus integration. This example showcases counter metrics for tracking event occurrences, histogram metrics for measuring distributions, gauge metrics for current values, and UpDownCounter for bidirectional counting. Features include metric creation and registration, attribute configuration and labeling, metric value recording and observation, integration with Prometheus exporter, OpenTelemetry metric pipeline setup, and production-ready instrumentation patterns. Ideal for learning fundamental metric types, implementing application observability, monitoring service performance, building custom metrics dashboards, and establishing baseline monitoring for GoFrame applications."
+keywords: ["metrics", "basic", "prometheus", "opentelemetry", "goframe"]
+---
+
+# Metric - Basic Example
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/metric/basic
 
@@ -60,7 +74,7 @@ The example showcases the following metric types:
    ```bash
    # Using curl
    curl http://localhost:8000/metrics
-
+   
    # Or open in browser
    http://localhost:8000/metrics
    ```
@@ -69,7 +83,7 @@ The example showcases the following metric types:
    ```text
    # HELP goframe_metric_demo_counter This is a simple demo for Counter usage
    goframe_metric_demo_counter{const_attr_1="1"} 11
-
+   
    # HELP goframe_metric_demo_histogram This is a simple demo for histogram usage
    goframe_metric_demo_histogram_bucket{const_attr_3="3",le="0"} 0
    goframe_metric_demo_histogram_bucket{const_attr_3="3",le="10"} 1
@@ -93,5 +107,3 @@ The example demonstrates:
 - All metrics include constant attributes
 - Observable metrics are updated via callbacks
 - Proper cleanup is handled via defer
-
-> Page: https://goframe.org/en/examples/observability/metric/basic

@@ -1,3 +1,17 @@
+---
+title: "Configuration - AdapterFile"
+url: "https://goframe.org/en/docs/core/gcfg-interface-adapter-file"
+markdown_url: "https://goframe.org/en/docs/core/gcfg-interface-adapter-file.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Configuration / 配置管理-接口化设计"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "In the GoFrame framework, configuration management is implemented primarily through AdapterFile for file-based configuration loading and reading. Users can conveniently use configuration management through the g.Cfg singleton object or create configuration management objects via the gcfg.NewWithAdapter method. Example code demonstrates how to implement and execute these configuration operations in Golang."
+keywords: ["GoFrame", "GoFrame framework", "configuration management", "AdapterFile", "g.Cfg object", "file-based configuration", "gcfg.NewWithAdapter", "configuration component", "configuration loading", "Golang"]
+---
+
 # Configuration - AdapterFile
 
 ## `AdapterFile`
@@ -98,5 +112,3 @@ After running, the terminal output:
 :8888
 map[debug:true link:mysql:root:12345678@tcp(127.0.0.1:3306)/test]
 ```
-
-> Page: https://goframe.org/en/docs/core/gcfg-interface-adapter-file

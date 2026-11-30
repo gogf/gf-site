@@ -1,3 +1,17 @@
+---
+title: "Pagination - URL Template"
+url: "https://goframe.org/en/docs/web/paging-template"
+markdown_url: "https://goframe.org/en/docs/web/paging-template.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Pagination"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use the gpage of the GoFrame framework for pagination management and realize dynamic page rendering by replacing page number content with built-in variables through the custom URL template function. The article provides detailed code examples demonstrating how to achieve personalized pagination URL configuration by setting the UrlTemplate property, offering developers a flexible and efficient solution."
+keywords: ["GoFrame", "GoFrame framework", "gpage", "pagination management", "URL template", "custom URL", "built-in variables", "page rendering", "code examples", "template replacement"]
+---
+
 # Pagination - URL Template
 
 `gpage` supports custom `URL` templates, where the `{.page}` built-in variable can be used to replace the content of the page number. Let's look at a simple example:
@@ -46,4 +60,4 @@ func main() {
 
 In the code, we can set the `URL` template using the `UrlTemplate` property. After executing, the result is as follows:
 
-> Page: https://goframe.org/en/docs/web/paging-template
+![](https://goframe.org/markdown/a67f2f6285ed959812f70fd066e7453a.png)

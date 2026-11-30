@@ -1,3 +1,17 @@
+---
+title: "快速开发示例"
+url: "https://goframe.org/docs/practices/quick-demo"
+markdown_url: "https://goframe.org/docs/practices/quick-demo.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / practices / quick-demo"
+published: "2026-02-11"
+updated: "2026-02-11"
+description: "基于GoFrame v2.10.0的快速入门HTTP RESTful API示例，展示用户CRUD操作、MySQL集成、OpenAPI/Swagger文档自动生成，以及标准项目结构的快速开发实践。"
+keywords: ["GoFrame", "快速开始", "HTTP服务器", "RESTful API", "MySQL", "CRUD操作", "OpenAPI", "Swagger", "DAO模式", "ORM", "Web开发", "Go框架", "API开发", "数据库集成", "代码自动生成", "项目模板", "标准结构", "配置管理", "中间件", "响应处理"]
+---
+
 # 快速开发示例
 
 Github Source: https://github.com/gogf/examples/tree/main/practices/quick-demo
@@ -279,5 +293,3 @@ database:
   default:
     link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
 ```
-
-> 页面: https://goframe.org/docs/practices/quick-demo

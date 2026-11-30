@@ -1,3 +1,17 @@
+---
+title: "File Watching - System Vars"
+url: "https://goframe.org/en/docs/components/os-gfsnotify-system-variables"
+markdown_url: "https://goframe.org/en/docs/components/os-gfsnotify-system-variables.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System / 文件监控-gfsnotify"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "In the Linux system, the gfsnotify module implements file and directory watching through the inotify feature, limited by system kernel parameters such as fs.inotify.max_user_instances and fs.inotify.max_user_watches. These parameters can be viewed and modified via command line to suit different watching needs."
+keywords: ["GoFrame", "GoFrame framework", "gfsnotify", "file watching", "inotify", "system parameters", "linux", "watching instance", "user instance limit", "file queue size"]
+---
+
 # File Watching - System Vars
 
 ## Impact of System Variables
@@ -28,5 +42,3 @@ Then execute the following command to make the changes take effect:
 ```bash
 sudo sysctl -p
 ```
-
-> Page: https://goframe.org/en/docs/components/os-gfsnotify-system-variables

@@ -1,8 +1,22 @@
+---
+title: "中间件/拦截器-常见问题"
+url: "https://goframe.org/docs/web/router-middleware-faq"
+markdown_url: "https://goframe.org/docs/web/router-middleware-faq.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 路由管理 / 路由管理-中间件拦截器"
+published: "2024-10-21"
+updated: "2025-07-18"
+description: "在使用GoFrame框架创建网站中，通过中间件修改请求参数和请求Body的常见问题及解决方案。特别关注自定义参数覆盖的机制以及修改请求Body时的注意事项，确保在中间件中正确处理HTTP请求的信息。"
+keywords: ["GoFrame", "GoFrame框架", "中间件", "请求参数", "参数覆盖", "请求Body", "自定义参数", "请求修改", "ghttp.Request", "HTTP请求"]
+---
+
 # 中间件/拦截器-常见问题
 
 ## 如何通过中间件修改请求参数
 
-在了解如何修改请求参数之前，请先了解一下请求参数输入的一些细节知识： [请求输入🔥](https://goframe.org/docs/web/request.md)
+在了解如何修改请求参数之前，请先了解一下请求参数输入的一些细节知识： [请求输入🔥](https://goframe.org/docs/web/request)
 
 ### 自定义参数覆盖
 
@@ -19,5 +33,3 @@
 当通过中间件修改 `r.Body` 时常遇到的一个问题，是 `r.Body` 只允许读取一次，后续的读取都将读取不到数据，这是标准库 `http.Request` 的设计。在 `GoFrame` 框架的 `ghttp.Request` 对象中，允许通过框架 `ghttp.Request` 的 `GetBody`、 `GetBodyString` 方法连续读取 `Body` 内容。
 
 但是，如果是在中间件中自行通过标准库 `http.Request` 对象直接读取 `r.Body`，那么建议通过重新赋值 `r.Body` 或者通过 `io.NopCloser` 重新包裹赋值给 `r.Body` 便于后续中间件或者流程进一步读取 `Body` 内容。
-
-> 页面: https://goframe.org/docs/web/router-middleware-faq

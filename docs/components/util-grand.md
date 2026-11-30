@@ -1,3 +1,17 @@
+---
+title: "随机数-grand"
+url: "https://goframe.org/docs/components/util-grand"
+markdown_url: "https://goframe.org/docs/components/util-grand.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 实用工具"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "GoFrame框架中的grand模块，提供了对随机数操作的优化封装，具备高性能和多样性的随机生成方法，包含整数、字符串及概率性计算。通过实用的方法如Intn、Str等，您可以轻松生成各种类型的随机数据，满足不同的开发需求。"
+keywords: ["GoFrame", "GoFrame框架", "随机数", "grand模块", "随机生成", "性能优化", "接口文档", "字符列表", "概率计算", "随机字符串"]
+---
+
 # 随机数-grand
 
 `grand` 模块实现了对随机数操作的封装和改进，实现了极高的随机数生成性能，提供了丰富的随机数相关操作方法。
@@ -55,5 +69,3 @@ func Symbols(n int) string
 
 1. `Meet` 用于指定一个数 `num` 和总数 `total`，往往 `num<=total`，并随机计算是否满足 `num/total` 的概率。例如， `Meet(1, 100)` 将会随机计算是否满足百分之一的概率。
 2. `MeetProb` 用于给定一个概率浮点数 `prob`，往往 `prob<=1.0`，并随机计算是否满足该概率。例如， `MeetProb(0.005)` 将会随机计算是否满足千分之五的概率。
-
-> 页面: https://goframe.org/docs/components/util-grand

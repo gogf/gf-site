@@ -1,3 +1,17 @@
+---
+title: "泛型类型-注意事项"
+url: "https://goframe.org/docs/components/container-gvar-notice"
+markdown_url: "https://goframe.org/docs/components/container-gvar-notice.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 泛型类型-gvar"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "使用GoFrame框架中的泛型类型的注意事项。尽管泛型提高了开发便捷性，但在复杂业务项目中可能影响长期维护。建议在基础组件和中间件项目中使用泛型，同时明确业务模型的数据类型以发挥编译型语言的优势。"
+keywords: ["GoFrame", "GoFrame框架", "泛型类型", "业务模型", "长期维护", "基础组件", "中间件项目", "编译型语言", "数据类型", "类型检查"]
+---
+
 # 泛型类型-注意事项
 
 ## 注意事项
@@ -32,5 +46,3 @@ type MiDispatchData struct {
 
 - 泛型在基础组件、中间件项目中使用较多。
 - 如果字段在业务场景中有多重含义、类型，那么可以使用泛型代替如 `interface{}` 类型。
-
-> 页面: https://goframe.org/docs/components/container-gvar-notice

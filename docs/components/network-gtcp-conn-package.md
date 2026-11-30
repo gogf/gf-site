@@ -1,3 +1,17 @@
+---
+title: "连接对象-消息包处理"
+url: "https://goframe.org/docs/components/network-gtcp-conn-package"
+markdown_url: "https://goframe.org/docs/components/network-gtcp-conn-package.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 网络组件 / TCP组件 / TCP组件-连接对象"
+published: "2024-10-21"
+updated: "2024-11-14"
+description: "使用gtcp模块及其封包解包处理功能解决TCP消息协议的粘包问题。通过使用GoFrame框架的简单轻量级数据交互协议，开发者可以更轻松地进行消息包交互，无需关注复杂的封包解包细节。此外，文档还提供了多个使用示例，以帮助开发者更好理解和实现自定义数据结构的消息传递。"
+keywords: ["TCP", "粘包", "gtcp", "GoFrame", "数据协议", "封包解包", "消息包", "网络通信", "简单协议", "消息交互"]
+---
+
 # 连接对象-消息包处理
 
 `gtcp` 提供了许多方便的原生操作连接数据的方法，但是在绝大多数的应用场景中，开发者需要自己设计数据结构，并进行封包/解包处理，由于 `TCP` 消息协议是没有消息边界保护的，因此复杂的网络通信环境中很容易出现 **粘包** 的情况。因此 `gtcp` 也提供了简单的数据协议，方便开发者进行消息包交互，开发者不再需要担心消息包的处理细节，包括封包/解包处理，这一切复杂的逻辑 `gtcp` 已经帮你处理好了。
@@ -14,11 +28,9 @@
 2. 数据字段：变长，根据数据长度可以知道，数据最大长度不能超过 `0xFFFF = 65535 bytes = 64 KB`；
 
 简单协议由 `gtcp` 封装实现，如果开发者客户端和服务端如果都使用 `gtcp` 模块来通信则无需关心协议实现，专注 `数据` 字段封装/解析实现即可。如果涉及和其他开发语言对接，则需要按照该协议实现对接即可，由于简单协议非常简单轻量级，因此对接成本很低。
-
-**提示**
-
+:::tip
 数据字段也可以为空，即没有任何长度。
-
+:::
 ## 操作方法
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp](https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp)
@@ -107,11 +119,9 @@ receive: [51]
 大多数场景下，我们需要对发送的消息能自定义数据结构，开发者可以利用 `数据` 字段传递任意的消息内容实现。
 
 以下是一个简单的自定义数据结构的示例，用于客户端上报当前主机节点的内存及CPU使用情况。在该示例中， `数据` 字段使用了 `JSON` 数据格式进行自定义，便于数据的编码/解码。
-
-**提示**
-
+:::tip
 实际场景中，开发者往往需要自定义包解析协议，或者采用较通用的 `protobuf` 二进制包封装/解析协议。
-
+:::
 1. `types/types.go`
 
 数据结构定义。
@@ -119,9 +129,7 @@ receive: [51]
 ```go
 package types
 
-
 import "github.com/gogf/gf/v2/frame/g"
-
 
 type NodeInfo struct {
        Cpu       float32 // CPU百分比(%)
@@ -140,14 +148,12 @@ type NodeInfo struct {
 ```go
 package main
 
-
 import (
        "encoding/json"
        "github.com/gogf/gf/v2/net/gtcp"
        "github.com/gogf/gf/v2/os/glog"
        "github.com/gogf/gf/.example/net/gtcp/pkg_operations/monitor/types"
 )
-
 
 func main() {
        // 服务端，接收客户端数据并格式化为指定数据结构，打印
@@ -180,7 +186,6 @@ func main() {
 ```go
 package main
 
-
 import (
        "encoding/json"
        "github.com/gogf/gf/v2/frame/g"
@@ -189,7 +194,6 @@ import (
        "github.com/gogf/gf/v2/os/gtime"
        "github.com/gogf/gf/.example/net/gtcp/pkg_operations/monitor/types"
 )
-
 
 func main() {
        // 数据上报客户端
@@ -238,5 +242,3 @@ func main() {
        2019-05-03 13:33:25.710 &{66.66 localhost map[eth1:114.114.10.11 etho:192.168.1.100] 15560320 16333788 1556861605}
        2019-05-03 13:33:25.710 client closed
      ```
-
-> 页面: https://goframe.org/docs/components/network-gtcp-conn-package

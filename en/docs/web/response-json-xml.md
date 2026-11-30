@@ -1,3 +1,17 @@
+---
+title: "Response - JSON/XML"
+url: "https://goframe.org/en/docs/web/response-json-xml"
+markdown_url: "https://goframe.org/en/docs/web/response-json-xml.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Response Output"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using the Response object of the GoFrame framework to implement data return functions, supporting JSON and XML format output. Through methods such as WriteJson and WriteXml, content output can be easily achieved. Sample code demonstrates how to use GoFrame to build an HTTP server and provide implementation with support for the JSONP protocol."
+keywords: ["GoFrame", "GoFrame Framework", "JSON", "XML", "Data Return", "JSONP", "Response", "WriteJson", "WriteXml", "HTTP Server"]
+---
+
 # Response - JSON/XML
 
 Related methods:
@@ -16,9 +30,9 @@ func (r *Response) WriteXmlExit(content interface{}, rootTag ...string) error
 1. `WriteJson*` methods are used to return `JSON` data format, with parameters of any type, such as `string`, `map`, `struct`, etc. The returned `Content-Type` is `application/json`.
 2. `WriteXml*` methods are used to return `XML` data format, with parameters of any type, such as `string`, `map`, `struct`, etc. The returned `Content-Type` is `application/xml`.
 
-**Tip**
-
+:::tip
 While supporting the `JSON` data format, it also supports the `JSONP` protocol.
+:::
 
 ## `JSON`
 
@@ -136,5 +150,3 @@ Content-Length: 76
 
 <?xml version="1.0" encoding="UTF-8"?><doc><id>1</id><name>john</name></doc>
 ```
-
-> Page: https://goframe.org/en/docs/web/response-json-xml

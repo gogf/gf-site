@@ -1,3 +1,17 @@
+---
+title: "ORM常见问题"
+url: "https://goframe.org/docs/core/gdb-faq"
+markdown_url: "https://goframe.org/docs/core/gdb-faq.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM"
+published: "2024-10-21"
+updated: "2026-01-15"
+description: "在使用GoFrame框架进行ORM操作时可能遇到的几种常见问题及其解决方案，包括数据库连接池过期导致的连接错误、update和insert操作不生效、无法找到数据库驱动、查询条件带有WHERE 0=1的问题以及MySQL表情存储乱码问题等。同时给出了一些配置建议以优化使用体验。"
+keywords: ["ORM常见问题", "GoFrame", "GoFrame框架", "数据库连接池", "MaxLifeTime", "SQL查询", "数据库驱动", "调试日志", "空数组条件", "字符集设置"]
+---
+
 # ORM常见问题
 
 ## `ORM`是否可以直接执行SQL文件
@@ -10,10 +24,11 @@
             link: "mysql:root:123456@tcp(127.0.0.1:3306)/test?charset=utf8mb4&parseTime=True&loc=Local&multiStatements=true"
     ```
 
-
 ## `driver: bad connection`
 
-如果数据库执行出现该错误，可能是由于本地数据库连接池的连接已经过期，可以检查一下客户端配置的 `MaxLifeTime` 配置是否超过数据库服务端设置的连接最大超时时间。更多客户端配置请参考章节： [ORM使用配置](https://goframe.org/docs/core/gdb-config.md)
+![](https://goframe.org/markdown/7b384b6f57115b11938d9c0a30dde732.png)
+
+如果数据库执行出现该错误，可能是由于本地数据库连接池的连接已经过期，可以检查一下客户端配置的 `MaxLifeTime` 配置是否超过数据库服务端设置的连接最大超时时间。更多客户端配置请参考章节： [ORM使用配置](https://goframe.org/docs/core/gdb-config)
 
 ## `update/insert` 操作不生效
 
@@ -38,6 +53,8 @@ dryRun = "(可选)ORM空跑(只读不写)"
 出现 `WHERE 0=1` 的情况是由于查询条件中存在数组条件，并且数组的长度为 `0`。这种情况 `ORM` 无法自动过滤这种空数组条件（这种条件过滤可能会引起业务异常），需要开发者根据业务场景，显示调用 `OmitEmpty` 或者 `OmitEmptyWhere` 来告诉 `ORM` 可以过滤这些空数组的条件。
 
 ## MYSQL中的表情,用SQL查询后,乱码问题
+
+![](https://goframe.org/markdown/867e951b823bb2652a6b7d62f70a1ff3.png)
 
 解决办法:
 
@@ -74,5 +91,3 @@ dryRun = "(可选)ORM空跑(只读不写)"
 		return
 	})
 ```
-
-> 页面: https://goframe.org/docs/core/gdb-faq

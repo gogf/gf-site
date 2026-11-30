@@ -1,3 +1,17 @@
+---
+title: "定时器-gtimer"
+url: "https://goframe.org/docs/components/os-gtimer"
+markdown_url: "https://goframe.org/docs/components/os-gtimer.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关 / 定时器-gtimer"
+published: "2024-10-21"
+updated: "2024-11-12"
+description: "gtimer是一个并发安全的高性能定时器，适用于大批量定时任务和延迟任务场景，支持超时控制和频率控制。gtimer提供多种任务管理方法，包括添加单例和运行一次的任务，并可自定义定时器参数。"
+keywords: ["定时器", "并发安全", "高性能", "GoFrame", "任务调度", "延迟任务", "超时控制", "频率控制", "任务管理", "单例模式"]
+---
+
 # 定时器-gtimer
 
 ## 基本介绍
@@ -43,11 +57,9 @@ import "github.com/gogf/gf/v2/os/gtimer"
    - `gf.gtimer.interval=50`: 修改默认的时间刻度为 `50毫秒`
 2. 使用环境变量
    - `GF_GTIMER_INTERVAL=50`
-
-**注意**
-
+:::warning
 需要注意，定时器默认检测间隔时间越短，对 `CPU` 的使用量会越大。
-
+:::
 ## 注意事项🔥
 
 1. 由于现代的计算机都是使用软件实现的定时器， **任何的定时器都是存在误差的**，不会完全精准，可能延迟，也甚至会提前，但是不会不执行。并且在定时间隔比较大，或者并发量大，负载较高的系统中尤其明显。参考链接： [https://github.com/golang/go/issues/14410](https://github.com/golang/go/issues/14410)
@@ -57,13 +69,11 @@ import "github.com/gogf/gf/v2/os/gtimer"
 
 ## 定时器与 `gcron` 区别
 
-具体请查看章节 [定时任务-gcron与gtimer](https://goframe.org/docs/components/os-gcron-differ-with-gtimer.md)
+具体请查看章节 [定时任务-gcron与gtimer](https://goframe.org/docs/components/os-gcron-differ-with-gtimer)
 
 ## 相关文档
 
-子页面：
+## 目录导航
 
-- [定时器-基本使用](https://goframe.org/docs/components/os-gtimer-example.md)
-- [定时器-性能测试](https://goframe.org/docs/components/os-gtimer-benchmark.md)
-
-> 页面: https://goframe.org/docs/components/os-gtimer
+- [定时器-基本使用](https://goframe.org/docs/components/os-gtimer-example.md)：在GoFrame框架中使用定时器组件，包括基本使用、单例任务、延迟任务以及通过SetTimeout和SetInterval方法进行定时操作。详细讲解了这些定时任务的实现方式和执行结果，并展示了如何使用Exit方法退出定时任务。
+- [定时器-性能测试](https://goframe.org/docs/components/os-gtimer-benchmark.md)：使用GoFrame框架在Linux环境下进行定时器性能测试的详细信息。通过对Benchmark_Add和Benchmark_StartStop的对比，能够更清晰地了解到定时器在不同操作下的效率和资源分配情况。测试结果显示出Go语言在执行定…

@@ -1,3 +1,17 @@
+---
+title: "ORM Transactions - Propagation"
+url: "https://goframe.org/en/docs/core/gdb-transaction-propagation"
+markdown_url: "https://goframe.org/en/docs/core/gdb-transaction-propagation.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM事务处理"
+published: "2025-03-17"
+updated: "2025-03-17"
+description: "GoFrame ORM transaction propagation provides a flexible transaction management mechanism, supporting various transaction propagation behaviors to meet transaction processing requirements in complex business scenarios."
+keywords: ["GoFrame", "ORM", "Transaction", "Transaction Propagation", "Nested Transaction", "Distributed Transaction"]
+---
+
 # ORM Transactions - Propagation
 
 Transaction Propagation is an advanced transaction management mechanism provided by the `GoFrame ORM` framework, used to control the behavior of nested transactions. In complex business scenarios, one transaction method may call other transaction methods, requiring clear definition of transaction propagation behavior to ensure data consistency and integrity.
@@ -16,9 +30,9 @@ Transaction propagation defines how a transaction method should behave when call
 - `PropagationMandatory`: If a transaction exists, joins that transaction; if no transaction exists, throws an exception.
 - `PropagationNever`: Executes without a transaction; if a transaction exists, throws an exception.
 
-**Info**
-
+:::info
 Note: To ensure compatibility with older versions of transaction processing, the default transaction propagation type in `GoFrame ORM` is `PropagationNested`, not `PropagationRequired`.
+:::
 
 ## Advantages
 
@@ -47,10 +61,9 @@ CREATE TABLE IF NOT EXISTS `user` (
 );
 ```
 
-
-**Tip**
-
+:::tip
 If you want to run the following examples step by step, you need to clear the `user` table data before running each new example.
+:::
 
 ### PropagationNested (Nested Transaction, Default)
 
@@ -764,5 +777,3 @@ In practical applications, it is recommended to choose appropriate propagation b
 4. When certain operations do not need transaction protection, `PropagationNotSupported` can be used.
 
 By properly using the transaction propagation mechanism, more robust and maintainable applications can be built.
-
-> Page: https://goframe.org/en/docs/core/gdb-transaction-propagation

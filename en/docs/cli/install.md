@@ -1,3 +1,17 @@
+---
+title: "Installation"
+url: "https://goframe.org/en/docs/cli/install"
+markdown_url: "https://goframe.org/en/docs/cli/install.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Development Tools"
+category: "Development Tools"
+published: "2024-11-24"
+updated: "2025-01-23"
+description: "Install GoFrame tools on different operating systems, including installation methods for MacOS and Windows. Provides download links for precompiled binary files and methods for installation via the go install command, ensuring the gf tool is correctly installed and used in system environment variables."
+keywords: ["Tool Installation", "GoFrame", "GoFrame Framework", "gf Tool", "Command Line Tool", "Precompiled Binary", "System Environment Variable", "MacOS", "Windows Installation", "go install"]
+---
+
 # Installation
 
 This command is only for downloading and installing precompiled binaries. If the tools are installed via the `go install` command, there is no need to manually use the `install` command to install the `gf` tool.
@@ -61,11 +75,11 @@ Usage: `./gf install`
 
 This command is usually executed after the `gf` command line tool is downloaded locally (note execution permissions), to install the `gf` command into directories supported by the default system environment variables, so that the `gf` tool can be used anywhere in the system.
 
-**Note**
-
+:::note
 Some systems require administrator permissions.
 
 If users under `MacOS` using `zsh` encounter alias conflicts, it can be resolved by `alias gf=gf`. After running once, the `gf` tool will automatically modify the alias settings in the profile, and users can just re-login (or reopen the terminal).
+:::
 
 ## Usage Example
 
@@ -80,5 +94,3 @@ I found some installable paths for you(from $PATH):
 please choose one installation destination [default 0]:
 gf binary is successfully installed to: /usr/local/bin
 ```
-
-> Page: https://goframe.org/en/docs/cli/install

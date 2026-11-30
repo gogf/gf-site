@@ -1,3 +1,17 @@
+---
+title: "文件监控-添加监控"
+url: "https://goframe.org/docs/components/os-gfsnotify-add"
+markdown_url: "https://goframe.org/docs/components/os-gfsnotify-add.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关 / 文件监控-gfsnotify"
+published: "2024-11-13"
+updated: "2024-11-17"
+description: "定义与实现文件监控功能，利用GoFrame框架中的gfsnotify库实现对指定目录下文件的创建、写入、删除、重命名和权限修改等事件进行监控。支持递归监控，自动检测目录及子目录中文件的变化，并灵活设置监控选项，实时输出与目录相关的文件事件信息。"
+keywords: ["添加监控", "文件监控", "GoFrame框架", "gfsnotify", "递归监控", "文件修改", "目录监控", "文件事件", "文件变化", "监控选项"]
+---
+
 # 文件监控-添加监控
 
 ## 添加监控
@@ -52,5 +66,3 @@ func main() {
 我们可以通过`gfsnotify.WatchOption`来设置监控的一些选项，例如是否递归监控。在默认情况下，`Add`方法会执行递归监控，也就是说当目录下的文件(包括子目录下的文件)发生变化时，也会收到文件监控信息回调。
 
 如果在监控目录下创建新的目录，并且新的目录中继续创建新的目录或文件，以此类推，新创建的目录或文件也将自动被监控。
-
-> 页面: https://goframe.org/docs/components/os-gfsnotify-add

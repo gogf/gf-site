@@ -1,3 +1,17 @@
+---
+title: "数据返回-缓冲控制"
+url: "https://goframe.org/docs/web/response-buffering"
+markdown_url: "https://goframe.org/docs/web/response-buffering.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 数据返回"
+published: "2024-10-21"
+updated: "2024-11-23"
+description: "在GoFrame框架中如何实现数据返回的缓冲控制。通过使用缓冲区可以提高执行效率并提供更灵活的输出控制。示例代码展示了如何通过中间件统一处理返回数据，避免错误信息直接暴露给客户端，并提供自定义的错误信息提示。"
+keywords: ["GoFrame框架", "Response缓冲", "Go语言", "服务效率", "输出控制", "缓冲区", "错误处理", "中间件", "数据处理", "响应输出"]
+---
+
 # 数据返回-缓冲控制
 
 ## 基本介绍
@@ -53,5 +67,3 @@ func main() {
 ```text
 服务器居然开小差了，请稍后再试吧！
 ```
-
-> 页面: https://goframe.org/docs/web/response-buffering

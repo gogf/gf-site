@@ -1,3 +1,17 @@
+---
+title: "Session-RegenerateId"
+url: "https://goframe.org/docs/web/session-regenerate-id"
+markdown_url: "https://goframe.org/docs/web/session-regenerate-id.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / Session"
+published: "2025-03-17"
+updated: "2025-03-17"
+description: "GoFrame框架中的Session ID重新生成功能，通过RegenerateId和MustRegenerateId方法防止会话固定攻击，提高Web应用的安全性。详细介绍了会话固定攻击的原理、危害以及防范方法，并提供了完整的代码示例和安全建议。"
+keywords: ["GoFrame", "GoFrame框架", "Session管理", "gsession", "RegenerateId", "会话固定攻击", "会话安全", "Session Fixation", "用户认证", "安全最佳实践"]
+---
+
 # Session-RegenerateId
 
 ## 会话固定攻击简介
@@ -156,5 +170,3 @@ func main() {
 4. **使用 HTTPS**：始终使用`HTTPS`协议传输`Session ID`，防止会话信息被网络安全工具或中间人攻击捕获。
 
 5. **设置正确的 Cookie 属性**：对于存储`Session ID`的`Cookie`，应设置 `HttpOnly`、`Secure` 和 `SameSite` 属性，防止`XSS`攻击和`CSRF`攻击。
-
-> 页面: https://goframe.org/docs/web/session-regenerate-id

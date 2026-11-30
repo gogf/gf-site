@@ -1,4 +1,18 @@
-# MongoDB
+---
+title: "MongoDB"
+url: "https://goframe.org/en/examples/nosql/mongodb"
+markdown_url: "https://goframe.org/en/examples/nosql/mongodb.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / nosql / mongodb"
+published: "2025-01-24"
+updated: "2026-02-11"
+description: "Demonstrates comprehensive MongoDB integration with GoFrame for document-based data storage and retrieval. This example showcases MongoDB connection setup and configuration with official Go driver, CRUD operations (Create, Read, Update, Delete) for documents, advanced querying with filters and projections, aggregation pipeline usage for data analysis, index creation and management for performance, transaction support for data consistency, and connection pooling configuration. Features include automatic connection management, error handling patterns, integration with GoFrame's ORM concepts where applicable, document marshaling/unmarshaling, pagination support, and production-ready database operations. Ideal for building applications requiring flexible schema design, document-oriented data models, complex aggregations, horizontal scalability, and NoSQL database integration in microservices architectures."
+keywords: ["nosql", "mongodb", "database", "goframe"]
+---
+
+# GoFrame MongoDB Example
 
 Github Source: https://github.com/gogf/examples/tree/main/nosql/mongodb
 
@@ -92,5 +106,3 @@ For more advanced `MongoDB` usage, please refer to the official `MongoDB` Go dri
 - The example uses the official `MongoDB` Go driver
 - All operations are performed with context for proper cancellation and timeout handling
 - The code includes proper error handling and logging
-
-> Page: https://goframe.org/en/examples/nosql/mongodb

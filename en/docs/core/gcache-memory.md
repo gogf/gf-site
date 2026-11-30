@@ -1,3 +1,17 @@
+---
+title: "Caching - In-Memory"
+url: "https://goframe.org/en/docs/core/gcache-memory"
+markdown_url: "https://goframe.org/en/docs/core/gcache-memory.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Caching"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using in-memory caching with the GoFrame framework for efficient cache management, including basic usage, expiration control, the use of GetOrSetFunc functions, and LRU cache eviction control. Through example code, it demonstrates how to set caches, retrieve cache values, and perform concurrency control, aiming to help users optimize program performance."
+keywords: ["GoFrame", "GoFrame Framework", "Cache Management", "In-Memory Cache", "Efficient Caching", "gcache", "Go Language", "Performance Optimization", "LRU Eviction", "Concurrency Control"]
+---
+
 # Caching - In-Memory
 
 The caching component by default provides a high-speed in-memory cache, with operation efficiency at the `ns` nanosecond level of CPU performance loss.
@@ -295,5 +309,3 @@ Benchmark_IntMapWithLockRemove-4          50000000       33.1 ns/op        0 B/o
 PASS
 ok   command-line-arguments 47.503s
 ```
-
-> Page: https://goframe.org/en/docs/core/gcache-memory

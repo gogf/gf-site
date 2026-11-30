@@ -1,13 +1,25 @@
+---
+title: "Set - Methods"
+url: "https://goframe.org/en/docs/components/container-gset-funcs"
+markdown_url: "https://goframe.org/en/docs/components/container-gset-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 集合类型-gset"
+published: "2024-11-24"
+updated: "2026-01-26"
+description: "Implement basic set operations using the GoFrame library, including creating sets, adding elements, set operations, element checking and removal, set iteration, among others. It also provides concrete code examples to help understand and apply these methods."
+keywords: ["GoFrame", "Set Type", "StrSet", "Method Introduction", "Set Operations", "Concurrent Safety", "String Set", "Code Examples", "Element Operations", "Set Functions"]
+---
+
 # Set - Methods
 
-**Tip**
-
+:::tip
 The following is a list of common methods. The documentation may lag behind new features in the code. For more methods and examples, please refer to the code documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/container/gset](https://pkg.go.dev/github.com/gogf/gf/v2/container/gset)
-
-**Tip**
-
+:::
+:::tip
 The usage of methods is introduced using the `StrSet` type; methods for other set types are similar and will not be repeated.
-
+:::
 ## `NewStrSet`
 
 - Description: `NewStrSet` creates and returns an empty set that contains unique string data. The `safe` parameter specifies whether to use in concurrent safety, with a default value of `false`.
@@ -30,7 +42,6 @@ func ExampleNewStrSet() {
 }
 ```
 
-
 ## `NewStrSetFrom`
 
 - Description: `NewStrSetFrom` creates a set from a given array. The `safe` parameter specifies whether to use in concurrent safety, with a default value of `false`.
@@ -51,7 +62,6 @@ func ExampleNewStrSetFrom() {
       // [str1 str2 str3]
 }
 ```
-
 
 ## `Add`
 
@@ -77,7 +87,6 @@ func ExampleStrSet_Add() {
 }
 ```
 
-
 ## `AddIfNotExist`
 
 - Description: `AddIfNotExist` checks if the specified element `item` exists in the set. If it does not exist, it adds `item` to the set and returns `true`; otherwise, it does nothing and returns `false`.
@@ -101,7 +110,6 @@ func ExampleStrSet_AddIfNotExist() {
       // false
 }
 ```
-
 
 ## `AddIfNotExistFunc`
 
@@ -129,7 +137,6 @@ func ExampleStrSet_AddIfNotExistFunc() {
 }
 ```
 
-
 ## `AddIfNotExistFuncLock`
 
 - Description: `AddIfNotExistFuncLock` is similar to `AddIfNotExistFunc`, but when multiple goroutines simultaneously call `AddIfNotExistFuncLock`, it uses a concurrent safety lock mechanism to ensure that only one goroutine executes at a time. This method is effective only if the `safe` parameter is set to `true` when creating the set; otherwise, it behaves like the `AddIfNotExistFunc` method.
@@ -156,7 +163,6 @@ func ExampleStrSet_AddIfNotExistFuncLock() {
 }
 ```
 
-
 ## `Clear`
 
 - Description: `Clear` removes all elements from the set.
@@ -180,7 +186,6 @@ func ExampleStrSet_Clear() {
       // 0
 }
 ```
-
 
 ## `Intersect`
 
@@ -206,7 +211,6 @@ func ExampleStrSet_Intersect() {
 }
 ```
 
-
 ## `Diff`
 
 - Description: `Diff` performs a difference operation between the set `set` and `others`, returning a new set `newSet`. The elements in `newSet` exist in `set` but not in `others`. Note that `others` can specify multiple set parameters.
@@ -228,7 +232,6 @@ func ExampleStrSet_Diff() {
       // [d]
 }
 ```
-
 
 ## `Union`
 
@@ -254,7 +257,6 @@ func ExampleStrSet_Union() {
 }
 ```
 
-
 ## `Complement`
 
 - Description: `Complement` performs a complement operation between `set` and `full`, returning a new set `newSet`.
@@ -276,7 +278,6 @@ func ExampleStrSet_Complement() {
       // [str4 str5]
 }
 ```
-
 
 ## `Contains`
 
@@ -302,7 +303,6 @@ func ExampleStrSet_Contains() {
 }
 ```
 
-
 ## `ContainsI`
 
 - Description: `ContainsI` is similar to `Contains`, but it performs a case-insensitive comparison.
@@ -326,7 +326,6 @@ func ExampleStrSet_ContainsI() {
       // true
 }
 ```
-
 
 ## `Equal`
 
@@ -355,7 +354,6 @@ func ExampleStrSet_Equal() {
 }
 ```
 
-
 ## `IsSubSetOf`
 
 - Description: `IsSubsetOf` checks whether the current set `set` is a subset of the specified set `other`.
@@ -379,7 +377,6 @@ func ExampleStrSet_IsSubsetOf() {
       // true
 }
 ```
-
 
 ## `Iterator`
 
@@ -409,7 +406,6 @@ func ExampleStrSet_Iterator() {
 }
 ```
 
-
 ## `Join`
 
 - Description: `Join` concatenates the elements of the set into a new string using `glue`.
@@ -431,7 +427,6 @@ func ExampleStrSet_Join() {
       // b,c,d,a
 }
 ```
-
 
 ## `LockFunc`
 
@@ -459,7 +454,6 @@ func ExampleStrSet_LockFunc() {
 }
 ```
 
-
 ## `RLockFunc`
 
 - Description: `RLockFunc` is useful only in concurrent safety scenarios. It locks the set `set` with a read lock and executes the callback function `f`.
@@ -483,7 +477,6 @@ func ExampleStrSet_RLockFunc() {
       // map[a:{} b:{} c:{} d:{}]
 }
 ```
-
 
 ## `Merge`
 
@@ -509,7 +502,6 @@ func ExampleStrSet_Merge() {
 }
 ```
 
-
 ## `Pop`
 
 - Description: `Pop` randomly retrieves an element from the set.
@@ -532,7 +524,6 @@ func ExampleStrSet_Pop() {
       // a
 }
 ```
-
 
 ## `Pops`
 
@@ -559,7 +550,6 @@ func ExampleStrSet_Pops() {
 }
 ```
 
-
 ## `Remove`
 
 - Description: `Remove` removes the specified element `item` from the set.
@@ -583,7 +573,6 @@ func ExampleStrSet_Remove() {
 }
 ```
 
-
 ## `Size`
 
 - Description: `Size` returns the size of the set.
@@ -605,7 +594,6 @@ func ExampleStrSet_Size() {
       // 4
 }
 ```
-
 
 ## `Silce`
 
@@ -629,7 +617,6 @@ func ExampleStrSet_Slice() {
 }
 ```
 
-
 ## `String`
 
 - Description: `String` returns the set as a string.
@@ -651,9 +638,7 @@ func ExampleStrSet_String() {
       // "a","b","c","d"
 }
 
-
 ```
-
 
 ## `Sum`
 
@@ -676,7 +661,6 @@ func ExampleStrSet_Sum() {
       // 10
 }
 ```
-
 
 ## `Walk`
 
@@ -707,7 +691,6 @@ func ExampleStrSet_Walk() {
       // [gf_user gf_user_detail]
 }
 ```
-
 
 ## `MarshalJSON`
 
@@ -740,7 +723,6 @@ func ExampleStrSet_MarshalJSON() {
 }
 ```
 
-
 ## `UnmarshalJSON`
 
 - Description: `UnmarshalJSON` implements the `UnmarshalJSON` interface of `json.Unmarshal`.
@@ -769,7 +751,6 @@ func ExampleStrSet_UnmarshalJSON() {
 }
 ```
 
-
 ## `UnmarshalValue`
 
 - Description: `UnmarshalValue` implements the internal unified setting interface of the `goframe` framework. It initializes the current object with an `interface{}` type parameter, the usage logic of which is determined by the implementation method of this interface.
@@ -797,5 +778,3 @@ func ExampleStrSet_UnmarshalValue() {
       // {1 john "99","98","100"}
 }
 ```
-
-> Page: https://goframe.org/en/docs/components/container-gset-funcs

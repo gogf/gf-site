@@ -1,3 +1,17 @@
+---
+title: "General Codec - Nested Visiting"
+url: "https://goframe.org/en/docs/components/encoding-gjson-nested-visiting"
+markdown_url: "https://goframe.org/en/docs/components/encoding-gjson-nested-visiting.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Encoding & Decoding / 通用编解码-gjson"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using gjson for hierarchical access in the GoFrame framework, accessing unknown data structures through flexible hierarchical separators. Includes setting custom separator characters and handling cases where key names themselves contain hierarchical symbols. Additionally, discusses the impact of modifying reference type variables in Go language and its effect on underlying data."
+keywords: ["GoFrame", "GoFrame Framework", "gjson", "Data Hierarchical Access", "JSON Decoding", "Go Language", "Encoding", "Hierarchical Separator", "Conflict Detection", "Performance Optimization"]
+---
+
 # General Codec - Nested Visiting
 
 ## Nested Visiting
@@ -120,5 +134,3 @@ func main() {
     // [100 90]
 }
 ```
-
-> Page: https://goframe.org/en/docs/components/encoding-gjson-nested-visiting

@@ -1,3 +1,17 @@
+---
+title: "Appendix: System Signals List"
+url: "https://goframe.org/en/docs/other/system-signals"
+markdown_url: "https://goframe.org/en/docs/other/system-signals.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "References"
+category: "References"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "This document lists common signals in Linux and Windows systems and their meanings, including how to handle these signals. For developers, understanding the role and reaction mechanism of each signal is crucial, especially when programming with the GoFrame framework. This article provides a convenient reference to quickly locate and understand the use of signals."
+keywords: ["system signals", "Linux signals", "Windows signals", "signal handling", "SIGHUP", "SIGINT", "SIGTERM", "GoFrame", "signal programming", "signal list"]
+---
+
 # Appendix: System Signals List
 
 ## Linux
@@ -53,5 +67,3 @@
 | **`SIGINT`** | Ctrl+C signal |
 | **`SIGSEGV`** | Illegal storage access |
 | **`SIGTERM`** | Termination request |
-
-> Page: https://goframe.org/en/docs/other/system-signals

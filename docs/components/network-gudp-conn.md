@@ -1,3 +1,17 @@
+---
+title: "UDP组件-连接对象"
+url: "https://goframe.org/docs/components/network-gudp-conn"
+markdown_url: "https://goframe.org/docs/components/network-gudp-conn.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 网络组件 / UDP组件"
+published: "2024-10-21"
+updated: "2024-11-17"
+description: "使用GoFrame框架进行UDP组件开发，特别是gudp.Conn连接对象的使用。文中提供了详细的函数接口说明以及一个完整的客户端与服务端通信的示例代码，帮助开发者快速掌握UDP连接对象的具体操作和应用场景。"
+keywords: ["GoFrame", "GoFrame框架", "gudp.Conn", "UDP组件", "UDP连接", "gudp模块", "网络编程", "Go语言", "数据通信", "编程示例"]
+---
+
 # UDP组件-连接对象
 
 `gudp` 模块提供了非常简便易用的 `gudp.Conn` 链接操作对象。
@@ -83,5 +97,3 @@ func main() {
 > 2018-07-21 23:13:37 127.0.0.1:52359 127.0.0.1:8999
 ...
 ```
-
-> 页面: https://goframe.org/docs/components/network-gudp-conn

@@ -1,3 +1,17 @@
+---
+title: "Map Validation - Example"
+url: "https://goframe.org/en/docs/core/gvalid-parameter-type-map-example"
+markdown_url: "https://goframe.org/en/docs/core/gvalid-parameter-type-map-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Data Validation / 数据校验-参数类型 / 数据校验-Map校验"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "In the GoFrame framework, Map validation is demonstrated with both default and custom error messages. Example code shows how to validate parameters and output corresponding error messages on validation failures, helping developers better implement data validation and error handling mechanisms."
+keywords: ["GoFrame", "GoFrame Framework", "Parameter Validation", "Map Validation", "Custom Error Messages", "Default Error Messages", "Framework Usage", "Validation Rules", "Code Example", "Data Validation"]
+---
+
 # Map Validation - Example
 
 ## Default Error Messages
@@ -97,5 +111,3 @@ This example also demonstrates two data types for passing custom error messages 
     }
 }
 ```
-
-> Page: https://goframe.org/en/docs/core/gvalid-parameter-type-map-example

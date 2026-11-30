@@ -1,14 +1,28 @@
+---
+title: "Concurrency-Safe Ring-Basic Usage"
+url: "https://goframe.org/en/docs/components/container-gring-example"
+markdown_url: "https://goframe.org/en/docs/components/container-gring-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 并发安全环-gring"
+published: "2024-11-24"
+updated: "2026-01-27"
+description: "Basic usage examples of gring concurrency-safe ring in GoFrame framework, including classic implementation of the Josephus Problem and type-safe implementation using generics."
+keywords: ["Concurrency-Safe Ring", "GoFrame", "gring", "Josephus Problem", "Ring Buffer", "Circular List", "Generic", "Type Safety", "Example Code"]
+---
+
 # Concurrency-Safe Ring-Basic Usage
 
 ## Josephus Problem
 
 We use `gring` to simulate the [Josephus Problem](https://baike.baidu.com/item/%E7%BA%A6%E7%91%9F%E5%A4%AB%E9%97%AE%E9%A2%98/3857719):
 
-**Info**
-
+:::info
 The famous Jewish historian `Josephus` had the following story: After the Romans conquered Jotapata, `39` Jews and `Josephus` and his friend hid in a cave. The `39` Jews decided they would rather die than be captured by the enemy, so they decided on a suicide method. `41` people stood in a circle, starting from the first person to count. Every time they counted to the third person, that person had to commit suicide, and then the next person would restart counting until everyone had committed suicide.
 
 However, `Josephus` and his friend did not want to comply. Starting from one person, skip `k-2` people (because the first person was already skipped), and kill the `k`th person. Then, skip `k-1` more people and kill the `k`th person. This process continues around the circle until only one person remains, who can continue to live. The question is, given the values, where should you stand initially to avoid being executed?
+:::
 
 ### Traditional Implementation
 
@@ -121,9 +135,9 @@ Player 31 died!
 
 ## Generic Version Implementation
 
-**Tip**
-
+:::tip
 Version requirement: `v2.10.0`
+:::
 
 Starting from `v2.10.0`, you can use the generic version `TRing[T]` to implement the same functionality with cleaner code and type safety.
 
@@ -175,7 +189,7 @@ func main() {
 
         // No type assertion needed, use directly
         player := r.Val()
-
+        
         // If the person is alive, count
         if player.Alive {
             counter++
@@ -375,7 +389,7 @@ func main() {
     // Traditional approach - requires type assertion
     r1 := gring.New(5)
     r1.Put(&User{ID: 1, Name: "Alice"})
-
+    
     // Type assertion needed, may panic at runtime
     user1 := r1.Val().(*User)
     fmt.Printf("User1: %+v\n", user1)
@@ -383,7 +397,7 @@ func main() {
     // Generic approach - type-safe
     r2 := gring.NewTRing[*User](5)
     r2.Put(&User{ID: 2, Name: "Bob"})
-
+    
     // No type assertion needed, compile-time checking
     user2 := r2.Val()
     fmt.Printf("User2: %+v\n", user2)
@@ -396,5 +410,3 @@ func main() {
 - Generic version performs type checking at compile time, avoiding runtime type assertion overhead
 - Ring structure uses fixed memory, no additional memory allocation
 - Recommended to use generic version in new projects to improve code safety and maintainability
-
-> Page: https://goframe.org/en/docs/components/container-gring-example

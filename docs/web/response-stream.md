@@ -1,3 +1,17 @@
+---
+title: "数据返回-Stream返回"
+url: "https://goframe.org/docs/web/response-stream"
+markdown_url: "https://goframe.org/docs/web/response-stream.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 数据返回"
+published: "2024-10-21"
+updated: "2025-05-08"
+description: "使用GoFrame框架实现HTTP流式数据返回，适用于框架版本小于v2.4及以上的版本。通过简化的代码实现高效的流式数据传输，适用于需要长连接和持续数据更新的场景，并提供注意事项和相关资料的参考。"
+keywords: ["GoFrame", "GoFrame框架", "HTTP流式数据返回", "流式数据", "v2.4", "SSE", "数据返回", "流式处理", "事件流", "Go语言"]
+---
+
 # 数据返回-Stream返回
 
 我们可以很简单实现`HTTP SSE`流式数据返回。
@@ -33,7 +47,6 @@ func main() {
     s.Run()
 }
 ```
-
 
 ## 框架版本 < `v2.4`
 
@@ -78,10 +91,11 @@ func main() {
 }
 ```
 
-
 ## 示例结果
 
 执行后访问 [http://127.0.0.1:8999/](http://127.0.0.1:8999/) 可以看到数据通过流式方式不断地将数据返回给调用端。
+
+![](https://goframe.org/markdown/1a8b7fecfb331ebe454633ac06b27592.png)
 
 ## 延伸阅读
 
@@ -95,5 +109,3 @@ func main() {
 ## 参考资料
 
 - [Server-Sent Events （SSE）](https://www.ruanyifeng.com/blog/2017/05/server-sent_events.html)
-
-> 页面: https://goframe.org/docs/web/response-stream

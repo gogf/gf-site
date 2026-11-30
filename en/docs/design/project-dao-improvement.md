@@ -1,3 +1,17 @@
+---
+title: "Pain Points and Improvements In Business Project"
+url: "https://goframe.org/en/docs/design/project-dao-improvement"
+markdown_url: "https://goframe.org/en/docs/design/project-dao-improvement.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Framework Design"
+category: "Framework Design / 工程开发设计 / DAO封装设计"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The DAO engineering pain points and corresponding improvement strategies in project development using the GoFrame framework. Enhance data operation management efficiency through automated data model management, separation of data and business models, automated DAO code management, and introduction of DO data conversion models. Emphasize the importance of data operation permission consolidation to reduce maintenance costs and risks associated with data operations."
+keywords: ["GoFrame", "GoFrame Framework", "DAO Improvement", "Database Operation", "Data Model", "Business Model", "ORM Abstraction", "Engineering Design", "Data Permission", "Automated Code Generation"]
+---
+
 # Pain Points and Improvements In Business Project
 
 ## 1. Introduction
@@ -64,5 +78,3 @@ Avoid using data models directly as `DAO` parameters to avoid pitfalls. The GoFr
 Since data operations are centrally maintained by the `DAO` package, it can be migrated to the `internal` directory of the corresponding `logic` layer business module, ensuring that only `logic` layer business logic code can execute data operations through `DAO`.
 
 This is a stricter usage limitation, used selectively based on developer needs. The default project templates and tools of the framework do not consolidate data operation permissions. This consolidation can be achieved through framework development tool configurations to generate `dao` code for different `logic` business module locations.
-
-> Page: https://goframe.org/en/docs/design/project-dao-improvement

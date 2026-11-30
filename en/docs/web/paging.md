@@ -1,12 +1,26 @@
+---
+title: "Pagination"
+url: "https://goframe.org/en/docs/web/paging"
+markdown_url: "https://goframe.org/en/docs/web/paging.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Pagination"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "Pagination management in the GoFrame framework is mainly implemented through the gpage module. The gpage module supports dynamic and static pagination and provides developers with a flexible way to customize pagination styles. This article explains in detail the creation and use of pagination objects, supporting easy retrieval of pagination objects in web services. It also covers the use of predefined pagination styles and the implementation method of Ajax pagination to facilitate rapid integration and use by developers."
+keywords: ["GoFrame", "GoFrame Framework", "Pagination Management", "gpage Module", "Dynamic Pagination", "Static Pagination", "HTML Pagination", "MVC Development", "Ajax Pagination", "Pagination Style"]
+---
+
 # Pagination
 
 ## Introduction
 
 Pagination management is implemented by the `gpage` module. `gpage` offers powerful dynamic and static pagination functionalities and provides developers with high flexibility in customizing pagination styles.
 
-**Tip**
-
+:::tip
 The `gpage` module is primarily used for generating HTML code for pagination, commonly used in `MVC` development scenarios.
+:::
 
 **Usage:**
 
@@ -74,12 +88,10 @@ Please refer to subsequent chapters for specific usage examples.
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [Pagination - Dynamic Paging](https://goframe.org/en/docs/web/paging-dynamic.md)
-- [Pagination - Static Paging](https://goframe.org/en/docs/web/paging-static.md)
-- [Pagination - Ajax Paging](https://goframe.org/en/docs/web/paging-ajax.md)
-- [Pagination - URL Template](https://goframe.org/en/docs/web/paging-template.md)
-- [Pagination - Custom Paging](https://goframe.org/en/docs/web/paging-customization.md)
-
-> Page: https://goframe.org/en/docs/web/paging
+- [Pagination - Dynamic Paging](https://goframe.org/en/docs/web/paging-dynamic.md): This document introduces how to use dynamic paging in the GoFrame framework by passing paging configuration through GET…
+- [Pagination - Static Paging](https://goframe.org/en/docs/web/paging-static.md): Implement static paging management in the GoFrame framework. Static paging is achieved by using route parameters, which…
+- [Pagination - Ajax Paging](https://goframe.org/en/docs/web/paging-ajax.md): Technical details on implementing pagination management using the Ajax method. Unlike traditional pagination, Ajax…
+- [Pagination - URL Template](https://goframe.org/en/docs/web/paging-template.md): Use the gpage of the GoFrame framework for pagination management and realize dynamic page rendering by replacing page…
+- [Pagination - Custom Paging](https://goframe.org/en/docs/web/paging-customization.md): Implement custom paging styles and tags in the GoFrame framework. Developers can achieve higher flexibility and…

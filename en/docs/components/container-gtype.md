@@ -1,3 +1,17 @@
+---
+title: "Safe Type"
+url: "https://goframe.org/en/docs/components/container-gtype"
+markdown_url: "https://goframe.org/en/docs/components/container-gtype.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 安全类型-gtype"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "The safe type gtype in the GoFrame framework is suitable for any scenario requiring concurrency safety. By providing concurrency safety support for the most commonly used basic data types, gtype has higher performance than mutex locks, simplifies concurrency control using atomic operations, and facilitates developers in efficient concurrent programming in complex scenarios."
+keywords: ["GoFrame", "safe type", "concurrent programming", "concurrency safety", "gtype", "basic type", "atomic operations", "performance optimization", "data type", "lock mechanism"]
+---
+
 # Safe Type
 
 ## Introduction
@@ -24,9 +38,7 @@ import "github.com/gogf/gf/v2/container/gtype"
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [Safe Type - Usage](https://goframe.org/en/docs/components/container-gtype-example.md)
-- [Safe Type - Performance](https://goframe.org/en/docs/components/container-gtype-benchmark.md)
-
-> Page: https://goframe.org/en/docs/components/container-gtype
+- [Safe Type - Usage](https://goframe.org/en/docs/components/container-gtype-example.md): Implement concurrent safe basic type operations using the gtype module in the GoFrame framework. The example code…
+- [Safe Type - Performance](https://goframe.org/en/docs/components/container-gtype-benchmark.md): The performance benchmark results of safe types in the gtype package of the GoFrame framework are presented, analyzing…

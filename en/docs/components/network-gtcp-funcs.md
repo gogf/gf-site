@@ -1,3 +1,17 @@
+---
+title: "TCP - Methods"
+url: "https://goframe.org/en/docs/components/network-gtcp-funcs"
+markdown_url: "https://goframe.org/en/docs/components/network-gtcp-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Networking / TCP组件"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The gtcp module in the GoFrame framework and some common utility methods allow for the creation of TCP connections, TLS secure encrypted communication, and data sending and receiving functions, and provide a concrete example showing how to access a specified web site via TCP."
+keywords: ["GoFrame", "GoFrame Framework", "TCP Component", "gtcp Module", "Go Language", "Network Programming", "TLS Encryption", "Data Communication", "Short Connections", "Utility Methods"]
+---
+
 # TCP - Methods
 
 The `gtcp` module also provides some common utility methods.
@@ -61,5 +75,3 @@ Date: Tue, 04 Jun 2019 15:53:09 GMT
 Etag: "54d9749e-460b"
 Server: bfe/1.0.8.18
 ```
-
-> Page: https://goframe.org/en/docs/components/network-gtcp-funcs

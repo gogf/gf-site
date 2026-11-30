@@ -1,3 +1,17 @@
+---
+title: "数据校验-单数据校验"
+url: "https://goframe.org/docs/core/gvalid-parameter-type-basic"
+markdown_url: "https://goframe.org/docs/core/gvalid-parameter-type-basic.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据校验 / 数据校验-参数类型"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细讲解`GoFrame`框架`gvalid`组件的单数据校验功能，通过`Data`方法指定被校验数据，`Rules`方法指定校验规则。包含三个实用示例：校验数据长度（`length`规则）、校验数据类型及大小（`integer`、`between`规则并自定义错误提示）、使用正则表达式校验数据格式（`regex`规则）。支持通过字符串或`map`方式自定义错误提示信息。"
+keywords: ["GoFrame", "GoFrame框架", "数据校验", "单数据校验", "校验规则", "错误提示", "数据长度", "校验类型", "正则校验", "自定义提示"]
+---
+
 # 数据校验-单数据校验
 
 我们可以将给定的变量当做一个完整的参数进行校验，即单数据校验。如果变量是`Struct/Map`复杂类型，我们需要校验其内部的属性/键值对的场景，将会在后续章节介绍。单数据校验必须通过`Data`方法给定被校验数据，`Rules`方法给定校验规则。单数据校验比较简单，我们来看几个示例。
@@ -133,5 +147,3 @@ func main() {
 ```
 The value `abcde6` must be in regex of: \d{6,}|\D{6,}
 ```
-
-> 页面: https://goframe.org/docs/core/gvalid-parameter-type-basic

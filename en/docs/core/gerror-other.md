@@ -1,3 +1,17 @@
+---
+title: "Error Handling - Other Features"
+url: "https://goframe.org/en/docs/core/gerror-other"
+markdown_url: "https://goframe.org/en/docs/core/gerror-other.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Error Handling"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "In GoFrame framework, error handling other features include how to use NewOption to customize error object creation, print complete stack information through fmt formatting, and powerful support for log output. Additionally, from version v2.6.0, the error component offers different printing modes for stack information, meeting development needs in different scenarios."
+keywords: ["GoFrame", "Error Handling", "NewOption", "fmt formatting", "Log Output", "Stack Printing", "Error Component", "Code Call Chain", "Stack Information", "Environment Variable"]
+---
+
 # Error Handling - Other Features
 
 ## `NewWithOption` Custom Error Creation
@@ -208,5 +222,3 @@ While **in brief mode (`brief`), the stack information will not print the framew
         /root/workspace/khaos/eros/app/khaos-oss/internal/controller/params.go:21
 2. rpc error: code = NotFound desc = cluster.khaos.tencent.com "tdxxxx-a2c378bd" not found
 ```
-
-> Page: https://goframe.org/en/docs/core/gerror-other

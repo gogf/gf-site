@@ -1,3 +1,17 @@
+---
+title: "TCP Object - Senior"
+url: "https://goframe.org/en/docs/components/network-gtcp-conn-senior"
+markdown_url: "https://goframe.org/en/docs/components/network-gtcp-conn-senior.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Networking / TCP组件 / TCP组件-连接对象"
+published: "2024-11-24"
+updated: "2025-02-27"
+description: "Advanced development of asynchronous full-duplex communication using gtcp in the GoFrame framework. The complete example demonstrates how to handle long connections in a program, use SendPkg and RecvPkg methods for data transmission, and ensure concurrency safety."
+keywords: ["GoFrame", "GoFrame Framework", "gtcp", "Long Connection", "Asynchronous Communication", "Full Duplex Communication", "SendPkg", "RecvPkg", "Network Programming", "Concurrency Safety"]
+---
+
 # TCP Object - Senior
 
 ## Advanced Development
@@ -6,9 +20,9 @@ For short connections, each data send and receive operation closes the connectio
 
 Both the server and client need to encapsulate the use of the `Recv*` method to obtain data in an independent asynchronous loop and handle data through `switch...case...` (fully responsible for reading data in one `goroutine`), forwarding business processing based on the request data.
 
-**Tip**
-
+:::tip
 That is, `Send*`/`Recv*` methods are concurrency-safe, but data should be sent in one go. Because asynchronous concurrent writing is supported, the `gtcp.Conn` object is implemented without any buffering.
+:::
 
 ## Example
 
@@ -23,7 +37,6 @@ For simplification of test code complexity, we'll use the `JSON` data format to 
 ```go
 package types
 
-
 type Msg struct {
        Act  string // Operation
        Data string // Data
@@ -37,14 +50,12 @@ Custom definitions for sending/receiving data in defined formats, facilitating d
 ```go
 package funcs
 
-
 import (
        "encoding/json"
        "fmt"
        "github.com/gogf/gf/v2/net/gtcp"
        "github.com/gogf/gf/.example/net/gtcp/pkg_operations/common/types"
 )
-
 
 // Custom format message package sending
 func SendPkg(conn *gtcp.Conn, act string, data...string) error {
@@ -61,7 +72,6 @@ func SendPkg(conn *gtcp.Conn, act string, data...string) error {
        }
        return conn.SendPkg(msg)
 }
-
 
 // Custom format message package receiving
 func RecvPkg(conn *gtcp.Conn) (msg *types.Msg, err error) {
@@ -85,7 +95,6 @@ Communication server. In this example, the server does not actively disconnect, 
 ```go
 package main
 
-
 import (
        "github.com/gogf/gf/v2/net/gtcp"
        "github.com/gogf/gf/v2/os/glog"
@@ -94,7 +103,6 @@ import (
        "github.com/gogf/gf/.example/net/gtcp/pkg_operations/common/types"
        "time"
 )
-
 
 func main() {
        gtcp.NewServer("127.0.0.1:8999", func(conn *gtcp.Conn) {
@@ -122,12 +130,10 @@ func main() {
        }).Run()
 }
 
-
 func onClientHello(conn *gtcp.Conn, msg *types.Msg) {
        glog.Printf("hello message from [%s]: %s", conn.RemoteAddr().String(), msg.Data)
        funcs.SendPkg(conn, msg.Act, "Nice to meet you!")
 }
-
 
 func onClientHeartBeat(conn *gtcp.Conn, msg *types.Msg) {
        glog.Printf("heartbeat from [%s]", conn.RemoteAddr().String())
@@ -145,7 +151,6 @@ After `10` seconds of client connection, the server sends a `doexit` message to 
 ```go
 package main
 
-
 import (
        "github.com/gogf/gf/v2/net/gtcp"
        "github.com/gogf/gf/v2/os/glog"
@@ -154,7 +159,6 @@ import (
        "github.com/gogf/gf/.example/net/gtcp/pkg_operations/common/types"
        "time"
 )
-
 
 func main() {
        conn, err := gtcp.NewConn("127.0.0.1:8999")
@@ -193,16 +197,13 @@ func main() {
        }
 }
 
-
 func onServerHello(conn *gtcp.Conn, msg *types.Msg) {
        glog.Printf("hello response message from [%s]: %s", conn.RemoteAddr().String(), msg.Data)
 }
 
-
 func onServerHeartBeat(conn *gtcp.Conn, msg *types.Msg) {
        glog.Printf("heartbeat from [%s]", conn.RemoteAddr().String())
 }
-
 
 func onServerDoExit(conn *gtcp.Conn, msg *types.Msg) {
        glog.Printf("exit command from [%s]", conn.RemoteAddr().String())
@@ -234,5 +235,3 @@ func onServerDoExit(conn *gtcp.Conn, msg *types.Msg) {
        2019-05-03 14:59:15.733 hello response message from [127.0.0.1:8999]: Nice to meet you!
        2019-05-03 14:59:22.698 exit command from [127.0.0.1:8999]
      ```
-
-> Page: https://goframe.org/en/docs/components/network-gtcp-conn-senior

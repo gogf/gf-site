@@ -1,3 +1,17 @@
+---
+title: "Context Shared Variables"
+url: "https://goframe.org/en/docs/design/context-variable"
+markdown_url: "https://goframe.org/en/docs/design/context-variable.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Framework Design"
+category: "Framework Design"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Transmitting and managing shared variables in context flow using Context from the GoFrame framework. In Go network applications, especially in HTTP/RPC services, Context is a key tool for transmitting asynchronous IO control and context variables. Through the sharing of structured objects, this article demonstrates how to achieve variable transmission during the request process, ensuring consistency and flexibility of variables in the request chain."
+keywords: ["GoFrame", "GoFrame Framework", "Context", "Context Variables", "Shared Variables", "Asynchronous IO", "HTTP Requests", "Session Management", "User Information", "Middleware"]
+---
+
 # Context Shared Variables
 
 `Context` refers to the standard library `context.Context`, which is an interface object commonly used for **asynchronous IO control** and **transmission of context flow variables**. This article aims to demonstrate how to use `Context` to transmit inter-process shared variables.
@@ -157,5 +171,3 @@ service.Context.Get(ctx).Data[key]
 
 1. Only pass required link parameter data in context variables, don't put everything in them. Especially for some method argument passing data, not everything should be put into them; instead, explicit parameter transmission should be used.
 2. Context variables should only be used for temporary runtime use and not for long-term persistent storage. For example, serializing `ctx` and storing it in a database, then deserializing it for use in the next request is incorrect.
-
-> Page: https://goframe.org/en/docs/design/context-variable

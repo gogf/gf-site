@@ -1,3 +1,17 @@
+---
+title: "RSA Algorithm-grsa"
+url: "https://goframe.org/en/docs/components/crypto-grsa"
+markdown_url: "https://goframe.org/en/docs/components/crypto-grsa.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Cryptography"
+published: "2026-01-27"
+updated: "2026-01-27"
+description: "Using RSA algorithm for encryption and decryption in GoFrame framework. The grsa component provides complete RSA encryption support, including key pair generation, public key encryption, private key decryption, multiple padding modes (PKCS1, OAEP), and key formats (PEM, DER, Base64), suitable for secure data transmission and digital signature scenarios."
+keywords: ["GoFrame", "GoFrame Framework", "RSA Algorithm", "Encryption and Decryption", "grsa", "Public Key Encryption", "Private Key Decryption", "Digital Signature", "PKCS1", "PKCS8", "OAEP"]
+---
+
 # RSA Algorithm-grsa
 
 ## Basic Introduction
@@ -50,16 +64,16 @@ func main() {
     if err != nil {
         panic(err)
     }
-
+    
     fmt.Println("Private Key:", string(privateKey))
     fmt.Println("Public Key:", string(publicKey))
-
+    
     // Generate key pair with specified bit length in PKCS#1 format
     privateKey, publicKey, err = grsa.GenerateKeyPair(4096)
     if err != nil {
         panic(err)
     }
-
+    
     // Generate PKCS#8 format key pair
     privateKey, publicKey, err = grsa.GenerateKeyPairPKCS8(2048)
     if err != nil {
@@ -84,17 +98,17 @@ func main() {
     if err != nil {
         panic(err)
     }
-
+    
     // Data to encrypt
     plainText := []byte("Hello, GoFrame!")
-
+    
     // Encrypt with public key (automatic format detection)
     cipherText, err := grsa.Encrypt(plainText, publicKey)
     if err != nil {
         panic(err)
     }
     fmt.Println("Encrypted:", cipherText)
-
+    
     // Decrypt with private key (automatic format detection)
     decrypted, err := grsa.Decrypt(cipherText, privateKey)
     if err != nil {
@@ -120,17 +134,17 @@ func main() {
     if err != nil {
         panic(err)
     }
-
+    
     // Data to encrypt
     plainText := []byte("Hello, GoFrame!")
-
+    
     // Encrypt using OAEP mode (recommended)
     cipherText, err := grsa.EncryptOAEP(plainText, publicKey)
     if err != nil {
         panic(err)
     }
     fmt.Println("Encrypted with OAEP:", cipherText)
-
+    
     // Decrypt using OAEP mode
     decrypted, err := grsa.DecryptOAEP(cipherText, privateKey)
     if err != nil {
@@ -157,21 +171,21 @@ func main() {
     if err != nil {
         panic(err)
     }
-
+    
     // Convert keys to Base64 format (convenient for storage and transmission)
     privateKeyBase64 := base64.StdEncoding.EncodeToString(privateKey)
     publicKeyBase64 := base64.StdEncoding.EncodeToString(publicKey)
-
+    
     // Data to encrypt
     plainText := []byte("Hello, GoFrame!")
-
+    
     // Encrypt with Base64 format public key, returns Base64 format ciphertext
     cipherTextBase64, err := grsa.EncryptBase64(plainText, publicKeyBase64)
     if err != nil {
         panic(err)
     }
     fmt.Println("Encrypted (Base64):", cipherTextBase64)
-
+    
     // Decrypt Base64 format ciphertext with Base64 format private key
     decrypted, err := grsa.DecryptBase64(cipherTextBase64, privateKeyBase64)
     if err != nil {
@@ -194,22 +208,22 @@ import (
 func main() {
     // Generate key pairs in different formats
     privateKeyPKCS1, publicKeyPKCS1, _ := grsa.GenerateKeyPair(2048)
-
+    
     // Generate PKCS#8 format key pair
     privateKeyPKCS8, publicKeyPKCS8, _ := grsa.GenerateKeyPairPKCS8(2048)
-
+    
     plainText := []byte("Hello, GoFrame!")
-
+    
     // Encrypt with PKCS#1 format public key
     cipherText1, _ := grsa.EncryptPKCS1(plainText, publicKeyPKCS1)
     decrypted1, _ := grsa.DecryptPKCS1(cipherText1, privateKeyPKCS1)
     fmt.Println("PKCS#1:", string(decrypted1))
-
+    
     // Encrypt with PKCS#8 format public key
     cipherText2, _ := grsa.EncryptPKCS8(plainText, publicKeyPKCS8)
     decrypted2, _ := grsa.DecryptPKCS8(cipherText2, privateKeyPKCS8)
     fmt.Println("PKCS#8:", string(decrypted2))
-
+    
     // Encrypt with PKIX format public key (standard format)
     cipherText3, _ := grsa.EncryptPKIX(plainText, publicKeyPKCS8)
     decrypted3, _ := grsa.DecryptPKCS8(cipherText3, privateKeyPKCS8)
@@ -231,11 +245,11 @@ func main() {
     // Generate keys in different formats
     privateKeyPKCS1, _, _ := grsa.GenerateKeyPair(2048)
     privateKeyPKCS8, _, _ := grsa.GenerateKeyPairPKCS8(2048)
-
+    
     // Detect key types
     keyType1, _ := grsa.GetPrivateKeyType(privateKeyPKCS1)
     fmt.Println("Key Type 1:", keyType1) // Output: PKCS#1
-
+    
     keyType2, _ := grsa.GetPrivateKeyType(privateKeyPKCS8)
     fmt.Println("Key Type 2:", keyType2) // Output: PKCS#8
 }
@@ -267,5 +281,3 @@ For encrypting large amounts of data, it's recommended to use hybrid encryption:
 3. **Key Protection**: Private keys must be properly secured, do not hardcode in code
 4. **Key Rotation**: Regularly rotate key pairs to improve security
 5. **Certificate Verification**: In production applications, it's recommended to combine with digital certificates for identity verification
-
-> Page: https://goframe.org/en/docs/components/crypto-grsa

@@ -1,3 +1,17 @@
+---
+title: "配置管理-接口化设计"
+url: "https://goframe.org/docs/core/gcfg-interface"
+markdown_url: "https://goframe.org/docs/core/gcfg-interface.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 配置管理 / 配置管理-接口化设计"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细介绍`GoFrame`框架`gcfg`组件的接口化设计架构，通过`Adapter`接口定义实现高度可扩展的配置管理系统。支持自定义对接多种配置数据源，如`etcd`、`zookeeper`、`consul`、`kubernetes configmap`、`apollo`等。详细讲解`Available`、`Get`、`Data`三个核心方法的定义，以及如何通过`SetAdapter`和`GetAdapter`方法设置和获取接口实现。"
+keywords: ["GoFrame", "GoFrame框架", "配置管理", "接口化设计", "高扩展性", "配置获取方式", "etcd", "zookeeper", "consul", "kubernetes", "apollo"]
+---
+
 # 配置管理-接口化设计
 
 `gcfg`组件采用了接口化设计，以实现高扩展性。通过接口化设计的方式，使用者可以自定义对接的配置获取方式，例如`etcd`、`zookeeper`、`consul`、`kubernetes configmap`、`apollo`等等。
@@ -46,9 +60,7 @@ func (c *Config) GetAdapter() Adapter
 
 ## 相关文档
 
-子页面：
+## 目录导航
 
-- [配置管理-AdapterFile](https://goframe.org/docs/core/gcfg-interface-adapter-file.md)
-- [配置管理-AdapterContent](https://goframe.org/docs/core/gcfg-interface-adapter-content.md)
-
-> 页面: https://goframe.org/docs/core/gcfg-interface
+- [配置管理-AdapterFile](https://goframe.org/docs/core/gcfg-interface-adapter-file.md)：全面讲解`GoFrame`框架`gcfg`组件中`AdapterFile`的使用，作为框架默认的配置管理实现方式，基于文件进行配置加载和读取。介绍两种使用方式：通过`g.Cfg()`单例对象便捷使用，或通过`gcfg.NewWithAda…
+- [配置管理-AdapterContent](https://goframe.org/docs/core/gcfg-interface-adapter-content.md)：详细介绍`GoFrame`框架`gcfg`组件中`AdapterContent`接口的使用，基于配置内容实现，用户可直接提供具体的配置内容生成`Adapter`接口对象。支持多种配置格式（YAML、JSON、TOML等）。通过代码示例展示…

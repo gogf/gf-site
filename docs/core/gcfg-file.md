@@ -1,3 +1,17 @@
+---
+title: "配置管理-文件配置"
+url: "https://goframe.org/docs/core/gcfg-file"
+markdown_url: "https://goframe.org/docs/core/gcfg-file.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 配置管理"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细介绍`GoFrame`框架中`gcfg`组件的文件配置功能，支持`JSON`、`XML`、`YAML`、`TOML`、`INI`、`PROPERTIES`等多种配置格式。讲解默认配置文件机制、配置目录管理、自动检索特性及缓存策略，支持通过环境变量和命令行参数动态修改配置文件路径和目录。"
+keywords: ["GoFrame", "GoFrame框架", "gcfg", "配置管理", "文件配置", "自动检测更新", "目录配置", "多格式支持", "层级访问", "缓存机制"]
+---
+
 # 配置管理-文件配置
 
 `gcfg`组件采用接口化设计，默认提供的是基于文件系统的接口实现。支持的数据文件格式包括：`JSON/XML/YAML(YML)/TOML/INI/PROPERTIES`，项目中开发者可以灵活地选择自己熟悉的配置文件格式来进行配置管理。
@@ -19,11 +33,9 @@ g.Cfg().Get(ctx, "database")
 ```
 
 ### 默认文件修改
-
-**提示**
-
+:::tip
 文件可以是一个具体的文件名称或者完整的文件绝对路径。
-
+:::
 我们可以通过多种方式修改默认文件名称：
 
 1. 通过配置管理方法 `SetFileName` 修改。
@@ -81,11 +93,9 @@ g.Cfg().GetAdapter().(*gcfg.AdapterFile).SetFileName("default.yaml")
     - `/home/john/workspace/gf-app/manifest/config`
 
 ### 默认目录修改
-
-**注意**
-
+:::warning
 注意这里修改的参数必须是一个目录，不能是文件路径。
-
+:::
 我们可以通过以下方式修改配置管理器的配置文件搜索目录，配置管理对象将会只在该指定目录执行配置文件检索：
 
 1. 通过配置管理器的 `SetPath` 方法手动修改；
@@ -134,7 +144,7 @@ func (c *AdapterFile) ClearContent()
 
 ## 层级访问
 
-在默认提供的文件系统接口实现下， `gcfg` 组件支持按层级获取配置数据，层级访问默认通过英文 `.` 号指定，其中 `pattern` 参数和 [通用编解码-gjson](https://goframe.org/docs/components/encoding-gjson.md) 的 `pattern` 参数一致。例如以下配置（ `config.yaml`）：
+在默认提供的文件系统接口实现下， `gcfg` 组件支持按层级获取配置数据，层级访问默认通过英文 `.` 号指定，其中 `pattern` 参数和 [通用编解码-gjson](https://goframe.org/docs/components/encoding-gjson) 的 `pattern` 参数一致。例如以下配置（ `config.yaml`）：
 
 ```yaml
 server:
@@ -203,5 +213,3 @@ fmt.Println(g.Cfg().MustGet(ctx, "slice").Slice())
 ## 检测更新
 
 配置管理器使用了 **缓存机制**，当配置文件第一次被读取后会被缓存到内存中，下一次读取时将会直接从缓存中获取，以提高性能。同时，配置管理器提供了对配置文件的 **自动检测更新机制**，当配置文件在外部被修改后，配置管理器能够即时地刷新配置文件的缓存内容。
-
-> 页面: https://goframe.org/docs/core/gcfg-file

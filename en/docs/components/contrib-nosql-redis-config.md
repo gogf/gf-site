@@ -1,3 +1,17 @@
+---
+title: "Redis - Configuration"
+url: "https://goframe.org/en/docs/components/contrib-nosql-redis-config"
+markdown_url: "https://goframe.org/en/docs/components/contrib-nosql-redis-config.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / NoSQL Redis"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use the gredis component in the GoFrame framework for Redis configuration management. We recommend managing Redis configurations through configuration files, supporting both single instance and cluster configurations. Additionally, detailed instructions on various configuration items are provided, along with related code examples for reference."
+keywords: ["GoFrame", "GoFrame framework", "gredis", "Redis configuration", "configuration management", "configuration file", "singleton object", "cluster configuration", "modularization", "configuration method"]
+---
+
 # Redis - Configuration
 
 The `gredis` component supports two methods for managing `redis` configurations and obtaining `redis` objects: one is through the **configuration component + singleton object** approach; the other is modularized using **configuration management methods** and object creation methods.
@@ -160,5 +174,3 @@ func main() {
     fmt.Println(value.String())
 }
 ```
-
-> Page: https://goframe.org/en/docs/components/contrib-nosql-redis-config

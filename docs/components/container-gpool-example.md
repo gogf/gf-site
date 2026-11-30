@@ -1,3 +1,17 @@
+---
+title: "对象复用-基本使用"
+url: "https://goframe.org/docs/components/container-gpool-example"
+markdown_url: "https://goframe.org/docs/components/container-gpool-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 对象复用-gpool"
+published: "2024-10-21"
+updated: "2026-01-27"
+description: "在GoFrame框架中使用gpool进行对象复用。在示例中，我们创建和操作了一个对象池，展示了对象的获取、返回及过期处理方法。此方法对于管理短生命周期的资源非常有效，可以显著提高程序性能和资源利用率。"
+keywords: ["对象复用", "GoFrame", "GoFrame框架", "gpool", "对象池", "Go语言", "golang", "网络连接", "资源管理", "编程教程"]
+---
+
 # 对象复用-基本使用
 
 ## 基本使用
@@ -85,9 +99,9 @@ Server: bfe/1.0.8.18
 
 ## 泛型使用示例
 
-**提示**
-
+:::tip
 版本要求：`v2.10.0`
+:::
 
 从 `v2.10.0` 版本开始，`gpool` 提供了泛型类型 `TPool[T]`，无需类型断言，更加类型安全。
 
@@ -99,7 +113,7 @@ package main
 import (
     "fmt"
     "time"
-
+    
     "github.com/gogf/gf/v2/container/gpool"
 )
 
@@ -133,7 +147,7 @@ package main
 import (
     "fmt"
     "time"
-
+    
     "github.com/gogf/gf/v2/container/gpool"
     "github.com/gogf/gf/v2/net/gtcp"
     "github.com/gogf/gf/v2/os/glog"
@@ -151,22 +165,22 @@ func main() {
             conn.Close()
         },
     )
-
+    
     conn, err := p.Get()
     if err != nil {
         panic(err)
     }
-
+    
     // 无需类型断言，conn 已经是 *gtcp.Conn 类型
     result, err := conn.SendRecv([]byte("HEAD / HTTP/1.1\n\n"), -1)
     if err != nil {
         panic(err)
     }
     fmt.Println(string(result))
-
+    
     // 丢回池中以便重复使用
     p.Put(conn)
-
+    
     // 等待一定时间观察过期方法调用
     time.Sleep(4 * time.Second)
 }
@@ -180,7 +194,7 @@ package main
 import (
     "fmt"
     "time"
-
+    
     "github.com/gogf/gf/v2/container/gpool"
 )
 
@@ -210,21 +224,19 @@ func main() {
     if err != nil {
         panic(err)
     }
-
+    
     // 直接使用，无需类型断言
     fmt.Printf("用户ID: %d, 名称: %s\n", user.ID, user.Name)
-
+    
     // 修改对象
     user.ID = 100
     user.Name = "张三"
-
+    
     // 放回池中复用
     pool.MustPut(user)
-
+    
     // 再次获取，得到刚才修改的对象
     user2, _ := pool.Get()
     fmt.Printf("复用对象 - ID: %d, 名称: %s\n", user2.ID, user2.Name)
 }
 ```
-
-> 页面: https://goframe.org/docs/components/container-gpool-example

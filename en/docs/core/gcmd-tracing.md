@@ -1,3 +1,17 @@
+---
+title: "Command - Tracing"
+url: "https://goframe.org/en/docs/core/gcmd-tracing"
+markdown_url: "https://goframe.org/en/docs/core/gcmd-tracing.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Command Line"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using the command management component of the GoFrame framework for tracing. Through the OpenTelemetry specification, GoFrame can achieve cross-process tracing, which is especially suitable for processes that run temporarily. The example demonstrates how to call sub-processes from the main process and automatically pass link information."
+keywords: ["GoFrame", "GoFrame Framework", "Command Management", "Tracing", "OpenTelemetry", "Main Process", "Sub Process", "gcmd", "gproc", "gctx"]
+---
+
 # Command - Tracing
 
 ## Introduction
@@ -82,5 +96,3 @@ $ go run main.go
 ```
 
 You can see that the link information has been automatically passed to the sub-process.
-
-> Page: https://goframe.org/en/docs/core/gcmd-tracing

@@ -1,4 +1,18 @@
-# Apollo
+---
+title: "Apollo"
+url: "https://goframe.org/examples/config/apollo"
+markdown_url: "https://goframe.org/examples/config/apollo.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / config / apollo"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "演示如何在GoFrame应用程序中无缝集成Apollo配置中心实现集中式配置管理。本示例展示了Apollo客户端的初始化与配置、配置适配器的实现方法、动态配置加载与解析、实时配置更新机制、完善的错误处理和日志记录、以及配置值的获取方式。主要功能包括:通过Apollo实现集中式配置管理、支持多环境和命名空间、自动配置刷新能力、使用GoFrame配置组件进行类型安全的配置访问、生产级错误处理机制。适用于构建需要集中配置管理、无需重启即可动态更新配置、支持配置版本管理和回滚的微服务应用。通过本示例可以学习配置中心在分布式系统中的最佳实践。"
+keywords: ["配置中心", "apollo", "goframe"]
+---
+
+# `Apollo` 配置中心示例
 
 Github Source: https://github.com/gogf/examples/tree/main/config/apollo
 
@@ -41,5 +55,3 @@ Github Source: https://github.com/gogf/examples/tree/main/config/apollo
    ```bash
    go run main.go
    ```
-
-> 页面: https://goframe.org/examples/config/apollo

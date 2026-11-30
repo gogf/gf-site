@@ -1,3 +1,17 @@
+---
+title: "Data Validation - Recursive"
+url: "https://goframe.org/en/docs/core/gvalid-recursive-validating"
+markdown_url: "https://goframe.org/en/docs/core/gvalid-recursive-validating.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Data Validation"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The recursive validation feature of the data validation component in the GoFrame framework. Through example code, it demonstrates how to perform nested validation on struct, slice, and map types of data to achieve effective validation of complex data structures. Special note is made on handling empty objects in recursive validation, and empty objects with default values are considered passed and validated."
+keywords: ["Data Validation", "Recursive Validation", "GoFrame", "GoFrame Framework", "Nested Validation", "Struct Validation", "Map Validation", "Slice Validation", "Validation Component", "GoFrame Validator"]
+---
+
 # Data Validation - Recursive
 
 The validation component supports powerful recursive validation (nested validation) features. If the properties or key values in the given validation data are of type `struct/map/slice`, recursive validation will be automatically performed. Let's look at a few examples:
@@ -196,5 +210,3 @@ func main() {
 ```
 
 The only difference from the previous example is that the `Student` property has been changed from a struct to a struct pointer `*Student`, thus the property is no longer an empty object with default values. After execution, the terminal outputs nothing, indicating validation passed.
-
-> Page: https://goframe.org/en/docs/core/gvalid-recursive-validating

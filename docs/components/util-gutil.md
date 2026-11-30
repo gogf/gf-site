@@ -1,3 +1,17 @@
+---
+title: "工具方法-gutil"
+url: "https://goframe.org/docs/components/util-gutil"
+markdown_url: "https://goframe.org/docs/components/util-gutil.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 实用工具"
+published: "2024-10-21"
+updated: "2024-11-08"
+description: "gutil组件是GoFrame框架中用于封装常用开发工具方法的模块，提供了一系列便利的函数，支持数据结构的友好输出，如Dump和DumpWithType。开发者可以通过github库引入gutil组件，以提高Go语言项目开发效率。"
+keywords: ["GoFrame", "GoFrame框架", "gutil", "工具方法", "Go语言", "开发组件", "数据格式化", "接口文档", "Dump函数", "DumpWithType"]
+---
+
 # 工具方法-gutil
 
 ## 基本介绍
@@ -95,7 +109,6 @@ func main() {
 ]
 ```
 
-
 ### `DumpWithType`
 
 - 说明： `DumpWithType` 和 `Dump` 类似，但是多了类型信息。
@@ -175,7 +188,6 @@ func main() {
 ]
 ```
 
-
 ### `DumpTo`
 
 - 说明： `DumpTo` 将 `value` 以自定义的输出形式写入到 `write` 中。
@@ -241,5 +253,3 @@ I'm Start!
 }
 I'm End!
 ```
-
-> 页面: https://goframe.org/docs/components/util-gutil

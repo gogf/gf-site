@@ -1,3 +1,17 @@
+---
+title: "DAO-工程痛点及改进"
+url: "https://goframe.org/docs/design/project-dao-improvement"
+markdown_url: "https://goframe.org/docs/design/project-dao-improvement.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "框架设计"
+category: "框架设计 / 工程开发设计 / DAO封装设计"
+published: "2024-10-21"
+updated: "2026-01-30"
+description: "在使用GoFrame框架进行项目开发中的DAO工程痛点及其相应的改进策略。通过自动化数据模型管理、数据与业务模型隔离、自动化DAO代码管理以及引入DO数据转换模型，提升数据操作管理效率。强调数据操作权限收口的重要性，以降低项目维护成本和数据操作风险。"
+keywords: ["GoFrame", "GoFrame框架", "DAO改进", "数据库操作", "数据模型", "业务模型", "ORM抽象", "工程化设计", "数据权限", "自动化代码生成"]
+---
+
 # DAO-工程痛点及改进
 
 ## 一、基本介绍
@@ -64,5 +78,3 @@
 由于数据操作已经由 `DAO` 包进行了统一维护，可以将 `DAO` 包迁移到了对应 `service` 层业务模块的 `internal` 目录下，实现项目工程下仅仅只有 `service` 层的对应业务逻辑代码可以通过 `DAO` 执行数据操作。
 
 这是一个较严格的使用限制，由开发者根据需要选择性使用，框架默认的项目模板以及工具没有对数据操作权限收口。可通过框架开发工具配置来实现生成 `dao` 代码到不同的 `service` 业务模块位置下。
-
-> 页面: https://goframe.org/docs/design/project-dao-improvement

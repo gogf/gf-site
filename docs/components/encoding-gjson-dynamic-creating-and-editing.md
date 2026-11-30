@@ -1,3 +1,17 @@
+---
+title: "通用编解码-动态创建修改"
+url: "https://goframe.org/docs/components/encoding-gjson-dynamic-creating-and-editing"
+markdown_url: "https://goframe.org/docs/components/encoding-gjson-dynamic-creating-and-editing.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 编码解码 / 通用编解码-gjson"
+published: "2024-10-21"
+updated: "2024-11-24"
+description: "使用GoFrame框架中的gjson进行数据的动态创建和修改。gjson不仅可以灵活地解析和检索未知的数据结构，还能够动态地创建和编辑数据内容。通过具体示例，展示了设置数据、创建数组和修改JSON内容的方法，使数据结构的编码和解析更加灵活方便。"
+keywords: ["GoFrame", "GoFrame框架", "gjson", "动态创建", "动态修改", "数据结构", "JSON解析", "编码", "解码", "Go语言"]
+---
+
 # 通用编解码-动态创建修改
 
 `gjson` 除了能够灵活解析、检索未知数据结构内容，还能够动态创建和修改数据结构内容。
@@ -68,5 +82,3 @@ func main() {
 ```
 
 `JSON` 数据通过 `gjson` 包读取后，可以通过 `Set` 方法改变内部变量的内容，当然也可以 `新增/删除` 内容，当需要删除内容时，设定的值为 `nil` 即可。 `gjson` 包的数据运行时修改特性非常强大，在该特性的支持下，各种数据结构的编码/解析显得异常的灵活方便。
-
-> 页面: https://goframe.org/docs/components/encoding-gjson-dynamic-creating-and-editing

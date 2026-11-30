@@ -1,3 +1,17 @@
+---
+title: "文件管理-gfile"
+url: "https://goframe.org/docs/components/os-gfile"
+markdown_url: "https://goframe.org/docs/components/os-gfile.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关"
+published: "2024-10-21"
+updated: "2026-01-27"
+description: "gfile组件为GoFrame框架提供丰富的文件和目录操作功能，包括文件内容读取、缓存机制、文件复制与移动、目录扫描及文件权限设置等。支持灵活的路径操作与内容替换，优化文件管理与处理效率，是开发者进行文件操作的优选库。"
+keywords: ["GoFrame", "gfile", "文件管理", "缓存机制", "文件操作", "目录扫描", "文件复制", "权限设置", "路径操作", "内容替换"]
+---
+
 # 文件管理-gfile
 
 ## 基本介绍
@@ -13,11 +27,9 @@ import "github.com/gogf/gf/v2/os/gfile"
 **接口文档**：
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/os/gfile](https://pkg.go.dev/github.com/gogf/gf/v2/os/gfile)
-
-**提示**
-
+:::tip
 以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： [https://pkg.go.dev/github.com/gogf/gf/v2/os/gfile](https://pkg.go.dev/github.com/gogf/gf/v2/os/gfile)
-
+:::
 ## 内容管理
 
 ### `GetContents`
@@ -51,7 +63,6 @@ func ExampleGetContents() {
       // goframe example content
 }
 ```
-
 
 ### `GetContentsWithCache`
 
@@ -95,7 +106,6 @@ func ExampleGetContentsWithCache() {
 }
 ```
 
-
 ### `GetBytesWithCache`
 
 - 说明：带缓存获取文件内容，可设置缓存超时，文件发生变化自动清除缓存，返回\[\]byte。
@@ -138,7 +148,6 @@ func ExampleGetBytesWithCache() {
 }
 ```
 
-
 ### `GetBytes`
 
 - 说明：读取指定路径文件内容，以字节形式返回。
@@ -170,7 +179,6 @@ func ExampleGetBytes() {
       // [103 111 102 114 97 109 101 32 101 120 97 109 112 108 101 32 99 111 110 116 101 110 116]
 }
 ```
-
 
 ### `GetBytesTilChar`
 
@@ -209,7 +217,6 @@ func ExampleGetBytesTilChar() {
 }
 ```
 
-
 ### `GetBytesByTwoOffsets`
 
 - 说明：以指定的区间读取文件内容
@@ -245,7 +252,6 @@ func ExampleGetBytesByTwoOffsets() {
 }
 ```
 
-
 ### `PutContents`
 
 - 说明：往指定路径文件添加字符串内容。如果文件不存在将会递归的形式自动创建。
@@ -278,7 +284,6 @@ func ExamplePutContents() {
 }
 ```
 
-
 ### `PutBytes`
 
 - 说明：以字节形式写入指定文件，如果文件不存在将会递归的形式自动创建
@@ -309,7 +314,6 @@ func ExamplePutBytes() {
       // goframe example content
 }
 ```
-
 
 ### `PutContentsAppend`
 
@@ -350,7 +354,6 @@ func ExamplePutContentsAppend() {
 }
 ```
 
-
 ### `PutBytesAppend`
 
 - 说明：追加字节内容到指定文件。如果文件不存在将会递归的形式自动创建。
@@ -389,7 +392,6 @@ func ExamplePutBytesAppend() {
 }
 ```
 
-
 ### `GetNextCharOffset`
 
 - 说明：从某个偏移量开始，获取文件中指定字符所在下标
@@ -425,7 +427,6 @@ func ExampleGetNextCharOffset() {
 }
 ```
 
-
 ### `GetNextCharOffsetByPath`
 
 - 说明：从某个偏移量开始，获取文件中指定字符所在下标
@@ -458,7 +459,6 @@ func ExampleGetNextCharOffsetByPath() {
 }
 ```
 
-
 ### `GetBytesTilCharByPath`
 
 - 说明：以某个字符定位截取指定长度的文件内容以字节形式返回
@@ -490,7 +490,6 @@ func ExampleGetBytesTilCharByPath() {
 }
 ```
 
-
 ### `GetBytesByTwoOffsetsByPath`
 
 - 说明：用两个偏移量截取指定文件的内容以字节形式返回
@@ -521,7 +520,6 @@ func ExampleGetBytesByTwoOffsetsByPath() {
       // [103 111 102 114 97 109 101]
 }
 ```
-
 
 ### `ReadLines`
 
@@ -559,7 +557,6 @@ func ExampleReadLines() {
 }
 ```
 
-
 ### `ReadLinesBytes`
 
 - 说明：以字节形式逐行读取文件内容
@@ -596,7 +593,6 @@ func ExampleReadLinesBytes() {
 }
 ```
 
-
 ### `Truncate`
 
 - 说明：裁剪文件为指定大小
@@ -632,7 +628,6 @@ func ExampleTruncate(){
       // 0
 }
 ```
-
 
 ## 内容替换
 
@@ -672,7 +667,6 @@ func ExampleReplaceFile() {
       // goframe example replace word
 }
 ```
-
 
 ### `ReplaceFileFunc`
 
@@ -715,7 +709,6 @@ func ExampleReplaceFileFunc() {
 }
 ```
 
-
 ### `ReplaceDir`
 
 - 说明：扫描指定目录，替换符合条件的文件的指定内容为新内容
@@ -753,7 +746,6 @@ func ExampleReplaceDir() {
       // goframe example replace word
 }
 ```
-
 
 ### `ReplaceDirFunc`
 
@@ -797,7 +789,6 @@ func ExampleReplaceDirFunc() {
 }
 ```
 
-
 ## 文件时间
 
 ### `MTime`
@@ -821,7 +812,6 @@ func ExampleMTime() {
 }
 ```
 
-
 ### `MTimestamp`
 
 - 说明：获取路径修改时间戳（秒）
@@ -843,7 +833,6 @@ func ExampleMTimestamp() {
 }
 ```
 
-
 ### `MTimestampMilli`
 
 - 说明：获取路径修改时间戳（毫秒）
@@ -864,7 +853,6 @@ func ExampleMTimestampMilli() {
       // 1635838529330
 }
 ```
-
 
 ## 文件大小
 
@@ -897,7 +885,6 @@ func ExampleSize() {
 }
 ```
 
-
 ### `SizeFormat`
 
 - 说明：获取路径大小，并格式化成硬盘容量
@@ -926,7 +913,6 @@ func ExampleSizeFormat() {
       // 10.00B
 }
 ```
-
 
 ### `ReadableSize`
 
@@ -957,7 +943,6 @@ func ExampleReadableSize() {
 }
 ```
 
-
 ### `StrToSize`
 
 - 说明：硬盘容量大小字符串转换为大小整形
@@ -978,7 +963,6 @@ func ExampleStrToSize() {
       // 104857600
 }
 ```
-
 
 ### `FormatSize`
 
@@ -1006,7 +990,6 @@ func ExampleFormatSize() {
       // 888.18P
 }
 ```
-
 
 ## 文件排序
 
@@ -1042,7 +1025,6 @@ func ExampleSortFiles() {
 }
 ```
 
-
 ## 文件检索
 
 ### `Search`
@@ -1076,7 +1058,6 @@ func ExampleSearch() {
       // gfile_example.txt
 }
 ```
-
 
 ## 目录扫描
 
@@ -1120,7 +1101,6 @@ func ExampleScanDir() {
 }
 ```
 
-
 ### `ScanDirFile`
 
 - 说明：扫描指定目录的文件，支持递归扫描
@@ -1159,7 +1139,6 @@ func ExampleScanDirFile() {
       // gfile_example.txt
 }
 ```
-
 
 ### `ScanDirFunc`
 
@@ -1204,7 +1183,6 @@ func ExampleScanDirFunc() {
       // sub_dir
 }
 ```
-
 
 ### `ScanDirFileFunc`
 
@@ -1255,7 +1233,6 @@ func ExampleScanDirFileFunc() {
 }
 ```
 
-
 ## 常用目录
 
 ### `Pwd`
@@ -1279,7 +1256,6 @@ func ExamplePwd() {
 }
 ```
 
-
 ### `Home`
 
 - 说明：获取运行用户的主目录
@@ -1301,7 +1277,6 @@ func ExampleHome() {
       // C:\Users\hailaz
 }
 ```
-
 
 ### `Temp`
 
@@ -1332,7 +1307,6 @@ func ExampleTempDir() {
 }
 ```
 
-
 ### `SelfPath`
 
 - 说明：获取当前运行程序的绝对路径。
@@ -1355,7 +1329,6 @@ func ExampleSelfPath() {
       // xxx/___github_com_gogf_gf_v2_os_gfile__ExampleSelfPath
 }
 ```
-
 
 ## 类型判断
 
@@ -1387,7 +1360,6 @@ func ExampleIsDir() {
 }
 ```
 
-
 ### `IsFile`
 
 - 说明：检查给定的路径是否是文件。
@@ -1415,7 +1387,6 @@ func ExampleIsFile() {
       // false
 }
 ```
-
 
 ## 权限操作
 
@@ -1446,7 +1417,6 @@ func ExampleIsReadable() {
 }
 ```
 
-
 ### `IsWritable`
 
 - 说明：检查指定路径是否可写，如果路径是目录，则会创建临时文件检查是否可写，如果是文件则判断是否可以打开
@@ -1473,7 +1443,6 @@ func ExampleIsWritable() {
       // true
 }
 ```
-
 
 ### `Chmod`
 
@@ -1516,7 +1485,6 @@ func ExampleChmod() {
 }
 ```
 
-
 ## 文件/目录操作
 
 ### `Mkdir`
@@ -1547,7 +1515,6 @@ func ExampleMkdir() {
       // true
 }
 ```
-
 
 ### `Create`
 
@@ -1599,7 +1566,6 @@ func ExampleCreate() {
 }
 ```
 
-
 ### `Open`
 
 - 说明：以只读的方式打开文件/文件夹。
@@ -1631,7 +1597,6 @@ func ExampleOpen() {
       // hello goframe
 }
 ```
-
 
 ### `OpenFile`
 
@@ -1672,7 +1637,6 @@ func ExampleOpenFile() {
       // hello goframe test open file
 }
 ```
-
 
 ### `OpenWithFalg`
 
@@ -1715,7 +1679,6 @@ func ExampleOpenWithFlag() {
 }
 ```
 
-
 ### `OpenWithFalgPerm`
 
 - 说明：以指定\`flag\`以及\`perm\`的方式打开文件/文件夹。
@@ -1757,7 +1720,6 @@ func ExampleOpenWithFlagPerm() {
 }
 ```
 
-
 ### `Stat`
 
 - 说明：获取给定路径的文件详情。
@@ -1793,7 +1755,6 @@ func ExampleStat() {
       // &{16777220 33261 1 8597857090 501 20 0 [0 0 0 0] {1638414088 192363490} {1638414087 261441694} {1638414087 261441694} {1638413480 485068275} 38 8 4096 0 0 0 [0 0]}
 }
 ```
-
 
 ### `Copy`
 
@@ -1847,7 +1808,6 @@ func ExampleCopy() {
 }
 ```
 
-
 ### `CopyFile`
 
 - 说明：复制文件
@@ -1885,7 +1845,6 @@ func ExampleCopyFile() {
       // goframe example copy
 }
 ```
-
 
 ### `CopyDir`
 
@@ -1929,7 +1888,6 @@ func ExampleCopyDir() {
 }
 ```
 
-
 ### `Move`
 
 - 说明：将 `src` 重命名为 `dst`。
@@ -1966,7 +1924,6 @@ func ExampleMove() {
       // true
 }
 ```
-
 
 ### `Rename`
 
@@ -2005,7 +1962,6 @@ func ExampleRename() {
 }
 ```
 
-
 ### `Remove`
 
 - 说明：删除给定路径的文件或文件夹。
@@ -2039,7 +1995,6 @@ func ExampleRemove() {
       // false
 }
 ```
-
 
 ### `IsEmpty`
 
@@ -2075,7 +2030,6 @@ func ExampleIsEmpty() {
 }
 ```
 
-
 ### `DirNames`
 
 - 说明：获取给定路径下的文件列表，返回的是一个切片。
@@ -2103,7 +2057,6 @@ func ExampleDirNames() {
       // [file1]
 }
 ```
-
 
 ### `Glob`
 
@@ -2140,12 +2093,11 @@ func ExampleGlob() {
 }
 ```
 
-
 ### `MatchGlob`
 
-**提示**
-
+:::tip
 版本要求：`v2.10.0`
+:::
 
 - 说明：`MatchGlob` 方法用于判断给定的文件名是否匹配指定的`shell`模式。它扩展了标准库的 `filepath.Match` 功能，支持 `**`（`globstar`）通配符模式，类似于`bash`的`globstar`和 `gitignore`的模式规则。
 
@@ -2232,12 +2184,11 @@ func ExampleMatchGlob() {
 }
 ```
 
-
-**提示**
-
+:::tip
 - `**` 通配符特别适合在构建工具、文件搜索等场景中使用，可以灵活匹配任意深度的目录结构。
 - 该方法与 `.gitignore` 文件的模式规则兼容，便于实现文件过滤功能。
 - 如果只需要标准的通配符匹配（不包含 `**`），可以直接使用标准库的 `filepath.Match`，性能更优。
+:::
 
 ### `Exists`
 
@@ -2263,7 +2214,6 @@ func ExampleExists() {
       // true
 }
 ```
-
 
 ### `Chdir`
 
@@ -2297,7 +2247,6 @@ func ExampleChdir() {
 }
 ```
 
-
 ## 路径操作
 
 ### `Join`
@@ -2329,7 +2278,6 @@ func ExampleJoin() {
 }
 ```
 
-
 ### `Abs`
 
 - 说明：返回路径的绝对路径。
@@ -2356,7 +2304,6 @@ func ExampleAbs() {
       // /tmp/gfile_example_basic_dir/file1
 }
 ```
-
 
 ### `RealPath`
 
@@ -2390,7 +2337,6 @@ func ExampleRealPath() {
 }
 ```
 
-
 ### `SelfName`
 
 - 说明：获取当前运行程序的名称。
@@ -2413,7 +2359,6 @@ func ExampleSelfName() {
       // ___github_com_gogf_gf_v2_os_gfile__ExampleSelfName
 }
 ```
-
 
 ### `Basename`
 
@@ -2442,7 +2387,6 @@ func ExampleBasename() {
 }
 ```
 
-
 ### `Name`
 
 - 说明：获取给定路径中的最后一个元素，不包含扩展名。
@@ -2469,7 +2413,6 @@ func ExampleName() {
       // file
 }
 ```
-
 
 ### `Dir`
 
@@ -2498,7 +2441,6 @@ func ExampleDir() {
 }
 ```
 
-
 ### `Ext`
 
 - 说明：获取给定路径的扩展名，包含\`.\`。
@@ -2526,7 +2468,6 @@ func ExampleExt() {
 }
 ```
 
-
 ### `ExtName`
 
 - 说明：获取给定路径的扩展名，不包含\`.\`。
@@ -2553,7 +2494,6 @@ func ExampleExtName() {
       // log
 }
 ```
-
 
 ### `MainPkgPath`
 
@@ -2590,7 +2530,4 @@ $ ./testDemo
 main pkg path on main : /xxx/xx/xxx/xx
 main pkg path on goroutine : /xxx/xx/xxx/xx
 
-
 ```
-
-> 页面: https://goframe.org/docs/components/os-gfile

@@ -1,3 +1,17 @@
+---
+title: "字典类型-性能测试"
+url: "https://goframe.org/docs/components/container-gmap-benchmark"
+markdown_url: "https://goframe.org/docs/components/container-gmap-benchmark.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 字典类型-gmap"
+published: "2024-10-21"
+updated: "2025-02-27"
+description: "针对字典类型的性能进行详细测试和分析。通过对GoFrame框架中的gmap与标准库sync.Map的性能比较，揭示在并发安全与非并发安全不同场景下的效率表现。包括不同类型map的性能基准测试，如HashMap、ListMap和TreeMap，提供开发者优化应用程序的实时参考。"
+keywords: ["GoFrame", "GoFrame框架", "字典类型", "性能测试", "并发安全", "非并发安全", "map性能", "gmap", "sync.Map", "基准测试"]
+---
+
 # 字典类型-性能测试
 
 ## 性能测试
@@ -79,5 +93,3 @@ Benchmark_SyncMapGet-4                  30000000              36.0 ns/op        
 Benchmark_GMapRemove-4                  10000000               207 ns/op               0 B/op          0 allocs/op
 Benchmark_SyncMapRmove-4                30000000              42.4 ns/op               0 B/op          0 allocs/op
 ```
-
-> 页面: https://goframe.org/docs/components/container-gmap-benchmark

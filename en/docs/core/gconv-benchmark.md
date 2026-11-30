@@ -1,3 +1,17 @@
+---
+title: "Type Conversion - Performance"
+url: "https://goframe.org/en/docs/core/gconv-benchmark"
+markdown_url: "https://goframe.org/en/docs/core/gconv-benchmark.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Type Conversion"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "A detailed introduction and analysis of the basic type conversion usage in the GoFrame framework through performance benchmark tests. By performing performance tests on multiple different data type conversions, it demonstrates their efficiency under different conditions, providing developers with optimization references and guidance when using the GoFrame framework."
+keywords: ["GoFrame", "Type Conversion", "Performance Testing", "Benchmark", "gconv", "GoFrame Framework", "Basic Type Conversion", "Go Language", "Optimization", "Performance"]
+---
+
 # Type Conversion - Performance
 
 Basic Type Conversion Performance Benchmark:
@@ -29,5 +43,3 @@ BenchmarkInterfaces-4           20000000                66.6 ns/op            24
 PASS
 ok      command-line-arguments  35.356s
 ```
-
-> Page: https://goframe.org/en/docs/core/gconv-benchmark

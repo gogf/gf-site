@@ -1,3 +1,17 @@
+---
+title: "常见问题"
+url: "https://goframe.org/docs/web/faq"
+markdown_url: "https://goframe.org/docs/web/faq.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发"
+published: "2024-10-21"
+updated: "2025-02-28"
+description: "解答有关在使用GoFrame框架时服务端频繁出现context cancel错误的常见问题。该错误通常是由于客户端主动取消请求引起的，文中介绍了一种通过自定义中间件来处理此问题的方法，使服务端能够忽略客户端的取消请求并继续执行。"
+keywords: ["GoFrame", "GoFrame框架", "context cancel", "Golang", "http server", "客户端请求", "中间件", "NeverDoneCtx", "自定义中间件", "错误处理"]
+---
+
 # 常见问题
 
 ## 服务端频繁出现 `context cancel` 错误
@@ -11,5 +25,3 @@ func MiddlewareNeverDoneCtx(r *Request) {
     r.Middleware.Next()
 }
 ```
-
-> 页面: https://goframe.org/docs/web/faq

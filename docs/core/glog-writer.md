@@ -1,9 +1,22 @@
+---
+title: "日志组件-Writer接口"
+url: "https://goframe.org/docs/core/glog-writer"
+markdown_url: "https://goframe.org/docs/core/glog-writer.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 日志组件"
+published: "2024-10-21"
+updated: "2024-11-13"
+description: "在GoFrame框架中使用glog模块的Writer接口来自定义日志输出。通过实现自定义Writer对象，可以灵活地将日志输出到不同的目标如文件、标准输出和Graylog等。此外，还提供了示例代码说明如何实现日志HOOK功能，以便及时将严重错误通知到监控服务。"
+keywords: ["GoFrame", "GoFrame框架", "日志组件", "Writer接口", "日志自定义输出", "自定义Writer", "glog模块", "日志HOOK", "graylog", "集中式日志管理"]
+---
+
 # 日志组件-Writer接口
 
-**提示**
-
-`Writer` 接口是最底层的 `IO` 写入接口，如果业务需要自定义日志内容打印，建议使用 `Handler` 特性，参考章节： [日志组件-Handler](https://goframe.org/docs/core/glog-handler.md)
-
+:::tip
+`Writer` 接口是最底层的 `IO` 写入接口，如果业务需要自定义日志内容打印，建议使用 `Handler` 特性，参考章节： [日志组件-Handler](https://goframe.org/docs/core/glog-handler)
+:::
 ## 自定义 `Writer` 接口
 
 `glog` 模块实现了标准输出以及文件输出的日志内容打印。当然，开发者也可以通过自定义 `io.Writer` 接口实现自定义的日志内容输出。 `io.Writer` 是标准库提供的内容输出接口，其定义如下：
@@ -112,5 +125,3 @@ func main() {
     glog.Println(ctx, "test log")
 }
 ```
-
-> 页面: https://goframe.org/docs/core/glog-writer

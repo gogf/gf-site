@@ -1,3 +1,17 @@
+---
+title: "Configuration"
+url: "https://goframe.org/en/docs/core/gcfg"
+markdown_url: "https://goframe.org/en/docs/core/gcfg.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Configuration"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "The configuration management component gcfg of the GoFrame framework, which supports concurrent safe operations, provides a file system interface implementation, supports various configuration file formats such as yaml, toml, json, etc., and allows reading environment variables or command line arguments when configuration items are missing, with features such as automatic detection of configuration file hot updates and singleton management."
+keywords: ["GoFrame", "GoFrame Framework", "gcfg", "Configuration Management", "File System Interface", "Configuration File Format", "Environment Variables", "Command Line Arguments", "Hot Update Feature", "Singleton Management Model"]
+---
+
 # Configuration
 
 ## Introduction
@@ -32,15 +46,13 @@ The framework's configuration component supports a variety of common data format
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [Configuration - Object](https://goframe.org/en/docs/core/gcfg-cfg.md)
-- [Configuration - File](https://goframe.org/en/docs/core/gcfg-file.md)
-- [Configuration - Methods](https://goframe.org/en/docs/core/gcfg-funcs.md)
-- [Configuration - YAML](https://goframe.org/en/docs/core/gcfg-yaml.md)
-- [Configuration - TOML](https://goframe.org/en/docs/core/gcfg-toml.md)
-- [Configuration - Watcher Callback](https://goframe.org/en/docs/core/gcfg-watcher.md)
-- [Configuration - Loader](https://goframe.org/en/docs/core/gcfg-loader.md)
-- [Configuration - Interface](https://goframe.org/en/docs/core/gcfg-interface.md)
-
-> Page: https://goframe.org/en/docs/core/gcfg
+- [Configuration - Object](https://goframe.org/en/docs/core/gcfg-cfg.md): Use the GoFrame framework for configuration management, acquiring configuration objects through the singleton pattern.…
+- [Configuration - File](https://goframe.org/en/docs/core/gcfg-file.md): The gcfg component in the GoFrame framework supports multiple configuration file formats such as JSON, XML, YAML, etc.,…
+- [Configuration - Methods](https://goframe.org/en/docs/core/gcfg-funcs.md): Common methods in configuration management using the GoFrame framework, including how to obtain configuration data from…
+- **[Configuration - Interface](https://goframe.org/en/docs/core/gcfg-interface.md)** (3 docs): The interface design and high scalability of the gcfg component in the GoFrame framework. Through interface design,…
+- [Configuration - YAML](https://goframe.org/en/docs/core/gcfg-yaml.md): Configuration management using YAML format in the GoFrame framework. YAML is a data serialization format that is easy…
+- [Configuration - TOML](https://goframe.org/en/docs/core/gcfg-toml.md): The use of TOML format in the GoFrame framework, including its comparison with other file formats, basic syntax,…
+- [Configuration - Watcher Callback](https://goframe.org/en/docs/core/gcfg-watcher.md): WatcherAdapter is an interface in the gcfg package for implementing configuration file change monitoring functionality.…
+- [Configuration - Loader](https://goframe.org/en/docs/core/gcfg-loader.md): The Loader configuration loader of the GoFrame framework provides functionality similar to Spring Boot's @Configuration…

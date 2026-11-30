@@ -1,4 +1,18 @@
-# HTTP Client
+---
+title: "HTTP Client"
+url: "https://goframe.org/en/examples/observability/metric/http_client"
+markdown_url: "https://goframe.org/en/examples/observability/metric/http_client.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / observability / metric / http_client"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates comprehensive HTTP client metrics collection in GoFrame using OpenTelemetry and Prometheus for monitoring outbound HTTP requests. This example showcases automatic HTTP client instrumentation, request duration histograms, request count metrics by status code and method, error rate tracking, connection pool metrics, and retry attempt monitoring. Features include automatic metric collection without code changes, detailed request/response attributes, integration with GoFrame's HTTP client, customizable metric labels, Prometheus exporter configuration, and production-ready observability patterns. Ideal for monitoring external API calls, tracking HTTP client performance, debugging connectivity issues, analyzing request patterns, and ensuring reliability of outbound HTTP communications in microservices architectures."
+keywords: ["metrics", "http client", "prometheus", "opentelemetry", "goframe"]
+---
+
+# Metric - HTTP Client Example
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/metric/http_client
 
@@ -56,7 +70,7 @@ The example showcases the following metrics:
    ```bash
    # Using curl
    curl http://localhost:8000/metrics
-
+   
    # Or open in browser
    http://localhost:8000/metrics
    ```
@@ -65,10 +79,10 @@ The example showcases the following metrics:
    ```text
    # HELP goframe_http_client_request_duration_seconds Duration of HTTP requests
    goframe_http_client_request_duration_seconds_bucket{method="GET",status="200",url="https://goframe.org",le="0.1"} 1
-
+   
    # HELP goframe_http_client_requests_total Total number of HTTP requests made
    goframe_http_client_requests_total{method="GET",status="200",url="https://goframe.org"} 1
-
+   
    # HELP goframe_http_client_response_size_bytes Size of HTTP response payloads
    goframe_http_client_response_size_bytes{method="GET",status="200",url="https://goframe.org"} 12345
    ```
@@ -92,5 +106,3 @@ The example demonstrates:
 - Default port is 8000
 - Metrics endpoint is at /metrics
 - Consider security implications when exposing metrics
-
-> Page: https://goframe.org/en/examples/observability/metric/http_client

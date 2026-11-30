@@ -1,3 +1,17 @@
+---
+title: "ORM Result - Types"
+url: "https://goframe.org/en/docs/core/gdb-result-types"
+markdown_url: "https://goframe.org/en/docs/core/gdb-result-types.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM结果处理"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Several result types for ORM result processing in the GoFrame framework, including the data structure definitions for Value, Record, and Result. Through examples, it details how to convert database table records to struct objects and the application of Result/Record types in specific field retrieval scenarios."
+keywords: ["GoFrame", "Data Structure", "ORM", "Result Types", "Record", "Result", "gdb", "Database", "Go Language", "Data Handling"]
+---
+
 # ORM Result - Types
 
 ## 1. Data Structures
@@ -15,6 +29,12 @@ type Result   []Record               // Returns a list of table records
 3. `Value` is an alias type for `*gvar.Var`, a runtime generic type to support different field types in database tables, facilitating subsequent data type conversion.
 
 For example:
+
+![](https://goframe.org/markdown/c4af671f6f43d161fc776afdffaaa047.png)
+
+![](https://goframe.org/markdown/73f857180655a5dc19eb8deb79d3a774.png)
+
+![](https://goframe.org/markdown/d8aedba99def08d9ad5e244dd0bde66a.png)
 
 ## 2. `Record` Data Record
 
@@ -102,18 +122,16 @@ nick_name     Nick_Name            match
 NickName      Nick_Name            match
 Nick-Name     Nick_Name            match
 ```
-
-**Tip**
-
-The conversion from a database result set to `struct` relies on the `gconv.Struct` method. Therefore, if you want to achieve **custom attribute conversion**, and for more detailed mapping rules, please refer to the section on [Type Conversion - Struct](https://goframe.org/en/docs/core/gconv-struct.md).
-
+:::tip
+The conversion from a database result set to `struct` relies on the `gconv.Struct` method. Therefore, if you want to achieve **custom attribute conversion**, and for more detailed mapping rules, please refer to the section on [Type Conversion - Struct](https://goframe.org/en/docs/core/gconv-struct).
+:::
 ## 3. `Result` Data Collection
 
 The `Result/Record` data types, based on the requirement to manipulate the result set, often need to use **specific fields** in the records as keys for data retrieval. They include multiple methods for converting to `Map/List`, as well as common conversions to `JSON/XML` data structures.
 
 API documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb](https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb)
 
-Due to the simplicity of the methods, there are no examples here. However, pay attention to two frequently used methods: `Record.Map` and `Result.List`, which are used to convert the `ORM` query result information into data types suitable for display. Since the field values of the result set are natively of `[]byte` type, although a new `Value` type has been encapsulated and provides dozens of common type conversion methods (for more, please read the section on [Generic](https://goframe.org/en/docs/components/container-gvar.md)), most often we need to directly return the result `Result` or `Record` as `json` or `xml` data structures, requiring conversion.
+Due to the simplicity of the methods, there are no examples here. However, pay attention to two frequently used methods: `Record.Map` and `Result.List`, which are used to convert the `ORM` query result information into data types suitable for display. Since the field values of the result set are natively of `[]byte` type, although a new `Value` type has been encapsulated and provides dozens of common type conversion methods (for more, please read the section on [Generic](https://goframe.org/en/docs/components/container-gvar)), most often we need to directly return the result `Result` or `Record` as `json` or `xml` data structures, requiring conversion.
 
 Usage example:
 
@@ -153,5 +171,3 @@ After execution, the output is:
 ```json
 [{"Uid":1,"Name":"john","Site":"https://goframe.org"}]
 ```
-
-> Page: https://goframe.org/en/docs/core/gdb-result-types

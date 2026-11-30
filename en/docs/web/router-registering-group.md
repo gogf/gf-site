@@ -1,3 +1,17 @@
+---
+title: "Registration - Group Routing"
+url: "https://goframe.org/en/docs/web/router-registering-group"
+markdown_url: "https://goframe.org/en/docs/web/router-registering-group.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Routing / 路由管理-路由注册"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Route registration using group routing in the GoFrame framework. Group routing is a recommended route registration method that supports hierarchical and batch registration. Users can set unique HTTP Methods and apply middleware for each route. These features help developers manage and optimize project routing structures more efficiently."
+keywords: ["GoFrame", "GoFrame Framework", "Group Routing", "Router Registration", "Route Optimization", "HTTP Method", "Middleware", "Batch Registration", "Hierarchical Registration", "RESTful Style"]
+---
+
 # Registration - Group Routing
 
 Group routing is the primary routing registration method used in business projects.
@@ -110,11 +124,9 @@ all
 ```
 
 ## Hierarchical Registration
-
-**Tip**
-
-The hierarchical routing registration method of the `GoFrame` framework is inspired by the `PHP Laravel` framework.
-
+:::tip
+The hierarchical routing registration method of the `GoFrame` framework is inspired by the `PHP Laravel` framework. ![(wink)](https://goframe.org/markdown/22d2651e9bfb79cd3fa730d451630ae9.svg)
+:::
 It is recommended to use hierarchical route registration; the registered route code is clearer and more intuitive. The `GoFrame` framework's group routing registration supports a more intuitive and elegant hierarchical registration method for developers to manage route lists more conveniently. Hierarchical route registration is also the recommended routing registration method. Let's look at a more comprehensive example where middleware, `HOOK`, and routes bound to different `HTTP Methods` are used:
 
 ```go
@@ -284,5 +296,3 @@ s.Group("/", func(group *ghttp.RouterGroup) {
     })
 })
 ```
-
-> Page: https://goframe.org/en/docs/web/router-registering-group

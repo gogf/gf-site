@@ -1,3 +1,17 @@
+---
+title: "File Watching"
+url: "https://goframe.org/en/docs/components/os-gfsnotify"
+markdown_url: "https://goframe.org/en/docs/components/os-gfsnotify.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System / 文件监控-gfsnotify"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "Use the gfsnotify module in the GoFrame framework to implement the watching of files and directories. gfsnotify can detect changes such as addition, deletion, modification, and renaming of files, and provides convenient interface functions like Add and Remove for watching and unwatching operations. Applicable to the inotify mechanism of *nix systems, and usage may be limited by system kernel parameters. Through example code, it demonstrates how to set, remove watching, and perform file operation watching."
+keywords: ["GoFrame", "GoFrame framework", "gfsnotify", "file watching", "Go framework", "file operations", "watching module", "Go development", "system watching", "directory watching"]
+---
+
 # File Watching
 
 ## Introduction
@@ -20,10 +34,8 @@ Additionally, you can also create a watching management object using the `New` m
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [File Watching - Add](https://goframe.org/en/docs/components/os-gfsnotify-add.md)
-- [File Watching - Remove](https://goframe.org/en/docs/components/os-gfsnotify-remove.md)
-- [File Watching - System Vars](https://goframe.org/en/docs/components/os-gfsnotify-system-variables.md)
-
-> Page: https://goframe.org/en/docs/components/os-gfsnotify
+- [File Watching - Add](https://goframe.org/en/docs/components/os-gfsnotify-add.md): Define and implement file watching functionality, using the gfsnotify library in the GoFrame framework to watch file…
+- [File Watching - Remove](https://goframe.org/en/docs/components/os-gfsnotify-remove.md): This document details how to use the Remove method and the RemoveCallback method in the GoFrame framework to remove…
+- [File Watching - System Vars](https://goframe.org/en/docs/components/os-gfsnotify-system-variables.md): In the Linux system, the gfsnotify module implements file and directory watching through the inotify feature, limited…

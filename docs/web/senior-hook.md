@@ -1,4 +1,20 @@
+---
+title: "HOOK事件回调"
+url: "https://goframe.org/docs/web/senior-hook"
+markdown_url: "https://goframe.org/docs/web/senior-hook.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 高级特性"
+published: "2024-10-21"
+updated: "2024-11-25"
+description: "GoFrame框架中ghttp.Server提供的HOOK事件回调功能，该功能类似于中间件，通过自定义监听处理特定事件，绑定事件回调注册顺序明确回调调用优先级。详细讲解了HOOK事件的使用方法、接口鉴权控制、跨域请求处理等实际应用场景，并结合示例代码展示事件回调的具体执行方式及优先级机制。"
+keywords: ["GoFrame", "GoFrame框架", "HOOK事件", "事件回调", "ghttp.Server", "中间件", "路由优先级", "权限控制", "跨域请求", "接口鉴权"]
+---
+
 # HOOK事件回调
+
+![](https://goframe.org/markdown/25a101c86afb67b0c4f69162657c7853.png)
 
 `ghttp.Server` 提供了事件回调注册功能，类似于其他框架的 `中间件` 功能，相比较于 `中间件`，事件回调的特性更加简单。
 
@@ -38,7 +54,7 @@ func (d *Domain) BindHookHandlerByMap(pattern string, hookmap map[string]Handler
 
 ## 回调优先级
 
-由于事件的绑定也是使用的路由规则，因此它的优先级和 [路由管理-路由规则](https://goframe.org/docs/web/router-pattern.md) 章节介绍的优先级是一样的。
+由于事件的绑定也是使用的路由规则，因此它的优先级和 [路由管理-路由规则](https://goframe.org/docs/web/router-pattern) 章节介绍的优先级是一样的。
 
 但是事件调用时和路由注册调用时的机制不一样， **同一个路由规则下允许绑定多个事件回调方法**，该路由下的事件调用会 `按照优先级进行调用`，假如优先级相等的路由规则，将会按照事件注册的顺序进行调用。
 
@@ -79,12 +95,10 @@ func (d *Domain) BindHookHandlerByMap(pattern string, hookmap map[string]Handler
 因此，假如在服务回调函数中使用的话， `Request.Router` 是有值的，因为只有匹配到了路由才会调用服务回调方法。但是在事件回调函数中，该对象可能为 `nil`（表示没有匹配到服务回调函数路由）。特别是在使用事件回调对请求接口鉴权的时候，应当使用 `Request.URL` 对象获取请求的URL信息，而不是 `Request.Router`。
 
 ## 静态文件事件
-
-**提示**
-
+:::tip
 如果仅仅是提供API接口服务（包括前置静态文件服务代理如 `nginx`），不涉及到静态文件服务，那么可以忽略该小节。
-
-需要注意的是，事件回调同样能够匹配到符合路由规则的静态文件访问（ [静态文件](https://goframe.org/docs/web/senior-static-server.md) 特性在 `gf` 框架中是默认关闭的，我们可以使用 `WebServer` 相关配置来手动开启，具体查看 [服务配置](https://goframe.org/docs/web/server-config.md) 章节）。
+:::
+需要注意的是，事件回调同样能够匹配到符合路由规则的静态文件访问（ [静态文件](https://goframe.org/docs/web/senior-static-server) 特性在 `gf` 框架中是默认关闭的，我们可以使用 `WebServer` 相关配置来手动开启，具体查看 [服务配置](https://goframe.org/docs/web/server-config) 章节）。
 
 例如，我们注册了一个 `/*` 的全局匹配事件回调路由，那么 `/static/js/index.js` 或者 `/upload/images/thumb.jpg` 等等静态文件访问也会被匹配到，会进入到注册的事件回调函数中进行处理。
 
@@ -279,7 +293,7 @@ priority service
 
 ### 示例5，允许跨域请求
 
-在 [路由管理-中间件/拦截器](https://goframe.org/docs/web/router-middleware-intro.md) 和 [CORS跨域处理](https://goframe.org/docs/web/senior-cors.md) 章节也有介绍跨域处理的示例，大多数情况下，我们使用中间件来处理跨域请求的实现居多。
+在 [路由管理-中间件/拦截器](https://goframe.org/docs/web/router-middleware-intro) 和 [CORS跨域处理](https://goframe.org/docs/web/senior-cors) 章节也有介绍跨域处理的示例，大多数情况下，我们使用中间件来处理跨域请求的实现居多。
 
 `HOOK` 和中间件都能实现跨域请求处理，我们这里使用HOOK来实现简单的跨域处理。 首先我们来看一个简单的接口示例：
 
@@ -315,6 +329,8 @@ $.get("http://localhost:8199/api.v1/order", function(result){
 
 结果如下：
 
+![](https://goframe.org/markdown/a6db04d4319bfebb80ff75d5d0f64e6a.png)
+
 返回了不允许跨域的错误，接着我们修改一下测试代码，如下：
 
 ```go
@@ -346,4 +362,4 @@ func main() {
 
 返回刚才的百度首页，再次执行请求 `AJAX` 请求，这次便成功了：
 
-> 页面: https://goframe.org/docs/web/senior-hook
+![](https://goframe.org/markdown/60e832386a9f7ae79a1022d33cb58db6.png)

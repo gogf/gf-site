@@ -1,4 +1,18 @@
-# 基本认证
+---
+title: "基本认证"
+url: "https://goframe.org/examples/httpserver/basic-auth"
+markdown_url: "https://goframe.org/examples/httpserver/basic-auth.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / httpserver / basic-auth"
+published: "2025-06-05"
+updated: "2026-02-11"
+description: "演示在GoFrame中实现HTTP基础认证，用于简单的凭据基础访问控制。本示例展示了基础认证中间件的设置和配置、针对配置凭据的用户名和密码验证、Base64凭据编码和解码、用于浏览器提示的WWW-Authenticate头处理、受保护路由实现、自定义认证失败响应、以及与GoFrame中间件系统的集成。主要功能包括:无需外部依赖的简单认证、浏览器兼容的认证对话框、凭据验证模式、安全凭据存储建议、自定义领域配置、生产级错误处理。非常适合内部工具和管理面板、简单API保护、开发和测试环境、遗留系统集成、以及需要轻量级认证且无需复杂基础设施的应用程序。通过本示例可以学习HTTP基础认证的实现方法、如何在GoFrame中实现简单认证保护、以及基础认证的适用场景和注意事项。"
+keywords: ["http", "服务器", "基本认证", "身份验证", "goframe"]
+---
+
+# HTTP 服务器基本认证
 
 Github Source: https://github.com/gogf/examples/tree/main/httpserver/basic-auth
 
@@ -96,5 +110,3 @@ if r.BasicAuth("user", "pass", "Please enter username and password") {
 - 基本认证以 `base64` 编码传输凭据，在纯 `HTTP` 上不安全
 - 在生产环境中，始终将基本认证与 `HTTPS` 结合使用
 - 本示例中的凭据是硬编码的，仅用于演示目的；在实际应用中，应使用安全的凭据存储
-
-> 页面: https://goframe.org/examples/httpserver/basic-auth

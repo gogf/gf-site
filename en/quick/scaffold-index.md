@@ -1,12 +1,26 @@
+---
+title: "Introduction"
+url: "https://goframe.org/en/quick/scaffold-index"
+markdown_url: "https://goframe.org/en/quick/scaffold-index.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Project Scaffold"
+category: "Project Scaffold"
+published: "2024-11-24"
+updated: "2025-01-23"
+description: "Master GoFrame's project scaffolding to quickly build robust business applications. Learn essential steps from installing the framework tools to creating and running your first project, complete with HTTP server setup and API documentation. This guide covers everything you need to kickstart your GoFrame development journey."
+keywords: ["GoFrame", "project scaffolding", "CLI tools", "project setup", "web development", "API documentation", "Swagger integration", "development workflow", "framework installation", "version management"]
+---
+
 # Introduction
 
 In this chapter, we'll walk you through building a complete API project using GoFrame's scaffolding tools.
 
-**Warning**
-
+:::warning
 **Important Note:** GoFrame is a professional-grade, engineered development framework for Go that's thoughtfully designed, easy to use, and backed by comprehensive documentation and an active community. **Once you experience the productivity benefits of GoFrame, you'll never want to go back to manual development**.
 
 If you encounter any challenges while following this quick start guide, feel free to drop a comment in the discussion section 💬. We're here to help and will provide solutions as quickly as possible 🌟🌟.
+:::
 
 ## Installing the Framework Tools
 
@@ -26,7 +40,7 @@ Common installation issues and solutions:
 
 - If `wget` is missing, install it using `brew install wget`
 - 🔥 For `zsh` users: There might be a conflict with the `gf` alias (git fetch). After installation, **restart your terminal** to resolve this
-- Missing Go environment variables: Ensure your Go development environment is properly set up by following our [Environment Setup Guide](https://goframe.org/en/docs/install-go.md)
+- Missing Go environment variables: Ensure your Go development environment is properly set up by following our [Environment Setup Guide](https://goframe.org/en/docs/install-go)
 - For other issues, try the Source Code Installation method below
 
 #### Linux Installation
@@ -73,9 +87,9 @@ Others Detail:
 
 Note: The `Go/GF Version` shows the versions used to build the binary, while `GoFrame Version` indicates the framework version used in your current project (detected from `go.mod`).
 
-**Info**
-
+:::info
 Important Note: 🔥 If you're using `zsh`, remember to restart your terminal after installation to resolve any potential `gf` alias conflicts with `git fetch`.
+:::
 
 ## Creating a Project
 
@@ -83,9 +97,11 @@ Important Note: 🔥 If you're using `zsh`, remember to restart your terminal af
 gf init demo -u
 ```
 
-This command creates a project scaffold named `demo`. The `-u` flag updates the project's GoFrame dependencies to their latest versions. GoFrame uses a unique project structure optimized for various development scenarios. For detailed information about the project structure, see: [Project Structure Guide🔥](https://goframe.org/en/docs/design/project-structure.md).
+This command creates a project scaffold named `demo`. The `-u` flag updates the project's GoFrame dependencies to their latest versions. GoFrame uses a unique project structure optimized for various development scenarios. For detailed information about the project structure, see: [Project Structure Guide🔥](https://goframe.org/en/docs/design/project-structure).
 
 The scaffold provides a versatile structure suitable for web applications, CLI tools, and microservices. By default, it generates an HTTP Web Server template. After understanding the directory structure, feel free to remove any unnecessary directories.
+
+![](https://goframe.org/markdown/4590d75ced1c7976fb64103d7b543758.png)
 
 ## Running Your Project
 
@@ -130,7 +146,11 @@ By default, your application will:
 
 Try accessing: [http://127.0.0.1:8000/hello](http://127.0.0.1:8000/hello)
 
+![](https://goframe.org/markdown/b5926140d8b840d44e15996bd019677a.png)
+
 Explore the `API documentation` through `Swagger UI`:
+
+![](https://goframe.org/markdown/e59aa12576f6d575b2abf0fb8ebbf19d.png)
 
 ## Upgrading the Framework
 
@@ -140,7 +160,6 @@ To update to the latest framework version, run this command in your project's ro
 gf up -a
 ```
 
-
 ## Chapter Summary
 
 In this chapter, you've learned how to:
@@ -149,5 +168,3 @@ In this chapter, you've learned how to:
 - Run and test your application
 
 Next, we'll explore the project startup process in detail.
-
-> Page: https://goframe.org/en/quick/scaffold-index

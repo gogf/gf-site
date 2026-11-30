@@ -1,3 +1,17 @@
+---
+title: "安全类型-gtype"
+url: "https://goframe.org/docs/components/container-gtype"
+markdown_url: "https://goframe.org/docs/components/container-gtype.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 安全类型-gtype"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "GoFrame框架中的安全类型gtype，适用于任何需要并发安全的场景。通过提供对最常用基本数据类型的并发安全支持，gtype具备比互斥锁更高的性能，使用atomic原子操作简化并发控制，方便开发者在复杂场景下进行高效的并发编程。"
+keywords: ["GoFrame", "安全类型", "并发编程", "并发安全", "gtype", "基本类型", "atomic操作", "性能优化", "数据类型", "锁机制"]
+---
+
 # 安全类型-gtype
 
 ## 基本介绍
@@ -24,9 +38,7 @@ import "github.com/gogf/gf/v2/container/gtype"
 
 ## 相关文档
 
-子页面：
+## 目录导航
 
-- [安全类型-基本使用](https://goframe.org/docs/components/container-gtype-example.md)
-- [安全类型-性能测试](https://goframe.org/docs/components/container-gtype-benchmark.md)
-
-> 页面: https://goframe.org/docs/components/container-gtype
+- [安全类型-基本使用](https://goframe.org/docs/components/container-gtype-example.md)：在GoFrame框架中使用gtype模块实现并发安全的基本类型操作。通过示例代码展示了如何创建和操作线程安全的基本类型，如整数类型的增减操作，以及gtype容器类型的JSON序列化和反序列化功能，帮助开发者便捷地管理数据。
+- [安全类型-性能测试](https://goframe.org/docs/components/container-gtype-benchmark.md)：展示了GoFrame框架中gtype包的安全类型性能基准测试结果，通过详细测试数据对比，分析不同数据类型的方法执行效率，为Go语言的开发者提供参考，提高并发编程中的数据处理能力。

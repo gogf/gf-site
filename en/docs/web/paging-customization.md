@@ -1,3 +1,17 @@
+---
+title: "Pagination - Custom Paging"
+url: "https://goframe.org/en/docs/web/paging-customization"
+markdown_url: "https://goframe.org/en/docs/web/paging-customization.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Pagination"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Implement custom paging styles and tags in the GoFrame framework. Developers can achieve higher flexibility and personalization by replacing or organizing paging content through regex matching of the properties and methods exposed by the paging object."
+keywords: ["Custom Paging", "Paging Management", "GoFrame", "GoFrame Framework", "Tag Replacement", "Paging Style", "Web Development", "Regex Matching", "Go Language", "Framework Usage"]
+---
+
 # Pagination - Custom Paging
 
 As the predefined styles of the paging object are relatively limited, sometimes we want to customize the style or tags of the paging. Since all properties and methods of the paging object are public, this provides developers with a high degree of flexibility in customizing paging styles. Developers can customize paging content in the following ways:
@@ -59,6 +73,8 @@ func main() {
 
 After execution, the page output is:
 
+![](https://goframe.org/markdown/e3f0fff04f626c752f342e6f37ff88fa.png)
+
 ## Define Paging Tag Names
 
 ```go
@@ -113,4 +129,4 @@ func main() {
 
 After execution, the page output is:
 
-> Page: https://goframe.org/en/docs/web/paging-customization
+![](https://goframe.org/markdown/adca49269555fe04d83b277c38c656ef.png)

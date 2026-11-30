@@ -1,3 +1,17 @@
+---
+title: "连接对象-通信开发进阶"
+url: "https://goframe.org/docs/components/network-gtcp-conn-senior"
+markdown_url: "https://goframe.org/docs/components/network-gtcp-conn-senior.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 网络组件 / TCP组件 / TCP组件-连接对象"
+published: "2024-10-21"
+updated: "2025-02-27"
+description: "在GoFrame框架下使用gtcp实现异步全双工通信的高级开发。通过完整示例展示了如何在程序中处理长连接，利用SendPkg和RecvPkg方法进行数据传输，并确保并发安全。"
+keywords: ["GoFrame", "GoFrame框架", "gtcp", "长连接", "异步通信", "全双工通信", "SendPkg", "RecvPkg", "网络编程", "并发安全"]
+---
+
 # 连接对象-通信开发进阶
 
 ## 开发进阶
@@ -5,11 +19,9 @@
 针对于短连接而言，每一次发送接收数据即关闭连接，连接的处理逻辑比较简单，当然通信效率也会比较低。在大多数的TCP通信场景中，往往是使用长连接操作，并采用异步全双工的TCP通信模式，即所有的通信完全是异步。在这种场景下， `gtcp.Conn` 链接对象可能同时处于多个读写操作（ `gtcp.Conn` 对象的数据读写操作是并发安全的），因此 `SendRecv` 操作在逻辑上将会失效。因为当你在同一逻辑操作中发送完毕数据之后，随后立即获取数据有可能得到的是其他写操作的结果。
 
 无论服务端还是客户端，都需要在独立的异步循环中封装使用 `Recv*` 方法获取数据并通过 `switch...case...` 处理数据（仅在一个 `goroutine` 中全权负责读取数据），根据请求数据进行业务处理的转发。
-
-**提示**
-
+:::tip
 也就是说， `Send*`/ `Recv*` 方法是并发安全的，但是发送数据时要一次性发送。由于支持异步并发写， `gtcp.Conn` 对象不带任何缓冲实现。
-
+:::
 ## 使用示例
 
 我们通过一个完成的示例来说明一下如何在程序中实现异步全双工通信，完成示例代码位于： [https://github.com/gogf/gf/tree/master/.example/net/gtcp/pkg\_operations/common](https://github.com/gogf/gf/tree/master/.example/net/gtcp/pkg_operations/common)
@@ -22,7 +34,6 @@
 
 ```go
 package types
-
 
 type Msg struct {
        Act  string // 操作
@@ -37,14 +48,12 @@ type Msg struct {
 ```go
 package funcs
 
-
 import (
        "encoding/json"
        "fmt"
        "github.com/gogf/gf/v2/net/gtcp"
        "github.com/gogf/gf/.example/net/gtcp/pkg_operations/common/types"
 )
-
 
 // 自定义格式发送消息包
 func SendPkg(conn *gtcp.Conn, act string, data...string) error {
@@ -61,7 +70,6 @@ func SendPkg(conn *gtcp.Conn, act string, data...string) error {
        }
        return conn.SendPkg(msg)
 }
-
 
 // 自定义格式接收消息包
 func RecvPkg(conn *gtcp.Conn) (msg *types.Msg, err error) {
@@ -85,7 +93,6 @@ func RecvPkg(conn *gtcp.Conn) (msg *types.Msg, err error) {
 ```go
 package main
 
-
 import (
        "github.com/gogf/gf/v2/net/gtcp"
        "github.com/gogf/gf/v2/os/glog"
@@ -94,7 +101,6 @@ import (
        "github.com/gogf/gf/.example/net/gtcp/pkg_operations/common/types"
        "time"
 )
-
 
 func main() {
        gtcp.NewServer("127.0.0.1:8999", func(conn *gtcp.Conn) {
@@ -122,12 +128,10 @@ func main() {
        }).Run()
 }
 
-
 func onClientHello(conn *gtcp.Conn, msg *types.Msg) {
        glog.Printf("hello message from [%s]: %s", conn.RemoteAddr().String(), msg.Data)
        funcs.SendPkg(conn, msg.Act, "Nice to meet you!")
 }
-
 
 func onClientHeartBeat(conn *gtcp.Conn, msg *types.Msg) {
        glog.Printf("heartbeat from [%s]", conn.RemoteAddr().String())
@@ -145,7 +149,6 @@ func onClientHeartBeat(conn *gtcp.Conn, msg *types.Msg) {
 ```go
 package main
 
-
 import (
        "github.com/gogf/gf/v2/net/gtcp"
        "github.com/gogf/gf/v2/os/glog"
@@ -154,7 +157,6 @@ import (
        "github.com/gogf/gf/.example/net/gtcp/pkg_operations/common/types"
        "time"
 )
-
 
 func main() {
        conn, err := gtcp.NewConn("127.0.0.1:8999")
@@ -193,16 +195,13 @@ func main() {
        }
 }
 
-
 func onServerHello(conn *gtcp.Conn, msg *types.Msg) {
        glog.Printf("hello response message from [%s]: %s", conn.RemoteAddr().String(), msg.Data)
 }
 
-
 func onServerHeartBeat(conn *gtcp.Conn, msg *types.Msg) {
        glog.Printf("heartbeat from [%s]", conn.RemoteAddr().String())
 }
-
 
 func onServerDoExit(conn *gtcp.Conn, msg *types.Msg) {
        glog.Printf("exit command from [%s]", conn.RemoteAddr().String())
@@ -235,5 +234,3 @@ func onServerDoExit(conn *gtcp.Conn, msg *types.Msg) {
        2019-05-03 14:59:15.733 hello response message from [127.0.0.1:8999]: Nice to meet you!
        2019-05-03 14:59:22.698 exit command from [127.0.0.1:8999]
      ```
-
-> 页面: https://goframe.org/docs/components/network-gtcp-conn-senior

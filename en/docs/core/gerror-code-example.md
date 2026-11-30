@@ -1,3 +1,17 @@
+---
+title: "Error Code - Example"
+url: "https://goframe.org/en/docs/core/gerror-code-example"
+markdown_url: "https://goframe.org/en/docs/core/gerror-code-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Error Handling / 错误处理-错误码特性"
+published: "2024-11-24"
+updated: "2024-12-17"
+description: "In the GoFrame framework, the NewCode and WrapCode methods are used for error handling, allowing the creation and wrapping of error objects with custom error codes and stack information. This document provides example code based on the GoFrame framework to help developers better understand the application of error codes in programs."
+keywords: ["GoFrame", "GoFrame Framework", "Error Handling", "Error Code", "Stack Information", "NewCode", "WrapCode", "error", "gerror", "gcode"]
+---
+
 # Error Code - Example
 
 ## Create an `error` with Error Code
@@ -116,7 +130,7 @@
 
 - Description: Retrieve the error code from the error object. This method will recursively retrieve it. If the current error object does not have an error code, it will trace back to find the error code of its preceding error object, and so on. When the given `error` does not carry error code information, this method returns the predefined error code `gcode.CodeNil`.
 - Format:
-
+  
     ```go
     // Code returns the error code of `current error`.
     // It returns `CodeNil` if it has no error code neither it does not implement interface Code.
@@ -124,7 +138,7 @@
     ```
 
 - Examples:
-
+  
     ```go
     func ExampleCode() {
         err1 := gerror.NewCode(gcode.CodeInternalError, "permission denied")
@@ -142,14 +156,14 @@
 
 - Description: This method checks whether the given error object contains the specified error code. Similar to the `Code` method, it will also trace back to find the error code of the preceding errors.
 - Format:
-
+  
     ```go
     // HasCode checks and reports whether `err` has `code` in its chaining errors.
     func HasCode(err error, code gcode.Code) bool
     ```
 
 - Examples:
-
+  
     ```go
     func ExampleHasCode() {
         err1 := gerror.NewCode(gcode.CodeInternalError, "permission denied")
@@ -162,5 +176,3 @@
         // true
     }
     ```
-
-> Page: https://goframe.org/en/docs/core/gerror-code-example

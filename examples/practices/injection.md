@@ -1,4 +1,18 @@
-# 依赖注入
+---
+title: "依赖注入"
+url: "https://goframe.org/examples/practices/injection"
+markdown_url: "https://goframe.org/examples/practices/injection.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / practices / injection"
+published: "2025-02-20"
+updated: "2026-02-11"
+description: "演示在GoFrame框架中使用do包实现依赖注入模式的全面示例。展示了如何通过接口抽象实现松耦合架构、使用do包管理依赖关系、注册和解析服务实例、单例模式管理、接口注入与实现替换、以及单元测试Mock实现。包含User服务、Gateway网关等实际应用场景，演示了服务分层、接口定义、实现注册、依赖解析等完整流程。非常适合微服务架构开发、可测试代码编写、模块化系统设计、接口驱动开发、以及需要灵活依赖管理的企业级应用。通过本示例可以学习如何构建高可维护、易测试的Go应用程序。"
+keywords: ["依赖注入", "测试", "goframe", "di"]
+---
+
+# 依赖注入示例
 
 Github Source: https://github.com/gogf/examples/tree/main/practices/injection
 
@@ -107,7 +121,7 @@ injection/
    cd examples/practices/injection/app/gateway
    go run main.go worker
    ```
-
+   
 4. （可选）运行测试：
    ```bash
    go test ./...
@@ -140,5 +154,3 @@ injection/
 
 - 依赖注入的注册时，需要在`Shutdown`方法中正确清理资源
 - 使用依赖注入时，如果需要同类型的多个实例时使用命名依赖
-
-> 页面: https://goframe.org/examples/practices/injection

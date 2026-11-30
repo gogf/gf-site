@@ -1,9 +1,22 @@
+---
+title: "进程管理-进程通信"
+url: "https://goframe.org/docs/components/os-gproc-communication-between-processes"
+markdown_url: "https://goframe.org/docs/components/os-gproc-communication-between-processes.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关 / 进程管理-gproc"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "GoFrame框架中的gproc组件用于进程通信的机制，包括常见的进程通信方式如信号、管道、共享内存等。重点说明了gproc通过Socket实现稳定和通用的进程通信方式，解析了使用Send和Receive方法进行消息传递的基本使用示例。"
+keywords: ["进程管理", "进程通信", "GoFrame", "gproc", "Socket通信", "共享内存", "信号", "管道", "共享文件", "GoFrame框架"]
+---
+
 # 进程管理-进程通信
 
-**警告**
-
+:::danger
 目前 `gproc` 组件提供的进程通信特性属于实验性特性！
-
+:::
 > 不要通过共享内存来通信，而应该通过通信来共享内存。
 
 常见的进程通信方式有 `5` 种： `管道/信号/共享内存/共享文件/Socket`，这几种方式通常有着各自比较擅长的使用场景。
@@ -77,5 +90,3 @@ receive from 29984, data: 2018-05-18 15:01:03
 receive from 29984, data: 2018-05-18 15:01:04
 ...
 ```
-
-> 页面: https://goframe.org/docs/components/os-gproc-communication-between-processes

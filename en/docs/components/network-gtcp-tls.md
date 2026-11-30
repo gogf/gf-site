@@ -1,3 +1,17 @@
+---
+title: "TCP - TLS"
+url: "https://goframe.org/en/docs/components/network-gtcp-tls"
+markdown_url: "https://goframe.org/en/docs/components/network-gtcp-tls.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Networking / TCP组件"
+published: "2024-11-24"
+updated: "2025-02-27"
+description: "Using GoFrame framework's gtcp module to implement TLS encrypted communication in environments with high security requirements. Through provided sample code, we explain how to create TLS servers and clients, how to use certificates for encrypted data transmission, and how to handle potential certificate expiration issues. This is crucial for developers who need to securely transmit data."
+keywords: ["GoFrame", "GoFrame Framework", "gtcp", "TLS Encryption", "Network Communication", "Go Language", "Server", "Client", "Secure Communication", "Network Security"]
+---
+
 # TCP - TLS
 
 The `gtcp` module supports `TLS` encrypted communication servers and clients, which are essential in scenarios with high security demands. A `TLS` server can be created using either the `NewServerTLS` or `NewServerKeyCrt` methods. A `TLS` client can be created using either the `NewConnKeyCrt` or `NewConnTLS` methods.
@@ -143,5 +157,3 @@ Stack:
 ```
 
 Here, the client closes the connection after `5` seconds, resulting in the server receiving an `EOF` error when receiving data. In practice, this kind of error can be ignored; the server can simply close the client's connection upon encountering this error.
-
-> Page: https://goframe.org/en/docs/components/network-gtcp-tls

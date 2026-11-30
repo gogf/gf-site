@@ -1,3 +1,17 @@
+---
+title: "Service Load Balancing"
+url: "https://goframe.org/en/docs/micro-service/load-balance"
+markdown_url: "https://goframe.org/en/docs/micro-service/load-balance.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Microservices"
+category: "Microservices"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The load balancing component in the GoFrame framework, the gsel component, provides multiple built-in load balancing strategies including LeastConnection, Random, RoundRobin, and Weight. Developers can choose the appropriate strategy based on their needs or implement a custom one, with practical application examples of load balancing strategies shown through HTTP and GRPC."
+keywords: ["load balancing", "GoFrame", "gsel component", "LeastConnection", "Random", "RoundRobin", "Weight", "HTTP service", "GRPC service", "custom strategy"]
+---
+
 # Service Load Balancing
 
 ## Introduction
@@ -231,5 +245,3 @@ $ go run client.go
 2023-03-15 19:50:57.286 [DEBU] {f8d09b2f6d954c17ccf33505dff1a4ea} Response: Hello World
 2023-03-15 19:50:57.287 [DEBU] {f0fab02f6d954c17cdf33505438b2c80} Response: Hello World
 ```
-
-> Page: https://goframe.org/en/docs/micro-service/load-balance

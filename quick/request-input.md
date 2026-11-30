@@ -1,3 +1,17 @@
+---
+title: "获取请求参数"
+url: "https://goframe.org/quick/request-input"
+markdown_url: "https://goframe.org/quick/request-input.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "快速开始"
+category: "快速开始"
+published: "2024-11-04"
+updated: "2025-02-14"
+description: "使用GoFrame框架在Web Server中获取客户端提交的请求参数，重点讲解通过r.Get方法处理Query String、Form和Body等HTTP方法提交的参数。学习内容包括参数默认值处理及参数类型自动识别。通过示例代码详细展示如何在GoFrame中接收和处理参数，并对常见问题进行分析，为后续章节对参数对象的结构化处理奠定基础。"
+keywords: ["GoFrame", "GoFrame框架", "请求参数", "HTTP参数获取", "Web Server开发", "Query String", "HTTP方法", "参数处理", "ghttp", "Go编程"]
+---
+
 # 获取请求参数
 
 在前面章节中，我们学会了如何开发一个简单的`Web Server`程序。
@@ -41,7 +55,11 @@ func (r *Request) Get(key string, def ...interface{}) *gvar.Var
 
 运行后，我们访问 http://127.0.0.1:8000/?name=john&age=18 可以看到，页面输出结果符合预期。
 
+![img.png](https://goframe.org/assets/images/img-0c2fc34c17e9ca5ab24ca490b332cc85.png)
+
 我们访问 http://127.0.0.1:8000/ 可以看到，页面输出结果同样符合预期。当未传递`name`参数时，程序将会使用默认值`unknown`，并且`age`参数会使用`int`类型的默认值`0`。
+
+![alt text](https://goframe.org/assets/images/QQ_1730178667265-2756e74c7ed56021caad46f6071172b0.png)
 
 ## 学习小结
 
@@ -52,5 +70,3 @@ func (r *Request) Get(key string, def ...interface{}) *gvar.Var
 - 硬编码的参数名称不能确定业务含义和数据类型，很难进行长期管理维护，例如难以对参数进行描述说明、类型校验等基本操作。
 
 在下一章节中，我们尝试通过结构化的参数对象来规避这一问题。
-
-> 页面: https://goframe.org/quick/request-input

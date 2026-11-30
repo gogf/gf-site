@@ -1,3 +1,17 @@
+---
+title: "ORM查询-子查询特性"
+url: "https://goframe.org/docs/core/gdb-chaining-query-sub-query"
+markdown_url: "https://goframe.org/docs/core/gdb-chaining-query-sub-query.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM链式操作 / ORM链式操作-数据查询"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "GoFrame框架中ORM组件支持的三种子查询特性：Where子查询、Having子查询及From子查询。通过示例讲解如何在Where、Having条件以及使用Model方法创建模型时利用子查询提升数据库查询效率。"
+keywords: ["ORM", "子查询", "Where 子查询", "Having 子查询", "From 子查询", "GoFrame", "GoFrame框架", "数据库查询", "数据模型", "子查询语句"]
+---
+
 # ORM查询-子查询特性
 
 `ORM` 组件目前支持常见的三种语法的子查询： `Where` 子查询、 `Having` 子查询及 `From` 子查询。
@@ -34,5 +48,3 @@ subQuery2 := g.Model("pets").Fields("name")
 g.Model("? as u, ? as p", subQuery1, subQuery2).Scan(&users)
 // SELECT * FROM (SELECT `name` FROM `users`) as u, (SELECT `name` FROM `pets`) as p
 ```
-
-> 页面: https://goframe.org/docs/core/gdb-chaining-query-sub-query

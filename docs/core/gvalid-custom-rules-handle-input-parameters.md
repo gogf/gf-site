@@ -1,3 +1,17 @@
+---
+title: "自定义规则-完整数据校验"
+url: "https://goframe.org/docs/core/gvalid-custom-rules-handle-input-parameters"
+markdown_url: "https://goframe.org/docs/core/gvalid-custom-rules-handle-input-parameters.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据校验 / 数据校验-自定义规则"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细讲解`GoFrame`框架`gvalid`组件如何使用自定义规则对结构体进行完整校验。通过在结构体中嵌入`g.Meta`元数据并绑定自定义校验规则名称，实现对整个结构体对象的校验。以`UserCreateReq`用户创建请求为例，展示如何注册和应用自定义校验方法，如校验用户名在数据库中的唯一性，确保数据的有效性和一致性。"
+keywords: ["GoFrame", "自定义规则", "完整数据校验", "UserCreateReq", "校验组件", "结构体校验", "GoFrame框架", "gvalid", "数据校验", "校验规则"]
+---
+
 # 自定义规则-完整数据校验
 
 ## 基本介绍
@@ -66,5 +80,3 @@ func main() {
 ```
 The name "john" is already token
 ```
-
-> 页面: https://goframe.org/docs/core/gvalid-custom-rules-handle-input-parameters

@@ -1,3 +1,17 @@
+---
+title: "Version Check"
+url: "https://goframe.org/en/docs/cli/version"
+markdown_url: "https://goframe.org/en/docs/cli/version.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Development Tools"
+category: "Development Tools"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use GoFrame command line tool to check version information, including usage of gf -v and gf version. The content covers examples of different version uses, showing specific version information of GoFrame in projects, explaining CLI compilation details and notes, to help users accurately understand the relationship between GoFrame version and Golang and related technologies."
+keywords: ["GoFrame", "GoFrame framework", "gf command line", "version check", "gf version", "CLI tool", "Golang version", "technical documentation", "code compilation", "environment configuration"]
+---
+
 # Version Check
 
 ## Usage
@@ -50,9 +64,6 @@ CLI Built Detail:
 The version information printed automatically detects the `GoFrame` version used by the current project (automatically parses `go.mod`) and prints it as `GoFrame Version`.
 
 The `CLI Built Detail` information displays various `Golang` version and `GoFrame` version information used at the time of the current binary compilation, the `Git` commit version at the time of compilation, and the compilation time of the current binary file.
-
-**Warning**
-
+:::warning
 Please do not confuse the `GoFrame Version` with the `GF Version` in the `CLI Built Detail`.
-
-> Page: https://goframe.org/en/docs/cli/version
+:::

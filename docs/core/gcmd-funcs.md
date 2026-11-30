@@ -1,3 +1,17 @@
+---
+title: "命令管理-基础方法"
+url: "https://goframe.org/docs/core/gcmd-funcs"
+markdown_url: "https://goframe.org/docs/core/gcmd-funcs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 命令管理"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "全面介绍`GoFrame`框架`gcmd`组件的常用基础方法，包括`Init`自定义命令行数据、`GetArg`/`GetArgAll`参数获取、`GetOpt`/`GetOptAll`选项获取以及`GetOptWithEnv`环境变量自动读取支持。这些方法按照默认解析规则直接获取命令行参数及选项，简化命令行操作。"
+keywords: ["GoFrame", "GoFrame框架", "命令管理", "gcmd组件", "基础方法", "命令行参数", "命令行选项", "参数获取", "选项获取", "自定义命令行"]
+---
+
 # 命令管理-基础方法
 
 `gcmd` 组件提供了常用的基础包方法，可以按照默认的解析规则，直接获取命令行参数及选项。
@@ -116,5 +130,3 @@ func ExampleGetOptWithEnv() {
     // Opt[gf.test]:YES
 }
 ```
-
-> 页面: https://goframe.org/docs/core/gcmd-funcs

@@ -1,3 +1,17 @@
+---
+title: "交叉编译-build"
+url: "https://goframe.org/docs/cli/build"
+markdown_url: "https://goframe.org/docs/cli/build.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "开发工具"
+category: "开发工具"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "GoFrame提供的gf build命令是go build的强大封装工具，支持多平台多架构的交叉编译。该命令可自动嵌入编译变量（Go版本、GoFrame版本、Git Commit、编译时间等），支持配置文件和命令行参数，支持资源文件打包，为Go项目的跨平台构建提供便捷高效的解决方案。"
+keywords: ["交叉编译", "GoFrame", "编译变量", "编译配置", "内置变量", "构建信息", "gf build", "编译选项", "内置编译", "项目生态"]
+---
+
 # 交叉编译-build
 
 ## 使用方式
@@ -21,7 +35,7 @@
 
 ## 编译配置文件
 
-`gf build` 支持从命令行参数和配置文件两种方式指定编译选项。GoFrame 的配置管理采用统一的配置组件，默认配置文件及使用方法请参考 [配置管理](https://goframe.org/docs/core/gcfg.md)。
+`gf build` 支持从命令行参数和配置文件两种方式指定编译选项。GoFrame 的配置管理采用统一的配置组件，默认配置文件及使用方法请参考 [配置管理](https://goframe.org/docs/core/gcfg)。
 
 以下是一个配置文件示例：
 
@@ -56,10 +70,9 @@ gfcli:
 | `varMap` |  | 自定义的内置变量键值对，构建的二进制中可以通过 `gbuild` 包获取编译信息。 | ```<br />gfcli:<br />  build:<br />    name:     "gf"<br />    arch:     "all"<br />    system:   "all"<br />    mod:      "none"<br />    cgo:      0<br />    varMap:<br />      k1: v1<br />      k2: v2<br />``` |
 | `exitWhenError` | `false` | 当编译发生错误时，立即停止后续执行，并退出编译流程（使用 `os.Exit(1)`） |  |
 | `dumpEnv` | `false` | 每次编译之前在终端打印当前编译环境的环境变量信息 |  |
-
-**提示**
-
-编译时的内置变量可以在运行时通过 `gbuild` 包 [构建信息-gbuild](https://goframe.org/docs/components/os-gbuild.md) 获取。
+:::tip
+编译时的内置变量可以在运行时通过 `gbuild` 包 [构建信息-gbuild](https://goframe.org/docs/components/os-gbuild) 获取。
+:::
 
 ## 使用示例
 
@@ -90,5 +103,3 @@ $ gf build
 2020-12-31 00:36:22.994 go build -o ./bin/windows_amd64/gf.exe main.go
 2020-12-31 00:36:25.795 done!
 ```
-
-> 页面: https://goframe.org/docs/cli/build

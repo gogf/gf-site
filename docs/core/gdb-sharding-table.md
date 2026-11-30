@@ -1,3 +1,17 @@
+---
+title: "ORM分库分表-分表特性"
+url: "https://goframe.org/docs/core/gdb-sharding-table"
+markdown_url: "https://goframe.org/docs/core/gdb-sharding-table.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM分库分表"
+published: "2025-03-17"
+updated: "2025-03-17"
+description: "GoFrame ORM分表特性提供了简单高效的表分片功能，支持自定义分表规则，轻松应对大数据量场景。"
+keywords: ["分表", "水平分表", "表分片", "sharding", "table sharding"]
+---
+
 # ORM分库分表-分表特性
 
 ## 基本介绍
@@ -278,12 +292,10 @@ model := db.Model("log").Hook(gdb.HookHandler{
 })
 ```
 
-关于`Hook`特性介绍，请参考章节：[ORM链式操作-Hook特性](https://goframe.org/docs/core/gdb-chaining-hook.md)
+关于`Hook`特性介绍，请参考章节：[ORM链式操作-Hook特性](https://goframe.org/docs/core/gdb-chaining-hook)
 
 ## 总结
 
 `GoFrame ORM`的分表特性提供了简单而强大的数据分片解决方案，适用于处理大规模数据的场景。通过合理配置分表策略，可以显著提高系统的性能和可扩展性。无论是使用内置的默认分表规则，还是实现自定义分表逻辑，`GoFrame`都提供了灵活的`API`支持。
 
 在实际应用中，建议根据业务特点选择合适的分片键和分表策略，并注意处理好跨分片查询和事务等问题。
-
-> 页面: https://goframe.org/docs/core/gdb-sharding-table

@@ -1,3 +1,17 @@
+---
+title: "TraceID Injection and Retrieval"
+url: "https://goframe.org/en/docs/obs/tracing-practice-inject-traceid"
+markdown_url: "https://goframe.org/en/docs/obs/tracing-practice-inject-traceid.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Observability"
+category: "Observability / 服务链路跟踪 / 链路跟踪-最佳实践"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "How to inject and retrieve TraceID using the GoFrame framework in tracing. TraceID is an important identifier for associating requests between services, passed through the Context parameter, and can be automatically generated, inherited, or customized on both the client and server sides. The glog logging component automatically records TraceID, and GoFrame's Client and Server offer convenient TraceID management methods. Practice examples, including custom TraceID and integration methods for handling third-party RequestID, are provided."
+keywords: ["Tracing", "TraceID", "GoFrame", "OpenTelemetry", "Context", "Client", "Server", "Log", "Request", "Response Header"]
+---
+
 # TraceID Injection and Retrieval
 
 ## 1. Introduction
@@ -9,11 +23,9 @@ In tracing, `TraceID` serves as a unique identifier passed between various servi
 ### 1. Client
 
 If using the `GoFrame` framework's `Client`, all requests will inherently include `TraceID` injection. `GoFrame` utilizes the `OpenTelemetry` standard for its `TraceID`, which is a `32` hexadecimal character string.
-
-**Tip**
-
+:::tip
 It is strongly recommended to use the `gclient` component, which is both feature-rich and equipped with tracing capabilities.
-
+:::
 ### 2. Server
 
 If using the `GoFrame` framework's `Server`, if the request includes a `TraceID`, it will be automatically inherited into the `Context`; otherwise, a standard `TraceID` will be automatically injected and passed to subsequent logic.
@@ -327,5 +339,3 @@ Then check the terminal output:
 ```
 
 We can see that the `RequestID` has been successfully circulated as the `TraceID` through the service chain!
-
-> Page: https://goframe.org/en/docs/obs/tracing-practice-inject-traceid

@@ -1,9 +1,22 @@
+---
+title: "Process - Communication"
+url: "https://goframe.org/en/docs/components/os-gproc-communication-between-processes"
+markdown_url: "https://goframe.org/en/docs/components/os-gproc-communication-between-processes.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System / 进程管理-gproc"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The gproc component in the GoFrame framework is used for the mechanism of inter-process communication, including common inter-process communication methods such as signals, pipelines, shared memory, etc. It emphasizes that gproc implements a stable and general inter-process communication method through Socket, and explains basic usage examples of message transmission using the Send and Receive methods."
+keywords: ["Process Management", "Inter-process Communication", "GoFrame", "gproc", "Socket Communication", "Shared Memory", "Signal", "Pipeline", "Shared File", "GoFrame Framework"]
+---
+
 # Process - Communication
 
-**Danger**
-
+:::danger
 The inter-process communication feature provided by the `gproc` component is experimental!
-
+:::
 > Do not communicate by sharing memory; instead, share memory by communicating.
 
 There are `5` common methods of inter-process communication: `pipe/signal/shared memory/shared file/Socket`, each typically having its preferred usage scenarios.
@@ -77,5 +90,3 @@ receive from 29984, data: 2018-05-18 15:01:03
 receive from 29984, data: 2018-05-18 15:01:04
 ...
 ```
-
-> Page: https://goframe.org/en/docs/components/os-gproc-communication-between-processes

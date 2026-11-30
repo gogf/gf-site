@@ -1,3 +1,17 @@
+---
+title: "HTTPClient - Transport"
+url: "https://goframe.org/en/docs/web/http-client-transport"
+markdown_url: "https://goframe.org/en/docs/web/http-client-transport.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / HTTPClient"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "In the GoFrame framework, advanced usage of HTTPClient is achieved through custom Transport. This includes methods of client-server communication using Unix Socket and specific implementations for setting the size of the client connection pool parameters. The examples provide a wealth of real code snippets to help developers better understand and apply these techniques."
+keywords: ["GoFrame", "GoFrame framework", "HTTPClient", "Transport", "Unix Socket", "Custom Transport", "http.Client", "gclient.Client", "Client Connection Pool", "MaxIdleConnsPerHost"]
+---
+
 # HTTPClient - Transport
 
 Since `gclient.Client` internally wraps and extends the `http.Client` object from the standard library, any features available in `http.Client` are also supported by `gclient.Client`. Here, we are discussing examples of Transport usage. Let's look at a few examples:
@@ -77,5 +91,3 @@ func ExampleNew_MultiConn_Recommend() {
     //{"id":1,"name":"john"}
 }
 ```
-
-> Page: https://goframe.org/en/docs/web/http-client-transport

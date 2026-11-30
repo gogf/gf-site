@@ -1,4 +1,18 @@
-# Consul
+---
+title: "Consul"
+url: "https://goframe.org/examples/config/consul"
+markdown_url: "https://goframe.org/examples/config/consul.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / config / consul"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "演示如何在GoFrame应用程序中全面集成HashiCorp Consul配置中心实现分布式配置管理。本示例展示了Consul客户端的设置与初始化、GoFrame配置组件的适配器实现、动态配置加载与解析、实时配置监听与更新、完善的错误处理和日志记录、以及安全的配置值获取。主要功能包括:通过Consul KV存储实现分布式配置管理、支持多数据中心和命名空间、自动配置同步、健康检查与服务发现集成、类型安全的配置访问、生产级错误处理机制。非常适合构建需要分布式配置管理、服务网格集成、多实例间配置一致性的云原生微服务应用。通过本示例可以学习如何使用Consul实现企业级分布式配置管理和服务治理。"
+keywords: ["配置中心", "consul", "goframe"]
+---
+
+# `Consul` 配置中心示例
 
 Github Source: https://github.com/gogf/examples/tree/main/config/consul
 
@@ -40,5 +54,3 @@ Github Source: https://github.com/gogf/examples/tree/main/config/consul
    ```bash
    go run main.go
    ```
-
-> 页面: https://goframe.org/examples/config/consul

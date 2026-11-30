@@ -1,3 +1,17 @@
+---
+title: "Middleware - Examples"
+url: "https://goframe.org/en/docs/web/router-middleware-example"
+markdown_url: "https://goframe.org/en/docs/web/router-middleware-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Routing / 路由管理-中间件拦截器"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Documentation developed with the GoFrame framework showcasing middleware and interceptor features. Demonstrates cross-origin requests, middleware authentication, error and log handling, routing management, and service method binding through examples, providing flexible web request management."
+keywords: ["GoFrame", "GoFrame framework", "middleware", "CORS", "authentication", "routing", "example", "error handling", "logging", "network requests"]
+---
+
 # Middleware - Examples
 
 ## Allowing Cross-Origin Requests
@@ -42,6 +56,8 @@ SERVER | DOMAIN  | ADDRESS | METHOD |       ROUTE       |      HANDLER      |   
 ```
 
 Here, we use `group.Middleware(MiddlewareCORS)` to register the cross-origin middleware to all service functions under the `/api.v2` route in a grouped routing manner. We can then request [http://127.0.0.1:8199/api.v2/user/list](http://127.0.0.1:8199/api.v2/user/list) to see if the `Header` information allowing cross-origin requests is returned.
+
+![](https://goframe.org/markdown/e53264a11dd2824843ca58165b3aa5f6.png)
 
 ## Request Authentication Handling
 
@@ -98,6 +114,10 @@ SERVER | DOMAIN  | ADDRESS | METHOD |       ROUTE       |      HANDLER      |   
 ```
 
 As you can see, our service method is bound with two middlewares, a cross-origin middleware and an authentication middleware. Requests will execute the `MiddlewareCORS` global middleware first, followed by the `MiddlewareAuth` group middleware, according to their registered order. We can then request [http://127.0.0.1:8199/api.v2/user/list](http://127.0.0.1:8199/api.v2/user/list) and [http://127.0.0.1:8199/api.v2/user/list?token=123456](http://127.0.0.1:8199/api.v2/user/list?token=123456) to compare the effects.
+
+![](https://goframe.org/markdown/00c0b75461f935577e10442bb62099eb.png)
+
+![](https://goframe.org/markdown/23adc202964c3f977e53699794534b34.png)
 
 ## Handling Authentication Exceptions
 
@@ -156,6 +176,12 @@ We can see that only the service method of the `/admin/dashboard` route is bound
 1. [http://127.0.0.1:8199/admin/login](http://127.0.0.1:8199/admin/login)
 2. [http://127.0.0.1:8199/admin/dashboard](http://127.0.0.1:8199/admin/dashboard)
 3. [http://127.0.0.1:8199/admin/dashboard?token=123456](http://127.0.0.1:8199/admin/dashboard?token=123456)
+
+![](https://goframe.org/markdown/c4bfa5bcd20456cb5051b17454cc8797.png)
+
+![](https://goframe.org/markdown/8d4acf43a15d00ce0f121dc432f8dc58.png)
+
+![](https://goframe.org/markdown/cc948d41ee2152eb2ea909b2108365ed.png)
 
 ## Unified Error Handling
 
@@ -222,6 +248,8 @@ In this example, we determine whether there is a system error in the posterior m
 
 After executing this example, visit [http://127.0.0.1:8199/api.v2/user/list?token=123456](http://127.0.0.1:8199/api.v2/user/list?token=123456) to see the effect.
 
+![](https://goframe.org/markdown/929f899c7b52e210c7cf4d302ff484ff.png)
+
 ## Custom Log Handling
 
 Let's further refine the above example by outputting request logs, including status codes, to the terminal. Here we must use "global middleware" to intercept and handle all service requests, even `404` requests.
@@ -277,9 +305,10 @@ func main() {
 }
 ```
 
+![](https://goframe.org/markdown/d743fcfd45b71ebdfa2b7522ac31a1a2.png)
+
+![](https://goframe.org/markdown/5cacae4a358831a37b056d198e72ff31.png)
 
 As you can see, we registered a global log handling middleware and cross-origin middleware, while the authentication middleware is registered under the `/api.v2` route.
 
 After execution, we can request [http://127.0.0.1:8199/api.v2/user/list](http://127.0.0.1:8199/api.v2/user/list) and [http://127.0.0.1:8199/api.v2/user/list?token=123456](http://127.0.0.1:8199/api.v2/user/list?token=123456) to compare the effects and check the log output in the terminal.
-
-> Page: https://goframe.org/en/docs/web/router-middleware-example

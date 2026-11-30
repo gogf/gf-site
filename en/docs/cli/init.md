@@ -1,9 +1,22 @@
+---
+title: "Project Scaffold"
+url: "https://goframe.org/en/docs/cli/init"
+markdown_url: "https://goframe.org/en/docs/cli/init.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Development Tools"
+category: "Development Tools"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Use the gf init command provided by the GoFrame framework to create a project. Starting from version v2, project creation is faster and no longer relies on remote sources; templates are built into the binary files. You can choose to initialize a single repository or monorepo project mode and flexibly adjust the generated directory structure to suit actual business needs."
+keywords: ["GoFrame", "GoFrame Framework", "Project Creation", "gf init", "MonoRepo", "GoFrame Empty Framework", "Code Layer Design", "go module", "Resource Management", "Microservice Monorepo Management Mode"]
+---
+
 # Project Scaffold
 
-**Tip**
-
-Starting from version `v2`, project creation no longer relies on remote retrieval. The repository templates are embedded into the tool's binary files via [Resource](https://goframe.org/en/docs/core/gres.md), making project creation very fast.
-
+:::tip
+Starting from version `v2`, project creation no longer relies on remote retrieval. The repository templates are embedded into the tool's binary files via [Resource](https://goframe.org/en/docs/core/gres), making project creation very fast.
+:::
 ## Usage
 
 ```text
@@ -26,15 +39,13 @@ EXAMPLE
     gf init my-mono-repo -m
 ```
 
-We can use the `init` command to generate a sample `GoFrame` empty framework project in the current directory and provide a project name parameter. The generated project directory structure is for reference only and can be adjusted according to the specific situation of the business project. For the generated directory structure, please refer to the [Code Layering](https://goframe.org/en/docs/design/project-layer.md) section.
-
-**Note**
-
+We can use the `init` command to generate a sample `GoFrame` empty framework project in the current directory and provide a project name parameter. The generated project directory structure is for reference only and can be adjusted according to the specific situation of the business project. For the generated directory structure, please refer to the [Code Layering](https://goframe.org/en/docs/design/project-layer) section.
+:::note
 The `GoFrame` framework development recommends the unified use of the official `go module` feature for dependency package management, so there is also a `go.mod` file in the root directory of the empty project.
-
-**Tip**
-
+:::
+:::tip
 The project directory uses a generalized design, and in actual projects, you can increase or decrease the directories given by the template as needed. For example, in scenarios where there is no need for `kubernetes` deployment, simply delete the corresponding `deploy` directory.
+:::
 
 ## Examples of Use
 
@@ -66,7 +77,7 @@ initializing...
 initialization done!
 ```
 
-For an introduction to monorepos, please refer to the section: [Mono-Repo Management](https://goframe.org/en/docs/design/project-mono-repo.md)
+For an introduction to monorepos, please refer to the section: [Mono-Repo Management](https://goframe.org/en/docs/design/project-mono-repo)
 
 #### Create a `MonoRepoApp` project
 
@@ -77,5 +88,3 @@ $ gf init app/user -a
 initializing...
 initialization done!
 ```
-
-> Page: https://goframe.org/en/docs/cli/init

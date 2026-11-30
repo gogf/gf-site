@@ -1,9 +1,22 @@
+---
+title: "Logging - Rotatation"
+url: "https://goframe.org/en/docs/core/glog-rotate"
+markdown_url: "https://goframe.org/en/docs/core/glog-rotate.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Logging"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Log rolling rotation feature of the glog component in GoFrame framework, including setting log file names to output by date, rolling rotation with RotateSize and RotateExpire, support for log file compression and backup, configuration examples, considerations, and more. Provides detailed configuration options and example code to help developers better manage log files."
+keywords: ["GoFrame", "GoFrame framework", "glog", "log component", "log rotation", "log rolling", "log compression", "log configuration", "file format", "log backup"]
+---
+
 # Logging - Rotatation
 
-**Warning**
-
+:::warning
 The rolling rotation is currently an experimental feature; feel free to provide feedback if you encounter issues.
-
+:::
 In previous sections, we learned that the `glog` component supports setting log file names to output logs by date. Starting from `GoFrame v1.12`, the `glog` component also supports the rolling rotation feature for log files, which involves the following configuration options in the log object configuration properties:
 
 ```go
@@ -91,5 +104,3 @@ Alternatively:
 
 1. Use `g.Log("order").Print(xxx)` for order logs, creating files like: `/var/log/order.log`.
 2. Use `g.Log("promo").Print(xxx)` for promotion logs, creating files like: `/var/log/promo.log`.
-
-> Page: https://goframe.org/en/docs/core/glog-rotate

@@ -1,3 +1,17 @@
+---
+title: "ORM事务处理-隔离级别"
+url: "https://goframe.org/docs/core/gdb-transaction-isolation-level"
+markdown_url: "https://goframe.org/docs/core/gdb-transaction-isolation-level.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM事务处理"
+published: "2025-03-17"
+updated: "2025-03-17"
+description: "GoFrame ORM 事务隔离级别详解，包括基本概念、不同隔离级别的特点、优势与应用场景，以及在 GoFrame 中使用事务隔离级别的代码示例和实际应用案例。"
+keywords: ["事务", "隔离级别", "ORM", "数据库", "脏读", "不可重复读", "幻读", "Read Uncommitted", "Read Committed", "Repeatable Read", "Serializable"]
+---
+
 # ORM事务处理-隔离级别
 
 事务隔离级别是数据库事务处理的重要特性，它定义了一个事务可能受其他并发事务影响的程度。`GoFrame ORM`组件支持标准的`SQL`事务隔离级别，使开发者能够根据应用需求选择适当的隔离级别。
@@ -195,12 +209,12 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
     // 执行事务操作
     _, err := tx.Insert(ctx, "user", g.Map{"name": "john"})
     // SQL: INSERT INTO user(name) VALUES('john')
-
+    
     if err != nil {
         // 返回错误会自动回滚事务
-        return err
+        return err 
     }
-
+    
     // 返回nil会自动提交事务
     return nil
 })
@@ -226,16 +240,16 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
     // 1. 查询商品库存
     stock, err := tx.Model("product").Where("id", productId).Value("stock")
     // SQL: SELECT stock FROM product WHERE id=?
-
+    
     if err != nil {
         return err
     }
-
+    
     // 2. 检查库存是否充足
     if stock.Int() < quantity {
         return errors.New("库存不足")
     }
-
+    
     // 3. 创建订单
     orderId, err := tx.Model("order").InsertAndGetId(g.Map{
         "user_id": userId,
@@ -244,16 +258,16 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
         "status": "pending",
     })
     // SQL: INSERT INTO order(user_id,product_id,quantity,status) VALUES(?,?,?,'pending')
-
+    
     if err != nil {
         return err
     }
-
+    
     // 4. 减少库存
     _, err = tx.Model("product").Where("id", productId).
         Update(g.Map{"stock": gdb.Raw("stock - ?", quantity)})
     // SQL: UPDATE product SET stock=stock-? WHERE id=?
-
+    
     return err
 })
 ```
@@ -268,29 +282,29 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
     // 1. 检查源账户余额
     sourceBalance, err := tx.Model("account").Where("id", sourceAccountId).Value("balance")
     // SQL: SELECT balance FROM account WHERE id=?
-
+    
     if err != nil {
         return err
     }
-
+    
     if sourceBalance.Float64() < amount {
         return errors.New("余额不足")
     }
-
+    
     // 2. 减少源账户余额
     _, err = tx.Model("account").Where("id", sourceAccountId).
         Update(g.Map{"balance": gdb.Raw("balance - ?", amount)})
     // SQL: UPDATE account SET balance=balance-? WHERE id=?
-
+    
     if err != nil {
         return err
     }
-
+    
     // 3. 增加目标账户余额
     _, err = tx.Model("account").Where("id", targetAccountId).
         Update(g.Map{"balance": gdb.Raw("balance + ?", amount)})
     // SQL: UPDATE account SET balance=balance+? WHERE id=?
-
+    
     // 4. 记录交易历史
     _, err = tx.Model("transaction").Insert(g.Map{
         "source_account_id": sourceAccountId,
@@ -299,7 +313,7 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
         "time": gtime.Now(),
     })
     // SQL: INSERT INTO transaction(source_account_id,target_account_id,amount,time) VALUES(?,?,?,?)
-
+    
     return err
 })
 ```
@@ -312,5 +326,3 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
 - 对于一般的 Web 应用，“读已提交”通常是一个好的选择
 - 对于财务和订单处理，“可重复读”提供了更好的数据一致性保证
 - 对于极其重要的金融交易，可以考虑使用“串行化”，但需要注意性能影响
-
-> 页面: https://goframe.org/docs/core/gdb-transaction-isolation-level

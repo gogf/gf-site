@@ -1,3 +1,17 @@
+---
+title: "Printing Placeholder Format"
+url: "https://goframe.org/en/docs/other/printing-format"
+markdown_url: "https://goframe.org/en/docs/other/printing-format.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "References"
+category: "References"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "How to use the printf series of functions with placeholders in GoFrame framework for formatted printing according to data types, including general placeholders, booleans, integers, floats, strings, pointers, etc., to help developers code more efficiently in Go and achieve formatted output."
+keywords: ["GoFrame", "GoFrame framework", "formatted printing", "printf", "placeholder", "data type", "Go syntax", "boolean", "integer", "float"]
+---
+
 # Printing Placeholder Format
 
 `*printf` series functions support `format` formatting parameters. Here, we categorize according to the data type of the variables replaced in the placeholders for easy lookup and memorization.
@@ -48,5 +62,3 @@
 
 - [https://pkg.go.dev/fmt](https://pkg.go.dev/fmt)
 - [https://www.liwenzhou.com/posts/Go/go_fmt/](https://www.liwenzhou.com/posts/Go/go_fmt/)
-
-> Page: https://goframe.org/en/docs/other/printing-format

@@ -1,3 +1,17 @@
+---
+title: "路由注册-对象注册"
+url: "https://goframe.org/docs/web/router-registering-struct"
+markdown_url: "https://goframe.org/docs/web/router-registering-struct.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 路由管理 / 路由管理-路由注册"
+published: "2024-10-21"
+updated: "2024-11-25"
+description: "对象注册通过实例化的对象来执行路由注册，每个请求交由该对象处理，保持常驻内存不释放。该文档介绍了GoFrame框架中对象注册的相关方法，例如BindObject、BindObjectMethod、BindObjectRest等，并详细说明了对象如何按照RESTful设计进行注册。此外，还讨论了路由内置变量、命名风格规则以及Init和Shut的构造与析构方法。"
+keywords: ["路由注册", "对象注册", "GoFrame", "GoFrame框架", "绑定方法", "RESTful", "路由变量", "命名风格", "构造方法", "析构方法"]
+---
+
 # 路由注册-对象注册
 
 **对象注册** 是通过一个实例化的对象来执行路由注册，以后每一个请求都交给该对象（同一对象）处理， **该对象常驻内存不释放**。
@@ -67,11 +81,9 @@ SERVER | DOMAIN  | ADDRESS | METHOD |     ROUTE     |         HANDLER          |
 ```
 
 随后可以通过 [http://127.0.0.1:8199/object/show](http://127.0.0.1:8199/object/show) 查看效果。
-
-**提示**
-
+:::tip
 控制器中的 `Index` 方法是一个特殊的方法，例如，当注册的路由规则为 `/user` 时，HTTP请求到 `/user` 时，将会自动映射到控制器的 `Index` 方法。也就是说，访问地址 `/user` 和 `/user/index` 将会达到相同的执行效果。
-
+:::
 ### 路由内置变量
 
 当使用 `BindObject` 方法进行对象注册时，在路由规则中可以使用两个内置的变量： `{.struct}` 和 `{.method}`，前者表示当前 **对象名称**，后者表示当前注册的 **方法名**。我们来看一个例子：
@@ -254,11 +266,9 @@ SERVER | DOMAIN  | ADDRESS | METHOD |    ROUTE     |         HANDLER         | M
 ## 绑定路由方法- `BindObjectMethod`
 
 我们可以通过 `BindObjectMethod` 方法绑定指定的路由到指定的方法执行（ **方法名称参数区分大小写**）。
-
-**提示**
-
+:::tip
 `BindObjectMethod` 和 `BindObject` 的区别： `BindObjectMethod` 将对象中的指定方法与指定路由规则进行绑定，第三个 `method` 参数只能指定一个方法名称； `BindObject` 注册时，所有的路由都是对象方法名称按照规则生成的，第三个 `methods` 参数可以指定多个注册的方法名称。
-
+:::
 来看一个例子：
 
 ```go
@@ -300,11 +310,9 @@ SERVER | DOMAIN  | ADDRESS | METHOD | ROUTE |         HANDLER         | MIDDLEWA
 ## `RESTful` 对象注册- `BindObjectRest`
 
 `RESTful` 设计方式的控制器，通常用于 `API` 服务。 **在这种模式下， `HTTP` 的 `Method` 将会映射到控制器对应的方法名称**，例如： `POST` 方式将会映射到控制器的 `Post` 方法中(公开方法，首字母大写)， `DELETE` 方式将会映射到控制器的 `Delete` 方法中，以此类推。其他非 `HTTP Method` 命名的方法，即使是定义的包公开方法，将不会自动注册，对于应用端不可见。当然，如果控制器并未定义对应 `HTTP Method` 的方法，该 `Method` 请求下将会返回 `HTTP Status 404`。
-
-**注意**
-
+:::warning
 `GoFrame` 的这种 `RESTful` 对象注册方式是一种严格的 `REST` 路由注册方式，我们可以将控制器的对象看做 `REST` 中的资源，而其中的 `HTTP Method` 方法即为 `REST` 规范的资源操作方法。如果大家不太熟悉 `REST` 规范，或者不想太过严格的 `RESTful` 路由设计，那么请忽略该章节。
-
+:::
 我们可以通过 `BindObjectRest` 方法完成 `REST` 对象的注册，示例：
 
 ```go
@@ -389,7 +397,6 @@ func (c *Controller) Shut(r *ghttp.Request) {
 }
 ```
 
-
 举个例子：
 
 ```go
@@ -438,5 +445,3 @@ SERVER | DOMAIN  | ADDRESS | METHOD |     ROUTE     |         HANDLER          |
 Hello
 Shut
 ```
-
-> 页面: https://goframe.org/docs/web/router-registering-struct

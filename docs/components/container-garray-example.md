@@ -1,3 +1,17 @@
+---
+title: "数组类型-基本使用"
+url: "https://goframe.org/docs/components/container-garray-example"
+markdown_url: "https://goframe.org/docs/components/container-garray-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 数组类型-garray"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细介绍`GoFrame`框架`garray`数组类型的基本使用，涵盖泛型数组和传统数组。重点推荐`v2.10+`新增的泛型数组`TArray[T]`和`SortedTArray[T]`，提供类型安全的数组操作，支持编译时类型检查和IDE智能提示。讲解泛型普通数组、泛型排序数组（自定义比较函数）、传统并发安全数组的创建和常用操作，包括添加、遍历、排序、随机获取、出栈、包含判断、空值过滤和翻转等功能。提供完整示例代码展示泛型数组优势：类型安全、性能优化、更好IDE支持和与旧版本兼容。"
+keywords: ["GoFrame", "数组", "Go语言", "并发安全", "排序数组", "数组遍历", "出栈", "随机获取", "包含判断", "空值过滤", "泛型数组", "TArray", "SortedTArray"]
+---
+
 # 数组类型-基本使用
 
 ## 泛型数组（推荐使用）
@@ -95,9 +109,9 @@ func main() {
 3. **性能优势**：减少了类型断言的开销。
 4. **与旧版本兼容**：泛型数组与传统的`Array`、`IntArray`、`StrArray`等类型可以共存。
 
-**提示**
-
+:::tip
 推荐在新项目中使用泛型数组 `TArray[T]` 和 `SortedTArray[T]`，它们提供了更好的类型安全性和开发体验。
+:::
 
 ## 传统数组类型
 
@@ -557,13 +571,11 @@ func main() {
 ```go
 package main
 
-
 import (
        "encoding/json"
        "fmt"
        "github.com/gogf/gf/v2/container/garray"
 )
-
 
 func main() {
        b := []byte(`{"Id":1,"Name":"john","Scores":[100,99,98]}`)
@@ -583,5 +595,3 @@ func main() {
 ```
 {1 john [100,99,98]}
 ```
-
-> 页面: https://goframe.org/docs/components/container-garray-example

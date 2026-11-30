@@ -1,9 +1,22 @@
+---
+title: "ORM Configuration - Methods"
+url: "https://goframe.org/en/docs/core/gdb-config-funcs"
+markdown_url: "https://goframe.org/en/docs/core/gdb-config-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM使用配置"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Configure the gdb database module in the GoFrame framework. It mainly covers data structure design, features, and specific configuration methods. By configuring ConfigNode and ConfigGroup, developers can flexibly manage multi-node database clusters to achieve efficient load balancing and read-write separation. Additionally, examples of default group and custom global configuration are provided."
+keywords: ["GoFrame", "ORM Usage Configuration", "Database Node Management", "Connection Property Configuration", "Database Cluster", "Relational Database", "Read-Write Separation", "Load Balancing", "Configuration Management Features", "GoFrame Framework"]
+---
+
 # ORM Configuration - Methods
 
-**Tip**
-
+:::tip
 Below is an introduction to the configuration of database underlying management. If you are interested in the underlying configuration management of databases, you can continue reading the following sections.
-
+:::
 ## Data Structure
 
 The internal configuration management data structure of the `gdb` database management module is as follows:
@@ -112,5 +125,3 @@ gdb.SetConfig(gdb.Config {
 ```
 
 Subsequently, we can use `gdb.NewByGroup("database group name")` to obtain a database operation object. This object is used for a series of subsequent database methods/chain operations.
-
-> Page: https://goframe.org/en/docs/core/gdb-config-funcs

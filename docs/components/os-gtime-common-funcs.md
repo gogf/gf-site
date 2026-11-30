@@ -1,3 +1,17 @@
+---
+title: "时间管理-工具方法"
+url: "https://goframe.org/docs/components/os-gtime-common-funcs"
+markdown_url: "https://goframe.org/docs/components/os-gtime-common-funcs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关 / 时间管理-gtime"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "使用GoFrame框架进行时间管理工具方法，包括获取当前时间戳、日期和时间设置的方法，如Timestamp、Date和SetTimeZone，以及如何通过StrToTime解析常见时间格式字符串为gtime.Time对象。通过GoFrame框架，开发者可以便利地进行多种时间格式转换和时区设置。"
+keywords: ["时间管理", "GoFrame", "时间戳", "日期处理", "全球时区", "时间格式解析", "gtime时间对象", "工具方法", "时间转换", "时间输出示例"]
+---
+
 # 时间管理-工具方法
 
 接口文档：
@@ -200,5 +214,3 @@ func main() {
 2018-10-31 16:00:00
 2018-11-01 00:00:00 +0800 CST
 ```
-
-> 页面: https://goframe.org/docs/components/os-gtime-common-funcs

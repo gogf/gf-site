@@ -1,9 +1,22 @@
+---
+title: "代码分层设计"
+url: "https://goframe.org/docs/design/project-layer"
+markdown_url: "https://goframe.org/docs/design/project-layer.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "框架设计"
+category: "框架设计 / 工程开发设计"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "GoFrame框架的代码分层设计，包括MVC设计模式和三层架构设计。MVC设计模式适合需要服务端渲染页面的业务场景，而三层架构设计强调高内聚低耦合的思想，通过将业务逻辑层与数据访问层进行分离，提高项目的维护性和灵活性。"
+keywords: ["GoFrame框架", "代码分层设计", "MVC设计模式", "三层架构", "业务逻辑层", "数据访问层", "表示层UI", "模型定义层", "软件架构", "解耦"]
+---
+
 # 代码分层设计
 
-**提示**
-
+:::tip
 代码分层的意义在于将程序逻辑进一步解耦，将层级之间的数据流和依赖关系设计为单向链路，使得系统架构更加灵活易扩展。
-
+:::
 ## 一、基本介绍
 
 `GoFrame` 作为一款工程化完备的基础开发框架，有其独特的框架设计理念，这一章节我们来介绍一下她的代码分层设计。对于服务端业务代码的分层设计模式中，我们比较常见的是 `MVC` 设计模式和三层架构设计模式( `3-Tier Architecture`)。
@@ -11,6 +24,8 @@
 ## 二、 `MVC` 设计模式
 
 我们先来回顾一下经典的 `MVC` 设计模式。
+
+![MVC设计模式](https://goframe.org/markdown/d90094b0f7ec2edb2220ffc0204a1c2d.png)
 
 图1\. MVC设计模式
 
@@ -37,9 +52,13 @@
 
 `GoFrame` 框架推荐的代码分层设计模式为三层架构设计（ `3-Tier Architecture`），但在具体的实现中，对这种结构设计模式进行了一定的改进。三层架构设计能够很好地体现出软件设计"高内聚，低耦合"的设计思想。
 
+![](https://goframe.org/markdown/8b93ee429f05737e03dfc58bdfe04905.png)
+
 图2\. 三层架构设计模式
 
 传统的三层架构设计如上图，将项目代码划分了三层，每一层有其独自的职责边界。但在大多数的场景中，我们常看到的是以下的分层结构，将数据结构模型再进一步地抽离了出来统一维护。
+
+![三层架构设计模式](https://goframe.org/markdown/fe9aea78ab05dc6db3b34d021a05ee76.png)
 
 图3\. 常见三层架构设计模型
 
@@ -65,16 +84,14 @@
 
 由于 `MVC` 也是三层结构，因此有的同学也会将 `MVC` 笼统地归纳于三层架构设计中，从字面意义上来讲似乎也没什么问题。不过两者还是存在一定的区别。
 
+![](https://goframe.org/markdown/2c6cfc087687cca60b1f4d23b78705c4.png)
+
 图4\. 三层架构设计与MVC
 
 可以看到，在三层架构设计中， `UI` 表示层即相当于 `MVC` 的 `View` 和 `Controller` 层，原本在 `MVC` 中这两层的逻辑应当是比较"轻量"的，因此被合并为一层进行统一管理也可以理解。比较重要的一点是，原本 `MVC` 中的 `Model` 被拆分为了 `BLL` 和 `DAL`，即将业务逻辑与数据访问进行分离，将原本臃肿的 `Model` 进行了进一步的解耦，有利于项目的更好维护。
-
-**提示**
-
+:::tip
 软件架构的演变过程，特别是互联网软件架构的演变过程，本质也就是将业务逻辑不断解耦的过程。
-
+:::
 ## 四、更进一步了解
 
-代码分层思想是最基础的工程设计入门，我们需要将分层思想进行落地，具体请参考： [工程目录设计🔥](https://goframe.org/docs/design/project-structure.md)
-
-> 页面: https://goframe.org/docs/design/project-layer
+代码分层思想是最基础的工程设计入门，我们需要将分层思想进行落地，具体请参考： [工程目录设计🔥](https://goframe.org/docs/design/project-structure)

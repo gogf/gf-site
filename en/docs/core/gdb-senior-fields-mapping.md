@@ -1,13 +1,25 @@
+---
+title: "ORM Senior - Field Mapping"
+url: "https://goframe.org/en/docs/core/gdb-senior-fields-mapping"
+markdown_url: "https://goframe.org/en/docs/core/gdb-senior-fields-mapping.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM高级特性"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Through the advanced ORM features of the GoFrame framework, automatic field mapping and recognition can be achieved. When parameters of Map or Struct types are used, table field names are automatically matched, significantly reducing the workload for developers in manually matching data fields and business attributes. In addition, by designing interfaces and caching field information in memory, data operation efficiency is improved. This article also demonstrates how to effectively query user and doctor information through practical examples."
+keywords: ["ORM Advanced Features", "Field Mapping", "Automatic Table Recognition", "GoFrame Framework", "Interface Design", "Field Cache Management", "Protobuf Interface", "User Information Query", "Field Matching Rules", "SQL Query Optimization"]
+---
+
 # ORM Senior - Field Mapping
 
 ## Introduction
 
 When writing or updating data using methods like `Fields/Data/Scan`, if the given parameter is of `map/struct` type, the key names/property names of the parameter will automatically be case-insensitively and character-independently mapped to the fields of the data table.
-
-**Tip**
-
+:::tip
 This is why the `SHOW FULL COLUMNS FROM 'xxx'` statement appears when performing database operations with database components. This statement is executed only once per table and the results are then cached in memory.
-
+:::
 Examples of matching rules:
 
 ```html
@@ -156,5 +168,3 @@ As can be seen:
 
 - When using the `Fields` method, the parameter type is a `struct` or `*struct`, and the `ORM` will automatically map the property names of the `struct` to the field names of the data table. When the mapping is successful, only specific field data is queried, and non-existent property fields will be automatically filtered.
 - When using the `Scan` method (also applicable with `Struct`/`Structs`), the parameter type is a `*struct` or `**struct`, and the query results will automatically map to the properties of the `struct`. When the mapping is successful, conversion and assignment are automatically done; otherwise, no processing is done on the attributes of the parameters.
-
-> Page: https://goframe.org/en/docs/core/gdb-senior-fields-mapping

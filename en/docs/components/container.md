@@ -1,16 +1,28 @@
+---
+title: "Container"
+url: "https://goframe.org/en/docs/components/container"
+markdown_url: "https://goframe.org/en/docs/components/container.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "How to create and manage data structures in the GoFrame framework. With container components, users can efficiently organize and optimize the code structure of projects. We also provide detailed development guides to help developers better understand and utilize the powerful features of the GoFrame framework."
+keywords: ["data structures", "GoFrame", "GoFrame framework", "container components", "web components", "development guide", "project structure", "code structure", "programming framework", "technical documentation"]
+---
+
 # Container
 
-This page is a section index:
+## Directory Index
 
-- [Map](https://goframe.org/en/docs/components/container-gmap.md)
-- [Array](https://goframe.org/en/docs/components/container-garray.md)
-- [Set](https://goframe.org/en/docs/components/container-gset.md)
-- [List](https://goframe.org/en/docs/components/container-glist.md)
-- [Generic](https://goframe.org/en/docs/components/container-gvar.md)
-- [Safe Type](https://goframe.org/en/docs/components/container-gtype.md)
-- [Queue](https://goframe.org/en/docs/components/container-gqueue.md)
-- [Tree](https://goframe.org/en/docs/components/container-gtree.md)
-- [Pool](https://goframe.org/en/docs/components/container-gpool.md)
-- [Concurrency-Safe Ring-gring](https://goframe.org/en/docs/components/container-gring.md)
-
-> Page: https://goframe.org/en/docs/components/container
+- **[Map](https://goframe.org/en/docs/components/container-gmap.md)** (4 docs): Basic methods and considerations for using the gmap dictionary type in the GoFrame framework. The gmap module provides…
+- **[Array](https://goframe.org/en/docs/components/container-garray.md)** (3 docs): Array type garray in the GoFrame framework and its basic functions. Through the garray module, users can use…
+- **[Set](https://goframe.org/en/docs/components/container-gset.md)** (4 docs): The gset collection type in the GoFrame framework is characterized by a set of non-repeating elements, supporting…
+- **[List](https://goframe.org/en/docs/components/container-glist.md)** (3 docs): The glist component in the GoFrame framework supports concurrent safe doubly linked lists. glist provides data…
+- **[Generic](https://goframe.org/en/docs/components/container-gvar.md)** (4 docs): The gvar type in the GoFrame framework is a runtime generic implementation designed to enhance development convenience…
+- **[Safe Type](https://goframe.org/en/docs/components/container-gtype.md)** (3 docs): The safe type gtype in the GoFrame framework is suitable for any scenario requiring concurrency safety. By providing…
+- **[Queue](https://goframe.org/en/docs/components/container-gqueue.md)** (3 docs): The dynamic size concurrency-safe queue gqueue in the GoFrame framework supports both fixed and dynamic size queue…
+- **[Tree](https://goframe.org/en/docs/components/container-gtree.md)** (3 docs): This document introduces the tree container components provided by the GoFrame framework, including data structures…
+- **[Pool](https://goframe.org/en/docs/components/container-gpool.md)** (2 docs): The basic functions and use cases of the object reuse pool gpool in the GoFrame framework, including providing object…
+- **[Concurrency-Safe Ring-gring](https://goframe.org/en/docs/components/container-gring.md)** (3 docs): The concurrency-safe ring gring in GoFrame framework, including basic features and use cases such as ring buffers and…

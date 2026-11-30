@@ -1,3 +1,17 @@
+---
+title: "Status Code Handling"
+url: "https://goframe.org/en/docs/web/senior-status-handler"
+markdown_url: "https://goframe.org/en/docs/web/senior-status-handler.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Advanced Features"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Implement custom status code handling in the GoFrame framework. By using the BindStatusHandler method, developers can customize handling for specified status codes such as 404, 403, 500 for a WebServer, including displaying custom error messages or page content, and implementing error page redirection. Sample code demonstrates basic settings and batch status code handling."
+keywords: ["GoFrame", "GoFrame framework", "status code handling", "custom status codes", "WebServer", "error page", "page redirect", "status code callback", "r.RedirectTo", "BindStatusHandler"]
+---
+
 # Status Code Handling
 
 We can customize the handling of status codes specified by WebServer, for example, for common errors like `404/403/500`, we can display custom error messages, page content, or redirect to a specific page.
@@ -91,5 +105,3 @@ As we can see, we can use the `BindStatusHandlerByMap` method for batch settings
 ## Precautions
 
 If content output is involved in custom status code handling methods, it's often necessary to use `r.Response.ClearBuffer()` to clear the original buffered output content.
-
-> Page: https://goframe.org/en/docs/web/senior-status-handler

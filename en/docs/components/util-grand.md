@@ -1,3 +1,17 @@
+---
+title: "Random"
+url: "https://goframe.org/en/docs/components/util-grand"
+markdown_url: "https://goframe.org/en/docs/components/util-grand.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Utilities"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The grand module in the GoFrame framework provides optimized encapsulation for random number operations, offering high performance and versatile random generation methods, including integers, strings, and probability calculations. With practical methods like Intn and Str, you can easily generate various types of random data to meet different development needs."
+keywords: ["GoFrame", "GoFrame Framework", "Random Number", "grand Module", "Random Generation", "Performance Optimization", "API Documentation", "Character List", "Probability Calculation", "Random String"]
+---
+
 # Random
 
 The `grand` module implements encapsulation and improvements for random number operations, achieving extremely high random number generation performance, and provides rich methods related to random numbers.
@@ -55,5 +69,3 @@ Special !"#$%&'()*+,-./:;<=>?@[\]^_`{|}~
 
 1. `Meet` is used to specify a number `num` and a total `total`, often with `num<=total`, and randomly calculate whether the probability of `num/total` is met. For example, `Meet(1, 100)` will randomly calculate whether a one percent probability is met.
 2. `MeetProb` is used to provide a probability float number `prob`, often with `prob<=1.0`, and randomly calculate whether this probability is met. For example, `MeetProb(0.005)` will randomly calculate whether a five per thousand probability is met.
-
-> Page: https://goframe.org/en/docs/components/util-grand

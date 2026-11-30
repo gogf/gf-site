@@ -1,3 +1,16 @@
+---
+title: "写在最前"
+url: "https://goframe.org/preface"
+markdown_url: "https://goframe.org/preface.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "快速开始"
+category: "快速开始 / preface"
+published: "2025-05-06"
+updated: "2026-01-30"
+description: "朋友，你来晚了，不过没关系，我们的故事从现在开始，我们准备了一些使用指南，助你快速了解 GoFrame。"
+---
+
 # 写在最前
 
 朋友，你来晚了，不过没关系，我们的故事从现在开始，我们准备了一些使用指南，助你快速了解 `GoFrame`。
@@ -8,7 +21,7 @@
 
 对于 `Go` 语言新手，我们强烈建议先学习 `Go` 语言的基础知识，所谓万丈高楼平地起，只有打好基础，才能少走弯路，事半功倍。
 
-这里我们推荐一些学习资料，开发前可以参考[准备开发环境](https://goframe.org/docs/install-go.md)：
+这里我们推荐一些学习资料，开发前可以参考[准备开发环境](https://goframe.org/docs/install-go)：
 
 - [Go 官网](https://go.dev/)([国内镜像](https://golang.google.cn/))
   - [《Go 之旅》](https://tour.go-zh.org/)— 交互式教程，快速上手
@@ -35,30 +48,30 @@
 
 ### 入门
 
-大家学习编程都是从 `Hello World` 开始的，`GoFrame` 也不例外，我们先从[Hello World](https://goframe.org/quick/install.md)开始。
+大家学习编程都是从 `Hello World` 开始的，`GoFrame` 也不例外，我们先从[Hello World](https://goframe.org/quick/install)开始。
 
-接下来通过一个[web 服务](https://goframe.org/quick/hello-world.md)的例子，进一步了解 `GoFrame` 的使用。
+接下来通过一个[web 服务](https://goframe.org/quick/hello-world)的例子，进一步了解 `GoFrame` 的使用。
 
 ### 模块使用
 
-`GoFrame` 提供了很多独立的模块，在不使用框架的情况下也是可以单独使用，可以通过[模块列表](https://goframe.org/docs/components.md)了解。
+`GoFrame` 提供了很多独立的模块，在不使用框架的情况下也是可以单独使用，可以通过[模块列表](https://goframe.org/docs/components)了解。
 
-**说明**：注意
-
+:::info 注意
 `Go` 语言是按需编译的，没有使用的模块不会被编译进去目标文件。
+:::
 
 ### 工具
 
-为了提高开发效率，我们也开发了一个[脚手架工具](https://goframe.org/quick/scaffold.md)，可以帮助你快速生成项目模板。
+为了提高开发效率，我们也开发了一个[脚手架工具](https://goframe.org/quick/scaffold)，可以帮助你快速生成项目模板。
 
 ### 进阶
 
 在入门之后，根据你的开发需求选择性地阅读下面的文档：
 
-- [WEB 服务开发](https://goframe.org/docs/web.md)
-- [微服务开发](https://goframe.org/docs/micro-service.md)
-- [数据库 ORM](https://goframe.org/docs/core/gdb.md)
-- [功能示例](https://goframe.org/examples/grpc.md)
+- [WEB 服务开发](https://goframe.org/docs/web)
+- [微服务开发](https://goframe.org/docs/micro-service)
+- [数据库 ORM](https://goframe.org/docs/core/gdb)
+- [功能示例](https://goframe.org/examples/grpc)
 
 同时社区也贡献了一些完整项目的[社区教程](https://goframe.org/course)，另外我们收集了一些[社区案例](https://goframe.org/showcase)。
 
@@ -82,5 +95,3 @@
 ### 共同开发
 
 想跟我们一起开发 `GoFrame` 框架吗？欢迎你的加入！在你开始之前，先阅读[贡献指南](https://goframe.org/supportus/pr)。
-
-> 页面: https://goframe.org/preface

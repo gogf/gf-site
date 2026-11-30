@@ -1,3 +1,17 @@
+---
+title: "I18N - Example"
+url: "https://goframe.org/en/docs/core/gi18n-example"
+markdown_url: "https://goframe.org/en/docs/core/gi18n-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / I18N"
+published: "2024-11-24"
+updated: "2024-12-25"
+description: "Using the i18n internationalization feature in the GoFrame framework, which includes object creation, language setting, commonly used methods, and integration with the view engine. It describes in detail how to manage language translation through singleton and independent objects, use SetLanguage and WithLanguage methods for language setting, and achieve keyword and template content translation through T and Tf methods. The article also demonstrates examples of performing internationalization operations through context settings and the view engine."
+keywords: ["GoFrame", "i18n", "internationalization", "multilingual", "context", "template translation", "context", "T method", "independent object", "SetLanguage"]
+---
+
 # I18N - Example
 
 ## Object Creation
@@ -9,11 +23,9 @@ In most scenarios, we recommend using the `g.I18n` singleton object and allowing
 ```go
 g.I18n().T(context.TODO(), "{#hello} {#world}")
 ```
-
-**Tip**
-
+:::tip
 In all translation methods, the first parameter requires the input of a `Context` context variable parameter, which is used for context variable transmission, specifying the translation language, and for future extensibility. Although this parameter can also be directly passed as `nil`, for the sake of program rigor, it is recommended that you pass `context.TODO()` or `context.Background()` when you are unsure of what to pass or have no special requirements.
-
+:::
 ### Independent Object
 
 Alternatively, we can modularly use the `gi18n` module independently by creating an independent `i18n` object with the `gi18n.New()` method, then managed by the developer. For example:
@@ -227,11 +239,9 @@ After execution, the terminal output is:
 You have successfully complete order #865271654 payment, paid amount: ￥99.80.
 您已成功完成订单号 #865271654 支付，支付金额￥99.80。
 ```
-
-**Note**
-
+:::note
 For demonstration purposes, the handling of the payment amount in this example is quite simple. In actual projects, it is often necessary to automatically convert the currency unit according to the region in the business code before rendering the `i18n` display content.
-
+:::
 ### Context setting for translation language
 
 We will make some changes to the above example for demonstration.
@@ -293,19 +303,15 @@ After execution, the terminal output is:
 You have successfully complete order #865271654 payment, paid amount: ￥99.80.
 您已成功完成订单号 #865271654 支付，支付金额￥99.80。
 ```
-
-**Note**
-
+:::note
 For demonstration purposes, the handling of the payment amount in this example is quite simple. In actual projects, it is often necessary to automatically convert the currency unit according to the region in the business code before rendering the `i18n` display content.
-
+:::
 ## `I18N` and the View Engine
 
 `gi18n` is already integrated into the `GoFrame` framework's view engine by default, allowing you to directly use `gi18n` keyword tags in template files/content. We can also set the translation language of the current request through context variables.
-
-**Tip**
-
+:::tip
 Additionally, we can set the template variable `I18nLanguage` to control the parsing language of the current template, allowing different template content to be parsed according to different international languages.
-
+:::
 Usage example:
 
 ```go
@@ -346,5 +352,3 @@ After execution, visit the following pages, and the output will be:
     ```bash
     こんにちは世界!
     ```
-
-> Page: https://goframe.org/en/docs/core/gi18n-example

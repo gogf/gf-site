@@ -1,4 +1,18 @@
-# Raw gRPC Example
+---
+title: "Raw gRPC Example"
+url: "https://goframe.org/en/examples/grpc/rawgrpc"
+markdown_url: "https://goframe.org/en/examples/grpc/rawgrpc.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / grpc / rawgrpc"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates raw gRPC implementation in GoFrame without framework abstractions for maximum control and flexibility. This example showcases how to create gRPC servers and clients using raw gRPC libraries directly, use protocol buffers without additional wrappers, implement service handlers with direct gRPC API access, make low-level RPC calls with full control, handle streaming RPCs and advanced patterns, and integrate with GoFrame components selectively. Features include direct gRPC server and client creation, unabstracted protocol buffer usage, manual connection management, custom interceptors and middleware, streaming support (unary, client-streaming, server-streaming, bidirectional), and production-ready error handling. Perfect for advanced users requiring fine-grained control, implementing custom gRPC patterns, optimizing performance-critical applications, and integrating third-party gRPC libraries."
+keywords: ["grpc", "raw", "implementation", "goframe"]
+---
+
+# `gRPC` - Raw Implementation
 
 Github Source: https://github.com/gogf/examples/tree/main/grpc/rawgrpc
 
@@ -58,7 +72,7 @@ The example showcases the following features:
    ```bash
    # For macOS
    brew install protobuf
-
+   
    # Install protoc-gen-go and protoc-gen-go-grpc
    go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
    go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
@@ -89,5 +103,3 @@ The example showcases the following features:
 The example demonstrates:
 1. Raw `gRPC` service implementation
 2. Direct client/server usage
-
-> Page: https://goframe.org/en/examples/grpc/rawgrpc

@@ -1,3 +1,17 @@
+---
+title: "模板函数-内置函数"
+url: "https://goframe.org/docs/core/gview-funcs-builtin"
+markdown_url: "https://goframe.org/docs/core/gview-funcs-builtin.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 模板引擎 / 模板引擎-模板函数"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "全面介绍`GoFrame`框架`gview`模板引擎的内置函数库，包括数学运算函数（`plus`、`minus`、`times`、`divide`）、HTML处理函数（`text`、`htmlencode`、`htmldecode`）、URL处理函数（`urlencode`、`urldecode`）、字符串操作函数（`replace`、`substr`、`strlimit`、`concat`、`hidestr`）、日期格式化函数`date`以及字符串比较函数`compare`，提供丰富的模板处理能力提升开发效率。"
+keywords: ["GoFrame", "模板函数", "内置函数", "plus函数", "minus函数", "times函数", "divide函数", "字符串操作", "日期格式化", "url转义"]
+---
+
 # 模板函数-内置函数
 
 ## `plus/minus/times/divide`
@@ -85,7 +99,7 @@
 {{date .format}}
 ```
 
-将`timestamp`时间戳变量进行时间日期格式化，类似PHP的`date`方法，`format`参数支持[PHP date](http://php.net/manual/en/function.date.php)方法格式，亦可参考[时间管理-gtime](https://goframe.org/docs/components/os-gtime.md)。
+将`timestamp`时间戳变量进行时间日期格式化，类似PHP的`date`方法，`format`参数支持[PHP date](http://php.net/manual/en/function.date.php)方法格式，亦可参考[时间管理-gtime](https://goframe.org/docs/components/os-gtime)。
 
 当`timestamp`变量为`空`(或者`0`)时，表示以当前时间作为时间戳参数执行打印。
 
@@ -298,5 +312,3 @@ gview.Assign("var", g.Map{
 | `yaml` | 将模板变量转换为 `YAML` 格式字符串。 | `{{yaml .var}}` |
 | `yamli` | 将模板变量转换为带有自定义缩进的 `YAML` 格式字符串。 | `{{yamli .var .indent}}` |
 | `toml` | 将模板变量转换为 `TOML` 格式字符串。 | `{{toml .var}}` |
-
-> 页面: https://goframe.org/docs/core/gview-funcs-builtin

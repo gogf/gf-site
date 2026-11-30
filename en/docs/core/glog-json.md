@@ -1,3 +1,17 @@
+---
+title: "Logging - JSON Format"
+url: "https://goframe.org/en/docs/core/glog-json"
+markdown_url: "https://goframe.org/en/docs/core/glog-json.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Logging"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using the glog component in the GoFrame framework to output logs in JSON format, suitable for parsing by log analysis tools. You will learn how to implement JSON log format output through map or struct parameters, and achieve more complex JSON content output in conjunction with the gjson.MustEncode method."
+keywords: ["Logging Component", "JSON Format", "GoFrame", "GoFrame Framework", "glog", "Log Analysis", "Struct Log", "Log Output", "map Parameters", "gjson"]
+---
+
 # Logging - JSON Format
 
 `glog` is very friendly to log analysis tools and supports outputting logs in `JSON` format for easier parsing and analysis of log content later on.
@@ -64,5 +78,3 @@ After execution, the terminal outputs:
 ```html
 2022-04-25 18:09:45.029 [DEBU] user json: {"uid":100,"name":"john"}
 ```
-
-> Page: https://goframe.org/en/docs/core/glog-json

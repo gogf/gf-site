@@ -1,3 +1,17 @@
+---
+title: "接口文档-自定义UI"
+url: "https://goframe.org/docs/web/api-document-swagger-ui"
+markdown_url: "https://goframe.org/docs/web/api-document-swagger-ui.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 接口文档"
+published: "2024-10-21"
+updated: "2025-04-11"
+description: "在GoFrame框架中使用SwaggerUI自定义接口文档UI，以替代默认的Redoc组件UI。通过示例代码展示如何快速实现接口文档的替换，连接企业内部资源，避免外网依赖。详细演示了接口文档与第三方平台的对接，使用GoFrame Server进行UI模板切换，提升文档展示灵活性及可定制性。"
+keywords: ["GoFrame", "GoFrame框架", "SwaggerUI", "接口文档", "OpenAPI", "UI模板", "自定义接口", "gogf", "API文档", "Redoc"]
+---
+
 # 接口文档-自定义UI
 
 ## 基本介绍
@@ -121,6 +135,8 @@ server:
 
 页面展示如下：
 
+![](https://goframe.org/markdown/c4942cfdd7b4a35c570e4e741619d6c0.png)
+
 开发者自定义其他的接口文档UI类似如此。
 
 ## 常见UI模板
@@ -167,5 +183,3 @@ server:
   </body>
 </html>
 ```
-
-> 页面: https://goframe.org/docs/web/api-document-swagger-ui

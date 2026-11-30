@@ -1,8 +1,24 @@
+---
+title: "ORM - FAQ"
+url: "https://goframe.org/en/docs/core/gdb-faq"
+markdown_url: "https://goframe.org/en/docs/core/gdb-faq.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Common issues that may be encountered while performing ORM operations with the GoFrame framework and their solutions, including connection errors caused by expired database connection pools, ineffective update and insert operations, inability to find database drivers, problems with query conditions having WHERE 0=1, and encoding issues with storing emojis in MySQL tables. Some configuration recommendations are also provided to optimize the experience."
+keywords: ["ORM FAQ", "GoFrame", "GoFrame framework", "database connection pool", "MaxLifeTime", "SQL query", "database driver", "debug log", "empty array condition", "character set settings"]
+---
+
 # ORM - FAQ
 
 ## `driver: bad connection`
 
-If this error occurs during database execution, it may be due to the local database connection pool connections having expired. You can check if the `MaxLifeTime` configuration set on the client exceeds the maximum timeout set by the database server. For more client configurations, please refer to the section: [ORM - Configuration](https://goframe.org/en/docs/core/gdb-config.md)
+![](https://goframe.org/markdown/7b384b6f57115b11938d9c0a30dde732.png)
+
+If this error occurs during database execution, it may be due to the local database connection pool connections having expired. You can check if the `MaxLifeTime` configuration set on the client exceeds the maximum timeout set by the database server. For more client configurations, please refer to the section: [ORM - Configuration](https://goframe.org/en/docs/core/gdb-config)
 
 ## `update/insert` operations ineffective
 
@@ -28,6 +44,8 @@ The occurrence of `WHERE 0=1` happens due to the presence of an array condition 
 
 ## Emoji storage in MYSQL tables results in encoding issues
 
+![](https://goframe.org/markdown/867e951b823bb2652a6b7d62f70a1ff3.png)
+
 Solution:
 
 In the `config.toml` file, set the database configuration `charset` to `utf8mb4` instead of the default `utf8`.
@@ -37,5 +55,3 @@ When storing emojis in `MySQL`, note the following:
 - Database encoding is `utf8mb4`
 - Table encoding is `utf8mb4`
 - Content fields in the table are `utf8mb4`
-
-> Page: https://goframe.org/en/docs/core/gdb-faq

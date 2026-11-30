@@ -1,3 +1,17 @@
+---
+title: "数据校验-校验对象"
+url: "https://goframe.org/docs/core/gvalid-validator"
+markdown_url: "https://goframe.org/docs/core/gvalid-validator.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据校验"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "全面介绍`GoFrame`框架数据校验组件的`Validator`对象使用，包括校验对象的配置管理和便捷的链式操作。详细描述`New`、`Assoc`、`Bail`、`Ci`、`Run`等方法的使用，并通过单数据校验、`Struct`校验和`Map`校验的实际示例，帮助开发者快速掌握数据校验的使用技巧，支持自定义规则、错误提示和`I18N`国际化。"
+keywords: ["GoFrame", "GoFrame框架", "数据校验", "校验对象", "验证器", "链式操作", "国际化", "自定义校验", "错误提示", "数据关联"]
+---
+
 # 数据校验-校验对象
 
 ## 校验对象
@@ -33,11 +47,9 @@ type Validator
 7. `Data`方法用于传递需要联合校验的数据集合，往往传递的是`map`类型或者`struct`类型。
 8. `Rules`方法用于传递当前链式操作校验的自定义校验规则，往往使用`[]string`类型或者`map`类型。
 9. `Messages`方法用于传递当前链式操作校验的自定义错误提示信息，往往使用`map`类型传递，具体看后续代码示例。
-
-**提示**
-
-由于数据校验对象也是一个非常常用的对象，因此`g`模块中定义了`Validator`方法来快捷创建校验对象。大部分场景下我们推荐使用`g`模块的`g.Validator()`方式来快捷创建一个校验对象，关于`g`模块的介绍请参考章节：[对象管理](https://goframe.org/docs/core/g.md)
-
+:::tip
+由于数据校验对象也是一个非常常用的对象，因此`g`模块中定义了`Validator`方法来快捷创建校验对象。大部分场景下我们推荐使用`g`模块的`g.Validator()`方式来快捷创建一个校验对象，关于`g`模块的介绍请参考章节：[对象管理](https://goframe.org/docs/core/g)
+:::
 ## 使用示例
 
 ### 单数据校验
@@ -141,5 +153,3 @@ if err != nil {
     }
 }
 ```
-
-> 页面: https://goframe.org/docs/core/gvalid-validator

@@ -1,13 +1,25 @@
+---
+title: "Auto Compiling"
+url: "https://goframe.org/en/docs/cli/run"
+markdown_url: "https://goframe.org/en/docs/cli/run.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Development Tools"
+category: "Development Tools"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "When building a project with the GoFrame framework, learn how to achieve automatic compilation through the gf run command. Although Go language does not inherently support hot compilation features, the gf run command can automatically compile and run a new version of the program when go files in the project change, aiming to improve development efficiency."
+keywords: ["GoFrame", "auto compile", "hot compile feature", "go file auto monitor", "command line arguments", "compile run", "binary files", "file path monitoring", "GoFrame framework", "gf run command"]
+---
+
 # Auto Compiling
 
 ## Precautions
 
 Since `Go` does not support hot compilation features, every code change requires manually stopping, compiling, and running the code files. The `run` command does not implement hot compilation but provides an automatic compilation feature. When developers modify the `go` files in the project, this command will automatically compile the current program, stop the existing one, and run the new version.
-
-**Tip**
-
+:::tip
 The `run` command will recursively monitor all `go` file changes in the **current working directory** to implement automatic compilation.
-
+:::
 ## Usage Help
 
 ```text
@@ -88,5 +100,3 @@ $ gf run main.go --swagger
 ## Common Issues
 
 [too many open files on macOS](https://github.com/fsnotify/fsnotify/issues/129)
-
-> Page: https://goframe.org/en/docs/cli/run

@@ -1,3 +1,17 @@
+---
+title: "监控告警-异步指标"
+url: "https://goframe.org/docs/obs/metrics-async"
+markdown_url: "https://goframe.org/docs/obs/metrics-async.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "服务可观测性"
+category: "服务可观测性 / 服务监控告警"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架下使用异步监控指标，详细说明了ObservableCounter、ObservableUpDownCounter和ObservableGauge三种异步指标的使用方法。通过定义Callback函数管理指标数值变化，并利用Prometheus导出指标数据。"
+keywords: ["GoFrame", "GoFrame框架", "异步指标", "监控告警", "ObservableCounter", "ObservableUpDownCounter", "ObservableGauge", "Callback函数", "Prometheus导出", "OpenTelemetry"]
+---
+
 # 监控告警-异步指标
 
 ## 基本介绍
@@ -116,6 +130,6 @@ otelmetric.StartPrometheusMetricsServer(8000, "/metrics")
 
 执行后，访问 [http://127.0.0.1:8000/metrics](http://127.0.0.1:8000/metrics) 查看暴露的指标：
 
-我们这里只关注本次示例中的指标，其他自动暴露的指标在后续章节介绍。
+![](https://goframe.org/markdown/5e79d0fe7ae3773ee055a5d600abe7dd.png)
 
-> 页面: https://goframe.org/docs/obs/metrics-async
+我们这里只关注本次示例中的指标，其他自动暴露的指标在后续章节介绍。

@@ -1,3 +1,17 @@
+---
+title: "Metrics - Built-in Metrics"
+url: "https://goframe.org/en/docs/obs/metrics-builtin"
+markdown_url: "https://goframe.org/en/docs/obs/metrics-builtin.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Observability"
+category: "Observability / 服务监控告警"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Usage of built-in metrics for monitoring alerts in the GoFrame framework, including how to enable Go basic metrics with otelmetric, and how to integrate with Prometheus and OpenTelemetry for performance monitoring and optimization. The document provides example code and detailed descriptions of metrics, including metric names, types, and descriptions, to assist users in understanding and implementing performance monitoring."
+keywords: ["GoFrame", "GoFrame Framework", "Built-in Metrics", "Monitoring Alerts", "Metric Types", "Performance Monitoring", "Prometheus", "OpenTelemetry", "Performance Optimization", "Go Basic Metrics"]
+---
+
 # Metrics - Built-in Metrics
 
 ## Introduction
@@ -66,6 +80,8 @@ func main() {
 
 After execution, visit [http://127.0.0.1:8000/metrics](http://127.0.0.1:8000/metrics) to view the results.
 
+![](https://goframe.org/markdown/daf1d8449208ba307efd483c505b7b5a.png)
+
 ## Built-in Metrics Description
 
 | **Metric Name** | **Metric Type** | **Metric Unit** | **Metric Description** |
@@ -84,5 +100,3 @@ After execution, visit [http://127.0.0.1:8000/metrics](http://127.0.0.1:8000/met
 | `process.runtime.go.mem.heap_released` | `Gauge` | `bytes` | Heap memory returned to the operating system. |
 | `process.runtime.go.mem.heap_sys` | `Gauge` | `bytes` | Heap memory obtained from the operating system. |
 | `process.runtime.uptime` | `Counter` | `ms` | Number of milliseconds since the application was initialized. |
-
-> Page: https://goframe.org/en/docs/obs/metrics-builtin

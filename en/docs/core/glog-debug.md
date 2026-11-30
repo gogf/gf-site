@@ -1,3 +1,17 @@
+---
+title: "Logging - Debug Info"
+url: "https://goframe.org/en/docs/core/glog-debug"
+markdown_url: "https://goframe.org/en/docs/core/glog-debug.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Logging"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The way to record debug information using Debug/Debugf methods in GoFrame framework, suitable for development and testing environments. Demonstrates how to control the output of debug information using SetDebug method with code examples, as well as how to disable debug logs via command line parameters and environment variables."
+keywords: ["GoFrame", "log component", "debug information", "Debug method", "test environment", "SetDebug", "example code", "log output", "command line parameters", "environment variables"]
+---
+
 # Logging - Debug Info
 
 `Debug/Debugf` are very useful methods for recording debug information, commonly used in development/testing environments. When the application goes live, you can easily enable/disable them using `SetDebug` or configuration files.
@@ -46,5 +60,3 @@ In this example, the `glog.Debug` method is used to output debug information. Af
 >
 > 1. Modify the command line startup parameter - `gf.glog.debug=false`;
 > 2. Modify the specified environment variable - `GF_GLOG_DEBUG=false`;
-
-> Page: https://goframe.org/en/docs/core/glog-debug

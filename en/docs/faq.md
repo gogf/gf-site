@@ -1,3 +1,17 @@
+---
+title: "Frequently Asked Questions (FAQ)"
+url: "https://goframe.org/en/docs/faq"
+markdown_url: "https://goframe.org/en/docs/faq.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "FAQ"
+category: "FAQ"
+published: "2024-11-24"
+updated: "2025-02-27"
+description: "Common questions and answers when developing with the GoFrame framework and Golang, including how to handle program exceptions, create new goroutines, shield json output fields, solve compatibility issues, configure the environment, and fix glog errors, to help developers optimize and debug applications."
+keywords: ["GoFrame", "GoFrame framework", "Golang", "program exception handling", "goroutine", "json output", "compatibility issues", "environment configuration", "glog errors", "multi-environment configuration"]
+---
+
 # Frequently Asked Questions (FAQ)
 
 Message:
@@ -12,7 +26,7 @@ Message:
 Using the `GoFrame` framework is rigorous and safe. If a program throws an exception, it will be captured by the framework by default. If it is not automatically captured, it may be due to the program logic opening new `goroutine`s independently, causing an exception in the new `goroutine`. So there are two options for you to choose from:
 
 - It is not recommended to open `goroutine` in a request to handle the request, as this may cause `goroutine` to expand rapidly. When there are too many `goroutine`s, it will also affect the overall scheduling of the program at the `Go` engine level.
-- If it is really necessary to start a new `goroutine`, consider using `grpool.AddWithRecover` to create a new `goroutine`, which captures exceptions automatically. For more detailed information, please refer to: [Goroutine](https://goframe.org/en/docs/components/os-grpool.md).
+- If it is really necessary to start a new `goroutine`, consider using `grpool.AddWithRecover` to create a new `goroutine`, which captures exceptions automatically. For more detailed information, please refer to: [Goroutine](https://goframe.org/en/docs/components/os-grpool).
 
 ### 2. Shield some fields in `json` output
 
@@ -59,11 +73,13 @@ The solution is to upgrade the `goframe` version. The latest version of `goframe
 
 `found (v0.36.0), but does not contain package go.opentelemetry.io/otel/metric/registry`
 
+![](https://goframe.org/markdown/08e4b24634f2819f4e6439c9cf9e08a8.png)
+
 Solution, upgrade `gf` dependency to `v1.16.9` then `go mod tidy`
 
 ## III. Database Issues
 
-Please refer to the section: [ORM - FAQ](https://goframe.org/en/docs/core/gdb-faq.md)
+Please refer to the section: [ORM - FAQ](https://goframe.org/en/docs/core/gdb-faq)
 
 ## IV. Usage Issues
 
@@ -72,13 +88,13 @@ Please refer to the section: [ORM - FAQ](https://goframe.org/en/docs/core/gdb-fa
 Different environments refer to: Development environment / Testing environment / Pre-production environment / Production environment, etc.
 
 - First of all, in some internet projects, especially under distributed or microservice architecture, a configuration management center is often used, corresponding to different environments, so such a problem will not arise.
-- Secondly, if it is under the traditional project management method, the configuration files may be managed together in the code repository, which is not recommended. If you still want to do this, you can let the program automatically select the configuration file or specify the configuration directory through system environment variables or command-line startup parameters, reference [Configuration](https://goframe.org/en/docs/core/gcfg.md) section. For example: `./app --gf.gcfg.file config-prod.toml ` then the default configuration file is modified to `config-prod.toml` file by command-line startup parameters.
+- Secondly, if it is under the traditional project management method, the configuration files may be managed together in the code repository, which is not recommended. If you still want to do this, you can let the program automatically select the configuration file or specify the configuration directory through system environment variables or command-line startup parameters, reference [Configuration](https://goframe.org/en/docs/core/gcfg) section. For example: `./app --gf.gcfg.file config-prod.toml ` then the default configuration file is modified to `config-prod.toml` file by command-line startup parameters.
 
 We do not recommend distinguishing and reading different environment configuration files through code logic in the program.
 
 ### 2. `glog with "ERROR: logging before flag.Parse"`
 
-There is a simple logging library package from `Golang` also called `glog`, check the package name at the top of your file `import`, change `github.com/golang/glog` to the framework's logging component, please refer to: [Logging](https://goframe.org/en/docs/core/glog.md)
+There is a simple logging library package from `Golang` also called `glog`, check the package name at the top of your file `import`, change `github.com/golang/glog` to the framework's logging component, please refer to: [Logging](https://goframe.org/en/docs/core/glog)
 
 ### 3. How to use `gcron` and `http` at the same time?
 
@@ -108,17 +124,17 @@ Parameter requests, data validation, `OpenAPIv3`, command management, database O
 
 | Tag (Abbreviation) | Full Name | Description | Documents |
 | --- | --- | --- | --- |
-| `v` | `valid` | Data validation tag. | [Struct Validation - Example](https://goframe.org/en/docs/core/gvalid-parameter-type-struct-example.md) |
-| `p` | `param` | Custom request parameter matching. | [Request - Parameter Binding](https://goframe.org/en/docs/web/request-struct-converting.md) |
-| `d` | `default` | Default value binding for request parameters. | [Request - Default Value](https://goframe.org/en/docs/web/request-default-value.md) |
-| `orm` | `orm` | ORM tag, used to specify table name, association relationships. | [Dao/Do/Entity Generating](https://goframe.org/en/docs/cli/gen-dao.md)<br />[Model Association - With](https://goframe.org/en/docs/core/gdb-chaining-relation-with.md) |
+| `v` | `valid` | Data validation tag. | [Struct Validation - Example](https://goframe.org/en/docs/core/gvalid-parameter-type-struct-example) |
+| `p` | `param` | Custom request parameter matching. | [Request - Parameter Binding](https://goframe.org/en/docs/web/request-struct-converting) |
+| `d` | `default` | Default value binding for request parameters. | [Request - Default Value](https://goframe.org/en/docs/web/request-default-value) |
+| `orm` | `orm` | ORM tag, used to specify table name, association relationships. | [Dao/Do/Entity Generating](https://goframe.org/en/docs/cli/gen-dao)<br />[Model Association - With](https://goframe.org/en/docs/core/gdb-chaining-relation-with) |
 | `dc` | `description` | Generic struct property description, used by both ORM and interfaces. Belongs to the framework's default property description tag. |  |
 
 Others:
 
-- Command-line structured management parameters: [Command - Structure](https://goframe.org/en/docs/core/gcmd-struct.md)
+- Command-line structured management parameters: [Command - Structure](https://goframe.org/en/docs/core/gcmd-struct)
 - Framework commonly used tag labels are centrally managed under the `gtag` component: [https://github.com/gogf/gf/blob/master/util/gtag/gtag.go](https://github.com/gogf/gf/blob/master/util/gtag/gtag.go)
-- In the interface documentation section, as the label form is used to generate the `OpenAPI` documentation, there are many tags, please refer to the section: [API Document](https://goframe.org/en/docs/web/api-document.md)
+- In the interface documentation section, as the label form is used to generate the `OpenAPI` documentation, there are many tags, please refer to the section: [API Document](https://goframe.org/en/docs/web/api-document)
 
 ### 5. `HTTP Server` throws `context cancel` error
 
@@ -126,7 +142,7 @@ From version `v2.5` of the framework, the `Request` object of the framework's `H
 
 This behavior is in line with the standard library design. There is no need for the server to continue execution after the client terminates the request.
 
-[Frequent server context cancel errors](https://goframe.org/en/docs/web/faq.md)
+[Frequent server context cancel errors](https://goframe.org/en/docs/web/faq)
 
 ## V. Environment Related
 
@@ -147,7 +163,7 @@ export GOPROXY=https://goproxy.cn
 
 Please refer to:
 
-- [Go Module](https://goframe.org/en/docs/install-go/go-module.md)
+- [Go Module](https://goframe.org/en/docs/install-go/go-module)
 - [https://goproxy.cn](https://goproxy.cn)
 
 ### 2. `gf` command not found on `Linux`
@@ -178,6 +194,4 @@ Build Time: 2021-03-30 15:43:22
 
 ### 3. `gf` command not found on `Win10`
 
-Solution: Install `gf.exe` Refer to: [CLI Tool](https://goframe.org/en/docs/cli.md)
-
-> Page: https://goframe.org/en/docs/faq
+Solution: Install `gf.exe` Refer to: [CLI Tool](https://goframe.org/en/docs/cli)

@@ -1,3 +1,17 @@
+---
+title: "常见问题(FAQ)"
+url: "https://goframe.org/docs/faq"
+markdown_url: "https://goframe.org/docs/faq.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "常见问题"
+category: "常见问题"
+published: "2024-10-21"
+updated: "2025-08-21"
+description: "使用GoFrame框架和Golang进行开发时的常见问题解答，包括如何处理程序异常、新goroutine的创建方案、屏蔽json输出字段、解决兼容性问题、配置环境及glog错误修复，通过这些信息帮助开发者优化调试应用程序。"
+keywords: ["GoFrame", "GoFrame框架", "Golang", "程序异常处理", "goroutine", "json输出", "兼容性问题", "环境配置", "glog错误", "多环境配置"]
+---
+
 # 常见问题(FAQ)
 
 寄语：
@@ -12,7 +26,7 @@
 使用 `GoFrame` 框架是严谨和安全的，如果程序产生了异常，会默认被框架捕获。如果未被自动捕获，那么可能是由于程序逻辑自行开了新的 `goroutine`，在新的 `goroutine` 中产生了异常。因此这里有两个方案可供大家选择：
 
 - 不建议在请求中再开 `goroutine` 来处理请求，这样或使得 `goroutine` 快速膨胀，当 `goroutine` 多了之后也会在 `Go` 引擎层面影响程序的整体调度。
-- 如果实在有必要新开 `goroutine` 的场景下，可以考虑使用 `grpool.AddWithRecover` 来创建新的 `goroutine`，见名知意，它会自动捕获异常。更详细的介绍请参考： [协程管理-grpool](https://goframe.org/docs/components/os-grpool.md)
+- 如果实在有必要新开 `goroutine` 的场景下，可以考虑使用 `grpool.AddWithRecover` 来创建新的 `goroutine`，见名知意，它会自动捕获异常。更详细的介绍请参考： [协程管理-grpool](https://goframe.org/docs/components/os-grpool)
 
 ### 2、 `json` 输出时屏蔽掉一些字段
 
@@ -59,6 +73,8 @@ D:\Program Files\Go\bin\pkg\mod\github.com\gogf\gf@v1.16.6\net\ghttp\internal\cl
 
 `found (v0.36.0), but does not contain package go.opentelemetry.io/otel/metric/registry`
 
+![](https://goframe.org/markdown/08e4b24634f2819f4e6439c9cf9e08a8.png)
+
 解决办法，升级 `gf` 依赖到 `v1.16.9` 再 `go mod tidy`
 
 ### 3、升级引起兼容性报错 ..\..\net\ghttp\ghttp_server.go:300:9: table.SetHeader undefined (type *tablewriter.Table has no field or method SetHeader)
@@ -95,7 +111,7 @@ go list -m -f '{{if and .Indirect (not .Main)}}{{.Path}}{{end}}' all | xargs -I 
 
 ## 三、数据库相关
 
-请参考章节： [ORM常见问题](https://goframe.org/docs/core/gdb-faq.md)
+请参考章节： [ORM常见问题](https://goframe.org/docs/core/gdb-faq)
 
 ## 四、使用相关
 
@@ -104,13 +120,13 @@ go list -m -f '{{if and .Indirect (not .Main)}}{{.Path}}{{end}}' all | xargs -I 
 不同环境指的是：开发环境/测试环境/预发环境/生产环境等。
 
 - 首先，在一些互联网项目中，特别是分布式或者微服务化的架构下，一般会使用配置管理中心，不同的环境会对应不同的配置管理中心，所以这样的场景不会存在这样的问题。
-- 其次，如果是传统的项目管理方式下，可能会将配置文件放到代码仓库中共同管理，这样的方式是不推荐的。如果您仍然想要这么做，您可以通过系统环境变量或者命令行启动参数，让程序自动选择配置文件或者指定配置目录，参考 [配置管理](https://goframe.org/docs/core/gcfg.md) 章节。例如： `./app --gf.gcfg.file config-prod.toml ` 则通过命令行启动参数的方式将默认读取的配置文件修改为了 `config-prod.toml` 文件。
+- 其次，如果是传统的项目管理方式下，可能会将配置文件放到代码仓库中共同管理，这样的方式是不推荐的。如果您仍然想要这么做，您可以通过系统环境变量或者命令行启动参数，让程序自动选择配置文件或者指定配置目录，参考 [配置管理](https://goframe.org/docs/core/gcfg) 章节。例如： `./app --gf.gcfg.file config-prod.toml ` 则通过命令行启动参数的方式将默认读取的配置文件修改为了 `config-prod.toml` 文件。
 
 我们不建议您在程序中通过代码逻辑来区分和读取不同环境的配置文件。
 
 ### 2、 `glog with "ERROR: logging before flag.Parse"`
 
-`Golang` 官方有个简单的日志库包名也叫做 `glog`，检查你文件顶部 `import` 的包名，将 `github.com/golang/glog` 修改为框架的日志组件即可，日志组件使用请参考： [日志组件](https://goframe.org/docs/core/glog.md)
+`Golang` 官方有个简单的日志库包名也叫做 `glog`，检查你文件顶部 `import` 的包名，将 `github.com/golang/glog` 修改为框架的日志组件即可，日志组件使用请参考： [日志组件](https://goframe.org/docs/core/glog)
 
 ### 3、 `gcron` 与 `http` 如何同时使用?
 
@@ -140,17 +156,17 @@ func main() {
 
 | Tag(简写) | 全称 | 描述 | 相关文档 |
 | --- | --- | --- | --- |
-| `v` | `valid` | 数据校验标签。 | [Struct校验-基本使用](https://goframe.org/docs/core/gvalid-parameter-type-struct-example.md) |
-| `p` | `param` | 自定义请求参数匹配。 | [请求输入-对象处理](https://goframe.org/docs/web/request-struct-converting.md) |
-| `d` | `default` | 请求参数默认值绑定。 | [请求输入-默认值绑定](https://goframe.org/docs/web/request-default-value.md) |
-| `orm` | `orm` | ORM标签，用于指定表名、关联关系。 | [数据规范-gen dao](https://goframe.org/docs/cli/gen-dao.md)<br />[模型关联-静态关联-With特性](https://goframe.org/docs/core/gdb-chaining-relation-with.md) |
+| `v` | `valid` | 数据校验标签。 | [Struct校验-基本使用](https://goframe.org/docs/core/gvalid-parameter-type-struct-example) |
+| `p` | `param` | 自定义请求参数匹配。 | [请求输入-对象处理](https://goframe.org/docs/web/request-struct-converting) |
+| `d` | `default` | 请求参数默认值绑定。 | [请求输入-默认值绑定](https://goframe.org/docs/web/request-default-value) |
+| `orm` | `orm` | ORM标签，用于指定表名、关联关系。 | [数据规范-gen dao](https://goframe.org/docs/cli/gen-dao)<br />[模型关联-静态关联-With特性](https://goframe.org/docs/core/gdb-chaining-relation-with) |
 | `dc` | `description` | 通用结构体属性描述，ORM和接口都用到。属于框架默认的属性描述标签。 |  |
 
 其他：
 
-- 命令行结构化管理参数： [命令管理-结构化参数](https://goframe.org/docs/core/gcmd-struct.md)
+- 命令行结构化管理参数： [命令管理-结构化参数](https://goframe.org/docs/core/gcmd-struct)
 - 框架常用标签标签集中管理到了 `gtag` 组件下： [https://github.com/gogf/gf/blob/master/util/gtag/gtag.go](https://github.com/gogf/gf/blob/master/util/gtag/gtag.go)
-- 在接口文档章节，由于采用了标签形式生成 `OpenAPI` 文档，因此标签比较多，具体请参考章节： [接口文档](https://goframe.org/docs/web/api-document.md)
+- 在接口文档章节，由于采用了标签形式生成 `OpenAPI` 文档，因此标签比较多，具体请参考章节： [接口文档](https://goframe.org/docs/web/api-document)
 
 ### 5、 `HTTP Server` 出现 `context cancel` 报错
 
@@ -162,7 +178,7 @@ func main() {
 
 这是符合标准库设计的行为，客户端终止请求后，服务端也没有继续执行下去的必要。
 
-[服务端频繁出现contextcancel错误](https://goframe.org/docs/web/faq.md)
+[服务端频繁出现contextcancel错误](https://goframe.org/docs/web/faq)
 
 ## 五、环境相关
 
@@ -183,7 +199,7 @@ export GOPROXY=https://goproxy.cn
 
 具体请看：
 
-- [Go Module](https://goframe.org/docs/install-go/go-module.md)
+- [Go Module](https://goframe.org/docs/install-go/go-module)
 - [https://goproxy.cn](https://goproxy.cn)
 
 ### 2、 `Linux` 下安装 `gf` 提示命令不存在 `command not found`
@@ -214,6 +230,4 @@ Build Time: 2021-03-30 15:43:22
 
 ### 3、 `Win10` 提示 `gf` 命令不存在
 
-解决办法：安装 `gf.exe` 参考： [开发工具](https://goframe.org/docs/cli.md)
-
-> 页面: https://goframe.org/docs/faq
+解决办法：安装 `gf.exe` 参考： [开发工具](https://goframe.org/docs/cli)

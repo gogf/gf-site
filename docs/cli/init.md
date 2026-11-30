@@ -1,8 +1,22 @@
+---
+title: "项目创建-init"
+url: "https://goframe.org/docs/cli/init"
+markdown_url: "https://goframe.org/docs/cli/init.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "开发工具"
+category: "开发工具"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "GoFrame框架提供的项目初始化命令工具，通过gf init命令快速创建标准化的GoFrame项目脚手架。从v2版本开始，项目模板已内置于工具二进制文件中，创建速度极快。支持创建SingleRepo单仓项目、MonoRepo大仓项目和MonoRepoApp大仓子项目三种模式。同时支持从远程仓库拉取模板创建项目，包括Go模块和Git仓库子目录两种方式。提供交互式模式引导用户完成项目创建，支持自定义Go模块路径、版本选择、依赖升级等高级功能。生成的目录结构遵循框架推荐的代码分层设计规范，项目结构采用通用化设计，开发者可根据实际需求灵活调整。"
+keywords: ["GoFrame", "GoFrame框架", "项目创建", "gf init", "MonoRepo", "SingleRepo", "MonoRepoApp", "GoFrame空框架", "代码分层设计", "go module", "资源管理", "微服务大仓管理模式", "远程模板", "交互式模式", "项目脚手架"]
+---
+
 # 项目创建-init
 
-**提示**
-
-从`v2`版本开始，项目的创建不再依赖远端获取，仓库模板已经通过 [资源管理](https://goframe.org/docs/core/gres.md) 的方式内置到了工具二进制文件中，因此项目创建速度非常迅速，无需网络访问。
+:::tip
+从`v2`版本开始，项目的创建不再依赖远端获取，仓库模板已经通过 [资源管理](https://goframe.org/docs/core/gres) 的方式内置到了工具二进制文件中，因此项目创建速度非常迅速，无需网络访问。
+:::
 
 ## 使用方式
 
@@ -38,13 +52,13 @@ EXAMPLE
     gf init -i
 ```
 
-我们可以使用`init`命令在当前目录生成一个示例的`GoFrame`空框架项目，并可给定项目名称参数。生成的项目目录结构根据业务项目具体情况可自行调整。生成的目录结构详细介绍请参考 [工程目录设计](https://goframe.org/docs/design/project-structure.md) 章节。
+我们可以使用`init`命令在当前目录生成一个示例的`GoFrame`空框架项目，并可给定项目名称参数。生成的项目目录结构根据业务项目具体情况可自行调整。生成的目录结构详细介绍请参考 [工程目录设计](https://goframe.org/docs/design/project-structure) 章节。
 
-**提示**
-
+:::tip 提示
 - `GoFrame`框架开发推荐统一使用官方的`go module`特性进行依赖包管理，因此空项目根目录下也有一个`go.mod`文件。
 
 - 工程目录采用了通用化的设计，实际项目中可以根据项目需要适当增减模板给定的目录。例如，没有`kubernetes`部署需求的场景，直接删除对应`deploy`目录即可。
+:::
 
 ## 选项说明
 
@@ -102,7 +116,7 @@ initializing...
 initialization done!
 ```
 
-关于大仓的介绍请参考章节： [微服务大仓管理模式](https://goframe.org/docs/design/project-mono-repo.md)
+关于大仓的介绍请参考章节： [微服务大仓管理模式](https://goframe.org/docs/design/project-mono-repo)
 
 ### 创建一个`MonoRepoApp`项目
 
@@ -145,9 +159,9 @@ you can now run 'cd myapp && gf run main.go' to start your journey, enjoy!
 - **`Go`模块**：通过`Go`模块代理下载，支持使用`@version`语法指定版本。
 - **`Git`仓库子目录**：通过`git sparse checkout`下载指定子目录，适合从示例仓库中提取特定项目。
 
-**提示**：注意
-
+:::tip 注意
 使用远程模板时需要确保本地已安装`Go`环境。如果使用`Git`仓库子目录方式，还需要安装`git`工具。远程模板模式下，目标目录必须为空，否则会返回错误。
+:::
 
 ### 使用远程`Go`模块模板
 
@@ -208,9 +222,9 @@ $ gf init -i
 - 输入`Go`模块路径（可选）
 - 选择是否升级依赖
 
-**说明**
-
+:::info
 交互式模式对新手用户非常友好，如果不确定各参数的用法，推荐使用该模式完成项目创建。
+:::
 
 ## 注意事项
 
@@ -218,5 +232,3 @@ $ gf init -i
 - 使用`.`作为项目名称时，会直接在当前目录下初始化项目，模块名默认取当前目录名称。
 - `-u`选项在内置模板模式下会升级`GoFrame`相关依赖；在远程模板模式下会升级所有依赖并执行`go mod tidy`。
 - 项目创建完成后，所有生成的`.go`文件中的`import`路径会自动替换为实际的模块路径。
-
-> 页面: https://goframe.org/docs/cli/init

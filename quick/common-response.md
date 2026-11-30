@@ -1,3 +1,17 @@
+---
+title: "统一返回结构"
+url: "https://goframe.org/quick/common-response"
+markdown_url: "https://goframe.org/quick/common-response.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "快速开始"
+category: "快速开始"
+published: "2024-11-04"
+updated: "2025-02-14"
+description: "使用GoFrame框架统一接口返回结构，以JSON格式返回数据，定义接口数据结构和路由函数，使用中间件处理执行结果，并提供完整的示例代码。通过这些方法，可以在业务项目中实现统一的数据格式封装，简化接口文档的生成和维护过程。"
+keywords: ["GoFrame框架", "统一返回结构", "JSON格式", "接口数据结构", "路由函数", "中间件定义", "执行结果", "错误处理", "示例代码", "接口文档生成"]
+---
+
 # 统一返回结构
 
 本章节我们将使用固定的数据格式返回结果，无论路由函数执行成功还是失败，我们以`json`格式返回结果给调用端。
@@ -148,7 +162,11 @@ func main() {
 
 运行后，我们访问 http://127.0.0.1:8000/?name=john&age=18 可以看到，页面输出结果符合预期。
 
+![img_3.png](https://goframe.org/assets/images/img_3-95068b619441aaedcbb89a74335dc5ed.png)
+
 我们尝试一下错误的参数请求 http://127.0.0.1:8000/ 可以看到，页面输出了错误的结果信息，返回数据类型也是`json`格式。
+
+![img_5.png](https://goframe.org/assets/images/img_5-b3c9d57ba55f7ed62917ba8002b38769.png)
 
 ## 学习小结
 
@@ -156,5 +174,3 @@ func main() {
 
 可以看到，我们已经将参数完整地进行了结构化，结构中带有详细的输入输出参数描述、类型定义甚至数据校验规则，
 那么我们能否基于这些信息自动化地生成接口文档呢？答案也是肯定的，我们将在下一章节介绍。
-
-> 页面: https://goframe.org/quick/common-response

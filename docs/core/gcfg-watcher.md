@@ -1,3 +1,17 @@
+---
+title: "配置管理-配置监听回调"
+url: "https://goframe.org/docs/core/gcfg-watcher"
+markdown_url: "https://goframe.org/docs/core/gcfg-watcher.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 配置管理"
+published: "2025-12-02"
+updated: "2026-02-11"
+description: "介绍`GoFrame`框架`gcfg`组件中的配置监听功能`WatcherAdapter`接口，支持监听配置文件的修改、创建、删除等变化事件。详细讲解观察者模式的使用方法、接口定义、适配器支持情况，以及通过`context`获取文件操作详细信息，实现动态响应配置变化的能力。"
+keywords: ["GoFrame", "GoFrame框架", "配置管理", "接口化设计", "高扩展性", "配置监听", "自定义回调", "Watcher"]
+---
+
 # 配置管理-配置监听回调
 
 ## 基本介绍
@@ -64,11 +78,11 @@ if err != nil {
 c.AddWatcher("my-watcher", func(ctx context.Context) {
     // 获取文件操作上下文信息
     fileCtx := gcfg.GetAdapterFileCtx(ctx)
-
+    
     fmt.Printf("操作类型: %s\n", fileCtx.GetOperation())
     fmt.Printf("文件名: %s\n", fileCtx.GetFileName())
     fmt.Printf("文件路径: %s\n", fileCtx.GetFilePath())
-
+    
     // 根据不同操作类型处理
     switch fileCtx.GetOperation() {
     case gcfg.OperationWrite:
@@ -150,5 +164,3 @@ if adapter, ok := config.GetAdapter().(gcfg.WatcherAdapter); ok {
 2. `日志记录`：记录配置变更历史
 3. `通知机制`：配置变更时通知其他组件
 4. `缓存清理`：配置变更时清理相关缓存
-
-> 页面: https://goframe.org/docs/core/gcfg-watcher

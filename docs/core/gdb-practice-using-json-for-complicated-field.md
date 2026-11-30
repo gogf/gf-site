@@ -1,6 +1,22 @@
+---
+title: "复杂类型尽量使用json存储，便于Scan到对象时自动化转换，避免自定义解析"
+url: "https://goframe.org/docs/core/gdb-practice-using-json-for-complicated-field"
+markdown_url: "https://goframe.org/docs/core/gdb-practice-using-json-for-complicated-field.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM最佳实践"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在数据库设计中使用JSON格式存储复杂类型数据的优势，主要通过GoFrame框架实现自动化转换，从而简化代码。以产品售卖规格为例，通过定义和使用Go结构体实现数据库的增删查改，避免自定义解析的复杂操作。此外，详细展示了如何在Go应用中进行数据写入和查询，确保高效率的数据处理过程。"
+keywords: ["GoFrame", "JSON存储", "数据自动化转换", "复杂类型", "数据库设计", "ORM组件", "Go语言", "产品售卖规格", "数据查询", "数据结构"]
+---
+
 # 复杂类型尽量使用json存储，便于Scan到对象时自动化转换，避免自定义解析
 
 举一个🌰。假如我们需要实现产品售卖规格列表，其中包含可选择的分片数量、分片容量以及副本数量，如下图（非现网代码，仅供示例学习）：
+
+![](https://goframe.org/markdown/9876558f2195bcdad4d03060e9a15161.png)
 
 我们的表设计如下：
 
@@ -71,5 +87,3 @@ _, err = dao.SellSpec.Ctx(ctx).Data(v1.SellSpecItem{
 var items []v1.SellSpecItem
 err = dao.SellSpec.Ctx(ctx).Scan(&items)
 ```
-
-> 页面: https://goframe.org/docs/core/gdb-practice-using-json-for-complicated-field

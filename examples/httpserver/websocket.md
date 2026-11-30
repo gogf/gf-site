@@ -1,4 +1,18 @@
-# WebSocket
+---
+title: "WebSocket"
+url: "https://goframe.org/examples/httpserver/websocket"
+markdown_url: "https://goframe.org/examples/httpserver/websocket.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / httpserver / websocket"
+published: "2025-02-20"
+updated: "2026-02-11"
+description: "演示使用GoFrame实现WebSocket服务器和客户端用于双向实时通信。本示例展示了带有连接处理的WebSocket服务器设置、客户端连接建立和管理、双向消息发送和接收、连接生命周期管理(连接、断开、错误)、从HTTP到WebSocket的协议升级、以及与GoFrame服务器组件集成。主要功能包括:全双工通信、自动ping/pong心跳、连接池和广播、消息分帧和编码、TLS/SSL支持安全WebSocket(wss://)、生产级模式。非常适合构建实时聊天和消息应用、实现实时通知和更新、创建多玩家游戏服务器、实现协同编辑功能、以及构建实时数据流应用。通过本示例可以学习WebSocket协议、实时双向通信、以及构建高性能实时应用。"
+keywords: ["websocket", "server", "client", "goframe", "https"]
+---
+
+# `WebSocket` 服务器和客户端
 
 Github Source: https://github.com/gogf/examples/tree/main/httpserver/websocket
 
@@ -135,5 +149,3 @@ websocket/
 更多关于`WebSocket`实现的详细信息，请参考：
 - [GoFrame WebSocket指南](https://goframe.org/docs/web/senior-websocket)
 - [Gorilla WebSocket文档](https://github.com/gorilla/websocket)
-
-> 页面: https://goframe.org/examples/httpserver/websocket

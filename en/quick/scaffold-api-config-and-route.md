@@ -1,3 +1,17 @@
+---
+title: "Step6 - Configuration"
+url: "https://goframe.org/en/quick/scaffold-api-config-and-route"
+markdown_url: "https://goframe.org/en/quick/scaffold-api-config-and-route.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Project Scaffold"
+category: "Project Scaffold / 接口开发"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Introduce MySQL database driver, with steps for adding database configuration and route registration. Detailed explanation of configurations in the scaffold project template, including tool configuration and business configuration, and how to modify configuration files."
+keywords: ["GoFrame", "GoFrame Framework", "Database Driver", "MySQL", "Routing", "Configuration", "API", "Server Configuration", "Log Module", "Business Module"]
+---
+
 # Step6 - Configuration
 
 ## Import Database Driver
@@ -24,17 +38,16 @@ func main() {
 }
 ```
 
-You only need to introduce the database driver once in the project; no further adjustments are needed later. For more support and detailed introduction on database drivers, please refer to the section [Database ORM🔥](https://goframe.org/en/docs/core/gdb.md).
+You only need to introduce the database driver once in the project; no further adjustments are needed later. For more support and detailed introduction on database drivers, please refer to the section [Database ORM🔥](https://goframe.org/en/docs/core/gdb).
 
 If you execute database operations without introducing the database driver, the Database ORM component will report the following error message:
 ```text
 cannot find database driver for specified database type "mysql", did you misspell type name "mysql" or forget importing the database driver? possible reference: https://github.com/gogf/gf/tree/master/contrib/drivers
 ```
 
-
-**Tip**
-
+:::tip
 In the scaffold project template `main.go`, the `import` statement contains `_ "demo/internal/packed"`, indicating the resource management of the `GoFrame` framework, which is an advanced feature. This feature allows any resource to be packaged into the binary file, so when publishing, only one binary file needs to be released. We do not use this feature here, so just understand it for now, and if you're interested, you can check out the relevant section in the development manual later.
+:::
 
 ## Database Configuration
 
@@ -70,13 +83,15 @@ The default provides `3` component configurations:
 - `logger`: Configuration for the default log component. The log level is set to output all logs, and all logs will be printed to standard output.
 - `database`: Configuration for the database component. This is just a template; we need to modify the connection address based on the actual situation.
 
-Each component configuration has a reference link to the official documentation for configuration. Here, we need to modify the connection information in the database configuration to match the actual usable connection information. For detailed introduction on database configuration, please refer to the section: [ORM Configuration - File](https://goframe.org/en/docs/core/gdb-config-file.md)
+Each component configuration has a reference link to the official documentation for configuration. Here, we need to modify the connection information in the database configuration to match the actual usable connection information. For detailed introduction on database configuration, please refer to the section: [ORM Configuration - File](https://goframe.org/en/docs/core/gdb-config-file)
 
 Sample source code: https://github.com/gogf/quick-demo/blob/main/manifest/config/config.yaml
 
 ## Add Route Registration
 
 Adding our newly filled `API` to the route is very simple, as follows:
+
+![goframe route registration](https://goframe.org/en/assets/images/QQ_1731680426319-9a62c618b048b96f0bb8976f999b334b.png)
 
 In the `group.Bind` method of the grouped routes, you can add our route object through `user.NewV1()`.
 
@@ -97,5 +112,3 @@ So far, we have completed the development of the `CRUD` API. 👏👏 We mainly 
 - Simple configuration and route registration
 
 Next, let's start the program to see the effect.
-
-> Page: https://goframe.org/en/quick/scaffold-api-config-and-route

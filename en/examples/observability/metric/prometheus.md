@@ -1,4 +1,18 @@
-# Prometheus Integration
+---
+title: "Prometheus Integration"
+url: "https://goframe.org/en/examples/observability/metric/prometheus"
+markdown_url: "https://goframe.org/en/examples/observability/metric/prometheus.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / observability / metric / prometheus"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates direct Prometheus metrics integration in GoFrame without OpenTelemetry for lightweight monitoring solutions. This example showcases native Prometheus client library usage, direct metric registration with Prometheus registry, counter, gauge, histogram, and summary metric types, custom metric collectors, HTTP handler for /metrics endpoint exposure, and label management. Features include zero OpenTelemetry dependency, simple metric creation and registration, native Prometheus metric types, flexible metric labeling, built-in HTTP metrics endpoint, and production-ready patterns. Ideal for lightweight monitoring needs, legacy Prometheus setups, simplified metric collection, applications requiring only Prometheus integration, minimal dependency footprint, and environments where OpenTelemetry is not needed or desired."
+keywords: ["metrics", "prometheus", "direct integration", "goframe"]
+---
+
+# Metric - Direct Prometheus Integration Example
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/metric/prometheus
 
@@ -53,7 +67,7 @@ The example showcases the following features:
    ```bash
    # Generate some metric values
    curl http://localhost:8000/
-
+   
    # View metrics
    curl http://localhost:8000/metrics
    ```
@@ -63,7 +77,7 @@ The example showcases the following features:
    # HELP demo_counter A demo counter.
    # TYPE demo_counter counter
    demo_counter 1
-
+   
    # HELP demo_gauge A demo gauge.
    # TYPE demo_gauge gauge
    demo_gauge 42
@@ -91,5 +105,3 @@ The example demonstrates:
 - Random values for demonstration
 - Counter only increases
 - Gauge can increase or decrease
-
-> Page: https://goframe.org/en/examples/observability/metric/prometheus

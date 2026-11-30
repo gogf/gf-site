@@ -1,3 +1,17 @@
+---
+title: "What's Next"
+url: "https://goframe.org/quick/scaffold-next"
+markdown_url: "https://goframe.org/quick/scaffold-next.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "项目脚手架"
+category: "项目脚手架"
+published: "2024-11-04"
+updated: "2026-01-30"
+description: "总结了使用GoFrame框架进行业务项目搭建、项目启动、配置组件使用、数据库组件使用的基础知识，并提供了Web项目和微服务开发的学习路径。建议通过丰富的示例项目，提高对GoFrame框架的掌握，特别是其核心组件的使用。"
+keywords: ["GoFrame框架", "Web项目", "微服务开发", "核心组件", "业务项目", "API项目", "服务组件", "配置组件", "数据库组件", "框架学习"]
+---
+
 # What's Next
 
 ## 简单总结
@@ -39,11 +53,11 @@
 
 #### 核心组件
 
-核心组件是构成框架不可或缺的部分，业务项目基本都会用得到，也是框架学习的重点，章节地址： [核心组件(🔥重点🔥)](https://goframe.org/docs/core.md)
+核心组件是构成框架不可或缺的部分，业务项目基本都会用得到，也是框架学习的重点，章节地址： [核心组件(🔥重点🔥)](https://goframe.org/docs/core)
 
 #### 组件列表
 
-组件列表是展示了框架所有组件的汇总章节，章节地址： [组件列表](https://goframe.org/docs/components.md)
+组件列表是展示了框架所有组件的汇总章节，章节地址： [组件列表](https://goframe.org/docs/components)
 
 ## 重要的Tips
 
@@ -53,5 +67,3 @@
 - `Web MVC` 开发： [https://github.com/gogf/gf-demo-chat](https://github.com/gogf/gf-demo-chat)
 - 微服务开发： [https://github.com/gogf/gf-demo-grpc](https://github.com/gogf/gf-demo-grpc)
 - 更多示例项目： [https://github.com/gogf/awesome-gf](https://github.com/gogf/awesome-gf)
-
-> 页面: https://goframe.org/quick/scaffold-next

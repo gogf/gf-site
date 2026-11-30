@@ -1,3 +1,17 @@
+---
+title: "Hello World"
+url: "https://goframe.org/en/quick/hello-world"
+markdown_url: "https://goframe.org/en/quick/hello-world.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Quick Start"
+category: "Quick Start"
+published: "2024-11-24"
+updated: "2024-11-26"
+description: "Building a simple 'Hello World' Web Server using the GoFrame framework. GoFrame is a modular Go language framework that offers a convenient way to construct a web server. This article provides a detailed analysis of the code example, including the creation of a Server object, route binding, port setting, and interpretation of the running results, offering a quick start path for beginners."
+keywords: ["GoFrame framework", "Web Server", "Go language", "modular framework", "route binding", "automatic API documentation", "g.Server", "network request", "Server object", "GoFrame tutorial"]
+---
+
 # Hello World
 
 The `Web Server` module is a core component of `GoFrame`, a comprehensive modular framework. We'll start our journey with web service development, as it's an excellent way to introduce the framework's capabilities.
@@ -39,9 +53,9 @@ $ go run main.go
 2024-10-27 21:30:39.412 [INFO] pid[58889]: http server started listening on [:8000]
 2024-10-27 21:30:39.412 [INFO] {08a0b0086e5202184111100658330800} openapi specification is disabled
 
-  ADDRESS | METHOD | ROUTE |     HANDLER     | MIDDLEWARE
+  ADDRESS | METHOD | ROUTE |     HANDLER     | MIDDLEWARE  
 ----------|--------|-------|-----------------|-------------
-  :8000   | ALL    | /     | main.main.func1 |
+  :8000   | ALL    | /     | main.main.func1 |             
 ----------|--------|-------|-----------------|-------------
 ```
 
@@ -57,10 +71,10 @@ The output provides several key pieces of information:
 
 Visit http://127.0.0.1:8000/ in your browser to see the result:
 
+![img_1.png](https://goframe.org/en/assets/images/img_1-fe8c5867deb423d0.png)
+
 ## What's Next
 
 Great job! You've just created your first web server with `GoFrame`!
 
 In the next section, we'll explore how to handle client-submitted data in your web server.
-
-> Page: https://goframe.org/en/quick/hello-world

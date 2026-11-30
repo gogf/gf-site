@@ -1,3 +1,17 @@
+---
+title: "时间管理-时区设置"
+url: "https://goframe.org/docs/components/os-gtime-timezone"
+markdown_url: "https://goframe.org/docs/components/os-gtime-timezone.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关 / 时间管理-gtime"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "使用GoFrame框架中的gtime组件进行全局时区设置，解释SetTimeZone方法的使用限制及注意事项，并提供代码示例展示程序中如何正确管理和转换时间，尤其是在涉及多个时区的业务场景中。"
+keywords: ["GoFrame", "时区设置", "SetTimeZone", "时间管理", "gtime", "标准库", "时间转换", "日志输出", "全局设置", "编程指南"]
+---
+
 # 时间管理-时区设置
 
 ## `SetTimeZone` 设置全局时区
@@ -106,5 +120,3 @@ func main() {
     fmt.Println(time.Now().String())
 }
 ```
-
-> 页面: https://goframe.org/docs/components/os-gtime-timezone

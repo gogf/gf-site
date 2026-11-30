@@ -1,10 +1,24 @@
+---
+title: "ORM - Method Ops (Native)"
+url: "https://goframe.org/en/docs/core/gdb-funcs"
+markdown_url: "https://goframe.org/en/docs/core/gdb-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using the GoFrame framework for native SQL ORM method operations. This guide explains how to execute complex SQL operations through method manipulation, including database queries, data insertion, updating, deletion, and batch operations, providing detailed code examples."
+keywords: ["GoFrame", "GoFrame Framework", "ORM", "SQL Operations", "Database Query", "Data Insertion", "Data Update", "Data Deletion", "Batch Operations", "Chain Operations"]
+---
+
 # ORM - Method Ops (Native)
 
 ## Method Operations
 
 Method operations are used for native `SQL` execution, which are more foundational compared to chain operations. When `ORM` chain operations are unable to handle overly complex `SQL` operations, method operations can be used instead.
 
-**API Documentation:**
+**API Documentation:** 
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb#DB](https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb#DB)
 
@@ -123,5 +137,3 @@ r, err := db.Update(ctx, "user", "name=?", "uid=?", "john", 10000)
 ```
 
 Note that it is supported and recommended to use prepared statement mode (using `?` placeholders) for input to avoid `SQL` injection risks.
-
-> Page: https://goframe.org/en/docs/core/gdb-funcs

@@ -1,3 +1,17 @@
+---
+title: "Step5 - 完成接口逻辑实现"
+url: "https://goframe.org/quick/scaffold-api-implements"
+markdown_url: "https://goframe.org/quick/scaffold-api-implements.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "项目脚手架"
+category: "项目脚手架 / 接口开发"
+published: "2024-11-15"
+updated: "2024-12-09"
+description: "使用GoFrame框架完成接口逻辑实现。通过项目脚手架，预先生成了与项目业务逻辑无关的代码，集中在业务逻辑实现。介绍了CRUD操作的具体实现过程，包括创建、更新、删除和查询接口的实现方法。详细阐述了数据操作过程中对参数的校验、表单数据的插入与更新、数据的智能映射和校验机制，以及如何高效地利用GoFrame框架的功能进行开发。"
+keywords: ["GoFrame", "CRUD逻辑", "接口创建", "参数校验", "更新接口", "删除接口", "查询接口", "数据表操作", "脚手架工具", "业务逻辑实现"]
+---
+
 # Step5 - 完成接口逻辑实现
 
 可以看到，通过项目脚手架工具，很多与项目业务逻辑无关的代码都已经预先生成好，我们只需要关注业务逻辑实现即可。我们接下来看看如何实现`CRUD`具体逻辑吧。
@@ -53,11 +67,9 @@ type CreateRes struct {
 这里的`required/length/between`校验规则在调用路由函数`Create`之前就已经由`GoFrame`框架的`Server`自动执行了。
 如果请求参数校验失败，会立即返回错误，不会进入到路由函数。`GoFrame`框架的这种机制极大地简便了开发流程，
 开发者在这个路由函数中，仅需要关注业务逻辑实现即可。
-
-**说明**
-
+:::info
 当然，如果有一些额外的、定制化的业务逻辑校验，是需要在路由函数中自行实现的哟。
-
+:::
 ## 删除接口
 
 ```go title="internal/controller/user/user_v1_delete.go"
@@ -154,5 +166,3 @@ func (c *ControllerV1) GetList(ctx context.Context, req *v1.GetListReq) (res *v1
 开发效率的提升，除了归功于脚手架工具自动生成的`dao`和`controller`代码之外，强大的数据库`ORM`组件也是功不可没。可以看到，我们在对数据库表进行操作时，代码量非常简洁优雅，但在数据库`ORM`组件的内部设计中，涉及很多精细的设计、严格的代码测试、年复一年的功能迭代的沉淀结果。
 
 接口逻辑开发完了，在下一步，我们需要做一些数据库配置和路由注册的操作，同样也是非常简便，一起看看吧。
-
-> 页面: https://goframe.org/quick/scaffold-api-implements

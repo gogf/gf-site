@@ -1,3 +1,17 @@
+---
+title: "Configuration - File Template"
+url: "https://goframe.org/en/docs/web/server-config-file-template"
+markdown_url: "https://goframe.org/en/docs/web/server-config-file-template.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Server Configuration"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "A file template for GoFrame framework service configuration, detailing various configuration parameters such as address listening, TLS/HTTPS configuration, static service, Cookie and Sessions settings, log recording, etc., helping users better utilize and configure GoFrame HTTP Server."
+keywords: ["GoFrame framework", "service configuration", "configuration file template", "ServerConfig", "HTTP Server", "TLS/HTTPS", "static file service", "log configuration", "Cookie configuration", "Sessions configuration"]
+---
+
 # Configuration - File Template
 
 Please refer to the `ServerConfig` object properties for all configuration items: [https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#ServerConfig](https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#ServerConfig)
@@ -87,5 +101,3 @@ server:
     dumpRouterMap:       true      # Whether to print all route lists when the Server starts. Default is true
 
 ```
-
-> Page: https://goframe.org/en/docs/web/server-config-file-template

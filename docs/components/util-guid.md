@@ -1,3 +1,17 @@
+---
+title: "唯一数-guid"
+url: "https://goframe.org/docs/components/util-guid"
+markdown_url: "https://goframe.org/docs/components/util-guid.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 实用工具"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "使用GoFrame框架的GUID模块生成高性能且简便使用的全局唯一数。GUID生成的字符串由数字及小写英文字符组成，长度固定为32字节。文档详细说明了GUID的生成机制、使用方式及其在各种场景下的优势。"
+keywords: ["GoFrame", "GoFrame框架", "GUID", "唯一识别", "性能高效", "简便使用", "全局唯一数", "唯一数生成", "Go语言", "开发工具"]
+---
+
 # 唯一数-guid
 
 `guid` 提供了更简便更高性能的全局唯一数生成功能。生成的 `uid` 字符串仅包含 **数字及小写英文字符**。
@@ -111,5 +125,3 @@ func CreateSessionId(r *ghttp.Request) string {
 ```
 
 可以看到， `SessionId` 需要依靠自定义的两个输入参数 `RemoteAddr`, `Header` 来生成，这两个参数在业务上具有一定的唯一识别性，且通过 `guid.S` 方法的设计构成，生成的唯一数将会非常随机且唯一，既满足了业务需要也保证了安全。
-
-> 页面: https://goframe.org/docs/components/util-guid

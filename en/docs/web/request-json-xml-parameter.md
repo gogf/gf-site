@@ -1,3 +1,17 @@
+---
+title: "Request - JSON/XML"
+url: "https://goframe.org/en/docs/web/request-json-xml-parameter"
+markdown_url: "https://goframe.org/en/docs/web/request-json-xml-parameter.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Request Input"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "GoFrame framework's native support for JSON and XML data formats, detailing how to handle client-submitted data formats through the Request object of the GoFrame framework to improve development efficiency. The documentation includes sample code demonstrating how to parse and validate submitted data, as well as how to perform data format conversion, providing developers with convenient data acquisition and processing capabilities."
+keywords: ["GoFrame", "GoFrame framework", "request input", "JSON", "XML", "data format", "GoFrame documentation", "data validation", "API development", "web framework"]
+---
+
 # Request - JSON/XML
 
 Starting from version `GoFrame v1.11`, the `Request` object provides native support for client-submitted `JSON/XML` data formats, offering developers more convenient data acquisition features to further improve development efficiency.
@@ -50,7 +64,6 @@ name: john, pass: 123
 ```bash
 $ curl -d '<?xml version="1.0" encoding="UTF-8"?><doc><name>john</name><pass>123</pass></doc>' "http://127.0.0.1:8199/"
 name: john, pass: 123
-
 
 $ curl -d '<doc><name>john</name><pass>123</pass></doc>' "http://127.0.0.1:8199/"
 name: john, pass: 123
@@ -115,7 +128,6 @@ After execution, we use the `curl` tool to submit data for testing:
 $ curl -d '{"username":"johngcn","password1":"123456","password2":"123456"}' "http://127.0.0.1:8199/register"
 {"code":0,"error":"","data":{"Name":"johngcn","Pass":"123456","Pass2":"123456"}}
 
-
 $ curl -d '{"username":"johngcn","password1":"123456","password2":"1234567"}' "http://127.0.0.1:8199/register"
 {"code":1,"error":"Passwords do not match","data":null}
 ```
@@ -128,11 +140,8 @@ As you can see, the `JSON` content we submitted is intelligently converted into 
 $ curl -d '<?xml version="1.0" encoding="UTF-8"?><doc><username>johngcn</username><password1>123456</password1><password2>123456</password2></doc>' "http://127.0.0.1:8199/register"
 {"code":0,"error":"","data":{"Name":"johngcn","Pass":"123456","Pass2":"123456"}}
 
-
 $ curl -d '<?xml version="1.0" encoding="UTF-8"?><doc><username>johngcn</username><password1>123456</password1><password2>1234567</password2></doc>' "http://127.0.0.1:8199/register"
 {"code":1,"error":"Passwords do not match","data":null}
 ```
 
 As you can see, the `XML` content we submitted is also intelligently converted into a structure object by the `Parse` method.
-
-> Page: https://goframe.org/en/docs/web/request-json-xml-parameter

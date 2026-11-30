@@ -1,3 +1,17 @@
+---
+title: "错误处理-堆栈特性"
+url: "https://goframe.org/docs/core/gerror-stack"
+markdown_url: "https://goframe.org/docs/core/gerror-stack.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 错误处理"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "深入讲解`GoFrame`框架`gerror`组件的堆栈追溯功能，通过`New`、`Wrap`等方法自动记录错误产生时的完整堆栈信息。介绍`HasStack`判断错误是否包含堆栈、`Stack`获取堆栈信息列表、`Current`获取当前层级错误等方法，增强错误调试和问题定位能力。"
+keywords: ["GoFrame", "错误处理", "堆栈特性", "gerror", "Go语言", "错误追溯", "堆栈记录", "Wrap方法", "错误信息", "调用链"]
+---
+
 # 错误处理-堆栈特性
 
 ## 错误堆栈
@@ -56,10 +70,9 @@ reading configuration failed: configuration file opening failed: permission deni
         /Users/john/Workspace/Go/GOPATH/src/github.com/gogf/gf/v2/geg/errors/gerror/gerror2.go:25
 ```
 
-
-**提示**
-
+:::tip
 其中打印的错误堆栈路径为笔者本地执行的代码路径。
+:::
 
 可以看到，调用端可以通过 `Wrap` 方法将底层的错误信息进行层级叠加，并且包含完整的错误堆栈信息。
 
@@ -88,10 +101,9 @@ reading configuration failed: configuration file opening failed: permission deni
     }
     ```
 
-
-**注意**
-
+:::warning
 目前该方法是通过判断错误对象是否实现`gerror.IStack`接口来实现的，如果错误对象未实现该接口那么将会无法识别其是否带有堆栈信息。
+:::
 
 ## `Stack` 获取堆栈信息
 
@@ -126,10 +138,9 @@ reading configuration failed: configuration file opening failed: permission deni
     3. sql error
     ```
 
-
-**注意**
-
+:::warning
 目前该方法是通过获取错误对象实现的`gerror.IStack`接口来实现的，如果错误对象未实现该接口那么该方法将会返回空字符串。
+:::
 
 ## `Current` 获取当前 `error`
 
@@ -158,7 +169,6 @@ reading configuration failed: configuration file opening failed: permission deni
         // api calling failed
     }
     ```
-
 
 ## `Unwrap` 获取下一层 `error`
 
@@ -210,7 +220,6 @@ reading configuration failed: configuration file opening failed: permission deni
     }
     ```
 
-
 ## `Cause` 获取根错误 `error`
 
 - 说明：通过 `Cause` 方法我们可以获得 `error` 对象的根错误信息（原始错误）。
@@ -250,5 +259,3 @@ reading configuration failed: configuration file opening failed: permission deni
     // Output:
     // permission denied
     ```
-
-> 页面: https://goframe.org/docs/core/gerror-stack

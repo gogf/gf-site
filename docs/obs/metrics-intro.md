@@ -1,3 +1,17 @@
+---
+title: "监控告警-基本介绍"
+url: "https://goframe.org/docs/obs/metrics-intro"
+markdown_url: "https://goframe.org/docs/obs/metrics-intro.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "服务可观测性"
+category: "服务可观测性 / 服务监控告警"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "介络GoFrame框架监控告警的基础知识，重点介绍 OpenTelemetry 关于监控和告警设计的相关规范和组件，涵盖 Meter Provider、Meter、Instrument、Measurements、View、Metric Reader、Metric Exporter 等组件及其数据流关系。详细阐述同步指标类型（Counter、UpDownCounter、Histogram）和异步指标类型（ObservableCounter、ObservableGauge等）的使用场景。介绍框架通过 gmetric 组件实现监控能力，采用抽象解耦设计，默认关闭监控，只有引入监控接口实现时才自动开启。"
+keywords: ["GoFrame", "GoFrame框架", "监控告警", "OpenTelemetry", "指标类型", "插件接口化", "Metrics标准", "抽象解耦设计", "同步指标", "异步指标"]
+---
+
 # 监控告警-基本介绍
 
 在介绍框架的监控告警之前，我们离不开业内可观测性的标准介绍， `OpenTelemetry` 关于监控告警这块的设计，以及相关规范。 `OpenTelemetry` 在这块的内容也比较多，我们选择一些重点来介绍一下。
@@ -7,6 +21,8 @@
 ### 相关组件
 
 我们来看一张 `OpenTelemetry` 组件的关系图，在 `OpenTelemetry Metrics` 标准的实现中，主要包含以下组件。
+
+![](https://goframe.org/markdown/f7c048b9050aa8d6c17f85e1dc1c0540.png)
 
 在标准化文档的落地时，各个组件通常都是采用接口化设计，以提高可扩展性：
 
@@ -39,6 +55,8 @@
 `Exporter` 用于暴露本地指标到对应的第三方厂商，定义了具体是 `push` 还是 `pull` 的数据传输方式。`Exporter` 需要用到 `Reader`，其中 `Reader` 只有几种方式，但是 `Exporter` 会根据厂商而定，会有很多，例如：`Prometheus`、`Zipkin` 等。
 
 一个 `Instrument` 多个 `DataPoint` 的数据流如下图所示：
+
+![](https://goframe.org/markdown/5d476c4969a41f996ac8c39a6d841f81.png)
 
 ### 相关类型
 
@@ -76,7 +94,11 @@
 
 框架通过 `gmetric` 组件来实现监控能力， `gmetric` 组件内部设计的组件层级关系同 `OpenTelemetry Metrics` 类似：
 
+![](https://goframe.org/markdown/a1f33528941fcf91e87b87aa8c0219cd.png)
+
 `gmetric` 组件使用了**抽象解耦设计**，一方面是因为框架设计需要减少外部依赖；另一方面是为了实现监控的自动开关能力。组件默认情况下使用了 `NoopPerformer` 的实现对象，在默认情况下监控能力是关闭的，只有在真正引入监控接口实现时才会自动开启监控能力。
+
+![](https://goframe.org/markdown/99374a3d9b7e4805c5c7c0bd3fefb221.png)
 
 ### 指标类型
 
@@ -107,5 +129,3 @@
 - [https://opentelemetry.io/docs/specs/otel/metrics/api/](https://opentelemetry.io/docs/specs/otel/metrics/api/%20"https://opentelemetry.io/docs/specs/otel/metrics/api/")
 
 - [https://opentelemetry.io/docs/specs/otel/metrics/data-model](https://opentelemetry.io/docs/specs/otel/metrics/data-model%20"https://opentelemetry.io/docs/specs/otel/metrics/data-model")
-
-> 页面: https://goframe.org/docs/obs/metrics-intro

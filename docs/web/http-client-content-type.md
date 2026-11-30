@@ -1,3 +1,17 @@
+---
+title: "HTTPClient-自定义ContentType"
+url: "https://goframe.org/docs/web/http-client-content-type"
+markdown_url: "https://goframe.org/docs/web/http-client-content-type.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / HTTPClient"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架中使用HTTPClient自定义请求的ContentType。通过不同的操作方法如ContentJson和ContentXml，可以设置请求的Content-Type分别为application/json和application/xml。同时也提供了自定义ContentType的方法例子，帮助开发者灵活设置请求参数和编码方式，以满足不同的API请求需求。"
+keywords: ["GoFrame", "GoFrame框架", "HTTPClient", "ContentType", "Json请求", "Xml请求", "自定义ContentType", "PostContent", "url encode", "web请求"]
+---
+
 # HTTPClient-自定义ContentType
 
 ## 示例1，提交 `Json` 请求
@@ -82,5 +96,3 @@ g.Client().ContentType("application/x-www-form-urlencoded; charset=utf-8").GetCo
 ```
 category=1&sku_id=10000
 ```
-
-> 页面: https://goframe.org/docs/web/http-client-content-type

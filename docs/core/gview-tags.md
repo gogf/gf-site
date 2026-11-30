@@ -1,3 +1,17 @@
+---
+title: "模板引擎-模板标签"
+url: "https://goframe.org/docs/core/gview-tags"
+markdown_url: "https://goframe.org/docs/core/gview-tags.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 模板引擎"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "全面讲解`GoFrame`框架模板引擎的标签语法和使用方法。介绍如何通过`SetDelimiters`自定义模板闭合标签，使用`.`访问局部变量、`$`访问全局变量。详细说明`pipeline`管道机制在函数调用和值传递中的应用，`if...else`条件判断语句的多种写法，`range`标签用于遍历`slice`、`map`、`channel`等类型的数据。讲解`with`标签的重定向功能，`define`标签定义模板内容块，`template`标签实现模板嵌套和跨文件引用，以及`include`标签在模板中的使用差异。"
+keywords: ["GoFrame", "GoFrame框架", "模板引擎", "模板标签", "gview.SetDelimiters", "pipeline", "if...else", "range", "define", "template", "include"]
+---
+
 # 模板引擎-模板标签
 
 模板引擎默认使用了`{{`和`}}`作为左右闭合标签，开发者可通过`gview.SetDelimiters`方法设置自定义的模板闭合标签。
@@ -32,11 +46,9 @@
 - 长度为 `0` 的 `array`, `slice`, `map`, `string`
 
 那么这个 `pipeline` 被认为是空。
-
-**注意**
-
+:::warning
 需要注意：在 `gf` 模板引擎中，当模板中展示的指定变量不存在时，将会显示为空（标准库模板引擎会展示 `<no value>`）。
-
+:::
 ## `if … else … end`
 
 ```
@@ -132,11 +144,9 @@
     {{end}}
 </ul>
 ```
-
-**注意**
-
+:::warning
 `define` 标签需要结合 `template` 标签一起使用，并且支持跨模板使用（在同一模板目录/子目录下有效，原理是使用的 `ParseFiles` 方法解析模板文件）。
-
+:::
 ## `template`
 
 ```
@@ -146,11 +156,9 @@
 将对应的上下文 `pipeline` 传给模板，才可以在模板中调用。
 
 注意： `template` 标签参数为 `模板名称`，而不是模板文件路径， `template` 标签不支持模板文件路径。
-
-**注意**
-
+:::warning
 `template` 标签需要结合 `define` 标签一起使用，并且支持跨模板使用（在同一模板目录/子目录下有效，原理是使用的 `ParseFiles` 方法解析模板文件）。
-
+:::
 ## `include`
 
 **该标签为 `gf` 框架模板引擎新增标签**
@@ -199,5 +207,3 @@ support new line
 [template package - html/template - Go Packages](https://pkg.go.dev/html/template)
 
 [template package - text/template - Go Packages](https://pkg.go.dev/text/template)
-
-> 页面: https://goframe.org/docs/core/gview-tags

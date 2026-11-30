@@ -1,3 +1,17 @@
+---
+title: "Private Modules"
+url: "https://goframe.org/en/docs/install-go/private-go-module"
+markdown_url: "https://goframe.org/en/docs/install-go/private-go-module.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "References"
+category: "References / 准备开发环境"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Methods for managing private dependencies when developing projects with the GoFrame framework. It explains how to solve common issues like difficulty in downloading private libraries and version inconsistencies, and provides solutions through the GOPRIVATE setting to configure valid domains for private packages. This is especially important for developers managing dependencies with Go Modules."
+keywords: ["private dependency management", "Go Modules", "minimal version selection algorithm", "GoFrame", "third-party packages", "GOPRIVATE", "module dependencies", "private library", "Go Module installation", "Golang"]
+---
+
 # Private Modules
 
 ## Version Selection Algorithm
@@ -32,4 +46,4 @@ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o main main.go
 
 Set it up in `Goland` as follows:
 
-> Page: https://goframe.org/en/docs/install-go/private-go-module
+![](https://goframe.org/markdown/9bab70ea1f17890c926592e79ca4a929.png)

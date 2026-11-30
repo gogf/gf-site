@@ -1,3 +1,17 @@
+---
+title: "HTTPClient"
+url: "https://goframe.org/en/docs/web/http-client"
+markdown_url: "https://goframe.org/en/docs/web/http-client.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / HTTPClient"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "The powerful HTTP client component gclient provided by the GoFrame framework supports convenient chain operations for HTTP requests. The client supports custom request settings and return object operations, with detailed instructions on setting parameters such as timeout, Cookie, Header, etc."
+keywords: ["GoFrame", "GoFrame Framework", "HTTP Client", "gclient", "HTTP Request", "Chain Operations", "HTTP Methods", "Custom Requests", "Connection Pool", "Return Objects"]
+---
+
 # HTTPClient
 
 ## Introduction
@@ -15,10 +29,9 @@ The `GoFrame` framework offers a powerful and easy-to-use `HTTP` client, impleme
 5. The `*Var` method directly requests and retrieves HTTP API results as a generic type for easy conversion. If the request fails or the request result is empty, an empty `g.Var` generic object is returned, which does not affect the invocation of conversion methods.
 6. As can be seen, the data parameter `data` for the client's request parameters is of the `interface{}` type, meaning any data type can be passed. Common parameter data types are `string`/`map`. If the parameter is of `map` type, the parameter value will be automatically `urlencode` encoded.
 
-**Warning**
-
+:::warning
 Please use the given methods to create a `Client` object, and do not use `new(ghttp.Client)` or `&ghttp.Client{}` to create a client object, otherwise, hmm.
-
+:::
 ## Chain Operations
 
 The client in the `GoFrame` framework supports convenient chain operations. The commonly used methods are as follows (the document method list may lag behind the source code, so it is recommended to check the API documentation or source code [https://pkg.go.dev/github.com/gogf/gf/v2/net/gclient](https://pkg.go.dev/github.com/gogf/gf/v2/net/gclient)):
@@ -76,18 +89,16 @@ It should be noted that `Response` requires a manual call to the `Close` method 
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [HTTPClient - Examples](https://goframe.org/en/docs/web/http-client-example.md)
-- [HTTPClient - File Uploading](https://goframe.org/en/docs/web/http-client-file-uploading.md)
-- [HTTPClient - Cookie](https://goframe.org/en/docs/web/http-client-cookie.md)
-- [HTTPClient - Header](https://goframe.org/en/docs/web/http-client-header.md)
-- [HTTPClient - ContentType](https://goframe.org/en/docs/web/http-client-content-type.md)
-- [HTTPClient - Transport](https://goframe.org/en/docs/web/http-client-transport.md)
-- [HTTPClient - Raw](https://goframe.org/en/docs/web/http-client-raw-request-response.md)
-- [HTTPClient - Proxy](https://goframe.org/en/docs/web/http-client-proxy.md)
-- [HTTPClient - Middleware](https://goframe.org/en/docs/web/http-client-middleware.md)
-- [HTTPClient - FAQ](https://goframe.org/en/docs/web/http-client-faq.md)
-- [HTTPClient - Metrics](https://goframe.org/en/docs/web/http-client-metrics.md)
-
-> Page: https://goframe.org/en/docs/web/http-client
+- [HTTPClient - Examples](https://goframe.org/en/docs/web/http-client-example.md): Use the GoFrame framework to send GET, POST, DELETE requests through basic HTTP client operations and process the…
+- [HTTPClient - File Uploading](https://goframe.org/en/docs/web/http-client-file-uploading.md): Using the GoFrame framework for HTTP client file uploading, a convenient file upload feature is implemented, and three…
+- [HTTPClient - Cookie](https://goframe.org/en/docs/web/http-client-cookie.md): Customize the Cookie content sent to the server using the HTTP client in the GoFrame framework, mainly implemented…
+- [HTTPClient - Header](https://goframe.org/en/docs/web/http-client-header.md): With the HTTPClient feature of the GoFrame framework, users can customize the Header information of HTTP requests. This…
+- [HTTPClient - ContentType](https://goframe.org/en/docs/web/http-client-content-type.md): Use HTTPClient in GoFrame framework to customize the request's ContentType. Through different operations like…
+- [HTTPClient - Transport](https://goframe.org/en/docs/web/http-client-transport.md): In the GoFrame framework, advanced usage of HTTPClient is achieved through custom Transport. This includes methods of…
+- [HTTPClient - Raw](https://goframe.org/en/docs/web/http-client-raw-request-response.md): Use the HTTP client feature in the GoFrame framework to obtain and print raw input and output information of HTTP…
+- [HTTPClient - Proxy](https://goframe.org/en/docs/web/http-client-proxy.md): Set proxy server addresses in the HTTP client of GoFrame framework, supporting both http and socks5 forms. Users can…
+- [HTTPClient - Middleware](https://goframe.org/en/docs/web/http-client-middleware.md): The HTTPClient interceptor/middleware feature in the GoFrame framework can be used for global request interception and…
+- [HTTPClient - FAQ](https://goframe.org/en/docs/web/http-client-faq.md): Explain how to effectively use the gclient.Client object in the GoFrame framework to improve efficiency and reduce…
+- [HTTPClient - Metrics](https://goframe.org/en/docs/web/http-client-metrics.md): The monitoring metrics feature of the HTTP client is disabled by default to avoid performance impact. It provides a…

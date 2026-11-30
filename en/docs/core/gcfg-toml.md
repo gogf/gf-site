@@ -1,3 +1,17 @@
+---
+title: "Configuration - TOML"
+url: "https://goframe.org/en/docs/core/gcfg-toml"
+markdown_url: "https://goframe.org/en/docs/core/gcfg-toml.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Configuration"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The use of TOML format in the GoFrame framework, including its comparison with other file formats, basic syntax, numeric and BOOL value processing, date and time, arrays, tables, table arrays, etc., to help users better understand and apply TOML configuration management."
+keywords: ["GoFrame", "TOML Configuration", "Configuration Management", "TOML Syntax", "Key-Value Pairs", "Table Arrays", "Data Serialization", "YAML Comparison", "JSON Parsing", "Open Source Framework"]
+---
+
 # Configuration - TOML
 
 ## Introduction
@@ -301,5 +315,3 @@ Attempting to define a regular table using an already defined array name will th
   [fruit.variety]
     name = "granny smith"
 ```
-
-> Page: https://goframe.org/en/docs/core/gcfg-toml

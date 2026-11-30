@@ -1,3 +1,17 @@
+---
+title: "链表类型-基本使用"
+url: "https://goframe.org/docs/components/container-glist-example"
+markdown_url: "https://goframe.org/docs/components/container-glist-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 链表类型-glist"
+published: "2024-10-21"
+updated: "2026-01-27"
+description: "使用GoFrame框架中的glist容器进行链表操作，包括基本使用、链表遍历、元素入栈与出栈、插入与移动操作、串联与移除操作以及JSON序列化反序列化。v2.10版本新增泛型链表TList，提供类型安全的链表操作。示例代码展示了在非并发安全与并发安全场景下的不同操作，帮助理解Go语言中链表的应用。"
+keywords: ["GoFrame", "GoFrame框架", "链表", "glist", "并发安全", "数据结构", "JSON序列化", "Go语言", "容器操作", "编程示例", "泛型链表", "TList"]
+---
+
 # 链表类型-基本使用
 
 ## 泛型链表（推荐使用）
@@ -17,26 +31,26 @@ import (
 func main() {
     // 创建一个int类型的泛型链表
     l := glist.NewT[int]()
-
+    
     // 从尾部添加元素
     l.PushBack(1)
     l.PushBack(2)
     l.PushBack(3)
-
+    
     // 从头部添加元素
     l.PushFront(0)
-
+    
     // 获取长度
     fmt.Println("Length:", l.Len()) // 输出: Length: 4
-
+    
     // 获取首尾元素
     fmt.Println("Front:", l.Front().Value) // 输出: Front: 0
     fmt.Println("Back:", l.Back().Value)   // 输出: Back: 3
-
+    
     // 从头部弹出元素
     front := l.PopFront()
     fmt.Println("PopFront:", front) // 输出: PopFront: 0
-
+    
     // 遍历链表
     l.IteratorAsc(func(e *glist.TElement[int]) bool {
         fmt.Println("Element:", e.Value)
@@ -59,14 +73,14 @@ import (
 
 func main() {
     l := glist.NewTFrom[string]([]string{"a", "b", "c", "d", "e"})
-
+    
     // 正序遍历
     fmt.Println("Ascending:")
     l.IteratorAsc(func(e *glist.TElement[string]) bool {
         fmt.Println(e.Value)
         return true
     })
-
+    
     // 逆序遍历
     fmt.Println("Descending:")
     l.IteratorDesc(func(e *glist.TElement[string]) bool {
@@ -82,9 +96,9 @@ func main() {
 2. **高效操作**：支持O(1)时间复杂度的首尾插入和删除操作。
 3. **更好的IDE支持**：IDE能够提供更准确的代码补全和类型提示。
 
-**提示**
-
+:::tip
 推荐在新项目中使用泛型链表 `TList[T]`，它提供了更好的类型安全性和开发体验。
+:::
 
 ## 传统链表类型
 
@@ -410,19 +424,16 @@ func main() {
 }
 ```
 
-
 - `Unmarshal`
 
 ```go
 package main
-
 
 import (
       "encoding/json"
       "fmt"
       "github.com/gogf/gf/v2/container/glist"
 )
-
 
 func main() {
       b := []byte(`{"Id":1,"Name":"john","Scores":[100,99,98]}`)
@@ -439,5 +450,3 @@ func main() {
       // {1 john [100,99,98]}
 }
 ```
-
-> 页面: https://goframe.org/docs/components/container-glist-example

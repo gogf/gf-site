@@ -1,3 +1,17 @@
+---
+title: "静态文件服务"
+url: "https://goframe.org/docs/web/senior-static-server"
+markdown_url: "https://goframe.org/docs/web/senior-static-server.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 高级特性"
+published: "2024-10-21"
+updated: "2024-11-08"
+description: "了解如何在GoFrame框架中配置和使用静态文件服务，包括静态文件目录设置、静态文件服务开启条件、URI与静态目录映射、自定义URI重写规则及跨域配置示例，帮助开发者有效管理和优化项目中的静态资源访问。"
+keywords: ["GoFrame", "静态文件服务", "静态文件配置", "文件服务开启", "静态文件目录", "静态文件映射", "URI重写", "跨域支持", "静态目录优先级", "文件列表展示"]
+---
+
 # 静态文件服务
 
 ## 静态文件服务配置
@@ -40,13 +54,11 @@ func (s *Server) SetRewriteMap(rewrites map[string]string)
 4. `AddSearchPath` 为添加静态文件检索目录，可以有多个，按照文件目录添加的先后顺序执行优先级检索；
 5. `AddStaticPath` 为添加 `URI` 与目录路径的映射关系，可以自定义静态文件目录的访问URI规则；
 6. `SetRewrite`/ `SetRewriteMap` 为重写规则设置（类似于 `nginx` 的 `rewrite`），严格上来讲不仅仅是静态文件服务，当然也支持动态的路由注册的 `rewrite`；
-
-**提示**
-
+:::tip
 设置静态文件服务的目录路径时，可以使用绝对路径，也可以使用相对路径，例如设置当前运行目录提供静态文件服务可以使用 `SetServerRoot(".")`。
 
 开发者可以设置多个文件目录来提供静态文件服务，并且可以设置目录及URI的优先级，但是一旦通过 `SetFileServerEnabled` 关闭了静态服务，所有静态文件/目录的访问都将失效。
-
+:::
 ## 示例1， 基本使用
 
 ```go
@@ -168,5 +180,3 @@ func main() {
     s.Run()
 }
 ```
-
-> 页面: https://goframe.org/docs/web/senior-static-server

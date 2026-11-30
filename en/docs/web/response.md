@@ -1,3 +1,17 @@
+---
+title: "Response"
+url: "https://goframe.org/en/docs/web/response"
+markdown_url: "https://goframe.org/en/docs/web/response.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Response Output"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "In the GoFrame framework, the HTTP Server's data return processing is handled through the ghttp.Response object and its various Write methods. These allow for efficient data output, including JSON and XML format returns, as well as template output. Additionally, the document covers the use of data buffers and setting HTTP header information to help developers better manage HTTP responses."
+keywords: ["GoFrame", "GoFrame Framework", "HTTP Server", "ghttp.Response", "Data Return", "Buffer Mechanism", "Write Method", "WriteJson", "WriteTpl", "Header Operations"]
+---
+
 # Response
 
 ## Introduction
@@ -48,14 +62,12 @@ Response.Header().Set("Content-Type", "text/plain; charset=utf-8")
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [Response - Buffering](https://goframe.org/en/docs/web/response-buffering.md)
-- [Response - JSON/XML](https://goframe.org/en/docs/web/response-json-xml.md)
-- [Response - Redirect](https://goframe.org/en/docs/web/response-redirect.md)
-- [Response - Exit](https://goframe.org/en/docs/web/response-exit-exitall-exithook.md)
-- [Response - File Downloading](https://goframe.org/en/docs/web/response-file-downloading.md)
-- [Response - Template Parsing](https://goframe.org/en/docs/web/response-template.md)
-- [Response - Streaming](https://goframe.org/en/docs/web/response-stream.md)
-
-> Page: https://goframe.org/en/docs/web/response
+- [Response - Buffering](https://goframe.org/en/docs/web/response-buffering.md): How to achieve data response buffering control in the GoFrame framework. Using a buffer can improve execution…
+- [Response - JSON/XML](https://goframe.org/en/docs/web/response-json-xml.md): Using the Response object of the GoFrame framework to implement data return functions, supporting JSON and XML format…
+- [Response - Redirect](https://goframe.org/en/docs/web/response-redirect.md): Using RedirectTo and RedirectBack methods in the GoFrame framework to implement page redirect functions. It realizes…
+- [Response - Exit](https://goframe.org/en/docs/web/response-exit-exitall-exithook.md): Data return control methods in the GoFrame framework, including Exit, ExitAll, and ExitHook. Exit is used to exit the…
+- [Response - File Downloading](https://goframe.org/en/docs/web/response-file-downloading.md): Implement file downloading in applications built with the GoFrame framework through the Response object. The ServeFile…
+- [Response - Template Parsing](https://goframe.org/en/docs/web/response-template.md): The operation of using Response methods for template parsing and data returns in the GoFrame framework, including…
+- [Response - Streaming](https://goframe.org/en/docs/web/response-stream.md): Implement HTTP streaming data returns using the GoFrame framework, suitable for framework versions less than v2.4 and…

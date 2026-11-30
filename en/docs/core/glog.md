@@ -1,3 +1,17 @@
+---
+title: "Logging"
+url: "https://goframe.org/en/docs/core/glog"
+markdown_url: "https://goframe.org/en/docs/core/glog.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Logging"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "glog is the core log management module of the GoFrame framework, providing high-performance log management features. It supports file output, log levels, log categorization, and rich debugging and call-tracing features. Create custom Logger objects through glog.New or use the default methods to print logs. Notable features of the glog component include simplicity, support for color printing, asynchronous output, chaining operations, and custom log handling."
+keywords: ["glog", "log management", "high performance", "GoFrame", "log component", "debug management", "log level", "chaining operations", "rotation splitting", "singleton pattern"]
+---
+
 # Logging
 
 `glog` is a universal high-performance log management module that provides powerful and easy-to-use log management functions and is one of the core components of the `GoFrame` development framework.
@@ -56,32 +70,30 @@ The log component supports the singleton pattern, using `g.Log(singleton name)` 
 - The `g.Log()` singleton object is maintained through the object management component `g` package. During object initialization, it will automatically read the log configuration. It is easy to use, and in most cases, it is recommended to use this method to use the log component.
 - `glog` is used in the form of an independent component, and by default, it directly outputs logs to the terminal. You can also set global configuration through configuration management methods or create independent log objects using `New`.
 
-**Tip**
-
+:::tip
 **User**: Why are there two ways to print logs? Which method should I use?
 
 **Answer**:
 
-Since each component of the framework is **decoupled**, the framework **can be used as an independent tool library**. For example, if the project only needs to use the log component, you can directly use the methods of the `glog` package, without introducing other components. However, in project engineering use, the use of the tool library may be more cumbersome, often involving configuration and component initialization (in most cases, this will lead to secondary encapsulation). Therefore, the framework also provides a **coupled package** called the `g` package. This package loads some commonly used components by default. `g.Log()` is one of the log components, which will automatically read and initialize the configuration object according to engineering specifications, quickly initialize the log object and achieve singleton management, greatly simplifying the use of logs under engineering. For more introductions, please refer to: [Objects](https://goframe.org/en/docs/core/g.md)
+Since each component of the framework is **decoupled**, the framework **can be used as an independent tool library**. For example, if the project only needs to use the log component, you can directly use the methods of the `glog` package, without introducing other components. However, in project engineering use, the use of the tool library may be more cumbersome, often involving configuration and component initialization (in most cases, this will lead to secondary encapsulation). Therefore, the framework also provides a **coupled package** called the `g` package. This package loads some commonly used components by default. `g.Log()` is one of the log components, which will automatically read and initialize the configuration object according to engineering specifications, quickly initialize the log object and achieve singleton management, greatly simplifying the use of logs under engineering. For more introductions, please refer to: [Objects](https://goframe.org/en/docs/core/g)
+:::
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [Logging - Configuration](https://goframe.org/en/docs/core/glog-config.md)
-- [Logging - Log Level](https://goframe.org/en/docs/core/glog-level.md)
-- [Logging - File Directory](https://goframe.org/en/docs/core/glog-file-folder.md)
-- [Logging - Chaining Operations](https://goframe.org/en/docs/core/glog-chaining.md)
-- [Logging - Color Printing](https://goframe.org/en/docs/core/glog-color.md)
-- [Logging - Context](https://goframe.org/en/docs/core/glog-context.md)
-- [Logging - Handler](https://goframe.org/en/docs/core/glog-handler.md)
-- [Logging - JSON Format](https://goframe.org/en/docs/core/glog-json.md)
-- [Logging - Asynchronous Output](https://goframe.org/en/docs/core/glog-async.md)
-- [Logging - Stack Printing](https://goframe.org/en/docs/core/glog-stack.md)
-- [Logging - Debug Info](https://goframe.org/en/docs/core/glog-debug.md)
-- [Logging - Writer Interface](https://goframe.org/en/docs/core/glog-writer.md)
-- [Logging - Flags](https://goframe.org/en/docs/core/glog-flags.md)
-- [Logging - Rotatation](https://goframe.org/en/docs/core/glog-rotate.md)
-- [Logging - FAQ](https://goframe.org/en/docs/core/glog-faq.md)
-
-> Page: https://goframe.org/en/docs/core/glog
+- [Logging - Configuration](https://goframe.org/en/docs/core/glog-config.md): Configuration management functionality of the log component in the GoFrame framework, including how to manage Logger…
+- [Logging - Log Level](https://goframe.org/en/docs/core/glog-level.md): Using the log component in the GoFrame framework to manage and set log levels, including specific usage examples of…
+- [Logging - File Directory](https://goframe.org/en/docs/core/glog-file-folder.md): Use the logging component in the GoFrame framework to set the name and directory path of log files. Through the SetFile…
+- [Logging - Chaining Operations](https://goframe.org/en/docs/core/glog-chaining.md): The glog module in the GoFrame framework supports chaining operations for logging functionality. This includes setting…
+- [Logging - Color Printing](https://goframe.org/en/docs/core/glog-color.md): Using the log component's color printing feature in the GoFrame framework to enhance log visibility. By adding font…
+- [Logging - Context](https://goframe.org/en/docs/core/glog-context.md): Usage of glog log component in the GoFrame framework, particularly how to achieve log printing through Context…
+- [Logging - Handler](https://goframe.org/en/docs/core/glog-handler.md): This article introduces the new customizable log processing Handler feature of the glog component in the GoFrame…
+- [Logging - JSON Format](https://goframe.org/en/docs/core/glog-json.md): Using the glog component in the GoFrame framework to output logs in JSON format, suitable for parsing by log analysis…
+- [Logging - Asynchronous Output](https://goframe.org/en/docs/core/glog-async.md): Use the GoFrame framework for asynchronous log output to improve logging efficiency. You can set asynchronous output…
+- [Logging - Stack Printing](https://goframe.org/en/docs/core/glog-stack.md): The stack printing feature in the GoFrame framework log component allows developers to automatically print the stack…
+- [Logging - Debug Info](https://goframe.org/en/docs/core/glog-debug.md): The way to record debug information using Debug/Debugf methods in GoFrame framework, suitable for development and…
+- [Logging - Writer Interface](https://goframe.org/en/docs/core/glog-writer.md): Use the Writer interface of the glog module in the GoFrame framework to customize log output. By implementing a custom…
+- [Logging - Flags](https://goframe.org/en/docs/core/glog-flags.md): Flags feature of the log component in the GoFrame framework, explaining how to control additional log output features…
+- [Logging - Rotatation](https://goframe.org/en/docs/core/glog-rotate.md): Log rolling rotation feature of the glog component in GoFrame framework, including setting log file names to output by…
+- [Logging - FAQ](https://goframe.org/en/docs/core/glog-faq.md): When using the GoFrame framework for logging, print the stack information of the error variable instead of the stack…

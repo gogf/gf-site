@@ -1,3 +1,17 @@
+---
+title: "URL"
+url: "https://goframe.org/en/docs/components/encoding-gurl"
+markdown_url: "https://goframe.org/en/docs/components/encoding-gurl.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Encoding & Decoding"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Perform URL encoding and decoding using the gurl package in the GoFrame framework, including how to construct URL parameters, encode and decode URL parameters, and parse URLs to obtain their different components. These features are very useful for network programming and data transmission in the Go language, suitable for developers with similar needs to reference."
+keywords: ["GoFrame", "GoFrame Framework", "URL Encoding and Decoding", "gurl", "URL Parameter Construction", "URL Parameter Encoding", "URL Parameter Decoding", "URL Parsing", "Encoding and Decoding", "Go Language"]
+---
+
 # URL
 
 `URL` encoding and decoding.
@@ -123,5 +137,3 @@ limit=20&name=gopher&page=7
 /goods
 http
 ```
-
-> Page: https://goframe.org/en/docs/components/encoding-gurl

@@ -1,13 +1,25 @@
+---
+title: "PProf服务性能分析"
+url: "https://goframe.org/docs/web/senior-pprof"
+markdown_url: "https://goframe.org/docs/web/senior-pprof.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 高级特性"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在使用GoFrame框架搭建的Web Server中利用pprof工具进行性能分析。GoFrame框架集成了pprof，可以借助EnablePProf方法便捷开启性能分析功能，并探讨了如何设置独立的PProf Server，以有效监控内存使用、goroutine行为及CPU性能等关键指标，同时提供具体命令行示例与解析。"
+keywords: ["GoFrame", "PProf", "性能分析", "Web Server", "pprof工具", "EnablePProf", "PProf Server", "GoFrame框架", "性能优化", "Go工具"]
+---
+
 # PProf服务性能分析
 
 `GoFrame` 框架的 `Web Server` 提供了非常强大和简便的服务性能分析功能，内部完美集成了 `pprof` 性能分析工具，可以在任何时候通过 `EnablePProf` 方法启用性能分析特性，并可自定义性能分析工具页面路由地址，不传递路由地址时，默认URI地址为 `/debug/pprof`。
 
 ## `PProf` 启用
-
-**注意**
-
+:::warning
 `PProf` 特性的启用会对程序性能产生一定影响，具体影响程度需要根据当前业务场景在 `PProd` 启用前后进行对比。
-
+:::
 ### `EnablePProf`
 
 我们来看一个简单的例子：
@@ -108,16 +120,20 @@ func main() {
 
 1、 `pprof` 页面
 
+![](https://goframe.org/markdown/0c6356506eecaa796495070aab32fcb6.png)
+
 2、堆使用量
+
+![](https://goframe.org/markdown/990043747df320652c2ab0944f259f73.png)
 
 3、当前进程中的 `goroutine` 详情
 
+![](https://goframe.org/markdown/4aad1989545e9fe67cf46de3b06686aa.png)
+
 ## 性能采集分析🔥
-
-**提示**
-
+:::tip
 以下示例截图来源于示例项目，仅供参考。
-
+:::
 如果想要进行详细的性能分析，基本上离不开 `go tool pprof` 命令行工具的支持，在开启性能分析支持后，我们可以使用以下命令执行性能采集分析：
 
 ```bash
@@ -141,14 +157,16 @@ go tool pprof -http :8080 pprof.profile
 $ go tool pprof -http :8080 "http://127.0.0.1:8199/debug/pprof/profile"
 Serving web UI on http://localhost:8080
 ```
-
-**提示**
-
+:::tip
 图形化展示 `pprof` 需要安装 `Graphviz` 图形化工具，以我目前的系统为 `Ubuntu` 为例，直接执行 `sudo apt-get install graphviz` 命令即可安装完成图形化工具（如果是 `MacOS`，使用 `brew install Graphviz` 安装）。
-
+:::
 运行后将会使用默认的浏览器打开以下图形界面，展示这段时间抓取的CPU开销链路：
 
+![](https://goframe.org/markdown/56387af30ed4e111df652c5918f36313.png)
+
 也可以查看火炬图，可能更形象一些：
+
+![](https://goframe.org/markdown/69a078ee228fa5ae63e91ea8bd45b6db.png)
 
 ### 内存使用分析
 
@@ -161,7 +179,11 @@ Serving web UI on http://localhost:8080
 
 图形展示类似这样的：
 
+![](https://goframe.org/markdown/3740981520744e6a3831ba5f2c811e23.png)
+
 同样的，也可以查看火炬图，可能更形象一些：
+
+![](https://goframe.org/markdown/8f5ef1007b9eaddab88adadfff9f6101.png)
 
 ### goroutine使用分析
 
@@ -174,4 +196,4 @@ Serving web UI on http://localhost:8080
 
 图形展示类似这样的，通常 `goroutine` 看这个图的话就差不多了，当然也有火炬图。
 
-> 页面: https://goframe.org/docs/web/senior-pprof
+![](https://goframe.org/markdown/adbc81d2a903ede5454eeb85c2ca5743.png)

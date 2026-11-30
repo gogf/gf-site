@@ -1,3 +1,17 @@
+---
+title: "Tracing - GRPC Example"
+url: "https://goframe.org/en/docs/obs/tracing-grpc-example"
+markdown_url: "https://goframe.org/en/docs/obs/tracing-grpc-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Observability"
+category: "Observability / 服务链路跟踪"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Develop a simple GRPC server and client using the GoFrame framework, and add tracing features to GRPC microservices. The example code demonstrates how to initialize Jaeger, implement caching with a Redis adapter, and transmit trace information between the client and server."
+keywords: ["GoFrame", "GRPC", "Tracing", "Microservices", "Client", "Server", "Cache Adapter", "Database", "Jaeger", "protobuf"]
+---
+
 # Tracing - GRPC Example
 
 In this chapter, we will modify the previously introduced `HTTP Client&Server` example to a `GRPC` microservice and demonstrate how to develop a simple `GRPC` server and client using the `GoFrame` framework and add tracing features to the `GRPC` microservice.
@@ -5,6 +19,8 @@ In this chapter, we will modify the previously introduced `HTTP Client&Server` e
 The example code for this chapter is located at: [https://github.com/gogf/gf/tree/master/example/trace/grpc\_with\_db](https://github.com/gogf/gf/tree/master/example/trace/grpc_with_db)
 
 ## Directory Structure
+
+![](https://goframe.org/markdown/e9fe7410038348854e83de6cb3e35e32.png)
 
 ## Protobuf
 
@@ -248,15 +264,27 @@ Brief explanation of the client code:
 
 **Start the Server:**
 
+![](https://goframe.org/markdown/3470e30ff88d5fdafcaaa175ed5d40a6.png)
+
 **Start the Client:**
+
+![](https://goframe.org/markdown/3730fb2264d7e19a4990cdf8470c3998.png)
 
 At the end of the client execution here, an error was reported, which we did **intentionally**, to demonstrate the link information display when `GRPC` has an error. Let's open `jaeger` to check the tracing information:
 
+![](https://goframe.org/markdown/933c5a2bda5208eaf0b92231923a8334.png)
+
 You can see that this request involves two services: `tracing-grpc-client` and `tracing-grpc-server`, which are the client and the server. The entire request link involves `17` spans, with the client having `5` spans, the server having `12` spans, and producing `2` errors. Let's click to view the details:
+
+![](https://goframe.org/markdown/4ebecd20a7894a222dfacffe33ccf262.png)
 
 Let's click to check the span situation of the last interface call error:
 
+![](https://goframe.org/markdown/f0e9b3892dbbb628757686a311e8bbf0.png)
+
 It looks like a parameter validation error, click to view the request parameters in `Events/Logs`:
+
+![](https://goframe.org/markdown/a9c5cdcd7e86c22f926fd20a141f3d68.png)
 
 Checking the `Log` information in `Process`, it can be seen that the error occurred because the parameter passed was `-1`, which did not meet the validation rules, hence an error was returned during data validation.
 
@@ -265,6 +293,8 @@ Checking the `Log` information in `Process`, it can be seen that the error occur
 Since `orm`, `redis`, and `logging` components have previously introduced link information, here we mainly introduce link information for `GRPC Client&Server`.
 
 #### Attributes
+
+![](https://goframe.org/markdown/273442cb521050b63863e94ac9334d68.png)
 
 | Attribute/Tag | Description |
 | --- | --- |
@@ -277,6 +307,8 @@ Since `orm`, `redis`, and `logging` components have previously introduced link i
 
 #### Events/Logs
 
+![](https://goframe.org/markdown/3ee7778da75473938eb5acd4459304a5.png)
+
 | Event/Log | Description |
 | --- | --- |
 | `grpc.metadata.outgoing` | `GRPC` client request submitted `Metadata` information, which may be large. |
@@ -288,10 +320,12 @@ Since `orm`, `redis`, and `logging` components have previously introduced link i
 
 #### Attributes
 
+![](https://goframe.org/markdown/b6a1d35aebb050058c9305cfb49a4bff.png)
+
 `GRPC Server` attributes mean the same as `GRPC Client`, with parsed data being almost identical in the same request.
 
 #### Events
 
-The difference in `Events` for the `GRPC Server` compared to the `GRPC Client` is that in the same request, the metadata received by the server is `grpc.metadata.incoming`, while others are the same as the `GRPC Client`.
+![](https://goframe.org/markdown/88e292828c1785d7e6bd1ba5af191414.png)
 
-> Page: https://goframe.org/en/docs/obs/tracing-grpc-example
+The difference in `Events` for the `GRPC Server` compared to the `GRPC Client` is that in the same request, the metadata received by the server is `grpc.metadata.incoming`, while others are the same as the `GRPC Client`.

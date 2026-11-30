@@ -1,3 +1,17 @@
+---
+title: "I18N国际化-使用介绍"
+url: "https://goframe.org/docs/core/gi18n-example"
+markdown_url: "https://goframe.org/docs/core/gi18n-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / I18N国际化"
+published: "2024-10-21"
+updated: "2024-12-25"
+description: "在GoFrame框架中使用i18n国际化功能，包括对象创建、语言设置、常用方法以及与视图引擎的集成。详细描述了通过单例和独立对象管理语言转译的方式，使用SetLanguage和WithLanguage方法进行语言设定，并通过T和Tf方法实现关键字和模板内容的转译。文章还展示了通过上下文设置和视图引擎进行国际化操作的示例。"
+keywords: ["GoFrame", "i18n", "国际化", "多语言", "上下文", "模板转译", "context", "T方法", "独立对象", "SetLanguage"]
+---
+
 # I18N国际化-使用介绍
 
 ## 对象创建
@@ -9,11 +23,9 @@
 ```go
 g.I18n().T(context.TODO(), "{#hello} {#world}")
 ```
-
-**提示**
-
+:::tip
 在所有的转译方法中，第一个参数都要求输入 `Context` 上下文变量参数，用于上下文变量的传递、翻译语言的指定、后续的可扩展能力。该参数虽然直接传递 `nil` 也是可以的，但是为保证程序的严谨性，我们建议您当不知道传递什么或者没有特殊要求的时候传递 `context.TODO()` 或者 `context.Background()` 来替代。
-
+:::
 ### 独立对象
 
 其次，我们也可以模块化独立使用 `gi18n` 模块，通过 `gi18n.New()` 方法创建独立的 `i18n` 对象，然后开发者自行进行管理。例如：
@@ -227,11 +239,9 @@ func main() {
 You have successfully complete order #865271654 payment, paid amount: ￥99.80.
 您已成功完成订单号 #865271654 支付，支付金额￥99.80。
 ```
-
-**备注**
-
+:::note
 为方便演示，该示例中对支付金额的处理比较简单，在实际项目中往往需要在业务代码中对支付金额的单位按照区域做自动转换，再渲染 `i18n` 显示内容。
-
+:::
 ### 上下文设置转译语言
 
 我们将上面的示例做些改动来演示。
@@ -293,19 +303,15 @@ func main() {
 You have successfully complete order #865271654 payment, paid amount: ￥99.80.
 您已成功完成订单号 #865271654 支付，支付金额￥99.80。
 ```
-
-**备注**
-
+:::note
 为方便演示，该示例中对支付金额的处理比较简单，在实际项目中往往需要在业务代码中对支付金额的单位按照区域做自动转换，再渲染 `i18n` 显示内容。
-
+:::
 ## `I18N` 与视图引擎
 
 `gi18n` 默认已经集成到了 `GoFrame` 框架的视图引擎中，直接在模板文件/内容中使用 `gi18n` 的关键字标签即可。我们同样可以通过上下文变量的形式来设置当前请求的转译语言。
-
-**提示**
-
+:::tip
 此外，我们也可以通过设置模板变量 `I18nLanguage` 设置当前模板的解析语言，该变量可以控制不同的模板内容按照不同的国际化语言进行解析。
-
+:::
 使用示例：
 
 ```go
@@ -346,5 +352,3 @@ func main() {
 ```bash
 こんにちは世界!
 ```
-
-> 页面: https://goframe.org/docs/core/gi18n-example

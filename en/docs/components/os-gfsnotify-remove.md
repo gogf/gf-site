@@ -1,3 +1,17 @@
+---
+title: "File Watching - Remove"
+url: "https://goframe.org/en/docs/components/os-gfsnotify-remove"
+markdown_url: "https://goframe.org/en/docs/components/os-gfsnotify-remove.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System / 文件监控-gfsnotify"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "This document details how to use the Remove method and the RemoveCallback method in the GoFrame framework to remove watching callback functions for files and directories. It uses example code to illustrate how to add and remove watching callbacks, thereby improving system resource efficiency and ensuring the flexibility and controllability of file operation watching."
+keywords: ["File Watching", "Remove Watching", "GoFrame", "Remove Method", "RemoveCallback", "File Callback", "Directory Watching", "gfsnotify", "Callback Removal", "GoFrame Framework"]
+---
+
 # File Watching - Remove
 
 To remove watching, we can use the `Remove` method, which will remove watching for the entire file/directory.
@@ -88,5 +102,3 @@ func main() {
     select {}
 }
 ```
-
-> Page: https://goframe.org/en/docs/components/os-gfsnotify-remove

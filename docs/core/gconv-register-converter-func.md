@@ -1,10 +1,24 @@
+---
+title: "类型转换-自定义类型转换"
+url: "https://goframe.org/docs/core/gconv-register-converter-func"
+markdown_url: "https://goframe.org/docs/core/gconv-register-converter-func.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 类型转换"
+published: "2025-03-17"
+updated: "2026-02-11"
+description: "全面介绍`GoFrame`框架`gconv`组件的自定义类型转换功能。讲解两种注册机制：`RegisterTypeConverterFunc`用于注册特定类型间的转换函数，支持结构体转换和别名类型转换；`RegisterAnyConverterFunc`用于注册通用转换函数。详细说明转换函数的签名要求，输入参数必须为非指针对象以保证安全性。通过多个完整代码示例展示如何实现结构体间转换、别名类型转换等场景，包括错误处理和嵌套结构转换。"
+keywords: ["gconv", "type conversion", "custom converter", "RegisterTypeConverterFunc", "RegisterAnyConverterFunc", "GoFrame"]
+---
+
 # 类型转换-自定义类型转换
 
 `gconv`转换组件提供了强大的类型转换功能，允许开发者自定义类型之间的转换逻辑，提供了两种主要的自定义转换方法注册机制：`RegisterTypeConverterFunc`和`RegisterAnyConverterFunc`。
 
-**说明**
-
+:::info
 自定义类型转换类型**不支持**基础类型（如 `int`、`string` 等）的自定义转换，仅支持复杂数据结构类型（如 `slice`、`map`、`struct` 等），这种设计是为了提高转换效率。
+:::
 
 ## RegisterTypeConverterFunc
 
@@ -23,9 +37,9 @@ func(T1) (*T2, error)
 
 其中 `T1` 需要为非指针对象， `T2` 需要为指针类型，如果类型不正确转换方法注册将会报错。
 
-**提示**
-
+:::tip
 输入参数(`T1`)必须为非指针对象的设计，目的是为了保证输入参数的安全，尽可能避免在转换方法内部修改输入参数引起作用域外问题。
+:::
 
 ### 使用示例
 
@@ -155,19 +169,18 @@ func main() {
     // 创建测试数据
     now := gtime.Now()
     src := Src{A: now}
-
+    
     // 执行转换
     var dst *Dst
     err = gconv.Scan(src, &dst)
     if err != nil {
         panic(err)
     }
-
+    
     fmt.Println("原始时间:", now)
     fmt.Println("转换结果:", dst.B)
 }
 ```
-
 
 ## RegisterAnyConverterFunc
 
@@ -399,5 +412,3 @@ func main() {
 4. **保持兼容性**：在更新自定义转换函数时，确保其与现有代码的兼容性。
 
 5. **测试覆盖**：为自定义转换函数编写全面的单元测试，确保其在各种情况下都能正常工作。
-
-> 页面: https://goframe.org/docs/core/gconv-register-converter-func

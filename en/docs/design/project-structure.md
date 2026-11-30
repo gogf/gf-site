@@ -1,11 +1,23 @@
-# Project Structure
+---
+title: "Project Structure🔥"
+url: "https://goframe.org/en/docs/design/project-structure"
+markdown_url: "https://goframe.org/en/docs/design/project-structure.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Framework Design"
+category: "Framework Design / 工程开发设计"
+published: "2024-11-24"
+updated: "2024-12-09"
+description: "The method of project directory design in the GoFrame framework, based on the three-layer architecture model and improved with modern engineering practices to provide a universal and flexible directory structure design for complex business projects. Directory components include modules such as api, internal, dao, and logic, supporting various business scenarios while encouraging developers to flexibly add or remove directories for specific application implementations."
+keywords: ["GoFrame", "project structure design", "code layering", "framework design", "business logic", "directory structure", "project development", "three-layer architecture", "data access", "modularization"]
+---
 
-Project directory design is a further implementation of code layering design. It is recommended that you read carefully first: [Code Layering](https://goframe.org/en/docs/design/project-layer.md)
+# Project Structure🔥
 
-**Tip**
-
+Project directory design is a further implementation of code layering design. It is recommended that you read carefully first: [Code Layering](https://goframe.org/en/docs/design/project-layer)
+:::tip
 This is a directory design for **business projects** with the `GoFrame` framework. The main idea originates from the three-layer architecture but has been improved and refined in practice to better fit engineering practices and modern advancements.
-
+:::
 ## 1. Project Directory Structure
 
 The basic directory structure of `GoFrame` business projects is as follows (taking `Single Repo` as an example):
@@ -30,11 +42,9 @@ The basic directory structure of `GoFrame` business projects is as follows (taki
 ├── go.mod
 └── main.go
 ```
-
-**Info**
-
+:::info
 **🔥 Important Tip 🔥**: The framework's project directory adopts a **generalized design** to meet the needs of projects with varying levels of complexity, but you can **increase or decrease the default directories as needed** in actual projects. For example, in scenarios lacking `i18n/template/protobuf` requirements, you can **directly delete the corresponding directories**. Similarly, for very simple business projects (such as validation/demonstration projects) that do not require strict use of `dao/logic/model` directories and features, you can **directly delete the corresponding directories** and implement business logic directly in the `controller`. **Everything can be flexibly chosen and assembled by the developer!**
-
+:::
 | Directory/File Name | Explanation | Description |
 | --------------------- | ----------- | ------------- |
 | `api` | External Interface | The input/output data structure definition for providing external services. Considering version management needs, it often exists as `api/xxx/v1...`. |
@@ -77,11 +87,9 @@ The `controller` receives the input from the `api`, can directly implement busin
 Business implementation includes two parts: business interface (`service`) + business encapsulation (`logic`).
 
 The responsibility of business implementation is similar to the `BLL` business logic layer in three-layer architecture design, responsible for implementing and encapsulating specific business logic.
-
-**Info**
-
+:::info
 In the following chapters, we will uniformly refer to business implementation as `service`, and note that it actually includes two parts.
-
+:::
 #### Business Interface - `service`
 
 The `service` package is used to decouple business module calls. Business modules often do not directly call the corresponding business module resources to implement business logic but do so by calling `service` interfaces. The `service` layer contains only interface definitions, with specific interface implementations injected into the business modules.
@@ -106,9 +114,13 @@ Common data structure definitions related to business, including most method inp
 
 The role of the `dao` package is similar to the `DAL` data access layer in three-layer architecture, responsible for converging all data access.
 
+![](https://goframe.org/markdown/1e1bb98778823124dc5bf35c57e8f4cb.png)
+
 Mapping relationship between three-layer architecture design and framework code layering
 
 ## 2. Request Layer Flow
+
+![](https://goframe.org/markdown/df7dd9a93cb541a8ca126b5b051002ab.png)
 
 ### cmd
 
@@ -156,6 +168,8 @@ Data structures defined in `api` are **for external use**, bound to specific bus
 
 Let's see an example for better understanding:
 
+![](https://goframe.org/markdown/4d95fb64e06bb72a5456fb684704b891.png)![](https://goframe.org/markdown/36794a54e02c2be6c0edbcf07bb8821a.png)
+
 ### How to clearly define and manage the layering responsibilities between `service` and `controller`
 
 The `controller` layer handles `Req/Res` external interface requests. It is responsible for receiving, validating request parameters, can directly implement business logic within `controller`, or call **one or more** `services` to implement business logic and encapsulate execution results into the agreed `api` output data structures for return. The `service` layer processes `Input/Output` internal method calls. It is responsible for internal **reusable** business logic encapsulation, with methods often being more granular.
@@ -179,5 +193,3 @@ Our suggestion: `dao` layer code should strive to maintain general applicability
 ### Why use the `internal` directory to contain business code
 
 The `internal` directory is a feature unique to `Golang` language that prevents references from directories outside the peer directory. The purpose of this directory in business projects is to avoid unlimited unrestricted access between multiple projects if there are multiple sub-projects (especially in large repository management mode), making it difficult to prevent coupling of packages across different projects.
-
-> Page: https://goframe.org/en/docs/design/project-structure

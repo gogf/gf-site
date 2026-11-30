@@ -1,3 +1,17 @@
+---
+title: "Command - Concepts"
+url: "https://goframe.org/en/docs/core/gcmd-intro"
+markdown_url: "https://goframe.org/en/docs/core/gcmd-intro.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Command Line"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Basic concepts of command line arguments and options in the GoFrame framework, discussing the definition and distinction of parameters and options and how they are represented in the command line. It explains in detail the parsing rules of options and parameters, including the use of the equal sign to connect options and data. Also provides implementation details and usage examples of the gcmd component in GoFrame to help users better manage command line inputs."
+keywords: ["GoFrame", "GoFrame Framework", "Command Line Arguments", "Option Management", "Arguments and Options", "Command Line Parsing", "gcmd Component", "Command Line Optimization", "Option Positioning", "gf Command"]
+---
+
 # Command - Concepts
 
 ## Basic Concepts
@@ -59,5 +73,3 @@ By default,
 
 - `gf` / `build` / `main.go` are arguments, with indices `0`, `1`, `2`.
 - `a` / `o` / `n` / `yes` will be parsed as options, with `yes` being an option without data.
-
-> Page: https://goframe.org/en/docs/core/gcmd-intro

@@ -1,3 +1,17 @@
+---
+title: "异常处理"
+url: "https://goframe.org/docs/web/panic-handling"
+markdown_url: "https://goframe.org/docs/web/panic-handling.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "使用GoFrame框架中进行HTTP请求异常处理的策略。当请求过程中产生异常时，GoFrame会自动捕获panic，避免进程崩溃，并记录到日志文件中。开发者可以通过自定义中间件进行异常捕获和处理，同时可以获取详细的异常堆栈信息，更加有效地定位问题。本文还提供了多个代码示例，帮助读者理解异常处理的正确用法。"
+keywords: ["异常处理", "GoFrame", "WebServer", "HTTP请求", "panic捕获", "日志记录", "中间件", "错误堆栈", "错误处理", "gerror"]
+---
+
 # 异常处理
 
 由于这个问题问得比较多，因此专门为大家撰写了这一章节。
@@ -15,11 +29,9 @@
 ### 相关方法
 
 异常的捕获我们通过 `Request` 对象中的 `GetError` 方法获取。
-
-**提示**
-
+:::tip
 开发者不能通过 `recover` 方法来捕获异常，因为 `goframe` 框架的 `Server` 已经做了捕获，并且为保证默认情况下异常不会引起进程崩溃，因此不会再次往上抛异常。
-
+:::
 ```go
 // GetError returns the error occurs in the procedure of the request.
 // It returns nil if there's no error.
@@ -31,14 +43,12 @@ func (r *Request) GetError() error
 ### 使用示例
 
 我们这里使用一个全局的后置中间件来捕获异常，当异常产生后，捕获并写入到指定的日志文件中，返回固定友好的提示信息，避免敏感的报错信息暴露给调用端。
-
-**提示**
-
+:::tip
 需要注意的是：
 
 - 即使开发者有自己捕获记录异常错误的日志，但是 `Server` 依旧会打印到 `Server` 自己的错误日志文件中。由开发者调用日志接口方法输出的日志属于业务日志（与业务相关），而 `Server` 自行管理的日志属于服务日志（类似于 `nginx` 的 `error.log`）。
-- 由于 `goframe` 框架大部分的底层错误都包含有错误时的堆栈信息，如果对于 `error` 的具体堆栈信息感兴趣（具体调用链、报错文件路径、源码行号等），可以使用 `gerror` 来获取，具体请参考 [错误处理-堆栈特性](https://goframe.org/docs/core/gerror-stack.md) 章节。如果异常包含堆栈信息，默认情况下会打印到 `Server` 的 `error` 日志文件中。
-
+- 由于 `goframe` 框架大部分的底层错误都包含有错误时的堆栈信息，如果对于 `error` 的具体堆栈信息感兴趣（具体调用链、报错文件路径、源码行号等），可以使用 `gerror` 来获取，具体请参考 [错误处理-堆栈特性](https://goframe.org/docs/core/gerror-stack) 章节。如果异常包含堆栈信息，默认情况下会打印到 `Server` 的 `error` 日志文件中。
+:::
 ```go
 package main
 
@@ -124,7 +134,7 @@ func main() {
 }
 ```
 
-可以看到，我们通过 `%+v` 的格式化打印来获取异常错误中的堆栈信息，具体原理请参考章节： [错误处理-堆栈特性](https://goframe.org/docs/core/gerror-stack.md)。执行后，我们通过 `curl` 工具来测试下：
+可以看到，我们通过 `%+v` 的格式化打印来获取异常错误中的堆栈信息，具体原理请参考章节： [错误处理-堆栈特性](https://goframe.org/docs/core/gerror-stack)。执行后，我们通过 `curl` 工具来测试下：
 
 ```bash
 $ curl "http://127.0.0.1:8199/api.v2/user/list"
@@ -270,5 +280,3 @@ UpdateData error: DbOperation error: sql is xxxxxxx
    15). github.com/gogf/gf/v2/net/ghttp.(*Server).ServeHTTP
         /Users/john/Workspace/Go/GOPATH/src/github.com/gogf/gf/v2/net/ghttp/ghttp_server_handler.go:122
 ```
-
-> 页面: https://goframe.org/docs/web/panic-handling

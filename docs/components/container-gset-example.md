@@ -1,3 +1,17 @@
+---
+title: "集合类型-基本使用"
+url: "https://goframe.org/docs/components/container-gset-example"
+markdown_url: "https://goframe.org/docs/components/container-gset-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 集合类型-gset"
+published: "2024-10-21"
+updated: "2026-01-27"
+description: "在GoFrame框架中使用集合类型及其基本操作方法，包括集合的创建、添加、删除、遍历等，并探讨了交集、差集、并集、补集等高级操作。v2.10版本新增泛型集合TSet，提供类型安全的集合操作。此外，文章还详细解释了包含判断、集合项出栈、子集判断、判断性写入等功能，并以代码示例展示了如何进行JSON序列化和反序列化处理。"
+keywords: ["GoFrame", "GoFrame框架", "集合", "gset", "交集", "差集", "并集", "补集", "并发安全", "序列化", "泛型集合", "TSet"]
+---
+
 # 集合类型-基本使用
 
 ## 泛型集合（推荐使用）
@@ -17,22 +31,22 @@ import (
 func main() {
     // 创建一个string类型的泛型集合
     s := gset.NewTSet[string]()
-
+    
     // 添加元素
     s.Add("apple")
     s.Add("banana")
     s.Add("orange")
     s.Add("apple") // 重复元素不会被添加
-
+    
     // 获取集合大小
     fmt.Println("Size:", s.Size()) // 输出: Size: 3
-
+    
     // 检查元素是否存在
     fmt.Println("Contains apple:", s.Contains("apple")) // 输出: Contains apple: true
-
+    
     // 获取所有元素
     fmt.Println("Elements:", s.Slice())
-
+    
     // 遍历集合
     s.Iterator(func(v string) bool {
         fmt.Println("Element:", v)
@@ -56,16 +70,16 @@ import (
 func main() {
     s1 := gset.NewTSetFrom[int]([]int{1, 2, 3, 4, 5})
     s2 := gset.NewTSetFrom[int]([]int{4, 5, 6, 7, 8})
-
+    
     // 交集
     fmt.Println("Intersect:", s1.Intersect(s2).Slice()) // [4 5]
-
+    
     // 并集
     fmt.Println("Union:", s1.Union(s2).Slice()) // [1 2 3 4 5 6 7 8]
-
+    
     // 差集
     fmt.Println("Diff:", s1.Diff(s2).Slice()) // [1 2 3]
-
+    
     // 补集
     full := gset.NewTSetFrom[int]([]int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10})
     fmt.Println("Complement:", s1.Complement(full).Slice()) // [6 7 8 9 10]
@@ -94,11 +108,11 @@ func main() {
     s := gset.NewTSetWithChecker[*User](func(u *User) bool {
         return u == nil || u.ID == 0
     })
-
+    
     s.Add(&User{ID: 1, Name: "John"})
     s.Add(&User{ID: 2, Name: "Jane"})
     s.Add(&User{ID: 0, Name: "Invalid"}) // 会被视为nil，不会添加
-
+    
     fmt.Println("Size:", s.Size()) // 输出: Size: 2
 }
 ```
@@ -110,9 +124,9 @@ func main() {
 3. **性能优势**：减少了类型断言和反射的开销。
 4. **更好的IDE支持**：IDE能够提供更准确的代码补全和类型提示。
 
-**提示**
-
+:::tip
 推荐在新项目中使用泛型集合 `TSet[T]`，它提供了更好的类型安全性和开发体验。
+:::
 
 ## 传统集合类型
 
@@ -433,13 +447,11 @@ func main() {
 ```go
 package main
 
-
 import (
        "encoding/json"
        "fmt"
        "github.com/gogf/gf/v2/container/gset"
 )
-
 
 func main() {
        b := []byte(`{"Id":1,"Name":"john","Scores":[100,99,98]}`)
@@ -459,5 +471,3 @@ func main() {
 ```js
 {1 john [100,99,98]}
 ```
-
-> 页面: https://goframe.org/docs/components/container-gset-example

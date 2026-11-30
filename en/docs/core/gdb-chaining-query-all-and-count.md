@@ -1,3 +1,17 @@
+---
+title: "Model Query - AllAndCount"
+url: "https://goframe.org/en/docs/core/gdb-chaining-query-all-and-count"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-query-all-and-count.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作 / ORM链式操作-数据查询"
+published: "2024-11-24"
+updated: "2026-01-26"
+description: "This document introduces the AllAndCount method provided in the GoFrame framework from version v2.5.0, which is used to simultaneously retrieve data record lists and total counts in paging query scenarios, simplifying query logic. By ignoring Limit/Page operations during queries, the AllAndCount method provides a convenient way to retrieve and count data."
+keywords: ["GoFrame", "GoFrame Framework", "ORM Query", "AllAndCount", "Paging Query", "Data Query", "Total Count Query", "v2.5.0", "Record List", "Simplify Query Logic"]
+---
+
 # Model Query - AllAndCount
 
 ## Introduction
@@ -39,5 +53,3 @@ all, count, err := Model("user").Fields("uid", "name").Where("status", "deleted"
 // SELECT COUNT(1) FROM `user` WHERE `status`='deleted'
 all, count, err := Model("user").Fields("uid", "name").Where("status", "deleted").Limit(0, 10).AllAndCount(false)
 ```
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-query-all-and-count

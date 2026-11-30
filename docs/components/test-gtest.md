@@ -1,3 +1,17 @@
+---
+title: "单元测试-gtest"
+url: "https://goframe.org/docs/components/test-gtest"
+markdown_url: "https://goframe.org/docs/components/test-gtest.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 单元测试"
+published: "2024-10-21"
+updated: "2025-03-17"
+description: "gtest模块在GoFrame框架下的使用，提供简便和轻量级的单元测试方法。gtest基于标准库testing进行功能扩展，增加了多个测试特性，如测试用例隔离和常用断言方法。适用于大部分的单元测试场景，并在需要更复杂测试时，可结合第三方测试框架如testify和goconvey使用。"
+keywords: ["GoFrame", "单元测试", "gtest", "测试断言", "GoFrame框架", "测试框架", "测试用例", "Assert", "goconvey", "testify"]
+---
+
 # 单元测试-gtest
 
 ## 基本介绍
@@ -7,11 +21,9 @@
 - 增加常用的一系列测试断言方法。
 - 断言方法支持多种常见格式断言。提高易用性。
 - 测试失败时的错误信息格式统一。
-
-**提示**
-
+:::tip
 `gtest` 设计为比较简便易用，可以满足绝大部分的单元测试场景，如果涉及更复杂的测试场景，可以考虑第三方的 `testify`、 `goconvey` 等测试框架。
-
+:::
 **使用方式**：
 
 ```go
@@ -218,13 +230,13 @@ gtest.C(t, func(t *gtest.T) {
     // 切片类型
     t.AssertIN("a", []string{"a", "b", "c"})  // 通过
     t.AssertIN(1, []int{1, 2, 3})            // 通过
-
+    
     // 多个值检查
     t.AssertIN([]string{"a", "b"}, []string{"a", "b", "c"})  // 通过
-
+    
     // 字符串类型
     t.AssertIN("a", "abc")                    // 通过
-
+    
     // Map类型 (v2.9版本新增)
     t.AssertIN("k1", map[string]string{"k1": "v1", "k2": "v2"})  // 通过
     t.AssertIN(1, map[int]string{1: "v1", 2: "v2"})              // 通过
@@ -247,20 +259,19 @@ gtest.C(t, func(t *gtest.T) {
     // 切片类型
     t.AssertNI("d", []string{"a", "b", "c"})  // 通过
     t.AssertNI(4, []int{1, 2, 3})            // 通过
-
+    
     // 多个值检查
     t.AssertNI([]string{"d", "e"}, []string{"a", "b", "c"})  // 通过
-
+    
     // 字符串类型
     t.AssertNI("d", "abc")                    // 通过
-
+    
     // Map类型 (v2.9版本新增)
     t.AssertNI("k3", map[string]string{"k1": "v1", "k2": "v2"})  // 通过
     t.AssertNI(3, map[int]string{1: "v1", 2: "v2"})              // 通过
     t.AssertNI([]string{"k3", "k4"}, map[string]string{"k1": "v1", "k2": "v2"})  // 通过
 })
 ```
-
 
 ### 对`Map`类型包含的断言支持
 
@@ -278,10 +289,10 @@ func TestAssertIN_Map(t *testing.T) {
     gtest.C(t, func(t *gtest.T) {
         // 检查单个键是否存在于 Map 中
         t.AssertIN("k1", map[string]string{"k1": "v1", "k2": "v2"})
-
+        
         // 支持不同类型的键
         t.AssertIN(1, map[int]string{1: "v1", 2: "v2"})
-
+        
         // 检查多个键是否都存在于 Map 中
         t.AssertIN([]string{"k1", "k2"}, map[string]string{"k1": "v1", "k2": "v2"})
     })
@@ -302,16 +313,15 @@ func TestAssertNI_Map(t *testing.T) {
     gtest.C(t, func(t *gtest.T) {
         // 检查单个键是否不存在于 Map 中
         t.AssertNI("k3", map[string]string{"k1": "v1", "k2": "v2"})
-
+        
         // 支持不同类型的键
         t.AssertNI(3, map[int]string{1: "v1", 2: "v2"})
-
+        
         // 检查多个键是否都不存在于 Map 中
         t.AssertNI([]string{"k3", "k4"}, map[string]string{"k1": "v1", "k2": "v2"})
     })
 }
 ```
-
 
 ## 其他断言方法
 
@@ -417,5 +427,3 @@ func Test_Trim(t *testing.T) {
 --- FAIL: Test_Trim (0.00s)
 FAIL
 ```
-
-> 页面: https://goframe.org/docs/components/test-gtest

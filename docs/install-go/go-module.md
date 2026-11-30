@@ -1,3 +1,17 @@
+---
+title: "Go Module"
+url: "https://goframe.org/docs/install-go/go-module"
+markdown_url: "https://goframe.org/docs/install-go/go-module.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "其他资料"
+category: "其他资料 / 准备开发环境"
+published: "2024-10-27"
+updated: "2026-01-30"
+description: "Go Module这一包管理工具的使用方法，涵盖了如何通过Goland IDE和命令行进行依赖管理，并提供了设置go.mod文件及使用代理下载GoFrame框架的实用指导。通过开启Go Module特性和选择适当的Proxy地址，能够高效管理项目包依赖，从而提升开发效率。"
+keywords: ["Go Module", "GoFrame", "包管理工具", "依赖管理", "go.mod", "Goland IDE", "vgo", "package", "GOPROXY", "go get"]
+---
+
 # Go Module
 
 `Go Module` 是从 Go 版本 `1.11.1` 开始官方提供的包管理工具，用于解决`Go`项目的包管理及依赖，类似于`PHP`的 `composer`、`Nodejs`的 `npm`。
@@ -35,6 +49,8 @@ module hello
 ### 使用 Goland IDE
 
 1. 设置 `Goland` 启用 `Go Module`特性
+
+   ![alt text](https://goframe.org/assets/images/QQ_1733020920028-06c5fb0792d9b510ea12c9dd406d80b1.png)
 
    在下载第三方依赖包时，您需要科学上网。笔者本地设置了一个环境变量`GOPROXY`用于科学上网拉取依赖：
 
@@ -79,16 +95,14 @@ module hello
    ```
 
    推荐使用`go env -w`的方式设置Go的环境变量（其他方式请[参考](https://goproxy.cn/#usage)），以上命令将会使用代理立即下载最新稳定版本的 `GoFrame` 框架。
+  
 
 2. 随后 `go.mod` 文件内容被自动更新为：
 
    ```go
    module hello
 
-
    require github.com/gogf/gf/v2 v2.8.1
    ```
 
    且生成了新的 `go.sum` 依赖分析文件。
-
-> 页面: https://goframe.org/docs/install-go/go-module

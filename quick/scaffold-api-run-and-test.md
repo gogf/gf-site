@@ -1,3 +1,17 @@
+---
+title: "Step7 - 启动与测试"
+url: "https://goframe.org/quick/scaffold-api-run-and-test"
+markdown_url: "https://goframe.org/quick/scaffold-api-run-and-test.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "项目脚手架"
+category: "项目脚手架 / 接口开发"
+published: "2024-11-16"
+updated: "2024-12-09"
+description: "通过命令行启动服务，并使用swagger生成接口文档。支持创建用户、查询用户信息、修改用户数据以及删除用户的RESTful API接口。同时支持使用curl命令进行接口测试，提供详细的校验规则和错误码以确保数据的准确性和可靠性。"
+keywords: ["GoFrame", "启动服务", "接口文档", "接口测试", "RESTful API", "CRUD", "接口校验", "数据查询", "数据修改", "数据删除"]
+---
+
 # Step7 - 启动与测试
 
 ## 启动服务
@@ -10,23 +24,23 @@ $ go run main.go
 2024-11-16 16:40:07.394 [INFO] {18594fad2e66081870e88c6e1440060b} swagger ui is serving at address: http://127.0.0.1:8000/swagger/
 2024-11-16 16:40:07.394 [INFO] {18594fad2e66081870e88c6e1440060b} openapi specification is serving at address: http://127.0.0.1:8000/api.json
 
-  ADDRESS | METHOD |   ROUTE    |                        HANDLER                        |           MIDDLEWARE
+  ADDRESS | METHOD |   ROUTE    |                        HANDLER                        |           MIDDLEWARE             
 ----------|--------|------------|-------------------------------------------------------|----------------------------------
-  :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec |
+  :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec |                                  
 ----------|--------|------------|-------------------------------------------------------|----------------------------------
-  :8000   | GET    | /hello     | demo/internal/controller/hello.(*ControllerV1).Hello  | ghttp.MiddlewareHandlerResponse
+  :8000   | GET    | /hello     | demo/internal/controller/hello.(*ControllerV1).Hello  | ghttp.MiddlewareHandlerResponse  
 ----------|--------|------------|-------------------------------------------------------|----------------------------------
-  :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI   | HOOK_BEFORE_SERVE
+  :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI   | HOOK_BEFORE_SERVE                
 ----------|--------|------------|-------------------------------------------------------|----------------------------------
-  :8000   | GET    | /user      | demo/internal/controller/user.(*ControllerV1).GetList | ghttp.MiddlewareHandlerResponse
+  :8000   | GET    | /user      | demo/internal/controller/user.(*ControllerV1).GetList | ghttp.MiddlewareHandlerResponse  
 ----------|--------|------------|-------------------------------------------------------|----------------------------------
-  :8000   | POST   | /user      | demo/internal/controller/user.(*ControllerV1).Create  | ghttp.MiddlewareHandlerResponse
+  :8000   | POST   | /user      | demo/internal/controller/user.(*ControllerV1).Create  | ghttp.MiddlewareHandlerResponse  
 ----------|--------|------------|-------------------------------------------------------|----------------------------------
-  :8000   | DELETE | /user/{id} | demo/internal/controller/user.(*ControllerV1).Delete  | ghttp.MiddlewareHandlerResponse
+  :8000   | DELETE | /user/{id} | demo/internal/controller/user.(*ControllerV1).Delete  | ghttp.MiddlewareHandlerResponse  
 ----------|--------|------------|-------------------------------------------------------|----------------------------------
-  :8000   | GET    | /user/{id} | demo/internal/controller/user.(*ControllerV1).GetOne  | ghttp.MiddlewareHandlerResponse
+  :8000   | GET    | /user/{id} | demo/internal/controller/user.(*ControllerV1).GetOne  | ghttp.MiddlewareHandlerResponse  
 ----------|--------|------------|-------------------------------------------------------|----------------------------------
-  :8000   | PUT    | /user/{id} | demo/internal/controller/user.(*ControllerV1).Update  | ghttp.MiddlewareHandlerResponse
+  :8000   | PUT    | /user/{id} | demo/internal/controller/user.(*ControllerV1).Update  | ghttp.MiddlewareHandlerResponse  
 ----------|--------|------------|-------------------------------------------------------|----------------------------------
 ```
 
@@ -36,17 +50,19 @@ $ go run main.go
 
 根据终端打印的地址，我们访问：http://127.0.0.1:8000/swagger/
 
-**提示**
+![goframe api swagger](https://goframe.org/assets/images/QQ_1731747246720-f2489dd99ba279ed07a0796d1630a45a.png)
 
-自动化的接口文档生成也是`GoFrame`框架提供的非常强大的特性之一，我们这里不做详细的介绍，感兴趣的朋友可以参考章节：[接口文档](https://goframe.org/docs/web/api-document.md)
+:::tip
+自动化的接口文档生成也是`GoFrame`框架提供的非常强大的特性之一，我们这里不做详细的介绍，感兴趣的朋友可以参考章节：[接口文档](https://goframe.org/docs/web/api-document)
+:::
 
 ## 接口测试
 
 为了简化测试操作，我们使用`curl`命令来做测试，并使用`json`格式提交和接受返回参数。
 
-**提示**
-
+:::tip
 以下执行命令中前面的`$`符号，表示终端命令行工具的提示符号，并不是我们输入命令的一部分，不同的终端命令行提示符号不同。
+:::
 
 ### 创建接口
 
@@ -133,5 +149,3 @@ $ curl -X GET 'http://127.0.0.1:8000/user'
 可以看到，通过`GoFrame`框架的脚手架工具生成的项目模板，我们可以很高效、快速地完成接口开发工作，并且能自动生成接口文档，方便前后端协作。
 
 到此为止，一个使用`GoFrame`框架的`CRUD`接口项目便快速完成了。但`GoFrame`框架的优秀之处，还远不止于此，她的更多特性，等待着您的进一步探索。
-
-> 页面: https://goframe.org/quick/scaffold-api-run-and-test

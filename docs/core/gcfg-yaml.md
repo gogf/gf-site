@@ -1,3 +1,17 @@
+---
+title: "配置管理-YAML格式"
+url: "https://goframe.org/docs/core/gcfg-yaml"
+markdown_url: "https://goframe.org/docs/core/gcfg-yaml.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 配置管理"
+published: "2024-10-21"
+updated: "2024-11-13"
+description: "在GoFrame框架中使用YAML格式进行配置管理。YAML是一种便于人类读写的数据串行化格式，支持对象、数组和纯量等数据结构。文章还提供了YAML与JavaScript之间的转换示例，帮助读者更好地理解YAML格式的应用和实现。"
+keywords: ["配置管理", "YAML格式", "GoFrame", "数据串行化", "映射", "数组", "纯量", "对象", "复合结构", "JavaScript转换"]
+---
+
 # 配置管理-YAML格式
 
 ### 一、简介
@@ -364,5 +378,3 @@ YAML 允许使用两个感叹号，强制转换数据类型。
 > ```javascript
 > [ 'Steve', 'Clark', 'Brian', 'Oren', 'Steve' ]
 > ```
-
-> 页面: https://goframe.org/docs/core/gcfg-yaml

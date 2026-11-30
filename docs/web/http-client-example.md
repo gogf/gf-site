@@ -1,3 +1,17 @@
+---
+title: "HTTPClient-基本使用"
+url: "https://goframe.org/docs/web/http-client-example"
+markdown_url: "https://goframe.org/docs/web/http-client-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / HTTPClient"
+published: "2024-10-21"
+updated: "2025-10-14"
+description: "使用GoFrame框架通过基本的HTTP客户端操作来发送GET、POST、DELETE请求，并处理返回值。本文还讨论了如何使用POST方法发送JSON数据、使用多参数、map类型参数进行请求。同时，提供了*Bytes、*Content和*Var方法的简要介绍，以帮助开发者更便捷地处理HTTP请求和响应内容。"
+keywords: ["HTTP", "GoFrame", "GoFrame框架", "HTTP客户端", "GET请求", "POST请求", "JSON数据", "DELETE请求", "ghttp客户端", "网络请求"]
+---
+
 # HTTPClient-基本使用
 
 ## 基本使用
@@ -149,5 +163,3 @@ g.Client().GetVar(ctx, url).Scan(&user)
 var users []*User
 g.Client().GetVar(ctx, url).Scan(&users)
 ```
-
-> 页面: https://goframe.org/docs/web/http-client-example

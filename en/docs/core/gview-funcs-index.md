@@ -1,9 +1,22 @@
+---
+title: "Template Funcs - Intro"
+url: "https://goframe.org/en/docs/core/gview-funcs-index"
+markdown_url: "https://goframe.org/en/docs/core/gview-funcs-index.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Template Engine / 模板引擎-模板函数"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Basic functions from the Golang standard library and their improved usage in the GoFrame framework. Practical examples demonstrate how to pass parameters between different template functions and how to flexibly call functions. The usage of and, or, not, call, index functions, as well as the improved automatic type conversion for eq/ne/lt/le/gt/ge comparison functions in the GoFrame framework, are detailed."
+keywords: ["Golang", "GoFrame", "template engine", "basic functions", "logical operations", "data comparison", "parameter passing", "function call", "standard library", "template rendering"]
+---
+
 # Template Funcs - Intro
 
-**Tip**
-
+:::tip
 Below are some basic syntax and basic functions from the Golang standard library. The GoFrame framework has made necessary improvements to some basic functions.
-
+:::
 Variables can be passed between functions using the `|` symbol
 
 ```
@@ -245,5 +258,3 @@ ge  1  "2": false
 ge  2   1 : true
 ge "a" "a": true
 ```
-
-> Page: https://goframe.org/en/docs/core/gview-funcs-index

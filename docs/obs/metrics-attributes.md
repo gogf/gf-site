@@ -1,11 +1,23 @@
+---
+title: "监控告警-指标属性"
+url: "https://goframe.org/docs/obs/metrics-attributes"
+markdown_url: "https://goframe.org/docs/obs/metrics-attributes.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "服务可观测性"
+category: "服务可观测性 / 服务监控告警"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "介绍GoFrame监控告警组件中指标属性的使用，包括常量属性、变量属性和全局属性三种注入方式，通过示例演示如何结合OpenTelemetry和Prometheus实现灵活的监控和分析。"
+keywords: ["监控告警", "指标属性", "GoFrame", "常量属性", "变量属性", "全局属性", "OpenTelemetry", "Prometheus", "Meter", "指标注入"]
+---
+
 # 监控告警-指标属性
 
 指标属性用于在更上层的指标使用中进行过滤、汇总、统计等高纬度操作。在 `GoFrame` 框架的监控告警组件中，提供了3种属性注入方式： **常量属性**、 **变量属性** 和 **全局属性**。
-
-**提示**
-
+:::tip
 在 `OpenTelemetry` 中叫做指标属性（ `attributes`），但在 `Prometheus` 中叫做指标标签（ `labels`），两者是一个含义。
-
+:::
 ## 常量属性
 
 **常量属性** 是固定的一系列属性键值对，可以绑定到 `Meter` 中，也可以直接绑定到指标对象上。如果绑定到 `Meter` 上，那么 `Meter` 下所有创建的指标对象均带有该属性键值对，如果绑定到指标对象上，那么仅会在当前指标上生效。我们来看一个示例：
@@ -95,6 +107,8 @@ func main() {
 可以看到，我们通过创建 `Meter` 对象或者 `Metric` 对象时的 `MeterOption` 或 `MetricOption` 参数中的 `Attributes` 属性字段来指定常量属性。
 
 执行后，我们访问 [http://127.0.0.1:8000/metrics](http://127.0.0.1:8000/metrics) 看看结果。可以看到绑定到 `Meter` 上的常量属性在两个指标上生效了，但是在各个指标上绑定的常量属性仅在对应的指标上生效了。
+
+![](https://goframe.org/markdown/7604946c482b5592bf13db15e99486f5.png)
 
 ## 变量属性
 
@@ -199,6 +213,8 @@ func main() {
 可以看到，我们在运行通过 `Option` 参数中的 `Attributes` 属性字段来指定指标变量属性，变量属性比较灵活，相同的指标也可以使用不同的变量属性。
 
 同样的，执行后，我们访问 [http://127.0.0.1:8000/metrics](http://127.0.0.1:8000/metrics) 看看结果。
+
+![](https://goframe.org/markdown/17cd106aa40f6ca397486301bdaf16cd.png)
 
 ## 全局属性
 
@@ -313,4 +329,4 @@ func main() {
 
 同样的，执行后，我们访问 [http://127.0.0.1:8000/metrics](http://127.0.0.1:8000/metrics) 看看结果。可以看到，全局属性已经自动添加到了指标中。
 
-> 页面: https://goframe.org/docs/obs/metrics-attributes
+![](https://goframe.org/markdown/dfc79773cb999c35208fe27c98e1ab48.png)

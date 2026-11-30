@@ -1,3 +1,17 @@
+---
+title: "Data Validation - Result"
+url: "https://goframe.org/en/docs/core/gvalid-result-handling"
+markdown_url: "https://goframe.org/en/docs/core/gvalid-result-handling.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Data Validation"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using the GoFrame framework for data validation, this document describes the implementation and usage of the gvalid.Error interface. It details methods for obtaining validation error messages, including the impact of sequential and non-sequential validation. Additionally, examples show how to retrieve the first error message from validation errors, providing practical guidance for developers."
+keywords: ["GoFrame framework", "Data Validation", "Validation Results", "Error Interface", "gvalid.Error", "GoFrame v2", "Validation Methods", "Error Messages", "gerror.Current", "Sequential Validation"]
+---
+
 # Data Validation - Result
 
 ## Introduction
@@ -21,11 +35,9 @@ type Error interface {
 ```
 
 This data structure can be understood in conjunction with subsequent examples. We can obtain the raw error message data structure `map` through the `Maps()` method. However, in most cases, specific error messages can be conveniently obtained through other methods of the `Error` interface.
-
-**Tip**
-
+:::tip
 In most cases, we are not concerned with the specific failed validation rules and can use the `Error/String` method to directly return all error messages. The order of results when obtaining error messages may vary depending on whether the validation rule is sequential.
-
+:::
 **Brief Description:**
 
 The value of the validation result can be obtained through multiple validation result methods. To provide developers with a comprehensive understanding, the following details are provided:
@@ -88,9 +100,6 @@ Here, `gerror.Current(err)` is used to obtain the first validation error message
 }
 "Please enter user name"
 ```
-
-**Warning**
-
+:::warning
 It is important to note that during data validation, **sequential validation** and **non-sequential validation** exist, which will affect the result of obtaining the first error message. For details about sequential and non-sequential validation, refer to subsequent chapters.
-
-> Page: https://goframe.org/en/docs/core/gvalid-result-handling
+:::

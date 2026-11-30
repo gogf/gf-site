@@ -1,9 +1,22 @@
+---
+title: "General Codec - Methods"
+url: "https://goframe.org/en/docs/components/encoding-gjson-funcs"
+markdown_url: "https://goframe.org/en/docs/components/encoding-gjson-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Encoding & Decoding / 通用编解码-gjson"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Various methods for general encoding and decoding using the GoFrame framework, including the creation of Json objects, data access, and format conversion. Provides detailed descriptions and code examples of methods such as New, Load, Encode, and Decode, helping to understand efficient data format handling in GoFrame."
+keywords: ["GoFrame", "Json Object", "Encoding and Decoding", "gjson Methods", "GoFrame Framework", "Data Level Access", "Concurrency Safety", "NewWithTag", "Code Examples", "Content Formats"]
+---
+
 # General Codec - Methods
 
-**Tip**
-
+:::tip
 The following list of commonly used methods may be updated later than new code features. For more methods and examples, please refer to the code documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gjson](https://pkg.go.dev/github.com/gogf/gf/v2/os/gres)
-
+:::
 ### `New`
 
 - Description: `New` can create a `Json` object with any type of value `data`. However, due to data access reasons, `data` should be a `map` or `slice`, otherwise it is meaningless.
@@ -2644,5 +2657,3 @@ func ExampleJson_Dump() {
       //}
 }
 ```
-
-> Page: https://goframe.org/en/docs/components/encoding-gjson-funcs

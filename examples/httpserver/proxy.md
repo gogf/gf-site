@@ -1,4 +1,18 @@
-# 反向代理
+---
+title: "反向代理"
+url: "https://goframe.org/examples/httpserver/proxy"
+markdown_url: "https://goframe.org/examples/httpserver/proxy.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / httpserver / proxy"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "演示使用GoFrame实现反向代理服务器以进行请求转发和负载分发。本示例展示了带有目标后端服务器的反向代理设置和配置、带有头保留的HTTP请求和响应转发、自定义头操作和转换、连接池和keepalive管理、错误处理和故障转移逻辑、以及与GoFrame中间件系统集成。主要功能包括:灵活的代理配置、透明请求转发、响应流支持、自定义路由规则、负载均衡集成、生产级模式。适合构建API网关和服务代理、实现微服务路由、添加认证和限流层、实现A/B测试和金丝雀部署、以及创建开发代理服务器。"
+keywords: ["http", "服务器", "代理", "反向代理", "goframe"]
+---
+
+# HTTP 服务器代理
 
 Github Source: https://github.com/gogf/examples/tree/main/httpserver/proxy
 
@@ -36,5 +50,3 @@ Github Source: https://github.com/gogf/examples/tree/main/httpserver/proxy
 3. 测试代理:
    - 通过代理访问：http://127.0.0.1:8000/proxy/user/1
    - 直接访问后端：http://127.0.0.1:8198/user/1
-
-> 页面: https://goframe.org/examples/httpserver/proxy

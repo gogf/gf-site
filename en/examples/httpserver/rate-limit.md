@@ -1,4 +1,18 @@
-# Rate Limit
+---
+title: "Rate Limit"
+url: "https://goframe.org/en/examples/httpserver/rate-limit"
+markdown_url: "https://goframe.org/en/examples/httpserver/rate-limit.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / httpserver / rate-limit"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates rate limiting implementation in GoFrame HTTP servers for API protection and traffic control. This example showcases rate limiting middleware configuration with configurable limits, token bucket and sliding window algorithms, per-IP and per-user rate limiting strategies, custom rate limit responses and headers (X-RateLimit-*), Redis-based distributed rate limiting for scalability, and integration with GoFrame's middleware chain. Features include flexible rate limit policies, distributed rate limiting support, custom limit rules per endpoint, graceful rate limit responses, monitoring and metrics integration, and production-ready patterns. Ideal for protecting APIs from abuse and DDoS attacks, implementing fair usage policies, ensuring service stability under load, managing API quota and billing, and enabling multi-tier service levels."
+keywords: ["http", "server", "rate limit", "middleware", "goframe"]
+---
+
+# HTTP Server Rate Limit
 
 Github Source: https://github.com/gogf/examples/tree/main/httpserver/rate-limit
 
@@ -44,7 +58,7 @@ The example implements:
    ```bash
    # Normal request
    curl "http://127.0.0.1:8080/hello?name=world"
-
+   
    # To test rate limiting, send multiple requests quickly:
    for i in {1..20}; do curl "http://127.0.0.1:8080/hello?name=world"; done
    ```
@@ -68,5 +82,3 @@ Key components:
 - No persistence of rate limit state (resets on server restart)
 - Rate limit can be configured by modifying the limiter parameters
 - Consider using distributed rate limiting for production environments
-
-> Page: https://goframe.org/en/examples/httpserver/rate-limit

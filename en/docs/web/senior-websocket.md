@@ -1,3 +1,17 @@
+---
+title: "WebSocket"
+url: "https://goframe.org/en/docs/web/senior-websocket"
+markdown_url: "https://goframe.org/en/docs/web/senior-websocket.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Advanced Features"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Developing WebSocket services using the GoFrame framework, including HTML5 clients, WebSocket server, HTTPS support, and security validation. The example code demonstrates the connection and message transmission mechanism of WebSocket, and provides a detailed explanation of the communication process and data handling methods between the server and client, enabling readers to quickly get started and implement a fully functional WebSocket service."
+keywords: ["WebSocket", "GoFrame", "WebSocket Service", "GoFrame Framework", "WebSocket Development", "WebSocket Client", "HTTPS Support", "WebSocket Security", "WebSocket Connection", "GoFrame Example"]
+---
+
 # WebSocket
 
 Using the `goframe` framework for `websocket` development is quite straightforward. Below, we demonstrate the use of the `goframe` framework's `websocket` by implementing a simple `echo server` (the client is implemented using HTML5).
@@ -207,6 +221,8 @@ func main() {
 
 First, execute the example code `main.go`, then visit the page [http://127.0.0.1:8199/](http://127.0.0.1:8199/). Enter the request content and submit it, then close the program on the server side. You will see that the page echoes the submitted content and instantly displays the change in `websocket` connection status. When the server is closed, the client will instantly print out the closure message.
 
+![](https://goframe.org/markdown/670be5bdaae78e5cd183fade39dc20e7.png)
+
 ## Websocket Security Validation
 
 The `websocket` module in the `GoFrame` framework does not perform same-origin checks (`origin`), which means that websockets under these conditions allow complete cross-origin access.
@@ -255,5 +271,3 @@ func main() {
     fmt.Println(mt, string(data))
 }
 ```
-
-> Page: https://goframe.org/en/docs/web/senior-websocket

@@ -1,3 +1,17 @@
+---
+title: "模板引擎-模板配置"
+url: "https://goframe.org/docs/core/gview-config"
+markdown_url: "https://goframe.org/docs/core/gview-config.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 模板引擎"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细介绍`GoFrame`框架视图组件的配置管理功能。通过配置文件可以管理视图组件的模板文件搜索目录、默认解析文件、变量分隔符、`XSS`编码等配置项。支持单个和多个`View`对象配置，使用`g.View()`方法可自动获取对应配置。讲解了`SetConfigWithMap`方法的使用，可通过键值对设置特定配置。特别提示模板标签配置`delimiters`与模板中使用的标签必须匹配的重要注意事项。"
+keywords: ["GoFrame", "GoFrame框架", "模板引擎", "配置管理", "视图组件", "模板配置", "gview", "模板解析", "XSS编码", "单例对象"]
+---
+
 # 模板引擎-模板配置
 
 视图组件是`GoFrame`框架核心的组件之一，当然也支持非常方便的配置管理功能。
@@ -82,7 +96,7 @@ v4 := g.View()
 
 ### `SetConfigWithMap` 方法
 
-我们可以使用 `SetConfigWithMap` 方法通过 `Key-Value` 键值对来设置/修改 `View` 的特定配置，其余的配置使用默认配置即可。其中 `Key` 的名称即是 `Config` 这个 `struct` 中的属性名称，并且不区分大小写，单词间也支持使用 `-`/ `_`/ `空格` 符号连接，具体可参考 [类型转换-Struct转换](https://goframe.org/docs/core/gconv-struct.md) 章节转换规则。
+我们可以使用 `SetConfigWithMap` 方法通过 `Key-Value` 键值对来设置/修改 `View` 的特定配置，其余的配置使用默认配置即可。其中 `Key` 的名称即是 `Config` 这个 `struct` 中的属性名称，并且不区分大小写，单词间也支持使用 `-`/ `_`/ `空格` 符号连接，具体可参考 [类型转换-Struct转换](https://goframe.org/docs/core/gconv-struct) 章节转换规则。
 
 简单示例：
 
@@ -122,5 +136,3 @@ func main() {
 经常有小伙伴问，为神马我的模板解析没有生效？为神马页面上直接将我写的标签原木原样显示出来了？
 
 这个时候请检查你的配置文件中是否有设置模板标签，常见的是 `delimiters` 设置为了 `["${", "}"]`，但是模板中使用的是 `["{{", "}}"]`。
-
-> 页面: https://goframe.org/docs/core/gview-config

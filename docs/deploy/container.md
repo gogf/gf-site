@@ -1,3 +1,17 @@
+---
+title: "容器部署"
+url: "https://goframe.org/docs/deploy/container"
+markdown_url: "https://goframe.org/docs/deploy/container.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "项目部署"
+category: "项目部署"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "介绍GoFrame应用的Docker化容器部署方式，包括交叉编译Golang程序（CGO_ENABLED=0 GOOS=linux GOARCH=amd64）、基于alpine镜像构建Docker镜像（约20MB）、镜像运行与分发（Docker Hub、阿里云ACR）以及容器编排（Kubernetes、Docker Swarm）。这是云服务时代最流行且最推荐的部署方式，适用于企业级生产环境。"
+keywords: ["容器部署", "docker", "golang", "交叉编译", "静态编译", "alpine", "Dockerfile", "镜像分发", "kubernetes", "docker swarm"]
+---
+
 # 容器部署
 
 容器部署即使用 `docker` 化部署 `golang` 应用程序，这是在云服务时代最流行的部署方式，也是最推荐的部署方式。
@@ -78,5 +92,3 @@ docker run main
 
 - [https://kubernetes.io/](https://kubernetes.io/)
 - [https://docs.docker.com/swarm/](https://docs.docker.com/swarm/)
-
-> 页面: https://goframe.org/docs/deploy/container

@@ -1,3 +1,17 @@
+---
+title: "Process - Signal"
+url: "https://goframe.org/en/docs/components/os-gproc-signal"
+markdown_url: "https://goframe.org/en/docs/components/os-gproc-signal.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System / 进程管理-gproc"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using the gproc component in the GoFrame framework to implement signal listening and handling, addressing the issue of redundant signal processing logic among multiple components and the inability to exit programs smoothly. By unified signal registration and callback processing, it ensures that each component can effectively receive exit signals and perform deconstruction, making signal processing logic more rigorous."
+keywords: ["GoFrame", "signal listening", "process management", "gproc component", "GoFrame framework", "signal handling", "smooth program exit", "Go language", "signal callback", "AddSigHandler"]
+---
+
 # Process - Signal
 
 ## Introduction
@@ -147,5 +161,3 @@ MQ is shut down smoothly
 ```
 
 See the difference! All signal listening functions complete normally, and then the process exits smoothly.
-
-> Page: https://goframe.org/en/docs/components/os-gproc-signal

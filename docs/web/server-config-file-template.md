@@ -1,3 +1,17 @@
+---
+title: "服务配置-配置文件模板"
+url: "https://goframe.org/docs/web/server-config-file-template"
+markdown_url: "https://goframe.org/docs/web/server-config-file-template.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 服务配置"
+published: "2024-10-21"
+updated: "2024-11-14"
+description: "一个GoFrame框架服务配置的文件模板，详细介绍了各项配置参数，如地址监听、TLS/HTTPS配置、静态服务、Cookie和Sessions设置、日志记录等，帮助用户更好地使用和配置GoFrame HTTP Server。"
+keywords: ["GoFrame框架", "服务配置", "配置文件模板", "ServerConfig", "HTTP Server", "TLS/HTTPS", "静态文件服务", "日志配置", "Cookie配置", "Sessions配置"]
+---
+
 # 服务配置-配置文件模板
 
 所有的配置项请参考 `ServerConfig` 对象属性： [https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#ServerConfig](https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#ServerConfig)
@@ -87,5 +101,3 @@ server:
     dumpRouterMap:       true      # 是否在Server启动时打印所有的路由列表。默认为true
 
 ```
-
-> 页面: https://goframe.org/docs/web/server-config-file-template

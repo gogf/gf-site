@@ -1,11 +1,23 @@
+---
+title: "Request - Validation"
+url: "https://goframe.org/en/docs/web/request-validation"
+markdown_url: "https://goframe.org/en/docs/web/request-validation.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Request Input"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "In the GoFrame framework, request input validation is implemented for struct attributes through the v tag. In the example, we explain how to use the gvalid module for validation, how to set and parse the registered request data structure, and how to handle validation errors. We also demonstrate how to test API responses and error messages using curl. Additionally, we provide usage suggestions for different versions to improve user experience and code usability."
+keywords: ["GoFrame", "Request Validation", "GoFrame Framework", "gvalid", "Struct Validation", "Route Registration", "Request Parameters", "Error Handling", "Register Request", "Data Validation"]
+---
+
 # Request - Validation
 
-The `Request` object offers excellent request validation capabilities by binding the `v` tag to struct attributes. Since the underlying validation functionality is achieved through the `gvalid` module, for more detailed validation rules and introduction, please refer to the [Struct Validation - Example](https://goframe.org/en/docs/core/gvalid-parameter-type-struct-example.md) section.
-
-**Warning**
-
-The way of transforming request parameters to structs in the example code below applies to framework `v1`. From version `v2`, it is recommended to implement automated parameter struct transformation and validation through standard routes: [Standard Router](https://goframe.org/en/docs/web/router-registering-strict-router.md)
-
+The `Request` object offers excellent request validation capabilities by binding the `v` tag to struct attributes. Since the underlying validation functionality is achieved through the `gvalid` module, for more detailed validation rules and introduction, please refer to the [Struct Validation - Example](https://goframe.org/en/docs/core/gvalid-parameter-type-struct-example) section.
+:::warning
+The way of transforming request parameters to structs in the example code below applies to framework `v1`. From version `v2`, it is recommended to implement automated parameter struct transformation and validation through standard routes: [Standard Router](https://goframe.org/en/docs/web/router-registering-strict-router)
+:::
 ## Example 1, Basic Usage
 
 We will adjust the previous example to add the `v` validation tag.
@@ -55,11 +67,9 @@ func main() {
 ```
 
 In this example, we define two structs: `RegisterReq` for receiving parameters and `RegisterRes` for returning data. Since the API returns a `JSON` data structure, you can see that only the returned struct has the `json` tag, while the receiving struct only has the `p` tag. This is because `RegisterReq` is only used for receiving parameters and does not need to set the returned `json` tag.
-
-**Tip**
-
+:::tip
 The `p` tag is optional; by default, property name matching and conversion are performed under the **ignore special characters and case-insensitive** rules, meeting most business scenarios' needs by default.
-
+:::
 For demonstration purposes, the `RegisterReq` object is returned in the normal return result `Data` property. Since this object does not have a bound `json` tag, the returned `JSON` fields will match its property names.
 
 After executing, we use the `curl` tool to test:
@@ -76,11 +86,9 @@ $ curl "http://127.0.0.1:8199/register"
 ```
 
 ### Example 2, Validation Error Handling
-
-**Tip**
-
+:::tip
 In the latest version, only the first error is returned.
-
+:::
 As shown in the above example, when a request validation error occurs, all validation failure errors are returned, which may not be very user-friendly. When an error occurs, we can convert the validation error into a `gvalid.Error` API object and then control the error return flexibly.
 
 ```go
@@ -134,10 +142,8 @@ func main() {
 }
 ```
 
-As shown, when an error occurs, we can use the `err.(gvalid.Error)` assertion method to determine whether the error is a validation error. If so, the first validation error is returned instead of all. For more detailed error control methods, please refer to the [Data Validation - Result](https://goframe.org/en/docs/core/gvalid-result-handling.md) section.
-
-**Tip**
-
+As shown, when an error occurs, we can use the `err.(gvalid.Error)` assertion method to determine whether the error is a validation error. If so, the first validation error is returned instead of all. For more detailed error control methods, please refer to the [Data Validation - Result](https://goframe.org/en/docs/core/gvalid-result-handling) section.
+:::tip
 Moreover, we can use `gerror.Current` to obtain the first error message instead of using the assertion judgment. For example:
 
 ```go
@@ -149,7 +155,7 @@ if err := r.Parse(&req); err != nil {
     })
 }
 ```
-
+:::
 After executing, we test using the `curl` tool:
 
 ```bash
@@ -159,5 +165,3 @@ $ curl "http://127.0.0.1:8199/register"
 $ curl "http://127.0.0.1:8199/register?name=john&password1=123456&password2=1234567"
 {"code":1,"error":"Passwords do not match","data":null}
 ```
-
-> Page: https://goframe.org/en/docs/web/request-validation

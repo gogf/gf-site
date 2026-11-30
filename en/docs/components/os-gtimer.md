@@ -1,3 +1,17 @@
+---
+title: "Timer"
+url: "https://goframe.org/en/docs/components/os-gtimer"
+markdown_url: "https://goframe.org/en/docs/components/os-gtimer.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System / 定时器-gtimer"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "gtimer is a concurrent safe and high-performance timer suitable for scenarios with a large number of scheduled tasks and delayed tasks. It supports timeout control and frequency control. gtimer provides various task management methods, including adding singleton and run-once tasks, and allows customization of timer parameters."
+keywords: ["Timer", "Concurrent Safe", "High Performance", "GoFrame", "Task Scheduling", "Delayed Tasks", "Timeout Control", "Frequency Control", "Task Management", "Singleton Mode"]
+---
+
 # Timer
 
 ## Introduction
@@ -43,11 +57,9 @@ In most scenarios, the default timer can be used. When using the default timer o
    - `gf.gtimer.interval=50`: Change the default time scale to `50ms`
 2. Use environment variables
    - `GF_GTIMER_INTERVAL=50`
-
-**Warning**
-
+:::warning
 It should be noted that the shorter the default detection interval of the timer, the greater the CPU usage.
-
+:::
 ## Precautions🔥
 
 1. Since modern computers use software-implemented timers, **all timers have inaccuracies**. They will not be completely precise and may delay or even execute ahead of time, but they will not fail to execute. This is particularly noticeable in systems with large time intervals or high concurrency/high load. See the reference link: [https://github.com/golang/go/issues/14410](https://github.com/golang/go/issues/14410)
@@ -57,13 +69,11 @@ It should be noted that the shorter the default detection interval of the timer,
 
 ## Difference Between Timer and `gcron`
 
-Please refer to the section [Cron Job](https://goframe.org/en/docs/components/os-gcron-differ-with-gtimer.md)
+Please refer to the section [Cron Job](https://goframe.org/en/docs/components/os-gcron-differ-with-gtimer)
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [Timer - Usage](https://goframe.org/en/docs/components/os-gtimer-example.md)
-- [Timer - Performance](https://goframe.org/en/docs/components/os-gtimer-benchmark.md)
-
-> Page: https://goframe.org/en/docs/components/os-gtimer
+- [Timer - Usage](https://goframe.org/en/docs/components/os-gtimer-example.md): Using the timer component in the GoFrame framework, including basic usage, singleton tasks, delayed tasks, and…
+- [Timer - Performance](https://goframe.org/en/docs/components/os-gtimer-benchmark.md): Detailed information on timer performance testing using the GoFrame framework in a Linux environment. By comparing…

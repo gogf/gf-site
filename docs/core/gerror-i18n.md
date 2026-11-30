@@ -1,10 +1,24 @@
+---
+title: "错误处理-国际化支持"
+url: "https://goframe.org/docs/core/gerror-i18n"
+markdown_url: "https://goframe.org/docs/core/gerror-i18n.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 错误处理"
+published: "2026-01-27"
+updated: "2026-02-11"
+description: "详细介绍`GoFrame`框架`gerror`组件的国际化支持功能（`v2.10.0+`），通过`ITextArgs`接口分离错误消息模板和参数，实现错误信息的多语言翻译。讲解`Text()`、`Args()`方法的使用，并提供国际化处理、结构化日志记录、错误聚合等实际应用场景示例。"
+keywords: ["GoFrame", "错误处理", "国际化", "i18n", "ITextArgs", "多语言", "错误翻译", "gerror", "错误消息", "本地化"]
+---
+
 # 错误处理-国际化支持
 
 ## 基本介绍
 
-**提示**：版本支持
-
+:::tip 版本支持
 该特性从`v2.10.0`版本开始支持。
+:::
 
 在开发多语言应用时，错误消息的国际化是一个常见需求。`GoFrame`框架的`gerror`组件从`v2.10.0`版本开始，提供了`ITextArgs`接口来支持错误信息的国际化场景。
 
@@ -324,5 +338,3 @@ func main() {
 	fmt.Println(translated)
 }
 ```
-
-> 页面: https://goframe.org/docs/core/gerror-i18n

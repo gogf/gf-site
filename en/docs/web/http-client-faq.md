@@ -1,3 +1,17 @@
+---
+title: "HTTPClient - FAQ"
+url: "https://goframe.org/en/docs/web/http-client-faq"
+markdown_url: "https://goframe.org/en/docs/web/http-client-faq.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / HTTPClient"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Explain how to effectively use the gclient.Client object in the GoFrame framework to improve efficiency and reduce resource usage. Includes suggestions for reusing the gclient.Client object and how to handle illegal character issues, demonstrated with examples on setting the correct ContentType."
+keywords: ["HTTPClient", "GoFrame", "GoFrame Framework", "gclient.Client", "connection pool", "efficient", "resource usage", "short connection request", "form request", "ContentType"]
+---
+
 # HTTPClient - FAQ
 
 ## Should I preserve and reuse the created `gclient.Client` object?
@@ -37,5 +51,3 @@ curl -X POST -H "Content-Type: application/json" localhost:8000/Execute -d '{
     "Password": ""
 }'
 ```
-
-> Page: https://goframe.org/en/docs/web/http-client-faq

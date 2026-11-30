@@ -1,3 +1,17 @@
+---
+title: "Custom Rule - Registration"
+url: "https://goframe.org/en/docs/core/gvalid-custom-rules-register"
+markdown_url: "https://goframe.org/en/docs/core/gvalid-custom-rules-register.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Data Validation / 数据校验-自定义规则"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "How to perform custom rule registration and data validation under the GoFrame framework. Detailed explanation on the definition method of custom rules, parameter descriptions, and how to register global and local rules. Example code demonstrates the implementation of two common scenarios: order ID existence validation and user uniqueness validation, allowing developers to flexibly apply custom validation rule features."
+keywords: ["GoFrame", "GoFrame Framework", "Custom Rules", "Data Validation", "Rule Registration", "Global Validation Rules", "Local Validation Rules", "i18n Feature", "validation", "gvalid"]
+---
+
 # Custom Rule - Registration
 
 ## Relevant Data Structure
@@ -34,9 +48,9 @@ Brief method parameter explanation:
    - `Value` specifies the data value being validated. Note that the type is a `*gvar.Var` generic, so you can pass any type of parameter.
    - `Data` specifies the parameters passed during validation, useful when validating a `map` or `struct`, particularly in joint validation. This value is runtime input and may be `nil`.
 
-**Tip**
-
+:::tip
 Custom errors natively support `i18n` features. You only need to configure i18n translation information following `gf.gvalid.rule.custom_rule_name`. This information is automatically fetched from the i18n manager upon validation failure and passed to your registered custom validation method via the `Message` parameter.
+:::
 
 ## Global Validation Rule Registration
 
@@ -62,9 +76,9 @@ func RegisterRuleByMap(m map[string]RuleFunc) {
 
 You need to define a validation method as per `RuleFunc` type, implement the validation you need, and then use `RegisterRule` to register it in the global management of the `gvalid` module. This registration logic is generally executed during program initialization. This method will be automatically called when data validation is performed; returning `nil` indicates validation success, otherwise, a non-empty `error` type value should be returned.
 
-**Warning**
-
+:::warning
 Note: The custom rule registration methods do not support concurrent calls. You need to register it during program startup (such as in the `boot` package); dynamic registration at runtime is not possible, otherwise, it will cause concurrency safety issues.
+:::
 
 ### Example 1, Order ID Existence Validation
 
@@ -278,5 +292,3 @@ func main() {
     fmt.Println(err)
 }
 ```
-
-> Page: https://goframe.org/en/docs/core/gvalid-custom-rules-register

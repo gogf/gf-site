@@ -1,3 +1,17 @@
+---
+title: "Tracing HTTP - Data Ops"
+url: "https://goframe.org/en/docs/obs/tracing-http-example-with-database"
+markdown_url: "https://goframe.org/en/docs/obs/tracing-http-example-with-database.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Observability"
+category: "Observability / 服务链路跟踪 / 链路跟踪-HTTP示例"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "This document provides a detailed introduction on how to implement tracing in the GoFrame framework, demonstrating end-to-end tracing using OTLP through HTTP and database operation examples. The example integrates cache management, database operations, and Redis usage, allowing for viewing detailed trace information through Jaeger and analyzing tracing data across clients and servers to help developers optimize and debug the full process."
+keywords: ["GoFrame", "Tracing", "HTTP Example", "Database Operations", "Cache Management", "ORM", "Redis", "OTLP", "Trace", "Jaeger"]
+---
+
 # Tracing HTTP - Data Ops
 
 ## `HTTP+DB+Redis+Logging`
@@ -211,30 +225,46 @@ Brief explanation of the server code:
 
 1. First, the client also needs to initialize `Jaeger` via the `jaeger.Init` method.
 2. In this example, we use database and database cache features to demonstrate tracing for both `ORM` and `Redis`.
-3. At program startup, we set the adapter of the current database cache management to `redis` using the following method. For those interested in cache adapter introductions, please refer to the [Caching - Interface](https://goframe.org/en/docs/core/gcache-interface.md) section.
+3. At program startup, we set the adapter of the current database cache management to `redis` using the following method. For those interested in cache adapter introductions, please refer to the [Caching - Interface](https://goframe.org/en/docs/core/gcache-interface) section.
 
 ```go
 g.DB().GetCache().SetAdapter(gcache.NewAdapterRedis(g.Redis()))
 ```
 
 4. In `ORM` operations, the `Ctx` method needs to be used to pass the context variable to the component. The `orm` component automatically recognizes if the current context contains tracing information and enables tracing features if it does.
-5. In `ORM` operations, the `Cache` method is used here to cache query results to `redis`, and in delete operations, the `Cache` method is also used to clear the cache results in `redis`. For introductions to `ORM` cache management, please refer to [ORM Model - Query Cache](https://goframe.org/en/docs/core/gdb-chaining-query-cache.md) section.
+5. In `ORM` operations, the `Cache` method is used here to cache query results to `redis`, and in delete operations, the `Cache` method is also used to clear the cache results in `redis`. For introductions to `ORM` cache management, please refer to [ORM Model - Query Cache](https://goframe.org/en/docs/core/gdb-chaining-query-cache) section.
 
 ## View Results
 
 **Start the server:**
 
+![](https://goframe.org/markdown/da456bb3ba924d8310f8f2a730f6c883.png)
+
 **Start the client:**
+
+![](https://goframe.org/markdown/1cdc85405e6cdb92d653df295edf4672.png)
 
 View the tracing information in `Jaeger`:
 
+![](https://goframe.org/markdown/85c062f73b9254973232ec56fa76e1db.png)
+
 As you can see, this request generates a total of `14` `spans`, with `4` `spans` on the client side and `10` `spans` on the server side. Each `span` represents a trace node. However, we notice that `3` `errors` occurred. Let's click for details to see the reasons.
+
+![](https://goframe.org/markdown/14a27e50c9d458f751a4aca17cb6ecb4.png)
 
 It seems that all `redis` operations reported errors. Let's randomly click a related `redis` `span` to check the details:
 
+![](https://goframe.org/markdown/2c59e1b7feaa7094ae74bdcc987bd6a6.png)
+
 It turns out that the error was caused by the inability to connect to `redis`, causing all `orm` cache functionalities to fail. However, it didn't affect the interface logic, and all queries went through the database. This error occurred because I forgot to start the local `redis server`. I'll quickly start the local `redis server` and check the results again:
 
+![](https://goframe.org/markdown/f43bf06efa5da79a21146d9f6d93ceab.png)
+
 Now let's run the client code above again and check `jaeger`:
+
+![](https://goframe.org/markdown/4a9fdf41e5e608907176a5d3e4bfd1ff.png)
+
+![](https://goframe.org/markdown/405329a1897f8cc0c9cc28aba01505d9.png)
 
 No errors this time.
 
@@ -246,6 +276,8 @@ The `HTTP Client&Server`, `Logging` components have been introduced before, so h
 
 Let's randomly click an `ORM` trace `Span` and look at the `Attributes/Tags` information:
 
+![](https://goframe.org/markdown/dd036ffacb33f3750edce3484387fe30.png)
+
 We can see that the `span.kind` here is `internal`, which is a method internal `span` type introduced before. Many `Tags` here have been introduced before, so we'll mainly introduce database-related `Tags`:
 
 | Attribute/Tag | Description |
@@ -255,6 +287,8 @@ We can see that the `span.kind` here is `internal`, which is a method internal `
 | `db.group` | Database group name in the configuration file. |
 
 #### Events/Process
+
+![](https://goframe.org/markdown/598498f523ea992f53d3cb58fd51eb64.png)
 
 | Event/Log | Description |
 | --- | --- |
@@ -266,6 +300,8 @@ We can see that the `span.kind` here is `internal`, which is a method internal `
 
 #### Attributes/Tags
 
+![](https://goframe.org/markdown/b6acd314e55ef431966734940ea867fe.png)
+
 | Attribute/Tag | Description |
 | --- | --- |
 | `redis.host` | `Redis` connection address. |
@@ -274,10 +310,10 @@ We can see that the `span.kind` here is `internal`, which is a method internal `
 
 #### Events/Process
 
+![](https://goframe.org/markdown/34139be20f62d27fb0a16fd2edf59031.png)
+
 | Event/Log | Description |
 | --- | --- |
 | `redis.execution.command` | `Redis` execution command. |
 | `redis.execution.arguments` | `Redis` execution command arguments. |
 | `redis.execution.cost` | Execution time of the `Redis` command, measured in milliseconds (ms). |
-
-> Page: https://goframe.org/en/docs/obs/tracing-http-example-with-database

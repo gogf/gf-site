@@ -1,3 +1,17 @@
+---
+title: "Cross-Compiling"
+url: "https://goframe.org/en/docs/cli/build"
+markdown_url: "https://goframe.org/en/docs/cli/build.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Development Tools"
+category: "Development Tools"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Cross-compilation using the GoFrame framework. With the gf build command, you can quickly generate an executable file that includes information such as the current Go version, GoFrame version, Git Commit, and more. Supports specifying parameters from both the command line and configuration files, meeting the compilation needs for different operating systems and platforms, providing developers with a convenient build solution."
+keywords: ["Cross-Compile", "GoFrame", "Compile Variables", "Compilation Configuration", "Built-in Variables", "Build Information", "gf build", "Compilation Options", "Built-in Compilation", "Project Ecosystem"]
+---
+
 # Cross-Compiling
 
 ## Usage
@@ -17,7 +31,7 @@ The `build` command automatically embeds compilation variables, which users can 
 
 ## Compilation Configuration File
 
-The `build` supports specifying compilation parameters and options from both the command line and configuration file. All components and ecosystem projects of the `GoFrame` framework use the same configuration management component. For the default configuration file and usage, refer to the chapter [Configuration](https://goframe.org/en/docs/core/gcfg.md). Below is a simple configuration example for reference:
+The `build` supports specifying compilation parameters and options from both the command line and configuration file. All components and ecosystem projects of the `GoFrame` framework use the same configuration management component. For the default configuration file and usage, refer to the chapter [Configuration](https://goframe.org/en/docs/core/gcfg). Below is a simple configuration example for reference:
 
 ```yaml
 gfcli:
@@ -50,11 +64,9 @@ The definitions of configuration options are the same as the command line option
 | `varMap` |  | Custom built-in variable key-value pairs, can be obtained from the built binary through the `gbuild` package for compile information. | ```<br />gfcli:<br />  build:<br />    name:     "gf"<br />    arch:     "all"<br />    system:   "all"<br />    mod:      "none"<br />    cgo:      0<br />    varMap:<br />      k1: v1<br />      k2: v2<br />``` |
 | `exitWhenError` | `false` | Immediately stop and exit the compilation process (using `os.Exit(1)`) on errors during compilation |  |
 | `dumpEnv` | `false` | Prints the environment variable information of the current compilation environment in the terminal before each compilation |  |
-
-**Tip**
-
-The built-in variables during compilation can be obtained at runtime through the `gbuild` package [Build Information](https://goframe.org/en/docs/components/os-gbuild.md).
-
+:::tip
+The built-in variables during compilation can be obtained at runtime through the `gbuild` package [Build Information](https://goframe.org/en/docs/components/os-gbuild).
+:::
 ## Usage Example
 
 ```text
@@ -84,5 +96,3 @@ $ gf build
 2020-12-31 00:36:22.994 go build -o ./bin/windows_amd64/gf.exe main.go
 2020-12-31 00:36:25.795 done!
 ```
-
-> Page: https://goframe.org/en/docs/cli/build

@@ -1,3 +1,17 @@
+---
+title: "ORM Transactions - Isolation Levels"
+url: "https://goframe.org/en/docs/core/gdb-transaction-isolation-level"
+markdown_url: "https://goframe.org/en/docs/core/gdb-transaction-isolation-level.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM事务处理"
+published: "2025-03-17"
+updated: "2025-03-17"
+description: "A comprehensive guide to GoFrame ORM transaction isolation levels, including basic concepts, characteristics of different isolation levels, advantages and application scenarios, as well as code examples and practical use cases in GoFrame."
+keywords: ["Transaction", "Isolation Level", "ORM", "Database", "Dirty Read", "Non-repeatable Read", "Phantom Read", "Read Uncommitted", "Read Committed", "Repeatable Read", "Serializable"]
+---
+
 # ORM Transactions - Isolation Levels
 
 Transaction isolation level is an important feature of database transaction processing that defines the degree to which one transaction may be affected by other concurrent transactions. The `GoFrame ORM` component supports standard `SQL` transaction isolation levels, allowing developers to choose appropriate isolation levels based on application requirements.
@@ -199,7 +213,7 @@ err := db.TransactionWithOptions(ctx, gdb.TxOptions{
     if err != nil {
         return err
     }
-
+    
     // All operations will be automatically committed if no error is returned
     // or rolled back if an error is returned
     return nil
@@ -225,7 +239,7 @@ import (
 func main() {
     ctx := context.Background()
     db := g.DB()
-
+    
     // Transfer money from account A to account B
     err := db.TransactionWithOptions(ctx, gdb.TxOptions{
         Isolation: sql.LevelRepeatableRead, // Use Repeatable Read for financial transactions
@@ -235,12 +249,12 @@ func main() {
         if err != nil {
             return err
         }
-
+        
         // Check if account A has sufficient funds
         if balanceA.Int() < 100 {
             return fmt.Errorf("insufficient funds")
         }
-
+        
         // Deduct from account A
         _, err = tx.Model("account").Where("id", 1).Update(g.Map{
             "balance": gdb.Raw("balance - 100"),
@@ -248,7 +262,7 @@ func main() {
         if err != nil {
             return err
         }
-
+        
         // Add to account B
         _, err = tx.Model("account").Where("id", 2).Update(g.Map{
             "balance": gdb.Raw("balance + 100"),
@@ -256,7 +270,7 @@ func main() {
         if err != nil {
             return err
         }
-
+        
         // Record the transaction
         _, err = tx.Insert("transaction_log", g.Map{
             "from_account": 1,
@@ -264,15 +278,15 @@ func main() {
             "amount": 100,
             "time": gdb.Raw("NOW()"),
         })
-
+        
         return err
     })
-
+    
     if err != nil {
         fmt.Println("Transfer failed:", err)
         return
     }
-
+    
     fmt.Println("Transfer completed successfully")
 }
 ```
@@ -294,7 +308,7 @@ import (
 func main() {
     ctx := context.Background()
     db := g.DB()
-
+    
     // Process an order
     err := db.TransactionWithOptions(ctx, gdb.TxOptions{
         Isolation: sql.LevelReadCommitted, // Use Read Committed for inventory management
@@ -304,12 +318,12 @@ func main() {
         if err != nil {
             return err
         }
-
+        
         // Check if inventory is sufficient
         if inventory.Int() < 1 {
             return fmt.Errorf("product out of stock")
         }
-
+        
         // Reduce inventory
         _, err = tx.Model("product").Where("id", 101).Update(g.Map{
             "inventory": gdb.Raw("inventory - 1"),
@@ -318,7 +332,7 @@ func main() {
         if err != nil {
             return err
         }
-
+        
         // Create order
         _, err = tx.Insert("order", g.Map{
             "product_id": 101,
@@ -327,15 +341,15 @@ func main() {
             "status": "created",
             "create_time": gdb.Raw("NOW()"),
         })
-
+        
         return err
     })
-
+    
     if err != nil {
         fmt.Println("Order processing failed:", err)
         return
     }
-
+    
     fmt.Println("Order processed successfully")
 }
 ```
@@ -357,7 +371,7 @@ import (
 func main() {
     ctx := context.Background()
     db := g.DB()
-
+    
     // Generate statistical report
     err := db.TransactionWithOptions(ctx, gdb.TxOptions{
         Isolation: sql.LevelReadUncommitted, // Use Read Uncommitted for statistical analysis
@@ -367,19 +381,19 @@ func main() {
         if err != nil {
             return err
         }
-
+        
         // Get average price
         avgPrice, err := tx.Model("product").Avg("price")
         if err != nil {
             return err
         }
-
+        
         // Get product count
         count, err := tx.Model("product").Count()
         if err != nil {
             return err
         }
-
+        
         // Save report
         _, err = tx.Insert("sales_report", g.Map{
             "total_sales": sales,
@@ -387,15 +401,15 @@ func main() {
             "product_count": count,
             "create_time": gdb.Raw("NOW()"),
         })
-
+        
         return err
     })
-
+    
     if err != nil {
         fmt.Println("Report generation failed:", err)
         return
     }
-
+    
     fmt.Println("Report generated successfully")
 }
 ```
@@ -407,5 +421,3 @@ Choosing the right transaction isolation level is a balance between data consist
 - For general web applications, "Read Committed" is usually a good choice
 - For financial and order processing, "Repeatable Read" provides better data consistency guarantees
 - For extremely important financial transactions, "Serializable" can be considered, but be aware of the performance impact
-
-> Page: https://goframe.org/en/docs/core/gdb-transaction-isolation-level

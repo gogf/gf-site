@@ -1,3 +1,17 @@
+---
+title: "服务配置-配置方法"
+url: "https://goframe.org/docs/web/server-config-funcs"
+markdown_url: "https://goframe.org/docs/web/server-config-funcs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 服务配置"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架中通过SetConfig和SetConfigWithMap方法对服务器进行配置，包括配置对象ServerConfig的定义及使用Server对象进行特定配置。需要注意的是，配置项在Server执行Start后便不能再修改，以保证并发安全。"
+keywords: ["GoFrame", "GoFrame框架", "服务配置", "SetConfig", "SetConfigWithMap", "ServerConfig", "配置方法", "ghttp库", "服务器", "配置对象"]
+---
+
 # 服务配置-配置方法
 
 ## 配置对象
@@ -16,7 +30,7 @@
 
 ### `SetConfigWithMap` 方法
 
-我们可以使用 `SetConfigWithMap` 方法通过 `Key-Value` 键值对来设置/修改 `Server` 的特定配置，其余的配置使用默认配置即可。其中 `Key` 的名称即是 `ServerConfig` 这个 `struct` 中的属性名称，并且不区分大小写，单词间也支持使用 `-`/ `_`/ `空格` 符号连接，具体可参考 [类型转换-Struct转换](https://goframe.org/docs/core/gconv-struct.md) 章节。
+我们可以使用 `SetConfigWithMap` 方法通过 `Key-Value` 键值对来设置/修改 `Server` 的特定配置，其余的配置使用默认配置即可。其中 `Key` 的名称即是 `ServerConfig` 这个 `struct` 中的属性名称，并且不区分大小写，单词间也支持使用 `-`/ `_`/ `空格` 符号连接，具体可参考 [类型转换-Struct转换](https://goframe.org/docs/core/gconv-struct) 章节。
 
 简单示例：
 
@@ -50,5 +64,3 @@ s.SetConfigWithMap(g.Map{
 })
 s.Run()
 ```
-
-> 页面: https://goframe.org/docs/web/server-config-funcs

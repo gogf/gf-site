@@ -1,3 +1,17 @@
+---
+title: "RSA算法-grsa"
+url: "https://goframe.org/docs/components/crypto-grsa"
+markdown_url: "https://goframe.org/docs/components/crypto-grsa.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 加密解密"
+published: "2026-01-27"
+updated: "2026-01-27"
+description: "在GoFrame框架中使用RSA算法进行加密解密操作。grsa组件提供完整的RSA加密支持，包括密钥对生成、公钥加密、私钥解密、多种填充模式（PKCS1、OAEP）和密钥格式（PEM、DER、Base64），适用于安全数据传输和数字签名场景。"
+keywords: ["GoFrame", "GoFrame框架", "RSA算法", "加密解密", "grsa", "公钥加密", "私钥解密", "数字签名", "PKCS1", "PKCS8", "OAEP"]
+---
+
 # RSA算法-grsa
 
 ## 基本介绍
@@ -50,16 +64,16 @@ func main() {
     if err != nil {
         panic(err)
     }
-
+    
     fmt.Println("Private Key:", string(privateKey))
     fmt.Println("Public Key:", string(publicKey))
-
+    
     // 生成指定位数的PKCS#1格式密钥对
     privateKey, publicKey, err = grsa.GenerateKeyPair(4096)
     if err != nil {
         panic(err)
     }
-
+    
     // 生成PKCS#8格式密钥对
     privateKey, publicKey, err = grsa.GenerateKeyPairPKCS8(2048)
     if err != nil {
@@ -84,17 +98,17 @@ func main() {
     if err != nil {
         panic(err)
     }
-
+    
     // 要加密的数据
     plainText := []byte("Hello, GoFrame!")
-
+    
     // 使用公钥加密（自动检测密钥格式）
     cipherText, err := grsa.Encrypt(plainText, publicKey)
     if err != nil {
         panic(err)
     }
     fmt.Println("Encrypted:", cipherText)
-
+    
     // 使用私钥解密（自动检测密钥格式）
     decrypted, err := grsa.Decrypt(cipherText, privateKey)
     if err != nil {
@@ -120,17 +134,17 @@ func main() {
     if err != nil {
         panic(err)
     }
-
+    
     // 要加密的数据
     plainText := []byte("Hello, GoFrame!")
-
+    
     // 使用OAEP模式加密（推荐）
     cipherText, err := grsa.EncryptOAEP(plainText, publicKey)
     if err != nil {
         panic(err)
     }
     fmt.Println("Encrypted with OAEP:", cipherText)
-
+    
     // 使用OAEP模式解密
     decrypted, err := grsa.DecryptOAEP(cipherText, privateKey)
     if err != nil {
@@ -157,21 +171,21 @@ func main() {
     if err != nil {
         panic(err)
     }
-
+    
     // 将密钥转换为Base64格式（方便存储和传输）
     privateKeyBase64 := base64.StdEncoding.EncodeToString(privateKey)
     publicKeyBase64 := base64.StdEncoding.EncodeToString(publicKey)
-
+    
     // 要加密的数据
     plainText := []byte("Hello, GoFrame!")
-
+    
     // 使用Base64格式的公钥加密，返回Base64格式的密文
     cipherTextBase64, err := grsa.EncryptBase64(plainText, publicKeyBase64)
     if err != nil {
         panic(err)
     }
     fmt.Println("Encrypted (Base64):", cipherTextBase64)
-
+    
     // 使用Base64格式的私钥解密Base64格式的密文
     decrypted, err := grsa.DecryptBase64(cipherTextBase64, privateKeyBase64)
     if err != nil {
@@ -194,22 +208,22 @@ import (
 func main() {
     // 生成PKCS#1格式密钥对
     privateKeyPKCS1, publicKeyPKCS1, _ := grsa.GenerateKeyPair(2048)
-
+    
     // 生成PKCS#8格式密钥对
     privateKeyPKCS8, publicKeyPKCS8, _ := grsa.GenerateKeyPairPKCS8(2048)
-
+    
     plainText := []byte("Hello, GoFrame!")
-
+    
     // 使用PKCS#1格式公钥加密
     cipherText1, _ := grsa.EncryptPKCS1(plainText, publicKeyPKCS1)
     decrypted1, _ := grsa.DecryptPKCS1(cipherText1, privateKeyPKCS1)
     fmt.Println("PKCS#1:", string(decrypted1))
-
+    
     // 使用PKCS#8格式公钥加密
     cipherText2, _ := grsa.EncryptPKCS8(plainText, publicKeyPKCS8)
     decrypted2, _ := grsa.DecryptPKCS8(cipherText2, privateKeyPKCS8)
     fmt.Println("PKCS#8:", string(decrypted2))
-
+    
     // 使用PKIX格式公钥加密（标准格式）
     cipherText3, _ := grsa.EncryptPKIX(plainText, publicKeyPKCS8)
     decrypted3, _ := grsa.DecryptPKCS8(cipherText3, privateKeyPKCS8)
@@ -231,11 +245,11 @@ func main() {
     // 生成不同格式的密钥
     privateKeyPKCS1, _, _ := grsa.GenerateKeyPair(2048)
     privateKeyPKCS8, _, _ := grsa.GenerateKeyPairPKCS8(2048)
-
+    
     // 检测密钥类型
     keyType1, _ := grsa.GetPrivateKeyType(privateKeyPKCS1)
     fmt.Println("Key Type 1:", keyType1) // 输出: PKCS#1
-
+    
     keyType2, _ := grsa.GetPrivateKeyType(privateKeyPKCS8)
     fmt.Println("Key Type 2:", keyType2) // 输出: PKCS#8
 }
@@ -267,5 +281,3 @@ func main() {
 3. **密钥保护**：私钥必须妥善保管，不要硬编码在代码中
 4. **密钥轮换**：定期更换密钥对以提高安全性
 5. **证书验证**：在实际应用中，建议结合数字证书进行身份验证
-
-> 页面: https://goframe.org/docs/components/crypto-grsa

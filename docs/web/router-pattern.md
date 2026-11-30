@@ -1,3 +1,17 @@
+---
+title: "路由管理-路由规则"
+url: "https://goframe.org/docs/web/router-pattern"
+markdown_url: "https://goframe.org/docs/web/router-pattern.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 路由管理"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "GoFrame框架中强大的路由功能及其优化特性，包括命名匹配、模糊匹配和字段匹配等多种路由规则。通过示例代码展示如何使用这些规则管理和匹配不同的URL。此外，还详细讲解了如何利用精准匹配规则与动态匹配规则结合使用，以便更高效地控制路由优先级。"
+keywords: ["GoFrame", "GoFrame框架", "路由管理", "路由规则", "命名匹配规则", "模糊匹配规则", "字段匹配规则", "路由优先级", "动态路由", "路由特性"]
+---
+
 # 路由管理-路由规则
 
 `GoFrame` 框架自建了非常强大的路由功能，提供了比任何同类框架更加出色的路由特性，支持流行的命名匹配规则、模糊匹配规则及字段匹配规则，并提供了优秀的优先级管理机制。
@@ -67,11 +81,9 @@ func (s *Server) BindHandler(pattern string, handler interface{})
 ```
 
 其中 `HTTPMethod`（ `GET/PUT/POST/DELETE/PATCH/HEAD/CONNECT/OPTIONS/TRACE`）和 `@域名` 为 **非必需参数**，大部分场景下直接给定路由规则参数即可， `BindHandler` 会自动绑定 **所有的** 请求方式，如果给定 `HTTPMethod`，那么路由规则仅会在该请求方式下有效。 `@域名` 可以指定生效的域名名称，那么该路由规则仅会在该域名下生效。
-
-**提示**
-
-`BindHandler` 是最原生的路由注册方法，在大部分场景中，我们通常使用 **分组路由** 方式来管理理由，后续章节将会介绍： [路由注册-分组路由](https://goframe.org/docs/web/router-registering-group.md)。
-
+:::tip
+`BindHandler` 是最原生的路由注册方法，在大部分场景中，我们通常使用 **分组路由** 方式来管理理由，后续章节将会介绍： [路由注册-分组路由](https://goframe.org/docs/web/router-registering-group)。
+:::
 #### `handler` 参数
 
 其中的 `handler` 参数通常用于指定路由函数，我们最基础的示例都是使用函数来注册路由，一个路由函数需要满足以下定义，即只要能接收请求对象 `ghttp.Request` 即可：
@@ -337,5 +349,3 @@ score
 /src/path/del            >            /src/path/:action
 /src/path/*any           >            /src/path
 ```
-
-> 页面: https://goframe.org/docs/web/router-pattern

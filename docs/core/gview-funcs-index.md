@@ -1,9 +1,22 @@
+---
+title: "模板函数-基础函数"
+url: "https://goframe.org/docs/core/gview-funcs-index"
+markdown_url: "https://goframe.org/docs/core/gview-funcs-index.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 模板引擎 / 模板引擎-模板函数"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细讲解`Golang`标准库模板引擎的基础函数及`GoFrame`框架的改进，包括逻辑运算函数（`and`、`or`、`not`）、函数调用（`call`、`index`）、输出函数（`print`、`printf`、`println`）、URL编码函数`urlquery`以及比较函数（`eq`、`ne`、`lt`、`le`、`gt`、`ge`）。重点介绍`GoFrame`对比较函数的自动类型转换优化，支持不同类型数据的灵活比较，提升开发体验和模板处理能力。"
+keywords: ["Golang", "GoFrame", "模板引擎", "基础函数", "逻辑运算", "数据比较", "参数传递", "函数调用", "标准库", "模板渲染"]
+---
+
 # 模板函数-基础函数
 
-**提示**
-
+:::tip
 以下为`Golang`标准库的一些基础语法和基础函数，`GoFrame`框架对部分基础函数做了必要的改进。
-
+:::
 变量可以使用符号 `|` 在函数间传递
 
 ```
@@ -245,5 +258,3 @@ ge  1  "2": false
 ge  2   1 : true
 ge "a" "a": true
 ```
-
-> 页面: https://goframe.org/docs/core/gview-funcs-index

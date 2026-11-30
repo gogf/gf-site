@@ -1,3 +1,17 @@
+---
+title: "字典类型-基本使用"
+url: "https://goframe.org/docs/components/container-gmap-example"
+markdown_url: "https://goframe.org/docs/components/container-gmap-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 字典类型-gmap"
+published: "2024-10-21"
+updated: "2026-01-27"
+description: "GoFrame框架下gmap模块的基本使用方法，包括并发安全特性的开关操作，键值对的设置、查询和删除，以及数据结构的有序遍历、序列化与反序列化等内容。v2.10版本新增泛型Map支持，提供类型安全的映射操作，并支持自定义nil值检查器，并提供了详细的代码示例与执行结果。"
+keywords: ["GoFrame", "GoFrame框架", "gmap", "并发安全", "数据结构", "键值对操作", "有序遍历", "JSON序列化", "字典类型", "开关参数", "泛型Map", "KVMap", "ListKVMap", "TreeKVMap"]
+---
+
 # 字典类型-基本使用
 
 ## 泛型映射（推荐使用）
@@ -17,21 +31,21 @@ import (
 func main() {
     // 创建一个键为string，值为int的泛型哈希映射
     m := gmap.NewKVMap[string, int]()
-
+    
     // 设置键值对
     m.Set("apple", 1)
     m.Set("banana", 2)
     m.Set("orange", 3)
-
+    
     // 获取值
     if value, ok := m.Get("apple"); ok {
         fmt.Println("apple:", value) // 输出: apple: 1
     }
-
+    
     // 获取所有键值
     fmt.Println("Keys:", m.Keys())
     fmt.Println("Values:", m.Values())
-
+    
     // 遍历
     m.Iterator(func(k string, v int) bool {
         fmt.Printf("%s: %d\n", k, v)
@@ -55,18 +69,18 @@ import (
 func main() {
     // 创建有序映射
     m := gmap.NewListKVMap[string, int]()
-
+    
     // 按顺序插入
     m.Set("third", 3)
     m.Set("first", 1)
     m.Set("second", 2)
-
+    
     // 遍历会按插入顺序输出
     m.Iterator(func(k string, v int) bool {
         fmt.Printf("%s: %d\n", k, v)
         return true
     })
-
+    
     // Output:
     // third: 3
     // first: 1
@@ -90,18 +104,18 @@ import (
 func main() {
     // 创建树形映射，使用字符串比较函数
     m := gmap.NewTreeKVMap[string, int](gutil.ComparatorString)
-
+    
     // 插入数据
     m.Set("banana", 2)
     m.Set("apple", 1)
     m.Set("orange", 3)
-
+    
     // 遍历会按照键的字母序输出
     m.Iterator(func(k string, v int) bool {
         fmt.Printf("%s: %d\n", k, v)
         return true
     })
-
+    
     // Output:
     // apple: 1
     // banana: 2
@@ -111,9 +125,9 @@ func main() {
 
 ### 自定义 `nil` 值检查器
 
-**提示**
-
+:::tip
 `NilChecker` 是一个可选参数，并非必须提供。它主要用于解决`typed nil`问题，并提供更好的`nil`判断性能。在默认情况下，组件使用**反射**来判断数据是否为`nil`。
+:::
 
 对于指针类型、接口类型等，可能需要自定义 `nil` 判断逻辑。`NewKVMapWithChecker` 系列函数支持自定义 `nil` 检查器。
 
@@ -135,14 +149,14 @@ func main() {
     m := gmap.NewKVMapWithChecker[string, *User](func(u *User) bool {
         return u == nil || u.ID == 0
     })
-
+    
     m.Set("user1", &User{ID: 1, Name: "John"})
     m.Set("user2", &User{ID: 0, Name: "Invalid"}) // 会被视为nil
-
+    
     // GetOrSet在值为nil时会设置新值
     user := m.GetOrSet("user2", &User{ID: 2, Name: "Jane"})
     fmt.Printf("user2: %+v\n", user)
-
+    
     // Output:
     // user2: &{ID:2 Name:Jane}
 }
@@ -155,9 +169,9 @@ func main() {
 3. **性能优势**：减少了类型断言和反射的开销。
 4. **更好的IDE支持**：IDE能够提供更准确的代码补全和类型提示。
 
-**提示**
-
+:::tip
 推荐在新项目中使用泛型映射 `KVMap[K, V]`、`ListKVMap[K, V]` 和 `TreeKVMap[K, V]`，它们提供了更好的类型安全性和开发体验。
+:::
 
 ## 传统映射类型
 
@@ -544,5 +558,3 @@ func main() {
 ```
 map[name:john score:100]
 ```
-
-> 页面: https://goframe.org/docs/components/container-gmap-example

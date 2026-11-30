@@ -1,3 +1,17 @@
+---
+title: "服务配置管理"
+url: "https://goframe.org/docs/micro-service/config-service"
+markdown_url: "https://goframe.org/docs/micro-service/config-service.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "微服务开发"
+category: "微服务开发"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "全面介绍GoFrame框架的配置管理组件及其在微服务架构中的应用。详细讲解框架的解耦化和接口化设计，支持灵活对接多种第三方配置管理中心，包括Polaris、Apollo、Nacos、Consul等主流配置中心，以及Kubernetes ConfigMap容器编排配置。通过Polaris配置中心的完整实战示例，演示配置管理组件的启用方式、初始化配置、参数说明和使用方法。阐述包初始化的引入顺序要求、配置文件的读取机制、以及配置数据的获取和验证方法，帮助开发者实现微服务的集中化配置管理和动态配置更新能力。"
+keywords: ["GoFrame", "配置管理", "微服务", "Polaris", "Apollo", "Nacos", "Consul", "Kubernetes", "容器编排", "配置中心", "动态配置", "远程配置"]
+---
+
 # 服务配置管理
 
 ## 基本介绍
@@ -149,6 +163,10 @@ main.main()
 
 进入 [http://127.0.0.1:8080/#/login](http://127.0.0.1:8080/#/login) 默认账号 `polaris` 密码 `polaris`
 
+![](https://goframe.org/markdown/b6aa368b0594187558a778aa54a428a2.png)
+
+![](https://goframe.org/markdown/acaecb43af69ec5f149e1fbe8f74dc4b.png)
+
 ### 再次运行示例
 
 ```bash
@@ -166,5 +184,3 @@ true
 ```
 
 可以看到已经正确查询到了 `Polaris` 配置中心中的配置数据。
-
-> 页面: https://goframe.org/docs/micro-service/config-service

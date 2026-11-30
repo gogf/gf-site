@@ -1,11 +1,23 @@
+---
+title: "OpenTelemetry Tracing"
+url: "https://goframe.org/en/docs/design/tracing"
+markdown_url: "https://goframe.org/en/docs/design/tracing.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Framework Design"
+category: "Framework Design"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Link tracing is one of the key observability metrics, and the GoFrame framework excels in supporting the OpenTelemetry standard. This article explores the challenges of link tracing in project practices and how to achieve full link tracing using the GoFrame framework, ensuring standard implementation and log support. The framework's unified components and standard detection tools help enhance the stability of business projects."
+keywords: ["GoFrame", "Full Link Tracing", "OpenTelemetry", "Observability", "OTEL", "Golang", "Link Transmission", "Log Support", "Framework", "Third-party Components"]
+---
+
 # OpenTelemetry Tracing
 
 Observability is important, and there is a relatively good `OpenTelemetry` standard available. Various third-party components and vendors following this standard library will make exposing and integrating observability data much simpler. Today, we will talk about link tracing, a crucial metric of observability.
-
-**Tip**
-
+:::tip
 The `GoFrame` framework is highly forward-looking. It began to continuously focus on the `OpenTelemetry` standard during its draft phase and started supporting it when the `OTEL` standard released an `alpha` version. Currently, the `Golang` implementation of `OTEL` is stable. `GoFrame` is among the best frameworks supporting the `OTEL` standard and its implementation, implicitly providing link tracing features. Observability is also a key focus of the framework's future developments.
-
+:::
 ## I. Pain Points in Project Practices
 
 In project practices, implementing link tracing often encounters the following common pain points.
@@ -43,5 +55,3 @@ The framework provides engineering standards detection functionality via develop
 ### 5. Support for Link Transmission
 
 Link transmission also requires unified components. The most common protocols currently are `HTTP/GRPC`. Thus, the framework also provides `HTTP Client/Server` and `GRPC Client/Server` components to ensure link transmission. To enhance usability and ease of integration, complex underlying function details are abstracted, and this link transmission is **implicitly implemented** at the underlying level, making it completely transparent to the user.
-
-> Page: https://goframe.org/en/docs/design/tracing

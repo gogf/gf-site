@@ -1,4 +1,18 @@
-# Consul
+---
+title: "Consul"
+url: "https://goframe.org/en/examples/registry/consul"
+markdown_url: "https://goframe.org/en/examples/registry/consul.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / registry / consul"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates comprehensive HashiCorp Consul service registry integration with GoFrame for enterprise-grade service discovery and health monitoring. This example showcases service registration with Consul agent including health check configuration, service discovery with filtering and tag-based queries, built-in health monitoring and automatic unhealthy service removal, service metadata and versioning support, multi-datacenter service discovery, and integration with GoFrame's server and client components. Features include enterprise service registry, automatic health check execution, DNS and HTTP service discovery interfaces, load balancer integration, service mesh compatibility, and production-ready patterns. Ideal for building microservices requiring robust service discovery, implementing enterprise service mesh, ensuring service health monitoring, and enabling dynamic service registration across multiple datacenters."
+keywords: ["registry", "consul", "service discovery", "goframe"]
+---
+
+# Registry - `Consul` Integration
 
 Github Source: https://github.com/gogf/examples/tree/main/registry/consul
 
@@ -102,5 +116,3 @@ The example demonstrates:
 3. Service discovery mechanism
 4. Health check implementation
 5. Load balancing strategies
-
-> Page: https://goframe.org/en/examples/registry/consul

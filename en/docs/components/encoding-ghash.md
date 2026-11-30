@@ -1,3 +1,17 @@
+---
+title: "Classic Hash Functions"
+url: "https://goframe.org/en/docs/components/encoding-ghash"
+markdown_url: "https://goframe.org/en/docs/components/encoding-ghash.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Encoding & Decoding"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Implementation of classic hash functions in Go language, providing ways to use hash functions for uint32 and uint64 types. Through the GoFrame framework, users can implement hash functions more efficiently. The document includes detailed API documentation and benchmark results to help users optimize and understand encoding performance. Additionally, simple repeatability tests demonstrate the characteristics and performance of different hash functions."
+keywords: ["GoFrame", "GoFrame Framework", "Hash Functions", "Go Language", "ghash", "Encoding", "Benchmark", "Repeated Tests", "uint32", "uint64"]
+---
+
 # Classic Hash Functions
 
 ## Introduction
@@ -101,5 +115,3 @@ The test results are as follows:
 | `PJW64` | `2` |  |
 | `RS64` | - | 32G Memory OOM |
 | `SDBM64` | - | 32G Memory OOM |
-
-> Page: https://goframe.org/en/docs/components/encoding-ghash

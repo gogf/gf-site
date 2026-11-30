@@ -1,3 +1,17 @@
+---
+title: "ORM链式操作-Handler特性"
+url: "https://goframe.org/docs/core/gdb-chaining-handler"
+markdown_url: "https://goframe.org/docs/core/gdb-chaining-handler.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM链式操作"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架中使用ORM链式操作实现Handler特性，通过示例展示了如何复用常见的查询逻辑和分页操作，从而简化代码，提高开发效率。Handler特性允许开发者定义通用逻辑并应用于数据库模型，实现更为简洁和可维护的代码结构。"
+keywords: ["GoFrame", "GoFrame框架", "ORM链式操作", "Handler特性", "查询示例", "分页示例", "代码复用", "数据库操作", "Go语言", "gdb库"]
+---
+
 # ORM链式操作-Handler特性
 
 `Handler` 特性允许您轻松地复用常见的逻辑。
@@ -65,5 +79,3 @@ func Paginate(r *ghttp.Request) func(m *gdb.Model) *gdb.Model {
 m.Handler(Paginate(r)).Scan(&users)
 m.Handler(Paginate(r)).Scan(&articles)
 ```
-
-> 页面: https://goframe.org/docs/core/gdb-chaining-handler

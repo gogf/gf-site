@@ -1,4 +1,18 @@
-# HTTP项目示例
+---
+title: "HTTP项目示例"
+url: "https://goframe.org/examples/practices/user-http-service"
+markdown_url: "https://goframe.org/examples/practices/user-http-service.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / practices / user-http-service"
+published: "2026-02-11"
+updated: "2026-02-11"
+description: "演示基于HTTP RESTful API的用户管理服务，包含用户注册、登录、登出等功能。展示Session会话管理、中间件认证授权、OpenAPI文档生成、MySQL数据库集成、DAO模式数据访问等特性。适合学习GoFrame框架构建Web API服务和用户认证系统的开发者。"
+keywords: ["http", "用户", "服务", "crud", "mysql", "dao", "goframe", "rest api", "认证", "会话", "中间件", "swagger", "openapi", "web服务", "后端", "注册", "登录", "授权", "jwt", "用户管理", "接口文档"]
+---
+
+# 用户 HTTP 服务实践
 
 Github Source: https://github.com/gogf/examples/tree/main/practices/user-http-service
 
@@ -169,7 +183,6 @@ database:
 ```bash
 make dao
 ```
-
 
 ### 运行服务器
 
@@ -467,5 +480,3 @@ make deploy
 - 使用`Redis`或类似方式存储会话
 - 实现适当的日志记录和监控
 - 使用`JWT`令牌实现无状态认证
-
-> 页面: https://goframe.org/examples/practices/user-http-service

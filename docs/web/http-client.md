@@ -1,3 +1,17 @@
+---
+title: "HTTPClient"
+url: "https://goframe.org/docs/web/http-client"
+markdown_url: "https://goframe.org/docs/web/http-client.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / HTTPClient"
+published: "2024-10-21"
+updated: "2024-11-14"
+description: "GoFrame框架提供的强大HTTP客户端gclient组件，支持HTTP请求的便捷链式操作。客户端支持自定义请求设置及返回对象操作，并详细介绍了超时、Cookie、Header等参数的设置方法。"
+keywords: ["GoFrame", "GoFrame框架", "HTTP客户端", "gclient", "HTTP请求", "链式操作", "HTTP方法", "自定义请求", "连接池", "返回对象"]
+---
+
 # HTTPClient
 
 ## 基本介绍
@@ -15,10 +29,9 @@
 5. `*Var` 方法直接请求并获取HTTP接口结果为泛型类型便于转换。如果请求失败或者请求结果为空，会返回一个空的 `g.Var` 泛型对象，不影响转换方法调用。
 6. 可以看到，客户端的请求参数的数据参数 `data` 数据类型为 `interface{}` 类型，也就是说可以传递任意的数据类型，常见的参数数据类型为 `string`/ `map`，如果参数为 `map` 类型，参数值将会被自动 `urlencode` 编码。
 
-**注意**
-
+:::warning
 请使用给定的方法创建 `Client` 对象，而不要使用 `new(ghttp.Client)` 或者 `&ghttp.Client{}` 创建客户端对象，否则，哼哼。
-
+:::
 ## 链式操作
 
 `GoFrame` 框架的客户端支持便捷的链式操作，常用方法如下（文档方法列表可能滞后于源码，建议查看接口文档或源码 [https://pkg.go.dev/github.com/gogf/gf/v2/net/gclient](https://pkg.go.dev/github.com/gogf/gf/v2/net/gclient)）：
@@ -76,18 +89,16 @@ func (r *Response) Close() error
 
 ## 相关文档
 
-子页面：
+## 目录导航
 
-- [HTTPClient-基本使用](https://goframe.org/docs/web/http-client-example.md)
-- [HTTPClient-文件上传](https://goframe.org/docs/web/http-client-file-uploading.md)
-- [HTTPClient-自定义Cookie](https://goframe.org/docs/web/http-client-cookie.md)
-- [HTTPClient-自定义Header](https://goframe.org/docs/web/http-client-header.md)
-- [HTTPClient-自定义ContentType](https://goframe.org/docs/web/http-client-content-type.md)
-- [HTTPClient-自定义Transport](https://goframe.org/docs/web/http-client-transport.md)
-- [HTTPClient-请求信息打印](https://goframe.org/docs/web/http-client-raw-request-response.md)
-- [HTTPClient-代理Proxy设置](https://goframe.org/docs/web/http-client-proxy.md)
-- [HTTPClient-拦截器/中间件](https://goframe.org/docs/web/http-client-middleware.md)
-- [HTTPClient-常见问题](https://goframe.org/docs/web/http-client-faq.md)
-- [HTTPClient-监控指标](https://goframe.org/docs/web/http-client-metrics.md)
-
-> 页面: https://goframe.org/docs/web/http-client
+- [HTTPClient-基本使用](https://goframe.org/docs/web/http-client-example.md)：使用GoFrame框架通过基本的HTTP客户端操作来发送GET、POST、DELETE请求，并处理返回值。本文还讨论了如何使用POST方法发送JSON数据、使用多参数、map类型参数进行请求。同时，提供了*Bytes、*Content和*…
+- [HTTPClient-文件上传](https://goframe.org/docs/web/http-client-file-uploading.md)：使用GoFrame框架进行HTTP客户端文件上传，实现了方便的文件上传功能，并提供了三个主要的接口以支持单个和多个文件的上传。详细讲解了服务端及客户端的实现代码，并提供了自定义文件名称和规范路由接收上传文件的方法，适用于需要集成文件上传功…
+- [HTTPClient-自定义Cookie](https://goframe.org/docs/web/http-client-cookie.md)：在使用GoFrame框架的HTTP客户端中自定义发送给服务端的Cookie内容，主要通过SetCookie和SetCookieMap方法实现。通过简单的服务端和客户端示例展示了如何设置与接收自定义的Cookie参数，实现HTTP客户端的个…
+- [HTTPClient-自定义Header](https://goframe.org/docs/web/http-client-header.md)：通过GoFrame框架的HTTPClient功能，用户可以自定义HTTP请求的Header信息。本文介绍了如何利用SetHeader、SetHeaderMap和SetHeaderRaw等方法设置和发送Header，从而实现自定义链路跟踪信…
+- [HTTPClient-自定义ContentType](https://goframe.org/docs/web/http-client-content-type.md)：在GoFrame框架中使用HTTPClient自定义请求的ContentType。通过不同的操作方法如ContentJson和ContentXml，可以设置请求的Content-Type分别为application/json和applic…
+- [HTTPClient-自定义Transport](https://goframe.org/docs/web/http-client-transport.md)：在GoFrame框架中，通过自定义Transport实现HTTPClient的高级用法。包括使用Unix Socket进行客户端与服务端通信的方法，以及设置客户端连接池大小参数的具体实现。示例提供了大量真实代码片段，帮助开发者更好地理解并…
+- [HTTPClient-请求信息打印](https://goframe.org/docs/web/http-client-raw-request-response.md)：使用GoFrame框架中的HTTP客户端功能获取和打印HTTP请求的原始输入和输出信息。主要方法包括Raw、RawDump、RawRequest和RawResponse，适用于调试HTTP请求。示例展示了使用GoFrame框架发送POST…
+- [HTTPClient-代理Proxy设置](https://goframe.org/docs/web/http-client-proxy.md)：在GoFrame框架的HTTP客户端中设置代理服务器地址，支持http和socks5两种形式。通过SetProxy和Proxy方法，用户可以轻松配置代理，实现对外网资源的访问，包括普通调用示例和链式调用示例，帮助用户快速掌握代理功能的使用。
+- [HTTPClient-拦截器/中间件](https://goframe.org/docs/web/http-client-middleware.md)：GoFrame框架中的HTTPClient拦截器/中间件特性，可用于全局请求拦截和参数校验。通过中间件，开发者可以在请求的前置和后置阶段插入自定义逻辑，修改提交参数或返回参数，实现签名参数注入等功能，确保接口参数的安全性。
+- [HTTPClient-常见问题](https://goframe.org/docs/web/http-client-faq.md)：解释如何有效使用GoFrame框架中的gclient.Client对象，以提高效率和降低资源使用。包含gclient.Client对象复用的建议以及如何处理非法字符问题，通过示例演示设置正确的ContentType。
+- [HTTPClient-监控指标](https://goframe.org/docs/web/http-client-metrics.md)：HTTP客户端的监控指标功能，默认情况下是关闭状态，以免影响性能。它提供了多种指标供用户参考，如请求执行的时间开销、连接创建时间以及请求的字节总大小等，只有在metric特性全局开启时才会启用这些指标，帮助用户更好地进行性能分析。

@@ -1,9 +1,22 @@
+---
+title: "时间管理-时间格式"
+url: "https://goframe.org/docs/components/os-gtime-format"
+markdown_url: "https://goframe.org/docs/components/os-gtime-format.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关 / 时间管理-gtime"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "GoFrame框架中的时间管理模块，重点讲解gtime.Time对象的时间格式自定义功能。通过对比标准库time.Time的Format方法，gtime提供了Layout方法以实现标准格式日期转换，同时列出了gtime模块支持的各种时间格式语法的细节，帮助开发者高效管理与转换日期时间。"
+keywords: ["时间管理", "时间格式", "GoFrame", "gtime", "时间转换", "自定义格式", "日期格式", "时间语法", "时间戳", "时区"]
+---
+
 # 时间管理-时间格式
 
-**注意**
-
+:::warning
 注意事项： `gtime.Time` 对象通过 `Format` 方法来实现自定义格式的时间日期转换，该方法与标准库 `time.Time` 的 `Format` 方法冲突。在 `gtime.Time` 对象中，通过 `Layout` 方法实现标准库 `time.Time` 的 `Format` 格式，例如： ``t.Layout(`2006-01-02 15:04:05`)``。
-
+:::
 以下是 `gtime` 模块支持的时间格式语法列表：
 
 | 格式 | 说明 | 返回值示例 |
@@ -46,5 +59,3 @@
 | **日期** | -- | -- |
 | `c` | ISO 8601 格式的日期 | 例如：2004-02-12T15:19:21+00:00 |
 | `r` | RFC 822 格式的日期 | 例如：Thu, 21 Dec 2000 16:01:07 +0200 |
-
-> 页面: https://goframe.org/docs/components/os-gtime-format

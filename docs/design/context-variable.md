@@ -1,3 +1,17 @@
+---
+title: "Context共享变量"
+url: "https://goframe.org/docs/design/context-variable"
+markdown_url: "https://goframe.org/docs/design/context-variable.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "框架设计"
+category: "框架设计"
+published: "2024-10-21"
+updated: "2026-01-30"
+description: "通过使用GoFrame框架中的Context传递和管理上下文流程中的共享变量。在Go网络应用中，尤其是HTTP/RPC服务中，Context是传递异步IO控制和上下文变量的关键工具。通过结构化对象的共享，本文展示了如何在请求过程中实现变量传递，确保请求链路中变量的一致性和灵活性。"
+keywords: ["GoFrame", "GoFrame框架", "Context", "上下文变量", "共享变量", "异步IO", "HTTP请求", "Session管理", "用户信息", "中间件"]
+---
+
 # Context共享变量
 
 `Context` 指的是标准库的 `context.Context`，是一个接口对象，常用于 **异步 `IO` 控制** 以及 **上下文流程变量的传递**。本文将要介绍的，是如何使用 `Context` 传递流程间共享变量。
@@ -158,5 +172,3 @@ service.Context.Get(ctx).Data[key]
 
 1. 上下文变量只传递必须的链路参数数据，不要什么参数都往里面塞。特别是一些方法参数传参的数据，别往里面塞，而应当显示传递方法参数。
 2. 上下文变量仅用作运行时临时使用，不可持久化存储长期使用。例如将 `ctx` 序列化后存储到数据库，并再下一次请求中读取出来反序列化使用是错误做法。
-
-> 页面: https://goframe.org/docs/design/context-variable

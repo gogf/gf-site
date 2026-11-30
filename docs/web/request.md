@@ -1,4 +1,18 @@
-# 请求输入
+---
+title: "请求输入🔥"
+url: "https://goframe.org/docs/web/request"
+markdown_url: "https://goframe.org/docs/web/request.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 请求输入"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架中通过ghttp.Request对象实现对请求输入的处理。参数获取方式丰富，包括Get、GetQuery、GetForm等常用方法，支持多种提交类型和参数类型的自动转换。文档还探讨了参数名称大小写敏感的问题及其对API对象接受参数的影响，并提供了完整的使用示例，帮助开发者更好地理解与应用。"
+keywords: ["GoFrame", "GoFrame框架", "ghttp.Request", "参数获取", "路由参数", "GET请求", "POST请求", "请求方法", "前端开发", "后端集成"]
+---
+
+# 请求输入🔥
 
 请求输入依靠 `ghttp.Request` 对象实现， `ghttp.Request` 继承了底层的 `http.Request` 对象。 `ghttp.Request` 包含一个与当前请求对应的返回输出对象 `Response`，用于数据的返回处理。
 
@@ -16,7 +30,7 @@
 | `GetRequest` | 获取客户端提交的所有参数，按照参数优先级进行覆盖，不区分提交方式。 |
 | `Get*Struct` | 将指定提交类型的所有请求参数绑定到指定的 `struct` 对象上，注意给定的参数为对象指针。绝大部分场景中往往使用 `Parse` 方法将请求数据转换为请求对象，具体详见后续章节。 |
 | `GetBody/GetBodyString` | 获取客户端提交的原始数据，该数据是客户端写入到 `body` 中的原始数据，与 `HTTP Method` 无关，例如客户端提交 `JSON/XML` 数据格式时可以通过该方法获取原始的提交数据。 |
-| `GetJson` | 自动将原始请求信息解析为 `gjson.Json` 对象指针返回， `gjson.Json` 对象具体在 [通用编解码-gjson](https://goframe.org/docs/components/encoding-gjson.md) 章节中介绍。 |
+| `GetJson` | 自动将原始请求信息解析为 `gjson.Json` 对象指针返回， `gjson.Json` 对象具体在 [通用编解码-gjson](https://goframe.org/docs/components/encoding-gjson) 章节中介绍。 |
 | `Exit*` | 用于请求流程退出控制，详见本章后续说明。 |
 
 ## 提交方式
@@ -36,11 +50,9 @@
 ## 参数类型
 
 获取的参数方法可以对指定键名的数据进行 **自动类型转换**，例如： `http://127.0.0.1:8199/?amount=19.66`，通过 `Get(xxx).String()` 将会返回 `19.66` 的字符串类型， `Get(xxx).Float32()`/ `Get(xxx).Float64()` 将会分别返回 `float32` 和 `float64` 类型的数值 `19.66`。但是， `Get(xxx).Int()`/ `Get(xxx).Uint()` 将会返回 `19`（如果参数为 `float` 类型的字符串，将会按照 **向下取整** 进行整型转换）。
-
-**提示**
-
+:::tip
 聪明的您一定发现了，获取到的参数都是 **泛型变量**，根据该泛型变量再根据需要调用对应的方法转换为对应的数据类型。
-
+:::
 使用示例：
 
 ```go
@@ -202,15 +214,13 @@ func main() {
 
 ## 相关文档
 
-子页面：
+## 目录导航
 
-- [请求输入-参数处理](https://goframe.org/docs/web/request-parameters.md)
-- [请求输入-对象处理](https://goframe.org/docs/web/request-struct-converting.md)
-- [请求输入-请求校验](https://goframe.org/docs/web/request-validation.md)
-- [请求输入-JSON/XML](https://goframe.org/docs/web/request-json-xml-parameter.md)
-- [请求输入-默认值绑定](https://goframe.org/docs/web/request-default-value.md)
-- [请求输入-自定义参数](https://goframe.org/docs/web/request-custom-parameters.md)
-- [请求输入-Context](https://goframe.org/docs/web/request-context.md)
-- [请求输入-文件上传](https://goframe.org/docs/web/request-file-uploading.md)
-
-> 页面: https://goframe.org/docs/web/request
+- [请求输入-参数处理](https://goframe.org/docs/web/request-parameters.md)：在使用GoFrame框架构建的应用中，通过Query或Form参数实现复杂参数传递。文中详细阐述了同名参数、数组参数及Map参数的提交格式及其在服务端的解析方式，并给出相应的代码示例。建议在遇到复杂参数传递场景时，尽量使用JSON数据编码…
+- [请求输入-对象处理](https://goframe.org/docs/web/request-struct-converting.md)：该文档详细介绍了在使用GoFrame框架时如何处理请求输入的对象转换。通过将输入和输出定义为struct结构体对象，便于结构化参数的维护。文中介绍了默认和自定义的参数映射规则，以及如何通过Request对象的Parse方法进行便捷的对象转…
+- [请求输入-请求校验](https://goframe.org/docs/web/request-validation.md)：在GoFrame框架中通过v标签为结构体属性实现请求的输入校验。在示例中，我们讲解了如何使用gvalid模块进行校验，如何设置和解析注册请求的数据结构，以及在出现校验错误时如何处理，并展示了如何通过curl测试接口响应的数据和错误信息。此…
+- [请求输入-JSON/XML](https://goframe.org/docs/web/request-json-xml-parameter.md)：GoFrame框架对JSON和XML数据格式的原生支持，详细描述了如何通过GoFrame框架的Request对象来处理客户端提交的数据格式，提高开发效率。文档中包括示例代码演示如何解析和验证提交的数据，以及如何进行数据格式转换，为开发者提…
+- [请求输入-默认值绑定](https://goframe.org/docs/web/request-default-value.md)：在GoFrame框架中使用struct tag为请求输入对象的属性绑定默认值的功能。通过示例展示了如何定义参数对象并为其属性设置默认值，以及如何在服务端处理和验证请求参数。特别强调了在未提交参数时，默认值将生效，而在提交了参数（即使为空）…
+- [请求输入-自定义参数](https://goframe.org/docs/web/request-custom-parameters.md)：在GoFrame框架中设置和获取自定义请求参数。自定义变量具有最高优先级，可覆盖客户端提交的参数，适用于请求流程中的变量共享。本教程还提供实际代码示例，展示如何在中间件中使用SetParam和GetParam方法来管理请求参数。
+- [请求输入-Context](https://goframe.org/docs/web/request-context.md)：在GoFrame框架中使用Context对象处理请求流程中的上下文变量共享。通过提供必要的方法，开发者可以在请求开始时设置自定义变量，并在后续的处理中访问它们。此外，本文包含了如何集成第三方组件以增强功能的示例代码和详细步骤。
+- [请求输入-文件上传](https://goframe.org/docs/web/request-file-uploading.md)：在GoFrame框架中实现文件上传的基本步骤和方法。借助HTTPClient章节提供的信息，开发者可以深入理解和掌握如何在应用程序中处理文件上传请求，以确保在实际应用中有效地管理文件数据。

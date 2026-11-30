@@ -1,3 +1,17 @@
+---
+title: "ORM事务处理-嵌套事务"
+url: "https://goframe.org/docs/core/gdb-transaction-nested"
+markdown_url: "https://goframe.org/docs/core/gdb-transaction-nested.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM事务处理"
+published: "2024-10-21"
+updated: "2024-11-13"
+description: "使用GoFrame框架中的ORM功能来处理嵌套事务的问题。文章详细讲解了嵌套事务的基本原理、方法以及日志信息，同时给出了常规操作和闭包操作的示例，并指出可能出现的问题。最后提供了嵌套事务在工程中的参考示例，帮助开发者理解在实际项目中如何应用。"
+keywords: ["GoFrame", "GoFrame框架", "ORM", "嵌套事务", "事务处理", "数据库", "SQL", "事务保存点", "回滚", "闭包"]
+---
+
 # ORM事务处理-嵌套事务
 
 从 `GoFrame ORM` 支持数据库嵌套事务，嵌套事务在业务项目中用得比较多，特别是业务模块之间的相互调用，保证各个业务模块的数据库操作都处于一个事务中，其原理是通过传递的 `context` 上下文来隐式传递和关联同一个事务对象。需要注意的是，数据库服务往往并不支持嵌套事务，而是依靠 `ORM` 组件层通过 `Transaction Save Point` 特性实现的。同样的，我们推荐使用 `Transaction` 闭包方法来实现嵌套事务操作。为了保证文档的完整性，因此我们这里仍然从最基本的事务操作方法开始来介绍嵌套事务操作。
@@ -133,9 +147,7 @@ db.Transaction(ctx, func(ctx context.Context, tx gdb.Tx) error {
 2021-05-22 21:18:46.675 [DEBU] [  0 ms] [default] [txid:1] ROLLBACK TO SAVEPOINT `transaction0`
 2021-05-22 21:18:46.676 [DEBU] [  1 ms] [default] [txid:1] ROLLBACK
 ```
-
-**注意**
-
+:::warning
 假如 `ctx` 上下文变量没有层层传递下去，那么嵌套事务将会失败，我们来看一个错误的例子：
 
 ```go
@@ -175,7 +187,7 @@ db.Transaction(ctx, func(ctx context.Context, tx gdb.Tx) error {
 ```
 
 可以看到，第二条 `INSERT` 操作 ``INSERT INTO `user`(`id`,`name`) VALUES(2,'smith') `` 没有事务ID打印，表示没有使用到事务，那么该操作将会被真正提交到数据库执行，并不能被回滚。
-
+:::
 ## 四、 `SavePoint/RollbackTo`
 
 开发者也可以灵活使用 `Transaction Save Point` 特性，并实现自定义的 `SavePoint` 命名以及指定 `Point` 回滚操作。
@@ -308,5 +320,3 @@ func (*userService) Signup(ctx context.Context, r *model.UserServiceSignupReq) {
 ### `dao`
 
 `dao` 层的代码由 `goframe cli` 工具全自动化生成及维护即可。
-
-> 页面: https://goframe.org/docs/core/gdb-transaction-nested

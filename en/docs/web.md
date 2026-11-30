@@ -1,20 +1,32 @@
+---
+title: "WEB Service Development"
+url: "https://goframe.org/en/docs/web"
+markdown_url: "https://goframe.org/en/docs/web.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Learn how to develop WEB services using the GoFrame framework, covering all aspects from basic concepts to advanced applications. Through this guide, you will master the techniques and methods for building efficient and reliable WEB applications using the Go language."
+keywords: ["WEB Service Development", "GoFrame Framework", "WEB Applications", "Backend Development", "RESTful Services", "API Design", "Go Language", "High-Performance Servers", "Application Architecture", "Data Processing"]
+---
+
 # WEB Service Development
 
-This page is a section index:
+## Directory Index
 
-- [Getting Started](https://goframe.org/en/docs/web/start.md)
-- [Cookie](https://goframe.org/en/docs/web/cookie.md)
-- [Exception Handling](https://goframe.org/en/docs/web/panic-handling.md)
-- [Performance](https://goframe.org/en/docs/web/performance.md)
-- [FAQ](https://goframe.org/en/docs/web/faq.md)
-- [Router](https://goframe.org/en/docs/web/router.md)
-- [API Document](https://goframe.org/en/docs/web/api-document.md)
-- [Request](https://goframe.org/en/docs/web/request.md)
-- [Response](https://goframe.org/en/docs/web/response.md)
-- [Configuration](https://goframe.org/en/docs/web/server-config.md)
-- [Session](https://goframe.org/en/docs/web/session.md)
-- [HTTPClient](https://goframe.org/en/docs/web/http-client.md)
-- [Pagination](https://goframe.org/en/docs/web/paging.md)
-- [Advanced Features](https://goframe.org/en/docs/web/senior.md)
-
-> Page: https://goframe.org/en/docs/web
+- [Getting Started](https://goframe.org/en/docs/web/start.md): GoFrame framework provides a powerful WebServer, implemented by the ghttp module, covering features such as routing,…
+- **[Router 🔥](https://goframe.org/en/docs/web/router.md)** (13 docs): Route management in the GoFrame framework aims to help users gain a deeper understanding of the core concepts and…
+- **[API Document](https://goframe.org/en/docs/web/api-document.md)** (4 docs): The feature of generating automated API documentation using the GoFrame framework. The GoFrame framework supports…
+- **[Request 🔥](https://goframe.org/en/docs/web/request.md)** (9 docs): In the GoFrame framework, request input processing is implemented through the ghttp.Request object. The parameter…
+- **[Response](https://goframe.org/en/docs/web/response.md)** (8 docs): In the GoFrame framework, the HTTP Server's data return processing is handled through the ghttp.Response object and its…
+- **[Configuration](https://goframe.org/en/docs/web/server-config.md)** (4 docs): The WebServer configuration management of the GoFrame framework is very convenient, supporting configuration through…
+- [Cookie](https://goframe.org/en/docs/web/cookie.md): Use Cookie for session management in the GoFrame framework. Developers can easily get, set, and delete cookies through…
+- **[Session](https://goframe.org/en/docs/web/session.md)** (7 docs): The Session management features in the GoFrame framework, including the basic concepts of Session, the implementation…
+- [Exception Handling](https://goframe.org/en/docs/web/panic-handling.md): The strategy for handling HTTP request exceptions in the GoFrame framework. When an exception occurs during a request,…
+- **[HTTPClient](https://goframe.org/en/docs/web/http-client.md)** (12 docs): The powerful HTTP client component gclient provided by the GoFrame framework supports convenient chain operations for…
+- **[Pagination](https://goframe.org/en/docs/web/paging.md)** (6 docs): Pagination management in the GoFrame framework is mainly implemented through the gpage module. The gpage module…
+- **[Advanced Features](https://goframe.org/en/docs/web/senior.md)** (12 docs): Advanced features in the GoFrame framework, suitable for developers with some programming experience. By learning these…
+- [Performance](https://goframe.org/en/docs/web/performance.md): Performance testing of the HTTP Server component in the GoFrame framework. With its modular and low-coupling design…
+- [FAQ](https://goframe.org/en/docs/web/faq.md): Answer common questions about frequent context cancel errors on the server side when using the GoFrame framework. This…

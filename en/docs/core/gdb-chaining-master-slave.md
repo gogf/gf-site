@@ -1,3 +1,17 @@
+---
+title: "ORM Model - Master/Slave"
+url: "https://goframe.org/en/docs/core/gdb-chaining-master-slave"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-master-slave.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Implement master-slave configuration and read-write separation at the application layer using gdb in the GoFrame framework. With simple configuration, gdb can automatically switch between master and slave, significantly improving database performance and availability. This article also provides examples of using Master and Slave methods for custom node operations, helping developers better address issues related to master-slave synchronization delay and ensure data timeliness and accuracy."
+keywords: ["GoFrame", "GoFrame Framework", "gdb", "Master-Slave Switching", "Read-Write Separation", "Database Configuration", "ORM Chaining Operations", "SQL Requests", "Node Switching", "Database Load Balancing"]
+---
+
 # ORM Model - Master/Slave
 
 From the previous introduction, we know that `gdb` supports master-slave configuration and read-write separation at the application layer, and all features can be achieved through simple configuration. `gdb` will automatically switch between master and slave for SQL requests. The following is a simple master-slave configuration with one master and one slave:
@@ -34,5 +48,3 @@ Let's look at a simple example. We have an order system with high daily traffic,
    ```go
    g.Model("order").Master().Where("uid", 1000).All()
    ```
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-master-slave

@@ -1,3 +1,17 @@
+---
+title: "OpenTelemetry Provider Examples"
+url: "https://goframe.org/en/examples/observability/trace/provider"
+markdown_url: "https://goframe.org/en/examples/observability/trace/provider.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / observability / trace / provider"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates comprehensive OpenTelemetry trace provider configurations in GoFrame including gRPC and HTTP exporters with different setup patterns. This example showcases trace provider initialization and configuration, resource attribute management for service identification, sampling strategy configuration and selection, gRPC-based and HTTP-based exporter setup and comparison, span processor configuration for batch and simple processing, and provider lifecycle management. Features include flexible provider configuration patterns, resource semantic conventions, multiple sampling strategies (always, never, parent-based, ratio-based), exporter protocol selection guidance, production-ready provider setup, and enterprise deployment patterns. Ideal for understanding OpenTelemetry provider architecture, configuring production trace pipelines, selecting appropriate exporters and samplers, optimizing trace collection performance, and building scalable observability infrastructure with proper provider configuration."
+keywords: ["trace", "provider", "grpc", "http", "goframe"]
+---
+
 # OpenTelemetry Provider Examples
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/trace/provider
@@ -181,5 +195,3 @@ Both examples demonstrate:
    - Check network connectivity
    - Verify dependencies
    - Review error logs
-
-> Page: https://goframe.org/en/examples/observability/trace/provider

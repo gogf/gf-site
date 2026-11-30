@@ -1,9 +1,22 @@
+---
+title: "Getting Started"
+url: "https://goframe.org/en/docs/web/start"
+markdown_url: "https://goframe.org/en/docs/web/start.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "GoFrame framework provides a powerful WebServer, implemented by the ghttp module, covering features such as routing, session management, and caching. It supports multiple port listening, domain binding, multi-instance operation, offering easy configuration management and server graceful restart capabilities, providing modularity and flexibility support for developers and reliable HTTP and HTTPS services for users."
+keywords: ["GoFrame", "GoFrame Framework", "WebServer", "ghttp", "Router", "Multiple Port Listening", "Multi-instance Support", "Domain Binding", "Routing Features", "HTTPS Support"]
+---
+
 # Getting Started
 
-**Tip**
-
+:::tip
 `GoFrame` is a modular framework with well-developed infrastructure, where the `WebServer` module is one of the core modules. We choose `Web` service development as the entry point to the framework to make it easier for everyone to learn and understand.
-
+:::
 The `GoFrame` framework provides a very powerful `WebServer`, implemented by the `ghttp` module. It includes a rich and comprehensive set of components such as `Router`, `Cookie`, `Session`, route registration, configuration management, template engine, cache control, etc., supporting features like hot restart, hot update, multi-domain, multi-port, multi-instance, `HTTPS`, `Rewrite`, `PProf`, and more.
 
 API Documentation:
@@ -195,22 +208,20 @@ func main() {
 }
 ```
 
-This is an example of a mixed routing rule, used to display a specific class, subject, student, and corresponding action. After running, we can see the test result by visiting this address: [http://127.0.0.1:8199/class3-math/john/score](http://127.0.0.1:8199/class3-math/john/score). On the page, you can see that the routing rules are parsed one by one, and the business layer can process the corresponding business logic according to the parsed parameters. For specific route registration management, please see the subsequent [Router - Route Patterns](https://goframe.org/en/docs/web/router-pattern.md) chapter.
+This is an example of a mixed routing rule, used to display a specific class, subject, student, and corresponding action. After running, we can see the test result by visiting this address: [http://127.0.0.1:8199/class3-math/john/score](http://127.0.0.1:8199/class3-math/john/score). On the page, you can see that the routing rules are parsed one by one, and the business layer can process the corresponding business logic according to the parsed parameters. For specific route registration management, please see the subsequent [Router - Route Patterns](https://goframe.org/en/docs/web/router-pattern) chapter.
 
 ## Configuration Management
 
-The core components of `GoFrame` implement convenient configuration management features, allowing component functionality configuration through configuration file modifications. In most scenarios, we recommend using configuration files to manage component configurations. For `Server` configurations, see the [Configuration](https://goframe.org/en/docs/web/server-config.md) chapter.
+The core components of `GoFrame` implement convenient configuration management features, allowing component functionality configuration through configuration file modifications. In most scenarios, we recommend using configuration files to manage component configurations. For `Server` configurations, see the [Configuration](https://goframe.org/en/docs/web/server-config) chapter.
 
 ## Graceful Restart
 
-`Server` has built-in support for graceful restart features. Detailed introduction can be found in the [Graceful Restart](https://goframe.org/en/docs/web/senior-hot-reload.md) chapter.
+`Server` has built-in support for graceful restart features. Detailed introduction can be found in the [Graceful Restart](https://goframe.org/en/docs/web/senior-hot-reload) chapter.
 
 ## HTTPS Support
 
-`Server` supports `HTTPS` services and also supports providing `HTTP&HTTPS` services in a single process. Detailed `HTTPS` introduction can be found in the [HTTPS & TLS](https://goframe.org/en/docs/web/senior-https.md) chapter.
+`Server` supports `HTTPS` services and also supports providing `HTTP&HTTPS` services in a single process. Detailed `HTTPS` introduction can be found in the [HTTPS & TLS](https://goframe.org/en/docs/web/senior-https) chapter.
 
 ## More Features
 
 For more features and capabilities, please continue reading the subsequent chapters.
-
-> Page: https://goframe.org/en/docs/web/start

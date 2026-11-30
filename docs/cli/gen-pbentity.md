@@ -1,9 +1,22 @@
+---
+title: "数据表PB-gen pbentity"
+url: "https://goframe.org/docs/cli/gen-pbentity"
+markdown_url: "https://goframe.org/docs/cli/gen-pbentity.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "开发工具"
+category: "开发工具 / 代码生成-gen"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "GoFrame框架提供的数据表结构至protobuf文件的自动转换工具，通过gf gen pbentity命令读取数据库表结构生成对应的proto数据结构定义文件。该工具与gen dao模块生成的entity不同，pbentity主要用于gRPC服务中的数据传输实体，支持多种数据库类型，可自定义字段命名格式和JSON标签格式，提供灵活的类型映射配置，适用于需要同时提供HTTP和gRPC服务的微服务架构，实现数据库表结构与protobuf协议定义的自动同步维护。"
+keywords: ["GoFrame", "Golang实体对象", "proto数据结构", "GRPC服务", "数据库配置", "GF命令行工具", "数据表生成", "entity文件生成", "pbentity", "命名格式"]
+---
+
 # 数据表PB-gen pbentity
 
-**提示**
-
+:::tip
 该功能特性从 `v2.4` 版本开始提供。
-
+:::
 ## 基本介绍
 
 该命令用于读取配置的数据库，根据数据表生成对应的 `proto` 数据结构文件。
@@ -74,11 +87,9 @@ CONFIGURATION SUPPORT
                 type: google.protobuf.Value
                 import: google/protobuf/struct.proto
 ```
-
-**提示**
-
+:::tip
 如果使用框架推荐的项目工程脚手架，并且系统安装了 `make` 工具，也可以使用 `make pbentity` 快捷指令。
-
+:::
 参数说明：
 
 | 名称 | 默认值 | 含义 | 示例 |
@@ -86,7 +97,7 @@ CONFIGURATION SUPPORT
 | `gfcli.gen.pbentity` |  | 代码生成配置项，可以有多个配置项构成数组，支持多个数据库生成。不同的数据库可以设置不同的生成规则，例如可以生成到不同的位置或者文件。 | - |
 | `path` | `manifest/protobuf/pbentity` | 生成 `proto` 文件的存储 **目录** 地址。 | `protobuf/pbentity` |
 | `package` | 自动识别 `go.mod` | 生成的 `proto` 文件中的 `go_package` 路径，并自动识别 `package` 名称 | - |
-| `link` |  | 分为两部分，第一部分表示你连接的数据库类型 `mysql`, `postgresql` 等, 第二部分就是连接数据库的 `dsn` 信息。具体请参考 [ORM使用配置](https://goframe.org/docs/core/gdb-config.md) 章节。 | - |
+| `link` |  | 分为两部分，第一部分表示你连接的数据库类型 `mysql`, `postgresql` 等, 第二部分就是连接数据库的 `dsn` 信息。具体请参考 [ORM使用配置](https://goframe.org/docs/core/gdb-config) 章节。 | - |
 | `prefix` |  | 生成数据库对象及文件的前缀，以便区分不同数据库或者不同数据库中的相同表名，防止数据表同名覆盖。 | `order_`<br />`user_` |
 | `removePrefix` |  | 删除数据表的指定前缀名称。多个前缀以 `,` 号分隔。 | `gf_` |
 | `removeFieldPrefix` |  | 删除字段名称的指定前缀名称。多个前缀以 `,` 号分隔。 | `f_` |
@@ -137,5 +148,3 @@ paid_orders.amount:
 
 - 在 `GRPC` 服务中， `gen dao` 生成的 `entity` 数据结构无法提供给 `GRPC` 接口使用，因为 `GRPC` 的数据结构需要使用 `proto` 文件来定义。因此，在 `GRPC` 服务中就需要使用到 `gen pbentity` 中生成的 `pbentity proto` 文件。同时，在 `GRPC` 微服务开发中， `gen dao` 生成的 `entity` 已经没有具体作用。
 - 取名 `pbentity` 而不是 `entity` 的名称，是为了防止和 `gen dao` 中的 `entity` 含义冲突。
-
-> 页面: https://goframe.org/docs/cli/gen-pbentity

@@ -1,3 +1,17 @@
+---
+title: "Model Query - Operators"
+url: "https://goframe.org/en/docs/core/gdb-chaining-query-example"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-query-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作 / ORM链式操作-数据查询"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Common operation examples for ORM queries using the GoFrame framework, including IN, LIKE, MIN/MAX/AVG/SUM operations. It also introduces the use of chaining query methods like WhereIn, WhereNotIn, WhereBetween, etc., and helps understand different query strategies and parameter filtering through examples."
+keywords: ["GoFrame", "ORM Query", "Database Operations", "Chaining Queries", "Common Conditions", "Statistical Methods", "Field Uniqueness", "Query Examples", "GoFrame Framework", "Parameter Filtering"]
+---
+
 # Model Query - Operators
 
 ## `in` Query
@@ -271,5 +285,3 @@ Additionally, these methods support multiple field inputs, for example:
 // SELECT * FROM `user` WHERE (`created_at`>'2021-05-01 00:00:00') AND (`inviter` IS NULL) AND (`creator` IS NULL)
 g.Model("user").Where("created_at>?", gtime.New("2021-05-01")).WhereNull("inviter", "creator").All()
 ```
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-query-example

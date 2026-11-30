@@ -1,3 +1,17 @@
+---
+title: "Mutex"
+url: "https://goframe.org/en/docs/components/os-gmutex"
+markdown_url: "https://goframe.org/en/docs/components/os-gmutex.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System"
+published: "2024-11-24"
+updated: "2025-02-27"
+description: "The gmutex mutex in the GoFrame framework supports concurrent read/write control, similar to the standard library's sync.RWMutex. It features Try* methods and *Func methods for non-blocking lock mechanisms and specific scope lock control. Example code demonstrates its convenient usage and benchmark comparisons with standard library locks, showing its performance advantages. Suitable for concurrent programming scenarios needing efficient lock mechanisms."
+keywords: ["GoFrame Framework", "gmutex mutex", "mutex tutorial", "concurrent read/write control", "lock mechanism optimization", "TryLock method", "Func method example", "benchmark", "concurrency safety", "Go programming"]
+---
+
 # Mutex
 
 `gmutex.Mutex` mutex objects support read/write control, with functionality similar to the standard library's `sync.RWMutex`, allowing concurrent reads but not concurrent writes.
@@ -145,5 +159,3 @@ After execution, the terminal output:
 ```
 
 As you can see, using `*Func` methods for lock control in specific scopes is very convenient.
-
-> Page: https://goframe.org/en/docs/components/os-gmutex

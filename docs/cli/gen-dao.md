@@ -1,11 +1,23 @@
+---
+title: "数据规范-gen dao"
+url: "https://goframe.org/docs/cli/gen-dao"
+markdown_url: "https://goframe.org/docs/cli/gen-dao.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "开发工具"
+category: "开发工具 / 代码生成-gen"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "GoFrame框架的gf gen dao命令用于自动生成dao数据访问对象、do数据转化模型和entity实体数据模型的Go代码文件。该命令是框架工程规范落地的关键工具，支持通过命令行参数或配置文件管理生成规则，适用于MySQL、PostgreSQL、SQLite等多种数据库类型，支持表名通配符匹配、自定义类型映射、分表规则等高级功能，可显著提高数据层代码的开发效率和规范性。"
+keywords: ["GoFrame", "gen dao", "数据访问对象", "数据转化模型", "Go代码生成", "配置文件管理", "命令行工具", "数据库连接", "ORM配置", "项目工程规范"]
+---
+
 # 数据规范-gen dao
 
 `gen dao` 命令是 `CLI` 中最频繁使用、也是框架工程规范能否准确落地的关键命令。该命令用于生成 `dao`（数据访问对象）、`do`（数据转化模型）及 `entity`（实体数据模型）的 Go 代码文件。由于该命令的参数、选项较多，推荐使用配置文件来管理生成规则。
-
-**提示**
-
-关于框架项目工程规范介绍请查看 [代码分层设计](https://goframe.org/docs/design/project-layer.md) 章节。
-
+:::tip
+关于框架项目工程规范介绍请查看 [代码分层设计](https://goframe.org/docs/design/project-layer) 章节。
+:::
 ## 使用方式
 
 大部分场景下，进入项目根目录执行 `gf gen dao` 即可。以下为命令行帮助信息：
@@ -18,11 +30,11 @@ USAGE
 OPTION
     -p, --path                  directory path for generated files (default: "internal")
     -l, --link                  database configuration, the same as the ORM configuration of GoFrame
-    -t, --tables                generate models only for given tables, multiple table names separated with ','
-    -x, --tablesEx              generate models excluding given tables, multiple table names separated with ','
-    -sp, --shardingPattern      sharding pattern for table name, e.g. "users_?" will be replace tables "users_001,
+    -t, --tables                generate models only for given tables, multiple table names separated with ','        
+    -x, --tablesEx              generate models excluding given tables, multiple table names separated with ','       
+    -sp, --shardingPattern      sharding pattern for table name, e.g. "users_?" will be replace tables "users_001,    
                                 users_002,..." to "users" dao
-    -g, --group                 specifying the configuration group name of database for generated ORM instance,
+    -g, --group                 specifying the configuration group name of database for generated ORM instance,       
                                 it's not necessary and the default value is "default" (default: "default")
     -f, --prefix                add prefix for all table of specified link/database tables
     -r, --removePrefix          remove specified prefix of the table, multiple prefix separated with ','
@@ -39,8 +51,8 @@ OPTION
                                 | KebabScreaming  | ANY-KIND-OF-STRING | (default: "CamelLower")
     -i, --importPrefix          custom import prefix for generated go files
     -d, --daoPath               directory path for storing generated dao files under path (default: "dao")
-    -tp, --tablePath            directory path for storing generated table files under path (default: "table")
-    -o, --doPath                directory path for storing generated do files under path (default: "model/do")
+    -tp, --tablePath            directory path for storing generated table files under path (default: "table")        
+    -o, --doPath                directory path for storing generated do files under path (default: "model/do")        
     -e, --entityPath            directory path for storing generated entity files under path (default: "model/entity")
     -t0, --tplDaoTablePath      template file path for dao table file
     -t1, --tplDaoIndexPath      template file path for dao index file
@@ -49,7 +61,7 @@ OPTION
     -t4, --tplDaoEntityPath     template file path for dao entity file
     -s, --stdTime               use time.Time from stdlib instead of gtime.Time for generated time/date fields of tables
     -w, --withTime              add created time for auto produced go files
-    -n, --gJsonSupport          use gJsonSupport to use *gjson.Json instead of string for generated json fields of
+    -n, --gJsonSupport          use gJsonSupport to use *gjson.Json instead of string for generated json fields of    
                                 tables
     -v, --overwriteDao          overwrite all dao files both inside/outside internal folder
     -c, --descriptionTag        add comment to description tag for each field
@@ -57,7 +69,7 @@ OPTION
     -m, --noModelComment        no model comment will be added for each field
     -a, --clear                 delete all generated go files that do not exist in database
     -gt, --genTable             generate table files
-    -y, --typeMapping           custom local type mapping for generated struct attributes relevant to fields of table
+    -y, --typeMapping           custom local type mapping for generated struct attributes relevant to fields of table 
     -fm, --fieldMapping         custom local type mapping for generated struct attributes relevant to specific fields of
                                 table
     -/--genItems
@@ -72,7 +84,7 @@ EXAMPLE
 CONFIGURATION SUPPORT
     Options are also supported by configuration file.
     It's suggested using configuration file instead of command line arguments making producing.
-    The configuration node name is "gfcli.gen.dao", which also supports multiple databases, for example(config.yaml):
+    The configuration node name is "gfcli.gen.dao", which also supports multiple databases, for example(config.yaml): 
     gfcli:
       gen:
         dao:
@@ -94,11 +106,9 @@ CONFIGURATION SUPPORT
               type:   decimal.Decimal
               import: github.com/shopspring/decimal
 ```
-
-**提示**
-
+:::tip
 如果使用框架推荐的项目工程脚手架，并且系统安装了 `make` 工具，也可以使用 `make dao` 快捷指令。
-
+:::
 ## 配置示例
 
 文件配置示例：
@@ -125,7 +135,7 @@ gfcli:
 | 名称 | 默认值 | 含义 | 示例 |
 | --- | --- | --- | --- |
 | `gfcli.gen.dao` |  | `dao` 代码生成配置项，可以有多个配置项构成数组，支持多个数据库生成。不同的数据库可以设置不同的生成规则，例如可以生成到不同的位置或者文件。 | - |
-| `link`|  | **必须参数**。分为两部分，第一部分表示你连接的数据库类型 `mysql`, `postgresql` 等, 第二部分就是连接数据库的 `dsn` 信息。具体请参考 [ORM使用配置](https://goframe.org/docs/core/gdb-config.md) 章节。 | - |
+| `link`|  | **必须参数**。分为两部分，第一部分表示你连接的数据库类型 `mysql`, `postgresql` 等, 第二部分就是连接数据库的 `dsn` 信息。具体请参考 [ORM使用配置](https://goframe.org/docs/core/gdb-config) 章节。 | - |
 | `path` | `internal` | 生成 `dao` 和 `model` 文件的存储 **目录** 地址。 | `./app` |
 | `group` | `default` | 在数据库配置中的数据库分组名称。只能配置一个名称。数据库在配置文件中的分组名称往往确定之后便不再修改。 | `default`<br />`order`<br />`user` |
 | `prefix` |  | 生成数据库对象及文件的前缀，以便区分不同数据库或者不同数据库中的相同表名，防止数据表同名覆盖。 | `order_`<br />`user_` |
@@ -153,8 +163,8 @@ gfcli:
 | `tplDaoEntityPath` |  | 自定义 `Entity` 代码生成模板文件路径，使用该参数请参考源码 |  |
 | `tplDaoTablePath` |  | 自定义 `Table` 代码生成模板文件路径，使用该参数请参考源码 |  |
 | `typeMapping` |  | **从版本v2.5开始支持**。用于自定义数据表字段类型到生成的Go文件中对应属性类型映射。 |  |
-| `fieldMapping` |   | **从版本v2.8开始支持**。用于自定义数据表具体字段到生成的Go文件中对应属性类型映射。|    |
-| `shardingPattern` |   | **从版本v2.9开始支持**。用于自定义数据表分表规则。|    |
+| `fieldMapping` |   | **从版本v2.8开始支持**。用于自定义数据表具体字段到生成的Go文件中对应属性类型映射。|    | 
+| `shardingPattern` |   | **从版本v2.9开始支持**。用于自定义数据表分表规则。|    | 
 | `genTable` | `false` | **从版本v2.9.5开始支持**。用于控制是否生成数据库表字段定义文件。 每个表会生成一个对应的 `Go` 文件，文件中包含了该表所有字段的详细定义，如字段名、类型、索引、是否为空等信息。这些生成的文件主要用于 `gdb` 内部理解表结构，每张表都有一个 `SetXxxTableFields` 函数，可以将表字段定义注册到数据库实例中| `true` |
 
 ### 参数：`tables`
@@ -361,7 +371,7 @@ gendao:
 1. 分片表必须具有相同的表结构。
 2. 分片标识符可以是数字、日期或其他格式，只要能用`?`通配符匹配即可。
 3. 生成的`DAO`代码会自动包含所有匹配的分片表，如果后续添加新的分片表，需要重新生成`DAO`代码。
-4. 你需要在生成的`DAO`文件中，为每个分片表添加`Sharding`方法，用于指定分表规则，具体请参考章节：[ORM分库分表-分表特性](https://goframe.org/docs/core/gdb-sharding-table.md)。
+4. 你需要在生成的`DAO`文件中，为每个分片表添加`Sharding`方法，用于指定分表规则，具体请参考章节：[ORM分库分表-分表特性](https://goframe.org/docs/core/gdb-sharding-table)。
 
 ### 参数：`genTable`
 
@@ -471,12 +481,14 @@ func SetUserTableFields(ctx context.Context, db gdb.DB, schema ...string) error 
 
 仓库地址： [https://github.com/gogf/focus-single](https://github.com/gogf/focus-single)
 
+![](https://goframe.org/markdown/a02af38b70bb31224361565570e40789.png)
+
 1、以下 `3` 个目录的文件由 `dao` 命令生成：
 
 | 路径 | 说明 | 详细介绍 |
 | --- | --- | --- |
 | `/internal/dao` | 数据操作对象 | 通过对象方式访问底层数据源，底层基于 `ORM` 组件实现。往往需要结合 `entity` 和 `do` 共同使用。该目录下的文件开发者可扩展修改。 |
-| `/internal/model/do` | 数据转换模型 | 数据转换模型用于业务模型到数据模型的转换，由工具维护，用户不能修改。工具每次生成代码文件将会覆盖该目录。关于 `do` 文件的介绍请参考：<br />- [数据模型与业务模型](https://goframe.org/docs/design/project-models.md)<br />- [DAO-工程痛点及改进](https://goframe.org/docs/design/project-dao-improvement.md)<br />- [利用指针属性和do对象实现灵活的修改接口](https://goframe.org/docs/core/gdb-practice-using-pointer-and-do-for-update-api.md) |
+| `/internal/model/do` | 数据转换模型 | 数据转换模型用于业务模型到数据模型的转换，由工具维护，用户不能修改。工具每次生成代码文件将会覆盖该目录。关于 `do` 文件的介绍请参考：<br />- [数据模型与业务模型](https://goframe.org/docs/design/project-models)<br />- [DAO-工程痛点及改进](https://goframe.org/docs/design/project-dao-improvement)<br />- [利用指针属性和do对象实现灵活的修改接口](https://goframe.org/docs/core/gdb-practice-using-pointer-and-do-for-update-api) |
 | `/internal/model/entity` | 数据模型 | 数据模型由工具维护，用户不能修改。工具每次生成代码文件将会覆盖该目录。 |
 
 2、 `model` 中的模型分为两类： **数据模型** 和 **业务模型**。
@@ -487,11 +499,15 @@ func SetUserTableFields(ctx context.Context, db gdb.DB, schema ...string) error 
 
 3、 `dao` 中的文件按照数据表名称进行命名，一个数据表一个文件及其一个对应的 `DAO` 对象。操作数据表即是通过 `DAO` 对象以及相关操作方法实现。 `dao` 操作采用规范化设计，必须传递 `ctx` 参数，并在生成的代码中必须通过 `Ctx` 或者 `Transaction` 方法创建对象来链式操作数据表。
 
+![](https://goframe.org/markdown/f0da330685c6cfd82ba1c0254dfdbe39.png)
+
 ## 注意事项
 
 ### 需要手动编译的数据库类型
 
 `gen dao` 命令涉及到数据访问相关代码生成时，默认支持常用的若干类型数据库。如果需要 `Oracle` 数据库类型支持，需要开发者自己修改源码文件后自行本地手动编译生成 `CLI` 工具随后安装，因为这两个数据库的驱动需要 `CGO` 支持，无法预编译生成给大家直接使用。
+
+![](https://goframe.org/markdown/7f849959c13d224393b93d6b371e8ae0.png)
 
 ### 关于 `bool` 类型对应的数据表字段
 
@@ -500,6 +516,8 @@ func SetUserTableFields(ctx context.Context, db gdb.DB, schema ...string) error 
 
 例如，表字段：
 
+![](https://goframe.org/markdown/50992d00a792555d2946d294975e9ec4.png)
+
 生成的属性：
 
-> 页面: https://goframe.org/docs/cli/gen-dao
+![](https://goframe.org/markdown/4bb766d64e607a33c1a6fbf20c742924.png)

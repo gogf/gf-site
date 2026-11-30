@@ -1,9 +1,22 @@
+---
+title: "ORM链式操作-更新删除"
+url: "https://goframe.org/docs/core/gdb-chaining-update-delete"
+markdown_url: "https://goframe.org/docs/core/gdb-chaining-update-delete.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM链式操作"
+published: "2024-10-21"
+updated: "2024-11-13"
+description: "在GoFrame框架中进行ORM链式操作的数据更新和删除。详细阐述了使用Update和Delete方法时需要结合Where条件的重要性。此外，还探讨了通过Counter参数实现字段数值增减的特性，以及使用Increment和Decrement方法对字段进行自增自减的操作。同时，还讲解了嵌入原生SQL语句的技巧和实现软删除的方式，以确保数据处理的灵活性和安全性。"
+keywords: ["GoFrame", "GoFrame框架", "ORM链式操作", "数据更新", "数据删除", "Counter特性", "自增操作", "自减操作", "RawSQL", "软删除"]
+---
+
 # ORM链式操作-更新删除
 
-**注意**
-
+:::warning
 为安全性保证、防止误操作， `Update` 及 `Delete` 方法必须带有 `Where` 条件才能提交执行，否则将会错误返回，错误信息如： `there should be WHERE condition statement for XXX operation`。 `goframe` 是一款用于企业生产级别的框架，各个模块设计严谨，工程实践的细节处理得比较好。
-
+:::
 ## `Update` 更新方法
 
 `Update` 用于数据的更新，往往需要结合 `Data` 及 `Where` 方法共同使用。 `Data` 方法用于指定需要更新的数据， `Where` 方法用于指定更新的条件范围。同时， `Update` 方法也支持直接给定数据和条件参数。
@@ -99,7 +112,7 @@ g.Model("article").Where("id", 1).Decrement("views", 10000)
 
 ## `RawSQL` 语句嵌入
 
-`gdb.Raw` 是字符串类型，该类型的参数将会直接作为 `SQL` 片段嵌入到提交到底层的 `SQL` 语句中，不会被自动转换为字符串参数类型、也不会被当做预处理参数。更详细的介绍请参考章节： [ORM高级特性-RawSQL](https://goframe.org/docs/core/gdb-senior-raw-sql.md)。例如：
+`gdb.Raw` 是字符串类型，该类型的参数将会直接作为 `SQL` 片段嵌入到提交到底层的 `SQL` 语句中，不会被自动转换为字符串参数类型、也不会被当做预处理参数。更详细的介绍请参考章节： [ORM高级特性-RawSQL](https://goframe.org/docs/core/gdb-senior-raw-sql)。例如：
 
 ```go
 // UPDATE `user` SET login_count='login_count+1',update_time='now()' WHERE id=1
@@ -144,6 +157,4 @@ g.Model("user").Delete("score < ", 60)
 
 ## 软删除特性
 
-软删除特性请查看章节： [ORM链式操作-时间维护](https://goframe.org/docs/core/gdb-chaining-soft-time.md)
-
-> 页面: https://goframe.org/docs/core/gdb-chaining-update-delete
+软删除特性请查看章节： [ORM链式操作-时间维护](https://goframe.org/docs/core/gdb-chaining-soft-time)

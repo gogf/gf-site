@@ -1,3 +1,17 @@
+---
+title: "HTTPS & TLS"
+url: "https://goframe.org/docs/web/senior-https"
+markdown_url: "https://goframe.org/docs/web/senior-https.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 高级特性"
+published: "2024-10-21"
+updated: "2025-03-17"
+description: "使用GoFrame框架构建HTTPS服务，包括准备工作、示例代码以及通过Let’s Encrypt获取免费SSL证书的方法。同时，还探讨了如何在同一WebServer下同时支持HTTP和HTTPS访问协议的方法，确保您的应用更安全。"
+keywords: ["GoFrame", "HTTPS", "TLS", "WebServer", "Certbot", "Let’s Encrypt", "SSL证书", "ghttp", "自动续期", "证书生成"]
+---
+
 # HTTPS & TLS
 
 ## HTTPS服务
@@ -31,7 +45,6 @@
     ```shell
     openssl rsa -in server.key -out server.key.public
     ```
-
 
 `openssl` 支持的算法以及命令参数比较多，如果想要深入了解请使用 `man openssl` 命令进行查看。本次示例中，本地环境（`Ubuntu`）使用命令生成相关秘钥、公钥、证书文件的流程如下：
 
@@ -98,9 +111,15 @@ func main() {
 
 可以看到，我们直接将之前生成的证书和秘钥文件地址传递给 `EnableHTTPS` 即可，通过 `s.SetPort(8199)` 设置HTTPS的服务端口，当然我们也可以通过 `s.SetHTTPSPort(8199)` 来实现，在单一服务下两者没有区别，当 `WebServer` 需要同时支持 `HTTP` 和 `HTTPS` 服务的时候，两者的作用就不同了，这个特性我们会在后面介绍。随后我们访问页面 [https://127.0.0.1:8199/](https://127.0.0.1:8199/) 来看一下效果：
 
+![](https://goframe.org/markdown/5dc4bd89fa1808fd5bd803fbb51d8436.png)
+
 可以看到浏览器有提示信息，主要是因为我们生成的证书为私有的，非第三方授信企业提供的。浏览器大多会自带一些第三方授信的HTTPS证书机构，这些机构提供的HTTPS证书被浏览器认为是权威的、可信的，才不会出现该提示信息。一般这种第三方权威机构授信证书价格在每年几千到几万人民币不等，感兴趣的朋友可在搜索引擎上了解下。
 
+![](https://goframe.org/markdown/cf2c20d3a4af3e5f3efe850b5fa89bc1.png)
+
 我们这里直接点击 `Advanced`，然后点击 `Proceed to 127.0.0.1 (unsafe)`，最终可以看到页面输出预期的结果：
+
+![](https://goframe.org/markdown/725593f084b193851698d89a35a2bc40.png)
 
 ## `HTTPS` 与 `HTTP` 支持
 
@@ -264,5 +283,3 @@ certbot renew
 0 3 * * * service nginx stop && certbot renew --quiet --renew-hook "service nginx start"
 5 3 * * * service nginx start
 ```
-
-> 页面: https://goframe.org/docs/web/senior-https

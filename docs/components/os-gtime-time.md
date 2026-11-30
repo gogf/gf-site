@@ -1,3 +1,17 @@
+---
+title: "时间管理-时间对象"
+url: "https://goframe.org/docs/components/os-gtime-time"
+markdown_url: "https://goframe.org/docs/components/os-gtime-time.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关 / 时间管理-gtime"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "通过GoFrame创建和管理时间对象，包括通过标准库time.Time对象、Unix时间戳、时间字符串等创建gtime.Time对象的方法。同时讲解了如何使用自定义和标准库格式对时间进行格式化，并展示了时间对象的链式操作示例，帮助开发者更高效地处理时间数据。"
+keywords: ["时间管理", "时间对象", "GoFrame", "时间戳", "格式化", "标准库", "自定义时间", "时间字符串", "链式操作", "gtime"]
+---
+
 # 时间管理-时间对象
 
 ## 时间对象
@@ -157,5 +171,3 @@ func main() {
 ```
 
 该示例比较简单，便不多赘述。
-
-> 页面: https://goframe.org/docs/components/os-gtime-time

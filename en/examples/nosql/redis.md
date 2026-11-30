@@ -1,4 +1,18 @@
-# Redis
+---
+title: "Redis"
+url: "https://goframe.org/en/examples/nosql/redis"
+markdown_url: "https://goframe.org/en/examples/nosql/redis.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / nosql / redis"
+published: "2025-01-24"
+updated: "2026-02-11"
+description: "Demonstrates comprehensive Redis integration with GoFrame for caching, session storage, and data persistence. This example showcases Redis connection setup and configuration with GoFrame's redis component, basic operations including GET/SET/DEL, data structure operations (strings, hashes, lists, sets, sorted sets), TTL and expiration management, pipeline and transaction support, pub/sub messaging patterns, and connection pooling configuration. Features include simple and cluster mode support, automatic connection management, error handling and retry logic, integration with GoFrame's cache component, serialization and deserialization helpers, and production-ready patterns. Ideal for implementing application caching, session management, rate limiting, distributed locks, real-time messaging, and high-performance data storage in microservices architectures."
+keywords: ["nosql", "redis", "cache", "database", "goframe"]
+---
+
+# GoFrame Redis Example
 
 Github Source: https://github.com/gogf/examples/tree/main/nosql/redis
 
@@ -90,5 +104,3 @@ For more advanced `Redis` usage, please refer to the third-party package [github
 - The example uses `go-redis/v9` client
 - All operations are performed with context for proper cancellation and timeout handling
 - The code includes proper error handling and logging
-
-> Page: https://goframe.org/en/examples/nosql/redis

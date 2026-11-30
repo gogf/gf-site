@@ -1,9 +1,22 @@
+---
+title: "Resource - Methods"
+url: "https://goframe.org/en/docs/core/gres-funcs"
+markdown_url: "https://goframe.org/en/docs/core/gres-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Resource Management"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Methods for resource management in the GoFrame framework, including how to add resources, load resource files, get specified path files, check if resources exist, scan files in directories, and provide relevant example code for understanding and usage."
+keywords: ["GoFrame", "Resource Management", "Method Introduction", "Add", "Load", "Get", "GetWithIndex", "GetContent", "Contains", "ScanDir"]
+---
+
 # Resource - Methods
 
-**Tip**
-
+:::tip
 The following is a list of common methods. Documentation updates may lag behind new code features; please refer to the code documentation for more methods and examples: [https://pkg.go.dev/github.com/gogf/gf/v2/os/gres](https://pkg.go.dev/github.com/gogf/gf/v2/os/gres)
-
+:::
 ## Add
 
 - Description: `Add` decompresses and adds `content` to the default resource object. `prefix` is an optional parameter that indicates the prefix for each file stored in the current resource object.
@@ -320,5 +333,3 @@ func main() {
       gres.Dump()
 }
 ```
-
-> Page: https://goframe.org/en/docs/core/gres-funcs

@@ -1,3 +1,17 @@
+---
+title: "请求输入-默认值绑定"
+url: "https://goframe.org/docs/web/request-default-value"
+markdown_url: "https://goframe.org/docs/web/request-default-value.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 请求输入"
+published: "2024-10-21"
+updated: "2024-11-13"
+description: "在GoFrame框架中使用struct tag为请求输入对象的属性绑定默认值的功能。通过示例展示了如何定义参数对象并为其属性设置默认值，以及如何在服务端处理和验证请求参数。特别强调了在未提交参数时，默认值将生效，而在提交了参数（即使为空）的情况下，默认值将被忽略。同时提供了一些关于默认值参数绑定的注意事项建议。"
+keywords: ["GoFrame", "GoFrame框架", "请求输入", "默认值绑定", "struct tag", "参数对象", "分页", "服务端", "中间件", "ghttp"]
+---
+
 # 请求输入-默认值绑定
 
 从 `v1.15` 版本开始， `Request` 请求对象支持通过 `struct tag` 的方式为输入对象的属性绑定默认值。默认值的 `struct tag` 名称为 `d`(也可以使用 `default`)。
@@ -97,5 +111,3 @@ func main() {
 ## 注意事项
 
 默认值参数绑定是根据客户端 **未提交该参数** 来识别是否启用默认值，如果客户端已经提交了该参数， **即便该参数值是空字符串** 也会被当做客户端已经传递了具体的值，那么服务端数据结构上的默认值标签将不会生效。
-
-> 页面: https://goframe.org/docs/web/request-default-value

@@ -1,3 +1,17 @@
+---
+title: "进程管理-信号监听"
+url: "https://goframe.org/docs/components/os-gproc-signal"
+markdown_url: "https://goframe.org/docs/components/os-gproc-signal.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关 / 进程管理-gproc"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "使用GoFrame框架中的gproc组件实现信号监听和处理，从而解决多个组件冗余的信号处理逻辑及程序无法平滑退出的问题。通过统一的信号注册和回调处理，确保各组件能够有效接收到退出信号并进行析构，使信号处理逻辑更加严谨。"
+keywords: ["GoFrame", "信号监听", "进程管理", "gproc组件", "GoFrame框架", "信号处理", "程序平滑退出", "Go语言", "信号回调", "AddSigHandler"]
+---
+
 # 进程管理-信号监听
 
 ## 基本介绍
@@ -147,5 +161,3 @@ MQ is shut down smoothly
 ```
 
 看到差别了吧！所有的信号监听函数都正常结束后，随后进程平滑退出。
-
-> 页面: https://goframe.org/docs/components/os-gproc-signal

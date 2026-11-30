@@ -1,3 +1,17 @@
+---
+title: "Configuration - Methods"
+url: "https://goframe.org/en/docs/web/server-config-funcs"
+markdown_url: "https://goframe.org/en/docs/web/server-config-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Server Configuration"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "In the GoFrame framework, the server is configured using SetConfig and SetConfigWithMap methods, including the definition of the configuration object ServerConfig and specific configurations using the Server object. It is important to note that the configuration items cannot be modified after the Server executes Start to ensure concurrency safety."
+keywords: ["GoFrame", "GoFrame Framework", "Server Configuration", "SetConfig", "SetConfigWithMap", "ServerConfig", "Configuration Methods", "ghttp Library", "Server", "Configuration Object"]
+---
+
 # Configuration - Methods
 
 ## Configuration Object
@@ -16,7 +30,7 @@ Brief description:
 
 ### `SetConfigWithMap` Method
 
-We can use the `SetConfigWithMap` method to set/modify specific configurations of the `Server` through `Key-Value` pairs, while the remaining configurations can use the default settings. The name of the `Key` is the attribute name in the `ServerConfig` `struct`, and it is case insensitive. Words can also be connected using `-`/`_`/`space` symbols. For details, refer to the [Type Conversion - Struct](https://goframe.org/en/docs/core/gconv-struct.md) chapter.
+We can use the `SetConfigWithMap` method to set/modify specific configurations of the `Server` through `Key-Value` pairs, while the remaining configurations can use the default settings. The name of the `Key` is the attribute name in the `ServerConfig` `struct`, and it is case insensitive. Words can also be connected using `-`/`_`/`space` symbols. For details, refer to the [Type Conversion - Struct](https://goframe.org/en/docs/core/gconv-struct) chapter.
 
 Simple example:
 
@@ -50,5 +64,3 @@ s.SetConfigWithMap(g.Map{
 })
 s.Run()
 ```
-
-> Page: https://goframe.org/en/docs/web/server-config-funcs

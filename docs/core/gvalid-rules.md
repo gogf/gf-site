@@ -1,11 +1,23 @@
+---
+title: "数据校验-校验规则"
+url: "https://goframe.org/docs/core/gvalid-rules"
+markdown_url: "https://goframe.org/docs/core/gvalid-rules.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据校验"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "全面介绍`GoFrame`框架数据校验组件的内置校验规则及其应用。`GoFrame`框架内置数十项常用校验规则，包括修饰规则（`ci`、`bail`、`foreach`）和功能规则（`required*`系列、日期格式、数值范围、枚举值验证等），支持开发者在处理数据时进行参数校验和结构体校验。文档详细讲解了不同情况下各种校验规则的使用方法，为开发者提供灵活的数据校验机制。"
+keywords: ["GoFrame", "数据校验", "校验规则", "GoFrame框架", "校验逻辑", "格", "参数校验", "内置规则", "联合校验", "智能匹配"]
+---
+
 # 数据校验-校验规则
 
 `GoFrame` 框架校验组件内置了数十项常用的校验规则，校验组件是开发者最频繁使用的框架核心组件之一。
-
-**说明**
-
+:::info
 校验规则涉及到联合校验的场景时，规则中关联的 **参数名称** 会自动按照不区分大小写且忽略特殊字符的形式进行智能匹配。以下示例代码中我们均采用常用的结构体校验的方式，结构体属性中的 `v` 标签标识 `validation` 的缩写，用于设置该属性的校验规格。
-
+:::
 ## 修饰规则
 
 修饰规则本身没有任何的校验逻辑，而是修改后续功能规则的实现逻辑。
@@ -38,7 +50,6 @@
         // output:
     }
     ```
-
 
 ### `bail`
 
@@ -75,7 +86,6 @@
     }
     ```
 
-
 ### `foreach`
 
 - 格式：`foreach`
@@ -104,7 +114,6 @@
         // The Value2 value `4` is not in acceptable range: 1,2,3
     }
     ```
-
 
 ## 功能规则
 
@@ -136,7 +145,6 @@
         // The Name field is required
     }
     ```
-
 
 ### `required-if`
 
@@ -201,7 +209,6 @@
     }
     ```
 
-
 ### `required-unless`
 
 - 格式：`required-unless:field,value,...`
@@ -233,7 +240,6 @@
         // The WifeName field is required; The HusbandName field is required
     }
     ```
-
 
 ### `required-with`
 
@@ -268,7 +274,6 @@
     }
     ```
 
-
 ### `required-with-all`
 
 - 格式：`required-with-all:field1,field2,...`
@@ -302,7 +307,6 @@
     }
     ```
 
-
 ### `required-without`
 
 - 格式：`required-without:field1,field2,...`
@@ -335,7 +339,6 @@
     }
     ```
 
-
 ### `required-without-all`
 
 - 格式：`required-without-all:field1,field2,...`
@@ -366,7 +369,6 @@
         // The HusbandName field is required
     }
     ```
-
 
 ### `date`
 
@@ -405,7 +407,6 @@
     }
     ```
 
-
 ### `datetime`
 
 - 格式：`datetime`
@@ -441,11 +442,10 @@
     }
     ```
 
-
 ### `date-format`
 
 - 格式：`date-format:format`
-- 说明：判断日期是否为指定的日期/时间格式， `format` 参数格式为 `gtime` 日期格式(可以包含日期及时间)，格式说明参考章节： [gtime模块](https://goframe.org/docs/components/os-gtime.md)
+- 说明：判断日期是否为指定的日期/时间格式， `format` 参数格式为 `gtime` 日期格式(可以包含日期及时间)，格式说明参考章节： [gtime模块](https://goframe.org/docs/components/os-gtime)
 - 示例： `date-format:Y-m-d H:i:s`
 
     ```go
@@ -476,13 +476,12 @@
     }
     ```
 
-
 ### `before`
 
 - 格式：`before:field`
 - 说明：判断给定的日期/时间是否在指定字段的日期/时间之前。
 - 版本：框架版本 `>=v2.2.0`
-
+  
     ```go
     func Example_Rule_Before() {
         type BizReq struct {
@@ -506,7 +505,6 @@
         // The Time2 value `2022-09-03` must be before field Time3 value `2022-09-03`
     }
     ```
-
 
 ### `before-equal`
 
@@ -538,7 +536,6 @@
     }
     ```
 
-
 ### `after`
 
 - 格式：`after:field`
@@ -569,7 +566,6 @@
     }
     ```
 
-
 ### `after-equal`
 
 - 格式：`after-equal:field`
@@ -599,7 +595,6 @@
         // The Time2 value `2022-09-01` must be after or equal to field Time1 value `2022-09-02`
     }
     ```
-
 
 ### `array`
 
@@ -633,11 +628,10 @@
     }
     ```
 
-
 ### `enums`
 
 - 格式：`enums`
-- 说明：校验提交的参数是否在字段类型的枚举值中。该规则需要结合 `gf gen enums` 命令一起使用，详情请参考： [枚举维护-gen enums](https://goframe.org/docs/cli/gen-enums.md)
+- 说明：校验提交的参数是否在字段类型的枚举值中。该规则需要结合 `gf gen enums` 命令一起使用，详情请参考： [枚举维护-gen enums](https://goframe.org/docs/cli/gen-enums)
 
     ```go
     func ExampleRule_Enums() {
@@ -668,7 +662,6 @@
         // The Status value `Pending` should be in enums of: ["Running","Offline"]
     }
     ```
-
 
 ### `email`
 
@@ -702,7 +695,6 @@
         // The MailAddr4 value `gf#goframe.org` is not a valid email address
     }
     ```
-
 
 ### `phone`
 
@@ -738,7 +730,6 @@
     }
     ```
 
-
 ### `phone-loose`
 
 - 格式：`phone`
@@ -772,7 +763,6 @@
     }
     ```
 
-
 ### `telephone`
 
 - 格式：`telephone`
@@ -805,7 +795,6 @@
         // The Telephone4 value `775421451` is not a valid telephone number
     }
     ```
-
 
 ### `passport`
 
@@ -841,7 +830,6 @@
     }
     ```
 
-
 ### `password`
 
 - 格式：`password`
@@ -869,7 +857,6 @@
         // The Password2 value `gofra` is not a valid password format
     }
     ```
-
 
 ### `password2`
 
@@ -905,7 +892,6 @@
     }
     ```
 
-
 ### `password3`
 
 - 格式：`password3`
@@ -936,7 +922,6 @@
         // The Password3 value `Goframe123` is not a valid password format
     }
     ```
-
 
 ### `postcode`
 
@@ -969,7 +954,6 @@
     }
     ```
 
-
 ### `resident-id`
 
 - 格式:  resident-id
@@ -996,7 +980,6 @@
     }
     ```
 
-
 ### `bank-card`
 
 - 格式：`bank-card`
@@ -1022,7 +1005,6 @@
         // The BankCard1 value `6225760079930218` is not a valid bank card number
     }
     ```
-
 
 ### `qq`
 
@@ -1054,7 +1036,6 @@
         // The QQ3 value `514258412a` is not a valid QQ number
     }
     ```
-
 
 ### `ip`
 
@@ -1089,7 +1070,6 @@
     }
     ```
 
-
 ### `ipv4`
 
 - 格式：`ipv4`
@@ -1117,7 +1097,6 @@
         // The IP2 value `520.255.255.255` is not a valid IPv4 address
     }
     ```
-
 
 ### `ipv6`
 
@@ -1147,7 +1126,6 @@
     }
     ```
 
-
 ### `mac`
 
 - 格式：`mac`
@@ -1175,7 +1153,6 @@
         // The Mac2 value `Z0-CC-6A-D6-B1-1A` is not a valid MAC address
     }
     ```
-
 
 ### `url`
 
@@ -1207,7 +1184,6 @@
         // The URL3 value `ws://goframe.org` is not a valid URL address
     }
     ```
-
 
 ### `domain`
 
@@ -1243,7 +1219,6 @@
     }
     ```
 
-
 ### `size`
 
 - 格式：`size:size`
@@ -1271,7 +1246,6 @@
         // The Size2 value `goframe` length must be 5
     }
     ```
-
 
 ### `length`
 
@@ -1301,7 +1275,6 @@
     }
     ```
 
-
 ### `min-length`
 
 - 格式：`min-length:min`
@@ -1330,7 +1303,6 @@
     }
     ```
 
-
 ### `max-length`
 
 - 格式：`max-length:max`
@@ -1358,7 +1330,6 @@
         // The MaxLength2 value `goframe` length must be equal or lesser than 5
     }
     ```
-
 
 ### `between`
 
@@ -1393,7 +1364,6 @@
     }
     ```
 
-
 ### `min`
 
 - 格式：`min:min`
@@ -1426,7 +1396,6 @@
         // The Score1 value `9.8` must be equal or greater than 10
     }
     ```
-
 
 ### `max`
 
@@ -1461,7 +1430,6 @@
     }
     ```
 
-
 ### `json`
 
 - 格式：`json`
@@ -1489,7 +1457,6 @@
         // The JSON2 value `{"name":"goframe","author":"郭强","test"}` is not a valid JSON string
     }
     ```
-
 
 ### `integer`
 
@@ -1522,7 +1489,6 @@
     }
     ```
 
-
 ### `float`
 
 - 格式：`float`
@@ -1552,7 +1518,6 @@
         // The Str value `goframe` is invalid
     }
     ```
-
 
 ### `boolean`
 
@@ -1591,7 +1556,6 @@
     }
     ```
 
-
 ### `same`
 
 - 格式：`same:field`
@@ -1621,7 +1585,6 @@
         // The Password value `goframe.org` must be the same as field Password2
     }
     ```
-
 
 ### `different`
 
@@ -1653,7 +1616,6 @@
     }
     ```
 
-
 ### `eq`
 
 - 格式：`eq:field`
@@ -1683,7 +1645,6 @@
         // The Password value `goframe.org` must be equal to field Password2 value `goframe.net`
     }
     ```
-
 
 ### `not-eq`
 
@@ -1715,7 +1676,6 @@
     }
     ```
 
-
 ### `gt`
 
 - 格式：`gt:field`
@@ -1745,7 +1705,6 @@
         // The Value2 value `1` must be greater than field Value1 value `1`
     }
     ```
-
 
 ### `gte`
 
@@ -1777,7 +1736,6 @@
     }
     ```
 
-
 ### `lt`
 
 - 格式：`lt:field`
@@ -1807,7 +1765,6 @@
         // The Value3 value `2` must be lesser than field Value1 value `2`
     }
     ```
-
 
 ### `lte`
 
@@ -1839,7 +1796,6 @@
     }
     ```
 
-
 ### `in`
 
 - 格式：`in:value1,value2,...`
@@ -1869,7 +1825,6 @@
         // The Gender value `3` is not in acceptable range: 0,1,2
     }
     ```
-
 
 ### `not-in`
 
@@ -1901,7 +1856,6 @@
     }
     ```
 
-
 ### `alpha`
 
 - 格式：`alpha`
@@ -1930,7 +1884,6 @@
         // The Alpha2 value `abc123` should be alpha
     }
     ```
-
 
 ### `alpha-dash`
 
@@ -1961,7 +1914,6 @@
     }
     ```
 
-
 ### `alpha-num`
 
 - 格式：`alpha-num`
@@ -1990,7 +1942,6 @@
         // The Value2 value `abc-123` should be alpha-num
     }
     ```
-
 
 ### `lowercase`
 
@@ -2021,7 +1972,6 @@
     }
     ```
 
-
 ### `uppercase`
 
 - 格式：`uppercase`
@@ -2051,7 +2001,6 @@
     }
     ```
 
-
 ### `numeric`
 
 - 格式：`numeric`
@@ -2080,7 +2029,6 @@
         // The Value2 value `12.34` should be numeric
     }
     ```
-
 
 ### `regex`
 
@@ -2112,7 +2060,6 @@
     }
     ```
 
-
 ### `not-regex`
 
 - 格式：`not-regex:pattern`
@@ -2140,5 +2087,3 @@
         // The Regex2 value `1234` should not be in regex of: \d{4}
     }
     ```
-
-> 页面: https://goframe.org/docs/core/gvalid-rules

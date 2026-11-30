@@ -1,3 +1,17 @@
+---
+title: "API Document - Custom UI"
+url: "https://goframe.org/en/docs/web/api-document-swagger-ui"
+markdown_url: "https://goframe.org/en/docs/web/api-document-swagger-ui.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / API Documentation"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use SwaggerUI in the GoFrame framework to customize the API documentation UI, replacing the default Redoc component UI. Demonstrate how to quickly implement API documentation replacement with example code, connect internal enterprise resources, and avoid external dependencies. Detailed demonstration of integrating API documentation with third-party platforms, using GoFrame Server for UI template switching, enhancing the flexibility and customizability of document display."
+keywords: ["GoFrame", "GoFrame Framework", "SwaggerUI", "API Documentation", "OpenAPI", "UI Template", "Custom API", "gogf", "API Docs", "Redoc"]
+---
+
 # API Document - Custom UI
 
 ## Introduction
@@ -120,6 +134,8 @@ Visit this link: [http://127.0.0.1:8199/swagger/](http://127.0.0.1:8199/swagger/
 
 The page is displayed as follows:
 
+![](https://goframe.org/markdown/c4942cfdd7b4a35c570e4e741619d6c0.png)
+
 Developers customize other API documentation UIs in a similar way.
 
 ## Common UI Templates
@@ -166,5 +182,3 @@ Developers customize other API documentation UIs in a similar way.
   </body>
 </html>
 ```
-
-> Page: https://goframe.org/en/docs/web/api-document-swagger-ui

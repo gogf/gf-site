@@ -1,3 +1,17 @@
+---
+title: "Error Stack"
+url: "https://goframe.org/en/docs/design/error-stack"
+markdown_url: "https://goframe.org/en/docs/design/error-stack.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Framework Design"
+category: "Framework Design"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "GoFrame framework's strategy and design in error handling, which address common issues of missing error stacks and redundant logs in projects through unified error handling solutions and error components. The whole component of GoFrame framework supports error stack functionality, reducing the cost of troubleshooting and maintenance, and enhancing the stability and usability of projects."
+keywords: ["GoFrame", "GoFrame framework", "error handling", "error stack", "unified error handling", "log staking", "error features", "stack information", "third-party components", "error return"]
+---
+
 # Error Stack
 
 ## A. Pain Points of Project Error Handling
@@ -11,6 +25,8 @@ To facilitate problem location when an interface fails, logs are seen everywhere
 ### 2. Lack of an Error Stack After a Request Error, Making It Difficult to Quickly Locate Issues
 
 For example, when an 'error'-level mistake occurs at the lower level, only one error message is visible at the top level. How can we troubleshoot this?
+
+![](https://goframe.org/markdown/d0a2ecfa83e3b3107e38a519bacf0f17.png)
 
 A screenshot from a real-world case investigation
 
@@ -34,6 +50,8 @@ The 'GoFrame' framework provides powerful engineering design specifications, inc
 
 Under the unified error handling solution, all method calls in the project take the 'error' return value as the basis for execution success or failure. If 'error' is not 'nil', return quickly and pass it layer by layer upward to handle errors at the top level. Furthermore, the critical components of the framework have already provided default error handling logic.
 
+![](https://goframe.org/markdown/0237be84e57c222bd476dad67a883253.png)
+
 ### 3. Full Component Support for Stack Errors
 
 🔥 The 'GoFrame' framework's error return objects in **all basic components** include error stacks! 🔥
@@ -49,5 +67,3 @@ This is a challenging feat because the components provided by the framework can 
 ### 4. Key Components Support Error Stack Printing
 
 The framework's key components provide **default handling** for error stack printing to improve usability and simplify the burden on users. These key components are the program's entry points, like 'HTTP/GRPC Server' and 'Command' command lines.
-
-> Page: https://goframe.org/en/docs/design/error-stack

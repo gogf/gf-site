@@ -1,3 +1,17 @@
+---
+title: "Cron Job"
+url: "https://goframe.org/en/docs/components/os-gcron"
+markdown_url: "https://goframe.org/en/docs/components/os-gcron.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System / 定时任务-gcron"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "Usage of the gcron module in the GoFrame framework, providing crontab-like scheduled task management features, supporting second-level management. It introduces how to create, add, manage, and delete scheduled tasks, and emphasizes the impact of global timezone on task execution, suitable for developers needing to write scheduled tasks."
+keywords: ["GoFrame", "GoFrame Framework", "gcron", "Scheduled Task", "crontab", "CRON Syntax", "Task Management", "Programming Interface", "Framework Tutorial", "Go Language"]
+---
+
 # Cron Job
 
 ## Introduction
@@ -33,15 +47,13 @@ import "github.com/gogf/gf/v2/os/gcron"
 
 ## Notes
 
-- Influence of Global Timezone: Scheduled tasks strictly depend on time calculation, so the global timezone of the process greatly affects scheduled task execution. When adding scheduled tasks, pay attention to the global timezone settings of the current process. If no global timezone is set, the system timezone is used by default. For more information on timezone settings, please refer to: [Time - Time Zone](https://goframe.org/en/docs/components/os-gtime-timezone.md)
+- Influence of Global Timezone: Scheduled tasks strictly depend on time calculation, so the global timezone of the process greatly affects scheduled task execution. When adding scheduled tasks, pay attention to the global timezone settings of the current process. If no global timezone is set, the system timezone is used by default. For more information on timezone settings, please refer to: [Time - Time Zone](https://goframe.org/en/docs/components/os-gtime-timezone)
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [Cron Job - Expressions](https://goframe.org/en/docs/components/os-gcron-pattern.md)
-- [Cron Job - Usage](https://goframe.org/en/docs/components/os-gcron-example.md)
-- [Cron Job - Logging](https://goframe.org/en/docs/components/os-gcron-logging.md)
-- [Cron Job](https://goframe.org/en/docs/components/os-gcron-differ-with-gtimer.md)
-
-> Page: https://goframe.org/en/docs/components/os-gcron
+- [Cron Job - Expressions](https://goframe.org/en/docs/components/os-gcron-pattern.md): cron expressions in the GoFrame framework and their usage tips. The cron expression consists of six fields, enabling…
+- [Cron Job - Usage](https://goframe.org/en/docs/components/os-gcron-example.md): Manage cron jobs using gcron in the GoFrame framework. Learn how to add, start, stop, remove, and search cron jobs.…
+- [Cron Job - Logging](https://goframe.org/en/docs/components/os-gcron-logging.md): Log management in the gcron component of the GoFrame framework. gcron supports setting log output files and levels, and…
+- [Cron Job](https://goframe.org/en/docs/components/os-gcron-differ-with-gtimer.md): The difference between the scheduled task module gcron and the timer module gtimer in the GoFrame framework. gtimer is…

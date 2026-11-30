@@ -1,13 +1,25 @@
+---
+title: "ORM Configuration - File"
+url: "https://goframe.org/en/docs/core/gdb-config-file"
+markdown_url: "https://goframe.org/en/docs/core/gdb-config-file.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM使用配置"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Manage database configurations using GoFrame framework's configuration component, including the recommended yaml format configuration file. Easily obtain singleton objects for database operations through the g object. Supports configurations in multiple data formats and simplified connection methods, enabling cluster mode and log output functionality."
+keywords: ["GoFrame", "GoFrame Framework", "Database Configuration", "Configuration File", "ORM", "Database Management", "yaml Configuration", "Data Format", "Cluster Mode", "Log Configuration"]
+---
+
 # ORM Configuration - File
 
 We recommend using the configuration component to manage database configurations and the `g.DB("database group name")` method in the g object management module to obtain database operation objects. The database object will automatically read the corresponding configuration items from the configuration component and automatically initialize the singleton object for that database operation. The database configuration management functionality is implemented using a configuration management component (the configuration component adopts an interface design and uses a file system implementation by default), and also supports various data formats like `toml/yaml/json/xml/ini/properties`. The default and recommended configuration file data format is `yaml`.
 
 ## Simple Configuration
-
-**Tip**
-
+:::tip
 From version `v2.2.0`, when using `link` for database configuration, the database component unifies the configuration formats for different database types to simplify configuration management.
-
+:::
 The simplified configuration is specified through the `link` configuration item, with the format as follows:
 
 ```text
@@ -52,10 +64,9 @@ database:
 | `clickhouse` | ```clickhouse:root:12345678@tcp(127.0.0.1:9000)/test``` | [clickhouse-go](https://github.com/ClickHouse/clickhouse-go) |
 | `dm` | ```dm:root:12345678@tcp(127.0.0.1:5236)/test``` | [dm](https://gitee.com/chunanyong/dm) |
 
-**Tip**
-
+:::tip
 For more database types supported by the framework, please refer to: [https://github.com/gogf/gf/tree/master/contrib/drivers](https://github.com/gogf/gf/tree/master/contrib/drivers)
-
+:::
 ## Complete Configuration
 
 The data format of the complete `config.yaml` database configuration item is as follows:
@@ -92,11 +103,9 @@ database:
     deletedAt: "deleted_at"     # (Optional) Field name for soft delete time
     timeMaintainDisabled: false # (Optional) Whether to completely disable the time update feature, when true CreatedAt/UpdatedAt/DeletedAt will all be invalid
 ```
-
-**Note**
-
+:::note
 When using this configuration method, **to ensure database security, the underlying by default does not support multi-line `SQL` statement execution**. For more configuration control, refer to the recommended simplified `link` configuration, and understand the function of each connection parameter in the simplified configuration, as well as the official additional configuration parameters for the corresponding driver.
-
+:::
 ## Cluster Mode
 
 `gdb` supports cluster mode configuration; each configuration item group in database configurations can be multiple nodes, supporting load balancing weight strategies, for example:
@@ -136,10 +145,7 @@ database:
 ```
 
 Where `database.logger` is the log configuration for `gdb`, which is a special configuration item. When this configuration does not exist, the default configuration of the logging component will be used.
-For more details, refer to the [Logging - Configuration](https://goframe.org/en/docs/core/glog-config.md) section.
-
-**Warning**
-
+For more details, refer to the [Logging - Configuration](https://goframe.org/en/docs/core/glog-config) section.
+:::warning
 Please note: since the `ORM` uses a secure preprocessing execution method at the lower layer, the submitted `SQL` and parameters are actually separate. Therefore, the complete `SQL` recorded in logs is for reference and convenient manual reading only and is not the actual `SQL` submitted to the lower layer.
-
-> Page: https://goframe.org/en/docs/core/gdb-config-file
+:::

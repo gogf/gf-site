@@ -1,3 +1,17 @@
+---
+title: "Tracing - Basic Example"
+url: "https://goframe.org/en/docs/obs/tracing-example"
+markdown_url: "https://goframe.org/en/docs/obs/tracing-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Observability"
+category: "Observability / 服务链路跟踪"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using GoFrame for tracing in a single process by creating a Root Span to trace method call chains and viewing results in Jaeger UI. It introduces how to create Spans between methods to record the process of method calls and demonstrates in detail with example code how to implement the transmission of trace information and performance monitoring in the GoFrame framework, helping users quickly locate system anomalies and identify performance bottlenecks."
+keywords: ["GoFrame", "Tracing", "Single Process", "Root Span", "Jaeger UI", "Span Creation", "Method Call", "GoFrame Framework", "OpenTelemetry", "Performance Bottleneck"]
+---
+
 # Tracing - Basic Example
 
 ## Single Process Example
@@ -7,11 +21,9 @@ Single process tracing refers to the call chain relationship between methods wit
 ## Root Span
 
 `root span` is the first `span` object in the trace. In the single process scenario here, it often needs to be created manually. Subsequently, `spans` created within methods will act as its child `spans`.
-
-**Tip**
-
+:::tip
 In inter-service communication scenarios of distributed architectures, it is often unnecessary for developers to manually create a `root span`, as it is automatically created by interceptors of client/server requests.
-
+:::
 Create a `tracer` and generate a `root span`:
 
 ```go
@@ -116,12 +128,16 @@ By calling `span.End` using `defer`, we end a `Span`, which records the lifecycl
 
 After executing the above program, the terminal outputs:
 
-Open `Jaeger UI`: [http://localhost:16686/search](http://localhost:16686/search), and you can see the trace results:
+![](https://goframe.org/markdown/8124c7049fb50f1885c70626b28869da.png)
+
+Open `Jaeger UI`: [http://localhost:16686/search](http://localhost:16686/search), and you can see the trace results: ![](https://goframe.org/markdown/bd0a6f9c87f239e6730243a09de02d6d.jpg)
+
+![](https://goframe.org/markdown/fda619bc9de75bd8040ae71d18738528.png)
 
 Clicking on the details allows you to view specific information, including the invocation order and relationship of `spans`, the execution timeline, and recorded Attributes and Events information, which significantly helps us locate system anomalies and identify performance bottlenecks.
+
+![](https://goframe.org/markdown/a4e87a91b4ba860a8045e68b6cc34cae.png)
 
 The `tracing-inprocess` is the name of our `tracer`, which is usually the service name. Since we only have one process and one `tracer`, there is only one service name displayed here. The `main` is the name of the `root span` we created, and other `spans` were created based on this `root span`. Since we called the `GetUser` method twice in the program, it shows two calls to the `GetUser` method. Each `GetUser` call internally invokes the three methods `GetInfo`, `GetDetail`, and `GetScores`, and the hierarchical relationship of method calls is displayed very clearly, along with the duration of each method call.
 
 The `Tags` and `Process` information recorded in each `span` corresponds to the `Attributes` and `Events` information in `OpenTelemetry`, which we will introduce in more detail in subsequent chapters.
-
-> Page: https://goframe.org/en/docs/obs/tracing-example

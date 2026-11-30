@@ -1,3 +1,17 @@
+---
+title: "String Processing"
+url: "https://goframe.org/en/docs/components/text-gstr"
+markdown_url: "https://goframe.org/en/docs/components/text-gstr.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Text Processing"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "gstr provides powerful and convenient text processing components, including string judgment, case conversion, string comparison, splitting and joining, naming conversion, and more, offering more comprehensive and rich features than the Golang standard library."
+keywords: ["GoFrame", "String processing", "Text processing component", "String judgment", "Case conversion", "String comparison", "Split and join", "Naming conversion", "GoFrame framework", "String conversion"]
+---
+
 # String Processing
 
 `gstr` provides powerful and convenient text processing components, with a large number of commonly used string processing methods built in, making it more comprehensive and rich compared to the `Golang` standard library, suitable for dealing with most business scenarios.
@@ -11,11 +25,9 @@ import "github.com/gogf/gf/v2/text/gstr"
 **API Documentation**:
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/text/gstr](https://pkg.go.dev/github.com/gogf/gf/v2/text/gstr)
-
-**Tip**
-
+:::tip
 The list of common methods below might be outdated compared to code updates with new features. For more methods and examples, please refer to the code documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/text/gstr](https://pkg.go.dev/github.com/gogf/gf/v2/text/gstr)
-
+:::
 ## String Judgment
 
 ### `IsNumeric`
@@ -41,7 +53,6 @@ func ExampleIsNumeric() {
       // false
 }
 ```
-
 
 ## String Length
 
@@ -69,7 +80,6 @@ func ExampleLenRune() {
       // 9
 }
 ```
-
 
 ## String Creation
 
@@ -99,7 +109,6 @@ func ExampleRepeat() {
 }
 ```
 
-
 ## Case Conversion
 
 ### `ToLower`
@@ -127,7 +136,6 @@ func ExampleToLower() {
 }
 ```
 
-
 ### `ToUpper`
 
 - Description: `ToUpper` converts all `Unicode` characters in `s` to uppercase and returns its copy.
@@ -152,7 +160,6 @@ func ExampleToUpper() {
       // GOFRAME
 }
 ```
-
 
 ### `UcFirst`
 
@@ -179,7 +186,6 @@ func ExampleUcFirst() {
 }
 ```
 
-
 ### `LcFirst`
 
 - Description: `LcFirst` converts the first character of `s` to lowercase and returns its copy.
@@ -204,7 +210,6 @@ func ExampleLcFirst() {
       // goframe
 }
 ```
-
 
 ### `UcWords`
 
@@ -231,7 +236,6 @@ func ExampleUcWords() {
 }
 ```
 
-
 ### `IsLetterLower`
 
 - Description: `IsLetterLower` verifies whether the given character `b` is lowercase.
@@ -255,7 +259,6 @@ func ExampleIsLetterLower() {
 }
 ```
 
-
 ### `IsLetterUpper`
 
 - Description: `IsLetterUpper` verifies whether the character `b` is uppercase.
@@ -278,7 +281,6 @@ func ExampleIsLetterUpper() {
       // false
 }
 ```
-
 
 ## String Comparison
 
@@ -307,7 +309,6 @@ func ExampleCompare() {
 }
 ```
 
-
 ### `Equal`
 
 - Description: `Equal` returns whether `a` and `b` are equal, case-insensitively.
@@ -332,7 +333,6 @@ func ExampleEqual() {
       // false
 }
 ```
-
 
 ## Split and Join
 
@@ -362,7 +362,6 @@ func ExampleSplit() {
 }
 ```
 
-
 ### `SplitAndTrim`
 
 - Description: `SplitAndTrim` splits `str` into `[]string` using `delimiter` and calls `Trim` on each element of `[]string`, ignoring elements that are empty after `Trim`.
@@ -388,7 +387,6 @@ func ExampleSplitAndTrim() {
       // []string{"a", "b", "c", "d"}
 }
 ```
-
 
 ### `Join`
 
@@ -416,7 +414,6 @@ func ExampleJoin() {
 }
 ```
 
-
 ### `JoinAny`
 
 - Description: `JoinAny` concatenates each element of `array` into a new string. The parameter `sep` is used as the separator for the new string. The parameter `array` can be of any type.
@@ -442,7 +439,6 @@ func ExampleJoinAny() {
       // 99,73,85,66
 }
 ```
-
 
 ### `Explode`
 
@@ -470,7 +466,6 @@ func ExampleExplode() {
 }
 ```
 
-
 ### `Implode`
 
 - Description: `Implode` joins each element of the `pieces` string array using `glue`.
@@ -496,7 +491,6 @@ func ExampleImplode() {
       // goframe is very easy to use
 }
 ```
-
 
 ### `ChunkSplit`
 
@@ -525,7 +519,6 @@ func ExampleChunkSplit() {
 }
 ```
 
-
 ### `Fields`
 
 - Description: `Fields` returns `[]string` representing each word in the string.
@@ -550,7 +543,6 @@ func ExampleFields() {
       // []string{"Hello", "World"}
 }
 ```
-
 
 ## Escape Processing
 
@@ -580,7 +572,6 @@ func ExampleAddSlashes() {
 }
 ```
 
-
 ### `StripSlashes`
 
 - Description: `StripSlashes` removes the escape characters `'\'` from string `str`.
@@ -605,7 +596,6 @@ func ExampleStripSlashes() {
       // C:\windows\GoFrame\test
 }
 ```
-
 
 ### `QuoteMeta`
 
@@ -643,7 +633,6 @@ func ExampleQuoteMeta() {
 }
 ```
 
-
 ## Count Statistics
 
 ### `Count`
@@ -676,7 +665,6 @@ func ExampleCount() {
 }
 ```
 
-
 ### `CountI`
 
 - Description: `Count` calculates the number of times `substr` occurs in `s`, case-insensitively. If not found, returns `0`.
@@ -707,7 +695,6 @@ func ExampleCountI() {
 }
 ```
 
-
 ### `CountWords`
 
 - Description: `CountWords` returns a `map[string]int` with statistics of words used in `str`.
@@ -733,7 +720,6 @@ func ExampleCountWords() {
 }
 ```
 
-
 ### `CountChars`
 
 - Description: `CountChars` returns statistics of characters used in `str` as `map[string]int`. The `noSpace` parameter controls whether to count spaces.
@@ -758,7 +744,6 @@ func ExampleCountChars() {
       // map[a:1 e:1 f:1 g:1 m:1 o:1 r:1]
 }
 ```
-
 
 ## Array Processing
 
@@ -788,7 +773,6 @@ func ExampleSearchArray() {
 }
 ```
 
-
 ### `InArray`
 
 - Description: `InArray` verifies whether the `[]string 'a'` contains the string `' s '`.
@@ -814,7 +798,6 @@ func ExampleInArray() {
       // true
 }
 ```
-
 
 ### `PrefixArray`
 
@@ -843,7 +826,6 @@ func ExamplePrefixArray() {
 }
 ```
 
-
 ## Naming Conversion
 
 ### `CaseCamel`
@@ -871,7 +853,6 @@ func ExampleCaseCamel() {
 }
 ```
 
-
 ### `CaseCamelLower`
 
 - Description: `CaseCamelLower` converts a string to camel case format (lowercase the first letter).
@@ -896,7 +877,6 @@ func ExampleCaseCamelLower() {
       // helloWorld
 }
 ```
-
 
 ### `CaseSnake`
 
@@ -923,7 +903,6 @@ func ExampleCaseSnake() {
 }
 ```
 
-
 ### `CaseSnakeScreaming`
 
 - Description: `CaseSnakeScreaming` replaces symbols (underscore, space, dot, hyphen) in a string with underscores (`'_'`) and converts all letters to uppercase.
@@ -948,7 +927,6 @@ func ExampleCaseSnakeScreaming() {
       // HELLO_WORLD
 }
 ```
-
 
 ### `CaseSnakeFirstUpper`
 
@@ -975,7 +953,6 @@ func ExampleCaseSnakeFirstUpper() {
 }
 ```
 
-
 ### `CaseKebab`
 
 - Description: `CaseKebab` replaces symbols (underscore, space, dot,) in a string with hyphens (`'-'`) and converts all to lowercase.
@@ -1000,7 +977,6 @@ func ExampleCaseKebab() {
       // hello-world
 }
 ```
-
 
 ### `CaseKebabScreaming`
 
@@ -1027,7 +1003,6 @@ func ExampleCaseKebabScreaming() {
 }
 ```
 
-
 ### `CaseDelimited`
 
 - Description: `CaseDelimited` replaces symbols in a string based on specified delimiters.
@@ -1053,7 +1028,6 @@ func ExampleCaseDelimited() {
       // hello-world
 }
 ```
-
 
 ### `CaseDelimitedScreaming`
 
@@ -1091,7 +1065,6 @@ func ExampleCaseDelimitedScreaming() {
       // hello-world
 }
 ```
-
 
 ## Contains Check
 
@@ -1132,7 +1105,6 @@ func ExampleContains() {
 }
 ```
 
-
 ### `ContainsI`
 
 - Description: `ContainsI` verifies whether `substr` is in `str`, case-insensitively.
@@ -1161,7 +1133,6 @@ func ExampleContainsI() {
       // true
 }
 ```
-
 
 ### `ContainsAny`
 
@@ -1200,7 +1171,6 @@ func ExampleContainsAny() {
 }
 ```
 
-
 ## String Conversion
 
 ### `Chr`
@@ -1228,7 +1198,6 @@ func ExampleChr() {
 }
 ```
 
-
 ### `Ord`
 
 - Description: `Ord` converts the first byte of a string to a value between `0-255`.
@@ -1255,7 +1224,6 @@ func ExampleOrd() {
 }
 ```
 
-
 ### `OctStr`
 
 - Description: `OctStr` converts an octal string in `str` to its original string form.
@@ -1281,7 +1249,6 @@ func ExampleOctStr() {
 }
 ```
 
-
 ### `Reverse`
 
 - Description: `Reverse` returns the reversed string of `str`.
@@ -1306,7 +1273,6 @@ func ExampleReverse() {
       // 654321
 }
 ```
-
 
 ### `NumberFormat`
 
@@ -1339,7 +1305,6 @@ func ExampleNumberFormat() {
 }
 ```
 
-
 ### `Shuffle`
 
 - Description: `Shuffle` returns a randomly shuffled version of `str`.
@@ -1364,7 +1329,6 @@ func ExampleShuffle() {
       // 563214
 }
 ```
-
 
 ### `HideStr`
 
@@ -1392,7 +1356,6 @@ func ExampleHideStr() {
       // 138****8000
 }
 ```
-
 
 ### `Nl2Br`
 
@@ -1424,7 +1387,6 @@ use`
       // goframe<br>is<br>very<br>easy<br>to<br>use
 }
 ```
-
 
 ### `WordWrap`
 
@@ -1471,7 +1433,6 @@ func ExampleWordWrap() {
 }
 ```
 
-
 ## Domain Processing
 
 ### `IsSubDomain`
@@ -1499,9 +1460,7 @@ func ExampleIsSubDomain() {
       // true
 }
 
-
 ```
-
 
 ## Parameter Parsing
 
@@ -1569,7 +1528,6 @@ func ExampleParse() {
 }
 ```
 
-
 ## Position Finding
 
 ### `Pos`
@@ -1597,7 +1555,6 @@ func ExamplePos() {
       // 6
 }
 ```
-
 
 ### `PosRune`
 
@@ -1628,7 +1585,6 @@ func ExamplePosRune() {
 }
 ```
 
-
 ### `PosI`
 
 - Description: `PosI` returns the first occurrence of `needle` in `haystack`, case-insensitively. If not found, returns -1.
@@ -1657,7 +1613,6 @@ func ExamplePosI() {
       // 17
 }
 ```
-
 
 ### `PosRuneI`
 
@@ -1698,7 +1653,6 @@ func ExamplePosIRune() {
 }
 ```
 
-
 ### `PosR`
 
 - Description: `PosR` returns the last occurrence of `needle` in `haystack`, case-sensitively. If not found, returns -1.
@@ -1727,7 +1681,6 @@ func ExamplePosR() {
       // 17
 }
 ```
-
 
 ### `PosRuneR`
 
@@ -1758,7 +1711,6 @@ func ExamplePosRRune() {
 }
 ```
 
-
 ### `PosRI`
 
 - Description: `PosRI` returns the last occurrence of `needle` in `haystack`, case-insensitively. If not found, returns -1.
@@ -1787,7 +1739,6 @@ func ExamplePosRI() {
       // 17
 }
 ```
-
 
 ### `PosRIRune`
 
@@ -1818,7 +1769,6 @@ func ExamplePosRIRune() {
 }
 ```
 
-
 ## Find and Replace
 
 ### `Replace`
@@ -1848,7 +1798,6 @@ func ExampleReplace() {
 }
 ```
 
-
 ### `ReplaceI`
 
 - Description: `ReplaceI` returns a new string where `search` in `origin` is replaced by `replace`. `search` is case-insensitive.
@@ -1875,7 +1824,6 @@ func ExampleReplaceI() {
       // goframe is very nice!
 }
 ```
-
 
 ### `ReplaceByArray`
 
@@ -1914,7 +1862,6 @@ func ExampleReplaceByArray() {
 }
 ```
 
-
 ### `ReplaceIByArray`
 
 - Description: `ReplaceIByArray` returns a new string where `origin` is sequentially replaced with pairs `(search, replace)` from an array, case-insensitively.
@@ -1941,7 +1888,6 @@ func ExampleReplaceIByArray() {
       // goframe is very nice
 }
 ```
-
 
 ### `ReplaceByMap`
 
@@ -1985,7 +1931,6 @@ func ExampleReplaceByMap() {
 }
 ```
 
-
 ### `ReplaceIByMap`
 
 - Description: `ReplaceIByMap` returns a new string where keys in `map` are replaced with values in `origin`, case-insensitively.
@@ -2013,7 +1958,6 @@ func ExampleReplaceIByMap() {
       // goframe is very nice
 }
 ```
-
 
 ## Substring Extraction
 
@@ -2043,7 +1987,6 @@ func ExampleStr() {
 }
 ```
 
-
 ### `StrEx`
 
 - Description: `StrEx` returns the substring from the first occurrence of `needle` to the end of `haystack` (excluding `needle` itself).
@@ -2069,7 +2012,6 @@ func ExampleStrEx() {
       // a=1&b=2
 }
 ```
-
 
 ### `StrTill`
 
@@ -2097,7 +2039,6 @@ func ExampleStrTill() {
 }
 ```
 
-
 ### `StrTillEx`
 
 - Description: `StrTillEx` returns the substring from the start of `haystack` to the first occurrence of `needle` (excluding `needle` itself).
@@ -2123,7 +2064,6 @@ func ExampleStrTillEx() {
       // https://goframe.org/index.html
 }
 ```
-
 
 ### `SubStr`
 
@@ -2152,7 +2092,6 @@ func ExampleSubStr() {
 }
 ```
 
-
 ### `SubStrRune`
 
 - Description: `SubStrRune` returns a new substring from `unicode` string `str` starting at `start` with length `length`. Parameter `length` is optional and defaults to the length of `str`.
@@ -2179,7 +2118,6 @@ func ExampleSubStrRune() {
       // 高性能
 }
 ```
-
 
 ### `StrLimit`
 
@@ -2208,7 +2146,6 @@ func ExampleStrLimit() {
 }
 ```
 
-
 ### `StrLimitRune`
 
 - Description: `StrLimitRune` takes a substring from the beginning of `unicode` string `str` with length `length`, adds `suffix...`, and returns the new string.
@@ -2236,7 +2173,6 @@ func ExampleStrLimitRune() {
 }
 ```
 
-
 ### `SubStrFrom`
 
 - Description: `SubStrFrom` returns the substring from the first occurrence of `need` to the end of `str` (including `need`).
@@ -2262,7 +2198,6 @@ func ExampleSubStrFrom() {
       // 爱GoFrameGood
 }
 ```
-
 
 ### `SubStrFromEx`
 
@@ -2290,7 +2225,6 @@ func ExampleSubStrFromEx() {
 }
 ```
 
-
 ### `SubStrFromR`
 
 - Description: `SubStrFromR` returns the substring from the last occurrence of `need` to the end of `str` (including `need`).
@@ -2317,7 +2251,6 @@ func ExampleSubStrFromR() {
 }
 ```
 
-
 ### `SubStrFromREx`
 
 - Description: `SubStrFromREx` returns the substring from the last occurrence of `need` to the end of `str` (excluding `need`).
@@ -2343,7 +2276,6 @@ func ExampleSubStrFromREx() {
       // od
 }
 ```
-
 
 ## Character/Substring Filtering
 
@@ -2373,7 +2305,6 @@ func ExampleTrim() {
 }
 ```
 
-
 ### `TrimStr`
 
 - Description: `TrimStr` removes all `cut` strings from the beginning and end of a string (does not remove leading or trailing whitespace).
@@ -2401,7 +2332,6 @@ func ExampleTrimStr() {
 }
 ```
 
-
 ### `TrimLeft`
 
 - Description: `TrimLeft` removes spaces (or other characters) from the beginning of a string.
@@ -2427,7 +2357,6 @@ func ExampleTrimLeft() {
       // Hello World*
 }
 ```
-
 
 ### `TrimLeftStr`
 
@@ -2456,7 +2385,6 @@ func ExampleTrimLeftStr() {
 }
 ```
 
-
 ### `TrimRight`
 
 - Description: `TrimRight` removes spaces (or other characters) from the end of a string.
@@ -2482,7 +2410,6 @@ func ExampleTrimRight() {
       // **Hello Worl
 }
 ```
-
 
 ### `TrimRightStr`
 
@@ -2511,7 +2438,6 @@ func ExampleTrimRightStr() {
 }
 ```
 
-
 ### `TrimAll`
 
 - Description: `TrimAll` removes all spaces (or other characters) and `characterMask` characters from string `str`.
@@ -2537,7 +2463,6 @@ func ExampleTrimAll() {
       // HelloWorld
 }
 ```
-
 
 ### `HasPrefix`
 
@@ -2565,7 +2490,6 @@ func ExampleHasPrefix() {
 }
 ```
 
-
 ### `HasSuffix`
 
 - Description: `HasSuffix` returns whether `s` ends with `suffix`.
@@ -2591,7 +2515,6 @@ func ExampleHasSuffix() {
       // true
 }
 ```
-
 
 ## Version Comparison
 
@@ -2620,7 +2543,6 @@ func ExampleCompareVersion() {
 }
 ```
 
-
 ### `CompareVersionGo`
 
 - Description: `CompareVersionGo` compares `a` and `b` as standard `Golang` versions.
@@ -2648,7 +2570,6 @@ func ExampleCompareVersionGo() {
       // -1
 }
 ```
-
 
 ## Similarity Calculation
 
@@ -2681,7 +2602,6 @@ func ExampleLevenshtein() {
 }
 ```
 
-
 ### `SimilarText`
 
 - Description: `SimilarText` calculates the similarity between two strings.
@@ -2709,7 +2629,6 @@ func ExampleSimilarText() {
 }
 ```
 
-
 ### `Soundex`
 
 - Description: `Soundex` is used to calculate the `Soundex` key for a string.
@@ -2736,5 +2655,3 @@ func ExampleSoundex() {
       // H400 H400
 }
 ```
-
-> Page: https://goframe.org/en/docs/components/text-gstr

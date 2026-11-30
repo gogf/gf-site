@@ -1,3 +1,17 @@
+---
+title: "ORM Model - Fields Retrieval"
+url: "https://goframe.org/en/docs/core/gdb-chaining-fields-retrieving"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-fields-retrieving.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Techniques for retrieving database table fields using ORM chaining operations in the GoFrame framework, including using FieldsStr and FieldsExStr methods to retrieve fields of a specified table and uses of field exclusion, supporting custom field prefixes to enhance development efficiency and code readability."
+keywords: ["ORM", "chaining operations", "field retrieval", "FieldsStr", "FieldsExStr", "GoFrame", "GoFrame framework", "database fields", "field prefix", "field exclusion"]
+---
+
 # ORM Model - Fields Retrieval
 
 ## `FieldsStr/FieldsExStr` Field Retrieval
@@ -34,5 +48,3 @@
     // gf_uid,gf_nickname
     g.Model("user").FieldsExStr("passport, password", "gf_")
     ```
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-fields-retrieving

@@ -1,3 +1,17 @@
+---
+title: "Session - RegenerateId"
+url: "https://goframe.org/en/docs/web/session-regenerate-id"
+markdown_url: "https://goframe.org/en/docs/web/session-regenerate-id.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Session"
+published: "2025-03-17"
+updated: "2025-03-17"
+description: "Session ID regeneration functionality in the GoFrame framework, preventing session fixation attacks through RegenerateId and MustRegenerateId methods to enhance web application security. Detailed explanation of session fixation attack principles, risks, and prevention methods, with complete code examples and security recommendations."
+keywords: ["GoFrame", "GoFrame Framework", "Session Management", "gsession", "RegenerateId", "Session Fixation", "Session Security", "User Authentication", "Security Best Practices"]
+---
+
 # Session - RegenerateId
 
 ## Introduction to Session Fixation Attacks
@@ -156,5 +170,3 @@ func main() {
 4. **Use HTTPS**: Always use the `HTTPS` protocol to transmit the `Session ID` to prevent session information from being captured by network security tools or man-in-the-middle attacks.
 
 5. **Set Correct Cookie Attributes**: For cookies that store the `Session ID`, set the `HttpOnly`, `Secure`, and `SameSite` attributes to prevent `XSS` attacks and `CSRF` attacks.
-
-> Page: https://goframe.org/en/docs/web/session-regenerate-id

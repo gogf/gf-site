@@ -1,4 +1,18 @@
-# Dynamic Attributes
+---
+title: "Dynamic Attributes"
+url: "https://goframe.org/en/examples/observability/metric/dynamic_attributes"
+markdown_url: "https://goframe.org/en/examples/observability/metric/dynamic_attributes.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / observability / metric / dynamic_attributes"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates dynamic metric attribute management in GoFrame using OpenTelemetry and Prometheus for runtime attribute updates. This example showcases runtime attribute modification, context-based attribute injection, request-scoped metric labeling, dynamic attribute value resolution, per-request metric customization, and flexible labeling patterns. Features include updating attributes during metric recording, extracting attributes from request context, injecting user/tenant/session IDs, dynamic label value computation, attribute value caching, and production-ready patterns. Ideal for implementing per-request metric labeling, tracking user-specific metrics, supporting multi-tenancy, enriching metrics with runtime context, analyzing behavior by dynamic dimensions, and building flexible monitoring systems that adapt to application state."
+keywords: ["metrics", "dynamic attributes", "prometheus", "opentelemetry", "goframe"]
+---
+
+# Metric - Dynamic Attributes Example
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/metric/dynamic_attributes
 
@@ -54,7 +68,7 @@ The example showcases the following features:
    ```bash
    # Using curl
    curl http://localhost:8000/metrics
-
+   
    # Or open in browser
    http://localhost:8000/metrics
    ```
@@ -63,7 +77,7 @@ The example showcases the following features:
    ```text
    # HELP goframe_metric_demo_counter This is a simple demo for Counter usage
    goframe_metric_demo_counter{const_attr_1="1",dynamic_attr_2="2"} 11
-
+   
    # HELP goframe_metric_demo_observable_counter This is a simple demo for ObservableCounter usage
    goframe_metric_demo_observable_counter{const_attr_4="4",dynamic_attr_1="1"} 10
    ```
@@ -86,5 +100,3 @@ The example demonstrates:
 - High cardinality can impact performance
 - Default port is 8000
 - Metrics endpoint is at /metrics
-
-> Page: https://goframe.org/en/examples/observability/metric/dynamic_attributes

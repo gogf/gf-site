@@ -1,4 +1,18 @@
-# Kubernetes ConfigMap
+---
+title: "Kubernetes ConfigMap"
+url: "https://goframe.org/en/examples/config/kubecm"
+markdown_url: "https://goframe.org/en/examples/config/kubecm.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / config / kubecm"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates comprehensive integration of Kubernetes ConfigMap with GoFrame applications for cloud-native configuration management. This example showcases both in-pod and out-of-pod configuration setups, Kubernetes client initialization and authentication, ConfigMap access and dynamic loading, real-time configuration watching and updates, namespace and resource management, error handling and logging, and secure configuration value retrieval. Features include native Kubernetes ConfigMap integration, support for multiple deployment scenarios (in-cluster and external), automatic configuration refresh when ConfigMap changes, seamless integration with GoFrame's config component, RBAC-compliant access patterns, and production-ready error handling. Perfect for building cloud-native applications deployed on Kubernetes requiring native configuration management, GitOps workflows, and configuration-as-code practices."
+keywords: ["config", "kubernetes", "configmap", "goframe"]
+---
+
+# `Kubernetes ConfigMap` Configuration Example
 
 Github Source: https://github.com/gogf/examples/tree/main/config/kubecm
 
@@ -134,5 +148,3 @@ The example showcases the following features:
 - ConfigMap changes are automatically reflected
 - Proper RBAC permissions are required
 - Configuration paths can be customized based on needs
-
-> Page: https://goframe.org/en/examples/config/kubecm

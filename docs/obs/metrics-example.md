@@ -1,3 +1,17 @@
+---
+title: "监控告警-基本使用"
+url: "https://goframe.org/docs/obs/metrics-example"
+markdown_url: "https://goframe.org/docs/obs/metrics-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "服务可观测性"
+category: "服务可观测性 / 服务监控告警"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "介绍在GoFrame框架中使用 gmetric 组件进行监控指标的开发方法。详细讲解如何通过引入 otelmetric 组件利用 OpenTelemetry 实现框架的监控指标接口。涵盖全局 Provider 获取、Meter 组件对象创建、监控指标对象的创建与配置（包括 Counter、UpDownCounter、Histogram 等同步指标类型，以及 ObservableCounter、ObservableGauge 等异步指标类型）。介绍 MetricOption 配置项的使用，包括 Help、Unit、Attributes、Buckets 等属性设置。演示如何使用 ManualReader 读取指标数据，以及 Provider 的全局设置与优雅关闭。通过完整的代码示例展示从初始化到数据读取的完整流程。"
+keywords: ["GoFrame", "监控指标", "otelmetric", "OpenTelemetry", "指标管理", "Counter", "MetricOption", "gmetric", "数据读取", "指标实现"]
+---
+
 # 监控告警-基本使用
 
 ## 基本介绍
@@ -301,5 +315,3 @@ g.DumpJson(rm)
 ```
 
 为了简化示例介绍，我们在这里省略了一些输出内容，更详细的指标及输出介绍请参考后续章节。
-
-> 页面: https://goframe.org/docs/obs/metrics-example

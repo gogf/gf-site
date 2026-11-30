@@ -1,3 +1,16 @@
+---
+title: "Preface"
+url: "https://goframe.org/en/preface"
+markdown_url: "https://goframe.org/en/preface.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Quick Start"
+category: "Quick Start / preface"
+published: "2025-05-06"
+updated: "2025-05-06"
+description: "Friend, you're a bit late, but that's okay. Our story begins now, and we've prepared some guides to help you quickly understand GoFrame."
+---
+
 # Preface
 
 Friend, you're a bit late, but that's okay. Our story begins now, and we've prepared some guides to help you quickly understand `GoFrame`.
@@ -20,7 +33,7 @@ Friend, you're a bit late, but that's okay. Our story begins now, and we've prep
 
 For `Go` language beginners, we strongly recommend learning the basics of the `Go` language first. As the saying goes, a thousand-mile journey begins with a single step. Only with a solid foundation can you avoid detours and achieve twice the result with half the effort.
 
-Here we recommend some learning resources. Before development, you can refer to [Prepare Development Environment](https://goframe.org/en/docs/install-go.md):
+Here we recommend some learning resources. Before development, you can refer to [Prepare Development Environment](https://goframe.org/en/docs/install-go):
 
 - [Go Official Website](https://go.dev/)([China Mirror](https://golang.google.cn/))
   - [A Tour of Go](https://tour.go-zh.org/) — Interactive tutorial, quick to get started
@@ -47,30 +60,30 @@ So we suggest you read the following documents first, and then selectively read 
 
 ### Introduction
 
-Everyone starts learning programming with `Hello World`, and `GoFrame` is no exception. Let's start with [Hello World](https://goframe.org/en/quick/install.md).
+Everyone starts learning programming with `Hello World`, and `GoFrame` is no exception. Let's start with [Hello World](https://goframe.org/en/quick/install).
 
-Next, we'll further understand the use of `GoFrame` through an example of a [web service](https://goframe.org/en/quick/hello-world.md).
+Next, we'll further understand the use of `GoFrame` through an example of a [web service](https://goframe.org/en/quick/hello-world).
 
 ### Module Usage
 
-`GoFrame` provides many independent modules that can also be used separately without using the framework. You can learn more through the [Module List](https://goframe.org/en/docs/components.md).
+`GoFrame` provides many independent modules that can also be used separately without using the framework. You can learn more through the [Module List](https://goframe.org/en/docs/components).
 
-**Info**: Note
-
+:::info Note
 The `Go` language compiles on demand, so modules that are not used will not be compiled into the target file.
+:::
 
 ### Tools
 
-To improve development efficiency, we've also developed a [scaffold tool](https://goframe.org/en/quick/scaffold.md) that can help you quickly generate project templates.
+To improve development efficiency, we've also developed a [scaffold tool](https://goframe.org/en/quick/scaffold) that can help you quickly generate project templates.
 
 ### Advanced
 
 After getting started, selectively read the following documents based on your development needs:
 
-- [WEB Service Development](https://goframe.org/en/docs/web.md)
-- [Microservice Development](https://goframe.org/en/docs/micro-service.md)
-- [Database ORM](https://goframe.org/en/docs/core/gdb.md)
-- [Feature Examples](https://goframe.org/en/examples/grpc.md)
+- [WEB Service Development](https://goframe.org/en/docs/web)
+- [Microservice Development](https://goframe.org/en/docs/micro-service)
+- [Database ORM](https://goframe.org/en/docs/core/gdb)
+- [Feature Examples](https://goframe.org/en/examples/grpc)
 
 At the same time, the community has contributed some [Community Tutorials](https://goframe.org/en/course) for complete projects, and we've collected some [Community Cases](https://goframe.org/showcase).
 
@@ -83,5 +96,3 @@ If you encounter problems or have better suggestions during use, you're welcome 
 ### Joint Development
 
 Want to develop the `GoFrame` framework with us? Welcome to join! Before you start, read the [Contribution Guide](https://goframe.org/en/supportus/pr).
-
-> Page: https://goframe.org/en/preface

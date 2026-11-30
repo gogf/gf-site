@@ -1,3 +1,17 @@
+---
+title: "Encoded Password Database Connection"
+url: "https://goframe.org/en/examples/database/encoded-pass"
+markdown_url: "https://goframe.org/en/examples/database/encoded-pass.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / database / encoded-pass"
+published: "2025-06-05"
+updated: "2026-02-11"
+description: "Demonstrates implementation of a custom database driver in GoFrame that handles encrypted database passwords for enhanced security. This example showcases how to create a custom MySQL driver with AES encryption and Base64 encoding, automatic password decryption during connection establishment, secure credential storage in configuration files, transparent database connection handling, and seamless integration with GoFrame's database component. Features include encrypted password storage, custom driver registration, automatic decryption middleware, production-ready security patterns, and zero-impact on existing database operations. Perfect for applications requiring enhanced database security, compliance with security policies, protection of sensitive credentials in version control, and secure configuration management without code changes."
+keywords: ["database", "security", "encoded password", "encryption", "goframe"]
+---
+
 # Encoded Password Database Connection
 
 Github Source: https://github.com/gogf/examples/tree/main/database/encoded-pass
@@ -99,5 +113,3 @@ The custom database driver extends the standard MySQL driver provided by GoFrame
 - The encryption key is hardcoded in this example (`encodeKey`). In a production environment, you should use a secure method to manage this key.
 - This approach can be extended to encrypt other sensitive information in your configuration files.
 - The example uses AES-CBC encryption, but you can modify it to use other encryption algorithms provided by GoFrame.
-
-> Page: https://goframe.org/en/examples/database/encoded-pass

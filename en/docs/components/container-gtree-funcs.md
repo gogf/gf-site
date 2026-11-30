@@ -1,9 +1,22 @@
+---
+title: "Tree - Methods"
+url: "https://goframe.org/en/docs/components/container-gtree-funcs"
+markdown_url: "https://goframe.org/en/docs/components/container-gtree-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 树形类型-gtree"
+published: "2024-11-24"
+updated: "2026-01-26"
+description: "A variety of operations for tree structures in the GoFrame framework, including NewBTree, Clone, Set, Get, etc. Detailed examples demonstrate how to use these methods for node addition, search, deletion, and more, while supporting concurrency-safe settings. Users can quickly master the techniques for using tree structures through this documentation."
+keywords: ["GoFrame", "tree structure", "BTree", "node management", "concurrency safety", "key-value operations", "height calculation", "search", "tree iteration", "data manipulation"]
+---
+
 # Tree - Methods
 
-**Tip**
-
+:::tip
 The following is a list of commonly used methods; documentation updates may lag behind new features in the code. For more methods and examples, please refer to the code documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/container/gtree](https://pkg.go.dev/github.com/gogf/gf/v2/container/gtree)
-
+:::
 ## `NewBTree`
 
 - Description: `NewBTree` creates a `BTree` using `m` (maximum number of child nodes) and a custom comparator. The `safe` parameter specifies whether to use a concurrency-safe `tree`, with a default value of `false`.
@@ -29,7 +42,6 @@ func ExampleNewBTree() {
       // map[key0:val0 key1:val1 key2:val2 key3:val3 key4:val4 key5:val5]
 }
 ```
-
 
 ## `NewBTreeFrom`
 
@@ -58,7 +70,6 @@ func ExampleNewBTreeFrom() {
       // map[key0:val0 key1:val1 key2:val2 key3:val3 key4:val4 key5:val5]
 }
 ```
-
 
 ## `Clone`
 
@@ -90,7 +101,6 @@ func ExampleBTree_Clone() {
 }
 ```
 
-
 ## `Set`
 
 - Description: `Set` sets the `key/value` for the `tree`.
@@ -118,7 +128,6 @@ func ExampleBTree_Set() {
       // 6
 }
 ```
-
 
 ## `Sets`
 
@@ -150,7 +159,6 @@ func ExampleBTree_Sets() {
 }
 ```
 
-
 ## `Get`
 
 - Description: `Get` returns the value `value` corresponding to the parameter `key`. If `key` does not exist, it returns `Nil`.
@@ -179,7 +187,6 @@ func ExampleBTree_Get() {
 }
 ```
 
-
 ## `GetOrSet`
 
 - Description: `GetOrSet` returns `value` if `key` exists; if `key` does not exist, it sets the key-value with `key` and `value`, then returns the value.
@@ -207,7 +214,6 @@ func ExampleBTree_GetOrSet() {
       // val6
 }
 ```
-
 
 ## `GetOrSetFunc`
 
@@ -240,7 +246,6 @@ func ExampleBTree_GetOrSetFunc() {
       // val6
 }
 ```
-
 
 ## `GetOrSetFuncLock`
 
@@ -275,7 +280,6 @@ func ExampleBTree_GetOrSetFuncLock() {
 }
 ```
 
-
 ## GetVar
 
 - Description: `GetVar` searches and returns the key value corresponding to the key name `key`, the type is `*gvar.Var`.
@@ -302,7 +306,6 @@ func ExampleBTree_GetVar() {
       // val1
 }
 ```
-
 
 ## `GetVarOrSet`
 
@@ -332,7 +335,6 @@ func ExampleBTree_GetVarOrSet() {
       // val6
 }
 ```
-
 
 ## GetVarOrSetFunc
 
@@ -365,7 +367,6 @@ func ExampleBTree_GetVarOrSetFunc() {
       // val6
 }
 ```
-
 
 ## `GetVarOrSetFuncLock`
 
@@ -400,7 +401,6 @@ func ExampleBTree_GetVarOrSetFuncLock() {
 }
 ```
 
-
 ## `SetIfNotExist`
 
 - Description: If `key` does not exist, `SetIfNotExist` sets the key-value pair `key/value` for the map and returns `true`. If `key` exists, it returns `false`, and `value` will be ignored.
@@ -428,7 +428,6 @@ func ExampleBTree_SetIfNotExist() {
       // true
 }
 ```
-
 
 ## `SetIfNotExistFunc`
 
@@ -461,7 +460,6 @@ func ExampleBTree_SetIfNotExistFunc() {
       // true
 }
 ```
-
 
 ## `SetIfNotExistFuncLock`
 
@@ -496,7 +494,6 @@ func ExampleBTree_SetIfNotExistFuncLock() {
 }
 ```
 
-
 ## `Contains`
 
 - Description: `Contains` checks if `key` exists in the `tree`. If `key` exists, it returns `true`; otherwise, it returns `false`.
@@ -524,7 +521,6 @@ func ExampleBTree_Contains() {
       // false
 }
 ```
-
 
 ## `Remove`
 
@@ -555,7 +551,6 @@ func ExampleBTree_Remove() {
       // map[key0:val0 key2:val2 key3:val3 key4:val4 key5:val5]
 }
 ```
-
 
 ## `Removes`
 
@@ -589,7 +584,6 @@ func ExampleBTree_Removes() {
 }
 ```
 
-
 ## IsEmpty
 
 - Description: `IsEmpty` checks if `tree` is empty. If `tree` is empty, it returns `true`; otherwise, it returns `false`.
@@ -619,7 +613,6 @@ func ExampleBTree_IsEmpty() {
       // false
 }
 ```
-
 
 ## `Size`
 
@@ -651,7 +644,6 @@ func ExampleBTree_Size() {
 }
 ```
 
-
 ## `Keys`
 
 - Description: `Keys` returns all `key`s in ascending order.
@@ -677,7 +669,6 @@ func ExampleBTree_Keys() {
       // [key1 key2 key3 key4 key5 key6]
 }
 ```
-
 
 ## `Values`
 
@@ -705,7 +696,6 @@ func ExampleBTree_Values() {
 }
 ```
 
-
 ## `Map`
 
 - Description: `Map` returns all `key/value` pairs in the form of a `map`.
@@ -732,7 +722,6 @@ func ExampleBTree_Map() {
 }
 ```
 
-
 ## `MapStrAny`
 
 - Description: `MapStrAny` returns all `key/value` pairs in the form of `map[string]interface{}`.
@@ -758,7 +747,6 @@ func ExampleBTree_MapStrAny() {
       // map[1000:val0 1001:val1 1002:val2 1003:val3 1004:val4 1005:val5]
 }
 ```
-
 
 ## `Clear`
 
@@ -788,7 +776,6 @@ func ExampleBTree_Clear() {
       // 0
 }
 ```
-
 
 ## `Replace`
 
@@ -827,7 +814,6 @@ func ExampleBTree_Replace() {
 }
 ```
 
-
 ## `Height`
 
 - Description: `Height` returns the height of the `tree`.
@@ -852,7 +838,6 @@ func ExampleBTree_Height() {
       // 6
 }
 ```
-
 
 ## `Left`
 
@@ -883,7 +868,6 @@ func ExampleBTree_Left() {
 }
 ```
 
-
 ## `Right`
 
 - Description: `Right` returns the rightmost (largest) `node` of type `*BTreeEntry`, or `nil` if the `tree` is empty.
@@ -912,7 +896,6 @@ func ExampleBTree_Right() {
       // <nil>
 }
 ```
-
 
 ## `String`
 
@@ -945,7 +928,6 @@ func ExampleBTree_String() {
 }
 ```
 
-
 ## `Search`
 
 - Description: `Search` searches the `tree` using the parameter `key`. If the `key` is found, it returns its corresponding key-value and returns the parameter `found` as `true`, otherwise `false`.
@@ -973,7 +955,6 @@ func ExampleBTree_Search() {
       // <nil> false
 }
 ```
-
 
 ## `Print`
 
@@ -1005,7 +986,6 @@ func ExampleBTree_Print() {
       //     key5
 }
 ```
-
 
 ## `Iterator`
 
@@ -1043,7 +1023,6 @@ func ExampleBTree_Iterator() {
 }
 ```
 
-
 ## `IteratorFrom`
 
 - Description: `IteratorFrom` is equivalent to `IteratorAscFrom`.
@@ -1077,7 +1056,6 @@ func ExampleBTree_IteratorFrom() {
       // key: 5 , value: 50
 }
 ```
-
 
 ## `IteratorAsc`
 
@@ -1116,7 +1094,6 @@ func ExampleBTree_IteratorAsc() {
       // key: 9 , value: 1
 }
 ```
-
 
 ## `IteratorAscFrom`
 
@@ -1191,7 +1168,6 @@ func ExampleBTree_IteratorAscFrom_NoExistKeyAndMatchFalse() {
 }
 ```
 
-
 ## `IteratorDesc`
 
 - Description: `IteratorDesc` iterates over the `tree` in descending order using a custom callback function `f` in read-only mode. If `f` returns `true`, it continues iterating; if it returns `false`, it stops.
@@ -1230,7 +1206,6 @@ func ExampleBTree_IteratorDesc() {
 }
 ```
 
-
 ## `IteratorDescFrom`
 
 - Description: `IteratorDescFrom` iterates over the `tree` in descending order using a custom callback function `f` in read-only mode. The parameter `key` specifies from which `key` to start iterating. When `match` is `true`, iteration starts from the complete match of `key`; otherwise, iteration uses index searching. If `f` returns `true`, it continues iterating; if it returns `false`, it stops.
@@ -1265,7 +1240,6 @@ func ExampleBTree_IteratorDescFrom() {
 }
 ```
 
-
 ## `MarshalJson`
 
 - Description: `MarshalJSON` implements the `json.Marshal` interface.
@@ -1294,5 +1268,3 @@ func ExampleBTree_MarshalJSON() {
       // {"key0":"val0","key1":"val1","key2":"val2","key3":"val3","key4":"val4","key5":"val5"}
 }
 ```
-
-> Page: https://goframe.org/en/docs/components/container-gtree-funcs

@@ -1,9 +1,22 @@
+---
+title: "配置管理-常用方法"
+url: "https://goframe.org/docs/core/gcfg-funcs"
+markdown_url: "https://goframe.org/docs/core/gcfg-funcs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 配置管理"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "介绍`GoFrame`框架`gcfg`组件中的常用配置读取方法，包括`GetWithEnv`、`GetWithCmd`、`MustGetWithCmd`和`Data`方法的使用方式和特点。通过代码示例详细讲解如何从环境变量、命令行参数及配置文件中获取和组装配置数据，帮助开发者灵活使用配置管理功能。"
+keywords: ["GoFrame", "配置管理", "GetWithEnv", "GetWithCmd", "MustGetWithCmd", "Data方法", "Golang配置", "环境变量获取", "命令行获取", "GoFrame框架"]
+---
+
 # 配置管理-常用方法
 
-**提示**
-
+:::tip
 以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： [https://pkg.go.dev/github.com/gogf/gf/v2/os/gcfg](https://pkg.go.dev/github.com/gogf/gf/v2/os/gcfg)
-
+:::
 ## `GetWithEnv`
 
 - 说明
@@ -15,7 +28,6 @@
 ```go
 GetWithEnv(ctx context.Context, pattern string, def ...interface{}) (*gvar.Var, error)
 ```
-
 
 - 示例：
 
@@ -45,7 +57,6 @@ func ExampleConfig_GetWithEnv() {
 }
 ```
 
-
 ## `GetWithCmd`
 
 - 说明：`GetWithCmd`方法与`GetWithEnv`方法类似，也是先从默认的配置对象中获取配置数据，但是获取为空的时候，是去命令行中获取配置信息。
@@ -54,7 +65,6 @@ func ExampleConfig_GetWithEnv() {
 ```go
 GetWithCmd(ctx context.Context, pattern string, def ...interface{}) (*gvar.Var, error)
 ```
-
 
 - 示例：
 
@@ -85,7 +95,6 @@ func ExampleConfig_GetWithCmd() {
 }
 ```
 
-
 ## `MustGetWithCmd`
 
 - 说明：`MustGetWithCmd`方法与`GetWithCmd`方法类似，该方法只会返回配置内容，一旦内部发生任何错误，将会有`panic`。
@@ -94,7 +103,6 @@ func ExampleConfig_GetWithCmd() {
 ```go
 MustGetWithCmd(ctx context.Context, pattern string, def ...interface{}) *gvar.Var
 ```
-
 
 - 示例：
 
@@ -121,7 +129,6 @@ func ExampleConfig_MustGetWithCmd() {
 }
 ```
 
-
 ## `MustGetWithEnv`
 
 - 说明： `MustGetWithEnv` 方法与 `GetWithEnv` 方法类似，该方法只会返回配置内容，一旦内部发生任何错误，将会有 `panic。`
@@ -130,7 +137,6 @@ func ExampleConfig_MustGetWithCmd() {
 ```go
 MustGetWithEnv(ctx context.Context, pattern string, def ...interface{}) *gvar.Var
 ```
-
 
 - 示例：
 
@@ -156,7 +162,6 @@ func ExampleConfig_MustGetWithEnv() {
 }
 ```
 
-
 ## `Data`
 
 - 说明： `Data` 方法从配置对象中获取配置数据，组装成 `map[string]interface{}` 类型。
@@ -165,7 +170,6 @@ func ExampleConfig_MustGetWithEnv() {
 ```go
 Data(ctx context.Context) (data map[string]interface{}, err error)
 ```
-
 
 - 示例：
 
@@ -199,7 +203,6 @@ array = [1,2,3]
 }
 ```
 
-
 ## `MustData`
 
 - 说明： `MustData` 方法从配置对象中获取配置数据，组装成 `map[string]interface{}` 类型。当该方法内部产生错误时不会返回错误，而是直接 `panic。`
@@ -208,7 +211,6 @@ array = [1,2,3]
 ```go
 MustData(ctx context.Context) map[string]interface{}
 ```
-
 
 - 示例：
 
@@ -240,7 +242,6 @@ array = [1,2,3]
 }
 ```
 
-
 ## `Get`
 
 - 说明： `Get` 方法从配置对象中获取配置数据，返回 `gvar` 泛型对象。
@@ -249,7 +250,6 @@ array = [1,2,3]
 ```go
 Get(ctx context.Context, pattern string, def ...interface{}) (*gvar.Var, error)
 ```
-
 
 - 示例：
 
@@ -284,7 +284,6 @@ array = [1,2,3]
 }
 ```
 
-
 ## `MustGet`
 
 - 说明： `MustGet` 方法与 `Get` 类似，也是配置对象中获取配置数据，组装成 `gvar` 结构，但是返回参数只有一个： `*gvar.Var`
@@ -294,7 +293,6 @@ array = [1,2,3]
 ```go
 MustGet(ctx context.Context, pattern string, def ...interface{}) *gvar.Var
 ```
-
 
 - 示例：
 
@@ -326,16 +324,14 @@ array = [1,2,3]
 }
 ```
 
-
 ## `GetAdapter`
 
-- 说明： `GetAdapter` 方法是获取当前运行的 `gcfg` 适配器信息，关于适配器相关，可以请点击 [配置管理-接口化设计](https://goframe.org/docs/core/gcfg-interface.md)
+- 说明： `GetAdapter` 方法是获取当前运行的 `gcfg` 适配器信息，关于适配器相关，可以请点击 [配置管理-接口化设计](https://goframe.org/docs/core/gcfg-interface)
 - 格式：
 
 ```go
 GetAdapter() Adapter
 ```
-
 
 - 示例：
 
@@ -354,16 +350,14 @@ func ExampleConfig_GetAdapter() {
 }
 ```
 
-
 ## `SetAdapter`
 
-- 说明： `SetAdapter` 方法是设置当前运行的 `gcfg` 适配器信息，关于适配器相关，可以请点击 [配置管理-接口化设计](https://goframe.org/docs/core/gcfg-interface.md)
+- 说明： `SetAdapter` 方法是设置当前运行的 `gcfg` 适配器信息，关于适配器相关，可以请点击 [配置管理-接口化设计](https://goframe.org/docs/core/gcfg-interface)
 - 格式：
 
 ```go
 SetAdapter(adapter Adapter)
 ```
-
 
 - 示例：
 
@@ -382,5 +376,3 @@ func ExampleConfig_SetAdapter() {
       // &{config.toml 0xc00014d720 0xc000371880 false}
 }
 ```
-
-> 页面: https://goframe.org/docs/core/gcfg-funcs

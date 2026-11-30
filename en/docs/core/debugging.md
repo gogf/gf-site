@@ -1,3 +1,17 @@
+---
+title: "Debug Mode"
+url: "https://goframe.org/en/docs/core/debugging"
+markdown_url: "https://goframe.org/en/docs/core/debugging.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Debug mode of the GoFrame framework, available to all users starting from version v1.10.0. In this mode, key functional nodes output debug information at the [INTE] log level. Developers can open debug mode through command line arguments or environment variables, but debug information is only output to terminal standard output and not supported in log files. In GoFrame v1.14.0, the debug mode can be manually controlled using the g.SetDebug method."
+keywords: ["GoFrame", "GoFrame Framework", "Debug Mode", "Log Output", "Environment Variables", "Command Line Arguments", "Terminal Standard Output", "v1.10.0", "v1.14.0", "Performance Optimization"]
+---
+
 # Debug Mode
 
 ## Introduction
@@ -18,20 +32,21 @@ By default, this debug information is turned off and does not affect the framewo
 1. Command line startup parameter \- `gf.debug=true`.
 2. Specified environment variable \- `GF_DEBUG=true`.
 3. After `GoFrame v1.14.0`, use the `g.SetDebug` method in the program startup `boot` package to manually toggle on/off. This method is not thread-safe, which means you cannot call this method dynamically in asynchronous multi-coroutines at runtime to set the debug mode.
-
-**Tip**
-
+:::tip
 You can find that many functional modules of the `goframe` framework are also configured in the form of **command line startup parameters + environment variables** according to certain rules 🐸.
-
-**Info**
-
+:::
+:::info
 It is important to note that key debug information of each module of the framework will only output to the **terminal standard output** and is not supported for output to log files.
-
+:::
 ## Usage Example
 
 ### Enable Debug Mode via Environment Variables
 
 Take `Goland IDE` as an example, just add the `GF_DEBUG` environment variable in the running template.
+
+![](https://goframe.org/markdown/ea1f4c4aa8ca8da50174f8240c34912a.png)
+
+![](https://goframe.org/markdown/a4c6819caeacadf867d8ca621372cb8f.png)
 
 ### Enable Debug Mode via Command Line Parameters
 
@@ -55,4 +70,4 @@ $ ./app --gf.debug=1
 $ ./app --gf.debug 1
 ```
 
-> Page: https://goframe.org/en/docs/core/debugging
+![](https://goframe.org/markdown/38ed97756a955abfab1df56acaea5b07.png)

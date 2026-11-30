@@ -1,3 +1,17 @@
+---
+title: "Tree - Usage"
+url: "https://goframe.org/en/docs/components/container-gtree-example"
+markdown_url: "https://goframe.org/en/docs/components/container-gtree-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 树形类型-gtree"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Basic operations using tree-type data structures in the GoFrame framework. Demonstrates how to create and operate on RedBlackTree and AVL trees through example code, including adding, deleting, and traversing nodes, enabling developers to easily achieve efficient data storage and lookup."
+keywords: ["GoFrame", "GoFrame Framework", "Tree Structure", "RedBlackTree", "AVL Tree", "gtree", "Data Structure", "Traversal", "Basic Usage", "Example"]
+---
+
 # Tree - Usage
 
 ## Basic Usage
@@ -153,5 +167,3 @@ DESC:
 1 10
 0 0
 ```
-
-> Page: https://goframe.org/en/docs/components/container-gtree-example

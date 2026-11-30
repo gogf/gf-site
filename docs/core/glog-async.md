@@ -1,13 +1,25 @@
+---
+title: "日志组件-异步输出"
+url: "https://goframe.org/docs/core/glog-async"
+markdown_url: "https://goframe.org/docs/core/glog-async.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 日志组件"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "介绍`GoFrame`框架日志组件的异步输出功能，用于提高日志打印效率。详细讲解两种设置异步输出的方式：通过`SetAsync`方法对日志对象设置全局异步输出，或通过`Async`链式方法对单个日志调用设置异步输出。异步输出使用`goroutine`池管理，可充分降低资源占用，但需注意避免混用同步和异步输出到同一文件以防日志乱序。"
+keywords: ["GoFrame", "日志组件", "异步输出", "glog", "goroutine", "SetAsync", "SetFlags", "链式操作", "日志优化", "资源占用"]
+---
+
 # 日志组件-异步输出
 
 对于日志输出即时性要求不高的内容，可以通过异步的方式输出日志，异步输出使得日志打印调用可立即返回，因此效率较高。`glog`当然支持异步输出特性，并且内部使用了`goroutine`池来管理异步日志打印任务，可以充分的降低对资源的占用率。
 
 异步输出可以通过日志对象的`SetAsync`/`SetFlags`方法，或者通过链式操作`Async`方法实现。但是需要注意的是，如果通过对象设置方法设置异步输出，那么后续所有的日志输出都将是异步的；如果是通过链式操作输出，那么仅对当前日志输出为异步。
-
-**注意**
-
+:::warning
 如果对于同一个文件日志输出既采用了同步打印，也采用了异步打印，注意日志文件的内容可能会出现乱序问题，这种情况应当尽量避免。
-
+:::
 ### `SetAsync`
 
 我们来看一个使用 `SetAsync` 方法实现异步打印的示例。
@@ -111,5 +123,3 @@ func main() {
 2022-01-05 15:00:44.101 normal log
 2022-01-05 15:00:44.103 normal log
 ```
-
-> 页面: https://goframe.org/docs/core/glog-async

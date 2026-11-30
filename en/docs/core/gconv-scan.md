@@ -1,3 +1,17 @@
+---
+title: "Type Conversion - Scan"
+url: "https://goframe.org/en/docs/core/gconv-scan"
+markdown_url: "https://goframe.org/en/docs/core/gconv-scan.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Type Conversion"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Learn how to use the powerful Scan method in the GoFrame framework to automatically convert arbitrary parameters into structs, struct arrays, maps, and map arrays. This article introduces the definition of the Scan method and its application in the Go language, providing multiple programming examples to help quickly understand and master this function, offering developers an efficient and convenient type conversion solution."
+keywords: ["GoFrame", "GoFrame framework", "type conversion", "Scan method", "struct conversion", "map conversion", "Go language", "auto recognition", "parameter conversion", "programming example"]
+---
+
 # Type Conversion - Scan
 
 If the previous complex type conversion functionality is not sufficient, you can explore the `Scan` conversion method. This method can convert arbitrary parameters to `struct/struct arrays/map/map arrays` and automatically recognize and execute conversion based on the developer's input target parameters.
@@ -179,5 +193,3 @@ After execution, the output result is:
     },
 ]
 ```
-
-> Page: https://goframe.org/en/docs/core/gconv-scan

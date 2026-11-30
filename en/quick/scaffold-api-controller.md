@@ -1,3 +1,17 @@
+---
+title: "Step4 - Generate Controller"
+url: "https://goframe.org/en/quick/scaffold-api-controller"
+markdown_url: "https://goframe.org/en/quick/scaffold-api-controller.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Project Scaffold"
+category: "Project Scaffold / 接口开发"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Generate controller code based on API definition, including API API files, route object management, and route implementation code, using GoFrame framework's command tool to quickly generate relevant code templates, ensuring complete implementation of the API, and demonstrating how to implement specific business logic through files."
+keywords: ["GoFrame", "API Code Generation", "Controller Code", "Generate Controller", "Code Auto Generation", "API Implementation", "GoFrame Framework", "Route Object Management", "API Route Implementation", "Code Template"]
+---
+
 # Step4 - Generate Controller
 
 ## Generate Codes From API Definition
@@ -17,6 +31,7 @@ generated: /Users/john/Temp/demo/internal/controller/user/user_v1_get_list.go
 done!
 ```
 
+![goframe api API controller](https://goframe.org/en/assets/images/QQ_1731678085194-a0391f874abac07b097c3e537a376098.png)
 
 The generated codes mainly include `3` types of files.
 
@@ -92,13 +107,13 @@ func NewV1() user.IUserV1 {
 ```
 Both of these files will only be generated once, after which developers can freely modify and extend them.
 
-**Tip**
-
+:::tip
 If later we need to define a `v2` API, the `make ctrl` command will similarly generate a `type ControllerV2 struct{}` structure definition and a `func NewV2() user.IUserV2` initialization method.
+:::
 
 ## Controller Router Implementation
 
-Used for the implementation code files of specific `api` APIs. By default, codes are generated in the form of one source file per `api` API. Of course, it is also possible to control the aggregation of APIs defined in `api` files into a corresponding single source file. For specific command introductions and configurations, please refer to the chapter [Controller Generating](https://goframe.org/en/docs/cli/gen-ctrl.md).
+Used for the implementation code files of specific `api` APIs. By default, codes are generated in the form of one source file per `api` API. Of course, it is also possible to control the aggregation of APIs defined in `api` files into a corresponding single source file. For specific command introductions and configurations, please refer to the chapter [Controller Generating](https://goframe.org/en/docs/cli/gen-ctrl).
 
 ```text
 generated: /Users/john/Temp/demo/internal/controller/user/user_v1_create.go
@@ -139,5 +154,3 @@ Yes, the goal of the `GoFrame` scaffolding tool is to allow developers to focus 
 Such a development method is extremely convenient, not too comfortable! Do you think that’s all? Of course not, in the Quick Start chapter we only introduce some beginner-level features. When you delve deeper into her, you will discover more of her goodness and her understanding nature.
 
 Next, we will complete the business logic implementation of the API and feel the charm of the `GoFrame` database `ORM` component.
-
-> Page: https://goframe.org/en/quick/scaffold-api-controller

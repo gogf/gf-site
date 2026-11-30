@@ -1,3 +1,17 @@
+---
+title: "API Documentation"
+url: "https://goframe.org/en/quick/api-doc"
+markdown_url: "https://goframe.org/en/quick/api-doc.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Quick Start"
+category: "Quick Start"
+published: "2024-11-24"
+updated: "2024-11-26"
+description: "Using the GoFrame framework, standard-compliant API documentation can be easily generated. This article introduces how to enhance API definitions and combine them with the OpenAPIv3 protocol and Swagger UI to automatically generate and display API documentation. The code examples provide a detailed explanation of API data structure definitions, routing middleware settings, and how to optimize the API documentation generation process using GoFrame framework features."
+keywords: ["GoFrame", "GoFrame Framework", "API Documentation Generation", "OpenAPIv3", "Swagger UI", "Automated API Documentation", "API Data Structure", "GoFrame Tutorial", "Web Development", "API Documentation"]
+---
+
 # API Documentation
 
 Generating API documentation with `GoFrame` is straightforward. Let's enhance our API definitions from the previous sections to create more comprehensive documentation.
@@ -19,9 +33,9 @@ We've added two important tags to the `g.Meta` field:
 - `tags`: Categorizes the API into logical groups
 - `summary`: Provides a brief description of the API endpoint
 
-**Info**
-
+:::info
 These tags are standard fields in the `OpenAPIv3` specification. For a complete guide on API documentation generation and available tags, refer to the relevant section in our development manual.
+:::
 
 ## Complete Implementation
 
@@ -121,13 +135,13 @@ When you run the application, you'll see:
 2024-10-28 21:56:42.747 [INFO] {d84db2976ea202187ba40f5d0657e4d7} swagger ui is serving at address: http://127.0.0.1:8000/swagger/
 2024-10-28 21:56:42.747 [INFO] {d84db2976ea202187ba40f5d0657e4d7} openapi specification is serving at address: http://127.0.0.1:8000/api.json
 
-  ADDRESS | METHOD |   ROUTE    |                        HANDLER                        |    MIDDLEWARE
+  ADDRESS | METHOD |   ROUTE    |                        HANDLER                        |    MIDDLEWARE      
 ----------|--------|------------|-------------------------------------------------------|--------------------
-  :8000   | GET    | /          | main.(*Hello).Say                                     | main.Middleware
+  :8000   | GET    | /          | main.(*Hello).Say                                     | main.Middleware    
 ----------|--------|------------|-------------------------------------------------------|--------------------
-  :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec |
+  :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec |                    
 ----------|--------|------------|-------------------------------------------------------|--------------------
-  :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI   | HOOK_BEFORE_SERVE
+  :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI   | HOOK_BEFORE_SERVE  
 ----------|--------|------------|-------------------------------------------------------|--------------------
 ```
 
@@ -140,6 +154,8 @@ Notable changes in the output:
 
 Visit http://127.0.0.1:8000/swagger/ to see your API documentation:
 
+![alt text](https://goframe.org/en/assets/images/QQ_1730124029804-1835ad61671d5cffe9307bcde763ff02.png)
+
 The UI shows:
 - Our single API endpoint under the "Test" category with its description "Hello world test case"
 - Detailed input/output structures including parameter types, validation rules (like required fields), and descriptions
@@ -149,5 +165,3 @@ The UI shows:
 We've learned two important concepts:
 1. Structured API definitions make APIs more maintainable, which is crucial for complex projects with many endpoints
 2. GoFrame's automatic documentation generation creates standard OpenAPIv3 docs and Swagger UI with minimal effort, significantly reducing maintenance overhead and improving team collaboration
-
-> Page: https://goframe.org/en/quick/api-doc

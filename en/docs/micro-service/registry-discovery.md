@@ -1,3 +1,17 @@
+---
+title: "Service Registry and Discovery"
+url: "https://goframe.org/en/docs/micro-service/registry-discovery"
+markdown_url: "https://goframe.org/en/docs/micro-service/registry-discovery.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Microservices"
+category: "Microservices"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The use and implementation of the service registry and discovery components within the GoFrame framework, managed by the gsvc component, supports multiple implementations such as etcd, zookeeper, and polaris. Proper configuration enables global service registry and discovery, enhancing the flexibility and scalability of service calls, which is an important guide for developing microservice architectures."
+keywords: ["GoFrame framework", "service registry", "service discovery", "microservice architecture", "gsvc component", "etcd", "zookeeper", "polaris", "flexibility", "scalability"]
+---
+
 # Service Registry and Discovery
 
 ## Introduction
@@ -111,11 +125,9 @@ $ go run client.go
 ```
 
 ### `GRPC`
-
-**Warning**
-
+:::warning
 For the `GRPC` protocol, you must use the `grpcx.Resolver` module from `grpcx` to set the service registry and discovery component. On the `Server` side, if the `grpc.name` value is not set in the `config.yaml`, the default value is `default`.
-
+:::
 `server.go`
 
 In the code, `etcd.New` denotes creating an interface implementation object of `gsvc.Registry` through a community component, and setting the global `grpc` registry and discovery interface implementation object via `grpcx.Resolver.Register`.
@@ -222,5 +234,3 @@ client := g.Client()
 client.SetDiscovery(nil)
 client.Get(ctx, "http://192.168.1.1/api/v1/user")
 ```
-
-> Page: https://goframe.org/en/docs/micro-service/registry-discovery

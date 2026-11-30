@@ -1,3 +1,17 @@
+---
+title: "类型转换-Converter"
+url: "https://goframe.org/docs/core/gconv-converter"
+markdown_url: "https://goframe.org/docs/core/gconv-converter.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 类型转换"
+published: "2025-03-17"
+updated: "2026-02-11"
+description: "详细介绍`GoFrame`框架`v2.9`版本新增的`gconv.Converter`类型转换接口，提供更严谨、更灵活的类型转换机制。支持创建转换对象实现严格的类型检查和错误处理，转换失败时返回错误而非零值。包含整数、浮点数、时间、结构体、Map、切片等多种类型的转换能力，支持注册自定义转换函数，可创建多个独立配置的转换器实例。相比传统`gconv`包方法，适合对数据准确性要求高的场景，提供一致的API设计和完整的错误处理机制。"
+keywords: ["GoFrame", "GoFrame框架", "类型转换", "Converter", "转换对象", "严谨转换", "错误处理", "自定义转换", "类型转换接口"]
+---
+
 # 类型转换-Converter
 
 `gconv.Converter`是`GoFrame v2.9`版本新增的类型转换接口，通过创建转换对象的形式来使用类型转换能力，提供了一种更严谨、更灵活的类型转换机制。与传统的`gconv`包方法不同，`Converter`接口在转换失败时会返回错误，而不是默认返回零值或空值。
@@ -108,7 +122,7 @@ package main
 
 import (
 	"fmt"
-
+    
 	"github.com/gogf/gf/v2/util/gconv"
 )
 
@@ -216,7 +230,7 @@ func main() {
 
 在上面的示例中，我们定义了两个复杂类型：`UserInfo`（源类型）和`UserDTO`（目标类型），并注册了一个自定义转换函数，用于将`UserInfo`转换为`UserDTO`。这种转换不仅仅是简单的字段映射，还包含了业务逻辑（如计算年龄）。
 
-更多关于自定义类型转换的介绍，请参考章节：[类型转换-自定义类型转换](https://goframe.org/docs/core/gconv-register-converter-func.md)
+更多关于自定义类型转换的介绍，请参考章节：[类型转换-自定义类型转换](https://goframe.org/docs/core/gconv-register-converter-func)
 
 ## 与传统`gconv`包方法的区别
 
@@ -249,5 +263,3 @@ structOption := gconv.StructOption{
 // 使用选项进行转换
 converter.Struct(data, &user, structOption)
 ```
-
-> 页面: https://goframe.org/docs/core/gconv-converter

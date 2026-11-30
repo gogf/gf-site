@@ -1,6 +1,20 @@
+---
+title: "Hello World"
+url: "https://goframe.org/quick/hello-world"
+markdown_url: "https://goframe.org/quick/hello-world.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "快速开始"
+category: "快速开始"
+published: "2024-11-04"
+updated: "2025-03-17"
+description: "使用GoFrame框架构建一个简单的Hello World Web Server。GoFrame是一款模块化的Go语言框架，提供方便的Web服务器构建方式。本文详细解析了代码示例，包括Server对象的创建、路由绑定、端口设置及运行结果的解读，为初学者提供了一条快速入门的路径。"
+keywords: ["GoFrame框架", "Web Server", "Go语言", "模块化框架", "路由绑定", "自动接口文档", "g.Server", "网络请求", "Server对象", "GoFrame教程"]
+---
+
 # Hello World
 
-`GoFrame` 是一款基础设施建设比较完善的模块化框架，
+`GoFrame` 是一款基础设施建设比较完善的模块化框架， 
 `Web Server` 模块是其中比较核心的模块，我们这里将 `Web` 服务开发作为框架入门的选择，便于大家更容易学习和理解。
 
 ## Hello World
@@ -47,9 +61,9 @@ $ go run main.go
 2024-10-27 21:30:39.412 [INFO] pid[58889]: http server started listening on [:8000]
 2024-10-27 21:30:39.412 [INFO] {08a0b0086e5202184111100658330800} openapi specification is disabled
 
-  ADDRESS | METHOD | ROUTE |     HANDLER     | MIDDLEWARE
+  ADDRESS | METHOD | ROUTE |     HANDLER     | MIDDLEWARE  
 ----------|--------|-------|-----------------|-------------
-  :8000   | ALL    | /     | main.main.func1 |
+  :8000   | ALL    | /     | main.main.func1 |             
 ----------|--------|-------|-----------------|-------------
 ```
 
@@ -69,10 +83,10 @@ $ go run main.go
 
 运行后，我们尝试访问 http://127.0.0.1:8000/ 您将在页面中看到输出
 
+![img_1.png](https://goframe.org/assets/images/img_1-fe8c5867deb423d0.png)
+
 ## 学习小结
 
 太棒了！您使用`GoFrame`框架开发第一个`Web Server`程序！
 
 下一步，我们将会学习如何在`Web Server`中获取客户端提交的参数数据。
-
-> 页面: https://goframe.org/quick/hello-world

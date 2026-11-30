@@ -1,0 +1,2488 @@
+# GoFrame — 快速开始、项目脚手架与 AI 辅助开发
+
+> 涵盖框架简介、安装运行、Hello World、工程脚手架目录规范与 GoFrame Agent Skills 指南
+> 站点主页: https://goframe.org
+> 全站索引: https://goframe.org/llms.txt
+> 文档版本: 2.10.x(Latest)
+> 包含文档数: 23
+
+================================================================================
+TITLE: GoFrame Skills
+URL: https://goframe.org/ai/goframe-skills
+MARKDOWN: https://goframe.org/ai/goframe-skills.md
+CATEGORY: AI 辅助开发 / vibe-coding
+PUBLISHED: 2026-02-28
+UPDATED: 2026-02-28
+KEYWORDS: GoFrame, Skills, AI编程, AI编辑器, 代码生成, 代码优化, 问题解答, Claude Code, Cursor, GitHub Copilot, Windsurf, Cline, Continue, OpenCode, Codex, agent-skills, npx skills, 安装, 更新, 最佳实践
+================================================================================
+
+## 关于GoFrame Skills
+
+`GoFrame Skills` 是专为`GoFrame`框架量身定制的`AI`技能集，旨在让`AI`编辑器深度理解`GoFrame`的开发规范与最佳实践，从而生成高质量、生产就绪的代码。它提供：
+
+- **完整的文档覆盖**：涵盖命令行管理、配置管理、日志组件、错误处理、数据校验、类型转换、缓存管理、模板引擎、数据库`ORM`、`I18N`国际化等核心组件的设计介绍、使用说明、最佳实践和注意事项。
+- **丰富的实战示例**：包含`HTTP`服务、`gRPC`微服务、服务注册发现、配置中心集成、可观测性、`JWT`认证、文件上传、限流、反向代理等多种项目类型的完整代码示例。
+- **`AI`驱动开发**：赋能`AI`深度理解`GoFrame`约定与最佳实践，生成符合框架规范的高质量代码。
+
+:::info 提示
+目前`GoFrame Skills`处于`Beta`阶段，欢迎通过 [Issues](https://github.com/gogf/skills/issues) 和 [Pull Requests](https://github.com/gogf/skills/pulls) 参与贡献。
+:::
+
+## 支持的 AI 编辑器
+
+`GoFrame Skills` 基于开放的 [Agent Skills](https://agentskills.io/) 规范构建，支持市面上所有主流的`AI`编辑器。以下是部分已支持的编辑器：
+
+| 编辑器 | 编辑器 | 编辑器 | 编辑器 |
+|---|---|---|---|
+| `Claude Code` | `Cursor` | `GitHub Copilot` | `Windsurf` |
+| `Cline` | `Continue` | `Roo Code` | `OpenCode` |
+| `Codex` | `Gemini CLI` | `Augment` | `Trae` |
+| `Amp` | `Goose` | `OpenHands` | `Kilo Code` |
+| `Qwen Code` | `Zencoder` | `Replit` | `Junie` |
+
+完整的支持列表请参考：[Supported Agents](https://github.com/vercel-labs/skills?tab=readme-ov-file#supported-agents)。
+
+安装工具会自动检测当前系统中已安装的`AI`编辑器，并将技能安装到对应的目录。
+
+## 安装 GoFrame Skills
+
+`GoFrame Skills`通过`npx skills`命令行工具进行安装，直接执行以下命令即可：
+
+```bash
+npx skills add github.com/gogf/skills
+```
+
+执行后，工具会自动检测本机已安装的`AI`编辑器，并交互式地引导完成安装。
+
+### 安装范围
+
+安装时可以选择**项目级**或**全局**安装：
+
+| 范围 | 参数 | 安装路径 | 说明 |
+|---|---|---|---|
+| 项目级（默认） | 无 | `./<agent>/skills/` | 随项目提交，团队共享 |
+| 全局 | `-g` | `~/<agent>/skills/` | 对所有项目生效 |
+
+全局安装示例：
+
+```bash
+npx skills add github.com/gogf/skills -g
+```
+
+## 更新 GoFrame Skills
+
+### 检查更新
+
+运行以下命令检查`GoFrame Skills`是否有可用的新版本：
+
+```bash
+npx skills check
+```
+
+### 安装更新
+
+确认有更新后，执行以下命令将所有已安装的技能更新到最新版本：
+
+```bash
+npx skills update
+```
+
+## 常见使用场景
+
+安装`GoFrame Skills`后，`AI`编辑器将具备对`GoFrame`框架的深度理解能力。以下是一些典型的使用场景：
+
+### 代码生成
+
+根据自然语言描述，`AI`可以自动生成符合`GoFrame`规范的项目结构和代码片段，帮助开发者快速搭建项目框架。
+
+**示例 Prompt：**
+
+```text
+使用 GoFrame 构建一个用户服务，设计 RESTful API 接口，包含基本的增删改查操作。
+```
+
+### 功能开发
+
+在现有项目基础上，`AI`能够理解`GoFrame`的模块划分、依赖注入等设计模式，快速为项目添加新功能模块。
+
+**示例 Prompt：**
+
+```text
+为项目添加 JWT 鉴权功能。只有使用有效凭证登录的用户才能访问 /user/profile 等受保护的接口。
+```
+
+### 代码优化
+
+`AI`可以分析现有的项目代码，结合框架最佳实践提供优化建议，改善代码的性能、可读性和可维护性。
+
+**示例 Prompt：**
+
+```text
+请帮我审查当前项目的数据库查询代码，根据 GoFrame ORM 的最佳实践给出优化建议。
+```
+
+### 问题解答
+
+针对开发者在使用`GoFrame`过程中遇到的问题，`AI`能够结合框架文档和最佳实践提供专业、准确的解答与解决方案。
+
+**示例 Prompt：**
+
+```text
+为什么我使用 GoFrame ORM 执行事务时，在嵌套函数中获取不到同一个事务对象？
+应该如何正确地在 GoFrame 中传递事务上下文？
+```
+
+### 代码迁移与升级
+
+当需要将旧版`GoFrame`项目升级到新版本，或从其他框架迁移到`GoFrame`时，`AI`可以提供针对性的迁移方案和代码改写建议。
+
+**示例 Prompt：**
+
+```text
+我有一个基于 Gin 框架编写的 HTTP 服务，
+请帮我将其迁移到 GoFrame，保持原有的路由结构和中间件逻辑。
+```
+
+### 单元测试生成
+
+`AI`可以根据现有的`GoFrame`业务代码，自动生成符合`GoFrame`测试规范的单元测试用例，提升项目的测试覆盖率。
+
+**示例 Prompt：**
+
+```text
+请为 internal/service/user 目录下的用户注册逻辑生成单元测试，
+使用 GoFrame 推荐的测试方式，并覆盖正常流程和异常流程。
+```
+
+## 常见问题
+
+### GoFrame Skills没有被AI编辑器触发？
+
+- 在`AI`编辑器的`Chat`窗口询问"当前已安装的技能有哪些？"以确认技能是否正确安装。如果未被识别出，那么请查询自己的编辑器识别的技能目录是什么（可参考[Supported Agents](https://github.com/vercel-labs/skills?tab=readme-ov-file#supported-agents)），并重新使用安装命令交互式安装到正确的目录下。
+- 由于`Skills`的触发机制依赖给定提示词中的关键字，可尝试在提示词中增加更详细和明确的信息，例如"帮助我开发一个用户服务"的提示词也许无法触发`GoFrame Skills`，但"使用`GoFrame`开发一个用户服务"、"使用`GoFrame Skills`开发一个用户服务"或者"使用`Go`开发一个用户服务"则更有可能被正确识别和触发。
+
+### GoFrame Skills生成的代码质量不符合预期？
+
+- 通常来讲，你不太需要怀疑`GoFrame Skills`的质量，因为它是基于框架最佳实践和官方文档构建的。如果生成的代码不符合预期，可能是提示词不够明确或具体，建议优化提示词以获得更符合需求的代码。
+- 使用不同的模型可能会产生不同的代码质量和风格，可以根据实际需求选择合适的模型。例如使用`Claude Haiku 4.5`模式生成的代码质量或者技能效果远不及`Claude Opus 4.6`模型。
+
+## 相关链接
+
+- `GoFrame Skills`仓库：[https://github.com/gogf/skills](https://github.com/gogf/skills)
+- 通用`skills`安装工具：[https://github.com/vercel-labs/skills](https://github.com/vercel-labs/skills)
+
+================================================================================
+TITLE: AI Vibe Coding
+URL: https://goframe.org/ai/vibe-coding
+MARKDOWN: https://goframe.org/ai/vibe-coding.md
+CATEGORY: AI 辅助开发 / vibe-coding
+PUBLISHED: 2026-02-28
+UPDATED: 2026-02-28
+KEYWORDS: AI, GoFrame, AI编程, AI工具, 代码生成, 软件开发, AI适配, 工程效率, AI编辑器, 最佳实践, 开发技巧, 人工智能, 大模型, GoFrame AI, AI时代, 代码质量, 工程问题, 技能介绍, 工具使用, AI开发
+================================================================================
+
+## 关于本栏目
+
+未来软件开发的大趋势是与`AI`的深度结合。随着大模型能力的持续演进，`AI`正在深刻改变开发者的工作方式 - 从代码生成、架构设计到问题排查，`AI`已成为不可或缺的生产力工具。
+
+`GoFrame`开源团队未来也会倾注更多的精力以增强对`AI`的适配能力，使得`AI`能更高质量地生成项目代码、解决工程问题。无论是提供更完善的上下文信息、更规范的接口设计，还是与主流`AI`编辑器的深度集成，`GoFrame`都将持续探索与`AI`协作的最佳实践。
+
+## 相关内容
+
+## 目录导航
+
+- [GoFrame Skills](https://goframe.org/ai/goframe-skills.md)：GoFrame Skills 是专为 GoFrame 框架定制的 AI 技能集，帮助 AI 编辑器深度理解 GoFrame 的规范与最佳实践，从而生成高质量、生产就绪的代码。本文介绍如何安装、更新 GoFrame Skills，支持哪些主…
+
+================================================================================
+TITLE: 下载与使用
+URL: https://goframe.org/quick/install
+MARKDOWN: https://goframe.org/quick/install.md
+CATEGORY: 快速开始
+PUBLISHED: 2024-11-04
+UPDATED: 2025-02-14
+KEYWORDS: GoFrame, GoFrame框架, 安装GoFrame, 模块化框架, 低耦合设计, Web Server接口开发, Go语言环境, 项目框架, 基础组件, HTTP Server
+================================================================================
+
+大家好，欢迎访问 `GoFrame` 框架的快速开始章节！
+由于 `GoFrame` 是一款模块化、低耦合设计的开发框架，包含了常用的基础组件和开发工具，既可以作为完整的业务项目框架使用也可以作为独立的组件库使用。
+
+我们本章节从框架的下载安装使用开始，到指导大家完成一个较完善的`Web Server`接口开发。
+
+:::info
+如果您还未准备好`Go`开发环境，建议您在进一步开始之前，先查阅环境安装文档：[环境安装](https://goframe.org/docs/install-go)
+了解一些基础的`Go`语言知识再进行下一步。
+
+如果您在快速开始的任何章节中遇到任何问题，欢迎在评论区留言💬，我们将尽可能及时为您提供解答🌟🌟。
+:::
+
+## 限制
+
+为保证框架的稳定性和安全性，`GoFrame`框架要求的最低的基础`Go`语言版本通常会比最新的`Go`语言版本低`1~3`个版本。
+
+当前最新框架版本要求的最低`Go`语言版本：
+```bash
+golang版本 >= 1.20
+```
+
+## 安装
+初始化`go.mod`：
+```bash
+go mod init hello
+```
+
+下载框架最新版本：
+```bash
+go get -u -v github.com/gogf/gf/v2
+```
+
+## 运行
+
+我们尝试运行以下代码：
+```go title="main.go"
+package main
+
+import (
+    "fmt"
+
+    "github.com/gogf/gf/v2"
+)
+
+func main() {
+    fmt.Println("Hello GoFrame:", gf.VERSION)
+}
+```
+这段简单的代码示例是打印当前引入的`GoFrame`框架版本。通过以下命令执行：
+```bash
+go run main.go
+```
+您将会在终端看到：
+```bash
+Hello GoFrame: v2.8.3
+```
+
+恭喜您！这表示您已经成功引用了`GoFrame`到当前项目中。
+
+下一步，我们将使用`GoFrame`开发一个简单的`HTTP Server`服务。
+
+================================================================================
+TITLE: Hello World
+URL: https://goframe.org/quick/hello-world
+MARKDOWN: https://goframe.org/quick/hello-world.md
+CATEGORY: 快速开始
+PUBLISHED: 2024-11-04
+UPDATED: 2025-03-17
+KEYWORDS: GoFrame框架, Web Server, Go语言, 模块化框架, 路由绑定, 自动接口文档, g.Server, 网络请求, Server对象, GoFrame教程
+================================================================================
+
+`GoFrame` 是一款基础设施建设比较完善的模块化框架， 
+`Web Server` 模块是其中比较核心的模块，我们这里将 `Web` 服务开发作为框架入门的选择，便于大家更容易学习和理解。
+
+## Hello World
+
+我们先来开发一个简单的`Web Server`程序。
+
+- 新建`main.go`文件
+  ```go title="main.go"
+  package main
+
+  import (
+      "github.com/gogf/gf/v2/frame/g"
+      "github.com/gogf/gf/v2/net/ghttp"
+  )
+
+  func main() {
+      s := g.Server()
+      s.BindHandler("/", func(r *ghttp.Request) {
+          r.Response.Write("Hello World!")
+      })
+      s.SetPort(8000)
+      s.Run()
+  }
+  ```
+- 配置`go mod`并安装依赖
+  ```shell
+  go mod init main
+  go mod tidy
+  ```
+
+我们来看看这段代码：
+- 任何时候，您都可以通过 `g.Server()` 方法获得一个默认的 `Server` 对象，该方法采用**单例模式**设计，
+  也就是说，多次调用该方法，返回的是同一个 `Server` 对象。其中的`g`组件是框架提供的一个耦合组件，封装和初始化一些常用的组件对象，为业务项目提供便捷化的使用方式。
+- 通过`Server`对象的`BindHandler`方法绑定路由以及路由函数。在本示例中，我们绑定了`/`路由，并指定路由函数返回`Hello World`。
+- 在路由函数中，输入参数为当前请求对象`r *ghttp.Request`，该对象包含当前请求的上下文信息。在本示例中，我们通过`r.Response`返回对象直接`Write`返回结果信息。
+- 通过`SetPort`方法设置当前`Server`监听端口。在本示例中，我们监听`8000`端口，如果在没有设置端口的情况下，它默认会监听一个随机的端口。
+- 通过 `Run()` 方法阻塞执行 `Server` 的监听运行。
+
+## 执行结果
+
+运行该程序，您将在终端看到类似以下日志信息：
+```html
+$ go run main.go
+2024-10-27 21:30:39.412 [INFO] pid[58889]: http server started listening on [:8000]
+2024-10-27 21:30:39.412 [INFO] {08a0b0086e5202184111100658330800} openapi specification is disabled
+
+  ADDRESS | METHOD | ROUTE |     HANDLER     | MIDDLEWARE  
+----------|--------|-------|-----------------|-------------
+  :8000   | ALL    | /     | main.main.func1 |             
+----------|--------|-------|-----------------|-------------
+```
+
+在默认的日志打印中包含以下信息：
+- 当前进程号`58889`，以及监听的地址`:8000`（表示监听本机所有IP地址的`8000`端口）。
+- 由于框架带有自动接口文档生成功能，本示例中未启用，因此提示`openapi specification is disabled`。
+  关于接口文档的自动生成，在开发手册中对应章节会详细讲解，本示例不作介绍。
+- 最后会打印当前`Server`的路由列表。由于我们只监听了`/`路由，那么这里只打印了一个路由信息。在路由信息表中：
+
+  | 路由字段 | 字段描述 |
+  |----------|----------|
+  | `ADDRESS` | 表示该路由的监听地址，同一个进程可以同时运行多个`Server`，不同的`Server`可以监听不同的地址。 |
+  | `METHOD` | 表示路由监听的`HTTP Method`信息，比如`GET/POST/PUT/DELETE`等。这里的`ALL`标识监听所有的`HTTP Method`。 |
+  | `ROUTE` | 表示监听的具体路由地址信息。 |
+  | `HANDLER` | 表示路由函数的名称。由于本示例使用的是闭包函数，因此看到的是一个临时函数名称`main.main.func1`。 |
+  | `MIDDLEWARE` | 表示绑定到当前路由的中间件函数名称，中间件是`Server`中一种经典的拦截器，后续章节中会有详细讲解，这里暂不做介绍。 |
+
+运行后，我们尝试访问 http://127.0.0.1:8000/ 您将在页面中看到输出
+
+![img_1.png](https://goframe.org/assets/images/img_1-fe8c5867deb423d0.png)
+
+## 学习小结
+
+太棒了！您使用`GoFrame`框架开发第一个`Web Server`程序！
+
+下一步，我们将会学习如何在`Web Server`中获取客户端提交的参数数据。
+
+================================================================================
+TITLE: 获取请求参数
+URL: https://goframe.org/quick/request-input
+MARKDOWN: https://goframe.org/quick/request-input.md
+CATEGORY: 快速开始
+PUBLISHED: 2024-11-04
+UPDATED: 2025-02-14
+KEYWORDS: GoFrame, GoFrame框架, 请求参数, HTTP参数获取, Web Server开发, Query String, HTTP方法, 参数处理, ghttp, Go编程
+================================================================================
+
+在前面章节中，我们学会了如何开发一个简单的`Web Server`程序。
+在本章节中，我们将会尝试着在`Web Server`中获取客户端提交的参数信息。
+为简化示例，我们使用`Query String`的方式来传递请求参数。
+
+## 参数示例
+
+我们将之前的`Hello World`示例程序进行简单的改造：
+
+```go title="main.go"
+package main
+
+import (
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/ghttp"
+)
+
+func main() {
+    s := g.Server()
+    s.BindHandler("/", func(r *ghttp.Request) {
+        r.Response.Writef(
+            "Hello %s! Your Age is %d",
+            r.Get("name", "unknown").String(),
+            r.Get("age").Int(),
+        )
+    })
+    s.SetPort(8000)
+    s.Run()
+}
+```
+在`GoFrame`框架中，获取参数非常便捷。在本示例中，我们通过`r.Get`方法获取客户端提交的参数，该方法能够获取所有`HTTP Method`提交的参数，
+比如`Query String/Form/Body`等，其内部将会根据客户端提交的类型自动识别解析，比如支持自动识别参数格式例如`json/xml`等。该方法的定义如下：
+```go
+func (r *Request) Get(key string, def ...interface{}) *gvar.Var
+```
+可以看到，`Get`方法接受两个参数，第一个为参数名称，第二个参数为非必须参数，表示默认值。返回结果为一个`*gvar.Var`对象，该对象为`GoFrame`框架
+提供的运行时泛型对象，开发者可以根据业务场景需要将参数转换为各种类型。
+
+## 执行结果
+
+运行后，我们访问 http://127.0.0.1:8000/?name=john&age=18 可以看到，页面输出结果符合预期。
+
+![img.png](https://goframe.org/assets/images/img-0c2fc34c17e9ca5ab24ca490b332cc85.png)
+
+我们访问 http://127.0.0.1:8000/ 可以看到，页面输出结果同样符合预期。当未传递`name`参数时，程序将会使用默认值`unknown`，并且`age`参数会使用`int`类型的默认值`0`。
+
+![alt text](https://goframe.org/assets/images/QQ_1730178667265-2756e74c7ed56021caad46f6071172b0.png)
+
+## 学习小结
+
+在本章节中，我们学会了如何在HTTP路由函数中获取客户端提交的参数。
+
+但大家可以看到，在本示例的代码中，存在一些显而易见的问题：
+- 参数的接收使用了**硬编码的参数名称**，如果在真实的项目开发中，很容易由于名称拼写错误引发异常。
+- 硬编码的参数名称不能确定业务含义和数据类型，很难进行长期管理维护，例如难以对参数进行描述说明、类型校验等基本操作。
+
+在下一章节中，我们尝试通过结构化的参数对象来规避这一问题。
+
+================================================================================
+TITLE: 请求数据结构
+URL: https://goframe.org/quick/request-struct
+MARKDOWN: https://goframe.org/quick/request-struct.md
+CATEGORY: 快速开始
+PUBLISHED: 2024-11-04
+UPDATED: 2025-02-14
+KEYWORDS: GoFrame, GoFrame框架, 请求数据结构, 结构化请求, 参数映射, 数据校验, Web Server, 请求对象, 参数名称硬编码, 接口优化
+================================================================================
+
+在本示例，我们尝试通过数据结构化的方式，解决上一章节的**参数名称硬编码**问题。
+
+## 请求对象
+
+我们定义一个请求的数据结构来接收客户端提交的参数信息：
+```go 
+type HelloReq struct {
+    Name string // 名称
+    Age  int    // 年龄
+}
+```
+太棒了，看起来我们既可以对参数进行注释描述，也能确定参数的类型，不再需要参数名称硬编码。
+
+## 示例代码
+我们调整我们前面的`Web Server`程序如下：
+```go title="main.go"
+package main
+
+import (
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/ghttp"
+)
+
+type HelloReq struct {
+    Name string // 名称
+    Age  int    // 年龄
+}
+
+func main() {
+    s := g.Server()
+    s.BindHandler("/", func(r *ghttp.Request) {
+        var req HelloReq
+        if err := r.Parse(&req); err != nil {
+            r.Response.Write(err.Error())
+            return
+        }
+        if req.Name == "" {
+            r.Response.Write("name should not be empty")
+            return
+        }
+        if req.Age <= 0 {
+            r.Response.Write("invalid age value")
+            return
+        }
+        r.Response.Writef(
+            "Hello %s! Your Age is %d",
+            req.Name,
+            req.Age,
+        )
+    })
+    s.SetPort(8000)
+    s.Run()
+}
+```
+在本示例中：
+- 我们通过`r.Parse`方法将请求参数映射到请求对象上，随后可以通过对象的方式来使用参数。
+  `r.Parse`方法支持自动解析客户端提交参数，并赋值到指定对象上。
+  内部有固定的名称映射逻辑，您将在开发手册的类型转换组件中详细了解到，这里不作过多介绍。
+- 同时，我们在本示例中增加了校验逻辑，`Name`及`Age`参数不能为空。
+
+## 执行结果
+
+运行后，我们访问 http://127.0.0.1:8000/?name=john&age=18 可以看到，页面输出结果符合预期。
+
+![img.png](https://goframe.org/assets/images/img-0c2fc34c17e9ca5ab24ca490b332cc85.png)
+
+我们尝试一下错误的参数请求 http://127.0.0.1:8000/ 可以看到，参数被按照预期校验，页面输出结果同样符合预期
+
+![img_2.png](https://goframe.org/assets/images/img_2-d1bceea3752c3a5f31dab695c6bc36ec.png)
+
+## 学习小结
+
+在本章节中，我们学会了通过结构化请求对象的方式来规避参数名称硬编码的问题，
+也能很好地维护参数的名称、描述和类型定义。
+同时，我们也对参数增加了必要的校验逻辑，以保障参数的完整性。
+
+但在该示例代码中，同样有值得改进的地方：
+- 其中的`r.Parse`是属于业务无关的操作，理应当独立于业务逻辑之外处理。
+- 如果接口比较多，所有的接口中都要重复进行`r.Parse`操作，操作比较冗余。
+- 针对数据校验，如果接口的参数比较多，进行大量的`if`数据校验操作太过于繁琐。
+
+是否有更好的方式来简化并解决这些问题呢？答案是肯定的，我们下一个章节解决这一问题。
+
+================================================================================
+TITLE: 使用规范路由
+URL: https://goframe.org/quick/strict-router
+MARKDOWN: https://goframe.org/quick/strict-router.md
+CATEGORY: 快速开始
+PUBLISHED: 2024-11-04
+UPDATED: 2025-02-14
+KEYWORDS: GoFrame, GoFrame框架, 规范路由, 路由注册, 数据结构, 路由对象管理, Go语言, web server, HTTP方法, 路由回调
+================================================================================
+
+为了简化路由注册方式，避免一些繁琐的参数处理细节，
+让开发者将精力聚焦于业务逻辑本身，`GoFrame`框架提供了规范化的路由注册方式。
+规范化的路由注册方式，我们为了见名知意，便命名为了**规范路由**。
+
+## 数据结构定义
+
+在规范路由中，我们同样定义一个请求的数据结构来接收客户端提交的参数信息，但同时需要定义一个返回对象。
+目的是为了未来返回参数扩展的需要，以及未来标准化接口文档生成的需要。
+```go 
+type HelloReq struct {
+    g.Meta `path:"/" method:"get"`
+    Name   string `v:"required" dc:"姓名"`
+    Age    int    `v:"required" dc:"年龄"`
+}
+type HelloRes struct {}
+```
+简要介绍：
+- 在请求对象中，我们多了一个`g.Meta`对象的引用，并给定了一些结构体标签。该对象为**元数据对象**，用于给结构体嵌入
+  一些定义的标签信息。例如在本示例中：
+  - `path`：表示注册的路由地址。
+  - `method`：表示注册绑定的`HTTP Method`。
+- 在属性中同样出现两个新的标签名称：
+  - `v`：表示校验规则，为`valid`的缩写，用于自动校验该参数。这里使用`v:"required"`表示该参数为必需参数，如果客户端未传递该参数时，服务端将会校验失败。
+  - `dc`：表示参数描述信息，为`description`的缩写，用于描述该参数的含义。
+
+:::info
+在开发手册的对应章节中，有关于全部标签信息以及校验组件的详细讲解，这里只需要了解其作用即可，不做过多介绍。
+:::
+
+## 路由对象管理
+
+为了更好地管理路由注册，特别是接口比较多的场景下，如果手动一一去配置路由与路由函数关系太过于繁琐。
+我们通过对象化的形式来封装路由函数，通过对象化封装的方式来简化我们的路由管理。
+我们定义一个路由对象如下：
+
+```go
+type Hello struct{}
+
+func (Hello) Say(ctx context.Context, req *HelloReq) (res *HelloRes, err error) {
+    r := g.RequestFromCtx(ctx)
+    r.Response.Writef(
+        "Hello %s! Your Age is %d",
+        req.Name,
+        req.Age,
+    )
+    return
+}
+```
+
+- 我们定义了一个`Hello`对象，该对象用于封装路由函数，其所有定义的公开方法都将被作为路由函数进行注册。
+- 可以看到该路由对象的`Say`方法的路由函数的定义方式，相比较于`func(*ghttp.Request)`的路由函数定义方式，更符合业务逻辑函数的定义风格。
+- 在路由回调方法`Say`中，我们通过`g.RequestFromCtx`方法从`ctx`获取原始的`*ghttp.Request`请求对象，用于自定义返回内容数据。
+
+## 完整示例代码
+
+我们调整我们前面的`Web Server`程序如下：
+```go title="main.go"
+package main
+
+import (
+    "context"
+
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/ghttp"
+)
+
+type HelloReq struct {
+    g.Meta `path:"/" method:"get"`
+    Name   string `v:"required" dc:"姓名"`
+    Age    int    `v:"required" dc:"年龄"`
+}
+type HelloRes struct{}
+
+type Hello struct{}
+
+func (Hello) Say(ctx context.Context, req *HelloReq) (res *HelloRes, err error) {
+    r := g.RequestFromCtx(ctx)
+    r.Response.Writef(
+        "Hello %s! Your Age is %d",
+        req.Name,
+        req.Age,
+    )
+    return
+}
+
+func main() {
+    s := g.Server()
+    s.Group("/", func(group *ghttp.RouterGroup) {
+        group.Bind(
+            new(Hello),
+        )
+    })
+    s.SetPort(8000)
+    s.Run()
+}
+```
+在本示例中：
+- 通过`s.Group`的分组路由方式定义一组路由注册，在其回调方法中注册的所有路由，都会带有其定义的分组路由前缀`/`。
+- 通过`group.Bind`方法注册路由对象，该方法将会遍历路由对象的所有公开方法，读取方法的输入输出结构体定义，并对其执行路由注册。
+
+## 执行结果
+
+运行后，我们访问 http://127.0.0.1:8000/?name=john&age=18 可以看到，页面输出结果符合预期。
+
+![img.png](https://goframe.org/assets/images/img-0c2fc34c17e9ca5ab24ca490b332cc85.png)
+
+我们尝试一下错误的参数请求 http://127.0.0.1:8000/ 但我们发现，页面没有输出任何的结果？
+**这是由于参数校验失败，并未进入到我们的路由函数中，而是被`Server`直接返回了。**
+
+## 学习小结
+
+在本章节我们学会了规范的路由注册方式，但是还缺少对返回结果，特别是产生错误之后的统一处理控制。
+
+那么，我们应该如何捕获校验失败错误并自定义返回数据呢？我们将在下一章节更进一步介绍。
+
+================================================================================
+TITLE: 中间件初试用
+URL: https://goframe.org/quick/middleware
+MARKDOWN: https://goframe.org/quick/middleware.md
+CATEGORY: 快速开始
+PUBLISHED: 2024-11-04
+UPDATED: 2025-02-19
+KEYWORDS: GoFrame, 中间件, Web Server, ErrorHandler, 请求拦截, 前置中间件, 后置中间件, 自定义错误处理, GoFrame框架, 请求流程控制
+================================================================================
+
+为了解决上一章节遗留的疑问：如何捕获返回的错误对象并作自定义的错误处理。
+在本章节中，我们将会先简单介绍`Web Server`的中间件特性，再回答这个疑问。
+
+## 中间件介绍
+
+中间件是一种拦截器设计，在`Web Server`中可以拦截请求和返回结果，并在其前后进行自定义处理逻辑。
+
+中间件的定义和普通的路由函数一样，但是可以在 `Request` 参数中使用 `Middleware` 属性对象来控制请求流程。
+
+中间件的类型分为两种：**前置中间件**和**后置中间件**。前置即在路由服务函数调用之前调用，后置即在其后调用。
+
+```go
+func Middleware(r *ghttp.Request) {
+    // 前置中间件处理逻辑 
+    r.Middleware.Next()
+    // 后置中间件处理逻辑
+}
+```
+在中间件中执行完成处理逻辑后，使用 `r.Middleware.Next()` 方法进一步执行下一个流程；
+如果这个时候直接退出不调用 `r.Middleware.Next()` 方法的话，将会退出后续的执行流程（例如可以用于请求的鉴权处理）。
+
+## 使用中间件
+
+我们使用中间件对上一章节的程序进行简单的改造，如下：
+```go title="main.go"
+package main
+
+import (
+    "context"
+
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/ghttp"
+)
+
+type HelloReq struct {
+    g.Meta `path:"/" method:"get"`
+    Name   string `v:"required" dc:"姓名"`
+    Age    int    `v:"required" dc:"年龄"`
+}
+type HelloRes struct{}
+
+type Hello struct{}
+
+func (Hello) Say(ctx context.Context, req *HelloReq) (res *HelloRes, err error) {
+    r := g.RequestFromCtx(ctx)
+    r.Response.Writef(
+        "Hello %s! Your Age is %d",
+        req.Name,
+        req.Age,
+    )
+    return
+}
+
+func ErrorHandler(r *ghttp.Request) {
+    // 执行路由函数
+    r.Middleware.Next()
+    // 判断是否产生错误
+    if err := r.GetError(); err != nil {
+        r.Response.Write("error occurs: ", err.Error())
+        return
+    }
+}
+
+func main() {
+    s := g.Server()
+    s.Group("/", func(group *ghttp.RouterGroup) {
+        group.Middleware(ErrorHandler)
+        group.Bind(
+            new(Hello),
+        )
+    })
+    s.SetPort(8000)
+    s.Run()
+}
+```
+- 我们定义了一个错误处理的中间件`ErrorHandler`，在该中间件中我们先通过`r.Middleware.Next()`执行路由函数流程，
+  随后通过`r.GetError()`获取路由函数是否有错误产生。如果产生错误，那么直接输出错误信息。
+- 在路由注册中，我们通过`group.Middleware(ErrorHandler)`给该分组路由下的所有注册的路由，都绑定了错误处理的中间件。
+
+## 执行结果
+
+运行后，终端输出：
+
+```text
+2024-11-06 22:30:06.927 [INFO] pid[35434]: http server started listening on [:8000]
+2024-11-06 22:30:06.927 [INFO] {905637567a67051830833b2189796dda} openapi specification is disabled
+
+  ADDRESS | METHOD | ROUTE |      HANDLER      |    MIDDLEWARE      
+----------|--------|-------|-------------------|--------------------
+  :8000   | GET    | /     | main.(*Hello).Say | main.ErrorHandler  
+----------|--------|-------|-------------------|--------------------
+```
+这里的`MIDDLEWARE`部分多了一个`main.ErrorHandler`方法，表示该路由绑定的中间件名称。
+
+我们访问 http://127.0.0.1:8000/?name=john&age=18 可以看到，页面输出结果符合预期。
+
+![img.png](https://goframe.org/assets/images/img-0c2fc34c17e9ca5ab24ca490b332cc85.png)
+
+我们尝试一下错误的参数请求 http://127.0.0.1:8000/ 可以看到，页面也输出了错误的提示信息。
+
+![img_4.png](https://goframe.org/assets/images/img_4-c5e48f95cc3ef344f366af9225b6078d.png)
+
+## 学习小结
+
+我们使用中间件对请求错误进行自定义的处理，并捕获校验错误返回自定义的错误信息。
+可以看到，中间件的功能非常灵活且强大，当然不仅仅局限于处理校验错误这种小场景。
+
+试想一下，假如我们的项目中有很多接口，通常这些接口的输出格式都是固定的，例如都是`json`格式。
+那么能否直接通过中间件的方式，统一错误处理以及返回的数据结构呢？答案当然是肯定的，我们将在下一章节介绍。
+
+================================================================================
+TITLE: 统一返回结构
+URL: https://goframe.org/quick/common-response
+MARKDOWN: https://goframe.org/quick/common-response.md
+CATEGORY: 快速开始
+PUBLISHED: 2024-11-04
+UPDATED: 2025-02-14
+KEYWORDS: GoFrame框架, 统一返回结构, JSON格式, 接口数据结构, 路由函数, 中间件定义, 执行结果, 错误处理, 示例代码, 接口文档生成
+================================================================================
+
+本章节我们将使用固定的数据格式返回结果，无论路由函数执行成功还是失败，我们以`json`格式返回结果给调用端。
+
+## 返回格式定义
+
+我们定义一个统一的数据结构：
+```go
+type Response struct {
+    Message string      `json:"message" dc:"消息提示"`
+    Data    interface{} `json:"data"    dc:"执行结果"`
+}
+```
+由于我们需要返回`json`数据格式，因此我们给每个字段都加上`json`标签。
+
+## 接口数据结构
+```go
+type HelloReq struct {
+    g.Meta `path:"/" method:"get"`
+    Name   string `v:"required" json:"name" dc:"姓名"`
+    Age    int    `v:"required" json:"age"  dc:"年龄"`
+}
+type HelloRes struct {
+    Content string `json:"content" dc:"返回结果"`
+}
+```
+- 我们给`HelloRes`增加了一个`Content`属性，用于路由函数返回具体的数据。
+- 由于需要通过`json`数据格式返回数据，因此所有的属性字段均增加`json`标签。
+
+## 路由函数
+```go
+type Hello struct{}
+
+func (Hello) Say(ctx context.Context, req *HelloReq) (res *HelloRes, err error) {
+    res = &HelloRes{
+        Content: fmt.Sprintf(
+            "Hello %s! Your Age is %d",
+            req.Name,
+            req.Age,
+        ),
+    }
+    return
+}
+```
+我们这里通过`HelloRes`返回数据结构返回执行结果，而不是像前面的示例那样通过`g.RequestFromCtx(ctx)`获取原始的请求对象直接`Write`结果。
+
+## 中间件定义
+
+```go
+func Middleware(r *ghttp.Request) {
+    r.Middleware.Next()
+
+    var (
+        msg string
+        res = r.GetHandlerResponse()
+        err = r.GetError()
+    )
+    if err != nil {
+        msg = err.Error()
+    } else {
+        msg = "OK"
+    }
+    r.Response.WriteJson(Response{
+        Message: msg,
+        Data:    res,
+    })
+}
+```
+在该中间件中：
+- 通过`r.GetHandlerResponse()`方法获取路由函数的执行结果，即路由函数返回的第一个结果参数`*HelloRes`。
+- 通过`r.GetError()`获取路由函数的执行状态，即路由函数返回的第二个结果参数`error`，如果该结果不为`nil`，表示该路由函数执行产生了错误。
+- 通过`r.Response.WriteJson`将结果整合到统一的返回数据结构`Response`，并编码为`json`格式返回给调用端。
+
+## 完整示例代码
+
+```go title="main.go"
+package main
+
+import (
+    "context"
+    "fmt"
+
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/ghttp"
+)
+
+type Response struct {
+    Message string      `json:"message" dc:"消息提示"`
+    Data    interface{} `json:"data"    dc:"执行结果"`
+}
+
+type HelloReq struct {
+    g.Meta `path:"/" method:"get"`
+    Name   string `v:"required" json:"name" dc:"姓名"`
+    Age    int    `v:"required" json:"age"  dc:"年龄"`
+}
+type HelloRes struct {
+    Content string `json:"content" dc:"返回结果"`
+}
+
+type Hello struct{}
+
+func (Hello) Say(ctx context.Context, req *HelloReq) (res *HelloRes, err error) {
+    res = &HelloRes{
+        Content: fmt.Sprintf(
+            "Hello %s! Your Age is %d",
+            req.Name,
+            req.Age,
+        ),
+    }
+    return
+}
+
+func ResponseMiddleware(r *ghttp.Request) {
+    r.Middleware.Next()
+
+    var (
+        msg string
+        res = r.GetHandlerResponse()
+        err = r.GetError()
+    )
+    if err != nil {
+        msg = err.Error()
+    } else {
+        msg = "OK"
+    }
+    r.Response.WriteJson(Response{
+        Message: msg,
+        Data:    res,
+    })
+}
+
+func main() {
+    s := g.Server()
+    s.Group("/", func(group *ghttp.RouterGroup) {
+        group.Middleware(ResponseMiddleware)
+        group.Bind(
+            new(Hello),
+        )
+    })
+    s.SetPort(8000)
+    s.Run()
+}
+```
+该示例中的所有代码我们已经做过了介绍，我们直接执行即可。
+
+## 执行结果
+
+运行后，我们访问 http://127.0.0.1:8000/?name=john&age=18 可以看到，页面输出结果符合预期。
+
+![img_3.png](https://goframe.org/assets/images/img_3-95068b619441aaedcbb89a74335dc5ed.png)
+
+我们尝试一下错误的参数请求 http://127.0.0.1:8000/ 可以看到，页面输出了错误的结果信息，返回数据类型也是`json`格式。
+
+![img_5.png](https://goframe.org/assets/images/img_5-b3c9d57ba55f7ed62917ba8002b38769.png)
+
+## 学习小结
+
+在本章节中，我们学会了使用常用的`json`格式对接口进行统一的数据格式封装，这在有着成百上千接口的业务项目中是非常有必要的。
+
+可以看到，我们已经将参数完整地进行了结构化，结构中带有详细的输入输出参数描述、类型定义甚至数据校验规则，
+那么我们能否基于这些信息自动化地生成接口文档呢？答案也是肯定的，我们将在下一章节介绍。
+
+================================================================================
+TITLE: 生成接口文档
+URL: https://goframe.org/quick/api-doc
+MARKDOWN: https://goframe.org/quick/api-doc.md
+CATEGORY: 快速开始
+PUBLISHED: 2024-11-04
+UPDATED: 2025-02-14
+KEYWORDS: GoFrame, GoFrame框架, 接口文档生成, OpenAPIv3, Swagger UI, 自动化接口文档, 接口数据结构, GoFrame教程, web开发, API文档
+================================================================================
+
+使用`GoFrame`框架自动化生成接口文档非常简单。
+
+我们首先对前面章节的接口数据结构进行简单的完善，以便生成的接口文档更加优雅。
+
+## 接口定义完善
+
+```go
+type HelloReq struct {
+    g.Meta `path:"/" method:"get" tags:"Test" summary:"Hello world test case"`
+    Name   string `v:"required" json:"name" dc:"姓名"`
+    Age    int    `v:"required" json:"age"  dc:"年龄"`
+}
+type HelloRes struct {
+    Content string `json:"content" dc:"返回结果"`
+}
+```
+
+可以看到，基于前面章节的接口数据结构定义，我们在其`g.Meta`中增加了两个标签：
+- `tags`: 该接口属于哪个分类，或者接口模块。
+- `summary`: 接口描述。
+
+:::info
+这些标签都是`OpenAPIv3`标准接口协议的规范字段，在开发手册对应章节有关于接口文档生成以及标签的详细讲解，我们这里不作过多介绍。
+:::
+
+## 完整代码示例
+
+```go title="main.go"
+package main
+
+import (
+    "context"
+    "fmt"
+
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/ghttp"
+)
+
+type Response struct {
+    Message string      `json:"message" dc:"消息提示"`
+    Data    interface{} `json:"data"    dc:"执行结果"`
+}
+
+type HelloReq struct {
+    g.Meta `path:"/" method:"get" tags:"Test" summary:"Hello world test case"`
+    Name   string `v:"required" json:"name" dc:"姓名"`
+    Age    int    `v:"required" json:"age"  dc:"年龄"`
+}
+type HelloRes struct {
+    Content string `json:"content" dc:"返回结果"`
+}
+
+type Hello struct{}
+
+func (Hello) Say(ctx context.Context, req *HelloReq) (res *HelloRes, err error) {
+    res = &HelloRes{
+        Content: fmt.Sprintf(
+            "Hello %s! Your Age is %d",
+            req.Name,
+            req.Age,
+        ),
+    }
+    return
+}
+
+func ResponseMiddleware(r *ghttp.Request) {
+    r.Middleware.Next()
+
+    var (
+        msg string
+        res = r.GetHandlerResponse()
+        err = r.GetError()
+    )
+    if err != nil {
+        msg = err.Error()
+    } else {
+        msg = "OK"
+    }
+    r.Response.WriteJson(Response{
+        Message: msg,
+        Data:    res,
+    })
+}
+
+func main() {
+    s := g.Server()
+    s.Group("/", func(group *ghttp.RouterGroup) {
+        group.Middleware(ResponseMiddleware)
+        group.Bind(
+            new(Hello),
+        )
+    })
+    s.SetOpenApiPath("/api.json")
+    s.SetSwaggerPath("/swagger")
+    s.SetPort(8000)
+    s.Run()
+}
+```
+在本示例中：
+- 通过`s.SetOpenApiPath("/api.json")`启用`OpenAPIv3`的接口文档生成，并指定生成的文件路径`/api.json`。
+- 通过`s.SetSwaggerPath("/swagger")`启用内置的`Swagger`接口文档UI，并指定客访问的UI地址为`/swagger`。内置的`Swagger UI`可自定义修改，具体可参考开发手册相应章节。
+
+### 关于`OpenAPIv3`
+
+`OpenAPIv3`是目前业内的接口文档标准协议，用于接口文档的定义，通常使用`json`格式生成。该接口文档`json`文件可以用许多接口管理工具打开，例如`Swagger UI/PostMan/APIFox`等等。
+
+### 关于`Swagger`
+
+`Swagger`是常用的接口文档UI展示工具，支持多种接口文档格式，最常用的接口文档格式当然是`OpenAPIv3`。
+
+在本示例中，如果需要使用内置的`Swagger UI`查看接口文档，需要同时启用`OpenAPIv3`和`Swagger UI`。即调用`SetOpenApiPath`和`SetSwaggerPath`方法设置对应的访问路径。
+
+## 执行结果
+
+### 终端输出
+
+执行后，终端输出：
+```text
+2024-10-28 21:56:42.747 [INFO] pid[87280]: http server started listening on [:8000]
+2024-10-28 21:56:42.747 [INFO] {d84db2976ea202187ba40f5d0657e4d7} swagger ui is serving at address: http://127.0.0.1:8000/swagger/
+2024-10-28 21:56:42.747 [INFO] {d84db2976ea202187ba40f5d0657e4d7} openapi specification is serving at address: http://127.0.0.1:8000/api.json
+
+  ADDRESS | METHOD |   ROUTE    |                        HANDLER                        |    MIDDLEWARE      
+----------|--------|------------|-------------------------------------------------------|--------------------
+  :8000   | GET    | /          | main.(*Hello).Say                                     | main.Middleware    
+----------|--------|------------|-------------------------------------------------------|--------------------
+  :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec |                    
+----------|--------|------------|-------------------------------------------------------|--------------------
+  :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI   | HOOK_BEFORE_SERVE  
+----------|--------|------------|-------------------------------------------------------|--------------------
+```
+
+我们可以看到，终端输出的提示信息发生了一些变化：
+- 终端输出了`swagger`的地址`http://127.0.0.1:8000/swagger/`点击该地址可以直接打开`Swagger UI`界面。
+- 终端输出了`openapi`的接口文档地址`http://127.0.0.1:8000/api.json`，该地址文件可以使用很多接口文档UI查看工具打开。
+- 路由信息也多了两行地址，对应的是`swagger`和`openapi`的地址。其中`swagger`的路由地址使用了`Server`的`HOOK`钩子特性，`HOOK`是一种比中间件更加自由的请求拦截方式，可以同时拦截动态接口和静态资源请求。有固定的几种埋点`HOOK`，这里使用的埋点是`HOOK_BEFORE_SERVE`，具体的细节请查看开发手册中`Web Server`的相关章节，这里不展开介绍。
+
+### `Swagger UI`
+
+我们点击`swagger`地址 http://127.0.0.1:8000/swagger/ 查看：
+
+![alt text](https://goframe.org/assets/images/QQ_1730124029804-1835ad61671d5cffe9307bcde763ff02.png)
+
+ - 由于我们只定义了一个接口，所以`Swagger`页面只看一个接口定义，在`Test`分类下展示的具体的接口名称`Hello world test case`。
+
+- 在接口详情中，展示了接口的输入与输出数据结构。甚至对于输入的数据结构，`GoFrame`生成的接口文档能够自动识别其校验规则，比如是否必需参数。并展示了各个参数的数据类型、参数描述。
+
+## 学习小结
+
+通过本章节的学习，我们学习到了以下几点知识：
+- 通过对路由接口进行规范化的输入输出数据结构定义，可以很好地维护接口，特别是业务较复杂、接口比较多的项目。
+- 通过`GoFrame`框架自动化接口文档生成特性，可以很方便地生成基于`OpenAPIv3`标准化的接口文档、`Swagger UI`展示页面，极大降低接口维护成本、提高服务间协作效率。
+
+================================================================================
+TITLE: What's Next
+URL: https://goframe.org/quick-next
+MARKDOWN: https://goframe.org/quick-next.md
+CATEGORY: 快速开始
+PUBLISHED: 2024-11-04
+UPDATED: 2024-11-16
+KEYWORDS: GoFrame, GoFrame框架, Web Server, 开发手册, 模块化设计, 低耦合, 视频教程, 项目脚手架, 业务项目, 开发流程
+================================================================================
+
+## 学习小结
+通过快速章节，您应当了解到了关于`Web Server`接口的完整开发流程，以及一些实用特性的掌握。在这些章节中，我们只是点到即止，更详细的讲解以及功能特性介绍请查看对应开发手册章节。当您对某一模块的使用感到疑惑不解时，建议仔细阅读对应的开发手册章节，里面对各个组件重要的功能特性、使用方式、常见问题做了详细的讲解。
+
+:::info
+如果您开始尝试翻阅开发手册，需要注意的是，由于`GoFrame`是低耦合、模块化设计的，每一个模块都相对独立，因此开发手册中的文档也是基于模块化编写的，每个章节只会介绍对应的组件本身的使用。
+:::
+
+接下来我们应该做什么呢？
+
+## 项目脚手架
+
+在接下来的章节中，我们将尝试使用`GoFrame`框架提供的项目脚手架，开发一个简单的、较完整的业务项目。
+
+================================================================================
+TITLE: 基本介绍
+URL: https://goframe.org/quick/scaffold-index
+MARKDOWN: https://goframe.org/quick/scaffold-index.md
+CATEGORY: 项目脚手架
+PUBLISHED: 2024-11-04
+UPDATED: 2026-02-09
+KEYWORDS: GoFrame, GoFrame框架, 业务项目, 脚手架, 安装工具, 工程目录, 项目模板, 运行项目, 接口文档, 版本升级
+================================================================================
+
+从本章节开始，我们主要主要以完整的业务项目为主，介绍如何使用框架提供的脚手架完成一个简单的接口项目。
+
+:::warning
+**在进一步开始之前请您注意**，由于 `GoFrame` 算得上真正意义的 `Golang` 企业级、工程化的开发框架，她设计严谨、易于使用、文档丰富且社区活跃， **一旦您学习并掌握了框架的使用，您将难以回到过去刀耕火种的开发年代**。
+
+如果您在快速开始的任何章节中遇到任何问题，欢迎在评论区留言💬，我们将尽可能及时为您提供解答🌟🌟。
+:::
+
+## 安装框架工具
+
+框架提供的开发工具为开发者提供了便捷的开发指令简化开发工作，提供了例如工程脚手架、代码自动生成、工具及框架更新等实用命令。
+
+### 方式一：源码安装
+
+通过下载源码到本地编译生成二进制后安装到系统目录，使用的是`go install`命令，这是万能的安装方式：
+
+```bash
+go install github.com/gogf/gf/cmd/gf/v2@latest
+```
+
+### 方式二：预编译安装
+
+预编译安装是开源社区预编译好的二进制文件，供开发者直接使用，二进制文件托管存放到 `github` 仓库中。工具下载地址： [https://github.com/gogf/gf/releases](https://github.com/gogf/gf/releases)
+
+#### `Mac` 环境
+
+```bash
+wget -O gf "https://github.com/gogf/gf/releases/latest/download/gf_$(go env GOOS)_$(go env GOARCH)" && chmod +x gf && ./gf install -y && rm ./gf
+```
+
+您可能会遇到以下常见问题：
+
+- 如果当前系统没有安装 `wget` 命令，那么请使用 `brew install wget` 安装后继续执行该命令。
+- 🔥如果您使用的是 `zsh` 终端，可能会存在 `gf` 别名冲突（ `git fetch` 快捷指令），那么安装后（至少执行一次）请 **重启终端软件** 来继续使用。
+- 您的`Golang`
+开发环境未准备好，缺少`GOOS`或`GOARCH`环境变量，建议您先查阅环境安装文档：[环境安装](https://goframe.org/docs/install-go)。
+- 若无法解决的其他问题，那么可以使用后续的【源码编译安装】方式。
+
+#### `Linux` 环境
+
+```bash
+wget -O gf "https://github.com/gogf/gf/releases/latest/download/gf_$(go env GOOS)_$(go env GOARCH)" && chmod +x gf && ./gf install -y && rm ./gf
+```
+
+如果系统没有安装 `wget` 命令：
+
+- `Ubuntu/Debian` 系统请使用 `apt-get install wget -y`
+- `CentOS/RedHat` 系统请使用 `yum install wget -y`
+
+#### `Windows` 环境
+
+手动下载对应的二进制文件，双击按照终端指令安装即可。如果双击安装失败，请采用最后万能的【源码编译安装】方式。
+
+### 验证安装
+
+执行 `gf -v` 指令如果能打印出例如以下信息，表示您已成功安装好了框架脚手架工具 👍
+
+```html
+$ gf -v
+v2.7.4
+Welcome to GoFrame!
+Env Detail:
+  Go Version: go1.23.1 darwin/arm64
+  GF Version(go.mod): cannot find go.mod
+CLI Detail:
+  Installed At: /Users/john/go/bin/gf
+  Built Go Version: go1.23.1
+  Built GF Version: v2.7.4
+Others Detail:
+  Docs: https://goframe.org
+  Now : 2024-10-29T13:30:30+08:00
+```
+
+注意其中的 `Go/GF Version` 是当前编译的二进制文件使用的 `Golang` 及 `GoFrame` 框架版本，其中的 `GoFrame Version` 是当前项目使用的 `GoFrame` 框架版本（自动检测当前目录下的 `go.mod`）。
+
+:::info
+常见问题注意事项：🔥如果您使用的是 `zsh` 终端，可能会存在 `gf` 别名冲突（ `git fetch` 快捷指令），那么安装后（至少执行一次）请 **重启终端软件** 来继续使用。
+:::
+
+## 创建项目模板
+
+```bash
+gf init demo -u
+```
+
+该命令创建一个工程脚手架目录，项目名称是 `demo`，其中的 `-u` 参数用户指定是否更新项目中使用的 `goframe` 框架为最新版本。
+`GoFrame`框架有独特的项目工程结构，工程目录结构介绍具体请参考： [工程目录设计](https://goframe.org/docs/design/project-structure)。
+
+框架的脚手架目录是按照通用性设计的，可以满足WEB、终端、微服务等业务开发场景。默认会生成一个 `HTTP Web Server` 的模板项目。在理解完成目录含义后，如果其中有不需要的目录，可以自行删除。
+
+![](https://goframe.org/markdown/4590d75ced1c7976fb64103d7b543758.png)
+
+## 运行项目模板
+
+项目模板可以执行以下命令运行：
+
+```bash
+cd demo && gf run main.go
+```
+
+其中的 `gf run` 是框架开发工具的动态编译命令，也可以替换为 `go run` 命令。
+
+执行后，终端输出：
+
+```text
+$ cd demo && gf run main.go
+build: main.go
+go build -o ./main  main.go
+./main
+build running pid: 76159
+2022-08-22 12:20:59.058 [INFO] swagger ui is serving at address: http://127.0.0.1:8000/swagger/
+2022-08-22 12:20:59.058 [INFO] openapi specification is serving at address: http://127.0.0.1:8000/api.json
+2022-08-22 12:20:59.059 [INFO] pid[76159]: http server started listening on [:8000]
+
+  ADDRESS | METHOD |   ROUTE    |                             HANDLER                             |           MIDDLEWARE
+----------|--------|------------|-----------------------------------------------------------------|----------------------------------
+  :8000   | ALL    | /*         | github.com/gogf/gf/v2/net/ghttp.internalMiddlewareServerTracing | GLOBAL MIDDLEWARE
+----------|--------|------------|-----------------------------------------------------------------|----------------------------------
+  :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec           |
+----------|--------|------------|-----------------------------------------------------------------|----------------------------------
+  :8000   | GET    | /hello     | demo/internal/controller.(*cHello).Hello                        | ghttp.MiddlewareHandlerResponse
+----------|--------|------------|-----------------------------------------------------------------|----------------------------------
+  :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI             | HOOK_BEFORE_SERVE
+----------|--------|------------|-----------------------------------------------------------------|----------------------------------
+```
+
+默认情况下项目会设置Web服务端口为 `8000`、开启 `OpenAPI` 接口文档、展示 `Swagger` 接口文档页面，这些关键信息都会展示到终端。默认情况下，会打印所有的路由信息到终端，该项目模板只会添加一个仅供演示的路由： `/hello`。
+
+默认路由： [http://127.0.0.1:8000/hello](http://127.0.0.1:8000/hello)
+
+![](https://goframe.org/markdown/b5926140d8b840d44e15996bd019677a.png)
+
+`Swagger` 接口文档页面：
+
+![](https://goframe.org/markdown/e59aa12576f6d575b2abf0fb8ebbf19d.png)
+
+## 升级框架版本
+
+随时可以在项目根目录下（目录下有 `go.mod`），执行以下命令更新使用最新的框架版本：
+
+```bash
+gf up -a
+```
+
+## 学习小结
+
+通过本章节的学习，我们知道如何下载和安装脚手架的`cli`工具，并通过该工具创建一个脚手架项目模板。
+
+在下一章节，我们简单介绍一下这个脚手架项目模板的项目启动流程。
+
+================================================================================
+TITLE: Step1 - 设计数据表
+URL: https://goframe.org/quick/scaffold-api-sql
+MARKDOWN: https://goframe.org/quick/scaffold-api-sql.md
+CATEGORY: 项目脚手架 / 接口开发
+PUBLISHED: 2024-11-15
+UPDATED: 2024-12-10
+KEYWORDS: GoFrame, 数据表设计, MySQL数据库, Docker, SQL语句, InnoDB, 自动增量, varchar, 数据库连接, 用户状态
+================================================================================
+
+## 设计数据表
+
+我们先定义一个数据表，以下是本章节示例会用到的数据表`SQL`文件：
+
+```sql
+CREATE TABLE `user` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT 'user id',
+  `name` varchar(45) DEFAULT NULL COMMENT 'user name',
+  `status` tinyint DEFAULT NULL COMMENT 'user status',
+  `age` tinyint unsigned DEFAULT NULL COMMENT 'user age',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+```
+
+## 应用数据表
+
+我们需要把这个数据表应用到`mysql`数据库中，便于后续的使用。如果你本地没有`mysql`数据库服务，那么这里使用`docker`运行一个吧：
+
+```bash
+docker run -d --name mysql \
+ -p 3306:3306 \
+ -e MYSQL_DATABASE=test \
+ -e MYSQL_ROOT_PASSWORD=12345678 \
+ loads/mysql:5.7
+```
+
+启动后，连接数据库，将数据表创建`sql`语句应用进去：
+```text
+$ mysql -h 127.0.0.1 -P 3306 -u root -p
+mysql: [Warning] Using a password on the command line interface can be insecure.
+Enter password: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 57
+Server version: 9.0.1 Homebrew
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use test;
+Database changed
+mysql> CREATE TABLE `user` (
+    ->   `id` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT 'user id',
+    ->   `name` varchar(45) DEFAULT NULL COMMENT 'user name',
+    ->   `status` tinyint DEFAULT NULL COMMENT 'user status',
+    ->   `age` tinyint unsigned DEFAULT NULL COMMENT 'user age',
+    ->   PRIMARY KEY (`id`)
+    -> ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+Query OK, 0 rows affected, 2 warnings (0.02 sec)
+
+mysql> 
+```
+
+## 学习小结
+
+在接口开发之前先设计数据库表是比较好的开发习惯。这里我们使用的是`mysql`数据库，是需要先搭建/运行数据库服务。
+
+在设计完成数据库表后，我们下一步可以使用脚手架工具自动去生成对应的数据库操作相关文件。
+
+================================================================================
+TITLE: 接口开发🌟
+URL: https://goframe.org/quick/scaffold-api
+MARKDOWN: https://goframe.org/quick/scaffold-api.md
+CATEGORY: 项目脚手架 / 接口开发
+PUBLISHED: 2024-11-15
+UPDATED: 2024-12-09
+KEYWORDS: 接口开发, Golang, CRUD接口, GoFrame, GoFrame框架, API开发, 脚手架工具, 快速演示, 源码示例, Go开发
+================================================================================
+
+在本章节，我们将学会`Golang`工程师的基本讨饭技能，开发`CRUD`接口。使用`GoFrame`框架提供的脚手架工具开发`API`接口非常简单，我们一起来吧，`Let's Go!`
+
+:::tip
+该章节的完整示例源码可以在这里找到：https://github.com/gogf/quick-demo
+:::
+
+## 目录导航
+
+- [Step1 - 设计数据表](https://goframe.org/quick/scaffold-api-sql.md)：设计和应用MySQL数据表。我们通过定义用户信息的数据表结构并结合Docker运行MySQL进行数据表的实践操作，包括创建表结构和应用SQL语句，帮助您快速掌握数据库操作技能。
+- [Step2 - 生成/dao/do/entity](https://goframe.org/quick/scaffold-api-gen-dao.md)：使用GoFrame框架中的脚手架工具进行数据访问对象的自动生成，确保CLI工具配置正确，然后通过命令执行代码生成，创建数据库表后生成相应的dao、do和entity文件，以简化数据表的CRUD操作。展示了具体的文件结构和使用方式，以及不同…
+- [Step3 - 编写api接口定义](https://goframe.org/quick/scaffold-api-definition.md)：在项目的api目录下定义CRUD接口，采用RESTful风格的接口设计，使用HTTP Method来规范接口请求。接口定义中使用g.Meta管理元数据信息，包括路由地址、请求方式和接口描述。请求参数和返回数据结构体定义了详细的参数校验规则…
+- [Step4 - 生成controller代码](https://goframe.org/quick/scaffold-api-controller.md)：根据API定义生成控制器代码，包括API接口文件、路由对象管理及路由实现代码等内容，利用GoFrame框架的命令工具快速生成相关代码模板，确保接口的完整实现，并展示如何通过一个个文件实现具体业务逻辑。
+- [Step5 - 完成接口逻辑实现](https://goframe.org/quick/scaffold-api-implements.md)：使用GoFrame框架完成接口逻辑实现。通过项目脚手架，预先生成了与项目业务逻辑无关的代码，集中在业务逻辑实现。介绍了CRUD操作的具体实现过程，包括创建、更新、删除和查询接口的实现方法。详细阐述了数据操作过程中对参数的校验、表单数据的插…
+- [Step6 - 配置与路由](https://goframe.org/quick/scaffold-api-config-and-route.md)：引入mysql数据库驱动、添加数据库配置和路由注册步骤。详细说明了脚手架项目模板中的配置，包括工具配置和业务配置，以及如何进行配置文件的修改。
+- [Step7 - 启动与测试](https://goframe.org/quick/scaffold-api-run-and-test.md)：通过命令行启动服务，并使用swagger生成接口文档。支持创建用户、查询用户信息、修改用户数据以及删除用户的RESTful API接口。同时支持使用curl命令进行接口测试，提供详细的校验规则和错误码以确保数据的准确性和可靠性。
+
+================================================================================
+TITLE: Step2 - 生成/dao/do/entity
+URL: https://goframe.org/quick/scaffold-api-gen-dao
+MARKDOWN: https://goframe.org/quick/scaffold-api-gen-dao.md
+CATEGORY: 项目脚手架 / 接口开发
+PUBLISHED: 2024-11-15
+UPDATED: 2025-03-17
+KEYWORDS: GoFrame, CLI工具, 数据访问对象, 自动化生成, 数据模型, 数据库配置, Make命令, 数据转换, 代码生成, ORM组件
+================================================================================
+
+## 检查工具配置
+在使用脚手架工具之前，请检查本地的`cli`工具配置是否正确。默认的配置如下：
+```yaml title="hack/config.yaml"
+
+# CLI tool, only in development environment.
+# https://goframe.org/docs/cli
+gfcli:
+  gen:
+    dao:
+    - link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+      descriptionTag: true
+
+  docker:
+    build: "-a amd64 -s linux -p temp -ew"
+    tagPrefixes:
+    - my.image.pub/my-app
+```
+- 其中的`dao`部分配置即本次将要执行的命令的配置，其中的`link`为需要连接的数据库配置。`descriptionTag`表示为生成的`entity`代码文件增加字段描述到`description`标签中，如果数据表的`entity`对象被用到了接口`api`定义中，该标签则可作为参数描述。我们需要将此`link`配置改为我们的数据库连接地址。关于`link`配置项的详细介绍请参考章节 [ORM使用配置-配置文件](https://goframe.org/docs/core/gdb-config-file)。
+- 其中`docker`配置项是模板默认提供的配置，用于镜像编译。这里不做详解，感兴趣可以参考开发手册中开发工具相关章节。
+
+## 执行代码生成
+将数据表创建好后，我们在项目根目录下执行`make dao`自动生成对应的`dao/do/entity`文件。
+
+```text
+$ make dao
+generated: /Users/john/Temp/demo/internal/dao/user.go
+generated: /Users/john/Temp/demo/internal/dao/internal/user.go
+generated: /Users/john/Temp/demo/internal/model/do/user.go
+generated: /Users/john/Temp/demo/internal/model/entity/user.go
+done!
+```
+
+:::tip
+`make`命令是在`*nix`系统下默认提供的指令，包括`Linux/MacOS`系统。如果是其他系统，例如`Windows`，默认不支持`make`命令，可以使用`gf gen dao`命令来替换。
+:::
+
+![goframe dao、do、entity](https://goframe.org/assets/images/QQ_1731806701346-b70b959cf011d7121091eea7a931fa63.png)
+
+每张表将会生成三类`Go`文件：
+- `dao`：通过对象方式访问底层数据源，底层基于`ORM`组件实现。
+- `do`：数据转换模型，用于业务模型到数据模型的转换，由工具维护，用户不能修改。工具每次生成代码文件将会覆盖该目录。
+- `entity`：数据模型，由工具维护，用户不能修改。工具每次生成代码文件将会覆盖该目录。
+
+更详细的介绍请参考章节 [数据规范-gen dao](https://goframe.org/docs/cli/gen-dao)
+
+:::info
+由脚手架工具生成的代码中，都会带有顶部文件注释。如果文件注释中带有`Code generated and maintained by GoFrame CLI tool. DO NOT EDIT.`的注释描述，那么表示该文件是由脚手架工具维护，每一次代码生成都会覆盖它。
+:::
+
+### dao
+生成的`dao`文件有两个：
+- `internal/dao/internal/user.go`用于封装对数据表`user`的访问。该文件自动生成了一些数据结构和方法，简化对数据表的`CRUD`操作。该文件每次生成都会覆盖，由开发工具自动维护，开发者无需关心。
+- `internal/dao/user.go`其实是对`internal/dao/internal/user.go`的进一步封装，用于供其他模块直接调用访问。该文件开发者可以随意修改，或者扩展`dao`的能力。
+
+由于生成的`internal/dao/internal/user.go`文件完全由开发工具维护，那么我们只需关心`internal/dao/user.go`这个生成的源码文件，后续如果有需要可以在这个文件上做功能扩展。
+
+示例源码：https://github.com/gogf/quick-demo/blob/main/internal/dao/user.go
+
+```go title="internal/dao/user.go"
+// =================================================================================
+// This is auto-generated by GoFrame CLI tool only once. Fill this file as you wish.
+// =================================================================================
+
+package dao
+
+import (
+    "demo/internal/dao/internal"
+)
+
+// internalUserDao is internal type for wrapping internal DAO implements.
+type internalUserDao = *internal.UserDao
+
+// userDao is the data access object for table user.
+// You can define custom methods on it to extend its functionality as you wish.
+type userDao struct {
+    internalUserDao
+}
+
+var (
+    // User is globally public accessible object for table user operations.
+    User = userDao{
+        internal.NewUserDao(),
+    }
+)
+
+// Fill with you ideas below.
+
+```
+
+### do
+
+示例源码：https://github.com/gogf/quick-demo/blob/main/internal/model/do/user.go
+
+```go title="internal/model/do/user.go"
+// =================================================================================
+// Code generated and maintained by GoFrame CLI tool. DO NOT EDIT.
+// =================================================================================
+
+package do
+
+import (
+    "github.com/gogf/gf/v2/frame/g"
+)
+
+// User is the golang structure of table user for DAO operations like Where/Data.
+type User struct {
+    g.Meta `orm:"table:user, do:true"`
+    Id     interface{} // user id
+    Name   interface{} // user name
+    Status interface{} // user status
+    Age    interface{} // user age
+}
+```
+关于`do`数据转换模型的使用，我们将在后续代码逻辑中做展示。
+
+### entity
+
+示例源码：https://github.com/gogf/quick-demo/blob/main/internal/model/entity/user.go
+
+```go title="internal/model/entity/user.go"
+// =================================================================================
+// Code generated and maintained by GoFrame CLI tool. DO NOT EDIT.
+// =================================================================================
+
+package entity
+
+// User is the golang structure for table user.
+type User struct {
+    Id     uint   `json:"id"     orm:"id"     description:"user id"`     // user id
+    Name   string `json:"name"   orm:"name"   description:"user name"`   // user name
+    Status int    `json:"status" orm:"status" description:"user status"` // user status
+    Age    uint   `json:"age"    orm:"age"    description:"user age"`    // user age
+}
+```
+
+可以看到该`entity`数据结构定义与数据表字段一一对应。
+
+## 学习小结
+
+可以感受到，使用`GoFrame`框架便捷的脚手架工具，我们从一些重复性的代码劳动中解放了出来，极大地提高了生产效率。针对数据库的操作将会变得非常简单。
+
+在下一步，我们将设计`CRUD`接口，一起看看在`GoFrame`框架中是如何快速定义接口的吧。
+
+================================================================================
+TITLE: Step3 - 编写api接口定义
+URL: https://goframe.org/quick/scaffold-api-definition
+MARKDOWN: https://goframe.org/quick/scaffold-api-definition.md
+CATEGORY: 项目脚手架 / 接口开发
+PUBLISHED: 2024-11-15
+UPDATED: 2024-12-17
+KEYWORDS: GoFrame, 接口定义, RESTful, HTTP Method, 版本控制, 参数校验, 用户管理, 元数据管理, 数据返回, Golang
+================================================================================
+
+在项目的`api`目录下，我们开始定义我们的`CRUD`接口。
+- 接口我们使用`RESTful`风格设计，充分使用`GET/POST/PUT/DELETE`的`HTTP Method`，这样规范设计的接口会非常优雅。
+- 同样的，我们默认开始使用`v1`版本。使用版本号做为良好的开发习惯，有利于未来接口的兼容性维护。
+
+![user api definition](https://goframe.org/assets/images/QQ_1732094808338-5f9ffafa066a9807c0f608bb42264581.png)
+
+## 创建接口
+```go title="api/user/v1/user.go"
+type CreateReq struct {
+    g.Meta `path:"/user" method:"post" tags:"User" summary:"Create user"`
+    Name   string `v:"required|length:3,10" dc:"user name"`
+    Age    uint   `v:"required|between:18,200" dc:"user age"`
+}
+type CreateRes struct {
+    Id int64 `json:"id" dc:"user id"`
+}
+```
+简要介绍：
+- 接口定义中，使用`g.Meta`来管理接口的元数据信息，这些元数据信息通过标签的形式定义在`g.Meta`属性上。这里的元数据信息包括：`path`路由地址、`method`请求方式、`tags`接口分组(用于生成接口文档)、`summary`接口描述。这些元数据信息都是`OpenAPIv3`里面的东西，我们这里不做详细介绍，大家了解即可，感兴趣可以参考章节：[接口文档-OpenAPIv3](https://goframe.org/docs/web/api-document-openapiv3)。
+- 这里的`Name`和`Age`属性即是咱们接口的参数定义。其中`dc`标签是`description`的缩写，表示参数的含义；`v`标签是`valid`得缩写，表示参数的校验规则。我们这里使用到了`3`条内置的校验规则：
+  - `required`：该参数是必需参数。
+  - `length`：参数的长度校验。
+  - `between`：参数的大小校验。
+  - 这里仅做了解即可，更多的校验规则请参考章节 [数据校验-校验规则](https://goframe.org/docs/core/gvalid-rules)。
+- 请求的参数结构体`CreateReq`中，我们并没有定义参数的接收方式，因为`GoFrame`框架支持非常强大灵活的参数接收方式，能够自动识别`Query String/Form/Json/Xml`等提交方式，并将提交参数自动映射到请求参数接收对象上。
+- 只有返回的参数结构体中带有`json`标签，因为返回的数据往往需要转换为`json`格式给前端使用，通过`snake`的参数命名的方式更符合前端命名习惯。
+
+:::tip
+在`RESTful`风格的接口设计中，我们通常使用`HTTP Method`中的`POST`来表示写入操作，而使用`PUT`来表示更新操作。
+:::
+
+## 删除接口
+
+```go title="api/user/v1/user.go"
+type DeleteReq struct {
+    g.Meta `path:"/user/{id}" method:"delete" tags:"User" summary:"Delete user"`
+    Id     int64 `v:"required" dc:"user id"`
+}
+type DeleteRes struct{}
+```
+
+这里的路由标签`path`使用的`/user/{id}`，其中的`{id}`表示一个字段匹配路由，该参数通过`URL Path`的方式传递，参数名称为`id`。可以看到，我们在请求参数对象中正好定义了一个`Id`参数，是的，从路由中匹配到的`id`参数会**不区分参数字母大小写**直接映射到该`Id`上。
+
+举个例子：路由`/user/1`中，`id`参数的值便是`1`；在路由`/user/100`中，`id`参数的值便是`100`。
+
+## 更新接口
+
+```go title="api/user/v1/user.go"
+// Status marks user status.
+type Status int
+
+const (
+    StatusOK       Status = 0 // User is OK.
+    StatusDisabled Status = 1 // User is disabled.
+)
+
+type UpdateReq struct {
+    g.Meta `path:"/user/{id}" method:"put" tags:"User" summary:"Update user"`
+    Id     int64   `v:"required" dc:"user id"`
+    Name   *string `v:"length:3,10" dc:"user name"`
+    Age    *uint   `v:"between:18,200" dc:"user age"`
+    Status *Status `v:"in:0,1" dc:"user status"`
+}
+type UpdateRes struct{}
+```
+
+在这里：
+- 我们这里定义了一个用户状态类型`Status`，采用的是`Golang`里面约定俗成的`enums`定义方式。这里大家了解即可。
+- 对`Status`参数的校验使用了`in:0,1`校验规则，该规则将会校验传递的`Status`的值必需是我们定义的常量的两个值`StatusOK/StatusDisabled`，即`0/1`。
+- 接口参数我们使用了指针来接收，目的是避免类型默认值对我们修改接口的影响。举个例子，假如`Status`不定义为指针，那么它就会有默认值`0`的影响，那么在处理逻辑中，很难判断到底调用端有没有传递该参数，是否要真正修改数值为`0`。但我们使用指针后，当用户没有传递该参数时，该参数的默认值就是`nil`，处理逻辑便很好做判断。
+
+## 查询接口（单个）
+
+```go title="api/user/v1/user.go"
+type GetOneReq struct {
+    g.Meta `path:"/user/{id}" method:"get" tags:"User" summary:"Get one user"`
+    Id     int64 `v:"required" dc:"user id"`
+}
+type GetOneRes struct {
+    *entity.User `dc:"user"`
+}
+```
+
+这里的返回结果我们使用了`*entity.User`结构体，该结构是前面我们通过`make dao`命令生成的`entity`，该数据结构与数据表字段一一对应。
+
+## 查询接口（列表）
+
+```go title="api/user/v1/user.go"
+type GetListReq struct {
+    g.Meta `path:"/user" method:"get" tags:"User" summary:"Get users"`
+    Age    *uint   `v:"between:18,200" dc:"user age"`
+    Status *Status `v:"in:0,1" dc:"user status"`
+}
+type GetListRes struct {
+    List []*entity.User `json:"list" dc:"user list"`
+}
+```
+该接口可以根据`Age`和`Status`进行查询，返回的是多条记录`List []*entity.User`。
+
+## 学习小结
+
+本章节的示例源码：https://github.com/gogf/quick-demo/blob/main/api/user/v1/user.go
+
+可以看到，在`GoFrame`框架的脚手架项目定义`api`接口相当优雅，并且支持自动的数据校验、元数据注入、灵活的路由配置等实用特性。这种接口定义方式，可以自动化地生成接口文档，代码即文档，我们也可以保证代码和文档的一致性。
+
+并且，这还并不是`GoFrame`魅力的全部，只是玫瑰上的一片花瓣。下一步，我们将使用脚手架工具，自动化地帮我们生成对应的`controller`控制代码。
+
+================================================================================
+TITLE: Step4 - 生成controller代码
+URL: https://goframe.org/quick/scaffold-api-controller
+MARKDOWN: https://goframe.org/quick/scaffold-api-controller.md
+CATEGORY: 项目脚手架 / 接口开发
+PUBLISHED: 2024-11-15
+UPDATED: 2024-11-20
+KEYWORDS: GoFrame, API代码生成, 控制器代码, 生成控制器, 代码自动生成, 接口实现, GoFrame框架, 路由对象管理, 接口路由实现, 代码模板
+================================================================================
+
+## 根据`api`生成代码
+
+当`api`定义完成后，我们通过`make ctrl`命令（或者`gf gen ctrl`）生成控制器代码。
+
+```text
+$ make ctrl
+generated: /Users/john/Temp/demo/api/user/user.go
+generated: /Users/john/Temp/demo/internal/controller/user/user.go
+generated: /Users/john/Temp/demo/internal/controller/user/user_new.go
+generated: /Users/john/Temp/demo/internal/controller/user/user_v1_create.go
+generated: /Users/john/Temp/demo/internal/controller/user/user_v1_update.go
+generated: /Users/john/Temp/demo/internal/controller/user/user_v1_delete.go
+generated: /Users/john/Temp/demo/internal/controller/user/user_v1_get_one.go
+generated: /Users/john/Temp/demo/internal/controller/user/user_v1_get_list.go
+done!
+```
+
+![goframe api interface controller](https://goframe.org/assets/images/QQ_1731678085194-a0391f874abac07b097c3e537a376098.png)
+
+生成的代码主要包含`3`类文件。
+
+## `api`接口抽象文件
+
+定义了`api interface`，用于保证控制器实现的接口完整性，避免`controller`缺失部分接口实现的问题。由于`GoFrame`是一款严谨的开发框架，这种细节控制得比较好，至于该特性开发者使用与否，可以根据自身场景和需要来选择。
+
+```text
+/Users/john/Temp/demo/api/user/user.go
+```
+
+该文件由开发工具维护，开发者无需关心。
+
+内容如下：
+```go title="api/user/user.go"
+// =================================================================================
+// Code generated and maintained by GoFrame CLI tool. DO NOT EDIT.
+// =================================================================================
+
+package user
+
+import (
+    "context"
+
+    "demo/api/user/v1"
+)
+
+type IUserV1 interface {
+    Create(ctx context.Context, req *v1.CreateReq) (res *v1.CreateRes, err error)
+    Update(ctx context.Context, req *v1.UpdateReq) (res *v1.UpdateRes, err error)
+    Delete(ctx context.Context, req *v1.DeleteReq) (res *v1.DeleteRes, err error)
+    GetOne(ctx context.Context, req *v1.GetOneReq) (res *v1.GetOneRes, err error)
+    GetList(ctx context.Context, req *v1.GetListReq) (res *v1.GetListRes, err error)
+}
+```
+
+## `controller`路由对象管理
+
+用于管理控制器的初始化，以及一些控制内部使用的数据结构、常量定义。
+
+```text
+generated: /Users/john/Temp/demo/internal/controller/user/user.go
+generated: /Users/john/Temp/demo/internal/controller/user/user_new.go
+```
+
+其中`internal/controller/user/user.go`是一个空的源码文件，可用于定义一些控制器内部使用的数据结构、常量等内容。
+```go title="internal/controller/user/user.go"
+// =================================================================================
+// This is auto-generated by GoFrame CLI tool only once. Fill this file as you wish.
+// =================================================================================
+
+package user
+
+```
+
+另一个`internal/controller/user/user_new.go`文件是自动生成的路由对象创建文件。
+```go title="internal/controller/user/user_new.go"
+// =================================================================================
+// This is auto-generated by GoFrame CLI tool only once. Fill this file as you wish.
+// =================================================================================
+
+package user
+
+import (
+    "demo/api/user"
+)
+
+type ControllerV1 struct{}
+
+func NewV1() user.IUserV1 {
+    return &ControllerV1{}
+}
+```
+这两个文件都只会生成一次，随后开发者可以随意修改、扩展。
+
+:::tip
+如果后续我们需要定义`v2`接口，`make ctrl`命令会类似生成`type ControllerV2 struct{}`结构体定义，以及`func NewV2() user.IUserV2`初始化方法。
+:::
+
+## `controller`路由实现代码
+
+用于具体的`api`接口实现的代码文件。默认情况下，会按照一个`api`接口一个源码文件的形式生成代码。当然，也可以控制按照`api`文件定义的接口聚合生成到对应的一个源码文件中。具体的命令介绍及配置请参考章节 [接口规范-gen ctrl](https://goframe.org/docs/cli/gen-ctrl)。
+
+```text
+generated: /Users/john/Temp/demo/internal/controller/user/user_v1_create.go
+generated: /Users/john/Temp/demo/internal/controller/user/user_v1_update.go
+generated: /Users/john/Temp/demo/internal/controller/user/user_v1_delete.go
+generated: /Users/john/Temp/demo/internal/controller/user/user_v1_get_one.go
+generated: /Users/john/Temp/demo/internal/controller/user/user_v1_get_list.go
+```
+
+我们打开一个文件查看生成的代码模板：
+
+```go title="internal/controller/user/user_v1_create.go"
+package user
+
+import (
+    "context"
+
+    "github.com/gogf/gf/v2/errors/gcode"
+    "github.com/gogf/gf/v2/errors/gerror"
+
+    "demo/api/user/v1"
+)
+
+func (c *ControllerV1) Create(ctx context.Context, req *v1.CreateReq) (res *v1.CreateRes, err error) {
+    return nil, gerror.NewCode(gcode.CodeNotImplemented)
+}
+```
+可以看到，这只是我们定义的创建接口的实现模板，我们完善这个路由函数的具体业务逻辑即可。
+
+## 学习小结
+
+本章节的示例源码：https://github.com/gogf/quick-demo/tree/main/internal/controller/user
+
+`GoFrame`脚手架工具，帮助我们将一切与业务逻辑无关的代码都生成好了，我们只需要关注业务逻辑实现即可。并且，这些自动生成的代码文件，除了开发者可以扩展的个别代码文件，大部分代码文件都完全由工具自动维护，我们也无需关心其未来的维护。
+
+是的，`GoFrame`脚手架工具的目标，就是让开发者可以将精力聚焦于业务逻辑本身，而业务逻辑以外的工作，都交给开发框架和脚手架工具来完成。
+
+这样的开发方式简直太方便了，不要太舒爽！你以为这就是全部了吗？当然不是，在快速开始章节我们只会介绍部分入门级功能。当你深入地接触她，你会发现她更多的好、她的善解人意。
+
+下一步，我们将完成接口的业务逻辑实现，感受下`GoFrame`数据库`ORM`组件的魅力。
+
+================================================================================
+TITLE: Step5 - 完成接口逻辑实现
+URL: https://goframe.org/quick/scaffold-api-implements
+MARKDOWN: https://goframe.org/quick/scaffold-api-implements.md
+CATEGORY: 项目脚手架 / 接口开发
+PUBLISHED: 2024-11-15
+UPDATED: 2024-12-09
+KEYWORDS: GoFrame, CRUD逻辑, 接口创建, 参数校验, 更新接口, 删除接口, 查询接口, 数据表操作, 脚手架工具, 业务逻辑实现
+================================================================================
+
+可以看到，通过项目脚手架工具，很多与项目业务逻辑无关的代码都已经预先生成好，我们只需要关注业务逻辑实现即可。我们接下来看看如何实现`CRUD`具体逻辑吧。
+
+## 创建接口
+
+### 创建逻辑实现
+```go title="internal/controller/user/user_v1_create.go"
+package user
+
+import (
+    "context"
+
+    "demo/api/user/v1"
+    "demo/internal/dao"
+    "demo/internal/model/do"
+)
+
+func (c *ControllerV1) Create(ctx context.Context, req *v1.CreateReq) (res *v1.CreateRes, err error) {
+    insertId, err := dao.User.Ctx(ctx).Data(do.User{
+        Name:   req.Name,
+        Status: v1.StatusOK,
+        Age:    req.Age,
+    }).InsertAndGetId()
+    if err != nil {
+        return nil, err
+    }
+    res = &v1.CreateRes{
+        Id: insertId,
+    }
+    return
+}
+```
+在`Create`实现方法中：
+- 我们通过`dao.User`通过`dao`组件操作`user`表。
+- 每个`dao`操作都需要传递`ctx`参数，因此我们通过`Ctx(ctx)`方法创建一个`gdb.Model`对象，该对象是框架的模型对象，用于操作特定的数据表。
+- 通过`Data`传递需要写入数据表的数据，我们这里使用`do`转换模型对象输入我们的数据。`do`转换模型会自动过滤`nil`数据，并在底层自动转换为对应的数据表字段类型。在绝大部分时候，我们都使用`do`转换模型来给数据库操作对象传递写入/更新参数、查询条件等数据。
+- 通过`InsertAndGetId`方法将`Data`的参数写入数据库，并返回新创建的记录主键`id`。
+
+### 参数校验实现
+
+等等，大家可能会问，为什么这里没有校验逻辑呢？因为校验逻辑都已经配置到请求参数对象`CreateReq`上了。还记得前面介绍的`v`标签吗？我们再来看看这个请求参数对象：
+```go title="api/user/v1/user.go"
+type CreateReq struct {
+    g.Meta `path:"/user" method:"put" tags:"User" summary:"Create user"`
+    Name   string `v:"required|length:3,10" dc:"user name"`
+    Age    uint   `v:"required|between:18,200" dc:"user age"`
+}
+type CreateRes struct {
+    Id int64 `json:"id" dc:"user id"`
+}
+```
+这里的`required/length/between`校验规则在调用路由函数`Create`之前就已经由`GoFrame`框架的`Server`自动执行了。
+如果请求参数校验失败，会立即返回错误，不会进入到路由函数。`GoFrame`框架的这种机制极大地简便了开发流程，
+开发者在这个路由函数中，仅需要关注业务逻辑实现即可。
+:::info
+当然，如果有一些额外的、定制化的业务逻辑校验，是需要在路由函数中自行实现的哟。
+:::
+## 删除接口
+
+```go title="internal/controller/user/user_v1_delete.go"
+package user
+
+import (
+    "context"
+
+    "demo/api/user/v1"
+    "demo/internal/dao"
+)
+
+func (c *ControllerV1) Delete(ctx context.Context, req *v1.DeleteReq) (res *v1.DeleteRes, err error) {
+    _, err = dao.User.Ctx(ctx).WherePri(req.Id).Delete()
+    return
+}
+```
+删除逻辑比较简单，我们这里用到一个`WherePri`方法，该方法会将给定的参数`req.Id`作为主键进行`Where`条件限制。
+
+## 更新接口
+
+```go title="internal/controller/user/user_v1_update.go"
+package user
+
+import (
+    "context"
+
+    "demo/api/user/v1"
+    "demo/internal/dao"
+    "demo/internal/model/do"
+)
+
+func (c *ControllerV1) Update(ctx context.Context, req *v1.UpdateReq) (res *v1.UpdateRes, err error) {
+    _, err = dao.User.Ctx(ctx).Data(do.User{
+        Name:   req.Name,
+        Status: req.Status,
+        Age:    req.Age,
+    }).WherePri(req.Id).Update()
+    return
+}
+```
+更新接口也比较简单，除了已经介绍过的`WherePri`方法，在更新数据时也需要通过`Data`方法传递更新的数据。
+
+## 查询接口（单个）
+
+```go title="internal/controller/user/user_v1_get_one.go"
+package user
+
+import (
+    "context"
+
+    "demo/api/user/v1"
+    "demo/internal/dao"
+)
+
+func (c *ControllerV1) GetOne(ctx context.Context, req *v1.GetOneReq) (res *v1.GetOneRes, err error) {
+    res = &v1.GetOneRes{}
+    err = dao.User.Ctx(ctx).WherePri(req.Id).Scan(&res.User)
+    return
+}
+```
+数据查询接口中，我们使用了`Scan`方法，该方法可以将查询到的单条数据表记录智能地映射到结构体对象上。大家需要注意这里的`&res.User`中的`User`属性对象其实是没有初始化的，其值为`nil`。如果查询到了数据，`Scan`方法会对其做初始化并赋值，如果查询不到数据，那么`Scan`方法什么都不会做，其值还是`nil`。
+
+## 查询接口（列表）
+
+```go title="internal/controller/user/user_v1_get_list.go"
+package user
+
+import (
+    "context"
+
+    "demo/api/user/v1"
+    "demo/internal/dao"
+    "demo/internal/model/do"
+)
+
+func (c *ControllerV1) GetList(ctx context.Context, req *v1.GetListReq) (res *v1.GetListRes, err error) {
+    res = &v1.GetListRes{}
+    err = dao.User.Ctx(ctx).Where(do.User{
+        Age:    req.Age,
+        Status: req.Status,
+    }).Scan(&res.List)
+    return
+}
+```
+查询列表数据我们同样使用到了`Scan`方法，这个方法是非常强大的。同查询单条数据的逻辑一样，它仅会在查询的数据时才会初始化这里的`&res.List`。
+
+## 学习小结
+
+本章节的示例源码：https://github.com/gogf/quick-demo/tree/main/internal/controller/user
+
+可以看到，使用`GoFrame`数据库`ORM`组件可以非常快速、高效地完成接口开发工作。整个`CRUD`接口开发下来，开发者需要实现的业务逻辑仅需要几行代码😼。
+
+开发效率的提升，除了归功于脚手架工具自动生成的`dao`和`controller`代码之外，强大的数据库`ORM`组件也是功不可没。可以看到，我们在对数据库表进行操作时，代码量非常简洁优雅，但在数据库`ORM`组件的内部设计中，涉及很多精细的设计、严格的代码测试、年复一年的功能迭代的沉淀结果。
+
+接口逻辑开发完了，在下一步，我们需要做一些数据库配置和路由注册的操作，同样也是非常简便，一起看看吧。
+
+================================================================================
+TITLE: Step6 - 配置与路由
+URL: https://goframe.org/quick/scaffold-api-config-and-route
+MARKDOWN: https://goframe.org/quick/scaffold-api-config-and-route.md
+CATEGORY: 项目脚手架 / 接口开发
+PUBLISHED: 2024-11-16
+UPDATED: 2024-12-09
+KEYWORDS: GoFrame, GoFrame框架, 数据库驱动, mysql, 路由, 配置, API, 服务器配置, 日志模块, 业务模块
+================================================================================
+
+## 引入数据库驱动
+
+`GoFrame`的数据库组件使用了接口化设计，接口与实现是分离的，这样能提供更好的抽象和扩展性。我们这里使用了`mysql`数据库，那么需要引入具体的`mysql`驱动实现。我们在`main.go`中加上`_ "github.com/gogf/gf/contrib/drivers/mysql/v2"`即可。
+
+示例源码：https://github.com/gogf/quick-demo/blob/main/main.go
+
+```go title="main.go"
+package main
+
+import (
+    _ "demo/internal/packed"
+
+    _ "github.com/gogf/gf/contrib/drivers/mysql/v2"
+
+    "github.com/gogf/gf/v2/os/gctx"
+
+    "demo/internal/cmd"
+)
+
+func main() {
+    cmd.Main.Run(gctx.GetInitCtx())
+}
+```
+数据库的驱动，项目只需要引入这一次即可，后续都不需要做调整。
+更多关于数据库驱动的支持以及详细介绍，请参考章节 [数据库ORM](https://goframe.org/docs/core/gdb)。
+
+如果在没有引入数据库驱动的情况下执行数据库操作，数据库ORM组件会报如下的错误提示：
+```text
+cannot find database driver for specified database type "mysql", did you misspell type name "mysql" or forget importing the database driver? possible reference: https://github.com/gogf/gf/tree/master/contrib/drivers
+```
+
+:::tip
+在脚手架项目模板`main.go`的`import`中有一段`_ "demo/internal/packed"`，表示`GoFrame`框架的资源管理，这是一个高级特性。该特性可以将任何资源打包进二进制文件，这样我们在发布的时候，仅需要发布一个二进制文件即可。我们这里没有用到该特性，因此大家了解即可，感兴趣可以后续查阅开发手册相关章节。
+:::
+
+## 添加数据库配置
+
+在脚手架项目模板中主要有两个配置文件。
+
+### 工具配置 `hack/config.yaml`
+在前面的章节我们已经有过介绍。这个配置文件主要是本地开发时候使用，当`cli`脚手架工具执行时会自动读取其中的配置内容。
+
+示例源码：https://github.com/gogf/quick-demo/blob/main/hack/config.yaml
+
+### 业务配置 `manifest/config/config.yaml`
+主要维护业务项目的组件配置信息、业务模块配置，完全由开发者自行维护。在程序启动时会读取该配置文件。该业务
+默认的脚手架项目模板提供的业务配置如下：
+```yaml title="manifest/config/config.yaml"
+# https://goframe.org/docs/web/server-config-file-template
+server:
+  address:     ":8000"
+  openapiPath: "/api.json"
+  swaggerPath: "/swagger"
+
+# https://goframe.org/docs/core/glog-config
+logger:
+  level : "all"
+  stdout: true
+
+# https://goframe.org/docs/core/gdb-config-file
+database:
+  default:
+    link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+```
+
+默认提供了`3`项组件的配置，分别为：
+- `server`：`Web Server`的配置。这里默认配置的监听地址为`:8000`，并启用了接口文档特性。
+- `logger`：默认日志组件的配置。这里的日志级别是所有日志都会打印，并且都会输出到标准输出。
+- `database`：数据库组件的配置。这只是一个模板，需要我们根据实际情况修改链接地址。
+
+每一项组件配置的注释上提供了官网文档的配置参考链接。我们这里需要修改数据库配置中的链接信息，为我们真实可用的链接信息。关于数据库的配置详细介绍，感兴趣请参考章节：[ORM使用配置-配置文件](https://goframe.org/docs/core/gdb-config-file)
+
+示例源码：https://github.com/gogf/quick-demo/blob/main/manifest/config/config.yaml
+
+## 添加路由注册
+
+添加我们新填写的`api`到路由非常简单，如下：
+
+![goframe路由注册](https://goframe.org/assets/images/QQ_1731680426319-9a62c618b048b96f0bb8976f999b334b.png)
+
+在分组路由的`group.Bind`方法中，通过`user.NewV1()`添加我们的路由对象即可。
+
+示例源码：https://github.com/gogf/quick-demo/blob/main/internal/cmd/cmd.go
+
+到目前为止，我们的接口已经完全开发完了，下一步，我们将启动服务，并做一些接口测试，查看效果。
+
+## 学习小结
+
+当我们在使用数据库功能的时候，需要引入特定的数据库驱动。在`GoFrame`官方仓库中，通过社区组件的形式提供了常用数据库的驱动实现。我们的程序主要使用的是业务配置，并且需要将其中的数据库连接地址修改为我们搭建的数据库地址。
+
+路由注册就太简单了，添加一个`controller`对象到分组路由注册中`group.Bind`即可。
+
+目前为止，我们已经将`CRUD`接口开发完成啦👏👏。可以看到，我们做的事情主要是这几项：
+- 数据库表设计
+- `api`接口定义
+- 接口的业务逻辑实现
+- 简单的配置和路由注册
+
+下一步，我们启动程序看看效果吧。
+
+================================================================================
+TITLE: Step7 - 启动与测试
+URL: https://goframe.org/quick/scaffold-api-run-and-test
+MARKDOWN: https://goframe.org/quick/scaffold-api-run-and-test.md
+CATEGORY: 项目脚手架 / 接口开发
+PUBLISHED: 2024-11-16
+UPDATED: 2024-12-09
+KEYWORDS: GoFrame, 启动服务, 接口文档, 接口测试, RESTful API, CRUD, 接口校验, 数据查询, 数据修改, 数据删除
+================================================================================
+
+## 启动服务
+
+我们可以使用命令行或者`IDE`自带的启动工具来启动服务，为了简化示例，我们这里直接在命令行中使用`go run main.go`来启动我们的服务：
+
+```text
+$ go run main.go
+2024-11-16 16:40:07.394 [INFO] pid[39511]: http server started listening on [:8000]
+2024-11-16 16:40:07.394 [INFO] {18594fad2e66081870e88c6e1440060b} swagger ui is serving at address: http://127.0.0.1:8000/swagger/
+2024-11-16 16:40:07.394 [INFO] {18594fad2e66081870e88c6e1440060b} openapi specification is serving at address: http://127.0.0.1:8000/api.json
+
+  ADDRESS | METHOD |   ROUTE    |                        HANDLER                        |           MIDDLEWARE             
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+  :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec |                                  
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+  :8000   | GET    | /hello     | demo/internal/controller/hello.(*ControllerV1).Hello  | ghttp.MiddlewareHandlerResponse  
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+  :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI   | HOOK_BEFORE_SERVE                
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+  :8000   | GET    | /user      | demo/internal/controller/user.(*ControllerV1).GetList | ghttp.MiddlewareHandlerResponse  
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+  :8000   | POST   | /user      | demo/internal/controller/user.(*ControllerV1).Create  | ghttp.MiddlewareHandlerResponse  
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+  :8000   | DELETE | /user/{id} | demo/internal/controller/user.(*ControllerV1).Delete  | ghttp.MiddlewareHandlerResponse  
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+  :8000   | GET    | /user/{id} | demo/internal/controller/user.(*ControllerV1).GetOne  | ghttp.MiddlewareHandlerResponse  
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+  :8000   | PUT    | /user/{id} | demo/internal/controller/user.(*ControllerV1).Update  | ghttp.MiddlewareHandlerResponse  
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+```
+
+可以看到，我们开发的`CRUD`接口已经成功注册到`Web Server`上，并正确显示到了终端。同时，我们启用了接口文档特性，我们看看自动生成的接口文档。
+
+## 接口文档
+
+根据终端打印的地址，我们访问：http://127.0.0.1:8000/swagger/
+
+![goframe api swagger](https://goframe.org/assets/images/QQ_1731747246720-f2489dd99ba279ed07a0796d1630a45a.png)
+
+:::tip
+自动化的接口文档生成也是`GoFrame`框架提供的非常强大的特性之一，我们这里不做详细的介绍，感兴趣的朋友可以参考章节：[接口文档](https://goframe.org/docs/web/api-document)
+:::
+
+## 接口测试
+
+为了简化测试操作，我们使用`curl`命令来做测试，并使用`json`格式提交和接受返回参数。
+
+:::tip
+以下执行命令中前面的`$`符号，表示终端命令行工具的提示符号，并不是我们输入命令的一部分，不同的终端命令行提示符号不同。
+:::
+
+### 创建接口
+
+创建请求需要使用`POST`方式提交。
+
+```bash
+$ curl -X POST 'http://127.0.0.1:8000/user' -d '{"name":"john","age":20}'
+{"code":0,"message":"","data":{"id":1}}
+
+$ curl -X POST 'http://127.0.0.1:8000/user' -d '{"name":"alice","age":18}'
+{"code":0,"message":"","data":{"id":2}}
+```
+这里返回的`code`为`0`表示执行成功。
+
+我们构造不符合校验规则的请求，看看效果：
+
+```bash
+$ curl -X POST 'http://127.0.0.1:8000/user' -d '{"name":"smith","age":16}'
+{"code":51,"message":"The Age value `16` must be between 18 and 200","data":null}
+
+$ curl -X POST 'http://127.0.0.1:8000/user' -d '{"name":"sm","age":18}'
+{"code":51,"message":"The Name value `sm` length must be between 3 and 10","data":null}
+```
+
+可以看到，校验规则起了作用，返回了具体的校验错误信息，错误码`code`为`51`，这个是框架内置的错误码，表示校验错误，开发者也可以自定义错误码。更多的错误码介绍请查看开发手册相关章节。
+
+### 查询接口
+
+#### 查询单条数据
+```bash
+$ curl -X GET 'http://127.0.0.1:8000/user/1'
+{"code":0,"message":"","data":{"id":1,"name":"john","status":0,"age":20}}
+
+$ curl -X GET 'http://127.0.0.1:8000/user/2'
+{"code":0,"message":"","data":{"id":2,"name":"alice","status":0,"age":18}}
+```
+
+#### 查询数据列表
+
+```bash
+$ curl -X GET 'http://127.0.0.1:8000/user'
+{"code":0,"message":"","data":{"list":[{"id":1,"name":"john","status":0,"age":20},{"id":2,"name":"alice","status":0,"age":18}]}}
+
+$ curl -X GET 'http://127.0.0.1:8000/user?age=18'
+{"code":0,"message":"","data":{"list":[{"id":2,"name":"alice","status":0,"age":18}]}}
+```
+
+### 修改接口
+
+创建请求需要使用`PUT`方式提交。
+
+```bash
+$ curl -X PUT 'http://127.0.0.1:8000/user/1' -d '{"age":26}'
+{"code":0,"message":"","data":null}
+```
+
+执行成功后，我们再查询对应的数据，看看是否已经修改成功：
+
+```bash
+$ curl -X GET 'http://127.0.0.1:8000/user/1'
+{"code":0,"message":"","data":{"id":1,"name":"john","status":0,"age":26}}
+```
+
+### 删除接口
+
+创建请求需要使用`DELETE`方式提交。
+
+```bash
+$ curl -X DELETE 'http://127.0.0.1:8000/user/1'
+{"code":0,"message":"","data":null}
+```
+
+执行成功后，我们再查询所有的数据列表，看看是否已经被删除：
+
+```bash
+$ curl -X GET 'http://127.0.0.1:8000/user'
+{"code":0,"message":"","data":{"list":[{"id":2,"name":"alice","status":0,"age":18}]}}
+```
+
+可以看到，数据已经被成功删除了。
+
+## 学习小结
+
+可以看到，通过`GoFrame`框架的脚手架工具生成的项目模板，我们可以很高效、快速地完成接口开发工作，并且能自动生成接口文档，方便前后端协作。
+
+到此为止，一个使用`GoFrame`框架的`CRUD`接口项目便快速完成了。但`GoFrame`框架的优秀之处，还远不止于此，她的更多特性，等待着您的进一步探索。
+
+================================================================================
+TITLE: 项目启动
+URL: https://goframe.org/quick/scaffold-boost
+MARKDOWN: https://goframe.org/quick/scaffold-boost.md
+CATEGORY: 项目脚手架
+PUBLISHED: 2024-11-04
+UPDATED: 2026-02-09
+KEYWORDS: GoFrame框架, 项目启动, 程序启动, main.go, 引导启动, 路由注册, HTTP Server, 分组路由, 路由对象, 阻塞运行
+================================================================================
+
+当您开始第一个项目的时候，可能对工程下面有这么多目录感觉困惑，没关系，您可以通过这个章节 [工程目录设计🔥](https://goframe.org/docs/design/project-structure) 先了解一下各个目录的作用。接下来我们会介绍一下项目是如何启动的，一个程序的启动串联了哪些目录，让大家对程序整体启动的经脉有所了解。
+
+## main.go
+
+所有的程序入口都是由 `main.go` 进入，该文件主要是调用 `internal/cmd` 包的对应命令引导程序启动。在项目模板中，默认会执行 `internal/cmd` 包的 `Main` 对象 `Run` 命令引导程序启动。
+
+项目的所有的核心业务逻辑都是放到了`internal`目录下，该目录是`Golang`的特性，用于对外隐藏可见性。`internal`目录下面的代码内容将无法被外部通过`import`的方式引用，提高项目的安全性和简洁性。
+
+:::tip
+框架的核心组件均需要传递 `context` 上下文参数，这里使用 `gctx.GetInitCtx` 表示承接父进程的链路跟踪信息，如果没有父进程那么会创建一个带链路跟踪特性的 `context` 上下文对象给下游链路。
+:::
+
+![main.go](https://goframe.org/assets/images/QQ_1731652866651-7a2f5087db01d571657a9d33d2cded6b.png)
+
+## 引导启动
+
+`Main` 对象的 `Run` 命令的主要作用是做引导启动，将一些动态初始化的逻辑放到 `Main` 的 `Run` 方法中。在项目模板中，默认创建一个 `HTTP Server`，然后通过分组路由的方式注册路由，并启动 `HTTP Server`。随后 `HTTP Server` 将会阻塞运行，它同时也会异步监听系统信号，直至收到退出信号后，它会优雅关闭连接随后退出进程。
+
+:::tip
+框架的命令行管理默认采用了结构化的对象管理方式，详细介绍感兴趣请参考章节：[命令管理](https://goframe.org/docs/core/gcmd)
+:::
+
+![main command](https://goframe.org/assets/images/QQ_1731653678736-039876bb04a0ab2b525b6bcfbd536896.png)
+
+## 路由注册
+
+在项目模板中使用了 `Group` 方法创建了分组路由，框架的 `HTTP Server` **支持多种路由注册方式**，而分组路由也是最常见的路由注册方式。
+
+```go
+s := g.Server()
+s.Group("/", func(group *ghttp.RouterGroup) {
+    group.Middleware(ghttp.MiddlewareHandlerResponse)
+    group.Bind(
+        hello.NewV1(),
+    )
+})
+```
+
+- 在分组路由的闭包方法内部，通过 `Middleware` 方法注册了一个中间件，该中间件是 `HTTP Server` 组件用于规范化路由的数据返回。
+- 随后通过 `Bind` 方法的规范化路由方式绑定一个 `hello.NewV1()` 返回的路由对象，该路由对象下的所有公开方法均会被自动注册到路由。我们的项目脚手架支持接口的版本管理，默认情况下我们的路由对象都是`v1`版本，并且通过`NewV1`的方式创建。
+  
+:::tip
+详细的HTTP Server路由介绍请参考章节： [路由管理🔥](https://goframe.org/docs/web/router)
+:::
+
+## 路由对象
+
+### 对象创建
+路由对象由`hello.NewV1()`方法返回，其定义如下：
+
+![alt text](https://goframe.org/assets/images/QQ_1731655173428-2886901f3a087735f674c068b0db4a1b.png)
+
+可以看到`NewV1`方法其实返回的是一个接口，而不是具体的对象。该接口的定义如下：
+
+![alt text](https://goframe.org/assets/images/QQ_1731655571221-c2f9d404770e21eea958013453bf1316.png)
+
+为什么这里不直接返回`ControllerV1`对象，而是返回`hello.IHelloV1`接口呢？
+
+试想一下，假如咱们定义了很多`api`接口，但是具体实现的`controller`只实现了其中一部分，而在运行时才能发现有缺失。那么我们如何能提前发现这个问题呢？对的，就是依赖这个接口实现。假如`controller`只实现了部分接口，那么在编译阶段就会展示错误，并且现代的编辑器中也会提前发现告警。
+
+:::tip
+- 首先，并不是必需这么做，脚手架模板提供的是比较严谨的代码编写方式。
+
+- 其次，这里的绝大部分代码，是通过`cli`工具的`gf gen ctrl`命令自动解析`api`目录的接口定义自动生成的。
+:::
+
+### 函数定义
+对应的路由函数定义如下：
+
+![alt text](https://goframe.org/assets/images/QQ_1731655216354-f7727e56a70b50375d3385d4047e46ce.png)
+
+`Hello` 方法对应的路由信息是定义到 `HelloReq` 输入参数对象中的，该对象的数据结构定义如下：
+
+![alt text](https://goframe.org/assets/images/QQ_1731655423345-31aa4c6047a8078ac46144f3afd36fb0.png)
+
+:::tip
+这种通过统一的中间件返回统一的数据结构，统一路由对象的方法管理路由的方式，叫做**规范路由**。
+更详细的介绍请参考章节：[路由注册-规范路由](https://goframe.org/docs/web/router-registering-strict-router) 。
+:::
+
+## 运行服务
+
+### 阻塞运行
+
+通过 `HTTP Server` 的 `Run` 方法启动 `HTTP Server`，随后 `HTTP Server` 将会阻塞运行接收客户端请求，并监听进程信号，用于 `HTTP Server` 重启/关闭。
+
+运行后，终端输出如下：
+
+![alt text](https://goframe.org/assets/images/QQ_1731657619286-249ff67bb281ec599a3b42ffe6678df7.png)
+
+可以看到，我们启用了`API`接口文档以及`Swagger UI`。
+
+### 查看效果
+
+我们访问 http://127.0.0.1:8000/hello 查看接口效果：
+
+![demo hello world](https://goframe.org/assets/images/QQ_1731657717720-15765c9e41d8b5341b12c1a4e2712140.png)
+
+我们访问 http://127.0.0.1:8000/swagger 查看`Swagger UI`：
+
+![demo swagger ui](https://goframe.org/assets/images/QQ_1731657799765-cc1bb004c10359cf16bdb5898621f8f4.png)
+
+## 学习小结
+
+通过本章节的学习，我们了解了脚手架项目模板程序的执行流程。
+这里其实有比较多的细节没有详细讲解，感兴趣可以了解下对应栏目下的关联文档资料。
+
+在下一章节，我们将尝试着通过脚手架项目模板编写简单的`CRUD`接口，实现对数据库表的增删查改。
+
+================================================================================
+TITLE: What's Next
+URL: https://goframe.org/quick/scaffold-next
+MARKDOWN: https://goframe.org/quick/scaffold-next.md
+CATEGORY: 项目脚手架
+PUBLISHED: 2024-11-04
+UPDATED: 2026-01-30
+KEYWORDS: GoFrame框架, Web项目, 微服务开发, 核心组件, 业务项目, API项目, 服务组件, 配置组件, 数据库组件, 框架学习
+================================================================================
+
+## 简单总结
+
+好的，当您已经学习完前面的基础章节后，你应该学习到以下的内容：
+
+1. 业务项目搭建
+2. 项目启动逻辑
+3. 了解框架设计的整体思路
+4. 编写一个简单的 `api` 项目
+
+## 接下来的学习
+
+那么接下来，我们应该怎么进一步学习框架内容呢？
+
+### 社区教程
+
+`GoFrame`社区的老师们为大家分享了一些不错的学习资料，感兴趣的同学可以进一步了解🚀：[社区教程](https://goframe.org/course/社区教程.md)
+
+### 服务组件的进一步学习
+
+大部分的同学学习框架是为了更好地开发自己的业务项目，大部分的业务项目基于两种类型：Web项目或微服务。
+
+#### Web项目学习
+
+如果是 `HTTP WEB` 项目，那么请进入该章节学习： [WEB服务开发](https://goframe.org/docs/WEB服务开发/WEB服务开发.md)
+
+从该章节开始，会循序渐进地介绍WEB服务的开发以及相关组件的使用。
+
+#### 微服务学习
+
+如果是微服务项目，那么请进入该章节学习： [微服务开发](https://goframe.org/docs/微服务开发/微服务开发.md)
+
+该章节主要是介绍如何使用框架来实现微服务开发。
+
+### 框架组件的进一步学习
+
+如果在开发和学习的过程中遇到某个组件不太会使用，那么可以先阅读源码，或者查看官网中相应的组件介绍章节。此外，另外一部分同学是将框架作为基础组件库来使用，那么也可以单独去查看对应组件的介绍使用章节。
+
+#### 核心组件
+
+核心组件是构成框架不可或缺的部分，业务项目基本都会用得到，也是框架学习的重点，章节地址： [核心组件(🔥重点🔥)](https://goframe.org/docs/core)
+
+#### 组件列表
+
+组件列表是展示了框架所有组件的汇总章节，章节地址： [组件列表](https://goframe.org/docs/components)
+
+## 重要的Tips
+
+基于示例来学习框架使用比较事半功倍，框架提供了丰富的示例项目：
+
+- `Web API` 开发： [https://github.com/gogf/gf-demo-user](https://github.com/gogf/gf-demo-user)
+- `Web MVC` 开发： [https://github.com/gogf/gf-demo-chat](https://github.com/gogf/gf-demo-chat)
+- 微服务开发： [https://github.com/gogf/gf-demo-grpc](https://github.com/gogf/gf-demo-grpc)
+- 更多示例项目： [https://github.com/gogf/awesome-gf](https://github.com/gogf/awesome-gf)
+
+================================================================================
+TITLE: 写在最前
+URL: https://goframe.org/preface
+MARKDOWN: https://goframe.org/preface.md
+CATEGORY: 快速开始 / preface
+PUBLISHED: 2025-05-06
+UPDATED: 2026-01-30
+================================================================================
+
+朋友，你来晚了，不过没关系，我们的故事从现在开始，我们准备了一些使用指南，助你快速了解 `GoFrame`。
+
+## 初次见面
+
+### 语言入门
+
+对于 `Go` 语言新手，我们强烈建议先学习 `Go` 语言的基础知识，所谓万丈高楼平地起，只有打好基础，才能少走弯路，事半功倍。
+
+这里我们推荐一些学习资料，开发前可以参考[准备开发环境](https://goframe.org/docs/install-go)：
+
+- [Go 官网](https://go.dev/)([国内镜像](https://golang.google.cn/))
+  - [《Go 之旅》](https://tour.go-zh.org/)— 交互式教程，快速上手
+- 书籍推荐
+  - [《Go 语言圣经》](http://books.studygolang.com/gopl-zh/)— 必读
+  - [《Go 语言设计与实现》](https://draven.co/golang/)
+  - [《Go 语言高性能编程》](https://geektutu.com/post/high-performance-go.html)
+  - [《Go 语言高级编程》](https://chai2010.cn/advanced-go-programming-book/)
+  - [《Go 语言 101》](https://gfw.go101.org/)
+  - [《Go 语言标准库》](https://books.studygolang.com/The-Golang-Standard-Library-by-Example/)
+  - [《数据结构与算法》](https://github.com/yezihack/algo)
+  - [《Go 语言设计模式》- senghoo](https://github.com/senghoo/golang-design-pattern)
+  - [《Go 语言设计模式》- lee501](https://github.com/lee501/go-patterns)
+
+### 技术选型
+
+还在犹豫？推荐阅读来自用户投稿的[框架比较选型](https://goframe.org/articles/framework-comparison-goframe-beego-iris-gin)，我们也收集了一些[社区案例](https://goframe.org/showcase)。
+
+## 开始使用
+
+从这里开始我们默认你已经掌握 `Go` 语言基础，虽然上手 `GoFrame` 简直易如反掌，但说实话我们的文档太多太详细了，直接阅读估计头大。
+
+所以我们建议你先阅读下面的文档，然后再根据自己的需求选择性地阅读对应的文档，下面让我们开始 `GoFrame` 的开发之旅！
+
+### 入门
+
+大家学习编程都是从 `Hello World` 开始的，`GoFrame` 也不例外，我们先从[Hello World](https://goframe.org/quick/install)开始。
+
+接下来通过一个[web 服务](https://goframe.org/quick/hello-world)的例子，进一步了解 `GoFrame` 的使用。
+
+### 模块使用
+
+`GoFrame` 提供了很多独立的模块，在不使用框架的情况下也是可以单独使用，可以通过[模块列表](https://goframe.org/docs/components)了解。
+
+:::info 注意
+`Go` 语言是按需编译的，没有使用的模块不会被编译进去目标文件。
+:::
+
+### 工具
+
+为了提高开发效率，我们也开发了一个[脚手架工具](https://goframe.org/quick/scaffold)，可以帮助你快速生成项目模板。
+
+### 进阶
+
+在入门之后，根据你的开发需求选择性地阅读下面的文档：
+
+- [WEB 服务开发](https://goframe.org/docs/web)
+- [微服务开发](https://goframe.org/docs/micro-service)
+- [数据库 ORM](https://goframe.org/docs/core/gdb)
+- [功能示例](https://goframe.org/examples/grpc)
+
+同时社区也贡献了一些完整项目的[社区教程](https://goframe.org/course)，另外我们收集了一些[社区案例](https://goframe.org/showcase)。
+
+## 遇到问题
+
+在使用的过程中遇到问题，可以通过以下方式获取帮助：
+
+1. 问问AI
+   1. [腾讯元器](https://yuanqi.tencent.com/webim/#/chat/jfHhOV?appid=1961322209885207296)
+   2. [codewiki.google](https://codewiki.google/github.com/gogf/gf)
+2. 查看文档，在文档右上方进行搜索，每页文档的底部有留言板。
+3. [社区交流](https://goframe.org/share/group)
+4. [查看源码](https://github.com/gogf/gf)
+
+## 参与改进
+
+### 功能建议和 bug 提交
+
+在使用过程中遇到问题或是有更好的建议欢迎[提交](https://github.com/gogf/gf/issues)。
+
+### 共同开发
+
+想跟我们一起开发 `GoFrame` 框架吗？欢迎你的加入！在你开始之前，先阅读[贡献指南](https://goframe.org/supportus/pr)。

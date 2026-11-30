@@ -1,3 +1,17 @@
+---
+title: "Queue"
+url: "https://goframe.org/en/docs/components/container-gqueue"
+markdown_url: "https://goframe.org/en/docs/components/container-gqueue.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 队列类型-gqueue"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "The dynamic size concurrency-safe queue gqueue in the GoFrame framework supports both fixed and dynamic size queue features, achieving efficiency comparable to the standard library channel. gqueue is particularly suitable for data communication between multiple goroutines and provides developers with simple yet powerful concurrency handling capabilities."
+keywords: ["GoFrame", "GoFrame framework", "gqueue", "queue", "concurrency safe", "dynamic queue", "fixed queue", "goroutine", "data communication", "Go language"]
+---
+
 # Queue
 
 ## Introduction
@@ -20,9 +34,7 @@ import "github.com/gogf/gf/v2/container/gqueue"
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [Queue - Usage](https://goframe.org/en/docs/components/container-gqueue-example.md)
-- [Queue - Performance](https://goframe.org/en/docs/components/container-gqueue-benchmark.md)
-
-> Page: https://goframe.org/en/docs/components/container-gqueue
+- [Queue - Usage](https://goframe.org/en/docs/components/container-gqueue-example.md): Using the gqueue component in the GoFrame framework for basic queue operations, including enqueuing and dequeuing…
+- [Queue - Performance](https://goframe.org/en/docs/components/container-gqueue-benchmark.md): Performance testing of gqueue and the standard library channel in the GoFrame framework. Benchmark tests demonstrate…

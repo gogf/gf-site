@@ -1,3 +1,17 @@
+---
+title: "ORM Result - Empty Array"
+url: "https://goframe.org/en/docs/core/gdb-result-empty-array"
+markdown_url: "https://goframe.org/en/docs/core/gdb-result-empty-array.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM结果处理"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Handling ORM query results in the GoFrame framework by initializing an empty array to avoid returning a null value when no data is queried, thereby enhancing user-friendly interaction with the frontend. This improvement ensures the predictability and stability of return formats when data needs to be displayed on web pages."
+keywords: ["GoFrame", "ORM", "Go Language", "Database Operations", "JSON Encoding", "Frontend Development", "Data Processing", "Backend Development", "Empty Array", "GoFrame Framework"]
+---
+
 # ORM Result - Empty Array
 
 ## Pain Point Description
@@ -89,5 +103,3 @@ After execution, the terminal displays the result as:
 <nil>
 {"Users":[]}
 ```
-
-> Page: https://goframe.org/en/docs/core/gdb-result-empty-array

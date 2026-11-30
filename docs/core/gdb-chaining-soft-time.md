@@ -1,11 +1,23 @@
+---
+title: "ORM链式操作-时间维护"
+url: "https://goframe.org/docs/core/gdb-chaining-soft-time"
+markdown_url: "https://goframe.org/docs/core/gdb-chaining-soft-time.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM链式操作 / ORM链式操作-时间维护"
+published: "2024-11-12"
+updated: "2024-11-20"
+description: "使用GoFrame框架中的gdb模块进行ORM链式操作时的时间维护特性。通过自动填充创建、更新和删除时间，有效提高了开发效率。文章详细讲解了如何启用这些特性以及在执行数据库操作如插入、更新和删除时的实现方式。此外，还提供了针对软删除和忽略时间维护等场景的解决方案。"
+keywords: ["GoFrame", "GoFrame框架", "ORM", "链式操作", "时间维护", "gdb", "自动填充", "软删除", "表现层", "数据操作"]
+---
+
 # ORM链式操作-时间维护
 
 ## 基本介绍
-
-**注意**
-
+:::warning
 需要注意，该特性仅对链式操作有效。
-
+:::
 `gdb` 模块支持对数据记录的写入、更新、删除时间自动填充，提高开发维护效率。为了便于时间字段名称、类型的统一维护，如果使用该特性，我们约定：
 
 - 字段的类型可以为时间类型、数字整型或者布尔型，如: `date`, `datetime`, `timestamp`, `int`, `uint`, `big int`, `bool`等。
@@ -30,12 +42,11 @@ database:
     timeMaintainDisabled: false # (可选)是否完全关闭时间更新特性，为true时CreatedAt/UpdatedAt/DeletedAt都将失效
 ```
 
-
-**提示**
-
+:::tip
 特别是针对历史项目，本身已经存在不一样的时间字段名称时，可以通过配置项灵活配置时间字段名称。
+:::
 
-完整的数据库配置请参考 [ORM使用配置](https://goframe.org/docs/core/gdb-config.md) 章节。
+完整的数据库配置请参考 [ORM使用配置](https://goframe.org/docs/core/gdb-config) 章节。
 
 ## 特性启用
 
@@ -43,11 +54,9 @@ database:
 
 ## 相关文档
 
-子页面：
+## 目录导航
 
-- [时间维护-基本使用](https://goframe.org/docs/core/gdb-chaining-soft-time-example.md)
-- [时间维护-整型字段](https://goframe.org/docs/core/gdb-chaining-soft-time-numeric-fields.md)
-- [时间维护-布尔字段](https://goframe.org/docs/core/gdb-chaining-soft-time-bool-fields.md)
-- [时间维护-SoftTimeOption](https://goframe.org/docs/core/gdb-chaining-soft-time-option.md)
-
-> 页面: https://goframe.org/docs/core/gdb-chaining-soft-time
+- [时间维护-基本使用](https://goframe.org/docs/core/gdb-chaining-soft-time-example.md)：本文介绍了使用GoFrame框架管理数据库时间字段的基本方法，包括created_at、updated_at和deleted_at字段的写入和更新机制，以及软删除特性对查询和更新操作的影响，同时展示了联表查询和忽略时间特性Unscoped…
+- [时间维护-整型字段](https://goframe.org/docs/core/gdb-chaining-soft-time-numeric-fields.md)：如果时间字段如created_at、updated_at、deleted_at为整型字段，GoFrame框架的ORM组件会自动识别并写入秒级时间戳。插入操作时created_at自动更新，但更新和删除不改变created_at。使用Rep…
+- [时间维护-布尔字段](https://goframe.org/docs/core/gdb-chaining-soft-time-bool-fields.md)：介绍GoFrame框架中时间字段为布尔字段的支持，通过示例展示如何使用布尔类型的deleted_at字段进行数据软删除。提供MySQL表结构定义以及在GoFrame中使用ORM组件进行创建记录和软删除操作的示例。
+- [时间维护-SoftTimeOption](https://goframe.org/docs/core/gdb-chaining-soft-time-option.md)：介绍如何在GoFrame框架中使用SoftTimeOption控制时间写入粒度，实现秒级到毫秒级的时间戳转换，并提供相关MySQL表结构和示例代码，帮助开发者灵活配置时间字段，支持多种时间粒度选项以满足不同项目需求，并通过ORM方法插入数据

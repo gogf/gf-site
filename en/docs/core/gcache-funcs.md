@@ -1,9 +1,22 @@
+---
+title: "Caching - Methods"
+url: "https://goframe.org/en/docs/core/gcache-funcs"
+markdown_url: "https://goframe.org/en/docs/core/gcache-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Caching"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Methods for using cache management in the GoFrame framework, including basic set and get operations, adapter setup methods, and cache update strategies. Users can learn how to efficiently manage and operate cache data in the GoFrame framework through example code."
+keywords: ["GoFrame", "cache management", "data storage", "methods introduction", "efficient caching", "Go language", "interface implementation", "cache adapter", "data processing", "cache updating"]
+---
+
 # Caching - Methods
 
-**Tip**
-
+:::tip
 The following is a list of commonly used methods. The documentation may lag behind new features in the code. For more methods and examples, please refer to the code documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/os/gcache](https://pkg.go.dev/github.com/gogf/gf/v2/os/gcache)
-
+:::
 ## `Set`
 
 - Description: Use `key-value` pairs to set cache, and key-values can be of any type.
@@ -1030,5 +1043,3 @@ func ExampleCache_MustValues() {
       // [v1]
 }
 ```
-
-> Page: https://goframe.org/en/docs/core/gcache-funcs

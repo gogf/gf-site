@@ -1,3 +1,17 @@
+---
+title: "配置管理-AdapterFile"
+url: "https://goframe.org/docs/core/gcfg-interface-adapter-file"
+markdown_url: "https://goframe.org/docs/core/gcfg-interface-adapter-file.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 配置管理 / 配置管理-接口化设计"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "全面讲解`GoFrame`框架`gcfg`组件中`AdapterFile`的使用，作为框架默认的配置管理实现方式，基于文件进行配置加载和读取。介绍两种使用方式：通过`g.Cfg()`单例对象便捷使用，或通过`gcfg.NewWithAdapter`方法创建自定义配置管理对象。提供完整代码示例展示YAML配置文件的加载和读取，包括服务器和数据库配置。"
+keywords: ["GoFrame", "GoFrame框架", "配置管理", "AdapterFile", "g.Cfg对象", "基于文件的配置", "gcfg.NewWithAdapter", "配置组件", "配置加载", "Go语言"]
+---
+
 # 配置管理-AdapterFile
 
 ## `AdapterFile`
@@ -98,5 +112,3 @@ func main() {
 :8888
 map[debug:true link:mysql:root:12345678@tcp(127.0.0.1:3306)/test]
 ```
-
-> 页面: https://goframe.org/docs/core/gcfg-interface-adapter-file

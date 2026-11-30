@@ -1,3 +1,17 @@
+---
+title: "错误处理-其他特性"
+url: "https://goframe.org/docs/core/gerror-other"
+markdown_url: "https://goframe.org/docs/core/gerror-other.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 错误处理"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细介绍`GoFrame`框架`gerror`组件的高级特性，包括使用`NewWithOption`自定义错误对象创建、`fmt`格式化符号（`%v`、`%+v`等）打印堆栈信息、`glog`日志组件对`gerror`的天然支持，以及通过环境变量`GF_GERROR_STACK_MODE`配置堆栈打印模式（简略/详细）。"
+keywords: ["GoFrame", "错误处理", "NewOption", "fmt格式化", "日志输出", "堆栈打印", "错误组件", "代码调用链", "堆栈信息", "环境变量"]
+---
+
 # 错误处理-其他特性
 
 ## `NewWithOption`自定义错误创建
@@ -31,7 +45,6 @@
           Code  gcode.Code // Error code if necessary.
      }
      ```
-
 
 ## `fmt`格式化
 
@@ -102,7 +115,6 @@ func main() {
     err = gerror.Wrap(err, "api calling failed")
     g.Log().Printf("%+v", err)
 }
-
 
 ```
 执行后，输出示例：
@@ -209,5 +221,3 @@ func main() {
         /root/workspace/khaos/eros/app/khaos-oss/internal/controller/params.go:21
 2. rpc error: code = NotFound desc = cluster.khaos.tencent.com "tdxxxx-a2c378bd" not found
 ```
-
-> 页面: https://goframe.org/docs/core/gerror-other

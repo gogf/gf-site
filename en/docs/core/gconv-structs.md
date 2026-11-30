@@ -1,8 +1,22 @@
+---
+title: "Type Conversion - Structs"
+url: "https://goframe.org/en/docs/core/gconv-structs"
+markdown_url: "https://goframe.org/en/docs/core/gconv-structs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Type Conversion"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Type conversion methods in the GoFrame framework, focusing on using the Structs method for the conversion of struct arrays. The Structs method is similar to the Struct method and extends its support to struct arrays. The article also provides specific code examples demonstrating how to apply this feature in practice."
+keywords: ["GoFrame", "GoFrame framework", "Type conversion", "Struct", "Structs", "struct array", "conversion method", "gconv", "usage example", "Go language"]
+---
+
 # Type Conversion - Structs
 
 ## Introduction
 
-As previously mentioned, the `Struct` method can be used for the conversion of `struct` objects; similarly, the conversion of `struct` arrays is achieved using the `Structs` method. The `Structs` method is built upon the `Struct` method, and all conversion rules are the same as `Struct`, with additional support for `struct` array types. Before understanding the `Structs` method, it is recommended to first understand the introduction to the `Struct` method: [Type Conversion - Struct](https://goframe.org/en/docs/core/gconv-struct.md)
+As previously mentioned, the `Struct` method can be used for the conversion of `struct` objects; similarly, the conversion of `struct` arrays is achieved using the `Structs` method. The `Structs` method is built upon the `Struct` method, and all conversion rules are the same as `Struct`, with additional support for `struct` array types. Before understanding the `Structs` method, it is recommended to first understand the introduction to the `Struct` method: [Type Conversion - Struct](https://goframe.org/en/docs/core/gconv-struct)
 
 ## Method Definition
 
@@ -64,5 +78,3 @@ After execution, the terminal output is:
     },
 ]
 ```
-
-> Page: https://goframe.org/en/docs/core/gconv-structs

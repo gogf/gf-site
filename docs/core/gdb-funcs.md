@@ -1,10 +1,24 @@
+---
+title: "ORM方法操作(原生)"
+url: "https://goframe.org/docs/core/gdb-funcs"
+markdown_url: "https://goframe.org/docs/core/gdb-funcs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM"
+published: "2024-10-21"
+updated: "2024-11-15"
+description: "使用GoFrame框架进行原生SQL的ORM方法操作。详细讲解了通过方法操作来执行复杂SQL的方法，包括数据库查询、数据插入、更新、删除和批量操作的具体用法，同时提供了具体的代码示例。"
+keywords: ["GoFrame", "GoFrame框架", "ORM", "SQL操作", "数据库查询", "数据插入", "数据更新", "数据删除", "批量操作", "链式操作"]
+---
+
 # ORM方法操作(原生)
 
 ## 方法操作
 
 方法操作用于原生 `SQL` 执行，相对链式操作更偏底层操作一些，在 `ORM` 链式操作执行不了太过于复杂的 `SQL` 操作时，可以交给方法操作来处理。
 
-**接口文档：**
+**接口文档：** 
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb#DB](https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb#DB)
 
@@ -123,5 +137,3 @@ r, err := db.Update(ctx, "user", "name=?", "uid=?", "john", 10000)
 ```
 
 注意，参数域支持并建议使用预处理模式（使用 `?` 占位符）进行输入，避免 `SQL` 注入风险。
-
-> 页面: https://goframe.org/docs/core/gdb-funcs

@@ -1,9 +1,22 @@
+---
+title: "Array - Methods"
+url: "https://goframe.org/en/docs/components/container-garray-funcs"
+markdown_url: "https://goframe.org/en/docs/components/container-garray-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 数组类型-garray"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Methods for handling array types using the GoFrame framework, including commonly used methods such as Append, At, Chunk, etc. You will learn how to add and access elements in arrays, split arrays, clear data, clone arrays, and determine array states. Each method comes with specific examples to aid understanding and application."
+keywords: ["GoFrame", "array manipulation", "method introduction", "string processing", "data structures", "array optimization", "programming tips", "code examples", "Go programming", "tutorial examples"]
+---
+
 # Array - Methods
 
-**Tip**
-
+:::tip
 The following list of common methods may lag behind new features in the code. For more methods and examples, please refer to the code documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/container/garray](https://pkg.go.dev/github.com/gogf/gf/v2/container/garray)
-
+:::
 ## `Append`
 
 - Description: Append data to the end of the array; you can add an arbitrary number of strings. The `Append` method is an alias for `PushRight`.
@@ -1390,5 +1403,3 @@ func ExampleStrArray_Walk() {
       // [gf_user gf_user_detail]
 }
 ```
-
-> Page: https://goframe.org/en/docs/components/container-garray-funcs

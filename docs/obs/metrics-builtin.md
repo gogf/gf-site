@@ -1,3 +1,17 @@
+---
+title: "监控告警-内置指标"
+url: "https://goframe.org/docs/obs/metrics-builtin"
+markdown_url: "https://goframe.org/docs/obs/metrics-builtin.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "服务可观测性"
+category: "服务可观测性 / 服务监控告警"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "介绍 GoFrame 框架内置的 Go 运行时基础指标的使用方法。详细阐述如何通过 otelmetric.WithBuiltInMetrics() 参数开启 Go 基础指标，包括 cgo 调用次数、GC 周期统计、GC 暂停时间、协程数量、堆内存分配与使用情况等 13 种运行时指标。文中提供完整的示例代码，展示如何结合 Prometheus Exporter 导出指标，并启动 HTTP 服务器供 Prometheus 拉取指标数据。包含详细的指标说明表，明确每个指标的名称、类型（Counter、Histogram、Gauge）、单位和描述，帮助开发者实现 Go 应用的性能监测和优化。"
+keywords: ["GoFrame", "GoFrame框架", "内置指标", "监控告警", "指标类型", "性能监控", "Prometheus", "OpenTelemetry", "性能优化", "Go基础指标"]
+---
+
 # 监控告警-内置指标
 
 ## 基本介绍
@@ -66,6 +80,8 @@ func main() {
 
 执行后，访问 [http://127.0.0.1:8000/metrics](http://127.0.0.1:8000/metrics) 查看结果。
 
+![](https://goframe.org/markdown/daf1d8449208ba307efd483c505b7b5a.png)
+
 ## 内置指标说明
 
 | **指标名称** | **指标类型** | **指标单位** | **指标描述** |
@@ -84,5 +100,3 @@ func main() {
 | `process.runtime.go.mem.heap_released` | `Gauge` | `bytes` | 已交还给操作系统的堆内存。 |
 | `process.runtime.go.mem.heap_sys` | `Gauge` | `bytes` | 从操作系统获得的堆内存。 |
 | `process.runtime.uptime` | `Counter` | `ms` | 自应用程序被初始化以来的毫秒数。 |
-
-> 页面: https://goframe.org/docs/obs/metrics-builtin

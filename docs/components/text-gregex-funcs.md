@@ -1,9 +1,22 @@
+---
+title: "正则表达式-方法介绍"
+url: "https://goframe.org/docs/components/text-gregex-funcs"
+markdown_url: "https://goframe.org/docs/components/text-gregex-funcs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 文本处理 / 正则表达式-gregex"
+published: "2024-10-21"
+updated: "2024-11-13"
+description: "使用GoFrame框架进行正则表达式匹配，包括了IsMatch、Match、MatchAll等常用方法，并提供了函数定义和示例。GoFrame框架以其高效的执行性能被用于多种正则处理场景，本文档通过具体示例教学，帮助您更好地理解和应用这些功能。"
+keywords: ["GoFrame", "GoFrame框架", "正则表达式", "IsMatch", "Match", "MatchAll", "Quote", "Replace", "ReplaceFunc", "ReplaceFuncMatch", "Split"]
+---
+
 # 正则表达式-方法介绍
 
-**提示**
-
+:::tip
 以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： [https://pkg.go.dev/github.com/gogf/gf/v2/text/gregex](https://pkg.go.dev/github.com/gogf/gf/v2/text/gregex)
-
+:::
 > 当函数名中有 `All` 的时候,它会继续查找非重叠的后续并返回 `slice`
 >
 > 当函数名中有 `String` 的时候,参数及返回值都是 `string`，否则为 `[]byte`
@@ -35,7 +48,6 @@ func ExampleIsMatch() {
 }
 ```
 
-
 ## `Match/MatchString`
 
 - 说明：用来匹配子字符串， `Match` 只返回第一个匹配的结果。区别于原生的正则方法， `gregex` 是对 `FindSubmatch` 进行封装，直接返回第一个包括子模式结果的 `slice`。
@@ -66,7 +78,6 @@ func ExampleMatch() {
       // <nil>
 }
 ```
-
 
 ## `MatchAll/MatchAllString`
 
@@ -128,7 +139,6 @@ func ExampleMatchAllString() {
 }
 ```
 
-
 ## `Quote`
 
 - 说明：将指定正则表达式中的特定符号进行转义。
@@ -150,7 +160,6 @@ func ExampleQuote() {
 }
 ```
 
-
 ## `           Replace/ReplaceString`
 
 - 说明：用来替换所有匹配的字符串并返回一个源字符串的拷贝。
@@ -160,7 +169,6 @@ func ExampleQuote() {
 Replace(pattern string, replace, src []byte) ([]byte, error)
 ReplaceString(pattern, replace, src string) (string, error)
 ```
-
 
 - 示例
 
@@ -181,7 +189,6 @@ func ExampleReplace() {
 }
 ```
 
-
 ## `ReplaceFunc/ReplaceStringFunc`
 
 - 说明：用来替换所有匹配的字符串，返回一个源字符串的拷贝。与 `Replace` 方法的区别在于，该方法可以在闭包中对查询进行二次判断或处理，而非简单的替换。
@@ -191,7 +198,6 @@ func ExampleReplace() {
 ReplaceFunc(pattern string, src []byte, replaceFunc func(b []byte) []byte) ([]byte, error)
 ReplaceStringFunc(pattern string, src string, replaceFunc func(s string) string) (string, error)
 ```
-
 
 - 示例：
 
@@ -227,7 +233,6 @@ func ExampleReplaceFunc() {
 }
 ```
 
-
 ## `ReplaceFuncMatch/ReplaceStringFuncMatch`
 
 > `ReplaceFuncMatch` 返回 `src` 的拷贝，其中 `regexp` 的所有匹配都被应用于匹配字节切片的函数的返回值替换。 返回的替换直接替换。
@@ -239,7 +244,6 @@ func ExampleReplaceFunc() {
 ReplaceFuncMatch(pattern string, src []byte, replaceFunc func(match [][]byte) []byte) ([]byte, error)
 ReplaceStringFuncMatch(pattern string, src string, replaceFunc func(match []string) string) (string, error)
 ```
-
 
 - 示例：
 
@@ -283,7 +287,6 @@ func ExampleReplaceStringFuncMatch() {
 }
 ```
 
-
 ## `Split`
 
 - 说明：将文本内容由指定的正则表达式进行切割。不包含元字符，相当于 `strings.SplitN`。
@@ -292,7 +295,6 @@ func ExampleReplaceStringFuncMatch() {
 ```go
 Split(pattern string, src string) []string
 ```
-
 
 - 示例：
 
@@ -310,7 +312,6 @@ func ExampleSplit() {
       // ]
 }
 ```
-
 
 ## `Validate`
 
@@ -338,5 +339,3 @@ func ExampleValidate() {
       // }
 }
 ```
-
-> 页面: https://goframe.org/docs/components/text-gregex-funcs

@@ -1,6 +1,22 @@
+---
+title: "Middleware - Intro"
+url: "https://goframe.org/en/docs/web/router-middleware-intro"
+markdown_url: "https://goframe.org/en/docs/web/router-middleware-intro.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Routing / 路由管理-中间件拦截器"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Basic usage of middleware and interceptors in the GoFrame framework. GoFrame provides a flexible and powerful plugin mechanism for WebServer through an elegant middleware request control method and a classic middleware onion model. Discusses middleware definitions, types, registration methods, and execution priority to provide a comprehensive request flow control solution."
+keywords: ["GoFrame", "GoFrame framework", "Middleware", "Interceptor", "HTTP HandlerFunc", "CORS", "Request Interception", "Global Middleware", "Group Routing", "Execution Priority"]
+---
+
 # Middleware - Intro
 
 `GoFrame` provides an elegant middleware request control method, which is also the mainstream request flow control method provided by `WebServer`. The middleware design can provide more flexible and powerful plugin mechanisms for `WebServer`. The classic middleware onion model:
+
+![](https://goframe.org/markdown/7ca77c5d5552b0e56a9a142d5c01148b.png)
 
 ## Middleware Definition
 
@@ -54,11 +70,9 @@ func (s *Server) Use(handlers ...HandlerFunc)
 ```
 
 Global middleware is a request interception method that can be **used independently**, registered through routing rules, and bound to the `Server`. Since middleware requires request interception operations, it is often used with "fuzzy matching" or "name matching" rules.
-
-**Tip**
-
+:::tip
 Global middleware is only effective for dynamic request interception and cannot intercept static file requests.
-
+:::
 ### Group Routing Middleware
 
 ```go
@@ -76,11 +90,9 @@ Since global middleware is also executed through routing rules, there will be an
 1. First, since global middleware is based on fuzzy route matching, **when the same route matches multiple middleware, it will be executed according to the depth-first rule of the route**, for more details please refer to the routing chapter;
 2. Secondly, **under the same route rule, execution is done in the order that middleware is registered**, and the middleware registration method also supports registering multiple middleware simultaneously in the order;
 3. Finally, to avoid priority confusion and for subsequent management, it is recommended to register all middleware in one place in sequential order to control execution priority;
-
-**Tip**
-
+:::tip
 The recommendation here is referenced from the design of interceptors in `gRPC`, where there is not much route control, and registration is done uniformly in one place with the same method. The simpler it is, the easier it is to understand, and it also facilitates long-term maintenance.
-
+:::
 ### Group Routing Middleware
 
 Group routing middleware is bound to service methods on the group routing, with no routing rule matching, so execution is done only in the order of registration. Refer to the following example or the execution result of the following code.
@@ -180,6 +192,8 @@ func main() {
 
 Execution result is as follows:
 
+![](https://goframe.org/markdown/4da7a2b4e8ee0b66e4b21d409e5960a5.png)
+
 ## Execution Interruption
 
 In the **group routing middleware**, we can interrupt the current request before the `Next()` call of the **pre-middleware** with `return`. After the interruption, **all subsequent** **pre-middleware**, **post-middleware** of the **same level and sub-level**, and **request handling methods** will not be executed.
@@ -193,6 +207,4 @@ In the code above that demonstrates the priority of group routing middleware:
 
 None of these interrupt cases will execute the **request processing method**.
 
-Apart from the common method of using return to terminate the subsequent processing flow in the middleware, the framework also provides `Exit` related methods to forcibly interrupt the execution flow at the code execution location. For specific details, refer to the chapter: [Response - Exit](https://goframe.org/en/docs/web/response-exit-exitall-exithook.md)
-
-> Page: https://goframe.org/en/docs/web/router-middleware-intro
+Apart from the common method of using return to terminate the subsequent processing flow in the middleware, the framework also provides `Exit` related methods to forcibly interrupt the execution flow at the code execution location. For specific details, refer to the chapter: [Response - Exit](https://goframe.org/en/docs/web/response-exit-exitall-exithook)

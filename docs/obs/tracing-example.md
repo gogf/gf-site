@@ -1,3 +1,17 @@
+---
+title: "链路跟踪-基本示例"
+url: "https://goframe.org/docs/obs/tracing-example"
+markdown_url: "https://goframe.org/docs/obs/tracing-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "服务可观测性"
+category: "服务可观测性 / 服务链路跟踪"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "介绍如何在单进程中使用GoFrame进行链路跟踪。通过创建Root Span来追踪方法调用链，展示如何使用gtrace.NewSpan在方法间创建Span记录方法调用过程。详细的示例代码演示了main函数创建root span、GetUser/GetInfo/GetDetail/GetScores等方法间的span调用关系和context传递。最后在Jaeger UI中查看链路追踪结果，包括span的调用顺序、调用关系、执行时间轴、Attributes和Events信息，帮助用户快速定位系统异常和发现性能瓶颈。"
+keywords: ["GoFrame", "链路跟踪", "单进程", "Root Span", "Jaeger UI", "Span创建", "方法调用", "GoFrame框架", "OpenTelemetry", "性能瓶颈"]
+---
+
 # 链路跟踪-基本示例
 
 ## 单进程示例
@@ -7,11 +21,9 @@
 ## Root Span
 
 `Root Span` 即链路中第一个 `Span` 对象。在这里的单进程场景中，往往需要手动创建一个。随后在方法内部创建的 `Span` 都会作为它的子级 `Span`。
-
-**提示**
-
+:::tip
 在分布式架构的服务间通信场景中，往往不需要开发者手动创建 `root span`，而是由客户端/服务端请求的拦截器来自动创建。
-
+:::
 创建 `Tracer`，生成 `Root Span`：
 
 ```go
@@ -116,12 +128,16 @@ defer span.End()
 
 执行完上面的程序后，终端输出：
 
-打开 `Jaeger UI`: [http://localhost:16686/search](http://localhost:16686/search)，可以看到链路追踪的结果：
+![](https://goframe.org/markdown/8124c7049fb50f1885c70626b28869da.png)
+
+打开 `Jaeger UI`: [http://localhost:16686/search](http://localhost:16686/search)，可以看到链路追踪的结果：![](https://goframe.org/markdown/bd0a6f9c87f239e6730243a09de02d6d.jpg)
+
+![](https://goframe.org/markdown/fda619bc9de75bd8040ae71d18738528.png)
 
 点击详情可以查看具体信息，包括 `span` 的调用顺序、调用关系，执行时间轴，以及记录一些Attributes和 `Events` 信息，极大的方便我们定位系统中的异常和发现性能瓶颈。：
+
+![](https://goframe.org/markdown/a4e87a91b4ba860a8045e68b6cc34cae.png)
 
 其中的 `tracing-inprocess` 是我们 `Tracer` 的名称，该名称往往是服务名称，由于我们这里只有一个进程和一个 `Tracer`，因此这里只看得到一个服务名称。其中的 `main` 为我们创建的 `Root Span` 名称，其他的 `Span` 为基于该 `Root Span` 创建的子级 `Span`。由于我们在程序中调用了两次 `GetUser` 方法，因此这里也展示了两次 `GetUser` 方法的调用。每一次 `GetUser` 调用的内部又分别去调用了 `GetInfo`、`GetDetail`、`GetScores` 三个方法，方法间的调用层级关系展示得非常清晰明了，并且每个方法的调用时长都可以看得到。
 
 关于其中每个 `span` 记录的 `Tags` 和 `Process` 信息其实对应了 `OpenTelemetry` 中的 `Attributes` 和 `Events` 信息，这些信息我们放到后续章节去详细介绍。
-
-> 页面: https://goframe.org/docs/obs/tracing-example

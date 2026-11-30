@@ -1,9 +1,22 @@
+---
+title: "ORM高级特性-SQL捕获"
+url: "https://goframe.org/docs/core/gdb-senior-catch-sql"
+markdown_url: "https://goframe.org/docs/core/gdb-senior-catch-sql.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM高级特性"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "GoFrame框架中ORM的高级特性，主要关注SQL捕获和转换功能。通过CatchSQL和ToSQL方法，能够在执行SQL语句前捕获或预估SQL操作，并配合上下文对象实现操作记录与调试。这些功能有助于开发者高效调试和测试数据库操作。"
+keywords: ["GoFrame", "CatchSQL", "ToSQL", "SQL捕获", "SQL转换", "ORM特性", "Go语言", "数据库操作", "SQL调试", "上下文对象"]
+---
+
 # ORM高级特性-SQL捕获
 
-**注意**
-
+:::warning
 需要注意，框架SQL捕获的原理是，任何SQL操作生成的 **SQL语句模板** 加上 **SQL执行参数**，在被提交给底层数据库引擎前会被框架拦截，并通过框架组件自动格式化生成可供人工阅读的字符串， **仅供参考和调试**，并不是完整提交给底层数据库引擎的SQL语句。捕获的SQL语句和ORM组件开启调试模式后输出的SQL语句是相同的，它们都由相同组件生成。
-
+:::
 ## `CatchSQL`
 
 我们可以使用 `gdb.CatchSQL` 方法来捕获指定范围内执行的 `SQL` 列表。该方法的定义如下：
@@ -159,5 +172,3 @@ func main() {
 ```
 "INSERT INTO `user`(`id`,`passport`,`password`,`nickname`,`created_at`,`updated_at`) VALUES(1,'john','12345678','John','2023-12-19 21:49:21','2023-12-19 21:49:21') "
 ```
-
-> 页面: https://goframe.org/docs/core/gdb-senior-catch-sql

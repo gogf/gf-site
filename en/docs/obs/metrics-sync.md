@@ -1,3 +1,17 @@
+---
+title: "Metrics - Synchronous Metrics"
+url: "https://goframe.org/en/docs/obs/metrics-sync"
+markdown_url: "https://goframe.org/en/docs/obs/metrics-sync.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Observability"
+category: "Observability / 服务监控告警"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using synchronous metrics in the GoFrame framework to quickly expose and record HTTP request-related data through types such as Counter, UpDownCounter, and Histogram provided by gmetric. Implementing metrics output with the Prometheus protocol for external monitoring tools to capture and analyze, achieving effective performance monitoring and management."
+keywords: ["GoFrame", "Monitoring", "Synchronous Metrics", "Counter", "UpDownCounter", "Histogram", "Prometheus", "OpenTelemetry", "Metrics Export", "Performance Monitoring"]
+---
+
 # Metrics - Synchronous Metrics
 
 ## Introduction
@@ -107,6 +121,6 @@ otelmetric.StartPrometheusMetricsServer(8000, "/metrics")
 
 After execution, visit [http://127.0.0.1:8000/metrics](http://127.0.0.1:8000/metrics) to view the exposed metrics:
 
-We focus only on the metrics in this example, while other automatically exposed metrics will be introduced in subsequent sections.
+![](https://goframe.org/markdown/50c5c45e521aa19633873aa9f9186ac3.png)
 
-> Page: https://goframe.org/en/docs/obs/metrics-sync
+We focus only on the metrics in this example, while other automatically exposed metrics will be introduced in subsequent sections.

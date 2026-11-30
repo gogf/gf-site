@@ -1,3 +1,17 @@
+---
+title: "Configuration - Watcher Callback"
+url: "https://goframe.org/en/docs/core/gcfg-watcher"
+markdown_url: "https://goframe.org/en/docs/core/gcfg-watcher.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Configuration"
+published: "2025-12-02"
+updated: "2025-12-02"
+description: "WatcherAdapter is an interface in the gcfg package for implementing configuration file change monitoring functionality. When configuration files are modified, created, deleted, or have permission changes, registered watchers will be notified."
+keywords: ["GoFrame", "GoFrame Framework", "Configuration Management", "Interface Design", "High Extensibility", "Configuration Watcher", "Custom Callback", "Watcher"]
+---
+
 # Configuration - Watcher Callback
 
 ## Introduction
@@ -64,11 +78,11 @@ if err != nil {
 c.AddWatcher("my-watcher", func(ctx context.Context) {
     // Get file operation context information
     fileCtx := gcfg.GetAdapterFileCtx(ctx)
-
+    
     fmt.Printf("Operation Type: %s\n", fileCtx.GetOperation())
     fmt.Printf("File Name: %s\n", fileCtx.GetFileName())
     fmt.Printf("File Path: %s\n", fileCtx.GetFilePath())
-
+    
     // Handle different operation types
     switch fileCtx.GetOperation() {
     case gcfg.OperationWrite:
@@ -150,5 +164,3 @@ Methods:
 2. `Logging`: Record configuration change history
 3. `Notification Mechanism`: Notify other components when configuration changes
 4. `Cache Clearing`: Clear related caches when configuration changes
-
-> Page: https://goframe.org/en/docs/core/gcfg-watcher

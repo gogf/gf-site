@@ -1,3 +1,17 @@
+---
+title: "Struct Validation - Example"
+url: "https://goframe.org/en/docs/core/gvalid-parameter-type-struct-example"
+markdown_url: "https://goframe.org/en/docs/core/gvalid-parameter-type-struct-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Data Validation / 数据校验-参数类型 / 数据校验-Struct校验"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Conducting validation for Struct type data using the GoFrame framework, including detailed explanations of validation tag rules and methods for different data types, such as basic validation, using map for custom rules, and recursive validation of structs. Example code demonstrates how to set field aliases and customize error messages, implementing complex validation logic for different attributes within a struct object."
+keywords: ["Struct Validation", "GoFrame Framework", "gvalid", "Parameter Validation", "Field Alias", "Validation Rules", "Chain Operation", "Nested Validation", "Recursive Validation", "Go"]
+---
+
 # Struct Validation - Example
 
 `Struct` validation is often used in the following chain operation method:
@@ -215,6 +229,4 @@ Once executed, the terminal output is:
 }
 ```
 
-For more introductions on recursive validation, please refer to the section: [Data Validation - Recursive](https://goframe.org/en/docs/core/gvalid-recursive-validating.md)
-
-> Page: https://goframe.org/en/docs/core/gvalid-parameter-type-struct-example
+For more introductions on recursive validation, please refer to the section: [Data Validation - Recursive](https://goframe.org/en/docs/core/gvalid-recursive-validating)

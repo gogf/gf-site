@@ -1,3 +1,17 @@
+---
+title: "ORM Interface - Driver"
+url: "https://goframe.org/en/docs/core/gdb-interface-driver"
+markdown_url: "https://goframe.org/en/docs/core/gdb-interface-driver.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM接口开发"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "ORM interface development in the GoFrame framework, specifically for database driver development and registration. By implementing the interface of the gdb module, you can add third-party database drivers not supported by GoFrame by default or customize existing drivers, ensuring consistency in upper-layer business operations. This document provides detailed steps and sample code to help developers get started quickly."
+keywords: ["GoFrame", "GoFrame framework", "database driver", "custom driver", "interface development", "driver development", "database component", "gdb module", "Driver interface", "ORM"]
+---
+
 # ORM Interface - Driver
 
 The significance of the framework's database component driver is that the various methods of upper-layer business operations with the database do not change, and you can switch to a new database by simply modifying the database type in the configuration.
@@ -46,5 +60,3 @@ A new driver should at least implement the following interface methods:
 | `GetChars` | Used to get the safety/escape symbols of the database. |
 | `Tables` | Returns the list of tables in the current/specified database. |
 | `TableFields` | Returns field list information for the specified table. |
-
-> Page: https://goframe.org/en/docs/core/gdb-interface-driver

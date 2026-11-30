@@ -1,3 +1,17 @@
+---
+title: "ORM结果处理-结果类型"
+url: "https://goframe.org/docs/core/gdb-result-types"
+markdown_url: "https://goframe.org/docs/core/gdb-result-types.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM结果处理"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "GoFrame框架中ORM结果处理的几种结果类型，包括Value、Record和Result的数据结构定义。通过示例详细讲解了如何将数据表记录转换为struct对象，以及Result/Record类型在特定字段检索场景下的应用。"
+keywords: ["GoFrame", "数据结构", "ORM", "结果类型", "Record", "Result", "gdb", "数据库", "Go语言", "数据处理"]
+---
+
 # ORM结果处理-结果类型
 
 ## 一、数据结构
@@ -15,6 +29,12 @@ type Result   []Record               // 返回数据表记录列表
 3. `Value` 是 `*gvar.Var` 类型的别名类型，是一个运行时泛型，以便支持数据表不同的字段类型，方便于后续的数据类型转换。
 
 举个🌰：
+
+![](https://goframe.org/markdown/c4af671f6f43d161fc776afdffaaa047.png)
+
+![](https://goframe.org/markdown/73f857180655a5dc19eb8deb79d3a774.png)
+
+![](https://goframe.org/markdown/d8aedba99def08d9ad5e244dd0bde66a.png)
 
 ## 二、 `Record` 数据记录
 
@@ -102,18 +122,16 @@ nick_name  Nick_Name      match
 NickName   Nick_Name      match
 Nick-Name  Nick_Name      match
 ```
-
-**提示**
-
-由于数据库结果集转 `struct` 的底层是依靠 `gconv.Struct` 方法实现的，因此如果想要实现 **自定义的属性转换**，以及更详细的映射规则说明，请参考 [类型转换-Struct转换](https://goframe.org/docs/core/gconv-struct.md) 章节。
-
+:::tip
+由于数据库结果集转 `struct` 的底层是依靠 `gconv.Struct` 方法实现的，因此如果想要实现 **自定义的属性转换**，以及更详细的映射规则说明，请参考 [类型转换-Struct转换](https://goframe.org/docs/core/gconv-struct) 章节。
+:::
 ## 三、 `Result` 数据集合
 
 `Result/Record` 数据类型根据数据结果集操作的需要，往往需要根据记录中 **特定的字段** 作为键名进行数据检索，因此它包含多个用于转换 `Map/List` 的方法，同时也包含了常用数据结构 `JSON/XML` 的转换方法。
 
 接口文档： [https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb](https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb)
 
-由于方法比较简单，这里便不再举例说明。需要注意的是两个方法 `Record.Map` 及 `Result.List`，这两个方法也是使用比较频繁的方法，用以将 `ORM` 查询结果信息转换为可做展示的数据类型。由于结果集字段值底层为 `[]byte` 类型，虽然使用了新的 `Value` 类型做了封装，并且也提供了数十种常见的类型转换方法（具体请阅读 [泛型类型-gvar](https://goframe.org/docs/components/container-gvar.md) 章节），但是大多数时候需要直接将结果 `Result` 或者 `Record` 直接作为 `json` 或者 `xml` 数据结构返回，就需要做转换才行。
+由于方法比较简单，这里便不再举例说明。需要注意的是两个方法 `Record.Map` 及 `Result.List`，这两个方法也是使用比较频繁的方法，用以将 `ORM` 查询结果信息转换为可做展示的数据类型。由于结果集字段值底层为 `[]byte` 类型，虽然使用了新的 `Value` 类型做了封装，并且也提供了数十种常见的类型转换方法（具体请阅读 [泛型类型-gvar](https://goframe.org/docs/components/container-gvar) 章节），但是大多数时候需要直接将结果 `Result` 或者 `Record` 直接作为 `json` 或者 `xml` 数据结构返回，就需要做转换才行。
 
 使用示例：
 
@@ -153,5 +171,3 @@ func main() {
 ```json
 [{"Uid":1,"Name":"john","Site":"https://goframe.org"}]
 ```
-
-> 页面: https://goframe.org/docs/core/gdb-result-types

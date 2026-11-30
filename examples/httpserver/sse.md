@@ -1,3 +1,17 @@
+---
+title: "Server-Sent Events(SSE)"
+url: "https://goframe.org/examples/httpserver/sse"
+markdown_url: "https://goframe.org/examples/httpserver/sse.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / httpserver / sse"
+published: "2025-03-30"
+updated: "2026-02-11"
+description: "演示使用GoFrame实现服务器发送事件(SSE)用于实时服务器到客户端流式传输。本示例展示了带有持久连接的SSE服务器设置、带有数据、事件类型和ID的事件流格式化、带有Last-Event-ID的自动客户端重连处理、发送实时更新和通知、适当的content-type和头配置、以及连接生命周期管理。主要功能包括:从服务器到客户端的单向流式传输、自动重连支持、事件驱动架构、相比WebSocket更轻量级、心跳和keepalive支持、生产级模式。非常适合构建实时通知和更新、实现实时仪表盘和监控、创建聊天和消息功能、无需WebSocket实现服务器推送、以及构建事件驱动应用。通过本示例可以学习SSE的实现原理、与WebSocket的区别、以及构建实时通信应用。"
+keywords: ["http", "server", "sse", "server-sent events", "服务器发送事件", "流式传输", "goframe"]
+---
+
 # Server-Sent Events(SSE)
 
 Github Source: https://github.com/gogf/examples/tree/main/httpserver/sse
@@ -77,5 +91,3 @@ Github Source: https://github.com/gogf/examples/tree/main/httpserver/sse
 - 服务器必须在每条消息后刷新响应缓冲区
 - 对于生产环境，请考虑实现重连逻辑和事件ID
 - `SSE`通过常规`HTTP/HTTPS`工作，并支持浏览器中的自动重连
-
-> 页面: https://goframe.org/examples/httpserver/sse

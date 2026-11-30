@@ -1,9 +1,22 @@
+---
+title: "Microservice Development"
+url: "https://goframe.org/en/docs/micro-service"
+markdown_url: "https://goframe.org/en/docs/micro-service.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Microservices"
+category: "Microservices"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "The microservice development features of the GoFrame framework, including microservice components supporting HTTP and GRPC protocols, low coupling design, use of service registration and discovery components, and traceability capabilities with example tutorials, helping teams quickly implement microservice development and transformation. Examples cover how to use GoFrame for microservice architecture setup and communication."
+keywords: ["GoFrame", "Microservice", "HTTP Protocol", "GRPC Protocol", "Componentization", "Service Discovery", "Registration Component", "Traceability", "protobuf", "Development Tutorial"]
+---
+
 # Microservice Development
 
-**Tip**
-
+:::tip
 The complete microservice features and related components are provided starting from version `v2.4`.
-
+:::
 ## Introduction
 
 The `GoFrame` framework supports microservice mode development, providing commonly used microservice components, development tools, and development tutorials to help teams quickly transition to microservices.
@@ -279,15 +292,13 @@ $ go run client.go
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [Preparation](https://goframe.org/en/docs/micro-service/prepare-environment.md)
-- [Project Structure](https://goframe.org/en/docs/micro-service/structure.md)
-- [Scaffold Components](https://goframe.org/en/docs/micro-service/scaffold.md)
-- [GRPC Server Configuration](https://goframe.org/en/docs/micro-service/config.md)
-- [GRPC Interceptor Component](https://goframe.org/en/docs/micro-service/interceptor.md)
-- [Service Registry and Discovery](https://goframe.org/en/docs/micro-service/registry-discovery.md)
-- [Service Load Balancing](https://goframe.org/en/docs/micro-service/load-balance.md)
-- [Service Configuration](https://goframe.org/en/docs/micro-service/config-service.md)
-
-> Page: https://goframe.org/en/docs/micro-service
+- [Preparation](https://goframe.org/en/docs/micro-service/prepare-environment.md): Prepare the environment for microservices development, mainly including the installation guide of GRPC protocol…
+- [Project Structure](https://goframe.org/en/docs/micro-service/structure.md): Standard project directory structure for microservices development using the GoFrame framework, including management of…
+- [Scaffold Components](https://goframe.org/en/docs/micro-service/scaffold.md): The scaffold module in the GoFrame framework provides convenient implementations of GRPC server and client, including…
+- [GRPC Server Configuration](https://goframe.org/en/docs/micro-service/config.md): Server configuration methods, including how to read and manage configuration files through the GoFrame Framework.…
+- [GRPC Interceptor Component](https://goframe.org/en/docs/micro-service/interceptor.md): Methods for using GRPC interceptors in the GoFrame framework, detailing the implementation of server and client…
+- [Service Registry and Discovery](https://goframe.org/en/docs/micro-service/registry-discovery.md): The use and implementation of the service registry and discovery components within the GoFrame framework, managed by…
+- [Service Load Balancing](https://goframe.org/en/docs/micro-service/load-balance.md): The load balancing component in the GoFrame framework, the gsel component, provides multiple built-in load balancing…
+- [Service Configuration](https://goframe.org/en/docs/micro-service/config-service.md): Using the configuration management component in the GoFrame framework, it supports various third-party configuration…

@@ -1,3 +1,17 @@
+---
+title: "ORM Model - Lock"
+url: "https://goframe.org/en/docs/core/gdb-chaining-locks"
+markdown_url: "https://goframe.org/en/docs/core/gdb-chaining-locks.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM链式操作"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "How to implement pessimistic and optimistic locks through chaining operations in the GoFrame framework. Pessimistic locks are used to lock data during each access to prevent conflicts, commonly in high concurrency scenarios; while optimistic locks use a versioning mechanism to check data updates, suitable for scenarios with more reads and fewer writes. This document provides a detailed analysis of applicable scenarios, implementation methods, and the advantages and disadvantages of locking mechanisms to help developers optimize database performance."
+keywords: ["Pessimistic Lock", "Optimistic Lock", "GoFrame", "GoFrame Framework", "Chaining Operations", "SQL", "Shared Lock", "FOR UPDATE", "LOCK IN SHARE MODE", "Transaction"]
+---
+
 # ORM Model - Lock
 
 `Pessimistic Lock`, as the name suggests, is very pessimistic, assuming that others will modify the data each time it is accessed, so it locks the data each time. This results in a block if someone else wants to access the data until they get the lock. Many traditional relational databases use this locking mechanism, such as row locks, table locks, read locks, and write locks, all of which lock before performing operations.
@@ -50,5 +64,3 @@ When reading data, the version number is also read, and when updating, the versi
 ### Summary of Locking Mechanisms
 
 Each type of lock has its advantages and disadvantages. One cannot claim one is better than the other. Optimistic locks are suitable for scenarios with fewer writes, i.e., when conflicts rarely occur, thus eliminating the overhead of locks and increasing the system's overall throughput. However, if conflicts occur frequently, the upper-level application will keep retrying, which reduces performance, so using pessimistic locks is more appropriate in such cases.
-
-> Page: https://goframe.org/en/docs/core/gdb-chaining-locks

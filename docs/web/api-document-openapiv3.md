@@ -1,9 +1,22 @@
+---
+title: "接口文档-OpenAPIv3"
+url: "https://goframe.org/docs/web/api-document-openapiv3"
+markdown_url: "https://goframe.org/docs/web/api-document-openapiv3.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 接口文档"
+published: "2024-10-21"
+updated: "2025-03-17"
+description: "在GoFrame框架中使用OpenAPIv3协议来规范接口文档的生成。通过嵌入g.Meta元数据结构体，可以自动生成包含协议标签的接口信息。此外，文中还展示了如何自定义扩展标签和手动完善接口文档。"
+keywords: ["OpenAPIv3", "GoFrame", "接口文档", "规范路由", "g.Meta", "swagger", "API", "框架", "元数据", "协议"]
+---
+
 # 接口文档-OpenAPIv3
 
-**提示**
-
-`OpenAPIv3` 协议主要使用在规范路由中，阅读接口文档协议介绍之前，请先了解一下规范路由： [路由注册-规范路由](https://goframe.org/docs/web/router-registering-strict-router.md)
-
+:::tip
+`OpenAPIv3` 协议主要使用在规范路由中，阅读接口文档协议介绍之前，请先了解一下规范路由： [路由注册-规范路由](https://goframe.org/docs/web/router-registering-strict-router)
+:::
 ## 一、 `OpenAPIv3`
 
 详细的 `OpenAPIv3` 协议介绍请参考： [https://swagger.io/specification/](https://swagger.io/specification/)
@@ -12,7 +25,7 @@
 
 接口的元数据信息可以通过为输入结构体`embedded`方式嵌入`g.Meta`结构，并通过`g.Meta`的属性标签方式来实现。
 
-关于元数据组件的介绍，详情请参考章节： [元数据-gmeta](https://goframe.org/docs/components/util-gmeta.md)
+关于元数据组件的介绍，详情请参考章节： [元数据-gmeta](https://goframe.org/docs/components/util-gmeta)
 
 ## 三、常用协议标签
 
@@ -36,57 +49,9 @@
 | `default` | 参数的默认值 | 缩写 `d` |
 | `mime` | 接口的 `MIME` 类型，例如 `multipart/form-data` 一般是全局设置，默认为 `application/json`。 | 用于 `g.Meta` 标识接口元数据 |
 | `type` | 参数的类型，一般不需要设置，特殊参数需要手动设置，例如 `file` | 仅用于参数属性 |
-
-**提示**
-
+:::tip
 更多标签请参考标准的 `OpenAPIv3` 协议： [https://swagger.io/specification/](https://swagger.io/specification/)
-
-<!--
-
-除此之外，响应结构体的 `g.Meta` 还支持额外的标签以设置更详细的文档信息：
-
-| 标签 | 说明 | 备注 |
-| --- | --- | --- |
-| `status` | 设置响应的默认返回状态码 | 用于 `g.Meta` 标识接口元数据，默认值为 `200` |
-| `responseExample` | 设置响应的默认返回示例的 `json` 文件路径 | 用于 `g.Meta` 标识接口元数据，缩写 `resEg` |
-
-`responseExample` 支持的 `json` 文件格式如下：
-
-**Array**
-
-    ```json
-    [
-        {
-            "code": 0,
-            "message": "Success",
-            "data": null
-        },
-        {
-            "code": 1,
-            "message": "Internal Server Error",
-            "data": null
-        }
-    ]
-    ```
-
-**Object**
-
-    ```json
-    {
-        "success": {
-            "code": 0,
-            "message": "Success",
-            "data": null
-        },
-        "error": {
-            "code": 1,
-            "message": "Internal Server Error",
-            "data": null
-        }
-    }
-    ```
-
--->
+:::
 
 ### 2、扩展标签
 
@@ -278,6 +243,8 @@ type CreateUserReq struct {
 
 核心的接口信息已经自动生成，如果开发者想要更进一步完善接口信息，可以通过 `s.GetOpenApi()` 接口获取到 `OpenAPIv3` 的结构体对象，并手动填充对应的属性内容即可。我们来看一个示例，在该示例中，我们设计每个接口外层公共的数据结构：
 
+![](https://goframe.org/markdown/452372a121db73abd8c5027077b3026e.png)
+
 我们可以发现通过通用的 `OpenAPIv3` 对象我们可以自定义修改其内容，并且根据它生成其他各种自定义类型的接口文档。
 
 ## 五、添加`api.json(swagger)`自定义鉴权
@@ -300,6 +267,4 @@ func openApiBasicAuth(r *ghttp.Request) {
 }
 ```
 
-详细介绍请参考代码示例文档：[swagger-auth](https://goframe.org/examples/httpserver/swagger-auth.md)
-
-> 页面: https://goframe.org/docs/web/api-document-openapiv3
+详细介绍请参考代码示例文档：[swagger-auth](https://goframe.org/examples/httpserver/swagger-auth)

@@ -1,3 +1,17 @@
+---
+title: "请求输入-对象处理"
+url: "https://goframe.org/docs/web/request-struct-converting"
+markdown_url: "https://goframe.org/docs/web/request-struct-converting.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 请求输入"
+published: "2024-10-21"
+updated: "2024-11-08"
+description: "该文档详细介绍了在使用GoFrame框架时如何处理请求输入的对象转换。通过将输入和输出定义为struct结构体对象，便于结构化参数的维护。文中介绍了默认和自定义的参数映射规则，以及如何通过Request对象的Parse方法进行便捷的对象转换和数据校验。"
+keywords: ["对象转换", "参数映射", "GoFrame框架", "解析请求", "struct转换", "自定义映射", "数据校验", "路由注册", "JSON返回", "Go语言"]
+---
+
 # 请求输入-对象处理
 
 ## 对象转换
@@ -33,7 +47,7 @@ nick_name  Nick_Name      match
 nick name  Nick_Name      match
 ```
 
-由于底层对象转换实现使用的是 `gconv` 模块，因此也支持 `c/gconv/json` 标签，更详细的规则可以参考 [类型转换-Struct转换](https://goframe.org/docs/core/gconv-struct.md) 章节。
+由于底层对象转换实现使用的是 `gconv` 模块，因此也支持 `c/gconv/json` 标签，更详细的规则可以参考 [类型转换-Struct转换](https://goframe.org/docs/core/gconv-struct) 章节。
 
 ### 自定义规则
 
@@ -55,11 +69,9 @@ type User struct{
 ## `Parse` 转换
 
 我们同时可以使用 `Parse` 方法来实现 `struct` 的转换，该方法是一个便捷方法，内部会自动进行转换及数据校验，但如果 `struct` 中没有校验 `tag` 的绑定将不会执行校验逻辑。
-
-**注意**
-
-从 `GoFrame v2` 版本开始，我们推荐使用结构化的方式来定义路由方法，更便捷地管理输入输出数据结构及其实例对象，具体请参考： [路由注册-规范路由](https://goframe.org/docs/web/router-registering-strict-router.md)
-
+:::warning
+从 `GoFrame v2` 版本开始，我们推荐使用结构化的方式来定义路由方法，更便捷地管理输入输出数据结构及其实例对象，具体请参考： [路由注册-规范路由](https://goframe.org/docs/web/router-registering-strict-router)
+:::
 使用示例：
 
 ```go
@@ -119,5 +131,3 @@ $ curl -d "name=john&password1=123&password2=456" -X POST "http://127.0.0.1:8199
 ```
 
 我们使用了 `GET` 和 `POST` 两种提交方式来做测试，可以看到服务端都能完美地获取到提交参数并完成对象转换。
-
-> 页面: https://goframe.org/docs/web/request-struct-converting

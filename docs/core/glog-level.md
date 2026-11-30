@@ -1,3 +1,17 @@
+---
+title: "日志组件-日志级别"
+url: "https://goframe.org/docs/core/glog-level"
+markdown_url: "https://goframe.org/docs/core/glog-level.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 日志组件"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细介绍`GoFrame`框架日志组件的日志级别管理功能。讲解三种设置日志级别的方法：`SetLevel`通过常量值设置，支持位操作组合；`SetLevelStr`通过字符串设置，支持多种级别名称包括`ALL`、`DEV`、`PROD`等；`SetLevelPrint`控制是否打印级别标识。日志级别按照`DEBU < INFO < NOTI < WARN < ERRO < CRIT`排序，过滤等级较低的日志输出。"
+keywords: ["GoFrame", "日志组件", "日志级别", "GoFrame框架", "SetLevel", "SetLevelStr", "SetLevelPrint", "级别名称", "glog", "日志输出"]
+---
+
 # 日志组件-日志级别
 
 ## 日志级别
@@ -26,11 +40,9 @@ LEVEL_ERRO
 ```
 
 我们可以通过`位操作`组合使用这几种级别，例如其中`LEVEL_ALL`等价于`LEVEL_DEBU | LEVEL_INFO | LEVEL_NOTI | LEVEL_WARN | LEVEL_ERRO | LEVEL_CRIT`。我们还可以通过`LEVEL_ALL & ^LEVEL_DEBU & ^LEVEL_INFO & ^LEVEL_NOTI`来过滤掉`LEVEL_DEBU`/`LEVEL_INFO`/`LEVEL_NOTI`日志内容。
-
-**注意**
-
+:::warning
 当然日志模块还有其他的一些级别，如 `CRIT/PANI/FATA`，但是这几个级别是非常严重的错误，无法在日志级别中由开发者自定义屏蔽。例如产生严重错误的时候， `PANI/FATA` 错误界别将会产生一些额外的系统动作： `panic`/ `exit`。
-
+:::
 使用示例：
 
 ```go
@@ -189,5 +201,3 @@ func main() {
 ```html
 2021-12-31 11:21:45.754 [debug] test
 ```
-
-> 页面: https://goframe.org/docs/core/glog-level

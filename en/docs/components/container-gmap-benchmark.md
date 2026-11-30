@@ -1,3 +1,17 @@
+---
+title: "Map - Performance"
+url: "https://goframe.org/en/docs/components/container-gmap-benchmark"
+markdown_url: "https://goframe.org/en/docs/components/container-gmap-benchmark.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 字典类型-gmap"
+published: "2024-11-24"
+updated: "2025-02-27"
+description: "Detailed testing and analysis of the performance of dictionary types. By comparing the performance of gmap in the GoFrame framework with the standard library's sync.Map, the efficiency in different scenarios of concurrent safety and non-concurrent safety is revealed. Includes performance benchmarking of different types of maps such as HashMap, ListMap, and TreeMap, providing developers with real-time reference for optimizing applications."
+keywords: ["GoFrame", "GoFrame Framework", "Dictionary Type", "Performance Testing", "Concurrent Safe", "Non-Concurrent Safe", "map performance", "gmap", "sync.Map", "Benchmarking"]
+---
+
 # Map - Performance
 
 ## Performance Testing
@@ -79,5 +93,3 @@ Benchmark_SyncMapGet-4                  30000000              36.0 ns/op        
 Benchmark_GMapRemove-4                  10000000               207 ns/op               0 B/op          0 allocs/op
 Benchmark_SyncMapRmove-4                30000000              42.4 ns/op               0 B/op          0 allocs/op
 ```
-
-> Page: https://goframe.org/en/docs/components/container-gmap-benchmark

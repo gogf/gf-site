@@ -1,4 +1,18 @@
-# Dependency Injection
+---
+title: "Dependency Injection"
+url: "https://goframe.org/en/examples/practices/injection"
+markdown_url: "https://goframe.org/en/examples/practices/injection.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / practices / injection"
+published: "2025-02-20"
+updated: "2026-02-11"
+description: "Demonstrates dependency injection patterns using GoFrame with do package for testable and maintainable architecture. Features DI container setup, interface-based dependency management, automatic resolution, singleton and transient lifetimes, and mock testing integration. Ideal for building testable microservices with clean architecture principles."
+keywords: ["dependency injection", "di", "testing", "goframe", "do package", "microservices", "clean architecture", "unit testing", "mock", "interface", "separation of concerns", "testability", "grpc", "mongodb", "redis", "container", "lifecycle management"]
+---
+
+# Dependency Injection Example
 
 Github Source: https://github.com/gogf/examples/tree/main/practices/injection
 
@@ -107,7 +121,7 @@ injection/
    cd examples/practices/injection/app/gateway
    go run main.go worker
    ```
-
+   
 4. (Optional) Run tests:
    ```bash
    go test ./...
@@ -139,5 +153,3 @@ injection/
 
 - Properly clean up resources in the `Shutdown` method when registering dependency injection
 - Use named dependencies when multiple instances of the same type are needed in dependency injection
-
-> Page: https://goframe.org/en/examples/practices/injection

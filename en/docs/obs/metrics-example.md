@@ -1,3 +1,17 @@
+---
+title: "Metrics - Usage"
+url: "https://goframe.org/en/docs/obs/metrics-example"
+markdown_url: "https://goframe.org/en/docs/obs/metrics-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Observability"
+category: "Observability / 服务监控告警"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use the gmetric component in the GoFrame framework to develop monitoring metrics. By introducing the otelmetric component, the OpenTelemetry can be used to implement the framework's monitoring metrics interface. The article describes in detail the creation of metric management objects, the use and initialization methods of various monitoring metric objects, and demonstrates how to read and manipulate metric data through code examples."
+keywords: ["GoFrame", "Monitoring Indicators", "otelmetric", "OpenTelemetry", "Metric Management", "Counter", "MetricOption", "gmetric", "Data Reading", "Metric Implementation"]
+---
+
 # Metrics - Usage
 
 ## Introduction
@@ -301,5 +315,3 @@ After execution, the terminal output:
 ```
 
 To simplify the example introduction, we have omitted some output contents here. For more detailed metric and output descriptions, please refer to the following chapters.
-
-> Page: https://goframe.org/en/docs/obs/metrics-example

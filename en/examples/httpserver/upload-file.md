@@ -1,4 +1,18 @@
-# File Upload Example
+---
+title: "File Upload Example"
+url: "https://goframe.org/en/examples/httpserver/upload-file"
+markdown_url: "https://goframe.org/en/examples/httpserver/upload-file.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / httpserver / upload-file"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates file upload handling in GoFrame HTTP servers for multipart form data processing. This example showcases single and multiple file upload support, multipart form data parsing and processing, file size validation and limits, file type validation with MIME type checking, secure file storage with unique naming, and integration with GoFrame's request handling. Features include automatic file parsing, configurable upload limits, file metadata extraction, progress tracking support, error handling for invalid uploads, and production-ready patterns. Ideal for building file upload APIs and forms, implementing image and document upload features, handling bulk file uploads, ensuring secure file processing, and creating content management systems."
+keywords: ["http", "server", "file", "upload", "goframe"]
+---
+
+# HTTP Server File Upload
 
 Github Source: https://github.com/gogf/examples/tree/main/httpserver/upload-file
 
@@ -90,5 +104,3 @@ Key components:
 - The server supports multipart/form-data uploads
 - Frontend provides visual feedback during uploads
 - All uploads are validated server-side
-
-> Page: https://goframe.org/en/examples/httpserver/upload-file

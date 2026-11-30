@@ -1,3 +1,17 @@
+---
+title: "数据返回-模板解析"
+url: "https://goframe.org/docs/web/response-template"
+markdown_url: "https://goframe.org/docs/web/response-template.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 数据返回"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架中使用Response方法进行模板解析和数据返回的操作，包括WriteTpl和ParseTpl等方法。通过这些方法，可以将模板文件或内容进行解析并输出，同时支持使用内置变量如Config、Cookie、Session等，提供了灵活的模版操作方式。同时，包含详细的使用示例代码，帮助您更好地理解和应用。"
+keywords: ["GoFrame", "GoFrame框架", "模板解析", "Response", "WriteTpl", "ParseTpl", "gview", "config.toml", "Session", "Cookie"]
+---
+
 # 数据返回-模板解析
 
 相关方法：
@@ -15,11 +29,9 @@ func (r *Response) ParseTplDefault(params ...gview.Params) (string, error)
 
 1. `WriteTpl*` 方法用于模板输出，解析并输出模板文件，也可以直接解析并输出给定的模板内容。
 2. `ParseTpl*` 方法用于模板解析，解析模板文件或者模板内容，返回解析后的内容。
-
-**提示**
-
+:::tip
 解析模板时组件底层会自动通过 `Request` 对象获取当前链路的 `Context` 上下文变量并传递给模板引擎，因此开发者不用显示给模板引擎传递 `Context` 上下文变量。
-
+:::
 ## 内置变量
 
 ### `Config`
@@ -119,5 +131,3 @@ func main() {
 ```html
 Config:127.0.0.1:6379,1, Cookie:default, Session:john, Query:john
 ```
-
-> 页面: https://goframe.org/docs/web/response-template

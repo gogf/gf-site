@@ -1,3 +1,17 @@
+---
+title: "对象信息-gstructs"
+url: "https://goframe.org/docs/components/os-gstructs"
+markdown_url: "https://goframe.org/docs/components/os-gstructs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关"
+published: "2024-10-21"
+updated: "2024-11-08"
+description: "gstructs组件是GoFrame框架中用于获取结构体信息的底层工具。主要用于框架、基础库和中间件编写，支持Fields方法获取结构体字段信息以及TagMapName方法通过标签检索字段。适合开发者在构建Go应用时利用此组件进行字段操作和检索。"
+keywords: ["GoFrame", "GoFrame框架", "gstructs", "结构体信息", "字段检索", "TagMapName", "Fields方法", "GoFrame框架", "中间件编写", "底层组件"]
+---
+
 # 对象信息-gstructs
 
 ## 基本介绍
@@ -96,7 +110,6 @@ func main() {
 ]
 ```
 
-
 ### `TagMapName`
 
 - 说明：`TagMapName` 从参数 `pointer` 中检索 `tag`，并以 `map[string]string` 的形式返回。
@@ -131,5 +144,3 @@ func main() {
       "pass": "Pass",
 }
 ```
-
-> 页面: https://goframe.org/docs/components/os-gstructs

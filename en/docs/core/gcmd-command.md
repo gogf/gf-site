@@ -1,3 +1,17 @@
+---
+title: "Command - Object"
+url: "https://goframe.org/en/docs/core/gcmd-command"
+markdown_url: "https://goframe.org/en/docs/core/gcmd-command.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Command Line"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Manage command line objects and commands using the gcmd library in the GoFrame framework, covering the definition of Command object, the use of callback methods, and hierarchical management of commands. It also provides examples of starting HTTP and gRPC services via command line within the GoFrame framework, demonstrating how to add subcommands to commands and automatically generate help information."
+keywords: ["GoFrame", "command line management", "gcmd", "Command object", "callback methods", "Parser parsing", "start command", "hierarchical command", "subcommand", "help information"]
+---
+
 # Command - Object
 
 ## Introduction
@@ -193,5 +207,3 @@ Using the `grpc` command:
 $ main grpc
 start grpc server
 ```
-
-> Page: https://goframe.org/en/docs/core/gcmd-command

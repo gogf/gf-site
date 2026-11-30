@@ -1,3 +1,17 @@
+---
+title: "Using Middleware"
+url: "https://goframe.org/en/quick/middleware"
+markdown_url: "https://goframe.org/en/quick/middleware.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Quick Start"
+category: "Quick Start"
+published: "2024-11-24"
+updated: "2024-11-26"
+description: "Use middleware in the GoFrame framework to intercept requests and return results, and implement custom processing logic through pre and post middleware. The example code demonstrates how to define an error handling middleware and bind it to a route. Middleware makes request error handling and output format unification flexible and powerful."
+keywords: ["GoFrame", "Middleware", "Web Server", "ErrorHandler", "Request Interception", "Pre-middleware", "Post-middleware", "Custom Error Handling", "GoFrame Framework", "Request Flow Control"]
+---
+
 # Using Middleware
 
 Remember the question from our previous chapter about handling error objects? Let's solve it by exploring the `Web Server`'s middleware feature.
@@ -56,7 +70,7 @@ func (Hello) Say(ctx context.Context, req *HelloReq) (res *HelloRes, err error) 
 
 func ErrorHandler(r *ghttp.Request) {
     r.Middleware.Next()
-
+    
     if err := r.GetError(); err != nil {
         r.Response.Write("Error: ", err.Error())
         return
@@ -88,9 +102,9 @@ When you run the server, you'll see:
 2024-11-06 22:30:06.927 [INFO] pid[35434]: http server started listening on [:8000]
 2024-11-06 22:30:06.927 [INFO] {905637567a67051830833b2189796dda} openapi specification is disabled
 
-  ADDRESS | METHOD | ROUTE |      HANDLER      |    MIDDLEWARE
+  ADDRESS | METHOD | ROUTE |      HANDLER      |    MIDDLEWARE      
 ----------|--------|-------|-------------------|--------------------
-  :8000   | GET    | /     | main.(*Hello).Say | main.ErrorHandler
+  :8000   | GET    | /     | main.(*Hello).Say | main.ErrorHandler  
 ----------|--------|-------|-------------------|--------------------
 ```
 
@@ -98,12 +112,14 @@ Notice that our `ErrorHandler` is now listed in the middleware column.
 
 Let's test with valid parameters at http://127.0.0.1:8000/?name=john&age=18:
 
+![img.png](https://goframe.org/en/assets/images/img-0c2fc34c17e9ca5ab24ca490b332cc85.png)
+
 And with missing parameters at http://127.0.0.1:8000/:
+
+![img_4.png](https://goframe.org/en/assets/images/img_4-c5e48f95cc3ef344f366af9225b6078d.png)
 
 ## Looking Ahead
 
 We've seen how middleware can elegantly handle error cases and customize error messages. But this is just scratching the surface of what middleware can do.
 
 Consider a common scenario: most APIs in a project typically return responses in a consistent format (like JSON). Could we use middleware to standardize this across all our endpoints? Absolutely! That's exactly what we'll explore in the next chapter.
-
-> Page: https://goframe.org/en/quick/middleware

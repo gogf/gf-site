@@ -1,3 +1,17 @@
+---
+title: "Tracing - Preparation"
+url: "https://goframe.org/en/docs/obs/tracing-prepare"
+markdown_url: "https://goframe.org/en/docs/obs/tracing-prepare.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Observability"
+category: "Observability / 服务链路跟踪"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Implement tracing with Jaeger in the GoFrame framework. We will demonstrate how to introduce distributed tracing in a system through a combination of Jaeger and OpenTelemetry, including a quick deployment method for Jaeger and the location of example code in the GoFrame framework, as well as encapsulated registration modules."
+keywords: ["GoFrame", "GoFrame framework", "OpenTelemetry", "Jaeger", "Distributed Tracing", "Tracing", "docker", "OTLP HTTP", "OTLP GRPC", "Example Code"]
+---
+
 # Tracing - Preparation
 
 After gaining a preliminary understanding of the concept of `OpenTelemetry`, we will use `Jaeger` as an example to demonstrate how to implement tracing in a program.
@@ -5,6 +19,8 @@ After gaining a preliminary understanding of the concept of `OpenTelemetry`, we 
 ## Jaeger
 
 [Jaeger](https://www.jaegertracing.io/) \\ˈyā-gər\ is Uber's open-source distributed tracing system and one of the systems that support `OpenTelemetry`. It is also a `CNCF` project. In this article, we will use `Jaeger` to demonstrate how to introduce distributed tracing into a system. Below is the architecture diagram for `Opentracing+Jaeger`, which also applies to using `OpenTelemetry`.
+
+## ![](https://goframe.org/markdown/cd8d6734e501e9ac4917920666cb0867.png)
 
 ## Preparation
 
@@ -30,6 +46,8 @@ If pulling the `docker` image is too slow, you can try modifying the image addre
 
 After the image starts, you can open the `Jaeger UI` via [http://localhost:16686](http://localhost:16686/).
 
+![](https://goframe.org/markdown/870c4c69cfd848787f88b074f0879519.png)
+
 ## Sample Code Address
 
 Our sample code is in the `gf` main repository, located at: [https://github.com/gogf/gf/tree/master/example/trace](https://github.com/gogf/gf/tree/master/example/trace)
@@ -45,5 +63,3 @@ For developers' convenience, we have encapsulated the initialization logic for `
 ## OTLP GRPC Encapsulation
 
 For developers' convenience, we have encapsulated the initialization logic for `otelgrpc` through a community module, code address: [https://github.com/gogf/gf/tree/master/contrib/trace/otlpgrpc](https://github.com/gogf/gf/tree/master/contrib/trace/otlpgrpc)
-
-> Page: https://goframe.org/en/docs/obs/tracing-prepare

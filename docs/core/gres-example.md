@@ -1,3 +1,17 @@
+---
+title: "资源管理-使用示例"
+url: "https://goframe.org/docs/core/gres-example"
+markdown_url: "https://goframe.org/docs/core/gres-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 资源管理"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "通过完整示例展示`GoFrame`框架资源管理组件在实际项目中的应用。演示了资源管理在`WebServer`的静态服务、配置管理和模板引擎中的集成使用。展示资源文件的组织结构和打包方式，包括配置文件`config.toml`、静态资源`index.html`和模板文件`index.tpl`。通过简单的`import`引入就能实现资源文件的自动加载，无需对代码做额外设置，充分体现`GoFrame`资源管理的便捷性。"
+keywords: ["GoFrame", "GoFrame框架", "资源管理", "WebServer", "静态服务", "配置管理", "模板引擎", "资源文件", "示例", "编程"]
+---
+
 # 资源管理-使用示例
 
 我们来看一个使用示例，在该示例中，展示了资源管理在`WebServer`的静态服务、配置管理、模板引擎中的使用。
@@ -34,7 +48,6 @@ TOTAL FILES: 6
         Delimiters  = ["${", "}"]
 ```
 
-
 该文件为应用的配置文件。
 
 2. `index.html`
@@ -43,7 +56,6 @@ TOTAL FILES: 6
     Hello!
 ```
 
-
 该文件用于静态资源请求。
 
 3. `index.tpl`
@@ -51,7 +63,6 @@ TOTAL FILES: 6
 ```html
     Hello ${.name}!
 ```
-
 
 该文件用于模板文件解析展示。
 
@@ -106,5 +117,3 @@ Hello GoFrame!
 ```
 
 可以看到，`index.html`静态文件以及`index.tpl`模板文件都被成功访问到了。
-
-> 页面: https://goframe.org/docs/core/gres-example

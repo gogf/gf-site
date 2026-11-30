@@ -1,3 +1,17 @@
+---
+title: "HTTPClient-拦截器/中间件"
+url: "https://goframe.org/docs/web/http-client-middleware"
+markdown_url: "https://goframe.org/docs/web/http-client-middleware.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / HTTPClient"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "GoFrame框架中的HTTPClient拦截器/中间件特性，可用于全局请求拦截和参数校验。通过中间件，开发者可以在请求的前置和后置阶段插入自定义逻辑，修改提交参数或返回参数，实现签名参数注入等功能，确保接口参数的安全性。"
+keywords: ["GoFrame", "GoFrame框架", "HTTPClient", "拦截器", "中间件", "客户端请求", "参数校验", "签名生成", "接口安全", "请求拦截"]
+---
+
 # HTTPClient-拦截器/中间件
 
 ## 基本介绍
@@ -51,11 +65,9 @@ c.Use(func(c *gclient.Client, r *http.Request) (resp *gclient.Response, err erro
 ### 服务端
 
 服务端的逻辑很简单，就是把客户端提交的 `JSON` 参数按照 `map` 解析后再构造成 `JSON` 字符串返回给客户端。
-
-**备注**
-
+:::note
 往往服务端也需要通过中间件进行签名校验，我这里偷了一个懒，直接返回了客户端提交的数据。体谅一下文档维护作者😸。
-
+:::
 ```go
 package main
 
@@ -173,5 +185,3 @@ $
 ```
 
 可以看到，服务端接受到的参数多了多了几项，包括 `appid/nonce/timestamp/signature`，这些参数往往都是签名校验算法所需要的参数。
-
-> 页面: https://goframe.org/docs/web/http-client-middleware

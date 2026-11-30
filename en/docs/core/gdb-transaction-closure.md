@@ -1,3 +1,17 @@
+---
+title: "ORM Transaction - Closure"
+url: "https://goframe.org/en/docs/core/gdb-transaction-closure"
+markdown_url: "https://goframe.org/en/docs/core/gdb-transaction-closure.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Database ORM / ORM事务处理"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "The advantages of using closure operations for ORM transaction handling in the GoFrame framework, including reducing redundant code, lowering operational risks, and simplifying nested transactions, achieving automatic commit and rollback functions, and introducing the role of context parameters in nested transaction management to ensure transaction processing safety and simplicity."
+keywords: ["GoFrame", "GoFrame framework", "ORM transaction handling", "closure operation", "transaction management", "code simplification", "nested transactions", "automatic commit", "automatic rollback", "context parameters"]
+---
+
 # ORM Transaction - Closure
 
 ## 1. Pain Points
@@ -17,11 +31,9 @@ func (db DB) Transaction(ctx context.Context, f func(ctx context.Context, tx TX)
 ```
 
 When the `error` returned by the given closure method is `nil`, the current transaction automatically executes the `Commit` operation once the closure completes; otherwise, it automatically executes the `Rollback` operation. The `context.Context` parameter in the closure is a context variable introduced in `goframe v1.16`, mainly for link tracing transmission and nested transaction management. As the context variable is an important parameter for nested transaction management, it is defined for explicit parameter passing.
-
-**Tip**
-
+:::tip
 If a `panic` interruption occurs within the closure operation, the transaction will also automatically rollback to ensure operation safety.
-
+:::
 Usage example:
 
 ```go
@@ -52,6 +64,4 @@ g.DB().Transaction(context.TODO(), func(ctx context.Context, tx gdb.TX) error {
 })
 ```
 
-The closure operation method allows for easy implementation of nested transactions, and it is essentially transparent to upper-level business developers. For more details, you can continue reading the chapter: [ORM Transaction - Nested](https://goframe.org/en/docs/core/gdb-transaction-nested.md)
-
-> Page: https://goframe.org/en/docs/core/gdb-transaction-closure
+The closure operation method allows for easy implementation of nested transactions, and it is essentially transparent to upper-level business developers. For more details, you can continue reading the chapter: [ORM Transaction - Nested](https://goframe.org/en/docs/core/gdb-transaction-nested)

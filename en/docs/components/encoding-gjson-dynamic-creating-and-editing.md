@@ -1,3 +1,17 @@
+---
+title: "General Codec - Dynamic Creation and Modification"
+url: "https://goframe.org/en/docs/components/encoding-gjson-dynamic-creating-and-editing"
+markdown_url: "https://goframe.org/en/docs/components/encoding-gjson-dynamic-creating-and-editing.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Encoding & Decoding / 通用编解码-gjson"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using gjson in the GoFrame framework for dynamic data creation and modification. gjson not only parses and retrieves unknown data structures flexibly but also dynamically creates and edits data content. Through specific examples, methods for setting data, creating arrays, and modifying JSON content are demonstrated, making the encoding and parsing of data structures more flexible and convenient."
+keywords: ["GoFrame", "GoFrame framework", "gjson", "dynamic creation", "dynamic modification", "data structure", "JSON parsing", "encoding", "decoding", "Go language"]
+---
+
 # General Codec - Dynamic Creation and Modification
 
 `gjson` can not only flexibly parse and retrieve unknown data structure content but also dynamically create and modify data structure content.
@@ -68,5 +82,3 @@ func main() {
 ```
 
 `JSON` data can be read through `gjson`, and the internal variables can be changed using the `Set` method. Of course, you can also `add/delete` content. When you need to delete content, just set the value to `nil`. The runtime modification features of the `gjson` package are very powerful, and with the support of this feature, the encoding/decoding of various data structures becomes extremely flexible and convenient.
-
-> Page: https://goframe.org/en/docs/components/encoding-gjson-dynamic-creating-and-editing

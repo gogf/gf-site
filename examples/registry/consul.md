@@ -1,4 +1,18 @@
-# Consul
+---
+title: "Consul"
+url: "https://goframe.org/examples/registry/consul"
+markdown_url: "https://goframe.org/examples/registry/consul.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / registry / consul"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "演示在GoFrame中全面集成HashiCorp Consul服务注册中心实现企业级服务发现和健康监控。本示例展示了向Consul代理注册服务包括健康检查配置、使用过滤器和基于标签的查询进行服务发现、内置健康监控和自动移除不健康服务、服务元数据和版本管理支持、多数据中心服务发现、以及与GoFrame服务器和客户端组件集成。主要功能包括:企业服务注册中心、自动健康检查执行、DNS和HTTP服务发现接口、负载均衡器集成、服务网格兼容性、生产级模式。适合构建需要强大服务发现的微服务、实现企业服务网格、确保服务健康监控、以及实现跨多数据中心的动态服务注册。"
+keywords: ["注册中心", "consul", "服务发现", "goframe"]
+---
+
+# 注册中心 - `Consul` 集成
 
 Github Source: https://github.com/gogf/examples/tree/main/registry/consul
 
@@ -28,7 +42,6 @@ Github Source: https://github.com/gogf/examples/tree/main/registry/consul
 ├── go.mod               # Go模块文件
 └── go.sum               # Go模块校验和
 ```
-
 
 ## 环境要求
 
@@ -83,5 +96,3 @@ Github Source: https://github.com/gogf/examples/tree/main/registry/consul
 1. 确保 `Consul` 服务正常运行在 `127.0.0.1:8500`
 2. 服务注册时会自动添加健康检查
 3. 客户端会自动使用服务发现进行负载均衡
-
-> 页面: https://goframe.org/examples/registry/consul

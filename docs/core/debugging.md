@@ -1,3 +1,17 @@
+---
+title: "调试模式"
+url: "https://goframe.org/docs/core/debugging"
+markdown_url: "https://goframe.org/docs/core/debugging.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "介绍 GoFrame 框架调试模式，在该模式下框架组件将输出调试信息到终端。可通过命令行参数、环境变量或 g.SetDebug 方法开启。"
+keywords: ["GoFrame", "GoFrame框架", "调试模式", "日志输出", "环境变量", "命令行参数", "终端标准输出", "v1.10.0", "v1.14.0", "性能优化"]
+---
+
 # 调试模式
 
 ## 基本介绍
@@ -18,20 +32,21 @@
 1. 命令行启动参数 - `gf.debug=true`。
 2. 指定的环境变量 - `GF_DEBUG=true`。
 3. 在 GoFrame `v1.14.0` 版本以后，在程序启动 `boot` 包中使用 `g.SetDebug` 方法手动打开或关闭。该方法是非并发安全的，意味着您不能在运行时异步多协程去调用该方法动态设置调试模式。
-
-**提示**
-
+:::tip
 您可以发现 `GoFrame` 框架的许多功能模块特性也是按照 **命令行启动参数+环境变量** 的形式按照一定规则进行配置🐸。
-
-**说明**
-
+:::
+:::info
 需要注意的是，框架的各个模块关键调试信息仅会输出到 **终端标准输出**，不支持输出到日志文件中。
-
+:::
 ## 使用示例
 
 ### 通过环境变量启用调试模式
 
 我们以 Goland IDE 为例，在运行模板中添加 `GF_DEBUG` 环境变量即可。
+
+![](https://goframe.org/markdown/ea1f4c4aa8ca8da50174f8240c34912a.png)
+
+![](https://goframe.org/markdown/a4c6819caeacadf867d8ca621372cb8f.png)
 
 ### 通过命令行参数启用调试模式
 
@@ -55,4 +70,4 @@ $ ./app --gf.debug=1
 $ ./app --gf.debug 1
 ```
 
-> 页面: https://goframe.org/docs/core/debugging
+![](https://goframe.org/markdown/38ed97756a955abfab1df56acaea5b07.png)

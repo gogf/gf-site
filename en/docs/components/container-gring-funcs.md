@@ -1,3 +1,17 @@
+---
+title: "Concurrency-Safe Ring-Methods"
+url: "https://goframe.org/en/docs/components/container-gring-funcs"
+markdown_url: "https://goframe.org/en/docs/components/container-gring-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 并发安全环-gring"
+published: "2024-11-24"
+updated: "2026-01-27"
+description: "Common methods of gring concurrency-safe ring in GoFrame framework, including complete API descriptions for both traditional and generic approaches."
+keywords: ["Concurrency-Safe Ring", "gring", "Methods", "API Documentation", "Generic", "TRing", "Ring Buffer", "GoFrame"]
+---
+
 # Concurrency-Safe Ring-Methods
 
 The following list includes common methods. Documentation updates may lag behind code features. For more methods and examples, please refer to the code documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/container/gring](https://pkg.go.dev/github.com/gogf/gf/v2/container/gring)
@@ -29,9 +43,9 @@ func ExampleNew() {
 
 ### `NewTRing`
 
-**Tip**
-
+:::tip
 Version requirement: `v2.10.0`
+:::
 
 - Description: `NewTRing` creates and returns a generic ring structure. Optional parameter `safe` specifies whether to use this structure in concurrency-safe mode, defaults to `false`.
 - Format:
@@ -46,10 +60,10 @@ NewTRing[T any](cap int, safe ...bool) *TRing[T]
 func ExampleNewTRing() {
     // Create a non-concurrent-safe ring with type int
     r1 := gring.NewTRing[int](10)
-
+    
     // Create a concurrent-safe ring with type string
     r2 := gring.NewTRing[string](10, true)
-
+    
     // Create a ring with custom type
     type User struct {
         ID   int
@@ -572,11 +586,11 @@ func ExampleRing_SliceNext() {
 func ExampleTRing_SliceNext() {
     r := gring.NewTRing[string](5)
     words := []string{"Go", "Frame", "is", "awesome", "!"}
-
+    
     for _, word := range words {
         r.Put(word)
     }
-
+    
     r.Move(-5)
     fmt.Println(r.SliceNext())
 
@@ -626,5 +640,3 @@ func ExampleTRing_SlicePrev() {
     // [0 9 8 7 6 5 4 3 2 1]
 }
 ```
-
-> Page: https://goframe.org/en/docs/components/container-gring-funcs

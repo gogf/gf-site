@@ -1,6 +1,20 @@
+---
+title: "CORS跨域处理"
+url: "https://goframe.org/docs/web/senior-cors"
+markdown_url: "https://goframe.org/docs/web/senior-cors.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 高级特性"
+published: "2024-10-21"
+updated: "2024-11-13"
+description: "使用GoFrame框架处理CORS跨域请求，结合路由管理中间件设置跨域规则，允许WebSocket跨域访问。提供CORS对象及其配置参数，包含默认和限制Origin来源的设置。同时，通过示例展示了基本使用方法、授权跨域Origin和自定义检测的方法，以实现更灵活的跨域请求管理。"
+keywords: ["CORS", "跨域请求", "GoFrame", "中间件", "AJAX", "Origin", "CORSOptions", "跨域访问", "GoFrame框架", "WebSocket"]
+---
+
 # CORS跨域处理
 
-允许接口跨域往往是需要结合 [路由管理-中间件/拦截器](https://goframe.org/docs/web/router-middleware-intro.md) 一起使用，来统一设置某些路由规则下的接口可以跨域访问。同时，针对允许 `WebSocket` 的跨域请求访问，也是通过该方式来实现。
+允许接口跨域往往是需要结合 [路由管理-中间件/拦截器](https://goframe.org/docs/web/router-middleware-intro) 一起使用，来统一设置某些路由规则下的接口可以跨域访问。同时，针对允许 `WebSocket` 的跨域请求访问，也是通过该方式来实现。
 
 相关方法： [https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#Response](https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#Response)
 
@@ -91,6 +105,8 @@ $.get("http://localhost:8199/api.v1/order", function(result){
 
 结果如下：
 
+![](https://goframe.org/markdown/06b316cb2a487071cf4be67a3481dac3.png)
+
 返回了不允许跨域请求的提示错误，接着我们修改一下服务端接口的测试代码，如下：
 
 ```go
@@ -124,6 +140,8 @@ func main() {
 我们增加了针对于路由 `/api.v1` 的前置中间件 `MiddlewareCORS`，该事件将会在所有服务执行之前调用。我们通过调用 `CORSDefault` 方法使用默认的跨域设置允许跨域请求。该绑定的事件路由规则使用了模糊匹配规则，表示所有 `/api.v1` 开头的接口地址都允许跨域请求。
 
 返回刚才的百度首页，再次执行请求 `AJAX` 请求，这次便成功了：
+
+![](https://goframe.org/markdown/46045bd28217115525ef3db08eec309b.png)
 
 当然我们也可以通过 `CORSOptions` 对象以及 `CORS` 方法对跨域请求做更多的设置。
 
@@ -200,5 +218,3 @@ func main() {
     s.Run()
 }
 ```
-
-> 页面: https://goframe.org/docs/web/senior-cors

@@ -1,3 +1,17 @@
+---
+title: "Configuration - YAML"
+url: "https://goframe.org/en/docs/core/gcfg-yaml"
+markdown_url: "https://goframe.org/en/docs/core/gcfg-yaml.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Configuration"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Configuration management using YAML format in the GoFrame framework. YAML is a data serialization format that is easy for humans to read and write and supports data structures like objects, arrays, and scalars. The article also provides examples of conversion between YAML and JavaScript to help readers better understand the application and implementation of YAML format."
+keywords: ["Configuration Management", "YAML Format", "GoFrame", "Data Serialization", "Mapping", "Array", "Scalar", "Object", "Composite Structure", "JavaScript Conversion"]
+---
+
 # Configuration - YAML
 
 ### I. Introduction
@@ -365,5 +379,3 @@ Converted to JavaScript as follows.
 > ```javascript
 > [ 'Steve', 'Clark', 'Brian', 'Oren', 'Steve' ]
 > ```
-
-> Page: https://goframe.org/en/docs/core/gcfg-yaml

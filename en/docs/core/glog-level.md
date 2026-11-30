@@ -1,3 +1,17 @@
+---
+title: "Logging - Log Level"
+url: "https://goframe.org/en/docs/core/glog-level"
+markdown_url: "https://goframe.org/en/docs/core/glog-level.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Logging"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using the log component in the GoFrame framework to manage and set log levels, including specific usage examples of SetLevel, SetLevelStr, and SetLevelPrint methods. We also discuss how to filter and display log content through different log level names for flexible log management."
+keywords: ["GoFrame", "Log Component", "Log Level", "GoFrame Framework", "SetLevel", "SetLevelStr", "SetLevelPrint", "Level Name", "glog", "Log Output"]
+---
+
 # Logging - Log Level
 
 ## Log Level
@@ -26,11 +40,9 @@ LEVEL_ERRO
 ```
 
 You can combine these levels using `bitwise operations`, for example, `LEVEL_ALL` is equivalent to `LEVEL_DEBU | LEVEL_INFO | LEVEL_NOTI | LEVEL_WARN | LEVEL_ERRO | LEVEL_CRIT`. You can also filter out `LEVEL_DEBU/LEVEL_INFO/LEVEL_NOTI` log content with `LEVEL_ALL & ^LEVEL_DEBU & ^LEVEL_INFO & ^LEVEL_NOTI`.
-
-**Warning**
-
+:::warning
 There are other levels in the log module, such as `CRIT/PANI/FATA`, but these levels represent very serious errors and cannot be masked by the developer in the log level. For example, during serious errors, `PANI/FATA` error levels will trigger additional system actions: `panic`/`exit`.
-
+:::
 Example of use:
 
 ```go
@@ -189,5 +201,3 @@ After execution, the console output is:
 ```html
 2021-12-31 11:21:45.754 [debug] test
 ```
-
-> Page: https://goframe.org/en/docs/core/glog-level

@@ -1,3 +1,17 @@
+---
+title: "TCP组件"
+url: "https://goframe.org/docs/components/network-gtcp"
+markdown_url: "https://goframe.org/docs/components/network-gtcp.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 网络组件 / TCP组件"
+published: "2024-10-21"
+updated: "2024-11-14"
+description: "GoFrame框架中的gtcp模块，该模块实现了简便易用、轻量级的TCPServer服务端。通过使用gtcp，用户可以轻松创建和管理TCP服务，并支持高并发连接。文档中提供了简单的代码示例，以演示如何使用gtcp模块创建一个基本的echo服务器。"
+keywords: ["GoFrame", "GoFrame框架", "gtcp", "TCPServer", "服务器", "编程", "网络连接", "轻量级", "并发", "例子"]
+---
+
 # TCP组件
 
 ## 基本介绍
@@ -74,11 +88,9 @@ hi there
 
 ## 相关文档
 
-子页面：
+## 目录导航
 
-- [TCP组件-工具方法](https://goframe.org/docs/components/network-gtcp-funcs.md)
-- [TCP组件-TLS加密](https://goframe.org/docs/components/network-gtcp-tls.md)
-- [TCP组件-连接池特性](https://goframe.org/docs/components/network-gtcp-connection-pool.md)
-- [TCP组件-连接对象](https://goframe.org/docs/components/network-gtcp-conn.md)
-
-> 页面: https://goframe.org/docs/components/network-gtcp
+- **[TCP组件-连接对象](https://goframe.org/docs/components/network-gtcp-conn.md)** (3 篇)：此页面介绍了GoFrame框架中的gtcp模块及其提供的TCP连接对象的使用方法。包括如何使用gtcp.Conn进行可靠的TCP通信，处理数据的发送和接收。文中还描述了超时处理机制以及通过简单示例演示如何使用这些功能，展示如何在GoFra…
+- [TCP组件-工具方法](https://goframe.org/docs/components/network-gtcp-funcs.md)：GoFrame框架中的gtcp模块和一些常用的工具方法，通过这些方法可以实现TCP连接的创建、TLS安全加密通信以及数据发送和接收的功能，并提供了一个具体示例展示如何通过TCP访问指定的Web站点。
+- [TCP组件-TLS加密](https://goframe.org/docs/components/network-gtcp-tls.md)：使用GoFrame框架的gtcp模块在安全性要求较高的环境中实现TLS加密通信。通过提供的示例代码，我们讲解了如何创建TLS服务端和客户端，如何使用证书进行数据加密传输，以及如何处理可能出现的证书过期问题。这对于需要安全传输数据的开发者来…
+- [TCP组件-连接池特性](https://goframe.org/docs/components/network-gtcp-connection-pool.md)：GoFrame框架中的gtcp模块连接池特性，通过gtcp.PoolConn实现的连接池具有600秒的固定存活时间，并具备数据发送时的断开重连机制，适用于频繁短链接操作和高连接并发的场景。文章提供了两个示例，演示了连接池的基础使用及断开重…

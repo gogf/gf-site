@@ -1,3 +1,17 @@
+---
+title: "Redis - Do"
+url: "https://goframe.org/en/docs/components/contrib-nosql-redis-do-and-serialization"
+markdown_url: "https://goframe.org/en/docs/components/contrib-nosql-redis-do-and-serialization.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / NoSQL Redis"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "In applications built with the GoFrame framework, interact with Redis commands and automatically serialize and deserialize data. First, we explain the powerful extensibility of the Do method, which allows the execution of any Redis command. Then we show how to use map and struct to access and store data and simplify programming with JSON serialization. By combining the GoFrame framework and Redis, developers can manage data more efficiently."
+keywords: ["Redis Command Interaction", "Do Method", "Automatic Serialization and Deserialization", "GoFrame Framework", "Struct Access", "Map Access", "gredis Library", "JSON Serialization", "Redis API", "Go Language"]
+---
+
 # Redis - Do
 
 ## `Do` Method
@@ -106,5 +120,3 @@ func main() {
     fmt.Println(user2.Id, user2.Name)
 }
 ```
-
-> Page: https://goframe.org/en/docs/components/contrib-nosql-redis-do-and-serialization

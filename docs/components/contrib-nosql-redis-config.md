@@ -1,3 +1,17 @@
+---
+title: "Redis-配置管理"
+url: "https://goframe.org/docs/components/contrib-nosql-redis-config"
+markdown_url: "https://goframe.org/docs/components/contrib-nosql-redis-config.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / NoSQL Redis"
+published: "2024-10-21"
+updated: "2026-01-30"
+description: "在GoFrame框架中使用gredis组件进行Redis的配置管理。我们推荐通过配置文件来管理Redis配置，支持单实例和集群化配置。此外，还详细说明了各种配置项的使用方法，并提供了相关的代码示例供参考。"
+keywords: ["GoFrame", "GoFrame框架", "gredis", "Redis配置", "配置管理", "配置文件", "单例对象", "集群配置", "模块化", "配置方法"]
+---
+
 # Redis-配置管理
 
 `gredis` 组件支持两种方式来管理 `redis` 配置和获取 `redis` 对象，一种是通过 **配置组件+单例对象** 的方式；一种是模块化通过 **配置管理方法** 及对象创建方法。
@@ -160,5 +174,3 @@ func main() {
     fmt.Println(value.String())
 }
 ```
-
-> 页面: https://goframe.org/docs/components/contrib-nosql-redis-config

@@ -1,9 +1,22 @@
+---
+title: "数据校验-方法介绍"
+url: "https://goframe.org/docs/core/gvalid-funcs"
+markdown_url: "https://goframe.org/docs/core/gvalid-funcs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据校验"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "全面介绍`GoFrame`框架数据校验组件的常用方法，详细描述`New`、`Run`、`Clone`、`I18n`、`Bail`、`Ci`等常用校验方法的使用。通过具体代码示例讲解如何使用这些方法进行有效的数据校验，并提供了定制化校验规则和错误提示的方法，帮助开发者更好地完成应用程序的数据校验工作。"
+keywords: ["GoFrame框架", "Validator", "数据校验", "校验规则", "自定义校验", "I18N国际化", "字段比较", "校验方法", "校验示例", "错误提示"]
+---
+
 # 数据校验-方法介绍
 
-**提示**
-
+:::tip
 以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： [https://pkg.go.dev/github.com/gogf/gf/v2/util/gvalid](https://pkg.go.dev/github.com/gogf/gf/v2/util/gvalid)
-
+:::
 ## `New`
 
 - 说明：`New`创建并返回一个`Validator`的新对象。
@@ -28,7 +41,6 @@ func ExampleNew() {
       // The value `16` must be equal or greater than 18
 }
 ```
-
 
 ## `Run`
 
@@ -88,7 +100,6 @@ func ExampleValidator_Run() {
 }
 ```
 
-
 ## `Clone`
 
 - 说明：Clone创建并返回一个当前Validator的值拷贝对象。
@@ -118,7 +129,6 @@ func ExampleValidator_Clone() {
       // Check Success!
 }
 ```
-
 
 ## I18n
 
@@ -155,7 +165,6 @@ func ExampleValidator_I18n() {
       // 字段值`16`字段最小值应当为18
 }
 ```
-
 
 ## Bail
 
@@ -201,7 +210,6 @@ func ExampleValidator_Bail() {
 }
 ```
 
-
 ## `Ci`
 
 - 说明： `Ci` 方法用于设置需要比较数值的规则时，不区分字段的大小写。
@@ -246,7 +254,6 @@ func ExampleValidator_Ci() {
 }
 ```
 
-
 ## Data
 
 - 说明： `Data` 方法用于传递需要联合校验的数据。
@@ -281,7 +288,6 @@ func ExampleValidator_Data() {
       // The Password2 value `gofra` is not a valid password format
 }
 ```
-
 
 ## Assoc
 
@@ -323,7 +329,6 @@ func ExampleValidator_Assoc() {
 }
 ```
 
-
 ## Rules
 
 - 说明： `Rules` 方法用于传递当前链式操作校验的自定义校验规则。
@@ -348,7 +353,6 @@ func ExampleValidator_Rules() {
 }
 ```
 
-
 ## `Message`
 
 - 说明： `Messages` 方法用于传递当前链式操作校验的自定义错误提示信息。
@@ -371,7 +375,6 @@ func ExampleValidator_Messages() {
       // Can not regist, Age is less then 18!
 }
 ```
-
 
 ## RuleFunc
 
@@ -441,7 +444,6 @@ func ExampleValidator_RuleFunc() {
 }
 ```
 
-
 ## RuleFuncMap
 
 - 说明：`RuleFuncMap` 向当前的 `Validator` 注册多个自定义校验规则的函数。
@@ -498,5 +500,3 @@ func ExampleValidator_RuleFuncMap() {
       // Value Length Error!; Pass is not Same!
 }
 ```
-
-> 页面: https://goframe.org/docs/core/gvalid-funcs

@@ -1,3 +1,17 @@
+---
+title: "微服务大仓管理模式"
+url: "https://goframe.org/docs/design/project-mono-repo"
+markdown_url: "https://goframe.org/docs/design/project-mono-repo.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "框架设计"
+category: "框架设计 / 工程开发设计"
+published: "2024-10-21"
+updated: "2025-04-01"
+description: "GoFrame框架对微服务-单仓管理模式的支持，详细描述如何在这种模式下进行代码开发和服务协作。讨论了单仓管理的优缺点，以及如何通过划分仓库职责、管理代码可见性、统一镜像仓库等方法优化微服务协作。同时，提供了相关的框架指令，帮助开发者更高效地管理和部署微服务项目。"
+keywords: ["GoFrame", "微服务", "单仓管理", "代码开发", "权限管理", "服务协作", "大仓管理", "代码仓库", "容器化支持", "框架指令"]
+---
+
 # 微服务大仓管理模式
 
 本文旨在介绍 `GoFrame` 框架对微服务-单仓管理( `mono-repo`)模式的支持，指导开发者如何在微服务-单仓管理( `mono-repo`)模式下进行代码开发和分工协作。
@@ -5,15 +19,13 @@
 ## 一、前置阅读
 
 在开始本章节之前，建议先了解一下单体仓库( `monolith`)、微服务-多仓管理( `multi-repo`)、
-微服务-单仓管理( `mono-repo`)的基本概念以及各自的优缺点：
+微服务-单仓管理( `mono-repo`)的基本概念以及各自的优缺点： 
 [单体仓库与多仓库都有哪些优势劣势，微服务选择哪种方案比较好？](https://johng.cn/management/monorepo-vs-multirepo)
 
 代码仓库的管理约束并不属于框架职责的一部分， `GoFrame` 框架的脚手架本身也支持两种仓库项目初始化的命令 \- 单仓库( `mono-repo`)、多仓库( `monolith/multi-repo`)，以满足不同团队的需求。具体选择哪种代码仓库管理模式由开发团队根据自身需求、场景、习惯来自行选择。
-
-**提示**
-
+:::tip
 为简化和清晰微服务-单仓管理( `mono-repo`)的描述，后续我们统一以 **大仓管理** 来指代微服务-单仓管理( `mono-repo`)模式。
-
+:::
 ## 二、大仓管理
 
 ### 1、仓库职责范围的划分
@@ -28,22 +40,26 @@
 #### 2）当多个团队之间的多个服务协作频率非常高时
 
 当业务的微服务数量比较多，并且各个服务之间的交互协作比较频繁，那么可以考虑将这些服务合并到大仓中进行管理，可以极大提高协作效率。这种情况大部分出现在微服务在同一产品线、跨团队但不跨中心或部门的情况下。但由于涉及跨多个团队的协作，这对人员的组织架构管理有一定要求，需要由一定权限的管理者来推动。
-
-**提示**
-
+:::tip
 微服务的管理并不仅是代码的组织管理，更是人员组织架构的管理。
-
+:::
 ### 2、大仓下的微服务间如何协作
 
 #### 1）代码可见性的管理
 
 服务与服务之间能够暴露的仅仅是接口，也就是 `API`。各个服务内部的逻辑应当对外不可见。在 `Golang` 里面有很好的 `internal` 特性，正好可以满足可见性管理的要求。如下图大仓代码示例，在 `app` 目录下管理了若干的服务，每一个服务暴露了自身的 `api` 目录，供其他服务直接引用（提高服务间协作效率），但内部的业务逻辑包含在了 `internal` 目录下，对其他服务不可见（也就无法引用）。
 
+![](https://goframe.org/markdown/f9028ffb7bc51e7496f1d55b79091f73.png)
+
 #### 2）服务间接口的调用
 
 协议文件单独维护到各自服务目录下，如果涉及到协议文件编译，那么编译的文件也存放到自身的服务目录下。调用端不需要单独再对目标服务的协议文件重新编译管理。以 `HTTP API` 的接口定义为例，调用端可以直接引用目标端服务的 `API` 接口定义：（以下截图中 `khaos-shark` 为调用端， `khaos-oss` 为服务端）
 
+![](https://goframe.org/markdown/b0035d25d52202b3f1b38d18980bf3ff.png)
+
 针对于微服务间的 `RPC` 接口调用也是同样的道理：（以下截图中 `user-api` 为调用端， `user-rpc` 为服务端）
+
+![](https://goframe.org/markdown/f02efd1e4c03b3cb111cb7b9015290ee.png)
 
 #### 3）兼容性的严格要求
 
@@ -61,6 +77,8 @@
 
 分散的镜像仓库将会降低服务容器化的管理维护效率。为便于统一服务容器化管理，我们建议大仓下的服务使用统一的镜像仓库。镜像仓库的地址统一维护到各个服务下的工具配置文件中：
 
+![](https://goframe.org/markdown/424878f3a64d0cca7899c6fd13a8b9c7.png)
+
 #### 2）统一编译、提交指令
 
 框架提供了常用的指令来实现程序的编译、镜像的编译、镜像的提交。
@@ -69,7 +87,7 @@
 
 编译程序，生成二进制文件。
 
-更多介绍请参考文档： [交叉编译-build](https://goframe.org/docs/cli/build.md)
+更多介绍请参考文档： [交叉编译-build](https://goframe.org/docs/cli/build)
 
 - `make image`
 
@@ -77,7 +95,7 @@
 
 通过 `make image TAG=xxx` 可以指定编译生成的镜像标签名称。
 
-更多介绍请参考文档： [镜像编译-docker](https://goframe.org/docs/cli/docker.md)
+更多介绍请参考文档： [镜像编译-docker](https://goframe.org/docs/cli/docker)
 
 - `make image.push`
 
@@ -92,6 +110,8 @@
 - `make deploy TAG=xxx`
 
 部署当前服务到本地 `kubeconfig` 已连接的 `kubernetes` 集群中，其中的 `TAG` 用于指定 `deploy` 目录下的 `overlays` 目录。管理部署 `yaml` 文件使用的是行业内常用的 `kustomize` 工具，具体介绍文档请参考： [https://kubernetes.io/zh-cn/docs/tasks/manage-kubernetes-objects/kustomization/](https://kubernetes.io/zh-cn/docs/tasks/manage-kubernetes-objects/kustomization/)
+
+![](https://goframe.org/markdown/353b86069be6e3cb8834aab4aad32e84.png)
 
 - `make image.push deploy TAG=xxx`
 
@@ -109,22 +129,20 @@
 
 用于升级本地的框架到最新社区稳定版本。
 
-更多介绍请参考文档： [框架升级-up](https://goframe.org/docs/cli/up.md)
+更多介绍请参考文档： [框架升级-up](https://goframe.org/docs/cli/up)
 
 #### 3） `make dao`
 
 用于生成 `DAO/Entity/DO` 代码文件。
 
-更多介绍请参考文档： [数据规范-gen dao](https://goframe.org/docs/cli/gen-dao.md)
+更多介绍请参考文档： [数据规范-gen dao](https://goframe.org/docs/cli/gen-dao)
 
 #### 4） `make enums`
 
 用于解析指定代码目录（默认为 `api` 目录）并自动生成 `enums` 加载代码。
 
-更多介绍请参考文档： [枚举维护-gen enums](https://goframe.org/docs/cli/gen-enums.md)
+更多介绍请参考文档： [枚举维护-gen enums](https://goframe.org/docs/cli/gen-enums)
 
 #### 5）更多指令
 
-更多的指令支持请参考框架官网工具介绍章节： [开发工具](https://goframe.org/docs/cli.md)
-
-> 页面: https://goframe.org/docs/design/project-mono-repo
+更多的指令支持请参考框架官网工具介绍章节： [开发工具](https://goframe.org/docs/cli)

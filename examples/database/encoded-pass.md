@@ -1,3 +1,17 @@
+---
+title: "加密密码数据库连接"
+url: "https://goframe.org/examples/database/encoded-pass"
+markdown_url: "https://goframe.org/examples/database/encoded-pass.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / database / encoded-pass"
+published: "2025-06-05"
+updated: "2026-02-11"
+description: "演示如何在GoFrame中实现自定义数据库驱动以处理加密的数据库密码，提升应用程序安全性。本示例展示了如何创建带有AES加密和Base64编码的自定义MySQL驱动、连接建立时的自动密码解密机制、配置文件中的安全凭据存储、透明的数据库连接处理、以及与GoFrame数据库组件的无缝集成。主要功能包括:加密密码存储、自定义驱动注册、自动解密中间件、生产级安全模式、对现有数据库操作零影响。非常适合需要增强数据库安全性、符合安全策略合规要求、保护版本控制中的敏感凭据、无需代码更改即可实现安全配置管理的应用程序。通过本示例可以学习如何在不影响开发效率的前提下提升数据库连接的安全性，以及如何实现自定义数据库驱动扩展GoFrame的能力。"
+keywords: ["数据库", "安全", "加密密码", "加密", "goframe"]
+---
+
 # 加密密码数据库连接
 
 Github Source: https://github.com/gogf/examples/tree/main/database/encoded-pass
@@ -99,5 +113,3 @@ Github Source: https://github.com/gogf/examples/tree/main/database/encoded-pass
 - 在此示例中，加密密钥是硬编码的（`encodeKey`）。在生产环境中，您应该使用安全的方法来管理此密钥。
 - 这种方法可以扩展到加密配置文件中的其他敏感信息。
 - 示例使用`AES-CBC`加密，但您可以修改它以使用`GoFrame`提供的其他加密算法。
-
-> 页面: https://goframe.org/examples/database/encoded-pass

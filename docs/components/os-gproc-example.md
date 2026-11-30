@@ -1,3 +1,17 @@
+---
+title: "进程管理-基本使用"
+url: "https://goframe.org/docs/components/os-gproc-example"
+markdown_url: "https://goframe.org/docs/components/os-gproc-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关 / 进程管理-gproc"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架下进行进程管理，包括如何执行Shell命令、判断主进程与子进程的关系，以及多进程管理的基本用法。通过示例代码演示了gproc包的使用，如创建子进程、管理现有进程，并在Linux环境中实现对特定进程的监控和控制。"
+keywords: ["GoFrame", "GoFrame框架", "进程管理", "Shell命令", "主进程", "子进程", "gproc", "多进程管理", "golang", "编程示例"]
+---
+
 # 进程管理-基本使用
 
 ## 执行Shell命令
@@ -110,5 +124,3 @@ func main() {
 ```
 28536 was killed
 ```
-
-> 页面: https://goframe.org/docs/components/os-gproc-example

@@ -1,3 +1,17 @@
+---
+title: "路由注册-分组路由"
+url: "https://goframe.org/docs/web/router-registering-group"
+markdown_url: "https://goframe.org/docs/web/router-registering-group.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 路由管理 / 路由管理-路由注册"
+published: "2024-10-21"
+updated: "2024-11-25"
+description: "在GoFrame框架中使用分组路由进行路由注册。分组路由是一种推荐的路由注册方式，支持层级和批量注册。用户可以为每个路由设置独特的HTTP Method以及应用中间件。通过这些特性，开发者能更高效地管理和优化项目的路由结构。"
+keywords: ["GoFrame", "GoFrame框架", "分组路由", "路由注册", "路由优化", "HTTP Method", "中间件", "批量注册", "层级注册", "RESTful风格"]
+---
+
 # 路由注册-分组路由
 
 分组路由是业务项目中主要使用的路由注册方式。
@@ -109,13 +123,10 @@ $ curl -X OPTIONS http://127.0.0.1:8199/api/all
 all
 ```
 
-
 ## 层级注册
-
-**提示**
-
-`GoFrame` 框架的层级路由注册方式灵感来源于 `PHP Laravel` 框架。
-
+:::tip
+`GoFrame` 框架的层级路由注册方式灵感来源于 `PHP Laravel` 框架。![(眨眼)](https://goframe.org/markdown/22d2651e9bfb79cd3fa730d451630ae9.svg)
+:::
 推荐使用路由层级注册方式，注册的路由代码更清晰直观。 `GoFrame` 框架的分组路由注册支持更加直观优雅层级的注册方式，以便于开发者更方便地管理路由列表。路由层级注册方式也是推荐的路由注册方式。我们来看一个比较完整的示例，该示例中注册了使用到了中间件、 `HOOK` 以及不同 `HTTP Method` 绑定的路由注册：
 
 ```go
@@ -285,5 +296,3 @@ s.Group("/", func(group *ghttp.RouterGroup) {
     })
 })
 ```
-
-> 页面: https://goframe.org/docs/web/router-registering-group

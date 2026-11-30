@@ -1,3 +1,17 @@
+---
+title: "命令管理-命令行对象"
+url: "https://goframe.org/docs/core/gcmd-command"
+markdown_url: "https://goframe.org/docs/core/gcmd-command.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 命令管理"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细介绍`GoFrame`框架`gcmd`组件的`Command`对象管理，包括对象定义、`Func`/`FuncWithValue`/`HelpFunc`三种回调方法、多层级命令管理、子命令添加及帮助信息自动生成功能，适用于需要管理单个或多个命令行入口的应用场景。"
+keywords: ["GoFrame", "命令行管理", "gcmd", "Command对象", "回调方法", "Parser解析", "启动命令", "层级命令", "子命令", "帮助信息"]
+---
+
 # 命令管理-命令行对象
 
 ## 基本介绍
@@ -193,5 +207,3 @@ start http server
 $ main grpc
 start grpc server
 ```
-
-> 页面: https://goframe.org/docs/core/gcmd-command

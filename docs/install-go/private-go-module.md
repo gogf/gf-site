@@ -1,3 +1,17 @@
+---
+title: "私有依赖管理"
+url: "https://goframe.org/docs/install-go/private-go-module"
+markdown_url: "https://goframe.org/docs/install-go/private-go-module.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "其他资料"
+category: "其他资料 / 准备开发环境"
+published: "2024-10-27"
+updated: "2026-01-30"
+description: "在使用GoFrame框架进行项目开发时管理私有依赖的方法。它解释了如何解决私有库下载困难、版本不一致等常见问题，并提供了通过GOPRIVATE设置私有包有效域名的解决方案。这对于使用Go Modules进行依赖管理的开发者尤其重要。"
+keywords: ["私有依赖管理", "Go Modules", "最小版本选择算法", "GoFrame", "第三方包", "GOPRIVATE", "模块依赖", "私有库", "Go Module 安装", "Golang"]
+---
+
 # 私有依赖管理
 
 ## 版本选择算法
@@ -32,4 +46,4 @@ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o main main.go
 
 在 `Goland` 中这么设置：
 
-> 页面: https://goframe.org/docs/install-go/private-go-module
+![](https://goframe.org/markdown/9bab70ea1f17890c926592e79ca4a929.png)

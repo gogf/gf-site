@@ -1,3 +1,17 @@
+---
+title: "链路跟踪-HTTP示例-Baggage"
+url: "https://goframe.org/docs/obs/tracing-http-example-baggage"
+markdown_url: "https://goframe.org/docs/obs/tracing-http-example-baggage.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "服务可观测性"
+category: "服务可观测性 / 服务链路跟踪 / 链路跟踪-HTTP示例"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "使用GoFrame框架进行链路跟踪，重点展示了通过HTTP示例实现Baggage数据在服务间传递的方法。详细说明了客户端和服务端的代码实现，包括如何设置和获取Baggage，并提供了Jaeger查看链路信息的方式，为开发者在分布式系统中实现高效的链路跟踪提供了实用指南。"
+keywords: ["GoFrame", "GoFrame框架", "链路跟踪", "HTTP示例", "Baggage", "客户端", "服务端", "Jaeger", "OTLP", "TraceId"]
+---
+
 # 链路跟踪-HTTP示例-Baggage
 
 ## `baggage` 链路数据传递
@@ -107,17 +121,25 @@ func HelloHandler(r *ghttp.Request) {
 
 **启动服务端：**
 
+![](https://goframe.org/markdown/54c448f0e2863c1159a5470adc52aac8.png)
+
 **启动客户端：**
+
+![](https://goframe.org/markdown/8237ff1b02be36ce1b4e9c160be80d26.png)
 
 可以看到，客户端提交的 `baggage` 已经被服务端成功接收到并打印返回。并且客户端在输出日志内容的时候也同时输出的 `TraceId` 信息。 `TraceId` 是一条链路的唯一ID，可以通过该ID检索该链路的所有日志信息，并且也可以通过该 `TraceId` 在 `Jaeger` 系统上查询该调用链路详情。
 
 在 `Jaeger` 上查看链路信息：
+
+![](https://goframe.org/markdown/83cd3fa37aab22f429df13682afdbe30.png)
 
 可以看到在这里出现了两个服务名称： `tracing-http-client` 和 `tracing-http-server`，表示我们这次请求涉及到两个服务，分别是HTTP请求的客户端和服务端，并且每个服务中分别涉及到 `2` 个 `span` 链路节点。
 
 我们点击这个 `trace` 的详情，可以看得到调用链的层级关系。并且可以看得到客户端请求的地址、服务端接收的路由以及服务端路由函数名称。我们这里来介绍一下客户端的 `Atttributes` 信息和 `Events` 信息，也就是 `Jaeger` 中展示的 `Tags` 信息和 `Process` 信息。
 
 ### HTTP Client Attributes
+
+![](https://goframe.org/markdown/dcbb5e8e0444a4ce3b433aaa4308222c.png)
 
 | Attribute/Tag | 说明 |
 | --- | --- |
@@ -146,6 +168,8 @@ func HelloHandler(r *ghttp.Request) {
 
 ### HTTP Client Events
 
+![](https://goframe.org/markdown/9d35a850c1713efc19d56ec3ac990013.png)
+
 | Event/Log | 说明 |
 | --- | --- |
 | `http.request.headers` | HTTP客户端请求提交的 `Header` 信息，可能会比较大。 |
@@ -156,10 +180,12 @@ func HelloHandler(r *ghttp.Request) {
 
 ### HTTP Server Attributes
 
+![](https://goframe.org/markdown/4df0d3d8e5de018788b9b134ea13d535.png)
+
 `HTTP Server` 端的 `Attributes` 含义同 `HTTP Client`，在同一请求中，打印的数据基本一致。
 
 ### HTTP Server Events
 
-`HTTP Server` 端的 `Events` 含义同 `HTTP Client`，在同一请求中，打印的数据基本一致。
+![](https://goframe.org/markdown/f951072d1f5f116b90350788ad71bc89.png)
 
-> 页面: https://goframe.org/docs/obs/tracing-http-example-baggage
+`HTTP Server` 端的 `Events` 含义同 `HTTP Client`，在同一请求中，打印的数据基本一致。

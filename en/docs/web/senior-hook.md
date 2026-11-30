@@ -1,4 +1,20 @@
+---
+title: "HOOK Callbacks"
+url: "https://goframe.org/en/docs/web/senior-hook"
+markdown_url: "https://goframe.org/en/docs/web/senior-hook.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Advanced Features"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "The HOOK event callback function provided by the ghttp.Server in the GoFrame framework, similar to middleware, allows custom event listening and handling. Event callbacks can be registered in a specific order to determine the callback invocation priority. This document provides a detailed explanation of the usage, application in API authentication control, cross-origin request handling, and showcases with example code the execution method and priority mechanism of event callbacks."
+keywords: ["GoFrame", "GoFrame Framework", "HOOK Event", "Event Callback", "ghttp.Server", "Middleware", "Routing Priority", "Permission Control", "Cross-Origin Requests", "API Authentication"]
+---
+
 # HOOK Callbacks
+
+![](https://goframe.org/markdown/25a101c86afb67b0c4f69162657c7853.png)
 
 `ghttp.Server` provides an event callback registration function, similar to the `middleware` function in other frameworks, but event callbacks are simpler.
 
@@ -38,7 +54,7 @@ Please refer to the example for specific invocation timing.
 
 ## Callback Priority
 
-Since event binding is also based on routing rules, its priority is the same as described in the [Router - Route Patterns](https://goframe.org/en/docs/web/router-pattern.md) chapter.
+Since event binding is also based on routing rules, its priority is the same as described in the [Router - Route Patterns](https://goframe.org/en/docs/web/router-pattern) chapter.
 
 However, the mechanism for event invocation differs from that of route registration invocation. **It allows multiple event callback methods under the same routing rule**, and events under this route will be `invoked in order of priority`. If the routing rules have the same priority, they will be invoked in the order of event registration.
 
@@ -79,12 +95,10 @@ Middleware (`Middleware`) and Event Callback (`HOOK`) are two major process cont
 Therefore, if used in a service callback function, `Request.Router` has a value because it will call the service callback method only when the route is matched. However, in an event callback function, this object may be `nil` (indicating no matched service callback function route). Especially when using event callback for request API authentication, use the `Request.URL` object to obtain the request URL information instead of `Request.Router`.
 
 ## Static File Events
-
-**Tip**
-
+:::tip
 If you are only providing API API services (including front static file service proxies like `nginx`), which do not involve static file services, you can ignore this section.
-
-Note that event callbacks can also match static file accesses that meet routing rules ([Static File Service](https://goframe.org/en/docs/web/senior-static-server.md) feature is disabled by default in the `gf` framework, and we can manually enable it using `WebServer` related configuration. See [Configuration](https://goframe.org/en/docs/web/server-config.md) for details).
+:::
+Note that event callbacks can also match static file accesses that meet routing rules ([Static File Service](https://goframe.org/en/docs/web/senior-static-server) feature is disabled by default in the `gf` framework, and we can manually enable it using `WebServer` related configuration. See [Configuration](https://goframe.org/en/docs/web/server-config) for details).
 
 For example, if we register a `/*` global match event callback route, static file accesses like `/static/js/index.js` or `/upload/images/thumb.jpg` will also be matched and processed in the registered event callback function.
 
@@ -278,7 +292,7 @@ priority service
 
 ### Example 5: Allowing Cross-Origin Requests
 
-In the chapters [Middleware - Intro](https://goframe.org/en/docs/web/router-middleware-intro.md) and [CORS](https://goframe.org/en/docs/web/senior-cors.md), examples of cross-origin handling have also been introduced. In most cases, we use middleware to achieve cross-origin request handling.
+In the chapters [Middleware - Intro](https://goframe.org/en/docs/web/router-middleware-intro) and [CORS](https://goframe.org/en/docs/web/senior-cors), examples of cross-origin handling have also been introduced. In most cases, we use middleware to achieve cross-origin request handling.
 
 Both `HOOK` and middleware can implement cross-origin request handling. Here, we'll use HOOK to achieve simple cross-origin processing. First, let's look at a simple API example:
 
@@ -314,6 +328,8 @@ $.get("http://localhost:8199/api.v1/order", function(result){
 
 The result is:
 
+![](https://goframe.org/markdown/a6db04d4319bfebb80ff75d5d0f64e6a.png)
+
 A cross-origin error is returned. Next, let's modify the test code as follows:
 
 ```go
@@ -345,4 +361,4 @@ We added a bound event `ghttp.HookBeforeServe` for the route `/api.v1/*any`. Thi
 
 Return to the Baidu homepage and execute the `AJAX` request again; this time, it is successful:
 
-> Page: https://goframe.org/en/docs/web/senior-hook
+![](https://goframe.org/markdown/60e832386a9f7ae79a1022d33cb58db6.png)

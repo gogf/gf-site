@@ -1,9 +1,22 @@
+---
+title: "Time - Format"
+url: "https://goframe.org/en/docs/components/os-gtime-format"
+markdown_url: "https://goframe.org/en/docs/components/os-gtime-format.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System / 时间管理-gtime"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "The time management module in the GoFrame framework focuses on the custom time format feature of the gtime.Time object. By comparing it to the Format method of the standard library time.Time, gtime provides the Layout method to achieve standard format date conversion, listing the details of various time format syntax supported by the gtime module, helping developers efficiently manage and convert date and time."
+keywords: ["time management", "time format", "GoFrame", "gtime", "time conversion", "custom format", "date format", "time syntax", "timestamp", "timezone"]
+---
+
 # Time - Format
 
-**Warning**
-
+:::warning
 Note: The `gtime.Time` object uses the `Format` method to achieve custom formatted date and time conversion, which conflicts with the `Format` method of the standard library `time.Time`. In the `gtime.Time` object, the `Layout` method is used to implement the `Format` format of the standard library `time.Time`, for example: `t.Layout('2006-01-02 15:04:05')`.
-
+:::
 Below is the list of time format syntax supported by the `gtime` module:
 
 | Format | Description | Example Return Value |
@@ -46,5 +59,3 @@ Below is the list of time format syntax supported by the `gtime` module:
 | **Date** | -- | -- |
 | `c` | ISO 8601 date | e.g., 2004-02-12T15:19:21+00:00 |
 | `r` | RFC 822 formatted date | e.g., Thu, 21 Dec 2000 16:01:07 +0200 |
-
-> Page: https://goframe.org/en/docs/components/os-gtime-format

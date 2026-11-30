@@ -1,3 +1,17 @@
+---
+title: "内存锁-gmlock"
+url: "https://goframe.org/docs/components/os-gmlock"
+markdown_url: "https://goframe.org/docs/components/os-gmlock.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关"
+published: "2024-10-21"
+updated: "2024-11-08"
+description: "内存锁模块提供了基于GoFrame框架的动态互斥锁功能，支持给定键名动态生成锁，实现并发安全和TryLock特性。通过GoFrame提供的方法，可以方便地在需要动态创建大量互斥锁的场景中应用，如在多goroutine并发处理中有效管理锁，确保资源安全访问。"
+keywords: ["内存锁", "动态互斥锁", "GoFrame", "gmlock", "并发安全", "TryLock", "Remove方法", "动态创建互斥锁", "GoFrame框架", "锁管理"]
+---
+
 # 内存锁-gmlock
 
 内存锁模块，也称之为 `动态互斥锁` 模块，支持按照 `给定键名动态生成互斥锁`，并发安全并支持 `Try*Lock` 特性。
@@ -140,5 +154,3 @@ func main() {
 2018-10-16 00:01:59.172 false
 2018-10-16 00:01:59.176 false
 ```
-
-> 页面: https://goframe.org/docs/components/os-gmlock

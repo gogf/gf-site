@@ -1,3 +1,17 @@
+---
+title: "Type Conversion - Converter"
+url: "https://goframe.org/en/docs/core/gconv-converter"
+markdown_url: "https://goframe.org/en/docs/core/gconv-converter.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Type Conversion"
+published: "2025-03-17"
+updated: "2025-03-17"
+description: "Implement rigorous type conversion using the gconv.Converter interface in the GoFrame framework, supporting error handling, custom conversion rules, and type registration. Compared to traditional gconv package methods, Converter provides stricter type checking and error handling mechanisms, suitable for scenarios with high data accuracy requirements."
+keywords: ["GoFrame", "GoFrame framework", "Type Conversion", "Converter", "Conversion Object", "Strict Conversion", "Error Handling", "Custom Conversion", "Type Conversion Interface"]
+---
+
 # Type Conversion - Converter
 
 `gconv.Converter` is a type conversion interface newly added in `GoFrame v2.9`, which provides type conversion capabilities through the creation of conversion objects, offering a more rigorous and flexible type conversion mechanism. Unlike traditional `gconv` package methods, the `Converter` interface returns an error when conversion fails, rather than defaulting to zero or empty values.
@@ -108,7 +122,7 @@ package main
 
 import (
 	"fmt"
-
+    
 	"github.com/gogf/gf/v2/util/gconv"
 )
 
@@ -216,7 +230,7 @@ func main() {
 
 In the example above, we defined two complex types: `UserInfo` (source type) and `UserDTO` (target type), and registered a custom conversion function to convert `UserInfo` to `UserDTO`. This conversion is not just simple field mapping but also includes business logic (such as calculating age).
 
-For more information about custom type conversion, please refer to the chapter: [Type Conversion-Custom Type Conversion](https://goframe.org/en/docs/core/gconv-register-converter-func.md)
+For more information about custom type conversion, please refer to the chapter: [Type Conversion-Custom Type Conversion](https://goframe.org/en/docs/core/gconv-register-converter-func)
 
 ## Differences from Traditional `gconv` Package Methods
 
@@ -249,5 +263,3 @@ structOption := gconv.StructOption{
 // Use options for conversion
 converter.Struct(data, &user, structOption)
 ```
-
-> Page: https://goframe.org/en/docs/core/gconv-converter

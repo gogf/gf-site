@@ -1,3 +1,17 @@
+---
+title: "Pool"
+url: "https://goframe.org/en/docs/components/container-gpool"
+markdown_url: "https://goframe.org/en/docs/components/container-gpool.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 对象复用-gpool"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "The basic functions and use cases of the object reuse pool gpool in the GoFrame framework, including providing object cache reuse, expiration time, and the definition of creation and destruction methods. The difference between gpool design and sync.Pool lies in the support of expiration time and the different functions of alleviating GC pressure, it is concurrency safe."
+keywords: ["object reuse", "GoFrame framework", "gpool", "expiration time", "creation method", "destruction method", "concurrency safety", "sync.Pool", "GC pressure", "cache reuse"]
+---
+
 # Pool
 
 ## Introduction
@@ -32,8 +46,6 @@ The object lifecycle in `sync.Pool` does not support customizable expiration tim
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [Pool - Usage](https://goframe.org/en/docs/components/container-gpool-example.md)
-
-> Page: https://goframe.org/en/docs/components/container-gpool
+- [Pool - Usage](https://goframe.org/en/docs/components/container-gpool-example.md): Using gpool for object reuse in the GoFrame framework. In the example, we create and operate an object pool,…

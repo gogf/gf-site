@@ -1,3 +1,17 @@
+---
+title: "Map校验-校验顺序性"
+url: "https://goframe.org/docs/core/gvalid-parameter-type-map-sequence"
+markdown_url: "https://goframe.org/docs/core/gvalid-parameter-type-map-sequence.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据校验 / 数据校验-参数类型 / 数据校验-Map校验"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细讲解`GoFrame`框架`gvalid`组件中实现Map校验顺序性的方法。由于`Golang`中`map`类型无序性导致校验结果随机，通过将`rules`参数类型修改为`[]string`切片类型，并按照`字段@规则#错误提示`的格式编写，可以确保返回的错误信息顺序与设定规则一致。通过`FirstItem`和`FirstError`方法可以获取符合顺序的第一个校验错误。"
+keywords: ["Map校验", "校验顺序性", "GoFrame", "参数校验", "golang", "map类型", "规则排序", "校验错误信息", "gogf", "数据校验"]
+---
+
 # Map校验-校验顺序性
 
 ## 基本介绍
@@ -48,6 +62,4 @@ passport map[length:账号长度应当在6到16之间 required:账号不能为�
 账号不能为空
 ```
 
-可以看到，我们想要校验结果满足顺序性，只需要将`rules`参数的类型修改为`[]string`，按照一定的规则设定即可，并且`messages`参数既可以定义到`rules`参数中，也可以分开传入（使用第三个参数）。`rules`的中的校验规则编写请参考章节[Struct校验-基本使用](https://goframe.org/docs/core/gvalid-parameter-type-struct-example.md)。
-
-> 页面: https://goframe.org/docs/core/gvalid-parameter-type-map-sequence
+可以看到，我们想要校验结果满足顺序性，只需要将`rules`参数的类型修改为`[]string`，按照一定的规则设定即可，并且`messages`参数既可以定义到`rules`参数中，也可以分开传入（使用第三个参数）。`rules`的中的校验规则编写请参考章节[Struct校验-基本使用](https://goframe.org/docs/core/gvalid-parameter-type-struct-example)。

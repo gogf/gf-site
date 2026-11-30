@@ -1,10 +1,24 @@
+---
+title: "Type Conversion - Custom Type Conversion"
+url: "https://goframe.org/en/docs/core/gconv-register-converter-func"
+markdown_url: "https://goframe.org/en/docs/core/gconv-register-converter-func.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Type Conversion"
+published: "2025-03-17"
+updated: "2025-03-17"
+description: "GoFrame custom type conversion provides flexible mechanisms for implementing conversions between complex data types, enhancing application flexibility and maintainability."
+keywords: ["GoFrame", "gconv", "custom conversion", "type conversion", "converter"]
+---
+
 # Type Conversion - Custom Type Conversion
 
 The `gconv` conversion component provides powerful type conversion functionality, allowing developers to customize conversion logic between types. It offers two main custom conversion method registration mechanisms: `RegisterTypeConverterFunc` and `RegisterAnyConverterFunc`.
 
-**Info**
-
+:::info
 Custom type conversion **does not support** custom conversion of basic types (such as `int`, `string`, etc.), and only supports complex data structure types (such as `slice`, `map`, `struct`, etc.). This design is to improve conversion efficiency.
+:::
 
 ## RegisterTypeConverterFunc
 
@@ -23,9 +37,9 @@ func(T1) (*T2, error)
 
 Where `T1` needs to be a non-pointer object, and `T2` needs to be a pointer type. If the types are incorrect, the conversion method registration will report an error.
 
-**Tip**
-
+:::tip
 The design of requiring the input parameter (`T1`) to be a non-pointer object is to ensure the safety of the input parameter and to avoid modifying the input parameter within the conversion method, which could cause problems outside the scope.
+:::
 
 ### Usage Examples
 
@@ -155,14 +169,14 @@ func main() {
     // Create test data
     now := gtime.Now()
     src := Src{A: now}
-
+    
     // Execute conversion
     var dst *Dst
     err = gconv.Scan(src, &dst)
     if err != nil {
         panic(err)
     }
-
+    
     fmt.Println("Original time:", now)
     fmt.Println("Conversion result:", dst.B)
 }
@@ -378,5 +392,3 @@ The two registration methods each have their advantages, disadvantages, and appl
 
 1. **Reduced type safety**: Using reflection and interface types, the compiler cannot check for type errors.
 2. **Complex to use**: Need to manually handle reflection and type assertions, increasing complexity.
-
-> Page: https://goframe.org/en/docs/core/gconv-register-converter-func

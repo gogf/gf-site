@@ -1,3 +1,17 @@
+---
+title: "拦截器组件"
+url: "https://goframe.org/docs/micro-service/interceptor"
+markdown_url: "https://goframe.org/docs/micro-service/interceptor.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "微服务开发"
+category: "微服务开发"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细介绍GoFrame框架中gRPC拦截器的使用方法和内置拦截器功能。讲解如何在服务端和客户端灵活配置和使用拦截器，包括使用grpcx.Server.ChainUnary添加服务端拦截器和grpcx.Client.ChainUnary添加客户端拦截器。系统介绍框架grpcx组件提供的一系列常用拦截器，涵盖链路跟踪支持、错误处理组件集成、服务端Panic自动捕获、nil响应对象支持、基于结构体标签的自动数据校验等功能，帮助开发者提高gRPC服务的可扩展性、稳定性和可维护性。"
+keywords: ["GoFrame", "GoFrame框架", "gRPC拦截器", "服务端拦截器", "客户端拦截器", "grpcx组件", "链路跟踪", "错误处理", "数据校验", "Panic捕获", "UnaryInterceptor", "StreamInterceptor"]
+---
+
 # 拦截器组件
 
 `gRPC` 支持拦截器（Interceptor）特性，允许开发者在 RPC 调用前后添加自定义逻辑，从而提高了 `gRPC` 的灵活性和可扩展性。拦截器类似于 `HTTP` 服务中的中间件，可用于实现日志记录、认证验证、性能监控、错误处理等通用功能。
@@ -45,5 +59,3 @@ conn = grpcx.Client.MustNewGrpcClientConn("demo", grpcx.Client.ChainUnary(
 | `UnaryValidate` | 服务端 | 否 | 基于结构体标签的自动数据校验，需要手动引入。 |
 | `UnaryTracing` | 服务端 | 是 | 支持分布式链路跟踪，自动接收和传播 TraceID。 |
 | `StreamTracing` | 服务端 | 是 | 支持流式 RPC 的链路跟踪（长连接）。 |
-
-> 页面: https://goframe.org/docs/micro-service/interceptor

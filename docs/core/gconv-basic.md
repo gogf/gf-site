@@ -1,13 +1,25 @@
+---
+title: "类型转换-基本类型"
+url: "https://goframe.org/docs/core/gconv-basic"
+markdown_url: "https://goframe.org/docs/core/gconv-basic.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 类型转换"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "全面介绍`GoFrame`框架`gconv`包的基本类型转换功能。讲解如何使用`gconv`进行整型（`Int`、`Int8`、`Int16`等）、无符号整型（`Uint`系列）、浮点型（`Float32`、`Float64`）、布尔型、字符串以及数组切片类型的转换。通过完整代码示例展示各种转换方法的使用和输出结果。特别说明数字转换方法支持自动识别十六进制和八进制字符串，如`0x`开头的十六进制数字转换功能。"
+keywords: ["GoFrame", "GoFrame框架", "类型转换", "基本类型", "gconv", "Int转换", "Uint转换", "Float转换", "Bool转换", "字符串转换"]
+---
+
 # 类型转换-基本类型
 
 常用基本类型的转换方法比较简单，我们这里使用一个例子来演示转换方法的使用及效果。
 
 ## 基本示例
-
-**提示**
-
+:::tip
 更多的类型转换方法请参考接口文档： [https://pkg.go.dev/github.com/gogf/gf/v2/util/gconv](https://pkg.go.dev/github.com/gogf/gf/v2/util/gconv)
-
+:::
 ```go
 package main
 
@@ -72,5 +84,3 @@ Interfaces: [123.456]
 ### 十六进制转换
 
 `gconv`将`0x`开头的数字字符串当做十六进制转换。例如，`gconv.Int("0xff")`将会返回`255`。
-
-> 页面: https://goframe.org/docs/core/gconv-basic

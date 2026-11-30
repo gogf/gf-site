@@ -1,3 +1,17 @@
+---
+title: "Command - Structure"
+url: "https://goframe.org/en/docs/core/gcmd-struct"
+markdown_url: "https://goframe.org/en/docs/core/gcmd-struct.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Command Line"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Structured parameter processing for command line management through the GoFrame framework. Manage parent and child commands through object-oriented management, define standardized input parameter objects, and implement automatic data conversion and validation features for command lines. Using GoFrame's framework development tools, users can easily manage multiple command-line projects, support data reading from configurations, and improve project development efficiency and stability."
+keywords: ["GoFrame", "GoFrame Framework", "Command Line Management", "Structured Parameters", "Automatic Data Conversion", "Parameter Validation", "Command Line Tools", "Data Type Conversion", "Configuration Reading", "Framework Development"]
+---
+
 # Command - Structure
 
 ## Pain Points in Command Line Management
@@ -145,7 +159,7 @@ We defined two input parameters for the `http` command:
 - `NAME` The name of the service, entered through a parameter. The uppercase form is used here for easy display in the automatically generated help information.
 - `port` The port of the service, entered through the `p/port` option.
 
-We also use the `v:"required"` validation tag to bind mandatory validation rules for these two parameters. Yes, in the `GoFrame` framework, a unified validation component is used wherever validation is involved. For details, please refer to the chapter: [Data Validation](https://goframe.org/en/docs/core/gvalid.md)
+We also use the `v:"required"` validation tag to bind mandatory validation rules for these two parameters. Yes, in the `GoFrame` framework, a unified validation component is used wherever validation is involved. For details, please refer to the chapter: [Data Validation](https://goframe.org/en/docs/core/gvalid)
 
 Let's compile it and see the effect:
 
@@ -167,11 +181,9 @@ arguments validation failed for command "http": The Name field is required
 ```
 
 Upon execution, there's an error due to data validation indicating that both mandatory parameters (`Name/Port`) must be passed.
-
-**Tip**
-
+:::tip
 The error here prints stack information because the `GoFrame` framework uses a full error stack design, where all component errors come with a bottom-up error stack to facilitate quick error localization. Of course, we can obtain the returned error object and disable the stack information through the `RunWithError` method.
-
+:::
 Let's add parameter input and try again:
 
 ```bash
@@ -193,6 +205,8 @@ Yes, that's correct.
 ## Complete Usage Example
 
 The development tool of the `GoFrame` framework typically uses object-oriented, structured command line management. If interested, you can check the source code for more understanding: [https://github.com/gogf/gf/tree/master/cmd/gf](https://github.com/gogf/gf/tree/master/cmd/gf)
+
+![](https://goframe.org/markdown/fa0dce21882f5ac6fb8014b287122e73.png)
 
 ## Predefined Tags
 
@@ -217,18 +231,14 @@ In structured design, we use some struct tags, most of which originate from the 
 
 ### Automatic Data Conversion
 
-Structured parameter input supports automatic data type conversion. You just need to define the data types, and the rest is handled by the framework components. Automatic data type conversion is present in many components of the framework, especially in parameter inputs for `HTTP/GRPC` services. The underlying data conversion component used is: [Type Conversion](https://goframe.org/en/docs/core/gconv.md)
-
-**Tip**
-
+Structured parameter input supports automatic data type conversion. You just need to define the data types, and the rest is handled by the framework components. Automatic data type conversion is present in many components of the framework, especially in parameter inputs for `HTTP/GRPC` services. The underlying data conversion component used is: [Type Conversion](https://goframe.org/en/docs/core/gconv)
+:::tip
 The command line parameter data conversion uses **case insensitive, and ignores special characters** rules to match attribute fields. For example, if there is a `Name` field property in the input parameter structure, no matter whether the command line inputs `name` or `NAME` as a named parameter, it will be received by the `Name` field property.
-
+:::
 ### Automatic Data Validation
 
-Similarly, the data validation component is also a unified component. Please refer to the chapter: [Data Validation](https://goframe.org/en/docs/core/gvalid.md) for details.
+Similarly, the data validation component is also a unified component. Please refer to the chapter: [Data Validation](https://goframe.org/en/docs/core/gvalid) for details.
 
 ### Reading Data from Configuration
 
 When the corresponding data is not passed in the command line, the input parameter's structure data supports automatic acquisition from the configuration component, which only needs to set the `config` tag in `Meta`. The configuration source is the default global singleton configuration object. You can refer to the example in the `GoFrame` framework development tool source code: [https://github.com/gogf/gf/tree/master/cmd/gf](https://github.com/gogf/gf/tree/master/cmd/gf)
-
-> Page: https://goframe.org/en/docs/core/gcmd-struct

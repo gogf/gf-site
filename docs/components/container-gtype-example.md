@@ -1,3 +1,17 @@
+---
+title: "安全类型-基本使用"
+url: "https://goframe.org/docs/components/container-gtype-example"
+markdown_url: "https://goframe.org/docs/components/container-gtype-example.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 安全类型-gtype"
+published: "2024-10-21"
+updated: "2024-11-13"
+description: "在GoFrame框架中使用gtype模块实现并发安全的基本类型操作。通过示例代码展示了如何创建和操作线程安全的基本类型，如整数类型的增减操作，以及gtype容器类型的JSON序列化和反序列化功能，帮助开发者便捷地管理数据。"
+keywords: ["GoFrame", "GoFrame框架", "gtype", "并发安全", "JSON序列化", "Go语言", "基本使用", "线程安全", "容器类型", "数据操作"]
+---
+
 # 安全类型-基本使用
 
 `gtype` 并发安全基本类型的使用非常简单，往往就类似以下几个方法(以 `gtype.Int` 类型举例)：
@@ -110,5 +124,3 @@ func main() {
 ```
 {1 john [100,99,98]}
 ```
-
-> 页面: https://goframe.org/docs/components/container-gtype-example

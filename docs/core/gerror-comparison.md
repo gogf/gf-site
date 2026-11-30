@@ -1,3 +1,17 @@
+---
+title: "错误处理-错误比较"
+url: "https://goframe.org/docs/core/gerror-comparison"
+markdown_url: "https://goframe.org/docs/core/gerror-comparison.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 错误处理"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细讲解`GoFrame`框架`gerror`组件的错误比较功能，包括三个核心方法：`Equal`用于完整判断两个错误是否相同（比较错误码和错误信息）；`Is`用于判断错误链中是否包含特定目标错误；`As`用于将错误链中的错误转换为特定类型。介绍相关接口定义`IEqual`和使用示例，帮助开发者进行精确的错误比较和类型转换。"
+keywords: ["GoFrame", "GoFrame框架", "错误处理", "错误比较", "Equal方法", "Is方法", "错误对象", "接口定义", "错误组件", "标准库"]
+---
+
 # 错误处理-错误比较
 
 ## `Equal`比较方法
@@ -24,11 +38,9 @@ type IEqual interface {
 ```
 
 通过`GoFrame`框架错误组件创建的错误对象已经实现了该接口，组件默认比较逻辑判断错误码和错误信息。
-
-**说明**
-
+:::info
 需要注意，如果两个错误均不带错误码，并且错误信息相等，那么组件认为两个错误相等。
-
+:::
 ### 使用示例
 
 ```go
@@ -60,18 +72,18 @@ func ExampleEqual() {
     func ExampleIs() {
         // 创建一个特定的错误作为目标
         targetErr := gerror.New("target error")
-
+        
         // 包装错误
         err1 := gerror.Wrap(targetErr, "wrap error 1")
         err2 := gerror.Wrap(err1, "wrap error 2")
-
+        
         // 使用Is判断是否包含目标错误
         fmt.Println(gerror.Is(err2, targetErr))
-
+        
         // 与不相关的错误进行判断
         otherErr := gerror.New("other error")
         fmt.Println(gerror.Is(err2, otherErr))
-
+        
         // Output:
         // true
         // false
@@ -104,22 +116,22 @@ func ExampleEqual() {
     func ExampleAs() {
         // 创建一个自定义错误
         originalErr := &MyError{Message: "database connection failed", Code: 500}
-
+        
         // 包装错误
         err := gerror.Wrap(originalErr, "operation failed")
-
+        
         // 尝试将错误转换为MyError类型
         var myErr *MyError
         if gerror.As(err, &myErr) {
             fmt.Println("Error code:", myErr.Code)
             fmt.Println("Error message:", myErr.Message)
         }
-
+        
         // 尝试转换为不匹配的类型
         type OtherError struct{}
         var otherErr *OtherError
         fmt.Println(gerror.As(err, &otherErr))
-
+        
         // Output:
         // Error code: 500
         // Error message: database connection failed
@@ -234,5 +246,3 @@ Authentication error detected:
   Message: invalid password
   Recommended action: Verify credentials and try again
 ```
-
-> 页面: https://goframe.org/docs/core/gerror-comparison

@@ -1,3 +1,17 @@
+---
+title: "错误处理-错误码扩展"
+url: "https://goframe.org/docs/core/gerror-code-extension"
+markdown_url: "https://goframe.org/docs/core/gerror-code-extension.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 错误处理 / 错误处理-错误码特性"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细讲解`GoFrame`框架`gcode`组件的错误码扩展功能，通过`Detail`参数实现复杂业务场景下的错误码自定义。示例展示如何定义包含用户信息的`BizCode`结构体，使用`gcode.WithCode`方法创建带扩展数据的错误码。在中间件中获取错误码详情进行日志记录，并将错误信息返回给客户端，实现灵活的错误处理和日志管理。"
+keywords: ["GoFrame", "GoFrame框架", "错误处理", "错误码扩展", "业务逻辑", "中间件", "自定义扩展", "错误码定义", "WithCode方法", "gcode"]
+---
+
 # 错误处理-错误码扩展
 
 当业务需要复杂的错误码定义时，我们推荐灵活使用错误码的`Detail`参数来扩展错误码功能。
@@ -76,9 +90,6 @@ func ResponseHandler(r *ghttp.Request) {
     })
 }
 ```
-
-**提示**
-
+:::tip
 在框架`Server`默认的日志中会自动打印`Detail`数据。
-
-> 页面: https://goframe.org/docs/core/gerror-code-extension
+:::

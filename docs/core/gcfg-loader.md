@@ -1,3 +1,17 @@
+---
+title: "配置管理-Loader加载器"
+url: "https://goframe.org/docs/core/gcfg-loader"
+markdown_url: "https://goframe.org/docs/core/gcfg-loader.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 配置管理"
+published: "2026-01-27"
+updated: "2026-10-28"
+description: "GoFrame框架的Loader配置加载器，提供类似Spring Boot @ConfigurationProperties的功能，支持自动配置绑定、配置监听和更新。使用Go泛型实现类型安全的配置管理，支持自定义转换器和回调处理，是管理应用配置的强大工具。"
+keywords: ["GoFrame", "配置管理", "Loader", "配置加载器", "自动绑定", "配置监听", "类型安全", "泛型配置", "Spring Boot", "ConfigurationProperties"]
+---
+
 # 配置管理-Loader加载器
 
 `Loader` 是 `gcfg` 组件提供的通用配置管理器，从 `v2.10.0` 版本开始提供。它提供了类似于 `Spring Boot`的 `@ConfigurationProperties` 的配置加载、监控、更新和管理功能。
@@ -46,13 +60,13 @@ type DBConfig struct {
 
 func main() {
     ctx := gctx.New()
-
+    
     // 创建 Loader 实例，使用全局配置
     loader := gcfg.NewLoader[AppConfig](g.Cfg(), "")
-
+    
     // 加载并监听配置
     loader.MustLoadAndWatch(ctx, "app-config-watcher")
-
+    
     // 获取配置
     config := loader.Get()
     fmt.Printf("应用名称: %s\n", config.Name)
@@ -84,19 +98,19 @@ type ServerConfig struct {
 
 func main() {
     ctx := gctx.New()
-
+    
     // 创建独立的配置文件适配器
     adapter, err := gcfg.NewAdapterFile("config.yaml")
     if err != nil {
         panic(err)
     }
-
+    
     // 使用适配器创建 Loader
     loader := gcfg.NewLoaderWithAdapter[AppConfig](adapter, "")
-
+    
     // 加载并监听配置
     loader.MustLoadAndWatch(ctx, "app-watcher")
-
+    
     // 获取配置
     config := loader.Get()
     fmt.Printf("应用: %s v%s\n", config.Name, config.Version)
@@ -156,12 +170,12 @@ loader := gcfg.NewLoader[AppConfig](g.Cfg(), "")
 // 设置配置变更回调
 loader.OnChange(func(updated AppConfig) error {
     fmt.Printf("配置已更新，新的应用名称: %s\n", updated.Name)
-
+    
     // 在这里可以执行其他逻辑，例如：
     // - 重新连接数据库
     // - 更新缓存
     // - 通知其他服务
-
+    
     return nil
 })
 
@@ -180,17 +194,17 @@ loader := gcfg.NewLoader[AppConfig](g.Cfg(), "")
 loader.SetConverter(func(data any, target *AppConfig) error {
     // 自定义转换逻辑
     // 例如：解密加密的配置项、格式化特殊字段等
-
+    
     // 使用默认转换
     if err := gconv.Scan(data, target); err != nil {
         return err
     }
-
+    
     // 额外的处理
     if target.Server.Port == 0 {
         target.Server.Port = 8080 // 设置默认端口
     }
-
+    
     return nil
 })
 
@@ -377,7 +391,7 @@ import (
     "context"
     "fmt"
     "time"
-
+    
     "github.com/gogf/gf/v2/frame/g"
     "github.com/gogf/gf/v2/os/gcfg"
     "github.com/gogf/gf/v2/os/gctx"
@@ -418,39 +432,39 @@ type RedisConfig struct {
 
 func main() {
     ctx := gctx.New()
-
+    
     // 创建 Loader
     loader := gcfg.NewLoader[AppConfig](g.Cfg(), "")
-
+    
     // 设置配置变更回调
     loader.OnChange(func(updated AppConfig) error {
         g.Log().Infof(ctx, "配置已更新: %s v%s", updated.App.Name, updated.App.Version)
         return nil
     })
-
+    
     // 设置错误处理器
     loader.SetWatchErrorHandler(func(ctx context.Context, err error) {
         g.Log().Errorf(ctx, "配置加载失败: %v", err)
     })
-
+    
     // 加载并监听配置
     loader.MustLoadAndWatch(ctx, "app-config")
-
+    
     // 获取配置并使用
     config := loader.Get()
-
+    
     fmt.Printf("应用信息:\n")
     fmt.Printf("  名称: %s\n", config.App.Name)
     fmt.Printf("  版本: %s\n", config.App.Version)
     fmt.Printf("  调试模式: %v\n", config.App.Debug)
-
+    
     fmt.Printf("\n服务器配置:\n")
     fmt.Printf("  地址: %s:%d\n", config.Server.Host, config.Server.Port)
-
+    
     fmt.Printf("\n数据库配置:\n")
     fmt.Printf("  地址: %s:%d\n", config.Database.Host, config.Database.Port)
     fmt.Printf("  数据库: %s\n", config.Database.Database)
-
+    
     // 保持程序运行以监控配置变化
     select {}
 }
@@ -494,5 +508,3 @@ redis:
 5. **默认值**：为关键配置项设置合理的默认值，提高应用的健壮性。
 
 6. **回调函数**：在配置变更回调中执行必要的资源更新操作，如重建连接池、清理缓存等。
-
-> 页面: https://goframe.org/docs/core/gcfg-loader

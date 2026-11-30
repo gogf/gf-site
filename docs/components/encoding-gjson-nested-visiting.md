@@ -1,3 +1,17 @@
+---
+title: "通用编解码-层级访问"
+url: "https://goframe.org/docs/components/encoding-gjson-nested-visiting"
+markdown_url: "https://goframe.org/docs/components/encoding-gjson-nested-visiting.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 编码解码 / 通用编解码-gjson"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架中使用gjson进行层级访问，通过灵活的层级分隔符访问未知数据结构。包括设置自定义分隔符号，以及处理键名本身带有层级符号的情况。此外，讨论了涉及Go语言中的引用类型变量修改及其对底层数据的影响。"
+keywords: ["GoFrame", "GoFrame框架", "gjson", "数据层级访问", "JSON解码", "Go语言", "编码", "层级分隔符", "冲突检测", "性能优化"]
+---
+
 # 通用编解码-层级访问
 
 ## 层级访问
@@ -120,5 +134,3 @@ func main() {
     // [100 90]
 }
 ```
-
-> 页面: https://goframe.org/docs/components/encoding-gjson-nested-visiting

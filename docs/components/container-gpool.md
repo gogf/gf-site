@@ -1,3 +1,17 @@
+---
+title: "对象复用-gpool"
+url: "https://goframe.org/docs/components/container-gpool"
+markdown_url: "https://goframe.org/docs/components/container-gpool.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 对象复用-gpool"
+published: "2024-10-21"
+updated: "2026-01-27"
+description: "GoFrame框架中的对象复用池gpool的基本功能和使用场景，包括提供对象缓存复用、过期时间、创建和销毁方法的定义。gpool设计与sync.Pool的区别在于对过期时间的支持和GC压力缓解功能的不同，是并发安全的。"
+keywords: ["对象复用", "GoFrame框架", "gpool", "过期时间", "创建方法", "销毁方法", "并发安全", "sync.Pool", "GC压力", "缓存复用"]
+---
+
 # 对象复用-gpool
 
 ## 基本介绍
@@ -26,9 +40,9 @@ import "github.com/gogf/gf/v2/container/gpool"
 
 ## 泛型支持
 
-**提示**
-
+:::tip
 版本要求：`v2.10.0`
+:::
 
 从 `v2.10.0` 版本开始，`gpool` 提供了泛型类型 `TPool[T]`，提供类型安全的对象池操作。
 
@@ -94,8 +108,6 @@ obj, _ := pool.Get() // obj 直接是 *MyObject 类型，无需断言
 
 ## 相关文档
 
-子页面：
+## 目录导航
 
-- [对象复用-基本使用](https://goframe.org/docs/components/container-gpool-example.md)
-
-> 页面: https://goframe.org/docs/components/container-gpool
+- [对象复用-基本使用](https://goframe.org/docs/components/container-gpool-example.md)：在GoFrame框架中使用gpool进行对象复用。在示例中，我们创建和操作了一个对象池，展示了对象的获取、返回及过期处理方法。此方法对于管理短生命周期的资源非常有效，可以显著提高程序性能和资源利用率。

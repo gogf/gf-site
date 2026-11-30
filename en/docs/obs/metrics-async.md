@@ -1,3 +1,17 @@
+---
+title: "Metrics - Asynchronous Metrics"
+url: "https://goframe.org/en/docs/obs/metrics-async"
+markdown_url: "https://goframe.org/en/docs/obs/metrics-async.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Observability"
+category: "Observability / 服务监控告警"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using asynchronous monitoring metrics in the GoFrame framework, this document details the usage of three types of asynchronous metrics: ObservableCounter, ObservableUpDownCounter, and ObservableGauge. It explains how to define Callback functions to manage metric value changes and uses Prometheus to export metric data."
+keywords: ["GoFrame", "GoFrame Framework", "Asynchronous Metrics", "Monitoring Alerts", "ObservableCounter", "ObservableUpDownCounter", "ObservableGauge", "Callback Function", "Prometheus Export", "OpenTelemetry"]
+---
+
 # Metrics - Asynchronous Metrics
 
 ## Introduction
@@ -115,6 +129,6 @@ otelmetric.StartPrometheusMetricsServer(8000, "/metrics")
 
 After execution, visit [http://127.0.0.1:8000/metrics](http://127.0.0.1:8000/metrics) to view exposed metrics:
 
-Here we only focus on the metrics from this example; other automatically exposed metrics will be introduced in subsequent sections.
+![](https://goframe.org/markdown/5e79d0fe7ae3773ee055a5d600abe7dd.png)
 
-> Page: https://goframe.org/en/docs/obs/metrics-async
+Here we only focus on the metrics from this example; other automatically exposed metrics will be introduced in subsequent sections.

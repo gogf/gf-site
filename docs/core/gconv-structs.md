@@ -1,8 +1,22 @@
+---
+title: "类型转换-Structs转换"
+url: "https://goframe.org/docs/core/gconv-structs"
+markdown_url: "https://goframe.org/docs/core/gconv-structs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 类型转换"
+published: "2024-10-21"
+updated: "2025-03-17"
+description: "GoFrame框架中的类型转换方法，主要聚焦于使用Structs方法实现对struct数组的转换。Structs方法与Struct方法类似，并在其基础上扩展了对struct数组的支持。文中还提供了具体的代码示例，演示了如何在实际应用中使用这一功能。"
+keywords: ["GoFrame", "GoFrame框架", "类型转换", "Struct", "Structs", "struct数组", "转换方法", "gconv", "使用示例", "Go语言"]
+---
+
 # 类型转换-Structs转换
 
 ## 基本介绍
 
-我们之前提到可以使用 `Struct` 方法实现对 `struct` 对象的转换，那么我们当然也可以实现对 `struct` 数组的转换， `struct` 数组转换使用的是 `Structs` 方法实现。 `Structs` 方法建立在 `Struct` 方法的基础之上，所有的转换规则与 `Struct` 相同，只是增加了对 `struct` 数组类型的支持。在了解 `Structs` 方法之前，建议您先了解 `Struct` 方法介绍： [类型转换-Struct转换](https://goframe.org/docs/core/gconv-struct.md)
+我们之前提到可以使用 `Struct` 方法实现对 `struct` 对象的转换，那么我们当然也可以实现对 `struct` 数组的转换， `struct` 数组转换使用的是 `Structs` 方法实现。 `Structs` 方法建立在 `Struct` 方法的基础之上，所有的转换规则与 `Struct` 相同，只是增加了对 `struct` 数组类型的支持。在了解 `Structs` 方法之前，建议您先了解 `Struct` 方法介绍： [类型转换-Struct转换](https://goframe.org/docs/core/gconv-struct)
 
 ## 方法定义
 
@@ -64,5 +78,3 @@ func main() {
     },
 ]
 ```
-
-> 页面: https://goframe.org/docs/core/gconv-structs

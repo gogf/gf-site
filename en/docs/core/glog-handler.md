@@ -1,3 +1,17 @@
+---
+title: "Logging - Handler"
+url: "https://goframe.org/en/docs/core/glog-handler"
+markdown_url: "https://goframe.org/en/docs/core/glog-handler.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Logging"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "This article introduces the new customizable log processing Handler feature of the glog component in the GoFrame framework starting from version v2.0. Developers can implement custom log output through the Handler, such as converting logs to Json format or outputting them to third-party services like Graylog. Detailed examples demonstrate how to use Handler for log processing in the GoFrame framework."
+keywords: ["GoFrame", "log component", "Handler feature", "log processing", "custom output", "Json format", "Graylog service", "log collection", "glog", "middleware design"]
+---
+
 # Logging - Handler
 
 Starting from version `v2.0`, the `glog` component provides a super powerful, customizable log processing `Handler` feature. `Handler` adopts a middleware design approach, allowing developers to register multiple processing `Handlers` for the log object, and also to override the default log component processing logic within the `Handler`.
@@ -291,5 +305,3 @@ After execution, the terminal output:
 Time="2023-11-23 21:00:08.671" Level=INFO Content=caution name=admin
 Time="2023-11-23 21:00:08.671" Level=ERRO oops="use of closed network connection" status=500 Stack="1.  main.main\n    /Users/txqiangguo/Workspace/gogf/gf/example/.test/main.go:16\n"
 ```
-
-> Page: https://goframe.org/en/docs/core/glog-handler

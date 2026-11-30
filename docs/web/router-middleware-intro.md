@@ -1,8 +1,24 @@
+---
+title: "中间件/拦截器-基本介绍"
+url: "https://goframe.org/docs/web/router-middleware-intro"
+markdown_url: "https://goframe.org/docs/web/router-middleware-intro.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 路由管理 / 路由管理-中间件拦截器"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "GoFrame框架中中间件和拦截器的基本使用。GoFrame通过优雅的中间件请求控制方式和经典的中间件洋葱模型，为WebServer提供灵活强大的插件机制。讨论了中间件定义、类型、注册方式及执行优先级，以提供全面的请求流程控制方案。"
+keywords: ["GoFrame", "GoFrame框架", "中间件", "拦截器", "HTTP HandlerFunc", "CORS", "请求拦截", "全局中间件", "分组路由", "执行优先级"]
+---
+
 # 中间件/拦截器-基本介绍
 
 `GoFrame` 提供了优雅的中间件请求控制方式，
 该方式也是主流的 `WebServer` 提供的请求流程控制方式，
 基于中间件设计可以为 `WebServer` 提供更灵活强大的插件机制。经典的中间件洋葱模型：
+
+![](https://goframe.org/markdown/7ca77c5d5552b0e56a9a142d5c01148b.png)
 
 ## 中间件定义
 
@@ -56,11 +72,9 @@ func (s *Server) Use(handlers ...HandlerFunc)
 ```
 
 全局中间件是可以 **独立使用** 的请求拦截方法，通过路由规则的方式进行注册，绑定到 `Server` 上，由于中间件需要执行请求拦截操作，因此往往是使用"模糊匹配"或者"命名匹配"规则。
-
-**提示**
-
+:::tip
 全局中间件仅对动态请求拦截有效，无法拦截静态文件请求。
-
+:::
 ### 分组路由中间件
 
 ```go
@@ -78,11 +92,9 @@ func (g *RouterGroup) Middleware(handlers ...HandlerFunc) *RouterGroup
 1. 首先，由于全局中间件是基于模糊路由匹配，因此 **当同一个路由匹配到多个中间件时，会按照路由的深度优先规则执行**，具体请查看路由章节；
 2. 其次， **同一个路由规则下，会按照中间件的注册先后顺序执行**，中间件的注册方法也支持同时按照先后顺序注册多个中间件；
 3. 最后，为避免优先级混淆和后续管理，建议将所有中间件放到同一个地方进行先后顺序注册来控制执行优先级；
-
-**提示**
-
+:::tip
 这里的建议来参考于 `gRPC` 的拦截器设计，没有过多的路由控制，仅在一个地方同一个方法统一注册。往往越简单，越容易理解，也便于长期维护。
-
+:::
 ### 分组路由中间件
 
 分组路由中间件是绑定到分组路由上的服务方法，不存在路由规则匹配，因此只会按照注册的先后顺序执行。参考后续示例或如下代码的执行结果。
@@ -182,6 +194,8 @@ func main() {
 
 执行结果如下：
 
+![](https://goframe.org/markdown/4da7a2b4e8ee0b66e4b21d409e5960a5.png)
+
 ## 执行中断
 
 在 **分组路由中间件** 中，我们可以在 **前置中间件** 的 `Next()` 调用之前通过 `return` 对本次请求进行中断，在打断后， **后续** **所有** 的 **前置中间件**、 **同级及子级** 的 **后置中间件**、 **请求处理方法** 将不会被执行。
@@ -195,6 +209,4 @@ func main() {
 
 上述的中断实例都不会执行 **请求处理方法**。
 
-除了常见的return `在` 中间件中终端后续处理流程大方式外，框架还提供了 `Exit` 相关的方法来在代码执行处强制中断执行流程，具体可参考章节： [数据返回-Exit控制](https://goframe.org/docs/web/response-exit-exitall-exithook.md)
-
-> 页面: https://goframe.org/docs/web/router-middleware-intro
+除了常见的return `在` 中间件中终端后续处理流程大方式外，框架还提供了 `Exit` 相关的方法来在代码执行处强制中断执行流程，具体可参考章节： [数据返回-Exit控制](https://goframe.org/docs/web/response-exit-exitall-exithook)

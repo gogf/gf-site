@@ -1,11 +1,23 @@
+---
+title: "HTTPClient - File Uploading"
+url: "https://goframe.org/en/docs/web/http-client-file-uploading"
+markdown_url: "https://goframe.org/en/docs/web/http-client-file-uploading.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / HTTPClient"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using the GoFrame framework for HTTP client file uploading, a convenient file upload feature is implemented, and three major APIs are provided to support single and multiple file uploads. Detailed explanations of both server and client implementation code are provided, along with methods for custom file naming and standardized routing to receive uploaded files, suitable for scenarios requiring integration of file upload functionality."
+keywords: ["GoFrame", "HTTP Client", "File Uploading", "Server API", "Form File", "GoFrame Framework", "Single File Upload", "Multiple File Upload", "File Path", "Upload Parameters"]
+---
+
 # HTTPClient - File Uploading
 
 `GoFrame` supports very convenient form file uploading functionality, and the HTTP client has encapsulated the upload functionality to simplify the calling of the upload feature significantly.
-
-**Warning**
-
+:::warning
 Note: The upload file size is affected by the `ClientMaxBodySize` configuration of `ghttp.Server`: [https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#ServerConfig](https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#ServerConfig). The default supported upload file size is `8MB`.
-
+:::
 ## Server
 
 On the server side, use the `Request` object to get the uploaded files:
@@ -190,4 +202,6 @@ If the server uses standardized routing, structured parameters can be used to re
 - The data type for receiving parameters uses `*ghttp.UploadFile`.
 - If the API documentation should also support file types, set `type` to `file` in the parameter tags.
 
-> Page: https://goframe.org/en/docs/web/http-client-file-uploading
+![](https://goframe.org/markdown/3146c1c8d37ca3745a3519f96361de6a.png)
+
+![](https://goframe.org/markdown/57f441f1e4666f73cc320a4e3d47f50b.png)

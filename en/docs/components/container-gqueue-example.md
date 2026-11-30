@@ -1,3 +1,17 @@
+---
+title: "Queue - Usage"
+url: "https://goframe.org/en/docs/components/container-gqueue-example"
+markdown_url: "https://goframe.org/en/docs/components/container-gqueue-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 队列类型-gqueue"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using the gqueue component in the GoFrame framework for basic queue operations, including enqueuing and dequeuing elements, obtaining queue length, and closing the queue. It demonstrates in detail managing queue elements through Push and Pop methods and shows the relationship between the queue and glist linked list to ensure efficient construction of concurrency-safe program logic under the GoFrame framework."
+keywords: ["GoFrame", "GoFrame framework", "queue", "gqueue", "gtimer", "Pop", "Push", "queue length", "queue close", "glist"]
+---
+
 # Queue - Usage
 
 ## Basic Usage
@@ -176,5 +190,3 @@ func main() {
 The underlying implementation of `gqueue` is based on the `glist` linked list, which provides dynamic size characteristics. Writing data when the queue is full or reading data when the queue is empty will result in blocking.
 
 `glist` is a concurrent-safe linked list and can behave like a normal list when the concurrent-safe feature is turned off, without encountering blocking during data storage and retrieval.
-
-> Page: https://goframe.org/en/docs/components/container-gqueue-example

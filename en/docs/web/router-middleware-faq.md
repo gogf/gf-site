@@ -1,8 +1,22 @@
+---
+title: "Middleware - FAQ"
+url: "https://goframe.org/en/docs/web/router-middleware-faq"
+markdown_url: "https://goframe.org/en/docs/web/router-middleware-faq.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Routing / 路由管理-中间件拦截器"
+published: "2024-11-24"
+updated: "2025-07-18"
+description: "Common issues and solutions for modifying request parameters and request Body through middleware when using the GoFrame framework to create websites. Special attention is given to the mechanism of custom parameter overriding and precautions when modifying the request Body to ensure correct handling of HTTP request information in middleware."
+keywords: ["GoFrame", "GoFrame framework", "Middleware", "Request parameters", "Parameter overriding", "Request Body", "Custom parameters", "Request modification", "ghttp.Request", "HTTP request"]
+---
+
 # Middleware - FAQ
 
 ## How to Modify Request Parameters through Middleware
 
-Before learning how to modify request parameters, please first understand some details about request parameter input: [Request 🔥](https://goframe.org/en/docs/web/request.md)
+Before learning how to modify request parameters, please first understand some details about request parameter input: [Request 🔥](https://goframe.org/en/docs/web/request)
 
 ### Custom Parameter Overriding
 
@@ -19,5 +33,3 @@ It's also possible to modify the original parameters in middleware by altering `
 A common issue when modifying `r.Body` through middleware is that `r.Body` can only be read once, and subsequent reads will not retrieve the data, which is by the design of the standard library `http.Request`. In the `GoFrame` framework's `ghttp.Request` object, continuous reading of the `Body` content is allowed using the framework's `ghttp.Request` `GetBody`, `GetBodyString` methods.
 
 However, if you directly read `r.Body` using the standard library's `http.Request` object within middleware, it is recommended to reassign `r.Body` or wrap and reassign it using `io.NopCloser` to facilitate further reading of `Body` content by subsequent middleware or processes.
-
-> Page: https://goframe.org/en/docs/web/router-middleware-faq

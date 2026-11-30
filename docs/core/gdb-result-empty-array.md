@@ -1,3 +1,17 @@
+---
+title: "ORM结果处理-空数组结构返回"
+url: "https://goframe.org/docs/core/gdb-result-empty-array"
+markdown_url: "https://goframe.org/docs/core/gdb-result-empty-array.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM结果处理"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架中处理ORM查询结果，当未查询到数据时，通过初始化空数组避免返回null值，从而增强与前端的友好交互。这种改进可以在数据需要展示于网页时，确保返回格式的预测性与稳定性。"
+keywords: ["GoFrame", "ORM", "Go语言", "数据库操作", "JSON编码", "前端开发", "数据处理", "后端开发", "空数组", "GoFrame框架"]
+---
+
 # ORM结果处理-空数组结构返回
 
 ## 痛点描述
@@ -89,5 +103,3 @@ func main() {
 <nil>
 {"Users":[]}
 ```
-
-> 页面: https://goframe.org/docs/core/gdb-result-empty-array

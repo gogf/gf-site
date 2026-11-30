@@ -1,13 +1,25 @@
+---
+title: "集合类型-方法介绍"
+url: "https://goframe.org/docs/components/container-gset-funcs"
+markdown_url: "https://goframe.org/docs/components/container-gset-funcs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 集合类型-gset"
+published: "2024-10-21"
+updated: "2026-01-26"
+description: "利用GoFrame库实现集合类型的基本操作方法，包括创建集合、新增元素、集合运算、元素检查与删除、集合迭代等多种功能，还提供了具体的代码示例以帮助理解和应用这些方法。"
+keywords: ["GoFrame", "集合类型", "StrSet", "方法介绍", "集合操作", "并发安全", "字符串集合", "代码示例", "元素操作", "集合函数"]
+---
+
 # 集合类型-方法介绍
 
-**提示**
-
+:::tip
 以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： [https://pkg.go.dev/github.com/gogf/gf/v2/container/gset](https://pkg.go.dev/github.com/gogf/gf/v2/container/gset)
-
-**提示**
-
+:::
+:::tip
 这里以 `StrSet` 类型介绍方法使用，其他集合类型的方法与此类似，不再赘述。
-
+:::
 ## `NewStrSet`
 
 - 说明： `NewStrSet` 创建并返回一个空的集合，其中包含没有重复字符串的数据。参数 `safe` 用于指定是否在并发安全中使用，默认情况下是 `false`。
@@ -30,7 +42,6 @@ func ExampleNewStrSet() {
 }
 ```
 
-
 ## `NewStrSetFrom`
 
 - 说明： `NewStrSetFrom` 通过给定的数组创建集合集合。参数 `safe` 用于指定是否在并发安全中使用，默认情况下是 `false`。
@@ -51,7 +62,6 @@ func ExampleNewStrSetFrom() {
       // [str1 str2 str3]
 }
 ```
-
 
 ## `Add`
 
@@ -77,7 +87,6 @@ func ExampleStrSet_Add() {
 }
 ```
 
-
 ## `AddIfNotExist`
 
 - 说明： `Addifnotexist` 检查集合中是否存在指定元素项 `item`，如果不存在则将 `item` 添加到集合中并返回 `true`，否则什么也不做并返回 `false`。
@@ -101,7 +110,6 @@ func ExampleStrSet_AddIfNotExist() {
       // false
 }
 ```
-
 
 ## `AddIfNotExistFunc`
 
@@ -129,7 +137,6 @@ func ExampleStrSet_AddIfNotExistFunc() {
 }
 ```
 
-
 ## `AddIfNotExistFuncLock`
 
 - 说明：`AddifnotExistFuncLock` 与 `AddIfNotExistFunc` 类似，不过当多个 `goroutine` 同时调用 `AddifnotExistFuncLock` 方法时，内部使用并发安全锁机制保证同时只能一个 `goroutine` 执行。该方法只有在创建集合时的 `safe` 参数设置 `true` 时有效，否则表现和方法一致 `AddIfNotExistFunc`。
@@ -156,7 +163,6 @@ func ExampleStrSet_AddIfNotExistFuncLock() {
 }
 ```
 
-
 ## `Clear`
 
 - 说明： `Clear` 删除集合的所有元素项。
@@ -180,7 +186,6 @@ func ExampleStrSet_Clear() {
       // 0
 }
 ```
-
 
 ## `Intersect`
 
@@ -206,7 +211,6 @@ func ExampleStrSet_Intersect() {
 }
 ```
 
-
 ## `Diff`
 
 - 说明： `Diff` 执行集合 `set` 与 `others` 差集操作，并返回一个新的集合 `newSet`。在 `newSet` 中的元素项存在于 `set` 但不存在于集合 `others`。注意，参数 `others` 可以指定多个集合参数。
@@ -228,7 +232,6 @@ func ExampleStrSet_Diff() {
       // [d]
 }
 ```
-
 
 ## `Union`
 
@@ -254,7 +257,6 @@ func ExampleStrSet_Union() {
 }
 ```
 
-
 ## `Complement`
 
 - 说明： `Complement` 执行 `set` 与 `full` 的补集操作，并返回一个新集合 `newSet`。
@@ -276,7 +278,6 @@ func ExampleStrSet_Complement() {
       // [str4 str5]
 }
 ```
-
 
 ## `Contains`
 
@@ -302,7 +303,6 @@ func ExampleStrSet_Contains() {
 }
 ```
 
-
 ## `ContainsI`
 
 - 说明：`ContainsI` 方法类似于 `Contains`，只是它不区分大小写比较大小。
@@ -326,7 +326,6 @@ func ExampleStrSet_ContainsI() {
       // true
 }
 ```
-
 
 ## `Equal`
 
@@ -355,7 +354,6 @@ func ExampleStrSet_Equal() {
 }
 ```
 
-
 ## `IsSubSetOf`
 
 - 说明： `IsSumSetOf` 检查当前集合 `set` 是否是指定集合 `other` 的子集。
@@ -379,7 +377,6 @@ func ExampleStrSet_IsSubsetOf() {
       // true
 }
 ```
-
 
 ## `Iterator`
 
@@ -409,7 +406,6 @@ func ExampleStrSet_Iterator() {
 }
 ```
 
-
 ## `Join`
 
 - 说明： `Join` 将集合中的元素项通过字符串 `glue` 拼接成新的字符串返回。
@@ -431,7 +427,6 @@ func ExampleStrSet_Join() {
       // b,c,d,a
 }
 ```
-
 
 ## `LockFunc`
 
@@ -459,7 +454,6 @@ func ExampleStrSet_LockFunc() {
 }
 ```
 
-
 ## `RLockFunc`
 
 - 说明： `RLockFunc` 仅在并发安全场景下有用，该方法通过读锁锁定集合 `set`，并执行回调方法 `f`。
@@ -483,7 +477,6 @@ func ExampleStrSet_RLockFunc() {
       // map[a:{} b:{} c:{} d:{}]
 }
 ```
-
 
 ## `Merge`
 
@@ -509,7 +502,6 @@ func ExampleStrSet_Merge() {
 }
 ```
 
-
 ## `Pop`
 
 - 说明： `Pop` 随机从集合中取出一个元素项。
@@ -532,7 +524,6 @@ func ExampleStrSet_Pop() {
       // a
 }
 ```
-
 
 ## `Pops`
 
@@ -559,7 +550,6 @@ func ExampleStrSet_Pops() {
 }
 ```
 
-
 ## `Remove`
 
 - 说明： `Remove` 从集合中删除指定的元素项 `item`。
@@ -583,7 +573,6 @@ func ExampleStrSet_Remove() {
 }
 ```
 
-
 ## `Size`
 
 - 说明： `Size` 返回集合的大小。
@@ -605,7 +594,6 @@ func ExampleStrSet_Size() {
       // 4
 }
 ```
-
 
 ## `Silce`
 
@@ -629,7 +617,6 @@ func ExampleStrSet_Slice() {
 }
 ```
 
-
 ## `String`
 
 - 说明： `String` 将集合按照字符串返回。
@@ -651,9 +638,7 @@ func ExampleStrSet_String() {
       // "a","b","c","d"
 }
 
-
 ```
-
 
 ## `Sum`
 
@@ -676,7 +661,6 @@ func ExampleStrSet_Sum() {
       // 10
 }
 ```
-
 
 ## `Walk`
 
@@ -707,7 +691,6 @@ func ExampleStrSet_Walk() {
       // [gf_user gf_user_detail]
 }
 ```
-
 
 ## `MarshalJSON`
 
@@ -740,7 +723,6 @@ func ExampleStrSet_MarshalJSON() {
 }
 ```
 
-
 ## `UnmarshalJSON`
 
 - 说明： `UnmarshalJSON` 实现了 `json.Unmarshal` 中的 `UnmarshalJSON` 接口。
@@ -769,7 +751,6 @@ func ExampleStrSet_UnmarshalJSON() {
 }
 ```
 
-
 ## `UnmarshalValue`
 
 - 说明：`UnfarshalValue` 实现 `goframe` 框架内部统一的设置接口，它通过一个 `interface{}` 类型的参数初始化当前对象，至于 `interface{}` 参数的使用逻辑由该接口实现方法决定。
@@ -797,5 +778,3 @@ func ExampleStrSet_UnmarshalValue() {
       // {1 john "99","98","100"}
 }
 ```
-
-> 页面: https://goframe.org/docs/components/container-gset-funcs

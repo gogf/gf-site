@@ -1,3 +1,17 @@
+---
+title: "SHA256 Algorithm-gsha256"
+url: "https://goframe.org/en/docs/components/crypto-gsha256"
+markdown_url: "https://goframe.org/en/docs/components/crypto-gsha256.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Cryptography"
+published: "2026-01-27"
+updated: "2026-01-27"
+description: "Using SHA256 algorithm for hash calculation in GoFrame framework. The gsha256 component provides complete SHA256 hash functionality, supporting hash calculation for strings, byte arrays, and files, as well as HMAC-SHA256 signature verification, suitable for data integrity verification, password storage, digital signatures and other scenarios."
+keywords: ["GoFrame", "GoFrame Framework", "SHA256 Algorithm", "Hash Calculation", "gsha256", "HMAC-SHA256", "Data Digest", "Cryptographic Hash", "Data Integrity"]
+---
+
 # SHA256 Algorithm-gsha256
 
 ## Basic Introduction
@@ -106,11 +120,11 @@ func main() {
     // Generate HMAC-SHA256 signature using key
     data := "Hello, GoFrame!"
     key := "my-secret-key"
-
+    
     // Generate HMAC signature
     signature := gsha256.MustEncryptHmac(data, key)
     fmt.Println("HMAC-SHA256 Signature:", signature)
-
+    
     // Verify signature (compare hash values)
     expectedSignature := gsha256.MustEncryptHmac(data, key)
     if signature == expectedSignature {
@@ -132,7 +146,7 @@ import (
 func main() {
     data := []byte("Hello, GoFrame!")
     key := []byte("my-secret-key")
-
+    
     // Generate byte-form HMAC signature
     signature := gsha256.MustEncryptHmacBytes(data, key)
     fmt.Printf("HMAC-SHA256 Signature: %x\n", signature)
@@ -156,22 +170,22 @@ import (
 func main() {
     // User password
     password := "myPassword123"
-
+    
     // Generate random salt
     salt := grand.S(16)
-
+    
     // Calculate hash of password+salt
     passwordHash := gsha256.Encrypt(password + salt)
-
+    
     fmt.Println("Salt:", salt)
     fmt.Println("Password Hash:", passwordHash)
-
+    
     // Store salt and passwordHash to database
-
+    
     // When verifying password
     inputPassword := "myPassword123"
     computedHash := gsha256.Encrypt(inputPassword + salt)
-
+    
     if computedHash == passwordHash {
         fmt.Println("Password is correct!")
     } else {
@@ -193,25 +207,25 @@ import (
 
 func main() {
     filePath := "/path/to/important/file.dat"
-
+    
     // Calculate hash of original file
     originalHash, err := gsha256.EncryptFile(filePath)
     if err != nil {
         panic(err)
     }
     fmt.Println("Original Hash:", originalHash)
-
+    
     // Save hash for subsequent verification
     gfile.PutContents(filePath+".sha256", originalHash)
-
+    
     // Later verify file integrity
     currentHash, err := gsha256.EncryptFile(filePath)
     if err != nil {
         panic(err)
     }
-
+    
     savedHash := gfile.GetContents(filePath + ".sha256")
-
+    
     if currentHash == savedHash {
         fmt.Println("File integrity verified!")
     } else {
@@ -241,18 +255,18 @@ func main() {
         "timestamp": "1609459200",
         "action":    "get_user_info",
     }
-
+    
     // API secret key
     apiSecret := "my-api-secret-key"
-
+    
     // Generate signature
     signature := generateSignature(params, apiSecret)
     fmt.Println("API Signature:", signature)
-
+    
     // Verify signature
     receivedSignature := signature // Get from request
     computedSignature := generateSignature(params, apiSecret)
-
+    
     if receivedSignature == computedSignature {
         fmt.Println("Signature is valid!")
     } else {
@@ -268,14 +282,14 @@ func generateSignature(params map[string]interface{}, secret string) string {
         keys = append(keys, k)
     }
     sort.Strings(keys)
-
+    
     // 2. Concatenate parameter string
     var parts []string
     for _, k := range keys {
         parts = append(parts, fmt.Sprintf("%s=%s", k, gconv.String(params[k])))
     }
     signString := strings.Join(parts, "&")
-
+    
     // 3. Generate signature using HMAC-SHA256
     return gsha256.MustEncryptHmac(signString, secret)
 }
@@ -294,7 +308,7 @@ import (
 func main() {
     // Deduplicate large amounts of data using hash values
     seen := make(map[string]bool)
-
+    
     data := []string{
         "data1",
         "data2",
@@ -302,20 +316,20 @@ func main() {
         "data3",
         "data2", // Duplicate
     }
-
+    
     var uniqueData []string
-
+    
     for _, item := range data {
         // Calculate hash of data
         hash := gsha256.Encrypt(item)
-
+        
         // Check if already exists
         if !seen[hash] {
             seen[hash] = true
             uniqueData = append(uniqueData, item)
         }
     }
-
+    
     fmt.Println("Unique Data:", uniqueData)
     // Output: Unique Data: [data1 data2 data3]
 }
@@ -353,5 +367,3 @@ Although `SHA-256` has strong collision resistance (the difficulty of finding tw
 | `SHA-1` | `160 bits` | Theoretically broken | Faster | Not recommended for security scenarios |
 | **`SHA-256`** | **`256 bits`** | **Secure** | **Medium** | **Recommended for most scenarios** |
 | `SHA-512` | `512 bits` | Very secure | Slightly slower | High security requirement scenarios |
-
-> Page: https://goframe.org/en/docs/components/crypto-gsha256

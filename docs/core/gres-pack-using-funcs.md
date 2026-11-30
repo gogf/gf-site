@@ -1,9 +1,22 @@
+---
+title: "资源管理-方法打包"
+url: "https://goframe.org/docs/core/gres-pack-using-funcs"
+markdown_url: "https://goframe.org/docs/core/gres-pack-using-funcs.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 资源管理"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "详细讲解如何通过`GoFrame`框架资源管理组件的方法实现自定义文件打包和解包功能。介绍`Pack*`和`Unpack*`方法可将文件打包为二进制文件或`Go`代码文件。讲解`Resource`对象实现资源管理、`File`对象实现文件操作、`ScanDir`和`ScanDirFile`方法实现目录扫描。通过完整示例演示如何自定义打包目录到加密的二进制文件，以及如何解密和解包资源文件，展示了使用`gaes`加密算法保护资源内容的实现方法。"
+keywords: ["GoFrame", "资源管理", "方法打包", "文件打包", "二进制文件", "加密解密", "Pack方法", "Unpack方法", "ScanDir", "ScanDirFile"]
+---
+
 # 资源管理-方法打包
 
-**提示**
-
+:::tip
 本章节的示例演示打包/解包的同时也演示了对数据的加密/解密。大部分业务项目其实并不需要加密/解密操作，因此直接使用工具打包即可。
-
+:::
 在上一章节我们介绍通过 `gf` 工具链进行文件/目录打包，并生成 `Go` 文件编译到可执行文件中。在本章节中，我们介绍资源管理中涉及到的方法，并通过一个打包/解包二进制资源文件的示例，介绍这些方法实现自定义的打包/解包功能。同时，我们也演示了如何通过自定义加解密来保护我们的资源文件内容。
 
 **接口文档：**
@@ -83,5 +96,3 @@ func main() {
 ```
 
 最后，我们使用 `gres.Dump()` 打印出添加成功的文件列表查看资源文件是否添加成功。
-
-> 页面: https://goframe.org/docs/core/gres-pack-using-funcs

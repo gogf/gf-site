@@ -1,9 +1,22 @@
+---
+title: "Time - Methods"
+url: "https://goframe.org/en/docs/components/os-gtime-funcs"
+markdown_url: "https://goframe.org/en/docs/components/os-gtime-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / OS & System / 时间管理-gtime"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Methods related to time management in the GoFrame framework, including how to create time objects, format time, set timezones, and obtain timestamps, among other functionalities, can help developers perform time operations and management more conveniently."
+keywords: ["Time Management", "GoFrame", "Time Object", "Time Format", "Timezone Setting", "Timestamp", "Time Operations", "Time Comparison", "Leap Year Judgment", "DateTime"]
+---
+
 # Time - Methods
 
-**Tip**
-
+:::tip
 The following list of common methods might be updated slower than new code features. For more methods and examples, please refer to the code documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/os/gtime](https://pkg.go.dev/github.com/gogf/gf/v2/os/gtime)
-
+:::
 ## `New`
 
 - Description: `New` creates and returns a `Time` object with the given parameters.
@@ -31,7 +44,6 @@ func ExampleNew() {
       // 2018-08-08 08:08:08
 ```
 
-
 ## `Now`
 
 - Description: `Now` creates and returns the current time object.
@@ -53,7 +65,6 @@ func ExampleNow() {
 }
 ```
 
-
 ## `Format`
 
 - Description: Format output time.
@@ -63,7 +74,7 @@ func ExampleNow() {
 func (t *Time) Format(format string) string
 ```
 
-- Example: Format output time. The complete time format can be referred to in [Time - Format](https://goframe.org/en/docs/components/os-gtime-format.md).
+- Example: Format output time. The complete time format can be referred to in [Time - Format](https://goframe.org/en/docs/components/os-gtime-format).
 
 ```go
 func ExampleTime_Format() {
@@ -85,7 +96,6 @@ func ExampleTime_Format() {
       // Wed Aug 8 8:08:08 CST 2018
 }
 ```
-
 
 ## `String`
 
@@ -111,7 +121,6 @@ func ExampleTime_String() {
       // string
 }
 ```
-
 
 ## `Timestamp`
 
@@ -144,7 +153,6 @@ func ExampleTime_Timestamp() {
 }
 ```
 
-
 ## `ToZone`
 
 - Description: Set timezone.
@@ -171,7 +179,6 @@ func ExampleTime_ToZone() {
 }
 ```
 
-
 ## `SetTimeZone`
 
 - Description: Set timezone.
@@ -196,7 +203,6 @@ func ExampleSetTimeZone() {
 }
 ```
 
-
 ## `StrToTime`
 
 - Description: Convert time string to time object.
@@ -217,7 +223,6 @@ func ExampleStrToTime() {
       // 2006-01-02 15:04:05
 }
 ```
-
 
 ## `Add`
 
@@ -242,7 +247,6 @@ func ExampleTime_Add() {
 }
 ```
 
-
 ## `StartOfDay`
 
 - Description: Return the start time object of today. Similar methods include `StartOfHalf/StartOfHour/StartOfMonth/StartOfMinute/StartOfQuarter`, etc.
@@ -265,7 +269,6 @@ func ExampleTime_StartOfDay() {
 }
 ```
 
-
 ## `EndOfDay`
 
 - Description: Return the end time object of today. Similar methods include `EndOfHalf/EndOfHour/EndOfMonth/EndOfMinute/EndOfQuarter`, etc.
@@ -287,7 +290,6 @@ func ExampleTime_EndOfDay() {
       // 2018-08-08 23:59:59
 }
 ```
-
 
 ## `Month`
 
@@ -312,7 +314,6 @@ func ExampleTime_Month() {
 }
 ```
 
-
 ## `Second`
 
 - Description: Return the number of seconds in the current minute. For example, 10:10:08 corresponds to 8 seconds.
@@ -336,7 +337,6 @@ func ExampleTime_Second() {
 }
 ```
 
-
 ## `IsZero`
 
 - Description: Check if the time equals `0001-01-01 00:00:00`. Note it does not represent the timestamp 0, which is `1970-01-01 08:00:00`.
@@ -358,7 +358,6 @@ func ExampleTime_IsZero() {
       // true
 }
 ```
-
 
 ## `AddDate`
 
@@ -388,7 +387,6 @@ func ExampleTime_AddDate() {
 }
 ```
 
-
 ## `Equal`
 
 - Description: Check if two time objects are equal.
@@ -411,7 +409,6 @@ func ExampleTime_Equal() {
       // true
 }
 ```
-
 
 ## `Before`
 
@@ -436,7 +433,6 @@ func ExampleTime_Before() {
 }
 ```
 
-
 ## `After`
 
 - Description: Determine the order of two time objects.
@@ -460,7 +456,6 @@ func ExampleTime_After() {
 }
 ```
 
-
 ## `Layout`
 
 - Description: Format output time.
@@ -482,7 +477,6 @@ func ExampleTime_Layout() {
       // 2018-08-08
 }
 ```
-
 
 ## `IsLeapYear`
 
@@ -506,7 +500,6 @@ func ExampleTime_IsLeapYear() {
 }
 ```
 
-
 ## `Date`
 
 - Description: Get the date.
@@ -526,7 +519,6 @@ func ExampleDate() {
       // 2006-01-02
 }
 ```
-
 
 ## `Datetime`
 
@@ -548,7 +540,6 @@ func ExampleDatetime() {
 }
 ```
 
-
 ## `ISO8601`
 
 - Description: Return time in ISO8601 format.
@@ -569,7 +560,6 @@ func ExampleISO8601() {
 }
 ```
 
-
 ## `RFC822`
 
 - Description: Return time in RFC822 format.
@@ -589,7 +579,6 @@ func ExampleRFC822() {
       // Mon, 02 Jan 06 15:04 MST
 }
 ```
-
 
 ## `StrToTimeFormat`
 
@@ -612,7 +601,6 @@ func ExampleStrToTimeFormat() {
 }
 ```
 
-
 ## `StrToTimeLayout`
 
 - Description: `StrToTimeLayout` returns time object based on the input time string and format.
@@ -633,7 +621,6 @@ func ExampleStrToTimeLayout() {
       // 2018-08-08 00:00:00
 }
 ```
-
 
 ## `MarshalJSON`
 
@@ -663,7 +650,6 @@ func ExampleTime_MarshalJSON() {
 }
 ```
 
-
 ## `UnmarshalJSON`
 
 - Description: `UnmarshalJSON` overrides the method in `json.Unmarshal`.
@@ -692,7 +678,6 @@ func ExampleTime_MarshalJSON() {
 }
 ```
 
-
 ## `WeekOfYear`
 
 - Description: `WeekOfYear` returns the current week number of the year, starting from 1. Similar methods include `DayOfYear/DaysInMonth`.
@@ -714,5 +699,3 @@ func ExampleTime_WeeksOfYear() {
       // 2
 }D
 ```
-
-> Page: https://goframe.org/en/docs/components/os-gtime-funcs

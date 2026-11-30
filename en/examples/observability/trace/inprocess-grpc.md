@@ -1,4 +1,18 @@
-# In-Process Service (gRPC Exporter)
+---
+title: "In-Process Service (gRPC Exporter)"
+url: "https://goframe.org/en/examples/observability/trace/inprocess-grpc"
+markdown_url: "https://goframe.org/en/examples/observability/trace/inprocess-grpc.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / observability / trace / inprocess-grpc"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates distributed tracing implementation in single-process applications using GoFrame with high-performance gRPC-based OpenTelemetry exporter. This example showcases in-process function call tracing with gRPC OTLP exporter configuration, span creation and management for internal operations, trace context propagation within a single process, efficient gRPC-based trace data export to OpenTelemetry collectors, parent-child span relationships for nested function calls, and high-throughput trace data transmission. Features include high-performance gRPC exporter setup, automatic span instrumentation, streaming trace export, efficient binary serialization, production-grade performance, and enterprise-ready patterns. Ideal for high-volume trace data generation, performance-critical applications, production monitoring systems, applications requiring efficient trace export, and building scalable observability solutions."
+keywords: ["trace", "inprocess", "grpc", "goframe", "otlp-grpc"]
+---
+
+# Tracing - In-Process Service (gRPC Exporter)
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/trace/inprocess-grpc
 
@@ -139,5 +153,3 @@ For user ID 100:
 For non-existent user IDs:
 ```go
 {}
-
-> Page: https://goframe.org/en/examples/observability/trace/inprocess-grpc

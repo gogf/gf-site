@@ -1,3 +1,17 @@
+---
+title: "Safe Type - Usage"
+url: "https://goframe.org/en/docs/components/container-gtype-example"
+markdown_url: "https://goframe.org/en/docs/components/container-gtype-example.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 安全类型-gtype"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Implement concurrent safe basic type operations using the gtype module in the GoFrame framework. The example code demonstrates how to create and operate on thread-safe basic types, such as increment and decrement operations on integer types, as well as JSON serialization and deserialization functions of gtype container types, helping developers manage data conveniently."
+keywords: ["GoFrame", "GoFrame framework", "gtype", "concurrent safety", "JSON serialization", "Go language", "basic usage", "thread safety", "container type", "data manipulation"]
+---
+
 # Safe Type - Usage
 
 The use of `gtype` concurrent safe basic types is very simple, often similar to the following methods (taking the `gtype.Int` type as an example):
@@ -110,5 +124,3 @@ After execution, the output result:
 ```
 {1 john [100,99,98]}
 ```
-
-> Page: https://goframe.org/en/docs/components/container-gtype-example

@@ -1,3 +1,17 @@
+---
+title: "Consul"
+url: "https://goframe.org/en/examples/config/consul"
+markdown_url: "https://goframe.org/en/examples/config/consul.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / config / consul"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates comprehensive integration of HashiCorp Consul configuration center with GoFrame applications for distributed configuration management. This example showcases Consul client setup and initialization, configuration adapter implementation for GoFrame's config component, dynamic configuration loading and parsing, real-time configuration watch and updates, error handling and logging mechanisms, and secure configuration value retrieval. Features include distributed configuration management through Consul KV store, support for multiple data centers and namespaces, automatic configuration synchronization, health checks and service discovery integration, type-safe configuration access, and production-ready error handling. Perfect for building cloud-native microservices requiring distributed configuration management, service mesh integration, and consistent configuration across multiple instances."
+keywords: ["config", "consul", "goframe"]
+---
+
 # Consul
 
 ## `Consul` Configuration Center Example
@@ -122,5 +136,3 @@ The example showcases the following features:
 - The client supports secure connections via HTTPS
 - ACL tokens can be used for secure access
 - Configuration paths can be customized based on needs
-
-> Page: https://goframe.org/en/examples/config/consul

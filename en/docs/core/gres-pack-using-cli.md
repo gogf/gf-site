@@ -1,6 +1,20 @@
+---
+title: "Resource - Packing With Tool"
+url: "https://goframe.org/en/docs/core/gres-pack-using-cli"
+markdown_url: "https://goframe.org/en/docs/core/gres-pack-using-cli.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Resource Management"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Use the gf command line tool in the GoFrame framework for resource packaging. The gf pack command can package the project's config, public, and template directories into Go files, and the generated files are automatically introduced into the project. The packed resource package is preferentially introduced in the boot package, and the packaged resource files are operated through the gres module. The gres.Dump() method can print the resource file list for easy management and debugging."
+keywords: ["GoFrame", "GoFrame framework", "gf command line tool", "resource packaging", "gres module", "Go file generation", "project directory structure", "resource management", "command line tool", "Goland IDE"]
+---
+
 # Resource - Packing With Tool
 
-We can package any files/directories using the `pack` command of the `gf` command line tool. For specific installation and usage of the `gf` command line tool, please refer to the [Resource Packing](https://goframe.org/en/docs/cli/pack.md) section. Since it is quite convenient to package using the command line tool, it is the recommended packaging method.
+We can package any files/directories using the `pack` command of the `gf` command line tool. For specific installation and usage of the `gf` command line tool, please refer to the [Resource Packing](https://goframe.org/en/docs/cli/pack) section. Since it is quite convenient to package using the command line tool, it is the recommended packaging method.
 
 ## `gf pack` Generates `Go` File
 
@@ -89,5 +103,3 @@ The `gres.Dump()` method can be used to print out all file lists in the current 
 ```
 
 Note that when using resource files in the resource manager, you need to strictly follow their paths for retrieval.
-
-> Page: https://goframe.org/en/docs/core/gres-pack-using-cli

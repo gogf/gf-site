@@ -1,3 +1,17 @@
+---
+title: "Standard Router - FAQ"
+url: "https://goframe.org/en/docs/web/router-registering-strict-router-faq"
+markdown_url: "https://goframe.org/en/docs/web/router-registering-strict-router-faq.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Routing / 路由管理-路由注册 / 路由注册-规范路由"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "How to support multiple HTTP Method submissions for the same API under the strict routing of the GoFrame framework. When designing RESTful APIs, each API should correspond to a specific HTTP Method, such as creating a user or retrieving a user list, etc. If multiple HTTP Methods need to be supported for an API, it can be set through Meta tags. Additionally, learn how to use type aliasing to return array forms for the Data field in the Response structure."
+keywords: ["GoFrame", "GoFrame Framework", "Strict Routing", "HTTP Method", "RESTful API", "API Design", "User API", "CRUD operations", "Meta Tags", "Response Structure"]
+---
+
 # Standard Router - FAQ
 
 ## How to support multiple `HTTP Method` submissions for the same API under strict routing
@@ -34,4 +48,4 @@ Source Code: [gf/example/httpserver/response-with-json-array](https://github.com
 
 Result Example:
 
-> Page: https://goframe.org/en/docs/web/router-registering-strict-router-faq
+![](https://goframe.org/markdown/ad6f068521ad869d5b9c9f4be3f44681.png)

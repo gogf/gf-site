@@ -1,4 +1,18 @@
-# File
+---
+title: "File"
+url: "https://goframe.org/examples/registry/file"
+markdown_url: "https://goframe.org/examples/registry/file.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / registry / file"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "演示在GoFrame框架中实现基于文件系统的服务注册与发现机制。本示例展示了如何使用本地文件系统作为轻量级注册中心，支持服务自动注册、服务列表查询、服务实例管理、配置文件存储、以及无需外部依赖的简单部署。主要功能包括:本地文件存储服务信息、JSON/YAML格式服务描述、自动文件监听和刷新、多实例注册管理、简单的配置管理、零外部依赖部署。适合开发环境快速测试、单机或小型应用部署、学习和演示注册中心概念、离线环境的服务管理、以及不需要复杂注册中心的简单应用场景。"
+keywords: ["注册中心", "文件", "服务发现", "goframe"]
+---
+
+# 注册中心 - 文件系统集成
 
 Github Source: https://github.com/gogf/examples/tree/main/registry/file
 
@@ -81,5 +95,3 @@ Github Source: https://github.com/gogf/examples/tree/main/registry/file
 2. 适合开发和测试环境，不建议用于生产环境
 3. 服务信息存储在本地文件系统，需要确保读写权限
 4. 支持基本的服务发现和负载均衡功能
-
-> 页面: https://goframe.org/examples/registry/file

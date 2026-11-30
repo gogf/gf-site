@@ -1,3 +1,17 @@
+---
+title: "Template Engine"
+url: "https://goframe.org/en/docs/core/gview"
+markdown_url: "https://goframe.org/en/docs/core/gview.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Template Engine"
+published: "2024-11-24"
+updated: "2024-11-27"
+description: "GoFrame framework's template engine offers simple, easy-to-use, and powerful features, supporting multiple template directory searches, layout template design, and automatic updates of template files, among others. Through the gview module, general view management is implemented, supporting singleton pattern for template objects and the use of view object managers, facilitating configuration of template directories and rendering of template variables and functions."
+keywords: ["GoFrame", "GoFrame Framework", "Template Engine", "gview", "Template Management", "Cache Mechanism", "Auto-detect Updates", "Template Directory", "Template Variables", "Template Functions"]
+---
+
 # Template Engine
 
 ## Features of the Template Engine
@@ -31,9 +45,9 @@ Brief Explanation:
 6. `Parse/ParseContent` is used to parse template files/content, allowing for temporary template variables and template functions to be given during parsing;
 7. `SetDelimiters` is used to set the template parsing delimiters of the template engine object, defaulting to `{{ }}` (conflicts with the `vuejs` front-end framework);
 
-**Warning**
-
+:::warning
 Note: Starting with `goframe v1.16`, all template parsing methods have an additional first input parameter which is the `Context`.
+:::
 
 ### Example 1: Parsing a Template File
 
@@ -187,14 +201,12 @@ The template engine uses a carefully designed **cache mechanism**. When a templa
 
 ## Documentation
 
-Child pages:
+## Directory Index
 
-- [Template Engine - Configuration](https://goframe.org/en/docs/core/gview-config.md)
-- [Template Engine - Tags](https://goframe.org/en/docs/core/gview-tags.md)
-- [Template Engine - Variables](https://goframe.org/en/docs/core/gview-variable.md)
-- [Template Engine - Layout](https://goframe.org/en/docs/core/gview-layout.md)
-- [Template Engine - XSS](https://goframe.org/en/docs/core/gview-xss.md)
-- [Template Engine - Others](https://goframe.org/en/docs/core/gview-more.md)
-- [Template Engine - Funcs](https://goframe.org/en/docs/core/gview-funcs.md)
-
-> Page: https://goframe.org/en/docs/core/gview
+- **[Template Engine - Funcs](https://goframe.org/en/docs/core/gview-funcs.md)** (3 docs): Use the template engine and template functions in the GoFrame framework to implement dynamic templates and view…
+- [Template Engine - Configuration](https://goframe.org/en/docs/core/gview-config.md): The view component of the GoFrame framework is one of its cores, supporting convenient configuration management. This…
+- [Template Engine - Tags](https://goframe.org/en/docs/core/gview-tags.md): The basic usage of template engines and template tags in the GoFrame framework, including how to customize template…
+- [Template Engine - Variables](https://goframe.org/en/docs/core/gview-variable.md): How to use custom objects as template variables in the template engine, and access object properties and call methods…
+- [Template Engine - Layout](https://goframe.org/en/docs/core/gview-layout.md): The layout template layout method of the gview template engine in the GoFrame framework. gview supports two layout…
+- [Template Engine - XSS](https://goframe.org/en/docs/core/gview-xss.md): XSS handling when using the GoFrame framework's template engine. By default, output variables are not HTML encoded,…
+- [Template Engine - Others](https://goframe.org/en/docs/core/gview-more.md): Using different features of the template engine in the GoFrame framework, including support for I18N features and…

@@ -1,8 +1,22 @@
+---
+title: "Data Validation - Error Msg"
+url: "https://goframe.org/en/docs/core/gvalid-custom-validating-message"
+markdown_url: "https://goframe.org/en/docs/core/gvalid-custom-validating-message.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Data Validation"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "When using the data validation component of the GoFrame framework, customize error messages and support the i18n internationalization feature. By combining with the i18n component, you can easily set error messages in different languages. The document explains in detail how to configure i18n files in English and Chinese, and how to set the error message language through middleware, helping developers to handle internationalization more efficiently."
+keywords: ["Data Validation", "Custom Error", "GoFrame", "GoFrame Framework", "i18n", "Internationalization", "Validation Message", "Chinese Error Message", "English Error Message", "Error Message Configuration"]
+---
+
 # Data Validation - Error Msg
 
 The data validation component supports the `i18n` feature, implemented internally using the unified `i18n` component of the `goframe` framework. By default, it uses the default `i18n` singleton object, i.e., the `g.I18n()` object.
 
-Before further use, please refer to the chapter on configuring and using the `i18n` internationalization feature: [I18N](https://goframe.org/en/docs/core/gi18n.md)
+Before further use, please refer to the chapter on configuring and using the `i18n` internationalization feature: [I18N](https://goframe.org/en/docs/core/gi18n)
 
 ## Configuration Example
 
@@ -23,11 +37,9 @@ When the corresponding rule's error message cannot be found in `i18n`, it will u
 We set the error message `i18n` language for requests uniformly through middleware.
 
 ### Directory Structure
-
-**Warning**
-
+:::warning
 Pay attention to the project directory structure so that the default `g.i18n()` object can automatically read the configuration. A significant number of users stumble here.
-
+:::
 ```
 ├── main.go
 └── i18n
@@ -98,5 +110,3 @@ After execution, the terminal output:
 Please select user type
 请选择用户类型
 ```
-
-> Page: https://goframe.org/en/docs/core/gvalid-custom-validating-message

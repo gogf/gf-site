@@ -1,3 +1,17 @@
+---
+title: "服务配置-配置文件"
+url: "https://goframe.org/docs/web/server-config-file"
+markdown_url: "https://goframe.org/docs/web/server-config-file.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "WEB 服务开发"
+category: "WEB 服务开发 / 服务配置"
+published: "2024-10-21"
+updated: "2024-11-14"
+description: "使用GoFrame框架的Server对象进行服务配置，支持通过配置文件进行配置，包括地址、日志设置和上传限制等。详细说明了单例对象的配置获取方式、默认值以及多配置管理方法，帮助用户优化服务配置策略。"
+keywords: ["服务配置", "配置文件", "GoFrame", "Server对象", "单例", "http server", "上传限制", "日志配置", "配置文件示例", "ServerConfig"]
+---
+
 # 服务配置-配置文件
 
 `Server` 对象支持通过配置文件进行便捷的配置。支持的配置选项以及配置说明请查看接口文档说明，文档中有详细说明，以下章节不会对配置选项作介绍。
@@ -15,11 +29,9 @@ server:
 ```
 
 随后可以使用 `g.Server()` 获取默认的单例对象时自动获取并设置该配置。
-
-**注意**
-
+:::warning
 在没有配置 `address` 的情况下， `http server` 将会使用本地网卡的所有 `ip` 地址加上 **随机空闲端口** 来启动（默认配置 `:0`）。如果想要指定 `ip` 但是使用随机空闲端口启动 `http server`，可以使用 `ip:0` 的格式来配置 `address`，例如： `192.168.1.1:0, 10.0.1.1:0`。
-
+:::
 ## 示例2，多个配置项
 
 多个 `Server` 的配置示例：
@@ -84,11 +96,9 @@ server:
     session_MaxAge:   "24h"
     DumpRouterMap:    false
 ```
-
-**提示**
-
+:::tip
 我们推荐配置文件中的配置项名称统一使用小驼峰的格式。
-
+:::
 ## 上传限制
 
 `Server` 对于客户端提交的数据是由大小限制的，主要有两个配置参数控制：
@@ -124,6 +134,4 @@ server:
         rotateCheckInterval:  "24h"
 ```
 
-关于其中 `logger` 项的详细介绍请参考 [日志组件-配置管理](https://goframe.org/docs/core/glog-config.md) 章节。
-
-> 页面: https://goframe.org/docs/web/server-config-file
+关于其中 `logger` 项的详细介绍请参考 [日志组件-配置管理](https://goframe.org/docs/core/glog-config) 章节。

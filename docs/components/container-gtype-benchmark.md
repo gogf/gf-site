@@ -1,3 +1,17 @@
+---
+title: "安全类型-性能测试"
+url: "https://goframe.org/docs/components/container-gtype-benchmark"
+markdown_url: "https://goframe.org/docs/components/container-gtype-benchmark.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 安全类型-gtype"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "展示了GoFrame框架中gtype包的安全类型性能基准测试结果，通过详细测试数据对比，分析不同数据类型的方法执行效率，为Go语言的开发者提供参考，提高并发编程中的数据处理能力。"
+keywords: ["GoFrame", "GoFrame框架", "基准测试", "性能测试", "安全类型", "并发编程", "数据类型", "Go语言", "代码优化", "测试结果"]
+---
+
 # 安全类型-性能测试
 
 基准测试结果如下：
@@ -38,5 +52,3 @@ BenchmarkAtomicValue_Load-4   2000000000          0.73 ns/op        0 B/op      
 PASS
 ok   github.com/gogf/gf/v2/container/gtype 49.454s
 ```
-
-> 页面: https://goframe.org/docs/components/container-gtype-benchmark

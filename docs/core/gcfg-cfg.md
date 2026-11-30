@@ -1,3 +1,17 @@
+---
+title: "配置管理-配置对象"
+url: "https://goframe.org/docs/core/gcfg-cfg"
+markdown_url: "https://goframe.org/docs/core/gcfg-cfg.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 配置管理"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "介绍`GoFrame`框架中配置管理对象的获取和使用方法，通过`g.Cfg()`和`gcfg.Instance()`方法以单例模式获取全局配置对象。讲解配置文件的层级访问方式、自动检索特性，以及如何根据单例名称自动检索对应配置文件，支持多配置文件场景下的便捷使用。"
+keywords: ["GoFrame", "配置管理", "全局配置", "单例模式", "g.Cfg", "gcfg.Instance", "MySQL数据库", "配置读取", "自动检索", "模板引擎"]
+---
+
 # 配置管理-配置对象
 
 我们推荐使用单例模式获取配置管理对象。我们可以方便地通过`g.Cfg()`获取默认的全局配置管理对象。同时，我们也可以通过`gcfg.Instance`包方法获取配置管理对象单例。
@@ -72,5 +86,3 @@ func main() {
 单例对象在创建时会按照文件后缀 `toml/yaml/yml/json/ini/xml/properties` 自动检索配置文件。默认情况下会自动检索配置文件 `config.toml/yaml/yml/json/ini/xml/properties` 并缓存，配置文件在外部被修改时将会自动刷新缓存。
 
 为方便多文件场景下的配置文件调用，简便使用并提高开发效率，单例对象在创建时将会自动使用 **单例名称** 进行文件检索。例如： `g.Cfg("redis")` 获取到的单例对象将默认会自动检索 `redis.toml/yaml/yml/json/ini/xml/properties`，如果检索成功那么将该文件加载到内存缓存中，下一次将会直接从内存中读取；当该文件不存在时，则使用默认的配置文件（ `config.toml`）。
-
-> 页面: https://goframe.org/docs/core/gcfg-cfg

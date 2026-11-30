@@ -1,3 +1,17 @@
+---
+title: "Logging - Flags"
+url: "https://goframe.org/en/docs/core/glog-flags"
+markdown_url: "https://goframe.org/en/docs/core/glog-flags.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Logging"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Flags feature of the log component in the GoFrame framework, explaining how to control additional log output features through different constant combinations, including asynchronous output, call line number information printing, and various time format selections. These features enable developers to achieve more flexible logging and debugging."
+keywords: ["GoFrame", "GoFrame Framework", "glog", "Log Component", "Flags Feature", "Asynchronous Log Output", "Line Number Information", "Time Format", "Date and Time", "Milliseconds"]
+---
+
 # Logging - Flags
 
 `flags` are used to control the additional feature switches of the log component. These properties are controlled by combining constants, including:
@@ -45,5 +59,3 @@ PS C:\hailaz\test> go run .\main.go
 2022-01-05 16:05:35.109 C:/hailaz/test/main.go:17: standard time format and long line number
 
 ```
-
-> Page: https://goframe.org/en/docs/core/glog-flags

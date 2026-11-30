@@ -1,3 +1,17 @@
+---
+title: "Response - Redirect"
+url: "https://goframe.org/en/docs/web/response-redirect"
+markdown_url: "https://goframe.org/en/docs/web/response-redirect.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Response Output"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using RedirectTo and RedirectBack methods in the GoFrame framework to implement page redirect functions. It realizes page-to-page redirection through Location Header, including redirecting to a specified address and returning to the previous page. This example demonstrates how to set up page redirection in a local service to help developers understand HTTP address handling and the application of the Referer Header."
+keywords: ["GoFrame", "GoFrame Framework", "Data Return", "Page Redirect", "RedirectTo", "RedirectBack", "Location Header", "Web Redirection", "HTTP Address", "Referer Header"]
+---
+
 # Response - Redirect
 
 We can achieve page-to-page redirection through `RedirectTo/RedirectBack`, which is implemented via `Location Header`. Relevant methods:
@@ -60,5 +74,3 @@ func main() {
 ```
 
 After running, we access [http://127.0.0.1:8199/page](http://127.0.0.1:8199/page) through the browser and click the `back` link on the page. You can observe that after clicking, the page redirects back.
-
-> Page: https://goframe.org/en/docs/web/response-redirect

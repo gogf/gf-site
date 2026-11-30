@@ -1,4 +1,18 @@
-# gRPC with Database
+---
+title: "gRPC with Database"
+url: "https://goframe.org/en/examples/observability/trace/grpc-with-db"
+markdown_url: "https://goframe.org/en/examples/observability/trace/grpc-with-db.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / observability / trace / grpc-with-db"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates comprehensive distributed tracing in gRPC services with database operations using GoFrame and OpenTelemetry. This example showcases end-to-end trace instrumentation from gRPC calls through database queries, automatic gRPC method and database operation tracing, trace context propagation in RPC communication, span relationships between service calls and database operations, service discovery integration with tracing, and performance monitoring for distributed systems. Features include full-stack gRPC trace visibility, automatic database query instrumentation, service mesh observability, distributed transaction tracking, cross-service trace correlation, and production-ready patterns. Ideal for monitoring microservices architecture performance, debugging distributed gRPC systems, optimizing database query performance, ensuring observability in service mesh environments, and building enterprise monitoring solutions."
+keywords: ["trace", "grpc", "database", "opentelemetry", "goframe"]
+---
+
+# Tracing - gRPC with Database
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/trace/grpc-with-db
 
@@ -100,7 +114,7 @@ The example showcases the following features:
    ```bash
    # For macOS
    brew install protobuf
-
+   
    # Install protoc-gen-go and protoc-gen-go-grpc
    go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
    go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
@@ -184,5 +198,3 @@ The example demonstrates:
    - Check if protobuf files are generated correctly
    - Verify service registration in `etcd`
    - Ensure server is listening on correct port
-
-> Page: https://goframe.org/en/examples/observability/trace/grpc-with-db

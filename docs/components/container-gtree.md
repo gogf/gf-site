@@ -1,3 +1,17 @@
+---
+title: "树形类型-gtree"
+url: "https://goframe.org/docs/components/container-gtree"
+markdown_url: "https://goframe.org/docs/components/container-gtree.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 数据结构 / 树形类型-gtree"
+published: "2024-10-21"
+updated: "2026-01-27"
+description: "该文档介绍了GoFrame框架提供的树形容器组件，包括RedBlackTree、AVLTree和BTree等数据结构。树形容器支持并发安全和有序遍历，适合处理大数据量的存储需求。通过GoFrame框架，开发者可以高效地实现关联数组、排序键值对和大数据量内存CRUD等场景。"
+keywords: ["GoFrame", "树形容器", "gtree", "并发安全", "红黑树", "AVL树", "BTree", "排序", "大数据处理", "数据结构"]
+---
+
 # 树形类型-gtree
 
 ## 基本介绍
@@ -51,9 +65,9 @@ func ComparatorUint8(a, b interface{}) int
 
 ## 泛型支持
 
-**提示**
-
+:::tip
 版本要求：`v2.10.0`
+:::
 
 从 `v2.10.0` 版本开始，`gtree` 提供了泛型版本的树形容器，包括 `RedBlackKVTree[K, V]`、`AVLKVTree[K, V]` 和 `BKVTree[K, V]`，提供类型安全的键值对操作。
 
@@ -97,9 +111,9 @@ value, _ := tree.Get(1) // value 直接是 string 类型，编译时检查
 
 ### NilChecker 支持
 
-**提示**
-
+:::tip
 `NilChecker` 是一个可选参数，并非必须提供。它主要用于解决`typed nil`问题，并提供更好的`nil`判断性能。在默认情况下，组件使用**反射**来判断数据是否为`nil`。
+:::
 
 对于指针、接口等类型，可以使用 `WithChecker` 方法自定义`nil`检查逻辑：
 
@@ -141,9 +155,7 @@ bTree := gtree.NewBKVTree[int, string](3, gutil.ComparatorInt) // 3 是阶数
 
 ## 相关文档
 
-子页面：
+## 目录导航
 
-- [树形类型-基本使用](https://goframe.org/docs/components/container-gtree-example.md)
-- [树形类型-方法介绍](https://goframe.org/docs/components/container-gtree-funcs.md)
-
-> 页面: https://goframe.org/docs/components/container-gtree
+- [树形类型-基本使用](https://goframe.org/docs/components/container-gtree-example.md)：在GoFrame框架中使用树形类型的数据结构进行基本操作。通过示例代码展示了如何创建和操作RedBlackTree和AVL树，包括节点的添加、删除和遍历等功能，使开发者能够轻松实现高效的数据存储和查找。
+- [树形类型-方法介绍](https://goframe.org/docs/components/container-gtree-funcs.md)：GoFrame框架中树形结构的多种操作方法，包括NewBTree、Clone、Set、Get等，详细的示例展示了如何使用这些方法进行节点的添加、查找、删除等操作，同时支持并发安全的设置，用户可以通过本文档快速掌握树形结构的使用技巧。

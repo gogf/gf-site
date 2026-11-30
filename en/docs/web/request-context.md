@@ -1,3 +1,17 @@
+---
+title: "Request - Context"
+url: "https://goframe.org/en/docs/web/request-context"
+markdown_url: "https://goframe.org/en/docs/web/request-context.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Web Server"
+category: "Web Server / Request Input"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Using the Context object in the GoFrame framework to handle context variable sharing in the request process. By providing necessary methods, developers can set custom variables at the beginning of a request and access them during subsequent processing. Additionally, this article includes example code and detailed steps on integrating third-party components to enhance functionality."
+keywords: ["GoFrame", "GoFrame framework", "request context", "Context object", "context variable", "middleware", "routing service", "module method", "context.Context API", "Golang"]
+---
+
 # Request - Context
 
 ## Introduction
@@ -103,5 +117,3 @@ After execution, access [http://127.0.0.1:8199/](http://127.0.0.1:8199/), and th
 ```text
 HBm876TFCde435Tgf
 ```
-
-> Page: https://goframe.org/en/docs/web/request-context

@@ -1,13 +1,25 @@
+---
+title: "Redis - Conn"
+url: "https://goframe.org/en/docs/components/contrib-nosql-redis-conn"
+markdown_url: "https://goframe.org/en/docs/components/contrib-nosql-redis-conn.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / NoSQL Redis"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Use the Conn object of Redis in the GoFrame framework for long connection operations, such as publish/subscribe functions. Obtain the connection object through a connection pool for operations, while paying attention to connection object timeout issues and closure operations after use. The example code demonstrates implementing the publish/subscribe pattern through Conn, with the program printing data obtained from the Redis Server on the terminal."
+keywords: ["GoFrame", "GoFrame Framework", "Redis", "Conn Object", "Publish/Subscribe", "Connection Pool", "Long Connection", "Connection Timeout", "Subscription Mode", "Publish Mode"]
+---
+
 # Redis - Conn
 
 ## `Conn` Object
 
 If you need to implement long connection operations with `Redis` (such as publish/subscribe), you can use the `Conn` method to obtain a connection object from the connection pool, and then use that connection object for operations. It's important to note that when the connection object is no longer in use, it should be explicitly closed by calling the `Close` method (returned to the connection pool).
-
-**Warning**
-
+:::warning
 Since the `Conn` is a connection object, be aware that it is subject to connection timeout limits, which relate to server configuration.
-
+:::
 ## Publish/Subscribe
 
 You can implement the publish/subscribe pattern through `Redis`'s `Conn`.
@@ -60,5 +72,3 @@ The program terminal will then immediately print the data obtained from the `Red
 
 ```test
 ```
-
-> Page: https://goframe.org/en/docs/components/contrib-nosql-redis-conn

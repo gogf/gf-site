@@ -1,4 +1,18 @@
-# MongoDB
+---
+title: "MongoDB"
+url: "https://goframe.org/examples/nosql/mongodb"
+markdown_url: "https://goframe.org/examples/nosql/mongodb.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / nosql / mongodb"
+published: "2025-01-24"
+updated: "2026-02-11"
+description: "演示在GoFrame中全面集成MongoDB用于基于文档的数据存储和检索。本示例展示了使用官方Go驱动的MongoDB连接设置和配置、文档的CRUD操作(创建、读取、更新、删除)、带有过滤器和投影的高级查询、用于数据分析的聚合管道使用、用于性能优化的索引创建和管理、用于数据一致性的事务支持、以及连接池配置。主要功能包括:自动连接管理、错误处理模式、在适用情况下与GoFrame的ORM概念集成、文档序列化/反序列化、分页支持、生产级数据库操作。非常适合构建需要灵活模式设计、面向文档的数据模型、复杂聚合、水平扩展性、以及在微服务架构中集成NoSQL数据库的应用程序。通过本示例可以学习如何在GoFrame中使用MongoDB、NoSQL数据库的最佳实践、以及构建灵活高性能的文档存储系统。"
+keywords: ["nosql", "mongodb", "database", "goframe"]
+---
+
+# GoFrame MongoDB 示例
 
 Github Source: https://github.com/gogf/examples/tree/main/nosql/mongodb
 
@@ -75,9 +89,6 @@ docker run --name mongo-test -p 27017:27017 -e MONGO_INITDB_ROOT_USERNAME=admin 
 go run main.go
 ```
 
-
 ## 更多参考
 
 更多 `MongoDB` 的使用方法请参考官方 `MongoDB` Go 驱动 [github.com/mongodb/mongo-go-driver](https://github.com/mongodb/mongo-go-driver)。
-
-> 页面: https://goframe.org/examples/nosql/mongodb

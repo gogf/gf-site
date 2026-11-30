@@ -1,4 +1,18 @@
-# HTTP Service
+---
+title: "HTTP Service"
+url: "https://goframe.org/en/examples/observability/trace/http"
+markdown_url: "https://goframe.org/en/examples/observability/trace/http.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Examples"
+category: "Examples / observability / trace / http"
+published: "2025-01-23"
+updated: "2026-02-11"
+description: "Demonstrates comprehensive distributed tracing implementation in HTTP services using GoFrame with OpenTelemetry integration. This example showcases HTTP request and response tracing with automatic instrumentation, trace context propagation across service boundaries, span creation and attribute management, trace data export to OpenTelemetry collectors, integration with GoFrame's HTTP server middleware, and visualization of distributed traces. Features include automatic HTTP trace instrumentation, context propagation headers, custom span attributes, parent-child span relationships, trace sampling configuration, and production-ready observability patterns. Ideal for implementing distributed tracing in microservices, monitoring HTTP service performance, debugging request flows, ensuring observability in cloud-native applications, and building production monitoring systems."
+keywords: ["trace", "http", "goframe"]
+---
+
+# Tracing - HTTP Service
 
 Github Source: https://github.com/gogf/examples/tree/main/observability/trace/http
 
@@ -105,5 +119,3 @@ The example demonstrates:
    - Verify `Jaeger` is running: `docker ps | grep jaeger`
    - Check `Jaeger` UI accessibility: http://localhost:16686
    - Ensure trace endpoint is correct in configuration
-
-> Page: https://goframe.org/en/examples/observability/trace/http

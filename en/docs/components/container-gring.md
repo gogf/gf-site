@@ -1,3 +1,17 @@
+---
+title: "Concurrency-Safe Ring-gring"
+url: "https://goframe.org/en/docs/components/container-gring"
+markdown_url: "https://goframe.org/en/docs/components/container-gring.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Components"
+category: "Components / Data Structures / 并发安全环-gring"
+published: "2024-11-24"
+updated: "2026-01-27"
+description: "The concurrency-safe ring gring in GoFrame framework, including basic features and use cases such as ring buffers and circular doubly linked lists. gring is used in low-level development scenarios like concurrency lock control and buffer control. It supports fixed-size ring structures where new values overwrite old ones when data exceeds capacity."
+keywords: ["Concurrency-Safe Ring", "GoFrame", "GoFrame Framework", "gring", "Ring Buffer", "Circular Linked List", "Concurrency Safety", "Ring", "Data Structure", "Buffer"]
+---
+
 # Concurrency-Safe Ring-gring
 
 ## Basic Introduction
@@ -18,15 +32,15 @@ import "github.com/gogf/gf/v2/container/gring"
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/container/gring](https://pkg.go.dev/github.com/gogf/gf/v2/container/gring)
 
-**Tip**
-
+:::tip
 `gring` supports chainable operations.
+:::
 
 ## Generic Support
 
-**Tip**
-
+:::tip
 Version requirement: `v2.10.0`
+:::
 
 Starting from `v2.10.0`, `gring` provides the generic type `TRing[T]`, offering type-safe ring queue operations.
 
@@ -45,15 +59,15 @@ import (
 func main() {
     // Create an integer ring with capacity 10
     r := gring.NewTRing[int](10)
-
+    
     // Add elements to the ring
     for i := 0; i < 5; i++ {
         r.Put(i)
     }
-
+    
     fmt.Println("Len:", r.Len()) // Output: Len: 5
     fmt.Println("Cap:", r.Cap()) // Output: Cap: 10
-
+    
     // Move to starting position and get value
     r.Move(-5)
     fmt.Println("Val:", r.Val()) // Output: Val: 0
@@ -95,7 +109,7 @@ type Player struct {
 func main() {
     // Create a player ring
     r := gring.NewTRing[*Player](10)
-
+    
     // Add players
     for i := 1; i <= 10; i++ {
         r.Put(&Player{
@@ -104,11 +118,11 @@ func main() {
             Alive:    true,
         })
     }
-
+    
     // Traverse all players in the ring
     r.Move(-10) // Move to starting position
     r.RLockIteratorNext(func(player *Player) bool {
-        fmt.Printf("Position: %d, Name: %s, Alive: %v\n",
+        fmt.Printf("Position: %d, Name: %s, Alive: %v\n", 
             player.Position, player.Name, player.Alive)
         return true
     })
@@ -129,9 +143,9 @@ import (
 func main() {
     // Create a concurrency-safe generic ring
     r := gring.NewTRing[int](10, true)
-
+    
     var wg sync.WaitGroup
-
+    
     // Concurrent writes
     for i := 0; i < 5; i++ {
         wg.Add(1)
@@ -140,9 +154,9 @@ func main() {
             r.Put(n * 10)
         }(i)
     }
-
+    
     wg.Wait()
-
+    
     fmt.Println("Len:", r.Len())
     fmt.Println("Values:", r.SliceNext())
 }
@@ -182,11 +196,11 @@ import (
 func main() {
     r := gring.NewTRing[string](5)
     words := []string{"GoFrame", "is", "awesome", "and", "powerful"}
-
+    
     for _, word := range words {
         r.Put(word)
     }
-
+    
     // Iterate forward - type-safe, no assertion needed
     r.Move(-5)
     r.RLockIteratorNext(func(word string) bool {
@@ -202,10 +216,3 @@ func main() {
 - Ring structure performs excellently in fixed-size buffer scenarios, avoiding frequent memory allocations
 - The generic version provides better type safety while maintaining the same performance
 - Recommended for use in scenarios requiring circular buffers, sliding windows, etc.
-
-Child pages:
-
-- [Concurrency-Safe Ring-Basic Usage](https://goframe.org/en/docs/components/container-gring-example.md)
-- [Concurrency-Safe Ring-Methods](https://goframe.org/en/docs/components/container-gring-funcs.md)
-
-> Page: https://goframe.org/en/docs/components/container-gring

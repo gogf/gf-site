@@ -1,3 +1,17 @@
+---
+title: "Command - Methods"
+url: "https://goframe.org/en/docs/core/gcmd-funcs"
+markdown_url: "https://goframe.org/en/docs/core/gcmd-funcs.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Command Line"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Basic functions of the gcmd component in the GoFrame framework, including how to retrieve command line arguments and options and their common methods. Examples demonstrate how to use the Init method to customize command line data, and how to utilize GetArg and GetOpt methods to retrieve command line arguments and options respectively. It details the implementation of argument retrieval and option retrieval, helping developers quickly master command management features in GoFrame."
+keywords: ["GoFrame", "GoFrame Framework", "Command Management", "gcmd Component", "Basic Methods", "Command Line Arguments", "Command Line Options", "Argument Retrieval", "Option Retrieval", "Custom Command Line"]
+---
+
 # Command - Methods
 
 The `gcmd` component provides commonly used basic package methods that allow you to directly retrieve command line arguments and options according to default parsing rules.
@@ -116,5 +130,3 @@ func ExampleGetOptWithEnv() {
     // Opt[gf.test]:YES
 }
 ```
-
-> Page: https://goframe.org/en/docs/core/gcmd-funcs

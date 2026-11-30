@@ -1,3 +1,17 @@
+---
+title: "ORM高级特性-调试模式"
+url: "https://goframe.org/docs/core/gdb-senior-debugging"
+markdown_url: "https://goframe.org/docs/core/gdb-senior-debugging.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 数据库ORM / ORM高级特性"
+published: "2024-10-21"
+updated: "2024-11-11"
+description: "在GoFrame框架中使用ORM高级特性的调试模式。在开发阶段，通过Debug配置文件配置项或SetDebug配置方式，可以开启调试模式，使数据库SQL操作语句以DEBUG级别输出到终端或日志文件中，便于开发者进行问题排查和性能优化。"
+keywords: ["GoFrame", "GoFrame框架", "ORM", "调试模式", "SQL", "日志", "数据库", "配置示例", "SetDebug", "Debug配置"]
+---
+
 # ORM高级特性-调试模式
 
 为便于开发阶段调试， `GoFrame ORM` 支持调试模式，可以通过 `Debug` 配置文件配置项或者 `SetDebug` 配置方式开启调试模式， 随后任何的数据库 `SQL` 操作语句都将会由内置的日志对象，以 `DEBUG` 级别输出到终端或者日志文件中。以下是一个开启了调试模式的配置示例：
@@ -20,5 +34,3 @@ database:
 2021-05-22 21:12:10.791 [DEBU] {38d45cbf2743db16f1062074f7473e5c} [  0 ms] [default] [rows:1  ] [txid:1] INSERT INTO `user`(`id`,`name`) VALUES(2,'smith')
 2021-05-22 21:12:10.792 [DEBU] {38d45cbf2743db16f1062074f7473e5c} [  1 ms] [default] [rows:0  ] [txid:1] COMMIT
 ```
-
-> 页面: https://goframe.org/docs/core/gdb-senior-debugging

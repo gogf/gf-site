@@ -1,3 +1,17 @@
+---
+title: "定时任务-表达式"
+url: "https://goframe.org/docs/components/os-gcron-pattern"
+markdown_url: "https://goframe.org/docs/components/os-gcron-pattern.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "组件列表"
+category: "组件列表 / 系统相关 / 定时任务-gcron"
+published: "2024-10-21"
+updated: "2024-11-13"
+description: "GoFrame框架中定时任务的cron表达式及其使用技巧。cron表达式由六个字段组成，可实现从秒到周的时间调度。讲解了特殊字符的意义及其在表达式中的应用，通过多种预定义格式和间隔配置，使任务调度更加灵活可靠。"
+keywords: ["GoFrame", "定时任务", "cron表达式", "Linux Crontab", "时间调度", "特殊字符", "时间间隔", "表达式示例", "预定义格式", "秒级定时"]
+---
+
 # 定时任务-表达式
 
 ## 基本介绍
@@ -22,11 +36,9 @@ Day           | 1-31            | * / , - ?
 Month         | 1-12 or JAN-DEC | * / , -
 Week          | 0-6 or SUN-SAT  | * / , - ?
 ```
-
-**注意**
-
+:::warning
 月份和星期字段值英文不区分大小写。 例如传递 `SUN`、 `Sun` 和 `sun` 同样被接受。
-
+:::
 ## 特殊字符
 
 #### 星号（ `*`）
@@ -78,11 +90,9 @@ Entry                  | Description                                | Equivalent
 其中 `duration` 是 `time.ParseDuration` 接受的字符串 （ [http://golang.org/pkg/time/#ParseDuration](http://golang.org/pkg/time/#ParseDuration)）。
 
 例如， `@every 1h30m10s` 将表示添加任务之后每隔 `1小时30分10秒` 执行。
-
-**注意**
-
+:::warning
 间隔不会考虑任务的执行开销时间。例如，如果一项工作需要 `3` 分钟才能执行完成，并且计划每隔 `5` 分钟运行一次，那么每次任务之间只有 `2` 分钟的空闲时间。
-
+:::
 ## 表达式示例
 
 | 表达式示例 | 表达式说明 |
@@ -101,5 +111,3 @@ Entry                  | Description                                | Equivalent
 所有开发语言级别 `6` 段式的 `cron pattern` 设计从实践上来说，由于底层定时器的不准确性，因此都是有一定的设计缺陷。由于 `cron pattern` 精确到秒级，当延 **迟达到了秒级**，那么任务可能会存在丢失情况。而当 `golang` 引擎调度比较慢的时候，那么延迟很容易达到秒级引发程序逻辑问题。
 
 考虑大部分的场景其实并不需要如此精准的定时任务粒度控制，因此从框架 `v2.7` 版本开始，我们对秒字段提供了忽略符号 `#`，用于将 `6` 段式的 `cron pattern` 转换为 `5` 段式的 `linux crontab pattern`，更加稳健。如果是秒级粒度的定时任务场景，请考虑使用 `gtimer` 定时器，但同时也需要注意，任何的定时器都是不准确的，不能完全依赖底层的系统时间。
-
-> 页面: https://goframe.org/docs/components/os-gcron-pattern

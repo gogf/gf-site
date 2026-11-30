@@ -1,3 +1,17 @@
+---
+title: "类型转换-性能测试"
+url: "https://goframe.org/docs/core/gconv-benchmark"
+markdown_url: "https://goframe.org/docs/core/gconv-benchmark.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "核心组件"
+category: "核心组件 / 类型转换"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "展示`GoFrame`框架`gconv`类型转换组件的性能基准测试结果。测试涵盖多种基本类型转换操作，包括`String`、`Int`系列、`Uint`系列、`Float`系列、`Time`、`Bytes`、切片类型等转换的性能表现。每个测试项显示了执行次数、每次操作耗时、内存分配大小和分配次数，为开发者使用`gconv`进行类型转换时提供性能参考和优化指导。"
+keywords: ["GoFrame", "类型转换", "性能测试", "基准测试", "gconv", "GoFrame框架", "基本类型转换", "Go语言", "优化", "性能"]
+---
+
 # 类型转换-性能测试
 
 基本类型转换性能基准测试：
@@ -29,5 +43,3 @@ BenchmarkInterfaces-4           20000000                66.6 ns/op            24
 PASS
 ok      command-line-arguments  35.356s
 ```
-
-> 页面: https://goframe.org/docs/core/gconv-benchmark

@@ -1,9 +1,22 @@
+---
+title: "Logging - Writer Interface"
+url: "https://goframe.org/en/docs/core/glog-writer"
+markdown_url: "https://goframe.org/en/docs/core/glog-writer.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Core Components"
+category: "Core Components / Logging"
+published: "2024-11-24"
+updated: "2024-11-25"
+description: "Use the Writer interface of the glog module in the GoFrame framework to customize log output. By implementing a custom Writer object, logs can be flexibly output to different targets such as files, standard output, and Graylog. Additionally, sample code is provided to demonstrate how to implement log HOOK functionality to promptly notify monitoring services of serious errors."
+keywords: ["GoFrame", "GoFrame Framework", "Log Component", "Writer Interface", "Custom Log Output", "Custom Writer", "glog Module", "Log HOOK", "Graylog", "Centralized Log Management"]
+---
+
 # Logging - Writer Interface
 
-**Tip**
-
-The `Writer` interface is the lowest-level `IO` writing interface. If your business needs to customize the log content printing, it is recommended to use the `Handler` feature. Refer to the section: [Logging - Handler](https://goframe.org/en/docs/core/glog-handler.md)
-
+:::tip
+The `Writer` interface is the lowest-level `IO` writing interface. If your business needs to customize the log content printing, it is recommended to use the `Handler` feature. Refer to the section: [Logging - Handler](https://goframe.org/en/docs/core/glog-handler)
+:::
 ## Custom `Writer` Interface
 
 The `glog` module implements log content printing for both standard output and file output. Of course, developers can also implement custom log content output by customizing the `io.Writer` interface. `io.Writer` is a content output interface provided by the standard library, defined as follows:
@@ -112,5 +125,3 @@ func main() {
     glog.Println(ctx, "test log")
 }
 ```
-
-> Page: https://goframe.org/en/docs/core/glog-writer

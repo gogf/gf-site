@@ -1,3 +1,17 @@
+---
+title: "Parameters Retrieving"
+url: "https://goframe.org/en/quick/request-input"
+markdown_url: "https://goframe.org/en/quick/request-input.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Quick Start"
+category: "Quick Start"
+published: "2024-11-24"
+updated: "2024-11-26"
+description: "Retrieve request parameters submitted by the client in a Web Server using the GoFrame framework, focusing on handling parameters submitted via HTTP methods like Query String, Form, and Body using the r.Get method. Learn how to handle default parameter values and automatic parameter type recognition. Detailed example code demonstrates receiving and processing parameters in GoFrame, and analyzes common issues, laying the foundation for structured processing of parameter objects in later sections."
+keywords: ["GoFrame", "GoFrame Framework", "Request Parameters", "HTTP Parameter Retrieval", "Web Server Development", "Query String", "HTTP Methods", "Parameter Handling", "ghttp", "Go Programming"]
+---
+
 # Parameters Retrieving
 
 Now that we've created a basic web server, let's learn how to handle client-submitted parameters. For simplicity, we'll focus on parameters passed via query strings.
@@ -45,7 +59,11 @@ It returns a `*gvar.Var` object - a versatile type provided by `GoFrame` that ca
 
 Let's test with parameters at http://127.0.0.1:8000/?name=john&age=18:
 
+![img.png](https://goframe.org/en/assets/images/img-0c2fc34c17e9ca5ab24ca490b332cc85.png)
+
 And without parameters at http://127.0.0.1:8000/:
+
+![alt text](https://goframe.org/en/assets/images/QQ_1730178667265-2756e74c7ed56021caad46f6071172b0.png)
 
 Notice how the default values kick in:
 - When `name` is missing, it defaults to "unknown"
@@ -62,5 +80,3 @@ While we've successfully handled parameters, there are some issues with this app
    - Parameter descriptions
 
 In the next section, we'll solve these problems by introducing structured parameter objects.
-
-> Page: https://goframe.org/en/quick/request-input

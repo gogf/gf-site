@@ -1,3 +1,17 @@
+---
+title: "服务负载均衡"
+url: "https://goframe.org/docs/micro-service/load-balance"
+markdown_url: "https://goframe.org/docs/micro-service/load-balance.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "微服务开发"
+category: "微服务开发"
+published: "2024-10-21"
+updated: "2026-02-11"
+description: "深入讲解GoFrame框架中客户端负载均衡组件gsel的使用方法和策略配置。详细介绍框架内置的四种负载均衡策略：LeastConnection（最小连接数）、Random（随机访问）、RoundRobin（轮询访问）和Weight（权重访问），阐述各策略的适用场景和特点。通过HTTP和gRPC两种协议的完整代码示例，演示如何在客户端配置和使用负载均衡策略，包括全局策略设置和请求级别策略选择。展示负载均衡在多服务端实例场景下的实际运行效果和请求分发机制，帮助开发者实现高可用、高性能的微服务架构。"
+keywords: ["负载均衡", "GoFrame", "gsel组件", "LeastConnection", "Random", "RoundRobin", "Weight", "HTTP服务", "gRPC服务", "自定义策略", "客户端负载均衡"]
+---
+
 # 服务负载均衡
 
 ## 基本介绍
@@ -234,5 +248,3 @@ $ go run client.go
 2023-03-15 19:50:57.286 [DEBU] {f8d09b2f6d954c17ccf33505dff1a4ea} Response: Hello World
 2023-03-15 19:50:57.287 [DEBU] {f0fab02f6d954c17cdf33505438b2c80} Response: Hello World
 ```
-
-> 页面: https://goframe.org/docs/micro-service/load-balance

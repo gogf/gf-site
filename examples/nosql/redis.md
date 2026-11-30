@@ -1,4 +1,18 @@
-# Redis
+---
+title: "Redis"
+url: "https://goframe.org/examples/nosql/redis"
+markdown_url: "https://goframe.org/examples/nosql/redis.md"
+locale: "zh-Hans"
+version: "2.10.x(Latest)"
+section: "示例项目"
+category: "示例项目 / nosql / redis"
+published: "2025-01-24"
+updated: "2026-02-11"
+description: "演示在GoFrame中全面集成Redis用于缓存、会话存储和数据持久化。本示例展示了使用GoFrame的redis组件进行Redis连接设置和配置、基本操作包括GET/SET/DEL、数据结构操作(字符串、哈希、列表、集合、有序集合)、TTL和过期管理、管道和事务支持、发布/订阅消息模式、以及连接池配置。主要功能包括:支持单机和集群模式、自动连接管理、错误处理和重试逻辑、与GoFrame缓存组件集成、序列化和反序列化助手、生产级模式。非常适合实现应用缓存、会话管理、限流、分布式锁、实时消息、以及在微服务架构中实现高性能数据存储。通过本示例可以学习如何在GoFrame中使用Redis、Redis数据结构的最佳实践、以及构建高性能缓存系统。"
+keywords: ["nosql", "redis", "cache", "database", "goframe"]
+---
+
+# GoFrame Redis 示例
 
 Github Source: https://github.com/gogf/examples/tree/main/nosql/redis
 
@@ -74,9 +88,6 @@ docker run --name redis-test -p 6379:6379 -d redis:latest redis-server --require
 go run main.go
 ```
 
-
 ## 更多参考
 
 更多 `Redis` 的使用方法请参考第三方组件 [github.com/redis/go-redis](https://github.com/redis/go-redis)。
-
-> 页面: https://goframe.org/examples/nosql/redis
