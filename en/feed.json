@@ -13,6 +13,40 @@
   ],
   "items": [
     {
+      "id": "https://goframe.org/en/articles/goframe-geo-ai-agent-guide",
+      "url": "https://goframe.org/en/articles/goframe-geo-ai-agent-guide",
+      "title": "GoFrame Official Website Now Supports GEO: Faster, Cleaner, and More Accurate Documentation for AI Agents",
+      "summary": "Feeding raw web pages to AI tools to look up GoFrame docs often brings noisy HTML, missing diagrams, or outdated APIs. goframe.org now fully supports GEO via llms.txt and clean .md mirrors so AI reads faster and more accurately with zero workflow changes.",
+      "date_published": "2026-11-30T00:00:00+08:00",
+      "date_modified": "2026-11-30T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GEO",
+        "Generative Engine Optimization",
+        "AI Agent",
+        "llms.txt",
+        "Markdown",
+        "JSON-LD",
+        "Mermaid",
+        "search-index.json",
+        "GoFrame Skills",
+        "Claude Code",
+        "Cursor",
+        "Codex",
+        "AI Coding",
+        "Documentation",
+        "Context Engineering"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/articles/goframe-geo-ai-agent-guide.md",
+      "_goframe_section": "Community",
+      "_goframe_category_path": [
+        "Community",
+        "社区投稿"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2402
+    },
+    {
       "id": "https://goframe.org/en/articles/goframe-hailaz-golang-tools-pr700",
       "url": "https://goframe.org/en/articles/goframe-hailaz-golang-tools-pr700",
       "title": "From a GoFrame Performance Question to an Official Go Toolchain Merge: Congratulations to Core Member hailaz on a Go Toolchain PR",
@@ -18549,7 +18583,7 @@
       "id": "https://goframe.org/en/docs/changelog",
       "url": "https://goframe.org/en/docs/changelog",
       "title": "Docs Changelog",
-      "summary": "- 11-27 10 add article celebrating GoFrame member hailaz's contribution to the official Go toolchain",
+      "summary": "- 11-30 17 add GEO support documentation and related images for improved AI integration",
       "tags": [
         "Documentation"
       ],
@@ -18559,7 +18593,7 @@
         "Documentation"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1701
+      "_goframe_estimated_tokens": 1688
     }
   ]
 }

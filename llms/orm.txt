@@ -2516,6 +2516,263 @@ n, err := m.Count()
 :::
 
 ================================================================================
+TITLE: ORM链式操作-写入保存
+URL: https://goframe.org/docs/core/gdb-chaining-insert-save
+MARKDOWN: https://goframe.org/docs/core/gdb-chaining-insert-save.md
+CATEGORY: 核心组件 / 数据库ORM / ORM链式操作
+PUBLISHED: 2024-10-21
+UPDATED: 2025-03-17
+KEYWORDS: ORM链式操作, 数据写入, GoFrame, Insert, Replace, Save, 数据库, 批量操作, SQL, RawSQL
+================================================================================
+
+## 常用方法
+
+### `Insert/Replace/Save`
+
+这几个链式操作方法用于数据的写入，并且支持自动的单条或者批量的数据写入，区别如下：
+
+1. `Insert`
+   
+    使用 `INSERT INTO` 语句进行数据库写入，如果写入的数据中存在主键或者唯一索引时，返回失败，否则写入一条新数据。
+
+2. `Replace`
+
+    使用 `REPLACE INTO` 语句进行数据库写入，如果写入的数据中存在主键或者唯一索引时，会删除原有的记录，必定会写入一条新记录。
+
+3. `Save`
+
+    使用 `INSERT INTO` 语句进行数据库写入，如果写入的数据中存在主键或者唯一索引时，更新原有数据，否则写入一条新数据。对于部分数据库，例如 `PgSQL, SQL server, Oracle` 可以使用 `OnConflict` 方法指定冲突键。
+
+    ```go
+    db.Model(table).Data(g.Map{
+        "id":          1,
+        "passport":    "p1",
+        "password":    "pw1",
+    }).OnConflict("id").Save()
+    ```
+
+> 在部分数据库类型中，并不支持 `Replace/Save` 方法，具体请参考 [链式操作](https://goframe.org/docs/core/gdb-chaining) 介绍章节。
+
+这几个方法需要结合 `Data` 方法使用，该方法用于传递数据参数，用于数据写入/更新等写操作。
+
+### `InsertIgnore`
+
+用于写入数据时如果写入的数据中存在主键或者唯一索引时，忽略错误继续执行写入。该方法定义如下：
+
+```go
+func (m *Model) InsertIgnore(data ...interface{}) (result sql.Result, err error)
+```
+
+### `InsertAndGetId`
+
+用于写入数据时并直接返回自增字段的 `ID`。该方法定义如下：
+
+```go
+func (m *Model) InsertAndGetId(data ...interface{}) (lastInsertId int64, err error)
+```
+
+### `OnDuplicate/OnDuplicateEx`
+
+`OnDuplicate/OnDuplicateEx` 方法需要结合 `Save` 方法一起使用，用于指定 `Save` 方法的更新/不更新字段，参数为字符串、字符串数组、 `Map`。例如：
+
+```go
+OnDuplicate("nickname, age")
+OnDuplicate("nickname", "age")
+OnDuplicate(g.Map{
+    "nickname": gdb.Raw("CONCAT('name_', VALUES(`nickname`))"),
+})
+OnDuplicate(g.Map{
+    "nickname": "passport",
+})
+```
+
+其中 `OnDuplicateEx` 用于排除指定忽略更新的字段，排除的字段需要在写入的数据集合中。
+
+#### 使用 `gdb.Counter` 实现字段自增
+
+在使用 `OnDuplicate` 方法时，可以结合 `gdb.Counter` 类型来实现字段的自增操作。`gdb.Counter` 类型包含两个属性：`Field` 和 `Value`，分别表示要自增的字段名和自增的值。
+
+```go
+_, err := db.Model("user").OnConflict("id").OnDuplicate(g.Map{
+    "count": gdb.Counter{Field: "count", Value: 1},       // count = count + 1
+    "amount": gdb.Counter{Field: "amount", Value: 9.99}, // amount = amount + 9.99
+}).Data(g.Map{
+    "id":       1,
+    "name":     "john",
+    "count":    0,
+    "amount":   0,
+}).Save()
+```
+
+上述示例中，当插入数据时遇到 `id` 冲突，会将现有记录的 `count` 字段值增加 `1`，将 `amount` 字段值增加 `9.99`。这在需要统计计数或累加金额等场景中非常有用。
+
+## 使用示例
+
+### 示例1，基本使用
+
+数据写入/保存方法需要结合 `Data` 方法使用，方法的参数类型可以为 `Map/Struct/Slice`：
+
+```go
+// INSERT INTO `user`(`name`) VALUES('john')
+g.Model("user").Data(g.Map{"name": "john"}).Insert()
+
+// INSERT IGNORE INTO `user`(`uid`,`name`) VALUES(10000,'john')
+g.Model("user").Data(g.Map{"uid": 10000, "name": "john"}).InsertIgnore()
+
+// REPLACE INTO `user`(`uid`,`name`) VALUES(10000,'john')
+g.Model("user").Data(g.Map{"uid": 10000, "name": "john"}).Replace()
+
+// INSERT INTO `user`(`uid`,`name`) VALUES(10001,'john') ON DUPLICATE KEY UPDATE `uid`=VALUES(`uid`),`name`=VALUES(`name`)
+g.Model("user").Data(g.Map{"uid": 10001, "name": "john"}).Save()
+```
+
+也可以不使用 `Data` 方法，而给写入/保存方法直接传递数据参数：
+
+```go
+g.Model("user").Insert(g.Map{"name": "john"})
+g.Model("user").Replace(g.Map{"uid": 10000, "name": "john"})
+g.Model("user").Save(g.Map{"uid": 10001, "name": "john"})
+```
+
+数据参数也常用 `struct` 类型，例如当表字段为 `uid/name/site` 时：
+
+```go
+type User struct {
+    Uid  int    `orm:"uid"`
+    Name string `orm:"name"`
+    Site string `orm:"site"`
+}
+user := &User{
+    Uid:  1,
+    Name: "john",
+    Site: "https://goframe.org",
+}
+// INSERT INTO `user`(`uid`,`name`,`site`) VALUES(1,'john','https://goframe.org')
+g.Model("user").Data(user).Insert()
+```
+
+### 示例2，数据批量写入
+
+通过给 `Data` 方法输入 `Slice` 数组类型的参数，用以实现批量写入。数组元素需要为 `Map` 或者 `Struct` 类型，以便于数据库组件自动获取字段信息并生成批量操作 `SQL`。
+
+```go
+// INSERT INTO `user`(`name`) VALUES('john_1'),('john_2'),('john_3')
+g.Model("user").Data(g.List{
+    {"name": "john_1"},
+    {"name": "john_2"},
+    {"name": "john_3"},
+}).Insert()
+```
+
+可以通过 `Batch` 方法指定批量操作中分批写入条数数量（默认是 `10`），以下示例将会被拆分为两条写入请求：
+
+```go
+// INSERT INTO `user`(`name`) VALUES('john_1'),('john_2')
+// INSERT INTO `user`(`name`) VALUES('john_3')
+g.Model("user").Data(g.List{
+    {"name": "john_1"},
+    {"name": "john_2"},
+    {"name": "john_3"},
+}).Batch(2).Insert()
+```
+
+### 示例3，数据批量保存
+
+批量保存操作与单条保存操作原理是一样的，当写入的数据中存在主键或者唯一索引时将会更新原有记录值，否则新写入一条记录。
+
+> `oracle, dm, mssql` 不支持批量保存。
+
+```go
+// INSERT INTO `user`(`uid`,`name`) VALUES(10000,'john_1'),(10001,'john_2'),(10002,'john_3')
+// ON DUPLICATE KEY UPDATE `uid`=VALUES(`uid`),`name`=VALUES(`name`)
+g.Model("user").Data(g.List{
+    {"uid":10000, "name": "john_1"},
+    {"uid":10001, "name": "john_2"},
+    {"uid":10002, "name": "john_3"},
+}).Save()
+```
+
+## `RawSQL` 语句嵌入
+
+`gdb.Raw` 是字符串类型，该类型的参数将会直接作为 `SQL` 片段嵌入到提交到底层的 `SQL` 语句中，不会被自动转换为字符串参数类型、也不会被当做预处理参数。更详细的介绍请参考章节： [ORM高级特性-RawSQL](https://goframe.org/docs/core/gdb-senior-raw-sql)。例如：
+
+```go
+// INSERT INTO `user`(`id`,`passport`,`password`,`nickname`,`create_time`) VALUES('id+2','john','123456','now()')
+g.Model("user").Data(g.Map{
+    "id":          "id+2",
+    "passport":    "john",
+    "password":    "123456",
+    "nickname":    "JohnGuo",
+    "create_time": "now()",
+}).Insert()
+// 执行报错：Error Code: 1136. Column count doesn't match value count at row 1
+```
+
+使用 `gdb.Raw` 改造后：
+
+```go
+// INSERT INTO `user`(`id`,`passport`,`password`,`nickname`,`create_time`) VALUES(id+2,'john','123456',now())
+g.Model("user").Data(g.Map{
+    "id":          gdb.Raw("id+2"),
+    "passport":    "john",
+    "password":    "123456",
+    "nickname":    "JohnGuo",
+    "create_time": gdb.Raw("now()"),
+}).Insert()
+```
+
+================================================================================
+TITLE: ORM链式操作(🔥重点🔥)
+URL: https://goframe.org/docs/core/gdb-chaining
+MARKDOWN: https://goframe.org/docs/core/gdb-chaining.md
+CATEGORY: 核心组件 / 数据库ORM / ORM链式操作
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame框架, ORM链式操作, gdb, 数据库操作, Model方法, 事务处理, 接口文档, 数据库对象, GoFrame, 链式调用
+================================================================================
+
+## 基本介绍
+
+`gdb` 链式操作使用方式简单灵活，是 `GoFrame` 框架官方推荐的数据库操作方式。链式操作可以通过数据库对象的 `db.Model` 方法或者事务对象的 `tx.Model` 方法，基于指定的数据表返回一个链式操作对象 `*Model`，该对象可以执行以下方法。当前方法列表可能滞后于源代码，详细的方法列表请参考接口文档： [https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb#Model](https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb#Model)
+
+## 部分不支持的操作
+
+以下是最新版本的支持情况
+
+| 类型 | Replace | Save | InsertIgnore | InsertGetId | LastInsertId | Transaction | RowsAffected |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `mysql` | 支持 | 支持 | 支持 | 支持 | 支持 | 支持 | 支持 |
+| `mariadb` | 支持 | 支持 | 支持 | 支持 | 支持 | 支持 | 支持 |
+| `tidb` | 支持 | 支持 | 支持 | 支持 | 支持 | 支持 | 支持 |
+| `pgsql` | 不支持 | 支持 | 不支持 | 支持 | 支持 | 支持 | 支持 |
+| `mssql` | 不支持 | 支持 | 支持 | 支持 | 不支持 | 支持 | 支持 |
+| `sqlite` | 不支持 | 支持 | 支持 | 支持 | 支持 | 支持 | 支持 |
+| `oracle` | 不支持 | 支持 | 支持 | 支持 | 不支持 | 支持 | 支持 |
+| `dm` | 不支持 | 支持 | 支持 | 支持 | 支持 | 支持 | 支持 |
+| `clickhouse` | 不支持 | 不支持 | 不支持 | 不支持 | 支持 | 不支持 | 不支持 |
+
+## 相关文档
+
+## 目录导航
+
+- [ORM链式操作-模型创建](https://goframe.org/docs/core/gdb-chaining-model.md)：使用GoFrame框架中的ORM工具进行链式操作，重点讲解了模型创建、Model对象的使用以及实现链式安全的几种方式。通过使用Model、Raw方法，在默认和切换的数据库配置上创建模型对象，并探讨链式安全的实现，包括默认非链式安全、Clo…
+- [ORM链式操作-写入保存](https://goframe.org/docs/core/gdb-chaining-insert-save.md)：GoFrame框架中ORM链式操作的写入保存方法，包括Insert、Replace、Save等方法的使用。这些方法支持自动单条或批量的数据写入，适用于多种数据库环境，并提供详细示例帮助理解如何结合使用Data方法进行数据操作。
+- [ORM链式操作-更新删除](https://goframe.org/docs/core/gdb-chaining-update-delete.md)：在GoFrame框架中进行ORM链式操作的数据更新和删除。详细阐述了使用Update和Delete方法时需要结合Where条件的重要性。此外，还探讨了通过Counter参数实现字段数值增减的特性，以及使用Increment和Decreme…
+- **[ORM链式操作-数据查询](https://goframe.org/docs/core/gdb-chaining-query.md)** (11 篇)：使用GoFrame框架进行数据库操作时的ORM链式数据查询方法。通过链式操作，开发者可以更加方便地构建查询语句，提高查询效率和代码可读性。这些功能为开发者提供了更丰富的查询能力。
+- **[ORM链式操作-模型关联](https://goframe.org/docs/core/gdb-chaining-relation.md)** (2 篇)：在GoFrame框架中使用ORM链式操作来实现模型关联。通过详细的示例和解析，帮助开发者理解和应用GoFrame中的数据库处理能力，从而提高开发效率，实现复杂数据关系的轻松管理。
+- [ORM链式操作-对象输入](https://goframe.org/docs/core/gdb-chaining-object-parameter.md)：该文档介绍了如何在GoFrame框架中使用链式操作的对象输入功能，支持不同类型的数据参数，使得gdb具有极高的灵活性。详细说明了使用struct对象进行参数输入时的映射关系以及标签的优先级，以实现数据库ORM的有效转换。
+- [ORM链式操作-字段过滤](https://goframe.org/docs/core/gdb-chaining-fields-filtering.md)：在使用GoFrame框架进行数据库操作时如何进行字段过滤。详细描述了Fields和FieldsEx方法的用途与示例，并深入探讨了OmitEmpty及OmitNil特性如何帮助在数据库写入过程中过滤空值数据。此外，还探讨了在数据查询过程中空…
+- [ORM链式操作-字段获取](https://goframe.org/docs/core/gdb-chaining-fields-retrieving.md)：使用GoFrame框架中的ORM链式操作来获取数据库表字段的技巧，包括使用GetFieldsStr和GetFieldsExStr方法获取指定表的字段及排除字段的用法，支持字段前缀自定义，提升开发效率和代码可读性。
+- [ORM链式操作-事务处理](https://goframe.org/docs/core/gdb-chaining-transaction.md)：在GoFrame框架中使用事务处理对于ORM链式操作的方法。通过Transaction和TX接口，可以实现对数据库的事务性操作，确保数据的一致性和可靠性。详细讲解了使用TX接口创建Model对象的方法及其事务处理中Commit和Rollb…
+- [ORM链式操作-主从切换](https://goframe.org/docs/core/gdb-chaining-master-slave.md)：在GoFrame框架中使用gdb实现应用层的主从配置和读写分离。通过简单的配置，gdb可以自动进行主从切换，大幅度提高数据库的运行效率和可用性。本文还提供了一些使用Master和Slave方法自定义节点操作的示例，帮助开发者更好地应对主从…
+- [ORM链式操作-查询缓存](https://goframe.org/docs/core/gdb-chaining-query-cache.md)：使用GoFrame框架中的ORM进行查询缓存操作。它支持对查询结果进行缓存优化，适用于多读少写场景。文中详细介绍了缓存管理和适配，特别是如何通过Redis实现分布式缓存。还提供了示例代码展示数据表结构及其缓存效果，演示了查询缓存的实现与缓…
+- **[ORM链式操作-时间维护](https://goframe.org/docs/core/gdb-chaining-soft-time.md)** (5 篇)：使用GoFrame框架中的gdb模块进行ORM链式操作时的时间维护特性。通过自动填充创建、更新和删除时间，有效提高了开发效率。文章详细讲解了如何启用这些特性以及在执行数据库操作如插入、更新和删除时的实现方式。此外，还提供了针对软删除和忽略…
+- [ORM链式操作-数据库切换](https://goframe.org/docs/core/gdb-chaining-schema.md)：在使用GoFrame框架进行ORM链式操作时切换数据库。我们通过不同的配置分组、运行时更改单例对象的数据库配置、使用Schema方法进行链式操作，以及通过表名中带数据库名称来实现多种数据库切换方案。这些方法为开发者提供了灵活的数据库操作方…
+- [ORM链式操作-Hook特性](https://goframe.org/docs/core/gdb-chaining-hook.md)：在GoFrame框架中使用Hook特性，为Model对象绑定CRUD钩子，从而实现对数据库操作的增强和优化。文中详细介绍了相关定义、Hook注册方法以及使用示例，通过挂钩函数对查询操作进行了演示。
+- [ORM链式操作-Handler特性](https://goframe.org/docs/core/gdb-chaining-handler.md)：在GoFrame框架中使用ORM链式操作实现Handler特性，通过示例展示了如何复用常见的查询逻辑和分页操作，从而简化代码，提高开发效率。Handler特性允许开发者定义通用逻辑并应用于数据库模型，实现更为简洁和可维护的代码结构。
+- [ORM链式操作-悲观锁 & 乐观锁](https://goframe.org/docs/core/gdb-chaining-locks.md)：在GoFrame框架中如何通过链式操作实现悲观锁和乐观锁。悲观锁用于在每次数据访问时上锁以避免冲突，常用于高并发场景；而乐观锁则通过版本号机制检查数据更新，适用于多读少写的场合。详细分析了适用场景、实现方法及锁机制的优缺点，帮助开发者优化…
+
+================================================================================
 TITLE: ORM链式操作-更新删除
 URL: https://goframe.org/docs/core/gdb-chaining-update-delete
 MARKDOWN: https://goframe.org/docs/core/gdb-chaining-update-delete.md
@@ -2669,6 +2926,486 @@ g.Model("user").Delete("score < ", 60)
 ## 软删除特性
 
 软删除特性请查看章节： [ORM链式操作-时间维护](https://goframe.org/docs/core/gdb-chaining-soft-time)
+
+================================================================================
+TITLE: ORM链式操作-对象输入
+URL: https://goframe.org/docs/core/gdb-chaining-object-parameter
+MARKDOWN: https://goframe.org/docs/core/gdb-chaining-object-parameter.md
+CATEGORY: 核心组件 / 数据库ORM / ORM链式操作
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-08
+KEYWORDS: GoFrame, GoFrame框架, ORM链式操作, 对象输入, gdb, struct映射, 数据库ORM, 映射关系, Go语言, 类型转换
+================================================================================
+
+`Data/Where/WherePri/And/Or` 方法支持任意的 `string/map/slice/struct/*struct` 数据类型参数，该特性为 `gdb` 提供了很高的灵活性。当使用 `struct`/ `*struct` 对象作为输入参数时，将会被自动解析为 `map` 类型，只有 `struct` 的 **公开属性** 能够被转换，并且支持 `orm`/ `gconv`/ `json` 标签，用于定义转换后的键名，即与表字段的映射关系。
+
+例如:
+
+```go
+type User struct {
+    Uid      int    `orm:"user_id"`
+    Name     string `orm:"user_name"`
+    NickName string `orm:"nick_name"`
+}
+// 或者
+type User struct {
+    Uid      int    `gconv:"user_id"`
+    Name     string `gconv:"user_name"`
+    NickName string `gconv:"nick_name"`
+}
+// 或者
+type User struct {
+    Uid      int    `json:"user_id"`
+    Name     string `json:"user_name"`
+    NickName string `json:"nick_name"`
+}
+```
+
+其中， `struct` 的属性应该是公开属性（首字母大写）， `orm` 标签对应的是数据表的字段名称。表字段的对应关系标签既可以使用 `orm`，也可以用 `gconv`，还可以使用传统的 `json` 标签，但是当三种标签都存在时， `orm` 标签的优先级更高。为避免将 `struct` 对象转换为 `JSON` 数据格式返回时与 `JSON` 编码标签冲突，推荐使用 `orm` 标签来实现数据库 `ORM` 的映射关系。更详细的转换规则请查看 [类型转换-Map转换](https://goframe.org/docs/core/gconv-map) 章节。
+
+================================================================================
+TITLE: ORM链式操作-字段过滤
+URL: https://goframe.org/docs/core/gdb-chaining-fields-filtering
+MARKDOWN: https://goframe.org/docs/core/gdb-chaining-fields-filtering.md
+CATEGORY: 核心组件 / 数据库ORM / ORM链式操作
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-13
+KEYWORDS: GoFrame, GoFrame框架, ORM, 字段过滤, Fields, FieldsEx, OmitEmpty, OmitNil, GoFrame DAO, 数据表
+================================================================================
+
+## `Fields/FieldsEx` 字段过滤
+
+1. `Fields` 用于指定需要操作的表字段，包括查询字段、写入字段、更新字段等过滤；
+2. `FieldsEx` 用于例外的字段指定，可用于查询字段、写入字段、更新字段等过滤；
+
+### `Fields` 示例
+
+1. 假如 `user` 表有4个字段 `uid`, `nickname`, `passport`, `password`。
+2. 查询字段过滤
+    ```go
+    // SELECT `uid`,`nickname` FROM `user` ORDER BY `uid` asc
+    g.Model("user").Fields("uid, nickname").Order("uid asc").All()
+    ```
+
+3. 写入字段过滤
+    ```go
+    m := g.Map{
+        "uid"      : 10000,
+        "nickname" : "John Guo",
+        "passport" : "john",
+        "password" : "123456",
+    }
+    g.Model(table).Fields("nickname,passport,password").Data(m).Insert()
+    // INSERT INTO `user`(`nickname`,`passport`,`password`) VALUES('John Guo','john','123456')
+    ```
+4. 支持`gdb.Raw`输入
+    ```go
+    // SELECT 1 FROM `user` WHERE `id`=10
+    g.Model("user").Fields(gdb.Raw("1")).Where("id", 10).Value()
+    ```
+
+### `FieldsEx` 示例
+
+1. 假如 `user` 表有4个字段 `uid`, `nickname`, `passport`, `password`。
+2. 查询字段排除
+
+    ```go
+    // SELECT `uid`,`nickname` FROM `user`
+    g.Model("user").FieldsEx("passport, password").All()
+    ```
+
+1. 写入字段排除
+    ```go
+    m := g.Map{
+        "uid"      : 10000,
+        "nickname" : "John Guo",
+        "passport" : "john",
+        "password" : "123456",
+    }
+    g.Model(table).FieldsEx("uid").Data(m).Insert()
+    // INSERT INTO `user`(`nickname`,`passport`,`password`) VALUES('John Guo','john','123456')
+    ```
+
+## `OmitEmpty` 空值过滤
+
+当 `map`/ `struct` 中存在空值如 `nil`, `""`, `0` 时，默认情况下， `gdb` 将会将其当做正常的输入参数，因此这些参数也会被更新到数据表。 `OmitEmpty` 特性可以在将数据写入到数据库之前过滤空值数据的字段。
+
+相关方法：
+
+```go
+func (m *Model) OmitEmpty() *Model
+func (m *Model) OmitEmptyWhere() *Model
+func (m *Model) OmitEmptyData() *Model
+```
+
+`OmitEmpty` 方法会同时过滤 `Where` 及 `Data` 中的空值数据，而通过 `OmitEmptyWhere/OmitEmptyData` 方法可以执行特定的字段过滤。
+
+### 写入/更新操作
+
+空值会影响于写入/更新操作方法，如 `Insert`, `Replace`, `Update`, `Save` 操作。如以下操作（以 `map` 为例， `struct` 同理）：
+
+```go
+// UPDATE `user` SET `name`='john',update_time=null WHERE `id`=1
+g.Model("user").Data(g.Map{
+    "name"        : "john",
+    "update_time" : nil,
+}).Where("id", 1).Update()
+```
+
+针对空值情况，我们可以通过 `OmitEmpty` 方法来过滤掉这些空值。例如，以上示例可以修改为：
+
+```go
+// UPDATE `user` SET `name`='john' WHERE `id`=1
+g.Model("user").OmitEmpty().Data(g.Map{
+    "name"        : "john",
+    "update_time" : nil,
+}).Where("id", 1).Update()
+```
+
+对于 `struct` 数据参数，我们也可以进行空值过滤。操作示例：
+
+```go
+type User struct {
+    Id         int    `orm:"id"`
+    Passport   string `orm:"passport"`
+    Password   string `orm:"password"`
+    NickName   string `orm:"nickname"`
+    CreateTime string `orm:"create_time"`
+    UpdateTime string `orm:"update_time"`
+}
+user := User{
+    Id        : 1,
+    NickName  : "john",
+    UpdateTime: gtime.Now().String(),
+}
+g.Model("user").OmitEmpty().Data(user).Insert()
+// INSERT INTO `user`(`id`,`nickname`,`update_time`) VALUES(1,'john','2019-10-01 12:00:00')
+```
+:::warning
+注意哟，批量写入/更新操作中 `OmitEmpty` 方法将会失效，因为在批量操作中，必须保证每个写入记录的字段是统一的。
+:::
+关于 `omitempty` 标签与 `OmitEmpty` 方法：
+
+1. 针对于 `struct` 的空值过滤大家会想到 `omitempty` 的标签。该标签常用于 `json` 转换的空值过滤，也在某一些第三方的 `ORM` 库中用作 `struct` 到数据表字段的空值过滤，即当属性为空值时不做转换。
+2. `omitempty` 标签与 `OmitEmpty` 方法所达到的效果是一样的。在 `ORM` 操作中，我们不建议对 `struct` 使用 `omitempty` 的标签来控制字段的空值过滤，而建议使用 `OmitEmpty` 方法来做控制。因为该标签一旦加上之后便绑定到了 `struct` 上，没有办法做灵活控制；而通过 `OmitEmpty` 方法使得开发者可以选择性地、根据业务场景对 `struct` 做空值过滤，操作更加灵活。
+
+### 数据查询操作
+
+空值也会影响数据查询操作，主要是影响 `where` 条件参数。我们可以通过 `OmitEmpty` 方法过滤条件参数中的空值。
+
+使用示例：
+
+```go
+// SELECT * FROM `user` WHERE `passport`='john' LIMIT 1
+r, err := g.Model("user").Where(g.Map{
+    "nickname" : "",
+    "passport" : "john",
+}).OmitEmpty().One()
+```
+
+```go
+type User struct {
+    Id         int    `orm:"id"`
+    Passport   string `orm:"passport"`
+    Password   string `orm:"password"`
+    NickName   string `orm:"nickname"`
+    CreateTime string `orm:"create_time"`
+    UpdateTime string `orm:"update_time"`
+}
+user := User{
+    Passport : "john",
+}
+r, err := g.Model("user").OmitEmpty().Where(user).One()
+// SELECT * FROM `user` WHERE `passport`='john' LIMIT 1
+```
+
+## `OmitNil` 空值过滤
+
+### 基本介绍
+
+当 `map`/ `struct` 中存在空值如 `nil` 时，默认情况下， `gdb` 将会将其当做正常的输入参数，因此这些参数也会被更新到数据表。 `OmitNil` 特性可以在将数据写入到数据库之前过滤空值数据的字段。与 `OmitEmpty` 特性的区别在于， `OmitNil` 只会过滤值为 `nil` 的空值字段，其他空值如 `""`, `0` 并不会被过滤。
+
+相关方法：
+
+```go
+func (m *Model) OmitNil() *Model
+func (m *Model) OmitNilWhere() *Model
+func (m *Model) OmitNilData() *Model
+```
+
+`OmitEmpty` 方法会同时过滤 `Where` 及 `Data` 中的空值数据，而通过 `OmitEmptyWhere/OmitEmptyData` 方法可以执行特定的字段过滤。
+
+### 使用 `do` 对象进行字段过滤
+
+如果使用 `GoFrame` 工程目录，通过 `gf gen dao` 或者 `make dao` 指令会自动根据配置的数据库生成对应的数据表 `dao/entity/do` 文件，如果在数据库操作中使用 `do` 对象，那么将会自动过滤未赋值的字段。例如：
+
+生成的 `do` 对象结构体定义
+
+```go
+// User is the golang structure of table user for DAO operations like Where/Data.
+type User struct {
+    g.Meta   `orm:"table:user, do:true"`
+    Id       interface{} // User ID
+    Passport interface{} // User Passport
+    Password interface{} // User Password
+    Nickname interface{} // User Nickname
+    CreateAt *gtime.Time // Created Time
+    UpdateAt *gtime.Time // Updated Time
+}
+```
+
+数据写入：
+
+```go
+dao.User.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
+    _, err = dao.User.Ctx(ctx).Data(do.User{
+        Passport: in.Passport,
+        Password: in.Password,
+        Nickname: in.Nickname,
+    }).Insert()
+    return err
+})
+```
+
+数据查询：
+
+```go
+var user *entity.User
+err = dao.User.Ctx(ctx).Where(do.User{
+    Passport: in.Passport,
+    Password: in.Password,
+}).Scan(&user)
+```
+
+## `Filter` 字段过滤(已内置)
+
+~~`gdb` 可以自动同步 **数据表结构** 到程序缓存中(缓存不过期，直至程序重启/重新部署)，并且可以过滤提交参数中不符合表结构的数据项，该特性可以使用 `Filter` 方法实现。常用于新增/删除操作中输入 `map/struct/[]map/[]string` 参数类型的场景。~~
+
+~~使用示例，假如 `user` 表有4个字段 `uid`, `nickname`, `passport`, `password`：~~
+
+```go
+r, err := g.Model("user").Filter().Data(g.Map{
+    "id"          : 1,
+    "uid"         : 1,
+    "passport"    : "john",
+    "password"    : "123456",
+}).Insert()
+// INSERT INTO user(uid,passport,password) VALUES(1, "john", "123456")
+```
+
+~~其中 `id` 为不存在的字段，在写入数据时将会被过滤掉，不至于被构造成写入SQL中产生执行错误。~~
+:::tip
+~~数据库没有设计为 `Data` 方法做自动过滤，而是需要开发者调用 `Filter` 方法来手动指定过滤，目的是友好地提醒开发者可能误写/传递错误了字段名称。如果强制性的自动过滤可能会引起难以预料的业务逻辑异常，例如，由于字段名称拼写错误导致自动过滤了本来需要输入的字段，导致写入数据库的数据不完整。~~
+:::
+:::warning
+从 `GoFrame v1.15.7` 版本开始，根据社区整体反馈，为提高组件易用性， `filter` 特性被设置为默认开启，不再需要显示调用， `Filter` 方法已被标记废弃。
+:::
+
+================================================================================
+TITLE: ORM链式操作-字段获取
+URL: https://goframe.org/docs/core/gdb-chaining-fields-retrieving
+MARKDOWN: https://goframe.org/docs/core/gdb-chaining-fields-retrieving.md
+CATEGORY: 核心组件 / 数据库ORM / ORM链式操作
+PUBLISHED: 2024-10-21
+UPDATED: 2025-11-20
+KEYWORDS: ORM, 链式操作, 字段获取, GetFieldsStr, GetFieldsExStr, GoFrame, GoFrame框架, 数据库字段, 字段前缀, 字段排除
+================================================================================
+
+## `GetFieldsStr/GetFieldsExStr` 字段获取
+
+1. `GetFieldsStr` 用于获取指定表的字段，并可给定字段前缀，字段之间使用" `,`"符号连接成字符串返回；
+2. `GetFieldsExStr` 用于获取指定表中例外的字段，并可给定字段前缀，字段之间使用" `,`"符号连接成字符串返回；
+
+### `GetFieldsStr` 示例
+
+1. 假如 `user` 表有4个字段 `uid`, `nickname`, `passport`, `password`。
+2. 查询字段
+    ```go
+    // uid,nickname,passport,password
+    g.Model("user").GetFieldsStr()
+    ```
+
+3. 查询字段给指定前缀
+    ```go
+    // gf_uid,gf_nickname,gf_passport,gf_password
+    g.Model("user").GetFieldsStr("gf_")
+    ```
+
+### `GetFieldsExStr` 示例
+
+1. 假如 `user` 表有4个字段 `uid`, `nickname`, `passport`, `password`。
+2. 查询字段排除
+    ```go
+    // uid,nickname
+    g.Model("user").GetFieldsExStr("passport, password")
+    ```
+
+3. 查询字段排除并给定前缀
+    ```go
+    // gf_uid,gf_nickname
+    g.Model("user").GetFieldsExStr("passport, password", "gf_")
+    ```
+
+================================================================================
+TITLE: ORM链式操作-事务处理
+URL: https://goframe.org/docs/core/gdb-chaining-transaction
+MARKDOWN: https://goframe.org/docs/core/gdb-chaining-transaction.md
+CATEGORY: 核心组件 / 数据库ORM / ORM链式操作
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame, 事务处理, ORM链式操作, GoFrame框架, Transaction, TX接口, 数据库对象, 事务对象, 链式操作, Commit/Rollback
+================================================================================
+
+`Model` 对象也可以通过 `TX` 事务接口创建，通过事务对象创建的 `Model` 对象与通过 `DB` 数据库对象创建的 `Model` 对象功能是一样的，只不过前者的所有操作都是基于事务，而当事务提交或者回滚后，对应的 `Model` 对象不能被继续使用，否则会返回错误。因为该 `TX` 接口不能被继续使用，一个事务对象仅对应于一个事务流程， `Commit`/ `Rollback` 后即结束。
+
+本章节仅对链式操作涉及到的事务处理方法做简单介绍，更详细的介绍请参考 [ORM事务处理](https://goframe.org/docs/core/gdb-transaction) 章节。
+
+## 示例1，通过 `Transaction`
+
+为方便事务操作， `gdb` 提供了事务的闭包操作，通过 `Transaction` 方法实现，该方法定义如下：
+
+```go
+func (db DB) Transaction(ctx context.Context, f func(ctx context.Context, tx TX) error) (err error)
+```
+
+当给定的闭包方法返回的 `error` 为 `nil` 时，那么闭包执行结束后当前事务自动执行 `Commit` 提交操作；否则自动执行 `Rollback` 回滚操作。
+:::tip
+如果闭包内部操作产生 `panic` 中断，该事务也将进行回滚。
+:::
+```go
+func Register() error {
+    return g.DB().Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
+        var (
+            result sql.Result
+            err    error
+        )
+        // 写入用户基础数据
+        result, err = tx.Table("user").Insert(g.Map{
+            "name":  "john",
+            "score": 100,
+            //...
+        })
+        if err != nil {
+            return err
+        }
+        // 写入用户详情数据，需要用到上一次写入得到的用户uid
+        result, err = tx.Table("user_detail").Insert(g.Map{
+            "uid":   result.LastInsertId(),
+            "phone": "18010576258",
+            //...
+        })
+        return err
+    })
+}
+```
+
+## 示例2，通过 `TX` 链式操作
+
+我们也可以在链式操作中通过 `TX` 方法切换绑定的事务对象。多次链式操作可以绑定同一个事务对象，在该事务对象中执行对应的链式操作。
+
+```go
+func Register() error {
+    var (
+        uid int64
+        err error
+    )
+    tx, err := g.DB().Begin()
+    if err != nil {
+        return err
+    }
+    // 方法退出时检验返回值，
+    // 如果结果成功则执行tx.Commit()提交,
+    // 否则执行tx.Rollback()回滚操作。
+    defer func() {
+        if err != nil {
+            tx.Rollback()
+        } else {
+            tx.Commit()
+        }
+    }()
+    // 写入用户基础数据
+    uid, err = AddUserInfo(tx, g.Map{
+        "name":  "john",
+        "score": 100,
+        //...
+    })
+    if err != nil {
+        return err
+    }
+    // 写入用户详情数据，需要用到上一次写入得到的用户uid
+    err = AddUserDetail(tx, g.Map{
+        "uid":   uid,
+        "phone": "18010576259",
+        //...
+    })
+    return err
+}
+
+func AddUserInfo(tx gdb.TX, data g.Map) (int64, error) {
+    result, err := g.Model("user").TX(tx).Data(data).Insert()
+    if err != nil {
+        return 0, err
+    }
+    uid, err := result.LastInsertId()
+    if err != nil {
+        return 0, err
+    }
+    return uid, nil
+}
+
+func AddUserDetail(tx gdb.TX, data g.Map) error {
+    _, err := g.Model("user_detail").TX(tx).Data(data).Insert()
+    return err
+}
+```
+
+================================================================================
+TITLE: ORM链式操作-主从切换
+URL: https://goframe.org/docs/core/gdb-chaining-master-slave
+MARKDOWN: https://goframe.org/docs/core/gdb-chaining-master-slave.md
+CATEGORY: 核心组件 / 数据库ORM / ORM链式操作
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-13
+KEYWORDS: GoFrame, GoFrame框架, gdb, 主从切换, 读写分离, 数据库配置, ORM链式操作, SQL请求, 节点切换, 数据库压力分摊
+================================================================================
+
+从之前的介绍我们知道 `gdb` 支持基于应用层的主从配置以及读写分离，并且所有的特性仅需要通过简单的配置即可实现， `gdb` 内部将会对SQL请求自动地进行主从切换。以下是一个简单的主从配置，包含一主一从：
+
+```yaml
+database:
+  default:
+  - type: "mysql"
+    link: "root:12345678@tcp(192.168.1.1:3306)/test"
+    role: "master"
+  - type: "mysql"
+    link: "root:12345678@tcp(192.168.1.2:3306)/test"
+    role: "slave"
+```
+
+在大部分的场景中，我们的写入请求是到 `Master` 主节点，而读取请求是到 `Slave` 从节点，这样的好处是能够对数据库的请求进行压力分摊，并提高数据库的可用性。但在某些场景中，我们期望读取操作在 `Master` 节点上执行，特别是一些对于即时性要求比较高的场景（因为主从节点之间的数据同步是有延迟的）。
+
+开发者可以通过 `Master` 和 `Slave` 方法自定义决定当前链式操作执行在哪个节点上。
+
+我们来一个简单的示例。我们有一个订单系统，每天的流量比较大，因此数据库在主从同步时往往会存在 `1-500ms` 时间的延迟。在业务需求中，创建订单后需要立即展示订单列表页面。可以预料到如果该订单列表页面默认往从节点读取数据的话，很有可能用户在创建订单后在订单列表页面看不到最新创建的订单（因为数据库主从同步延迟）。这个问题，我们可以在订单列表页面设置为往主节点读取数据即可解决。
+
+1. 在订单创建的时候，没有必要指定操作的节点，因为写入操作默认是在主节点上执行的。为简化示例，我们这里仅展示关键的代码：
+
+   ```go
+   g.Model("order").Data(g.Map{
+       "uid"   : 1000,
+       "price" : 99.99,
+       // ...
+   }).Insert()
+   ```
+
+2. 在订单列表页面查询时，我们需要使用 `Master` 方法指定查询操作是在主节点上进行，以避免读取延迟。
+
+   ```go
+   g.Model("order").Master().Where("uid", 1000).All()
+   ```
+
+`
+`
 
 ================================================================================
 TITLE: ORM链式操作-查询缓存
@@ -5392,743 +6129,6 @@ g.Model("user").Where("created_at>?", gtime.New("2021-05-01")).WhereOrNotNull("i
 // SELECT * FROM `user` WHERE (`created_at`>'2021-05-01 00:00:00') AND (`inviter` IS NULL) AND (`creator` IS NULL)
 g.Model("user").Where("created_at>?", gtime.New("2021-05-01")).WhereNull("inviter", "creator").All()
 ```
-
-================================================================================
-TITLE: ORM链式操作-写入保存
-URL: https://goframe.org/docs/core/gdb-chaining-insert-save
-MARKDOWN: https://goframe.org/docs/core/gdb-chaining-insert-save.md
-CATEGORY: 核心组件 / 数据库ORM / ORM链式操作
-PUBLISHED: 2024-10-21
-UPDATED: 2025-03-17
-KEYWORDS: ORM链式操作, 数据写入, GoFrame, Insert, Replace, Save, 数据库, 批量操作, SQL, RawSQL
-================================================================================
-
-## 常用方法
-
-### `Insert/Replace/Save`
-
-这几个链式操作方法用于数据的写入，并且支持自动的单条或者批量的数据写入，区别如下：
-
-1. `Insert`
-   
-    使用 `INSERT INTO` 语句进行数据库写入，如果写入的数据中存在主键或者唯一索引时，返回失败，否则写入一条新数据。
-
-2. `Replace`
-
-    使用 `REPLACE INTO` 语句进行数据库写入，如果写入的数据中存在主键或者唯一索引时，会删除原有的记录，必定会写入一条新记录。
-
-3. `Save`
-
-    使用 `INSERT INTO` 语句进行数据库写入，如果写入的数据中存在主键或者唯一索引时，更新原有数据，否则写入一条新数据。对于部分数据库，例如 `PgSQL, SQL server, Oracle` 可以使用 `OnConflict` 方法指定冲突键。
-
-    ```go
-    db.Model(table).Data(g.Map{
-        "id":          1,
-        "passport":    "p1",
-        "password":    "pw1",
-    }).OnConflict("id").Save()
-    ```
-
-> 在部分数据库类型中，并不支持 `Replace/Save` 方法，具体请参考 [链式操作](https://goframe.org/docs/core/gdb-chaining) 介绍章节。
-
-这几个方法需要结合 `Data` 方法使用，该方法用于传递数据参数，用于数据写入/更新等写操作。
-
-### `InsertIgnore`
-
-用于写入数据时如果写入的数据中存在主键或者唯一索引时，忽略错误继续执行写入。该方法定义如下：
-
-```go
-func (m *Model) InsertIgnore(data ...interface{}) (result sql.Result, err error)
-```
-
-### `InsertAndGetId`
-
-用于写入数据时并直接返回自增字段的 `ID`。该方法定义如下：
-
-```go
-func (m *Model) InsertAndGetId(data ...interface{}) (lastInsertId int64, err error)
-```
-
-### `OnDuplicate/OnDuplicateEx`
-
-`OnDuplicate/OnDuplicateEx` 方法需要结合 `Save` 方法一起使用，用于指定 `Save` 方法的更新/不更新字段，参数为字符串、字符串数组、 `Map`。例如：
-
-```go
-OnDuplicate("nickname, age")
-OnDuplicate("nickname", "age")
-OnDuplicate(g.Map{
-    "nickname": gdb.Raw("CONCAT('name_', VALUES(`nickname`))"),
-})
-OnDuplicate(g.Map{
-    "nickname": "passport",
-})
-```
-
-其中 `OnDuplicateEx` 用于排除指定忽略更新的字段，排除的字段需要在写入的数据集合中。
-
-#### 使用 `gdb.Counter` 实现字段自增
-
-在使用 `OnDuplicate` 方法时，可以结合 `gdb.Counter` 类型来实现字段的自增操作。`gdb.Counter` 类型包含两个属性：`Field` 和 `Value`，分别表示要自增的字段名和自增的值。
-
-```go
-_, err := db.Model("user").OnConflict("id").OnDuplicate(g.Map{
-    "count": gdb.Counter{Field: "count", Value: 1},       // count = count + 1
-    "amount": gdb.Counter{Field: "amount", Value: 9.99}, // amount = amount + 9.99
-}).Data(g.Map{
-    "id":       1,
-    "name":     "john",
-    "count":    0,
-    "amount":   0,
-}).Save()
-```
-
-上述示例中，当插入数据时遇到 `id` 冲突，会将现有记录的 `count` 字段值增加 `1`，将 `amount` 字段值增加 `9.99`。这在需要统计计数或累加金额等场景中非常有用。
-
-## 使用示例
-
-### 示例1，基本使用
-
-数据写入/保存方法需要结合 `Data` 方法使用，方法的参数类型可以为 `Map/Struct/Slice`：
-
-```go
-// INSERT INTO `user`(`name`) VALUES('john')
-g.Model("user").Data(g.Map{"name": "john"}).Insert()
-
-// INSERT IGNORE INTO `user`(`uid`,`name`) VALUES(10000,'john')
-g.Model("user").Data(g.Map{"uid": 10000, "name": "john"}).InsertIgnore()
-
-// REPLACE INTO `user`(`uid`,`name`) VALUES(10000,'john')
-g.Model("user").Data(g.Map{"uid": 10000, "name": "john"}).Replace()
-
-// INSERT INTO `user`(`uid`,`name`) VALUES(10001,'john') ON DUPLICATE KEY UPDATE `uid`=VALUES(`uid`),`name`=VALUES(`name`)
-g.Model("user").Data(g.Map{"uid": 10001, "name": "john"}).Save()
-```
-
-也可以不使用 `Data` 方法，而给写入/保存方法直接传递数据参数：
-
-```go
-g.Model("user").Insert(g.Map{"name": "john"})
-g.Model("user").Replace(g.Map{"uid": 10000, "name": "john"})
-g.Model("user").Save(g.Map{"uid": 10001, "name": "john"})
-```
-
-数据参数也常用 `struct` 类型，例如当表字段为 `uid/name/site` 时：
-
-```go
-type User struct {
-    Uid  int    `orm:"uid"`
-    Name string `orm:"name"`
-    Site string `orm:"site"`
-}
-user := &User{
-    Uid:  1,
-    Name: "john",
-    Site: "https://goframe.org",
-}
-// INSERT INTO `user`(`uid`,`name`,`site`) VALUES(1,'john','https://goframe.org')
-g.Model("user").Data(user).Insert()
-```
-
-### 示例2，数据批量写入
-
-通过给 `Data` 方法输入 `Slice` 数组类型的参数，用以实现批量写入。数组元素需要为 `Map` 或者 `Struct` 类型，以便于数据库组件自动获取字段信息并生成批量操作 `SQL`。
-
-```go
-// INSERT INTO `user`(`name`) VALUES('john_1'),('john_2'),('john_3')
-g.Model("user").Data(g.List{
-    {"name": "john_1"},
-    {"name": "john_2"},
-    {"name": "john_3"},
-}).Insert()
-```
-
-可以通过 `Batch` 方法指定批量操作中分批写入条数数量（默认是 `10`），以下示例将会被拆分为两条写入请求：
-
-```go
-// INSERT INTO `user`(`name`) VALUES('john_1'),('john_2')
-// INSERT INTO `user`(`name`) VALUES('john_3')
-g.Model("user").Data(g.List{
-    {"name": "john_1"},
-    {"name": "john_2"},
-    {"name": "john_3"},
-}).Batch(2).Insert()
-```
-
-### 示例3，数据批量保存
-
-批量保存操作与单条保存操作原理是一样的，当写入的数据中存在主键或者唯一索引时将会更新原有记录值，否则新写入一条记录。
-
-> `oracle, dm, mssql` 不支持批量保存。
-
-```go
-// INSERT INTO `user`(`uid`,`name`) VALUES(10000,'john_1'),(10001,'john_2'),(10002,'john_3')
-// ON DUPLICATE KEY UPDATE `uid`=VALUES(`uid`),`name`=VALUES(`name`)
-g.Model("user").Data(g.List{
-    {"uid":10000, "name": "john_1"},
-    {"uid":10001, "name": "john_2"},
-    {"uid":10002, "name": "john_3"},
-}).Save()
-```
-
-## `RawSQL` 语句嵌入
-
-`gdb.Raw` 是字符串类型，该类型的参数将会直接作为 `SQL` 片段嵌入到提交到底层的 `SQL` 语句中，不会被自动转换为字符串参数类型、也不会被当做预处理参数。更详细的介绍请参考章节： [ORM高级特性-RawSQL](https://goframe.org/docs/core/gdb-senior-raw-sql)。例如：
-
-```go
-// INSERT INTO `user`(`id`,`passport`,`password`,`nickname`,`create_time`) VALUES('id+2','john','123456','now()')
-g.Model("user").Data(g.Map{
-    "id":          "id+2",
-    "passport":    "john",
-    "password":    "123456",
-    "nickname":    "JohnGuo",
-    "create_time": "now()",
-}).Insert()
-// 执行报错：Error Code: 1136. Column count doesn't match value count at row 1
-```
-
-使用 `gdb.Raw` 改造后：
-
-```go
-// INSERT INTO `user`(`id`,`passport`,`password`,`nickname`,`create_time`) VALUES(id+2,'john','123456',now())
-g.Model("user").Data(g.Map{
-    "id":          gdb.Raw("id+2"),
-    "passport":    "john",
-    "password":    "123456",
-    "nickname":    "JohnGuo",
-    "create_time": gdb.Raw("now()"),
-}).Insert()
-```
-
-================================================================================
-TITLE: ORM链式操作(🔥重点🔥)
-URL: https://goframe.org/docs/core/gdb-chaining
-MARKDOWN: https://goframe.org/docs/core/gdb-chaining.md
-CATEGORY: 核心组件 / 数据库ORM / ORM链式操作
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-11
-KEYWORDS: GoFrame框架, ORM链式操作, gdb, 数据库操作, Model方法, 事务处理, 接口文档, 数据库对象, GoFrame, 链式调用
-================================================================================
-
-## 基本介绍
-
-`gdb` 链式操作使用方式简单灵活，是 `GoFrame` 框架官方推荐的数据库操作方式。链式操作可以通过数据库对象的 `db.Model` 方法或者事务对象的 `tx.Model` 方法，基于指定的数据表返回一个链式操作对象 `*Model`，该对象可以执行以下方法。当前方法列表可能滞后于源代码，详细的方法列表请参考接口文档： [https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb#Model](https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb#Model)
-
-## 部分不支持的操作
-
-以下是最新版本的支持情况
-
-| 类型 | Replace | Save | InsertIgnore | InsertGetId | LastInsertId | Transaction | RowsAffected |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `mysql` | 支持 | 支持 | 支持 | 支持 | 支持 | 支持 | 支持 |
-| `mariadb` | 支持 | 支持 | 支持 | 支持 | 支持 | 支持 | 支持 |
-| `tidb` | 支持 | 支持 | 支持 | 支持 | 支持 | 支持 | 支持 |
-| `pgsql` | 不支持 | 支持 | 不支持 | 支持 | 支持 | 支持 | 支持 |
-| `mssql` | 不支持 | 支持 | 支持 | 支持 | 不支持 | 支持 | 支持 |
-| `sqlite` | 不支持 | 支持 | 支持 | 支持 | 支持 | 支持 | 支持 |
-| `oracle` | 不支持 | 支持 | 支持 | 支持 | 不支持 | 支持 | 支持 |
-| `dm` | 不支持 | 支持 | 支持 | 支持 | 支持 | 支持 | 支持 |
-| `clickhouse` | 不支持 | 不支持 | 不支持 | 不支持 | 支持 | 不支持 | 不支持 |
-
-## 相关文档
-
-## 目录导航
-
-- [ORM链式操作-模型创建](https://goframe.org/docs/core/gdb-chaining-model.md)：使用GoFrame框架中的ORM工具进行链式操作，重点讲解了模型创建、Model对象的使用以及实现链式安全的几种方式。通过使用Model、Raw方法，在默认和切换的数据库配置上创建模型对象，并探讨链式安全的实现，包括默认非链式安全、Clo…
-- [ORM链式操作-写入保存](https://goframe.org/docs/core/gdb-chaining-insert-save.md)：GoFrame框架中ORM链式操作的写入保存方法，包括Insert、Replace、Save等方法的使用。这些方法支持自动单条或批量的数据写入，适用于多种数据库环境，并提供详细示例帮助理解如何结合使用Data方法进行数据操作。
-- [ORM链式操作-更新删除](https://goframe.org/docs/core/gdb-chaining-update-delete.md)：在GoFrame框架中进行ORM链式操作的数据更新和删除。详细阐述了使用Update和Delete方法时需要结合Where条件的重要性。此外，还探讨了通过Counter参数实现字段数值增减的特性，以及使用Increment和Decreme…
-- **[ORM链式操作-数据查询](https://goframe.org/docs/core/gdb-chaining-query.md)** (11 篇)：使用GoFrame框架进行数据库操作时的ORM链式数据查询方法。通过链式操作，开发者可以更加方便地构建查询语句，提高查询效率和代码可读性。这些功能为开发者提供了更丰富的查询能力。
-- **[ORM链式操作-模型关联](https://goframe.org/docs/core/gdb-chaining-relation.md)** (2 篇)：在GoFrame框架中使用ORM链式操作来实现模型关联。通过详细的示例和解析，帮助开发者理解和应用GoFrame中的数据库处理能力，从而提高开发效率，实现复杂数据关系的轻松管理。
-- [ORM链式操作-对象输入](https://goframe.org/docs/core/gdb-chaining-object-parameter.md)：该文档介绍了如何在GoFrame框架中使用链式操作的对象输入功能，支持不同类型的数据参数，使得gdb具有极高的灵活性。详细说明了使用struct对象进行参数输入时的映射关系以及标签的优先级，以实现数据库ORM的有效转换。
-- [ORM链式操作-字段过滤](https://goframe.org/docs/core/gdb-chaining-fields-filtering.md)：在使用GoFrame框架进行数据库操作时如何进行字段过滤。详细描述了Fields和FieldsEx方法的用途与示例，并深入探讨了OmitEmpty及OmitNil特性如何帮助在数据库写入过程中过滤空值数据。此外，还探讨了在数据查询过程中空…
-- [ORM链式操作-字段获取](https://goframe.org/docs/core/gdb-chaining-fields-retrieving.md)：使用GoFrame框架中的ORM链式操作来获取数据库表字段的技巧，包括使用GetFieldsStr和GetFieldsExStr方法获取指定表的字段及排除字段的用法，支持字段前缀自定义，提升开发效率和代码可读性。
-- [ORM链式操作-事务处理](https://goframe.org/docs/core/gdb-chaining-transaction.md)：在GoFrame框架中使用事务处理对于ORM链式操作的方法。通过Transaction和TX接口，可以实现对数据库的事务性操作，确保数据的一致性和可靠性。详细讲解了使用TX接口创建Model对象的方法及其事务处理中Commit和Rollb…
-- [ORM链式操作-主从切换](https://goframe.org/docs/core/gdb-chaining-master-slave.md)：在GoFrame框架中使用gdb实现应用层的主从配置和读写分离。通过简单的配置，gdb可以自动进行主从切换，大幅度提高数据库的运行效率和可用性。本文还提供了一些使用Master和Slave方法自定义节点操作的示例，帮助开发者更好地应对主从…
-- [ORM链式操作-查询缓存](https://goframe.org/docs/core/gdb-chaining-query-cache.md)：使用GoFrame框架中的ORM进行查询缓存操作。它支持对查询结果进行缓存优化，适用于多读少写场景。文中详细介绍了缓存管理和适配，特别是如何通过Redis实现分布式缓存。还提供了示例代码展示数据表结构及其缓存效果，演示了查询缓存的实现与缓…
-- **[ORM链式操作-时间维护](https://goframe.org/docs/core/gdb-chaining-soft-time.md)** (5 篇)：使用GoFrame框架中的gdb模块进行ORM链式操作时的时间维护特性。通过自动填充创建、更新和删除时间，有效提高了开发效率。文章详细讲解了如何启用这些特性以及在执行数据库操作如插入、更新和删除时的实现方式。此外，还提供了针对软删除和忽略…
-- [ORM链式操作-数据库切换](https://goframe.org/docs/core/gdb-chaining-schema.md)：在使用GoFrame框架进行ORM链式操作时切换数据库。我们通过不同的配置分组、运行时更改单例对象的数据库配置、使用Schema方法进行链式操作，以及通过表名中带数据库名称来实现多种数据库切换方案。这些方法为开发者提供了灵活的数据库操作方…
-- [ORM链式操作-Hook特性](https://goframe.org/docs/core/gdb-chaining-hook.md)：在GoFrame框架中使用Hook特性，为Model对象绑定CRUD钩子，从而实现对数据库操作的增强和优化。文中详细介绍了相关定义、Hook注册方法以及使用示例，通过挂钩函数对查询操作进行了演示。
-- [ORM链式操作-Handler特性](https://goframe.org/docs/core/gdb-chaining-handler.md)：在GoFrame框架中使用ORM链式操作实现Handler特性，通过示例展示了如何复用常见的查询逻辑和分页操作，从而简化代码，提高开发效率。Handler特性允许开发者定义通用逻辑并应用于数据库模型，实现更为简洁和可维护的代码结构。
-- [ORM链式操作-悲观锁 & 乐观锁](https://goframe.org/docs/core/gdb-chaining-locks.md)：在GoFrame框架中如何通过链式操作实现悲观锁和乐观锁。悲观锁用于在每次数据访问时上锁以避免冲突，常用于高并发场景；而乐观锁则通过版本号机制检查数据更新，适用于多读少写的场合。详细分析了适用场景、实现方法及锁机制的优缺点，帮助开发者优化…
-
-================================================================================
-TITLE: ORM链式操作-对象输入
-URL: https://goframe.org/docs/core/gdb-chaining-object-parameter
-MARKDOWN: https://goframe.org/docs/core/gdb-chaining-object-parameter.md
-CATEGORY: 核心组件 / 数据库ORM / ORM链式操作
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-08
-KEYWORDS: GoFrame, GoFrame框架, ORM链式操作, 对象输入, gdb, struct映射, 数据库ORM, 映射关系, Go语言, 类型转换
-================================================================================
-
-`Data/Where/WherePri/And/Or` 方法支持任意的 `string/map/slice/struct/*struct` 数据类型参数，该特性为 `gdb` 提供了很高的灵活性。当使用 `struct`/ `*struct` 对象作为输入参数时，将会被自动解析为 `map` 类型，只有 `struct` 的 **公开属性** 能够被转换，并且支持 `orm`/ `gconv`/ `json` 标签，用于定义转换后的键名，即与表字段的映射关系。
-
-例如:
-
-```go
-type User struct {
-    Uid      int    `orm:"user_id"`
-    Name     string `orm:"user_name"`
-    NickName string `orm:"nick_name"`
-}
-// 或者
-type User struct {
-    Uid      int    `gconv:"user_id"`
-    Name     string `gconv:"user_name"`
-    NickName string `gconv:"nick_name"`
-}
-// 或者
-type User struct {
-    Uid      int    `json:"user_id"`
-    Name     string `json:"user_name"`
-    NickName string `json:"nick_name"`
-}
-```
-
-其中， `struct` 的属性应该是公开属性（首字母大写）， `orm` 标签对应的是数据表的字段名称。表字段的对应关系标签既可以使用 `orm`，也可以用 `gconv`，还可以使用传统的 `json` 标签，但是当三种标签都存在时， `orm` 标签的优先级更高。为避免将 `struct` 对象转换为 `JSON` 数据格式返回时与 `JSON` 编码标签冲突，推荐使用 `orm` 标签来实现数据库 `ORM` 的映射关系。更详细的转换规则请查看 [类型转换-Map转换](https://goframe.org/docs/core/gconv-map) 章节。
-
-================================================================================
-TITLE: ORM链式操作-字段过滤
-URL: https://goframe.org/docs/core/gdb-chaining-fields-filtering
-MARKDOWN: https://goframe.org/docs/core/gdb-chaining-fields-filtering.md
-CATEGORY: 核心组件 / 数据库ORM / ORM链式操作
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-13
-KEYWORDS: GoFrame, GoFrame框架, ORM, 字段过滤, Fields, FieldsEx, OmitEmpty, OmitNil, GoFrame DAO, 数据表
-================================================================================
-
-## `Fields/FieldsEx` 字段过滤
-
-1. `Fields` 用于指定需要操作的表字段，包括查询字段、写入字段、更新字段等过滤；
-2. `FieldsEx` 用于例外的字段指定，可用于查询字段、写入字段、更新字段等过滤；
-
-### `Fields` 示例
-
-1. 假如 `user` 表有4个字段 `uid`, `nickname`, `passport`, `password`。
-2. 查询字段过滤
-    ```go
-    // SELECT `uid`,`nickname` FROM `user` ORDER BY `uid` asc
-    g.Model("user").Fields("uid, nickname").Order("uid asc").All()
-    ```
-
-3. 写入字段过滤
-    ```go
-    m := g.Map{
-        "uid"      : 10000,
-        "nickname" : "John Guo",
-        "passport" : "john",
-        "password" : "123456",
-    }
-    g.Model(table).Fields("nickname,passport,password").Data(m).Insert()
-    // INSERT INTO `user`(`nickname`,`passport`,`password`) VALUES('John Guo','john','123456')
-    ```
-4. 支持`gdb.Raw`输入
-    ```go
-    // SELECT 1 FROM `user` WHERE `id`=10
-    g.Model("user").Fields(gdb.Raw("1")).Where("id", 10).Value()
-    ```
-
-### `FieldsEx` 示例
-
-1. 假如 `user` 表有4个字段 `uid`, `nickname`, `passport`, `password`。
-2. 查询字段排除
-
-    ```go
-    // SELECT `uid`,`nickname` FROM `user`
-    g.Model("user").FieldsEx("passport, password").All()
-    ```
-
-1. 写入字段排除
-    ```go
-    m := g.Map{
-        "uid"      : 10000,
-        "nickname" : "John Guo",
-        "passport" : "john",
-        "password" : "123456",
-    }
-    g.Model(table).FieldsEx("uid").Data(m).Insert()
-    // INSERT INTO `user`(`nickname`,`passport`,`password`) VALUES('John Guo','john','123456')
-    ```
-
-## `OmitEmpty` 空值过滤
-
-当 `map`/ `struct` 中存在空值如 `nil`, `""`, `0` 时，默认情况下， `gdb` 将会将其当做正常的输入参数，因此这些参数也会被更新到数据表。 `OmitEmpty` 特性可以在将数据写入到数据库之前过滤空值数据的字段。
-
-相关方法：
-
-```go
-func (m *Model) OmitEmpty() *Model
-func (m *Model) OmitEmptyWhere() *Model
-func (m *Model) OmitEmptyData() *Model
-```
-
-`OmitEmpty` 方法会同时过滤 `Where` 及 `Data` 中的空值数据，而通过 `OmitEmptyWhere/OmitEmptyData` 方法可以执行特定的字段过滤。
-
-### 写入/更新操作
-
-空值会影响于写入/更新操作方法，如 `Insert`, `Replace`, `Update`, `Save` 操作。如以下操作（以 `map` 为例， `struct` 同理）：
-
-```go
-// UPDATE `user` SET `name`='john',update_time=null WHERE `id`=1
-g.Model("user").Data(g.Map{
-    "name"        : "john",
-    "update_time" : nil,
-}).Where("id", 1).Update()
-```
-
-针对空值情况，我们可以通过 `OmitEmpty` 方法来过滤掉这些空值。例如，以上示例可以修改为：
-
-```go
-// UPDATE `user` SET `name`='john' WHERE `id`=1
-g.Model("user").OmitEmpty().Data(g.Map{
-    "name"        : "john",
-    "update_time" : nil,
-}).Where("id", 1).Update()
-```
-
-对于 `struct` 数据参数，我们也可以进行空值过滤。操作示例：
-
-```go
-type User struct {
-    Id         int    `orm:"id"`
-    Passport   string `orm:"passport"`
-    Password   string `orm:"password"`
-    NickName   string `orm:"nickname"`
-    CreateTime string `orm:"create_time"`
-    UpdateTime string `orm:"update_time"`
-}
-user := User{
-    Id        : 1,
-    NickName  : "john",
-    UpdateTime: gtime.Now().String(),
-}
-g.Model("user").OmitEmpty().Data(user).Insert()
-// INSERT INTO `user`(`id`,`nickname`,`update_time`) VALUES(1,'john','2019-10-01 12:00:00')
-```
-:::warning
-注意哟，批量写入/更新操作中 `OmitEmpty` 方法将会失效，因为在批量操作中，必须保证每个写入记录的字段是统一的。
-:::
-关于 `omitempty` 标签与 `OmitEmpty` 方法：
-
-1. 针对于 `struct` 的空值过滤大家会想到 `omitempty` 的标签。该标签常用于 `json` 转换的空值过滤，也在某一些第三方的 `ORM` 库中用作 `struct` 到数据表字段的空值过滤，即当属性为空值时不做转换。
-2. `omitempty` 标签与 `OmitEmpty` 方法所达到的效果是一样的。在 `ORM` 操作中，我们不建议对 `struct` 使用 `omitempty` 的标签来控制字段的空值过滤，而建议使用 `OmitEmpty` 方法来做控制。因为该标签一旦加上之后便绑定到了 `struct` 上，没有办法做灵活控制；而通过 `OmitEmpty` 方法使得开发者可以选择性地、根据业务场景对 `struct` 做空值过滤，操作更加灵活。
-
-### 数据查询操作
-
-空值也会影响数据查询操作，主要是影响 `where` 条件参数。我们可以通过 `OmitEmpty` 方法过滤条件参数中的空值。
-
-使用示例：
-
-```go
-// SELECT * FROM `user` WHERE `passport`='john' LIMIT 1
-r, err := g.Model("user").Where(g.Map{
-    "nickname" : "",
-    "passport" : "john",
-}).OmitEmpty().One()
-```
-
-```go
-type User struct {
-    Id         int    `orm:"id"`
-    Passport   string `orm:"passport"`
-    Password   string `orm:"password"`
-    NickName   string `orm:"nickname"`
-    CreateTime string `orm:"create_time"`
-    UpdateTime string `orm:"update_time"`
-}
-user := User{
-    Passport : "john",
-}
-r, err := g.Model("user").OmitEmpty().Where(user).One()
-// SELECT * FROM `user` WHERE `passport`='john' LIMIT 1
-```
-
-## `OmitNil` 空值过滤
-
-### 基本介绍
-
-当 `map`/ `struct` 中存在空值如 `nil` 时，默认情况下， `gdb` 将会将其当做正常的输入参数，因此这些参数也会被更新到数据表。 `OmitNil` 特性可以在将数据写入到数据库之前过滤空值数据的字段。与 `OmitEmpty` 特性的区别在于， `OmitNil` 只会过滤值为 `nil` 的空值字段，其他空值如 `""`, `0` 并不会被过滤。
-
-相关方法：
-
-```go
-func (m *Model) OmitNil() *Model
-func (m *Model) OmitNilWhere() *Model
-func (m *Model) OmitNilData() *Model
-```
-
-`OmitEmpty` 方法会同时过滤 `Where` 及 `Data` 中的空值数据，而通过 `OmitEmptyWhere/OmitEmptyData` 方法可以执行特定的字段过滤。
-
-### 使用 `do` 对象进行字段过滤
-
-如果使用 `GoFrame` 工程目录，通过 `gf gen dao` 或者 `make dao` 指令会自动根据配置的数据库生成对应的数据表 `dao/entity/do` 文件，如果在数据库操作中使用 `do` 对象，那么将会自动过滤未赋值的字段。例如：
-
-生成的 `do` 对象结构体定义
-
-```go
-// User is the golang structure of table user for DAO operations like Where/Data.
-type User struct {
-    g.Meta   `orm:"table:user, do:true"`
-    Id       interface{} // User ID
-    Passport interface{} // User Passport
-    Password interface{} // User Password
-    Nickname interface{} // User Nickname
-    CreateAt *gtime.Time // Created Time
-    UpdateAt *gtime.Time // Updated Time
-}
-```
-
-数据写入：
-
-```go
-dao.User.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
-    _, err = dao.User.Ctx(ctx).Data(do.User{
-        Passport: in.Passport,
-        Password: in.Password,
-        Nickname: in.Nickname,
-    }).Insert()
-    return err
-})
-```
-
-数据查询：
-
-```go
-var user *entity.User
-err = dao.User.Ctx(ctx).Where(do.User{
-    Passport: in.Passport,
-    Password: in.Password,
-}).Scan(&user)
-```
-
-## `Filter` 字段过滤(已内置)
-
-~~`gdb` 可以自动同步 **数据表结构** 到程序缓存中(缓存不过期，直至程序重启/重新部署)，并且可以过滤提交参数中不符合表结构的数据项，该特性可以使用 `Filter` 方法实现。常用于新增/删除操作中输入 `map/struct/[]map/[]string` 参数类型的场景。~~
-
-~~使用示例，假如 `user` 表有4个字段 `uid`, `nickname`, `passport`, `password`：~~
-
-```go
-r, err := g.Model("user").Filter().Data(g.Map{
-    "id"          : 1,
-    "uid"         : 1,
-    "passport"    : "john",
-    "password"    : "123456",
-}).Insert()
-// INSERT INTO user(uid,passport,password) VALUES(1, "john", "123456")
-```
-
-~~其中 `id` 为不存在的字段，在写入数据时将会被过滤掉，不至于被构造成写入SQL中产生执行错误。~~
-:::tip
-~~数据库没有设计为 `Data` 方法做自动过滤，而是需要开发者调用 `Filter` 方法来手动指定过滤，目的是友好地提醒开发者可能误写/传递错误了字段名称。如果强制性的自动过滤可能会引起难以预料的业务逻辑异常，例如，由于字段名称拼写错误导致自动过滤了本来需要输入的字段，导致写入数据库的数据不完整。~~
-:::
-:::warning
-从 `GoFrame v1.15.7` 版本开始，根据社区整体反馈，为提高组件易用性， `filter` 特性被设置为默认开启，不再需要显示调用， `Filter` 方法已被标记废弃。
-:::
-
-================================================================================
-TITLE: ORM链式操作-字段获取
-URL: https://goframe.org/docs/core/gdb-chaining-fields-retrieving
-MARKDOWN: https://goframe.org/docs/core/gdb-chaining-fields-retrieving.md
-CATEGORY: 核心组件 / 数据库ORM / ORM链式操作
-PUBLISHED: 2024-10-21
-UPDATED: 2025-11-20
-KEYWORDS: ORM, 链式操作, 字段获取, GetFieldsStr, GetFieldsExStr, GoFrame, GoFrame框架, 数据库字段, 字段前缀, 字段排除
-================================================================================
-
-## `GetFieldsStr/GetFieldsExStr` 字段获取
-
-1. `GetFieldsStr` 用于获取指定表的字段，并可给定字段前缀，字段之间使用" `,`"符号连接成字符串返回；
-2. `GetFieldsExStr` 用于获取指定表中例外的字段，并可给定字段前缀，字段之间使用" `,`"符号连接成字符串返回；
-
-### `GetFieldsStr` 示例
-
-1. 假如 `user` 表有4个字段 `uid`, `nickname`, `passport`, `password`。
-2. 查询字段
-    ```go
-    // uid,nickname,passport,password
-    g.Model("user").GetFieldsStr()
-    ```
-
-3. 查询字段给指定前缀
-    ```go
-    // gf_uid,gf_nickname,gf_passport,gf_password
-    g.Model("user").GetFieldsStr("gf_")
-    ```
-
-### `GetFieldsExStr` 示例
-
-1. 假如 `user` 表有4个字段 `uid`, `nickname`, `passport`, `password`。
-2. 查询字段排除
-    ```go
-    // uid,nickname
-    g.Model("user").GetFieldsExStr("passport, password")
-    ```
-
-3. 查询字段排除并给定前缀
-    ```go
-    // gf_uid,gf_nickname
-    g.Model("user").GetFieldsExStr("passport, password", "gf_")
-    ```
-
-================================================================================
-TITLE: ORM链式操作-事务处理
-URL: https://goframe.org/docs/core/gdb-chaining-transaction
-MARKDOWN: https://goframe.org/docs/core/gdb-chaining-transaction.md
-CATEGORY: 核心组件 / 数据库ORM / ORM链式操作
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-11
-KEYWORDS: GoFrame, 事务处理, ORM链式操作, GoFrame框架, Transaction, TX接口, 数据库对象, 事务对象, 链式操作, Commit/Rollback
-================================================================================
-
-`Model` 对象也可以通过 `TX` 事务接口创建，通过事务对象创建的 `Model` 对象与通过 `DB` 数据库对象创建的 `Model` 对象功能是一样的，只不过前者的所有操作都是基于事务，而当事务提交或者回滚后，对应的 `Model` 对象不能被继续使用，否则会返回错误。因为该 `TX` 接口不能被继续使用，一个事务对象仅对应于一个事务流程， `Commit`/ `Rollback` 后即结束。
-
-本章节仅对链式操作涉及到的事务处理方法做简单介绍，更详细的介绍请参考 [ORM事务处理](https://goframe.org/docs/core/gdb-transaction) 章节。
-
-## 示例1，通过 `Transaction`
-
-为方便事务操作， `gdb` 提供了事务的闭包操作，通过 `Transaction` 方法实现，该方法定义如下：
-
-```go
-func (db DB) Transaction(ctx context.Context, f func(ctx context.Context, tx TX) error) (err error)
-```
-
-当给定的闭包方法返回的 `error` 为 `nil` 时，那么闭包执行结束后当前事务自动执行 `Commit` 提交操作；否则自动执行 `Rollback` 回滚操作。
-:::tip
-如果闭包内部操作产生 `panic` 中断，该事务也将进行回滚。
-:::
-```go
-func Register() error {
-    return g.DB().Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
-        var (
-            result sql.Result
-            err    error
-        )
-        // 写入用户基础数据
-        result, err = tx.Table("user").Insert(g.Map{
-            "name":  "john",
-            "score": 100,
-            //...
-        })
-        if err != nil {
-            return err
-        }
-        // 写入用户详情数据，需要用到上一次写入得到的用户uid
-        result, err = tx.Table("user_detail").Insert(g.Map{
-            "uid":   result.LastInsertId(),
-            "phone": "18010576258",
-            //...
-        })
-        return err
-    })
-}
-```
-
-## 示例2，通过 `TX` 链式操作
-
-我们也可以在链式操作中通过 `TX` 方法切换绑定的事务对象。多次链式操作可以绑定同一个事务对象，在该事务对象中执行对应的链式操作。
-
-```go
-func Register() error {
-    var (
-        uid int64
-        err error
-    )
-    tx, err := g.DB().Begin()
-    if err != nil {
-        return err
-    }
-    // 方法退出时检验返回值，
-    // 如果结果成功则执行tx.Commit()提交,
-    // 否则执行tx.Rollback()回滚操作。
-    defer func() {
-        if err != nil {
-            tx.Rollback()
-        } else {
-            tx.Commit()
-        }
-    }()
-    // 写入用户基础数据
-    uid, err = AddUserInfo(tx, g.Map{
-        "name":  "john",
-        "score": 100,
-        //...
-    })
-    if err != nil {
-        return err
-    }
-    // 写入用户详情数据，需要用到上一次写入得到的用户uid
-    err = AddUserDetail(tx, g.Map{
-        "uid":   uid,
-        "phone": "18010576259",
-        //...
-    })
-    return err
-}
-
-func AddUserInfo(tx gdb.TX, data g.Map) (int64, error) {
-    result, err := g.Model("user").TX(tx).Data(data).Insert()
-    if err != nil {
-        return 0, err
-    }
-    uid, err := result.LastInsertId()
-    if err != nil {
-        return 0, err
-    }
-    return uid, nil
-}
-
-func AddUserDetail(tx gdb.TX, data g.Map) error {
-    _, err := g.Model("user_detail").TX(tx).Data(data).Insert()
-    return err
-}
-```
-
-================================================================================
-TITLE: ORM链式操作-主从切换
-URL: https://goframe.org/docs/core/gdb-chaining-master-slave
-MARKDOWN: https://goframe.org/docs/core/gdb-chaining-master-slave.md
-CATEGORY: 核心组件 / 数据库ORM / ORM链式操作
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-13
-KEYWORDS: GoFrame, GoFrame框架, gdb, 主从切换, 读写分离, 数据库配置, ORM链式操作, SQL请求, 节点切换, 数据库压力分摊
-================================================================================
-
-从之前的介绍我们知道 `gdb` 支持基于应用层的主从配置以及读写分离，并且所有的特性仅需要通过简单的配置即可实现， `gdb` 内部将会对SQL请求自动地进行主从切换。以下是一个简单的主从配置，包含一主一从：
-
-```yaml
-database:
-  default:
-  - type: "mysql"
-    link: "root:12345678@tcp(192.168.1.1:3306)/test"
-    role: "master"
-  - type: "mysql"
-    link: "root:12345678@tcp(192.168.1.2:3306)/test"
-    role: "slave"
-```
-
-在大部分的场景中，我们的写入请求是到 `Master` 主节点，而读取请求是到 `Slave` 从节点，这样的好处是能够对数据库的请求进行压力分摊，并提高数据库的可用性。但在某些场景中，我们期望读取操作在 `Master` 节点上执行，特别是一些对于即时性要求比较高的场景（因为主从节点之间的数据同步是有延迟的）。
-
-开发者可以通过 `Master` 和 `Slave` 方法自定义决定当前链式操作执行在哪个节点上。
-
-我们来一个简单的示例。我们有一个订单系统，每天的流量比较大，因此数据库在主从同步时往往会存在 `1-500ms` 时间的延迟。在业务需求中，创建订单后需要立即展示订单列表页面。可以预料到如果该订单列表页面默认往从节点读取数据的话，很有可能用户在创建订单后在订单列表页面看不到最新创建的订单（因为数据库主从同步延迟）。这个问题，我们可以在订单列表页面设置为往主节点读取数据即可解决。
-
-1. 在订单创建的时候，没有必要指定操作的节点，因为写入操作默认是在主节点上执行的。为简化示例，我们这里仅展示关键的代码：
-
-   ```go
-   g.Model("order").Data(g.Map{
-       "uid"   : 1000,
-       "price" : 99.99,
-       // ...
-   }).Insert()
-   ```
-
-2. 在订单列表页面查询时，我们需要使用 `Master` 方法指定查询操作是在主节点上进行，以避免读取延迟。
-
-   ```go
-   g.Model("order").Master().Where("uid", 1000).All()
-   ```
-
-`
-`
 
 ================================================================================
 TITLE: ORM链式操作-数据库切换

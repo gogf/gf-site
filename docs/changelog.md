@@ -6,10 +6,12 @@ locale: "zh-Hans"
 version: "2.10.x(Latest)"
 section: "文档"
 category: "文档"
-description: "- 11-27 09 update .gitignore to include localdocs and add new article on GoFrame's contribution to Golang tools"
+description: "- 11-30 17 add GEO support documentation and related images for improved AI integration"
 ---
 
 # 文档更新记录
+
+- [11-30 17:54](https://github.com/gogf/gf-site/commit/7d6d72ffe0de62d506c195eb72e69296fe5277f2) - [John] - feat: add GEO support documentation and related images for improved AI integration
 
 - [11-27 09:59](https://github.com/gogf/gf-site/commit/c7ec6570b27dcdae3b61ee302f879b19a49a0ebb) - [John] - feat: update .gitignore to include localdocs and add new article on GoFrame's contribution to Golang tools
 
@@ -310,6 +312,3 @@ description: "- 11-27 09 update .gitignore to include localdocs and add new arti
     - [树形类型-方法介绍](https://goframe.org/docs/components/container-gtree-funcs)
     - [集合类型-gset](https://goframe.org/docs/components/container-gset)
     - [集合类型-方法介绍](https://goframe.org/docs/components/container-gset-funcs)
-
-- [01-15 14:21](https://github.com/gogf/gf-site/commit/6b2c257e8c2413565dc9ff509a6e033786ed524f) - [Hunk Zhu] - Add UUID type support section to ORM FAQ (#293)
-    - [ORM常见问题](https://goframe.org/docs/core/gdb-faq)

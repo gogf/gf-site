@@ -13,6 +13,8 @@ MARKDOWN: https://goframe.org/en/docs/changelog.md
 CATEGORY: Documentation
 ================================================================================
 
+- [11-30 17:54](https://github.com/gogf/gf-site/commit/7d6d72ffe0de62d506c195eb72e69296fe5277f2) - [John] - feat: add GEO support documentation and related images for improved AI integration
+
 - [11-27 10:07](https://github.com/gogf/gf-site/commit/55d99b4c463b4854e09af7f90fec260f53e4d135) - [John] - feat: add article celebrating GoFrame member hailaz's contribution to the official Go toolchain
 
 - [11-20 16:12](https://github.com/gogf/gf-site/commit/f93a16dbb62b447ab2abe67e7d52182d92e39b68) - [码到功成] - Docs/v2.10.x release notes (#334)
@@ -92,9 +94,6 @@ CATEGORY: Documentation
 
 - [12-02 21:53](https://github.com/gogf/gf-site/commit/dc5176eaac48720143d17f7045caac51cfd39864) - [hailaz] - docs(gcfg): 添加配置监听回调文档
     - [Configuration - Watcher Callback](https://goframe.org/en/docs/core/gcfg-watcher)
-
-- [07-18 17:42](https://github.com/gogf/gf-site/commit/7c95afb88dc61f0b45fd042c0dfbbf4c0b894345) - [ChenDasheng] - docs: 更新中间件拦截器常见问题文档
-    - [Middleware - FAQ](https://goframe.org/en/docs/web/router-middleware-faq)
 
 ================================================================================
 TITLE: Installation
@@ -2960,6 +2959,174 @@ It is relatively simple to use enum values internally within a project, as they 
 If it's an interface definition file, like `proto`, the problem can often be resolved by directly viewing the source code, so it's not a big issue. Here, we mainly discuss the problem of maintaining enum values in interface documents, particularly when maintaining enum values through the `OpenAPI` standard protocol during front-end and back-end collaboration. We provide specialized tools for maintaining these enum values, please refer to the chapter: [Enums Maintenance](https://goframe.org/en/docs/cli/gen-enums)
 
 ================================================================================
+TITLE: Context Shared Variables
+URL: https://goframe.org/en/docs/design/context-variable
+MARKDOWN: https://goframe.org/en/docs/design/context-variable.md
+CATEGORY: Framework Design
+PUBLISHED: 2024-11-24
+UPDATED: 2024-11-24
+KEYWORDS: GoFrame, GoFrame Framework, Context, Context Variables, Shared Variables, Asynchronous IO, HTTP Requests, Session Management, User Information, Middleware
+================================================================================
+
+`Context` refers to the standard library `context.Context`, which is an interface object commonly used for **asynchronous IO control** and **transmission of context flow variables**. This article aims to demonstrate how to use `Context` to transmit inter-process shared variables.
+
+In the execution flow of `Go`, especially in `HTTP/RPC` execution flows, there is no "global variable" method to obtain request parameters; instead, context `Context` variables are passed to subsequent process methods, and `Context` variables contain all the shared variables needed. Moreover, the shared variables in this `Context` should be agreed upon in advance and are often stored in the form of object pointers.
+
+Sharing variables through `Context` is very simple. Here, we demonstrate how to transmit and use general shared variables in a practical project through an example in a project.
+
+## 1. Structure Definition
+
+Context objects often store some variables that need to be shared, and these variables are usually stored in structured objects for easy maintenance. For example, we define shared variables in the `model` in a context:
+
+```go
+const (
+    // Key name to store context variables, shared by front and back systems
+    ContextKey = "ContextKey"
+)
+
+// Request context structure
+type Context struct {
+    Session *ghttp.Session // Current Session management object
+    User    *ContextUser   // Context user information
+    Data    g.Map          // Custom KV variables set according to business module needs, not fixed
+}
+
+// User information in the request context
+type ContextUser struct {
+    Id       uint   // User ID
+    Passport string // User account
+    Nickname string // User name
+    Avatar   string // User avatar
+}
+```
+
+Where:
+
+1. `model.ContextKey` constant represents the key name stored in the `context.Context` variable, used to store/retrieve business custom shared variables from the transmitted `context.Context` variable.
+2. `Session` in `model.Context` structure represents the `Session` object of the current request. In the `GoFrame` framework, each `HTTP` request object has an empty `Session` object, which adopts lazy initialization design and is initialized only when real read and write operations are performed.
+3. `User` in `model.Context` structure represents the basic information of the currently logged-in user, with data available only after user login; otherwise, it is `nil`.
+4. `Data` attribute in `model.Context` structure is used to store custom `KV` variables, so developers generally do not need to add custom key-value pairs to `context.Context`, but directly use this `Data` attribute of the `model.Context` object. See details in later sections.
+
+## 2. Logical Encapsulation
+
+The context object is also related to business logic, so we need to encapsulate the context variables with a `service` object for easy use by other modules.
+
+```go
+// Context management service
+var Context = new(contextService)
+
+type contextService struct{}
+
+// Initialize context object pointer into context object for subsequent request flow modifications.
+func (s *contextService) Init(r *ghttp.Request, customCtx *model.Context) {
+    r.SetCtxVar(model.ContextKey, customCtx)
+}
+
+// Get context variables, return nil if not set
+func (s *contextService) Get(ctx context.Context) *model.Context {
+    value := ctx.Value(model.ContextKey)
+    if value == nil {
+        return nil
+    }
+    if localCtx, ok := value.(*model.Context); ok {
+        return localCtx
+    }
+    return nil
+}
+
+// Set context information into context request, note it's complete overwrite
+func (s *contextService) SetUser(ctx context.Context, ctxUser *model.ContextUser) {
+    s.Get(ctx).User = ctxUser
+}
+```
+
+## 3. Context Variable Injection
+
+Context variables must be injected into the request flow at the very beginning of the request to be available for other method calls. In `HTTP` requests, we can achieve this with `GoFrame` middleware. For `GRPC` requests, interceptors can be used. We can define this in the `middleware` management object in the `service` layer as follows:
+
+```go
+// Custom context object
+func (s *middlewareService) Ctx(r *ghttp.Request) {
+    // Initialize, must be executed first
+    customCtx := &model.Context{
+        Session: r.Session,
+        Data:    make(g.Map),
+    }
+    service.Context.Init(r, customCtx)
+    if userEntity := Session.GetUser(r.Context()); userEntity != nil {
+        customCtx.User = &model.ContextUser{
+            Id:       userEntity.Id,
+            Passport: userEntity.Passport,
+            Nickname: userEntity.Nickname,
+            Avatar:   userEntity.Avatar,
+        }
+    }
+    // Pass the custom context object to template variables for use
+    r.Assigns(g.Map{
+        "Context": customCtx,
+    })
+    // Execute the next request logic
+    r.Middleware.Next()
+}
+```
+
+This middleware initializes a user-executed flow shared object, and the object stored in the `context.Context` variable is a pointer type `*model.Context`. By fetching this pointer anywhere, you can both access and modify the data within.
+
+If there is stored user login information in `Session`, the required shared user basic information will also be written into `*model.Context`.
+
+## 4. Context Variable Usage
+
+### Method Definition
+
+By convention, the first input parameter of a method is often reserved for `context.Context` type parameters to accept context variables, especially in the `service` layer methods. For example:
+
+```go
+// Execute user login
+func (s *userService) Login(ctx context.Context, loginReq *define.UserServiceLoginReq) error {
+    ...
+}
+
+// Query content list
+func (s *contentService) GetList(ctx context.Context, r *define.ContentServiceGetListReq) (*define.ContentServiceGetListRes, error) {
+    ...
+}
+
+// Create reply content
+func (s *replyService) Create(ctx context.Context, r *define.ReplyServiceCreateReq) error {
+    ...
+}
+```
+
+Moreover, by convention, the last return parameter of a method is often of `error` type. If you are sure that there will never be an `error` inside this method, you can ignore it.
+
+### `Context` Object Retrieval
+
+Using the following method encapsulated in `service`, you can pass the `context.Context` variable. In the `GoFrame` framework's `HTTP` request, you can get the `context.Context` variable through the `r.Context()` method, and in `GRPC` requests, the first parameter of the methods generated in the compiled `pb` files is fixed as `context.Context`.
+
+```go
+service.Context.Get(ctx)
+```
+
+### Custom Key-Value
+
+Set/Get custom key-value pairs via:
+
+```go
+// Set custom key-value pair
+service.Context.Get(ctx).Data[key] = value
+
+...
+
+// Get custom key-value pair
+service.Context.Get(ctx).Data[key]
+```
+
+## 5. Precautions
+
+1. Only pass required link parameter data in context variables, don't put everything in them. Especially for some method argument passing data, not everything should be put into them; instead, explicit parameter transmission should be used.
+2. Context variables should only be used for temporary runtime use and not for long-term persistent storage. For example, serializing `ctx` and storing it in a database, then deserializing it for use in the next request is incorrect.
+
+================================================================================
 TITLE: Pain Points and Improvements In ORM Component
 URL: https://goframe.org/en/docs/design/project-dao-pain
 MARKDOWN: https://goframe.org/en/docs/design/project-dao-pain.md
@@ -4161,174 +4328,6 @@ Explicit initialization requires the developer to call specific methods to perfo
 ## 3. How to Choose
 
 In business scenarios, unless specially necessary, we recommend using **explicit initialization** to ensure better maintainability.
-
-================================================================================
-TITLE: Context Shared Variables
-URL: https://goframe.org/en/docs/design/context-variable
-MARKDOWN: https://goframe.org/en/docs/design/context-variable.md
-CATEGORY: Framework Design
-PUBLISHED: 2024-11-24
-UPDATED: 2024-11-24
-KEYWORDS: GoFrame, GoFrame Framework, Context, Context Variables, Shared Variables, Asynchronous IO, HTTP Requests, Session Management, User Information, Middleware
-================================================================================
-
-`Context` refers to the standard library `context.Context`, which is an interface object commonly used for **asynchronous IO control** and **transmission of context flow variables**. This article aims to demonstrate how to use `Context` to transmit inter-process shared variables.
-
-In the execution flow of `Go`, especially in `HTTP/RPC` execution flows, there is no "global variable" method to obtain request parameters; instead, context `Context` variables are passed to subsequent process methods, and `Context` variables contain all the shared variables needed. Moreover, the shared variables in this `Context` should be agreed upon in advance and are often stored in the form of object pointers.
-
-Sharing variables through `Context` is very simple. Here, we demonstrate how to transmit and use general shared variables in a practical project through an example in a project.
-
-## 1. Structure Definition
-
-Context objects often store some variables that need to be shared, and these variables are usually stored in structured objects for easy maintenance. For example, we define shared variables in the `model` in a context:
-
-```go
-const (
-    // Key name to store context variables, shared by front and back systems
-    ContextKey = "ContextKey"
-)
-
-// Request context structure
-type Context struct {
-    Session *ghttp.Session // Current Session management object
-    User    *ContextUser   // Context user information
-    Data    g.Map          // Custom KV variables set according to business module needs, not fixed
-}
-
-// User information in the request context
-type ContextUser struct {
-    Id       uint   // User ID
-    Passport string // User account
-    Nickname string // User name
-    Avatar   string // User avatar
-}
-```
-
-Where:
-
-1. `model.ContextKey` constant represents the key name stored in the `context.Context` variable, used to store/retrieve business custom shared variables from the transmitted `context.Context` variable.
-2. `Session` in `model.Context` structure represents the `Session` object of the current request. In the `GoFrame` framework, each `HTTP` request object has an empty `Session` object, which adopts lazy initialization design and is initialized only when real read and write operations are performed.
-3. `User` in `model.Context` structure represents the basic information of the currently logged-in user, with data available only after user login; otherwise, it is `nil`.
-4. `Data` attribute in `model.Context` structure is used to store custom `KV` variables, so developers generally do not need to add custom key-value pairs to `context.Context`, but directly use this `Data` attribute of the `model.Context` object. See details in later sections.
-
-## 2. Logical Encapsulation
-
-The context object is also related to business logic, so we need to encapsulate the context variables with a `service` object for easy use by other modules.
-
-```go
-// Context management service
-var Context = new(contextService)
-
-type contextService struct{}
-
-// Initialize context object pointer into context object for subsequent request flow modifications.
-func (s *contextService) Init(r *ghttp.Request, customCtx *model.Context) {
-    r.SetCtxVar(model.ContextKey, customCtx)
-}
-
-// Get context variables, return nil if not set
-func (s *contextService) Get(ctx context.Context) *model.Context {
-    value := ctx.Value(model.ContextKey)
-    if value == nil {
-        return nil
-    }
-    if localCtx, ok := value.(*model.Context); ok {
-        return localCtx
-    }
-    return nil
-}
-
-// Set context information into context request, note it's complete overwrite
-func (s *contextService) SetUser(ctx context.Context, ctxUser *model.ContextUser) {
-    s.Get(ctx).User = ctxUser
-}
-```
-
-## 3. Context Variable Injection
-
-Context variables must be injected into the request flow at the very beginning of the request to be available for other method calls. In `HTTP` requests, we can achieve this with `GoFrame` middleware. For `GRPC` requests, interceptors can be used. We can define this in the `middleware` management object in the `service` layer as follows:
-
-```go
-// Custom context object
-func (s *middlewareService) Ctx(r *ghttp.Request) {
-    // Initialize, must be executed first
-    customCtx := &model.Context{
-        Session: r.Session,
-        Data:    make(g.Map),
-    }
-    service.Context.Init(r, customCtx)
-    if userEntity := Session.GetUser(r.Context()); userEntity != nil {
-        customCtx.User = &model.ContextUser{
-            Id:       userEntity.Id,
-            Passport: userEntity.Passport,
-            Nickname: userEntity.Nickname,
-            Avatar:   userEntity.Avatar,
-        }
-    }
-    // Pass the custom context object to template variables for use
-    r.Assigns(g.Map{
-        "Context": customCtx,
-    })
-    // Execute the next request logic
-    r.Middleware.Next()
-}
-```
-
-This middleware initializes a user-executed flow shared object, and the object stored in the `context.Context` variable is a pointer type `*model.Context`. By fetching this pointer anywhere, you can both access and modify the data within.
-
-If there is stored user login information in `Session`, the required shared user basic information will also be written into `*model.Context`.
-
-## 4. Context Variable Usage
-
-### Method Definition
-
-By convention, the first input parameter of a method is often reserved for `context.Context` type parameters to accept context variables, especially in the `service` layer methods. For example:
-
-```go
-// Execute user login
-func (s *userService) Login(ctx context.Context, loginReq *define.UserServiceLoginReq) error {
-    ...
-}
-
-// Query content list
-func (s *contentService) GetList(ctx context.Context, r *define.ContentServiceGetListReq) (*define.ContentServiceGetListRes, error) {
-    ...
-}
-
-// Create reply content
-func (s *replyService) Create(ctx context.Context, r *define.ReplyServiceCreateReq) error {
-    ...
-}
-```
-
-Moreover, by convention, the last return parameter of a method is often of `error` type. If you are sure that there will never be an `error` inside this method, you can ignore it.
-
-### `Context` Object Retrieval
-
-Using the following method encapsulated in `service`, you can pass the `context.Context` variable. In the `GoFrame` framework's `HTTP` request, you can get the `context.Context` variable through the `r.Context()` method, and in `GRPC` requests, the first parameter of the methods generated in the compiled `pb` files is fixed as `context.Context`.
-
-```go
-service.Context.Get(ctx)
-```
-
-### Custom Key-Value
-
-Set/Get custom key-value pairs via:
-
-```go
-// Set custom key-value pair
-service.Context.Get(ctx).Data[key] = value
-
-...
-
-// Get custom key-value pair
-service.Context.Get(ctx).Data[key]
-```
-
-## 5. Precautions
-
-1. Only pass required link parameter data in context variables, don't put everything in them. Especially for some method argument passing data, not everything should be put into them; instead, explicit parameter transmission should be used.
-2. Context variables should only be used for temporary runtime use and not for long-term persistent storage. For example, serializing `ctx` and storing it in a database, then deserializing it for use in the next request is incorrect.
 
 ================================================================================
 TITLE: Framework Design

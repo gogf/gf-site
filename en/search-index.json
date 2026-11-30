@@ -75,7 +75,7 @@
         "description": "GoFrame architecture & engineering design, gf CLI codegen/build tools (gen dao/service/ctrl/pb), deployment, environment setup, and FAQ",
         "url": "https://goframe.org/en/llms/design-cli-and-ops.txt",
         "docCount": 47,
-        "bytes": 284043
+        "bytes": 283990
       },
       {
         "id": "examples",
@@ -90,12 +90,12 @@
         "title": "Tutorials, Community Articles & Release Notes",
         "description": "StarBook & ProximaBook hands-on tutorials, community engineering articles, and GoFrame / Go release notes",
         "url": "https://goframe.org/en/llms/tutorials-and-community.txt",
-        "docCount": 142,
-        "bytes": 903112
+        "docCount": 143,
+        "bytes": 913931
       }
     ],
-    "generatedAt": "2026-11-30T08:05:25.534Z",
-    "totalDocuments": 731
+    "generatedAt": "2026-11-30T10:36:19.625Z",
+    "totalDocuments": 732
   },
   "documents": [
     {
@@ -1103,10 +1103,78 @@
       ],
       "publishedAt": "2025-02-21",
       "updatedAt": "2025-02-21",
-      "charCount": 2696,
-      "estimatedTokens": 676,
+      "charCount": 2990,
+      "estimatedTokens": 748,
       "hasMermaid": false,
       "isCategoryIndex": true
+    },
+    {
+      "id": "articles/goframe-geo-ai-agent-guide",
+      "slug": "/articles/goframe-geo-ai-agent-guide",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "GoFrame Official Website Now Supports GEO: Faster, Cleaner, and More Accurate Documentation for AI Agents",
+      "description": "Feeding raw web pages to AI tools to look up GoFrame docs often brings noisy HTML, missing diagrams, or outdated APIs. goframe.org now fully supports GEO via llms.txt and clean .md mirrors so AI reads faster and more accurately with zero workflow changes.",
+      "url": "https://goframe.org/en/articles/goframe-geo-ai-agent-guide",
+      "markdownUrl": "https://goframe.org/en/articles/goframe-geo-ai-agent-guide.md",
+      "section": "Community",
+      "categoryPath": [
+        "Community",
+        "社区投稿"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "GEO",
+        "Generative Engine Optimization",
+        "AI Agent",
+        "llms.txt",
+        "Markdown",
+        "JSON-LD",
+        "Mermaid",
+        "search-index.json",
+        "GoFrame Skills",
+        "Claude Code",
+        "Cursor",
+        "Codex",
+        "AI Coding",
+        "Documentation",
+        "Context Engineering"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "what-is-geo",
+          "text": "What Is GEO"
+        },
+        {
+          "level": 2,
+          "id": "what-geo-capabilities-does-goframes-website-support",
+          "text": "What GEO Capabilities Does GoFrame's Website Support"
+        },
+        {
+          "level": 2,
+          "id": "what-changes-when-you-paste-a-website-url-directly-to-an-ai-agent",
+          "text": "What Changes When You Paste a Website URL Directly to an AI Agent"
+        },
+        {
+          "level": 2,
+          "id": "what-do-developers-need-to-keep-in-mind-practically-nothing",
+          "text": "What Do Developers Need to Keep in Mind? Practically Nothing"
+        },
+        {
+          "level": 2,
+          "id": "conclusion",
+          "text": "Conclusion"
+        }
+      ],
+      "publishedAt": "2026-11-30",
+      "updatedAt": "2026-11-30",
+      "charCount": 10087,
+      "estimatedTokens": 2402,
+      "hasMermaid": true,
+      "isCategoryIndex": false
     },
     {
       "id": "articles/database-transaction-practice",
@@ -5148,7 +5216,7 @@
       "locale": "en",
       "version": "2.10.x(Latest)",
       "title": "Docs Changelog",
-      "description": "- 11-27 10 add article celebrating GoFrame member hailaz's contribution to the official Go toolchain",
+      "description": "- 11-30 17 add GEO support documentation and related images for improved AI integration",
       "url": "https://goframe.org/en/docs/changelog",
       "markdownUrl": "https://goframe.org/en/docs/changelog.md",
       "section": "Documentation",
@@ -5160,8 +5228,8 @@
       "headings": [],
       "publishedAt": null,
       "updatedAt": null,
-      "charCount": 6498,
-      "estimatedTokens": 1701,
+      "charCount": 6473,
+      "estimatedTokens": 1688,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -16663,6 +16731,54 @@
       "isCategoryIndex": false
     },
     {
+      "id": "docs/core/gdb-chaining-handler",
+      "slug": "/docs/core/gdb-chaining-handler",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "ORM Model - Handler",
+      "description": "Using ORM chaining operations in the GoFrame framework to implement the Handler feature, examples demonstrate how to reuse common query logic and pagination operations, simplifying code and improving development efficiency. The Handler feature allows developers to define common logic and apply it to database models, achieving a cleaner and more maintainable code structure.",
+      "url": "https://goframe.org/en/docs/core/gdb-chaining-handler",
+      "markdownUrl": "https://goframe.org/en/docs/core/gdb-chaining-handler.md",
+      "section": "Core Components",
+      "categoryPath": [
+        "Core Components",
+        "Database ORM",
+        "ORM链式操作"
+      ],
+      "topicBundle": "orm",
+      "keywords": [
+        "GoFrame",
+        "GoFrame Framework",
+        "ORM Chaining Operation",
+        "Handler Feature",
+        "Query Example",
+        "Pagination Example",
+        "Code Reuse",
+        "Database Operations",
+        "Go Language",
+        "gdb Library"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "example-1-query",
+          "text": "Example 1: Query"
+        },
+        {
+          "level": 2,
+          "id": "example-2-pagination",
+          "text": "Example 2: Pagination"
+        }
+      ],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2024-11-24",
+      "charCount": 1858,
+      "estimatedTokens": 417,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
       "id": "docs/core/gdb-chaining-locks",
       "slug": "/docs/core/gdb-chaining-locks",
       "type": "doc",
@@ -18155,54 +18271,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "docs/core/gdb-chaining-handler",
-      "slug": "/docs/core/gdb-chaining-handler",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "ORM Model - Handler",
-      "description": "Using ORM chaining operations in the GoFrame framework to implement the Handler feature, examples demonstrate how to reuse common query logic and pagination operations, simplifying code and improving development efficiency. The Handler feature allows developers to define common logic and apply it to database models, achieving a cleaner and more maintainable code structure.",
-      "url": "https://goframe.org/en/docs/core/gdb-chaining-handler",
-      "markdownUrl": "https://goframe.org/en/docs/core/gdb-chaining-handler.md",
-      "section": "Core Components",
-      "categoryPath": [
-        "Core Components",
-        "Database ORM",
-        "ORM链式操作"
-      ],
-      "topicBundle": "orm",
-      "keywords": [
-        "GoFrame",
-        "GoFrame Framework",
-        "ORM Chaining Operation",
-        "Handler Feature",
-        "Query Example",
-        "Pagination Example",
-        "Code Reuse",
-        "Database Operations",
-        "Go Language",
-        "gdb Library"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "example-1-query",
-          "text": "Example 1: Query"
-        },
-        {
-          "level": 2,
-          "id": "example-2-pagination",
-          "text": "Example 2: Pagination"
-        }
-      ],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2024-11-24",
-      "charCount": 1858,
-      "estimatedTokens": 417,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "docs/core/gdb-senior-raw-sql",
       "slug": "/docs/core/gdb-senior-raw-sql",
       "type": "doc",
@@ -19691,6 +19759,140 @@
       "isCategoryIndex": false
     },
     {
+      "id": "docs/core/gvalid-recursive-validating",
+      "slug": "/docs/core/gvalid-recursive-validating",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "Data Validation - Recursive",
+      "description": "The recursive validation feature of the data validation component in the GoFrame framework. Through example code, it demonstrates how to perform nested validation on struct, slice, and map types of data to achieve effective validation of complex data structures. Special note is made on handling empty objects in recursive validation, and empty objects with default values are considered passed and validated.",
+      "url": "https://goframe.org/en/docs/core/gvalid-recursive-validating",
+      "markdownUrl": "https://goframe.org/en/docs/core/gvalid-recursive-validating.md",
+      "section": "Core Components",
+      "categoryPath": [
+        "Core Components",
+        "Data Validation"
+      ],
+      "topicBundle": "core-components",
+      "keywords": [
+        "Data Validation",
+        "Recursive Validation",
+        "GoFrame",
+        "GoFrame Framework",
+        "Nested Validation",
+        "Struct Validation",
+        "Map Validation",
+        "Slice Validation",
+        "Validation Component",
+        "GoFrame Validator"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "example-1-recursive-validation-struct",
+          "text": "Example 1, Recursive Validation: struct"
+        },
+        {
+          "level": 2,
+          "id": "example-2-recursive-validation-slice",
+          "text": "Example 2, Recursive Validation: slice"
+        },
+        {
+          "level": 2,
+          "id": "example-3-recursive-validation-map",
+          "text": "Example 3, Recursive Validation: map"
+        },
+        {
+          "level": 2,
+          "id": "note-impact-of-empty-objects-on-recursive-validation",
+          "text": "Note: Impact of Empty Objects on Recursive Validation"
+        }
+      ],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2024-11-24",
+      "charCount": 4448,
+      "estimatedTokens": 898,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/core/gvalid-custom-validating-message",
+      "slug": "/docs/core/gvalid-custom-validating-message",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "Data Validation - Error Msg",
+      "description": "When using the data validation component of the GoFrame framework, customize error messages and support the i18n internationalization feature. By combining with the i18n component, you can easily set error messages in different languages. The document explains in detail how to configure i18n files in English and Chinese, and how to set the error message language through middleware, helping developers to handle internationalization more efficiently.",
+      "url": "https://goframe.org/en/docs/core/gvalid-custom-validating-message",
+      "markdownUrl": "https://goframe.org/en/docs/core/gvalid-custom-validating-message.md",
+      "section": "Core Components",
+      "categoryPath": [
+        "Core Components",
+        "Data Validation"
+      ],
+      "topicBundle": "core-components",
+      "keywords": [
+        "Data Validation",
+        "Custom Error",
+        "GoFrame",
+        "GoFrame Framework",
+        "i18n",
+        "Internationalization",
+        "Validation Message",
+        "Chinese Error Message",
+        "English Error Message",
+        "Error Message Configuration"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "configuration-example",
+          "text": "Configuration Example"
+        },
+        {
+          "level": 3,
+          "id": "default-i18n-error-message",
+          "text": "Default i18n Error Message"
+        },
+        {
+          "level": 3,
+          "id": "chinese-error-message",
+          "text": "Chinese Error Message"
+        },
+        {
+          "level": 3,
+          "id": "default-error-message",
+          "text": "Default Error Message"
+        },
+        {
+          "level": 2,
+          "id": "development-example",
+          "text": "Development Example"
+        },
+        {
+          "level": 3,
+          "id": "directory-structure",
+          "text": "Directory Structure"
+        },
+        {
+          "level": 3,
+          "id": "i18n-files",
+          "text": "i18n Files"
+        },
+        {
+          "level": 3,
+          "id": "example-code",
+          "text": "Example Code"
+        }
+      ],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2024-11-25",
+      "charCount": 2675,
+      "estimatedTokens": 618,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
       "id": "docs/core/gvalid-funcs",
       "slug": "/docs/core/gvalid-funcs",
       "type": "doc",
@@ -19984,63 +20186,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "docs/core/gvalid-recursive-validating",
-      "slug": "/docs/core/gvalid-recursive-validating",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "Data Validation - Recursive",
-      "description": "The recursive validation feature of the data validation component in the GoFrame framework. Through example code, it demonstrates how to perform nested validation on struct, slice, and map types of data to achieve effective validation of complex data structures. Special note is made on handling empty objects in recursive validation, and empty objects with default values are considered passed and validated.",
-      "url": "https://goframe.org/en/docs/core/gvalid-recursive-validating",
-      "markdownUrl": "https://goframe.org/en/docs/core/gvalid-recursive-validating.md",
-      "section": "Core Components",
-      "categoryPath": [
-        "Core Components",
-        "Data Validation"
-      ],
-      "topicBundle": "core-components",
-      "keywords": [
-        "Data Validation",
-        "Recursive Validation",
-        "GoFrame",
-        "GoFrame Framework",
-        "Nested Validation",
-        "Struct Validation",
-        "Map Validation",
-        "Slice Validation",
-        "Validation Component",
-        "GoFrame Validator"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "example-1-recursive-validation-struct",
-          "text": "Example 1, Recursive Validation: struct"
-        },
-        {
-          "level": 2,
-          "id": "example-2-recursive-validation-slice",
-          "text": "Example 2, Recursive Validation: slice"
-        },
-        {
-          "level": 2,
-          "id": "example-3-recursive-validation-map",
-          "text": "Example 3, Recursive Validation: map"
-        },
-        {
-          "level": 2,
-          "id": "note-impact-of-empty-objects-on-recursive-validation",
-          "text": "Note: Impact of Empty Objects on Recursive Validation"
-        }
-      ],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2024-11-24",
-      "charCount": 4448,
-      "estimatedTokens": 898,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "docs/core/gvalid",
       "slug": "/docs/core/gvalid",
       "type": "doc",
@@ -20089,83 +20234,6 @@
       "updatedAt": "2024-11-27",
       "charCount": 3768,
       "estimatedTokens": 937,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/core/gvalid-custom-validating-message",
-      "slug": "/docs/core/gvalid-custom-validating-message",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "Data Validation - Error Msg",
-      "description": "When using the data validation component of the GoFrame framework, customize error messages and support the i18n internationalization feature. By combining with the i18n component, you can easily set error messages in different languages. The document explains in detail how to configure i18n files in English and Chinese, and how to set the error message language through middleware, helping developers to handle internationalization more efficiently.",
-      "url": "https://goframe.org/en/docs/core/gvalid-custom-validating-message",
-      "markdownUrl": "https://goframe.org/en/docs/core/gvalid-custom-validating-message.md",
-      "section": "Core Components",
-      "categoryPath": [
-        "Core Components",
-        "Data Validation"
-      ],
-      "topicBundle": "core-components",
-      "keywords": [
-        "Data Validation",
-        "Custom Error",
-        "GoFrame",
-        "GoFrame Framework",
-        "i18n",
-        "Internationalization",
-        "Validation Message",
-        "Chinese Error Message",
-        "English Error Message",
-        "Error Message Configuration"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "configuration-example",
-          "text": "Configuration Example"
-        },
-        {
-          "level": 3,
-          "id": "default-i18n-error-message",
-          "text": "Default i18n Error Message"
-        },
-        {
-          "level": 3,
-          "id": "chinese-error-message",
-          "text": "Chinese Error Message"
-        },
-        {
-          "level": 3,
-          "id": "default-error-message",
-          "text": "Default Error Message"
-        },
-        {
-          "level": 2,
-          "id": "development-example",
-          "text": "Development Example"
-        },
-        {
-          "level": 3,
-          "id": "directory-structure",
-          "text": "Directory Structure"
-        },
-        {
-          "level": 3,
-          "id": "i18n-files",
-          "text": "i18n Files"
-        },
-        {
-          "level": 3,
-          "id": "example-code",
-          "text": "Example Code"
-        }
-      ],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2024-11-25",
-      "charCount": 2675,
-      "estimatedTokens": 618,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -23755,6 +23823,96 @@
       "isCategoryIndex": false
     },
     {
+      "id": "docs/core/gcfg-watcher",
+      "slug": "/docs/core/gcfg-watcher",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "Configuration - Watcher Callback",
+      "description": "WatcherAdapter is an interface in the gcfg package for implementing configuration file change monitoring functionality. When configuration files are modified, created, deleted, or have permission changes, registered watchers will be notified.",
+      "url": "https://goframe.org/en/docs/core/gcfg-watcher",
+      "markdownUrl": "https://goframe.org/en/docs/core/gcfg-watcher.md",
+      "section": "Core Components",
+      "categoryPath": [
+        "Core Components",
+        "Configuration"
+      ],
+      "topicBundle": "core-components",
+      "keywords": [
+        "GoFrame",
+        "GoFrame Framework",
+        "Configuration Management",
+        "Interface Design",
+        "High Extensibility",
+        "Configuration Watcher",
+        "Custom Callback",
+        "Watcher"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "introduction",
+          "text": "Introduction"
+        },
+        {
+          "level": 2,
+          "id": "interface-definition",
+          "text": "Interface Definition"
+        },
+        {
+          "level": 3,
+          "id": "adapter-support-status",
+          "text": "Adapter Support Status:"
+        },
+        {
+          "level": 3,
+          "id": "core-concepts",
+          "text": "Core Concepts"
+        },
+        {
+          "level": 3,
+          "id": "main-features",
+          "text": "Main Features"
+        },
+        {
+          "level": 2,
+          "id": "usage",
+          "text": "Usage"
+        },
+        {
+          "level": 3,
+          "id": "1-using-watcher-with-file-adapter",
+          "text": "1. Using Watcher with File Adapter"
+        },
+        {
+          "level": 3,
+          "id": "2-using-watcher-with-content-adapter",
+          "text": "2. Using Watcher with Content Adapter"
+        },
+        {
+          "level": 3,
+          "id": "3-using-with-gcfgconfig-instance",
+          "text": "3. Using with gcfg.Config Instance"
+        },
+        {
+          "level": 2,
+          "id": "watcher-context-information",
+          "text": "Watcher Context Information"
+        },
+        {
+          "level": 2,
+          "id": "practical-application-scenarios",
+          "text": "Practical Application Scenarios"
+        }
+      ],
+      "publishedAt": "2025-12-02",
+      "updatedAt": "2025-12-02",
+      "charCount": 5633,
+      "estimatedTokens": 1315,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
       "id": "docs/core/gcfg-loader",
       "slug": "/docs/core/gcfg-loader",
       "type": "doc",
@@ -24093,96 +24251,6 @@
       "updatedAt": "2024-11-27",
       "charCount": 2337,
       "estimatedTokens": 560,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/core/gcfg-watcher",
-      "slug": "/docs/core/gcfg-watcher",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "Configuration - Watcher Callback",
-      "description": "WatcherAdapter is an interface in the gcfg package for implementing configuration file change monitoring functionality. When configuration files are modified, created, deleted, or have permission changes, registered watchers will be notified.",
-      "url": "https://goframe.org/en/docs/core/gcfg-watcher",
-      "markdownUrl": "https://goframe.org/en/docs/core/gcfg-watcher.md",
-      "section": "Core Components",
-      "categoryPath": [
-        "Core Components",
-        "Configuration"
-      ],
-      "topicBundle": "core-components",
-      "keywords": [
-        "GoFrame",
-        "GoFrame Framework",
-        "Configuration Management",
-        "Interface Design",
-        "High Extensibility",
-        "Configuration Watcher",
-        "Custom Callback",
-        "Watcher"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "introduction",
-          "text": "Introduction"
-        },
-        {
-          "level": 2,
-          "id": "interface-definition",
-          "text": "Interface Definition"
-        },
-        {
-          "level": 3,
-          "id": "adapter-support-status",
-          "text": "Adapter Support Status:"
-        },
-        {
-          "level": 3,
-          "id": "core-concepts",
-          "text": "Core Concepts"
-        },
-        {
-          "level": 3,
-          "id": "main-features",
-          "text": "Main Features"
-        },
-        {
-          "level": 2,
-          "id": "usage",
-          "text": "Usage"
-        },
-        {
-          "level": 3,
-          "id": "1-using-watcher-with-file-adapter",
-          "text": "1. Using Watcher with File Adapter"
-        },
-        {
-          "level": 3,
-          "id": "2-using-watcher-with-content-adapter",
-          "text": "2. Using Watcher with Content Adapter"
-        },
-        {
-          "level": 3,
-          "id": "3-using-with-gcfgconfig-instance",
-          "text": "3. Using with gcfg.Config Instance"
-        },
-        {
-          "level": 2,
-          "id": "watcher-context-information",
-          "text": "Watcher Context Information"
-        },
-        {
-          "level": 2,
-          "id": "practical-application-scenarios",
-          "text": "Practical Application Scenarios"
-        }
-      ],
-      "publishedAt": "2025-12-02",
-      "updatedAt": "2025-12-02",
-      "charCount": 5633,
-      "estimatedTokens": 1315,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -25178,6 +25246,82 @@
       "updatedAt": "2024-11-25",
       "charCount": 2693,
       "estimatedTokens": 614,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/design/context-variable",
+      "slug": "/docs/design/context-variable",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "Context Shared Variables",
+      "description": "Transmitting and managing shared variables in context flow using Context from the GoFrame framework. In Go network applications, especially in HTTP/RPC services, Context is a key tool for transmitting asynchronous IO control and context variables. Through the sharing of structured objects, this article demonstrates how to achieve variable transmission during the request process, ensuring consistency and flexibility of variables in the request chain.",
+      "url": "https://goframe.org/en/docs/design/context-variable",
+      "markdownUrl": "https://goframe.org/en/docs/design/context-variable.md",
+      "section": "Framework Design",
+      "categoryPath": [
+        "Framework Design"
+      ],
+      "topicBundle": "design-cli-and-ops",
+      "keywords": [
+        "GoFrame",
+        "GoFrame Framework",
+        "Context",
+        "Context Variables",
+        "Shared Variables",
+        "Asynchronous IO",
+        "HTTP Requests",
+        "Session Management",
+        "User Information",
+        "Middleware"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "1-structure-definition",
+          "text": "1. Structure Definition"
+        },
+        {
+          "level": 2,
+          "id": "2-logical-encapsulation",
+          "text": "2. Logical Encapsulation"
+        },
+        {
+          "level": 2,
+          "id": "3-context-variable-injection",
+          "text": "3. Context Variable Injection"
+        },
+        {
+          "level": 2,
+          "id": "4-context-variable-usage",
+          "text": "4. Context Variable Usage"
+        },
+        {
+          "level": 3,
+          "id": "method-definition",
+          "text": "Method Definition"
+        },
+        {
+          "level": 3,
+          "id": "context-object-retrieval",
+          "text": "Context Object Retrieval"
+        },
+        {
+          "level": 3,
+          "id": "custom-key-value",
+          "text": "Custom Key-Value"
+        },
+        {
+          "level": 2,
+          "id": "5-precautions",
+          "text": "5. Precautions"
+        }
+      ],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2024-11-24",
+      "charCount": 7205,
+      "estimatedTokens": 1657,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -26223,82 +26367,6 @@
       "updatedAt": "2024-11-24",
       "charCount": 3360,
       "estimatedTokens": 822,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/design/context-variable",
-      "slug": "/docs/design/context-variable",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "Context Shared Variables",
-      "description": "Transmitting and managing shared variables in context flow using Context from the GoFrame framework. In Go network applications, especially in HTTP/RPC services, Context is a key tool for transmitting asynchronous IO control and context variables. Through the sharing of structured objects, this article demonstrates how to achieve variable transmission during the request process, ensuring consistency and flexibility of variables in the request chain.",
-      "url": "https://goframe.org/en/docs/design/context-variable",
-      "markdownUrl": "https://goframe.org/en/docs/design/context-variable.md",
-      "section": "Framework Design",
-      "categoryPath": [
-        "Framework Design"
-      ],
-      "topicBundle": "design-cli-and-ops",
-      "keywords": [
-        "GoFrame",
-        "GoFrame Framework",
-        "Context",
-        "Context Variables",
-        "Shared Variables",
-        "Asynchronous IO",
-        "HTTP Requests",
-        "Session Management",
-        "User Information",
-        "Middleware"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "1-structure-definition",
-          "text": "1. Structure Definition"
-        },
-        {
-          "level": 2,
-          "id": "2-logical-encapsulation",
-          "text": "2. Logical Encapsulation"
-        },
-        {
-          "level": 2,
-          "id": "3-context-variable-injection",
-          "text": "3. Context Variable Injection"
-        },
-        {
-          "level": 2,
-          "id": "4-context-variable-usage",
-          "text": "4. Context Variable Usage"
-        },
-        {
-          "level": 3,
-          "id": "method-definition",
-          "text": "Method Definition"
-        },
-        {
-          "level": 3,
-          "id": "context-object-retrieval",
-          "text": "Context Object Retrieval"
-        },
-        {
-          "level": 3,
-          "id": "custom-key-value",
-          "text": "Custom Key-Value"
-        },
-        {
-          "level": 2,
-          "id": "5-precautions",
-          "text": "5. Precautions"
-        }
-      ],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2024-11-24",
-      "charCount": 7205,
-      "estimatedTokens": 1657,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -35521,128 +35589,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "docs/components/network-gtcp",
-      "slug": "/docs/components/network-gtcp",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "TCP",
-      "description": "The gtcp module in the GoFrame framework implements an easy-to-use, lightweight TCPServer. By using gtcp, users can easily create and manage TCP services, supporting high concurrency connections. The documentation provides simple code examples to demonstrate how to create a basic echo server using the gtcp module.",
-      "url": "https://goframe.org/en/docs/components/network-gtcp",
-      "markdownUrl": "https://goframe.org/en/docs/components/network-gtcp.md",
-      "section": "Components",
-      "categoryPath": [
-        "Components",
-        "Networking",
-        "TCP组件"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "GoFrame",
-        "GoFrame Framework",
-        "gtcp",
-        "TCPServer",
-        "Server",
-        "Programming",
-        "Network Connection",
-        "Lightweight",
-        "Concurrency",
-        "Example"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "introduction",
-          "text": "Introduction"
-        },
-        {
-          "level": 2,
-          "id": "documentation",
-          "text": "Documentation"
-        }
-      ],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2024-11-27",
-      "charCount": 3491,
-      "estimatedTokens": 798,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/components/network-gtcp-funcs",
-      "slug": "/docs/components/network-gtcp-funcs",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "TCP - Methods",
-      "description": "The gtcp module in the GoFrame framework and some common utility methods allow for the creation of TCP connections, TLS secure encrypted communication, and data sending and receiving functions, and provide a concrete example showing how to access a specified web site via TCP.",
-      "url": "https://goframe.org/en/docs/components/network-gtcp-funcs",
-      "markdownUrl": "https://goframe.org/en/docs/components/network-gtcp-funcs.md",
-      "section": "Components",
-      "categoryPath": [
-        "Components",
-        "Networking",
-        "TCP组件"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "GoFrame",
-        "GoFrame Framework",
-        "TCP Component",
-        "gtcp Module",
-        "Go Language",
-        "Network Programming",
-        "TLS Encryption",
-        "Data Communication",
-        "Short Connections",
-        "Utility Methods"
-      ],
-      "headings": [],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2024-11-24",
-      "charCount": 2353,
-      "estimatedTokens": 568,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/components/network-gtcp-tls",
-      "slug": "/docs/components/network-gtcp-tls",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "TCP - TLS",
-      "description": "Using GoFrame framework's gtcp module to implement TLS encrypted communication in environments with high security requirements. Through provided sample code, we explain how to create TLS servers and clients, how to use certificates for encrypted data transmission, and how to handle potential certificate expiration issues. This is crucial for developers who need to securely transmit data.",
-      "url": "https://goframe.org/en/docs/components/network-gtcp-tls",
-      "markdownUrl": "https://goframe.org/en/docs/components/network-gtcp-tls.md",
-      "section": "Components",
-      "categoryPath": [
-        "Components",
-        "Networking",
-        "TCP组件"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "GoFrame",
-        "GoFrame Framework",
-        "gtcp",
-        "TLS Encryption",
-        "Network Communication",
-        "Go Language",
-        "Server",
-        "Client",
-        "Secure Communication",
-        "Network Security"
-      ],
-      "headings": [],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2025-02-27",
-      "charCount": 3731,
-      "estimatedTokens": 739,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "docs/components/network-gtcp-conn",
       "slug": "/docs/components/network-gtcp-conn",
       "type": "doc",
@@ -35826,6 +35772,128 @@
       "updatedAt": "2025-02-27",
       "charCount": 8764,
       "estimatedTokens": 1833,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/network-gtcp",
+      "slug": "/docs/components/network-gtcp",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "TCP",
+      "description": "The gtcp module in the GoFrame framework implements an easy-to-use, lightweight TCPServer. By using gtcp, users can easily create and manage TCP services, supporting high concurrency connections. The documentation provides simple code examples to demonstrate how to create a basic echo server using the gtcp module.",
+      "url": "https://goframe.org/en/docs/components/network-gtcp",
+      "markdownUrl": "https://goframe.org/en/docs/components/network-gtcp.md",
+      "section": "Components",
+      "categoryPath": [
+        "Components",
+        "Networking",
+        "TCP组件"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "GoFrame",
+        "GoFrame Framework",
+        "gtcp",
+        "TCPServer",
+        "Server",
+        "Programming",
+        "Network Connection",
+        "Lightweight",
+        "Concurrency",
+        "Example"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "introduction",
+          "text": "Introduction"
+        },
+        {
+          "level": 2,
+          "id": "documentation",
+          "text": "Documentation"
+        }
+      ],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2024-11-27",
+      "charCount": 3491,
+      "estimatedTokens": 798,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/network-gtcp-funcs",
+      "slug": "/docs/components/network-gtcp-funcs",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "TCP - Methods",
+      "description": "The gtcp module in the GoFrame framework and some common utility methods allow for the creation of TCP connections, TLS secure encrypted communication, and data sending and receiving functions, and provide a concrete example showing how to access a specified web site via TCP.",
+      "url": "https://goframe.org/en/docs/components/network-gtcp-funcs",
+      "markdownUrl": "https://goframe.org/en/docs/components/network-gtcp-funcs.md",
+      "section": "Components",
+      "categoryPath": [
+        "Components",
+        "Networking",
+        "TCP组件"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "GoFrame",
+        "GoFrame Framework",
+        "TCP Component",
+        "gtcp Module",
+        "Go Language",
+        "Network Programming",
+        "TLS Encryption",
+        "Data Communication",
+        "Short Connections",
+        "Utility Methods"
+      ],
+      "headings": [],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2024-11-24",
+      "charCount": 2353,
+      "estimatedTokens": 568,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/network-gtcp-tls",
+      "slug": "/docs/components/network-gtcp-tls",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "TCP - TLS",
+      "description": "Using GoFrame framework's gtcp module to implement TLS encrypted communication in environments with high security requirements. Through provided sample code, we explain how to create TLS servers and clients, how to use certificates for encrypted data transmission, and how to handle potential certificate expiration issues. This is crucial for developers who need to securely transmit data.",
+      "url": "https://goframe.org/en/docs/components/network-gtcp-tls",
+      "markdownUrl": "https://goframe.org/en/docs/components/network-gtcp-tls.md",
+      "section": "Components",
+      "categoryPath": [
+        "Components",
+        "Networking",
+        "TCP组件"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "GoFrame",
+        "GoFrame Framework",
+        "gtcp",
+        "TLS Encryption",
+        "Network Communication",
+        "Go Language",
+        "Server",
+        "Client",
+        "Secure Communication",
+        "Network Security"
+      ],
+      "headings": [],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2025-02-27",
+      "charCount": 3731,
+      "estimatedTokens": 739,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -41847,47 +41915,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "quick/scaffold",
-      "slug": "/quick/scaffold",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "Project Scaffold🌟",
-      "description": "Learn how to leverage GoFrame's powerful project scaffolding to jumpstart your development. Perfect for developers looking to build modern web applications with Go, this guide demonstrates how to seamlessly integrate front-end and back-end technologies using GoFrame's efficient project structure and tools.",
-      "url": "https://goframe.org/en/quick/scaffold",
-      "markdownUrl": "https://goframe.org/en/quick/scaffold.md",
-      "section": "Project Scaffold",
-      "categoryPath": [
-        "Project Scaffold"
-      ],
-      "topicBundle": "getting-started",
-      "keywords": [
-        "GoFrame",
-        "project scaffold",
-        "web development",
-        "Go framework",
-        "full-stack development",
-        "rapid prototyping",
-        "project structure",
-        "web application",
-        "backend development",
-        "development workflow"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "directory-index",
-          "text": "Directory Index"
-        }
-      ],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2025-05-06",
-      "charCount": 776,
-      "estimatedTokens": 194,
-      "hasMermaid": false,
-      "isCategoryIndex": true
-    },
-    {
       "id": "quick/scaffold-next",
       "slug": "/quick/scaffold-next",
       "type": "doc",
@@ -42468,6 +42495,47 @@
       "estimatedTokens": 1730,
       "hasMermaid": false,
       "isCategoryIndex": false
+    },
+    {
+      "id": "quick/scaffold",
+      "slug": "/quick/scaffold",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "Project Scaffold🌟",
+      "description": "Learn how to leverage GoFrame's powerful project scaffolding to jumpstart your development. Perfect for developers looking to build modern web applications with Go, this guide demonstrates how to seamlessly integrate front-end and back-end technologies using GoFrame's efficient project structure and tools.",
+      "url": "https://goframe.org/en/quick/scaffold",
+      "markdownUrl": "https://goframe.org/en/quick/scaffold.md",
+      "section": "Project Scaffold",
+      "categoryPath": [
+        "Project Scaffold"
+      ],
+      "topicBundle": "getting-started",
+      "keywords": [
+        "GoFrame",
+        "project scaffold",
+        "web development",
+        "Go framework",
+        "full-stack development",
+        "rapid prototyping",
+        "project structure",
+        "web application",
+        "backend development",
+        "development workflow"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "directory-index",
+          "text": "Directory Index"
+        }
+      ],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2025-05-06",
+      "charCount": 776,
+      "estimatedTokens": 194,
+      "hasMermaid": false,
+      "isCategoryIndex": true
     },
     {
       "id": "release/golang/go1.27",
@@ -44405,6 +44473,609 @@
       "isCategoryIndex": false
     },
     {
+      "id": "release/v2.9.0",
+      "slug": "/release/v2.9.0",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "v2.9 2025-03-18",
+      "description": "GoFrame v2.9 release notes, including several important features and improvements such as ORM database and table sharding, transaction propagation, OpenAPIv3.1 support, gzip middleware, Converter type conversion, and various bug fixes and command-line tool improvements.",
+      "url": "https://goframe.org/en/release/v2.9.0",
+      "markdownUrl": "https://goframe.org/en/release/v2.9.0.md",
+      "section": "Release Notes",
+      "categoryPath": [
+        "Release Notes"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "v2.9",
+        "Version Release",
+        "Sharding",
+        "Transaction Propagation",
+        "OpenAPIv3.1",
+        "Middleware",
+        "gzip",
+        "Type Conversion",
+        "Converter"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "main-content",
+          "text": "Main Content"
+        },
+        {
+          "level": 2,
+          "id": "special-thanks",
+          "text": "Special Thanks"
+        },
+        {
+          "level": 2,
+          "id": "compatibility-notes",
+          "text": "Compatibility Notes"
+        },
+        {
+          "level": 2,
+          "id": "component-improvements",
+          "text": "Component Improvements"
+        },
+        {
+          "level": 2,
+          "id": "community-components",
+          "text": "Community Components"
+        },
+        {
+          "level": 2,
+          "id": "development-tools",
+          "text": "Development Tools"
+        }
+      ],
+      "publishedAt": "2025-03-17",
+      "updatedAt": "2025-03-18",
+      "charCount": 11614,
+      "estimatedTokens": 2796,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.8",
+      "slug": "/release/v2.8",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "v2.8 2024-11-18",
+      "description": "This version update includes several important improvements, including the minimum Golang version requirement adjustment from 1.18 to 1.20, the deprecation of the gring component, the removal of the jaeger component, improvements in gjson parameter forms, and increased flexibility for ghttp and gudp. New features include database connection support for unix socket, time field type support, the addition of the Exist method in gdb, enhanced gconv conversion performance, improved gvalid validation rules and gtest assertion methods, enhanced gcron task management, and significantly improved functionality and extensibility of GoFrame development tools.",
+      "url": "https://goframe.org/en/release/v2.8",
+      "markdownUrl": "https://goframe.org/en/release/v2.8.md",
+      "section": "Release Notes",
+      "categoryPath": [
+        "Release Notes"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "Golang",
+        "v2.8",
+        "Component Improvement",
+        "Compatibility Notice",
+        "Database",
+        "Network Service",
+        "File Monitoring",
+        "Data Validation",
+        "Development Tools"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "version-highlights",
+          "text": "Version Highlights"
+        },
+        {
+          "level": 2,
+          "id": "future-outlook",
+          "text": "Future Outlook"
+        },
+        {
+          "level": 2,
+          "id": "special-thanks",
+          "text": "Special Thanks"
+        },
+        {
+          "level": 2,
+          "id": "compatibility-notice",
+          "text": "Compatibility Notice"
+        },
+        {
+          "level": 2,
+          "id": "component-improvements",
+          "text": "Component Improvements"
+        },
+        {
+          "level": 2,
+          "id": "community-components",
+          "text": "Community Components"
+        },
+        {
+          "level": 2,
+          "id": "development-tools",
+          "text": "Development Tools"
+        }
+      ],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2024-11-25",
+      "charCount": 9493,
+      "estimatedTokens": 2288,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.7.0",
+      "slug": "/release/v2.7.0",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "v2.7 2024-04-09",
+      "description": "GoFrame framework releases version v2.7.0, introducing a new metric monitoring component and providing implementations for monitoring metrics of HTTP Client and Server, supporting Save operations for multiple databases, improving gcron scheduled task component, and enhancing gdb database component functionality. Meanwhile, several system issues have been fixed, and the framework's performance and stability have been improved.",
+      "url": "https://goframe.org/en/release/v2.7.0",
+      "markdownUrl": "https://goframe.org/en/release/v2.7.0.md",
+      "section": "Release Notes",
+      "categoryPath": [
+        "Release Notes"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "metric monitoring",
+        "OpenTelemetry",
+        "database support",
+        "scheduled tasks",
+        "gcron",
+        "HTTP monitoring",
+        "middleware",
+        "code generation",
+        "gmetric component"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "component-improvements",
+          "text": "Component Improvements"
+        },
+        {
+          "level": 2,
+          "id": "community-components",
+          "text": "Community Components"
+        },
+        {
+          "level": 2,
+          "id": "development-tools",
+          "text": "Development Tools"
+        }
+      ],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2024-11-25",
+      "charCount": 10168,
+      "estimatedTokens": 2440,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.6.0",
+      "slug": "/release/v2.6.0",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "v2.6 2023-12-19",
+      "description": "GoFrame framework releases version v2.6.0, upgrading Golang version, improving asynchronous goroutine, introducing structured log printing, expanding database implementation and service registration components, optimizing development tools, and error handling module. Additionally, it improves gmutex mutex operation and gcfg configuration management, enhancing the framework's stability and feature richness.",
+      "url": "https://goframe.org/en/release/v2.6.0",
+      "markdownUrl": "https://goframe.org/en/release/v2.6.0.md",
+      "section": "Release Notes",
+      "categoryPath": [
+        "Release Notes"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "v2.6.0",
+        "Code Improvement",
+        "Bug Fix",
+        "Database Implementation",
+        "Service Registration Discovery",
+        "Microservice Components",
+        "Development Tools",
+        "Asynchronous Goroutine",
+        "Log Printing"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "feature-improvements",
+          "text": "Feature Improvements"
+        },
+        {
+          "level": 2,
+          "id": "community-components",
+          "text": "Community Components"
+        },
+        {
+          "level": 3,
+          "id": "configuration-management",
+          "text": "Configuration Management"
+        },
+        {
+          "level": 3,
+          "id": "database-implementation",
+          "text": "Database Implementation"
+        },
+        {
+          "level": 3,
+          "id": "service-registration-discovery",
+          "text": "Service Registration Discovery"
+        },
+        {
+          "level": 3,
+          "id": "microservice-components",
+          "text": "Microservice Components"
+        },
+        {
+          "level": 2,
+          "id": "development-tools",
+          "text": "Development Tools"
+        }
+      ],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2024-11-25",
+      "charCount": 9086,
+      "estimatedTokens": 2208,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.5.0",
+      "slug": "/release/v2.5.0",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "v2.5 2023-07-17",
+      "description": "GoFrame framework has released version v2.5.0, enhancing development tools and functional components, adding the gf gen ctrl command to standardize API interface development and code generation, supporting Golang project interface standardization, and improving core modules such as logging and database. Multiple optimizations have also been made to community components.",
+      "url": "https://goframe.org/en/release/v2.5.0",
+      "markdownUrl": "https://goframe.org/en/release/v2.5.0.md",
+      "section": "Release Notes",
+      "categoryPath": [
+        "Release Notes"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "GoFrame framework",
+        "v2.5",
+        "Golang",
+        "gf gen ctrl",
+        "API interface",
+        "code generation",
+        "database",
+        "logging component",
+        "OpenTelemetry"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "feature-improvements",
+          "text": "Feature Improvements"
+        },
+        {
+          "level": 2,
+          "id": "community-components",
+          "text": "Community Components"
+        },
+        {
+          "level": 2,
+          "id": "development-tools",
+          "text": "Development Tools"
+        },
+        {
+          "level": 2,
+          "id": "compatibility-notice",
+          "text": "Compatibility Notice"
+        }
+      ],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2024-11-25",
+      "charCount": 7597,
+      "estimatedTokens": 1837,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.4.0",
+      "slug": "/release/v2.4.0",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "v2.4 2023-04-24",
+      "description": "GoFrame framework releases version v2.4.0, highlighting microservices development features and tools, with comprehensive documentation emphasizing the flexibility and extensibility of the framework. This version addresses several functional enhancements and optimizes database, network, and system components. New commands help developers build microservice applications more efficiently.",
+      "url": "https://goframe.org/en/release/v2.4.0",
+      "markdownUrl": "https://goframe.org/en/release/v2.4.0.md",
+      "section": "Release Notes",
+      "categoryPath": [
+        "Release Notes"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "Microservices",
+        "Development Tools",
+        "Project Scaffolding",
+        "Database Component",
+        "Network Component",
+        "System Component",
+        "Community Component",
+        "Service Registration Discovery",
+        "Framework Update"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "new-features",
+          "text": "New Features"
+        },
+        {
+          "level": 2,
+          "id": "functional-improvements",
+          "text": "Functional Improvements"
+        },
+        {
+          "level": 3,
+          "id": "database-component",
+          "text": "Database Component"
+        },
+        {
+          "level": 3,
+          "id": "container-component",
+          "text": "Container Component"
+        },
+        {
+          "level": 3,
+          "id": "network-component",
+          "text": "Network Component"
+        },
+        {
+          "level": 3,
+          "id": "system-component",
+          "text": "System Component"
+        },
+        {
+          "level": 3,
+          "id": "utility-component",
+          "text": "Utility Component"
+        },
+        {
+          "level": 3,
+          "id": "community-component",
+          "text": "Community Component"
+        },
+        {
+          "level": 2,
+          "id": "development-tools",
+          "text": "Development Tools"
+        }
+      ],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2024-11-25",
+      "charCount": 9740,
+      "estimatedTokens": 2400,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.3.0",
+      "slug": "/release/v2.3.0",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "v2.3 2023-01-18",
+      "description": "This update of the GoFrame framework includes an interface design to reduce coupling with third-party components, enhancing system flexibility. It also introduces community components like redis, increasing usability and performance. New implementations for nacos and zookeeper component interfaces are added to support common services, and tool upgrades enhance the framework usage experience. These updates pave the way for future microservice component expansions.",
+      "url": "https://goframe.org/en/release/v2.3.0",
+      "markdownUrl": "https://goframe.org/en/release/v2.3.0.md",
+      "section": "Release Notes",
+      "categoryPath": [
+        "Release Notes"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame framework",
+        "interface design",
+        "microservice development",
+        "redis component",
+        "database ORM",
+        "configuration management",
+        "registration and discovery",
+        "nacos",
+        "zookeeper",
+        "ghttp"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "new-features",
+          "text": "New Features"
+        },
+        {
+          "level": 2,
+          "id": "improvements",
+          "text": "Improvements"
+        },
+        {
+          "level": 3,
+          "id": "community-components",
+          "text": "Community Components"
+        },
+        {
+          "level": 3,
+          "id": "database-components",
+          "text": "Database Components"
+        },
+        {
+          "level": 3,
+          "id": "container-components",
+          "text": "Container Components"
+        },
+        {
+          "level": 3,
+          "id": "error-handling",
+          "text": "Error Handling"
+        },
+        {
+          "level": 3,
+          "id": "object-management",
+          "text": "Object Management"
+        },
+        {
+          "level": 3,
+          "id": "network-components",
+          "text": "Network Components"
+        },
+        {
+          "level": 3,
+          "id": "system-components",
+          "text": "System Components"
+        },
+        {
+          "level": 3,
+          "id": "text-processing",
+          "text": "Text Processing"
+        },
+        {
+          "level": 3,
+          "id": "utility-components",
+          "text": "Utility Components"
+        },
+        {
+          "level": 2,
+          "id": "bug-fixes",
+          "text": "Bug Fixes"
+        },
+        {
+          "level": 2,
+          "id": "development-tools",
+          "text": "Development Tools"
+        },
+        {
+          "level": 2,
+          "id": "compatibility-warning",
+          "text": "Compatibility Warning"
+        },
+        {
+          "level": 2,
+          "id": "next-version-goals",
+          "text": "Next Version Goals"
+        }
+      ],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2024-11-25",
+      "charCount": 13524,
+      "estimatedTokens": 3293,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.2.0",
+      "slug": "/release/v2.2.0",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "v2.2 2022-10-11",
+      "description": "The GoFrame Framework v2.2.0 release includes a restructured validation component and improved database component interface design, with support for Dameng Database and new configuration center implementations. Thanks to over 44 code contributors, the GoFrame framework is becoming more powerful and flexible.",
+      "url": "https://goframe.org/en/release/v2.2.0",
+      "markdownUrl": "https://goframe.org/en/release/v2.2.0.md",
+      "section": "Release Notes",
+      "categoryPath": [
+        "Release Notes"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "GoFrame Framework",
+        "v2.2.0",
+        "Validation Component",
+        "Database Component",
+        "Dameng Database",
+        "Apollo",
+        "Polaris",
+        "Kubernetes ConfigMap",
+        "open source"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "new-features",
+          "text": "New Features"
+        },
+        {
+          "level": 2,
+          "id": "major-improvements",
+          "text": "Major Improvements"
+        },
+        {
+          "level": 3,
+          "id": "community-components",
+          "text": "Community Components"
+        },
+        {
+          "level": 3,
+          "id": "database-orm",
+          "text": "Database ORM"
+        },
+        {
+          "level": 3,
+          "id": "encoding-and-decoding-component",
+          "text": "Encoding and Decoding Component"
+        },
+        {
+          "level": 3,
+          "id": "error-handling",
+          "text": "Error Handling"
+        },
+        {
+          "level": 3,
+          "id": "network-component",
+          "text": "Network Component"
+        },
+        {
+          "level": 3,
+          "id": "system-component",
+          "text": "System Component"
+        },
+        {
+          "level": 3,
+          "id": "text-processing",
+          "text": "Text Processing"
+        },
+        {
+          "level": 3,
+          "id": "utility-methods",
+          "text": "Utility Methods"
+        },
+        {
+          "level": 2,
+          "id": "bug-fixes",
+          "text": "Bug Fixes"
+        },
+        {
+          "level": 2,
+          "id": "development-tools",
+          "text": "Development Tools"
+        }
+      ],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2024-11-25",
+      "charCount": 11828,
+      "estimatedTokens": 2912,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
       "id": "release/v2.1.0",
       "slug": "/release/v2.1.0",
       "type": "doc",
@@ -45174,609 +45845,6 @@
       "updatedAt": "2026-11-20",
       "charCount": 5901,
       "estimatedTokens": 1485,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.9.0",
-      "slug": "/release/v2.9.0",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "v2.9 2025-03-18",
-      "description": "GoFrame v2.9 release notes, including several important features and improvements such as ORM database and table sharding, transaction propagation, OpenAPIv3.1 support, gzip middleware, Converter type conversion, and various bug fixes and command-line tool improvements.",
-      "url": "https://goframe.org/en/release/v2.9.0",
-      "markdownUrl": "https://goframe.org/en/release/v2.9.0.md",
-      "section": "Release Notes",
-      "categoryPath": [
-        "Release Notes"
-      ],
-      "topicBundle": "tutorials-and-community",
-      "keywords": [
-        "GoFrame",
-        "v2.9",
-        "Version Release",
-        "Sharding",
-        "Transaction Propagation",
-        "OpenAPIv3.1",
-        "Middleware",
-        "gzip",
-        "Type Conversion",
-        "Converter"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "main-content",
-          "text": "Main Content"
-        },
-        {
-          "level": 2,
-          "id": "special-thanks",
-          "text": "Special Thanks"
-        },
-        {
-          "level": 2,
-          "id": "compatibility-notes",
-          "text": "Compatibility Notes"
-        },
-        {
-          "level": 2,
-          "id": "component-improvements",
-          "text": "Component Improvements"
-        },
-        {
-          "level": 2,
-          "id": "community-components",
-          "text": "Community Components"
-        },
-        {
-          "level": 2,
-          "id": "development-tools",
-          "text": "Development Tools"
-        }
-      ],
-      "publishedAt": "2025-03-17",
-      "updatedAt": "2025-03-18",
-      "charCount": 11614,
-      "estimatedTokens": 2796,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.8",
-      "slug": "/release/v2.8",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "v2.8 2024-11-18",
-      "description": "This version update includes several important improvements, including the minimum Golang version requirement adjustment from 1.18 to 1.20, the deprecation of the gring component, the removal of the jaeger component, improvements in gjson parameter forms, and increased flexibility for ghttp and gudp. New features include database connection support for unix socket, time field type support, the addition of the Exist method in gdb, enhanced gconv conversion performance, improved gvalid validation rules and gtest assertion methods, enhanced gcron task management, and significantly improved functionality and extensibility of GoFrame development tools.",
-      "url": "https://goframe.org/en/release/v2.8",
-      "markdownUrl": "https://goframe.org/en/release/v2.8.md",
-      "section": "Release Notes",
-      "categoryPath": [
-        "Release Notes"
-      ],
-      "topicBundle": "tutorials-and-community",
-      "keywords": [
-        "GoFrame",
-        "Golang",
-        "v2.8",
-        "Component Improvement",
-        "Compatibility Notice",
-        "Database",
-        "Network Service",
-        "File Monitoring",
-        "Data Validation",
-        "Development Tools"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "version-highlights",
-          "text": "Version Highlights"
-        },
-        {
-          "level": 2,
-          "id": "future-outlook",
-          "text": "Future Outlook"
-        },
-        {
-          "level": 2,
-          "id": "special-thanks",
-          "text": "Special Thanks"
-        },
-        {
-          "level": 2,
-          "id": "compatibility-notice",
-          "text": "Compatibility Notice"
-        },
-        {
-          "level": 2,
-          "id": "component-improvements",
-          "text": "Component Improvements"
-        },
-        {
-          "level": 2,
-          "id": "community-components",
-          "text": "Community Components"
-        },
-        {
-          "level": 2,
-          "id": "development-tools",
-          "text": "Development Tools"
-        }
-      ],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2024-11-25",
-      "charCount": 9493,
-      "estimatedTokens": 2288,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.7.0",
-      "slug": "/release/v2.7.0",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "v2.7 2024-04-09",
-      "description": "GoFrame framework releases version v2.7.0, introducing a new metric monitoring component and providing implementations for monitoring metrics of HTTP Client and Server, supporting Save operations for multiple databases, improving gcron scheduled task component, and enhancing gdb database component functionality. Meanwhile, several system issues have been fixed, and the framework's performance and stability have been improved.",
-      "url": "https://goframe.org/en/release/v2.7.0",
-      "markdownUrl": "https://goframe.org/en/release/v2.7.0.md",
-      "section": "Release Notes",
-      "categoryPath": [
-        "Release Notes"
-      ],
-      "topicBundle": "tutorials-and-community",
-      "keywords": [
-        "GoFrame",
-        "metric monitoring",
-        "OpenTelemetry",
-        "database support",
-        "scheduled tasks",
-        "gcron",
-        "HTTP monitoring",
-        "middleware",
-        "code generation",
-        "gmetric component"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "component-improvements",
-          "text": "Component Improvements"
-        },
-        {
-          "level": 2,
-          "id": "community-components",
-          "text": "Community Components"
-        },
-        {
-          "level": 2,
-          "id": "development-tools",
-          "text": "Development Tools"
-        }
-      ],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2024-11-25",
-      "charCount": 10168,
-      "estimatedTokens": 2440,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.6.0",
-      "slug": "/release/v2.6.0",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "v2.6 2023-12-19",
-      "description": "GoFrame framework releases version v2.6.0, upgrading Golang version, improving asynchronous goroutine, introducing structured log printing, expanding database implementation and service registration components, optimizing development tools, and error handling module. Additionally, it improves gmutex mutex operation and gcfg configuration management, enhancing the framework's stability and feature richness.",
-      "url": "https://goframe.org/en/release/v2.6.0",
-      "markdownUrl": "https://goframe.org/en/release/v2.6.0.md",
-      "section": "Release Notes",
-      "categoryPath": [
-        "Release Notes"
-      ],
-      "topicBundle": "tutorials-and-community",
-      "keywords": [
-        "GoFrame",
-        "v2.6.0",
-        "Code Improvement",
-        "Bug Fix",
-        "Database Implementation",
-        "Service Registration Discovery",
-        "Microservice Components",
-        "Development Tools",
-        "Asynchronous Goroutine",
-        "Log Printing"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "feature-improvements",
-          "text": "Feature Improvements"
-        },
-        {
-          "level": 2,
-          "id": "community-components",
-          "text": "Community Components"
-        },
-        {
-          "level": 3,
-          "id": "configuration-management",
-          "text": "Configuration Management"
-        },
-        {
-          "level": 3,
-          "id": "database-implementation",
-          "text": "Database Implementation"
-        },
-        {
-          "level": 3,
-          "id": "service-registration-discovery",
-          "text": "Service Registration Discovery"
-        },
-        {
-          "level": 3,
-          "id": "microservice-components",
-          "text": "Microservice Components"
-        },
-        {
-          "level": 2,
-          "id": "development-tools",
-          "text": "Development Tools"
-        }
-      ],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2024-11-25",
-      "charCount": 9086,
-      "estimatedTokens": 2208,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.5.0",
-      "slug": "/release/v2.5.0",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "v2.5 2023-07-17",
-      "description": "GoFrame framework has released version v2.5.0, enhancing development tools and functional components, adding the gf gen ctrl command to standardize API interface development and code generation, supporting Golang project interface standardization, and improving core modules such as logging and database. Multiple optimizations have also been made to community components.",
-      "url": "https://goframe.org/en/release/v2.5.0",
-      "markdownUrl": "https://goframe.org/en/release/v2.5.0.md",
-      "section": "Release Notes",
-      "categoryPath": [
-        "Release Notes"
-      ],
-      "topicBundle": "tutorials-and-community",
-      "keywords": [
-        "GoFrame",
-        "GoFrame framework",
-        "v2.5",
-        "Golang",
-        "gf gen ctrl",
-        "API interface",
-        "code generation",
-        "database",
-        "logging component",
-        "OpenTelemetry"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "feature-improvements",
-          "text": "Feature Improvements"
-        },
-        {
-          "level": 2,
-          "id": "community-components",
-          "text": "Community Components"
-        },
-        {
-          "level": 2,
-          "id": "development-tools",
-          "text": "Development Tools"
-        },
-        {
-          "level": 2,
-          "id": "compatibility-notice",
-          "text": "Compatibility Notice"
-        }
-      ],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2024-11-25",
-      "charCount": 7597,
-      "estimatedTokens": 1837,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.4.0",
-      "slug": "/release/v2.4.0",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "v2.4 2023-04-24",
-      "description": "GoFrame framework releases version v2.4.0, highlighting microservices development features and tools, with comprehensive documentation emphasizing the flexibility and extensibility of the framework. This version addresses several functional enhancements and optimizes database, network, and system components. New commands help developers build microservice applications more efficiently.",
-      "url": "https://goframe.org/en/release/v2.4.0",
-      "markdownUrl": "https://goframe.org/en/release/v2.4.0.md",
-      "section": "Release Notes",
-      "categoryPath": [
-        "Release Notes"
-      ],
-      "topicBundle": "tutorials-and-community",
-      "keywords": [
-        "GoFrame",
-        "Microservices",
-        "Development Tools",
-        "Project Scaffolding",
-        "Database Component",
-        "Network Component",
-        "System Component",
-        "Community Component",
-        "Service Registration Discovery",
-        "Framework Update"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "new-features",
-          "text": "New Features"
-        },
-        {
-          "level": 2,
-          "id": "functional-improvements",
-          "text": "Functional Improvements"
-        },
-        {
-          "level": 3,
-          "id": "database-component",
-          "text": "Database Component"
-        },
-        {
-          "level": 3,
-          "id": "container-component",
-          "text": "Container Component"
-        },
-        {
-          "level": 3,
-          "id": "network-component",
-          "text": "Network Component"
-        },
-        {
-          "level": 3,
-          "id": "system-component",
-          "text": "System Component"
-        },
-        {
-          "level": 3,
-          "id": "utility-component",
-          "text": "Utility Component"
-        },
-        {
-          "level": 3,
-          "id": "community-component",
-          "text": "Community Component"
-        },
-        {
-          "level": 2,
-          "id": "development-tools",
-          "text": "Development Tools"
-        }
-      ],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2024-11-25",
-      "charCount": 9740,
-      "estimatedTokens": 2400,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.3.0",
-      "slug": "/release/v2.3.0",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "v2.3 2023-01-18",
-      "description": "This update of the GoFrame framework includes an interface design to reduce coupling with third-party components, enhancing system flexibility. It also introduces community components like redis, increasing usability and performance. New implementations for nacos and zookeeper component interfaces are added to support common services, and tool upgrades enhance the framework usage experience. These updates pave the way for future microservice component expansions.",
-      "url": "https://goframe.org/en/release/v2.3.0",
-      "markdownUrl": "https://goframe.org/en/release/v2.3.0.md",
-      "section": "Release Notes",
-      "categoryPath": [
-        "Release Notes"
-      ],
-      "topicBundle": "tutorials-and-community",
-      "keywords": [
-        "GoFrame framework",
-        "interface design",
-        "microservice development",
-        "redis component",
-        "database ORM",
-        "configuration management",
-        "registration and discovery",
-        "nacos",
-        "zookeeper",
-        "ghttp"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "new-features",
-          "text": "New Features"
-        },
-        {
-          "level": 2,
-          "id": "improvements",
-          "text": "Improvements"
-        },
-        {
-          "level": 3,
-          "id": "community-components",
-          "text": "Community Components"
-        },
-        {
-          "level": 3,
-          "id": "database-components",
-          "text": "Database Components"
-        },
-        {
-          "level": 3,
-          "id": "container-components",
-          "text": "Container Components"
-        },
-        {
-          "level": 3,
-          "id": "error-handling",
-          "text": "Error Handling"
-        },
-        {
-          "level": 3,
-          "id": "object-management",
-          "text": "Object Management"
-        },
-        {
-          "level": 3,
-          "id": "network-components",
-          "text": "Network Components"
-        },
-        {
-          "level": 3,
-          "id": "system-components",
-          "text": "System Components"
-        },
-        {
-          "level": 3,
-          "id": "text-processing",
-          "text": "Text Processing"
-        },
-        {
-          "level": 3,
-          "id": "utility-components",
-          "text": "Utility Components"
-        },
-        {
-          "level": 2,
-          "id": "bug-fixes",
-          "text": "Bug Fixes"
-        },
-        {
-          "level": 2,
-          "id": "development-tools",
-          "text": "Development Tools"
-        },
-        {
-          "level": 2,
-          "id": "compatibility-warning",
-          "text": "Compatibility Warning"
-        },
-        {
-          "level": 2,
-          "id": "next-version-goals",
-          "text": "Next Version Goals"
-        }
-      ],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2024-11-25",
-      "charCount": 13524,
-      "estimatedTokens": 3293,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.2.0",
-      "slug": "/release/v2.2.0",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "v2.2 2022-10-11",
-      "description": "The GoFrame Framework v2.2.0 release includes a restructured validation component and improved database component interface design, with support for Dameng Database and new configuration center implementations. Thanks to over 44 code contributors, the GoFrame framework is becoming more powerful and flexible.",
-      "url": "https://goframe.org/en/release/v2.2.0",
-      "markdownUrl": "https://goframe.org/en/release/v2.2.0.md",
-      "section": "Release Notes",
-      "categoryPath": [
-        "Release Notes"
-      ],
-      "topicBundle": "tutorials-and-community",
-      "keywords": [
-        "GoFrame",
-        "GoFrame Framework",
-        "v2.2.0",
-        "Validation Component",
-        "Database Component",
-        "Dameng Database",
-        "Apollo",
-        "Polaris",
-        "Kubernetes ConfigMap",
-        "open source"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "new-features",
-          "text": "New Features"
-        },
-        {
-          "level": 2,
-          "id": "major-improvements",
-          "text": "Major Improvements"
-        },
-        {
-          "level": 3,
-          "id": "community-components",
-          "text": "Community Components"
-        },
-        {
-          "level": 3,
-          "id": "database-orm",
-          "text": "Database ORM"
-        },
-        {
-          "level": 3,
-          "id": "encoding-and-decoding-component",
-          "text": "Encoding and Decoding Component"
-        },
-        {
-          "level": 3,
-          "id": "error-handling",
-          "text": "Error Handling"
-        },
-        {
-          "level": 3,
-          "id": "network-component",
-          "text": "Network Component"
-        },
-        {
-          "level": 3,
-          "id": "system-component",
-          "text": "System Component"
-        },
-        {
-          "level": 3,
-          "id": "text-processing",
-          "text": "Text Processing"
-        },
-        {
-          "level": 3,
-          "id": "utility-methods",
-          "text": "Utility Methods"
-        },
-        {
-          "level": 2,
-          "id": "bug-fixes",
-          "text": "Bug Fixes"
-        },
-        {
-          "level": 2,
-          "id": "development-tools",
-          "text": "Development Tools"
-        }
-      ],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2024-11-25",
-      "charCount": 11828,
-      "estimatedTokens": 2912,
       "hasMermaid": false,
       "isCategoryIndex": false
     },

@@ -3,10 +3,26 @@
   <id>https://goframe.org/</id>
   <title>GoFrame Documentation</title>
   <subtitle>GoFrame 是一款模块化、高性能、企业级的 Go 语言开发框架，提供完整的工程规范、丰富的核心组件（ORM、Web Server、微服务、OpenTelemetry 可观测性、CLI 代码生成）与开箱即用的基础库。</subtitle>
-  <updated>2026-11-27T00:00:00+08:00</updated>
+  <updated>2026-11-30T00:00:00+08:00</updated>
   <link rel="self" type="application/atom+xml" href="https://goframe.org/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://goframe.org/"/>
   <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+  <entry>
+    <id>https://goframe.org/articles/goframe-geo-ai-agent-guide</id>
+    <title>GoFrame官网正式支持GEO：让AI Agent读文档更快、更准、效果更好</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/articles/goframe-geo-ai-agent-guide"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/articles/goframe-geo-ai-agent-guide.md"/>
+    <published>2026-11-30T00:00:00+08:00</published>
+    <updated>2026-11-30T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">直接将网页链接喂给AI查GoFrame文档，常因HTML噪音多、图表丢失或抓到旧版本导致回答不准。goframe.org现已全面支持GEO，通过llms.txt与.md镜像让AI自动高效读取，无需改变习惯即可提升开发准确率。</summary>
+    <category term="社区交流"/>
+    <category term="GoFrame"/>
+    <category term="GEO"/>
+    <category term="生成式引擎优化"/>
+    <category term="AI Agent"/>
+    <category term="llms.txt"/>
+  </entry>
   <entry>
     <id>https://goframe.org/articles/goframe-hailaz-golang-tools-pr700</id>
     <title>从GoFrame的一个性能追问到Golang官方代码合入：祝贺核心成员hailaz为Go官方工具链贡献PR</title>
@@ -929,22 +945,6 @@
     <category term="回调"/>
     <category term="prometheus"/>
     <category term="opentelemetry"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/examples/httpserver/basic-auth</id>
-    <title>基本认证</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/examples/httpserver/basic-auth"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/examples/httpserver/basic-auth.md"/>
-    <published>2025-06-05T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">演示在GoFrame中实现HTTP基础认证，用于简单的凭据基础访问控制。本示例展示了基础认证中间件的设置和配置、针对配置凭据的用户名和密码验证、Base64凭据编码和解码、用于浏览器提示的WWW-Authenticate头处理、受保护路由实现、自定义认证失败响应、以及与GoFrame中间件系统的集成。主要功能包括:无需外部依赖的简单认证、浏览器兼容的认证对话框、凭据验证模式、安全凭据存储建议、自定义领域配置、生产级错误处理。非常适合内部工具和管理面板、简单API保护、开发和测试环境、遗留系统集成、以及需要轻量级认证且无需复杂基础设施的应用程序。通过本示例可以学习HTTP基础认证的实现方法、如何在GoFrame中实现简单认证保护、以及基础认证的适用场景和注意事项。</summary>
-    <category term="示例项目"/>
-    <category term="http"/>
-    <category term="服务器"/>
-    <category term="基本认证"/>
-    <category term="身份验证"/>
     <category term="goframe"/>
   </entry>
 </feed>

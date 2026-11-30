@@ -6,10 +6,12 @@ locale: "en"
 version: "2.10.x(Latest)"
 section: "Documentation"
 category: "Documentation"
-description: "- 11-27 10 add article celebrating GoFrame member hailaz's contribution to the official Go toolchain"
+description: "- 11-30 17 add GEO support documentation and related images for improved AI integration"
 ---
 
 # Docs Changelog
+
+- [11-30 17:54](https://github.com/gogf/gf-site/commit/7d6d72ffe0de62d506c195eb72e69296fe5277f2) - [John] - feat: add GEO support documentation and related images for improved AI integration
 
 - [11-27 10:07](https://github.com/gogf/gf-site/commit/55d99b4c463b4854e09af7f90fec260f53e4d135) - [John] - feat: add article celebrating GoFrame member hailaz's contribution to the official Go toolchain
 
@@ -90,6 +92,3 @@ description: "- 11-27 10 add article celebrating GoFrame member hailaz's contrib
 
 - [12-02 21:53](https://github.com/gogf/gf-site/commit/dc5176eaac48720143d17f7045caac51cfd39864) - [hailaz] - docs(gcfg): 添加配置监听回调文档
     - [Configuration - Watcher Callback](https://goframe.org/en/docs/core/gcfg-watcher)
-
-- [07-18 17:42](https://github.com/gogf/gf-site/commit/7c95afb88dc61f0b45fd042c0dfbbf4c0b894345) - [ChenDasheng] - docs: 更新中间件拦截器常见问题文档
-    - [Middleware - FAQ](https://goframe.org/en/docs/web/router-middleware-faq)

@@ -118,6 +118,7 @@ keywords: ["GoFrame", "社区投稿", "技术分享", "实战案例", "入门教
 - [Go开发中如何优雅地使用错误码](https://goframe.org/articles/use-error-code-gracefully-in-golang.md)：本文详细探讨了错误码的发展历史、使用场景及最佳实践，并结合 GoFrame 框架的 gerror 组件进行实践指导
 - [Go事务处理最佳实践：保证数据一致性的正确方法](https://goframe.org/articles/database-transaction-practice.md)：深入探讨Go语言中事务处理的最佳实践，包括基本事务操作、隔离级别选择、锁策略优化、模块化设计以及分布式事务解决方案。通过电商订单系统实战案例，演示如何构建高性能、高可靠的事务处理模块，确保数据一致性和系统稳定性
 - [何时使用panic？深入理解Go错误处理的最佳实践](https://goframe.org/articles/when-to-use-panic-in-go.md)：深入探讨Go语言中何时应该使用panic而非返回错误，通过实例分析了预期错误与代码缺陷的区别，以及在安全检查、配置加载等场景中的最佳错误处理策略。
+- [GoFrame官网正式支持GEO：让AI Agent读文档更快、更准、效果更好](https://goframe.org/articles/goframe-geo-ai-agent-guide.md)：直接将网页链接喂给AI查GoFrame文档，常因HTML噪音多、图表丢失或抓到旧版本导致回答不准。goframe.org现已全面支持GEO，通过llms.txt与.md镜像让AI自动高效读取，无需改变习惯即可提升开发准确率。
 - [SQL Migrate数据库迁移与版本管理：管理数据库结构变更的有效方法](https://goframe.org/articles/sql-migrate-database-migration.md)：本文全面剖析了数据库迁移与版本管理的关键技术，从手动SQL脚本到golang-migrate等专业工具，并提供了实用的最佳实践和生产环境安全审核方案，帮助团队实现可控、可追踪的数据库变更管理。
 - [TechEmpower Web Benchmarks最新性能评测](https://goframe.org/articles/techempower-web-benchmarks-r23.md)：详细介绍GoFrame框架在TechEmpower Web Benchmarks Round 23中的表现及与其他Go框架的性能对比
 

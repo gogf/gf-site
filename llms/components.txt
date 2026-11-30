@@ -18647,6 +18647,38 @@ echo "hello" > /dev/udp/127.0.0.1/8999
 - [UDP组件-工具方法](https://goframe.org/docs/components/network-gudp-funcs.md)：使用GoFrame框架中的gudp模块进行UDP通信的常用工具方法，包括如何通过NewNetConn创建UDP连接，使用Send和SendRecv方法进行数据传输，以及使用*Pkg方法简化数据包协议传输。
 
 ================================================================================
+TITLE: 正则表达式-基本使用
+URL: https://goframe.org/docs/components/text-gregex-example
+MARKDOWN: https://goframe.org/docs/components/text-gregex-example.md
+CATEGORY: 组件列表 / 文本处理 / 正则表达式-gregex
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame, GoFrame框架, 正则表达式, 基本使用, 编程示例, Golang, 文本处理, 软件开发, 开源框架, Go语言
+================================================================================
+
+一个简单示例：
+
+```go
+package main
+
+import (
+    "fmt"
+    "github.com/gogf/gf/v2/text/gregex"
+)
+
+func main() {
+    match, _ := gregex.MatchString(`(\w+).+\-\-\s*(.+)`, `GoFrame is best! -- John`)
+    fmt.Printf(`%s says "%s" is the one he loves!`, match[2], match[1])
+}
+```
+
+执行后，输出结果为：
+
+```
+John says "GoFrame" is the one he loves!
+```
+
+================================================================================
 TITLE: 正则表达式-方法介绍
 URL: https://goframe.org/docs/components/text-gregex-funcs
 MARKDOWN: https://goframe.org/docs/components/text-gregex-funcs.md
@@ -18981,6 +19013,37 @@ func ExampleValidate() {
       // }
 }
 ```
+
+================================================================================
+TITLE: 正则表达式-gregex
+URL: https://goframe.org/docs/components/text-gregex
+MARKDOWN: https://goframe.org/docs/components/text-gregex.md
+CATEGORY: 组件列表 / 文本处理 / 正则表达式-gregex
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame, GoFrame框架, gregex, 正则表达式, 正则库, 正则解析, 解析缓存, 执行效率, 项目文档, golang
+================================================================================
+
+## 基本介绍
+
+`gregex` 提供了对正则表达式的支持，底层是对标准库 `regexp` 的封装，极大地简化了正则的使用，并采用了解析缓存设计，提高了执行效率。
+
+**使用方式：**
+
+```go
+import "github.com/gogf/gf/v2/text/gregex"
+```
+
+**接口文档**：
+
+[https://pkg.go.dev/github.com/gogf/gf/v2/text/gregex](https://pkg.go.dev/github.com/gogf/gf/v2/text/gregex)
+
+## 相关文档
+
+## 目录导航
+
+- [正则表达式-基本使用](https://goframe.org/docs/components/text-gregex-example.md)：展示了如何在GoFrame框架中使用正则表达式进行基本的文本匹配操作。通过一个简单的示例代码，您可以了解如何提取和处理字符串中的信息，是开发者进行文本处理的重要参考。
+- [正则表达式-方法介绍](https://goframe.org/docs/components/text-gregex-funcs.md)：使用GoFrame框架进行正则表达式匹配，包括了IsMatch、Match、MatchAll等常用方法，并提供了函数定义和示例。GoFrame框架以其高效的执行性能被用于多种正则处理场景，本文档通过具体示例教学，帮助您更好地理解和应用这些…
 
 ================================================================================
 TITLE: 字符串处理-gstr
@@ -21635,69 +21698,6 @@ func ExampleSoundex() {
 ```
 
 ================================================================================
-TITLE: 正则表达式-基本使用
-URL: https://goframe.org/docs/components/text-gregex-example
-MARKDOWN: https://goframe.org/docs/components/text-gregex-example.md
-CATEGORY: 组件列表 / 文本处理 / 正则表达式-gregex
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-11
-KEYWORDS: GoFrame, GoFrame框架, 正则表达式, 基本使用, 编程示例, Golang, 文本处理, 软件开发, 开源框架, Go语言
-================================================================================
-
-一个简单示例：
-
-```go
-package main
-
-import (
-    "fmt"
-    "github.com/gogf/gf/v2/text/gregex"
-)
-
-func main() {
-    match, _ := gregex.MatchString(`(\w+).+\-\-\s*(.+)`, `GoFrame is best! -- John`)
-    fmt.Printf(`%s says "%s" is the one he loves!`, match[2], match[1])
-}
-```
-
-执行后，输出结果为：
-
-```
-John says "GoFrame" is the one he loves!
-```
-
-================================================================================
-TITLE: 正则表达式-gregex
-URL: https://goframe.org/docs/components/text-gregex
-MARKDOWN: https://goframe.org/docs/components/text-gregex.md
-CATEGORY: 组件列表 / 文本处理 / 正则表达式-gregex
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-11
-KEYWORDS: GoFrame, GoFrame框架, gregex, 正则表达式, 正则库, 正则解析, 解析缓存, 执行效率, 项目文档, golang
-================================================================================
-
-## 基本介绍
-
-`gregex` 提供了对正则表达式的支持，底层是对标准库 `regexp` 的封装，极大地简化了正则的使用，并采用了解析缓存设计，提高了执行效率。
-
-**使用方式：**
-
-```go
-import "github.com/gogf/gf/v2/text/gregex"
-```
-
-**接口文档**：
-
-[https://pkg.go.dev/github.com/gogf/gf/v2/text/gregex](https://pkg.go.dev/github.com/gogf/gf/v2/text/gregex)
-
-## 相关文档
-
-## 目录导航
-
-- [正则表达式-基本使用](https://goframe.org/docs/components/text-gregex-example.md)：展示了如何在GoFrame框架中使用正则表达式进行基本的文本匹配操作。通过一个简单的示例代码，您可以了解如何提取和处理字符串中的信息，是开发者进行文本处理的重要参考。
-- [正则表达式-方法介绍](https://goframe.org/docs/components/text-gregex-funcs.md)：使用GoFrame框架进行正则表达式匹配，包括了IsMatch、Match、MatchAll等常用方法，并提供了函数定义和示例。GoFrame框架以其高效的执行性能被用于多种正则处理场景，本文档通过具体示例教学，帮助您更好地理解和应用这些…
-
-================================================================================
 TITLE: 定时器-基本使用
 URL: https://goframe.org/docs/components/os-gtimer-example
 MARKDOWN: https://goframe.org/docs/components/os-gtimer-example.md
@@ -22681,6 +22681,116 @@ import "github.com/gogf/gf/v2/os/gcron"
 - [定时任务-gcron与gtimer](https://goframe.org/docs/components/os-gcron-differ-with-gtimer.md)：GoFrame框架中定时任务模块gcron与定时器模块gtimer的区别。gtimer是高性能模块，适用于各种定时任务场景，包括TCP通信和游戏开发。gcron支持crontab语法，基于gtimer实现，为用户提供了便捷的定时任务管理方…
 
 ================================================================================
+TITLE: 进程管理-链路跟踪
+URL: https://goframe.org/docs/components/os-gproc-tracing
+MARKDOWN: https://goframe.org/docs/components/os-gproc-tracing.md
+CATEGORY: 组件列表 / 系统相关 / 进程管理-gproc
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame, GoFrame框架, 进程管理, 链路跟踪, OpenTelemetry, 跨进程, 主进程, 子进程, gproc, os-gproc-tracing
+================================================================================
+
+## 基本介绍
+
+进程管理组件支持跨进程的链路跟踪特性，特别是对于一些临时运行的进程特别有用。框架整体的链路跟踪都是采用的 `OpenTelemetry` 规范。
+
+## 使用示例
+
+### 主进程
+
+`main.go`
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+    "github.com/gogf/gf/v2/os/gproc"
+)
+
+func main() {
+    ctx := gctx.GetInitCtx()
+    g.Log().Debug(ctx, `this is main process`)
+    if err := gproc.ShellRun(ctx, `go run sub.go`); err != nil {
+        panic(err)
+    }
+}
+```
+
+### 子进程
+
+`sub.go`
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+    ctx := gctx.GetInitCtx()
+    g.Log().Debug(ctx, `this is sub process`)
+}
+```
+
+### 执行结果
+
+执行后，终端输出如下：
+
+```bash
+$ go run main.go
+2022-06-21 20:35:06.196 [DEBU] {00698a61e2a2fa1661da5d7993d72e8c} this is main process
+2022-06-21 20:35:07.482 [DEBU] {00698a61e2a2fa1661da5d7993d72e8c} this is sub process
+```
+
+可以看到，链路信息已经自动传递给了子进程。
+
+================================================================================
+TITLE: 进程管理-gproc
+URL: https://goframe.org/docs/components/os-gproc
+MARKDOWN: https://goframe.org/docs/components/os-gproc.md
+CATEGORY: 组件列表 / 系统相关 / 进程管理-gproc
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: 进程管理, 进程间通信, 本地socket, gproc模块, GoFrame, Shell指令, 异步执行, 子进程管理, gogf, 进程资源
+================================================================================
+
+## 基本介绍
+进程管理以及进程间的通信是通过 `gproc` 模块实现的，其中进程间通信采用的是本地socket通信机制。
+
+**使用方式**：
+
+```go
+import "github.com/gogf/gf/v2/os/gproc"
+```
+
+**接口文档**：
+
+[https://pkg.go.dev/github.com/gogf/gf/v2/os/gproc](https://pkg.go.dev/github.com/gogf/gf/v2/os/gproc)
+
+**简要说明：**
+
+1. `Manager` 对象为进程管理对象，可以同时管理多个子进程(当前执行进程为父进程)；
+2. `Process` 为进程对象，表示特定执行或者获取的一个进程资源；
+3. 我们可以通过 `Shell`、 `ShellExec`、 `ShellRun` 来执行Shell指令：
+   - `Shell` 表示一个原生的Shell指令执行方式，带自定义的输入和输出控制；
+   - `ShellExec` 执行命令后将会返回输出的结果内容；
+   - `ShellRun` 执行命令后将会直接将返回内容输出到标准输出；
+   - 我们可以使用 `goroutine` 来实现异步的执行，如： `go ShellRun(...)` 等等；
+
+## 相关文档
+
+## 目录导航
+
+- [进程管理-基本使用](https://goframe.org/docs/components/os-gproc-example.md)：在GoFrame框架下进行进程管理，包括如何执行Shell命令、判断主进程与子进程的关系，以及多进程管理的基本用法。通过示例代码演示了gproc包的使用，如创建子进程、管理现有进程，并在Linux环境中实现对特定进程的监控和控制。
+- [进程管理-进程通信](https://goframe.org/docs/components/os-gproc-communication-between-processes.md)：GoFrame框架中的gproc组件用于进程通信的机制，包括常见的进程通信方式如信号、管道、共享内存等。重点说明了gproc通过Socket实现稳定和通用的进程通信方式，解析了使用Send和Receive方法进行消息传递的基本使用示例。
+- [进程管理-信号监听](https://goframe.org/docs/components/os-gproc-signal.md)：使用GoFrame框架中的gproc组件实现信号监听和处理，从而解决多个组件冗余的信号处理逻辑及程序无法平滑退出的问题。通过统一的信号注册和回调处理，确保各组件能够有效接收到退出信号并进行析构，使信号处理逻辑更加严谨。
+- [进程管理-链路跟踪](https://goframe.org/docs/components/os-gproc-tracing.md)：使用GoFrame框架进行进程管理和链路跟踪的方法。通过使用OpenTelemetry规范，支持跨进程的链路跟踪特性，非常适用于临时运行的进程。示例代码展示了如何在主进程中启动子进程并进行链路信息传递，展示了GoFrame框架在进程管理中…
+
+================================================================================
 TITLE: 内存锁-gmlock
 URL: https://goframe.org/docs/components/os-gmlock
 MARKDOWN: https://goframe.org/docs/components/os-gmlock.md
@@ -22988,6 +23098,44 @@ func main() {
 可以看到，使用 `*Func` 方法实现特定作用域的锁控制非常方便。
 
 ================================================================================
+TITLE: 上下文-gctx
+URL: https://goframe.org/docs/components/os-gctx
+MARKDOWN: https://goframe.org/docs/components/os-gctx.md
+CATEGORY: 组件列表 / 系统相关
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame, GoFrame框架, gctx, 上下文管理, 链路跟踪, 进程初始化, 上下文对象, 组件API, New方法, GetInitCtx
+================================================================================
+
+## 基本介绍
+
+`gctx` 组件实现了对上下文操作的封装，用以简化链路跟踪以及进程初始化上下文对象的管理。
+
+## 常用方法
+
+这里只简单介绍几个常用的方法，其他方法请查看组件API文档或者源码。
+
+### `New`
+
+用以创建一个带有链路跟踪能力的上下文对象。
+
+### `GetInitCtx`
+
+用在启动进程或者init包方法中，用于获取当前进程带有链路跟踪能力的上下文对象，也用于进程间传递链路跟踪信息。
+
+================================================================================
+TITLE: 命令管理-gcmd
+URL: https://goframe.org/docs/components/os-gcmd
+MARKDOWN: https://goframe.org/docs/components/os-gcmd.md
+CATEGORY: 组件列表 / 系统相关
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, 命令管理, gcmd, 核心组件, 命令行工具, 开发框架, 命令执行, 代码管理, 软件开发
+================================================================================
+
+具体请参考章节： [命令管理](https://goframe.org/docs/core/gcmd)
+
+================================================================================
 TITLE: 日志管理-glog
 URL: https://goframe.org/docs/components/os-glog
 MARKDOWN: https://goframe.org/docs/components/os-glog.md
@@ -23012,204 +23160,131 @@ KEYWORDS: GoFrame, GoFrame框架, gcache, 缓存管理, Web开发, 后端框架,
 缓存管理由`gcache`模块实现，具体请参考 [缓存管理](https://goframe.org/docs/core/gcache) 章节。
 
 ================================================================================
-TITLE: 进程管理-信号监听
-URL: https://goframe.org/docs/components/os-gproc-signal
-MARKDOWN: https://goframe.org/docs/components/os-gproc-signal.md
-CATEGORY: 组件列表 / 系统相关 / 进程管理-gproc
+TITLE: 配置管理-gcfg
+URL: https://goframe.org/docs/components/os-gcfg
+MARKDOWN: https://goframe.org/docs/components/os-gcfg.md
+CATEGORY: 组件列表 / 系统相关
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: 配置管理, GoFrame, gcfg模块, 核心组件, 应用配置, GoFrame框架, 灵活配置, 开发框架, 系统配置, 配置文件
+================================================================================
+
+配置管理由`gcfg`模块实现，具体请参考 [配置管理](https://goframe.org/docs/core/gcfg) 章节。
+
+================================================================================
+TITLE: 环境变量-genv
+URL: https://goframe.org/docs/components/os-genv
+MARKDOWN: https://goframe.org/docs/components/os-genv.md
+CATEGORY: 组件列表 / 系统相关
 PUBLISHED: 2024-10-21
 UPDATED: 2024-11-11
-KEYWORDS: GoFrame, 信号监听, 进程管理, gproc组件, GoFrame框架, 信号处理, 程序平滑退出, Go语言, 信号回调, AddSigHandler
+KEYWORDS: GoFrame, 环境变量管理, genv, SetMap, GetWithCmd, GoFrame框架, 环境变量设置, 命令行选项, 删除环境变量, 批量设置环境变量
 ================================================================================
 
-## 基本介绍
-
-`gproc` 组件提供了统一的信号监听和回调处理功能，目的是解决在程序中多个不同组件冗余的信号处理逻辑，以及接收退出信号后无法平滑析构的痛点。在没有统一退出信号监听的组件下，当多个组件通过 `goroutine` 异步监听信号，主 `goroutine` 接收到退出信号往往会直接退出，或者等待一段无法预测的时间退出，造成程序其实无法平滑退出，可能引起一些不可预料的问题。 `gproc` 通过统一的信号注册和回调处理，使得各个组件能够有效地接收到退出信号并做相应析构处理，使得程序的信号处理逻辑更加严谨。
-
-相关方法：
-
-```go
-// AddSigHandler adds custom signal handler for custom one or more signals.
-func AddSigHandler(handler SigHandler, signals ...os.Signal)
-
-// AddSigHandlerShutdown adds custom signal handler for shutdown signals:
-// syscall.SIGINT,
-// syscall.SIGQUIT,
-// syscall.SIGKILL,
-// syscall.SIGTERM,
-// syscall.SIGABRT.
-func AddSigHandlerShutdown(handler ...SigHandler)
-
-// Listen blocks and does signal listening and handling.
-func Listen()
-```
-
-简要介绍：
-
-- `AddSigHanlder` 方法用于添加对指定信号的监听和对应回调函数注册。
-- `AddSigHandlerShutdown` 方法用于添加对常见进程退出信号的监听和对应回调函数注册，可以注册多个 `SigHandler`。
-- `Listen` 方法用于阻塞监听信号并自动执行回调函数调用。
-
-我们来看两个示例。
-
-## 示例1，使用标准库信号监听
-
-使用标准库信号监听机制的常见代码逻辑如下：
-
-```go
-package main
-
-import (
-    "fmt"
-    "os"
-    "os/signal"
-    "syscall"
-    "time"
-)
-
-func signalHandlerForMQ() {
-    var (
-        sig          os.Signal
-        receivedChan = make(chan os.Signal)
-    )
-    signal.Notify(
-        receivedChan,
-        syscall.SIGINT,
-        syscall.SIGQUIT,
-        syscall.SIGKILL,
-        syscall.SIGTERM,
-        syscall.SIGABRT,
-    )
-    for {
-        sig = <-receivedChan
-        fmt.Println("MQ is shutting down due to signal:", sig.String())
-        time.Sleep(time.Second)
-        fmt.Println("MQ is shut down smoothly")
-        return
-    }
-}
-
-func main() {
-    fmt.Println("Process start, pid:", os.Getpid())
-    go signalHandlerForMQ()
-
-    var (
-        sig          os.Signal
-        receivedChan = make(chan os.Signal)
-    )
-    signal.Notify(
-        receivedChan,
-        syscall.SIGINT,
-        syscall.SIGQUIT,
-        syscall.SIGKILL,
-        syscall.SIGTERM,
-        syscall.SIGABRT,
-    )
-    for {
-        sig = <-receivedChan
-        fmt.Println("MainProcess is shutting down due to signal:", sig.String())
-        return
-    }
-}
-```
-
-我们通过 `go run` 命令来执行一下，随后通过 `Ctrl+C` 快捷键退出（ `Mac` 用户通过 `Command+C`）。
-
-```bash
-$ go run signal_handler.go
-Process start, pid: 21928
-^CMainProcess is shutting down due to signal: interrupt
-MQ is shutting down due to signal: interrupt
-```
-
-可以看到，好可惜，那个 `MQ` 的 `goroutine` 还没完全退出进程即被强行关闭。
-
-## 示例2，使用 `gproc` 信号监听
-
-使用 `gproc` 组件改进后的信号监听机制如下：
-
-```go
-package main
-
-import (
-    "fmt"
-    "github.com/gogf/gf/v2/os/gproc"
-    "os"
-    "time"
-)
-
-func signalHandlerForMQ(sig os.Signal) {
-    fmt.Println("MQ is shutting down due to signal:", sig.String())
-    time.Sleep(time.Second)
-    fmt.Println("MQ is shut down smoothly")
-}
-
-func signalHandlerForMain(sig os.Signal) {
-    fmt.Println("MainProcess is shutting down due to signal:", sig.String())
-}
-
-func main() {
-    fmt.Println("Process start, pid:", os.Getpid())
-    gproc.AddSigHandlerShutdown(
-        signalHandlerForMQ,
-        signalHandlerForMain,
-    )
-    gproc.Listen()
-}
-```
-
-我们通过 `go run` 命令来执行一下，随后通过 `Ctrl+C` 快捷键退出（ `Mac` 用户通过 `Command+C`）。
-
-```bash
-$ go run signal_handler_gproc.go
-Process start, pid: 22876
-^CMQ is shutting down due to signal: interrupt
-MainProcess is shutting down due to signal: interrupt
-MQ is shut down smoothly
-```
-
-看到差别了吧！所有的信号监听函数都正常结束后，随后进程平滑退出。
-
-================================================================================
-TITLE: 进程管理-gproc
-URL: https://goframe.org/docs/components/os-gproc
-MARKDOWN: https://goframe.org/docs/components/os-gproc.md
-CATEGORY: 组件列表 / 系统相关 / 进程管理-gproc
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-11
-KEYWORDS: 进程管理, 进程间通信, 本地socket, gproc模块, GoFrame, Shell指令, 异步执行, 子进程管理, gogf, 进程资源
-================================================================================
-
-## 基本介绍
-进程管理以及进程间的通信是通过 `gproc` 模块实现的，其中进程间通信采用的是本地socket通信机制。
+环境变量管理组件。
 
 **使用方式**：
 
 ```go
-import "github.com/gogf/gf/v2/os/gproc"
+import "github.com/gogf/gf/v2/os/genv"
 ```
 
 **接口文档**：
 
-[https://pkg.go.dev/github.com/gogf/gf/v2/os/gproc](https://pkg.go.dev/github.com/gogf/gf/v2/os/gproc)
+[https://pkg.go.dev/github.com/gogf/gf/v2/os/genv](https://pkg.go.dev/github.com/gogf/gf/v2/os/genv)
 
-**简要说明：**
+## `SetMap`
 
-1. `Manager` 对象为进程管理对象，可以同时管理多个子进程(当前执行进程为父进程)；
-2. `Process` 为进程对象，表示特定执行或者获取的一个进程资源；
-3. 我们可以通过 `Shell`、 `ShellExec`、 `ShellRun` 来执行Shell指令：
-   - `Shell` 表示一个原生的Shell指令执行方式，带自定义的输入和输出控制；
-   - `ShellExec` 执行命令后将会返回输出的结果内容；
-   - `ShellRun` 执行命令后将会直接将返回内容输出到标准输出；
-   - 我们可以使用 `goroutine` 来实现异步的执行，如： `go ShellRun(...)` 等等；
+```go
+func SetMap(m map[string]string) error
+```
 
-## 相关文档
+该方法用于批量设置环境变量。使用示例：
 
-## 目录导航
+```
+genv.SetMap(g.MapStrStr{
+    "APPID":     "order",
+    "THREAD":    "16",
+    "ENDPOINTS": "127.0.0.1:6379",
+})
+```
 
-- [进程管理-基本使用](https://goframe.org/docs/components/os-gproc-example.md)：在GoFrame框架下进行进程管理，包括如何执行Shell命令、判断主进程与子进程的关系，以及多进程管理的基本用法。通过示例代码演示了gproc包的使用，如创建子进程、管理现有进程，并在Linux环境中实现对特定进程的监控和控制。
-- [进程管理-进程通信](https://goframe.org/docs/components/os-gproc-communication-between-processes.md)：GoFrame框架中的gproc组件用于进程通信的机制，包括常见的进程通信方式如信号、管道、共享内存等。重点说明了gproc通过Socket实现稳定和通用的进程通信方式，解析了使用Send和Receive方法进行消息传递的基本使用示例。
-- [进程管理-信号监听](https://goframe.org/docs/components/os-gproc-signal.md)：使用GoFrame框架中的gproc组件实现信号监听和处理，从而解决多个组件冗余的信号处理逻辑及程序无法平滑退出的问题。通过统一的信号注册和回调处理，确保各组件能够有效接收到退出信号并进行析构，使信号处理逻辑更加严谨。
-- [进程管理-链路跟踪](https://goframe.org/docs/components/os-gproc-tracing.md)：使用GoFrame框架进行进程管理和链路跟踪的方法。通过使用OpenTelemetry规范，支持跨进程的链路跟踪特性，非常适用于临时运行的进程。示例代码展示了如何在主进程中启动子进程并进行链路信息传递，展示了GoFrame框架在进程管理中…
+## `GetWithCmd`
+
+```go
+func GetWithCmd(key string, def ...interface{}) *gvar.Var
+```
+
+该方法用于获取环境变量中指定的选项数值，如果该环境变量不存在时，则从命令行选项中读取。但是两者的名称规则会不一样。例如： `genv.GetWithCmd("gf.debug")` 将会优先去读取 `GF_DEBUG` 环境变量的值，当不存在时则去命令行中的 `gf.debug` 选项。
+
+需要注意的是参数命名转换规则：
+
+- 环境变量会将名称转换为大写，名称中的 `.` 字符转换为 `_` 字符。
+- 命令行中会将名称转换为小写，名称中的 `_` 字符转换为 `.` 字符。
+
+## `All`
+
+```go
+func All() []string
+```
+
+该方法表示返回环境变量中的字符串，并且以\` `key=value` \`的形式返回。
+
+## `Map`
+
+```go
+func Map() map[string]string
+```
+
+该方法表示返回环境变量中的字符串，并且以\` `map` \`的形式返回。
+
+## `Get`
+
+```go
+func Get(key string, def ...interface{}) *gvar.Var
+```
+
+该方法用于创建返回一个泛型类型的环境变量，如果给定的 `key` 不存在则返回一个默认的泛型类型的环境变量。
+
+## `Set`
+
+```go
+func Set(key, value string) error
+```
+
+该方法是通过存放 `key` 和 `value` 的环境变量，如果有报错则返回一个 `Error` 类型。
+
+## `SetMap`
+
+```go
+func SetMap(m map[string]string) error
+```
+
+该方法通过 `map` 类型的参数存放环境变量。
+
+## `Contains`
+
+```go
+func Contains(key string) bool
+```
+
+该方法通过检查环境变量中是否存在 `key`。
+
+## `Remove`
+
+```go
+func Remove(key ...string) error
+```
+
+该方法可以删除一个或者多个环境变量。
+
+## `Build`
+
+```go
+func Build(m map[string]string) []string
+```
+
+该方法将 `map` 的参数以数组的形式构建并且返回。
 
 ================================================================================
 TITLE: 模板引擎-gview
@@ -23454,122 +23529,162 @@ receive from 29984, data: 2018-05-18 15:01:04
 ```
 
 ================================================================================
-TITLE: 进程管理-链路跟踪
-URL: https://goframe.org/docs/components/os-gproc-tracing
-MARKDOWN: https://goframe.org/docs/components/os-gproc-tracing.md
+TITLE: 进程管理-信号监听
+URL: https://goframe.org/docs/components/os-gproc-signal
+MARKDOWN: https://goframe.org/docs/components/os-gproc-signal.md
 CATEGORY: 组件列表 / 系统相关 / 进程管理-gproc
 PUBLISHED: 2024-10-21
 UPDATED: 2024-11-11
-KEYWORDS: GoFrame, GoFrame框架, 进程管理, 链路跟踪, OpenTelemetry, 跨进程, 主进程, 子进程, gproc, os-gproc-tracing
+KEYWORDS: GoFrame, 信号监听, 进程管理, gproc组件, GoFrame框架, 信号处理, 程序平滑退出, Go语言, 信号回调, AddSigHandler
 ================================================================================
 
 ## 基本介绍
 
-进程管理组件支持跨进程的链路跟踪特性，特别是对于一些临时运行的进程特别有用。框架整体的链路跟踪都是采用的 `OpenTelemetry` 规范。
+`gproc` 组件提供了统一的信号监听和回调处理功能，目的是解决在程序中多个不同组件冗余的信号处理逻辑，以及接收退出信号后无法平滑析构的痛点。在没有统一退出信号监听的组件下，当多个组件通过 `goroutine` 异步监听信号，主 `goroutine` 接收到退出信号往往会直接退出，或者等待一段无法预测的时间退出，造成程序其实无法平滑退出，可能引起一些不可预料的问题。 `gproc` 通过统一的信号注册和回调处理，使得各个组件能够有效地接收到退出信号并做相应析构处理，使得程序的信号处理逻辑更加严谨。
 
-## 使用示例
+相关方法：
 
-### 主进程
+```go
+// AddSigHandler adds custom signal handler for custom one or more signals.
+func AddSigHandler(handler SigHandler, signals ...os.Signal)
 
-`main.go`
+// AddSigHandlerShutdown adds custom signal handler for shutdown signals:
+// syscall.SIGINT,
+// syscall.SIGQUIT,
+// syscall.SIGKILL,
+// syscall.SIGTERM,
+// syscall.SIGABRT.
+func AddSigHandlerShutdown(handler ...SigHandler)
+
+// Listen blocks and does signal listening and handling.
+func Listen()
+```
+
+简要介绍：
+
+- `AddSigHanlder` 方法用于添加对指定信号的监听和对应回调函数注册。
+- `AddSigHandlerShutdown` 方法用于添加对常见进程退出信号的监听和对应回调函数注册，可以注册多个 `SigHandler`。
+- `Listen` 方法用于阻塞监听信号并自动执行回调函数调用。
+
+我们来看两个示例。
+
+## 示例1，使用标准库信号监听
+
+使用标准库信号监听机制的常见代码逻辑如下：
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/os/gctx"
-    "github.com/gogf/gf/v2/os/gproc"
+    "fmt"
+    "os"
+    "os/signal"
+    "syscall"
+    "time"
 )
 
+func signalHandlerForMQ() {
+    var (
+        sig          os.Signal
+        receivedChan = make(chan os.Signal)
+    )
+    signal.Notify(
+        receivedChan,
+        syscall.SIGINT,
+        syscall.SIGQUIT,
+        syscall.SIGKILL,
+        syscall.SIGTERM,
+        syscall.SIGABRT,
+    )
+    for {
+        sig = <-receivedChan
+        fmt.Println("MQ is shutting down due to signal:", sig.String())
+        time.Sleep(time.Second)
+        fmt.Println("MQ is shut down smoothly")
+        return
+    }
+}
+
 func main() {
-    ctx := gctx.GetInitCtx()
-    g.Log().Debug(ctx, `this is main process`)
-    if err := gproc.ShellRun(ctx, `go run sub.go`); err != nil {
-        panic(err)
+    fmt.Println("Process start, pid:", os.Getpid())
+    go signalHandlerForMQ()
+
+    var (
+        sig          os.Signal
+        receivedChan = make(chan os.Signal)
+    )
+    signal.Notify(
+        receivedChan,
+        syscall.SIGINT,
+        syscall.SIGQUIT,
+        syscall.SIGKILL,
+        syscall.SIGTERM,
+        syscall.SIGABRT,
+    )
+    for {
+        sig = <-receivedChan
+        fmt.Println("MainProcess is shutting down due to signal:", sig.String())
+        return
     }
 }
 ```
 
-### 子进程
+我们通过 `go run` 命令来执行一下，随后通过 `Ctrl+C` 快捷键退出（ `Mac` 用户通过 `Command+C`）。
 
-`sub.go`
+```bash
+$ go run signal_handler.go
+Process start, pid: 21928
+^CMainProcess is shutting down due to signal: interrupt
+MQ is shutting down due to signal: interrupt
+```
+
+可以看到，好可惜，那个 `MQ` 的 `goroutine` 还没完全退出进程即被强行关闭。
+
+## 示例2，使用 `gproc` 信号监听
+
+使用 `gproc` 组件改进后的信号监听机制如下：
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/os/gctx"
+    "fmt"
+    "github.com/gogf/gf/v2/os/gproc"
+    "os"
+    "time"
 )
 
+func signalHandlerForMQ(sig os.Signal) {
+    fmt.Println("MQ is shutting down due to signal:", sig.String())
+    time.Sleep(time.Second)
+    fmt.Println("MQ is shut down smoothly")
+}
+
+func signalHandlerForMain(sig os.Signal) {
+    fmt.Println("MainProcess is shutting down due to signal:", sig.String())
+}
+
 func main() {
-    ctx := gctx.GetInitCtx()
-    g.Log().Debug(ctx, `this is sub process`)
+    fmt.Println("Process start, pid:", os.Getpid())
+    gproc.AddSigHandlerShutdown(
+        signalHandlerForMQ,
+        signalHandlerForMain,
+    )
+    gproc.Listen()
 }
 ```
 
-### 执行结果
-
-执行后，终端输出如下：
+我们通过 `go run` 命令来执行一下，随后通过 `Ctrl+C` 快捷键退出（ `Mac` 用户通过 `Command+C`）。
 
 ```bash
-$ go run main.go
-2022-06-21 20:35:06.196 [DEBU] {00698a61e2a2fa1661da5d7993d72e8c} this is main process
-2022-06-21 20:35:07.482 [DEBU] {00698a61e2a2fa1661da5d7993d72e8c} this is sub process
+$ go run signal_handler_gproc.go
+Process start, pid: 22876
+^CMQ is shutting down due to signal: interrupt
+MainProcess is shutting down due to signal: interrupt
+MQ is shut down smoothly
 ```
 
-可以看到，链路信息已经自动传递给了子进程。
-
-================================================================================
-TITLE: 上下文-gctx
-URL: https://goframe.org/docs/components/os-gctx
-MARKDOWN: https://goframe.org/docs/components/os-gctx.md
-CATEGORY: 组件列表 / 系统相关
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-11
-KEYWORDS: GoFrame, GoFrame框架, gctx, 上下文管理, 链路跟踪, 进程初始化, 上下文对象, 组件API, New方法, GetInitCtx
-================================================================================
-
-## 基本介绍
-
-`gctx` 组件实现了对上下文操作的封装，用以简化链路跟踪以及进程初始化上下文对象的管理。
-
-## 常用方法
-
-这里只简单介绍几个常用的方法，其他方法请查看组件API文档或者源码。
-
-### `New`
-
-用以创建一个带有链路跟踪能力的上下文对象。
-
-### `GetInitCtx`
-
-用在启动进程或者init包方法中，用于获取当前进程带有链路跟踪能力的上下文对象，也用于进程间传递链路跟踪信息。
-
-================================================================================
-TITLE: 命令管理-gcmd
-URL: https://goframe.org/docs/components/os-gcmd
-MARKDOWN: https://goframe.org/docs/components/os-gcmd.md
-CATEGORY: 组件列表 / 系统相关
-PUBLISHED: 2024-10-21
-UPDATED: 2026-02-11
-KEYWORDS: GoFrame, GoFrame框架, 命令管理, gcmd, 核心组件, 命令行工具, 开发框架, 命令执行, 代码管理, 软件开发
-================================================================================
-
-具体请参考章节： [命令管理](https://goframe.org/docs/core/gcmd)
-
-================================================================================
-TITLE: 配置管理-gcfg
-URL: https://goframe.org/docs/components/os-gcfg
-MARKDOWN: https://goframe.org/docs/components/os-gcfg.md
-CATEGORY: 组件列表 / 系统相关
-PUBLISHED: 2024-10-21
-UPDATED: 2026-02-11
-KEYWORDS: 配置管理, GoFrame, gcfg模块, 核心组件, 应用配置, GoFrame框架, 灵活配置, 开发框架, 系统配置, 配置文件
-================================================================================
-
-配置管理由`gcfg`模块实现，具体请参考 [配置管理](https://goframe.org/docs/core/gcfg) 章节。
+看到差别了吧！所有的信号监听函数都正常结束后，随后进程平滑退出。
 
 ================================================================================
 TITLE: 时间管理-时间格式
@@ -23628,62 +23743,35 @@ KEYWORDS: 时间管理, 时间格式, GoFrame, gtime, 时间转换, 自定义格
 | `r` | RFC 822 格式的日期 | 例如：Thu, 21 Dec 2000 16:01:07 +0200 |
 
 ================================================================================
-TITLE: 时间管理-工具方法
-URL: https://goframe.org/docs/components/os-gtime-common-funcs
-MARKDOWN: https://goframe.org/docs/components/os-gtime-common-funcs.md
+TITLE: 时间管理-时间对象
+URL: https://goframe.org/docs/components/os-gtime-time
+MARKDOWN: https://goframe.org/docs/components/os-gtime-time.md
 CATEGORY: 组件列表 / 系统相关 / 时间管理-gtime
 PUBLISHED: 2024-10-21
 UPDATED: 2024-11-11
-KEYWORDS: 时间管理, GoFrame, 时间戳, 日期处理, 全球时区, 时间格式解析, gtime时间对象, 工具方法, 时间转换, 时间输出示例
+KEYWORDS: 时间管理, 时间对象, GoFrame, 时间戳, 格式化, 标准库, 自定义时间, 时间字符串, 链式操作, gtime
 ================================================================================
 
-接口文档：
+## 时间对象
 
-[https://pkg.go.dev/github.com/gogf/gf/v2/os/gtime](https://pkg.go.dev/github.com/gogf/gf/v2/os/gtime)
+创建 `gtime.Time` 对象可以通过标准库 `time.Time` 对象、Unix时间戳、时间字符串（如： `2018-07-18 12:01:00`）、自定义时间字符串（需要给定格式，支持自定义格式及标准库格式）。
 
-方法比较简单，比较常用的是以下几个方法：
+## 创建对象
 
-1. `Timestamp` 用于获得当前时间戳， `TimestampMilli`、 `TimestampMicro` 及 `TimestampNano` 用于获得当前的毫秒、微秒和纳秒值。
-2. `Date` 和 `Datetime` 用于获得当前日期及当前日期时间。
-3. `SetTimeZone` 用于设置当前进程的全局时区。
-4. 其他方法说明请查看接口文档。
-
-### 示例1，基本使用
-
-创建时间对象及获取当前时间戳。
+可以通过 `gtime.New` 方法创建 `gtime.Time` 对象，该方法支持 `time.Time`、时间戳、时间字符串创建对象。其中时间戳支持到纳秒的时间整型长度。 例如：
 
 ```go
-package main
-
-import (
-    "fmt"
-    "github.com/gogf/gf/v2/os/gtime"
-)
-
-func main() {
-    fmt.Println("Date       :", gtime.Date())
-    fmt.Println("Datetime   :", gtime.Datetime())
-    fmt.Println("Second     :", gtime.Timestamp())
-    fmt.Println("Millisecond:", gtime.TimestampMilli())
-    fmt.Println("Microsecond:", gtime.TimestampMicro())
-    fmt.Println("Nanosecond :", gtime.TimestampNano())
-}
+// 通过时间字符串创建
+gtime.New("2020-10-24 12:00:00")
+// 通过time.Time对象创建
+gtime.New(time.Now())
+// 通过时间戳(秒)创建
+gtime.New(1603710586)
+// 通过时间戳(纳秒)创建
+gtime.New(1603710586660409000)
 ```
 
-执行后，输出结果为：
-
-```
-Date       : 2018-07-22
-Datetime   : 2018-07-22 11:52:22
-Second     : 1532231542
-Millisecond: 1532231542688
-Microsecond: 1532231542688688
-Nanosecond : 1532231542688690259
-```
-
-### 示例2， `StrToTime`
-
-除了通过 `New` 方法外，也可以通过 `StrToTime` 根据常见的时间字符串解析生成 `gtime.Time` 对象，常见的时间字符串如下：
+此外，时间字符串支持常见时间类型，例如：
 
 ```html
 2017-12-14 04:51:34 +0805 LMT
@@ -23705,255 +23793,122 @@ Nanosecond : 1532231542688690259
 日期连接符号支持'-'、'/'、'.'
 ```
 
-使用示例：
+## 使用示例
+
+### 示例1，自定义格式化语法
 
 ```go
 package main
 
 import (
     "fmt"
-    "github.com/gogf/gf/v2/os/glog"
     "github.com/gogf/gf/v2/os/gtime"
-    "time"
 )
 
 func main() {
-    array := []string{
-        "2017-12-14 04:51:34 +0805 LMT",
-        "2006-01-02T15:04:05Z07:00",
-        "2014-01-17T01:19:15+08:00",
-        "2018-02-09T20:46:17.897Z",
-        "2018-02-09 20:46:17.897",
-        "2018-02-09T20:46:17Z",
-        "2018-02-09 20:46:17",
-        "2018.02.09 20:46:17",
-        "2018-02-09",
-        "2017/12/14 04:51:34 +0805 LMT",
-        "2018/02/09 12:00:15",
-        "01/Nov/2018:13:28:13 +0800",
-        "01-Nov-2018 11:50:28 +0805 LMT",
-        "01-Nov-2018T15:04:05Z07:00",
-        "01-Nov-2018T01:19:15+08:00",
-        "01-Nov-2018 11:50:28 +0805 LMT",
-        "01/Nov/2018 11:50:28",
-        "01/Nov/2018:11:50:28",
-        "01.Nov.2018:11:50:28",
-        "01/Nov/2018",
+    formats := []string{
+        "Y-m-d H:i:s.u",
+        "D M d H:i:s T O Y",
+        "\\T\\i\\m\\e \\i\\s: h:i:s a",
+        "2006-01-02T15:04:05.000000000Z07:00",
     }
-    cstLocal, _ := time.LoadLocation("Asia/Shanghai")
-    for _, s := range array {
-        if t, err := gtime.StrToTime(s); err == nil {
-            fmt.Println(s)
-            fmt.Println(t.UTC().String())
-            fmt.Println(t.In(cstLocal).String())
-        } else {
-            glog.Error(s, err)
-        }
-        fmt.Println()
+    t := gtime.Now()
+    for _, f := range formats {
+        fmt.Println(t.Format(f))
     }
 }
 ```
 
-在这个示例中，将部分时间格式串使用 `StrToTime` 方法转换为 `gtime.Time` 对象，并输出该事件的 `UTC` 时间和 `CST` 时间(上海时区时间)。 执行后，输出结果为：
+在该示例中，我们给定了四种 `format` 格式，并将当前时间用这四种格式转换后打印出来。执行后，输出结果如下：
 
 ```html
-2017-12-14 04:51:34 +0805 LMT
-2017-12-13 20:46:34
-2017-12-14 04:46:34 +0800 CST
-
-2006-01-02T15:04:05Z07:00
-2006-01-02 22:04:05
-2006-01-03 06:04:05 +0800 CST
-
-2014-01-17T01:19:15+08:00
-2014-01-16 17:19:15
-2014-01-17 01:19:15 +0800 CST
-
-2018-02-09T20:46:17.897Z
-2018-02-09 20:46:17
-2018-02-10 04:46:17.897 +0800 CST
-
-2018-02-09 20:46:17.897
-2018-02-09 12:46:17
-2018-02-09 20:46:17.897 +0800 CST
-
-2018-02-09T20:46:17Z
-2018-02-09 20:46:17
-2018-02-10 04:46:17 +0800 CST
-
-2018-02-09 20:46:17
-2018-02-09 12:46:17
-2018-02-09 20:46:17 +0800 CST
-
-2018.02.09 20:46:17
-2018-02-09 12:46:17
-2018-02-09 20:46:17 +0800 CST
-
-2018-02-09
-2018-02-08 16:00:00
-2018-02-09 00:00:00 +0800 CST
-
-2017/12/14 04:51:34 +0805 LMT
-2017-12-13 20:46:34
-2017-12-14 04:46:34 +0800 CST
-
-2018/02/09 12:00:15
-2018-02-09 04:00:15
-2018-02-09 12:00:15 +0800 CST
-
-01/Nov/2018:13:28:13 +0800
-2018-11-01 05:28:13
-2018-11-01 13:28:13 +0800 CST
-
-01-Nov-2018 11:50:28 +0805 LMT
-2018-11-01 03:45:28
-2018-11-01 11:45:28 +0800 CST
-
-01-Nov-2018T15:04:05Z07:00
-2018-11-01 22:04:05
-2018-11-02 06:04:05 +0800 CST
-
-01-Nov-2018T01:19:15+08:00
-2018-10-31 17:19:15
-2018-11-01 01:19:15 +0800 CST
-
-01-Nov-2018 11:50:28 +0805 LMT
-2018-11-01 03:45:28
-2018-11-01 11:45:28 +0800 CST
-
-01/Nov/2018 11:50:28
-2018-11-01 03:50:28
-2018-11-01 11:50:28 +0800 CST
-
-01/Nov/2018:11:50:28
-2018-11-01 03:50:28
-2018-11-01 11:50:28 +0800 CST
-
-01.Nov.2018:11:50:28
-2018-11-01 03:50:28
-2018-11-01 11:50:28 +0800 CST
-
-01/Nov/2018
-2018-10-31 16:00:00
-2018-11-01 00:00:00 +0800 CST
+2018-07-22 11:17:13.797
+Sun Jul 22 11:17:13 CST +0800 2018
+Time is: 11:17:13 am
+2006-01-02CST15:04:05.000000000Z07:00
 ```
 
-================================================================================
-TITLE: 时间管理-时区设置
-URL: https://goframe.org/docs/components/os-gtime-timezone
-MARKDOWN: https://goframe.org/docs/components/os-gtime-timezone.md
-CATEGORY: 组件列表 / 系统相关 / 时间管理-gtime
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-11
-KEYWORDS: GoFrame, 时区设置, SetTimeZone, 时间管理, gtime, 标准库, 时间转换, 日志输出, 全局设置, 编程指南
-================================================================================
+可以看到，这个示例演示了几个需要注意的地方：
 
-## `SetTimeZone` 设置全局时区
+1. 如果使用的字母与格式化字符冲突时，可以使用 `\` 符号转义该字符，这样时间格式解析器会认为该字符不是格式化字符，而是普通字母。因此这里的第三个字符串示例输出为： `Time is: 11:17:13 am`
+2. 使用 `Format` 方法接收的是自定义的时间格式化语法（如： `Y-m-d H:i:s`），而非标准库的时间格式语法（如： `2006-01-02 15:04:05`），因此在这里的第四个字符串示例中原样输出参数值；
+
+### 示例2，标准库格式化语法
 
 ```go
 package main
 
 import (
     "fmt"
-    "time"
-
     "github.com/gogf/gf/v2/os/gtime"
 )
 
 func main() {
-    // 设置进程全局时区
-    err := gtime.SetTimeZone("Asia/Tokyo")
-    if err != nil {
-        panic(err)
+    formats := []string{
+        "2006-01-02 15:04:05.000",
+        "Mon Jan _2 15:04:05 MST 2006",
+        "Time is: 03:04:05 PM",
+        "2006-01-02T15:04:05.000000000Z07:00 MST",
     }
+    t := gtime.Now()
+    for _, f := range formats {
+        fmt.Println(t.Layout(f))
+    }
+}
+```
 
-    // 使用gtime获取当前时间
-    fmt.Println(gtime.Now().String())
+在该示例中，我们使用四种标准库的时间格式化语法格式化当前的时间并输出结果到终端。执行后，输出结果为：
 
-    // 使用标准库获取当前时间
-    fmt.Println(time.Now().String())
+```html
+2018-07-22 11:28:13.945
+Sun Jul 22 11:28:13 CST 2018
+Time is: 11:28:13 AM
+2018-07-22T11:28:13.945153275+08:00 CST
+```
+
+有几个需要说明的地方：
+
+1. 自定义时间格式化语法与标准库时间格式化语法并不冲突，前者使用 `Format` 方法，后者使用 `Layout` 方法行格式化，相互独立，互不冲突，无法混用；
+2. 标准库的时间格式化语法自有特点，是不是感觉有点复杂；
+
+### 示例3，时间对象链式操作
+
+```go
+package main
+
+import (
+    "fmt"
+    "github.com/gogf/gf/v2/os/gtime"
+    "time"
+)
+
+func main() {
+    // 去年今日，系统时间
+    fmt.Println(gtime.Now().AddDate(-1, 0, 0).Format("Y-m-d"))
+
+    // 去年今日，UTC时间
+    fmt.Println(gtime.Now().AddDate(-1, 0, 0).Format("Y-m-d H:i:s T"))
+    fmt.Println(gtime.Now().AddDate(-1, 0, 0).UTC().Format("Y-m-d H:i:s T"))
+
+    // 下个月1号凌晨0点整
+    fmt.Println(gtime.Now().AddDate(0, 1, 0).Format("Y-m-01 00:00:00"))
+
+    // 1个小时前
+    fmt.Println(gtime.Now().Add(-time.Hour).Format("Y-m-d H:i:s"))
 }
 ```
 
 执行后，输出结果为：
 
-```html
-2023-01-06 15:27:38
-2023-01-06 15:27:38.753909 +0900 JST m=+0.002758145
+```
+2020-09-19
+2020-09-19 15:51:48 CST
+2020-09-19 07:51:48 UTC
+2021-10-01 00:00:00
+2021-09-19 14:51:48
 ```
 
-## 时区设置注意事项
-
-### `SetTimeZone` 方法多次调用报错
-
-`SetTimeZone` 方法只允许全局设置一次时区，如果多次调用，并且设置的时区不一样，后续调用将会失败，并返回 `error`。
-
-### 业务项目中， `time` 包初始化问题
-
-程序时区的全局设置必须要在标准库的 `time` 包 `import` 之前调用，因为标准库的 `time` 包在 `import` 时会执行初始化，之后无法再全局修改程序时区，只能通过 `ToLocation` 方法（或者标准库 `In` 方法）对特定时间对象执行时区转换。对时间对象使用 `ToLocation` 转换的例子：
-
-```go
-package main
-
-import (
-    "fmt"
-    "time"
-
-    "github.com/gogf/gf/v2/os/gtime"
-)
-
-func main() {
-    // 设置进程全局时区
-    err := gtime.SetTimeZone("Asia/Tokyo")
-    if err != nil {
-        panic(err)
-    }
-
-    // 使用gtime获取当前时间
-    fmt.Println(gtime.Now())
-
-    // 使用标准库获取当前时间
-    fmt.Println(time.Now())
-
-    // 对特定时间对象执行时区转换
-    local, err := time.LoadLocation("Asia/Shanghai")
-    if err != nil {
-        panic(err)
-    }
-    fmt.Println(gtime.Now().ToLocation(local))
-}
-```
-
-执行后，终端输出：
-
-```html
-2023-01-06 15:37:38
-2023-01-06 15:37:38.753909 +0900 JST m=+0.002758145
-2023-01-06 14:37:38
-```
-
-在业务项目中，往往在 `main` 包之前会有很多业务的包 `import`，会引起 `time` 包的初始化问题。因此，如果需要全局设置时区，建议通过一个独立的包来调用 `SetTimeZone` 方法，并且在 `main` 包的最开头执行 `import` 规避 `time` 包初始化的问题。例如：
-
-相关参考链接： [https://stackoverflow.com/questions/54363451/setting-timezone-globally-in-golang](https://stackoverflow.com/questions/54363451/setting-timezone-globally-in-golang)
-
-```go
-package main
-
-import (
-    _ "boot/time"
-
-    "fmt"
-    "time"
-)
-
-func main() {
-    // 使用gtime获取当前时间
-    fmt.Println(gtime.Now().String())
-
-    // 使用标准库获取当前时间
-    fmt.Println(time.Now().String())
-}
-```
+该示例比较简单，便不多赘述。
 
 ================================================================================
 TITLE: 时间管理-gtime
@@ -26520,121 +26475,6 @@ main pkg path on goroutine : /xxx/xx/xxx/xx
 ```
 
 ================================================================================
-TITLE: 环境变量-genv
-URL: https://goframe.org/docs/components/os-genv
-MARKDOWN: https://goframe.org/docs/components/os-genv.md
-CATEGORY: 组件列表 / 系统相关
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-11
-KEYWORDS: GoFrame, 环境变量管理, genv, SetMap, GetWithCmd, GoFrame框架, 环境变量设置, 命令行选项, 删除环境变量, 批量设置环境变量
-================================================================================
-
-环境变量管理组件。
-
-**使用方式**：
-
-```go
-import "github.com/gogf/gf/v2/os/genv"
-```
-
-**接口文档**：
-
-[https://pkg.go.dev/github.com/gogf/gf/v2/os/genv](https://pkg.go.dev/github.com/gogf/gf/v2/os/genv)
-
-## `SetMap`
-
-```go
-func SetMap(m map[string]string) error
-```
-
-该方法用于批量设置环境变量。使用示例：
-
-```
-genv.SetMap(g.MapStrStr{
-    "APPID":     "order",
-    "THREAD":    "16",
-    "ENDPOINTS": "127.0.0.1:6379",
-})
-```
-
-## `GetWithCmd`
-
-```go
-func GetWithCmd(key string, def ...interface{}) *gvar.Var
-```
-
-该方法用于获取环境变量中指定的选项数值，如果该环境变量不存在时，则从命令行选项中读取。但是两者的名称规则会不一样。例如： `genv.GetWithCmd("gf.debug")` 将会优先去读取 `GF_DEBUG` 环境变量的值，当不存在时则去命令行中的 `gf.debug` 选项。
-
-需要注意的是参数命名转换规则：
-
-- 环境变量会将名称转换为大写，名称中的 `.` 字符转换为 `_` 字符。
-- 命令行中会将名称转换为小写，名称中的 `_` 字符转换为 `.` 字符。
-
-## `All`
-
-```go
-func All() []string
-```
-
-该方法表示返回环境变量中的字符串，并且以\` `key=value` \`的形式返回。
-
-## `Map`
-
-```go
-func Map() map[string]string
-```
-
-该方法表示返回环境变量中的字符串，并且以\` `map` \`的形式返回。
-
-## `Get`
-
-```go
-func Get(key string, def ...interface{}) *gvar.Var
-```
-
-该方法用于创建返回一个泛型类型的环境变量，如果给定的 `key` 不存在则返回一个默认的泛型类型的环境变量。
-
-## `Set`
-
-```go
-func Set(key, value string) error
-```
-
-该方法是通过存放 `key` 和 `value` 的环境变量，如果有报错则返回一个 `Error` 类型。
-
-## `SetMap`
-
-```go
-func SetMap(m map[string]string) error
-```
-
-该方法通过 `map` 类型的参数存放环境变量。
-
-## `Contains`
-
-```go
-func Contains(key string) bool
-```
-
-该方法通过检查环境变量中是否存在 `key`。
-
-## `Remove`
-
-```go
-func Remove(key ...string) error
-```
-
-该方法可以删除一个或者多个环境变量。
-
-## `Build`
-
-```go
-func Build(m map[string]string) []string
-```
-
-该方法将 `map` 的参数以数组的形式构建并且返回。
-
-================================================================================
 TITLE: 对象信息-gstructs
 URL: https://goframe.org/docs/components/os-gstructs
 MARKDOWN: https://goframe.org/docs/components/os-gstructs.md
@@ -26776,35 +26616,62 @@ func main() {
 ```
 
 ================================================================================
-TITLE: 时间管理-时间对象
-URL: https://goframe.org/docs/components/os-gtime-time
-MARKDOWN: https://goframe.org/docs/components/os-gtime-time.md
+TITLE: 时间管理-工具方法
+URL: https://goframe.org/docs/components/os-gtime-common-funcs
+MARKDOWN: https://goframe.org/docs/components/os-gtime-common-funcs.md
 CATEGORY: 组件列表 / 系统相关 / 时间管理-gtime
 PUBLISHED: 2024-10-21
 UPDATED: 2024-11-11
-KEYWORDS: 时间管理, 时间对象, GoFrame, 时间戳, 格式化, 标准库, 自定义时间, 时间字符串, 链式操作, gtime
+KEYWORDS: 时间管理, GoFrame, 时间戳, 日期处理, 全球时区, 时间格式解析, gtime时间对象, 工具方法, 时间转换, 时间输出示例
 ================================================================================
 
-## 时间对象
+接口文档：
 
-创建 `gtime.Time` 对象可以通过标准库 `time.Time` 对象、Unix时间戳、时间字符串（如： `2018-07-18 12:01:00`）、自定义时间字符串（需要给定格式，支持自定义格式及标准库格式）。
+[https://pkg.go.dev/github.com/gogf/gf/v2/os/gtime](https://pkg.go.dev/github.com/gogf/gf/v2/os/gtime)
 
-## 创建对象
+方法比较简单，比较常用的是以下几个方法：
 
-可以通过 `gtime.New` 方法创建 `gtime.Time` 对象，该方法支持 `time.Time`、时间戳、时间字符串创建对象。其中时间戳支持到纳秒的时间整型长度。 例如：
+1. `Timestamp` 用于获得当前时间戳， `TimestampMilli`、 `TimestampMicro` 及 `TimestampNano` 用于获得当前的毫秒、微秒和纳秒值。
+2. `Date` 和 `Datetime` 用于获得当前日期及当前日期时间。
+3. `SetTimeZone` 用于设置当前进程的全局时区。
+4. 其他方法说明请查看接口文档。
+
+### 示例1，基本使用
+
+创建时间对象及获取当前时间戳。
 
 ```go
-// 通过时间字符串创建
-gtime.New("2020-10-24 12:00:00")
-// 通过time.Time对象创建
-gtime.New(time.Now())
-// 通过时间戳(秒)创建
-gtime.New(1603710586)
-// 通过时间戳(纳秒)创建
-gtime.New(1603710586660409000)
+package main
+
+import (
+    "fmt"
+    "github.com/gogf/gf/v2/os/gtime"
+)
+
+func main() {
+    fmt.Println("Date       :", gtime.Date())
+    fmt.Println("Datetime   :", gtime.Datetime())
+    fmt.Println("Second     :", gtime.Timestamp())
+    fmt.Println("Millisecond:", gtime.TimestampMilli())
+    fmt.Println("Microsecond:", gtime.TimestampMicro())
+    fmt.Println("Nanosecond :", gtime.TimestampNano())
+}
 ```
 
-此外，时间字符串支持常见时间类型，例如：
+执行后，输出结果为：
+
+```
+Date       : 2018-07-22
+Datetime   : 2018-07-22 11:52:22
+Second     : 1532231542
+Millisecond: 1532231542688
+Microsecond: 1532231542688688
+Nanosecond : 1532231542688690259
+```
+
+### 示例2， `StrToTime`
+
+除了通过 `New` 方法外，也可以通过 `StrToTime` 根据常见的时间字符串解析生成 `gtime.Time` 对象，常见的时间字符串如下：
 
 ```html
 2017-12-14 04:51:34 +0805 LMT
@@ -26826,122 +26693,255 @@ gtime.New(1603710586660409000)
 日期连接符号支持'-'、'/'、'.'
 ```
 
-## 使用示例
-
-### 示例1，自定义格式化语法
+使用示例：
 
 ```go
 package main
 
 import (
     "fmt"
-    "github.com/gogf/gf/v2/os/gtime"
-)
-
-func main() {
-    formats := []string{
-        "Y-m-d H:i:s.u",
-        "D M d H:i:s T O Y",
-        "\\T\\i\\m\\e \\i\\s: h:i:s a",
-        "2006-01-02T15:04:05.000000000Z07:00",
-    }
-    t := gtime.Now()
-    for _, f := range formats {
-        fmt.Println(t.Format(f))
-    }
-}
-```
-
-在该示例中，我们给定了四种 `format` 格式，并将当前时间用这四种格式转换后打印出来。执行后，输出结果如下：
-
-```html
-2018-07-22 11:17:13.797
-Sun Jul 22 11:17:13 CST +0800 2018
-Time is: 11:17:13 am
-2006-01-02CST15:04:05.000000000Z07:00
-```
-
-可以看到，这个示例演示了几个需要注意的地方：
-
-1. 如果使用的字母与格式化字符冲突时，可以使用 `\` 符号转义该字符，这样时间格式解析器会认为该字符不是格式化字符，而是普通字母。因此这里的第三个字符串示例输出为： `Time is: 11:17:13 am`
-2. 使用 `Format` 方法接收的是自定义的时间格式化语法（如： `Y-m-d H:i:s`），而非标准库的时间格式语法（如： `2006-01-02 15:04:05`），因此在这里的第四个字符串示例中原样输出参数值；
-
-### 示例2，标准库格式化语法
-
-```go
-package main
-
-import (
-    "fmt"
-    "github.com/gogf/gf/v2/os/gtime"
-)
-
-func main() {
-    formats := []string{
-        "2006-01-02 15:04:05.000",
-        "Mon Jan _2 15:04:05 MST 2006",
-        "Time is: 03:04:05 PM",
-        "2006-01-02T15:04:05.000000000Z07:00 MST",
-    }
-    t := gtime.Now()
-    for _, f := range formats {
-        fmt.Println(t.Layout(f))
-    }
-}
-```
-
-在该示例中，我们使用四种标准库的时间格式化语法格式化当前的时间并输出结果到终端。执行后，输出结果为：
-
-```html
-2018-07-22 11:28:13.945
-Sun Jul 22 11:28:13 CST 2018
-Time is: 11:28:13 AM
-2018-07-22T11:28:13.945153275+08:00 CST
-```
-
-有几个需要说明的地方：
-
-1. 自定义时间格式化语法与标准库时间格式化语法并不冲突，前者使用 `Format` 方法，后者使用 `Layout` 方法行格式化，相互独立，互不冲突，无法混用；
-2. 标准库的时间格式化语法自有特点，是不是感觉有点复杂；
-
-### 示例3，时间对象链式操作
-
-```go
-package main
-
-import (
-    "fmt"
+    "github.com/gogf/gf/v2/os/glog"
     "github.com/gogf/gf/v2/os/gtime"
     "time"
 )
 
 func main() {
-    // 去年今日，系统时间
-    fmt.Println(gtime.Now().AddDate(-1, 0, 0).Format("Y-m-d"))
+    array := []string{
+        "2017-12-14 04:51:34 +0805 LMT",
+        "2006-01-02T15:04:05Z07:00",
+        "2014-01-17T01:19:15+08:00",
+        "2018-02-09T20:46:17.897Z",
+        "2018-02-09 20:46:17.897",
+        "2018-02-09T20:46:17Z",
+        "2018-02-09 20:46:17",
+        "2018.02.09 20:46:17",
+        "2018-02-09",
+        "2017/12/14 04:51:34 +0805 LMT",
+        "2018/02/09 12:00:15",
+        "01/Nov/2018:13:28:13 +0800",
+        "01-Nov-2018 11:50:28 +0805 LMT",
+        "01-Nov-2018T15:04:05Z07:00",
+        "01-Nov-2018T01:19:15+08:00",
+        "01-Nov-2018 11:50:28 +0805 LMT",
+        "01/Nov/2018 11:50:28",
+        "01/Nov/2018:11:50:28",
+        "01.Nov.2018:11:50:28",
+        "01/Nov/2018",
+    }
+    cstLocal, _ := time.LoadLocation("Asia/Shanghai")
+    for _, s := range array {
+        if t, err := gtime.StrToTime(s); err == nil {
+            fmt.Println(s)
+            fmt.Println(t.UTC().String())
+            fmt.Println(t.In(cstLocal).String())
+        } else {
+            glog.Error(s, err)
+        }
+        fmt.Println()
+    }
+}
+```
 
-    // 去年今日，UTC时间
-    fmt.Println(gtime.Now().AddDate(-1, 0, 0).Format("Y-m-d H:i:s T"))
-    fmt.Println(gtime.Now().AddDate(-1, 0, 0).UTC().Format("Y-m-d H:i:s T"))
+在这个示例中，将部分时间格式串使用 `StrToTime` 方法转换为 `gtime.Time` 对象，并输出该事件的 `UTC` 时间和 `CST` 时间(上海时区时间)。 执行后，输出结果为：
 
-    // 下个月1号凌晨0点整
-    fmt.Println(gtime.Now().AddDate(0, 1, 0).Format("Y-m-01 00:00:00"))
+```html
+2017-12-14 04:51:34 +0805 LMT
+2017-12-13 20:46:34
+2017-12-14 04:46:34 +0800 CST
 
-    // 1个小时前
-    fmt.Println(gtime.Now().Add(-time.Hour).Format("Y-m-d H:i:s"))
+2006-01-02T15:04:05Z07:00
+2006-01-02 22:04:05
+2006-01-03 06:04:05 +0800 CST
+
+2014-01-17T01:19:15+08:00
+2014-01-16 17:19:15
+2014-01-17 01:19:15 +0800 CST
+
+2018-02-09T20:46:17.897Z
+2018-02-09 20:46:17
+2018-02-10 04:46:17.897 +0800 CST
+
+2018-02-09 20:46:17.897
+2018-02-09 12:46:17
+2018-02-09 20:46:17.897 +0800 CST
+
+2018-02-09T20:46:17Z
+2018-02-09 20:46:17
+2018-02-10 04:46:17 +0800 CST
+
+2018-02-09 20:46:17
+2018-02-09 12:46:17
+2018-02-09 20:46:17 +0800 CST
+
+2018.02.09 20:46:17
+2018-02-09 12:46:17
+2018-02-09 20:46:17 +0800 CST
+
+2018-02-09
+2018-02-08 16:00:00
+2018-02-09 00:00:00 +0800 CST
+
+2017/12/14 04:51:34 +0805 LMT
+2017-12-13 20:46:34
+2017-12-14 04:46:34 +0800 CST
+
+2018/02/09 12:00:15
+2018-02-09 04:00:15
+2018-02-09 12:00:15 +0800 CST
+
+01/Nov/2018:13:28:13 +0800
+2018-11-01 05:28:13
+2018-11-01 13:28:13 +0800 CST
+
+01-Nov-2018 11:50:28 +0805 LMT
+2018-11-01 03:45:28
+2018-11-01 11:45:28 +0800 CST
+
+01-Nov-2018T15:04:05Z07:00
+2018-11-01 22:04:05
+2018-11-02 06:04:05 +0800 CST
+
+01-Nov-2018T01:19:15+08:00
+2018-10-31 17:19:15
+2018-11-01 01:19:15 +0800 CST
+
+01-Nov-2018 11:50:28 +0805 LMT
+2018-11-01 03:45:28
+2018-11-01 11:45:28 +0800 CST
+
+01/Nov/2018 11:50:28
+2018-11-01 03:50:28
+2018-11-01 11:50:28 +0800 CST
+
+01/Nov/2018:11:50:28
+2018-11-01 03:50:28
+2018-11-01 11:50:28 +0800 CST
+
+01.Nov.2018:11:50:28
+2018-11-01 03:50:28
+2018-11-01 11:50:28 +0800 CST
+
+01/Nov/2018
+2018-10-31 16:00:00
+2018-11-01 00:00:00 +0800 CST
+```
+
+================================================================================
+TITLE: 时间管理-时区设置
+URL: https://goframe.org/docs/components/os-gtime-timezone
+MARKDOWN: https://goframe.org/docs/components/os-gtime-timezone.md
+CATEGORY: 组件列表 / 系统相关 / 时间管理-gtime
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame, 时区设置, SetTimeZone, 时间管理, gtime, 标准库, 时间转换, 日志输出, 全局设置, 编程指南
+================================================================================
+
+## `SetTimeZone` 设置全局时区
+
+```go
+package main
+
+import (
+    "fmt"
+    "time"
+
+    "github.com/gogf/gf/v2/os/gtime"
+)
+
+func main() {
+    // 设置进程全局时区
+    err := gtime.SetTimeZone("Asia/Tokyo")
+    if err != nil {
+        panic(err)
+    }
+
+    // 使用gtime获取当前时间
+    fmt.Println(gtime.Now().String())
+
+    // 使用标准库获取当前时间
+    fmt.Println(time.Now().String())
 }
 ```
 
 执行后，输出结果为：
 
-```
-2020-09-19
-2020-09-19 15:51:48 CST
-2020-09-19 07:51:48 UTC
-2021-10-01 00:00:00
-2021-09-19 14:51:48
+```html
+2023-01-06 15:27:38
+2023-01-06 15:27:38.753909 +0900 JST m=+0.002758145
 ```
 
-该示例比较简单，便不多赘述。
+## 时区设置注意事项
+
+### `SetTimeZone` 方法多次调用报错
+
+`SetTimeZone` 方法只允许全局设置一次时区，如果多次调用，并且设置的时区不一样，后续调用将会失败，并返回 `error`。
+
+### 业务项目中， `time` 包初始化问题
+
+程序时区的全局设置必须要在标准库的 `time` 包 `import` 之前调用，因为标准库的 `time` 包在 `import` 时会执行初始化，之后无法再全局修改程序时区，只能通过 `ToLocation` 方法（或者标准库 `In` 方法）对特定时间对象执行时区转换。对时间对象使用 `ToLocation` 转换的例子：
+
+```go
+package main
+
+import (
+    "fmt"
+    "time"
+
+    "github.com/gogf/gf/v2/os/gtime"
+)
+
+func main() {
+    // 设置进程全局时区
+    err := gtime.SetTimeZone("Asia/Tokyo")
+    if err != nil {
+        panic(err)
+    }
+
+    // 使用gtime获取当前时间
+    fmt.Println(gtime.Now())
+
+    // 使用标准库获取当前时间
+    fmt.Println(time.Now())
+
+    // 对特定时间对象执行时区转换
+    local, err := time.LoadLocation("Asia/Shanghai")
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(gtime.Now().ToLocation(local))
+}
+```
+
+执行后，终端输出：
+
+```html
+2023-01-06 15:37:38
+2023-01-06 15:37:38.753909 +0900 JST m=+0.002758145
+2023-01-06 14:37:38
+```
+
+在业务项目中，往往在 `main` 包之前会有很多业务的包 `import`，会引起 `time` 包的初始化问题。因此，如果需要全局设置时区，建议通过一个独立的包来调用 `SetTimeZone` 方法，并且在 `main` 包的最开头执行 `import` 规避 `time` 包初始化的问题。例如：
+
+相关参考链接： [https://stackoverflow.com/questions/54363451/setting-timezone-globally-in-golang](https://stackoverflow.com/questions/54363451/setting-timezone-globally-in-golang)
+
+```go
+package main
+
+import (
+    _ "boot/time"
+
+    "fmt"
+    "time"
+)
+
+func main() {
+    // 使用gtime获取当前时间
+    fmt.Println(gtime.Now().String())
+
+    // 使用标准库获取当前时间
+    fmt.Println(time.Now().String())
+}
+```
 
 ================================================================================
 TITLE: 时间管理-方法介绍

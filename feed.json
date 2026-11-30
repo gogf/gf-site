@@ -13,6 +13,40 @@
   ],
   "items": [
     {
+      "id": "https://goframe.org/articles/goframe-geo-ai-agent-guide",
+      "url": "https://goframe.org/articles/goframe-geo-ai-agent-guide",
+      "title": "GoFrame官网正式支持GEO：让AI Agent读文档更快、更准、效果更好",
+      "summary": "直接将网页链接喂给AI查GoFrame文档，常因HTML噪音多、图表丢失或抓到旧版本导致回答不准。goframe.org现已全面支持GEO，通过llms.txt与.md镜像让AI自动高效读取，无需改变习惯即可提升开发准确率。",
+      "date_published": "2026-11-30T00:00:00+08:00",
+      "date_modified": "2026-11-30T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GEO",
+        "生成式引擎优化",
+        "AI Agent",
+        "llms.txt",
+        "Markdown",
+        "JSON-LD",
+        "Mermaid",
+        "search-index.json",
+        "GoFrame Skills",
+        "Claude Code",
+        "Cursor",
+        "Codex",
+        "AI编程",
+        "开发文档",
+        "Context Engineering"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/articles/goframe-geo-ai-agent-guide.md",
+      "_goframe_section": "社区交流",
+      "_goframe_category_path": [
+        "社区交流",
+        "社区投稿"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1870
+    },
+    {
       "id": "https://goframe.org/articles/goframe-hailaz-golang-tools-pr700",
       "url": "https://goframe.org/articles/goframe-hailaz-golang-tools-pr700",
       "title": "从GoFrame的一个性能追问到Golang官方代码合入：祝贺核心成员hailaz为Go官方工具链贡献PR",
@@ -3786,7 +3820,7 @@
         "社区投稿"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1688
+      "_goframe_estimated_tokens": 1783
     },
     {
       "id": "https://goframe.org/examples/balancer/polaris",
@@ -18666,7 +18700,7 @@
       "id": "https://goframe.org/docs/changelog",
       "url": "https://goframe.org/docs/changelog",
       "title": "文档更新记录",
-      "summary": "- 11-27 09 update .gitignore to include localdocs and add new article on GoFrame's contribution to Golang tools",
+      "summary": "- 11-30 17 add GEO support documentation and related images for improved AI integration",
       "tags": [
         "文档"
       ],
@@ -18676,7 +18710,7 @@
         "文档"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 5815
+      "_goframe_estimated_tokens": 5808
     }
   ]
 }

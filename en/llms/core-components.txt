@@ -4543,6 +4543,320 @@ After execution, the terminal outputs:
 ```
 
 ================================================================================
+TITLE: Data Validation - Recursive
+URL: https://goframe.org/en/docs/core/gvalid-recursive-validating
+MARKDOWN: https://goframe.org/en/docs/core/gvalid-recursive-validating.md
+CATEGORY: Core Components / Data Validation
+PUBLISHED: 2024-11-24
+UPDATED: 2024-11-24
+KEYWORDS: Data Validation, Recursive Validation, GoFrame, GoFrame Framework, Nested Validation, Struct Validation, Map Validation, Slice Validation, Validation Component, GoFrame Validator
+================================================================================
+
+The validation component supports powerful recursive validation (nested validation) features. If the properties or key values in the given validation data are of type `struct/map/slice`, recursive validation will be automatically performed. Let's look at a few examples:
+
+## Example 1, Recursive Validation: `struct`
+
+```go
+package main
+
+import (
+    "fmt"
+
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+type SearchReq struct {
+    Key    string `v:"required"`
+    Option SearchOption
+}
+
+type SearchOption struct {
+    Page int `v:"min:1"`
+    Size int `v:"max:100"`
+}
+
+func main() {
+    var (
+        ctx = gctx.New()
+        req = SearchReq{
+            Key: "GoFrame",
+            Option: SearchOption{
+                Page: 1,
+                Size: 10000,
+            },
+        }
+    )
+    err := g.Validator().Data(req).Run(ctx)
+    fmt.Println(err)
+}
+```
+
+After execution, the terminal outputs:
+
+```
+The Size value `10000` must be equal or lesser than 100
+```
+
+## Example 2, Recursive Validation: `slice`
+
+```go
+package main
+
+import (
+    "fmt"
+
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+    type Student struct {
+        Name string `v:"required#Student Name is required"`
+        Age  int
+    }
+    type Teacher struct {
+        Name     string
+        Students []Student
+    }
+    var (
+        ctx     = gctx.New()
+        teacher = Teacher{}
+        data    = g.Map{
+            "name":     "john",
+            "students": `[{"age":2},{"name":"jack", "age":4}]`,
+        }
+    )
+    err := g.Validator().Assoc(data).Data(teacher).Run(ctx)
+    fmt.Println(err)
+}
+```
+
+After execution, the terminal outputs:
+
+```
+Student Name is required
+```
+
+## Example 3, Recursive Validation: `map`
+
+```go
+package main
+
+import (
+    "fmt"
+
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+    type Student struct {
+        Name string `v:"required#Student Name is required"`
+        Age  int
+    }
+    type Teacher struct {
+        Name     string
+        Students map[string]Student
+    }
+    var (
+        ctx     = gctx.New()
+        teacher = Teacher{
+            Name: "Smith",
+            Students: map[string]Student{
+                "john": {Name: "", Age: 18},
+            },
+        }
+    )
+    err := g.Validator().Data(teacher).Run(ctx)
+    fmt.Println(err)
+}
+```
+
+After execution, the terminal outputs:
+
+```
+Student Name is required
+```
+
+## Note: Impact of Empty Objects on Recursive Validation
+
+```go
+package main
+
+import (
+    "fmt"
+
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+    type Student struct {
+        Name string `v:"required"`
+    }
+    type Teacher struct {
+        Students Student
+    }
+    var (
+        ctx     = gctx.New()
+        teacher = Teacher{}
+        data    = g.Map{
+            "students": nil,
+        }
+    )
+    err := g.Validator().Assoc(data).Data(teacher).Run(ctx)
+    fmt.Println(err)
+}
+```
+
+After execution, the terminal outputs:
+
+```
+Student Name is required
+```
+
+Some may find it strange why the `Name` field of the `Student` struct is validated even though the `Student` field value was not passed. This is because the `Student` property is an empty struct with default values (the `Name` default value is an empty string). In recursive validation, although `Student` is not a required parameter, meaning you could choose not to pass it, if it is passed, it will be validated according to the validation rules of the properties within it (an empty object with default values is also considered to have a value). You can compare this with the differences in the code below:
+
+```go
+package main
+
+import (
+    "fmt"
+
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+    type Student struct {
+        Name string `v:"required"`
+    }
+    type Teacher struct {
+        Students *Student
+    }
+    var (
+        ctx     = gctx.New()
+        teacher = Teacher{}
+        data    = g.Map{
+            "students": nil,
+        }
+    )
+    err := g.Validator().Assoc(data).Data(teacher).Run(ctx)
+    fmt.Println(err)
+}
+```
+
+The only difference from the previous example is that the `Student` property has been changed from a struct to a struct pointer `*Student`, thus the property is no longer an empty object with default values. After execution, the terminal outputs nothing, indicating validation passed.
+
+================================================================================
+TITLE: Data Validation - Error Msg
+URL: https://goframe.org/en/docs/core/gvalid-custom-validating-message
+MARKDOWN: https://goframe.org/en/docs/core/gvalid-custom-validating-message.md
+CATEGORY: Core Components / Data Validation
+PUBLISHED: 2024-11-24
+UPDATED: 2024-11-25
+KEYWORDS: Data Validation, Custom Error, GoFrame, GoFrame Framework, i18n, Internationalization, Validation Message, Chinese Error Message, English Error Message, Error Message Configuration
+================================================================================
+
+The data validation component supports the `i18n` feature, implemented internally using the unified `i18n` component of the `goframe` framework. By default, it uses the default `i18n` singleton object, i.e., the `g.I18n()` object.
+
+Before further use, please refer to the chapter on configuring and using the `i18n` internationalization feature: [I18N](https://goframe.org/en/docs/core/gi18n)
+
+## Configuration Example
+
+### Default `i18n` Error Message
+
+The reference for the default English internationalization language configuration file: [https://github.com/gogf/gf/tree/master/util/gvalid/i18n/en](https://github.com/gogf/gf/tree/master/util/gvalid/i18n/en)
+
+### Chinese Error Message
+
+We provide a recommended Chinese `i18n` internationalization language configuration file: [https://github.com/gogf/gf/tree/master/util/gvalid/i18n/cn](https://github.com/gogf/gf/tree/master/util/gvalid/i18n/cn)
+
+### Default Error Message
+
+When the corresponding rule's error message cannot be found in `i18n`, it will use the error message configured in `__default__`. This is often used in custom rules.
+
+## Development Example
+
+We set the error message `i18n` language for requests uniformly through middleware.
+
+### Directory Structure
+:::warning
+Pay attention to the project directory structure so that the default `g.i18n()` object can automatically read the configuration. A significant number of users stumble here.
+:::
+```
+├── main.go
+└── i18n
+    ├── en.toml
+    └── zh-CN.toml
+```
+
+### `i18n` Files
+
+`en.toml`
+
+```
+"ReuiredUserName" = "Please input user name"
+"ReuiredUserType" = "Please select user type"
+```
+
+`zh-CN.toml`
+
+```
+"ReuiredUserName" = "请输入用户名称"
+"ReuiredUserType" = "请选择用户类型"
+```
+
+### Example Code
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/i18n/gi18n"
+    "github.com/gogf/gf/v2/os/gctx"
+    "github.com/gogf/gf/v2/util/gconv"
+)
+
+func main() {
+    type User struct {
+        Name string `v:"required#ReuiredUserName"`
+        Type int    `v:"required#ReuiredUserType"`
+    }
+    var (
+        ctx  = gctx.New()
+        data = g.Map{
+            "name": "john",
+        }
+        user  = User{}
+        ctxEn = gi18n.WithLanguage(ctx, "en")
+        ctxCh = gi18n.WithLanguage(ctx, "zh-CN")
+    )
+
+    if err := gconv.Scan(data, &user); err != nil {
+        panic(err)
+    }
+    // English
+    if err := g.Validator().Assoc(data).Data(user).Run(ctxEn); err != nil {
+        g.Dump(err.String())
+    }
+    // Chinese
+    if err := g.Validator().Assoc(data).Data(user).Run(ctxCh); err != nil {
+        g.Dump(err.String())
+    }
+}
+```
+
+After execution, the terminal output:
+
+```
+Please select user type
+请选择用户类型
+```
+
+================================================================================
 TITLE: Data Validation - Methods
 URL: https://goframe.org/en/docs/core/gvalid-funcs
 MARKDOWN: https://goframe.org/en/docs/core/gvalid-funcs.md
@@ -5452,213 +5766,6 @@ Although `gvalid` has built-in dozens of common validation rules, in some busine
 - [Custom Rule - Input Object](https://goframe.org/en/docs/core/gvalid-custom-rules-handle-input-parameters.md): Use custom rules in the GoFrame framework to perform complete data validation on structs. By adding the metadata g.Meta…
 
 ================================================================================
-TITLE: Data Validation - Recursive
-URL: https://goframe.org/en/docs/core/gvalid-recursive-validating
-MARKDOWN: https://goframe.org/en/docs/core/gvalid-recursive-validating.md
-CATEGORY: Core Components / Data Validation
-PUBLISHED: 2024-11-24
-UPDATED: 2024-11-24
-KEYWORDS: Data Validation, Recursive Validation, GoFrame, GoFrame Framework, Nested Validation, Struct Validation, Map Validation, Slice Validation, Validation Component, GoFrame Validator
-================================================================================
-
-The validation component supports powerful recursive validation (nested validation) features. If the properties or key values in the given validation data are of type `struct/map/slice`, recursive validation will be automatically performed. Let's look at a few examples:
-
-## Example 1, Recursive Validation: `struct`
-
-```go
-package main
-
-import (
-    "fmt"
-
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/os/gctx"
-)
-
-type SearchReq struct {
-    Key    string `v:"required"`
-    Option SearchOption
-}
-
-type SearchOption struct {
-    Page int `v:"min:1"`
-    Size int `v:"max:100"`
-}
-
-func main() {
-    var (
-        ctx = gctx.New()
-        req = SearchReq{
-            Key: "GoFrame",
-            Option: SearchOption{
-                Page: 1,
-                Size: 10000,
-            },
-        }
-    )
-    err := g.Validator().Data(req).Run(ctx)
-    fmt.Println(err)
-}
-```
-
-After execution, the terminal outputs:
-
-```
-The Size value `10000` must be equal or lesser than 100
-```
-
-## Example 2, Recursive Validation: `slice`
-
-```go
-package main
-
-import (
-    "fmt"
-
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/os/gctx"
-)
-
-func main() {
-    type Student struct {
-        Name string `v:"required#Student Name is required"`
-        Age  int
-    }
-    type Teacher struct {
-        Name     string
-        Students []Student
-    }
-    var (
-        ctx     = gctx.New()
-        teacher = Teacher{}
-        data    = g.Map{
-            "name":     "john",
-            "students": `[{"age":2},{"name":"jack", "age":4}]`,
-        }
-    )
-    err := g.Validator().Assoc(data).Data(teacher).Run(ctx)
-    fmt.Println(err)
-}
-```
-
-After execution, the terminal outputs:
-
-```
-Student Name is required
-```
-
-## Example 3, Recursive Validation: `map`
-
-```go
-package main
-
-import (
-    "fmt"
-
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/os/gctx"
-)
-
-func main() {
-    type Student struct {
-        Name string `v:"required#Student Name is required"`
-        Age  int
-    }
-    type Teacher struct {
-        Name     string
-        Students map[string]Student
-    }
-    var (
-        ctx     = gctx.New()
-        teacher = Teacher{
-            Name: "Smith",
-            Students: map[string]Student{
-                "john": {Name: "", Age: 18},
-            },
-        }
-    )
-    err := g.Validator().Data(teacher).Run(ctx)
-    fmt.Println(err)
-}
-```
-
-After execution, the terminal outputs:
-
-```
-Student Name is required
-```
-
-## Note: Impact of Empty Objects on Recursive Validation
-
-```go
-package main
-
-import (
-    "fmt"
-
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/os/gctx"
-)
-
-func main() {
-    type Student struct {
-        Name string `v:"required"`
-    }
-    type Teacher struct {
-        Students Student
-    }
-    var (
-        ctx     = gctx.New()
-        teacher = Teacher{}
-        data    = g.Map{
-            "students": nil,
-        }
-    )
-    err := g.Validator().Assoc(data).Data(teacher).Run(ctx)
-    fmt.Println(err)
-}
-```
-
-After execution, the terminal outputs:
-
-```
-Student Name is required
-```
-
-Some may find it strange why the `Name` field of the `Student` struct is validated even though the `Student` field value was not passed. This is because the `Student` property is an empty struct with default values (the `Name` default value is an empty string). In recursive validation, although `Student` is not a required parameter, meaning you could choose not to pass it, if it is passed, it will be validated according to the validation rules of the properties within it (an empty object with default values is also considered to have a value). You can compare this with the differences in the code below:
-
-```go
-package main
-
-import (
-    "fmt"
-
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/os/gctx"
-)
-
-func main() {
-    type Student struct {
-        Name string `v:"required"`
-    }
-    type Teacher struct {
-        Students *Student
-    }
-    var (
-        ctx     = gctx.New()
-        teacher = Teacher{}
-        data    = g.Map{
-            "students": nil,
-        }
-    )
-    err := g.Validator().Assoc(data).Data(teacher).Run(ctx)
-    fmt.Println(err)
-}
-```
-
-The only difference from the previous example is that the `Student` property has been changed from a struct to a struct pointer `*Student`, thus the property is no longer an empty object with default values. After execution, the terminal outputs nothing, indicating validation passed.
-
-================================================================================
 TITLE: Data Validation
 URL: https://goframe.org/en/docs/core/gvalid
 MARKDOWN: https://goframe.org/en/docs/core/gvalid.md
@@ -5711,113 +5818,6 @@ The `gvalid` component has the following notable features:
 - [Data Validation - Error Msg](https://goframe.org/en/docs/core/gvalid-custom-validating-message.md): When using the data validation component of the GoFrame framework, customize error messages and support the i18n…
 - [Data Validation - Methods](https://goframe.org/en/docs/core/gvalid-funcs.md): The data validation function in the GoFrame framework, detailing the use of common validation methods including New,…
 - [Data Validation - FAQ](https://goframe.org/en/docs/core/gvalid-faq.md): The impact of Struct's default values on the required rule and its solutions when using the GoFrame framework for data…
-
-================================================================================
-TITLE: Data Validation - Error Msg
-URL: https://goframe.org/en/docs/core/gvalid-custom-validating-message
-MARKDOWN: https://goframe.org/en/docs/core/gvalid-custom-validating-message.md
-CATEGORY: Core Components / Data Validation
-PUBLISHED: 2024-11-24
-UPDATED: 2024-11-25
-KEYWORDS: Data Validation, Custom Error, GoFrame, GoFrame Framework, i18n, Internationalization, Validation Message, Chinese Error Message, English Error Message, Error Message Configuration
-================================================================================
-
-The data validation component supports the `i18n` feature, implemented internally using the unified `i18n` component of the `goframe` framework. By default, it uses the default `i18n` singleton object, i.e., the `g.I18n()` object.
-
-Before further use, please refer to the chapter on configuring and using the `i18n` internationalization feature: [I18N](https://goframe.org/en/docs/core/gi18n)
-
-## Configuration Example
-
-### Default `i18n` Error Message
-
-The reference for the default English internationalization language configuration file: [https://github.com/gogf/gf/tree/master/util/gvalid/i18n/en](https://github.com/gogf/gf/tree/master/util/gvalid/i18n/en)
-
-### Chinese Error Message
-
-We provide a recommended Chinese `i18n` internationalization language configuration file: [https://github.com/gogf/gf/tree/master/util/gvalid/i18n/cn](https://github.com/gogf/gf/tree/master/util/gvalid/i18n/cn)
-
-### Default Error Message
-
-When the corresponding rule's error message cannot be found in `i18n`, it will use the error message configured in `__default__`. This is often used in custom rules.
-
-## Development Example
-
-We set the error message `i18n` language for requests uniformly through middleware.
-
-### Directory Structure
-:::warning
-Pay attention to the project directory structure so that the default `g.i18n()` object can automatically read the configuration. A significant number of users stumble here.
-:::
-```
-├── main.go
-└── i18n
-    ├── en.toml
-    └── zh-CN.toml
-```
-
-### `i18n` Files
-
-`en.toml`
-
-```
-"ReuiredUserName" = "Please input user name"
-"ReuiredUserType" = "Please select user type"
-```
-
-`zh-CN.toml`
-
-```
-"ReuiredUserName" = "请输入用户名称"
-"ReuiredUserType" = "请选择用户类型"
-```
-
-### Example Code
-
-```go
-package main
-
-import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/i18n/gi18n"
-    "github.com/gogf/gf/v2/os/gctx"
-    "github.com/gogf/gf/v2/util/gconv"
-)
-
-func main() {
-    type User struct {
-        Name string `v:"required#ReuiredUserName"`
-        Type int    `v:"required#ReuiredUserType"`
-    }
-    var (
-        ctx  = gctx.New()
-        data = g.Map{
-            "name": "john",
-        }
-        user  = User{}
-        ctxEn = gi18n.WithLanguage(ctx, "en")
-        ctxCh = gi18n.WithLanguage(ctx, "zh-CN")
-    )
-
-    if err := gconv.Scan(data, &user); err != nil {
-        panic(err)
-    }
-    // English
-    if err := g.Validator().Assoc(data).Data(user).Run(ctxEn); err != nil {
-        g.Dump(err.String())
-    }
-    // Chinese
-    if err := g.Validator().Assoc(data).Data(user).Run(ctxCh); err != nil {
-        g.Dump(err.String())
-    }
-}
-```
-
-After execution, the terminal output:
-
-```
-Please select user type
-请选择用户类型
-```
 
 ================================================================================
 TITLE: Logging - Configuration
@@ -15041,6 +15041,167 @@ Attempting to define a regular table using an already defined array name will th
 ```
 
 ================================================================================
+TITLE: Configuration - Watcher Callback
+URL: https://goframe.org/en/docs/core/gcfg-watcher
+MARKDOWN: https://goframe.org/en/docs/core/gcfg-watcher.md
+CATEGORY: Core Components / Configuration
+PUBLISHED: 2025-12-02
+UPDATED: 2025-12-02
+KEYWORDS: GoFrame, GoFrame Framework, Configuration Management, Interface Design, High Extensibility, Configuration Watcher, Custom Callback, Watcher
+================================================================================
+
+## Introduction
+
+Starting from version `v2.9.5`, the `gcfg` component introduces the `WatcherAdapter` interface. `WatcherAdapter` is an interface in the `gcfg` package for implementing configuration file change monitoring functionality. When configuration files are modified, created, deleted, or have permission changes, registered watchers will be notified.
+
+The configuration watching feature of `GoFrame` provides applications with the ability to dynamically respond to configuration changes, allowing the system to adjust its behavior in real-time without restarting. Through the flexible watcher mechanism and rich context information, developers can easily build adaptive applications.
+
+## Interface Definition
+
+[https://github.com/gogf/gf/blob/master/os/gcfg/gcfg\_adaper.go](https://github.com/gogf/gf/blob/master/os/gcfg/gcfg_adaper.go)
+
+```go
+// WatcherAdapter is the interface for configuration watcher.
+type WatcherAdapter interface {
+	// AddWatcher adds a watcher function for specified `pattern` and `resource`.
+	AddWatcher(name string, fn func(ctx context.Context))
+	// RemoveWatcher removes the watcher function for specified `pattern` and `resource`.
+	RemoveWatcher(name string)
+	// GetWatcherNames returns all watcher names.
+	GetWatcherNames() []string
+}
+```
+
+### Adapter Support Status:
+
+| Adapter Name      | Supports Watcher Callback |
+|-------------------|---------------------------|
+| `AdapterFile`     | Supported                 |
+| `AdapterContent`  | Supported                 |
+| `polaris`         | Supported                 |
+| `nacos`           | Supported                 |
+| `apollo`          | Supported                 |
+| `consul`          | Supported                 |
+| `kubecm`          | Supported                 |
+
+### Core Concepts
+
+1. `WatcherAdapter` interface: Defines methods for adding, removing, and retrieving watchers
+2. `WatcherRegistry`: Watcher registration manager that provides a unified watcher management implementation
+3. `context` passing: Passes detailed configuration change information through `context`
+
+### Main Features
+
+1. `File Monitoring`: Automatically monitors configuration file changes (write, create, delete, rename, permission change)
+2. `Manual Trigger`: Supports manually triggering watcher callbacks (such as `Set` operations)
+3. `Concurrency Safe`: All operations are concurrency safe
+4. `Panic Protection`: Each watcher execution runs in an independent `goroutine` with panic recovery mechanism
+
+## Usage
+
+Let me demonstrate how to use the `WatcherAdapter` functionality through example code:
+
+### 1. Using Watcher with File Adapter
+
+```go
+// Create configuration adapter
+c, err := gcfg.NewAdapterFile("config.toml")
+if err != nil {
+    panic(err)
+}
+
+// Add watcher
+c.AddWatcher("my-watcher", func(ctx context.Context) {
+    // Get file operation context information
+    fileCtx := gcfg.GetAdapterFileCtx(ctx)
+    
+    fmt.Printf("Operation Type: %s\n", fileCtx.GetOperation())
+    fmt.Printf("File Name: %s\n", fileCtx.GetFileName())
+    fmt.Printf("File Path: %s\n", fileCtx.GetFilePath())
+    
+    // Handle different operation types
+    switch fileCtx.GetOperation() {
+    case gcfg.OperationWrite:
+        fmt.Println("Configuration file was modified")
+    case gcfg.OperationSet:
+        fmt.Printf("Configuration key %s was set to %v\n", fileCtx.GetKey(), fileCtx.GetValue())
+    }
+})
+
+// Modifying configuration will trigger the watcher
+c.Set("key", "new-value")
+```
+
+### 2. Using Watcher with Content Adapter
+
+```go
+// Create content adapter
+content := `{"key": "value"}`
+adapter, err := gcfg.NewAdapterContent(content)
+if err != nil {
+    panic(err)
+}
+
+// Add watcher
+adapter.AddWatcher("content-watcher", func(ctx context.Context) {
+    contentCtx := gcfg.GetAdapterContentCtx(ctx)
+    fmt.Printf("Content Operation: %s\n", contentCtx.GetOperation())
+})
+
+// Setting new content will trigger the watcher
+adapter.SetContent(`{"key": "new-value"}`)
+```
+
+### 3. Using with gcfg.Config Instance
+
+```go
+// Create configuration instance
+config := g.Cfg()
+
+// Add watcher to the configuration instance's adapter
+if adapter, ok := config.GetAdapter().(gcfg.WatcherAdapter); ok {
+    adapter.AddWatcher("config-watcher", func(ctx context.Context) {
+        fmt.Println("Configuration has changed")
+    })
+}
+```
+
+## Watcher Context Information
+
+Depending on the adapter type, different information can be obtained through the corresponding context. Please refer to the `xxxAdapterCtx` implementation of different adapter types for details.
+
+For example, with `nacos`, you can get `*NacosAdapterCtx` through `adapterCtx := nacos.GetAdapterCtx(ctx)`
+
+Located at: `contrib/config/nacos/nacos_adapter_ctx.go`
+
+Context key constants:
+- `ContextKeyNamespace`: Namespace
+- `ContextKeyGroup`: Group
+- `ContextKeyDataId`: Data ID
+- `gcfg.ContextKeyOperation`: Operation type (inherited from gcfg)
+- `gcfg.ContextKeyContent`: Content being set (inherited from gcfg)
+
+Methods:
+
+- `WithOperation()`: Set operation type
+- `WithNamespace()`: Set namespace
+- `WithGroup()`: Set group
+- `WithDataId()`: Set data ID
+- `WithContent()`: Set content
+- `GetNamespace()`: Get namespace
+- `GetGroup()`: Get group
+- `GetDataId()`: Get data ID
+- `GetContent()`: Get content
+- `GetOperation()`: Get operation type
+
+## Practical Application Scenarios
+
+1. `Dynamic Configuration Updates`: When configuration files are modified, applications can automatically reload configurations
+2. `Logging`: Record configuration change history
+3. `Notification Mechanism`: Notify other components when configuration changes
+4. `Cache Clearing`: Clear related caches when configuration changes
+
+================================================================================
 TITLE: Configuration - Loader
 URL: https://goframe.org/en/docs/core/gcfg-loader
 MARKDOWN: https://goframe.org/en/docs/core/gcfg-loader.md
@@ -15771,167 +15932,6 @@ func (c *Config) GetAdapter() Adapter
 
 - [Configuration - AdapterFile](https://goframe.org/en/docs/core/gcfg-interface-adapter-file.md): In the GoFrame framework, configuration management is implemented primarily through AdapterFile for file-based…
 - [Configuration - AdapterContent](https://goframe.org/en/docs/core/gcfg-interface-adapter-content.md): Use the AdapterContent interface in the GoFrame framework to manage configurations. Users can generate the…
-
-================================================================================
-TITLE: Configuration - Watcher Callback
-URL: https://goframe.org/en/docs/core/gcfg-watcher
-MARKDOWN: https://goframe.org/en/docs/core/gcfg-watcher.md
-CATEGORY: Core Components / Configuration
-PUBLISHED: 2025-12-02
-UPDATED: 2025-12-02
-KEYWORDS: GoFrame, GoFrame Framework, Configuration Management, Interface Design, High Extensibility, Configuration Watcher, Custom Callback, Watcher
-================================================================================
-
-## Introduction
-
-Starting from version `v2.9.5`, the `gcfg` component introduces the `WatcherAdapter` interface. `WatcherAdapter` is an interface in the `gcfg` package for implementing configuration file change monitoring functionality. When configuration files are modified, created, deleted, or have permission changes, registered watchers will be notified.
-
-The configuration watching feature of `GoFrame` provides applications with the ability to dynamically respond to configuration changes, allowing the system to adjust its behavior in real-time without restarting. Through the flexible watcher mechanism and rich context information, developers can easily build adaptive applications.
-
-## Interface Definition
-
-[https://github.com/gogf/gf/blob/master/os/gcfg/gcfg\_adaper.go](https://github.com/gogf/gf/blob/master/os/gcfg/gcfg_adaper.go)
-
-```go
-// WatcherAdapter is the interface for configuration watcher.
-type WatcherAdapter interface {
-	// AddWatcher adds a watcher function for specified `pattern` and `resource`.
-	AddWatcher(name string, fn func(ctx context.Context))
-	// RemoveWatcher removes the watcher function for specified `pattern` and `resource`.
-	RemoveWatcher(name string)
-	// GetWatcherNames returns all watcher names.
-	GetWatcherNames() []string
-}
-```
-
-### Adapter Support Status:
-
-| Adapter Name      | Supports Watcher Callback |
-|-------------------|---------------------------|
-| `AdapterFile`     | Supported                 |
-| `AdapterContent`  | Supported                 |
-| `polaris`         | Supported                 |
-| `nacos`           | Supported                 |
-| `apollo`          | Supported                 |
-| `consul`          | Supported                 |
-| `kubecm`          | Supported                 |
-
-### Core Concepts
-
-1. `WatcherAdapter` interface: Defines methods for adding, removing, and retrieving watchers
-2. `WatcherRegistry`: Watcher registration manager that provides a unified watcher management implementation
-3. `context` passing: Passes detailed configuration change information through `context`
-
-### Main Features
-
-1. `File Monitoring`: Automatically monitors configuration file changes (write, create, delete, rename, permission change)
-2. `Manual Trigger`: Supports manually triggering watcher callbacks (such as `Set` operations)
-3. `Concurrency Safe`: All operations are concurrency safe
-4. `Panic Protection`: Each watcher execution runs in an independent `goroutine` with panic recovery mechanism
-
-## Usage
-
-Let me demonstrate how to use the `WatcherAdapter` functionality through example code:
-
-### 1. Using Watcher with File Adapter
-
-```go
-// Create configuration adapter
-c, err := gcfg.NewAdapterFile("config.toml")
-if err != nil {
-    panic(err)
-}
-
-// Add watcher
-c.AddWatcher("my-watcher", func(ctx context.Context) {
-    // Get file operation context information
-    fileCtx := gcfg.GetAdapterFileCtx(ctx)
-    
-    fmt.Printf("Operation Type: %s\n", fileCtx.GetOperation())
-    fmt.Printf("File Name: %s\n", fileCtx.GetFileName())
-    fmt.Printf("File Path: %s\n", fileCtx.GetFilePath())
-    
-    // Handle different operation types
-    switch fileCtx.GetOperation() {
-    case gcfg.OperationWrite:
-        fmt.Println("Configuration file was modified")
-    case gcfg.OperationSet:
-        fmt.Printf("Configuration key %s was set to %v\n", fileCtx.GetKey(), fileCtx.GetValue())
-    }
-})
-
-// Modifying configuration will trigger the watcher
-c.Set("key", "new-value")
-```
-
-### 2. Using Watcher with Content Adapter
-
-```go
-// Create content adapter
-content := `{"key": "value"}`
-adapter, err := gcfg.NewAdapterContent(content)
-if err != nil {
-    panic(err)
-}
-
-// Add watcher
-adapter.AddWatcher("content-watcher", func(ctx context.Context) {
-    contentCtx := gcfg.GetAdapterContentCtx(ctx)
-    fmt.Printf("Content Operation: %s\n", contentCtx.GetOperation())
-})
-
-// Setting new content will trigger the watcher
-adapter.SetContent(`{"key": "new-value"}`)
-```
-
-### 3. Using with gcfg.Config Instance
-
-```go
-// Create configuration instance
-config := g.Cfg()
-
-// Add watcher to the configuration instance's adapter
-if adapter, ok := config.GetAdapter().(gcfg.WatcherAdapter); ok {
-    adapter.AddWatcher("config-watcher", func(ctx context.Context) {
-        fmt.Println("Configuration has changed")
-    })
-}
-```
-
-## Watcher Context Information
-
-Depending on the adapter type, different information can be obtained through the corresponding context. Please refer to the `xxxAdapterCtx` implementation of different adapter types for details.
-
-For example, with `nacos`, you can get `*NacosAdapterCtx` through `adapterCtx := nacos.GetAdapterCtx(ctx)`
-
-Located at: `contrib/config/nacos/nacos_adapter_ctx.go`
-
-Context key constants:
-- `ContextKeyNamespace`: Namespace
-- `ContextKeyGroup`: Group
-- `ContextKeyDataId`: Data ID
-- `gcfg.ContextKeyOperation`: Operation type (inherited from gcfg)
-- `gcfg.ContextKeyContent`: Content being set (inherited from gcfg)
-
-Methods:
-
-- `WithOperation()`: Set operation type
-- `WithNamespace()`: Set namespace
-- `WithGroup()`: Set group
-- `WithDataId()`: Set data ID
-- `WithContent()`: Set content
-- `GetNamespace()`: Get namespace
-- `GetGroup()`: Get group
-- `GetDataId()`: Get data ID
-- `GetContent()`: Get content
-- `GetOperation()`: Get operation type
-
-## Practical Application Scenarios
-
-1. `Dynamic Configuration Updates`: When configuration files are modified, applications can automatically reload configurations
-2. `Logging`: Record configuration change history
-3. `Notification Mechanism`: Notify other components when configuration changes
-4. `Cache Clearing`: Clear related caches when configuration changes
 
 ================================================================================
 TITLE: Error Handling - Methods

@@ -26097,323 +26097,6 @@ The output is:
 - [https://github.com/gogf/gf/issues/1603](https://github.com/gogf/gf/issues/1603)
 
 ================================================================================
-TITLE: TCP
-URL: https://goframe.org/en/docs/components/network-gtcp
-MARKDOWN: https://goframe.org/en/docs/components/network-gtcp.md
-CATEGORY: Components / Networking / TCP组件
-PUBLISHED: 2024-11-24
-UPDATED: 2024-11-27
-KEYWORDS: GoFrame, GoFrame Framework, gtcp, TCPServer, Server, Programming, Network Connection, Lightweight, Concurrency, Example
-================================================================================
-
-## Introduction
-The `gtcp` module implements an easy-to-use, lightweight `TCPServer`.
-
-**Usage**:
-
-```go
-import "github.com/gogf/gf/v2/net/gtcp"
-```
-
-**API Documentation**: [https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp](https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp)
-
-```go
-type Server
-    func GetServer(name ...interface{}) *Server
-    func NewServer(address string, handler func(*Conn), name ...string) *Server
-    func NewServerKeyCrt(address, crtFile, keyFile string, handler func(*Conn), name ...string) *Server
-    func NewServerTLS(address string, tlsConfig *tls.Config, handler func(*Conn), name ...string) *Server
-    func (s *Server) Close() error
-    func (s *Server) Run() (err error)
-    func (s *Server) SetAddress(address string)
-    func (s *Server) SetHandler(handler func(*Conn))
-    func (s *Server) SetTLSConfig(tlsConfig *tls.Config)
-    func (s *Server) SetTLSKeyCrt(crtFile, keyFile string) error
-```
-
-Among them, `GetServer` uses a singleton pattern to obtain/create a singleton `Server` with a given unique name, which can be dynamically modified later via `SetAddress` and `SetHandler` methods; `NewServer` directly creates a Server object based on given parameters, and a name can be specified.
-
-We demonstrate the use of `TCPServer` by implementing a simple `echo server`:
-
-```go
-package main
-
-import (
-    "fmt"
-    "github.com/gogf/gf/v2/net/gtcp"
-)
-
-func main() {
-    gtcp.NewServer("127.0.0.1:8999", func(conn *gtcp.Conn) {
-        defer conn.Close()
-        for {
-            data, err := conn.Recv(-1)
-            if len(data) > 0 {
-                if err := conn.Send(append([]byte("> "), data...)); err != nil {
-                  fmt.Println(err)
-                }
-            }
-            if err != nil {
-                break
-            }
-        }
-    }).Run()
-}
-```
-
-In this example, we use `Send` and `Recv` to send and receive data. The `Recv` method receives data in a blocking way until the client "finishes sending a piece of data" (executes `Send` once, with no buffering implemented in the underlying socket communication), or closes the connection. For more on the connection object `gtcp.Conn`, please continue reading the following sections.
-
-After execution, we use the `telnet` tool to test:
-
-```bash
-john@home:~$ telnet 127.0.0.1 8999
-Trying 127.0.0.1...
-Connected to 127.0.0.1.
-Escape character is '^]'.
-hello
-> hello
-hi there
-> hi there
-```
-
-For each TCP connection initiated by a client, TCPServer creates a `goroutine` to handle it until the TCP connection is disconnected. Due to the lightweight nature of goroutines, very high levels of concurrency can be supported.
-
-## Documentation
-
-## Directory Index
-
-- **[TCP - Object](https://goframe.org/en/docs/components/network-gtcp-conn.md)** (3 docs): This page introduces the usage of gtcp module and its TCP connection object provided by the GoFrame framework. It…
-- [TCP - Methods](https://goframe.org/en/docs/components/network-gtcp-funcs.md): The gtcp module in the GoFrame framework and some common utility methods allow for the creation of TCP connections, TLS…
-- [TCP - TLS](https://goframe.org/en/docs/components/network-gtcp-tls.md): Using GoFrame framework's gtcp module to implement TLS encrypted communication in environments with high security…
-- [TCP - Connection Pool](https://goframe.org/en/docs/components/network-gtcp-connection-pool.md): The connection pool feature in the gtcp module of the GoFrame framework, implemented via gtcp.PoolConn, has a fixed…
-
-================================================================================
-TITLE: TCP - Methods
-URL: https://goframe.org/en/docs/components/network-gtcp-funcs
-MARKDOWN: https://goframe.org/en/docs/components/network-gtcp-funcs.md
-CATEGORY: Components / Networking / TCP组件
-PUBLISHED: 2024-11-24
-UPDATED: 2024-11-24
-KEYWORDS: GoFrame, GoFrame Framework, TCP Component, gtcp Module, Go Language, Network Programming, TLS Encryption, Data Communication, Short Connections, Utility Methods
-================================================================================
-
-The `gtcp` module also provides some common utility methods.
-
-**Usage**:
-
-```go
-import "github.com/gogf/gf/v2/net/gtcp"
-```
-
-**API Documentation**:
-
-[https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp](https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp)
-
-```go
-func LoadKeyCrt(crtFile, keyFile string) (*tls.Config, error)
-func NewNetConn(addr string, timeout ...int) (net.Conn, error)
-func NewNetConnKeyCrt(addr, crtFile, keyFile string) (net.Conn, error)
-func NewNetConnTLS(addr string, tlsConfig *tls.Config) (net.Conn, error)
-func Send(addr string, data []byte, retry ...Retry) error
-func SendPkg(addr string, data []byte, option ...PkgOption) error
-func SendPkgWithTimeout(addr string, data []byte, timeout time.Duration, option ...PkgOption) error
-func SendRecv(addr string, data []byte, receive int, retry ...Retry) ([]byte, error)
-func SendRecvPkg(addr string, data []byte, option ...PkgOption) ([]byte, error)
-func SendRecvPkgWithTimeout(addr string, data []byte, timeout time.Duration, option ...PkgOption) ([]byte, error)
-func SendRecvWithTimeout(addr string, data []byte, receive int, timeout time.Duration, retry ...Retry) ([]byte, error)
-func SendWithTimeout(addr string, data []byte, timeout time.Duration, retry ...Retry) error
-```
-
-1. `NewNetConn` is used to simplify the creation of the standard library connection object `net.Conn`;
-2. `NewNetConnTLS` and `NewNetConnKeyCrt` are used to create TCP clients that support TLS secure encrypted communication;
-3. The `Send*` series of methods send data directly through the given address and obtain the returned results of the request, which are used for short connection requests;
-
-Below is a simple example where we use utility methods to access the specified web site:
-
-```go
-package main
-
-import (
-    "fmt"
-    "github.com/gogf/gf/v2/net/gtcp"
-)
-
-func main() {
-    data, err := gtcp.SendRecv("www.baidu.com:80", []byte("HEAD / HTTP/1.1\n\n"), -1)
-    if err != nil {
-        panic(err)
-    }
-    fmt.Println(string(data))
-}
-```
-
-In this example, we access the Baidu homepage via TCP, simulate the HTTP request header information, and receive the return result. After execution, the output result is as follows:
-
-```
-HTTP/1.1 302 Found
-Connection: Keep-Alive
-Content-Length: 17931
-Content-Type: text/html
-Date: Tue, 04 Jun 2019 15:53:09 GMT
-Etag: "54d9749e-460b"
-Server: bfe/1.0.8.18
-```
-
-================================================================================
-TITLE: TCP - TLS
-URL: https://goframe.org/en/docs/components/network-gtcp-tls
-MARKDOWN: https://goframe.org/en/docs/components/network-gtcp-tls.md
-CATEGORY: Components / Networking / TCP组件
-PUBLISHED: 2024-11-24
-UPDATED: 2025-02-27
-KEYWORDS: GoFrame, GoFrame Framework, gtcp, TLS Encryption, Network Communication, Go Language, Server, Client, Secure Communication, Network Security
-================================================================================
-
-The `gtcp` module supports `TLS` encrypted communication servers and clients, which are essential in scenarios with high security demands. A `TLS` server can be created using either the `NewServerTLS` or `NewServerKeyCrt` methods. A `TLS` client can be created using either the `NewConnKeyCrt` or `NewConnTLS` methods.
-
-Examples:
-
-[https://github.com/gogf/gf/tree/master/.example/net/gtcp/tls](https://github.com/gogf/gf/tree/master/.example/net/gtcp/tls)
-
-```go
-package main
-
-import (
-    "fmt"
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/gtcp"
-    "github.com/gogf/gf/v2/util/gconv"
-    "time"
-)
-
-func main() {
-    address := "127.0.0.1:8999"
-    crtFile := "server.crt"
-    keyFile := "server.key"
-    // TLS Server
-    go gtcp.NewServerKeyCrt(address, crtFile, keyFile, func(conn *gtcp.Conn) {
-        defer conn.Close()
-        for {
-            data, err := conn.Recv(-1)
-            if len(data) > 0 {
-                fmt.Println(string(data))
-            }
-            if err != nil {
-                // if client closes, err will be: EOF
-                g.Log().Error(err)
-                break
-            }
-        }
-    }).Run()
-
-    time.Sleep(time.Second)
-
-    // Client
-    conn, err := gtcp.NewConnKeyCrt(address, crtFile, keyFile)
-    if err != nil {
-        panic(err)
-    }
-    defer conn.Close()
-    for i := 0; i < 10; i++ {
-        if err := conn.Send([]byte(gconv.String(i))); err != nil {
-            g.Log().Error(err)
-        }
-        time.Sleep(time.Second)
-        if i == 5 {
-            conn.Close()
-            break
-        }
-    }
-
-    // exit after 5 seconds
-    time.Sleep(5 * time.Second)
-}
-```
-
-After execution, you may see an error reported when the client is running:
-
-```
-panic: x509: certificate has expired or is not yet valid
-```
-
-This is because our certificate was manually created and has expired. For demonstration purposes, we ignored the client's verification of the certificate in the client code.
-
-```go
-package main
-
-import (
-    "fmt"
-    "github.com/gogf/gf/v2/net/gtcp"
-    "github.com/gogf/gf/v2/util/gconv"
-    "time"
-)
-
-func main() {
-    address := "127.0.0.1:8999"
-    crtFile := "server.crt"
-    keyFile := "server.key"
-    // TLS Server
-    go gtcp.NewServerKeyCrt(address, crtFile, keyFile, func(conn *gtcp.Conn) {
-        defer conn.Close()
-        for {
-            data, err := conn.Recv(-1)
-            if len(data) > 0 {
-                fmt.Println(string(data))
-            }
-            if err != nil {
-                // if client closes, err will be: EOF
-                g.Log().Error(err)
-                break
-            }
-        }
-    }).Run()
-
-    time.Sleep(time.Second)
-
-    // Client
-    tlsConfig, err := gtcp.LoadKeyCrt(crtFile, keyFile)
-    if err != nil {
-        panic(err)
-    }
-    tlsConfig.InsecureSkipVerify = true
-
-    conn, err := gtcp.NewConnTLS(address, tlsConfig)
-    if err != nil {
-        panic(err)
-    }
-    defer conn.Close()
-    for i := 0; i < 10; i++ {
-        if err := conn.Send([]byte(gconv.String(i))); err != nil {
-            g.Log().Error(err)
-        }
-        time.Sleep(time.Second)
-        if i == 5 {
-            conn.Close()
-            break
-        }
-    }
-
-    // exit after 5 seconds
-    time.Sleep(5 * time.Second)
-}
-```
-
-Upon execution, the terminal output is:
-
-```0
-1
-2
-3
-4
-5
-2019-06-05 00:13:12.488 [ERRO] EOF
-Stack:
-1. /Users/john/Workspace/Go/GOPATH/src/github.com/gogf/gf/v2/geg/net/gtcp/tls/gtcp_server_client.go:25
-```
-
-Here, the client closes the connection after `5` seconds, resulting in the server receiving an `EOF` error when receiving data. In practice, this kind of error can be ignored; the server can simply close the client's connection upon encountering this error.
-
-================================================================================
 TITLE: TCP - Object
 URL: https://goframe.org/en/docs/components/network-gtcp-conn
 MARKDOWN: https://goframe.org/en/docs/components/network-gtcp-conn.md
@@ -27153,6 +26836,323 @@ func onServerDoExit(conn *gtcp.Conn, msg *types.Msg) {
        2019-05-03 14:59:15.733 hello response message from [127.0.0.1:8999]: Nice to meet you!
        2019-05-03 14:59:22.698 exit command from [127.0.0.1:8999]
      ```
+
+================================================================================
+TITLE: TCP
+URL: https://goframe.org/en/docs/components/network-gtcp
+MARKDOWN: https://goframe.org/en/docs/components/network-gtcp.md
+CATEGORY: Components / Networking / TCP组件
+PUBLISHED: 2024-11-24
+UPDATED: 2024-11-27
+KEYWORDS: GoFrame, GoFrame Framework, gtcp, TCPServer, Server, Programming, Network Connection, Lightweight, Concurrency, Example
+================================================================================
+
+## Introduction
+The `gtcp` module implements an easy-to-use, lightweight `TCPServer`.
+
+**Usage**:
+
+```go
+import "github.com/gogf/gf/v2/net/gtcp"
+```
+
+**API Documentation**: [https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp](https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp)
+
+```go
+type Server
+    func GetServer(name ...interface{}) *Server
+    func NewServer(address string, handler func(*Conn), name ...string) *Server
+    func NewServerKeyCrt(address, crtFile, keyFile string, handler func(*Conn), name ...string) *Server
+    func NewServerTLS(address string, tlsConfig *tls.Config, handler func(*Conn), name ...string) *Server
+    func (s *Server) Close() error
+    func (s *Server) Run() (err error)
+    func (s *Server) SetAddress(address string)
+    func (s *Server) SetHandler(handler func(*Conn))
+    func (s *Server) SetTLSConfig(tlsConfig *tls.Config)
+    func (s *Server) SetTLSKeyCrt(crtFile, keyFile string) error
+```
+
+Among them, `GetServer` uses a singleton pattern to obtain/create a singleton `Server` with a given unique name, which can be dynamically modified later via `SetAddress` and `SetHandler` methods; `NewServer` directly creates a Server object based on given parameters, and a name can be specified.
+
+We demonstrate the use of `TCPServer` by implementing a simple `echo server`:
+
+```go
+package main
+
+import (
+    "fmt"
+    "github.com/gogf/gf/v2/net/gtcp"
+)
+
+func main() {
+    gtcp.NewServer("127.0.0.1:8999", func(conn *gtcp.Conn) {
+        defer conn.Close()
+        for {
+            data, err := conn.Recv(-1)
+            if len(data) > 0 {
+                if err := conn.Send(append([]byte("> "), data...)); err != nil {
+                  fmt.Println(err)
+                }
+            }
+            if err != nil {
+                break
+            }
+        }
+    }).Run()
+}
+```
+
+In this example, we use `Send` and `Recv` to send and receive data. The `Recv` method receives data in a blocking way until the client "finishes sending a piece of data" (executes `Send` once, with no buffering implemented in the underlying socket communication), or closes the connection. For more on the connection object `gtcp.Conn`, please continue reading the following sections.
+
+After execution, we use the `telnet` tool to test:
+
+```bash
+john@home:~$ telnet 127.0.0.1 8999
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+hello
+> hello
+hi there
+> hi there
+```
+
+For each TCP connection initiated by a client, TCPServer creates a `goroutine` to handle it until the TCP connection is disconnected. Due to the lightweight nature of goroutines, very high levels of concurrency can be supported.
+
+## Documentation
+
+## Directory Index
+
+- **[TCP - Object](https://goframe.org/en/docs/components/network-gtcp-conn.md)** (3 docs): This page introduces the usage of gtcp module and its TCP connection object provided by the GoFrame framework. It…
+- [TCP - Methods](https://goframe.org/en/docs/components/network-gtcp-funcs.md): The gtcp module in the GoFrame framework and some common utility methods allow for the creation of TCP connections, TLS…
+- [TCP - TLS](https://goframe.org/en/docs/components/network-gtcp-tls.md): Using GoFrame framework's gtcp module to implement TLS encrypted communication in environments with high security…
+- [TCP - Connection Pool](https://goframe.org/en/docs/components/network-gtcp-connection-pool.md): The connection pool feature in the gtcp module of the GoFrame framework, implemented via gtcp.PoolConn, has a fixed…
+
+================================================================================
+TITLE: TCP - Methods
+URL: https://goframe.org/en/docs/components/network-gtcp-funcs
+MARKDOWN: https://goframe.org/en/docs/components/network-gtcp-funcs.md
+CATEGORY: Components / Networking / TCP组件
+PUBLISHED: 2024-11-24
+UPDATED: 2024-11-24
+KEYWORDS: GoFrame, GoFrame Framework, TCP Component, gtcp Module, Go Language, Network Programming, TLS Encryption, Data Communication, Short Connections, Utility Methods
+================================================================================
+
+The `gtcp` module also provides some common utility methods.
+
+**Usage**:
+
+```go
+import "github.com/gogf/gf/v2/net/gtcp"
+```
+
+**API Documentation**:
+
+[https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp](https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp)
+
+```go
+func LoadKeyCrt(crtFile, keyFile string) (*tls.Config, error)
+func NewNetConn(addr string, timeout ...int) (net.Conn, error)
+func NewNetConnKeyCrt(addr, crtFile, keyFile string) (net.Conn, error)
+func NewNetConnTLS(addr string, tlsConfig *tls.Config) (net.Conn, error)
+func Send(addr string, data []byte, retry ...Retry) error
+func SendPkg(addr string, data []byte, option ...PkgOption) error
+func SendPkgWithTimeout(addr string, data []byte, timeout time.Duration, option ...PkgOption) error
+func SendRecv(addr string, data []byte, receive int, retry ...Retry) ([]byte, error)
+func SendRecvPkg(addr string, data []byte, option ...PkgOption) ([]byte, error)
+func SendRecvPkgWithTimeout(addr string, data []byte, timeout time.Duration, option ...PkgOption) ([]byte, error)
+func SendRecvWithTimeout(addr string, data []byte, receive int, timeout time.Duration, retry ...Retry) ([]byte, error)
+func SendWithTimeout(addr string, data []byte, timeout time.Duration, retry ...Retry) error
+```
+
+1. `NewNetConn` is used to simplify the creation of the standard library connection object `net.Conn`;
+2. `NewNetConnTLS` and `NewNetConnKeyCrt` are used to create TCP clients that support TLS secure encrypted communication;
+3. The `Send*` series of methods send data directly through the given address and obtain the returned results of the request, which are used for short connection requests;
+
+Below is a simple example where we use utility methods to access the specified web site:
+
+```go
+package main
+
+import (
+    "fmt"
+    "github.com/gogf/gf/v2/net/gtcp"
+)
+
+func main() {
+    data, err := gtcp.SendRecv("www.baidu.com:80", []byte("HEAD / HTTP/1.1\n\n"), -1)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(string(data))
+}
+```
+
+In this example, we access the Baidu homepage via TCP, simulate the HTTP request header information, and receive the return result. After execution, the output result is as follows:
+
+```
+HTTP/1.1 302 Found
+Connection: Keep-Alive
+Content-Length: 17931
+Content-Type: text/html
+Date: Tue, 04 Jun 2019 15:53:09 GMT
+Etag: "54d9749e-460b"
+Server: bfe/1.0.8.18
+```
+
+================================================================================
+TITLE: TCP - TLS
+URL: https://goframe.org/en/docs/components/network-gtcp-tls
+MARKDOWN: https://goframe.org/en/docs/components/network-gtcp-tls.md
+CATEGORY: Components / Networking / TCP组件
+PUBLISHED: 2024-11-24
+UPDATED: 2025-02-27
+KEYWORDS: GoFrame, GoFrame Framework, gtcp, TLS Encryption, Network Communication, Go Language, Server, Client, Secure Communication, Network Security
+================================================================================
+
+The `gtcp` module supports `TLS` encrypted communication servers and clients, which are essential in scenarios with high security demands. A `TLS` server can be created using either the `NewServerTLS` or `NewServerKeyCrt` methods. A `TLS` client can be created using either the `NewConnKeyCrt` or `NewConnTLS` methods.
+
+Examples:
+
+[https://github.com/gogf/gf/tree/master/.example/net/gtcp/tls](https://github.com/gogf/gf/tree/master/.example/net/gtcp/tls)
+
+```go
+package main
+
+import (
+    "fmt"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/gtcp"
+    "github.com/gogf/gf/v2/util/gconv"
+    "time"
+)
+
+func main() {
+    address := "127.0.0.1:8999"
+    crtFile := "server.crt"
+    keyFile := "server.key"
+    // TLS Server
+    go gtcp.NewServerKeyCrt(address, crtFile, keyFile, func(conn *gtcp.Conn) {
+        defer conn.Close()
+        for {
+            data, err := conn.Recv(-1)
+            if len(data) > 0 {
+                fmt.Println(string(data))
+            }
+            if err != nil {
+                // if client closes, err will be: EOF
+                g.Log().Error(err)
+                break
+            }
+        }
+    }).Run()
+
+    time.Sleep(time.Second)
+
+    // Client
+    conn, err := gtcp.NewConnKeyCrt(address, crtFile, keyFile)
+    if err != nil {
+        panic(err)
+    }
+    defer conn.Close()
+    for i := 0; i < 10; i++ {
+        if err := conn.Send([]byte(gconv.String(i))); err != nil {
+            g.Log().Error(err)
+        }
+        time.Sleep(time.Second)
+        if i == 5 {
+            conn.Close()
+            break
+        }
+    }
+
+    // exit after 5 seconds
+    time.Sleep(5 * time.Second)
+}
+```
+
+After execution, you may see an error reported when the client is running:
+
+```
+panic: x509: certificate has expired or is not yet valid
+```
+
+This is because our certificate was manually created and has expired. For demonstration purposes, we ignored the client's verification of the certificate in the client code.
+
+```go
+package main
+
+import (
+    "fmt"
+    "github.com/gogf/gf/v2/net/gtcp"
+    "github.com/gogf/gf/v2/util/gconv"
+    "time"
+)
+
+func main() {
+    address := "127.0.0.1:8999"
+    crtFile := "server.crt"
+    keyFile := "server.key"
+    // TLS Server
+    go gtcp.NewServerKeyCrt(address, crtFile, keyFile, func(conn *gtcp.Conn) {
+        defer conn.Close()
+        for {
+            data, err := conn.Recv(-1)
+            if len(data) > 0 {
+                fmt.Println(string(data))
+            }
+            if err != nil {
+                // if client closes, err will be: EOF
+                g.Log().Error(err)
+                break
+            }
+        }
+    }).Run()
+
+    time.Sleep(time.Second)
+
+    // Client
+    tlsConfig, err := gtcp.LoadKeyCrt(crtFile, keyFile)
+    if err != nil {
+        panic(err)
+    }
+    tlsConfig.InsecureSkipVerify = true
+
+    conn, err := gtcp.NewConnTLS(address, tlsConfig)
+    if err != nil {
+        panic(err)
+    }
+    defer conn.Close()
+    for i := 0; i < 10; i++ {
+        if err := conn.Send([]byte(gconv.String(i))); err != nil {
+            g.Log().Error(err)
+        }
+        time.Sleep(time.Second)
+        if i == 5 {
+            conn.Close()
+            break
+        }
+    }
+
+    // exit after 5 seconds
+    time.Sleep(5 * time.Second)
+}
+```
+
+Upon execution, the terminal output is:
+
+```0
+1
+2
+3
+4
+5
+2019-06-05 00:13:12.488 [ERRO] EOF
+Stack:
+1. /Users/john/Workspace/Go/GOPATH/src/github.com/gogf/gf/v2/geg/net/gtcp/tls/gtcp_server_client.go:25
+```
+
+Here, the client closes the connection after `5` seconds, resulting in the server receiving an `EOF` error when receiving data. In practice, this kind of error can be ignored; the server can simply close the client's connection upon encountering this error.
 
 ================================================================================
 TITLE: TCP - Connection Pool
