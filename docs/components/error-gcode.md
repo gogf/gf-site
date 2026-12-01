@@ -1,0 +1,17 @@
+---
+title: "Error Code"
+url: "https://goframe.org/docs/components/error-gcode"
+markdown_url: "https://goframe.org/docs/components/error-gcode.md"
+locale: "en"
+version: "2.9.x"
+section: "Documentation"
+category: "Documentation"
+published: "2026-01-27"
+updated: "2026-01-27"
+description: "Learn about the error code interface gcode in the GoFrame framework and how to effectively handle errors in your project. This document provides a detailed introduction to the functionality and usage of the error code interface, helping developers build stable and reliable applications in the GoFrame framework, ensuring system high availability and maintainability."
+keywords: ["GoFrame", "GoFrame Framework", "Error Code Interface", "Error Handling", "Core Components", "Interface Reference", "gcode", "Component Development", "Architectural Design", "System Stability"]
+---
+
+# Error Code
+
+Please refer to the core components section: [Error Code - Interface](https://goframe.org/docs/core/gerror-code-interface)

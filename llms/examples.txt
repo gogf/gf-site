@@ -1,0 +1,8 @@
+# GoFrame — Official Examples & Recipes
+
+> Working examples for HTTP Server, gRPC, ORM, Redis, config centers, service registries, load balancers, observability, and best practices
+> Site Home: https://goframe.org/en
+> LLMs Index: https://goframe.org/en/llms.txt
+> Docs Version: 2.9.x
+> Document Count: 0
+

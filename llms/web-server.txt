@@ -1,0 +1,8 @@
+# GoFrame — Web Server Development (ghttp / HTTPClient / OpenAPIv3)
+
+> Strict routing, middleware, request parsing & validation, uniform responses, OpenAPIv3/Swagger docs, sessions, pagination, and HTTPClient
+> Site Home: https://goframe.org/en
+> LLMs Index: https://goframe.org/en/llms.txt
+> Docs Version: 2.9.x
+> Document Count: 0
+

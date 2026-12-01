@@ -1,0 +1,970 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US">
+  <id>https://goframe.org/en/</id>
+  <title>GoFrame Documentation</title>
+  <subtitle>GoFrame is a modular, high-performance, enterprise-grade Go application framework offering comprehensive engineering conventions, core components (ORM, Web Server, Microservices, OpenTelemetry Observability, CLI codegen), and standalone utility libraries.</subtitle>
+  <updated>2026-01-27T00:00:00+08:00</updated>
+  <link rel="self" type="application/atom+xml" href="https://goframe.org/en/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://goframe.org/en/"/>
+  <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+  <entry>
+    <id>https://goframe.org/docs/components/crypto-gaes</id>
+    <title>AES</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/crypto-gaes"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/crypto-gaes.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Use AES algorithm for data encryption and decryption in the GoFrame framework. By importing the go package and calling related functional functions, users can achieve secure data transmission and storage. Pay special attention to accurately decoding and encoding if the data is encoded in other forms such as base64 during the encryption and decryption process to ensure data integrity and security.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="AES Algorithm"/>
+    <category term="Encryption and Decryption"/>
+    <category term="gaes"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/quick/scaffold-api</id>
+    <title>API Development Tutorial🌟</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/quick/scaffold-api"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/quick/scaffold-api.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Master API development with GoFrame&apos;s powerful scaffolding tools. This hands-on tutorial walks you through building complete CRUD operations, from database design to API implementation. Perfect for developers looking to quickly build robust REST APIs with Go.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="REST API"/>
+    <category term="CRUD operations"/>
+    <category term="API development"/>
+    <category term="scaffolding tools"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/api-document</id>
+    <title>API Document</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/api-document"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/api-document.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The feature of generating automated API documentation using the GoFrame framework. The GoFrame framework supports generating API documentation in a standardized manner through the OpenAPIv3 protocol, ensuring that the code and documentation are updated synchronously. It is recommended that users familiarize themselves with the framework&apos;s standard routing features before using this functionality to better manage routing and API registration.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="API Document"/>
+    <category term="Automation"/>
+    <category term="OpenAPIv3"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/api-document-swagger-ui</id>
+    <title>API Document - Custom UI</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/api-document-swagger-ui"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/api-document-swagger-ui.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Use SwaggerUI in the GoFrame framework to customize the API documentation UI, replacing the default Redoc component UI. Demonstrate how to quickly implement API documentation replacement with example code, connect internal enterprise resources, and avoid external dependencies. Detailed demonstration of integrating API documentation with third-party platforms, using GoFrame Server for UI template switching, enhancing the flexibility and customizability of document display.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="SwaggerUI"/>
+    <category term="API Documentation"/>
+    <category term="OpenAPI"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/api-document-extendable-response</id>
+    <title>API Document - Extending Response</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/api-document-extendable-response"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/api-document-extendable-response.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Response extension functionality for OpenAPIv3 API documentation in the GoFrame framework, supporting custom HTTP status codes, response structures, and example data. By implementing the IEnhanceResponseStatus interface, developers can add multiple response statuses to APIs, enhancing the completeness and readability of API documentation, making it more compliant with RESTful API design specifications.</summary>
+    <category term="Documentation"/>
+    <category term="OpenAPIv3"/>
+    <category term="Swagger"/>
+    <category term="Response"/>
+    <category term="Status Code"/>
+    <category term="API Documentation"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/api-document-openapiv3</id>
+    <title>API Document - OpenAPIv3</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/api-document-openapiv3"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/api-document-openapiv3.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Use the OpenAPIv3 protocol in the GoFrame framework to standardize the generation of API documentation. By embedding the g.Meta metadata structure, you can automatically generate API information with protocol tags. Additionally, the article shows how to customize extension tags and manually improve the API documentation.</summary>
+    <category term="Documentation"/>
+    <category term="OpenAPIv3"/>
+    <category term="GoFrame"/>
+    <category term="API Documentation"/>
+    <category term="Standard Routing"/>
+    <category term="g.Meta"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/quick/api-doc</id>
+    <title>API Documentation</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/quick/api-doc"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/quick/api-doc.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Using the GoFrame framework, standard-compliant API documentation can be easily generated. This article introduces how to enhance API definitions and combine them with the OpenAPIv3 protocol and Swagger UI to automatically generate and display API documentation. The code examples provide a detailed explanation of API data structure definitions, routing middleware settings, and how to optimize the API documentation generation process using GoFrame framework features.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="API Documentation Generation"/>
+    <category term="OpenAPIv3"/>
+    <category term="Swagger UI"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/other/system-signals</id>
+    <title>Appendix: System Signals List</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/other/system-signals"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/other/system-signals.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">This document lists common signals in Linux and Windows systems and their meanings, including how to handle these signals. For developers, understanding the role and reaction mechanism of each signal is crucial, especially when programming with the GoFrame framework. This article provides a convenient reference to quickly locate and understand the use of signals.</summary>
+    <category term="Documentation"/>
+    <category term="system signals"/>
+    <category term="Linux signals"/>
+    <category term="Windows signals"/>
+    <category term="signal handling"/>
+    <category term="SIGHUP"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/container-garray</id>
+    <title>Array</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-garray"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-garray.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Array type garray in the GoFrame framework and its basic functions. Through the garray module, users can use concurrency-safe array containers, supporting regular arrays and sorted arrays, providing data item uniqueness correction, int/string/interface{} data type support, and detailed interface documentation.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="garray"/>
+    <category term="array container"/>
+    <category term="concurrent safe"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/container-garray-funcs</id>
+    <title>Array - Methods</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-garray-funcs"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-garray-funcs.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Methods for handling array types using the GoFrame framework, including commonly used methods such as Append, At, Chunk, etc. You will learn how to add and access elements in arrays, split arrays, clear data, clone arrays, and determine array states. Each method comes with specific examples to aid understanding and application.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="array manipulation"/>
+    <category term="method introduction"/>
+    <category term="string processing"/>
+    <category term="data structures"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/container-garray-example</id>
+    <title>Array - Usage</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-garray-example"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-garray-example.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Using array types in the GoFrame framework, including creating concurrency-safe arrays, sorted arrays, array traversal and modification, as well as random access and popping operations. The basic array operations are demonstrated through example code, providing advanced usages such as sorting, filtering, and reversing arrays, helping developers better understand and master the array handling capabilities in the GoFrame framework.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="array"/>
+    <category term="Go language"/>
+    <category term="concurrency-safe"/>
+    <category term="sorted array"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/cli/run</id>
+    <title>Auto Compiling</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/cli/run"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/cli/run.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">When building a project with the GoFrame framework, learn how to achieve automatic compilation through the gf run command. Although Go language does not inherently support hot compilation features, the gf run command can automatically compile and run a new version of the program when go files in the project change, aiming to improve development efficiency.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="auto compile"/>
+    <category term="hot compile feature"/>
+    <category term="go file auto monitor"/>
+    <category term="command line arguments"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error</id>
+    <title>Avoid Object Initialization and sql.ErrNoRows Judgment in Queries</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">When using the GoFrame framework for SQL queries, avoid object initialization and sql.ErrNoRows error judgment issues. By not initializing query result objects and using nil pointer judgment, unify the logic for handling empty query results across the project, thus reducing the complexity of error handling in the code.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="SQL Queries"/>
+    <category term="Object Initialization"/>
+    <category term="sql.ErrNoRows"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/encoding-gbase64</id>
+    <title>BASE64</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/encoding-gbase64"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/encoding-gbase64.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Use BASE64 encoding and decoding functions, based on the GoFrame framework&apos;s gbase64 package, providing encoding and decoding methods. Learn more through GitHub links and API documentation, a practical component for Go language developers.</summary>
+    <category term="Documentation"/>
+    <category term="BASE64"/>
+    <category term="GoFrame"/>
+    <category term="Encoding"/>
+    <category term="Decoding"/>
+    <category term="gbase64"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/encoding-gbinary</id>
+    <title>Binary</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/encoding-gbinary"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/encoding-gbinary.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The gbinary package in the GoFrame framework provides encoding and decoding functionality for converting between binary data and various data types. It is widely used in network communication and data file operations. It supports precise bit processing for integer data and offers a range of encoding and decoding interfaces to ensure efficient data conversion across different types and platforms.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="gbinary"/>
+    <category term="binary encoding/decoding"/>
+    <category term="data conversion"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/os-gbuild</id>
+    <title>Build Information</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/os-gbuild"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/os-gbuild.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Use the gbuild module in the GoFrame framework to obtain program build information. After building the program with the gf build command, you can access the build information through the gbuild module. This module is part of the GoFrame framework, supporting Go language software developers to quickly retrieve and utilize build data, providing simple and easy-to-use API documentation.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="gf build"/>
+    <category term="build information"/>
+    <category term="gbuild"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcache</id>
+    <title>Caching</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcache"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcache.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The gcache module in the GoFrame framework provides unified cache management functions, including in-memory cache adapter implementation. gcache supports custom key data types and stores any data type, using generic objects for type conversion to avoid risks from direct type assertions. Additionally, gcache offers cache expiration settings, making it flexibly suitable for various caching scenarios.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="gcache"/>
+    <category term="cache management"/>
+    <category term="in-memory cache"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/os-gcache</id>
+    <title>Caching</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/os-gcache"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/os-gcache.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Implement cache management through the gcache module in the GoFrame framework. Learn how to use this module in your web development projects to improve performance and efficiency, and gain in-depth guidance on caching strategies, configuration, and best practices.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="gcache"/>
+    <category term="Cache Management"/>
+    <category term="Web Development"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcache-memory</id>
+    <title>Caching - In-Memory</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcache-memory"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcache-memory.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Using in-memory caching with the GoFrame framework for efficient cache management, including basic usage, expiration control, the use of GetOrSetFunc functions, and LRU cache eviction control. Through example code, it demonstrates how to set caches, retrieve cache values, and perform concurrency control, aiming to help users optimize program performance.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Cache Management"/>
+    <category term="In-Memory Cache"/>
+    <category term="Efficient Caching"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcache-interface</id>
+    <title>Caching - Interface</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcache-interface"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcache-interface.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The interface design and implementation of the cache management component in the GoFrame framework provide the Adapter interface, allowing developers to flexibly register and customize cache management objects, achieving seamless integration of different caching strategies. It details how to register and obtain interface implementations through SetAdapter and GetAdapter methods.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="cache management"/>
+    <category term="interface design"/>
+    <category term="Adapter interface"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcache-funcs</id>
+    <title>Caching - Methods</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcache-funcs"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcache-funcs.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Methods for using cache management in the GoFrame framework, including basic set and get operations, adapter setup methods, and cache update strategies. Users can learn how to efficiently manage and operate cache data in the GoFrame framework through example code.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="cache management"/>
+    <category term="data storage"/>
+    <category term="methods introduction"/>
+    <category term="efficient caching"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcache-redis</id>
+    <title>Caching - Redis</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcache-redis"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcache-redis.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The cache management module in the GoFrame framework focuses on the implementation and usage of the Redis cache adapter. It provides examples on ensuring data consistency in multi-node environments. Detailed steps on setting up Redis clients and using Redis cache adapters are given, and the operation notes for Clear and Size methods in multi-object connections are discussed. It is also recommended to configure independent Redis DBs for different business scenarios.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Cache Management"/>
+    <category term="Redis Cache"/>
+    <category term="gcache"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/encoding-gcharset</id>
+    <title>Charset Conversion</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/encoding-gcharset"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/encoding-gcharset.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The character encoding conversion module gcharset in the GoFrame framework supports conversions of common character sets such as GBK and UTF-8, providing developers with flexible character set compatibility. By importing the relevant package, developers can achieve conversions between different character sets to meet the needs of multilingual and international users, enhancing the internationalization and localization capabilities of applications.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Character Encoding Conversion"/>
+    <category term="gcharset"/>
+    <category term="GBK"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/encoding-ghash</id>
+    <title>Classic Hash Functions</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/encoding-ghash"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/encoding-ghash.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Implementation of classic hash functions in Go language, providing ways to use hash functions for uint32 and uint64 types. Through the GoFrame framework, users can implement hash functions more efficiently. The document includes detailed API documentation and benchmark results to help users optimize and understand encoding performance. Additionally, simple repeatability tests demonstrate the characteristics and performance of different hash functions.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Hash Functions"/>
+    <category term="Go Language"/>
+    <category term="ghash"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/cli</id>
+    <title>CLI Tool</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/cli"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/cli.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Detailed information about the gf command line development tool provided by the GoFrame framework, covering tool responsibilities, considerations, configuration support, tool debugging, and a command overview, among other aspects. The gf tool aims to simplify project development and increase efficiency, and supports parameter configuration through command line and configuration file methods to enhance tool usability.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="gf Command Line Tool"/>
+    <category term="Development Tools"/>
+    <category term="CLI Tools"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/cli/gen</id>
+    <title>Code Generating</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/cli/gen"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/cli/gen.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Starting from version v2, the CLI tool is integrated with the latest version of the GoFrame framework, providing developers with code generation features to standardize project code writing and simplify development complexity. Especially in enterprise-level and team projects, the CLI tool can significantly enhance development efficiency, allowing developers to focus on business logic.</summary>
+    <category term="Documentation"/>
+    <category term="Code Generation"/>
+    <category term="GoFrame"/>
+    <category term="CLI Tool"/>
+    <category term="Project Development"/>
+    <category term="Enterprise-Level Project"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/design/project-layer</id>
+    <title>Code Layering</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/design/project-layer"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/design/project-layer.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The code layering design of the GoFrame framework, including the MVC design pattern and the 3-tier architecture design. The MVC design pattern is suitable for business scenarios requiring server-side rendered pages, while the 3-tier architecture design emphasizes the idea of high cohesion and low coupling by separating the business logic layer from the data access layer, improving the project&apos;s maintainability and flexibility.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame Framework"/>
+    <category term="Code Layering Design"/>
+    <category term="MVC Design Pattern"/>
+    <category term="3-Tier Architecture"/>
+    <category term="Business Logic Layer"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcmd</id>
+    <title>Command</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcmd"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcmd.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The command line management component gcmd in the GoFrame framework. gcmd provides powerful command line management features, including flexible parameter management, custom parsing, multi-level command management, automatic type conversion, parameter validation, reading configuration component parameters, tracing, and automatic generation of command line help information.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="gcmd"/>
+    <category term="Command Line Management"/>
+    <category term="Command Line Parameters"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/os-gcmd</id>
+    <title>Command</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/os-gcmd"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/os-gcmd.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Use the command management component gcmd in the GoFrame framework for command line operations, including how to create and manage commands, execute commands, and configure command parameters. It is one of the core components of GoFrame, suitable for various development scenarios, improving development efficiency.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Command Management"/>
+    <category term="gcmd"/>
+    <category term="Core Component"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcmd-parser</id>
+    <title>Command - Args Parsing</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcmd-parser"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcmd-parser.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The command line parsing feature of the GoFrame framework, focusing on the Parser parsing method of the gcmd component. By customizing option names and value parsing, it can efficiently manage and parse command line options. Includes code examples and detailed API documentation to help developers understand and apply it in actual projects.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Command Line Parsing"/>
+    <category term="gcmd"/>
+    <category term="Parser Parsing"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcmd-intro</id>
+    <title>Command - Concepts</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcmd-intro"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcmd-intro.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Basic concepts of command line arguments and options in the GoFrame framework, discussing the definition and distinction of parameters and options and how they are represented in the command line. It explains in detail the parsing rules of options and parameters, including the use of the equal sign to connect options and data. Also provides implementation details and usage examples of the gcmd component in GoFrame to help users better manage command line inputs.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Command Line Arguments"/>
+    <category term="Option Management"/>
+    <category term="Arguments and Options"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcmd-scan</id>
+    <title>Command - Interaction</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcmd-scan"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcmd-scan.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The gcmd component in the GoFrame framework is used for interacting with users in a terminal environment. It primarily offers two core methods, Scan and Scanf, which facilitate convenient reading of user input from the terminal and interactive display in the command line interface. These practical features are suitable for the development of command-line programs that require interaction with user data input.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Command Management"/>
+    <category term="Terminal Interaction"/>
+    <category term="gcmd Component"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcmd-funcs</id>
+    <title>Command - Methods</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcmd-funcs"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcmd-funcs.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Basic functions of the gcmd component in the GoFrame framework, including how to retrieve command line arguments and options and their common methods. Examples demonstrate how to use the Init method to customize command line data, and how to utilize GetArg and GetOpt methods to retrieve command line arguments and options respectively. It details the implementation of argument retrieval and option retrieval, helping developers quickly master command management features in GoFrame.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Command Management"/>
+    <category term="gcmd Component"/>
+    <category term="Basic Methods"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcmd-command</id>
+    <title>Command - Object</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcmd-command"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcmd-command.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Manage command line objects and commands using the gcmd library in the GoFrame framework, covering the definition of Command object, the use of callback methods, and hierarchical management of commands. It also provides examples of starting HTTP and gRPC services via command line within the GoFrame framework, demonstrating how to add subcommands to commands and automatically generate help information.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="command line management"/>
+    <category term="gcmd"/>
+    <category term="Command object"/>
+    <category term="callback methods"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcmd-struct</id>
+    <title>Command - Structure</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcmd-struct"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcmd-struct.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Structured parameter processing for command line management through the GoFrame framework. Manage parent and child commands through object-oriented management, define standardized input parameter objects, and implement automatic data conversion and validation features for command lines. Using GoFrame&apos;s framework development tools, users can easily manage multiple command-line projects, support data reading from configurations, and improve project development efficiency and stability.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Command Line Management"/>
+    <category term="Structured Parameters"/>
+    <category term="Automatic Data Conversion"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcmd-tracing</id>
+    <title>Command - Tracing</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcmd-tracing"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcmd-tracing.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Using the command management component of the GoFrame framework for tracing. Through the OpenTelemetry specification, GoFrame can achieve cross-process tracing, which is especially suitable for processes that run temporarily. The example demonstrates how to call sub-processes from the main process and automatically pass link information.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Command Management"/>
+    <category term="Tracing"/>
+    <category term="OpenTelemetry"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/cli/fix</id>
+    <title>Compatibility Fix</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/cli/fix"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/cli/fix.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The compatibility fix command gf fix provided by the GoFrame framework helps solve backward compatibility issues during framework upgrades. This command has been available since version v2.3, and automatically updates local code to handle minor compatibility issues. It can be executed repeatedly to ensure no side effects.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="compatibility fix"/>
+    <category term="CLI usage"/>
+    <category term="code update"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components</id>
+    <title>Components Category</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">This document introduces the module list in the GoFrame framework, including core modules and community modules. Core modules are maintained by the gf main repository, simple and easy to use, while community modules are contributed by the community and stored under the gogf space. For detailed information, please refer to the source README file and related core module documentation.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Core Module"/>
+    <category term="Community Module"/>
+    <category term="gf Main Repository"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/encoding-gcompress</id>
+    <title>Compression</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/encoding-gcompress"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/encoding-gcompress.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Compression and decompression functionality for binary data, specifically the use of Zlib and GZip algorithms. Through the GoFrame framework, users can easily implement data compression and decompression. For specific implementations, please refer to the API documentation. This page provides detailed call examples and links to related technical documentation to help developers get started quickly.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="gcompress"/>
+    <category term="compression"/>
+    <category term="decompression"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/server-config</id>
+    <title>Configuration</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/server-config"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/server-config.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The WebServer configuration management of the GoFrame framework is very convenient, supporting configuration through configuration files, multiple configuration file formats, various configuration methods, and multiple configuration approaches. This allows for flexible and efficient service configuration management, providing developers with a simple and easy operational experience.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="WebServer"/>
+    <category term="Service Configuration"/>
+    <category term="Configuration Management"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/install-go/config-env</id>
+    <title>Configuration</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/install-go/config-env"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/install-go/config-env.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Configuration of the development environment under the GoFrame framework, mainly including the environment variable settings of Go language and tool configuration in Goland. It provides detailed instructions on how to set environment variables like GOROOT, GOPATH, and PATH, along with specific configuration steps for both *nix and Windows systems. Additionally, it introduces methods for integrating and configuring tools like go fmt, golangci-lint, goimports, and golint in Goland to help developers improve code quality and development efficiency.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Development Environment Configuration"/>
+    <category term="Go Environment Variables"/>
+    <category term="Golang"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcfg</id>
+    <title>Configuration</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcfg"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcfg.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The configuration management component gcfg of the GoFrame framework, which supports concurrent safe operations, provides a file system interface implementation, supports various configuration file formats such as yaml, toml, json, etc., and allows reading environment variables or command line arguments when configuration items are missing, with features such as automatic detection of configuration file hot updates and singleton management.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="gcfg"/>
+    <category term="Configuration Management"/>
+    <category term="File System Interface"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/os-gcfg</id>
+    <title>Configuration</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/os-gcfg"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/os-gcfg.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Use the gcfg module in the GoFrame framework for configuration management. The gcfg module supports flexible application and system configuration, helping developers to manage and organize configuration files more efficiently, ensuring the stability and flexibility of the application.</summary>
+    <category term="Documentation"/>
+    <category term="Configuration Management"/>
+    <category term="GoFrame"/>
+    <category term="gcfg module"/>
+    <category term="core components"/>
+    <category term="application configuration"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcfg-interface-adapter-content</id>
+    <title>Configuration - AdapterContent</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcfg-interface-adapter-content"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcfg-interface-adapter-content.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Use the AdapterContent interface in the GoFrame framework to manage configurations. Users can generate the corresponding Adapter interface object by providing specific configuration content, supporting multiple formats. Example code demonstrates how to use the g.Cfg singleton for file-based configuration management.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Configuration Management"/>
+    <category term="AdapterContent"/>
+    <category term="Configuration Content"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcfg-interface-adapter-file</id>
+    <title>Configuration - AdapterFile</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcfg-interface-adapter-file"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcfg-interface-adapter-file.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">In the GoFrame framework, configuration management is implemented primarily through AdapterFile for file-based configuration loading and reading. Users can conveniently use configuration management through the g.Cfg singleton object or create configuration management objects via the gcfg.NewWithAdapter method. Example code demonstrates how to implement and execute these configuration operations in Golang.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="configuration management"/>
+    <category term="AdapterFile"/>
+    <category term="g.Cfg object"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/server-config-file</id>
+    <title>Configuration - File</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/server-config-file"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/server-config-file.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Utilize the Server object of the GoFrame framework for service configuration, supporting configuration through a configuration file, including address, log settings, and upload limits, etc. It provides detailed explanations on how to obtain configurations for singleton objects, default values, and methods for multi-configuration management, helping users optimize service configuration strategies.</summary>
+    <category term="Documentation"/>
+    <category term="Service Configuration"/>
+    <category term="Configuration File"/>
+    <category term="GoFrame"/>
+    <category term="Server Object"/>
+    <category term="Singleton"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcfg-file</id>
+    <title>Configuration - File</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcfg-file"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcfg-file.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The gcfg component in the GoFrame framework supports multiple configuration file formats such as JSON, XML, YAML, etc., and offers flexible directory configuration and hierarchical access capabilities. It uses an interface-based design, allowing configuration items to be dynamically modified through environment variables and command line parameters. The unique caching mechanism and auto-detect update feature ensure configuration efficiency and real-time capability, making it an ideal choice for configuration management.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="gcfg"/>
+    <category term="configuration management"/>
+    <category term="file configuration"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/server-config-file-template</id>
+    <title>Configuration - File Template</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/server-config-file-template"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/server-config-file-template.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">A file template for GoFrame framework service configuration, detailing various configuration parameters such as address listening, TLS/HTTPS configuration, static service, Cookie and Sessions settings, log recording, etc., helping users better utilize and configure GoFrame HTTP Server.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame framework"/>
+    <category term="service configuration"/>
+    <category term="configuration file template"/>
+    <category term="ServerConfig"/>
+    <category term="HTTP Server"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcfg-interface</id>
+    <title>Configuration - Interface</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcfg-interface"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcfg-interface.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The interface design and high scalability of the gcfg component in the GoFrame framework. Through interface design, users can customize configuration retrieval methods, including the use of etcd, zookeeper, consul, kubernetes configmap, and apollo, meeting diverse configuration management needs. Detailed interface definition and implementation guidance provide you with flexibility in configuration functionality.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="configuration management"/>
+    <category term="interface design"/>
+    <category term="high scalability"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/server-config-funcs</id>
+    <title>Configuration - Methods</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/server-config-funcs"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/server-config-funcs.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">In the GoFrame framework, the server is configured using SetConfig and SetConfigWithMap methods, including the definition of the configuration object ServerConfig and specific configurations using the Server object. It is important to note that the configuration items cannot be modified after the Server executes Start to ensure concurrency safety.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Server Configuration"/>
+    <category term="SetConfig"/>
+    <category term="SetConfigWithMap"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcfg-funcs</id>
+    <title>Configuration - Methods</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcfg-funcs"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcfg-funcs.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Common methods in configuration management using the GoFrame framework, including how to obtain configuration data from environmental variables and command line, the Data method for acquiring and assembling configuration data, and the use of configuration adapters. Through example code, help developers better grasp the technical key points related to configuration management.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="Configuration Management"/>
+    <category term="GetWithEnv"/>
+    <category term="GetWithCmd"/>
+    <category term="MustGetWithCmd"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcfg-cfg</id>
+    <title>Configuration - Object</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcfg-cfg"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcfg-cfg.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Use the GoFrame framework for configuration management, acquiring configuration objects through the singleton pattern. With g.Cfg() and gcfg.Instance methods, it&apos;s easy to read global configurations like database connection info and template engine directory settings. Supports auto-searching and caching configuration files by file extension to enhance development efficiency.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="Configuration Management"/>
+    <category term="Global Configuration"/>
+    <category term="Singleton Pattern"/>
+    <category term="g.Cfg"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcfg-toml</id>
+    <title>Configuration - TOML</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcfg-toml"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcfg-toml.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The use of TOML format in the GoFrame framework, including its comparison with other file formats, basic syntax, numeric and BOOL value processing, date and time, arrays, tables, table arrays, etc., to help users better understand and apply TOML configuration management.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="TOML Configuration"/>
+    <category term="Configuration Management"/>
+    <category term="TOML Syntax"/>
+    <category term="Key-Value Pairs"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcfg-watcher</id>
+    <title>Configuration - Watcher Callback</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcfg-watcher"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcfg-watcher.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">WatcherAdapter is an interface in the gcfg package for implementing configuration file change monitoring functionality. When configuration files are modified, created, deleted, or have permission changes, registered watchers will be notified.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Configuration Management"/>
+    <category term="Interface Design"/>
+    <category term="High Extensibility"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gcfg-yaml</id>
+    <title>Configuration - YAML</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcfg-yaml"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcfg-yaml.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Configuration management using YAML format in the GoFrame framework. YAML is a data serialization format that is easy for humans to read and write and supports data structures like objects, arrays, and scalars. The article also provides examples of conversion between YAML and JavaScript to help readers better understand the application and implementation of YAML format.</summary>
+    <category term="Documentation"/>
+    <category term="Configuration Management"/>
+    <category term="YAML Format"/>
+    <category term="GoFrame"/>
+    <category term="Data Serialization"/>
+    <category term="Mapping"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/os-gctx</id>
+    <title>Context</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/os-gctx"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/os-gctx.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The basic concepts and common methods of the gctx component in the GoFrame framework. gctx is used to simplify trace tracing and context object management, facilitating process initialization and context operations. The main content includes how to create and obtain context objects that support trace tracing, as well as its application in processes and init packages. More detailed understanding of the actual application of gctx can be gained with example code and API documentation.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="gctx"/>
+    <category term="context management"/>
+    <category term="trace tracing"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/design/context-variable</id>
+    <title>Context Shared Variables</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/design/context-variable"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/design/context-variable.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Transmitting and managing shared variables in context flow using Context from the GoFrame framework. In Go network applications, especially in HTTP/RPC services, Context is a key tool for transmitting asynchronous IO control and context variables. Through the sharing of structured objects, this article demonstrates how to achieve variable transmission during the request process, ensuring consistency and flexibility of variables in the request chain.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Context"/>
+    <category term="Context Variables"/>
+    <category term="Shared Variables"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/cli/gen-ctrl</id>
+    <title>Controller Generating</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/cli/gen-ctrl"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/cli/gen-ctrl.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Generate API interface controllers and SDK code using GoFrame to help developers reduce repetitive code work, standardize API and controller code structure, and improve collaborative development efficiency. Additionally, it offers the functionality to generate HTTP SDK code for easy internal and external service calls. Code generation can be performed using command-line mode and automatic generation mode, and detailed command parameter instructions and usage examples are provided.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="API interface"/>
+    <category term="HTTP development"/>
+    <category term="GRPC"/>
+    <category term="controller generation"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/cookie</id>
+    <title>Cookie</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/cookie"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/cookie.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Use Cookie for session management in the GoFrame framework. Developers can easily get, set, and delete cookies through the ghttp.Request object. It also discusses obtaining and setting SessionId, handling cookie expiration, and simple methods to inherit and use session objects in controllers. These features provide powerful tools for web developers to manage user sessions, ensuring the flexibility and adaptability of web applications.</summary>
+    <category term="Documentation"/>
+    <category term="Cookie"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="ghttp"/>
+    <category term="SessionId"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core</id>
+    <title>Core Components 🔥</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-01-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Core components are an essential part of the GoFrame framework, providing fundamental development tools and system architecture support, laying a solid and reliable foundation for application development. This document introduces the core components and their application within the GoFrame framework, helping developers better understand and utilize these components.</summary>
+    <category term="Documentation"/>
+    <category term="GoFrame"/>
+    <category term="core components"/>
+    <category term="GoFrame framework"/>
+    <category term="framework composition"/>
+    <category term="software development"/>
+  </entry>
+</feed>

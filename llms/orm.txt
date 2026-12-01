@@ -1,0 +1,8 @@
+# GoFrame — Database ORM (gdb)
+
+> Database configuration, chaining queries, transactions, associations, sharding, soft delete, hooks, and performance tuning
+> Site Home: https://goframe.org/en
+> LLMs Index: https://goframe.org/en/llms.txt
+> Docs Version: 2.9.x
+> Document Count: 0
+

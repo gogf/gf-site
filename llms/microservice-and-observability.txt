@@ -1,0 +1,8 @@
+# GoFrame — Microservices & OpenTelemetry Observability
+
+> gRPC microservices (grpcx), service discovery, load balancing, and OpenTelemetry tracing, metrics, and logging
+> Site Home: https://goframe.org/en
+> LLMs Index: https://goframe.org/en/llms.txt
+> Docs Version: 2.9.x
+> Document Count: 0
+

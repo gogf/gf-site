@@ -1,0 +1,8 @@
+# GoFrame — Quick Start, Project Scaffold & AI Coding
+
+> Framework preface, installation, Hello World, project scaffolding, and GoFrame Agent Skills guide
+> Site Home: https://goframe.org/en
+> LLMs Index: https://goframe.org/en/llms.txt
+> Docs Version: 2.9.x
+> Document Count: 0
+

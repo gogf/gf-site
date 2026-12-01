@@ -1,0 +1,8 @@
+# GoFrame — Core Components (g, Config, Logging, Validation, Error, Cache & View)
+
+> Object manager (g), config (gcfg), logging (glog), validation (gvalid), error handling (gerror), type conversion (gconv), cache, view engine, CLI commands, and i18n
+> Site Home: https://goframe.org/en
+> LLMs Index: https://goframe.org/en/llms.txt
+> Docs Version: 2.9.x
+> Document Count: 0
+

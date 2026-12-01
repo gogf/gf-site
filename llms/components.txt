@@ -1,0 +1,8 @@
+# GoFrame — Utility Components Library (Containers, OS, Encoding, Network, Redis & Crypto)
+
+> Concurrency-safe containers, OS/file/cron utilities, JSON/YAML/XML codecs, gredis, TCP/UDP networking, cryptography, and testing utilities
+> Site Home: https://goframe.org/en
+> LLMs Index: https://goframe.org/en/llms.txt
+> Docs Version: 2.9.x
+> Document Count: 0
+
