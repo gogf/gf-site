@@ -3,10 +3,26 @@
   <id>https://goframe.org/en/</id>
   <title>GoFrame Documentation</title>
   <subtitle>GoFrame is a modular, high-performance, enterprise-grade Go application framework offering comprehensive engineering conventions, core components (ORM, Web Server, Microservices, OpenTelemetry Observability, CLI codegen), and standalone utility libraries.</subtitle>
-  <updated>2026-11-30T00:00:00+08:00</updated>
+  <updated>2026-12-01T00:00:00+08:00</updated>
   <link rel="self" type="application/atom+xml" href="https://goframe.org/en/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://goframe.org/en/"/>
   <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+  <entry>
+    <id>https://goframe.org/release/v2.10.6</id>
+    <title>v2.10.6 2026-11-27</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/release/v2.10.6"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/release/v2.10.6.md"/>
+    <published>2026-12-01T00:00:00+08:00</published>
+    <updated>2026-12-01T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame v2.10.6 release notes, adding the AutoDecodingBodyDisabled option for ghttp.Server and a server-side timeout for unary grpcx requests, hardening zip extraction against path traversal and anchoring static file and path searches to their roots, fixing gdb partition queries, gtime DST offsets and timestamp overflow, gcron infinite loops, and more, plus a large batch of unit tests and modernization refactors.</summary>
+    <category term="Release Notes"/>
+    <category term="GoFrame"/>
+    <category term="v2.10.6"/>
+    <category term="Version Release"/>
+    <category term="ghttp"/>
+    <category term="gdb"/>
+  </entry>
   <entry>
     <id>https://goframe.org/articles/goframe-geo-ai-agent-guide</id>
     <title>GoFrame Official Website Now Supports GEO: Faster, Cleaner, and More Accurate Documentation for AI Agents</title>
@@ -903,21 +919,6 @@
     <category term="server"/>
     <category term="rate limit"/>
     <category term="middleware"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/examples/grpc/rawgrpc</id>
-    <title>Raw gRPC Example</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/examples/grpc/rawgrpc"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/examples/grpc/rawgrpc.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates raw gRPC implementation in GoFrame without framework abstractions for maximum control and flexibility. This example showcases how to create gRPC servers and clients using raw gRPC libraries directly, use protocol buffers without additional wrappers, implement service handlers with direct gRPC API access, make low-level RPC calls with full control, handle streaming RPCs and advanced patterns, and integrate with GoFrame components selectively. Features include direct gRPC server and client creation, unabstracted protocol buffer usage, manual connection management, custom interceptors and middleware, streaming support (unary, client-streaming, server-streaming, bidirectional), and production-ready error handling. Perfect for advanced users requiring fine-grained control, implementing custom gRPC patterns, optimizing performance-critical applications, and integrating third-party gRPC libraries.</summary>
-    <category term="Examples"/>
-    <category term="grpc"/>
-    <category term="raw"/>
-    <category term="implementation"/>
     <category term="goframe"/>
   </entry>
 </feed>

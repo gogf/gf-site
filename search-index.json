@@ -75,7 +75,7 @@
         "description": "GoFrame architecture & engineering design, gf CLI codegen/build tools (gen dao/service/ctrl/pb), deployment, environment setup, and FAQ",
         "url": "https://goframe.org/en/llms/design-cli-and-ops.txt",
         "docCount": 47,
-        "bytes": 283462
+        "bytes": 283443
       },
       {
         "id": "examples",
@@ -90,12 +90,12 @@
         "title": "Tutorials, Community Articles & Release Notes",
         "description": "StarBook & ProximaBook hands-on tutorials, community engineering articles, and GoFrame / Go release notes",
         "url": "https://goframe.org/en/llms/tutorials-and-community.txt",
-        "docCount": 143,
-        "bytes": 912293
+        "docCount": 144,
+        "bytes": 922183
       }
     ],
-    "generatedAt": "2026-12-01T06:43:44.222Z",
-    "totalDocuments": 732
+    "generatedAt": "2026-12-01T06:59:22.965Z",
+    "totalDocuments": 733
   },
   "documents": [
     {
@@ -5216,7 +5216,7 @@
       "locale": "en",
       "version": "2.10.x(Latest)",
       "title": "Docs Changelog",
-      "description": "- 11-30 17 add GEO support documentation and related images for improved AI integration",
+      "description": "- 12-01 14 add v2.10.6 release notes (#335)",
       "url": "https://goframe.org/docs/changelog",
       "markdownUrl": "https://goframe.org/docs/changelog.md",
       "section": "Documentation",
@@ -5228,8 +5228,8 @@
       "headings": [],
       "publishedAt": null,
       "updatedAt": null,
-      "charCount": 6473,
-      "estimatedTokens": 1688,
+      "charCount": 6466,
+      "estimatedTokens": 1684,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -44473,6 +44473,952 @@
       "isCategoryIndex": false
     },
     {
+      "id": "release/v2.1.0",
+      "slug": "/release/v2.1.0",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "v2.1 2022-06-22",
+      "description": "The GoFrame v2.1 release introduces several practical business features, including improvements to the database and network components, supporting more flexible SQL condition combinations and custom hook event handling. Service registration, load balancing, and system component functionalities are enhanced. Memory usage optimization and improved service discovery logic.",
+      "url": "https://goframe.org/release/v2.1.0",
+      "markdownUrl": "https://goframe.org/release/v2.1.0.md",
+      "section": "Release Notes",
+      "categoryPath": [
+        "Release Notes"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "Version Update",
+        "Feature Improvement",
+        "Bug Fix",
+        "Database Component",
+        "Service Registration",
+        "Load Balancing",
+        "Network Component",
+        "System Component",
+        "Encoding Support"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "new-features",
+          "text": "New Features"
+        },
+        {
+          "level": 2,
+          "id": "major-improvements",
+          "text": "Major Improvements"
+        },
+        {
+          "level": 3,
+          "id": "community-components",
+          "text": "Community Components"
+        },
+        {
+          "level": 3,
+          "id": "registration-discovery",
+          "text": "Registration Discovery"
+        },
+        {
+          "level": 3,
+          "id": "load-balancing",
+          "text": "Load Balancing"
+        },
+        {
+          "level": 3,
+          "id": "network-components",
+          "text": "Network Components"
+        },
+        {
+          "level": 3,
+          "id": "system-components",
+          "text": "System Components"
+        },
+        {
+          "level": 3,
+          "id": "container-components",
+          "text": "Container Components"
+        },
+        {
+          "level": 3,
+          "id": "database-components",
+          "text": "Database Components"
+        },
+        {
+          "level": 3,
+          "id": "encoding-components",
+          "text": "Encoding Components"
+        },
+        {
+          "level": 3,
+          "id": "text-processing",
+          "text": "Text Processing"
+        },
+        {
+          "level": 3,
+          "id": "error-handling",
+          "text": "Error Handling"
+        },
+        {
+          "level": 3,
+          "id": "utility-methods",
+          "text": "Utility Methods"
+        },
+        {
+          "level": 2,
+          "id": "development-tools",
+          "text": "Development Tools"
+        },
+        {
+          "level": 2,
+          "id": "incompatibilities",
+          "text": "Incompatibilities"
+        }
+      ],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2025-12-09",
+      "charCount": 9253,
+      "estimatedTokens": 2279,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.0.0",
+      "slug": "/release/v2.0.0",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "v2.0 2022-03-09",
+      "description": "The GoFrame v2.0 version is released, enhancing engineering design and full link tracing capabilities, and providing strictly regulated naming and parameter passing methods. New features include comprehensive error code support and component interfacing design, improving scalability and development efficiency. Meanwhile, significant improvements have been made to the ORM and logging components, making the framework more user-friendly.",
+      "url": "https://goframe.org/release/v2.0.0",
+      "markdownUrl": "https://goframe.org/release/v2.0.0.md",
+      "section": "Release Notes",
+      "categoryPath": [
+        "Release Notes"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "GoFrame Framework",
+        "v2.0 Release",
+        "Full Link Tracing",
+        "ORM Improvements",
+        "Component Interfacing",
+        "New Features",
+        "Development Efficiency",
+        "Error Stack",
+        "Interface Design"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "1-important-features",
+          "text": "1. Important Features"
+        },
+        {
+          "level": 3,
+          "id": "1-new-engineering-design",
+          "text": "1. New Engineering Design"
+        },
+        {
+          "level": 3,
+          "id": "2-full-link-tracing-features",
+          "text": "2. Full Link Tracing Features"
+        },
+        {
+          "level": 3,
+          "id": "3-standardized-route-registration-features",
+          "text": "3. Standardized Route Registration Features"
+        },
+        {
+          "level": 3,
+          "id": "4-full-error-stack-feature",
+          "text": "4. Full Error Stack Feature"
+        },
+        {
+          "level": 3,
+          "id": "5-new-error-code-feature",
+          "text": "5. New Error Code Feature"
+        },
+        {
+          "level": 3,
+          "id": "6-component-interface-design",
+          "text": "6. Component Interface Design"
+        },
+        {
+          "level": 3,
+          "id": "7-support-for-generic-framework",
+          "text": "7. Support for Generic Framework"
+        },
+        {
+          "level": 3,
+          "id": "8-plenty-of-orm-improvements",
+          "text": "8. Plenty of ORM Improvements"
+        },
+        {
+          "level": 3,
+          "id": "9-other-important-improvements",
+          "text": "9. Other Important Improvements"
+        },
+        {
+          "level": 2,
+          "id": "2-function-improvements",
+          "text": "2. Function Improvements"
+        },
+        {
+          "level": 3,
+          "id": "1-data-components",
+          "text": "1. Data Components"
+        },
+        {
+          "level": 3,
+          "id": "2-network-components",
+          "text": "2. Network Components"
+        },
+        {
+          "level": 3,
+          "id": "3-system-components",
+          "text": "3. System Components"
+        },
+        {
+          "level": 3,
+          "id": "4-error-handling",
+          "text": "4. Error Handling"
+        },
+        {
+          "level": 3,
+          "id": "5-other-components",
+          "text": "5. Other Components"
+        },
+        {
+          "level": 2,
+          "id": "3-cli-toolchain",
+          "text": "3. CLI Toolchain"
+        }
+      ],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2024-12-17",
+      "charCount": 20694,
+      "estimatedTokens": 5105,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.10.6",
+      "slug": "/release/v2.10.6",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "v2.10.6 2026-11-27",
+      "description": "GoFrame v2.10.6 release notes, adding the AutoDecodingBodyDisabled option for ghttp.Server and a server-side timeout for unary grpcx requests, hardening zip extraction against path traversal and anchoring static file and path searches to their roots, fixing gdb partition queries, gtime DST offsets and timestamp overflow, gcron infinite loops, and more, plus a large batch of unit tests and modernization refactors.",
+      "url": "https://goframe.org/release/v2.10.6",
+      "markdownUrl": "https://goframe.org/release/v2.10.6.md",
+      "section": "Release Notes",
+      "categoryPath": [
+        "Release Notes",
+        "v2.10.x"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "v2.10.6",
+        "Version Release",
+        "ghttp",
+        "gdb",
+        "gcompress",
+        "gfile",
+        "gspath",
+        "gtime",
+        "garray",
+        "gstr",
+        "grpcx",
+        "Bug Fixes",
+        "Security",
+        "Unit Tests",
+        "Refactor"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "goframe-v2106-released-a-request-body-auto-decoding-switch-and-grpcx-server-timeouts-hardened-extraction-and-static-file-serving-and-fixes-across-gdb-gtime-gcompress-and-more",
+          "text": "GoFrame v2.10.6 Released: a Request Body Auto-Decoding Switch and grpcx Server Timeouts, Hardened Extraction and Static File Serving, and Fixes Across gdb, gtime, gcompress and More"
+        },
+        {
+          "level": 2,
+          "id": "new-features",
+          "text": "New Features"
+        },
+        {
+          "level": 3,
+          "id": "http-server-netghttp",
+          "text": "HTTP server net/ghttp"
+        },
+        {
+          "level": 3,
+          "id": "rpc-server-contribrpcgrpcx",
+          "text": "RPC server contrib/rpc/grpcx"
+        },
+        {
+          "level": 2,
+          "id": "bug-fixes",
+          "text": "Bug Fixes"
+        },
+        {
+          "level": 3,
+          "id": "http-server-netghttp-1",
+          "text": "HTTP server net/ghttp"
+        },
+        {
+          "level": 3,
+          "id": "http-client-netgclient",
+          "text": "HTTP client net/gclient"
+        },
+        {
+          "level": 3,
+          "id": "compression-encodinggcompress",
+          "text": "Compression encoding/gcompress"
+        },
+        {
+          "level": 3,
+          "id": "json-encodinggjson",
+          "text": "JSON encoding/gjson"
+        },
+        {
+          "level": 3,
+          "id": "other-encoding-components",
+          "text": "Other encoding components"
+        },
+        {
+          "level": 3,
+          "id": "orm-databasegdb",
+          "text": "ORM database/gdb"
+        },
+        {
+          "level": 3,
+          "id": "time-osgtime",
+          "text": "Time os/gtime"
+        },
+        {
+          "level": 3,
+          "id": "cron-osgcron",
+          "text": "Cron os/gcron"
+        },
+        {
+          "level": 3,
+          "id": "files-and-paths-osgfile-osgspath",
+          "text": "Files and paths os/gfile, os/gspath"
+        },
+        {
+          "level": 3,
+          "id": "network-helpers-netgipv4-netgtrace",
+          "text": "Network helpers net/gipv4, net/gtrace"
+        },
+        {
+          "level": 3,
+          "id": "utilities-utilgutil",
+          "text": "Utilities util/gutil"
+        },
+        {
+          "level": 3,
+          "id": "strings-textgstr",
+          "text": "Strings text/gstr"
+        },
+        {
+          "level": 3,
+          "id": "array-containergarray",
+          "text": "Array container/garray"
+        },
+        {
+          "level": 3,
+          "id": "cli-cmdgf",
+          "text": "CLI cmd/gf"
+        },
+        {
+          "level": 3,
+          "id": "contrib-contribrpcgrpcx",
+          "text": "Contrib contrib/rpc/grpcx"
+        },
+        {
+          "level": 2,
+          "id": "refactor",
+          "text": "Refactor"
+        },
+        {
+          "level": 2,
+          "id": "tests--quality",
+          "text": "Tests & Quality"
+        },
+        {
+          "level": 2,
+          "id": "ci--dependencies",
+          "text": "CI & Dependencies"
+        },
+        {
+          "level": 2,
+          "id": "documentation",
+          "text": "Documentation"
+        },
+        {
+          "level": 2,
+          "id": "new-contributors",
+          "text": "New Contributors"
+        },
+        {
+          "level": 2,
+          "id": "upgrade-guide",
+          "text": "Upgrade Guide"
+        }
+      ],
+      "publishedAt": "2026-12-01",
+      "updatedAt": "2026-12-01",
+      "charCount": 9380,
+      "estimatedTokens": 2348,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.10.5",
+      "slug": "/release/v2.10.5",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "v2.10.5 2026-11-20",
+      "description": "GoFrame v2.10.5 release notes, upgrading OpenTelemetry to v1.45.0 and Go to 1.25, adding a slog forwarding handler, and fixing issues in net/ghttp, database/gdb, util/gconv, os/glog, text/gstr, os/gtime, os/gcache, os/gsession and container/gtree, plus ORM batch scans and gconv performance improvements.",
+      "url": "https://goframe.org/release/v2.10.5",
+      "markdownUrl": "https://goframe.org/release/v2.10.5.md",
+      "section": "Release Notes",
+      "categoryPath": [
+        "Release Notes",
+        "v2.10.x"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "v2.10.5",
+        "Version Release",
+        "OpenTelemetry",
+        "slog",
+        "Go 1.25",
+        "loong64",
+        "glog",
+        "gdb",
+        "ghttp",
+        "gconv",
+        "Bug Fixes",
+        "Performance"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "goframe-v2105-released-go-125-and-opentelemetry-v145-upgrades-a-slog-handler-and-fixes-across-ghttp-gdb-gconv-and-more",
+          "text": "GoFrame v2.10.5 Released: Go 1.25 and OpenTelemetry v1.45 Upgrades, a slog Handler, and Fixes Across ghttp, gdb, gconv and More"
+        },
+        {
+          "level": 2,
+          "id": "new-features",
+          "text": "New Features"
+        },
+        {
+          "level": 3,
+          "id": "dependency-upgrades",
+          "text": "Dependency upgrades"
+        },
+        {
+          "level": 3,
+          "id": "logging-osglog",
+          "text": "Logging os/glog"
+        },
+        {
+          "level": 2,
+          "id": "bug-fixes",
+          "text": "Bug Fixes"
+        },
+        {
+          "level": 3,
+          "id": "http-server-netghttp",
+          "text": "HTTP server net/ghttp"
+        },
+        {
+          "level": 3,
+          "id": "orm-databasegdb",
+          "text": "ORM database/gdb"
+        },
+        {
+          "level": 3,
+          "id": "system-os",
+          "text": "System os"
+        },
+        {
+          "level": 3,
+          "id": "cli-cmdgf",
+          "text": "CLI cmd/gf"
+        },
+        {
+          "level": 3,
+          "id": "other-modules",
+          "text": "Other modules"
+        },
+        {
+          "level": 2,
+          "id": "performance",
+          "text": "Performance"
+        },
+        {
+          "level": 2,
+          "id": "refactor",
+          "text": "Refactor"
+        },
+        {
+          "level": 2,
+          "id": "ci--dependencies",
+          "text": "CI & Dependencies"
+        },
+        {
+          "level": 2,
+          "id": "new-contributors",
+          "text": "New Contributors"
+        },
+        {
+          "level": 2,
+          "id": "upgrade-guide",
+          "text": "Upgrade Guide"
+        }
+      ],
+      "publishedAt": "2026-11-20",
+      "updatedAt": "2026-11-20",
+      "charCount": 7526,
+      "estimatedTokens": 1893,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.10.4",
+      "slug": "/release/v2.10.4",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "v2.10.4 2026-10-28",
+      "description": "GoFrame v2.10.4 release notes, featuring JSON array request bodies and HTTP header constants, extensive fixes across Dameng, GaussDB, Oracle, MSSQL, PgSQL, SQLite and ClickHouse drivers, plus bug fixes and performance improvements in ORM, HTTP server, config, cache and process modules.",
+      "url": "https://goframe.org/release/v2.10.4",
+      "markdownUrl": "https://goframe.org/release/v2.10.4.md",
+      "section": "Release Notes",
+      "categoryPath": [
+        "Release Notes",
+        "v2.10.x"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "v2.10.4",
+        "Version Release",
+        "JSON Array Body",
+        "HTTP Header Constants",
+        "Database Drivers",
+        "Dameng",
+        "GaussDB",
+        "Oracle",
+        "SQLite",
+        "Bug Fixes",
+        "Performance"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "goframe-v2104-released-json-array-bodies-and-http-header-constants-with-comprehensive-fixes-across-dm-gaussdb-oracle-and-mssql-drivers",
+          "text": "GoFrame v2.10.4 Released: JSON Array Bodies and HTTP Header Constants, with Comprehensive Fixes Across DM, GaussDB, Oracle and MSSQL Drivers"
+        },
+        {
+          "level": 2,
+          "id": "new-features",
+          "text": "New Features"
+        },
+        {
+          "level": 3,
+          "id": "cli--agents",
+          "text": "CLI / Agents"
+        },
+        {
+          "level": 3,
+          "id": "http-server-netghttp--openapi-netgoai",
+          "text": "HTTP server net/ghttp / OpenAPI net/goai"
+        },
+        {
+          "level": 2,
+          "id": "bug-fixes",
+          "text": "Bug Fixes"
+        },
+        {
+          "level": 3,
+          "id": "database-drivers-contribdrivers",
+          "text": "Database drivers contrib/drivers"
+        },
+        {
+          "level": 3,
+          "id": "registry--config-center-contrib",
+          "text": "Registry & config center contrib"
+        },
+        {
+          "level": 3,
+          "id": "orm-databasegdb",
+          "text": "ORM database/gdb"
+        },
+        {
+          "level": 3,
+          "id": "http-server-netghttp--client-netgclient",
+          "text": "HTTP server net/ghttp / client net/gclient"
+        },
+        {
+          "level": 3,
+          "id": "other-modules",
+          "text": "Other modules"
+        },
+        {
+          "level": 2,
+          "id": "performance",
+          "text": "Performance"
+        },
+        {
+          "level": 2,
+          "id": "refactor",
+          "text": "Refactor"
+        },
+        {
+          "level": 2,
+          "id": "tests",
+          "text": "Tests"
+        },
+        {
+          "level": 2,
+          "id": "new-contributors",
+          "text": "New Contributors"
+        },
+        {
+          "level": 2,
+          "id": "upgrade-guide",
+          "text": "Upgrade Guide"
+        }
+      ],
+      "publishedAt": "2026-11-20",
+      "updatedAt": "2026-11-20",
+      "charCount": 9898,
+      "estimatedTokens": 2507,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.10.3",
+      "slug": "/release/v2.10.3",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "v2.10.3 2026-08-26",
+      "description": "GoFrame v2.10.3 release notes, covering DM DAO generation, MSSQL UUID, dynamic goroutine pool resizing, red-black tree node popping, loong64 support, and bug fixes across net/ghttp, gclient, net/goai, gvalid, gconv, gcfg, glog, ghash, gmap, gdb, and Nacos.",
+      "url": "https://goframe.org/release/v2.10.3",
+      "markdownUrl": "https://goframe.org/release/v2.10.3.md",
+      "section": "Release Notes",
+      "categoryPath": [
+        "Release Notes",
+        "v2.10.x"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "v2.10.3",
+        "Version Release",
+        "DM Database",
+        "MSSQL UUID",
+        "goroutine pool",
+        "red-black tree",
+        "loong64",
+        "Bug Fixes"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "goframe-v2103-released-dm-dao-generation-mssql-uuid-dynamic-pool-resizing-red-black-tree-node-popping-and-loong64-support",
+          "text": "GoFrame v2.10.3 Released: DM DAO Generation, MSSQL UUID, Dynamic Pool Resizing, Red-Black Tree Node Popping and loong64 Support"
+        },
+        {
+          "level": 2,
+          "id": "new-features",
+          "text": "New Features"
+        },
+        {
+          "level": 3,
+          "id": "cli-gf-gen-dao-supports-dameng-database",
+          "text": "CLI: gf gen dao supports Dameng database"
+        },
+        {
+          "level": 3,
+          "id": "mssql-uniqueidentifier-maps-to-uuiduuid",
+          "text": "MSSQL: uniqueidentifier maps to uuid.UUID"
+        },
+        {
+          "level": 3,
+          "id": "goroutine-pool-dynamic-limit--cap-adjustment",
+          "text": "Goroutine pool: dynamic limit / cap adjustment"
+        },
+        {
+          "level": 3,
+          "id": "red-black-tree-pop-left--right-nodes",
+          "text": "Red-black tree: pop left / right nodes"
+        },
+        {
+          "level": 3,
+          "id": "architecture-loong64-support",
+          "text": "Architecture: loong64 support"
+        },
+        {
+          "level": 2,
+          "id": "bug-fixes",
+          "text": "Bug Fixes"
+        },
+        {
+          "level": 3,
+          "id": "http-server-netghttp",
+          "text": "HTTP server net/ghttp"
+        },
+        {
+          "level": 3,
+          "id": "http-client-gclient",
+          "text": "HTTP client gclient"
+        },
+        {
+          "level": 3,
+          "id": "openapi-netgoai",
+          "text": "OpenAPI net/goai"
+        },
+        {
+          "level": 3,
+          "id": "validation-utilgvalid",
+          "text": "Validation util/gvalid"
+        },
+        {
+          "level": 3,
+          "id": "type-conversion-utilgconv",
+          "text": "Type conversion util/gconv"
+        },
+        {
+          "level": 3,
+          "id": "configuration-osgcfg",
+          "text": "Configuration os/gcfg"
+        },
+        {
+          "level": 3,
+          "id": "logging-osglog",
+          "text": "Logging os/glog"
+        },
+        {
+          "level": 3,
+          "id": "hashing-encodingghash",
+          "text": "Hashing encoding/ghash"
+        },
+        {
+          "level": 3,
+          "id": "container-containergmap",
+          "text": "Container container/gmap"
+        },
+        {
+          "level": 3,
+          "id": "orm-databasegdb",
+          "text": "ORM database/gdb"
+        },
+        {
+          "level": 3,
+          "id": "nacos",
+          "text": "Nacos"
+        },
+        {
+          "level": 3,
+          "id": "cli-cmdgf",
+          "text": "CLI cmd/gf"
+        },
+        {
+          "level": 2,
+          "id": "tests",
+          "text": "Tests"
+        },
+        {
+          "level": 2,
+          "id": "new-contributors",
+          "text": "New Contributors"
+        },
+        {
+          "level": 2,
+          "id": "upgrade-guide",
+          "text": "Upgrade Guide"
+        }
+      ],
+      "publishedAt": "2026-11-20",
+      "updatedAt": "2026-11-20",
+      "charCount": 6113,
+      "estimatedTokens": 1489,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.10.2",
+      "slug": "/release/v2.10.2",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "v2.10.2 2026-05-14",
+      "description": "GoFrame v2.10.2 release notes, including a CLI version update and a cmd/gf code structure refactor for better readability and maintainability.",
+      "url": "https://goframe.org/release/v2.10.2",
+      "markdownUrl": "https://goframe.org/release/v2.10.2.md",
+      "section": "Release Notes",
+      "categoryPath": [
+        "Release Notes",
+        "v2.10.x"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "v2.10.2",
+        "Version Release",
+        "CLI",
+        "Code Structure",
+        "Bug Fixes"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "goframe-v2102-released-cli-version-update-and-cmdgf-code-structure-refactor",
+          "text": "GoFrame v2.10.2 Released: CLI Version Update and cmd/gf Code Structure Refactor"
+        },
+        {
+          "level": 2,
+          "id": "bug-fixes",
+          "text": "Bug Fixes"
+        },
+        {
+          "level": 2,
+          "id": "refactor",
+          "text": "Refactor"
+        },
+        {
+          "level": 2,
+          "id": "upgrade-guide",
+          "text": "Upgrade Guide"
+        }
+      ],
+      "publishedAt": "2026-11-20",
+      "updatedAt": "2026-11-20",
+      "charCount": 1083,
+      "estimatedTokens": 270,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.10.1",
+      "slug": "/release/v2.10.1",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "v2.10.1 2026-05-14",
+      "description": "GoFrame v2.10.1 release notes, adding automatic i18n file decoding and loading, config GetEffective and SHA512, fixing etcd registry, ORM and PgSQL driver issues, and greatly expanding test coverage for MySQL, MariaDB, PgSQL and GaussDB drivers.",
+      "url": "https://goframe.org/release/v2.10.1",
+      "markdownUrl": "https://goframe.org/release/v2.10.1.md",
+      "section": "Release Notes",
+      "categoryPath": [
+        "Release Notes",
+        "v2.10.x"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "v2.10.1",
+        "Version Release",
+        "i18n",
+        "GetEffective",
+        "SHA512",
+        "etcd",
+        "PgSQL",
+        "bytea",
+        "Test Coverage",
+        "Bug Fixes"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "goframe-v2101-released-automatic-i18n-loading-config-geteffective-sha512-and-database-fixes",
+          "text": "GoFrame v2.10.1 Released: Automatic i18n Loading, Config GetEffective, SHA512 and Database Fixes"
+        },
+        {
+          "level": 2,
+          "id": "new-features",
+          "text": "New Features"
+        },
+        {
+          "level": 3,
+          "id": "i18n-i18ngi18n",
+          "text": "i18n i18n/gi18n"
+        },
+        {
+          "level": 3,
+          "id": "configuration-osgcfg",
+          "text": "Configuration os/gcfg"
+        },
+        {
+          "level": 3,
+          "id": "crypto-gcryptogsha512",
+          "text": "Crypto gcrypto/gsha512"
+        },
+        {
+          "level": 3,
+          "id": "cli-cmdgf",
+          "text": "CLI cmd/gf"
+        },
+        {
+          "level": 2,
+          "id": "bug-fixes",
+          "text": "Bug Fixes"
+        },
+        {
+          "level": 3,
+          "id": "registry-contribregistry",
+          "text": "Registry contrib/registry"
+        },
+        {
+          "level": 3,
+          "id": "orm-databasegdb",
+          "text": "ORM database/gdb"
+        },
+        {
+          "level": 3,
+          "id": "other-modules",
+          "text": "Other Modules"
+        },
+        {
+          "level": 2,
+          "id": "refactor--chore",
+          "text": "Refactor & Chore"
+        },
+        {
+          "level": 2,
+          "id": "tests",
+          "text": "Tests"
+        },
+        {
+          "level": 2,
+          "id": "new-contributors",
+          "text": "New Contributors"
+        },
+        {
+          "level": 2,
+          "id": "upgrade-guide",
+          "text": "Upgrade Guide"
+        }
+      ],
+      "publishedAt": "2026-11-20",
+      "updatedAt": "2026-11-20",
+      "charCount": 5901,
+      "estimatedTokens": 1485,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
       "id": "release/v2.9.0",
       "slug": "/release/v2.9.0",
       "type": "doc",
@@ -45072,779 +46018,6 @@
       "updatedAt": "2024-11-25",
       "charCount": 11798,
       "estimatedTokens": 2904,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.1.0",
-      "slug": "/release/v2.1.0",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "v2.1 2022-06-22",
-      "description": "The GoFrame v2.1 release introduces several practical business features, including improvements to the database and network components, supporting more flexible SQL condition combinations and custom hook event handling. Service registration, load balancing, and system component functionalities are enhanced. Memory usage optimization and improved service discovery logic.",
-      "url": "https://goframe.org/release/v2.1.0",
-      "markdownUrl": "https://goframe.org/release/v2.1.0.md",
-      "section": "Release Notes",
-      "categoryPath": [
-        "Release Notes"
-      ],
-      "topicBundle": "tutorials-and-community",
-      "keywords": [
-        "GoFrame",
-        "Version Update",
-        "Feature Improvement",
-        "Bug Fix",
-        "Database Component",
-        "Service Registration",
-        "Load Balancing",
-        "Network Component",
-        "System Component",
-        "Encoding Support"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "new-features",
-          "text": "New Features"
-        },
-        {
-          "level": 2,
-          "id": "major-improvements",
-          "text": "Major Improvements"
-        },
-        {
-          "level": 3,
-          "id": "community-components",
-          "text": "Community Components"
-        },
-        {
-          "level": 3,
-          "id": "registration-discovery",
-          "text": "Registration Discovery"
-        },
-        {
-          "level": 3,
-          "id": "load-balancing",
-          "text": "Load Balancing"
-        },
-        {
-          "level": 3,
-          "id": "network-components",
-          "text": "Network Components"
-        },
-        {
-          "level": 3,
-          "id": "system-components",
-          "text": "System Components"
-        },
-        {
-          "level": 3,
-          "id": "container-components",
-          "text": "Container Components"
-        },
-        {
-          "level": 3,
-          "id": "database-components",
-          "text": "Database Components"
-        },
-        {
-          "level": 3,
-          "id": "encoding-components",
-          "text": "Encoding Components"
-        },
-        {
-          "level": 3,
-          "id": "text-processing",
-          "text": "Text Processing"
-        },
-        {
-          "level": 3,
-          "id": "error-handling",
-          "text": "Error Handling"
-        },
-        {
-          "level": 3,
-          "id": "utility-methods",
-          "text": "Utility Methods"
-        },
-        {
-          "level": 2,
-          "id": "development-tools",
-          "text": "Development Tools"
-        },
-        {
-          "level": 2,
-          "id": "incompatibilities",
-          "text": "Incompatibilities"
-        }
-      ],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2025-12-09",
-      "charCount": 9253,
-      "estimatedTokens": 2279,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.0.0",
-      "slug": "/release/v2.0.0",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "v2.0 2022-03-09",
-      "description": "The GoFrame v2.0 version is released, enhancing engineering design and full link tracing capabilities, and providing strictly regulated naming and parameter passing methods. New features include comprehensive error code support and component interfacing design, improving scalability and development efficiency. Meanwhile, significant improvements have been made to the ORM and logging components, making the framework more user-friendly.",
-      "url": "https://goframe.org/release/v2.0.0",
-      "markdownUrl": "https://goframe.org/release/v2.0.0.md",
-      "section": "Release Notes",
-      "categoryPath": [
-        "Release Notes"
-      ],
-      "topicBundle": "tutorials-and-community",
-      "keywords": [
-        "GoFrame",
-        "GoFrame Framework",
-        "v2.0 Release",
-        "Full Link Tracing",
-        "ORM Improvements",
-        "Component Interfacing",
-        "New Features",
-        "Development Efficiency",
-        "Error Stack",
-        "Interface Design"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "1-important-features",
-          "text": "1. Important Features"
-        },
-        {
-          "level": 3,
-          "id": "1-new-engineering-design",
-          "text": "1. New Engineering Design"
-        },
-        {
-          "level": 3,
-          "id": "2-full-link-tracing-features",
-          "text": "2. Full Link Tracing Features"
-        },
-        {
-          "level": 3,
-          "id": "3-standardized-route-registration-features",
-          "text": "3. Standardized Route Registration Features"
-        },
-        {
-          "level": 3,
-          "id": "4-full-error-stack-feature",
-          "text": "4. Full Error Stack Feature"
-        },
-        {
-          "level": 3,
-          "id": "5-new-error-code-feature",
-          "text": "5. New Error Code Feature"
-        },
-        {
-          "level": 3,
-          "id": "6-component-interface-design",
-          "text": "6. Component Interface Design"
-        },
-        {
-          "level": 3,
-          "id": "7-support-for-generic-framework",
-          "text": "7. Support for Generic Framework"
-        },
-        {
-          "level": 3,
-          "id": "8-plenty-of-orm-improvements",
-          "text": "8. Plenty of ORM Improvements"
-        },
-        {
-          "level": 3,
-          "id": "9-other-important-improvements",
-          "text": "9. Other Important Improvements"
-        },
-        {
-          "level": 2,
-          "id": "2-function-improvements",
-          "text": "2. Function Improvements"
-        },
-        {
-          "level": 3,
-          "id": "1-data-components",
-          "text": "1. Data Components"
-        },
-        {
-          "level": 3,
-          "id": "2-network-components",
-          "text": "2. Network Components"
-        },
-        {
-          "level": 3,
-          "id": "3-system-components",
-          "text": "3. System Components"
-        },
-        {
-          "level": 3,
-          "id": "4-error-handling",
-          "text": "4. Error Handling"
-        },
-        {
-          "level": 3,
-          "id": "5-other-components",
-          "text": "5. Other Components"
-        },
-        {
-          "level": 2,
-          "id": "3-cli-toolchain",
-          "text": "3. CLI Toolchain"
-        }
-      ],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2024-12-17",
-      "charCount": 20694,
-      "estimatedTokens": 5105,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.10.5",
-      "slug": "/release/v2.10.5",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "v2.10.5 2026-11-20",
-      "description": "GoFrame v2.10.5 release notes, upgrading OpenTelemetry to v1.45.0 and Go to 1.25, adding a slog forwarding handler, and fixing issues in net/ghttp, database/gdb, util/gconv, os/glog, text/gstr, os/gtime, os/gcache, os/gsession and container/gtree, plus ORM batch scans and gconv performance improvements.",
-      "url": "https://goframe.org/release/v2.10.5",
-      "markdownUrl": "https://goframe.org/release/v2.10.5.md",
-      "section": "Release Notes",
-      "categoryPath": [
-        "Release Notes",
-        "v2.10.x"
-      ],
-      "topicBundle": "tutorials-and-community",
-      "keywords": [
-        "GoFrame",
-        "v2.10.5",
-        "Version Release",
-        "OpenTelemetry",
-        "slog",
-        "Go 1.25",
-        "loong64",
-        "glog",
-        "gdb",
-        "ghttp",
-        "gconv",
-        "Bug Fixes",
-        "Performance"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "goframe-v2105-released-go-125-and-opentelemetry-v145-upgrades-a-slog-handler-and-fixes-across-ghttp-gdb-gconv-and-more",
-          "text": "GoFrame v2.10.5 Released: Go 1.25 and OpenTelemetry v1.45 Upgrades, a slog Handler, and Fixes Across ghttp, gdb, gconv and More"
-        },
-        {
-          "level": 2,
-          "id": "new-features",
-          "text": "New Features"
-        },
-        {
-          "level": 3,
-          "id": "dependency-upgrades",
-          "text": "Dependency upgrades"
-        },
-        {
-          "level": 3,
-          "id": "logging-osglog",
-          "text": "Logging os/glog"
-        },
-        {
-          "level": 2,
-          "id": "bug-fixes",
-          "text": "Bug Fixes"
-        },
-        {
-          "level": 3,
-          "id": "http-server-netghttp",
-          "text": "HTTP server net/ghttp"
-        },
-        {
-          "level": 3,
-          "id": "orm-databasegdb",
-          "text": "ORM database/gdb"
-        },
-        {
-          "level": 3,
-          "id": "system-os",
-          "text": "System os"
-        },
-        {
-          "level": 3,
-          "id": "cli-cmdgf",
-          "text": "CLI cmd/gf"
-        },
-        {
-          "level": 3,
-          "id": "other-modules",
-          "text": "Other modules"
-        },
-        {
-          "level": 2,
-          "id": "performance",
-          "text": "Performance"
-        },
-        {
-          "level": 2,
-          "id": "refactor",
-          "text": "Refactor"
-        },
-        {
-          "level": 2,
-          "id": "ci--dependencies",
-          "text": "CI & Dependencies"
-        },
-        {
-          "level": 2,
-          "id": "new-contributors",
-          "text": "New Contributors"
-        },
-        {
-          "level": 2,
-          "id": "upgrade-guide",
-          "text": "Upgrade Guide"
-        }
-      ],
-      "publishedAt": "2026-11-20",
-      "updatedAt": "2026-11-20",
-      "charCount": 7526,
-      "estimatedTokens": 1893,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.10.4",
-      "slug": "/release/v2.10.4",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "v2.10.4 2026-10-28",
-      "description": "GoFrame v2.10.4 release notes, featuring JSON array request bodies and HTTP header constants, extensive fixes across Dameng, GaussDB, Oracle, MSSQL, PgSQL, SQLite and ClickHouse drivers, plus bug fixes and performance improvements in ORM, HTTP server, config, cache and process modules.",
-      "url": "https://goframe.org/release/v2.10.4",
-      "markdownUrl": "https://goframe.org/release/v2.10.4.md",
-      "section": "Release Notes",
-      "categoryPath": [
-        "Release Notes",
-        "v2.10.x"
-      ],
-      "topicBundle": "tutorials-and-community",
-      "keywords": [
-        "GoFrame",
-        "v2.10.4",
-        "Version Release",
-        "JSON Array Body",
-        "HTTP Header Constants",
-        "Database Drivers",
-        "Dameng",
-        "GaussDB",
-        "Oracle",
-        "SQLite",
-        "Bug Fixes",
-        "Performance"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "goframe-v2104-released-json-array-bodies-and-http-header-constants-with-comprehensive-fixes-across-dm-gaussdb-oracle-and-mssql-drivers",
-          "text": "GoFrame v2.10.4 Released: JSON Array Bodies and HTTP Header Constants, with Comprehensive Fixes Across DM, GaussDB, Oracle and MSSQL Drivers"
-        },
-        {
-          "level": 2,
-          "id": "new-features",
-          "text": "New Features"
-        },
-        {
-          "level": 3,
-          "id": "cli--agents",
-          "text": "CLI / Agents"
-        },
-        {
-          "level": 3,
-          "id": "http-server-netghttp--openapi-netgoai",
-          "text": "HTTP server net/ghttp / OpenAPI net/goai"
-        },
-        {
-          "level": 2,
-          "id": "bug-fixes",
-          "text": "Bug Fixes"
-        },
-        {
-          "level": 3,
-          "id": "database-drivers-contribdrivers",
-          "text": "Database drivers contrib/drivers"
-        },
-        {
-          "level": 3,
-          "id": "registry--config-center-contrib",
-          "text": "Registry & config center contrib"
-        },
-        {
-          "level": 3,
-          "id": "orm-databasegdb",
-          "text": "ORM database/gdb"
-        },
-        {
-          "level": 3,
-          "id": "http-server-netghttp--client-netgclient",
-          "text": "HTTP server net/ghttp / client net/gclient"
-        },
-        {
-          "level": 3,
-          "id": "other-modules",
-          "text": "Other modules"
-        },
-        {
-          "level": 2,
-          "id": "performance",
-          "text": "Performance"
-        },
-        {
-          "level": 2,
-          "id": "refactor",
-          "text": "Refactor"
-        },
-        {
-          "level": 2,
-          "id": "tests",
-          "text": "Tests"
-        },
-        {
-          "level": 2,
-          "id": "new-contributors",
-          "text": "New Contributors"
-        },
-        {
-          "level": 2,
-          "id": "upgrade-guide",
-          "text": "Upgrade Guide"
-        }
-      ],
-      "publishedAt": "2026-11-20",
-      "updatedAt": "2026-11-20",
-      "charCount": 9898,
-      "estimatedTokens": 2507,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.10.3",
-      "slug": "/release/v2.10.3",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "v2.10.3 2026-08-26",
-      "description": "GoFrame v2.10.3 release notes, covering DM DAO generation, MSSQL UUID, dynamic goroutine pool resizing, red-black tree node popping, loong64 support, and bug fixes across net/ghttp, gclient, net/goai, gvalid, gconv, gcfg, glog, ghash, gmap, gdb, and Nacos.",
-      "url": "https://goframe.org/release/v2.10.3",
-      "markdownUrl": "https://goframe.org/release/v2.10.3.md",
-      "section": "Release Notes",
-      "categoryPath": [
-        "Release Notes",
-        "v2.10.x"
-      ],
-      "topicBundle": "tutorials-and-community",
-      "keywords": [
-        "GoFrame",
-        "v2.10.3",
-        "Version Release",
-        "DM Database",
-        "MSSQL UUID",
-        "goroutine pool",
-        "red-black tree",
-        "loong64",
-        "Bug Fixes"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "goframe-v2103-released-dm-dao-generation-mssql-uuid-dynamic-pool-resizing-red-black-tree-node-popping-and-loong64-support",
-          "text": "GoFrame v2.10.3 Released: DM DAO Generation, MSSQL UUID, Dynamic Pool Resizing, Red-Black Tree Node Popping and loong64 Support"
-        },
-        {
-          "level": 2,
-          "id": "new-features",
-          "text": "New Features"
-        },
-        {
-          "level": 3,
-          "id": "cli-gf-gen-dao-supports-dameng-database",
-          "text": "CLI: gf gen dao supports Dameng database"
-        },
-        {
-          "level": 3,
-          "id": "mssql-uniqueidentifier-maps-to-uuiduuid",
-          "text": "MSSQL: uniqueidentifier maps to uuid.UUID"
-        },
-        {
-          "level": 3,
-          "id": "goroutine-pool-dynamic-limit--cap-adjustment",
-          "text": "Goroutine pool: dynamic limit / cap adjustment"
-        },
-        {
-          "level": 3,
-          "id": "red-black-tree-pop-left--right-nodes",
-          "text": "Red-black tree: pop left / right nodes"
-        },
-        {
-          "level": 3,
-          "id": "architecture-loong64-support",
-          "text": "Architecture: loong64 support"
-        },
-        {
-          "level": 2,
-          "id": "bug-fixes",
-          "text": "Bug Fixes"
-        },
-        {
-          "level": 3,
-          "id": "http-server-netghttp",
-          "text": "HTTP server net/ghttp"
-        },
-        {
-          "level": 3,
-          "id": "http-client-gclient",
-          "text": "HTTP client gclient"
-        },
-        {
-          "level": 3,
-          "id": "openapi-netgoai",
-          "text": "OpenAPI net/goai"
-        },
-        {
-          "level": 3,
-          "id": "validation-utilgvalid",
-          "text": "Validation util/gvalid"
-        },
-        {
-          "level": 3,
-          "id": "type-conversion-utilgconv",
-          "text": "Type conversion util/gconv"
-        },
-        {
-          "level": 3,
-          "id": "configuration-osgcfg",
-          "text": "Configuration os/gcfg"
-        },
-        {
-          "level": 3,
-          "id": "logging-osglog",
-          "text": "Logging os/glog"
-        },
-        {
-          "level": 3,
-          "id": "hashing-encodingghash",
-          "text": "Hashing encoding/ghash"
-        },
-        {
-          "level": 3,
-          "id": "container-containergmap",
-          "text": "Container container/gmap"
-        },
-        {
-          "level": 3,
-          "id": "orm-databasegdb",
-          "text": "ORM database/gdb"
-        },
-        {
-          "level": 3,
-          "id": "nacos",
-          "text": "Nacos"
-        },
-        {
-          "level": 3,
-          "id": "cli-cmdgf",
-          "text": "CLI cmd/gf"
-        },
-        {
-          "level": 2,
-          "id": "tests",
-          "text": "Tests"
-        },
-        {
-          "level": 2,
-          "id": "new-contributors",
-          "text": "New Contributors"
-        },
-        {
-          "level": 2,
-          "id": "upgrade-guide",
-          "text": "Upgrade Guide"
-        }
-      ],
-      "publishedAt": "2026-11-20",
-      "updatedAt": "2026-11-20",
-      "charCount": 6113,
-      "estimatedTokens": 1489,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.10.2",
-      "slug": "/release/v2.10.2",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "v2.10.2 2026-05-14",
-      "description": "GoFrame v2.10.2 release notes, including a CLI version update and a cmd/gf code structure refactor for better readability and maintainability.",
-      "url": "https://goframe.org/release/v2.10.2",
-      "markdownUrl": "https://goframe.org/release/v2.10.2.md",
-      "section": "Release Notes",
-      "categoryPath": [
-        "Release Notes",
-        "v2.10.x"
-      ],
-      "topicBundle": "tutorials-and-community",
-      "keywords": [
-        "GoFrame",
-        "v2.10.2",
-        "Version Release",
-        "CLI",
-        "Code Structure",
-        "Bug Fixes"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "goframe-v2102-released-cli-version-update-and-cmdgf-code-structure-refactor",
-          "text": "GoFrame v2.10.2 Released: CLI Version Update and cmd/gf Code Structure Refactor"
-        },
-        {
-          "level": 2,
-          "id": "bug-fixes",
-          "text": "Bug Fixes"
-        },
-        {
-          "level": 2,
-          "id": "refactor",
-          "text": "Refactor"
-        },
-        {
-          "level": 2,
-          "id": "upgrade-guide",
-          "text": "Upgrade Guide"
-        }
-      ],
-      "publishedAt": "2026-11-20",
-      "updatedAt": "2026-11-20",
-      "charCount": 1083,
-      "estimatedTokens": 270,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.10.1",
-      "slug": "/release/v2.10.1",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "v2.10.1 2026-05-14",
-      "description": "GoFrame v2.10.1 release notes, adding automatic i18n file decoding and loading, config GetEffective and SHA512, fixing etcd registry, ORM and PgSQL driver issues, and greatly expanding test coverage for MySQL, MariaDB, PgSQL and GaussDB drivers.",
-      "url": "https://goframe.org/release/v2.10.1",
-      "markdownUrl": "https://goframe.org/release/v2.10.1.md",
-      "section": "Release Notes",
-      "categoryPath": [
-        "Release Notes",
-        "v2.10.x"
-      ],
-      "topicBundle": "tutorials-and-community",
-      "keywords": [
-        "GoFrame",
-        "v2.10.1",
-        "Version Release",
-        "i18n",
-        "GetEffective",
-        "SHA512",
-        "etcd",
-        "PgSQL",
-        "bytea",
-        "Test Coverage",
-        "Bug Fixes"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "goframe-v2101-released-automatic-i18n-loading-config-geteffective-sha512-and-database-fixes",
-          "text": "GoFrame v2.10.1 Released: Automatic i18n Loading, Config GetEffective, SHA512 and Database Fixes"
-        },
-        {
-          "level": 2,
-          "id": "new-features",
-          "text": "New Features"
-        },
-        {
-          "level": 3,
-          "id": "i18n-i18ngi18n",
-          "text": "i18n i18n/gi18n"
-        },
-        {
-          "level": 3,
-          "id": "configuration-osgcfg",
-          "text": "Configuration os/gcfg"
-        },
-        {
-          "level": 3,
-          "id": "crypto-gcryptogsha512",
-          "text": "Crypto gcrypto/gsha512"
-        },
-        {
-          "level": 3,
-          "id": "cli-cmdgf",
-          "text": "CLI cmd/gf"
-        },
-        {
-          "level": 2,
-          "id": "bug-fixes",
-          "text": "Bug Fixes"
-        },
-        {
-          "level": 3,
-          "id": "registry-contribregistry",
-          "text": "Registry contrib/registry"
-        },
-        {
-          "level": 3,
-          "id": "orm-databasegdb",
-          "text": "ORM database/gdb"
-        },
-        {
-          "level": 3,
-          "id": "other-modules",
-          "text": "Other Modules"
-        },
-        {
-          "level": 2,
-          "id": "refactor--chore",
-          "text": "Refactor & Chore"
-        },
-        {
-          "level": 2,
-          "id": "tests",
-          "text": "Tests"
-        },
-        {
-          "level": 2,
-          "id": "new-contributors",
-          "text": "New Contributors"
-        },
-        {
-          "level": 2,
-          "id": "upgrade-guide",
-          "text": "Upgrade Guide"
-        }
-      ],
-      "publishedAt": "2026-11-20",
-      "updatedAt": "2026-11-20",
-      "charCount": 5901,
-      "estimatedTokens": 1485,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
