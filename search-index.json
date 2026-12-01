@@ -75,7 +75,7 @@
         "description": "涵盖 GoFrame 工程架构设计思想、gf CLI 代码生成与构建工具（gen dao/service/ctrl/pb）、项目部署、开发环境准备与常见问题",
         "url": "https://goframe.org/llms/design-cli-and-ops.txt",
         "docCount": 47,
-        "bytes": 290456
+        "bytes": 289697
       },
       {
         "id": "examples",
@@ -90,12 +90,12 @@
         "title": "实战教程、社区深度文章与版本发布记录",
         "description": "涵盖星辰英语本与比邻微服务实战教程、社区架构实践投稿文章以及 GoFrame / Go 历史版本发布说明",
         "url": "https://goframe.org/llms/tutorials-and-community.txt",
-        "docCount": 137,
-        "bytes": 906347
+        "docCount": 138,
+        "bytes": 916160
       }
     ],
-    "generatedAt": "2026-12-01T06:43:41.506Z",
-    "totalDocuments": 725
+    "generatedAt": "2026-12-01T06:59:23.297Z",
+    "totalDocuments": 726
   },
   "documents": [
     {
@@ -32041,7 +32041,7 @@
       "locale": "zh-Hans",
       "version": "2.10.x(Latest)",
       "title": "文档更新记录",
-      "description": "- 11-30 17 add GEO support documentation and related images for improved AI integration",
+      "description": "- 12-01 14 add v2.10.6 release notes (#335)",
       "url": "https://goframe.org/docs/changelog",
       "markdownUrl": "https://goframe.org/docs/changelog.md",
       "section": "文档",
@@ -32053,8 +32053,8 @@
       "headings": [],
       "publishedAt": null,
       "updatedAt": null,
-      "charCount": 20501,
-      "estimatedTokens": 5808,
+      "charCount": 19844,
+      "estimatedTokens": 5619,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -46323,6 +46323,179 @@
       "updatedAt": "2025-12-09",
       "charCount": 11470,
       "estimatedTokens": 4253,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.10.6",
+      "slug": "/release/v2.10.6",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "v2.10.6 2026-11-27",
+      "description": "GoFrame v2.10.6 发布说明，新增 ghttp.Server 的 AutoDecodingBodyDisabled 配置与 grpcx 一元请求服务端超时，重点加固 zip 解压路径穿越、静态文件与路径搜索越界读取，修复 gdb 分区查询、gtime 时区偏移与时间戳溢出、gcron 死循环等问题，并补充大量单元测试与现代化重构。",
+      "url": "https://goframe.org/release/v2.10.6",
+      "markdownUrl": "https://goframe.org/release/v2.10.6.md",
+      "section": "版本发布记录",
+      "categoryPath": [
+        "版本发布记录",
+        "v2.10.x"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "v2.10.6",
+        "版本发布",
+        "ghttp",
+        "gdb",
+        "gcompress",
+        "gfile",
+        "gspath",
+        "gtime",
+        "garray",
+        "gstr",
+        "grpcx",
+        "问题修复",
+        "安全加固",
+        "单元测试",
+        "代码重构"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "goframe-v2106-发布新增-ghttp-请求体自动解码开关与-grpcx-服务端超时加固解压与静态文件安全修复-gdbgtimegcompress-等模块问题",
+          "text": "GoFrame v2.10.6 发布：新增 ghttp 请求体自动解码开关与 grpcx 服务端超时，加固解压与静态文件安全，修复 gdb、gtime、gcompress 等模块问题"
+        },
+        {
+          "level": 2,
+          "id": "新功能",
+          "text": "新功能"
+        },
+        {
+          "level": 3,
+          "id": "http-服务-netghttp",
+          "text": "HTTP 服务 net/ghttp"
+        },
+        {
+          "level": 3,
+          "id": "rpc-服务-contribrpcgrpcx",
+          "text": "RPC 服务 contrib/rpc/grpcx"
+        },
+        {
+          "level": 2,
+          "id": "问题修复",
+          "text": "问题修复"
+        },
+        {
+          "level": 3,
+          "id": "http-服务-netghttp-1",
+          "text": "HTTP 服务 net/ghttp"
+        },
+        {
+          "level": 3,
+          "id": "http-客户端-netgclient",
+          "text": "HTTP 客户端 net/gclient"
+        },
+        {
+          "level": 3,
+          "id": "压缩编码-encodinggcompress",
+          "text": "压缩编码 encoding/gcompress"
+        },
+        {
+          "level": 3,
+          "id": "json-编码-encodinggjson",
+          "text": "JSON 编码 encoding/gjson"
+        },
+        {
+          "level": 3,
+          "id": "其他编码组件",
+          "text": "其他编码组件"
+        },
+        {
+          "level": 3,
+          "id": "orm-databasegdb",
+          "text": "ORM database/gdb"
+        },
+        {
+          "level": 3,
+          "id": "时间-osgtime",
+          "text": "时间 os/gtime"
+        },
+        {
+          "level": 3,
+          "id": "定时任务-osgcron",
+          "text": "定时任务 os/gcron"
+        },
+        {
+          "level": 3,
+          "id": "文件与路径-osgfileosgspath",
+          "text": "文件与路径 os/gfile、os/gspath"
+        },
+        {
+          "level": 3,
+          "id": "网络工具-netgipv4netgtrace",
+          "text": "网络工具 net/gipv4、net/gtrace"
+        },
+        {
+          "level": 3,
+          "id": "工具函数-utilgutil",
+          "text": "工具函数 util/gutil"
+        },
+        {
+          "level": 3,
+          "id": "字符串-textgstr",
+          "text": "字符串 text/gstr"
+        },
+        {
+          "level": 3,
+          "id": "数组-containergarray",
+          "text": "数组 container/garray"
+        },
+        {
+          "level": 3,
+          "id": "开发工具-cmdgf",
+          "text": "开发工具 cmd/gf"
+        },
+        {
+          "level": 3,
+          "id": "社区组件-contribrpcgrpcx",
+          "text": "社区组件 contrib/rpc/grpcx"
+        },
+        {
+          "level": 2,
+          "id": "代码重构",
+          "text": "代码重构"
+        },
+        {
+          "level": 2,
+          "id": "测试与质量",
+          "text": "测试与质量"
+        },
+        {
+          "level": 2,
+          "id": "ci-与依赖",
+          "text": "CI 与依赖"
+        },
+        {
+          "level": 2,
+          "id": "文档",
+          "text": "文档"
+        },
+        {
+          "level": 2,
+          "id": "新贡献者",
+          "text": "新贡献者"
+        },
+        {
+          "level": 2,
+          "id": "升级建议",
+          "text": "升级建议"
+        }
+      ],
+      "publishedAt": "2026-12-01",
+      "updatedAt": "2026-12-01",
+      "charCount": 6850,
+      "estimatedTokens": 2251,
       "hasMermaid": false,
       "isCategoryIndex": false
     },

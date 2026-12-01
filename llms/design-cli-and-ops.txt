@@ -4900,6 +4900,9 @@ MARKDOWN: https://goframe.org/docs/changelog.md
 CATEGORY: 文档
 ================================================================================
 
+- [12-01 14:52](https://github.com/gogf/gf-site/commit/d40e6eb2792888e46b90a4ba7825fe94e6922c3b) - [码到功成] - docs: add v2.10.6 release notes (#335)
+    - [v2.10.6 2026-11-27](https://goframe.org/release/v2.10.6)
+
 - [11-30 17:54](https://github.com/gogf/gf-site/commit/7d6d72ffe0de62d506c195eb72e69296fe5277f2) - [John] - feat: add GEO support documentation and related images for improved AI integration
 
 - [11-27 09:59](https://github.com/gogf/gf-site/commit/c7ec6570b27dcdae3b61ee302f879b19a49a0ebb) - [John] - feat: update .gitignore to include localdocs and add new article on GoFrame's contribution to Golang tools
@@ -5181,17 +5184,6 @@ CATEGORY: 文档
     - [Redis-使用示例](https://goframe.org/docs/components/contrib-nosql-redis-example)
 
 - [01-26 11:52](https://github.com/gogf/gf-site/commit/6dc1640f740ce1fef58448a7400a91cf86dae5ca) - [John Guo] - Revert "docs(container): 添加 NilChecker 与 typed nil 支持文档 (#295)" (#297)
-    - [ORM查询-AllAndCount](https://goframe.org/docs/core/gdb-chaining-query-all-and-count)
-    - [ORM查询-ScanAndCount](https://goframe.org/docs/core/gdb-chaining-query-scan-and-count)
-    - [ORM链式操作-查询缓存](https://goframe.org/docs/core/gdb-chaining-query-cache)
-    - [字典类型-gmap](https://goframe.org/docs/components/container-gmap)
-    - [字典类型-方法介绍](https://goframe.org/docs/components/container-gmap-funcs)
-    - [树形类型-gtree](https://goframe.org/docs/components/container-gtree)
-    - [树形类型-方法介绍](https://goframe.org/docs/components/container-gtree-funcs)
-    - [集合类型-gset](https://goframe.org/docs/components/container-gset)
-    - [集合类型-方法介绍](https://goframe.org/docs/components/container-gset-funcs)
-
-- [01-22 17:50](https://github.com/gogf/gf-site/commit/c1cf21b75411a74346c34f352d90f7d7f4817448) - [Lance Add] - docs(container): 添加 NilChecker 与 typed nil 支持文档 (#295)
     - [ORM查询-AllAndCount](https://goframe.org/docs/core/gdb-chaining-query-all-and-count)
     - [ORM查询-ScanAndCount](https://goframe.org/docs/core/gdb-chaining-query-scan-and-count)
     - [ORM链式操作-查询缓存](https://goframe.org/docs/core/gdb-chaining-query-cache)
