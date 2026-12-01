@@ -1,0 +1,38 @@
+# robots.txt for goframe.org
+# AI Agent / LLM Index (zh-Hans): https://goframe.org/llms.txt
+# AI Agent / LLM Index (en):      https://goframe.org/en/llms.txt
+# Search Index JSON (zh-Hans):    https://goframe.org/search-index.json
+# Search Index JSON (en):         https://goframe.org/en/search-index.json
+# Full Site Feed (zh-Hans):       https://goframe.org/feed.xml
+# Full Site Feed (en):            https://goframe.org/en/feed.xml
+
+# 1. General search engines and crawlers
+User-agent: *
+Allow: /
+Disallow: /search
+Disallow: /en/search
+Disallow: /tags/
+Disallow: /en/tags/
+
+# 2. AI search, agent fetchers, and foundation model crawlers (explicitly allowed on public docs)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+Disallow: /search
+Disallow: /en/search
+Disallow: /tags/
+Disallow: /en/tags/
+
+# Sitemap locations
+Sitemap: https://goframe.org/sitemap.xml
+Sitemap: https://goframe.org/en/sitemap.xml

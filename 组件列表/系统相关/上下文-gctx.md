@@ -1,0 +1,30 @@
+---
+title: "上下文-gctx"
+url: "https://goframe.org/组件列表/系统相关/上下文-gctx"
+markdown_url: "https://goframe.org/组件列表/系统相关/上下文-gctx.md"
+locale: "zh-Hans"
+version: "2.5.x"
+section: "文档"
+category: "文档"
+published: "2024-10-31"
+updated: "2024-10-31"
+description: "基本介绍"
+---
+
+# 上下文-gctx
+
+## 基本介绍
+
+`gctx` 组件实现了对上下文操作的封装，用以简化链路跟踪以及进程初始化上下文对象的管理。
+
+## 常用方法
+
+这里只简单介绍几个常用的方法，其他方法请查看组件API文档或者源码。
+
+### `New`
+
+用以创建一个带有链路跟踪能力的上下文对象。
+
+### `GetInitCtx`
+
+用在启动进程或者init包方法中，用于获取当前进程带有链路跟踪能力的上下文对象，也用于进程间传递链路跟踪信息。

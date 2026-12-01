@@ -1,0 +1,8 @@
+# GoFrame — 实用组件库（数据结构、系统、编解码、网络、Redis 与加解密）
+
+> 涵盖并发安全容器（garray/gmap/gset/gtree）、文件与定时任务、JSON/YAML/XML 编解码、gredis、TCP/UDP 网络、加解密与单元测试工具
+> 站点主页: https://goframe.org
+> 全站索引: https://goframe.org/llms.txt
+> 文档版本: 2.5.x
+> 包含文档数: 0
+

@@ -1,0 +1,8 @@
+# GoFrame — 框架设计、CLI 开发工具、部署与 FAQ
+
+> 涵盖 GoFrame 工程架构设计思想、gf CLI 代码生成与构建工具（gen dao/service/ctrl/pb）、项目部署、开发环境准备与常见问题
+> 站点主页: https://goframe.org
+> 全站索引: https://goframe.org/llms.txt
+> 文档版本: 2.5.x
+> 包含文档数: 0
+
