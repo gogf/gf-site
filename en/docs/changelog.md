@@ -6,10 +6,13 @@ locale: "en"
 version: "2.10.x(Latest)"
 section: "Documentation"
 category: "Documentation"
-description: "- 11-30 17 add GEO support documentation and related images for improved AI integration"
+description: "- 12-01 14 add v2.10.6 release notes (#335)"
 ---
 
 # Docs Changelog
+
+- [12-01 14:52](https://github.com/gogf/gf-site/commit/d40e6eb2792888e46b90a4ba7825fe94e6922c3b) - [码到功成] - docs: add v2.10.6 release notes (#335)
+    - [v2.10.6 2026-11-27](https://goframe.org/en/release/v2.10.6)
 
 - [11-30 17:54](https://github.com/gogf/gf-site/commit/7d6d72ffe0de62d506c195eb72e69296fe5277f2) - [John] - feat: add GEO support documentation and related images for improved AI integration
 
@@ -89,6 +92,3 @@ description: "- 11-30 17 add GEO support documentation and related images for im
 
 - [12-02 21:54](https://github.com/gogf/gf-site/commit/a772a81048eaf4e007222d37c36259908c1ac636) - [hailaz] - docs(gen): 更新`gen dao`命令文档，添加默认值和示例 docs(gen): 增加`shardingPattern`和`genTable`参数的详细说明
     - [Dao/Do/Entity Generating](https://goframe.org/en/docs/cli/gen-dao)
-
-- [12-02 21:53](https://github.com/gogf/gf-site/commit/dc5176eaac48720143d17f7045caac51cfd39864) - [hailaz] - docs(gcfg): 添加配置监听回调文档
-    - [Configuration - Watcher Callback](https://goframe.org/en/docs/core/gcfg-watcher)

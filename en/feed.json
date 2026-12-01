@@ -13,6 +13,40 @@
   ],
   "items": [
     {
+      "id": "https://goframe.org/en/release/v2.10.6",
+      "url": "https://goframe.org/en/release/v2.10.6",
+      "title": "v2.10.6 2026-11-27",
+      "summary": "GoFrame v2.10.6 release notes, adding the AutoDecodingBodyDisabled option for ghttp.Server and a server-side timeout for unary grpcx requests, hardening zip extraction against path traversal and anchoring static file and path searches to their roots, fixing gdb partition queries, gtime DST offsets and timestamp overflow, gcron infinite loops, and more, plus a large batch of unit tests and modernization refactors.",
+      "date_published": "2026-12-01T00:00:00+08:00",
+      "date_modified": "2026-12-01T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "v2.10.6",
+        "Version Release",
+        "ghttp",
+        "gdb",
+        "gcompress",
+        "gfile",
+        "gspath",
+        "gtime",
+        "garray",
+        "gstr",
+        "grpcx",
+        "Bug Fixes",
+        "Security",
+        "Unit Tests",
+        "Refactor"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/release/v2.10.6.md",
+      "_goframe_section": "Release Notes",
+      "_goframe_category_path": [
+        "Release Notes",
+        "v2.10.x"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2348
+    },
+    {
       "id": "https://goframe.org/en/articles/goframe-geo-ai-agent-guide",
       "url": "https://goframe.org/en/articles/goframe-geo-ai-agent-guide",
       "title": "GoFrame Official Website Now Supports GEO: Faster, Cleaner, and More Accurate Documentation for AI Agents",
@@ -18583,7 +18617,7 @@
       "id": "https://goframe.org/en/docs/changelog",
       "url": "https://goframe.org/en/docs/changelog",
       "title": "Docs Changelog",
-      "summary": "- 11-30 17 add GEO support documentation and related images for improved AI integration",
+      "summary": "- 12-01 14 add v2.10.6 release notes (#335)",
       "tags": [
         "Documentation"
       ],
@@ -18593,7 +18627,7 @@
         "Documentation"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1688
+      "_goframe_estimated_tokens": 1684
     }
   ]
 }

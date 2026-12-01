@@ -13,6 +13,40 @@
   ],
   "items": [
     {
+      "id": "https://goframe.org/release/v2.10.6",
+      "url": "https://goframe.org/release/v2.10.6",
+      "title": "v2.10.6 2026-11-27",
+      "summary": "GoFrame v2.10.6 发布说明，新增 ghttp.Server 的 AutoDecodingBodyDisabled 配置与 grpcx 一元请求服务端超时，重点加固 zip 解压路径穿越、静态文件与路径搜索越界读取，修复 gdb 分区查询、gtime 时区偏移与时间戳溢出、gcron 死循环等问题，并补充大量单元测试与现代化重构。",
+      "date_published": "2026-12-01T00:00:00+08:00",
+      "date_modified": "2026-12-01T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "v2.10.6",
+        "版本发布",
+        "ghttp",
+        "gdb",
+        "gcompress",
+        "gfile",
+        "gspath",
+        "gtime",
+        "garray",
+        "gstr",
+        "grpcx",
+        "问题修复",
+        "安全加固",
+        "单元测试",
+        "代码重构"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/release/v2.10.6.md",
+      "_goframe_section": "版本发布记录",
+      "_goframe_category_path": [
+        "版本发布记录",
+        "v2.10.x"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2251
+    },
+    {
       "id": "https://goframe.org/articles/goframe-geo-ai-agent-guide",
       "url": "https://goframe.org/articles/goframe-geo-ai-agent-guide",
       "title": "GoFrame官网正式支持GEO：让AI Agent读文档更快、更准、效果更好",
@@ -18700,7 +18734,7 @@
       "id": "https://goframe.org/docs/changelog",
       "url": "https://goframe.org/docs/changelog",
       "title": "文档更新记录",
-      "summary": "- 11-30 17 add GEO support documentation and related images for improved AI integration",
+      "summary": "- 12-01 14 add v2.10.6 release notes (#335)",
       "tags": [
         "文档"
       ],
@@ -18710,7 +18744,7 @@
         "文档"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 5808
+      "_goframe_estimated_tokens": 5619
     }
   ]
 }
