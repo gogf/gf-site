@@ -1,0 +1,8 @@
+# GoFrame — 微服务开发与服务可观测性
+
+> 涵盖 gRPC 微服务（gf/contrib/rpc/grpcx）、服务注册发现、负载均衡与 OpenTelemetry 链路追踪/指标/日志可观测性
+> 站点主页: https://goframe.org
+> 全站索引: https://goframe.org/llms.txt
+> 文档版本: 2.9.x
+> 包含文档数: 0
+

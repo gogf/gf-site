@@ -1,0 +1,8 @@
+# GoFrame — 快速开始、项目脚手架与 AI 辅助开发
+
+> 涵盖框架简介、安装运行、Hello World、工程脚手架目录规范与 GoFrame Agent Skills 指南
+> 站点主页: https://goframe.org
+> 全站索引: https://goframe.org/llms.txt
+> 文档版本: 2.9.x
+> 包含文档数: 0
+
