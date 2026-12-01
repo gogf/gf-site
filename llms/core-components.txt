@@ -1,0 +1,8 @@
+# GoFrame — 核心组件（对象管理、配置、日志、校验、错误、缓存与模板）
+
+> 涵盖 g 对象管理、gcfg 配置管理、glog 日志、gvalid 数据校验、gerror 错误处理、gconv 类型转换、gcache 缓存、gview 模板引擎、gcmd 命令行与 I18N
+> 站点主页: https://goframe.org
+> 全站索引: https://goframe.org/llms.txt
+> 文档版本: 2.7.x
+> 包含文档数: 0
+

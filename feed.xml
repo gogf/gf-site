@@ -1,0 +1,970 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-Hans">
+  <id>https://goframe.org/</id>
+  <title>GoFrame Documentation</title>
+  <subtitle>GoFrame 是一款模块化、高性能、企业级的 Go 语言开发框架，提供完整的工程规范、丰富的核心组件（ORM、Web Server、微服务、OpenTelemetry 可观测性、CLI 代码生成）与开箱即用的基础库。</subtitle>
+  <updated>2025-12-01T00:00:00+08:00</updated>
+  <link rel="self" type="application/atom+xml" href="https://goframe.org/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://goframe.org/"/>
+  <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+  <entry>
+    <id>https://goframe.org/docs/core/gdb-interface-callback</id>
+    <title>ORM接口开发-回调处理</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gdb-interface-callback"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gdb-interface-callback.md"/>
+    <published>2025-12-01T00:00:00+08:00</published>
+    <updated>2025-12-01T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在使用GoFrame框架进行ORM接口开发时，通过自定义回调处理来对SQL语句进行日志记录或鉴权。通过实现并覆盖DoQuery、DoExec等接口方法，开发者可以注入自定义逻辑到默认实现中。示例中展示了如何自定义MySQL驱动以记录执行的SQL语句，并配置gdb以使用该驱动。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="ORM接口"/>
+    <category term="SQL语句"/>
+    <category term="自定义回调"/>
+    <category term="日志记录"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/micro-service/load-balance</id>
+    <title>服务负载均衡</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/micro-service/load-balance"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/micro-service/load-balance.md"/>
+    <published>2025-09-08T00:00:00+08:00</published>
+    <updated>2025-09-08T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame框架中的负载均衡组件，gsel组件提供了多种内置负载均衡策略，包括LeastConnection、Random、RoundRobin和Weight。开发者可以根据需求选择合适的策略或自定义实现，并通过HTTP和GRPC示例展示了负载均衡策略的实际应用。</summary>
+    <category term="文档"/>
+    <category term="负载均衡"/>
+    <category term="GoFrame"/>
+    <category term="gsel组件"/>
+    <category term="LeastConnection"/>
+    <category term="Random"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/micro-service/scaffold</id>
+    <title>脚手架模块</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/micro-service/scaffold"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/micro-service/scaffold.md"/>
+    <published>2025-09-08T00:00:00+08:00</published>
+    <updated>2025-09-08T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame框架中的脚手架模块提供了便捷的GRPC服务端和客户端实现，包含上下文、负载均衡和服务注册发现等功能。通过grpcx组件，用户可以轻松地构建和管理微服务应用，支持多种负载均衡策略以及etcd注册中心，简化服务间通信与数据传递。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="微服务"/>
+    <category term="GRPC"/>
+    <category term="脚手架"/>
+    <category term="服务端"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/router-middleware-faq</id>
+    <title>中间件/拦截器-常见问题</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/router-middleware-faq"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/router-middleware-faq.md"/>
+    <published>2025-07-18T00:00:00+08:00</published>
+    <updated>2025-07-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在使用GoFrame框架创建网站中，通过中间件修改请求参数和请求Body的常见问题及解决方案。特别关注自定义参数覆盖的机制以及修改请求Body时的注意事项，确保在中间件中正确处理HTTP请求的信息。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="中间件"/>
+    <category term="请求参数"/>
+    <category term="参数覆盖"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/design/project-models</id>
+    <title>数据模型与业务模型</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/design/project-models"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/design/project-models.md"/>
+    <published>2025-05-19T00:00:00+08:00</published>
+    <updated>2025-05-19T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame框架中的数据模型与业务模型，包括MySQL、Redis等数据库的数据模型，以及用于接口交互的输入/输出模型。详细讲述业务输入/输出模型的定义和使用，特别介绍特殊的业务模型DO与ORM组件集成，简化DAO数据访问操作。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="数据模型"/>
+    <category term="业务模型"/>
+    <category term="接口输入输出模型"/>
+    <category term="业务输入输出模型"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/container-gqueue-benchmark</id>
+    <title>队列类型-性能测试</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-gqueue-benchmark"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-gqueue-benchmark.md"/>
+    <published>2025-02-27T00:00:00+08:00</published>
+    <updated>2025-02-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在GoFrame框架中gqueue与标准库channel的性能测试。通过基准测试展示了gqueue在动态存储和弹性容量上的优势，相对于channel的固定内存分配和容量限制，gqueue在创建效率和灵活性表现更佳。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="gqueue"/>
+    <category term="性能测试"/>
+    <category term="队列类型"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/os-gmutex</id>
+    <title>互斥锁-gmutex</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/os-gmutex"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/os-gmutex.md"/>
+    <published>2025-02-27T00:00:00+08:00</published>
+    <updated>2025-02-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame框架中的gmutex互斥锁，该锁支持并发读写控制，与标准库sync.RWMutex类似。其特点是包含Try*方法和*Func方法，用于非阻塞锁机制和特定作用域锁控制。通过示例代码展示了其便捷的使用方式，以及与标准库锁的基准测试对比，展示了其性能优势。适用于需要高效锁机制的并发编程场景。</summary>
+    <category term="文档"/>
+    <category term="GoFrame框架"/>
+    <category term="gmutex互斥锁"/>
+    <category term="互斥锁教程"/>
+    <category term="并发读写控制"/>
+    <category term="锁机制优化"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/container-gset-benchmark</id>
+    <title>集合类型-性能测试</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-gset-benchmark"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-gset-benchmark.md"/>
+    <published>2025-02-27T00:00:00+08:00</published>
+    <updated>2025-02-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在GoFrame框架中集合类型的性能测试结果，包含各种数据类型如整数、任意数据类型和字符串的集合操作的基准测试。这些基准测试展示了不同集合操作的性能指标，帮助开发者优化代码性能并在使用GoFrame框架构建高效应用时提高效率。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="性能测试"/>
+    <category term="集合类型"/>
+    <category term="container"/>
+    <category term="benchmark"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/network/gtcp-conn-senior</id>
+    <title>连接对象-通信开发进阶</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/network/gtcp-conn-senior"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/network/gtcp-conn-senior.md"/>
+    <published>2025-02-27T00:00:00+08:00</published>
+    <updated>2025-02-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在GoFrame框架下使用gtcp实现异步全双工通信的高级开发。通过完整示例展示了如何在程序中处理长连接，利用SendPkg和RecvPkg方法进行数据传输，并确保并发安全。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="gtcp"/>
+    <category term="长连接"/>
+    <category term="异步通信"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/container-glist-benchmark</id>
+    <title>链表类型-性能测试</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-glist-benchmark"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-glist-benchmark.md"/>
+    <published>2025-02-27T00:00:00+08:00</published>
+    <updated>2025-02-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在GoFrame框架下，链表(container/glist)的性能测试结果。通过一系列基准测试，包括PushBack、PushFront、Len、PopFront和PopBack，评估了链表操作的效率和性能，以帮助开发者优化代码性能。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="链表性能测试"/>
+    <category term="Go语言"/>
+    <category term="性能基准"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/container-gmap-benchmark</id>
+    <title>字典类型-性能测试</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-gmap-benchmark"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-gmap-benchmark.md"/>
+    <published>2025-02-27T00:00:00+08:00</published>
+    <updated>2025-02-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">针对字典类型的性能进行详细测试和分析。通过对GoFrame框架中的gmap与标准库sync.Map的性能比较，揭示在并发安全与非并发安全不同场景下的效率表现。包括不同类型map的性能基准测试，如HashMap、ListMap和TreeMap，提供开发者优化应用程序的实时参考。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="字典类型"/>
+    <category term="性能测试"/>
+    <category term="并发安全"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/session-storage</id>
+    <title>Session-Storage接口开发</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/session-storage"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/session-storage.md"/>
+    <published>2025-02-27T00:00:00+08:00</published>
+    <updated>2025-02-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在GoFrame框架中使用gsession组件进行Session-Storage接口开发。通过组件内置的Storage实现，可以满足大部分业务场景的需求。开发者还可以根据特定情况，自定义Session存储。文中详细描述了Storage接口的定义及调用时机，为提高Session性能，建议使用gmap容器类型。本指南将帮助开发者更好地实现和优化存储接口。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="gsession"/>
+    <category term="Session-Storage"/>
+    <category term="自定义存储"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/network/gtcp-tls</id>
+    <title>TCP组件-TLS加密</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/network/gtcp-tls"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/network/gtcp-tls.md"/>
+    <published>2025-02-27T00:00:00+08:00</published>
+    <updated>2025-02-27T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">使用GoFrame框架的gtcp模块在安全性要求较高的环境中实现TLS加密通信。通过提供的示例代码，我们讲解了如何创建TLS服务端和客户端，如何使用证书进行数据加密传输，以及如何处理可能出现的证书过期问题。这对于需要安全传输数据的开发者来说至关重要。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="gtcp"/>
+    <category term="TLS加密"/>
+    <category term="网络通信"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gi18n-example</id>
+    <title>I18N国际化-使用介绍</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gi18n-example"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gi18n-example.md"/>
+    <published>2024-12-25T00:00:00+08:00</published>
+    <updated>2024-12-25T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在GoFrame框架中使用i18n国际化功能，包括对象创建、语言设置、常用方法以及与视图引擎的集成。详细描述了通过单例和独立对象管理语言转译的方式，使用SetLanguage和WithLanguage方法进行语言设定，并通过T和Tf方法实现关键字和模板内容的转译。文章还展示了通过上下文设置和视图引擎进行国际化操作的示例。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="i18n"/>
+    <category term="国际化"/>
+    <category term="多语言"/>
+    <category term="上下文"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gdb-practice-using-pointer-and-do-for-update-api</id>
+    <title>利用指针属性和do对象实现灵活的修改接口</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gdb-practice-using-pointer-and-do-for-update-api"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gdb-practice-using-pointer-and-do-for-update-api.md"/>
+    <published>2024-12-24T00:00:00+08:00</published>
+    <updated>2024-12-24T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">利用GoFrame框架中的指针和do对象实现灵活的修改接口API。通过指针类型的属性参数和do对象，开发者可以轻松实现用户信息的修改操作，包括密码、昵称、状态等字段的更新，从而有效简化数据库更新的复杂度。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="do对象"/>
+    <category term="指针"/>
+    <category term="API"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/design/project-structure</id>
+    <title>工程目录设计🔥</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/design/project-structure"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/design/project-structure.md"/>
+    <published>2024-12-09T00:00:00+08:00</published>
+    <updated>2024-12-09T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame框架中工程目录设计的方法，基于三层架构模型并结合现代工程实践进行改进，为复杂业务项目提供通用且灵活的目录结构设计。目录组件包含api、internal、dao和logic等模块，支持多种业务场景，同时鼓励开发者灵活增减目录，用于业务实现中各类具体应用。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="工程目录设计"/>
+    <category term="代码分层"/>
+    <category term="框架设计"/>
+    <category term="业务逻辑"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/router-registering-strict-router-faq</id>
+    <title>规范路由-常见问题</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/router-registering-strict-router-faq"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/router-registering-strict-router-faq.md"/>
+    <published>2024-12-09T00:00:00+08:00</published>
+    <updated>2024-12-09T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在使用GoFrame框架的规范路由下，如何支持同一接口的多种HTTP Method提交方式。在设计RESTful接口时，每个API应有明确的HTTP Method对应，如创建用户、获取用户列表等。如果需要一个接口支持多个HTTP Method，可以通过Meta标签设置。此外，介绍如何使用类型别名让Response结构体的Data字段返回数组形式。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="规范路由"/>
+    <category term="HTTP Method"/>
+    <category term="RESTful接口"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/cli/gen-ctrl</id>
+    <title>接口规范-gen ctrl</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/cli/gen-ctrl"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/cli/gen-ctrl.md"/>
+    <published>2024-12-09T00:00:00+08:00</published>
+    <updated>2024-12-09T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">使用GoFrame生成API接口的控制器和SDK代码，从而帮助开发者减少重复性的代码工作，规范API与控制器的代码结构，提高多人协作开发的效率。此外，还提供了生成HTTP SDK代码的功能，方便内部和外部服务的调用。使用命令行模式和自动生成模式两种方式进行代码生成，并提供了详细的命令参数说明和使用示例。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="API接口"/>
+    <category term="HTTP开发"/>
+    <category term="GRPC"/>
+    <category term="控制器生成"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/container-gtree</id>
+    <title>树形类型-gtree</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-gtree"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-gtree.md"/>
+    <published>2024-12-09T00:00:00+08:00</published>
+    <updated>2024-12-09T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">该文档介绍了GoFrame框架提供的树形容器组件，包括RedBlackTree、AVLTree和BTree等数据结构。树形容器支持并发安全和有序遍历，适合处理大数据量的存储需求。通过GoFrame框架，开发者可以高效地实现关联数组、排序键值对和大数据量内存CRUD等场景。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="树形容器"/>
+    <category term="gtree"/>
+    <category term="并发安全"/>
+    <category term="红黑树"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/design/project-dao-pain</id>
+    <title>DAO-组件痛点及改进</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/design/project-dao-pain"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/design/project-dao-pain.md"/>
+    <published>2024-12-09T00:00:00+08:00</published>
+    <updated>2024-12-09T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在GoFrame框架中使用DAO设计的优点，以及现有ORM组件使用中的痛点和解决方案。通过DAO设计，极大地提高了开发和维护效率，降低了代码的耦合度，还增加了可观测性支持。文章详细描述了如何克服使用ORM时的常见问题，如字段映射、硬编码和数据结构不一致等。此外，改进方案设计还包括对DAO对象的封装和SQL日志功能的支持。</summary>
+    <category term="文档"/>
+    <category term="DAO"/>
+    <category term="GoFrame"/>
+    <category term="数据访问对象"/>
+    <category term="ORM"/>
+    <category term="GRPC"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gdb-chaining-hook</id>
+    <title>ORM链式操作-Hook特性</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gdb-chaining-hook"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gdb-chaining-hook.md"/>
+    <published>2024-12-09T00:00:00+08:00</published>
+    <updated>2024-12-09T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在GoFrame框架中使用Hook特性，为Model对象绑定CRUD钩子，从而实现对数据库操作的增强和优化。文中详细介绍了相关定义、Hook注册方法以及使用示例，通过挂钩函数对查询操作进行了演示。</summary>
+    <category term="文档"/>
+    <category term="GoFrame框架"/>
+    <category term="ORM链式操作"/>
+    <category term="Hook特性"/>
+    <category term="CRUD钩子"/>
+    <category term="模型"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/quick/request-input</id>
+    <title>获取请求参数</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/quick/request-input"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/quick/request-input.md"/>
+    <published>2024-12-04T00:00:00+08:00</published>
+    <updated>2024-12-04T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">使用GoFrame框架在Web Server中获取客户端提交的请求参数，重点讲解通过r.Get方法处理Query String、Form和Body等HTTP方法提交的参数。学习内容包括参数默认值处理及参数类型自动识别。通过示例代码详细展示如何在GoFrame中接收和处理参数，并对常见问题进行分析，为后续章节对参数对象的结构化处理奠定基础。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="请求参数"/>
+    <category term="HTTP参数获取"/>
+    <category term="Web Server开发"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/router-registering-struct</id>
+    <title>路由注册-对象注册</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/router-registering-struct"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/router-registering-struct.md"/>
+    <published>2024-11-25T00:00:00+08:00</published>
+    <updated>2024-11-25T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">对象注册通过实例化的对象来执行路由注册，每个请求交由该对象处理，保持常驻内存不释放。该文档介绍了GoFrame框架中对象注册的相关方法，例如BindObject、BindObjectMethod、BindObjectRest等，并详细说明了对象如何按照RESTful设计进行注册。此外，还讨论了路由内置变量、命名风格规则以及Init和Shut的构造与析构方法。</summary>
+    <category term="文档"/>
+    <category term="路由注册"/>
+    <category term="对象注册"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="绑定方法"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/router-registering-group</id>
+    <title>路由注册-分组路由</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/router-registering-group"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/router-registering-group.md"/>
+    <published>2024-11-25T00:00:00+08:00</published>
+    <updated>2024-11-25T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在GoFrame框架中使用分组路由进行路由注册。分组路由是一种推荐的路由注册方式，支持层级和批量注册。用户可以为每个路由设置独特的HTTP Method以及应用中间件。通过这些特性，开发者能更高效地管理和优化项目的路由结构。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="分组路由"/>
+    <category term="路由注册"/>
+    <category term="路由优化"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/router-middleware-example</id>
+    <title>中间件/拦截器-使用示例</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/router-middleware-example"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/router-middleware-example.md"/>
+    <published>2024-11-25T00:00:00+08:00</published>
+    <updated>2024-11-25T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">使用GoFrame框架开发的文档展示中间件与拦截器功能。通过示例实现跨域请求、中间件鉴权、错误和日志处理等功能，进行路由管理和服务方法绑定，提供灵活的Web请求管理。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="中间件"/>
+    <category term="跨域请求"/>
+    <category term="鉴权"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/senior-hook</id>
+    <title>HOOK事件回调</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/senior-hook"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/senior-hook.md"/>
+    <published>2024-11-25T00:00:00+08:00</published>
+    <updated>2024-11-25T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame框架中ghttp.Server提供的HOOK事件回调功能，该功能类似于中间件，通过自定义监听处理特定事件，绑定事件回调注册顺序明确回调调用优先级。详细讲解了HOOK事件的使用方法、接口鉴权控制、跨域请求处理等实际应用场景，并结合示例代码展示事件回调的具体执行方式及优先级机制。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="HOOK事件"/>
+    <category term="事件回调"/>
+    <category term="ghttp.Server"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/quick/install</id>
+    <title>下载与使用</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/quick/install"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/quick/install.md"/>
+    <published>2024-11-14T00:00:00+08:00</published>
+    <updated>2024-11-14T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame框架的快速开始指南。GoFrame是一款模块化、低耦合设计的开发框架，包含常用基础组件和开发工具，适用于完整业务项目和独立组件库。内容涵盖GoFrame的下载与安装、运行基本操作，并介绍如何开发简易Web Server接口应用。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="安装GoFrame"/>
+    <category term="模块化框架"/>
+    <category term="低耦合设计"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/quick/scaffold-boost</id>
+    <title>项目启动</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/quick/scaffold-boost"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/quick/scaffold-boost.md"/>
+    <published>2024-11-14T00:00:00+08:00</published>
+    <updated>2024-11-14T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">当您开始第一个项目时，可能对工程目录感到困惑，但通过本章节，您可以了解项目的启动过程及其涉及的目录。主要程序入口为main.go，通过调用internal/cmd包引导程序启动。默认创建的HTTP Server支持多种路由注册，使项目启动简单快捷。具体使用细节可参阅GoFrame框架的相关文档。</summary>
+    <category term="文档"/>
+    <category term="GoFrame框架"/>
+    <category term="项目启动"/>
+    <category term="程序启动"/>
+    <category term="main.go"/>
+    <category term="引导启动"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/container-gtype-example</id>
+    <title>安全类型-基本使用</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-gtype-example"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-gtype-example.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在GoFrame框架中使用gtype模块实现并发安全的基本类型操作。通过示例代码展示了如何创建和操作线程安全的基本类型，如整数类型的增减操作，以及gtype容器类型的JSON序列化和反序列化功能，帮助开发者便捷地管理数据。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="gtype"/>
+    <category term="并发安全"/>
+    <category term="JSON序列化"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/container-gtype-benchmark</id>
+    <title>安全类型-性能测试</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-gtype-benchmark"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-gtype-benchmark.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">展示了GoFrame框架中gtype包的安全类型性能基准测试结果，通过详细测试数据对比，分析不同数据类型的方法执行效率，为Go语言的开发者提供参考，提高并发编程中的数据处理能力。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="基准测试"/>
+    <category term="性能测试"/>
+    <category term="安全类型"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/container-gtype</id>
+    <title>安全类型-gtype</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-gtype"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-gtype.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame框架中的安全类型gtype，适用于任何需要并发安全的场景。通过提供对最常用基本数据类型的并发安全支持，gtype具备比互斥锁更高的性能，使用atomic原子操作简化并发控制，方便开发者在复杂场景下进行高效的并发编程。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="安全类型"/>
+    <category term="并发编程"/>
+    <category term="并发安全"/>
+    <category term="gtype"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/cli/version</id>
+    <title>版本查看-version</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/cli/version"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/cli/version.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">使用GoFrame命令行工具查看版本信息，包括gf -v和gf version的使用方式。内容涵盖不同版本的使用示例，展示GoFrame在项目中的具体版本信息，并说明CLI编译细节和注意事项，帮助用户准确理解GoFrame版本与Golang及相关技术的关系。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="gf命令行"/>
+    <category term="版本查看"/>
+    <category term="gf version"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/container-gring-funcs</id>
+    <title>并发安全环-方法介绍</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-gring-funcs"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-gring-funcs.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame框架中并发安全环的数据结构的多种方法，并提供了详细的说明和代码示例。通过这些方法，用户能够创建和操作环形结构，实现对元素的安全读写、遍历及操作。这些功能在并发环境中尤其重要，便于开发者高效管理数据。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="并发安全"/>
+    <category term="环形结构"/>
+    <category term="容器"/>
+    <category term="方法介绍"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/container-gring-example</id>
+    <title>并发安全环-基本使用</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-gring-example"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-gring-example.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">使用GoFrame框架中的gring包来模拟约瑟夫问题，这是一个著名的数学和程序设计问题。通过环形数据结构来管理玩家的生存状态，演示报数淘汰的过程。示例代码详细展示了如何在Go环境中实现并发和非并发安全的环形缓冲机制，为了解决类似问题提供了基础。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="并发安全"/>
+    <category term="环数据结构"/>
+    <category term="Josephus问题"/>
+    <category term="GoFrame框架"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/container-gring</id>
+    <title>并发安全环-gring</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-gring"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-gring.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame框架中并发安全环结构gring的使用方法。该数据结构适用于需要固定大小的场景，如并发锁控制和缓冲区控制。文章提供了Gring的基本介绍，使用场景和方式，并给出了相关接口文档和链接。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="并发安全"/>
+    <category term="环结构"/>
+    <category term="ring"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error</id>
+    <title>查询时避免返回对象初始化及sql.ErrNoRows判断</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在使用GoFrame框架进行SQL查询时，避免对象初始化以及sql.ErrNoRows错误判断问题。通过不初始化查询结果对象，使用指针为nil判断的方法，统一项目中对空查询结果的处理逻辑，从而降低代码对错误处理的复杂度。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="SQL查询"/>
+    <category term="对象初始化"/>
+    <category term="sql.ErrNoRows"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/faq</id>
+    <title>常见问题</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/faq"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/faq.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">解答有关在使用GoFrame框架时服务端频繁出现context cancel错误的常见问题。该错误通常是由于客户端主动取消请求引起的，文中介绍了一种通过自定义中间件来处理此问题的方法，使服务端能够忽略客户端的取消请求并继续执行。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="context cancel"/>
+    <category term="Golang"/>
+    <category term="http server"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/faq</id>
+    <title>常见问题(FAQ)</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/faq"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/faq.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">使用GoFrame框架和Golang进行开发时的常见问题解答，包括如何处理程序异常、新goroutine的创建方案、屏蔽json输出字段、解决兼容性问题、配置环境及glog错误修复，通过这些信息帮助开发者优化调试应用程序。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="Golang"/>
+    <category term="程序异常处理"/>
+    <category term="goroutine"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gerror</id>
+    <title>错误处理</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gerror"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gerror.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame框架提供了强大的错误处理能力，通过gerror组件实现，所有组件在返回错误时带有堆栈信息，方便开发者快速定位问题。使用该框架能有效提升编程效率及程序稳定性。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="错误处理"/>
+    <category term="gerror"/>
+    <category term="堆栈信息"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gerror-funcs</id>
+    <title>错误处理-常用方法</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gerror-funcs"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gerror-funcs.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame框架中关于错误处理的常用方法，包括错误创建、错误包装以及错误码相关的函数，提供了创建和包装自定义错误信息的多种方式，以便开发者在使用GoFrame框架时能够有效管理错误和调试代码。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="错误处理"/>
+    <category term="错误创建"/>
+    <category term="New"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gerror-comparison</id>
+    <title>错误处理-错误比较</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gerror-comparison"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gerror-comparison.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame框架中错误处理的比较方法，包括Equal和Is方法的使用。Equal方法用于判断两个错误对象是否相同，而Is方法用于判断给定错误是否在指定的错误链路中。并提供了接口定义和使用示例，帮助开发者更好地理解和应用这些方法。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="错误处理"/>
+    <category term="错误比较"/>
+    <category term="Equal方法"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gerror-code-interface</id>
+    <title>错误处理-错误码接口</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gerror-code-interface"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gerror-code-interface.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame框架中用于错误处理的错误码接口，基本描述了错误码组件gcode的接口化设计和高扩展性。通过实现Code接口，开发者可以自定义错误码。框架提供了默认实现，开发者也可以根据需求自行扩展，实现自己的错误码逻辑。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="gcode"/>
+    <category term="错误处理"/>
+    <category term="错误码接口"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gerror-code-extension</id>
+    <title>错误处理-错误码扩展</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gerror-code-extension"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gerror-code-extension.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在GoFrame框架中进行错误处理，尤其是错误码的扩展。通过使用错误码的Detail参数，可以根据业务需求自定义错误码。在具体场景中，我们可以通过WithCode方法灵活地创建新的错误码，并在中间件中进行应用和处理。该解决方案不仅增强了业务逻辑的灵活性，还为上层提供了详细的错误信息。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="错误处理"/>
+    <category term="错误码扩展"/>
+    <category term="业务逻辑"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gerror-code-custom</id>
+    <title>错误处理-错误码实现</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gerror-code-custom"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gerror-code-custom.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在GoFrame框架中自定义实现业务的错误码，通过实现gcode.Code接口，可以定义复杂的错误码；并提供错误处理的代码实例，展示如何使用自定义错误码与中间件结合。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="错误处理"/>
+    <category term="错误码"/>
+    <category term="自定义错误码"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gerror-code-example</id>
+    <title>错误处理-错误码使用</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gerror-code-example"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gerror-code-example.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在GoFrame框架中使用NewCode和WrapCode方法进行错误处理，通过这些方法可以创建和包裹带有自定义错误码和堆栈信息的error对象。文档提供了基于GoFrame框架的示例代码，帮助开发者更好地理解错误码在程序中的应用。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="错误处理"/>
+    <category term="错误码"/>
+    <category term="堆栈信息"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gerror-stack</id>
+    <title>错误处理-堆栈特性</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gerror-stack"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gerror-stack.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame框架中的错误处理堆栈特性，通过gerror模块实现对错误的堆栈追溯，增强错误信息的可读性和可维护性。文中详细讲解了如何利用Wrap方法叠加错误信息、检查错误堆栈的HasStack方法、获取堆栈信息的Stack方法以及访问不同层级错误信息的方法。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="错误处理"/>
+    <category term="堆栈特性"/>
+    <category term="gerror"/>
+    <category term="Go语言"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gerror-code-builtin</id>
+    <title>错误处理-内置错误码</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gerror-code-builtin"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gerror-code-builtin.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame框架提供的常见内置错误码定义，供开发者直接使用。注意，业务使用的整型错误码应定义在大于1000，以避免与框架预留错误码冲突。提供了错误码定义文件的链接，帮助开发者更好地进行错误处理与使用。</summary>
+    <category term="文档"/>
+    <category term="GoFrame框架"/>
+    <category term="错误处理"/>
+    <category term="内置错误码"/>
+    <category term="错误码定义"/>
+    <category term="业务错误码"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gerror-other</id>
+    <title>错误处理-其他特性</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gerror-other"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gerror-other.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在GoFrame框架中进行错误处理的其他特性，涵盖了如何使用NewOption自定义错误对象创建、通过fmt格式化打印完整的堆栈信息，以及日志输出的强大支持。此外，从v2.6.0版本开始，错误组件在打印堆栈信息时提供了不同的打印模式以供选择，满足不同场景下的开发需求。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="错误处理"/>
+    <category term="NewOption"/>
+    <category term="fmt格式化"/>
+    <category term="日志输出"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gerror-benchmark</id>
+    <title>错误处理-性能测试</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gerror-benchmark"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gerror-benchmark.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">涵盖了使用GoFrame框架进行错误处理的基准性能测试，提供了常用方法的性能对比结果。通过这些性能测试，开发者可以更好地理解和优化Go语言编程中的错误处理效率，从而提升整个应用程序的性能表现。数据来源于GitHub上GoFrame的开源项目，详细列举了不同错误处理方法在不同配置下的性能表现，供开发者参考。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="错误处理"/>
+    <category term="性能测试"/>
+    <category term="基准测试"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gerror-practice</id>
+    <title>错误处理-最佳实践</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gerror-practice"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gerror-practice.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在GoFrame框架中有效地处理错误，包括打印错误对象的堆栈信息和正确使用Wrap方式包裹错误对象，避免错误信息的重复。通过具体代码示例，展示应如何优化错误处理，提高GoFrame框架的应用程序稳定性。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="错误处理"/>
+    <category term="最佳实践"/>
+    <category term="错误堆栈"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/error-gerror</id>
+    <title>错误处理-gerror</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/error-gerror"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/error-gerror.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame框架下的gerror模块用于错误处理。gerror模块作为GoFrame的核心组件，提供了统一的错误处理机制，提升了代码的可读性和可维护性，适用于Go语言的软件开发。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="gerror"/>
+    <category term="错误处理"/>
+    <category term="Go语言"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/error-gcode</id>
+    <title>错误码接口-gcode</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/error-gcode"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/error-gcode.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">了解GoFrame框架中的错误码接口gcode，以及如何在项目中有效地处理错误。本文档详细介绍了错误码接口的功能和使用方法，帮助开发者在GoFrame框架中构建稳定和可靠的应用程序，确保系统的高可用性和可维护性。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="错误码接口"/>
+    <category term="错误处理"/>
+    <category term="核心组件"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/deploy/proxy</id>
+    <title>代理部署</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/deploy/proxy"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/deploy/proxy.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">使用Nginx作为反向代理的前端接入层来部署GoFrame框架应用。通过配置静态文件后缀或目录，可以有效分离静态和动态请求，以提高性能。配置示例详细展示了如何将请求转发到Golang应用，实现专业性的WebServer部署方案。</summary>
+    <category term="文档"/>
+    <category term="代理部署"/>
+    <category term="GoFrame"/>
+    <category term="反向代理"/>
+    <category term="Nginx"/>
+    <category term="静态文件"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/design/project-layer</id>
+    <title>代码分层设计</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/design/project-layer"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/design/project-layer.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame框架的代码分层设计，包括MVC设计模式和三层架构设计。MVC设计模式适合需要服务端渲染页面的业务场景，而三层架构设计强调高内聚低耦合的思想，通过将业务逻辑层与数据访问层进行分离，提高项目的维护性和灵活性。</summary>
+    <category term="文档"/>
+    <category term="GoFrame框架"/>
+    <category term="代码分层设计"/>
+    <category term="MVC设计模式"/>
+    <category term="三层架构"/>
+    <category term="业务逻辑层"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/cli/gen</id>
+    <title>代码生成-gen(🔥重点🔥)</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/cli/gen"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/cli/gen.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">从v2版本开始，CLI工具结合GoFrame框架最新版本，为开发者提供代码生成功能，以规范化项目代码编写和简化开发复杂度。特别在企业级和团队项目中，CLI工具能明显提升开发效率，使得开发者专注于业务逻辑。</summary>
+    <category term="文档"/>
+    <category term="代码生成"/>
+    <category term="GoFrame"/>
+    <category term="CLI工具"/>
+    <category term="项目开发"/>
+    <category term="企业级项目"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/test-gtest</id>
+    <title>单元测试-gtest</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/test-gtest"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/test-gtest.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">gtest模块在GoFrame框架下的使用，提供简便和轻量级的单元测试方法。gtest基于标准库testing进行功能扩展，增加了多个测试特性，如测试用例隔离和常用断言方法。适用于大部分的单元测试场景，并在需要更复杂测试时，可结合第三方测试框架如testify和goconvey使用。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="单元测试"/>
+    <category term="gtest"/>
+    <category term="测试断言"/>
+    <category term="GoFrame框架"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/debug-gdebug</id>
+    <title>调试功能-gdebug</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/debug-gdebug"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/debug-gdebug.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame框架通过gdebug组件提供了丰富的调试功能，适用于开发环境中堆栈和调用链的分析。虽然调试方法与性能效率相关性不强，但可以帮助开发者更好地了解代码执行路径和调用信息。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="调试功能"/>
+    <category term="gdebug"/>
+    <category term="GoFrame调试"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/debugging</id>
+    <title>调试模式</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/debugging"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/debugging.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame框架的调试模式，该模式从v1.10.0版本开始对所有使用者开放。在该模式下，关键功能节点将以[INTE]级别日志输出调试信息。开发者可通过命令行参数或环境变量打开调试模式，但调试信息仅输出到终端标准输出，不支持日志文件。在GoFrame v1.14.0版本中，使用g.SetDebug方法手动控制调试模式。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="调试模式"/>
+    <category term="日志输出"/>
+    <category term="环境变量"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/os-gtimer-example</id>
+    <title>定时器-基本使用</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/os-gtimer-example"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/os-gtimer-example.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在GoFrame框架中使用定时器组件，包括基本使用、单例任务、延迟任务以及通过SetTimeout和SetInterval方法进行定时操作。详细讲解了这些定时任务的实现方式和执行结果，并展示了如何使用Exit方法退出定时任务。</summary>
+    <category term="文档"/>
+    <category term="定时器"/>
+    <category term="基本使用"/>
+    <category term="单例任务"/>
+    <category term="延迟任务"/>
+    <category term="SetTimeout"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/os-gtimer-benchmark</id>
+    <title>定时器-性能测试</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/os-gtimer-benchmark"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/os-gtimer-benchmark.md"/>
+    <published>2024-11-13T00:00:00+08:00</published>
+    <updated>2024-11-13T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">使用GoFrame框架在Linux环境下进行定时器性能测试的详细信息。通过对Benchmark_Add和Benchmark_StartStop的对比，能够更清晰地了解到定时器在不同操作下的效率和资源分配情况。测试结果显示出Go语言在执行定时器操作时的高效性能指标，从而为开发者在使用GoFrame中提供更好的参考。</summary>
+    <category term="文档"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="定时器"/>
+    <category term="性能测试"/>
+    <category term="Benchmark"/>
+  </entry>
+</feed>
