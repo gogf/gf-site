@@ -76,3 +76,97 @@ jobs:
               repo: 'goframe.org-pdf',
               event_type: 'docs_update_trigger'
             })
+
+  prepare-lite-matrix:
+    name: Prepare Lite Matrix
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set matrix
+        id: set-matrix
+        run: |
+          node <<'NODE' >> "$GITHUB_OUTPUT"
+          const fs = require('fs');
+          const versions = require('./versions.build.json');
+          const enDocsRoot = 'i18n/en/docusaurus-plugin-content-docs';
+          const enVersions = fs
+            .readdirSync(enDocsRoot, {withFileTypes: true})
+            .filter((entry) => entry.isDirectory() && entry.name.startsWith('version-'))
+            .map((entry) => entry.name.slice('version-'.length));
+          const branch = (locale, version) => {
+            if (version !== 'current') {
+              return `gh-pages-lite-${locale}-${version}`;
+            }
+            return locale === 'zh-en' ? 'gh-pages-lite' : `gh-pages-lite-${locale}`;
+          };
+          const include = [
+            {locale: 'zh-en', version: 'current', branch: branch('zh-en', 'current')},
+            {locale: 'zh', version: 'current', branch: branch('zh', 'current')},
+            ...versions.map((version) => ({
+              locale: 'zh',
+              version,
+              branch: branch('zh', version),
+            })),
+            {locale: 'en', version: 'current', branch: branch('en', 'current')},
+            ...enVersions.map((version) => ({
+              locale: 'en',
+              version,
+              branch: branch('en', version),
+            })),
+          ];
+          console.log(`matrix=${JSON.stringify({include})}`);
+          NODE
+
+  deploy-lite:
+    name: Lite ${{ matrix.branch }}
+    needs: prepare-lite-matrix
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare-lite-matrix.outputs.matrix) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: yarn
+
+      - name: Install dependencies
+        run: |
+          yarn
+
+      - name: Generate contributors
+        run: |
+          bash .github/workflows/generate-contributors.sh
+
+      - name: Generate docs changelog
+        run: |
+          bash .github/workflows/generate-changelog.sh
+
+      - name: Build lite website
+        env:
+          LITE_LOCALE: ${{ matrix.locale }}
+          LITE_VERSION: ${{ matrix.version }}
+        run: |
+          make build-lite LOCALE="$LITE_LOCALE" VERSION="$LITE_VERSION"
+
+      - name: Prune unused markdown assets
+        run: |
+          node scripts/prune-lite-build.js
+
+      # Artifact branches only: keep_files=false, no cname, never touches gh-pages.
+      - name: Deploy to lite branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build
+          publish_branch: ${{ matrix.branch }}
