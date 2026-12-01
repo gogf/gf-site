@@ -1,0 +1,312 @@
+# GoFrame (goframe.org)
+
+> GoFrame 是 Go 语言的模块化企业级应用开发框架（github.com/gogf/gf/v2）。本文件是当前最新版本文档的 AI 入口索引，AI Agent 可按主题分片或章节目录直接获取对应纯净 Markdown 原文。
+
+## 机器可读入口 (Machine-Readable Endpoints)
+
+- [全站搜索索引 (JSON)](https://goframe.org/search-index.json): 包含当前最新版本全部 269 篇公开文档的 URL、Markdown 链接、分类、H2/H3 章节大纲、关键词、估算 Token 与更新时间（schemaVersion: 1.0）
+- [Atom Feed](https://goframe.org/feed.xml) / [JSON Feed](https://goframe.org/feed.json): 覆盖当前最新版本全部公开技术文档、实战教程与版本发布记录
+- [English Documentation Index](https://goframe.org/en/llms.txt)
+- [GoFrame Agent Skills 仓库](https://github.com/gogf/skills): 专为 Claude Code / Cursor / Codex / Copilot 等 AI 编辑器定制的 GoFrame 技能集（`npx skills add github.com/gogf/skills`）
+- 约定：当前版本任意公开文档页面 URL 追加 `.md` 即可获取对应的纯净 Markdown 原文（例如 `https://goframe.org/quick/install.md`）。
+
+## 按主题打包的全文上下文 (Topic Bundles)
+
+> 为避免单文件过大超过上下文窗口限制，全站当前版本正文按领域拆分为 9 个语义内聚的聚合文本：
+
+- [快速开始、项目脚手架与 AI 辅助开发](https://goframe.org/llms/getting-started.txt): 涵盖框架简介、安装运行、Hello World、工程脚手架目录规范与 GoFrame Agent Skills 指南 (0 篇, 1 KB)
+- [数据库 ORM（gdb）](https://goframe.org/llms/orm.txt): 涵盖 gdb 数据库连接配置、链式操作、事务管理、关联模型、分库分表、软删除、Hook 与性能优化 (0 篇, 1 KB)
+- [核心组件（对象管理、配置、日志、校验、错误、缓存与模板）](https://goframe.org/llms/core-components.txt): 涵盖 g 对象管理、gcfg 配置管理、glog 日志、gvalid 数据校验、gerror 错误处理、gconv 类型转换、gcache 缓存、gview 模板引擎、gcmd 命令行与 I18N (0 篇, 1 KB)
+- [WEB 服务开发（ghttp / HTTPClient / OpenAPIv3）](https://goframe.org/llms/web-server.txt): 涵盖规范路由、中间件、请求参数解析与校验、统一响应、OpenAPIv3/Swagger 自动文档、Session、分页与 HTTPClient (0 篇, 1 KB)
+- [微服务开发与服务可观测性](https://goframe.org/llms/microservice-and-observability.txt): 涵盖 gRPC 微服务（gf/contrib/rpc/grpcx）、服务注册发现、负载均衡与 OpenTelemetry 链路追踪/指标/日志可观测性 (0 篇, 1 KB)
+- [实用组件库（数据结构、系统、编解码、网络、Redis 与加解密）](https://goframe.org/llms/components.txt): 涵盖并发安全容器（garray/gmap/gset/gtree）、文件与定时任务、JSON/YAML/XML 编解码、gredis、TCP/UDP 网络、加解密与单元测试工具 (0 篇, 1 KB)
+- [框架设计、CLI 开发工具、部署与 FAQ](https://goframe.org/llms/design-cli-and-ops.txt): 涵盖 GoFrame 工程架构设计思想、gf CLI 代码生成与构建工具（gen dao/service/ctrl/pb）、项目部署、开发环境准备与常见问题 (0 篇, 1 KB)
+- [官方功能与工程示例 (Examples)](https://goframe.org/llms/examples.txt): 涵盖 HTTP Server、gRPC、数据库 ORM、Redis、配置中心、服务注册发现、负载均衡、可观测性与工程最佳实践示例 (0 篇, 1 KB)
+- [实战教程、社区深度文章与版本发布记录](https://goframe.org/llms/tutorials-and-community.txt): 涵盖星辰英语本与比邻微服务实战教程、社区架构实践投稿文章以及 GoFrame / Go 历史版本发布说明 (269 篇, 1.11 MB)
+
+## 从这里开始 (Start Here)
+
+
+推荐阅读顺序：前言 → 快速开始 → 核心组件（g / gdb） → WEB 服务开发（规范路由） → CLI 代码生成。使用 AI 辅助生成代码前建议先阅读 GoFrame Skills。
+
+## Optional
+
+- [错误处理-堆栈特性](https://goframe.org/核心组件-重点/错误处理/错误处理-堆栈特性.md)：错误堆栈
+- [错误处理-错误码特性](https://goframe.org/核心组件-重点/错误处理/错误处理-错误码特性.md)：从 v1.15 版本开始， gerror 增加了对自定义错误码的支持。
+- [错误处理-其他特性](https://goframe.org/核心组件-重点/错误处理/错误处理-其他特性.md)：fmt 格式化
+- [错误处理](https://goframe.org/核心组件-重点/错误处理.md)：基本介绍
+- [对象管理](https://goframe.org/核心组件-重点/对象管理.md)：GF 框架封装了一些常用的数据类型以及对象获取方法，通过 g.* 方法获取。
+- [调试模式](https://goframe.org/核心组件-重点/调试模式.md)：基本介绍
+- [核心组件(重点)](https://goframe.org/核心组件-重点.md)：核心组件是 GoFrame 框架的核心组成部分。
+- [缓存管理-内存缓存](https://goframe.org/核心组件-重点/缓存管理/缓存管理-内存缓存.md)：gcache 模块默认提供的是一个高速的内存缓存，操作效率非常高效， CPU 性能损耗在 ns 纳秒级别。
+- [缓存管理-缓存适配](https://goframe.org/核心组件-重点/缓存管理/缓存管理-缓存适配.md)：gcache 模块采用了适配器设计模式，提供了 Adapter 适配器接口，任何实现了 Adapter 接口的对象均可注册到缓存管理对象中，使得开发者可以对缓存管理对象进行灵活的扩展。
+- [缓存管理-Redis缓存](https://goframe.org/核心组件-重点/缓存管理/缓存管理-Redis缓存.md)：GF 框架通过社区模块提供了 gcache 的 Redis 缓存适配实现，仓库地址： https://github.com/gogf/gcache-adapter 使用方式请参考仓库 README 介绍。
+- [缓存管理](https://goframe.org/核心组件-重点/缓存管理.md)：基本介绍
+- [类型转换-基本类型](https://goframe.org/核心组件-重点/类型转换/类型转换-基本类型.md)：常用基本类型的转换方法比较简单，我们这里使用一个例子来演示转换方法的使用及效果。
+- [类型转换-Map转换](https://goframe.org/核心组件-重点/类型转换/类型转换-Map转换.md)：gconv.Map 支持将任意的 map 或 struct/ struct 类型转换为常用的 map[string]interface{} 类型。当转换参数为 struct/ struct 类型时，支持自动识别…
+- [类型转换-Struct转换](https://goframe.org/核心组件-重点/类型转换/类型转换-Struct转换.md)：项目中我们经常会遇到大量 struct 的使用，以及各种数据类型到 struct 的转换/赋值（特别是 json/ xml/各种协议编码转换）。为提高编码及项目维护效率， gconv 模块为各位开发者带来了极大的福利，…
+- [类型转换-Structs转换](https://goframe.org/核心组件-重点/类型转换/类型转换-Structs转换.md)：基本介绍
+- [类型转换-Scan转换](https://goframe.org/核心组件-重点/类型转换/类型转换-Scan转换.md)：前面关于复杂类型的转换功能如果大家觉得还不够的话，那么您可以了解下 Scan 转换方法，该方法可以实现对任意参数到 struct/struct数组/map/map数组 的转换，并且根据开发者输入的转换目标参数自动识别执…
+- [类型转换-UnmarshalValue](https://goframe.org/核心组件-重点/类型转换/类型转换-UnmarshalValue.md)：当然，想必您已经猜到了，在对一些复杂类型（如 struct）的转换时， gconv 模块内部其实使用了反射的特性来实现的。这虽然为开发者提供了极大的便捷，但是这确实是以性能损耗为代价的。其实在对于 struct 转换时…
+- [类型转换](https://goframe.org/核心组件-重点/类型转换.md)：GoFrame 框架提供了非常强大易用的类型转换包 gconv，可以实现将常用数据类型转换为指定的数据类型，对常用基本数据类型之间的无缝转换，同时也支持任意类型到 struct 对象的转换。由于 gconv 模块内部大…
+- [链路跟踪-基本示例](https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-基本示例.md)：对 OpenTelemetry 的概念有初步了解后，我们接着以 Jaeger 为例来演示如何在程序中使用实现链路追踪。
+- [链路跟踪-HTTP请求](https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-HTTP请求.md)：在本章节中，我们演示两个示例，一个用于演示 baggage 服务间上下文数据传递；一个用于演示较完整的 HTTP+DB+Redis+Logging 组件的链路跟踪。
+- [链路跟踪-GRPC请求](https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-GRPC请求.md)：在本章节中，我们将之前介绍 HTTP Client&Server 的示例修改为 GRPC 微服务，并演示如何使用 GoFrame 框架开发一个简单的 GRPC 服务端和客户端，并且为 GRPC 微服务增加链路跟踪特性。…
+- [链路跟踪](https://goframe.org/核心组件-重点/链路跟踪.md)：作为一款工程化完备的开发框架， GoFrame 实现了标准化的分布式链路跟踪（ Distributed Tracing）特性，通过 GoFrame 开发框架开发者可以非常简便地使用 Tracing 特性。
+- [模板引擎-模板标签](https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板标签.md)：模板引擎默认使用了 {{ 和 }} 作为左右闭合标签，开发者可通过 gview.SetDelimiters 方法设置自定义的模板闭合标签。
+- [模板引擎-模板变量](https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板变量.md)：内置变量
+- [模板引擎-模板布局](https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板布局.md)：gview 模板引擎支持两种 layout 模板布局方式：
+- [模板函数-基础函数](https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板函数/模板函数-基础函数.md)：变量可以使用符号 | 在函数间传递
+- [模板函数-内置函数](https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板函数/模板函数-内置函数.md)：text
+- [模板函数-自定义函数](https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板函数/模板函数-自定义函数.md)：开发者可以自定义模板函数，全局绑定模板函数到指定的视图对象中。
+- [模板引擎-模板配置](https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板配置.md)：视图组件是 GoFrame 框架核心的组件之一，当然也支持非常方便的配置管理功能。
+- [模板引擎-XSS处理](https://goframe.org/核心组件-重点/模板引擎/模板引擎-XSS处理.md)：默认情况下，模板引擎对所有的变量输出并没有使用 HTML 转码处理，也就是说，如果开发者处理不好，可能会存在XSS漏洞。
+- [模板引擎-其他使用](https://goframe.org/核心组件-重点/模板引擎/模板引擎-其他使用.md)：I18N 支持
+- [模板引擎](https://goframe.org/核心组件-重点/模板引擎.md)：模板引擎特点
+- [配置管理-单例对象](https://goframe.org/核心组件-重点/配置管理/配置管理-单例对象.md)：gcfg 集成到了 gf 框架的单例管理器中，可以方便地通过 g.Cfg() 获取默认的全局配置管理对象。同时，我们也可以通过 gcfg.Instance 包方法获取配置管理对象单例。
+- [配置管理-内容配置](https://goframe.org/核心组件-重点/配置管理/配置管理-内容配置.md)：gcfg 包也支持直接内容配置，而不是读取配置文件，常用于程序内部动态修改配置内容。
+- [配置管理-TOML格式](https://goframe.org/核心组件-重点/配置管理/配置管理-TOML格式.md)：基本介绍
+- [配置管理](https://goframe.org/核心组件-重点/配置管理.md)：GoFrame 的配置管理由 gcfg 模块实现， gcfg 模块是并发安全的，仅提供配置文件读取功能，不提供数据写入/修改功能，支持的数据文件格式包括： JSON/XML/YAML(YML)/TOML/INI，项目中…
+- [日志组件-异步输出](https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-异步输出.md)：对于日志输出即时行要求不高的内容，可以通过异步的方式输出日志，异步输出使得日志打印调用可立即返回，因此效率较高。 glog 当然支持异步输出特性，并且内部使用了 goroutine 池来管理异步日志打印任务，可以充分的…
+- [日志组件-滚动切分](https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-滚动切分.md)：滚动切分目前属于实验性特性，如有问题请随时反馈。
+- [日志组件-Json格式](https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Json格式.md)：glog 对日志分析工具非常友好，支持输出 JSON 格式的日志内容，以便于后期对日志内容进行解析分析。想要支持 JSON 数据格式的日志输出非常简单，给打印方法提供 map/ struct 类型参数即可。
+- [日志组件-Flags特性](https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Flags特性.md)：flags 用于控制日志组件的额外特性开关，这些属性使用常量进行组合控制，包括：
+- [日志组件-Stack特性](https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Stack特性.md)：错误日志信息支持 stack 特性，该特性可以自动打印出当前调用日志组件方法的堆栈信息，该堆栈信息可以通过 Notice/Warning/Error/Critical/Panic/Fatal 等错误日志输出方法触发，也…
+- [日志组件-Debug特性](https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Debug特性.md)：Debug/Debugf 是非常有用的几个方法，用于调试信息的记录，常用于开发/测试环境中，当应用上线之后可以方便地使用 SetDebug 或者配置文件进行开启/关闭。
+- [日志组件-Writer接口](https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Writer接口.md)：自定义 Writer 接口
+- [日志组件-Context上下文](https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Context上下文.md)：glog 支持标准库 context.Context 接口对象中上下文变量的自动读取打印。
+- [日志组件-配置管理](https://goframe.org/核心组件-重点/日志组件/日志组件-配置管理.md)：日志组件是 GoFrame 框架核心的组件之一，当然也支持非常方便的配置管理功能。
+- [日志组件-日志级别](https://goframe.org/核心组件-重点/日志组件/日志组件-日志级别.md)：日志级别
+- [日志组件-文件目录](https://goframe.org/核心组件-重点/日志组件/日志组件-文件目录.md)：日志文件
+- [日志组件-链式操作](https://goframe.org/核心组件-重点/日志组件/日志组件-链式操作.md)：完整的方法列表可参考接口文档： http://godoc.org/github.com/gogf/gf/os/glog
+- [日志组件](https://goframe.org/核心组件-重点/日志组件.md)：glog 是通用的高性能日志管理模块，实现了强大易用的日志管理功能，是 goframe 开发框架的核心组件之一。
+- [ORM高级特性](https://goframe.org/核心组件-重点/数据库ORM/ORM高级特性.md)：调试模式
+- [数据库ORM](https://goframe.org/核心组件-重点/数据库ORM.md)：基本介绍
+- [ORM接口开发-驱动开发](https://goframe.org/核心组件-重点/数据库ORM/ORM接口开发/ORM接口开发-驱动开发.md)：我们可以通过 gdb 模块的接口设计实现：新增框架默认不支持的第三方数据库驱动、对已有支持的驱动进行定制化修改等。
+- [ORM接口开发-回调处理](https://goframe.org/核心组件-重点/数据库ORM/ORM接口开发/ORM接口开发-回调处理.md)：自定义回调处理是最常见的接口开发实现，我们往往只需要对接口中的部分实现进行替换修改，以在原有的实现逻辑中注入自定义的逻辑实现。我们来看一个自定义回调处理的示例，我们需要将所有执行的 SQL 语句记录到 monitor…
+- [ORM接口开发](https://goframe.org/核心组件-重点/数据库ORM/ORM接口开发.md)：gdb 模块使用了非常灵活且扩展性强的接口设计，接口设计允许开发者可以非常方便地自定义实现和替换接口定义中的任何方法。
+- [ORM链式操作-模型创建](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-模型创建.md)：模型创建
+- [ORM查询-LeftJoin/RightJoin/InnerJoin](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-LeftJoinRightJoinInnerJoin.md)：LeftJoin/RightJoin/InnerJoin
+- [ORM链式操作(重点)](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点.md)：gdb 链式操作使用方式简单灵活，是 GoFrame 框架官方推荐的数据库操作方式。链式操作可以通过数据库对象的 db.Table/ db.Model 方法或者事务对象的 tx.Table/ tx.Model 方法，基…
+- [ORM链式操作-更新删除](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-更新删除.md)：为安全性保证、防止误操作， Update 及 Delete 方法必须带有 Where 条件才能提交执行，否则将会错误返回，错误信息如： there should be WHERE condition statement…
+- [ORM链式操作-查询缓存](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-查询缓存.md)：查询缓存
+- [模型关联-ScanList](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-模型关联/模型关联-ScanList.md)：gf 的 ORM 没有采用其他 ORM 常见的 BelongsTo, HasOne, HasMany, ManyToMany 这样的模型关联设计，这样的关联关系维护较繁琐，例如外键约束、额外的标签备注等，对开发者有一定…
+- [模型关联-With特性](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-模型关联/模型关联-With特性.md)：一、设计背景
+- [ORM链式操作-时间维护](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-时间维护.md)：需要注意，该特性仅对链式操作有效。
+- [ORM查询-Where/WhereOr/WhereNot](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-WhereWhereOrWhereNot.md)：ORM 组件提供了一些常用的条件查询方法，并且条件方法支持多种数据类型输入。
+- [ORM查询-Union/UnionAll](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-UnionUnionAll.md)：GoFrame ORM 组件支持 Union/UnionAll 操作， Union/UnionAll 操作符用于连接两个以上的 SELECT 语句的结果组合到一个结果集合中，关于 Union/UnionAll 组合查询…
+- [ORM查询-子查询特性](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-子查询特性.md)：从 goframe v1.16 版本开始， ORM 组件新增了便捷的子查询特性，目前支持常见的三种语法的子查询： Where 子查询、 Having 子查询及 From 子查询。
+- [ORM查询-常用操作示例](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-常用操作示例.md)：in 查询
+- [ORM使用配置](https://goframe.org/核心组件-重点/数据库ORM/ORM使用配置.md)：配置文件
+- [ORM方法操作](https://goframe.org/核心组件-重点/数据库ORM/ORM方法操作.md)：方法操作
+- [ORM链式操作-写入保存](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-写入保存.md)：Insert/Replace/Save
+- [ORM链式操作-悲观锁 & 乐观锁](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-悲观锁 & 乐观锁.md)：悲观锁（Pessimistic Lock），顾名思义，就是很悲观，每次去拿数据的时候都认为别人会修改，所以每次在拿数据的时候都会上锁，这样别人想拿这个数据就会阻塞直到它拿到锁。传统的关系型数据库里边就用到了很多这种锁机…
+- [ORM事务处理](https://goframe.org/核心组件-重点/数据库ORM/ORM事务处理.md)：使用 goframe 的 ORM 组件进行事务操作比较简便，可以通过两种操作方式来实现。
+- [ORM结果处理](https://goframe.org/核心组件-重点/数据库ORM/ORM结果处理.md)：一、数据结构
+- [ORM链式操作-对象输入](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-对象输入.md)：Data/Where/WherePri/And/Or 方法支持任意的 string/map/slice/struct/struct 数据类型参数，该特性为 gdb 提供了很高的灵活性。当使用 struct/…
+- [ORM查询-All/One/Array/Value/Count](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-AllOneArrayValueCount.md)：All/One/Array/Value/Count
+- [ORM查询-Group/Order/Having](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-GroupOrderHaving.md)：Group/Order 分组与排序
+- [ORM链式操作-字段过滤](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-字段过滤.md)：Fields/FieldsEx 字段过滤
+- [ORM链式操作-字段获取](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-字段获取.md)：FieldsStr/FieldsExStr 字段获取
+- [ORM链式操作-事务处理](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-事务处理.md)：Model 对象也可以通过 TX 事务对象创建，通过事务对象创建的 Model 对象与通过 DB 数据库对象创建的 Model 对象功能是一样的，只不过前者的所有操作都是基于事务，而当事务提交或者回滚后，对应的…
+- [ORM查询-Struct/Structs/Scan](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-StructStructsScan.md)：Struct
+- [ORM链式操作-主从切换](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-主从切换.md)：从之前的介绍我们知道 gdb 支持基于应用层的主从配置以及读写分离，并且所有的特性仅需要通过简单的配置即可实现， gdb 内部将会对SQL请求自动地进行主从切换。以下是一个简单的主从配置，包含一主一从：
+- [ORM链式操作-数据库切换](https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据库切换.md)：我们知道数据库的配置中有支持对默认数据库的配置，因此 DB 对象及 Model 对象在初始化的时候已经绑定到了特定的数据库上。运行时切换数据库有几种方案（假如我们的数据库有 user 用户数据库和 order 订单数据…
+- [ORM时区处理](https://goframe.org/核心组件-重点/数据库ORM/ORM时区处理.md)：基本介绍
+- [ORM模型生成](https://goframe.org/核心组件-重点/数据库ORM/ORM模型生成.md)：模型自动生成
+- [ORM上下文变量](https://goframe.org/核心组件-重点/数据库ORM/ORM上下文变量.md)：ORM 支持传递自定义的 context 上下文变量，用于异步 IO 控制、上下文信息传递（特别是链路跟踪信息的传递）、以及嵌套事务支持。
+- [结构体校验-CheckStruct](https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-CheckStruct.md)：CheckStruct 的使用方式同 CheckMap，除了第一个参数为 struct类型 的结构体对象（也可以是对象指针）。
+- [结构体校验-CheckStructWithData](https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-CheckStructWithData.md)：为了避免结构体默认值带来的困惑，从 goframe v1.16 版本开始，我们增加了一个新的结构体校验方法 CheckStructWithData，用于结构体校验时严格按照给定的 map 参数而不是按照结构体的属性值，…
+- [结构体校验-可选校验规则](https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-可选校验规则.md)：当给定的数据校验规则中不包含 required* 规则时，表示该规则不是一个必须规则，当属性值为 nil 或者 空字符串 时，将会忽略其校验。
+- [数据校验-校验规则](https://goframe.org/核心组件-重点/数据校验/数据校验-校验规则.md)：框架校验组件内置了 40+ 左右常用的校验规则。
+- [数据校验-校验方法](https://goframe.org/核心组件-重点/数据校验/数据校验-校验方法.md)：数据校验组件提供了一些常用的快捷包方法，用于直接执行数据校验。
+- [数据校验-校验对象](https://goframe.org/核心组件-重点/数据校验/数据校验-校验对象.md)：校验对象
+- [数据校验-校验结果](https://goframe.org/核心组件-重点/数据校验/数据校验-校验结果.md)：基本介绍
+- [数据校验-单数据校验](https://goframe.org/核心组件-重点/数据校验/数据校验-单数据校验.md)：单数据校验 - CheckValue
+- [数据校验-多数据校验](https://goframe.org/核心组件-重点/数据校验/数据校验-多数据校验.md)：多数据校验 - CheckMap
+- [数据校验-自定义错误](https://goframe.org/核心组件-重点/数据校验/数据校验-自定义错误.md)：gvalid 默认的错误提示是英文的，并且错误提示信息支持 i18n 特性，也就是说我们可以通过配置 i18n 文件即可替换默认的错误提示。
+- [自定义规则-规则注册](https://goframe.org/核心组件-重点/数据校验/数据校验-自定义规则/自定义规则-规则注册.md)：自定义规则分为两种：全局规则注册和局部规则注册。
+- [自定义规则-完整数据校验](https://goframe.org/核心组件-重点/数据校验/数据校验-自定义规则/自定义规则-完整数据校验.md)：大家也许已经注意到，当我们给定一个 struct 时，我们的规则只能对其中的键值或者属性进行校验，如果我们想要通过规则完整校验 struct 这个对象时，居然无法注册校验组件的自定义校验规则。当然，没有是不可能的，我们…
+- [数据校验-自定义规则](https://goframe.org/核心组件-重点/数据校验/数据校验-自定义规则.md)：虽然 gvalid 已经内置了常见的数十种校验规则，但是在部分业务场景下我们需要自定义校验规则，特别是一些可以重复使用的业务相关的校验规则。当然， gvalid 如此的强大和贴心，她已经为您考虑得如此周全。自定义校验规…
+- [数据校验](https://goframe.org/核心组件-重点/数据校验.md)：goframe 框架提供了功能强大、使用便捷、灵活易扩展的数据/表单校验组件，由 gvalid 组件实现。 gvalid 组件实现了非常强大的数据校验功能，内置了 40+ 常用的校验规则，支持单数据多规则校验、多数据多…
+- [资源管理-工具打包](https://goframe.org/核心组件-重点/资源管理/资源管理-工具打包.md)：我们可以通过 gf 命令行工具的 pack 命令实现对任意文件/目录的打包，关于 gf 命令行工具的安装和使用具体请查看 开发工具 章节。由于通过命令行工具进行打包比较简便，因此也是推荐的打包方式。
+- [资源管理-方法操作](https://goframe.org/核心组件-重点/资源管理/资源管理-方法操作.md)：在上一章节我们介绍通过 gf 工具链进行文件/目录打包，并生成 Go 文件编译到可执行文件中。在本章节中，我们介绍资源管理中涉及到的方法，并通过一个打包/解包二进制资源文件的示例，介绍这些方法实现自定义的打包/解包功能…
+- [资源管理-使用示例](https://goframe.org/核心组件-重点/资源管理/资源管理-使用示例.md)：我们来看一个使用示例，在该示例中，展示了资源管理在 WebServer 的静态服务、配置管理、模板引擎中的使用。
+- [资源管理-最佳实践](https://goframe.org/核心组件-重点/资源管理/资源管理-最佳实践.md)：资源管理设计的目标之一是在开发阶段不影响静态文件的开发管理，只有在发布的时候执行打包即可，打包完毕后清理临时文件，因此只会影响生成的二进制可执行文件，对开发者来说无感知且使用便捷。
+- [资源管理](https://goframe.org/核心组件-重点/资源管理.md)：基本介绍
+- [I18N国际化-配置管理](https://goframe.org/核心组件-重点/I18N国际化/I18N国际化-配置管理.md)：作为框架的核心组件之一，传承 goframe 一贯的便捷化设计思想， I18N 国际化组件的配置管理非常简便。
+- [I18N国际化-使用介绍](https://goframe.org/核心组件-重点/I18N国际化/I18N国际化-使用介绍.md)：对象创建
+- [I18N国际化](https://goframe.org/核心组件-重点/I18N国际化.md)：GoFrame 框架提供了常用的 I18N 国际化组件，由 gi18n 模块实现。
+- [Redis-配置管理](https://goframe.org/核心组件-重点/NoSQL Redis/Redis-配置管理.md)：goframe 框架支持两种方式来管理 redis 配置和获取 redis 对象，一种是通过配置文件+单例对象的方式；一种是模块化通过配置管理方法及对象创建方法。
+- [Redis-基本使用](https://goframe.org/核心组件-重点/NoSQL Redis/Redis-基本使用.md)：Do/DoVar 方法
+- [Redis-结果处理](https://goframe.org/核心组件-重点/NoSQL Redis/Redis-结果处理.md)：可以看到通过客户端方法 Do/Receive 获取的数据都是二进制形式 []byte 的，需要开发者手动进行数据转换。
+- [Redis-Context](https://goframe.org/核心组件-重点/NoSQL Redis/Redis-Context.md)：gredis 组件支持 Context 上下文变量的传递，主要用于请求控制、链路跟踪特性等场景。上下文变量传递可以通过 Ctx 链式操作方法实现，方法定义如下：
+- [NoSQL Redis](https://goframe.org/核心组件-重点/NoSQL Redis.md)：Redis客户端由 gredis 模块实现，底层采用了链接池设计。
+- [开发工具](https://goframe.org/开发工具.md)：GoFrame 框架提供了功能强大的 gf 命令行开发辅助工具，是框架发展的一个重要组成部分，工具开源项目地址： https://github.com/gogf/gf-cli
+- [version 版本查看](https://goframe.org/开发工具/version 版本查看.md)：使用方式：
+- [build 交叉编译](https://goframe.org/开发工具/build 交叉编译.md)：使用方式：
+- [docker 镜像编译](https://goframe.org/开发工具/docker 镜像编译.md)：使用方式：
+- [gen dao(重点)](https://goframe.org/开发工具/gen 代码生成/gen dao-重点.md)：dao 命令用于生成 dao 数据访问对象文件，以及 model 数据结构定义文件。推荐使用配置文件来管理生成规则。
+- [gen model](https://goframe.org/开发工具/gen 代码生成/gen model.md)：gen model 命令生成的 model 采用包管理方式维护数据表操作及数据结构定义，一张数据表一个包。
+- [gen 代码生成](https://goframe.org/开发工具/gen 代码生成.md)：最新的 CLI 工具版本功能会随着 GoFrame 框架的最新版本编译，引入如果本地的 CLI 工具自动化生成的代码与项目的 GoFrame 框架版本出现兼容性问题时，建议升级项目框架版本，或者自定义安装旧版本的…
+- [install 工具安装](https://goframe.org/开发工具/install 工具安装.md)：项目地址： https://github.com/gogf/gf-cli
+- [init 项目创建](https://goframe.org/开发工具/init 项目创建.md)：使用方式：
+- [run 热编译(自动编译)](https://goframe.org/开发工具/run 热编译-自动编译.md)：注意
+- [swagger API文档生成](https://goframe.org/开发工具/swagger API文档生成.md)：使用方式：
+- [pack 资源打包](https://goframe.org/开发工具/pack 资源打包.md)：使用方式：
+- [get 依赖包下载](https://goframe.org/开发工具/get 依赖包下载.md)：使用方式：
+- [mod 包管理扩展功能](https://goframe.org/开发工具/mod 包管理扩展功能.md)：使用方式：
+- [update 工具更新](https://goframe.org/开发工具/update 工具更新.md)：使用方式： gf update
+- [help 命令行帮助](https://goframe.org/开发工具/help 命令行帮助.md)：使用方式：
+- [gparser (通用编码解析)](https://goframe.org/模块列表/编码解码/gparser -通用编码解析.md)：gf 框架针对常用的数据格式编码解析，提供了非常强大灵活的功能，由 gparser 模块提供， 支持Go变量(interface{})、Struct、JSON、XML、YAML/YML、TOML数据格式之间的相互转换，…
+- [gbinary (二进制编解码)](https://goframe.org/模块列表/编码解码/gbinary -二进制编解码.md)：gf 框架提供了独立的二进制数据操作包 gbinary，主要用于各种数据类型与 [ ]byte 二进制类型之间的相互转换；以及针对于整型数据进行精准按位处理的功能。常用于网络通信时数据编码/解码，以及数据文件操作时的编…
+- [gbase64 (BASE64编解码)](https://goframe.org/模块列表/编码解码/gbase64 -BASE64编解码.md)：BASE64 编码解析。
+- [ghash (经典哈希函数)](https://goframe.org/模块列表/编码解码/ghash -经典哈希函数.md)：常用经典哈希函数Go语言实现，提供 uint32 及 uint64 类型的哈希函数。
+- [ghtml (HTML编解码)](https://goframe.org/模块列表/编码解码/ghtml -HTML编解码.md)：HTML编码解析。
+- [gurl (URL编解码)](https://goframe.org/模块列表/编码解码/gurl -URL编解码.md)：URL 编码解析。
+- [gxml (XML编解码)](https://goframe.org/模块列表/编码解码/gxml -XML编解码.md)：XML数据格式编码解析。
+- [gini (INI编解码)](https://goframe.org/模块列表/编码解码/gini -INI编解码.md)：INI数据格式编码解析。
+- [gyaml (YAML编解码)](https://goframe.org/模块列表/编码解码/gyaml -YAML编解码.md)：YAML 数据格式编码解析。
+- [gtoml (TOML编解码)](https://goframe.org/模块列表/编码解码/gtoml -TOML编解码.md)：TOML数据格式编码解析。
+- [gcharset (字符集转换)](https://goframe.org/模块列表/编码解码/gcharset -字符集转换.md)：强大的字符编码转换模块。
+- [gcompress (压缩/解压)](https://goframe.org/模块列表/编码解码/gcompress -压缩解压.md)：二进制数据压缩/解压，支持 Zlib/ GZip 算法。
+- [gjson (数据动态编解码)](https://goframe.org/模块列表/编码解码/gjson -数据动态编解码.md)：gjson 模块实现了强大的数据编码/解析功能，支持数据层级检索、动态创建修改 Json 对象，并支持常见数据格式的解析和转换等特点。
+- [gjson-对象创建](https://goframe.org/模块列表/编码解码/gjson -数据动态编解码/gjson-对象创建.md)：gjson 模块除了最基础支持的 JSON 数据格式创建 Json 对象，还支持常用的数据格式内容创建 Json 对象。支持的数据格式为： JSON, XML, INI, YAML, TOML。此外，也支持直接通过…
+- [gjson-层级访问](https://goframe.org/模块列表/编码解码/gjson -数据动态编解码/gjson-层级访问.md)：层级访问
+- [gjson-Struct转换](https://goframe.org/模块列表/编码解码/gjson -数据动态编解码/gjson-Struct转换.md)：Struct 转换
+- [gjson-动态创建修改](https://goframe.org/模块列表/编码解码/gjson -数据动态编解码/gjson-动态创建修改.md)：gjson 除了能够灵活解析、检索未知数据结构内容，还能够动态创建和修改数据结构内容。
+- [gjson-数据格式转换](https://goframe.org/模块列表/编码解码/gjson -数据动态编解码/gjson-数据格式转换.md)：数据格式转换有很多方法，具体请查看接口文档： https://godoc.org/github.com/gogf/gf/encoding/gjson
+- [gerror (错误处理)](https://goframe.org/模块列表/错误管理/gerror -错误处理.md)：错误处理功能由 gerror 模块实现，具体请参考 错误处理 章节。
+- [错误管理](https://goframe.org/模块列表/错误管理.md)：- gerror (错误处理)
+- [gtest (单元测试)](https://goframe.org/模块列表/单元测试/gtest -单元测试.md)：gtest 模块提供了简便化的、轻量级的、常用的单元测试方法。是基于标准库 testing 的功能扩展封装，主要增加实现了以下特性：
+- [单元测试](https://goframe.org/模块列表/单元测试.md)：- gtest (单元测试)
+- [gdebug (调试功能)](https://goframe.org/模块列表/功能调试/gdebug -调试功能.md)：goframe 框架提供了丰富的调试功能，由 gdebug 组件实现。
+- [功能调试](https://goframe.org/模块列表/功能调试.md)：- gdebug (调试功能)
+- [gmd5 (MD5算法)](https://goframe.org/模块列表/加密解密/gmd5 -MD5算法.md)：MD5算法。
+- [gaes (AES算法)](https://goframe.org/模块列表/加密解密/gaes -AES算法.md)：AES算法。
+- [gdes (DES算法)](https://goframe.org/模块列表/加密解密/gdes -DES算法.md)：DES算法。
+- [gsha1 (SHA1算法)](https://goframe.org/模块列表/加密解密/gsha1 -SHA1算法.md)：SHA1算法。
+- [gcrc32 (CRC32算法)](https://goframe.org/模块列表/加密解密/gcrc32 -CRC32算法.md)：CRC32算法。
+- [模块列表](https://goframe.org/模块列表.md)：模块列表包含框架的核心模块以及社区模块。
+- [gconv (类型转换模块)](https://goframe.org/模块列表/实用工具/gconv -类型转换模块.md)：类型转换功能由 gconv 模块实现，具体请参考 类型转换 章节。
+- [gvalid (数据/表单校验)](https://goframe.org/模块列表/实用工具/gvalid -数据表单校验.md)：数据/表单校验由 gvalid 模块实现，具体请参考 数据校验 章节。
+- [grand (随机数管理)](https://goframe.org/模块列表/实用工具/grand -随机数管理.md)：grand 模块实现了对随机数操作的封装和改进，实现了极高的随机数生成性能，提供了丰富的随机数相关操作方法。
+- [gpage (分页管理)](https://goframe.org/模块列表/实用工具/gpage -分页管理.md)：分页管理由 gpage 模块实现，具体请参考 分页管理 章节。
+- [guid (唯一数生成)](https://goframe.org/模块列表/实用工具/guid -唯一数生成.md)：guid 提供了更简便更高性能的唯一数生成功能。
+- [guuid (UUID)](https://goframe.org/模块列表/实用工具/guuid -UUID.md)：guuid 提供了通用的 UUID 生成功能。
+- [gmeta（元数据管理）](https://goframe.org/模块列表/实用工具/gmeta（元数据管理）.md)：基本介绍
+- [gdb (数据库ORM)](https://goframe.org/模块列表/数据管理/gdb -数据库ORM.md)：数据库ORM功能由 gdb 模块实现，具体请参考 数据库ORM 章节。
+- [gredis (Redis客户端)](https://goframe.org/模块列表/数据管理/gredis -Redis客户端.md)：Redis 的功能由 gredis 模块实现，具体请参考 NoSQL Redis 章节。
+- [gmap (字典表)](https://goframe.org/模块列表/数据结构/gmap -字典表.md)：支持并发安全开关选项的 map 容器，最常用的数据结构。该模块包含多个数据结构的 map 容器： HashMap、 TreeMap 和 ListMap。
+- [garray (数组)](https://goframe.org/模块列表/数据结构/garray -数组.md)：数组容器，提供普通数组，及排序数组，支持数据项唯一性矫正，支持并发安全开关控制。
+- [gset (集合)](https://goframe.org/模块列表/数据结构/gset -集合.md)：集合，即不可重复的一组元素，元素项可以为任意类型。
+- [glist (链表)](https://goframe.org/模块列表/数据结构/glist -链表.md)：带并发安全开关的双向列表。
+- [gvar (通用变量)](https://goframe.org/模块列表/数据结构/gvar -通用变量.md)：通用动态变量，支持各种内置的数据类型转换，可以作为 interface{} 类型的替代数据类型，并且该类型支持并发安全开关。
+- [gtype (并发安全类型)](https://goframe.org/模块列表/数据结构/gtype -并发安全类型.md)：并发安全基本类型。
+- [gqueue (队列)](https://goframe.org/模块列表/数据结构/gqueue -队列.md)：动态大小的并发安全队列。同时， gqueue 也支持固定队列大小，固定队列大小时队列效率和标准库的 channel 无异。
+- [gtree (树形)](https://goframe.org/模块列表/数据结构/gtree -树形.md)：支持并发安全开关特性的树形容器，树形数据结构的特点是支持有序遍历、内存占用低、复杂度稳定、适合大数据量存储。该模块包含多个数据结构的树形容器： RedBlackTree、 AVLTree 和 BTree。
+- [gpool (对象复用池)](https://goframe.org/模块列表/数据结构/gpool -对象复用池.md)：对象复用池（并发安全）。将对象进行缓存复用，支持 过期时间、 创建方法 及 销毁方法 定义。
+- [gring (并发安全环结构)](https://goframe.org/模块列表/数据结构/gring -并发安全环结构.md)：gring
+- [gregex (正则表达式)](https://goframe.org/模块列表/文本处理/gregex -正则表达式.md)：gregex 提供了对正则表达式的支持，底层是对标准库 regexp 的封装，极大地简化了正则的使用，并采用了解析缓存设计，提高了执行效率。
+- [gstr (字符串处理)](https://goframe.org/模块列表/文本处理/gstr -字符串处理.md)：gstr 提供了丰富的字符串处理方法。
+- [glog (日志管理模块)](https://goframe.org/模块列表/系统相关/glog -日志管理模块.md)：日志管理功能由 glog 模块实现，具体请参考 日志组件 章节。
+- [gcron (定时任务模块)](https://goframe.org/模块列表/系统相关/gcron -定时任务模块.md)：gcron 模块提供了对定时任务的实现，支持类似 crontab 的配置管理方式，并支持最小粒度到 秒 的定时任务管理。
+- [gtimer (任务定时器)](https://goframe.org/模块列表/系统相关/gtimer -任务定时器.md)：gtimer 是一个并发安全的高性能任务定时器，类似于 Java 的 Timer。 gtimer 组件旧版本采用的是分层时间轮（ Hierarchical Timing Wheel）设计，从 goframe v1.16…
+- [gcache (缓存管理模块)](https://goframe.org/模块列表/系统相关/gcache -缓存管理模块.md)：缓存管理由 gcache 模块实现，具体请参考 缓存管理 章节。
+- [gfile (文件管理模块)](https://goframe.org/模块列表/系统相关/gfile -文件管理模块.md)：gfile 模块是对文件操作的进一步封装，提供了常用的，简易的API来操作底层文件，隐藏了复杂的底层实现细节。
+- [gres (资源管理模块)](https://goframe.org/模块列表/系统相关/gres -资源管理模块.md)：资源管理由 gres 模块实现，具体请参考 资源管理 章节。
+- [gcmd (命令行解析执行)](https://goframe.org/模块列表/系统相关/gcmd -命令行解析执行.md)：gcmd 模块提供了对命令行参数、选项的读取功能，以及对应参数的回调函数绑定功能。
+- [gmutex (高级互斥锁)](https://goframe.org/模块列表/系统相关/gmutex -高级互斥锁.md)：gmutex 模块是基于 atomic \+ channel 实现的高级互斥锁模块，支持更丰富的互斥锁特性。
+- [gflock (文件锁模块)](https://goframe.org/模块列表/系统相关/gflock -文件锁模块.md)：文件锁常用于多进程的互斥锁操作，当一个进程对指定文件锁进程 Lock 之后，其他进程将会被阻塞等待，直到该文件锁被同一个进程 Unlock(或者对应进程退出)。同时， gflock 也支持类…
+- [gmlock (内存锁模块)](https://goframe.org/模块列表/系统相关/gmlock -内存锁模块.md)：内存锁模块，也称之为 动态互斥锁 模块，支持按照 给定键名动态生成互斥锁，并发安全并支持 Try*Lock 特性。
+- [gcfg (配置管理模块)](https://goframe.org/模块列表/系统相关/gcfg -配置管理模块.md)：配置管理由 gcfg 模块实现，具体请参考 配置管理 章节。
+- [genv (环境变量模块)](https://goframe.org/模块列表/系统相关/genv -环境变量模块.md)：环境变量管理模块。
+- [gfsnotify (文件监控模块)](https://goframe.org/模块列表/系统相关/gfsnotify -文件监控模块.md)：gfsnotify 能监控指定文件/目录的改变，如文件的增加、删除、修改、重命名等操作。
+- [gbuild (构建信息获取)](https://goframe.org/模块列表/系统相关/gbuild -构建信息获取.md)：用于获取采用 gf build 命令构建程序的构建信息。
+- [gproc-进程管理](https://goframe.org/模块列表/系统相关/gproc -进程管理通信/gproc-进程管理.md)：执行Shell命令
+- [gproc-进程通信](https://goframe.org/模块列表/系统相关/gproc -进程管理通信/gproc-进程通信.md)：目前gproc组件提供的进程通信特性属于实验性特性！
+- [gproc-信号注册监听](https://goframe.org/模块列表/系统相关/gproc -进程管理通信/gproc-信号注册监听.md)：基本介绍
+- [gproc (进程管理通信)](https://goframe.org/模块列表/系统相关/gproc -进程管理通信.md)：进程管理以及进程间的通信是通过 gproc 模块实现的，其中进程间通信采用的是本地socket通信机制。
+- [gview (模板引擎模块)](https://goframe.org/模块列表/系统相关/gview -模板引擎模块.md)：模板引擎由 gview 模块实现，具体请参考 模板引擎 章节。
+- [grpool (Goroutine池)](https://goframe.org/模块列表/系统相关/grpool -Goroutine池.md)：基本介绍
+- [时间对象](https://goframe.org/模块列表/系统相关/gtime -时间管理模块/时间对象.md)：时间对象
+- [工具方法](https://goframe.org/模块列表/系统相关/gtime -时间管理模块/工具方法.md)：接口文档：
+- [gtime (时间管理模块)](https://goframe.org/模块列表/系统相关/gtime -时间管理模块.md)：通用时间管理模块，封装了常用的时间/日期相关的方法，作为标准库 time 的功能性扩展，提供了更多的功能特性。支持自定义的日期格式化语法，格式化语法灵感来源于 PHP 的 date 函数语法 ( http://php.…
+- [gi18n (国际化处理)](https://goframe.org/模块列表/I18N组件/gi18n -国际化处理.md)：详情请参考章节： I18N国际化
+- [I18N组件](https://goframe.org/模块列表/I18N组件.md)：- gi18n (国际化处理)
+- [TCP组件-连接池特性](https://goframe.org/网络服务开发/TCP组件/TCP组件-连接池特性.md)：gtcp 模块提供了连接池的特性，由 gtcp.PoolConn 对象实现，连接池缓存固定存活时间为600秒，且内部实现了数据发送时的断开重连机制。连接池非常适合于频繁的短链接操作且连接并发量大的场景。我们接下来使用两…
+- [连接对象-消息包处理](https://goframe.org/网络服务开发/TCP组件/TCP组件-连接对象/连接对象-消息包处理.md)：gtcp 提供了许多方便的原生操作连接数据的方法，但是在绝大多数的应用场景中，开发者需要自己设计数据结构，并进行封包/解包处理，由于 TCP 消息协议是没有消息边界保护的，因此复杂的网络通信环境中很容易出现 粘包 的情…
+- [TCP组件-连接对象](https://goframe.org/网络服务开发/TCP组件/TCP组件-连接对象.md)：gtcp 模块提供了简便易用的 gtcp.Conn 链接操作对象。
+- [连接对象-通信开发进阶](https://goframe.org/网络服务开发/TCP组件/TCP组件-连接对象/连接对象-通信开发进阶.md)：开发进阶
+- [TCP组件](https://goframe.org/网络服务开发/TCP组件.md)：gtcp 模块实现简便易用、轻量级的 TCPServer 服务端。
+- [TCP组件-工具方法](https://goframe.org/网络服务开发/TCP组件/TCP组件-工具方法.md)：gtcp 模块也提供了一些常用的工具方法。
+- [TCP组件-TLS加密](https://goframe.org/网络服务开发/TCP组件/TCP组件-TLS加密.md)：gtcp 模块支持 TLS 加密通信服务端及客户端，在对安全要求比较高的场景中非常必要。 TLS 服务端创建可以通过 NewServerTLS 或者 NewServerKeyCrt 方法实现。 TLS 客户端创建可以通…
+- [UDP组件-连接对象](https://goframe.org/网络服务开发/UDP组件/UDP组件-连接对象.md)：gudp 模块提供了非常简便易用的 gudp.Conn 链接操作对象。
+- [UDP组件-工具方法](https://goframe.org/网络服务开发/UDP组件/UDP组件-工具方法.md)：gudp 模块也提供了一些常用的工具方法。
+- [UDP组件](https://goframe.org/网络服务开发/UDP组件.md)：UDP (User Datagram Protocol) 一种无连接的传输层协议，提供面向事务的简单不可靠信息传送服务。 UDP 服务端通过 gudp.Server 实现，客户端通过 gudp.Conn 对象或者工具方…
+- [WebSocket](https://goframe.org/网络服务开发/WebSocket.md)：WebSocket 功能由 ghttp 模块内置实现，具体请查看 WebSocket服务。
+- [分页管理-动态分页](https://goframe.org/WEB服务开发/分页管理/分页管理-动态分页.md)：动态分页是通过 GET 参数(通过 QueryString)传递分页参数，默认分页参数名称为 page。
+- [分页管理-静态分页](https://goframe.org/WEB服务开发/分页管理/分页管理-静态分页.md)：静态分页是指页面的分页参数使用的是路由传参，这种场景下分页对象与 Server 的路由定义耦合性比较大。路由定义中需要给定一个 page 名称的路由参数，可以使用模糊匹配路由 *page，也可以使用命名匹配路由 :pa…
+- [分页管理-Ajax分页](https://goframe.org/WEB服务开发/分页管理/分页管理-Ajax分页.md)：Ajax 分页与其他分页方式的区别在于，分页链接会使用 Javascript 方法来实现，该 Javascript 方法是分页方法，参数固定为该分页对应的分页 URL 地址。该 Javascript 方法通过 Ajax…
+- [分页管理-URL模板](https://goframe.org/WEB服务开发/分页管理/分页管理-URL模板.md)：gpage 支持自定义 URL 模板，在模板中可以使用 {.page} 内置变量替换页码的内容，我们来看一个简单的示例：
+- [分页管理-自定义分页](https://goframe.org/WEB服务开发/分页管理/分页管理-自定义分页.md)：由于分页对象预定义的样式比较有限，有的时候我们想自定义分页的样式或者标签，由于分页对象的的所有属性和方法都是公开的，这便为开发者自定义分页样式提供了非常高的灵活度。开发者可以通过以下方式实现自定义分页内容：
+- [分页管理](https://goframe.org/WEB服务开发/分页管理.md)：分页管理由 gpage 模块实现， gpage 提供了强大的动态分页及静态分页功能，并且为开发者自定义分页样式提供了极高的灵活度。
+- [静态文件服务](https://goframe.org/WEB服务开发/高级特性/静态文件服务.md)：静态文件服务配置
+- [服务日志管理](https://goframe.org/WEB服务开发/高级特性/服务日志管理.md)：GF 框架提供了完善的 Server 日志管理功能，包括 access log 以及 error log，推荐使用配置文件的方式统一配置管理。
+- [HTTPS & TLS](https://goframe.org/WEB服务开发/高级特性/HTTPS & TLS.md)：HTTPS服务
+- [平滑重启特性](https://goframe.org/WEB服务开发/高级特性/平滑重启特性.md)：平滑重启( 热重启)是指 WebServer 在重启的时候不会中断已有请求的执行。该特性在不同的项目版本发布的时候特别有用，例如，当需要先后发布两个版本：A、B，那么在A执行的过程当中，我们可以将B的程序发布 直接覆盖…
+- [CORS跨域处理](https://goframe.org/WEB服务开发/高级特性/CORS跨域处理.md)：允许接口跨域往往是需要结合 路由管理-中间件/拦截器 一起使用，来统一设置某些路由规则下的接口可以跨域访问。同时，针对允许 WebSocket 的跨域请求访问，也是通过该方式来实现。
+- [CSRF防御设置](https://goframe.org/WEB服务开发/高级特性/CSRF防御设置.md)：跨站请求伪造（英语： Cross-Site Request Forgery），也被称为one-click attack或者session riding，通常缩写为CSRF 或者XSRF， 是一种挟制用户在当前已登录的W…
+- [HOOK事件回调](https://goframe.org/WEB服务开发/高级特性/HOOK事件回调.md)：ghttp.Server 提供了事件回调注册功能，类似于其他框架的 中间件 功能，相比较于 中间件，事件回调的特性更加简单。
+- [WebSocket服务](https://goframe.org/WEB服务开发/高级特性/WebSocket服务.md)：使用 gf 框架进行 websocket 开发相当简单。我们以下通过实现一个简单的 echo服务器 来演示 gf 框架的 websocket 的使用（客户端使用HTML5实现）。示例代码： https://github…
+- [自定义状态码处理](https://goframe.org/WEB服务开发/高级特性/自定义状态码处理.md)：我们可以对WebServer指定的状态码进行自定义处理，例如针对常见的 404/403/500 等错误，我们可以展示自定义的错误信息、页面内容，或者跳转到一个特定的页面。
+- [PProf服务性能分析](https://goframe.org/WEB服务开发/高级特性/PProf服务性能分析.md)：GF 框架的 Web Server 提供了非常强大和简便的服务性能分析功能，内部完美集成了 pprof 性能分析工具，可以在任何时候通过 EnablePProf 方法启用性能分析特性，并可自定义性能分析工具页面路由地址…
+- [高级特性](https://goframe.org/WEB服务开发/高级特性.md)
+- [SameSite 设置](https://goframe.org/WEB服务开发/高级特性/SameSite 设置.md)：SameSite 介绍
+- [开始使用](https://goframe.org/WEB服务开发/开始使用.md)：GoFrame 是一款基础设施建设比较完善的模块化框架， WebServer 模块是其中比较核心的模块，我们这里将 Web 服务开发作为框架入门的选择，便于大家更容易学习和理解。
+- [服务配置](https://goframe.org/WEB服务开发/服务配置.md)：GF 框架的 WebServer 配置管理非常方便，支持多种配置方式以及若干配置方法。
+- [路由管理-路由规则](https://goframe.org/WEB服务开发/路由管理/路由管理-路由规则.md)：goframe 框架自建了非常强大的路由功能，提供了比任何同类框架更加出色的路由特性，支持流行的命名匹配规则、模糊匹配规则及字段匹配规则，并提供了优秀的优先级管理机制。
+- [路由注册-函数注册](https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-函数注册.md)：函数注册
+- [路由管理-路由注册](https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册.md)：WebServer 提供服务需要回调函数/方法/对象/控制器的支持， ghttp 包支持多种路由注册模式，为开发者提供非常强大和灵活的接口功能。路由注册是整个 WebServer 最核心的部分，也是 gf 框架中最精心…
+- [路由注册-对象注册](https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-对象注册.md)：对象注册是在注册时便给定一个实例化的对象，以后每一个请求都交给该对象（同一对象）处理， 该对象常驻内存不释放。服务端进程在启动时便需要初始化这些对象，并且这些对象需要自行负责对自身数据的并发安全维护（往往对象的成员变量…
+- [路由注册-分组路由](https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-分组路由.md)：分组路由
+- [路由管理-中间件/拦截器](https://goframe.org/WEB服务开发/路由管理/路由管理-中间件拦截器.md)：GF 提供了优雅的中间件请求控制方式，该方式也是主流的 WebServer 提供的请求流程控制方式，基于中间件设计可以为 WebServer 提供更灵活强大的插件机制。经典的中间件洋葱模型：
+- [请求输入-复杂参数](https://goframe.org/WEB服务开发/请求输入/请求输入-复杂参数.md)：复杂参数
+- [请求输入-对象处理](https://goframe.org/WEB服务开发/请求输入/请求输入-对象处理.md)：对象转换
+- [请求输入-请求校验](https://goframe.org/WEB服务开发/请求输入/请求输入-请求校验.md)：Request 对象支持非常完美的请求校验能力，通过给结构体属性绑定 v 标签即可。
+- [请求输入](https://goframe.org/WEB服务开发/请求输入.md)：请求输入依靠 ghttp.Request 对象实现， ghttp.Request 继承了底层的 http.Request 对象。 ghttp.Request 包含一个与当前请求对应的返回输出对象 Response，用于…
+- [请求输入-JSON/XML](https://goframe.org/WEB服务开发/请求输入/请求输入-JSONXML.md)：从 GF v1.11 版本开始， Request 对象提供了对客户端提交的 JSON/XML 数据格式的原生支持，为开发者提供了更便捷的数据获取特性，以进一步提高开发效率。
+- [请求输入-默认值绑定](https://goframe.org/WEB服务开发/请求输入/请求输入-默认值绑定.md)：从 v1.15 版本开始， Request 请求对象支持通过 struct tag 的方式为输入对象的属性绑定默认值。默认值的 struct tag 名称为 d(也可以使用 default)。
+- [请求输入-自定义变量](https://goframe.org/WEB服务开发/请求输入/请求输入-自定义变量.md)：开发者可以在请求中自定义一些变量设置，自定义变量的获取优先级是最高的，可以覆盖原有的客户端提交参数。
+- [请求输入-Context](https://goframe.org/WEB服务开发/请求输入/请求输入-Context.md)：基本介绍
+- [请求输入-文件上传](https://goframe.org/WEB服务开发/请求输入/请求输入-文件上传.md)：文件上传请具体参考 HTTPClient-文件上传 章节。
+- [数据返回-缓冲控制](https://goframe.org/WEB服务开发/数据返回/数据返回-缓冲控制.md)：接口文档： https://godoc.org/github.com/gogf/gf/net/ghttp#Response
+- [数据返回-模板解析](https://goframe.org/WEB服务开发/数据返回/数据返回-模板解析.md)：接口文档： https://godoc.org/github.com/gogf/gf/net/ghttp#Response
+- [数据返回-JSON/XML](https://goframe.org/WEB服务开发/数据返回/数据返回-JSONXML.md)：接口文档： https://godoc.org/github.com/gogf/gf/net/ghttp#Response
+- [数据返回-Exit控制](https://goframe.org/WEB服务开发/数据返回/数据返回-Exit控制.md)：Exit, ExitAll 与 ExitHook
+- [数据返回](https://goframe.org/WEB服务开发/数据返回.md)：ghttp.Response 对象实现了标准库的 http.ResponseWriter 接口。数据输出使用 Write* 相关方法实现，并且数据输出采用了 Buffer 机制，因此数据的处理效率比较高。任何时候可以通…
+- [Cookie](https://goframe.org/WEB服务开发/Cookie.md)：基本介绍
+- [异常处理](https://goframe.org/WEB服务开发/异常处理.md)：由于这个问题问得比较多，因此专门为大家撰写了这一章节。
+- [HTTPClient-链式操作](https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-链式操作.md)：链式操作
+- [HTTPClient-基本使用](https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-基本使用.md)：基本使用
+- [HTTPClient-文件上传](https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-文件上传.md)：GF 支持非常方便的表单文件上传功能，并且HTTP客户端对上传功能进行了必要的封装并极大简化了上传功能调用。
+- [HTTPClient-自定义Cookie](https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-自定义Cookie.md)：HTTP客户端发起请求时可以自定义发送给服务端的 Cookie 内容，该特性使用 SetCookie* 相关方法实现。
+- [HTTPClient-自定义Header](https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-自定义Header.md)：HTTP客户端发起请求时可以自定义发送给服务端的 Header 内容，该特性使用 SetHeader* 相关方法实现。
+- [HTTPClient-请求信息打印](https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-请求信息打印.md)：ghttp 客户端支持对HTTP请求的输入与输出原始信息获取与打印，方便调试，相关方法如下：
+- [HTTPClient-代理Proxy设置](https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-代理Proxy设置.md)：代理 Proxy 设置
+- [HTTPClient-拦截器/中间件](https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-拦截器中间件.md)：基本介绍
+- [HTTPClient](https://goframe.org/WEB服务开发/HTTPClient.md)：HTTP客户端
+- [Session-文件存储](https://goframe.org/WEB服务开发/Session/Session-文件存储.md)：文件存储
+- [Session-内存存储](https://goframe.org/WEB服务开发/Session/Session-内存存储.md)：内存存储
+- [Session-Redis存储](https://goframe.org/WEB服务开发/Session/Session-Redis存储.md)：Redis存储
+- [Session](https://goframe.org/WEB服务开发/Session.md)：GF 框架提供了完善的 Session 管理能力，由 gsession 模块实现。由于 Session 机制在 HTTP 服务中最常用，因此后续章节中将着重以 HTTP 服务为示例介绍 Session 的使用。
+
+### 外部资源 (External Resources)
+
+- [官方网站](https://goframe.org)
+- [英文文档站](https://goframe.org/en)
+- [英文 LLMs.txt](https://goframe.org/en/llms.txt)
+- [框架源码仓库](https://github.com/gogf/gf)
+- [Go 包文档 (pkg.go.dev)](https://pkg.go.dev/github.com/gogf/gf/v2)
+- [GoFrame Skills 仓库](https://github.com/gogf/skills)
+- [文档源码仓库](https://github.com/gogf/gf-site)

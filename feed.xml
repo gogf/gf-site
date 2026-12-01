@@ -1,0 +1,670 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-Hans">
+  <id>https://goframe.org/</id>
+  <title>GoFrame Documentation</title>
+  <subtitle>GoFrame 是一款模块化、高性能、企业级的 Go 语言开发框架，提供完整的工程规范、丰富的核心组件（ORM、Web Server、微服务、OpenTelemetry 可观测性、CLI 代码生成）与开箱即用的基础库。</subtitle>
+  <updated>2024-12-25T00:00:00+08:00</updated>
+  <link rel="self" type="application/atom+xml" href="https://goframe.org/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://goframe.org/"/>
+  <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/I18N国际化/I18N国际化-使用介绍</id>
+    <title>I18N国际化-使用介绍</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/I18N国际化/I18N国际化-使用介绍"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/I18N国际化/I18N国际化-使用介绍.md"/>
+    <published>2024-12-25T00:00:00+08:00</published>
+    <updated>2024-12-25T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">对象创建</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/开发工具/gen 代码生成/gen model</id>
+    <title>gen model</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/开发工具/gen 代码生成/gen model"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/开发工具/gen 代码生成/gen model.md"/>
+    <published>2024-12-09T00:00:00+08:00</published>
+    <updated>2024-12-09T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">gen model 命令生成的 model 采用包管理方式维护数据表操作及数据结构定义，一张数据表一个包。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/模块列表/数据结构/gtree -树形</id>
+    <title>gtree (树形)</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/模块列表/数据结构/gtree -树形"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/模块列表/数据结构/gtree -树形.md"/>
+    <published>2024-12-09T00:00:00+08:00</published>
+    <updated>2024-12-09T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">支持并发安全开关特性的树形容器，树形数据结构的特点是支持有序遍历、内存占用低、复杂度稳定、适合大数据量存储。该模块包含多个数据结构的树形容器： RedBlackTree、 AVLTree 和 BTree。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/模板引擎</id>
+    <title>模板引擎</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/模板引擎"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/模板引擎.md"/>
+    <published>2024-11-12T00:00:00+08:00</published>
+    <updated>2024-11-12T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">模板引擎特点</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/模块列表/系统相关/gcron -定时任务模块</id>
+    <title>gcron (定时任务模块)</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/模块列表/系统相关/gcron -定时任务模块"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/模块列表/系统相关/gcron -定时任务模块.md"/>
+    <published>2024-11-12T00:00:00+08:00</published>
+    <updated>2024-11-12T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">gcron 模块提供了对定时任务的实现，支持类似 crontab 的配置管理方式，并支持最小粒度到 秒 的定时任务管理。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/模块列表/系统相关/gtimer -任务定时器</id>
+    <title>gtimer (任务定时器)</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/模块列表/系统相关/gtimer -任务定时器"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/模块列表/系统相关/gtimer -任务定时器.md"/>
+    <published>2024-11-12T00:00:00+08:00</published>
+    <updated>2024-11-12T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">gtimer 是一个并发安全的高性能任务定时器，类似于 Java 的 Timer。 gtimer 组件旧版本采用的是分层时间轮（ Hierarchical Timing Wheel）设计，从 goframe v1.16 版本开始，采用了优先级队列（ PriorityQueue）实现。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/链路跟踪</id>
+    <title>链路跟踪</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/链路跟踪"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/链路跟踪.md"/>
+    <published>2024-11-04T00:00:00+08:00</published>
+    <updated>2024-11-04T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">作为一款工程化完备的开发框架， GoFrame 实现了标准化的分布式链路跟踪（ Distributed Tracing）特性，通过 GoFrame 开发框架开发者可以非常简便地使用 Tracing 特性。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/模块列表</id>
+    <title>模块列表</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/模块列表"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/模块列表.md"/>
+    <published>2024-11-04T00:00:00+08:00</published>
+    <updated>2024-11-04T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">模块列表包含框架的核心模块以及社区模块。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-模型关联/模型关联-With特性</id>
+    <title>模型关联-With特性</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-模型关联/模型关联-With特性"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-模型关联/模型关联-With特性.md"/>
+    <published>2024-11-04T00:00:00+08:00</published>
+    <updated>2024-11-04T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">一、设计背景</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/数据校验/数据校验-校验规则</id>
+    <title>数据校验-校验规则</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/数据校验/数据校验-校验规则"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/数据校验/数据校验-校验规则.md"/>
+    <published>2024-11-04T00:00:00+08:00</published>
+    <updated>2024-11-04T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">框架校验组件内置了 40+ 左右常用的校验规则。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/开发工具/gen 代码生成/gen dao-重点</id>
+    <title>gen dao(重点)</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/开发工具/gen 代码生成/gen dao-重点"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/开发工具/gen 代码生成/gen dao-重点.md"/>
+    <published>2024-11-04T00:00:00+08:00</published>
+    <updated>2024-11-04T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">dao 命令用于生成 dao 数据访问对象文件，以及 model 数据结构定义文件。推荐使用配置文件来管理生成规则。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/错误处理</id>
+    <title>错误处理</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/错误处理"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/错误处理.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">基本介绍</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/错误处理/错误处理-错误码特性</id>
+    <title>错误处理-错误码特性</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/错误处理/错误处理-错误码特性"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/错误处理/错误处理-错误码特性.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">从 v1.15 版本开始， gerror 增加了对自定义错误码的支持。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/错误处理/错误处理-堆栈特性</id>
+    <title>错误处理-堆栈特性</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/错误处理/错误处理-堆栈特性"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/错误处理/错误处理-堆栈特性.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">错误堆栈</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/错误处理/错误处理-其他特性</id>
+    <title>错误处理-其他特性</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/错误处理/错误处理-其他特性"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/错误处理/错误处理-其他特性.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">fmt 格式化</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/模块列表/错误管理</id>
+    <title>错误管理</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/模块列表/错误管理"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/模块列表/错误管理.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">- gerror (错误处理)</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/模块列表/单元测试</id>
+    <title>单元测试</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/模块列表/单元测试"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/模块列表/单元测试.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">- gtest (单元测试)</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/调试模式</id>
+    <title>调试模式</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/调试模式"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/调试模式.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">基本介绍</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/对象管理</id>
+    <title>对象管理</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/对象管理"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/对象管理.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GF 框架封装了一些常用的数据类型以及对象获取方法，通过 g.* 方法获取。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/WEB服务开发/分页管理</id>
+    <title>分页管理</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/WEB服务开发/分页管理"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/WEB服务开发/分页管理.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">分页管理由 gpage 模块实现， gpage 提供了强大的动态分页及静态分页功能，并且为开发者自定义分页样式提供了极高的灵活度。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/WEB服务开发/分页管理/分页管理-动态分页</id>
+    <title>分页管理-动态分页</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/WEB服务开发/分页管理/分页管理-动态分页"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/WEB服务开发/分页管理/分页管理-动态分页.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">动态分页是通过 GET 参数(通过 QueryString)传递分页参数，默认分页参数名称为 page。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/WEB服务开发/分页管理/分页管理-静态分页</id>
+    <title>分页管理-静态分页</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/WEB服务开发/分页管理/分页管理-静态分页"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/WEB服务开发/分页管理/分页管理-静态分页.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">静态分页是指页面的分页参数使用的是路由传参，这种场景下分页对象与 Server 的路由定义耦合性比较大。路由定义中需要给定一个 page 名称的路由参数，可以使用模糊匹配路由 *page，也可以使用命名匹配路由 :page，也可以使用字段匹配路由 。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/WEB服务开发/分页管理/分页管理-自定义分页</id>
+    <title>分页管理-自定义分页</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/WEB服务开发/分页管理/分页管理-自定义分页"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/WEB服务开发/分页管理/分页管理-自定义分页.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">由于分页对象预定义的样式比较有限，有的时候我们想自定义分页的样式或者标签，由于分页对象的的所有属性和方法都是公开的，这便为开发者自定义分页样式提供了非常高的灵活度。开发者可以通过以下方式实现自定义分页内容：</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/WEB服务开发/分页管理/分页管理-Ajax分页</id>
+    <title>分页管理-Ajax分页</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/WEB服务开发/分页管理/分页管理-Ajax分页"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/WEB服务开发/分页管理/分页管理-Ajax分页.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Ajax 分页与其他分页方式的区别在于，分页链接会使用 Javascript 方法来实现，该 Javascript 方法是分页方法，参数固定为该分页对应的分页 URL 地址。该 Javascript 方法通过 Ajax 获取到 URL 连接对应的分页内容后渲染到页面。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/WEB服务开发/分页管理/分页管理-URL模板</id>
+    <title>分页管理-URL模板</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/WEB服务开发/分页管理/分页管理-URL模板"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/WEB服务开发/分页管理/分页管理-URL模板.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">gpage 支持自定义 URL 模板，在模板中可以使用 {.page} 内置变量替换页码的内容，我们来看一个简单的示例：</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/WEB服务开发/服务配置</id>
+    <title>服务配置</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/WEB服务开发/服务配置"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/WEB服务开发/服务配置.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GF 框架的 WebServer 配置管理非常方便，支持多种配置方式以及若干配置方法。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/WEB服务开发/高级特性/服务日志管理</id>
+    <title>服务日志管理</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/WEB服务开发/高级特性/服务日志管理"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/WEB服务开发/高级特性/服务日志管理.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GF 框架提供了完善的 Server 日志管理功能，包括 access log 以及 error log，推荐使用配置文件的方式统一配置管理。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/WEB服务开发/高级特性</id>
+    <title>高级特性</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/WEB服务开发/高级特性"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/WEB服务开发/高级特性.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">高级特性</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/模块列表/系统相关/gtime -时间管理模块/工具方法</id>
+    <title>工具方法</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/模块列表/系统相关/gtime -时间管理模块/工具方法"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/模块列表/系统相关/gtime -时间管理模块/工具方法.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">接口文档：</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/模块列表/功能调试</id>
+    <title>功能调试</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/模块列表/功能调试"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/模块列表/功能调试.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">- gdebug (调试功能)</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点</id>
+    <title>核心组件(重点)</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">核心组件是 GoFrame 框架的核心组成部分。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/缓存管理</id>
+    <title>缓存管理</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/缓存管理"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/缓存管理.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">基本介绍</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/缓存管理/缓存管理-缓存适配</id>
+    <title>缓存管理-缓存适配</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/缓存管理/缓存管理-缓存适配"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/缓存管理/缓存管理-缓存适配.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">gcache 模块采用了适配器设计模式，提供了 Adapter 适配器接口，任何实现了 Adapter 接口的对象均可注册到缓存管理对象中，使得开发者可以对缓存管理对象进行灵活的扩展。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/缓存管理/缓存管理-内存缓存</id>
+    <title>缓存管理-内存缓存</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/缓存管理/缓存管理-内存缓存"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/缓存管理/缓存管理-内存缓存.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">gcache 模块默认提供的是一个高速的内存缓存，操作效率非常高效， CPU 性能损耗在 ns 纳秒级别。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/缓存管理/缓存管理-Redis缓存</id>
+    <title>缓存管理-Redis缓存</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/缓存管理/缓存管理-Redis缓存"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/缓存管理/缓存管理-Redis缓存.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GF 框架通过社区模块提供了 gcache 的 Redis 缓存适配实现，仓库地址： https://github.com/gogf/gcache-adapter 使用方式请参考仓库 README 介绍。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-可选校验规则</id>
+    <title>结构体校验-可选校验规则</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-可选校验规则"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-可选校验规则.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">当给定的数据校验规则中不包含 required* 规则时，表示该规则不是一个必须规则，当属性值为 nil 或者 空字符串 时，将会忽略其校验。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-CheckStruct</id>
+    <title>结构体校验-CheckStruct</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-CheckStruct"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-CheckStruct.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">CheckStruct 的使用方式同 CheckMap，除了第一个参数为 struct类型 的结构体对象（也可以是对象指针）。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-CheckStructWithData</id>
+    <title>结构体校验-CheckStructWithData</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-CheckStructWithData"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-CheckStructWithData.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">为了避免结构体默认值带来的困惑，从 goframe v1.16 版本开始，我们增加了一个新的结构体校验方法 CheckStructWithData，用于结构体校验时严格按照给定的 map 参数而不是按照结构体的属性值，而校验规则同样会自动读取结构体中的 gvalid tag。我们来看一个示例，我们将之前的示例进行简单的修改：</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/WEB服务开发/高级特性/静态文件服务</id>
+    <title>静态文件服务</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/WEB服务开发/高级特性/静态文件服务"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/WEB服务开发/高级特性/静态文件服务.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">静态文件服务配置</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/开发工具</id>
+    <title>开发工具</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/开发工具"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/开发工具.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame 框架提供了功能强大的 gf 命令行开发辅助工具，是框架发展的一个重要组成部分，工具开源项目地址： https://github.com/gogf/gf-cli</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/WEB服务开发/开始使用</id>
+    <title>开始使用</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/WEB服务开发/开始使用"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/WEB服务开发/开始使用.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame 是一款基础设施建设比较完善的模块化框架， WebServer 模块是其中比较核心的模块，我们这里将 Web 服务开发作为框架入门的选择，便于大家更容易学习和理解。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/类型转换</id>
+    <title>类型转换</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/类型转换"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/类型转换.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame 框架提供了非常强大易用的类型转换包 gconv，可以实现将常用数据类型转换为指定的数据类型，对常用基本数据类型之间的无缝转换，同时也支持任意类型到 struct 对象的转换。由于 gconv 模块内部大量优先使用了断言而非反射，因此执行的效率非常高。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/类型转换/类型转换-基本类型</id>
+    <title>类型转换-基本类型</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/类型转换/类型转换-基本类型"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/类型转换/类型转换-基本类型.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">常用基本类型的转换方法比较简单，我们这里使用一个例子来演示转换方法的使用及效果。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/类型转换/类型转换-Map转换</id>
+    <title>类型转换-Map转换</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/类型转换/类型转换-Map转换"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/类型转换/类型转换-Map转换.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">gconv.Map 支持将任意的 map 或 struct/ struct 类型转换为常用的 map[string]interface{} 类型。当转换参数为 struct/ struct 类型时，支持自动识别 struct 的 c/gconv/json 标签，并且可以通过 Map 方法的第二个参数 tags 指定自定义的转换标签，以及多个标签解析的优先级。如果转换失败，返回 nil。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/类型转换/类型转换-Scan转换</id>
+    <title>类型转换-Scan转换</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/类型转换/类型转换-Scan转换"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/类型转换/类型转换-Scan转换.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">前面关于复杂类型的转换功能如果大家觉得还不够的话，那么您可以了解下 Scan 转换方法，该方法可以实现对任意参数到 struct/struct数组/map/map数组 的转换，并且根据开发者输入的转换目标参数自动识别执行转换。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/类型转换/类型转换-Struct转换</id>
+    <title>类型转换-Struct转换</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/类型转换/类型转换-Struct转换"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/类型转换/类型转换-Struct转换.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">项目中我们经常会遇到大量 struct 的使用，以及各种数据类型到 struct 的转换/赋值（特别是 json/ xml/各种协议编码转换）。为提高编码及项目维护效率， gconv 模块为各位开发者带来了极大的福利，为数据解析提供了更高的灵活度。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/类型转换/类型转换-Structs转换</id>
+    <title>类型转换-Structs转换</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/类型转换/类型转换-Structs转换"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/类型转换/类型转换-Structs转换.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">基本介绍</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/类型转换/类型转换-UnmarshalValue</id>
+    <title>类型转换-UnmarshalValue</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/类型转换/类型转换-UnmarshalValue"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/类型转换/类型转换-UnmarshalValue.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">当然，想必您已经猜到了，在对一些复杂类型（如 struct）的转换时， gconv 模块内部其实使用了反射的特性来实现的。这虽然为开发者提供了极大的便捷，但是这确实是以性能损耗为代价的。其实在对于 struct 转换时，如果开发者已经明确转换规则，并且对于其中的性能损耗比较在意，那么可以对特定的 struct 实现 UnmarshalValue 接口来实现自定义转换。当使用 gconv 模块对该 struct 进行转换时，无论该 struct 是直接作为转换对象或者作为转换对象的属性， gconv 都将会自动识别其实现的 UnmarshalValue 接口并直接调用该接口实现类型转换，而不会使用反射特性来实现转换。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/网络服务开发/TCP组件/TCP组件-连接对象/连接对象-通信开发进阶</id>
+    <title>连接对象-通信开发进阶</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/网络服务开发/TCP组件/TCP组件-连接对象/连接对象-通信开发进阶"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/网络服务开发/TCP组件/TCP组件-连接对象/连接对象-通信开发进阶.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">开发进阶</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/网络服务开发/TCP组件/TCP组件-连接对象/连接对象-消息包处理</id>
+    <title>连接对象-消息包处理</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/网络服务开发/TCP组件/TCP组件-连接对象/连接对象-消息包处理"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/网络服务开发/TCP组件/TCP组件-连接对象/连接对象-消息包处理.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">gtcp 提供了许多方便的原生操作连接数据的方法，但是在绝大多数的应用场景中，开发者需要自己设计数据结构，并进行封包/解包处理，由于 TCP 消息协议是没有消息边界保护的，因此复杂的网络通信环境中很容易出现 粘包 的情况。因此 gtcp 也提供了简单的数据协议，方便开发者进行消息包交互，开发者不再需要担心消息包的处理细节，包括封包/解包处理，这一切复杂的逻辑 gtcp 已经帮你处理好了。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-基本示例</id>
+    <title>链路跟踪-基本示例</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-基本示例"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-基本示例.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">对 OpenTelemetry 的概念有初步了解后，我们接着以 Jaeger 为例来演示如何在程序中使用实现链路追踪。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-GRPC请求</id>
+    <title>链路跟踪-GRPC请求</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-GRPC请求"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-GRPC请求.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在本章节中，我们将之前介绍 HTTP Client&amp;Server 的示例修改为 GRPC 微服务，并演示如何使用 GoFrame 框架开发一个简单的 GRPC 服务端和客户端，并且为 GRPC 微服务增加链路跟踪特性。 OK, Let&apos;s 撸！</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-HTTP请求</id>
+    <title>链路跟踪-HTTP请求</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-HTTP请求"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-HTTP请求.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">在本章节中，我们演示两个示例，一个用于演示 baggage 服务间上下文数据传递；一个用于演示较完整的 HTTP+DB+Redis+Logging 组件的链路跟踪。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/WEB服务开发/路由管理/路由管理-路由规则</id>
+    <title>路由管理-路由规则</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/WEB服务开发/路由管理/路由管理-路由规则"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/WEB服务开发/路由管理/路由管理-路由规则.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">goframe 框架自建了非常强大的路由功能，提供了比任何同类框架更加出色的路由特性，支持流行的命名匹配规则、模糊匹配规则及字段匹配规则，并提供了优秀的优先级管理机制。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册</id>
+    <title>路由管理-路由注册</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">WebServer 提供服务需要回调函数/方法/对象/控制器的支持， ghttp 包支持多种路由注册模式，为开发者提供非常强大和灵活的接口功能。路由注册是整个 WebServer 最核心的部分，也是 gf 框架中最精心设计的一个模块。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/WEB服务开发/路由管理/路由管理-中间件拦截器</id>
+    <title>路由管理-中间件/拦截器</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/WEB服务开发/路由管理/路由管理-中间件拦截器"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/WEB服务开发/路由管理/路由管理-中间件拦截器.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GF 提供了优雅的中间件请求控制方式，该方式也是主流的 WebServer 提供的请求流程控制方式，基于中间件设计可以为 WebServer 提供更灵活强大的插件机制。经典的中间件洋葱模型：</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-对象注册</id>
+    <title>路由注册-对象注册</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-对象注册"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-对象注册.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">对象注册是在注册时便给定一个实例化的对象，以后每一个请求都交给该对象（同一对象）处理， 该对象常驻内存不释放。服务端进程在启动时便需要初始化这些对象，并且这些对象需要自行负责对自身数据的并发安全维护（往往对象的成员变量应当是并发安全的，每个请求执行完毕后该对象不会销毁，其成员变量也不会释放）。</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-分组路由</id>
+    <title>路由注册-分组路由</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-分组路由"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-分组路由.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">分组路由</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-函数注册</id>
+    <title>路由注册-函数注册</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-函数注册"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-函数注册.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">函数注册</summary>
+    <category term="文档"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板函数/模板函数-基础函数</id>
+    <title>模板函数-基础函数</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板函数/模板函数-基础函数"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板函数/模板函数-基础函数.md"/>
+    <published>2024-10-31T00:00:00+08:00</published>
+    <updated>2024-10-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">变量可以使用符号 | 在函数间传递</summary>
+    <category term="文档"/>
+  </entry>
+</feed>

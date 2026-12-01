@@ -1,0 +1,4858 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "GoFrame Documentation",
+  "home_page_url": "https://goframe.org/",
+  "feed_url": "https://goframe.org/feed.json",
+  "description": "GoFrame 是一款模块化、高性能、企业级的 Go 语言开发框架，提供完整的工程规范、丰富的核心组件（ORM、Web Server、微服务、OpenTelemetry 可观测性、CLI 代码生成）与开箱即用的基础库。",
+  "language": "zh-Hans",
+  "authors": [
+    {
+      "name": "GoFrame Team",
+      "url": "https://github.com/gogf/gf"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://goframe.org/核心组件-重点/I18N国际化/I18N国际化-使用介绍",
+      "url": "https://goframe.org/核心组件-重点/I18N国际化/I18N国际化-使用介绍",
+      "title": "I18N国际化-使用介绍",
+      "summary": "对象创建",
+      "date_published": "2024-12-25T00:00:00+08:00",
+      "date_modified": "2024-12-25T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/I18N国际化/I18N国际化-使用介绍.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1914
+    },
+    {
+      "id": "https://goframe.org/开发工具/gen 代码生成/gen model",
+      "url": "https://goframe.org/开发工具/gen 代码生成/gen model",
+      "title": "gen model",
+      "summary": "gen model 命令生成的 model 采用包管理方式维护数据表操作及数据结构定义，一张数据表一个包。",
+      "date_published": "2024-12-09T00:00:00+08:00",
+      "date_modified": "2024-12-09T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/开发工具/gen 代码生成/gen model.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 663
+    },
+    {
+      "id": "https://goframe.org/模块列表/数据结构/gtree -树形",
+      "url": "https://goframe.org/模块列表/数据结构/gtree -树形",
+      "title": "gtree (树形)",
+      "summary": "支持并发安全开关特性的树形容器，树形数据结构的特点是支持有序遍历、内存占用低、复杂度稳定、适合大数据量存储。该模块包含多个数据结构的树形容器： RedBlackTree、 AVLTree 和 BTree。",
+      "date_published": "2024-12-09T00:00:00+08:00",
+      "date_modified": "2024-12-09T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/数据结构/gtree -树形.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 925
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/模板引擎",
+      "url": "https://goframe.org/核心组件-重点/模板引擎",
+      "title": "模板引擎",
+      "summary": "模板引擎特点",
+      "date_published": "2024-11-12T00:00:00+08:00",
+      "date_modified": "2024-11-12T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/模板引擎.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1424
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/gcron -定时任务模块",
+      "url": "https://goframe.org/模块列表/系统相关/gcron -定时任务模块",
+      "title": "gcron (定时任务模块)",
+      "summary": "gcron 模块提供了对定时任务的实现，支持类似 crontab 的配置管理方式，并支持最小粒度到 秒 的定时任务管理。",
+      "date_published": "2024-11-12T00:00:00+08:00",
+      "date_modified": "2024-11-12T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/gcron -定时任务模块.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1796
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/gtimer -任务定时器",
+      "url": "https://goframe.org/模块列表/系统相关/gtimer -任务定时器",
+      "title": "gtimer (任务定时器)",
+      "summary": "gtimer 是一个并发安全的高性能任务定时器，类似于 Java 的 Timer。 gtimer 组件旧版本采用的是分层时间轮（ Hierarchical Timing Wheel）设计，从 goframe v1.16 版本开始，采用了优先级队列（ PriorityQueue）实现。",
+      "date_published": "2024-11-12T00:00:00+08:00",
+      "date_modified": "2024-11-12T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/gtimer -任务定时器.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1613
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/链路跟踪",
+      "url": "https://goframe.org/核心组件-重点/链路跟踪",
+      "title": "链路跟踪",
+      "summary": "作为一款工程化完备的开发框架， GoFrame 实现了标准化的分布式链路跟踪（ Distributed Tracing）特性，通过 GoFrame 开发框架开发者可以非常简便地使用 Tracing 特性。",
+      "date_published": "2024-11-04T00:00:00+08:00",
+      "date_modified": "2024-11-04T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/链路跟踪.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 3407
+    },
+    {
+      "id": "https://goframe.org/模块列表",
+      "url": "https://goframe.org/模块列表",
+      "title": "模块列表",
+      "summary": "模块列表包含框架的核心模块以及社区模块。",
+      "date_published": "2024-11-04T00:00:00+08:00",
+      "date_modified": "2024-11-04T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1981
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-模型关联/模型关联-With特性",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-模型关联/模型关联-With特性",
+      "title": "模型关联-With特性",
+      "summary": "一、设计背景",
+      "date_published": "2024-11-04T00:00:00+08:00",
+      "date_modified": "2024-11-04T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-模型关联/模型关联-With特性.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 3750
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据校验/数据校验-校验规则",
+      "url": "https://goframe.org/核心组件-重点/数据校验/数据校验-校验规则",
+      "title": "数据校验-校验规则",
+      "summary": "框架校验组件内置了 40+ 左右常用的校验规则。",
+      "date_published": "2024-11-04T00:00:00+08:00",
+      "date_modified": "2024-11-04T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据校验/数据校验-校验规则.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 2005
+    },
+    {
+      "id": "https://goframe.org/开发工具/gen 代码生成/gen dao-重点",
+      "url": "https://goframe.org/开发工具/gen 代码生成/gen dao-重点",
+      "title": "gen dao(重点)",
+      "summary": "dao 命令用于生成 dao 数据访问对象文件，以及 model 数据结构定义文件。推荐使用配置文件来管理生成规则。",
+      "date_published": "2024-11-04T00:00:00+08:00",
+      "date_modified": "2024-11-04T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/开发工具/gen 代码生成/gen dao-重点.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1568
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/错误处理",
+      "url": "https://goframe.org/核心组件-重点/错误处理",
+      "title": "错误处理",
+      "summary": "基本介绍",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/错误处理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 648
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/错误处理/错误处理-错误码特性",
+      "url": "https://goframe.org/核心组件-重点/错误处理/错误处理-错误码特性",
+      "title": "错误处理-错误码特性",
+      "summary": "从 v1.15 版本开始， gerror 增加了对自定义错误码的支持。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/错误处理/错误处理-错误码特性.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 619
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/错误处理/错误处理-堆栈特性",
+      "url": "https://goframe.org/核心组件-重点/错误处理/错误处理-堆栈特性",
+      "title": "错误处理-堆栈特性",
+      "summary": "错误堆栈",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/错误处理/错误处理-堆栈特性.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1213
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/错误处理/错误处理-其他特性",
+      "url": "https://goframe.org/核心组件-重点/错误处理/错误处理-其他特性",
+      "title": "错误处理-其他特性",
+      "summary": "fmt 格式化",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/错误处理/错误处理-其他特性.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 498
+    },
+    {
+      "id": "https://goframe.org/模块列表/错误管理",
+      "url": "https://goframe.org/模块列表/错误管理",
+      "title": "错误管理",
+      "summary": "- gerror (错误处理)",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/错误管理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 22
+    },
+    {
+      "id": "https://goframe.org/模块列表/单元测试",
+      "url": "https://goframe.org/模块列表/单元测试",
+      "title": "单元测试",
+      "summary": "- gtest (单元测试)",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/单元测试.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 22
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/调试模式",
+      "url": "https://goframe.org/核心组件-重点/调试模式",
+      "title": "调试模式",
+      "summary": "基本介绍",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/调试模式.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 675
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/对象管理",
+      "url": "https://goframe.org/核心组件-重点/对象管理",
+      "title": "对象管理",
+      "summary": "GF 框架封装了一些常用的数据类型以及对象获取方法，通过 g.* 方法获取。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/对象管理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1097
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/分页管理",
+      "url": "https://goframe.org/WEB服务开发/分页管理",
+      "title": "分页管理",
+      "summary": "分页管理由 gpage 模块实现， gpage 提供了强大的动态分页及静态分页功能，并且为开发者自定义分页样式提供了极高的灵活度。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/分页管理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 657
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/分页管理/分页管理-动态分页",
+      "url": "https://goframe.org/WEB服务开发/分页管理/分页管理-动态分页",
+      "title": "分页管理-动态分页",
+      "summary": "动态分页是通过 GET 参数(通过 QueryString)传递分页参数，默认分页参数名称为 page。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/分页管理/分页管理-动态分页.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 250
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/分页管理/分页管理-静态分页",
+      "url": "https://goframe.org/WEB服务开发/分页管理/分页管理-静态分页",
+      "title": "分页管理-静态分页",
+      "summary": "静态分页是指页面的分页参数使用的是路由传参，这种场景下分页对象与 Server 的路由定义耦合性比较大。路由定义中需要给定一个 page 名称的路由参数，可以使用模糊匹配路由 *page，也可以使用命名匹配路由 :page，也可以使用字段匹配路由 。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/分页管理/分页管理-静态分页.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 577
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/分页管理/分页管理-自定义分页",
+      "url": "https://goframe.org/WEB服务开发/分页管理/分页管理-自定义分页",
+      "title": "分页管理-自定义分页",
+      "summary": "由于分页对象预定义的样式比较有限，有的时候我们想自定义分页的样式或者标签，由于分页对象的的所有属性和方法都是公开的，这便为开发者自定义分页样式提供了非常高的灵活度。开发者可以通过以下方式实现自定义分页内容：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/分页管理/分页管理-自定义分页.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 623
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/分页管理/分页管理-Ajax分页",
+      "url": "https://goframe.org/WEB服务开发/分页管理/分页管理-Ajax分页",
+      "title": "分页管理-Ajax分页",
+      "summary": "Ajax 分页与其他分页方式的区别在于，分页链接会使用 Javascript 方法来实现，该 Javascript 方法是分页方法，参数固定为该分页对应的分页 URL 地址。该 Javascript 方法通过 Ajax 获取到 URL 连接对应的分页内容后渲染到页面。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/分页管理/分页管理-Ajax分页.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 365
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/分页管理/分页管理-URL模板",
+      "url": "https://goframe.org/WEB服务开发/分页管理/分页管理-URL模板",
+      "title": "分页管理-URL模板",
+      "summary": "gpage 支持自定义 URL 模板，在模板中可以使用 {.page} 内置变量替换页码的内容，我们来看一个简单的示例：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/分页管理/分页管理-URL模板.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 260
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/服务配置",
+      "url": "https://goframe.org/WEB服务开发/服务配置",
+      "title": "服务配置",
+      "summary": "GF 框架的 WebServer 配置管理非常方便，支持多种配置方式以及若干配置方法。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/服务配置.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 2117
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/高级特性/服务日志管理",
+      "url": "https://goframe.org/WEB服务开发/高级特性/服务日志管理",
+      "title": "服务日志管理",
+      "summary": "GF 框架提供了完善的 Server 日志管理功能，包括 access log 以及 error log，推荐使用配置文件的方式统一配置管理。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/高级特性/服务日志管理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1266
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/高级特性",
+      "url": "https://goframe.org/WEB服务开发/高级特性",
+      "title": "高级特性",
+      "summary": "",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/高级特性.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/gtime -时间管理模块/工具方法",
+      "url": "https://goframe.org/模块列表/系统相关/gtime -时间管理模块/工具方法",
+      "title": "工具方法",
+      "summary": "接口文档：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/gtime -时间管理模块/工具方法.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1226
+    },
+    {
+      "id": "https://goframe.org/模块列表/功能调试",
+      "url": "https://goframe.org/模块列表/功能调试",
+      "title": "功能调试",
+      "summary": "- gdebug (调试功能)",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/功能调试.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 22
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点",
+      "url": "https://goframe.org/核心组件-重点",
+      "title": "核心组件(重点)",
+      "summary": "核心组件是 GoFrame 框架的核心组成部分。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 12
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/缓存管理",
+      "url": "https://goframe.org/核心组件-重点/缓存管理",
+      "title": "缓存管理",
+      "summary": "基本介绍",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/缓存管理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 522
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/缓存管理/缓存管理-缓存适配",
+      "url": "https://goframe.org/核心组件-重点/缓存管理/缓存管理-缓存适配",
+      "title": "缓存管理-缓存适配",
+      "summary": "gcache 模块采用了适配器设计模式，提供了 Adapter 适配器接口，任何实现了 Adapter 接口的对象均可注册到缓存管理对象中，使得开发者可以对缓存管理对象进行灵活的扩展。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/缓存管理/缓存管理-缓存适配.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1423
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/缓存管理/缓存管理-内存缓存",
+      "url": "https://goframe.org/核心组件-重点/缓存管理/缓存管理-内存缓存",
+      "title": "缓存管理-内存缓存",
+      "summary": "gcache 模块默认提供的是一个高速的内存缓存，操作效率非常高效， CPU 性能损耗在 ns 纳秒级别。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/缓存管理/缓存管理-内存缓存.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1259
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/缓存管理/缓存管理-Redis缓存",
+      "url": "https://goframe.org/核心组件-重点/缓存管理/缓存管理-Redis缓存",
+      "title": "缓存管理-Redis缓存",
+      "summary": "GF 框架通过社区模块提供了 gcache 的 Redis 缓存适配实现，仓库地址： https://github.com/gogf/gcache-adapter 使用方式请参考仓库 README 介绍。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/缓存管理/缓存管理-Redis缓存.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 136
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-可选校验规则",
+      "url": "https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-可选校验规则",
+      "title": "结构体校验-可选校验规则",
+      "summary": "当给定的数据校验规则中不包含 required* 规则时，表示该规则不是一个必须规则，当属性值为 nil 或者 空字符串 时，将会忽略其校验。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-可选校验规则.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 328
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-CheckStruct",
+      "url": "https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-CheckStruct",
+      "title": "结构体校验-CheckStruct",
+      "summary": "CheckStruct 的使用方式同 CheckMap，除了第一个参数为 struct类型 的结构体对象（也可以是对象指针）。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-CheckStruct.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1543
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-CheckStructWithData",
+      "url": "https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-CheckStructWithData",
+      "title": "结构体校验-CheckStructWithData",
+      "summary": "为了避免结构体默认值带来的困惑，从 goframe v1.16 版本开始，我们增加了一个新的结构体校验方法 CheckStructWithData，用于结构体校验时严格按照给定的 map 参数而不是按照结构体的属性值，而校验规则同样会自动读取结构体中的 gvalid tag。我们来看一个示例，我们将之前的示例进行简单的修改：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据校验/数据校验-结构体校验/结构体校验-CheckStructWithData.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 275
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/高级特性/静态文件服务",
+      "url": "https://goframe.org/WEB服务开发/高级特性/静态文件服务",
+      "title": "静态文件服务",
+      "summary": "静态文件服务配置",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/高级特性/静态文件服务.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1129
+    },
+    {
+      "id": "https://goframe.org/开发工具",
+      "url": "https://goframe.org/开发工具",
+      "title": "开发工具",
+      "summary": "GoFrame 框架提供了功能强大的 gf 命令行开发辅助工具，是框架发展的一个重要组成部分，工具开源项目地址： https://github.com/gogf/gf-cli",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/开发工具.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 494
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/开始使用",
+      "url": "https://goframe.org/WEB服务开发/开始使用",
+      "title": "开始使用",
+      "summary": "GoFrame 是一款基础设施建设比较完善的模块化框架， WebServer 模块是其中比较核心的模块，我们这里将 Web 服务开发作为框架入门的选择，便于大家更容易学习和理解。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/开始使用.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1603
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/类型转换",
+      "url": "https://goframe.org/核心组件-重点/类型转换",
+      "title": "类型转换",
+      "summary": "GoFrame 框架提供了非常强大易用的类型转换包 gconv，可以实现将常用数据类型转换为指定的数据类型，对常用基本数据类型之间的无缝转换，同时也支持任意类型到 struct 对象的转换。由于 gconv 模块内部大量优先使用了断言而非反射，因此执行的效率非常高。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/类型转换.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 569
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/类型转换/类型转换-基本类型",
+      "url": "https://goframe.org/核心组件-重点/类型转换/类型转换-基本类型",
+      "title": "类型转换-基本类型",
+      "summary": "常用基本类型的转换方法比较简单，我们这里使用一个例子来演示转换方法的使用及效果。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/类型转换/类型转换-基本类型.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 565
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/类型转换/类型转换-Map转换",
+      "url": "https://goframe.org/核心组件-重点/类型转换/类型转换-Map转换",
+      "title": "类型转换-Map转换",
+      "summary": "gconv.Map 支持将任意的 map 或 struct/ struct 类型转换为常用的 map[string]interface{} 类型。当转换参数为 struct/ struct 类型时，支持自动识别 struct 的 c/gconv/json 标签，并且可以通过 Map 方法的第二个参数 tags 指定自定义的转换标签，以及多个标签解析的优先级。如果转换失败，返回 nil。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/类型转换/类型转换-Map转换.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 962
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/类型转换/类型转换-Scan转换",
+      "url": "https://goframe.org/核心组件-重点/类型转换/类型转换-Scan转换",
+      "title": "类型转换-Scan转换",
+      "summary": "前面关于复杂类型的转换功能如果大家觉得还不够的话，那么您可以了解下 Scan 转换方法，该方法可以实现对任意参数到 struct/struct数组/map/map数组 的转换，并且根据开发者输入的转换目标参数自动识别执行转换。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/类型转换/类型转换-Scan转换.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 614
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/类型转换/类型转换-Struct转换",
+      "url": "https://goframe.org/核心组件-重点/类型转换/类型转换-Struct转换",
+      "title": "类型转换-Struct转换",
+      "summary": "项目中我们经常会遇到大量 struct 的使用，以及各种数据类型到 struct 的转换/赋值（特别是 json/ xml/各种协议编码转换）。为提高编码及项目维护效率， gconv 模块为各位开发者带来了极大的福利，为数据解析提供了更高的灵活度。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/类型转换/类型转换-Struct转换.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1582
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/类型转换/类型转换-Structs转换",
+      "url": "https://goframe.org/核心组件-重点/类型转换/类型转换-Structs转换",
+      "title": "类型转换-Structs转换",
+      "summary": "基本介绍",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/类型转换/类型转换-Structs转换.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 308
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/类型转换/类型转换-UnmarshalValue",
+      "url": "https://goframe.org/核心组件-重点/类型转换/类型转换-UnmarshalValue",
+      "title": "类型转换-UnmarshalValue",
+      "summary": "当然，想必您已经猜到了，在对一些复杂类型（如 struct）的转换时， gconv 模块内部其实使用了反射的特性来实现的。这虽然为开发者提供了极大的便捷，但是这确实是以性能损耗为代价的。其实在对于 struct 转换时，如果开发者已经明确转换规则，并且对于其中的性能损耗比较在意，那么可以对特定的 struct 实现 UnmarshalValue 接口来实现自定义转换。当使用 gconv 模块对该 struct 进行转换时，无论该 struct 是直接作为转换对象或者作为转换对象的属性， gconv 都将会自动识别其实现的 UnmarshalValue 接口并直接调用该接口实现类型转换，而不会使用反射特性来实现转换。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/类型转换/类型转换-UnmarshalValue.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1516
+    },
+    {
+      "id": "https://goframe.org/网络服务开发/TCP组件/TCP组件-连接对象/连接对象-通信开发进阶",
+      "url": "https://goframe.org/网络服务开发/TCP组件/TCP组件-连接对象/连接对象-通信开发进阶",
+      "title": "连接对象-通信开发进阶",
+      "summary": "开发进阶",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/网络服务开发/TCP组件/TCP组件-连接对象/连接对象-通信开发进阶.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1667
+    },
+    {
+      "id": "https://goframe.org/网络服务开发/TCP组件/TCP组件-连接对象/连接对象-消息包处理",
+      "url": "https://goframe.org/网络服务开发/TCP组件/TCP组件-连接对象/连接对象-消息包处理",
+      "title": "连接对象-消息包处理",
+      "summary": "gtcp 提供了许多方便的原生操作连接数据的方法，但是在绝大多数的应用场景中，开发者需要自己设计数据结构，并进行封包/解包处理，由于 TCP 消息协议是没有消息边界保护的，因此复杂的网络通信环境中很容易出现 粘包 的情况。因此 gtcp 也提供了简单的数据协议，方便开发者进行消息包交互，开发者不再需要担心消息包的处理细节，包括封包/解包处理，这一切复杂的逻辑 gtcp 已经帮你处理好了。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/网络服务开发/TCP组件/TCP组件-连接对象/连接对象-消息包处理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1460
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-基本示例",
+      "url": "https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-基本示例",
+      "title": "链路跟踪-基本示例",
+      "summary": "对 OpenTelemetry 的概念有初步了解后，我们接着以 Jaeger 为例来演示如何在程序中使用实现链路追踪。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-基本示例.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1796
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-GRPC请求",
+      "url": "https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-GRPC请求",
+      "title": "链路跟踪-GRPC请求",
+      "summary": "在本章节中，我们将之前介绍 HTTP Client&Server 的示例修改为 GRPC 微服务，并演示如何使用 GoFrame 框架开发一个简单的 GRPC 服务端和客户端，并且为 GRPC 微服务增加链路跟踪特性。 OK, Let's 撸！",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-GRPC请求.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 2528
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-HTTP请求",
+      "url": "https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-HTTP请求",
+      "title": "链路跟踪-HTTP请求",
+      "summary": "在本章节中，我们演示两个示例，一个用于演示 baggage 服务间上下文数据传递；一个用于演示较完整的 HTTP+DB+Redis+Logging 组件的链路跟踪。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/链路跟踪/链路跟踪-HTTP请求.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 3958
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/路由管理/路由管理-路由规则",
+      "url": "https://goframe.org/WEB服务开发/路由管理/路由管理-路由规则",
+      "title": "路由管理-路由规则",
+      "summary": "goframe 框架自建了非常强大的路由功能，提供了比任何同类框架更加出色的路由特性，支持流行的命名匹配规则、模糊匹配规则及字段匹配规则，并提供了优秀的优先级管理机制。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/路由管理/路由管理-路由规则.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 2373
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册",
+      "url": "https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册",
+      "title": "路由管理-路由注册",
+      "summary": "WebServer 提供服务需要回调函数/方法/对象/控制器的支持， ghttp 包支持多种路由注册模式，为开发者提供非常强大和灵活的接口功能。路由注册是整个 WebServer 最核心的部分，也是 gf 框架中最精心设计的一个模块。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1548
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/路由管理/路由管理-中间件拦截器",
+      "url": "https://goframe.org/WEB服务开发/路由管理/路由管理-中间件拦截器",
+      "title": "路由管理-中间件/拦截器",
+      "summary": "GF 提供了优雅的中间件请求控制方式，该方式也是主流的 WebServer 提供的请求流程控制方式，基于中间件设计可以为 WebServer 提供更灵活强大的插件机制。经典的中间件洋葱模型：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/路由管理/路由管理-中间件拦截器.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 3452
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-对象注册",
+      "url": "https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-对象注册",
+      "title": "路由注册-对象注册",
+      "summary": "对象注册是在注册时便给定一个实例化的对象，以后每一个请求都交给该对象（同一对象）处理， 该对象常驻内存不释放。服务端进程在启动时便需要初始化这些对象，并且这些对象需要自行负责对自身数据的并发安全维护（往往对象的成员变量应当是并发安全的，每个请求执行完毕后该对象不会销毁，其成员变量也不会释放）。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-对象注册.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 3270
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-分组路由",
+      "url": "https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-分组路由",
+      "title": "路由注册-分组路由",
+      "summary": "分组路由",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-分组路由.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 2513
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-函数注册",
+      "url": "https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-函数注册",
+      "title": "路由注册-函数注册",
+      "summary": "函数注册",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/路由管理/路由管理-路由注册/路由注册-函数注册.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 427
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板函数/模板函数-基础函数",
+      "url": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板函数/模板函数-基础函数",
+      "title": "模板函数-基础函数",
+      "summary": "变量可以使用符号 | 在函数间传递",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板函数/模板函数-基础函数.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 907
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板函数/模板函数-内置函数",
+      "url": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板函数/模板函数-内置函数",
+      "title": "模板函数-内置函数",
+      "summary": "text",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板函数/模板函数-内置函数.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1079
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板函数/模板函数-自定义函数",
+      "url": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板函数/模板函数-自定义函数",
+      "title": "模板函数-自定义函数",
+      "summary": "开发者可以自定义模板函数，全局绑定模板函数到指定的视图对象中。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板函数/模板函数-自定义函数.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 206
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板变量",
+      "url": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板变量",
+      "title": "模板引擎-模板变量",
+      "summary": "内置变量",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板变量.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 252
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板标签",
+      "url": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板标签",
+      "title": "模板引擎-模板标签",
+      "summary": "模板引擎默认使用了 {{ 和 }} 作为左右闭合标签，开发者可通过 gview.SetDelimiters 方法设置自定义的模板闭合标签。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板标签.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 891
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板布局",
+      "url": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板布局",
+      "title": "模板引擎-模板布局",
+      "summary": "gview 模板引擎支持两种 layout 模板布局方式：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板布局.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 759
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板配置",
+      "url": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板配置",
+      "title": "模板引擎-模板配置",
+      "summary": "视图组件是 GoFrame 框架核心的组件之一，当然也支持非常方便的配置管理功能。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-模板配置.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 918
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-其他使用",
+      "url": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-其他使用",
+      "title": "模板引擎-其他使用",
+      "summary": "I18N 支持",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-其他使用.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1165
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-XSS处理",
+      "url": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-XSS处理",
+      "title": "模板引擎-XSS处理",
+      "summary": "默认情况下，模板引擎对所有的变量输出并没有使用 HTML 转码处理，也就是说，如果开发者处理不好，可能会存在XSS漏洞。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/模板引擎/模板引擎-XSS处理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 221
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-模型关联/模型关联-ScanList",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-模型关联/模型关联-ScanList",
+      "title": "模型关联-ScanList",
+      "summary": "gf 的 ORM 没有采用其他 ORM 常见的 BelongsTo, HasOne, HasMany, ManyToMany 这样的模型关联设计，这样的关联关系维护较繁琐，例如外键约束、额外的标签备注等，对开发者有一定的心智负担。因此 gf 框架不倾向于通过向模型结构体中注入过多复杂的标签内容、关联属性或方法，并一如既往地尝试着简化设计，目标是使得模型关联查询尽可能得易于理解、使用便捷。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-模型关联/模型关联-ScanList.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 2062
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/配置管理",
+      "url": "https://goframe.org/核心组件-重点/配置管理",
+      "title": "配置管理",
+      "summary": "GoFrame 的配置管理由 gcfg 模块实现， gcfg 模块是并发安全的，仅提供配置文件读取功能，不提供数据写入/修改功能，支持的数据文件格式包括： JSON/XML/YAML(YML)/TOML/INI，项目中开发者可以灵活地选择自己熟悉的配置文件格式来进行配置管理。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/配置管理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1697
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/配置管理/配置管理-单例对象",
+      "url": "https://goframe.org/核心组件-重点/配置管理/配置管理-单例对象",
+      "title": "配置管理-单例对象",
+      "summary": "gcfg 集成到了 gf 框架的单例管理器中，可以方便地通过 g.Cfg() 获取默认的全局配置管理对象。同时，我们也可以通过 gcfg.Instance 包方法获取配置管理对象单例。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/配置管理/配置管理-单例对象.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 569
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/配置管理/配置管理-内容配置",
+      "url": "https://goframe.org/核心组件-重点/配置管理/配置管理-内容配置",
+      "title": "配置管理-内容配置",
+      "summary": "gcfg 包也支持直接内容配置，而不是读取配置文件，常用于程序内部动态修改配置内容。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/配置管理/配置管理-内容配置.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 153
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/配置管理/配置管理-TOML格式",
+      "url": "https://goframe.org/核心组件-重点/配置管理/配置管理-TOML格式",
+      "title": "配置管理-TOML格式",
+      "summary": "基本介绍",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/配置管理/配置管理-TOML格式.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1559
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/高级特性/平滑重启特性",
+      "url": "https://goframe.org/WEB服务开发/高级特性/平滑重启特性",
+      "title": "平滑重启特性",
+      "summary": "平滑重启( 热重启)是指 WebServer 在重启的时候不会中断已有请求的执行。该特性在不同的项目版本发布的时候特别有用，例如，当需要先后发布两个版本：A、B，那么在A执行的过程当中，我们可以将B的程序发布 直接覆盖 A的程序，并使用平滑重启特性(使用 Web 或者 命令行)无缝地将请求过渡到新版本的服务中。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/高级特性/平滑重启特性.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 2074
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/请求输入",
+      "url": "https://goframe.org/WEB服务开发/请求输入",
+      "title": "请求输入",
+      "summary": "请求输入依靠 ghttp.Request 对象实现， ghttp.Request 继承了底层的 http.Request 对象。 ghttp.Request 包含一个与当前请求对应的返回输出对象 Response，用于数据的返回处理。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/请求输入.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1424
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/请求输入/请求输入-对象处理",
+      "url": "https://goframe.org/WEB服务开发/请求输入/请求输入-对象处理",
+      "title": "请求输入-对象处理",
+      "summary": "对象转换",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/请求输入/请求输入-对象处理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1051
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/请求输入/请求输入-复杂参数",
+      "url": "https://goframe.org/WEB服务开发/请求输入/请求输入-复杂参数",
+      "title": "请求输入-复杂参数",
+      "summary": "复杂参数",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/请求输入/请求输入-复杂参数.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 616
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/请求输入/请求输入-默认值绑定",
+      "url": "https://goframe.org/WEB服务开发/请求输入/请求输入-默认值绑定",
+      "title": "请求输入-默认值绑定",
+      "summary": "从 v1.15 版本开始， Request 请求对象支持通过 struct tag 的方式为输入对象的属性绑定默认值。默认值的 struct tag 名称为 d(也可以使用 default)。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/请求输入/请求输入-默认值绑定.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 495
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/请求输入/请求输入-请求校验",
+      "url": "https://goframe.org/WEB服务开发/请求输入/请求输入-请求校验",
+      "title": "请求输入-请求校验",
+      "summary": "Request 对象支持非常完美的请求校验能力，通过给结构体属性绑定 v 标签即可。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/请求输入/请求输入-请求校验.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1222
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/请求输入/请求输入-文件上传",
+      "url": "https://goframe.org/WEB服务开发/请求输入/请求输入-文件上传",
+      "title": "请求输入-文件上传",
+      "summary": "文件上传请具体参考 HTTPClient-文件上传 章节。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/请求输入/请求输入-文件上传.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 33
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/请求输入/请求输入-自定义变量",
+      "url": "https://goframe.org/WEB服务开发/请求输入/请求输入-自定义变量",
+      "title": "请求输入-自定义变量",
+      "summary": "开发者可以在请求中自定义一些变量设置，自定义变量的获取优先级是最高的，可以覆盖原有的客户端提交参数。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/请求输入/请求输入-自定义变量.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 433
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/请求输入/请求输入-Context",
+      "url": "https://goframe.org/WEB服务开发/请求输入/请求输入-Context",
+      "title": "请求输入-Context",
+      "summary": "基本介绍",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/请求输入/请求输入-Context.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 695
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/请求输入/请求输入-JSONXML",
+      "url": "https://goframe.org/WEB服务开发/请求输入/请求输入-JSONXML",
+      "title": "请求输入-JSON/XML",
+      "summary": "从 GF v1.11 版本开始， Request 对象提供了对客户端提交的 JSON/XML 数据格式的原生支持，为开发者提供了更便捷的数据获取特性，以进一步提高开发效率。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/请求输入/请求输入-JSONXML.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 847
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/日志组件",
+      "url": "https://goframe.org/核心组件-重点/日志组件",
+      "title": "日志组件",
+      "summary": "glog 是通用的高性能日志管理模块，实现了强大易用的日志管理功能，是 goframe 开发框架的核心组件之一。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/日志组件.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 607
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-滚动切分",
+      "url": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-滚动切分",
+      "title": "日志组件-滚动切分",
+      "summary": "滚动切分目前属于实验性特性，如有问题请随时反馈。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-滚动切分.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1266
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/日志组件/日志组件-链式操作",
+      "url": "https://goframe.org/核心组件-重点/日志组件/日志组件-链式操作",
+      "title": "日志组件-链式操作",
+      "summary": "完整的方法列表可参考接口文档： http://godoc.org/github.com/gogf/gf/os/glog",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/日志组件/日志组件-链式操作.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 726
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/日志组件/日志组件-配置管理",
+      "url": "https://goframe.org/核心组件-重点/日志组件/日志组件-配置管理",
+      "title": "日志组件-配置管理",
+      "summary": "日志组件是 GoFrame 框架核心的组件之一，当然也支持非常方便的配置管理功能。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/日志组件/日志组件-配置管理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1086
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/日志组件/日志组件-日志级别",
+      "url": "https://goframe.org/核心组件-重点/日志组件/日志组件-日志级别",
+      "title": "日志组件-日志级别",
+      "summary": "日志级别",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/日志组件/日志组件-日志级别.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 923
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/日志组件/日志组件-文件目录",
+      "url": "https://goframe.org/核心组件-重点/日志组件/日志组件-文件目录",
+      "title": "日志组件-文件目录",
+      "summary": "日志文件",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/日志组件/日志组件-文件目录.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 632
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-异步输出",
+      "url": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-异步输出",
+      "title": "日志组件-异步输出",
+      "summary": "对于日志输出即时行要求不高的内容，可以通过异步的方式输出日志，异步输出使得日志打印调用可立即返回，因此效率较高。 glog 当然支持异步输出特性，并且内部使用了 goroutine 池来管理异步日志打印任务，可以充分的降低对资源的占用率。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-异步输出.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 493
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Context上下文",
+      "url": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Context上下文",
+      "title": "日志组件-Context上下文",
+      "summary": "glog 支持标准库 context.Context 接口对象中上下文变量的自动读取打印。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Context上下文.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 241
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Debug特性",
+      "url": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Debug特性",
+      "title": "日志组件-Debug特性",
+      "summary": "Debug/Debugf 是非常有用的几个方法，用于调试信息的记录，常用于开发/测试环境中，当应用上线之后可以方便地使用 SetDebug 或者配置文件进行开启/关闭。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Debug特性.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 265
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Flags特性",
+      "url": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Flags特性",
+      "title": "日志组件-Flags特性",
+      "summary": "flags 用于控制日志组件的额外特性开关，这些属性使用常量进行组合控制，包括：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Flags特性.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 347
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Json格式",
+      "url": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Json格式",
+      "title": "日志组件-Json格式",
+      "summary": "glog 对日志分析工具非常友好，支持输出 JSON 格式的日志内容，以便于后期对日志内容进行解析分析。想要支持 JSON 数据格式的日志输出非常简单，给打印方法提供 map/ struct 类型参数即可。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Json格式.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 155
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Stack特性",
+      "url": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Stack特性",
+      "title": "日志组件-Stack特性",
+      "summary": "错误日志信息支持 stack 特性，该特性可以自动打印出当前调用日志组件方法的堆栈信息，该堆栈信息可以通过 Notice/Warning/Error/Critical/Panic/Fatal 等错误日志输出方法触发，也可以通过 GetStack/PrintStack 获取/打印。错误信息的 stack 信息对于调试来说相当有用。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Stack特性.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 747
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Writer接口",
+      "url": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Writer接口",
+      "title": "日志组件-Writer接口",
+      "summary": "自定义 Writer 接口",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/日志组件/日志组件-高级特性/日志组件-Writer接口.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 677
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/gtime -时间管理模块/时间对象",
+      "url": "https://goframe.org/模块列表/系统相关/gtime -时间管理模块/时间对象",
+      "title": "时间对象",
+      "summary": "时间对象",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/gtime -时间管理模块/时间对象.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 930
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/数据返回",
+      "url": "https://goframe.org/WEB服务开发/数据返回",
+      "title": "数据返回",
+      "summary": "ghttp.Response 对象实现了标准库的 http.ResponseWriter 接口。数据输出使用 Write* 相关方法实现，并且数据输出采用了 Buffer 机制，因此数据的处理效率比较高。任何时候可以通过 OutputBuffer 方法输出缓冲区数据到客户端，并清空缓冲区数据。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/数据返回.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 285
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/数据返回/数据返回-缓冲控制",
+      "url": "https://goframe.org/WEB服务开发/数据返回/数据返回-缓冲控制",
+      "title": "数据返回-缓冲控制",
+      "summary": "接口文档： https://godoc.org/github.com/gogf/gf/net/ghttp#Response",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/数据返回/数据返回-缓冲控制.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 401
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/数据返回/数据返回-模板解析",
+      "url": "https://goframe.org/WEB服务开发/数据返回/数据返回-模板解析",
+      "title": "数据返回-模板解析",
+      "summary": "接口文档： https://godoc.org/github.com/gogf/gf/net/ghttp#Response",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/数据返回/数据返回-模板解析.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 535
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/数据返回/数据返回-Exit控制",
+      "url": "https://goframe.org/WEB服务开发/数据返回/数据返回-Exit控制",
+      "title": "数据返回-Exit控制",
+      "summary": "Exit, ExitAll 与 ExitHook",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/数据返回/数据返回-Exit控制.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 474
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/数据返回/数据返回-JSONXML",
+      "url": "https://goframe.org/WEB服务开发/数据返回/数据返回-JSONXML",
+      "title": "数据返回-JSON/XML",
+      "summary": "接口文档： https://godoc.org/github.com/gogf/gf/net/ghttp#Response",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/数据返回/数据返回-JSONXML.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 625
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM",
+      "title": "数据库ORM",
+      "summary": "基本介绍",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1168
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据校验",
+      "url": "https://goframe.org/核心组件-重点/数据校验",
+      "title": "数据校验",
+      "summary": "goframe 框架提供了功能强大、使用便捷、灵活易扩展的数据/表单校验组件，由 gvalid 组件实现。 gvalid 组件实现了非常强大的数据校验功能，内置了 40+ 常用的校验规则，支持单数据多规则校验、多数据多规则批量校验、自定义错误信息、自定义正则校验、自定义校验规则注册、支持 i18n 国家化处理、支持 struct tag 规则及提示信息绑定等等特性，是目前功能最强大的 Go 数据校验模块。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据校验.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 224
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据校验/数据校验-单数据校验",
+      "url": "https://goframe.org/核心组件-重点/数据校验/数据校验-单数据校验",
+      "title": "数据校验-单数据校验",
+      "summary": "单数据校验 - CheckValue",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据校验/数据校验-单数据校验.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 500
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据校验/数据校验-多数据校验",
+      "url": "https://goframe.org/核心组件-重点/数据校验/数据校验-多数据校验",
+      "title": "数据校验-多数据校验",
+      "summary": "多数据校验 - CheckMap",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据校验/数据校验-多数据校验.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1761
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据校验/数据校验-校验对象",
+      "url": "https://goframe.org/核心组件-重点/数据校验/数据校验-校验对象",
+      "title": "数据校验-校验对象",
+      "summary": "校验对象",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据校验/数据校验-校验对象.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 917
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据校验/数据校验-校验方法",
+      "url": "https://goframe.org/核心组件-重点/数据校验/数据校验-校验方法",
+      "title": "数据校验-校验方法",
+      "summary": "数据校验组件提供了一些常用的快捷包方法，用于直接执行数据校验。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据校验/数据校验-校验方法.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 470
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据校验/数据校验-校验结果",
+      "url": "https://goframe.org/核心组件-重点/数据校验/数据校验-校验结果",
+      "title": "数据校验-校验结果",
+      "summary": "基本介绍",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据校验/数据校验-校验结果.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 881
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据校验/数据校验-自定义错误",
+      "url": "https://goframe.org/核心组件-重点/数据校验/数据校验-自定义错误",
+      "title": "数据校验-自定义错误",
+      "summary": "gvalid 默认的错误提示是英文的，并且错误提示信息支持 i18n 特性，也就是说我们可以通过配置 i18n 文件即可替换默认的错误提示。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据校验/数据校验-自定义错误.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 476
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据校验/数据校验-自定义规则",
+      "url": "https://goframe.org/核心组件-重点/数据校验/数据校验-自定义规则",
+      "title": "数据校验-自定义规则",
+      "summary": "虽然 gvalid 已经内置了常见的数十种校验规则，但是在部分业务场景下我们需要自定义校验规则，特别是一些可以重复使用的业务相关的校验规则。当然， gvalid 如此的强大和贴心，她已经为您考虑得如此周全。自定义校验规则可以实现灵活性强，可复用性高的校验特性。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据校验/数据校验-自定义规则.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 79
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/异常处理",
+      "url": "https://goframe.org/WEB服务开发/异常处理",
+      "title": "异常处理",
+      "summary": "由于这个问题问得比较多，因此专门为大家撰写了这一章节。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/异常处理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 2985
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/资源管理",
+      "url": "https://goframe.org/核心组件-重点/资源管理",
+      "title": "资源管理",
+      "summary": "基本介绍",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/资源管理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 484
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/资源管理/资源管理-方法操作",
+      "url": "https://goframe.org/核心组件-重点/资源管理/资源管理-方法操作",
+      "title": "资源管理-方法操作",
+      "summary": "在上一章节我们介绍通过 gf 工具链进行文件/目录打包，并生成 Go 文件编译到可执行文件中。在本章节中，我们介绍资源管理中涉及到的方法，并通过一个打包/解包二进制资源文件的示例，介绍这些方法实现自定义的打包/解包功能。同时，我们也演示了如何通过自定义加解密来保护我们的资源文件内容。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/资源管理/资源管理-方法操作.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 613
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/资源管理/资源管理-工具打包",
+      "url": "https://goframe.org/核心组件-重点/资源管理/资源管理-工具打包",
+      "title": "资源管理-工具打包",
+      "summary": "我们可以通过 gf 命令行工具的 pack 命令实现对任意文件/目录的打包，关于 gf 命令行工具的安装和使用具体请查看 开发工具 章节。由于通过命令行工具进行打包比较简便，因此也是推荐的打包方式。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/资源管理/资源管理-工具打包.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1105
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/资源管理/资源管理-使用示例",
+      "url": "https://goframe.org/核心组件-重点/资源管理/资源管理-使用示例",
+      "title": "资源管理-使用示例",
+      "summary": "我们来看一个使用示例，在该示例中，展示了资源管理在 WebServer 的静态服务、配置管理、模板引擎中的使用。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/资源管理/资源管理-使用示例.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 658
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/资源管理/资源管理-最佳实践",
+      "url": "https://goframe.org/核心组件-重点/资源管理/资源管理-最佳实践",
+      "title": "资源管理-最佳实践",
+      "summary": "资源管理设计的目标之一是在开发阶段不影响静态文件的开发管理，只有在发布的时候执行打包即可，打包完毕后清理临时文件，因此只会影响生成的二进制可执行文件，对开发者来说无感知且使用便捷。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/资源管理/资源管理-最佳实践.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 539
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据校验/数据校验-自定义规则/自定义规则-规则注册",
+      "url": "https://goframe.org/核心组件-重点/数据校验/数据校验-自定义规则/自定义规则-规则注册",
+      "title": "自定义规则-规则注册",
+      "summary": "自定义规则分为两种：全局规则注册和局部规则注册。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据校验/数据校验-自定义规则/自定义规则-规则注册.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1777
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据校验/数据校验-自定义规则/自定义规则-完整数据校验",
+      "url": "https://goframe.org/核心组件-重点/数据校验/数据校验-自定义规则/自定义规则-完整数据校验",
+      "title": "自定义规则-完整数据校验",
+      "summary": "大家也许已经注意到，当我们给定一个 struct 时，我们的规则只能对其中的键值或者属性进行校验，如果我们想要通过规则完整校验 struct 这个对象时，居然无法注册校验组件的自定义校验规则。当然，没有是不可能的，我们的校验组件当然也支持直接校验当前的 struct 对象。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据校验/数据校验-自定义规则/自定义规则-完整数据校验.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 410
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/高级特性/自定义状态码处理",
+      "url": "https://goframe.org/WEB服务开发/高级特性/自定义状态码处理",
+      "title": "自定义状态码处理",
+      "summary": "我们可以对WebServer指定的状态码进行自定义处理，例如针对常见的 404/403/500 等错误，我们可以展示自定义的错误信息、页面内容，或者跳转到一个特定的页面。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/高级特性/自定义状态码处理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 733
+    },
+    {
+      "id": "https://goframe.org/开发工具/build 交叉编译",
+      "url": "https://goframe.org/开发工具/build 交叉编译",
+      "title": "build 交叉编译",
+      "summary": "使用方式：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/开发工具/build 交叉编译.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1355
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/Cookie",
+      "url": "https://goframe.org/WEB服务开发/Cookie",
+      "title": "Cookie",
+      "summary": "基本介绍",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/Cookie.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 770
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/高级特性/CORS跨域处理",
+      "url": "https://goframe.org/WEB服务开发/高级特性/CORS跨域处理",
+      "title": "CORS跨域处理",
+      "summary": "允许接口跨域往往是需要结合 路由管理-中间件/拦截器 一起使用，来统一设置某些路由规则下的接口可以跨域访问。同时，针对允许 WebSocket 的跨域请求访问，也是通过该方式来实现。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/高级特性/CORS跨域处理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1506
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/高级特性/CSRF防御设置",
+      "url": "https://goframe.org/WEB服务开发/高级特性/CSRF防御设置",
+      "title": "CSRF防御设置",
+      "summary": "跨站请求伪造（英语： Cross-Site Request Forgery），也被称为one-click attack或者session riding，通常缩写为CSRF 或者XSRF， 是一种挟制用户在当前已登录的Web应用程序上执行非本意的操作的攻击方法。跟跨网站脚本（ XSS）相比， XSS 利用的是用户对指定网站的信任， CSRF 利用的是网站对用户网页浏览器的信任。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/高级特性/CSRF防御设置.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 728
+    },
+    {
+      "id": "https://goframe.org/开发工具/docker 镜像编译",
+      "url": "https://goframe.org/开发工具/docker 镜像编译",
+      "title": "docker 镜像编译",
+      "summary": "使用方式：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/开发工具/docker 镜像编译.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 606
+    },
+    {
+      "id": "https://goframe.org/模块列表/加密解密/gaes -AES算法",
+      "url": "https://goframe.org/模块列表/加密解密/gaes -AES算法",
+      "title": "gaes (AES算法)",
+      "summary": "AES算法。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/加密解密/gaes -AES算法.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 52
+    },
+    {
+      "id": "https://goframe.org/模块列表/数据结构/garray -数组",
+      "url": "https://goframe.org/模块列表/数据结构/garray -数组",
+      "title": "garray (数组)",
+      "summary": "数组容器，提供普通数组，及排序数组，支持数据项唯一性矫正，支持并发安全开关控制。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/数据结构/garray -数组.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 2088
+    },
+    {
+      "id": "https://goframe.org/模块列表/编码解码/gbase64 -BASE64编解码",
+      "url": "https://goframe.org/模块列表/编码解码/gbase64 -BASE64编解码",
+      "title": "gbase64 (BASE64编解码)",
+      "summary": "BASE64 编码解析。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/编码解码/gbase64 -BASE64编解码.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 59
+    },
+    {
+      "id": "https://goframe.org/模块列表/编码解码/gbinary -二进制编解码",
+      "url": "https://goframe.org/模块列表/编码解码/gbinary -二进制编解码",
+      "title": "gbinary (二进制编解码)",
+      "summary": "gf 框架提供了独立的二进制数据操作包 gbinary，主要用于各种数据类型与 [ ]byte 二进制类型之间的相互转换；以及针对于整型数据进行精准按位处理的功能。常用于网络通信时数据编码/解码，以及数据文件操作时的编码/解码。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/编码解码/gbinary -二进制编解码.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 2413
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/gbuild -构建信息获取",
+      "url": "https://goframe.org/模块列表/系统相关/gbuild -构建信息获取",
+      "title": "gbuild (构建信息获取)",
+      "summary": "用于获取采用 gf build 命令构建程序的构建信息。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/gbuild -构建信息获取.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 62
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/gcache -缓存管理模块",
+      "url": "https://goframe.org/模块列表/系统相关/gcache -缓存管理模块",
+      "title": "gcache (缓存管理模块)",
+      "summary": "缓存管理由 gcache 模块实现，具体请参考 缓存管理 章节。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/gcache -缓存管理模块.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 30
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/gcfg -配置管理模块",
+      "url": "https://goframe.org/模块列表/系统相关/gcfg -配置管理模块",
+      "title": "gcfg (配置管理模块)",
+      "summary": "配置管理由 gcfg 模块实现，具体请参考 配置管理 章节。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/gcfg -配置管理模块.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 30
+    },
+    {
+      "id": "https://goframe.org/模块列表/编码解码/gcharset -字符集转换",
+      "url": "https://goframe.org/模块列表/编码解码/gcharset -字符集转换",
+      "title": "gcharset (字符集转换)",
+      "summary": "强大的字符编码转换模块。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/编码解码/gcharset -字符集转换.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 204
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/gcmd -命令行解析执行",
+      "url": "https://goframe.org/模块列表/系统相关/gcmd -命令行解析执行",
+      "title": "gcmd (命令行解析执行)",
+      "summary": "gcmd 模块提供了对命令行参数、选项的读取功能，以及对应参数的回调函数绑定功能。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/gcmd -命令行解析执行.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1509
+    },
+    {
+      "id": "https://goframe.org/模块列表/编码解码/gcompress -压缩解压",
+      "url": "https://goframe.org/模块列表/编码解码/gcompress -压缩解压",
+      "title": "gcompress (压缩/解压)",
+      "summary": "二进制数据压缩/解压，支持 Zlib/ GZip 算法。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/编码解码/gcompress -压缩解压.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 69
+    },
+    {
+      "id": "https://goframe.org/模块列表/实用工具/gconv -类型转换模块",
+      "url": "https://goframe.org/模块列表/实用工具/gconv -类型转换模块",
+      "title": "gconv (类型转换模块)",
+      "summary": "类型转换功能由 gconv 模块实现，具体请参考 类型转换 章节。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/实用工具/gconv -类型转换模块.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 31
+    },
+    {
+      "id": "https://goframe.org/模块列表/加密解密/gcrc32 -CRC32算法",
+      "url": "https://goframe.org/模块列表/加密解密/gcrc32 -CRC32算法",
+      "title": "gcrc32 (CRC32算法)",
+      "summary": "CRC32算法。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/加密解密/gcrc32 -CRC32算法.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 55
+    },
+    {
+      "id": "https://goframe.org/模块列表/数据管理/gdb -数据库ORM",
+      "url": "https://goframe.org/模块列表/数据管理/gdb -数据库ORM",
+      "title": "gdb (数据库ORM)",
+      "summary": "数据库ORM功能由 gdb 模块实现，具体请参考 数据库ORM 章节。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/数据管理/gdb -数据库ORM.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 31
+    },
+    {
+      "id": "https://goframe.org/模块列表/功能调试/gdebug -调试功能",
+      "url": "https://goframe.org/模块列表/功能调试/gdebug -调试功能",
+      "title": "gdebug (调试功能)",
+      "summary": "goframe 框架提供了丰富的调试功能，由 gdebug 组件实现。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/功能调试/gdebug -调试功能.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 353
+    },
+    {
+      "id": "https://goframe.org/模块列表/加密解密/gdes -DES算法",
+      "url": "https://goframe.org/模块列表/加密解密/gdes -DES算法",
+      "title": "gdes (DES算法)",
+      "summary": "DES算法。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/加密解密/gdes -DES算法.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 123
+    },
+    {
+      "id": "https://goframe.org/开发工具/gen 代码生成",
+      "url": "https://goframe.org/开发工具/gen 代码生成",
+      "title": "gen 代码生成",
+      "summary": "最新的 CLI 工具版本功能会随着 GoFrame 框架的最新版本编译，引入如果本地的 CLI 工具自动化生成的代码与项目的 GoFrame 框架版本出现兼容性问题时，建议升级项目框架版本，或者自定义安装旧版本的 CLI 工具。旧版本CLI工具安装方式参考仓库首页介绍： https://github.com/gogf/gf-cli",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/开发工具/gen 代码生成.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 305
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/genv -环境变量模块",
+      "url": "https://goframe.org/模块列表/系统相关/genv -环境变量模块",
+      "title": "genv (环境变量模块)",
+      "summary": "环境变量管理模块。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/genv -环境变量模块.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 248
+    },
+    {
+      "id": "https://goframe.org/模块列表/错误管理/gerror -错误处理",
+      "url": "https://goframe.org/模块列表/错误管理/gerror -错误处理",
+      "title": "gerror (错误处理)",
+      "summary": "错误处理功能由 gerror 模块实现，具体请参考 错误处理 章节。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/错误管理/gerror -错误处理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 32
+    },
+    {
+      "id": "https://goframe.org/开发工具/get 依赖包下载",
+      "url": "https://goframe.org/开发工具/get 依赖包下载",
+      "title": "get 依赖包下载",
+      "summary": "使用方式：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/开发工具/get 依赖包下载.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 125
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/gfile -文件管理模块",
+      "url": "https://goframe.org/模块列表/系统相关/gfile -文件管理模块",
+      "title": "gfile (文件管理模块)",
+      "summary": "gfile 模块是对文件操作的进一步封装，提供了常用的，简易的API来操作底层文件，隐藏了复杂的底层实现细节。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/gfile -文件管理模块.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 80
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/gflock -文件锁模块",
+      "url": "https://goframe.org/模块列表/系统相关/gflock -文件锁模块",
+      "title": "gflock (文件锁模块)",
+      "summary": "文件锁常用于多进程的互斥锁操作，当一个进程对指定文件锁进程 Lock 之后，其他进程将会被阻塞等待，直到该文件锁被同一个进程 Unlock(或者对应进程退出)。同时， gflock 也支持类 TryLock/TryRLock 特性。 gflock 的文件锁特性是依靠底层系统提供的文件锁API实现的。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/gflock -文件锁模块.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 477
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/gfsnotify -文件监控模块",
+      "url": "https://goframe.org/模块列表/系统相关/gfsnotify -文件监控模块",
+      "title": "gfsnotify (文件监控模块)",
+      "summary": "gfsnotify 能监控指定文件/目录的改变，如文件的增加、删除、修改、重命名等操作。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/gfsnotify -文件监控模块.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1017
+    },
+    {
+      "id": "https://goframe.org/模块列表/编码解码/ghash -经典哈希函数",
+      "url": "https://goframe.org/模块列表/编码解码/ghash -经典哈希函数",
+      "title": "ghash (经典哈希函数)",
+      "summary": "常用经典哈希函数Go语言实现，提供 uint32 及 uint64 类型的哈希函数。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/编码解码/ghash -经典哈希函数.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 257
+    },
+    {
+      "id": "https://goframe.org/模块列表/编码解码/ghtml -HTML编解码",
+      "url": "https://goframe.org/模块列表/编码解码/ghtml -HTML编解码",
+      "title": "ghtml (HTML编解码)",
+      "summary": "HTML编码解析。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/编码解码/ghtml -HTML编解码.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 57
+    },
+    {
+      "id": "https://goframe.org/模块列表/I18N组件/gi18n -国际化处理",
+      "url": "https://goframe.org/模块列表/I18N组件/gi18n -国际化处理",
+      "title": "gi18n (国际化处理)",
+      "summary": "详情请参考章节： I18N国际化",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/I18N组件/gi18n -国际化处理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 23
+    },
+    {
+      "id": "https://goframe.org/模块列表/编码解码/gini -INI编解码",
+      "url": "https://goframe.org/模块列表/编码解码/gini -INI编解码",
+      "title": "gini (INI编解码)",
+      "summary": "INI数据格式编码解析。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/编码解码/gini -INI编解码.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 58
+    },
+    {
+      "id": "https://goframe.org/模块列表/编码解码/gjson -数据动态编解码",
+      "url": "https://goframe.org/模块列表/编码解码/gjson -数据动态编解码",
+      "title": "gjson (数据动态编解码)",
+      "summary": "gjson 模块实现了强大的数据编码/解析功能，支持数据层级检索、动态创建修改 Json 对象，并支持常见数据格式的解析和转换等特点。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/编码解码/gjson -数据动态编解码.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 146
+    },
+    {
+      "id": "https://goframe.org/模块列表/编码解码/gjson -数据动态编解码/gjson-层级访问",
+      "url": "https://goframe.org/模块列表/编码解码/gjson -数据动态编解码/gjson-层级访问",
+      "title": "gjson-层级访问",
+      "summary": "层级访问",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/编码解码/gjson -数据动态编解码/gjson-层级访问.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 617
+    },
+    {
+      "id": "https://goframe.org/模块列表/编码解码/gjson -数据动态编解码/gjson-动态创建修改",
+      "url": "https://goframe.org/模块列表/编码解码/gjson -数据动态编解码/gjson-动态创建修改",
+      "title": "gjson-动态创建修改",
+      "summary": "gjson 除了能够灵活解析、检索未知数据结构内容，还能够动态创建和修改数据结构内容。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/编码解码/gjson -数据动态编解码/gjson-动态创建修改.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 383
+    },
+    {
+      "id": "https://goframe.org/模块列表/编码解码/gjson -数据动态编解码/gjson-对象创建",
+      "url": "https://goframe.org/模块列表/编码解码/gjson -数据动态编解码/gjson-对象创建",
+      "title": "gjson-对象创建",
+      "summary": "gjson 模块除了最基础支持的 JSON 数据格式创建 Json 对象，还支持常用的数据格式内容创建 Json 对象。支持的数据格式为： JSON, XML, INI, YAML, TOML。此外，也支持直接通过 struct 对象创建 Json 对象。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/编码解码/gjson -数据动态编解码/gjson-对象创建.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 612
+    },
+    {
+      "id": "https://goframe.org/模块列表/编码解码/gjson -数据动态编解码/gjson-数据格式转换",
+      "url": "https://goframe.org/模块列表/编码解码/gjson -数据动态编解码/gjson-数据格式转换",
+      "title": "gjson-数据格式转换",
+      "summary": "数据格式转换有很多方法，具体请查看接口文档： https://godoc.org/github.com/gogf/gf/encoding/gjson",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/编码解码/gjson -数据动态编解码/gjson-数据格式转换.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 333
+    },
+    {
+      "id": "https://goframe.org/模块列表/编码解码/gjson -数据动态编解码/gjson-Struct转换",
+      "url": "https://goframe.org/模块列表/编码解码/gjson -数据动态编解码/gjson-Struct转换",
+      "title": "gjson-Struct转换",
+      "summary": "Struct 转换",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/编码解码/gjson -数据动态编解码/gjson-Struct转换.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 211
+    },
+    {
+      "id": "https://goframe.org/模块列表/数据结构/glist -链表",
+      "url": "https://goframe.org/模块列表/数据结构/glist -链表",
+      "title": "glist (链表)",
+      "summary": "带并发安全开关的双向列表。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/数据结构/glist -链表.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1013
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/glog -日志管理模块",
+      "url": "https://goframe.org/模块列表/系统相关/glog -日志管理模块",
+      "title": "glog (日志管理模块)",
+      "summary": "日志管理功能由 glog 模块实现，具体请参考 日志组件 章节。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/glog -日志管理模块.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 31
+    },
+    {
+      "id": "https://goframe.org/模块列表/数据结构/gmap -字典表",
+      "url": "https://goframe.org/模块列表/数据结构/gmap -字典表",
+      "title": "gmap (字典表)",
+      "summary": "支持并发安全开关选项的 map 容器，最常用的数据结构。该模块包含多个数据结构的 map 容器： HashMap、 TreeMap 和 ListMap。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/数据结构/gmap -字典表.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 2608
+    },
+    {
+      "id": "https://goframe.org/模块列表/加密解密/gmd5 -MD5算法",
+      "url": "https://goframe.org/模块列表/加密解密/gmd5 -MD5算法",
+      "title": "gmd5 (MD5算法)",
+      "summary": "MD5算法。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/加密解密/gmd5 -MD5算法.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 52
+    },
+    {
+      "id": "https://goframe.org/模块列表/实用工具/gmeta（元数据管理）",
+      "url": "https://goframe.org/模块列表/实用工具/gmeta（元数据管理）",
+      "title": "gmeta（元数据管理）",
+      "summary": "基本介绍",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/实用工具/gmeta（元数据管理）.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 350
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/gmlock -内存锁模块",
+      "url": "https://goframe.org/模块列表/系统相关/gmlock -内存锁模块",
+      "title": "gmlock (内存锁模块)",
+      "summary": "内存锁模块，也称之为 动态互斥锁 模块，支持按照 给定键名动态生成互斥锁，并发安全并支持 Try*Lock 特性。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/gmlock -内存锁模块.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 795
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/gmutex -高级互斥锁",
+      "url": "https://goframe.org/模块列表/系统相关/gmutex -高级互斥锁",
+      "title": "gmutex (高级互斥锁)",
+      "summary": "gmutex 模块是基于 atomic \\+ channel 实现的高级互斥锁模块，支持更丰富的互斥锁特性。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/gmutex -高级互斥锁.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1032
+    },
+    {
+      "id": "https://goframe.org/模块列表/实用工具/gpage -分页管理",
+      "url": "https://goframe.org/模块列表/实用工具/gpage -分页管理",
+      "title": "gpage (分页管理)",
+      "summary": "分页管理由 gpage 模块实现，具体请参考 分页管理 章节。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/实用工具/gpage -分页管理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 29
+    },
+    {
+      "id": "https://goframe.org/模块列表/编码解码/gparser -通用编码解析",
+      "url": "https://goframe.org/模块列表/编码解码/gparser -通用编码解析",
+      "title": "gparser (通用编码解析)",
+      "summary": "gf 框架针对常用的数据格式编码解析，提供了非常强大灵活的功能，由 gparser 模块提供， 支持Go变量(interface{})、Struct、JSON、XML、YAML/YML、TOML数据格式之间的相互转换，支持按照层级进行数据检索访问、支持运行时动态新增/修改/删除层级变量(并发安全)等特性。 gparser 包使得对于未知数据结构、多维数组结构的访问、操作变得异常的简便。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/编码解码/gparser -通用编码解析.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 2045
+    },
+    {
+      "id": "https://goframe.org/模块列表/数据结构/gpool -对象复用池",
+      "url": "https://goframe.org/模块列表/数据结构/gpool -对象复用池",
+      "title": "gpool (对象复用池)",
+      "summary": "对象复用池（并发安全）。将对象进行缓存复用，支持 过期时间、 创建方法 及 销毁方法 定义。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/数据结构/gpool -对象复用池.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 645
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/gproc -进程管理通信",
+      "url": "https://goframe.org/模块列表/系统相关/gproc -进程管理通信",
+      "title": "gproc (进程管理通信)",
+      "summary": "进程管理以及进程间的通信是通过 gproc 模块实现的，其中进程间通信采用的是本地socket通信机制。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/gproc -进程管理通信.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 217
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/gproc -进程管理通信/gproc-进程管理",
+      "url": "https://goframe.org/模块列表/系统相关/gproc -进程管理通信/gproc-进程管理",
+      "title": "gproc-进程管理",
+      "summary": "执行Shell命令",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/gproc -进程管理通信/gproc-进程管理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 497
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/gproc -进程管理通信/gproc-进程通信",
+      "url": "https://goframe.org/模块列表/系统相关/gproc -进程管理通信/gproc-进程通信",
+      "title": "gproc-进程通信",
+      "summary": "目前gproc组件提供的进程通信特性属于实验性特性！",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/gproc -进程管理通信/gproc-进程通信.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 558
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/gproc -进程管理通信/gproc-信号注册监听",
+      "url": "https://goframe.org/模块列表/系统相关/gproc -进程管理通信/gproc-信号注册监听",
+      "title": "gproc-信号注册监听",
+      "summary": "基本介绍",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/gproc -进程管理通信/gproc-信号注册监听.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 862
+    },
+    {
+      "id": "https://goframe.org/模块列表/数据结构/gqueue -队列",
+      "url": "https://goframe.org/模块列表/数据结构/gqueue -队列",
+      "title": "gqueue (队列)",
+      "summary": "动态大小的并发安全队列。同时， gqueue 也支持固定队列大小，固定队列大小时队列效率和标准库的 channel 无异。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/数据结构/gqueue -队列.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 769
+    },
+    {
+      "id": "https://goframe.org/模块列表/实用工具/grand -随机数管理",
+      "url": "https://goframe.org/模块列表/实用工具/grand -随机数管理",
+      "title": "grand (随机数管理)",
+      "summary": "grand 模块实现了对随机数操作的封装和改进，实现了极高的随机数生成性能，提供了丰富的随机数相关操作方法。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/实用工具/grand -随机数管理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 500
+    },
+    {
+      "id": "https://goframe.org/模块列表/数据管理/gredis -Redis客户端",
+      "url": "https://goframe.org/模块列表/数据管理/gredis -Redis客户端",
+      "title": "gredis (Redis客户端)",
+      "summary": "Redis 的功能由 gredis 模块实现，具体请参考 NoSQL Redis 章节。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/数据管理/gredis -Redis客户端.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 32
+    },
+    {
+      "id": "https://goframe.org/模块列表/文本处理/gregex -正则表达式",
+      "url": "https://goframe.org/模块列表/文本处理/gregex -正则表达式",
+      "title": "gregex (正则表达式)",
+      "summary": "gregex 提供了对正则表达式的支持，底层是对标准库 regexp 的封装，极大地简化了正则的使用，并采用了解析缓存设计，提高了执行效率。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/文本处理/gregex -正则表达式.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 168
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/gres -资源管理模块",
+      "url": "https://goframe.org/模块列表/系统相关/gres -资源管理模块",
+      "title": "gres (资源管理模块)",
+      "summary": "资源管理由 gres 模块实现，具体请参考 资源管理 章节。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/gres -资源管理模块.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 30
+    },
+    {
+      "id": "https://goframe.org/模块列表/数据结构/gring -并发安全环结构",
+      "url": "https://goframe.org/模块列表/数据结构/gring -并发安全环结构",
+      "title": "gring (并发安全环结构)",
+      "summary": "gring",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/数据结构/gring -并发安全环结构.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 785
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/grpool -Goroutine池",
+      "url": "https://goframe.org/模块列表/系统相关/grpool -Goroutine池",
+      "title": "grpool (Goroutine池)",
+      "summary": "基本介绍",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/grpool -Goroutine池.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1726
+    },
+    {
+      "id": "https://goframe.org/模块列表/数据结构/gset -集合",
+      "url": "https://goframe.org/模块列表/数据结构/gset -集合",
+      "title": "gset (集合)",
+      "summary": "集合，即不可重复的一组元素，元素项可以为任意类型。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/数据结构/gset -集合.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1719
+    },
+    {
+      "id": "https://goframe.org/模块列表/加密解密/gsha1 -SHA1算法",
+      "url": "https://goframe.org/模块列表/加密解密/gsha1 -SHA1算法",
+      "title": "gsha1 (SHA1算法)",
+      "summary": "SHA1算法。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/加密解密/gsha1 -SHA1算法.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 54
+    },
+    {
+      "id": "https://goframe.org/模块列表/文本处理/gstr -字符串处理",
+      "url": "https://goframe.org/模块列表/文本处理/gstr -字符串处理",
+      "title": "gstr (字符串处理)",
+      "summary": "gstr 提供了丰富的字符串处理方法。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/文本处理/gstr -字符串处理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 59
+    },
+    {
+      "id": "https://goframe.org/模块列表/单元测试/gtest -单元测试",
+      "url": "https://goframe.org/模块列表/单元测试/gtest -单元测试",
+      "title": "gtest (单元测试)",
+      "summary": "gtest 模块提供了简便化的、轻量级的、常用的单元测试方法。是基于标准库 testing 的功能扩展封装，主要增加实现了以下特性：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/单元测试/gtest -单元测试.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 816
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/gtime -时间管理模块",
+      "url": "https://goframe.org/模块列表/系统相关/gtime -时间管理模块",
+      "title": "gtime (时间管理模块)",
+      "summary": "通用时间管理模块，封装了常用的时间/日期相关的方法，作为标准库 time 的功能性扩展，提供了更多的功能特性。支持自定义的日期格式化语法，格式化语法灵感来源于 PHP 的 date 函数语法 ( http://php.net/manual/zh/function.date.php )。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/gtime -时间管理模块.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 692
+    },
+    {
+      "id": "https://goframe.org/模块列表/编码解码/gtoml -TOML编解码",
+      "url": "https://goframe.org/模块列表/编码解码/gtoml -TOML编解码",
+      "title": "gtoml (TOML编解码)",
+      "summary": "TOML数据格式编码解析。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/编码解码/gtoml -TOML编解码.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 59
+    },
+    {
+      "id": "https://goframe.org/模块列表/数据结构/gtype -并发安全类型",
+      "url": "https://goframe.org/模块列表/数据结构/gtype -并发安全类型",
+      "title": "gtype (并发安全类型)",
+      "summary": "并发安全基本类型。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/数据结构/gtype -并发安全类型.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1173
+    },
+    {
+      "id": "https://goframe.org/模块列表/实用工具/guid -唯一数生成",
+      "url": "https://goframe.org/模块列表/实用工具/guid -唯一数生成",
+      "title": "guid (唯一数生成)",
+      "summary": "guid 提供了更简便更高性能的唯一数生成功能。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/实用工具/guid -唯一数生成.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 757
+    },
+    {
+      "id": "https://goframe.org/模块列表/编码解码/gurl -URL编解码",
+      "url": "https://goframe.org/模块列表/编码解码/gurl -URL编解码",
+      "title": "gurl (URL编解码)",
+      "summary": "URL 编码解析。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/编码解码/gurl -URL编解码.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 484
+    },
+    {
+      "id": "https://goframe.org/模块列表/实用工具/guuid -UUID",
+      "url": "https://goframe.org/模块列表/实用工具/guuid -UUID",
+      "title": "guuid (UUID)",
+      "summary": "guuid 提供了通用的 UUID 生成功能。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/实用工具/guuid -UUID.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 53
+    },
+    {
+      "id": "https://goframe.org/模块列表/实用工具/gvalid -数据表单校验",
+      "url": "https://goframe.org/模块列表/实用工具/gvalid -数据表单校验",
+      "title": "gvalid (数据/表单校验)",
+      "summary": "数据/表单校验由 gvalid 模块实现，具体请参考 数据校验 章节。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/实用工具/gvalid -数据表单校验.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 32
+    },
+    {
+      "id": "https://goframe.org/模块列表/数据结构/gvar -通用变量",
+      "url": "https://goframe.org/模块列表/数据结构/gvar -通用变量",
+      "title": "gvar (通用变量)",
+      "summary": "通用动态变量，支持各种内置的数据类型转换，可以作为 interface{} 类型的替代数据类型，并且该类型支持并发安全开关。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/数据结构/gvar -通用变量.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 467
+    },
+    {
+      "id": "https://goframe.org/模块列表/系统相关/gview -模板引擎模块",
+      "url": "https://goframe.org/模块列表/系统相关/gview -模板引擎模块",
+      "title": "gview (模板引擎模块)",
+      "summary": "模板引擎由 gview 模块实现，具体请参考 模板引擎 章节。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/系统相关/gview -模板引擎模块.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 30
+    },
+    {
+      "id": "https://goframe.org/模块列表/编码解码/gxml -XML编解码",
+      "url": "https://goframe.org/模块列表/编码解码/gxml -XML编解码",
+      "title": "gxml (XML编解码)",
+      "summary": "XML数据格式编码解析。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/编码解码/gxml -XML编解码.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 58
+    },
+    {
+      "id": "https://goframe.org/模块列表/编码解码/gyaml -YAML编解码",
+      "url": "https://goframe.org/模块列表/编码解码/gyaml -YAML编解码",
+      "title": "gyaml (YAML编解码)",
+      "summary": "YAML 数据格式编码解析。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/编码解码/gyaml -YAML编解码.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 60
+    },
+    {
+      "id": "https://goframe.org/开发工具/help 命令行帮助",
+      "url": "https://goframe.org/开发工具/help 命令行帮助",
+      "title": "help 命令行帮助",
+      "summary": "使用方式：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/开发工具/help 命令行帮助.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 26
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/高级特性/HOOK事件回调",
+      "url": "https://goframe.org/WEB服务开发/高级特性/HOOK事件回调",
+      "title": "HOOK事件回调",
+      "summary": "ghttp.Server 提供了事件回调注册功能，类似于其他框架的 中间件 功能，相比较于 中间件，事件回调的特性更加简单。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/高级特性/HOOK事件回调.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 3398
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/HTTPClient",
+      "url": "https://goframe.org/WEB服务开发/HTTPClient",
+      "title": "HTTPClient",
+      "summary": "HTTP客户端",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/HTTPClient.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1922
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-代理Proxy设置",
+      "url": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-代理Proxy设置",
+      "title": "HTTPClient-代理Proxy设置",
+      "summary": "代理 Proxy 设置",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-代理Proxy设置.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 231
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-基本使用",
+      "url": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-基本使用",
+      "title": "HTTPClient-基本使用",
+      "summary": "基本使用",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-基本使用.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 922
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-拦截器中间件",
+      "url": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-拦截器中间件",
+      "title": "HTTPClient-拦截器/中间件",
+      "summary": "基本介绍",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-拦截器中间件.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1085
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-链式操作",
+      "url": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-链式操作",
+      "title": "HTTPClient-链式操作",
+      "summary": "链式操作",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-链式操作.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 768
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-请求信息打印",
+      "url": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-请求信息打印",
+      "title": "HTTPClient-请求信息打印",
+      "summary": "ghttp 客户端支持对HTTP请求的输入与输出原始信息获取与打印，方便调试，相关方法如下：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-请求信息打印.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 278
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-文件上传",
+      "url": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-文件上传",
+      "title": "HTTPClient-文件上传",
+      "summary": "GF 支持非常方便的表单文件上传功能，并且HTTP客户端对上传功能进行了必要的封装并极大简化了上传功能调用。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-文件上传.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1417
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-自定义Cookie",
+      "url": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-自定义Cookie",
+      "title": "HTTPClient-自定义Cookie",
+      "summary": "HTTP客户端发起请求时可以自定义发送给服务端的 Cookie 内容，该特性使用 SetCookie* 相关方法实现。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-自定义Cookie.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 420
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-自定义Header",
+      "url": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-自定义Header",
+      "title": "HTTPClient-自定义Header",
+      "summary": "HTTP客户端发起请求时可以自定义发送给服务端的 Header 内容，该特性使用 SetHeader* 相关方法实现。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/HTTPClient/HTTPClient-自定义Header.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 465
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/高级特性/HTTPS & TLS",
+      "url": "https://goframe.org/WEB服务开发/高级特性/HTTPS & TLS",
+      "title": "HTTPS & TLS",
+      "summary": "HTTPS服务",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/高级特性/HTTPS & TLS.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 2370
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/I18N国际化",
+      "url": "https://goframe.org/核心组件-重点/I18N国际化",
+      "title": "I18N国际化",
+      "summary": "GoFrame 框架提供了常用的 I18N 国际化组件，由 gi18n 模块实现。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/I18N国际化.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 381
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/I18N国际化/I18N国际化-配置管理",
+      "url": "https://goframe.org/核心组件-重点/I18N国际化/I18N国际化-配置管理",
+      "title": "I18N国际化-配置管理",
+      "summary": "作为框架的核心组件之一，传承 goframe 一贯的便捷化设计思想， I18N 国际化组件的配置管理非常简便。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/I18N国际化/I18N国际化-配置管理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 496
+    },
+    {
+      "id": "https://goframe.org/模块列表/I18N组件",
+      "url": "https://goframe.org/模块列表/I18N组件",
+      "title": "I18N组件",
+      "summary": "- gi18n (国际化处理)",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/模块列表/I18N组件.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 23
+    },
+    {
+      "id": "https://goframe.org/开发工具/init 项目创建",
+      "url": "https://goframe.org/开发工具/init 项目创建",
+      "title": "init 项目创建",
+      "summary": "使用方式：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/开发工具/init 项目创建.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 230
+    },
+    {
+      "id": "https://goframe.org/开发工具/install 工具安装",
+      "url": "https://goframe.org/开发工具/install 工具安装",
+      "title": "install 工具安装",
+      "summary": "项目地址： https://github.com/gogf/gf-cli",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/开发工具/install 工具安装.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 203
+    },
+    {
+      "id": "https://goframe.org/开发工具/mod 包管理扩展功能",
+      "url": "https://goframe.org/开发工具/mod 包管理扩展功能",
+      "title": "mod 包管理扩展功能",
+      "summary": "使用方式：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/开发工具/mod 包管理扩展功能.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 106
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/NoSQL Redis",
+      "url": "https://goframe.org/核心组件-重点/NoSQL Redis",
+      "title": "NoSQL Redis",
+      "summary": "Redis客户端由 gredis 模块实现，底层采用了链接池设计。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/NoSQL Redis.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 309
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-常用操作示例",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-常用操作示例",
+      "title": "ORM查询-常用操作示例",
+      "summary": "in 查询",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-常用操作示例.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 2266
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-子查询特性",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-子查询特性",
+      "title": "ORM查询-子查询特性",
+      "summary": "从 goframe v1.16 版本开始， ORM 组件新增了便捷的子查询特性，目前支持常见的三种语法的子查询： Where 子查询、 Having 子查询及 From 子查询。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-子查询特性.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 349
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-AllOneArrayValueCount",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-AllOneArrayValueCount",
+      "title": "ORM查询-All/One/Array/Value/Count",
+      "summary": "All/One/Array/Value/Count",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-AllOneArrayValueCount.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 673
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-GroupOrderHaving",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-GroupOrderHaving",
+      "title": "ORM查询-Group/Order/Having",
+      "summary": "Group/Order 分组与排序",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-GroupOrderHaving.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 370
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-LeftJoinRightJoinInnerJoin",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-LeftJoinRightJoinInnerJoin",
+      "title": "ORM查询-LeftJoin/RightJoin/InnerJoin",
+      "summary": "LeftJoin/RightJoin/InnerJoin",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-LeftJoinRightJoinInnerJoin.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 415
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-StructStructsScan",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-StructStructsScan",
+      "title": "ORM查询-Struct/Structs/Scan",
+      "summary": "Struct",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-StructStructsScan.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 375
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-UnionUnionAll",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-UnionUnionAll",
+      "title": "ORM查询-Union/UnionAll",
+      "summary": "GoFrame ORM 组件支持 Union/UnionAll 操作， Union/UnionAll 操作符用于连接两个以上的 SELECT 语句的结果组合到一个结果集合中，关于 Union/UnionAll 组合查询的相关介绍可以参考MySQL的官方文档介绍 https://dev.mysql.com/doc/refman/8.0/en/union.html 。我们可以通过链式操作或者方法操作来实现 Union/UnionAll 操作。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-UnionUnionAll.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 600
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-WhereWhereOrWhereNot",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-WhereWhereOrWhereNot",
+      "title": "ORM查询-Where/WhereOr/WhereNot",
+      "summary": "ORM 组件提供了一些常用的条件查询方法，并且条件方法支持多种数据类型输入。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据查询/ORM查询-WhereWhereOrWhereNot.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1551
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM方法操作",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM方法操作",
+      "title": "ORM方法操作",
+      "summary": "方法操作",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM方法操作.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1115
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM高级特性",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM高级特性",
+      "title": "ORM高级特性",
+      "summary": "调试模式",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM高级特性.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 2563
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM接口开发",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM接口开发",
+      "title": "ORM接口开发",
+      "summary": "gdb 模块使用了非常灵活且扩展性强的接口设计，接口设计允许开发者可以非常方便地自定义实现和替换接口定义中的任何方法。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM接口开发.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 500
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM接口开发/ORM接口开发-回调处理",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM接口开发/ORM接口开发-回调处理",
+      "title": "ORM接口开发-回调处理",
+      "summary": "自定义回调处理是最常见的接口开发实现，我们往往只需要对接口中的部分实现进行替换修改，以在原有的实现逻辑中注入自定义的逻辑实现。我们来看一个自定义回调处理的示例，我们需要将所有执行的 SQL 语句记录到 monitor 表中，以方便于进行 SQL 审计。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM接口开发/ORM接口开发-回调处理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 857
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM接口开发/ORM接口开发-驱动开发",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM接口开发/ORM接口开发-驱动开发",
+      "title": "ORM接口开发-驱动开发",
+      "summary": "我们可以通过 gdb 模块的接口设计实现：新增框架默认不支持的第三方数据库驱动、对已有支持的驱动进行定制化修改等。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM接口开发/ORM接口开发-驱动开发.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 534
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM结果处理",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM结果处理",
+      "title": "ORM结果处理",
+      "summary": "一、数据结构",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM结果处理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 2147
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-悲观锁 & 乐观锁",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-悲观锁 & 乐观锁",
+      "title": "ORM链式操作-悲观锁 & 乐观锁",
+      "summary": "悲观锁（Pessimistic Lock），顾名思义，就是很悲观，每次去拿数据的时候都认为别人会修改，所以每次在拿数据的时候都会上锁，这样别人想拿这个数据就会阻塞直到它拿到锁。传统的关系型数据库里边就用到了很多这种锁机制，比如行锁、表锁、读锁、写锁等，都是在做操作之前先上锁。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-悲观锁 & 乐观锁.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 765
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-查询缓存",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-查询缓存",
+      "title": "ORM链式操作-查询缓存",
+      "summary": "查询缓存",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-查询缓存.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1060
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-对象输入",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-对象输入",
+      "title": "ORM链式操作-对象输入",
+      "summary": "Data/Where/WherePri/And/Or 方法支持任意的 string/map/slice/struct/struct 数据类型参数，该特性为 gdb 提供了很高的灵活性。当使用 struct/ struct 对象作为输入参数时，将会被自动解析为 map 类型，只有 struct 的 公开属性 能够被转换，并且支持 orm/ gconv/ json 标签，用于定义转换后的键名，即与表字段的映射关系。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-对象输入.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 322
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-更新删除",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-更新删除",
+      "title": "ORM链式操作-更新删除",
+      "summary": "为安全性保证、防止误操作， Update 及 Delete 方法必须带有 Where 条件才能提交执行，否则将会错误返回，错误信息如： there should be WHERE condition statement for XXX operation。 goframe 是一款用于企业生产级别的框架，各个模块设计严谨，工程实践的细节处理得比较好。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-更新删除.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1088
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-模型创建",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-模型创建",
+      "title": "ORM链式操作-模型创建",
+      "summary": "模型创建",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-模型创建.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1119
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-时间维护",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-时间维护",
+      "title": "ORM链式操作-时间维护",
+      "summary": "需要注意，该特性仅对链式操作有效。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-时间维护.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1209
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-事务处理",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-事务处理",
+      "title": "ORM链式操作-事务处理",
+      "summary": "Model 对象也可以通过 TX 事务对象创建，通过事务对象创建的 Model 对象与通过 DB 数据库对象创建的 Model 对象功能是一样的，只不过前者的所有操作都是基于事务，而当事务提交或者回滚后，对应的 Model 对象不能被继续使用，否则会返回错误。因为该 TX 对象不能被继续使用，一个事务对象仅对应于一个事务流程， Commit/ Rollback 后即结束。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-事务处理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 650
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据库切换",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据库切换",
+      "title": "ORM链式操作-数据库切换",
+      "summary": "我们知道数据库的配置中有支持对默认数据库的配置，因此 DB 对象及 Model 对象在初始化的时候已经绑定到了特定的数据库上。运行时切换数据库有几种方案（假如我们的数据库有 user 用户数据库和 order 订单数据库）：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-数据库切换.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 421
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-写入保存",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-写入保存",
+      "title": "ORM链式操作-写入保存",
+      "summary": "Insert/Replace/Save",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-写入保存.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1270
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-主从切换",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-主从切换",
+      "title": "ORM链式操作-主从切换",
+      "summary": "从之前的介绍我们知道 gdb 支持基于应用层的主从配置以及读写分离，并且所有的特性仅需要通过简单的配置即可实现， gdb 内部将会对SQL请求自动地进行主从切换。以下是一个简单的主从配置，包含一主一从：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-主从切换.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 456
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-字段过滤",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-字段过滤",
+      "title": "ORM链式操作-字段过滤",
+      "summary": "Fields/FieldsEx 字段过滤",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-字段过滤.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1321
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-字段获取",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-字段获取",
+      "title": "ORM链式操作-字段获取",
+      "summary": "FieldsStr/FieldsExStr 字段获取",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点/ORM链式操作-字段获取.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 226
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点",
+      "title": "ORM链式操作(重点)",
+      "summary": "gdb 链式操作使用方式简单灵活，是 GoFrame 框架官方推荐的数据库操作方式。链式操作可以通过数据库对象的 db.Table/ db.Model 方法或者事务对象的 tx.Table/ tx.Model 方法，基于指定的数据表返回一个链式操作对象 *Model，该对象可以执行以下方法。当前方法列表可能滞后于源代码，详细的方法列表请参考接口文档： https://godoc.org/github.com/gogf/gf/database/gdb#Model",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM链式操作-重点.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1584
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM模型生成",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM模型生成",
+      "title": "ORM模型生成",
+      "summary": "模型自动生成",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM模型生成.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 46
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM上下文变量",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM上下文变量",
+      "title": "ORM上下文变量",
+      "summary": "ORM 支持传递自定义的 context 上下文变量，用于异步 IO 控制、上下文信息传递（特别是链路跟踪信息的传递）、以及嵌套事务支持。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM上下文变量.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 857
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM时区处理",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM时区处理",
+      "title": "ORM时区处理",
+      "summary": "基本介绍",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM时区处理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1069
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM使用配置",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM使用配置",
+      "title": "ORM使用配置",
+      "summary": "配置文件",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM使用配置.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 2442
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/数据库ORM/ORM事务处理",
+      "url": "https://goframe.org/核心组件-重点/数据库ORM/ORM事务处理",
+      "title": "ORM事务处理",
+      "summary": "使用 goframe 的 ORM 组件进行事务操作比较简便，可以通过两种操作方式来实现。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/数据库ORM/ORM事务处理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 3978
+    },
+    {
+      "id": "https://goframe.org/开发工具/pack 资源打包",
+      "url": "https://goframe.org/开发工具/pack 资源打包",
+      "title": "pack 资源打包",
+      "summary": "使用方式：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/开发工具/pack 资源打包.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 293
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/高级特性/PProf服务性能分析",
+      "url": "https://goframe.org/WEB服务开发/高级特性/PProf服务性能分析",
+      "title": "PProf服务性能分析",
+      "summary": "GF 框架的 Web Server 提供了非常强大和简便的服务性能分析功能，内部完美集成了 pprof 性能分析工具，可以在任何时候通过 EnablePProf 方法启用性能分析特性，并可自定义性能分析工具页面路由地址，不传递路由地址时，默认URI地址为 /debug/pprof。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/高级特性/PProf服务性能分析.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1862
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/NoSQL Redis/Redis-基本使用",
+      "url": "https://goframe.org/核心组件-重点/NoSQL Redis/Redis-基本使用",
+      "title": "Redis-基本使用",
+      "summary": "Do/DoVar 方法",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/NoSQL Redis/Redis-基本使用.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1288
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/NoSQL Redis/Redis-结果处理",
+      "url": "https://goframe.org/核心组件-重点/NoSQL Redis/Redis-结果处理",
+      "title": "Redis-结果处理",
+      "summary": "可以看到通过客户端方法 Do/Receive 获取的数据都是二进制形式 []byte 的，需要开发者手动进行数据转换。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/NoSQL Redis/Redis-结果处理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 463
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/NoSQL Redis/Redis-配置管理",
+      "url": "https://goframe.org/核心组件-重点/NoSQL Redis/Redis-配置管理",
+      "title": "Redis-配置管理",
+      "summary": "goframe 框架支持两种方式来管理 redis 配置和获取 redis 对象，一种是通过配置文件+单例对象的方式；一种是模块化通过配置管理方法及对象创建方法。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/NoSQL Redis/Redis-配置管理.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 705
+    },
+    {
+      "id": "https://goframe.org/核心组件-重点/NoSQL Redis/Redis-Context",
+      "url": "https://goframe.org/核心组件-重点/NoSQL Redis/Redis-Context",
+      "title": "Redis-Context",
+      "summary": "gredis 组件支持 Context 上下文变量的传递，主要用于请求控制、链路跟踪特性等场景。上下文变量传递可以通过 Ctx 链式操作方法实现，方法定义如下：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/核心组件-重点/NoSQL Redis/Redis-Context.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 148
+    },
+    {
+      "id": "https://goframe.org/开发工具/run 热编译-自动编译",
+      "url": "https://goframe.org/开发工具/run 热编译-自动编译",
+      "title": "run 热编译(自动编译)",
+      "summary": "注意",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/开发工具/run 热编译-自动编译.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 527
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/高级特性/SameSite 设置",
+      "url": "https://goframe.org/WEB服务开发/高级特性/SameSite 设置",
+      "title": "SameSite 设置",
+      "summary": "SameSite 介绍",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/高级特性/SameSite 设置.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 194
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/Session",
+      "url": "https://goframe.org/WEB服务开发/Session",
+      "title": "Session",
+      "summary": "GF 框架提供了完善的 Session 管理能力，由 gsession 模块实现。由于 Session 机制在 HTTP 服务中最常用，因此后续章节中将着重以 HTTP 服务为示例介绍 Session 的使用。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/Session.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 711
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/Session/Session-内存存储",
+      "url": "https://goframe.org/WEB服务开发/Session/Session-内存存储",
+      "title": "Session-内存存储",
+      "summary": "内存存储",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/Session/Session-内存存储.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 403
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/Session/Session-文件存储",
+      "url": "https://goframe.org/WEB服务开发/Session/Session-文件存储",
+      "title": "Session-文件存储",
+      "summary": "文件存储",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/Session/Session-文件存储.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 644
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/Session/Session-Redis存储",
+      "url": "https://goframe.org/WEB服务开发/Session/Session-Redis存储",
+      "title": "Session-Redis存储",
+      "summary": "Redis存储",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/Session/Session-Redis存储.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 562
+    },
+    {
+      "id": "https://goframe.org/开发工具/swagger API文档生成",
+      "url": "https://goframe.org/开发工具/swagger API文档生成",
+      "title": "swagger API文档生成",
+      "summary": "使用方式：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/开发工具/swagger API文档生成.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 373
+    },
+    {
+      "id": "https://goframe.org/网络服务开发/TCP组件",
+      "url": "https://goframe.org/网络服务开发/TCP组件",
+      "title": "TCP组件",
+      "summary": "gtcp 模块实现简便易用、轻量级的 TCPServer 服务端。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/网络服务开发/TCP组件.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 543
+    },
+    {
+      "id": "https://goframe.org/网络服务开发/TCP组件/TCP组件-工具方法",
+      "url": "https://goframe.org/网络服务开发/TCP组件/TCP组件-工具方法",
+      "title": "TCP组件-工具方法",
+      "summary": "gtcp 模块也提供了一些常用的工具方法。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/网络服务开发/TCP组件/TCP组件-工具方法.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 525
+    },
+    {
+      "id": "https://goframe.org/网络服务开发/TCP组件/TCP组件-连接池特性",
+      "url": "https://goframe.org/网络服务开发/TCP组件/TCP组件-连接池特性",
+      "title": "TCP组件-连接池特性",
+      "summary": "gtcp 模块提供了连接池的特性，由 gtcp.PoolConn 对象实现，连接池缓存固定存活时间为600秒，且内部实现了数据发送时的断开重连机制。连接池非常适合于频繁的短链接操作且连接并发量大的场景。我们接下来使用两个示例来演示一下连接池的作用。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/网络服务开发/TCP组件/TCP组件-连接池特性.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1378
+    },
+    {
+      "id": "https://goframe.org/网络服务开发/TCP组件/TCP组件-连接对象",
+      "url": "https://goframe.org/网络服务开发/TCP组件/TCP组件-连接对象",
+      "title": "TCP组件-连接对象",
+      "summary": "gtcp 模块提供了简便易用的 gtcp.Conn 链接操作对象。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/网络服务开发/TCP组件/TCP组件-连接对象.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1751
+    },
+    {
+      "id": "https://goframe.org/网络服务开发/TCP组件/TCP组件-TLS加密",
+      "url": "https://goframe.org/网络服务开发/TCP组件/TCP组件-TLS加密",
+      "title": "TCP组件-TLS加密",
+      "summary": "gtcp 模块支持 TLS 加密通信服务端及客户端，在对安全要求比较高的场景中非常必要。 TLS 服务端创建可以通过 NewServerTLS 或者 NewServerKeyCrt 方法实现。 TLS 客户端创建可以通过 NewConnKeyCrt 或者 NewConnTLS 方法实现。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/网络服务开发/TCP组件/TCP组件-TLS加密.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 696
+    },
+    {
+      "id": "https://goframe.org/网络服务开发/UDP组件",
+      "url": "https://goframe.org/网络服务开发/UDP组件",
+      "title": "UDP组件",
+      "summary": "UDP (User Datagram Protocol) 一种无连接的传输层协议，提供面向事务的简单不可靠信息传送服务。 UDP 服务端通过 gudp.Server 实现，客户端通过 gudp.Conn 对象或者工具方法实现。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/网络服务开发/UDP组件.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 359
+    },
+    {
+      "id": "https://goframe.org/网络服务开发/UDP组件/UDP组件-工具方法",
+      "url": "https://goframe.org/网络服务开发/UDP组件/UDP组件-工具方法",
+      "title": "UDP组件-工具方法",
+      "summary": "gudp 模块也提供了一些常用的工具方法。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/网络服务开发/UDP组件/UDP组件-工具方法.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 274
+    },
+    {
+      "id": "https://goframe.org/网络服务开发/UDP组件/UDP组件-连接对象",
+      "url": "https://goframe.org/网络服务开发/UDP组件/UDP组件-连接对象",
+      "title": "UDP组件-连接对象",
+      "summary": "gudp 模块提供了非常简便易用的 gudp.Conn 链接操作对象。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/网络服务开发/UDP组件/UDP组件-连接对象.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 849
+    },
+    {
+      "id": "https://goframe.org/开发工具/update 工具更新",
+      "url": "https://goframe.org/开发工具/update 工具更新",
+      "title": "update 工具更新",
+      "summary": "使用方式： gf update",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/开发工具/update 工具更新.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 81
+    },
+    {
+      "id": "https://goframe.org/开发工具/version 版本查看",
+      "url": "https://goframe.org/开发工具/version 版本查看",
+      "title": "version 版本查看",
+      "summary": "使用方式：",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/开发工具/version 版本查看.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 75
+    },
+    {
+      "id": "https://goframe.org/网络服务开发/WebSocket",
+      "url": "https://goframe.org/网络服务开发/WebSocket",
+      "title": "WebSocket",
+      "summary": "WebSocket 功能由 ghttp 模块内置实现，具体请查看 WebSocket服务。",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/网络服务开发/WebSocket.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 36
+    },
+    {
+      "id": "https://goframe.org/WEB服务开发/高级特性/WebSocket服务",
+      "url": "https://goframe.org/WEB服务开发/高级特性/WebSocket服务",
+      "title": "WebSocket服务",
+      "summary": "使用 gf 框架进行 websocket 开发相当简单。我们以下通过实现一个简单的 echo服务器 来演示 gf 框架的 websocket 的使用（客户端使用HTML5实现）。示例代码： https://github.com/gogf/gf/tree/master/.example/net/ghttp/server/websocket",
+      "date_published": "2024-10-31T00:00:00+08:00",
+      "date_modified": "2024-10-31T00:00:00+08:00",
+      "tags": [
+        "文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/WEB服务开发/高级特性/WebSocket服务.md",
+      "_goframe_section": "文档",
+      "_goframe_category_path": [
+        "文档"
+      ],
+      "_goframe_version": "1.16.x",
+      "_goframe_estimated_tokens": 1785
+    }
+  ]
+}
