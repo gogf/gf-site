@@ -1,0 +1,8 @@
+# GoFrame — 官方功能与工程示例 (Examples)
+
+> 涵盖 HTTP Server、gRPC、数据库 ORM、Redis、配置中心、服务注册发现、负载均衡、可观测性与工程最佳实践示例
+> 站点主页: https://goframe.org
+> 全站索引: https://goframe.org/llms.txt
+> 文档版本: 2.0.x
+> 包含文档数: 0
+
