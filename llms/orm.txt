@@ -1,0 +1,8 @@
+# GoFrame — 数据库 ORM（gdb）
+
+> 涵盖 gdb 数据库连接配置、链式操作、事务管理、关联模型、分库分表、软删除、Hook 与性能优化
+> 站点主页: https://goframe.org
+> 全站索引: https://goframe.org/llms.txt
+> 文档版本: 2.3.x
+> 包含文档数: 0
+

@@ -1,0 +1,16 @@
+---
+title: "数据校验-gvalid"
+url: "https://goframe.org/组件列表/实用工具/数据校验-gvalid"
+markdown_url: "https://goframe.org/组件列表/实用工具/数据校验-gvalid.md"
+locale: "zh-Hans"
+version: "2.3.x"
+section: "文档"
+category: "文档"
+published: "2024-10-31"
+updated: "2024-10-31"
+description: "数据/表单校验由 gvalid 模块实现，具体请参考 数据校验 章节。"
+---
+
+# 数据校验-gvalid
+
+数据/表单校验由 `gvalid` 模块实现，具体请参考 [数据校验](https://goframe.org/核心组件-重点/数据校验) 章节。
