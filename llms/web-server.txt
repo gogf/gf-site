@@ -1,0 +1,8 @@
+# GoFrame — WEB 服务开发（ghttp / HTTPClient / OpenAPIv3）
+
+> 涵盖规范路由、中间件、请求参数解析与校验、统一响应、OpenAPIv3/Swagger 自动文档、Session、分页与 HTTPClient
+> 站点主页: https://goframe.org
+> 全站索引: https://goframe.org/llms.txt
+> 文档版本: 2.1.x
+> 包含文档数: 0
+
