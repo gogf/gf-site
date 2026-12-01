@@ -1,5 +1,15 @@
 const LATEST_VERSION_LABEL = '2.10.x(Latest)';
+const SITE_LITE = process.env.GF_SITE_LITE === '1';
+const SITE_LOCALE = process.env.GF_SITE_LOCALE || 'zh';
+const LITE_DEFAULT_LOCALE = SITE_LOCALE === 'en' ? 'en' : 'zh-Hans';
+const LITE_LOCALES =
+  SITE_LOCALE === 'zh-en' ? ['zh-Hans', 'en'] : [LITE_DEFAULT_LOCALE];
+const SITE_VERSION = process.env.GF_SITE_VERSION || 'current';
+const LITE_ARCHIVED_VERSION =
+  SITE_LITE && SITE_VERSION !== 'current' ? SITE_VERSION : undefined;
 
+import fs from 'fs';
+import path from 'path';
 import type { Options as IdealImageOptions } from '@docusaurus/plugin-ideal-image';
 import type * as Preset from '@docusaurus/preset-classic';
 import type { Config } from '@docusaurus/types';
@@ -8,6 +18,39 @@ import { themes as prismThemes } from 'prism-react-renderer';
 const { skipStaticMarkdownImages } = require('./plugins/static-image-exclude-plugin');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { buildSitemapMetadata } = require('./plugins/article-dates');
+
+function readLiteSidebarIds() {
+  if (!LITE_ARCHIVED_VERSION) {
+    return [];
+  }
+  const file = path.join(
+    __dirname,
+    'versioned_sidebars',
+    `version-${LITE_ARCHIVED_VERSION}-sidebars.json`,
+  );
+  if (!fs.existsSync(file)) {
+    return [];
+  }
+  return Object.keys(JSON.parse(fs.readFileSync(file, 'utf8')));
+}
+
+const LITE_SIDEBAR_IDS = readLiteSidebarIds();
+
+function resolveSidebarId(id: string) {
+  if (!LITE_ARCHIVED_VERSION) {
+    return id;
+  }
+  if (LITE_SIDEBAR_IDS.includes(id)) {
+    return id;
+  }
+  return LITE_SIDEBAR_IDS.includes('tutorialSidebar') ? 'tutorialSidebar' : null;
+}
+
+const QUICK_SIDEBAR_ID = resolveSidebarId('quickSidebar');
+const MAIN_SIDEBAR_ID = resolveSidebarId('mainSidebar');
+const EXAMPLES_SIDEBAR_ID = resolveSidebarId('examplesSidebar');
+const RELEASE_SIDEBAR_ID = resolveSidebarId('releaseSidebar');
+const AI_SIDEBAR_ID = resolveSidebarId('aiSidebar');
 
 function geti18nTitle() {
   switch (process.env.DOCUSAURUS_CURRENT_LOCALE) {
@@ -43,8 +86,8 @@ const config: Config = {
   onBrokenMarkdownLinks: 'warn',
   // 多语言配置
   i18n: {
-    defaultLocale: 'zh-Hans',
-    locales: ['zh-Hans', 'en'],
+    defaultLocale: SITE_LITE ? LITE_DEFAULT_LOCALE : 'zh-Hans',
+    locales: SITE_LITE ? LITE_LOCALES : ['zh-Hans', 'en'],
     path: 'i18n',
     localeConfigs: {
       en: {
@@ -74,13 +117,15 @@ const config: Config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: require.resolve('./sidebars.ts'),
-          lastVersion: 'current',
+          lastVersion: LITE_ARCHIVED_VERSION ?? 'current',
+          includeCurrentVersion: !LITE_ARCHIVED_VERSION,
+          ...(LITE_ARCHIVED_VERSION
+            ? { onlyIncludeVersions: [LITE_ARCHIVED_VERSION] }
+            : {}),
           // https://docusaurus.io/docs/versioning
-          versions: {
-            current: {
-              label: LATEST_VERSION_LABEL,
-            },
-          },
+          versions: LITE_ARCHIVED_VERSION
+            ? { [LITE_ARCHIVED_VERSION]: { label: LITE_ARCHIVED_VERSION } }
+            : { current: { label: LATEST_VERSION_LABEL } },
           // 编辑当前页面的配置
           editUrl: 'https://github.com/gogf/gf-site/blob/main/',
           // 显示更新时间和作者
@@ -198,33 +243,47 @@ const config: Config = {
         {
           label: '快速开始',
           position: 'left',
-          // type: 'docSidebar',
-          // sidebarId: 'quickSidebar',
           to: '/preface',
           items: [
-            {
-              label: '快速开始',
-              type: 'docSidebar',
-              sidebarId: 'quickSidebar',
-            },
-            {
-              label: '功能示例',
-              type: 'docSidebar',
-              sidebarId: 'examplesSidebar',
-            },
-            {
-              label: '发布记录',
-              type: 'docSidebar',
-              sidebarId: 'releaseSidebar',
-            },
+            ...(QUICK_SIDEBAR_ID
+              ? [
+                  {
+                    label: '快速开始',
+                    type: 'docSidebar' as const,
+                    sidebarId: QUICK_SIDEBAR_ID,
+                  },
+                ]
+              : []),
+            ...(EXAMPLES_SIDEBAR_ID
+              ? [
+                  {
+                    label: '功能示例',
+                    type: 'docSidebar' as const,
+                    sidebarId: EXAMPLES_SIDEBAR_ID,
+                  },
+                ]
+              : []),
+            ...(RELEASE_SIDEBAR_ID
+              ? [
+                  {
+                    label: '发布记录',
+                    type: 'docSidebar' as const,
+                    sidebarId: RELEASE_SIDEBAR_ID,
+                  },
+                ]
+              : []),
           ],
         },
-        {
-          label: '开发手册',
-          position: 'left',
-          type: 'docSidebar',
-          sidebarId: 'mainSidebar',
-        },
+        ...(MAIN_SIDEBAR_ID
+          ? [
+              {
+                label: '开发手册',
+                position: 'left' as const,
+                type: 'docSidebar' as const,
+                sidebarId: MAIN_SIDEBAR_ID,
+              },
+            ]
+          : []),
         {
           label: '社区教程',
           position: 'left',
@@ -232,17 +291,14 @@ const config: Config = {
           items: [
             {
               label: '视频入门教程',
-              // sidebarId: 'courseSidebar',
               to: '/course/bilibili-video',
             },
             {
               label: '入门实战教程-星辰英语本',
-              // sidebarId: 'courseStarBookSidebar',
               to: '/course/starbook',
             },
             {
               label: '微服务实战教程-比邻英语本',
-              // sidebarId: 'courseProximaBookSidebar',
               to: '/course/proxima-book',
             },
           ],
@@ -258,14 +314,18 @@ const config: Config = {
           to: '/share/group',
           activeBaseRegex: `share|articles|supportus`,
         },
-        {
-          label: 'AI Vibe Coding',
-          to: '/ai/goframe-skills',
-          position: 'left',
-          className: 'navbar-new-link',
-          type: 'docSidebar',
-          sidebarId: 'aiSidebar',
-        },
+        ...(AI_SIDEBAR_ID
+          ? [
+              {
+                label: 'AI Vibe Coding',
+                to: '/ai/goframe-skills',
+                position: 'left' as const,
+                className: 'navbar-new-link',
+                type: 'docSidebar' as const,
+                sidebarId: AI_SIDEBAR_ID,
+              },
+            ]
+          : []),
 
         // 右边导航栏
         {

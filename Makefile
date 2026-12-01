@@ -1,9 +1,23 @@
-.PHONY: build verify-ai
+.PHONY: build build-lite verify-ai
 build:
 	cp versions.json versions.json.bak
 	cp versions.build.json versions.json
 	yarn run build
 	mv versions.json.bak versions.json
+
+# Lite build: one or both locales, one version per branch.
+# Usage: make build-lite LOCALE=zh|en|zh-en VERSION=current|<archived version>
+build-lite:
+	@case "$(LOCALE)" in zh|en|zh-en) ;; *) echo "LOCALE must be zh, en or zh-en"; exit 1 ;; esac
+	@test -n "$(VERSION)" || { echo "VERSION is required"; exit 1; }
+	cp versions.json versions.json.bak
+	@trap 'mv versions.json.bak versions.json' EXIT; \
+	if [ "$(VERSION)" = "current" ]; then \
+	  printf '[]\n' > versions.json; \
+	else \
+	  printf '["%s"]\n' "$(VERSION)" > versions.json; \
+	fi; \
+	GF_SITE_LITE=1 GF_SITE_LOCALE="$(LOCALE)" GF_SITE_VERSION="$(VERSION)" yarn run build
 
 # Verify AI Agent optimization artifacts in ./build (llms.txt, topic bundles,
 # per-page .md mirrors, search-index.json, feeds, JSON-LD, Mermaid SSR, robots.txt).
