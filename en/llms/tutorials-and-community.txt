@@ -4,7 +4,7 @@
 > Site Home: https://goframe.org/en
 > LLMs Index: https://goframe.org/en/llms.txt
 > Docs Version: 2.10.x(Latest)
-> Document Count: 143
+> Document Count: 144
 
 ================================================================================
 TITLE: Warm Coffee☕️
@@ -12568,6 +12568,1152 @@ For complete code changes, please refer to: [https://github.com/gogf/gf/compare/
     - Upgraded `nacos`, `redis`, and other third-party libraries to the latest versions. [#4241](https://github.com/gogf/gf/pull/4241), [#4215](https://github.com/gogf/gf/pull/4215)
 
 ================================================================================
+TITLE: v2.1 2022-06-22
+URL: https://goframe.org/en/release/v2.1.0
+MARKDOWN: https://goframe.org/en/release/v2.1.0.md
+CATEGORY: Release Notes
+PUBLISHED: 2024-11-24
+UPDATED: 2025-12-09
+KEYWORDS: GoFrame, Version Update, Feature Improvement, Bug Fix, Database Component, Service Registration, Load Balancing, Network Component, System Component, Encoding Support
+================================================================================
+
+Hello everyone, the `v2.1` release includes some business-related function features, improvements, and bug fixes. It's recommended to upgrade.
+
+Video Introduction: [2022-06-22 GoFrame v2.1 Features & Q&A](../share/2022-06-22)
+
+## New Features
+
+1. The development tool introduces the `gen service` command, supporting automated generation of `service` interface code and implementation injection based on the `logic` layer code: [Service Generating](https://goframe.org/en/docs/cli/gen-service)
+2. Database Features:
+1. Added `WhereBuilder` feature for more flexible `SQL` condition statement combinations: [Model Query - Where](https://goframe.org/en/docs/core/gdb-chaining-query-where)
+2. Added `Hook` feature for custom hook event handling: [ORM Model - Hook](https://goframe.org/en/docs/core/gdb-chaining-hook)
+3. The framework adds a `DeepCopy` feature for deep copying of types:
+1. Added `gutil.Copy` method for deep copying specified content.
+2. Generic types add a `Copy` method for deep copying their own content.
+3. Some data types of the framework now support the deep copy feature, such as basic container types like `gvar, garray, gmap`.
+
+## Major Improvements
+
+### Community Components
+
+**ORM Driver Implementation**
+
+1. Added `drivers/clickhouse` for hooking `clickhouse` to the `goframe ORM` component.
+2. Complete unit tests for `clickhouse/mssql/pgsql/sqlite/oracle` components.
+3. Moved the `mysql` driver from the main library to the community module to facilitate decoupling from the main library. Therefore, from subsequent versions, developers need to manually import driver dependencies: [https://github.com/gogf/gf/tree/master/contrib/drivers](https://github.com/gogf/gf/tree/master/contrib/drivers)
+
+**Registration Discovery Implementation**
+
+1. Added `polaris` North Star service registration interface implementation: [https://github.com/gogf/gf/tree/master/contrib/registry/polaris](https://github.com/gogf/gf/tree/master/contrib/registry/polaris)
+2. Improved the `etcd` service registration discovery interface implementation component: [https://github.com/gogf/gf/tree/master/contrib/registry/etcd](https://github.com/gogf/gf/tree/master/contrib/registry/etcd)
+
+### Registration Discovery
+
+1. Improved the `Service` implementation object to an interface definition and provided a default `Service` implementation for improved extensibility and usability.
+2. Improved `HTTP/GRPC Client&Server` interface implementations.
+
+### Load Balancing
+
+1. Improved the `Node` interface definition and added the `Nodes` interface definition.
+2. Fixed the load balancing issue under the `HTTP Client`.
+
+### Network Components
+
+1. `gclient`
+1. Improved service discovery implementation logic.
+2. Fixed client shutdown error causing connection pool reuse issues.
+2. `ghttp`
+1. Improved `Request.GetUrl` method details for `URL Schema`.
+2. Parameter reception supports automatic receipt of `UploadFile` attributes.
+3. Added custom UI guidance documentation for interface documentation: [API Document - Custom UI](https://goframe.org/en/docs/web/api-document-swagger-ui)
+4. Changed the default external `JS CDN` dependency for interface documentation to `unpkg.com`.
+5. Improved service registration implementation logic.
+6. Improved internal detail implementation logic.
+7. Fixed the parameter empty judgment issue.
+3. `goai`
+1. Improved adherence to the `OpenAPIV3` protocol implementation.
+2. Supports all custom tags starting with `x-`, automatically adding them to the `OpenAPIV3` results.
+3. The component moved from the `protocol` category to the `net` category, changing the `import` path.
+
+### System Components
+
+1. `gcfg`
+1. The default file system interface implements support for the `property` file format.
+2. `gcmd`
+1. Parameter parsing adds `CaseSensitive` configuration, default parsing is case-insensitive, especially affecting structured parameter reception: [Command - Structure](https://goframe.org/en/docs/core/gcmd-struct)
+2. Added cross-process link tracking feature: [Command - Tracing](https://goframe.org/en/docs/core/gcmd-tracing)
+3. `glog`
+1. Added a global `Handler` setting function, allowing developers to globally customize handling of all logs of the `glog` component, such as globally outputting in the `JSON` file format: [Logging - Handler](https://goframe.org/en/docs/core/glog-handler)
+2. Added the default `JSON` format `Handler` for developers to use: [Logging - Handler](https://goframe.org/en/docs/core/glog-handler)
+4. `gsession`
+1. Resolved excessive memory usage issues caused by too many user accesses.
+5. `gproc`
+1. Added cross-process link tracking feature: [Process - Tracing](https://goframe.org/en/docs/components/os-gproc-tracing)
+
+### Container Components
+
+1. `garray`
+1. Improved the `Unique` method performance, added `DeepCopy` interface implementation.
+2. `glist`
+1. Added `DeepCopy` interface implementation.
+3. `gmap`
+1. Added `DeepCopy` interface implementation.
+4. `gset`
+1. Added `DeepCopy` interface implementation.
+5. `gtype`
+1. Added `DeepCopy` interface implementation.
+6. `gvar`
+1. Added `Copy` method for deep copying the current generic object.
+2. Added `DeepCopy` interface implementation.
+
+### Database Components
+
+1. `gdb`
+1. Added `WhereBuilder` feature for more flexible `SQL` condition statement combinations: [Model Query - Where](https://goframe.org/en/docs/core/gdb-chaining-query-where)
+2. Added `HOOK` feature for custom hook event handling: [ORM Model - Hook](https://goframe.org/en/docs/core/gdb-chaining-hook)
+3. Improved the logic of data conversion processing before submitting to the underlying `driver`.
+4. Moved the `mysql` driver from the main library to the community module to facilitate decoupling from the main library. Therefore, from subsequent versions, developers need to manually import driver dependencies: [https://github.com/gogf/gf/tree/master/contrib/drivers](https://github.com/gogf/gf/tree/master/contrib/drivers)
+
+### Encoding Components
+
+1. `gproperty`
+1. Added `gproperty` component for parsing `Java Property` format files.
+2. `gjson`
+1. Added support for encoding, decoding, and manipulating `property` file format data: [General Codec](https://goframe.org/en/docs/components/encoding-gjson)
+2. Fixed the issue of precision loss when reading large integers.
+
+### Text Processing
+
+1. `gstr`
+1. Improved `WordWrap` method to be more friendly with `Unicode`, especially Chinese line breaks.
+2. Fixed the issue where `RepliceI` ignoring case string replacement in certain scenarios.
+
+### Error Handling
+
+1. `gerror`
+1. Added `Unwrap` method (same as `Next` method) to support the new `Golang` version `Unwrap` error interface.
+2. Added `Equal` method for comparing whether two errors are equal: [Error Handling - Comparison](https://goframe.org/en/docs/core/gerror-comparison)
+3. Added `Is` method to support the new `Golang` version `Is` error interface: [Error Handling - Comparison](https://goframe.org/en/docs/core/gerror-comparison)
+
+### Utility Methods
+
+1. `gconv`
+1. Removed support for octal strings when converting integers.
+2. Improved internal implementation logic for readability and maintainability.
+2. `gutil`
+1. Added `gutil.Copy` method for deep copying specified content.
+2. Improved `gutil.Dump` method.
+
+## Development Tools
+
+Compared to the stable code components of the main library, CLI development tools have some incompatible updates in recent versions. Please pay attention to release records during upgrades; details are available in the source code adjustments.
+
+1. Improved `build` command, supporting specifying the generation directory of `pack` code files, with some parameter adjustments.
+2. Improved `docker` command, supporting multiple `docker tag` renaming and automatic repository pushing.
+3. Improved `gen dao` command, supporting custom `dao/do/entity` code generation directory, no longer forced to generate in the `service/internal` directory: [Dao/Do/Entity Generating](https://goframe.org/en/docs/cli/gen-dao)
+4. Added `gen service` command, supporting automated generation of `service` interface code based on `logic` layer code: [Service Generating](https://goframe.org/en/docs/cli/gen-service)
+5. Fixed issues with the `run` command's custom program startup parameters, `gofmt/goimports` program path containing spaces.
+
+## Incompatibilities
+
+1. Moved the `mysql` driver from the main library to the community module to facilitate decoupling from the main library. Therefore, from subsequent versions, developers need to manually import driver dependencies: [https://github.com/gogf/gf/tree/master/contrib/drivers](https://github.com/gogf/gf/tree/master/contrib/drivers)
+2. The `ghttp.Response.WriteJson/Xml` methods no longer return `error`. Adjust according to the compilation error.
+3. The `goai` component moved from the `protocol` category to the `net` category, changing the `import` path. Adjust according to the compilation error.
+4. Database `ORM` operations with `gtime.Time` type parameters will automatically convert them to `time.Time` type before submission to the underlying database `driver` to solve the precision loss issue. This means that `gtime.Time` type parameters are also affected by the database configuration's timezone parameters. For details, see: [ORM - Timezone](https://goframe.org/en/docs/core/gdb-timezone)
+
+================================================================================
+TITLE: v2.0 2022-03-09
+URL: https://goframe.org/en/release/v2.0.0
+MARKDOWN: https://goframe.org/en/release/v2.0.0.md
+CATEGORY: Release Notes
+PUBLISHED: 2024-11-24
+UPDATED: 2024-12-17
+KEYWORDS: GoFrame, GoFrame Framework, v2.0 Release, Full Link Tracing, ORM Improvements, Component Interfacing, New Features, Development Efficiency, Error Stack, Interface Design
+================================================================================
+
+Hello everyone! The much-anticipated `GoFrame v2` version has finally been released! This version includes a large number of improvements and new features, as well as some groundbreaking functionalities.
+
+From last summer to this spring, we have worked hard all the way, and we hope everyone is satisfied.
+
+Thanks to all community partners for their contributions and support from community friends!
+
+In the new year, we continue to stay grounded, never forgetting our original intention!
+
+Upgrade Guide: [Happily Upgrade from v1 to v2](https://goframe.org/en/docs/other/happy-upgrading-from-v1-to-v2)
+
+## 1. Important Features
+
+### 1. New Engineering Design
+
+- More rigorous and standardized
+- Standardization of naming style
+- Standardization of pointers and value passing parameters
+- Further simplified, improving development efficiency
+- New version development tools support the accurate implementation of engineering specifications
+- `Entity/DAO/DO` features
+- Interface-oriented design
+- More detailed introduction: [Engineering Design 🔥](https://goframe.org/en/docs/design/project)
+
+### 2. Full Link Tracing Features
+
+- Observability further: bold foresight and determination
+- The framework enables `OpenTelemetry` features by default
+- The framework creates `TraceID` by default, according to `OpenTelemetry` generation standards
+- All core components of the framework support link tracing information transmission
+- The logging component supports printing link information
+- More detailed introduction: [OpenTelemetry Tracing](https://goframe.org/en/docs/design/tracing)
+
+### 3. Standardized Route Registration Features
+
+- Standardized API structured programming design
+- Standardized API interface method parameter style definition
+- Simplified route registration and maintenance
+- Unified interface return data format design
+- Automatic API parameter object reception and validation
+- Automatically generates interface documentation based on the standard `OpenAPIv3` protocol
+- Automatically generates `SwaggerUI` page
+- More detailed introduction: [Standard Router](https://goframe.org/en/docs/web/router-registering-strict-router)
+
+### 4. Full Error Stack Feature
+
+- A major decision made at the framework level
+- **All** framework component errors support error stacks
+- Detailed introduction: [Error Stack](https://goframe.org/en/docs/design/error-stack)
+
+### 5. New Error Code Feature
+
+- Uses interface design, highly extensible
+- Provides selectable common error codes
+- Core component base layer of the framework has enhanced error code support, e.g., identifying if `DB` execution error through error code in `error`
+- More detailed introduction: [Error Handling - Error Code](https://goframe.org/en/docs/core/gerror-code)
+
+### 6. Component Interface Design
+
+- Top-down unified interface design
+- Core components all use interface design
+- Higher extensibility and customizability
+- More detailed introduction: [Interface and Generic](https://goframe.org/en/docs/design/interface-generic)
+
+### 7. Support for Generic Framework
+
+- What is the framework `gvar` generic?
+- Extensive use of `gvar` generic in core components of the framework
+- The significant value of `gvar` generic in the framework
+- Why it is not recommended to use generics in top-level business
+- More detailed introduction: [Interface and Generic](https://goframe.org/en/docs/design/interface-generic)
+
+### 8. Plenty of ORM Improvements
+
+- Detailed introduction: [Database ORM🔥](https://goframe.org/en/docs/core/gdb)
+
+### 9. Other Important Improvements
+
+#### 1) Logging Component `Handler` Feature
+
+- Middleware design
+- Supports multiple `Handler` processing
+- Provides more flexible and powerful support for developer-defined log processing
+- More detailed introduction: [Logging - Handler](https://goframe.org/en/docs/core/glog-handler)
+
+#### 2) Logging Component Color Printing
+
+- Default color printing output in terminal
+- Different colors for different levels by default, configurable
+- Output to file/custom `Writer` default off, can be turned on via configuration
+- More detailed introduction: [Logging - Color Printing](https://goframe.org/en/docs/core/glog-color)
+
+#### 4) Improved Debug Mode Introduction
+
+- More detailed introduction: [Debug Mode](https://goframe.org/en/docs/core/debugging)
+
+## 2. Function Improvements
+
+### 1. Data Components
+
+1. `/database/gdb`
+1. Deprecated `Table` method, unified use of `Model` method to create `Model` object.
+2. Deprecated `Struct/Structs` methods in `Model`, unified use of `Scan` method to execute query results conversion to `Struct` object/objects array: [Model Query - Scan](https://goframe.org/en/docs/core/gdb-chaining-query-scan)
+3. Deprecated `BatchInsert/BatchReplace/BatchSave` methods, unified use of `Insert/Replace/Save` methods for implementation, internally auto-recognizing parameter type to decide single or batch write: [ORM Model - Insert/Save](https://goframe.org/en/docs/core/gdb-chaining-insert-save)
+4. Added `DoFilter` interface method for custom filtering of `SQL&Args` before `ORM` submits to underlying `driver`: [ORM Interface - Callback](https://goframe.org/en/docs/core/gdb-interface-callback)
+5. Added `DoCommit` interface method for custom processing before `ORM` submits `SQL&Args` to underlying `driver`
+6. Added `ConvertDataForRecord` interface method for customized data conversion handling. [ORM Interface - Callback](https://goframe.org/en/docs/core/gdb-interface-callback)
+7. Added `Raw` method to build `Model` object through raw `SQL` statement, followed by using `Model` chaining operations and features: [ORM Model - Model](https://goframe.org/en/docs/core/gdb-chaining-model)
+8. Added `Handler` feature for customized `Model` object modification and returning new `Model` object, allowing easy reuse of common logic: [ORM Model - Handler](https://goframe.org/en/docs/core/gdb-chaining-handler)
+9. Added `Union/UnionAll` feature for merging results of multiple `SQL/Model` queries: [Model Query - Union/UnionAll](https://goframe.org/en/docs/core/gdb-chaining-query-union)
+10. Added `With` feature for condition query and sort statement configuration support: [Model Association - With](https://goframe.org/en/docs/core/gdb-chaining-relation-with)
+11. Added `OnDuplicate/OnDuplicateEx` methods for specifying update/do-not-update field of `Save` methods: [ORM Model - Insert/Save](https://goframe.org/en/docs/core/gdb-chaining-insert-save)
+12. Added `Wheref/WhereOrf` methods for condition passing with formatted string statement: [Model Query - Where](https://goframe.org/en/docs/core/gdb-chaining-query-where)
+13. Added `WhereLT/WhereLTE/WhereGT/WhereGTE` and `WhereOrLT/WhereOrLTE/WhereOrGT/WhereOrGTE` methods for adding common comparison conditions to ORM.
+14. Added `WherePrefix/WhereOrPrefix` methods for adding table prefixes to condition fields, commonly used in association queries
+15. Added `FieldsPrefix/FieldsExPrefix` methods for adding custom table prefix to query fields, commonly used in association queries
+16. Added `FieldsCount/FieldsSum/FieldsMin/FieldsMax/FieldsAvg` methods for adding common unified query conditions
+17. Added `LeftJoinOnField/RightJoinOnField/InnerJoinOnField` methods for convenient association with tables having the same field name
+18. Added `OmitEmptyWhere/OmitEmptyData` methods for specifically filtering empty value data in `Where` conditions and `Data`: [ORM Model - Fields Filtering](https://goframe.org/en/docs/core/gdb-chaining-fields-filtering)
+19. Added `OmitNil/OmitNilWhere/OmitNilData` methods for specifically filtering `nil` data in `Where` conditions and `Data`: [ORM Model - Fields Filtering](https://goframe.org/en/docs/core/gdb-chaining-fields-filtering)
+20. Added `TimeZone` configuration item for custom time zone conversion in database queries (currently supports `mysql/pgsql`): [ORM - Configuration](https://goframe.org/en/docs/core/gdb-config)
+21. Improved `Cache` feature, supports accurate cache parameter control
+22. Added `Close` method for manually closing database connection
+23. Removed `ORM` configuration limit of default `100` connections when custom configuration not used.
+24. Improved time maintenance feature, no longer automatically filtering `CreatedAt/UpdatedAt/DeletedAt` related parameters submitted by developers, allowing custom updates to related time fields in `ORM` operations.
+25. Improved database execution SQL log recording, added affected row count recording
+26. Interface method `HandleSqlBeforeCommit` renamed to `DoCommit`.
+27. Database method operations uniformly added `context.Context` as the first required parameter.
+28. Fixed `gdb` component `With` feature multi-level query invalid issue.
+29. Removed all deprecated methods of query result types `Record/Result`.
+30. Completed unit tests.
+31. `/database/gredis`
+32. Adopted adapter pattern, refactored the component with interface design to improve extensibility: [Redis - Interface](https://goframe.org/en/docs/components/contrib-nosql-redis-interface)
+
+33. Provided default adapter implementation based on third-party `goredis` package, added support for `Redis` cluster: [Redis - Configuration](https://goframe.org/en/docs/components/contrib-nosql-redis-config)
+34. Due to support for cluster features, configuration file format changed: [Redis - Configuration](https://goframe.org/en/docs/components/contrib-nosql-redis-config)
+
+### 2. Network Components
+
+1. `/net/ghttp`
+1. New route registration method: [Standard Router](https://goframe.org/en/docs/web/router-registering-strict-router)
+2. Default `Request` object injection into `ctx` context object, with added `RequestFromCtx/g.RequestFromCtx` methods to obtain `Request` object in `ctx`.
+3. Abstracted and encapsulated `Client` features into `gclient` component: [HTTPClient](https://goframe.org/en/docs/web/http-client)
+4. `Server` logs added support for printing `ctx` context link information and improved log format: [Link Tracing](https://wiki.goframe.org/pages/viewpage.action?pageId=7298186)
+5. Parameter acquisition returns unified use of `*gvar.Var` generic object.
+6. Deprecated direct operation methods of `HTTP Client` in `ghttp`, must create `Client` object for client access operations.
+7. Deprecated `Controller` route registration method, removed related implementation code.
+2. `/net/gtrace`
+1. Upgraded `go.opentelemetry.io/otel` to the latest official version.
+2. Improved new link tracing usage documentation: [Service Tracing](https://goframe.org/en/docs/obs/tracing)
+
+### 3. System Components
+
+1. `/os/glog`
+    1. To promote observability features and implement link tracing specifications, all log printing methods added `context.Context` parameter.
+    2. Logging component added `Handler` feature, using middleware design and supporting multiple `Handler` processing, providing more flexible and powerful support for developer-defined log processing: [Logging - Handler](https://goframe.org/en/docs/core/glog-handler)
+    3. Logging component added support for color printing of content, default color printing output in terminal, output to file/custom `Writer` default off, can be enabled via related configuration: [Logging - Color Printing](https://goframe.org/en/docs/core/glog-color)
+    4. Deprecated `Println` method.
+    5. Documentation update: [Logging](https://goframe.org/en/docs/core/glog)
+2. `/os/gres`
+    1. Added `Export` method for exporting files from resource component to local disk: [Resource - Methods](https://goframe.org/en/docs/core/gres-funcs)
+3. `/os/gfile`
+    1. Added `SizeFormat` method for getting formatted size string of specified file.
+    2. Documentation update: [File](https://goframe.org/en/docs/components/os-gfile)
+4. `/os/gcache`
+    1. Adopted adapter pattern, refactored the component with interface design to improve extensibility: [Caching - Interface](https://goframe.org/en/docs/core/gcache-interface)
+    2. Provided default cache implementation based on process memory: [Caching - In-Memory](https://goframe.org/en/docs/core/gcache-memory)
+    3. All operation methods added `context.Context` context parameter.
+    4. Parameter acquisition returns unified use of `*gvar.Var` generic object.
+    5. Added `Must*` methods for directly obtaining parameters and triggering `panic` on errors.
+5. `/os/gcfg`
+    1. Adopted adapter pattern, refactored the component with interface design to improve extensibility: [Configuration - Interface](https://goframe.org/en/docs/core/gcfg-interface)
+    2. Provided default configuration management based on file system: [Configuration](https://goframe.org/en/docs/core/gcfg)
+    3. Parameter acquisition returns unified use of `*gvar.Var` generic object.
+    4. All operation methods added `context.Context` context parameter.
+    5. Added `GetWithEnv` method, automatically reading corresponding parameters from environment variables when they cannot be found in configuration adapter: [Configuration Management - Configuration Reading](https://wiki.goframe.org/pages/viewpage.action?pageId=1114668#id-%E9%85%8D%E7%BD%AE%E7%AE%A1%E7%90%86-%E9%85%8D%E7%BD%AE%E8%AF%BB%E5%8F%96)
+    6. Added `GetWithCmd` method, automatically reading corresponding parameters from command line parameters when they cannot be found in configuration adapter: [Configuration Management - Configuration Reading](https://wiki.goframe.org/pages/viewpage.action?pageId=1114668#id-%E9%85%8D%E7%BD%AE%E7%AE%A1%E7%90%86-%E9%85%8D%E7%BD%AE%E8%AF%BB%E5%8F%96)
+    7. Added `Must*` methods for directly obtaining parameters and triggering `panic` on errors.
+    8. Configuration component usability improvement, accessing configuration component via singleton object will automatically search configuration files according to `toml/yaml/yml/json/ini/xml` file suffix: [Configuration](https://goframe.org/en/docs/core/gcfg)
+6. `/os/gcmd`
+    1. Parameter acquisition returns unified use of `*gvar.Var` generic object.
+    2. Brand new multi-level command line management method, supports automatic generation of command line usage tips: [Command - Object](https://goframe.org/en/docs/core/gcmd-command)
+    3. Added object-based command line management method, more suitable for large terminal command scenes: [Command - Structure](https://goframe.org/en/docs/core/gcmd-struct)
+7. `/os/genv`
+    1. Parameter acquisition returns unified use of `*gvar.Var` generic object.
+8. `/os/gcron`
+    1. Added `context.Context` parameter to defined scheduled task methods.
+    2. Added `context.Context` parameter to all create scheduled task methods.
+    3. Documentation update: [Cron Job](https://goframe.org/en/docs/components/os-gcron)
+9. `/os/gtime`
+    1. Deprecated `Second/Millisecond/Microsecond/Nanosecond` package methods, replaced with `Timestamp/TimestampMilli/TimestampMicro/TimestampNano` methods.
+    2. Documentation update: [Time](https://goframe.org/en/docs/components/os-gtime)
+10. `/os/gtimer`
+    1. Added `context.Context` parameter to defined timer methods.
+    2. Added `context.Context` parameter to all create timer methods.
+    3. Improved the timer task execution detection mechanism based on priority queue data structure storage, enhancing execution performance.
+    4. Documentation update: [Timer](https://goframe.org/en/docs/components/os-gtimer)
+11. `/os/grpool`
+    1. Added `context.Context` parameter to callback method definitions.
+    2. Added `context.Context` parameter to `goroutine` pool task addition methods.
+    3. Documentation update: [Coroutine Management - grpool](https://wiki.goframe.org/pages/viewpage.action?pageId=1114246)
+12. `/os/gsession`
+    1. Added `ctx` context parameter input to `gsession.Storage` interface for receiving context information and implementing complete link tracing. For rigor, added `error` return parameter: [Session](https://goframe.org/en/docs/web/session)
+    2. Parameter acquisition returns unified use of `*gvar.Var` generic object.
+13. `/os/gview`
+    1. Added `context.Context` parameter to template parsing methods.
+    2. Added `plus/minus/times/divide` arithmetic template methods.
+    3. Documentation update: [Template Engine](https://goframe.org/en/docs/core/gview)
+14. `/os/gstructs`
+    1. Opened `structs` package from `internal` of framework, named as `gstructs`, used for advanced usage of `struct` reflection operations: [Object Information](https://goframe.org/en/docs/components/os-gstructs)
+
+### 4. Error Handling
+
+1. `/errors/gerror`
+
+1. Added `Message` method for obtaining error message of specified error code.
+2. Added `CodeMessage` method for obtaining error code information of specified error.
+3. Added `NewOption` method for custom-configured error object creation, dedicated to advanced players of the framework.
+4. Added `HasStack` method to determine whether given error interface object has implemented (contains) stack information.
+5. Changed error code from integer to interface object to achieve customizability and improve extensibility, refer to `gcode` component introduction for details: [Error Code - Example](https://goframe.org/en/docs/core/gerror-code-example)
+6. Improved usability, revised `NewCode/NewCodeSkip/WrapCode/WrapCodeSkip` methods, optional `text` input parameter, default using `Message` info of corresponding error code.
+2. `/errors/gcode`
+1. Added `gcode` error code component, providing highly customizable and extensible error code management, combined with `gerror` component for powerful error handling: [Error Code - Example](https://goframe.org/en/docs/core/gerror-code-example)
+
+### 5. Other Components
+
+1. `/container/garray`
+1. Added `At` method to each array type for directly obtaining returned data at specific index position.
+2. Documentation update: [Array - Methods](https://goframe.org/en/docs/components/container-garray-funcs)
+2. `/debug/gdebug`
+1. Added `TestDataContent` method for directly obtaining file content of specified path under `testdata` directory in testing package.
+2. Documentation update: [Debugging](https://goframe.org/en/docs/components/debug-gdebug)
+3. `/encoding/gjson`
+1. Deprecated most `Get*` methods, unified use of `Get` method to obtain the content of specified `pattern`, uniformly returns `*gvar.Var` generic object, developers can use corresponding methods to easily convert to specific type variables according to business scenario.
+2. Added several `Must*` methods.
+3. Comprehensive update on usage documentation
+4. `/frame/g`
+1. Added `ModelRaw` method for conveniently creating native `SQL` based database `Model` object.
+2. Added `logger` configuration to `ORM` objects created via `/frame/g` module, auto-initialized by automatically reading configuration files: [ORM - Configuration](https://goframe.org/en/docs/core/gdb-config)
+3. Added `logger` configuration to `Server` objects created via `/frame/g` module, auto-initialized by automatically reading configuration files: [Configuration](https://goframe.org/en/docs/web/server-config)
+5. `/frame/gmvc`
+1. Deprecated `gmvc` coupled module, no further support in the future.
+6. `/util/gutil`
+1. Improved implementation of `Dump` method, no longer using `json` package to implement type printing, instead self-implemented feature for printing any type, supporting detailed data type printing: [Utility Functions](https://goframe.org/en/docs/components/util-gutil)
+2. Added `SliceToMapWithColumnAsKey` method for converting `Slice` to `Map` according to certain rules.
+7. `/utils/gvalid`
+1. Added `bail` validation rule, and `Bail` chaining method for immediately exiting validation when data validation fails and not executing subsequent validation rules.
+2. Added `datetime` validation rule for validating common date and time types, with date separator supporting only `-`, format like: `2006-01-02 12:00:00`.
+3. Removed package validation methods, unified implementation of data validation using chaining operations.
+4. All validation methods added `context.Context` parameter.
+5. Brand new, highly complete usage documentation of the data validation component: [Data Validation](https://goframe.org/en/docs/core/gvalid)
+
+For other numerous improvement details, we won't elaborate here. Interested friends can refer to the official website [goframe.org](https://wiki.goframe.org)
+
+## 3. CLI Toolchain
+
+1. Refactoring implemented with the encapsulation of the brand new `gcmd` command line object.
+2. Improved `init` command, supports `SingleRepo/MonoRepo` two repository initialization. Project initialization no longer depends on remote repository.
+3. Improved `gen dao` command, adopting the brand new `V2` engineering design, automatically generating `entity/dao/do` code files.
+4. Removed `update` command, tool updates unified through [https://github.com/gogf/gf/tree/master/cmd/gf](https://github.com/gogf/gf/tree/master/cmd/gf)
+5. Removed `get` command.
+6. All-new documentation: [CLI Tool](https://goframe.org/en/docs/cli)
+
+================================================================================
+TITLE: v2.10.6 2026-11-27
+URL: https://goframe.org/en/release/v2.10.6
+MARKDOWN: https://goframe.org/en/release/v2.10.6.md
+CATEGORY: Release Notes / v2.10.x
+PUBLISHED: 2026-12-01
+UPDATED: 2026-12-01
+KEYWORDS: GoFrame, v2.10.6, Version Release, ghttp, gdb, gcompress, gfile, gspath, gtime, garray, gstr, grpcx, Bug Fixes, Security, Unit Tests, Refactor
+================================================================================
+
+## GoFrame v2.10.6 Released: a Request Body Auto-Decoding Switch and grpcx Server Timeouts, Hardened Extraction and Static File Serving, and Fixes Across gdb, gtime, gcompress and More
+
+`GoFrame v2.10.6` has been released. This version adds the `AutoDecodingBodyDisabled` option for `ghttp.Server` and a server-side timeout for unary requests in `contrib/rpc/grpcx`. It also hardens `zip` extraction against path traversal, anchors static file reads in `net/ghttp` and path searches in `os/gspath` to their roots, and fixes partition queries in `database/gdb`, DST zone offsets and timestamp overflow in `os/gtime`, and more. A large batch of unit tests and a round of modernization refactors are included as well.
+
+Full changelog: [https://github.com/gogf/gf/releases/tag/v2.10.6](https://github.com/gogf/gf/releases/tag/v2.10.6)
+
+Code diff: [https://github.com/gogf/gf/compare/v2.10.5...v2.10.6](https://github.com/gogf/gf/compare/v2.10.5...v2.10.6)
+
+---
+
+## New Features
+
+### HTTP server `net/ghttp`
+
+- Added the `AutoDecodingBodyDisabled` option to disable automatic request body decoding on demand. [#4197](https://github.com/gogf/gf/pull/4197) (@gqcn)
+
+### RPC server `contrib/rpc/grpcx`
+
+- Added server-side timeouts for unary requests. [#4996](https://github.com/gogf/gf/pull/4996) (@officialasishkumar)
+
+---
+
+## Bug Fixes
+
+### HTTP server `net/ghttp`
+
+- Anchor static file reads to the search root to prevent out-of-root reads. (Security) [#4985](https://github.com/gogf/gf/pull/4985) (@LanceAdd)
+- Escape links in static directory listings to prevent page injection. (Security) [#5009](https://github.com/gogf/gf/pull/5009) (@LanceAdd)
+- Parse the host and port of listen addresses with `net.SplitHostPort`. [#5007](https://github.com/gogf/gf/pull/5007) (@LanceAdd)
+
+### HTTP client `net/gclient`
+
+- Keep query parameters before the URL fragment. [#5025](https://github.com/gogf/gf/pull/5025) (@LanceAdd)
+
+### Compression `encoding/gcompress`
+
+- Prevent zip path traversal on extraction. (Security) [#5010](https://github.com/gogf/gf/pull/5010) (@LanceAdd)
+- Close decompression readers so file handles are not leaked. [#5013](https://github.com/gogf/gf/pull/5013) (@LanceAdd)
+
+### JSON `encoding/gjson`
+
+- Reject negative array indexes without partial writes. [#5012](https://github.com/gogf/gf/pull/5012) (@LanceAdd)
+
+### Other encoding components
+
+- `encoding/gini`: parse the last configuration line when it has no trailing newline. [#5014](https://github.com/gogf/gf/pull/5014) (@LanceAdd)
+- `encoding/gbinary`: keep `EncodeBitsToBytes` from mutating the caller slice. [#5011](https://github.com/gogf/gf/pull/5011) (@LanceAdd)
+- `encoding/gurl`: keep literal plus signs in `RawDecode`. [#5016](https://github.com/gogf/gf/pull/5016) (@LanceAdd)
+
+### ORM `database/gdb`
+
+- Emit the `PARTITION` clause set by `Model.Partition()` in `SELECT` queries. [#4976](https://github.com/gogf/gf/pull/4976) (@lingcoder)
+
+### Time `os/gtime`
+
+- `StrToTime` no longer loses the zone offset across DST. [#4995](https://github.com/gogf/gf/pull/4995) (@ruziba3vich)
+- Fix `Timestamp` overflow outside the `UnixNano` range. [#4989](https://github.com/gogf/gf/pull/4989) (@ruziba3vich)
+- Use the Unix time helpers together with `os/gcron` and `internal/tracing`. [#5005](https://github.com/gogf/gf/pull/5005) (@LanceAdd)
+
+### Cron `os/gcron`
+
+- Reject pattern intervals below `1` instead of looping forever. [#5019](https://github.com/gogf/gf/pull/5019) (@ruziba3vich)
+
+### Files and paths `os/gfile`, `os/gspath`
+
+- `os/gfile`: `ReadLines` no longer drops over-long lines. [#5024](https://github.com/gogf/gf/pull/5024) (@LanceAdd)
+- `os/gspath`: keep search results inside the searching root. (Security) [#5023](https://github.com/gogf/gf/pull/5023) (@LanceAdd)
+
+### Network helpers `net/gipv4`, `net/gtrace`
+
+- `net/gipv4`: detect intranet addresses with `netip`. [#5006](https://github.com/gogf/gf/pull/5006) (@LanceAdd)
+- `net/gipv4`: fix the `panic` of `Ip2long` on `IPv6` addresses. [#4990](https://github.com/gogf/gf/pull/4990) (@ruziba3vich)
+- `net/gtrace`: detect `gzip` content encoding case-insensitively. [#5026](https://github.com/gogf/gf/pull/5026) (@LanceAdd)
+
+### Utilities `util/gutil`
+
+- Compare typed values instead of subtracting them. [#5004](https://github.com/gogf/gf/pull/5004) (@LanceAdd)
+- Fix the wrong sign of integer comparators on overflow. [#4994](https://github.com/gogf/gf/pull/4994) (@ruziba3vich)
+
+### Strings `text/gstr`
+
+- Do not append the suffix twice when the string length equals the limit. [#4993](https://github.com/gogf/gf/pull/4993) (@ruziba3vich)
+- `TrimLeftStr` and `TrimRightStr` no longer loop forever on an empty cut. [#4991](https://github.com/gogf/gf/pull/4991) (@ruziba3vich)
+- Fix the result of `Str` when the needle is longer than one byte. [#4992](https://github.com/gogf/gf/pull/4992) (@ruziba3vich)
+
+### Array `container/garray`
+
+- `Range` supports the documented negative end index. [#5020](https://github.com/gogf/gf/pull/5020) (@ruziba3vich)
+
+### CLI `cmd/gf`
+
+- `gen ctrl` detects parameterized `NewV1` constructors to avoid duplicate `ControllerV1` generation. [#4980](https://github.com/gogf/gf/pull/4980) (@Lizjunn)
+- Restore the `imports.Process` based `GoFmt` handling. [#5045](https://github.com/gogf/gf/pull/5045) (@hailaz)
+
+### Contrib `contrib/rpc/grpcx`
+
+- Protect the listener with a mutex to fix a data race. [#5046](https://github.com/gogf/gf/pull/5046) (@hailaz)
+- Do not exit the process when `Serve` returns `grpc.ErrServerStopped`. [#5049](https://github.com/gogf/gf/pull/5049) (@LanceAdd)
+
+---
+
+## Refactor
+
+- `container/gset`, `container/gmap` and `util/gutil` use the `maps` and `slices` helpers. [#4999](https://github.com/gogf/gf/pull/4999) (@LanceAdd)
+- `container/garray`, `text/gstr` and `os/gcmd` use the `slices` helpers. [#5000](https://github.com/gogf/gf/pull/5000) (@LanceAdd)
+- Sorting in containers, `database/gdb`, `encoding`, `net`, `os` and `cmd/gf` uses `slices`. [#4997](https://github.com/gogf/gf/pull/4997) (@LanceAdd)
+- Several `encoding` modules use standard-library equivalents. [#5015](https://github.com/gogf/gf/pull/5015) (@LanceAdd)
+- `encoding`, `net`, `os`, `text/gstr`, `util/gvalid` and `internal/httputil` use `strings.Cut` and other standard helpers. [#4998](https://github.com/gogf/gf/pull/4998) (@LanceAdd)
+- `encoding/gjson` drops the dead nested-array extension loop. [#5017](https://github.com/gogf/gf/pull/5017) (@LanceAdd)
+- `container/gmap` drops the stale `go1.24` build tag. [#5003](https://github.com/gogf/gf/pull/5003) (@LanceAdd)
+
+---
+
+## Tests & Quality
+
+- Added unit tests for all four `net/gsel` selector algorithms and builders. [#5030](https://github.com/gogf/gf/pull/5030) (@lingcoder)
+- Added tracing `Inject`/`Extract` unit tests for `contrib/rpc/grpcx`. [#5035](https://github.com/gogf/gf/pull/5035) (@lingcoder)
+- Added `StorageRedis` and `StorageRedisHashTable` unit tests for `contrib/nosql/redis`. [#5034](https://github.com/gogf/gf/pull/5034) (@lingcoder)
+- Added unit tests for `Endpoint`, `Endpoints`, `Metadata` and `LocalService` in `net/gsvc`. [#5032](https://github.com/gogf/gf/pull/5032) (@lingcoder)
+- Added adapter context unit tests for the `nacos` and `consul` adapters in `contrib/config`. [#5033](https://github.com/gogf/gf/pull/5033) (@lingcoder)
+- Fixed `Cache`/`Force` in 10 drivers and added `DryRun`/`Hook` unit tests for `database/gdb`. [#5031](https://github.com/gogf/gf/pull/5031) (@lingcoder)
+
+## CI & Dependencies
+
+- `codecov` tolerates a `0.1%` project coverage drop. [#5053](https://github.com/gogf/gf/pull/5053) (@lingcoder)
+
+## Documentation
+
+- Added a feature map and `CLI` reference to the `README`. [#5018](https://github.com/gogf/gf/pull/5018) (@hailaz)
+- Fixed the `build-in` spelling in help text and documentation. [#5027](https://github.com/gogf/gf/pull/5027) (@kayaal34)
+- Added the Issue review skill and bilingual `PR` comment guidance. [#5036](https://github.com/gogf/gf/pull/5036) (@gqcn)
+- Fixed wrong examples in the `text/gstr` doc comments. [#4978](https://github.com/gogf/gf/pull/4978) (@Kernel-Hunter)
+
+---
+
+## New Contributors
+
+Thanks to the following first-time contributors to `GoFrame` (ordered by their first `PR`):
+
+[@ruziba3vich](https://github.com/ruziba3vich) ([#4993](https://github.com/gogf/gf/pull/4993)), [@kayaal34](https://github.com/kayaal34) ([#5027](https://github.com/gogf/gf/pull/5027)), [@officialasishkumar](https://github.com/officialasishkumar) ([#4996](https://github.com/gogf/gf/pull/4996)), [@Lizjunn](https://github.com/Lizjunn) ([#4980](https://github.com/gogf/gf/pull/4980)).
+
+Thanks also to the other authors of fixes and features in this release: @LanceAdd, @lingcoder, @gqcn, @hailaz, @Kernel-Hunter.
+
+---
+
+## Upgrade Guide
+
+```bash
+go get -v github.com/gogf/gf/v2@v2.10.6
+```
+
+This is a patch release and remains backward compatible. If you use the following capabilities, we recommend verifying them first:
+
+- Static file serving and request body auto-decoding behavior in `ghttp`
+- Zip extraction path validation in `gcompress`
+- Partitioned table queries in `gdb`
+- Time zone and timestamp conversion in `gtime`
+- String truncation and trimming in `garray.Range` and `gstr`
+
+Issues and discussions: [https://github.com/gogf/gf/issues](https://github.com/gogf/gf/issues)
+
+`Star` the project, open an `Issue` or send a `PR`. `GoFrame` makes Go development simpler.
+
+================================================================================
+TITLE: v2.10.5 2026-11-20
+URL: https://goframe.org/en/release/v2.10.5
+MARKDOWN: https://goframe.org/en/release/v2.10.5.md
+CATEGORY: Release Notes / v2.10.x
+PUBLISHED: 2026-11-20
+UPDATED: 2026-11-20
+KEYWORDS: GoFrame, v2.10.5, Version Release, OpenTelemetry, slog, Go 1.25, loong64, glog, gdb, ghttp, gconv, Bug Fixes, Performance
+================================================================================
+
+## GoFrame v2.10.5 Released: Go 1.25 and OpenTelemetry v1.45 Upgrades, a slog Handler, and Fixes Across ghttp, gdb, gconv and More
+
+`GoFrame v2.10.5` has been released. This version upgrades `OpenTelemetry` to `v1.45.0` and `Go` to `1.25`, adds a `slog` handler that forwards to `glog`, and fixes issues across `net/ghttp`, `database/gdb`, `util/gconv`, `os/glog`, `text/gstr`, `os/gtime`, `os/gcache`, `os/gsession`, `container/gtree`, and more. It also brings batched `ORM` relation scans and `gconv` performance improvements.
+
+Full changelog: [https://github.com/gogf/gf/releases/tag/v2.10.5](https://github.com/gogf/gf/releases/tag/v2.10.5)
+
+Code diff: [https://github.com/gogf/gf/compare/v2.10.4...v2.10.5](https://github.com/gogf/gf/compare/v2.10.4...v2.10.5)
+
+---
+
+## New Features
+
+### Dependency upgrades
+
+- Upgrade `OpenTelemetry` to `v1.45.0` and `Go` to `1.25`. [#4863](https://github.com/gogf/gf/pull/4863) (@houseme)
+
+### Logging `os/glog`
+
+- Added a `slog handler` that forwards standard-library `slog` logs to `glog`. [#4986](https://github.com/gogf/gf/pull/4986) (@LanceAdd)
+
+---
+
+## Bug Fixes
+
+### HTTP server `net/ghttp`
+
+- Log erroneous request duration in seconds, consistent with the access log. [#4933](https://github.com/gogf/gf/pull/4933) (@LuisFigueroaG)
+- Preserve body values in filtered query maps. [#4909](https://github.com/gogf/gf/pull/4909) (@allenflux)
+- Skip `gzip` for already committed responses. [#4960](https://github.com/gogf/gf/pull/4960) (@LanceAdd)
+- Correct file download response headers. [#4988](https://github.com/gogf/gf/pull/4988) (@LanceAdd)
+
+### ORM `database/gdb`
+
+- Keep the `MySQL` `time_zone` link parameter from overriding `Timezone`. [#4937](https://github.com/gogf/gf/pull/4937) (@ShryukGrandhi)
+- Support `FieldsEx` and `FieldsExPrefix` on join statements. [#4939](https://github.com/gogf/gf/pull/4939) (@ShryukGrandhi)
+- Scan records into map slices instead of empty maps. [#4955](https://github.com/gogf/gf/pull/4955) (@LuisFigueroaG)
+- Disable the model cache for queries running in a context transaction. [#4964](https://github.com/gogf/gf/pull/4964) (@ShryukGrandhi)
+
+### System `os`
+
+- `os`: stop accumulating `inotify` watches. [#4944](https://github.com/gogf/gf/pull/4944) (@LanceAdd)
+- `os/gres`: use slash separators for virtual directory entries in pack. [#4936](https://github.com/gogf/gf/pull/4936) (@ShryukGrandhi)
+- `os/gproc`: skip Unix-only pid mapping folders on Windows. [#4956](https://github.com/gogf/gf/pull/4956) (@b84330808)
+- `os/gfile`: keep `MatchGlob` globstar matching separator-aware on Windows. [#4961](https://github.com/gogf/gf/pull/4961) (@b84330808)
+- `os/gcache`: keep missed lookups out of the memory `LRU`. [#4968](https://github.com/gogf/gf/pull/4968) (@waw666waw666)
+- `os/gsession`: refresh the `TTL` of `RedisHashTable` sessions that are only read. [#4975](https://github.com/gogf/gf/pull/4975) (@waw666waw666)
+- `os/gtime`: accept fractions and a plus sign on days in `ParseDuration`. [#4974](https://github.com/gogf/gf/pull/4974) (@Kernel-Hunter)
+
+### CLI `cmd/gf`
+
+- `gen dao`: keep the `orm` tag in the do struct when `removeFieldPrefix` is set. [#4952](https://github.com/gogf/gf/pull/4952) (@LuisFigueroaG)
+- `gen ctrl`: keep import aliases when parsing existing controllers. [#4940](https://github.com/gogf/gf/pull/4940) (@ShryukGrandhi); find the api import by path. [#4957](https://github.com/gogf/gf/pull/4957) (@nk-batman21)
+
+### Other modules
+
+- `contrib/drivers/sqlite`: upgrade `modernc.org/sqlite` to `v1.39.0` for `loong64` support. [#4950](https://github.com/gogf/gf/pull/4950) (@lingcoder)
+- `contrib/drivers/gaussdb`: cast the `MERGE` placeholders of `Save` and `Replace` to the column type. [#4969](https://github.com/gogf/gf/pull/4969) (@lingcoder)
+- `util/gconv`: convert slices wrapped by `gvar.Var` into slice fields. [#4943](https://github.com/gogf/gf/pull/4943) (@nk-batman21)
+- `os/glog`: print fatal logs synchronously on async loggers. [#4930](https://github.com/gogf/gf/pull/4930) (@LuisFigueroaG)
+- `database/gredis`: accept score and lex bounds for `ZRange` start and stop. [#4959](https://github.com/gogf/gf/pull/4959) (@ShryukGrandhi)
+- `container/gtree`: fix a deadlock and ignored stop signal in `Iterator*From`. [#4966](https://github.com/gogf/gf/pull/4966) (@waw666waw666)
+- `text/gstr`: count a two-byte character as one rune in `PosRune`, `PosIRune`, `PosRRune` and `PosRIRune`. [#4973](https://github.com/gogf/gf/pull/4973) (@Kernel-Hunter); stop `Soundex` from writing `"0"` for vowels. [#4971](https://github.com/gogf/gf/pull/4971) (@Kernel-Hunter); return from `ReplaceI` when search is empty. [#4972](https://github.com/gogf/gf/pull/4972) (@Kernel-Hunter)
+
+---
+
+## Performance
+
+- `database/gdb`: batch and chunk nested `With` relation scans. [#4672](https://github.com/gogf/gf/pull/4672) (@LanceAdd)
+- `util/gconv`: allocate the result map of `Map` only when it is filled. [#4967](https://github.com/gogf/gf/pull/4967) (@g4lb)
+
+## Refactor
+
+- `os/gres`: use a typed `BKVTree` for the resource manager. [#4949](https://github.com/gogf/gf/pull/4949) (@LanceAdd)
+- Apply modern Go idioms across container, `gdb`, net, `os`, `cmd/gf`, `contrib`, and more. [#4983](https://github.com/gogf/gf/pull/4983) (@LanceAdd)
+- `net/ghttp`, `net/gclient`, `container/garray`: use modern standard library helpers. [#4984](https://github.com/gogf/gf/pull/4984) (@LanceAdd)
+
+## CI & Dependencies
+
+- Improve Go cache hit rate and support `go1.27`. [#4951](https://github.com/gogf/gf/pull/4951) (@hailaz); start services per matrix group and report coverage per group. [#4962](https://github.com/gogf/gf/pull/4962) (@hailaz)
+- `contrib/nacos`: upgrade `nacos-sdk-go/v2` to `v2.3.6`. [#4981](https://github.com/gogf/gf/pull/4981) (@lingcoder)
+- deps: migrate the `yaml` dependency to `go.yaml.in/yaml/v3 v3.0.6`. [#4982](https://github.com/gogf/gf/pull/4982) (@angeiv)
+
+---
+
+## New Contributors
+
+Thanks to the following contributors for their first commit to `GoFrame` (ordered by their first `PR`):
+
+[@nk-batman21](https://github.com/nk-batman21) ([#4943](https://github.com/gogf/gf/pull/4943)), [@b84330808](https://github.com/b84330808) ([#4956](https://github.com/gogf/gf/pull/4956)), [@waw666waw666](https://github.com/waw666waw666) ([#4966](https://github.com/gogf/gf/pull/4966)), [@g4lb](https://github.com/g4lb) ([#4967](https://github.com/gogf/gf/pull/4967)), [@Kernel-Hunter](https://github.com/Kernel-Hunter) ([#4973](https://github.com/gogf/gf/pull/4973)), [@angeiv](https://github.com/angeiv) ([#4982](https://github.com/gogf/gf/pull/4982)).
+
+Thanks also to the other authors of fixes and features in this release: @houseme, @LanceAdd, @lingcoder, @LuisFigueroaG, @ShryukGrandhi, @allenflux, @hailaz.
+
+---
+
+## Upgrade Guide
+
+```bash
+go get -u github.com/gogf/gf/v2@v2.10.5
+```
+
+This release raises the minimum `Go` version to `1.25` and upgrades `OpenTelemetry`; please upgrade the `CLI` to the corresponding version as well. If you use any of the following features, it is recommended to verify them first:
+
+- `slog` forwarding to `glog`
+- `ORM` batched relation scans, `FieldsEx` / `FieldsExPrefix` on joins, and `gredis` range queries
+- Repeated query filtering, file download response headers, and `gzip` behavior
+- `gstr`, `gtime`, `gtree`, `gcache`, and `gsession` logic
+- `SQLite` on `loong64`
+
+Questions and discussion: [https://github.com/gogf/gf/issues](https://github.com/gogf/gf/issues)
+
+Welcome to `Star`, file `Issues`, and submit `PR`s. `GoFrame` makes Go development easier.
+
+================================================================================
+TITLE: v2.10.4 2026-10-28
+URL: https://goframe.org/en/release/v2.10.4
+MARKDOWN: https://goframe.org/en/release/v2.10.4.md
+CATEGORY: Release Notes / v2.10.x
+PUBLISHED: 2026-11-20
+UPDATED: 2026-11-20
+KEYWORDS: GoFrame, v2.10.4, Version Release, JSON Array Body, HTTP Header Constants, Database Drivers, Dameng, GaussDB, Oracle, SQLite, Bug Fixes, Performance
+================================================================================
+
+## GoFrame v2.10.4 Released: JSON Array Bodies and HTTP Header Constants, with Comprehensive Fixes Across DM, GaussDB, Oracle and MSSQL Drivers
+
+`GoFrame v2.10.4` has been released. This version mainly focuses on bug fixes, with an emphasis on improving compatibility and test coverage across database drivers (Dameng, `GaussDB`, `Oracle`, `MSSQL`, `PgSQL`, `SQLite`, `ClickHouse`, and more). It also adds `JSON` array request body support, `HTTP` header constants, and local coding-agent setup, along with several performance improvements.
+
+Full changelog: [https://github.com/gogf/gf/releases/tag/v2.10.4](https://github.com/gogf/gf/releases/tag/v2.10.4)
+
+Code diff: [https://github.com/gogf/gf/compare/v2.10.3...v2.10.4](https://github.com/gogf/gf/compare/v2.10.3...v2.10.4)
+
+---
+
+## New Features
+
+### CLI / Agents
+
+- Added the `gf-pr-create` skill and refreshed the root `README`. [#4878](https://github.com/gogf/gf/pull/4878) (@gqcn)
+- `agents`: parallelize `gf-pr-review` and honor existing comments. [#4879](https://github.com/gogf/gf/pull/4879) (@gqcn)
+- `agents`: extend PR review and drop the `openspec` workflow. [#4911](https://github.com/gogf/gf/pull/4911) (@gqcn)
+- `cmd/gf`: added the `gf agents` command for local coding-agent setup. [#4877](https://github.com/gogf/gf/pull/4877) (@gqcn)
+
+### HTTP server `net/ghttp` / OpenAPI `net/goai`
+
+- Support `JSON` array request bodies via the `body:"*"` field tag (initially introduced as `in:"body"` and renamed to `body:"*"` in this release). [#4898](https://github.com/gogf/gf/pull/4898) [#4932](https://github.com/gogf/gf/pull/4932) (@LanceAdd)
+- Added exported `HTTP header` name constants. [#4899](https://github.com/gogf/gf/pull/4899) (@LanceAdd)
+
+---
+
+## Bug Fixes
+
+### Database drivers `contrib/drivers`
+
+- `clickhouse`: corrected conversion, inserts, and rewriting. [#4916](https://github.com/gogf/gf/pull/4916) (@lingcoder)
+- `dm` (Dameng): preserve quoted identifiers. [#4828](https://github.com/gogf/gf/pull/4828) (@yuyinw); ignore column name case when reading metadata columns. [#4875](https://github.com/gogf/gf/pull/4875) (@z312193608); apply timezone to the DM `DSN`. [#4904](https://github.com/gogf/gf/pull/4904) (@014-code); expand test coverage to the `Oracle` baseline with 18 driver fixes. [#4925](https://github.com/gogf/gf/pull/4925) (@lingcoder)
+- `gaussdb`: read `int1[]` and `int16[]` arrays back as arrays. [#4896](https://github.com/gogf/gf/pull/4896) (@lingcoder)
+- `mssql`: expand test coverage to the `MySQL` baseline with 16 driver fixes. [#4924](https://github.com/gogf/gf/pull/4924) (@lingcoder)
+- `oracle`: fix `GBK` decode and quoted identifiers. [#4836](https://github.com/gogf/gf/pull/4836) (@yuyinw); bring the driver up to the `MySQL` test baseline. [#4906](https://github.com/gogf/gf/pull/4906) (@lingcoder)
+- `pgsql`: preserve `timetz` time zone offsets. [#4903](https://github.com/gogf/gf/pull/4903) (@014-code)
+- `sqlite`: infer save conflict from primary keys. [#4766](https://github.com/gogf/gf/pull/4766) (@gqcn); exclude internal tables from `DAO` discovery. [#4908](https://github.com/gogf/gf/pull/4908) (@allenflux)
+
+### Registry & config center `contrib`
+
+- `nacos`: update `nacos-sdk-go` to `70993e7`. [#4888](https://github.com/gogf/gf/pull/4888) (@lingcoder)
+- `registry/nacos`: add an `Option` pattern for registry configuration. [#4938](https://github.com/gogf/gf/pull/4938) (@ShryukGrandhi)
+- `registry/zookeeper`: keep other instances when registering a service. [#4907](https://github.com/gogf/gf/pull/4907) (@taekop)
+
+### ORM `database/gdb`
+
+- Map database type names exactly in each driver instead of guessing from substrings. [#4882](https://github.com/gogf/gf/pull/4882) (@lingcoder)
+- Preserve mixed values in undeclared columns. [#4905](https://github.com/gogf/gf/pull/4905) (@allenflux)
+- Cache forced empty results. [#4919](https://github.com/gogf/gf/pull/4919) (@sean0407)
+- Treat an empty `TxOptions.Propagation` as the default. [#4926](https://github.com/gogf/gf/pull/4926) (@somaz94)
+
+### HTTP server `net/ghttp` / client `net/gclient`
+
+- `gclient`: remove dead request body read in the tracing tracer. [#4900](https://github.com/gogf/gf/pull/4900) (@LanceAdd)
+- `ghttp`: avoid a nil serving-handler panic on request struct parsing. [#4901](https://github.com/gogf/gf/pull/4901) (@LanceAdd); avoid a nil `serveHandler` panic on unmatched route parsing. [#4912](https://github.com/gogf/gf/pull/4912) (@LanceAdd)
+- `ghttp`: strip the whole `:name` part when comparing router priority. [#4917](https://github.com/gogf/gf/pull/4917) (@LuisFigueroaG)
+- `ghttp`: pin the default `Swagger UI` `Redoc` to `v2.5.3`. [#4922](https://github.com/gogf/gf/pull/4922) (@xuanwolei)
+- `ghttp`: guard `preBindItems` against concurrent server starts. [#4927](https://github.com/gogf/gf/pull/4927) (@somaz94)
+- `ghttp`: bind all values of repeated query keys to slice fields, like `PHP` does. [#4928](https://github.com/gogf/gf/pull/4928) (@LuisFigueroaG)
+- `ghttp`/`goai`/`gtag`: replace `in:"body"` with `body:"*"` for the whole request body. [#4932](https://github.com/gogf/gf/pull/4932) (@LanceAdd)
+
+### Other modules
+
+- `cmd/gf`: reimplement `GoFmt` to avoid a `go env` subprocess per file. [#4929](https://github.com/gogf/gf/pull/4929) (@hailaz); avoid duplicate imports when ensuring an existing path. [#4945](https://github.com/gogf/gf/pull/4945) (@LanceAdd)
+- `os/gcfg`: recover file watchers after load errors. [#4923](https://github.com/gogf/gf/pull/4923) (@014-code)
+- `os/gfpool`: reopen a pooled file when its path points to another file. [#4934](https://github.com/gogf/gf/pull/4934) (@ShryukGrandhi)
+- `os/gproc`: restore default signal handling when shutdown listening. [#4868](https://github.com/gogf/gf/pull/4868) (@jiang-bx)
+- `os/gsession`: publish atomic file snapshots on Unix. [#4910](https://github.com/gogf/gf/pull/4910) (@allenflux)
+- `redis`: pin a dedicated connection in `Conn` for connection-stateful commands. [#4864](https://github.com/gogf/gf/pull/4864) (@yangfei1024)
+- `text/gstr`: update `StrTill` to return the correct substring length and add unit tests. [#4873](https://github.com/gogf/gf/pull/4873) (@hailaz)
+- `util/gconv`: preserve timezone when converting typed time values. [#4845](https://github.com/gogf/gf/pull/4845) (@hailaz)
+- `util/grand`: keep the closed duration interval. [#4915](https://github.com/gogf/gf/pull/4915) (@salapenar-max)
+- `util/gvalid`: measure a container by its element count in length rules. [#4865](https://github.com/gogf/gf/pull/4865) (@jiang-bx)
+
+---
+
+## Performance
+
+- `internal/instance`, `i18n/gi18n`, `os/gcfg`, `database/gdb`: check the cached instance with a reading lock. [#4902](https://github.com/gogf/gf/pull/4902) (@LanceAdd)
+- `net/ghttp`: skip unused request tag handling. [#4889](https://github.com/gogf/gf/pull/4889) (@LanceAdd)
+- `util/gvalid`: speed up struct validation. [#4886](https://github.com/gogf/gf/pull/4886) (@LanceAdd)
+
+## Refactor
+
+- Use constants across multiple modules. [#4931](https://github.com/gogf/gf/pull/4931) (@LanceAdd)
+- `net/gclient`: split `prepareRequest` into focused helper functions. [#4890](https://github.com/gogf/gf/pull/4890) (@LanceAdd)
+
+## Tests
+
+- Expanded test coverage to the `MySQL` baseline for several drivers: `oceanbase`. [#4894](https://github.com/gogf/gf/pull/4894), `sqlite`. [#4892](https://github.com/gogf/gf/pull/4892) (`+2` driver fixes), `sqlitecgo`. [#4897](https://github.com/gogf/gf/pull/4897) (`+3` driver fixes), `tidb`. [#4893](https://github.com/gogf/gf/pull/4893) (@lingcoder)
+- `sqlite` test detail fixes: take the colon of the path from the drive letter on Windows. [#4885](https://github.com/gogf/gf/pull/4885); assert `Test_DB_Ctx` timeout via the context instead of the error text. [#4918](https://github.com/gogf/gf/pull/4918) (@lingcoder)
+
+---
+
+## New Contributors
+
+Thanks to the following contributors for their first commit to `GoFrame` (ordered by their first `PR`):
+
+[@z312193608](https://github.com/z312193608) ([#4875](https://github.com/gogf/gf/pull/4875)), [@yuyinw](https://github.com/yuyinw) ([#4828](https://github.com/gogf/gf/pull/4828)), [@allenflux](https://github.com/allenflux) ([#4905](https://github.com/gogf/gf/pull/4905)), [@014-code](https://github.com/014-code) ([#4904](https://github.com/gogf/gf/pull/4904)), [@taekop](https://github.com/taekop) ([#4907](https://github.com/gogf/gf/pull/4907)), [@yangfei1024](https://github.com/yangfei1024) ([#4864](https://github.com/gogf/gf/pull/4864)), [@salapenar-max](https://github.com/salapenar-max) ([#4915](https://github.com/gogf/gf/pull/4915)), [@xuanwolei](https://github.com/xuanwolei) ([#4922](https://github.com/gogf/gf/pull/4922)), [@LuisFigueroaG](https://github.com/LuisFigueroaG) ([#4917](https://github.com/gogf/gf/pull/4917)), [@somaz94](https://github.com/somaz94) ([#4927](https://github.com/gogf/gf/pull/4927)), [@sean0407](https://github.com/sean0407) ([#4919](https://github.com/gogf/gf/pull/4919)), [@ShryukGrandhi](https://github.com/ShryukGrandhi) ([#4938](https://github.com/gogf/gf/pull/4938)).
+
+Thanks also to the other authors of fixes and features in this release: @gqcn, @LanceAdd, @hailaz, @lingcoder, @jiang-bx.
+
+---
+
+## Upgrade Guide
+
+```bash
+go get -u github.com/gogf/gf/v2@v2.10.4
+```
+
+Please upgrade the `CLI` to the corresponding version as well. If you use any of the following features, it is recommended to verify them first:
+
+- `JSON` array request bodies and the `body:"*"` tag
+- Dameng, `GaussDB`, `Oracle`, `MSSQL`, `PgSQL`, `SQLite`, and `ClickHouse` drivers
+- `ORM` type mapping and default transaction propagation
+- HTTP route priority and repeated query parameter binding
+- `os/gcfg` file watchers and `os/gsession` snapshots
+
+Questions and discussion: [https://github.com/gogf/gf/issues](https://github.com/gogf/gf/issues)
+
+Welcome to `Star`, file `Issues`, and submit `PR`s. `GoFrame` makes Go development easier.
+
+================================================================================
+TITLE: v2.10.3 2026-08-26
+URL: https://goframe.org/en/release/v2.10.3
+MARKDOWN: https://goframe.org/en/release/v2.10.3.md
+CATEGORY: Release Notes / v2.10.x
+PUBLISHED: 2026-11-20
+UPDATED: 2026-11-20
+KEYWORDS: GoFrame, v2.10.3, Version Release, DM Database, MSSQL UUID, goroutine pool, red-black tree, loong64, Bug Fixes
+================================================================================
+
+## GoFrame v2.10.3 Released: DM DAO Generation, MSSQL UUID, Dynamic Pool Resizing, Red-Black Tree Node Popping and loong64 Support
+
+`GoFrame v2.10.3` has been released. This version mainly focuses on bug fixes, while adding several practical capabilities: DM `DAO` generation, `MSSQL UUID`, dynamic goroutine pool resizing, red-black tree node popping, and `loong64` architecture support.
+
+Full changelog: [https://github.com/gogf/gf/releases/tag/v2.10.3](https://github.com/gogf/gf/releases/tag/v2.10.3)
+
+Code diff: [https://github.com/gogf/gf/compare/v2.10.2...v2.10.3](https://github.com/gogf/gf/compare/v2.10.2...v2.10.3)
+
+---
+
+## New Features
+
+### CLI: `gf gen dao` supports Dameng database
+
+`gf gen dao` now supports Dameng (`DM`). Dameng projects can generate `DAO` directly, with no need for manual coding or third-party adapters.
+
+### MSSQL: `uniqueidentifier` maps to `uuid.UUID`
+
+`MSSQL`'s `uniqueidentifier` is now mapped to `uuid.UUID`, providing a more accurate type and making `UUID` handling easier on the business side.
+
+### Goroutine pool: dynamic limit / cap adjustment
+
+`os/grpool` supports adjusting the concurrency limit and capacity at runtime, so you don't need to rebuild the whole pool when traffic fluctuates.
+
+### Red-black tree: pop left / right nodes
+
+`container/gtree` adds the ability to pop the leftmost and rightmost nodes, useful for fetching extremes in order or consuming nodes like a queue.
+
+### Architecture: loong64 support
+
+To support `loong64`, `go-sqlite` and `modernc.org/libc` have been upgraded, so related capabilities work properly on Loongson platforms.
+
+---
+
+## Bug Fixes
+
+### HTTP server `net/ghttp`
+
+- **TLS `GetCertificate` callback was overwritten**: custom certificate selection logic now works as expected.
+- **Invalid JSON body now reports an error explicitly**: parse failures are no longer silently swallowed.
+- **Route cache polluted by HTTP method casing**: method names are normalized to uppercase before lookup, so `get` and `GET` no longer hit different caches.
+- **Route lookup cache uses a case-preserving key**: paired with the previous fix, making cache hits more stable.
+- **Windows web management restart stopped but never started**: the service is now actually brought back up after a restart.
+
+### HTTP client `gclient`
+
+Added timeout configuration methods and optimized client initialization, making timeout control more straightforward.
+
+### OpenAPI `net/goai`
+
+- Object-typed query parameters now include `style=deepObject` and `explode=true`, keeping docs consistent with actual parameter passing for nested objects.
+- Fixed a nil pointer when array elements with `enum` are of type `interface`.
+
+### Validation `util/gvalid`
+
+The date rule now rejects invalid formats (such as `Y-MMMM`) and invalid dates (such as `2026-13-33`) instead of treating them as valid.
+
+### Type conversion `util/gconv`
+
+- Added support for array-based unmarshalling.
+- Correctly unwraps `reflect.Value` and supports slices of pointer elements.
+
+### Configuration `os/gcfg`
+
+`GetWithEnv` now normalizes the config pattern, making environment-variable overrides more reliable.
+
+### Logging `os/glog`
+
+`JsonHandler` now outputs flat `JSON`, making it easy to write directly to `Elasticsearch`.
+
+### Hashing `encoding/ghash`
+
+`PJW64` is now calculated at 64-bit width, so the result matches the algorithm definition.
+
+### Container `container/gmap`
+
+`KVMap` and `ListKVMap` now provide a `WithError` method, so an error is available when value retrieval fails.
+
+### ORM `database/gdb`
+
+An interrupted row iteration is no longer treated as successful, avoiding silent data loss with a false "everything is fine" result.
+
+### Nacos
+
+Switched to an upstream commit that fixes a data race in `RpcClient`, improving concurrency stability.
+
+### CLI `cmd/gf`
+
+Generated service files now include missing pointers, so the generated code compiles and runs directly.
+
+---
+
+## Tests
+
+- Expanded `contrib/drivers/pgsql` test coverage to the `MySQL/MariaDB` baseline, with 3 accompanying framework fixes. [#4763](https://github.com/gogf/gf/pull/4763) (@lingcoder)
+- Expanded `gaussdb` driver test coverage to the `MySQL/PgSQL` baseline, with 8 accompanying driver fixes. [#4840](https://github.com/gogf/gf/pull/4840) (@lingcoder)
+
+---
+
+## New Contributors
+
+Thanks to the following contributors for their first commit to `GoFrame`:
+
+- [@cashtang](https://github.com/cashtang): TLS certificate callback
+- [@puneetdixit200](https://github.com/puneetdixit200): JSON body error reporting
+- [@NickWilde18](https://github.com/NickWilde18): MSSQL UUID
+- [@waterWang](https://github.com/waterWang): route method normalization
+- [@webguosai](https://github.com/webguosai): config pattern normalization
+- [@guoxing-li](https://github.com/guoxing-li): PJW64
+- [@ErzerLP](https://github.com/ErzerLP): gconv array unmarshal
+- [@lonevle](https://github.com/lonevle): Windows restart
+- [@lijunting2020](https://github.com/lijunting2020): loong64
+- [@jiang-bx](https://github.com/jiang-bx): gdb row iteration interruption
+
+Thanks also to the other authors of fixes and features in this release: [@hailaz](https://github.com/hailaz), [@UncleChair](https://github.com/UncleChair), [@cococolanosugar](https://github.com/cococolanosugar), [@LanceAdd](https://github.com/LanceAdd), [@yangyanqing](https://github.com/yangyanqing), [@joy999](https://github.com/joy999), [@lingcoder](https://github.com/lingcoder).
+
+---
+
+## Upgrade Guide
+
+```bash
+go get -u github.com/gogf/gf/v2@v2.10.3
+```
+
+Please upgrade the `CLI` to the corresponding version as well. If you use any of the following features, it is recommended to verify them first:
+
+- HTTP routing (especially method casing and the TLS certificate callback)
+- JSON request body error handling
+- Date validation
+- `gconv` conversion
+- `gdb` scanning / iteration
+- Process restart on `Windows`
+- Dameng `gen dao`, `MSSQL UUID`, and `grpool` dynamic limiting
+
+Questions and discussion: [https://github.com/gogf/gf/issues](https://github.com/gogf/gf/issues)
+
+Welcome to `Star`, file `Issues`, and submit `PR`s. `GoFrame` makes Go development easier.
+
+================================================================================
+TITLE: v2.10.2 2026-05-14
+URL: https://goframe.org/en/release/v2.10.2
+MARKDOWN: https://goframe.org/en/release/v2.10.2.md
+CATEGORY: Release Notes / v2.10.x
+PUBLISHED: 2026-11-20
+UPDATED: 2026-11-20
+KEYWORDS: GoFrame, v2.10.2, Version Release, CLI, Code Structure, Bug Fixes
+================================================================================
+
+## GoFrame v2.10.2 Released: CLI Version Update and cmd/gf Code Structure Refactor
+
+`GoFrame v2.10.2` has been released. This is a small release that updates the `gf CLI` to `v2.10.1` and refactors the `cmd/gf` code structure for better readability.
+
+Full changelog: [https://github.com/gogf/gf/releases/tag/v2.10.2](https://github.com/gogf/gf/releases/tag/v2.10.2)
+
+Code diff: [https://github.com/gogf/gf/compare/v2.10.1...v2.10.2](https://github.com/gogf/gf/compare/v2.10.1...v2.10.2)
+
+---
+
+## Bug Fixes
+
+- Update the `gf CLI` to `v2.10.1`. [#4770](https://github.com/gogf/gf/pull/4770) (@github-actions[bot])
+
+## Refactor
+
+- `cmd/gf`: improve code structure for readability and maintainability. [#4771](https://github.com/gogf/gf/pull/4771) (@hailaz)
+
+---
+
+## Upgrade Guide
+
+```bash
+go get -u github.com/gogf/gf/v2@v2.10.2
+```
+
+Please upgrade the `CLI` to the corresponding version as well.
+
+Questions and discussion: [https://github.com/gogf/gf/issues](https://github.com/gogf/gf/issues)
+
+Welcome to `Star`, file `Issues`, and submit `PR`s. `GoFrame` makes Go development easier.
+
+================================================================================
+TITLE: v2.10.1 2026-05-14
+URL: https://goframe.org/en/release/v2.10.1
+MARKDOWN: https://goframe.org/en/release/v2.10.1.md
+CATEGORY: Release Notes / v2.10.x
+PUBLISHED: 2026-11-20
+UPDATED: 2026-11-20
+KEYWORDS: GoFrame, v2.10.1, Version Release, i18n, GetEffective, SHA512, etcd, PgSQL, bytea, Test Coverage, Bug Fixes
+================================================================================
+
+## GoFrame v2.10.1 Released: Automatic i18n Loading, Config GetEffective, SHA512 and Database Fixes
+
+`GoFrame v2.10.1` has been released. This version adds automatic `i18n` file decoding and loading by extension, the config `GetEffective` method and `SHA512` hashing, fixes issues in the `etcd` registry, `ORM` and `PgSQL` driver, and greatly expands test coverage for the `MySQL`, `MariaDB`, `PgSQL`, and `GaussDB` drivers.
+
+Full changelog: [https://github.com/gogf/gf/releases/tag/v2.10.1](https://github.com/gogf/gf/releases/tag/v2.10.1)
+
+Code diff: [https://github.com/gogf/gf/compare/v2.10.0...v2.10.1](https://github.com/gogf/gf/compare/v2.10.0...v2.10.1)
+
+---
+
+## New Features
+
+### i18n `i18n/gi18n`
+
+- Automatically detect the file extension and decode/load `i18n` file contents. [#4662](https://github.com/gogf/gf/pull/4662) (@The-night-elves)
+
+### Configuration `os/gcfg`
+
+- Added the `GetEffective` method, retrieving values by the standard config priority. [#4673](https://github.com/gogf/gf/pull/4673) (@lingcoder)
+
+### Crypto `gcrypto/gsha512`
+
+- Added a `SHA512` hash implementation. [#4667](https://github.com/gogf/gf/pull/4667) (@yuluo-yx)
+
+### CLI `cmd/gf`
+
+- `gen dao` added the `fileNameCase` option and AI coding content. [#4764](https://github.com/gogf/gf/pull/4764) (@gqcn)
+
+---
+
+## Bug Fixes
+
+### Registry `contrib/registry`
+
+- `etcd`: `etcd.NewWithClient()` no longer lacks `DialTimeout`. [#4670](https://github.com/gogf/gf/pull/4670) (@shengdoushi)
+- `etcd`: `doKeepAlive` no longer fails to exit after the client context is done. [#4669](https://github.com/gogf/gf/pull/4669) (@yuluo-yx)
+
+### ORM `database/gdb`
+
+- Handle empty strings gracefully in `Fields()`. [#4700](https://github.com/gogf/gf/pull/4700) (@lingcoder)
+- Treat negative `Limit` / `Page` / `Offset` values as zero. [#4702](https://github.com/gogf/gf/pull/4702) (@lingcoder)
+- `AllAndCount` / `ScanAndCount` use `COUNT(1)` when the field count is greater than 1, even if `useFieldForCount` is true. [#4701](https://github.com/gogf/gf/pull/4701) (@lingcoder)
+- Strip quote characters from the schema in `Model.TableFields`. [#4730](https://github.com/gogf/gf/pull/4730) (@lingcoder)
+
+### Other Modules
+
+- `os/gstructs`: strip tag options in `TagPriorityName` to avoid field name pollution. [#4681](https://github.com/gogf/gf/pull/4681) (@lingcoder)
+- `contrib/drivers/pgsql`: preserve `bytea` data integrity on read and write. [#4678](https://github.com/gogf/gf/pull/4678) (@lingcoder)
+- `contrib/drivers/mysql`: use an unreachable port for the `nodeInvalid` test config. [#4726](https://github.com/gogf/gf/pull/4726) (@lingcoder)
+- Guard `os.Args` access for WASM builds to avoid a panic. [#4762](https://github.com/gogf/gf/pull/4762) (@gqcn)
+
+---
+
+## Refactor & Chore
+
+- Clean up the `Makefile` and remove unnecessary scripts. [#4684](https://github.com/gogf/gf/pull/4684) (@gqcn)
+- Add `DeepWiki` badges to the `README`. [#4661](https://github.com/gogf/gf/pull/4661) (@hailaz)
+
+## Tests
+
+- `gaussdb`: added builder, subquery, join and struct tests. [#4688](https://github.com/gogf/gf/pull/4688); added union, DO and raw where tests. [#4687](https://github.com/gogf/gf/pull/4687); added transaction, where, hook and ctx tests. [#4685](https://github.com/gogf/gf/pull/4685); added soft time, with, scanlist, union and do tests. [#4686](https://github.com/gogf/gf/pull/4686) (@lingcoder)
+- `pgsql`: added `Builder`/`Subquery`/`Join`/`Struct` tests. [#4680](https://github.com/gogf/gf/pull/4680); added `Union`/`DO`/raw where tests. [#4679](https://github.com/gogf/gf/pull/4679); added transaction, where, hook and ctx tests. [#4675](https://github.com/gogf/gf/pull/4675); added `SoftTime`/`With`/`ScanList` tests. [#4676](https://github.com/gogf/gf/pull/4676) (@lingcoder)
+- `mysql`: added `Lock`/`Omit`/`Cache`/`Batch` tests. [#4706](https://github.com/gogf/gf/pull/4706); added concurrent/Hook/Ctx tests. [#4708](https://github.com/gogf/gf/pull/4708); added MySQL-specific feature tests. [#4709](https://github.com/gogf/gf/pull/4709); enhanced complex query tests. [#4707](https://github.com/gogf/gf/pull/4707); enhanced data type tests. [#4705](https://github.com/gogf/gf/pull/4705); enhanced transaction tests. [#4704](https://github.com/gogf/gf/pull/4704); added pagination and error handling tests. [#4703](https://github.com/gogf/gf/pull/4703) (@lingcoder)
+- `mariadb`: added pagination, error, concurrent, raw type and sharding tests. [#4723](https://github.com/gogf/gf/pull/4723); added builder, struct, join, batch, cache and omit tests. [#4722](https://github.com/gogf/gf/pull/4722); added softtime, with, scanlist, union and do tests. [#4721](https://github.com/gogf/gf/pull/4721); added transaction, where, hook and ctx tests. [#4720](https://github.com/gogf/gf/pull/4720); added infrastructure, core and model tests. [#4719](https://github.com/gogf/gf/pull/4719); added layer-3 features and issue regression tests. [#4724](https://github.com/gogf/gf/pull/4724) (@lingcoder)
+
+---
+
+## New Contributors
+
+Thanks to [@shengdoushi](https://github.com/shengdoushi) for their first commit to `GoFrame` ([#4670](https://github.com/gogf/gf/pull/4670)).
+
+Thanks also to the other authors of fixes and features in this release: @The-night-elves, @lingcoder, @yuluo-yx, @gqcn, @hailaz.
+
+---
+
+## Upgrade Guide
+
+```bash
+go get -u github.com/gogf/gf/v2@v2.10.1
+```
+
+Please upgrade the `CLI` to the corresponding version as well. If you use any of the following features, it is recommended to verify them first:
+
+- `i18n` file loading and `os/gcfg`'s `GetEffective`
+- `gcrypto/gsha512` hashing
+- `etcd` registry
+- `ORM`'s `Fields()`, `Limit`/`Page`/`Offset`, and `AllAndCount`/`ScanAndCount`
+- `PgSQL`'s `bytea` read/write
+
+Questions and discussion: [https://github.com/gogf/gf/issues](https://github.com/gogf/gf/issues)
+
+Welcome to `Star`, file `Issues`, and submit `PR`s. `GoFrame` makes Go development easier.
+
+================================================================================
 TITLE: v2.9 2025-03-18
 URL: https://goframe.org/en/release/v2.9.0
 MARKDOWN: https://goframe.org/en/release/v2.9.0.md
@@ -13611,979 +14757,6 @@ Github ChangeLog: [https://github.com/gogf/gf/releases/tag/v2.2.0](https://githu
 2. Added `clear` parameter to automatically clean up interface code and files not corresponding to `logic`.
 3. Various other detail improvements.
 3. Improved `run` command by adding custom program run parameters.
-
-================================================================================
-TITLE: v2.1 2022-06-22
-URL: https://goframe.org/en/release/v2.1.0
-MARKDOWN: https://goframe.org/en/release/v2.1.0.md
-CATEGORY: Release Notes
-PUBLISHED: 2024-11-24
-UPDATED: 2025-12-09
-KEYWORDS: GoFrame, Version Update, Feature Improvement, Bug Fix, Database Component, Service Registration, Load Balancing, Network Component, System Component, Encoding Support
-================================================================================
-
-Hello everyone, the `v2.1` release includes some business-related function features, improvements, and bug fixes. It's recommended to upgrade.
-
-Video Introduction: [2022-06-22 GoFrame v2.1 Features & Q&A](../share/2022-06-22)
-
-## New Features
-
-1. The development tool introduces the `gen service` command, supporting automated generation of `service` interface code and implementation injection based on the `logic` layer code: [Service Generating](https://goframe.org/en/docs/cli/gen-service)
-2. Database Features:
-1. Added `WhereBuilder` feature for more flexible `SQL` condition statement combinations: [Model Query - Where](https://goframe.org/en/docs/core/gdb-chaining-query-where)
-2. Added `Hook` feature for custom hook event handling: [ORM Model - Hook](https://goframe.org/en/docs/core/gdb-chaining-hook)
-3. The framework adds a `DeepCopy` feature for deep copying of types:
-1. Added `gutil.Copy` method for deep copying specified content.
-2. Generic types add a `Copy` method for deep copying their own content.
-3. Some data types of the framework now support the deep copy feature, such as basic container types like `gvar, garray, gmap`.
-
-## Major Improvements
-
-### Community Components
-
-**ORM Driver Implementation**
-
-1. Added `drivers/clickhouse` for hooking `clickhouse` to the `goframe ORM` component.
-2. Complete unit tests for `clickhouse/mssql/pgsql/sqlite/oracle` components.
-3. Moved the `mysql` driver from the main library to the community module to facilitate decoupling from the main library. Therefore, from subsequent versions, developers need to manually import driver dependencies: [https://github.com/gogf/gf/tree/master/contrib/drivers](https://github.com/gogf/gf/tree/master/contrib/drivers)
-
-**Registration Discovery Implementation**
-
-1. Added `polaris` North Star service registration interface implementation: [https://github.com/gogf/gf/tree/master/contrib/registry/polaris](https://github.com/gogf/gf/tree/master/contrib/registry/polaris)
-2. Improved the `etcd` service registration discovery interface implementation component: [https://github.com/gogf/gf/tree/master/contrib/registry/etcd](https://github.com/gogf/gf/tree/master/contrib/registry/etcd)
-
-### Registration Discovery
-
-1. Improved the `Service` implementation object to an interface definition and provided a default `Service` implementation for improved extensibility and usability.
-2. Improved `HTTP/GRPC Client&Server` interface implementations.
-
-### Load Balancing
-
-1. Improved the `Node` interface definition and added the `Nodes` interface definition.
-2. Fixed the load balancing issue under the `HTTP Client`.
-
-### Network Components
-
-1. `gclient`
-1. Improved service discovery implementation logic.
-2. Fixed client shutdown error causing connection pool reuse issues.
-2. `ghttp`
-1. Improved `Request.GetUrl` method details for `URL Schema`.
-2. Parameter reception supports automatic receipt of `UploadFile` attributes.
-3. Added custom UI guidance documentation for interface documentation: [API Document - Custom UI](https://goframe.org/en/docs/web/api-document-swagger-ui)
-4. Changed the default external `JS CDN` dependency for interface documentation to `unpkg.com`.
-5. Improved service registration implementation logic.
-6. Improved internal detail implementation logic.
-7. Fixed the parameter empty judgment issue.
-3. `goai`
-1. Improved adherence to the `OpenAPIV3` protocol implementation.
-2. Supports all custom tags starting with `x-`, automatically adding them to the `OpenAPIV3` results.
-3. The component moved from the `protocol` category to the `net` category, changing the `import` path.
-
-### System Components
-
-1. `gcfg`
-1. The default file system interface implements support for the `property` file format.
-2. `gcmd`
-1. Parameter parsing adds `CaseSensitive` configuration, default parsing is case-insensitive, especially affecting structured parameter reception: [Command - Structure](https://goframe.org/en/docs/core/gcmd-struct)
-2. Added cross-process link tracking feature: [Command - Tracing](https://goframe.org/en/docs/core/gcmd-tracing)
-3. `glog`
-1. Added a global `Handler` setting function, allowing developers to globally customize handling of all logs of the `glog` component, such as globally outputting in the `JSON` file format: [Logging - Handler](https://goframe.org/en/docs/core/glog-handler)
-2. Added the default `JSON` format `Handler` for developers to use: [Logging - Handler](https://goframe.org/en/docs/core/glog-handler)
-4. `gsession`
-1. Resolved excessive memory usage issues caused by too many user accesses.
-5. `gproc`
-1. Added cross-process link tracking feature: [Process - Tracing](https://goframe.org/en/docs/components/os-gproc-tracing)
-
-### Container Components
-
-1. `garray`
-1. Improved the `Unique` method performance, added `DeepCopy` interface implementation.
-2. `glist`
-1. Added `DeepCopy` interface implementation.
-3. `gmap`
-1. Added `DeepCopy` interface implementation.
-4. `gset`
-1. Added `DeepCopy` interface implementation.
-5. `gtype`
-1. Added `DeepCopy` interface implementation.
-6. `gvar`
-1. Added `Copy` method for deep copying the current generic object.
-2. Added `DeepCopy` interface implementation.
-
-### Database Components
-
-1. `gdb`
-1. Added `WhereBuilder` feature for more flexible `SQL` condition statement combinations: [Model Query - Where](https://goframe.org/en/docs/core/gdb-chaining-query-where)
-2. Added `HOOK` feature for custom hook event handling: [ORM Model - Hook](https://goframe.org/en/docs/core/gdb-chaining-hook)
-3. Improved the logic of data conversion processing before submitting to the underlying `driver`.
-4. Moved the `mysql` driver from the main library to the community module to facilitate decoupling from the main library. Therefore, from subsequent versions, developers need to manually import driver dependencies: [https://github.com/gogf/gf/tree/master/contrib/drivers](https://github.com/gogf/gf/tree/master/contrib/drivers)
-
-### Encoding Components
-
-1. `gproperty`
-1. Added `gproperty` component for parsing `Java Property` format files.
-2. `gjson`
-1. Added support for encoding, decoding, and manipulating `property` file format data: [General Codec](https://goframe.org/en/docs/components/encoding-gjson)
-2. Fixed the issue of precision loss when reading large integers.
-
-### Text Processing
-
-1. `gstr`
-1. Improved `WordWrap` method to be more friendly with `Unicode`, especially Chinese line breaks.
-2. Fixed the issue where `RepliceI` ignoring case string replacement in certain scenarios.
-
-### Error Handling
-
-1. `gerror`
-1. Added `Unwrap` method (same as `Next` method) to support the new `Golang` version `Unwrap` error interface.
-2. Added `Equal` method for comparing whether two errors are equal: [Error Handling - Comparison](https://goframe.org/en/docs/core/gerror-comparison)
-3. Added `Is` method to support the new `Golang` version `Is` error interface: [Error Handling - Comparison](https://goframe.org/en/docs/core/gerror-comparison)
-
-### Utility Methods
-
-1. `gconv`
-1. Removed support for octal strings when converting integers.
-2. Improved internal implementation logic for readability and maintainability.
-2. `gutil`
-1. Added `gutil.Copy` method for deep copying specified content.
-2. Improved `gutil.Dump` method.
-
-## Development Tools
-
-Compared to the stable code components of the main library, CLI development tools have some incompatible updates in recent versions. Please pay attention to release records during upgrades; details are available in the source code adjustments.
-
-1. Improved `build` command, supporting specifying the generation directory of `pack` code files, with some parameter adjustments.
-2. Improved `docker` command, supporting multiple `docker tag` renaming and automatic repository pushing.
-3. Improved `gen dao` command, supporting custom `dao/do/entity` code generation directory, no longer forced to generate in the `service/internal` directory: [Dao/Do/Entity Generating](https://goframe.org/en/docs/cli/gen-dao)
-4. Added `gen service` command, supporting automated generation of `service` interface code based on `logic` layer code: [Service Generating](https://goframe.org/en/docs/cli/gen-service)
-5. Fixed issues with the `run` command's custom program startup parameters, `gofmt/goimports` program path containing spaces.
-
-## Incompatibilities
-
-1. Moved the `mysql` driver from the main library to the community module to facilitate decoupling from the main library. Therefore, from subsequent versions, developers need to manually import driver dependencies: [https://github.com/gogf/gf/tree/master/contrib/drivers](https://github.com/gogf/gf/tree/master/contrib/drivers)
-2. The `ghttp.Response.WriteJson/Xml` methods no longer return `error`. Adjust according to the compilation error.
-3. The `goai` component moved from the `protocol` category to the `net` category, changing the `import` path. Adjust according to the compilation error.
-4. Database `ORM` operations with `gtime.Time` type parameters will automatically convert them to `time.Time` type before submission to the underlying database `driver` to solve the precision loss issue. This means that `gtime.Time` type parameters are also affected by the database configuration's timezone parameters. For details, see: [ORM - Timezone](https://goframe.org/en/docs/core/gdb-timezone)
-
-================================================================================
-TITLE: v2.0 2022-03-09
-URL: https://goframe.org/en/release/v2.0.0
-MARKDOWN: https://goframe.org/en/release/v2.0.0.md
-CATEGORY: Release Notes
-PUBLISHED: 2024-11-24
-UPDATED: 2024-12-17
-KEYWORDS: GoFrame, GoFrame Framework, v2.0 Release, Full Link Tracing, ORM Improvements, Component Interfacing, New Features, Development Efficiency, Error Stack, Interface Design
-================================================================================
-
-Hello everyone! The much-anticipated `GoFrame v2` version has finally been released! This version includes a large number of improvements and new features, as well as some groundbreaking functionalities.
-
-From last summer to this spring, we have worked hard all the way, and we hope everyone is satisfied.
-
-Thanks to all community partners for their contributions and support from community friends!
-
-In the new year, we continue to stay grounded, never forgetting our original intention!
-
-Upgrade Guide: [Happily Upgrade from v1 to v2](https://goframe.org/en/docs/other/happy-upgrading-from-v1-to-v2)
-
-## 1. Important Features
-
-### 1. New Engineering Design
-
-- More rigorous and standardized
-- Standardization of naming style
-- Standardization of pointers and value passing parameters
-- Further simplified, improving development efficiency
-- New version development tools support the accurate implementation of engineering specifications
-- `Entity/DAO/DO` features
-- Interface-oriented design
-- More detailed introduction: [Engineering Design 🔥](https://goframe.org/en/docs/design/project)
-
-### 2. Full Link Tracing Features
-
-- Observability further: bold foresight and determination
-- The framework enables `OpenTelemetry` features by default
-- The framework creates `TraceID` by default, according to `OpenTelemetry` generation standards
-- All core components of the framework support link tracing information transmission
-- The logging component supports printing link information
-- More detailed introduction: [OpenTelemetry Tracing](https://goframe.org/en/docs/design/tracing)
-
-### 3. Standardized Route Registration Features
-
-- Standardized API structured programming design
-- Standardized API interface method parameter style definition
-- Simplified route registration and maintenance
-- Unified interface return data format design
-- Automatic API parameter object reception and validation
-- Automatically generates interface documentation based on the standard `OpenAPIv3` protocol
-- Automatically generates `SwaggerUI` page
-- More detailed introduction: [Standard Router](https://goframe.org/en/docs/web/router-registering-strict-router)
-
-### 4. Full Error Stack Feature
-
-- A major decision made at the framework level
-- **All** framework component errors support error stacks
-- Detailed introduction: [Error Stack](https://goframe.org/en/docs/design/error-stack)
-
-### 5. New Error Code Feature
-
-- Uses interface design, highly extensible
-- Provides selectable common error codes
-- Core component base layer of the framework has enhanced error code support, e.g., identifying if `DB` execution error through error code in `error`
-- More detailed introduction: [Error Handling - Error Code](https://goframe.org/en/docs/core/gerror-code)
-
-### 6. Component Interface Design
-
-- Top-down unified interface design
-- Core components all use interface design
-- Higher extensibility and customizability
-- More detailed introduction: [Interface and Generic](https://goframe.org/en/docs/design/interface-generic)
-
-### 7. Support for Generic Framework
-
-- What is the framework `gvar` generic?
-- Extensive use of `gvar` generic in core components of the framework
-- The significant value of `gvar` generic in the framework
-- Why it is not recommended to use generics in top-level business
-- More detailed introduction: [Interface and Generic](https://goframe.org/en/docs/design/interface-generic)
-
-### 8. Plenty of ORM Improvements
-
-- Detailed introduction: [Database ORM🔥](https://goframe.org/en/docs/core/gdb)
-
-### 9. Other Important Improvements
-
-#### 1) Logging Component `Handler` Feature
-
-- Middleware design
-- Supports multiple `Handler` processing
-- Provides more flexible and powerful support for developer-defined log processing
-- More detailed introduction: [Logging - Handler](https://goframe.org/en/docs/core/glog-handler)
-
-#### 2) Logging Component Color Printing
-
-- Default color printing output in terminal
-- Different colors for different levels by default, configurable
-- Output to file/custom `Writer` default off, can be turned on via configuration
-- More detailed introduction: [Logging - Color Printing](https://goframe.org/en/docs/core/glog-color)
-
-#### 4) Improved Debug Mode Introduction
-
-- More detailed introduction: [Debug Mode](https://goframe.org/en/docs/core/debugging)
-
-## 2. Function Improvements
-
-### 1. Data Components
-
-1. `/database/gdb`
-1. Deprecated `Table` method, unified use of `Model` method to create `Model` object.
-2. Deprecated `Struct/Structs` methods in `Model`, unified use of `Scan` method to execute query results conversion to `Struct` object/objects array: [Model Query - Scan](https://goframe.org/en/docs/core/gdb-chaining-query-scan)
-3. Deprecated `BatchInsert/BatchReplace/BatchSave` methods, unified use of `Insert/Replace/Save` methods for implementation, internally auto-recognizing parameter type to decide single or batch write: [ORM Model - Insert/Save](https://goframe.org/en/docs/core/gdb-chaining-insert-save)
-4. Added `DoFilter` interface method for custom filtering of `SQL&Args` before `ORM` submits to underlying `driver`: [ORM Interface - Callback](https://goframe.org/en/docs/core/gdb-interface-callback)
-5. Added `DoCommit` interface method for custom processing before `ORM` submits `SQL&Args` to underlying `driver`
-6. Added `ConvertDataForRecord` interface method for customized data conversion handling. [ORM Interface - Callback](https://goframe.org/en/docs/core/gdb-interface-callback)
-7. Added `Raw` method to build `Model` object through raw `SQL` statement, followed by using `Model` chaining operations and features: [ORM Model - Model](https://goframe.org/en/docs/core/gdb-chaining-model)
-8. Added `Handler` feature for customized `Model` object modification and returning new `Model` object, allowing easy reuse of common logic: [ORM Model - Handler](https://goframe.org/en/docs/core/gdb-chaining-handler)
-9. Added `Union/UnionAll` feature for merging results of multiple `SQL/Model` queries: [Model Query - Union/UnionAll](https://goframe.org/en/docs/core/gdb-chaining-query-union)
-10. Added `With` feature for condition query and sort statement configuration support: [Model Association - With](https://goframe.org/en/docs/core/gdb-chaining-relation-with)
-11. Added `OnDuplicate/OnDuplicateEx` methods for specifying update/do-not-update field of `Save` methods: [ORM Model - Insert/Save](https://goframe.org/en/docs/core/gdb-chaining-insert-save)
-12. Added `Wheref/WhereOrf` methods for condition passing with formatted string statement: [Model Query - Where](https://goframe.org/en/docs/core/gdb-chaining-query-where)
-13. Added `WhereLT/WhereLTE/WhereGT/WhereGTE` and `WhereOrLT/WhereOrLTE/WhereOrGT/WhereOrGTE` methods for adding common comparison conditions to ORM.
-14. Added `WherePrefix/WhereOrPrefix` methods for adding table prefixes to condition fields, commonly used in association queries
-15. Added `FieldsPrefix/FieldsExPrefix` methods for adding custom table prefix to query fields, commonly used in association queries
-16. Added `FieldsCount/FieldsSum/FieldsMin/FieldsMax/FieldsAvg` methods for adding common unified query conditions
-17. Added `LeftJoinOnField/RightJoinOnField/InnerJoinOnField` methods for convenient association with tables having the same field name
-18. Added `OmitEmptyWhere/OmitEmptyData` methods for specifically filtering empty value data in `Where` conditions and `Data`: [ORM Model - Fields Filtering](https://goframe.org/en/docs/core/gdb-chaining-fields-filtering)
-19. Added `OmitNil/OmitNilWhere/OmitNilData` methods for specifically filtering `nil` data in `Where` conditions and `Data`: [ORM Model - Fields Filtering](https://goframe.org/en/docs/core/gdb-chaining-fields-filtering)
-20. Added `TimeZone` configuration item for custom time zone conversion in database queries (currently supports `mysql/pgsql`): [ORM - Configuration](https://goframe.org/en/docs/core/gdb-config)
-21. Improved `Cache` feature, supports accurate cache parameter control
-22. Added `Close` method for manually closing database connection
-23. Removed `ORM` configuration limit of default `100` connections when custom configuration not used.
-24. Improved time maintenance feature, no longer automatically filtering `CreatedAt/UpdatedAt/DeletedAt` related parameters submitted by developers, allowing custom updates to related time fields in `ORM` operations.
-25. Improved database execution SQL log recording, added affected row count recording
-26. Interface method `HandleSqlBeforeCommit` renamed to `DoCommit`.
-27. Database method operations uniformly added `context.Context` as the first required parameter.
-28. Fixed `gdb` component `With` feature multi-level query invalid issue.
-29. Removed all deprecated methods of query result types `Record/Result`.
-30. Completed unit tests.
-31. `/database/gredis`
-32. Adopted adapter pattern, refactored the component with interface design to improve extensibility: [Redis - Interface](https://goframe.org/en/docs/components/contrib-nosql-redis-interface)
-
-33. Provided default adapter implementation based on third-party `goredis` package, added support for `Redis` cluster: [Redis - Configuration](https://goframe.org/en/docs/components/contrib-nosql-redis-config)
-34. Due to support for cluster features, configuration file format changed: [Redis - Configuration](https://goframe.org/en/docs/components/contrib-nosql-redis-config)
-
-### 2. Network Components
-
-1. `/net/ghttp`
-1. New route registration method: [Standard Router](https://goframe.org/en/docs/web/router-registering-strict-router)
-2. Default `Request` object injection into `ctx` context object, with added `RequestFromCtx/g.RequestFromCtx` methods to obtain `Request` object in `ctx`.
-3. Abstracted and encapsulated `Client` features into `gclient` component: [HTTPClient](https://goframe.org/en/docs/web/http-client)
-4. `Server` logs added support for printing `ctx` context link information and improved log format: [Link Tracing](https://wiki.goframe.org/pages/viewpage.action?pageId=7298186)
-5. Parameter acquisition returns unified use of `*gvar.Var` generic object.
-6. Deprecated direct operation methods of `HTTP Client` in `ghttp`, must create `Client` object for client access operations.
-7. Deprecated `Controller` route registration method, removed related implementation code.
-2. `/net/gtrace`
-1. Upgraded `go.opentelemetry.io/otel` to the latest official version.
-2. Improved new link tracing usage documentation: [Service Tracing](https://goframe.org/en/docs/obs/tracing)
-
-### 3. System Components
-
-1. `/os/glog`
-    1. To promote observability features and implement link tracing specifications, all log printing methods added `context.Context` parameter.
-    2. Logging component added `Handler` feature, using middleware design and supporting multiple `Handler` processing, providing more flexible and powerful support for developer-defined log processing: [Logging - Handler](https://goframe.org/en/docs/core/glog-handler)
-    3. Logging component added support for color printing of content, default color printing output in terminal, output to file/custom `Writer` default off, can be enabled via related configuration: [Logging - Color Printing](https://goframe.org/en/docs/core/glog-color)
-    4. Deprecated `Println` method.
-    5. Documentation update: [Logging](https://goframe.org/en/docs/core/glog)
-2. `/os/gres`
-    1. Added `Export` method for exporting files from resource component to local disk: [Resource - Methods](https://goframe.org/en/docs/core/gres-funcs)
-3. `/os/gfile`
-    1. Added `SizeFormat` method for getting formatted size string of specified file.
-    2. Documentation update: [File](https://goframe.org/en/docs/components/os-gfile)
-4. `/os/gcache`
-    1. Adopted adapter pattern, refactored the component with interface design to improve extensibility: [Caching - Interface](https://goframe.org/en/docs/core/gcache-interface)
-    2. Provided default cache implementation based on process memory: [Caching - In-Memory](https://goframe.org/en/docs/core/gcache-memory)
-    3. All operation methods added `context.Context` context parameter.
-    4. Parameter acquisition returns unified use of `*gvar.Var` generic object.
-    5. Added `Must*` methods for directly obtaining parameters and triggering `panic` on errors.
-5. `/os/gcfg`
-    1. Adopted adapter pattern, refactored the component with interface design to improve extensibility: [Configuration - Interface](https://goframe.org/en/docs/core/gcfg-interface)
-    2. Provided default configuration management based on file system: [Configuration](https://goframe.org/en/docs/core/gcfg)
-    3. Parameter acquisition returns unified use of `*gvar.Var` generic object.
-    4. All operation methods added `context.Context` context parameter.
-    5. Added `GetWithEnv` method, automatically reading corresponding parameters from environment variables when they cannot be found in configuration adapter: [Configuration Management - Configuration Reading](https://wiki.goframe.org/pages/viewpage.action?pageId=1114668#id-%E9%85%8D%E7%BD%AE%E7%AE%A1%E7%90%86-%E9%85%8D%E7%BD%AE%E8%AF%BB%E5%8F%96)
-    6. Added `GetWithCmd` method, automatically reading corresponding parameters from command line parameters when they cannot be found in configuration adapter: [Configuration Management - Configuration Reading](https://wiki.goframe.org/pages/viewpage.action?pageId=1114668#id-%E9%85%8D%E7%BD%AE%E7%AE%A1%E7%90%86-%E9%85%8D%E7%BD%AE%E8%AF%BB%E5%8F%96)
-    7. Added `Must*` methods for directly obtaining parameters and triggering `panic` on errors.
-    8. Configuration component usability improvement, accessing configuration component via singleton object will automatically search configuration files according to `toml/yaml/yml/json/ini/xml` file suffix: [Configuration](https://goframe.org/en/docs/core/gcfg)
-6. `/os/gcmd`
-    1. Parameter acquisition returns unified use of `*gvar.Var` generic object.
-    2. Brand new multi-level command line management method, supports automatic generation of command line usage tips: [Command - Object](https://goframe.org/en/docs/core/gcmd-command)
-    3. Added object-based command line management method, more suitable for large terminal command scenes: [Command - Structure](https://goframe.org/en/docs/core/gcmd-struct)
-7. `/os/genv`
-    1. Parameter acquisition returns unified use of `*gvar.Var` generic object.
-8. `/os/gcron`
-    1. Added `context.Context` parameter to defined scheduled task methods.
-    2. Added `context.Context` parameter to all create scheduled task methods.
-    3. Documentation update: [Cron Job](https://goframe.org/en/docs/components/os-gcron)
-9. `/os/gtime`
-    1. Deprecated `Second/Millisecond/Microsecond/Nanosecond` package methods, replaced with `Timestamp/TimestampMilli/TimestampMicro/TimestampNano` methods.
-    2. Documentation update: [Time](https://goframe.org/en/docs/components/os-gtime)
-10. `/os/gtimer`
-    1. Added `context.Context` parameter to defined timer methods.
-    2. Added `context.Context` parameter to all create timer methods.
-    3. Improved the timer task execution detection mechanism based on priority queue data structure storage, enhancing execution performance.
-    4. Documentation update: [Timer](https://goframe.org/en/docs/components/os-gtimer)
-11. `/os/grpool`
-    1. Added `context.Context` parameter to callback method definitions.
-    2. Added `context.Context` parameter to `goroutine` pool task addition methods.
-    3. Documentation update: [Coroutine Management - grpool](https://wiki.goframe.org/pages/viewpage.action?pageId=1114246)
-12. `/os/gsession`
-    1. Added `ctx` context parameter input to `gsession.Storage` interface for receiving context information and implementing complete link tracing. For rigor, added `error` return parameter: [Session](https://goframe.org/en/docs/web/session)
-    2. Parameter acquisition returns unified use of `*gvar.Var` generic object.
-13. `/os/gview`
-    1. Added `context.Context` parameter to template parsing methods.
-    2. Added `plus/minus/times/divide` arithmetic template methods.
-    3. Documentation update: [Template Engine](https://goframe.org/en/docs/core/gview)
-14. `/os/gstructs`
-    1. Opened `structs` package from `internal` of framework, named as `gstructs`, used for advanced usage of `struct` reflection operations: [Object Information](https://goframe.org/en/docs/components/os-gstructs)
-
-### 4. Error Handling
-
-1. `/errors/gerror`
-
-1. Added `Message` method for obtaining error message of specified error code.
-2. Added `CodeMessage` method for obtaining error code information of specified error.
-3. Added `NewOption` method for custom-configured error object creation, dedicated to advanced players of the framework.
-4. Added `HasStack` method to determine whether given error interface object has implemented (contains) stack information.
-5. Changed error code from integer to interface object to achieve customizability and improve extensibility, refer to `gcode` component introduction for details: [Error Code - Example](https://goframe.org/en/docs/core/gerror-code-example)
-6. Improved usability, revised `NewCode/NewCodeSkip/WrapCode/WrapCodeSkip` methods, optional `text` input parameter, default using `Message` info of corresponding error code.
-2. `/errors/gcode`
-1. Added `gcode` error code component, providing highly customizable and extensible error code management, combined with `gerror` component for powerful error handling: [Error Code - Example](https://goframe.org/en/docs/core/gerror-code-example)
-
-### 5. Other Components
-
-1. `/container/garray`
-1. Added `At` method to each array type for directly obtaining returned data at specific index position.
-2. Documentation update: [Array - Methods](https://goframe.org/en/docs/components/container-garray-funcs)
-2. `/debug/gdebug`
-1. Added `TestDataContent` method for directly obtaining file content of specified path under `testdata` directory in testing package.
-2. Documentation update: [Debugging](https://goframe.org/en/docs/components/debug-gdebug)
-3. `/encoding/gjson`
-1. Deprecated most `Get*` methods, unified use of `Get` method to obtain the content of specified `pattern`, uniformly returns `*gvar.Var` generic object, developers can use corresponding methods to easily convert to specific type variables according to business scenario.
-2. Added several `Must*` methods.
-3. Comprehensive update on usage documentation
-4. `/frame/g`
-1. Added `ModelRaw` method for conveniently creating native `SQL` based database `Model` object.
-2. Added `logger` configuration to `ORM` objects created via `/frame/g` module, auto-initialized by automatically reading configuration files: [ORM - Configuration](https://goframe.org/en/docs/core/gdb-config)
-3. Added `logger` configuration to `Server` objects created via `/frame/g` module, auto-initialized by automatically reading configuration files: [Configuration](https://goframe.org/en/docs/web/server-config)
-5. `/frame/gmvc`
-1. Deprecated `gmvc` coupled module, no further support in the future.
-6. `/util/gutil`
-1. Improved implementation of `Dump` method, no longer using `json` package to implement type printing, instead self-implemented feature for printing any type, supporting detailed data type printing: [Utility Functions](https://goframe.org/en/docs/components/util-gutil)
-2. Added `SliceToMapWithColumnAsKey` method for converting `Slice` to `Map` according to certain rules.
-7. `/utils/gvalid`
-1. Added `bail` validation rule, and `Bail` chaining method for immediately exiting validation when data validation fails and not executing subsequent validation rules.
-2. Added `datetime` validation rule for validating common date and time types, with date separator supporting only `-`, format like: `2006-01-02 12:00:00`.
-3. Removed package validation methods, unified implementation of data validation using chaining operations.
-4. All validation methods added `context.Context` parameter.
-5. Brand new, highly complete usage documentation of the data validation component: [Data Validation](https://goframe.org/en/docs/core/gvalid)
-
-For other numerous improvement details, we won't elaborate here. Interested friends can refer to the official website [goframe.org](https://wiki.goframe.org)
-
-## 3. CLI Toolchain
-
-1. Refactoring implemented with the encapsulation of the brand new `gcmd` command line object.
-2. Improved `init` command, supports `SingleRepo/MonoRepo` two repository initialization. Project initialization no longer depends on remote repository.
-3. Improved `gen dao` command, adopting the brand new `V2` engineering design, automatically generating `entity/dao/do` code files.
-4. Removed `update` command, tool updates unified through [https://github.com/gogf/gf/tree/master/cmd/gf](https://github.com/gogf/gf/tree/master/cmd/gf)
-5. Removed `get` command.
-6. All-new documentation: [CLI Tool](https://goframe.org/en/docs/cli)
-
-================================================================================
-TITLE: v2.10.5 2026-11-20
-URL: https://goframe.org/en/release/v2.10.5
-MARKDOWN: https://goframe.org/en/release/v2.10.5.md
-CATEGORY: Release Notes / v2.10.x
-PUBLISHED: 2026-11-20
-UPDATED: 2026-11-20
-KEYWORDS: GoFrame, v2.10.5, Version Release, OpenTelemetry, slog, Go 1.25, loong64, glog, gdb, ghttp, gconv, Bug Fixes, Performance
-================================================================================
-
-## GoFrame v2.10.5 Released: Go 1.25 and OpenTelemetry v1.45 Upgrades, a slog Handler, and Fixes Across ghttp, gdb, gconv and More
-
-`GoFrame v2.10.5` has been released. This version upgrades `OpenTelemetry` to `v1.45.0` and `Go` to `1.25`, adds a `slog` handler that forwards to `glog`, and fixes issues across `net/ghttp`, `database/gdb`, `util/gconv`, `os/glog`, `text/gstr`, `os/gtime`, `os/gcache`, `os/gsession`, `container/gtree`, and more. It also brings batched `ORM` relation scans and `gconv` performance improvements.
-
-Full changelog: [https://github.com/gogf/gf/releases/tag/v2.10.5](https://github.com/gogf/gf/releases/tag/v2.10.5)
-
-Code diff: [https://github.com/gogf/gf/compare/v2.10.4...v2.10.5](https://github.com/gogf/gf/compare/v2.10.4...v2.10.5)
-
----
-
-## New Features
-
-### Dependency upgrades
-
-- Upgrade `OpenTelemetry` to `v1.45.0` and `Go` to `1.25`. [#4863](https://github.com/gogf/gf/pull/4863) (@houseme)
-
-### Logging `os/glog`
-
-- Added a `slog handler` that forwards standard-library `slog` logs to `glog`. [#4986](https://github.com/gogf/gf/pull/4986) (@LanceAdd)
-
----
-
-## Bug Fixes
-
-### HTTP server `net/ghttp`
-
-- Log erroneous request duration in seconds, consistent with the access log. [#4933](https://github.com/gogf/gf/pull/4933) (@LuisFigueroaG)
-- Preserve body values in filtered query maps. [#4909](https://github.com/gogf/gf/pull/4909) (@allenflux)
-- Skip `gzip` for already committed responses. [#4960](https://github.com/gogf/gf/pull/4960) (@LanceAdd)
-- Correct file download response headers. [#4988](https://github.com/gogf/gf/pull/4988) (@LanceAdd)
-
-### ORM `database/gdb`
-
-- Keep the `MySQL` `time_zone` link parameter from overriding `Timezone`. [#4937](https://github.com/gogf/gf/pull/4937) (@ShryukGrandhi)
-- Support `FieldsEx` and `FieldsExPrefix` on join statements. [#4939](https://github.com/gogf/gf/pull/4939) (@ShryukGrandhi)
-- Scan records into map slices instead of empty maps. [#4955](https://github.com/gogf/gf/pull/4955) (@LuisFigueroaG)
-- Disable the model cache for queries running in a context transaction. [#4964](https://github.com/gogf/gf/pull/4964) (@ShryukGrandhi)
-
-### System `os`
-
-- `os`: stop accumulating `inotify` watches. [#4944](https://github.com/gogf/gf/pull/4944) (@LanceAdd)
-- `os/gres`: use slash separators for virtual directory entries in pack. [#4936](https://github.com/gogf/gf/pull/4936) (@ShryukGrandhi)
-- `os/gproc`: skip Unix-only pid mapping folders on Windows. [#4956](https://github.com/gogf/gf/pull/4956) (@b84330808)
-- `os/gfile`: keep `MatchGlob` globstar matching separator-aware on Windows. [#4961](https://github.com/gogf/gf/pull/4961) (@b84330808)
-- `os/gcache`: keep missed lookups out of the memory `LRU`. [#4968](https://github.com/gogf/gf/pull/4968) (@waw666waw666)
-- `os/gsession`: refresh the `TTL` of `RedisHashTable` sessions that are only read. [#4975](https://github.com/gogf/gf/pull/4975) (@waw666waw666)
-- `os/gtime`: accept fractions and a plus sign on days in `ParseDuration`. [#4974](https://github.com/gogf/gf/pull/4974) (@Kernel-Hunter)
-
-### CLI `cmd/gf`
-
-- `gen dao`: keep the `orm` tag in the do struct when `removeFieldPrefix` is set. [#4952](https://github.com/gogf/gf/pull/4952) (@LuisFigueroaG)
-- `gen ctrl`: keep import aliases when parsing existing controllers. [#4940](https://github.com/gogf/gf/pull/4940) (@ShryukGrandhi); find the api import by path. [#4957](https://github.com/gogf/gf/pull/4957) (@nk-batman21)
-
-### Other modules
-
-- `contrib/drivers/sqlite`: upgrade `modernc.org/sqlite` to `v1.39.0` for `loong64` support. [#4950](https://github.com/gogf/gf/pull/4950) (@lingcoder)
-- `contrib/drivers/gaussdb`: cast the `MERGE` placeholders of `Save` and `Replace` to the column type. [#4969](https://github.com/gogf/gf/pull/4969) (@lingcoder)
-- `util/gconv`: convert slices wrapped by `gvar.Var` into slice fields. [#4943](https://github.com/gogf/gf/pull/4943) (@nk-batman21)
-- `os/glog`: print fatal logs synchronously on async loggers. [#4930](https://github.com/gogf/gf/pull/4930) (@LuisFigueroaG)
-- `database/gredis`: accept score and lex bounds for `ZRange` start and stop. [#4959](https://github.com/gogf/gf/pull/4959) (@ShryukGrandhi)
-- `container/gtree`: fix a deadlock and ignored stop signal in `Iterator*From`. [#4966](https://github.com/gogf/gf/pull/4966) (@waw666waw666)
-- `text/gstr`: count a two-byte character as one rune in `PosRune`, `PosIRune`, `PosRRune` and `PosRIRune`. [#4973](https://github.com/gogf/gf/pull/4973) (@Kernel-Hunter); stop `Soundex` from writing `"0"` for vowels. [#4971](https://github.com/gogf/gf/pull/4971) (@Kernel-Hunter); return from `ReplaceI` when search is empty. [#4972](https://github.com/gogf/gf/pull/4972) (@Kernel-Hunter)
-
----
-
-## Performance
-
-- `database/gdb`: batch and chunk nested `With` relation scans. [#4672](https://github.com/gogf/gf/pull/4672) (@LanceAdd)
-- `util/gconv`: allocate the result map of `Map` only when it is filled. [#4967](https://github.com/gogf/gf/pull/4967) (@g4lb)
-
-## Refactor
-
-- `os/gres`: use a typed `BKVTree` for the resource manager. [#4949](https://github.com/gogf/gf/pull/4949) (@LanceAdd)
-- Apply modern Go idioms across container, `gdb`, net, `os`, `cmd/gf`, `contrib`, and more. [#4983](https://github.com/gogf/gf/pull/4983) (@LanceAdd)
-- `net/ghttp`, `net/gclient`, `container/garray`: use modern standard library helpers. [#4984](https://github.com/gogf/gf/pull/4984) (@LanceAdd)
-
-## CI & Dependencies
-
-- Improve Go cache hit rate and support `go1.27`. [#4951](https://github.com/gogf/gf/pull/4951) (@hailaz); start services per matrix group and report coverage per group. [#4962](https://github.com/gogf/gf/pull/4962) (@hailaz)
-- `contrib/nacos`: upgrade `nacos-sdk-go/v2` to `v2.3.6`. [#4981](https://github.com/gogf/gf/pull/4981) (@lingcoder)
-- deps: migrate the `yaml` dependency to `go.yaml.in/yaml/v3 v3.0.6`. [#4982](https://github.com/gogf/gf/pull/4982) (@angeiv)
-
----
-
-## New Contributors
-
-Thanks to the following contributors for their first commit to `GoFrame` (ordered by their first `PR`):
-
-[@nk-batman21](https://github.com/nk-batman21) ([#4943](https://github.com/gogf/gf/pull/4943)), [@b84330808](https://github.com/b84330808) ([#4956](https://github.com/gogf/gf/pull/4956)), [@waw666waw666](https://github.com/waw666waw666) ([#4966](https://github.com/gogf/gf/pull/4966)), [@g4lb](https://github.com/g4lb) ([#4967](https://github.com/gogf/gf/pull/4967)), [@Kernel-Hunter](https://github.com/Kernel-Hunter) ([#4973](https://github.com/gogf/gf/pull/4973)), [@angeiv](https://github.com/angeiv) ([#4982](https://github.com/gogf/gf/pull/4982)).
-
-Thanks also to the other authors of fixes and features in this release: @houseme, @LanceAdd, @lingcoder, @LuisFigueroaG, @ShryukGrandhi, @allenflux, @hailaz.
-
----
-
-## Upgrade Guide
-
-```bash
-go get -u github.com/gogf/gf/v2@v2.10.5
-```
-
-This release raises the minimum `Go` version to `1.25` and upgrades `OpenTelemetry`; please upgrade the `CLI` to the corresponding version as well. If you use any of the following features, it is recommended to verify them first:
-
-- `slog` forwarding to `glog`
-- `ORM` batched relation scans, `FieldsEx` / `FieldsExPrefix` on joins, and `gredis` range queries
-- Repeated query filtering, file download response headers, and `gzip` behavior
-- `gstr`, `gtime`, `gtree`, `gcache`, and `gsession` logic
-- `SQLite` on `loong64`
-
-Questions and discussion: [https://github.com/gogf/gf/issues](https://github.com/gogf/gf/issues)
-
-Welcome to `Star`, file `Issues`, and submit `PR`s. `GoFrame` makes Go development easier.
-
-================================================================================
-TITLE: v2.10.4 2026-10-28
-URL: https://goframe.org/en/release/v2.10.4
-MARKDOWN: https://goframe.org/en/release/v2.10.4.md
-CATEGORY: Release Notes / v2.10.x
-PUBLISHED: 2026-11-20
-UPDATED: 2026-11-20
-KEYWORDS: GoFrame, v2.10.4, Version Release, JSON Array Body, HTTP Header Constants, Database Drivers, Dameng, GaussDB, Oracle, SQLite, Bug Fixes, Performance
-================================================================================
-
-## GoFrame v2.10.4 Released: JSON Array Bodies and HTTP Header Constants, with Comprehensive Fixes Across DM, GaussDB, Oracle and MSSQL Drivers
-
-`GoFrame v2.10.4` has been released. This version mainly focuses on bug fixes, with an emphasis on improving compatibility and test coverage across database drivers (Dameng, `GaussDB`, `Oracle`, `MSSQL`, `PgSQL`, `SQLite`, `ClickHouse`, and more). It also adds `JSON` array request body support, `HTTP` header constants, and local coding-agent setup, along with several performance improvements.
-
-Full changelog: [https://github.com/gogf/gf/releases/tag/v2.10.4](https://github.com/gogf/gf/releases/tag/v2.10.4)
-
-Code diff: [https://github.com/gogf/gf/compare/v2.10.3...v2.10.4](https://github.com/gogf/gf/compare/v2.10.3...v2.10.4)
-
----
-
-## New Features
-
-### CLI / Agents
-
-- Added the `gf-pr-create` skill and refreshed the root `README`. [#4878](https://github.com/gogf/gf/pull/4878) (@gqcn)
-- `agents`: parallelize `gf-pr-review` and honor existing comments. [#4879](https://github.com/gogf/gf/pull/4879) (@gqcn)
-- `agents`: extend PR review and drop the `openspec` workflow. [#4911](https://github.com/gogf/gf/pull/4911) (@gqcn)
-- `cmd/gf`: added the `gf agents` command for local coding-agent setup. [#4877](https://github.com/gogf/gf/pull/4877) (@gqcn)
-
-### HTTP server `net/ghttp` / OpenAPI `net/goai`
-
-- Support `JSON` array request bodies via the `body:"*"` field tag (initially introduced as `in:"body"` and renamed to `body:"*"` in this release). [#4898](https://github.com/gogf/gf/pull/4898) [#4932](https://github.com/gogf/gf/pull/4932) (@LanceAdd)
-- Added exported `HTTP header` name constants. [#4899](https://github.com/gogf/gf/pull/4899) (@LanceAdd)
-
----
-
-## Bug Fixes
-
-### Database drivers `contrib/drivers`
-
-- `clickhouse`: corrected conversion, inserts, and rewriting. [#4916](https://github.com/gogf/gf/pull/4916) (@lingcoder)
-- `dm` (Dameng): preserve quoted identifiers. [#4828](https://github.com/gogf/gf/pull/4828) (@yuyinw); ignore column name case when reading metadata columns. [#4875](https://github.com/gogf/gf/pull/4875) (@z312193608); apply timezone to the DM `DSN`. [#4904](https://github.com/gogf/gf/pull/4904) (@014-code); expand test coverage to the `Oracle` baseline with 18 driver fixes. [#4925](https://github.com/gogf/gf/pull/4925) (@lingcoder)
-- `gaussdb`: read `int1[]` and `int16[]` arrays back as arrays. [#4896](https://github.com/gogf/gf/pull/4896) (@lingcoder)
-- `mssql`: expand test coverage to the `MySQL` baseline with 16 driver fixes. [#4924](https://github.com/gogf/gf/pull/4924) (@lingcoder)
-- `oracle`: fix `GBK` decode and quoted identifiers. [#4836](https://github.com/gogf/gf/pull/4836) (@yuyinw); bring the driver up to the `MySQL` test baseline. [#4906](https://github.com/gogf/gf/pull/4906) (@lingcoder)
-- `pgsql`: preserve `timetz` time zone offsets. [#4903](https://github.com/gogf/gf/pull/4903) (@014-code)
-- `sqlite`: infer save conflict from primary keys. [#4766](https://github.com/gogf/gf/pull/4766) (@gqcn); exclude internal tables from `DAO` discovery. [#4908](https://github.com/gogf/gf/pull/4908) (@allenflux)
-
-### Registry & config center `contrib`
-
-- `nacos`: update `nacos-sdk-go` to `70993e7`. [#4888](https://github.com/gogf/gf/pull/4888) (@lingcoder)
-- `registry/nacos`: add an `Option` pattern for registry configuration. [#4938](https://github.com/gogf/gf/pull/4938) (@ShryukGrandhi)
-- `registry/zookeeper`: keep other instances when registering a service. [#4907](https://github.com/gogf/gf/pull/4907) (@taekop)
-
-### ORM `database/gdb`
-
-- Map database type names exactly in each driver instead of guessing from substrings. [#4882](https://github.com/gogf/gf/pull/4882) (@lingcoder)
-- Preserve mixed values in undeclared columns. [#4905](https://github.com/gogf/gf/pull/4905) (@allenflux)
-- Cache forced empty results. [#4919](https://github.com/gogf/gf/pull/4919) (@sean0407)
-- Treat an empty `TxOptions.Propagation` as the default. [#4926](https://github.com/gogf/gf/pull/4926) (@somaz94)
-
-### HTTP server `net/ghttp` / client `net/gclient`
-
-- `gclient`: remove dead request body read in the tracing tracer. [#4900](https://github.com/gogf/gf/pull/4900) (@LanceAdd)
-- `ghttp`: avoid a nil serving-handler panic on request struct parsing. [#4901](https://github.com/gogf/gf/pull/4901) (@LanceAdd); avoid a nil `serveHandler` panic on unmatched route parsing. [#4912](https://github.com/gogf/gf/pull/4912) (@LanceAdd)
-- `ghttp`: strip the whole `:name` part when comparing router priority. [#4917](https://github.com/gogf/gf/pull/4917) (@LuisFigueroaG)
-- `ghttp`: pin the default `Swagger UI` `Redoc` to `v2.5.3`. [#4922](https://github.com/gogf/gf/pull/4922) (@xuanwolei)
-- `ghttp`: guard `preBindItems` against concurrent server starts. [#4927](https://github.com/gogf/gf/pull/4927) (@somaz94)
-- `ghttp`: bind all values of repeated query keys to slice fields, like `PHP` does. [#4928](https://github.com/gogf/gf/pull/4928) (@LuisFigueroaG)
-- `ghttp`/`goai`/`gtag`: replace `in:"body"` with `body:"*"` for the whole request body. [#4932](https://github.com/gogf/gf/pull/4932) (@LanceAdd)
-
-### Other modules
-
-- `cmd/gf`: reimplement `GoFmt` to avoid a `go env` subprocess per file. [#4929](https://github.com/gogf/gf/pull/4929) (@hailaz); avoid duplicate imports when ensuring an existing path. [#4945](https://github.com/gogf/gf/pull/4945) (@LanceAdd)
-- `os/gcfg`: recover file watchers after load errors. [#4923](https://github.com/gogf/gf/pull/4923) (@014-code)
-- `os/gfpool`: reopen a pooled file when its path points to another file. [#4934](https://github.com/gogf/gf/pull/4934) (@ShryukGrandhi)
-- `os/gproc`: restore default signal handling when shutdown listening. [#4868](https://github.com/gogf/gf/pull/4868) (@jiang-bx)
-- `os/gsession`: publish atomic file snapshots on Unix. [#4910](https://github.com/gogf/gf/pull/4910) (@allenflux)
-- `redis`: pin a dedicated connection in `Conn` for connection-stateful commands. [#4864](https://github.com/gogf/gf/pull/4864) (@yangfei1024)
-- `text/gstr`: update `StrTill` to return the correct substring length and add unit tests. [#4873](https://github.com/gogf/gf/pull/4873) (@hailaz)
-- `util/gconv`: preserve timezone when converting typed time values. [#4845](https://github.com/gogf/gf/pull/4845) (@hailaz)
-- `util/grand`: keep the closed duration interval. [#4915](https://github.com/gogf/gf/pull/4915) (@salapenar-max)
-- `util/gvalid`: measure a container by its element count in length rules. [#4865](https://github.com/gogf/gf/pull/4865) (@jiang-bx)
-
----
-
-## Performance
-
-- `internal/instance`, `i18n/gi18n`, `os/gcfg`, `database/gdb`: check the cached instance with a reading lock. [#4902](https://github.com/gogf/gf/pull/4902) (@LanceAdd)
-- `net/ghttp`: skip unused request tag handling. [#4889](https://github.com/gogf/gf/pull/4889) (@LanceAdd)
-- `util/gvalid`: speed up struct validation. [#4886](https://github.com/gogf/gf/pull/4886) (@LanceAdd)
-
-## Refactor
-
-- Use constants across multiple modules. [#4931](https://github.com/gogf/gf/pull/4931) (@LanceAdd)
-- `net/gclient`: split `prepareRequest` into focused helper functions. [#4890](https://github.com/gogf/gf/pull/4890) (@LanceAdd)
-
-## Tests
-
-- Expanded test coverage to the `MySQL` baseline for several drivers: `oceanbase`. [#4894](https://github.com/gogf/gf/pull/4894), `sqlite`. [#4892](https://github.com/gogf/gf/pull/4892) (`+2` driver fixes), `sqlitecgo`. [#4897](https://github.com/gogf/gf/pull/4897) (`+3` driver fixes), `tidb`. [#4893](https://github.com/gogf/gf/pull/4893) (@lingcoder)
-- `sqlite` test detail fixes: take the colon of the path from the drive letter on Windows. [#4885](https://github.com/gogf/gf/pull/4885); assert `Test_DB_Ctx` timeout via the context instead of the error text. [#4918](https://github.com/gogf/gf/pull/4918) (@lingcoder)
-
----
-
-## New Contributors
-
-Thanks to the following contributors for their first commit to `GoFrame` (ordered by their first `PR`):
-
-[@z312193608](https://github.com/z312193608) ([#4875](https://github.com/gogf/gf/pull/4875)), [@yuyinw](https://github.com/yuyinw) ([#4828](https://github.com/gogf/gf/pull/4828)), [@allenflux](https://github.com/allenflux) ([#4905](https://github.com/gogf/gf/pull/4905)), [@014-code](https://github.com/014-code) ([#4904](https://github.com/gogf/gf/pull/4904)), [@taekop](https://github.com/taekop) ([#4907](https://github.com/gogf/gf/pull/4907)), [@yangfei1024](https://github.com/yangfei1024) ([#4864](https://github.com/gogf/gf/pull/4864)), [@salapenar-max](https://github.com/salapenar-max) ([#4915](https://github.com/gogf/gf/pull/4915)), [@xuanwolei](https://github.com/xuanwolei) ([#4922](https://github.com/gogf/gf/pull/4922)), [@LuisFigueroaG](https://github.com/LuisFigueroaG) ([#4917](https://github.com/gogf/gf/pull/4917)), [@somaz94](https://github.com/somaz94) ([#4927](https://github.com/gogf/gf/pull/4927)), [@sean0407](https://github.com/sean0407) ([#4919](https://github.com/gogf/gf/pull/4919)), [@ShryukGrandhi](https://github.com/ShryukGrandhi) ([#4938](https://github.com/gogf/gf/pull/4938)).
-
-Thanks also to the other authors of fixes and features in this release: @gqcn, @LanceAdd, @hailaz, @lingcoder, @jiang-bx.
-
----
-
-## Upgrade Guide
-
-```bash
-go get -u github.com/gogf/gf/v2@v2.10.4
-```
-
-Please upgrade the `CLI` to the corresponding version as well. If you use any of the following features, it is recommended to verify them first:
-
-- `JSON` array request bodies and the `body:"*"` tag
-- Dameng, `GaussDB`, `Oracle`, `MSSQL`, `PgSQL`, `SQLite`, and `ClickHouse` drivers
-- `ORM` type mapping and default transaction propagation
-- HTTP route priority and repeated query parameter binding
-- `os/gcfg` file watchers and `os/gsession` snapshots
-
-Questions and discussion: [https://github.com/gogf/gf/issues](https://github.com/gogf/gf/issues)
-
-Welcome to `Star`, file `Issues`, and submit `PR`s. `GoFrame` makes Go development easier.
-
-================================================================================
-TITLE: v2.10.3 2026-08-26
-URL: https://goframe.org/en/release/v2.10.3
-MARKDOWN: https://goframe.org/en/release/v2.10.3.md
-CATEGORY: Release Notes / v2.10.x
-PUBLISHED: 2026-11-20
-UPDATED: 2026-11-20
-KEYWORDS: GoFrame, v2.10.3, Version Release, DM Database, MSSQL UUID, goroutine pool, red-black tree, loong64, Bug Fixes
-================================================================================
-
-## GoFrame v2.10.3 Released: DM DAO Generation, MSSQL UUID, Dynamic Pool Resizing, Red-Black Tree Node Popping and loong64 Support
-
-`GoFrame v2.10.3` has been released. This version mainly focuses on bug fixes, while adding several practical capabilities: DM `DAO` generation, `MSSQL UUID`, dynamic goroutine pool resizing, red-black tree node popping, and `loong64` architecture support.
-
-Full changelog: [https://github.com/gogf/gf/releases/tag/v2.10.3](https://github.com/gogf/gf/releases/tag/v2.10.3)
-
-Code diff: [https://github.com/gogf/gf/compare/v2.10.2...v2.10.3](https://github.com/gogf/gf/compare/v2.10.2...v2.10.3)
-
----
-
-## New Features
-
-### CLI: `gf gen dao` supports Dameng database
-
-`gf gen dao` now supports Dameng (`DM`). Dameng projects can generate `DAO` directly, with no need for manual coding or third-party adapters.
-
-### MSSQL: `uniqueidentifier` maps to `uuid.UUID`
-
-`MSSQL`'s `uniqueidentifier` is now mapped to `uuid.UUID`, providing a more accurate type and making `UUID` handling easier on the business side.
-
-### Goroutine pool: dynamic limit / cap adjustment
-
-`os/grpool` supports adjusting the concurrency limit and capacity at runtime, so you don't need to rebuild the whole pool when traffic fluctuates.
-
-### Red-black tree: pop left / right nodes
-
-`container/gtree` adds the ability to pop the leftmost and rightmost nodes, useful for fetching extremes in order or consuming nodes like a queue.
-
-### Architecture: loong64 support
-
-To support `loong64`, `go-sqlite` and `modernc.org/libc` have been upgraded, so related capabilities work properly on Loongson platforms.
-
----
-
-## Bug Fixes
-
-### HTTP server `net/ghttp`
-
-- **TLS `GetCertificate` callback was overwritten**: custom certificate selection logic now works as expected.
-- **Invalid JSON body now reports an error explicitly**: parse failures are no longer silently swallowed.
-- **Route cache polluted by HTTP method casing**: method names are normalized to uppercase before lookup, so `get` and `GET` no longer hit different caches.
-- **Route lookup cache uses a case-preserving key**: paired with the previous fix, making cache hits more stable.
-- **Windows web management restart stopped but never started**: the service is now actually brought back up after a restart.
-
-### HTTP client `gclient`
-
-Added timeout configuration methods and optimized client initialization, making timeout control more straightforward.
-
-### OpenAPI `net/goai`
-
-- Object-typed query parameters now include `style=deepObject` and `explode=true`, keeping docs consistent with actual parameter passing for nested objects.
-- Fixed a nil pointer when array elements with `enum` are of type `interface`.
-
-### Validation `util/gvalid`
-
-The date rule now rejects invalid formats (such as `Y-MMMM`) and invalid dates (such as `2026-13-33`) instead of treating them as valid.
-
-### Type conversion `util/gconv`
-
-- Added support for array-based unmarshalling.
-- Correctly unwraps `reflect.Value` and supports slices of pointer elements.
-
-### Configuration `os/gcfg`
-
-`GetWithEnv` now normalizes the config pattern, making environment-variable overrides more reliable.
-
-### Logging `os/glog`
-
-`JsonHandler` now outputs flat `JSON`, making it easy to write directly to `Elasticsearch`.
-
-### Hashing `encoding/ghash`
-
-`PJW64` is now calculated at 64-bit width, so the result matches the algorithm definition.
-
-### Container `container/gmap`
-
-`KVMap` and `ListKVMap` now provide a `WithError` method, so an error is available when value retrieval fails.
-
-### ORM `database/gdb`
-
-An interrupted row iteration is no longer treated as successful, avoiding silent data loss with a false "everything is fine" result.
-
-### Nacos
-
-Switched to an upstream commit that fixes a data race in `RpcClient`, improving concurrency stability.
-
-### CLI `cmd/gf`
-
-Generated service files now include missing pointers, so the generated code compiles and runs directly.
-
----
-
-## Tests
-
-- Expanded `contrib/drivers/pgsql` test coverage to the `MySQL/MariaDB` baseline, with 3 accompanying framework fixes. [#4763](https://github.com/gogf/gf/pull/4763) (@lingcoder)
-- Expanded `gaussdb` driver test coverage to the `MySQL/PgSQL` baseline, with 8 accompanying driver fixes. [#4840](https://github.com/gogf/gf/pull/4840) (@lingcoder)
-
----
-
-## New Contributors
-
-Thanks to the following contributors for their first commit to `GoFrame`:
-
-- [@cashtang](https://github.com/cashtang): TLS certificate callback
-- [@puneetdixit200](https://github.com/puneetdixit200): JSON body error reporting
-- [@NickWilde18](https://github.com/NickWilde18): MSSQL UUID
-- [@waterWang](https://github.com/waterWang): route method normalization
-- [@webguosai](https://github.com/webguosai): config pattern normalization
-- [@guoxing-li](https://github.com/guoxing-li): PJW64
-- [@ErzerLP](https://github.com/ErzerLP): gconv array unmarshal
-- [@lonevle](https://github.com/lonevle): Windows restart
-- [@lijunting2020](https://github.com/lijunting2020): loong64
-- [@jiang-bx](https://github.com/jiang-bx): gdb row iteration interruption
-
-Thanks also to the other authors of fixes and features in this release: [@hailaz](https://github.com/hailaz), [@UncleChair](https://github.com/UncleChair), [@cococolanosugar](https://github.com/cococolanosugar), [@LanceAdd](https://github.com/LanceAdd), [@yangyanqing](https://github.com/yangyanqing), [@joy999](https://github.com/joy999), [@lingcoder](https://github.com/lingcoder).
-
----
-
-## Upgrade Guide
-
-```bash
-go get -u github.com/gogf/gf/v2@v2.10.3
-```
-
-Please upgrade the `CLI` to the corresponding version as well. If you use any of the following features, it is recommended to verify them first:
-
-- HTTP routing (especially method casing and the TLS certificate callback)
-- JSON request body error handling
-- Date validation
-- `gconv` conversion
-- `gdb` scanning / iteration
-- Process restart on `Windows`
-- Dameng `gen dao`, `MSSQL UUID`, and `grpool` dynamic limiting
-
-Questions and discussion: [https://github.com/gogf/gf/issues](https://github.com/gogf/gf/issues)
-
-Welcome to `Star`, file `Issues`, and submit `PR`s. `GoFrame` makes Go development easier.
-
-================================================================================
-TITLE: v2.10.2 2026-05-14
-URL: https://goframe.org/en/release/v2.10.2
-MARKDOWN: https://goframe.org/en/release/v2.10.2.md
-CATEGORY: Release Notes / v2.10.x
-PUBLISHED: 2026-11-20
-UPDATED: 2026-11-20
-KEYWORDS: GoFrame, v2.10.2, Version Release, CLI, Code Structure, Bug Fixes
-================================================================================
-
-## GoFrame v2.10.2 Released: CLI Version Update and cmd/gf Code Structure Refactor
-
-`GoFrame v2.10.2` has been released. This is a small release that updates the `gf CLI` to `v2.10.1` and refactors the `cmd/gf` code structure for better readability.
-
-Full changelog: [https://github.com/gogf/gf/releases/tag/v2.10.2](https://github.com/gogf/gf/releases/tag/v2.10.2)
-
-Code diff: [https://github.com/gogf/gf/compare/v2.10.1...v2.10.2](https://github.com/gogf/gf/compare/v2.10.1...v2.10.2)
-
----
-
-## Bug Fixes
-
-- Update the `gf CLI` to `v2.10.1`. [#4770](https://github.com/gogf/gf/pull/4770) (@github-actions[bot])
-
-## Refactor
-
-- `cmd/gf`: improve code structure for readability and maintainability. [#4771](https://github.com/gogf/gf/pull/4771) (@hailaz)
-
----
-
-## Upgrade Guide
-
-```bash
-go get -u github.com/gogf/gf/v2@v2.10.2
-```
-
-Please upgrade the `CLI` to the corresponding version as well.
-
-Questions and discussion: [https://github.com/gogf/gf/issues](https://github.com/gogf/gf/issues)
-
-Welcome to `Star`, file `Issues`, and submit `PR`s. `GoFrame` makes Go development easier.
-
-================================================================================
-TITLE: v2.10.1 2026-05-14
-URL: https://goframe.org/en/release/v2.10.1
-MARKDOWN: https://goframe.org/en/release/v2.10.1.md
-CATEGORY: Release Notes / v2.10.x
-PUBLISHED: 2026-11-20
-UPDATED: 2026-11-20
-KEYWORDS: GoFrame, v2.10.1, Version Release, i18n, GetEffective, SHA512, etcd, PgSQL, bytea, Test Coverage, Bug Fixes
-================================================================================
-
-## GoFrame v2.10.1 Released: Automatic i18n Loading, Config GetEffective, SHA512 and Database Fixes
-
-`GoFrame v2.10.1` has been released. This version adds automatic `i18n` file decoding and loading by extension, the config `GetEffective` method and `SHA512` hashing, fixes issues in the `etcd` registry, `ORM` and `PgSQL` driver, and greatly expands test coverage for the `MySQL`, `MariaDB`, `PgSQL`, and `GaussDB` drivers.
-
-Full changelog: [https://github.com/gogf/gf/releases/tag/v2.10.1](https://github.com/gogf/gf/releases/tag/v2.10.1)
-
-Code diff: [https://github.com/gogf/gf/compare/v2.10.0...v2.10.1](https://github.com/gogf/gf/compare/v2.10.0...v2.10.1)
-
----
-
-## New Features
-
-### i18n `i18n/gi18n`
-
-- Automatically detect the file extension and decode/load `i18n` file contents. [#4662](https://github.com/gogf/gf/pull/4662) (@The-night-elves)
-
-### Configuration `os/gcfg`
-
-- Added the `GetEffective` method, retrieving values by the standard config priority. [#4673](https://github.com/gogf/gf/pull/4673) (@lingcoder)
-
-### Crypto `gcrypto/gsha512`
-
-- Added a `SHA512` hash implementation. [#4667](https://github.com/gogf/gf/pull/4667) (@yuluo-yx)
-
-### CLI `cmd/gf`
-
-- `gen dao` added the `fileNameCase` option and AI coding content. [#4764](https://github.com/gogf/gf/pull/4764) (@gqcn)
-
----
-
-## Bug Fixes
-
-### Registry `contrib/registry`
-
-- `etcd`: `etcd.NewWithClient()` no longer lacks `DialTimeout`. [#4670](https://github.com/gogf/gf/pull/4670) (@shengdoushi)
-- `etcd`: `doKeepAlive` no longer fails to exit after the client context is done. [#4669](https://github.com/gogf/gf/pull/4669) (@yuluo-yx)
-
-### ORM `database/gdb`
-
-- Handle empty strings gracefully in `Fields()`. [#4700](https://github.com/gogf/gf/pull/4700) (@lingcoder)
-- Treat negative `Limit` / `Page` / `Offset` values as zero. [#4702](https://github.com/gogf/gf/pull/4702) (@lingcoder)
-- `AllAndCount` / `ScanAndCount` use `COUNT(1)` when the field count is greater than 1, even if `useFieldForCount` is true. [#4701](https://github.com/gogf/gf/pull/4701) (@lingcoder)
-- Strip quote characters from the schema in `Model.TableFields`. [#4730](https://github.com/gogf/gf/pull/4730) (@lingcoder)
-
-### Other Modules
-
-- `os/gstructs`: strip tag options in `TagPriorityName` to avoid field name pollution. [#4681](https://github.com/gogf/gf/pull/4681) (@lingcoder)
-- `contrib/drivers/pgsql`: preserve `bytea` data integrity on read and write. [#4678](https://github.com/gogf/gf/pull/4678) (@lingcoder)
-- `contrib/drivers/mysql`: use an unreachable port for the `nodeInvalid` test config. [#4726](https://github.com/gogf/gf/pull/4726) (@lingcoder)
-- Guard `os.Args` access for WASM builds to avoid a panic. [#4762](https://github.com/gogf/gf/pull/4762) (@gqcn)
-
----
-
-## Refactor & Chore
-
-- Clean up the `Makefile` and remove unnecessary scripts. [#4684](https://github.com/gogf/gf/pull/4684) (@gqcn)
-- Add `DeepWiki` badges to the `README`. [#4661](https://github.com/gogf/gf/pull/4661) (@hailaz)
-
-## Tests
-
-- `gaussdb`: added builder, subquery, join and struct tests. [#4688](https://github.com/gogf/gf/pull/4688); added union, DO and raw where tests. [#4687](https://github.com/gogf/gf/pull/4687); added transaction, where, hook and ctx tests. [#4685](https://github.com/gogf/gf/pull/4685); added soft time, with, scanlist, union and do tests. [#4686](https://github.com/gogf/gf/pull/4686) (@lingcoder)
-- `pgsql`: added `Builder`/`Subquery`/`Join`/`Struct` tests. [#4680](https://github.com/gogf/gf/pull/4680); added `Union`/`DO`/raw where tests. [#4679](https://github.com/gogf/gf/pull/4679); added transaction, where, hook and ctx tests. [#4675](https://github.com/gogf/gf/pull/4675); added `SoftTime`/`With`/`ScanList` tests. [#4676](https://github.com/gogf/gf/pull/4676) (@lingcoder)
-- `mysql`: added `Lock`/`Omit`/`Cache`/`Batch` tests. [#4706](https://github.com/gogf/gf/pull/4706); added concurrent/Hook/Ctx tests. [#4708](https://github.com/gogf/gf/pull/4708); added MySQL-specific feature tests. [#4709](https://github.com/gogf/gf/pull/4709); enhanced complex query tests. [#4707](https://github.com/gogf/gf/pull/4707); enhanced data type tests. [#4705](https://github.com/gogf/gf/pull/4705); enhanced transaction tests. [#4704](https://github.com/gogf/gf/pull/4704); added pagination and error handling tests. [#4703](https://github.com/gogf/gf/pull/4703) (@lingcoder)
-- `mariadb`: added pagination, error, concurrent, raw type and sharding tests. [#4723](https://github.com/gogf/gf/pull/4723); added builder, struct, join, batch, cache and omit tests. [#4722](https://github.com/gogf/gf/pull/4722); added softtime, with, scanlist, union and do tests. [#4721](https://github.com/gogf/gf/pull/4721); added transaction, where, hook and ctx tests. [#4720](https://github.com/gogf/gf/pull/4720); added infrastructure, core and model tests. [#4719](https://github.com/gogf/gf/pull/4719); added layer-3 features and issue regression tests. [#4724](https://github.com/gogf/gf/pull/4724) (@lingcoder)
-
----
-
-## New Contributors
-
-Thanks to [@shengdoushi](https://github.com/shengdoushi) for their first commit to `GoFrame` ([#4670](https://github.com/gogf/gf/pull/4670)).
-
-Thanks also to the other authors of fixes and features in this release: @The-night-elves, @lingcoder, @yuluo-yx, @gqcn, @hailaz.
-
----
-
-## Upgrade Guide
-
-```bash
-go get -u github.com/gogf/gf/v2@v2.10.1
-```
-
-Please upgrade the `CLI` to the corresponding version as well. If you use any of the following features, it is recommended to verify them first:
-
-- `i18n` file loading and `os/gcfg`'s `GetEffective`
-- `gcrypto/gsha512` hashing
-- `etcd` registry
-- `ORM`'s `Fields()`, `Limit`/`Page`/`Offset`, and `AllAndCount`/`ScanAndCount`
-- `PgSQL`'s `bytea` read/write
-
-Questions and discussion: [https://github.com/gogf/gf/issues](https://github.com/gogf/gf/issues)
-
-Welcome to `Star`, file `Issues`, and submit `PR`s. `GoFrame` makes Go development easier.
 
 ================================================================================
 TITLE: v0.3 2018-08-07
