@@ -1,0 +1,26 @@
+---
+title: "Chapter 4 - Word Management"
+url: "https://goframe.org/en/course/starbook/word"
+markdown_url: "https://goframe.org/en/course/starbook/word.md"
+locale: "en"
+version: "2.10.x(Latest)"
+section: "Tutorials"
+category: "Tutorials / starbook / 第四章-单词管理"
+published: "2024-11-24"
+updated: "2024-11-24"
+description: "Course content for building word management using GoFrame, providing a detailed guide to help users better understand and apply the GoFrame framework."
+keywords: ["GoFrame", "GoFrame framework", "documentation", "website", "course", "tutorial", "guide", "development", "framework"]
+---
+
+# Chapter 4 - Word Management
+
+## Directory Index
+
+- [4.1 Preface](https://goframe.org/en/course/starbook/word-overview.md): Programmers' core skills CRUD operations complete word management through Create, Read, Update, and Delete operations.…
+- [4.2 Data Model](https://goframe.org/en/course/starbook/word-model.md): Create a new data table to save word information and add a unique index to prevent users from adding duplicates.…
+- [4.3 Add Word](https://goframe.org/en/course/starbook/word-create.md): Implement a RESTful-style word creation API using the GoFrame framework, including the division of responsibilities…
+- [4.4 Edit Word](https://goframe.org/en/course/starbook/word-update.md): Utilize the REST API in the GoFrame framework to update word information, including the word's definition, example…
+- [4.5 Word Pagination](https://goframe.org/en/course/starbook/word-list.md): Retrieve a paginated list of words using the GET method with fuzzy search functionality. Define a structure to store…
+- [4.6 Word Detail](https://goframe.org/en/course/starbook/word-detail.md): The word detail interface obtains detailed information of a word not in the list through a GET request, including…
+- [4.7 Delete Word](https://goframe.org/en/course/starbook/word-delete.md): Implement word deletion functionality through API using DELETE method to request the deletion of a word with a…
+- [4.8 Summary](https://goframe.org/en/course/starbook/word-summary.md): Developing word management functions based on RESTful, including creating, reading, updating, and deleting words,…
