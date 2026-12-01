@@ -1,0 +1,6759 @@
+# GoFrame — 官方功能与工程示例 (Examples)
+
+> 涵盖 HTTP Server、gRPC、数据库 ORM、Redis、配置中心、服务注册发现、负载均衡、可观测性与工程最佳实践示例
+> 站点主页: https://goframe.org
+> 全站索引: https://goframe.org/llms.txt
+> 文档版本: 2.10.x(Latest)
+> 包含文档数: 61
+
+================================================================================
+TITLE: 负载均衡
+URL: https://goframe.org/examples/balancer
+MARKDOWN: https://goframe.org/examples/balancer.md
+CATEGORY: 示例项目 / balancer
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 负载均衡, goframe
+================================================================================
+
+# 负载均衡示例
+
+Github Source: https://github.com/gogf/examples/tree/main/balancer
+
+## 介绍
+
+本分类包含了一些在 `GoFrame` 框架中实现负载均衡相关的示例代码。
+
+## 注意事项
+
+1. 示例代码主要用于演示目的
+2. 生产环境使用时需要根据实际需求进行调整
+
+## 示例列表
+
+## 目录导航
+
+- **[HTTP负载均衡](https://goframe.org/examples/balancer/http.md)** (1 篇)：演示如何使用GoFrame框架结合etcd实现HTTP服务的负载均衡功能。本示例展示了基于客户端的负载均衡实现，采用轮询策略进行请求分发，支持自动服务发现和动态路由。主要功能包括：使用etcd进行服务注册与发现、客户端轮询负载均衡策略、多…
+- **[使用Polaris实现负载均衡](https://goframe.org/examples/balancer/polaris.md)** (1 篇)：演示如何使用GoFrame框架集成Polaris服务网格平台实现HTTP服务的负载均衡功能。本示例展示了基于Polaris的服务注册与发现机制、客户端轮询负载均衡策略、本地缓存配置优化性能、以及集中式日志管理。主要功能包括:使用Polar…
+
+================================================================================
+TITLE: HTTP负载均衡
+URL: https://goframe.org/examples/balancer/http
+MARKDOWN: https://goframe.org/examples/balancer/http.md
+CATEGORY: 示例项目 / balancer / http
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 负载均衡, http, 服务发现, goframe
+================================================================================
+
+# HTTP 服务负载均衡示例
+
+Github Source: https://github.com/gogf/examples/tree/main/balancer/http
+
+## 介绍
+
+本示例展示了如何在 `GoFrame` 应用程序中实现 HTTP 服务的负载均衡。主要演示：
+- 使用 `etcd` 配置负载均衡器
+- 服务注册和服务发现
+- 请求路由和负载分发
+
+## 目录结构
+
+```text
+.
+├── server/         # HTTP 服务器
+├── client/         # HTTP 客户端
+├── go.mod          # Go 模块文件
+└── go.sum          # Go 模块校验
+```
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.22` 或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+
+## 使用说明
+
+1. 启动服务器：
+   ```bash
+   go run server/main.go
+   ```
+
+2. 在另一个终端启动客户端：
+   ```bash
+   go run client/main.go
+   ```
+
+================================================================================
+TITLE: 使用Polaris实现负载均衡
+URL: https://goframe.org/examples/balancer/polaris
+MARKDOWN: https://goframe.org/examples/balancer/polaris.md
+CATEGORY: 示例项目 / balancer / polaris
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 负载均衡, polaris, 服务发现, goframe
+================================================================================
+
+# Polaris 负载均衡示例
+
+Github Source: https://github.com/gogf/examples/tree/main/balancer/polaris
+
+## 介绍
+
+本示例展示了如何在 `GoFrame` 中使用 `Polaris` 实现负载均衡。主要演示：
+- `Polaris` 负载均衡集成
+- 服务发现机制
+- 动态路由配置
+- 故障转移实现
+
+## 目录结构
+
+```text
+.
+├── server/         # HTTP 服务器
+├── client/         # HTTP 客户端
+├── go.mod          # Go 模块文件
+└── go.sum          # Go 模块校验
+```
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.22` 或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+- [GoFrame Polaris Registry](https://github.com/gogf/gf/tree/master/contrib/registry/polaris)
+
+## 配置说明
+
+1. `Polaris` 配置示例：
+   ```yaml
+   balancer:
+     polaris:
+       address: "localhost:8091"
+       namespace: "default"
+       service:
+         name: "demo-service"
+         metadata:
+           version: "1.0.0"
+       loadbalancer:
+         type: "weighted_random"
+         weights:
+           "instance-1": 3
+           "instance-2": 2
+       circuit_breaker:
+         enabled: true
+         error_rate: 0.5
+         min_request: 10
+   ```
+
+## 使用说明
+
+1. 启动 `Polaris`：
+   ```bash
+   docker run -d --name polaris \
+      -p 8090:8090 -p 8091:8091 -p 8093:8093 -p 9090:9090 -p 9091:9091 \
+      polarismesh/polaris-standalone:v1.17.2
+   ```
+
+2. 启动服务：
+   ```bash
+   go run main.go
+   ```
+
+================================================================================
+TITLE: Apollo
+URL: https://goframe.org/examples/config/apollo
+MARKDOWN: https://goframe.org/examples/config/apollo.md
+CATEGORY: 示例项目 / config / apollo
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 配置中心, apollo, goframe
+================================================================================
+
+# `Apollo` 配置中心示例
+
+Github Source: https://github.com/gogf/examples/tree/main/config/apollo
+
+## 介绍
+
+本示例展示了如何在 `GoFrame` 应用程序中通过配置管理组件集成 `Apollo` 配置中心。
+
+## 目录结构
+
+```text
+.
+├── boot/           # 启动配置
+│   └── boot.go     # Apollo 客户端初始化
+├── main.go         # 主程序入口
+├── go.mod          # Go 模块文件
+└── go.sum          # Go 模块校验和
+```
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.22` 或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+- [GoFrame Apollo Config](https://github.com/gogf/gf/tree/master/contrib/config/apollo)
+
+## 使用说明
+
+1. 确保 `Apollo` 服务端已启动
+
+2. 配置 `Apollo` 连接信息：
+   ```yaml
+   apollo:
+     appId: "your-app-id"
+     cluster: "default"
+     namespaceName: "application"
+     ip: "localhost:8080"
+   ```
+
+3. 运行示例：
+   ```bash
+   go run main.go
+   ```
+
+================================================================================
+TITLE: 配置管理
+URL: https://goframe.org/examples/config
+MARKDOWN: https://goframe.org/examples/config.md
+CATEGORY: 示例项目 / config
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 配置管理, goframe
+================================================================================
+
+# 配置管理示例
+
+Github Source: https://github.com/gogf/examples/tree/main/config
+
+## 介绍
+
+本分类包含了一些在 `GoFrame` 框架中使用配置管理组件相关的示例代码。
+
+主要展示了如何使用 `GoFrame` 对接不同配置管理服务的能力。
+
+## 注意事项
+
+1. 示例代码主要用于演示目的
+2. 生产环境使用时需要根据实际需求进行调整
+
+## 示例列表
+
+## 目录导航
+
+- **[Apollo](https://goframe.org/examples/config/apollo.md)** (1 篇)：演示如何在GoFrame应用程序中无缝集成Apollo配置中心实现集中式配置管理。本示例展示了Apollo客户端的初始化与配置、配置适配器的实现方法、动态配置加载与解析、实时配置更新机制、完善的错误处理和日志记录、以及配置值的获取方式。主…
+- **[Consul](https://goframe.org/examples/config/consul.md)** (1 篇)：演示如何在GoFrame应用程序中全面集成HashiCorp Consul配置中心实现分布式配置管理。本示例展示了Consul客户端的设置与初始化、GoFrame配置组件的适配器实现、动态配置加载与解析、实时配置监听与更新、完善的错误处理…
+- **[Nacos](https://goframe.org/examples/config/nacos.md)** (1 篇)：演示如何在GoFrame应用程序中无缝集成阿里巴巴Nacos配置中心实现动态配置管理。本示例展示了Nacos客户端的初始化与配置、GoFrame配置组件适配器的实现、动态配置加载与热更新、实时配置监听与变更通知、命名空间和分组管理、完善的…
+- **[Polaris](https://goframe.org/examples/config/polaris.md)** (1 篇)：演示如何在GoFrame应用程序中无缝集成腾讯云Polaris配置中心实现服务网格配置管理。本示例展示了Polaris客户端的设置与初始化、GoFrame配置组件适配器的实现、动态配置加载与热更新、实时配置监听与同步、命名空间和文件分组管…
+- **[Kubernetes ConfigMap](https://goframe.org/examples/config/kubecm.md)** (1 篇)：演示如何在GoFrame应用程序中全面集成Kubernetes ConfigMap实现云原生配置管理。本示例展示了Pod内部和外部两种配置场景、Kubernetes客户端的初始化与认证、ConfigMap的访问与动态加载、实时配置监听与更…
+
+================================================================================
+TITLE: Consul
+URL: https://goframe.org/examples/config/consul
+MARKDOWN: https://goframe.org/examples/config/consul.md
+CATEGORY: 示例项目 / config / consul
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 配置中心, consul, goframe
+================================================================================
+
+# `Consul` 配置中心示例
+
+Github Source: https://github.com/gogf/examples/tree/main/config/consul
+
+## 介绍
+
+本示例展示了如何在 `GoFrame` 应用程序中通过配置管理组件集成 `Consul` 配置中心。
+
+## 目录结构
+
+```text
+.
+├── boot/           # 启动配置
+│   └── boot.go     # Consul 客户端初始化
+├── main.go         # 主程序入口
+├── go.mod          # Go 模块文件
+└── go.sum          # Go 模块校验和
+```
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.22` 或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+- [GoFrame Consul Config](https://github.com/gogf/gf/tree/master/contrib/config/consul)
+
+## 使用说明
+
+1. 确保 `Consul` 服务端已启动
+
+2. 配置 `Consul` 连接信息：
+   ```yaml
+   consul:
+     address: "localhost:8500"
+     scheme: "http"
+     datacenter: "dc1"
+   ```
+
+3. 运行示例：
+   ```bash
+   go run main.go
+   ```
+
+================================================================================
+TITLE: Kubernetes ConfigMap
+URL: https://goframe.org/examples/config/kubecm
+MARKDOWN: https://goframe.org/examples/config/kubecm.md
+CATEGORY: 示例项目 / config / kubecm
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 配置中心, kubernetes, configmap, goframe
+================================================================================
+
+# `Kubernetes ConfigMap` 配置示例
+
+Github Source: https://github.com/gogf/examples/tree/main/config/kubecm
+
+## 介绍
+
+本示例展示了如何在 `GoFrame` 应用程序中通过配置管理组件集成 `Kubernetes ConfigMap`。
+
+## 目录结构
+
+```text
+.
+├── boot_in_pod/     # Pod内部署的启动配置
+│   └── boot.go      # Pod内客户端初始化
+├── boot_out_pod/    # Pod外部署的启动配置
+│   └── boot.go      # Pod外客户端初始化
+├── main.go          # 主程序入口
+├── go.mod           # Go 模块文件
+└── go.sum           # Go 模块校验和
+```
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.22` 或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+- [GoFrame Kubernetes ConfigMap Config](https://github.com/gogf/gf/tree/master/contrib/config/kubecm)
+
+================================================================================
+TITLE: Nacos
+URL: https://goframe.org/examples/config/nacos
+MARKDOWN: https://goframe.org/examples/config/nacos.md
+CATEGORY: 示例项目 / config / nacos
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 配置中心, nacos, goframe
+================================================================================
+
+# `Nacos` 配置中心示例
+
+Github Source: https://github.com/gogf/examples/tree/main/config/nacos
+
+## 介绍
+
+本示例展示了如何在 `GoFrame` 应用程序中通过配置管理组件集成 `Nacos` 配置中心。
+
+## 目录结构
+
+```text
+.
+├── boot/           # 启动配置
+│   └── boot.go     # Nacos 客户端初始化
+├── main.go         # 主程序入口
+├── go.mod          # Go 模块文件
+└── go.sum          # Go 模块校验和
+```
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.22` 或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+- [GoFrame Nacos Config](https://github.com/gogf/gf/tree/master/contrib/config/nacos)
+- [Nacos Server](https://nacos.io/)
+
+## 使用说明
+
+1. 确保 `Nacos` 服务端已启动
+
+2. 配置 `Nacos` 连接信息：
+   ```yaml
+   nacos:
+     serverAddr: "127.0.0.1:8848"
+     namespace: "public"
+     dataId: "example"
+     group: "DEFAULT_GROUP"
+   ```
+
+3. 运行示例：
+   ```bash
+   go run main.go
+   ```
+
+================================================================================
+TITLE: Polaris
+URL: https://goframe.org/examples/config/polaris
+MARKDOWN: https://goframe.org/examples/config/polaris.md
+CATEGORY: 示例项目 / config / polaris
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 配置中心, polaris, goframe
+================================================================================
+
+# `Polaris` 配置中心示例
+
+Github Source: https://github.com/gogf/examples/tree/main/config/polaris
+
+## 介绍
+
+本示例展示了如何在 `GoFrame` 应用程序中通过配置管理组件集成 `Polaris` 配置中心。
+
+## 目录结构
+
+```text
+.
+├── boot/           # 启动配置
+│   └── boot.go     # Polaris 客户端初始化
+├── main.go         # 主程序入口
+├── go.mod          # Go 模块文件
+└── go.sum          # Go 模块校验和
+```
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.22` 或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+- [GoFrame Polaris Config](https://github.com/gogf/gf/tree/master/contrib/config/polaris)
+- [Polaris Server](https://polarismesh.cn/)
+
+## 使用说明
+
+1. 启动 `Polaris`：
+   ```bash
+   docker run -d --name polaris \
+      -p 8090:8090 -p 8091:8091 -p 8093:8093 -p 9090:9090 -p 9091:9091 \
+      polarismesh/polaris-standalone:v1.17.2
+   ```
+
+2. 启动服务：
+   ```bash
+   go run main.go
+   ```
+
+================================================================================
+TITLE: 加密密码数据库连接
+URL: https://goframe.org/examples/database/encoded-pass
+MARKDOWN: https://goframe.org/examples/database/encoded-pass.md
+CATEGORY: 示例项目 / database / encoded-pass
+PUBLISHED: 2025-06-05
+UPDATED: 2026-02-11
+KEYWORDS: 数据库, 安全, 加密密码, 加密, goframe
+================================================================================
+
+# 加密密码数据库连接
+
+Github Source: https://github.com/gogf/examples/tree/main/database/encoded-pass
+
+## 介绍
+
+本示例展示了如何在`GoFrame`中实现一个自定义数据库驱动，用于处理加密的数据库密码。该实现允许您在配置文件中存储加密的密码，这些密码在建立数据库连接时会自动解密。
+
+示例使用`AES`加密结合`Base64`编码来保护数据库密码，为应用程序的数据库凭据提供额外的安全层。
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.18` 或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+- `MySQL` 数据库
+
+## 目录结构
+
+```text
+.
+├── config.yaml           # 包含加密数据库密码的配置文件
+├── dbdriver/             # 自定义数据库驱动实现
+│   ├── dbdriver.go       # 带密码解密功能的自定义 MySQL 驱动
+│   └── dbdriver_test.go  # 密码加密/解密测试
+├── go.mod                # Go 模块文件
+├── go.sum                # Go 模块校验和
+└── main.go               # 应用程序入口点
+```
+
+## 功能特点
+
+- 自定义数据库驱动实现
+- 使用`AES-CBC`进行密码加密
+- 使用`Base64`编码处理二进制数据
+- 与`GoFrame`数据库操作无缝集成
+- 安全存储数据库凭据
+
+## 设置步骤
+
+1. 克隆代码库:
+   ```bash
+   git clone https://github.com/gogf/examples.git
+   cd examples/database/encoded-pass
+   ```
+
+2. 安装依赖:
+   ```bash
+   go mod tidy
+   ```
+
+3. 设置 MySQL 数据库:
+   ```bash
+   docker run --name mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=12345678 -e MYSQL_DATABASE=test -d mysql:8.0
+   ```
+
+4. 使用加密的数据库密码更新配置文件（参见下面的密码加密部分）。
+
+5. 运行应用程序:
+   ```bash
+   go run main.go
+   ```
+
+## 密码加密
+
+要加密您的数据库密码:
+
+1. 运行演示加密过程的测试函数:
+   ```bash
+   cd dbdriver
+   go test -v -run Test_Encode
+   ```
+
+2. 测试将输出:
+   - 原始密码
+   - `Base64`编码的密码
+   - `AES`加密并 `Base64` 编码的密码（在 `config.yaml` 中使用这个）
+   - 解密后的密码（用于验证）
+
+3. 使用您的加密密码更新 `config.yaml` 文件:
+   ```yaml
+   database:
+     default:
+       link: "mysql:root:您的加密密码@tcp(127.0.0.1:3306)/test?loc=Local&parseTime=true"
+   ```
+
+## 实现细节
+
+自定义数据库驱动扩展了`GoFrame`提供的标准`MySQL`驱动，并重写了`Open`接口方法来处理密码解密:
+
+1. 从数据库连接字符串中提取加密密码
+2. 对密码进行 `Base64` 解码，获取二进制加密数据
+3. 使用预定义的加密密钥应用 `AES-CBC` 解密
+4. 对解密后的数据再次进行 `Base64` 解码，获取原始密码
+5. 使用原始密码建立数据库连接
+
+## 注意事项
+
+- 在此示例中，加密密钥是硬编码的（`encodeKey`）。在生产环境中，您应该使用安全的方法来管理此密钥。
+- 这种方法可以扩展到加密配置文件中的其他敏感信息。
+- 示例使用`AES-CBC`加密，但您可以修改它以使用`GoFrame`提供的其他加密算法。
+
+================================================================================
+TITLE: 负载均衡
+URL: https://goframe.org/examples/grpc/balancer
+MARKDOWN: https://goframe.org/examples/grpc/balancer.md
+CATEGORY: 示例项目 / grpc / balancer
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: grpc, 负载均衡, 服务发现, goframe
+================================================================================
+
+# `gRPC` - 负载均衡
+
+Github Source: https://github.com/gogf/examples/tree/main/grpc/balancer
+
+## 介绍
+
+本示例展示了如何在 `GoFrame` 应用程序中实现 `gRPC` 负载均衡。
+
+## 目录结构
+
+```text
+.
+├── client/         # 客户端示例
+│   └── client.go   # 带负载均衡的客户端实现
+├── controller/     # 服务控制器
+│   └── hello.go    # Hello 服务实现
+├── protobuf/       # protobuf协议定义
+├── server/         # 服务器示例
+│   ├── config.yaml # 服务器配置
+│   └── server.go   # 服务器实现
+├── go.mod          # Go 模块文件
+└── go.sum          # Go 模块校验和
+```
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.22` 或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+- [Protocol Buffers](https://developers.google.com/protocol-buffers)
+
+## 使用说明
+
+1. 启动多个服务器实例（使用随机端口）：
+   ```bash
+   cd server
+   go run server.go
+
+   # 启动第二个服务器实例
+   go run server.go
+
+   # 启动第三个服务器实例
+   go run server.go
+   ```
+
+2. 运行客户端：
+   ```bash
+   cd client
+   go run client.go
+   ```
+
+================================================================================
+TITLE: 基础示例
+URL: https://goframe.org/examples/grpc/basic
+MARKDOWN: https://goframe.org/examples/grpc/basic.md
+CATEGORY: 示例项目 / grpc / basic
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: grpc, 基础, goframe
+================================================================================
+
+# `gRPC` - 基础示例
+
+Github Source: https://github.com/gogf/examples/tree/main/grpc/basic
+
+## 介绍
+
+本示例展示了在 `GoFrame` 应用程序中使用 `gRPC` 的基础示例。
+
+## 目录结构
+
+```text
+.
+├── client/         # 客户端示例
+│   └── client.go   # 客户端实现
+├── controller/     # 服务控制器
+│   └── hello.go    # Hello 服务实现
+├── protobuf/       # protobuf协议定义
+├── server/         # 服务器示例
+│   ├── config.yaml # 服务器配置
+│   └── server.go   # 服务器实现
+├── go.mod          # Go 模块文件
+└── go.sum          # Go 模块校验和
+```
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.22` 或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+- [Protocol Buffers](https://developers.google.com/protocol-buffers)
+
+## 使用说明
+
+1. 启动服务器：
+   ```bash
+   cd server
+   go run server.go
+   ```
+
+2. 运行客户端：
+   ```bash
+   cd client
+   go run client.go
+   ```
+
+================================================================================
+TITLE: 上下文示例
+URL: https://goframe.org/examples/grpc/ctx
+MARKDOWN: https://goframe.org/examples/grpc/ctx.md
+CATEGORY: 示例项目 / grpc / ctx
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: grpc, 上下文, 元数据, goframe
+================================================================================
+
+# `gRPC` - 上下文示例
+
+Github Source: https://github.com/gogf/examples/tree/main/grpc/ctx
+
+## 介绍
+
+本示例展示了如何在 `GoFrame` 的 `gRPC` 中使用上下文和元数据。
+
+## 目录结构
+
+```text
+.
+├── client/           # 客户端示例
+│   └── client.go     # 带上下文处理的客户端实现
+├── controller/       # 服务控制器
+│   └── helloworld.go # 带上下文处理的 Hello 服务
+├── protobuf/         # protobuf协议定义
+├── server/           # 服务器示例
+│   ├── config.yaml   # 服务器配置
+│   └── server.go     # 服务器实现
+├── go.mod           # Go 模块文件
+└── go.sum           # Go 模块校验和
+```
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.22` 或更高版本
+- [GoFrame](https://goframe.org)
+- [Protocol Buffers](https://developers.google.com/protocol-buffers)
+
+## 使用说明
+
+1. 启动服务器：
+   ```bash
+   cd server
+   go run server.go
+   ```
+
+2. 运行客户端：
+   ```bash
+   cd client
+   go run client.go
+   ```
+
+================================================================================
+TITLE: gRPC
+URL: https://goframe.org/examples/grpc
+MARKDOWN: https://goframe.org/examples/grpc.md
+CATEGORY: 示例项目 / grpc
+PUBLISHED: 2025-01-23
+UPDATED: 2025-02-21
+================================================================================
+
+# `gRPC` 使用示例
+
+Github Source: https://github.com/gogf/examples/tree/main/grpc
+
+## 介绍
+
+本分类包含了一些 `GoFrame` 框架中 `gRPC` 相关的示例代码。
+
+## 注意事项
+
+1. 示例代码主要用于演示目的
+2. 生产环境使用时需要根据实际需求进行调整
+
+## 示例列表
+
+## 目录导航
+
+- **[基础示例](https://goframe.org/examples/grpc/basic.md)** (1 篇)：演示GoFrame应用程序中gRPC的基础实现，涵盖协议缓冲区定义、服务创建和客户端-服务器通信。本示例展示了如何使用GoFrame创建gRPC服务器和客户端、定义和编译用于服务契约的协议缓冲区、实现带有业务逻辑的服务处理器、进行同步和异…
+- **[服务发现](https://goframe.org/examples/grpc/resolver.md)** (1 篇)：演示在GoFrame中实现gRPC服务解析器并集成etcd以实现动态服务发现和解析。本示例展示了如何使用etcd作为服务注册中心配置服务解析器、通过自动心跳向etcd注册gRPC服务、使用解析器API动态发现和解析服务、自动处理服务实例的…
+- **[负载均衡](https://goframe.org/examples/grpc/balancer.md)** (1 篇)：演示在GoFrame中实现全面的gRPC负载均衡以构建弹性分布式系统。本示例展示了如何使用多种策略配置gRPC负载均衡器、实现客户端负载均衡以获得最佳性能、与etcd等服务发现机制集成、处理自动故障转移和服务健康检查、在多个服务器实例间分…
+- **[上下文示例](https://goframe.org/examples/grpc/ctx.md)** (1 篇)：演示在GoFrame的gRPC服务中进行高级上下文和元数据管理，用于请求跟踪和数据传播。本示例展示了如何通过gRPC上下文传递元数据以处理横切关注点、处理上下文值和截止时间以实现请求取消、跨服务边界管理请求上下文、处理和提取上下文元数据、…
+- **[原生 gRPC 示例](https://goframe.org/examples/grpc/rawgrpc.md)** (1 篇)：演示在GoFrame中不使用框架抽象层直接实现原生gRPC，提供最大的控制力和灵活性。本示例展示了如何直接使用原生gRPC库创建gRPC服务器和客户端、不使用额外封装直接使用协议缓冲区、通过直接gRPC API访问实现服务处理器、进行具有…
+
+================================================================================
+TITLE: 原生 gRPC 示例
+URL: https://goframe.org/examples/grpc/rawgrpc
+MARKDOWN: https://goframe.org/examples/grpc/rawgrpc.md
+CATEGORY: 示例项目 / grpc / rawgrpc
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: grpc, 原生, 实现, goframe
+================================================================================
+
+# `gRPC` - 原生示例
+
+Github Source: https://github.com/gogf/examples/tree/main/grpc/rawgrpc
+
+## 介绍
+
+本示例展示了如何在 `GoFrame` 中实现原生 `gRPC` 服务，不使用额外的抽象层。
+
+## 目录结构
+
+```text
+.
+├── client/           # 客户端示例
+│   └── client.go     # 原生 gRPC 客户端实现
+├── helloworld/       # protobuf协议定义
+│   └── helloworld.proto # 服务和消息定义
+├── server/           # 服务器示例
+│   └── server.go     # 原生 gRPC 服务器实现
+├── go.mod            # Go 模块文件
+└── go.sum            # Go 模块校验和
+```
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.22` 或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+- [Protocol Buffers](https://developers.google.com/protocol-buffers)
+
+## 使用说明
+
+1. 启动服务器：
+   ```bash
+   cd server
+   go run server.go
+   ```
+
+2. 运行客户端：
+   ```bash
+   cd client
+   go run client.go
+   ```
+
+================================================================================
+TITLE: 服务发现
+URL: https://goframe.org/examples/grpc/resolver
+MARKDOWN: https://goframe.org/examples/grpc/resolver.md
+CATEGORY: 示例项目 / grpc / resolver
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: grpc, 服务发现, etcd, goframe
+================================================================================
+
+# `gRPC` - 服务发现
+
+Github Source: https://github.com/gogf/examples/tree/main/grpc/resolver
+
+## 介绍
+
+本示例展示了如何在 `GoFrame` 的 `gRPC` 服务中使用 `etcd` 进行服务发现。
+
+## 目录结构
+
+```text
+.
+├── client/              # 客户端示例
+│   └── client.go        # 带服务发现的客户端
+├── controller/          # 服务控制器
+│   └── helloworld.go    # Hello 服务实现
+├── protobuf/            # protobuf协议定义
+│   └── helloworld.proto # 服务和消息定义
+├── server/              # 服务器示例
+│   └── server.go        # 带服务注册的服务器
+├── go.mod               # Go 模块文件
+└── go.sum               # Go 模块校验和
+```
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.22` 或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+- [Protocol Buffers](https://developers.google.com/protocol-buffers)
+- [etcd](https://etcd.io/)
+
+## 使用说明
+
+1. 启动 `etcd`：
+   ```bash
+   docker run -d --name etcd -p 2379:2379 -e ALLOW_NONE_AUTHENTICATION=yes bitnami/etcd:3.4.24
+   ```
+
+2. 启动服务器：
+   ```bash
+   cd server
+   go run server.go
+   ```
+
+3. 运行客户端：
+   ```bash
+   cd client
+   go run client.go
+   ```
+
+================================================================================
+TITLE: 基本认证
+URL: https://goframe.org/examples/httpserver/basic-auth
+MARKDOWN: https://goframe.org/examples/httpserver/basic-auth.md
+CATEGORY: 示例项目 / httpserver / basic-auth
+PUBLISHED: 2025-06-05
+UPDATED: 2026-02-11
+KEYWORDS: http, 服务器, 基本认证, 身份验证, goframe
+================================================================================
+
+# HTTP 服务器基本认证
+
+Github Source: https://github.com/gogf/examples/tree/main/httpserver/basic-auth
+
+## 介绍
+
+本示例展示了如何使用 `GoFrame` 框架实现 `HTTP` 基本认证（`Basic Authentication`）。基本认证是一种简单的认证机制，允许服务器在授予对受保护资源的访问权限之前请求客户端提供凭据。
+
+示例展示了如何：
+- 设置带有受保护资源的基本 HTTP 服务器
+- 使用 `GoFrame` 内置的 `BasicAuth` 方法实现基本认证
+- 处理认证成功和失败的情况
+- 自定义认证领域（`realm`）消息
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.22` 或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+
+## 目录结构
+
+```text
+basic-auth/
+├── README.MD     # 英文文档
+├── README.ZH.MD  # 中文文档
+├── go.mod        # Go 模块文件
+└── main.go       # 主程序入口
+```
+
+## 功能特点
+
+- 简单且安全的 `HTTP` 基本认证
+- 自动处理认证头部
+- 可自定义认证领域消息
+- 清晰分离认证逻辑
+
+## 安装设置
+
+1. 克隆仓库：
+    ```bash
+    git clone https://github.com/gogf/examples.git
+    cd examples/httpserver/basic-auth
+    ```
+
+2. 安装依赖：
+    ```bash
+    go mod tidy
+    ```
+
+3. 运行应用：
+    ```bash
+    go run main.go
+    ```
+
+## 使用方法
+
+1. 启动服务器：
+   ```bash
+   go run main.go
+   ```
+
+2. 服务器将在 `8000` 端口启动。
+
+3. 访问受保护的资源：
+   - 网址：http://127.0.0.1:8000/
+   - 当提示时，输入以下凭据：
+     - 用户：`user`
+     - 密码：`pass`
+
+4. 认证成功后，您将看到消息："`Authentication successful!`"
+
+## 实现细节
+
+服务器使用 `GoFrame` 的 `BasicAuth` 方法实现 `HTTP` 基本认证。该方法：
+
+1. 检查请求是否包含有效的基本认证凭据
+2. 如果凭据缺失或无效，它会自动：
+   - 设置带有指定领域的 `WWW-Authenticate` 头部
+   - 返回 `401` 未授权状态码
+   - 使浏览器显示认证对话框
+3. 如果认证成功，它返回 `true` 并允许处理程序继续处理受保护的内容
+
+实现非常简洁，只需要很少的代码：
+
+```go
+if r.BasicAuth("user", "pass", "Please enter username and password") {
+    // 认证成功后的处理
+    r.Response.Write("Authentication successful!")
+}
+// 如果认证失败，BasicAuth 方法会自动处理响应
+```
+
+## 注意事项
+
+- 基本认证以 `base64` 编码传输凭据，在纯 `HTTP` 上不安全
+- 在生产环境中，始终将基本认证与 `HTTPS` 结合使用
+- 本示例中的凭据是硬编码的，仅用于演示目的；在实际应用中，应使用安全的凭据存储
+
+================================================================================
+TITLE: HTTP Server
+URL: https://goframe.org/examples/httpserver
+MARKDOWN: https://goframe.org/examples/httpserver.md
+CATEGORY: 示例项目 / httpserver
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: http, 服务器, goframe
+================================================================================
+
+# `HTTP Server` 示例
+
+Github Source: https://github.com/gogf/examples/tree/main/httpserver
+
+## 介绍
+
+本分类包含了一些使用 `GoFrame` 框架构建 `HTTP` 服务器的各种示例。每个示例都提供了详细的介绍和代码示例。
+
+## 注意事项
+
+1. 示例代码主要用于演示目的
+2. 生产环境使用时需要根据实际需求进行调整
+
+## 示例列表
+
+## 目录导航
+
+- **[JWT认证](https://goframe.org/examples/httpserver/jwt.md)** (1 篇)：演示在GoFrame HTTP服务器中实现全面的JWT(JSON Web Token)认证，用于安全的API访问控制。本示例展示了带有自定义声明和过期时间的JWT令牌生成、令牌验证和校验中间件、使用HS256/RS256算法进行安全令牌签…
+- **[反向代理](https://goframe.org/examples/httpserver/proxy.md)** (1 篇)：演示使用GoFrame实现反向代理服务器以进行请求转发和负载分发。本示例展示了带有目标后端服务器的反向代理设置和配置、带有头保留的HTTP请求和响应转发、自定义头操作和转换、连接池和keepalive管理、错误处理和故障转移逻辑、以及与G…
+- **[访问限流](https://goframe.org/examples/httpserver/rate-limit.md)** (1 篇)：演示在GoFrame HTTP服务器中实现限流功能用于API保护和流量控制。本示例展示了带有可配置限制的限流中间件配置、令牌桶和滑动窗口算法、按IP和按用户的限流策略、自定义限流响应和头(X-RateLimit-*)、用于可扩展性的基于R…
+- **[文件上传](https://goframe.org/examples/httpserver/upload-file.md)** (1 篇)：演示在GoFrame HTTP服务器中处理文件上传用于多部分表单数据处理。本示例展示了单文件和多文件上传支持、多部分表单数据解析和处理、文件大小验证和限制、带有MIME类型检查的文件类型验证、带有唯一命名的安全文件存储、以及与GoFram…
+- **[WebSocket](https://goframe.org/examples/httpserver/websocket.md)** (1 篇)：演示使用GoFrame实现WebSocket服务器和客户端用于双向实时通信。本示例展示了带有连接处理的WebSocket服务器设置、客户端连接建立和管理、双向消息发送和接收、连接生命周期管理(连接、断开、错误)、从HTTP到WebSock…
+- **[JSON数组响应](https://goframe.org/examples/httpserver/response-json-array.md)** (1 篇)：演示在GoFrame HTTP服务器中处理JSON数组响应用于RESTful API开发。本示例展示了返回JSON数组作为HTTP响应、适当的content-type头配置、带有自定义格式的数组序列化、大型数据集的分页支持、大型数组的高效…
+- **[基本认证](https://goframe.org/examples/httpserver/basic-auth.md)** (1 篇)：演示在GoFrame中实现HTTP基础认证，用于简单的凭据基础访问控制。本示例展示了基础认证中间件的设置和配置、针对配置凭据的用户名和密码验证、Base64凭据编码和解码、用于浏览器提示的WWW-Authenticate头处理、受保护路由…
+- **[GoFrame MCP HTTP 示例](https://goframe.org/examples/httpserver/mcp-http.md)** (1 篇)：演示使用GoFrame和HTTP流式传输实现模型上下文协议(MCP)服务器用于AI模型集成。本示例展示了使用HTTP传输的MCP服务器设置、实时模型输出的流式响应处理、协议消息编码和解码、上下文管理和传播、与AI模型和服务集成、以及MCP…
+- **[GoFrame MCP SSE 示例](https://goframe.org/examples/httpserver/mcp-sse.md)** (1 篇)：演示使用GoFrame和服务器发送事件(SSE)实现模型上下文协议(MCP)服务器用于实时AI模型通信。本示例展示了使用SSE传输的MCP服务器设置实现服务器到客户端流式传输、模型输出的实时事件流、持久连接以实现连续通信、事件格式化和客户…
+- **[Server-Sent Events(SSE)](https://goframe.org/examples/httpserver/sse.md)** (1 篇)：演示使用GoFrame实现服务器发送事件(SSE)用于实时服务器到客户端流式传输。本示例展示了带有持久连接的SSE服务器设置、带有数据、事件类型和ID的事件流格式化、带有Last-Event-ID的自动客户端重连处理、发送实时更新和通知、…
+- **[Swagger认证](https://goframe.org/examples/httpserver/swagger-auth.md)** (1 篇)：演示使用GoFrame实现带有基础认证集成的Swagger API文档用于安全的API文档访问。本示例展示了Swagger UI与GoFrame HTTP服务器集成、Swagger端点的基础认证保护、OpenAPI规范生成和服务、文档访问…
+
+================================================================================
+TITLE: JWT认证
+URL: https://goframe.org/examples/httpserver/jwt
+MARKDOWN: https://goframe.org/examples/httpserver/jwt.md
+CATEGORY: 示例项目 / httpserver / jwt
+PUBLISHED: 2025-01-24
+UPDATED: 2026-02-11
+KEYWORDS: http, server, jwt, authentication, goframe
+================================================================================
+
+# GoFrame JWT认证示例
+
+Github Source: https://github.com/gogf/examples/tree/main/httpserver/jwt
+
+本示例展示了如何在`GoFrame`HTTP服务器中使用 `github.com/golang-jwt/jwt` 包实现`JWT(JSON Web Token)`认证。
+
+## 功能特性
+
+- 用户登录接口，生成`JWT`令牌
+- 使用`JWT`中间件保护路由
+- 令牌验证和解析
+- 受保护资源访问示例
+- 标准的`GoFrame`项目结构
+
+## 项目结构
+
+```text
+jwt/
+├── api/
+│   └── v1/
+│       └── auth.go         # API接口定义
+├── internal/
+│   ├── controller/
+│   │   └── auth.go        # 业务逻辑实现
+│   └── middleware/
+│       └── jwt.go         # JWT中间件
+└── main.go                # 入口文件
+```
+
+## API接口
+
+1. 登录接口: `POST /login`
+   ```json
+   {
+       "username": "admin",
+       "password": "password"
+   }
+   ```
+
+2. 受保护资源: `GET /api/protected`
+   - 需要在`Authorization`头部携带`Bearer`令牌
+   - 示例: `Authorization: Bearer your-token-here`
+
+## 运行示例
+
+1. 启动服务器:
+   ```bash
+   go run main.go
+   ```
+
+2. 服务器将在`8000`端口启动
+
+## 测试API
+
+1. 登录获取令牌:
+   ```bash
+   curl -X POST http://localhost:8000/login \
+   -H "Content-Type: application/json" \
+   -d '{"username":"admin","password":"password"}'
+   ```
+
+2. 访问受保护的接口:
+   ```bash
+   curl http://localhost:8000/api/protected \
+   -H "Authorization: Bearer your-token-here"
+   ```
+
+## 安全注意事项
+
+- 在生产环境中，请替换硬编码的密钥为安全的值
+- 将用户凭证存储在数据库中
+- 实现适当的密码哈希
+- 考虑实现刷新令牌机制
+- 为登录尝试添加速率限制
+
+## 参考资料
+
+有关`JWT`实现的更多详细信息，请参考第三方组件文档：
+- [github.com/golang-jwt/jwt](https://github.com/golang-jwt/jwt)
+
+================================================================================
+TITLE: GoFrame MCP HTTP 示例
+URL: https://goframe.org/examples/httpserver/mcp-http
+MARKDOWN: https://goframe.org/examples/httpserver/mcp-http.md
+CATEGORY: 示例项目 / httpserver / mcp-http
+PUBLISHED: 2025-12-19
+UPDATED: 2026-02-11
+KEYWORDS: mcp, http, 流式传输, goframe, 模型上下文协议
+================================================================================
+
+# GoFrame MCP HTTP 示例
+
+Github Source: https://github.com/gogf/examples/tree/main/httpserver/mcp-http
+
+本示例展示了如何使用 GoFrame 的 `ghttp` 服务器和 `mark3labs/mcp-go` SDK 实现通过 HTTP 流式传输的 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) 服务器。
+
+## 先决条件
+
+- Go 1.20 或更高版本
+- MCP 客户端（例如 Claude Desktop 或 IDE 扩展）
+
+## 安装
+
+1. 初始化模块（如果尚未完成）：
+   ```bash
+   go mod tidy
+   ```
+
+2. 运行服务器：
+   ```bash
+   go run main.go
+   ```
+
+## 用法
+
+服务器暴露了一个端点：
+- `POST /mcp`: 用于处理 MCP JSON-RPC 消息的 HTTP 端点。
+
+### 连接 Claude Desktop
+
+要在 Claude Desktop 中使用此 MCP 服务器，请将以下配置添加到您的 `claude_desktop_config.json`：
+
+```json
+{
+  "mcpServers": {
+    "goframe-mcp": {
+      "command": "go",
+      "args": ["run", "path/to/your/project/httpserver/mcp-http/main.go"]
+    }
+  }
+}
+```
+
+*注意：此示例使用 HTTP 流式传输（StreamableHTTP），通过单一 HTTP 端点处理所有 MCP 通信。*
+
+### 直接 HTTP 测试
+
+1. 启动服务器。
+2. 发送 POST 请求到 `http://localhost:8080/mcp`。
+
+示例请求：
+```bash
+curl -X POST http://localhost:8080/mcp \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "initialize",
+    "params": {
+      "protocolVersion": "2024-11-05",
+      "capabilities": {},
+      "clientInfo": {
+        "name": "client",
+        "version": "1.0.0"
+      }
+    }
+  }'
+```
+
+## MCP 客户端配置
+
+如果你的客户端或 IDE 支持通过配置文件定义 MCP 服务器，可以在项目根目录下创建 `.vscode/mcp.json`，示例内容如下：
+
+```json
+{
+  "servers": {
+    "add": {
+      "url": "http://localhost:8080/mcp",
+      "type": "http"
+    }
+  },
+  "inputs": []
+}
+```
+
+说明：
+- `servers` 下的键名（例如 `add`）为服务器标识名称。
+- `url` 指向示例的 HTTP 端点 `http://localhost:8080/mcp`。
+- `type` 表示连接类型，此处为 `http`（HTTP 流式传输）。
+- `inputs` 可选，用于在客户端中预置输入。
+
+保存后，支持该配置的客户端即可使用该文件连接到本示例 MCP 服务。
+
+## 功能
+
+- **工具**: 暴露一个 `add` 工具，可接收两个数字（`a` 和 `b`），返回它们的和。
+- **示例**: 你可以通过 MCP 客户端发送如下计算请求：
+
+```
+mcp 计算 一加一
+```
+
+或英文：
+```
+mcp add 1 and 1
+```
+
+服务器将返回：
+```
+结果: 1 + 1 = 2
+```
+
+## 代码结构
+
+- `main.go`: 包含服务器设置、工具注册以及使用 `ghttp.WrapH` 进行的路由绑定。
+
+## StreamableHTTP 与 SSE 的区别
+
+| 特性 | StreamableHTTP | SSE |
+|------|----------------|-----|
+| 协议 | HTTP 1.1+ | HTTP (Server-Sent Events) |
+| 连接方式 | 单一 POST 端点 | 分离的 GET (SSE) 和 POST 端点 |
+| 流式传输 | 支持 | 支持 |
+| 客户端实现 | 更简单 | 需要处理事件流 |
+| 浏览器支持 | 标准 HTTP | 需要 EventSource API |
+| 集成方式 | 适合 API 网关 | 适合实时推送场景 |
+
+StreamableHTTP 提供了一种更简洁的方式来实现 MCP 通信，通过单一的 HTTP 端点处理所有请求和响应，更易于集成到现有的 HTTP 服务架构中。
+
+================================================================================
+TITLE: GoFrame MCP SSE 示例
+URL: https://goframe.org/examples/httpserver/mcp-sse
+MARKDOWN: https://goframe.org/examples/httpserver/mcp-sse.md
+CATEGORY: 示例项目 / httpserver / mcp-sse
+PUBLISHED: 2025-12-19
+UPDATED: 2026-02-11
+KEYWORDS: mcp, 服务器发送事件, sse, goframe, 模型上下文协议
+================================================================================
+
+# GoFrame MCP 示例
+
+Github Source: https://github.com/gogf/examples/tree/main/httpserver/mcp-sse
+
+本示例展示了如何使用 GoFrame 的 `ghttp` 服务器和 `mark3labs/mcp-go` SDK 实现 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) 服务器。
+
+## 先决条件
+
+- Go 1.20 或更高版本
+- MCP 客户端（例如 Claude Desktop 或 IDE 扩展）
+
+## 安装
+
+1. 初始化模块（如果尚未完成）：
+   ```bash
+   go mod tidy
+   ```
+
+2. 运行服务器：
+   ```bash
+   go run main.go
+   ```
+
+## 用法
+
+服务器暴露了两个端点：
+- `GET /sse`: 用于建立连接的 Server-Sent Events 端点。
+- `POST /message`: 用于发送 JSON-RPC 消息的端点。
+
+### 连接 Claude Desktop
+
+要在 Claude Desktop 中使用此 MCP 服务器，请将以下配置添加到您的 `claude_desktop_config.json`：
+
+```json
+{
+  "mcpServers": {
+    "goframe-mcp": {
+      "command": "go",
+      "args": ["run", "path/to/your/project/httpserver/mcp/main.go"]
+    }
+  }
+}
+```
+
+*注意：由于此示例运行 HTTP 服务器，您可能需要使用支持 SSE 的 MCP 客户端。上述配置假设您将其作为本地进程运行。如果您想通过 HTTP (SSE) 连接，您的客户端必须支持远程 MCP 连接。*
+
+直接 SSE 测试：
+1. 启动服务器。
+2. 连接到 `http://localhost:8080/sse`。
+
+## MCP 客户端配置
+
+如果你的客户端或 IDE 支持通过配置文件定义 MCP 服务器，可以在项目根目录下创建 `.vscode/mcp.json`，示例内容如下：
+
+```json
+{
+  "servers": {
+    "add": {
+      "url": "http://localhost:8080/sse",
+      "type": "http"
+    }
+  },
+  "inputs": []
+}
+```
+
+说明：
+- `servers` 下的键名（例如 `add`）为服务器标识名称。
+- `url` 指向示例的 SSE 端点 `http://localhost:8080/sse`。
+- `type` 表示连接类型，此处为 `http`（SSE）。
+- `inputs` 可选，用于在客户端中预置输入。
+
+保存后，支持该配置的客户端即可使用该文件连接到本示例 MCP 服务。
+
+## 功能
+
+- **工具**: 暴露一个 `add` 工具，可接收两个数字（`a` 和 `b`），返回它们的和。
+- **示例**: 你可以通过 MCP 客户端发送如下计算请求：
+
+```
+mcp 计算 一加一
+```
+或英文：
+```
+mcp add 1 and 1
+```
+服务器将返回：
+```
+结果: 1 + 1 = 2
+```
+
+## 代码结构
+
+- `main.go`: 包含服务器设置、工具注册以及使用 `ghttp.WrapH` 进行的路由绑定。
+
+================================================================================
+TITLE: 反向代理
+URL: https://goframe.org/examples/httpserver/proxy
+MARKDOWN: https://goframe.org/examples/httpserver/proxy.md
+CATEGORY: 示例项目 / httpserver / proxy
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: http, 服务器, 代理, 反向代理, goframe
+================================================================================
+
+# HTTP 服务器代理
+
+Github Source: https://github.com/gogf/examples/tree/main/httpserver/proxy
+
+## 介绍
+
+本示例展示了如何使用 `GoFrame` 创建一个反向代理服务器。示例包含两个服务器：
+
+1. 在 `8198` 端口运行的后端服务器，提供实际服务
+2. 在 `8000` 端口运行的代理服务器，将请求转发到后端服务器
+
+代理服务器实现了以下功能：
+- 使用 `httputil.NewSingleHostReverseProxy` 实现反向代理功能
+- 自定义代理失败的错误处理
+- `URL` 路径重写
+- 请求体处理
+- 详细的代理操作日志
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.22` 或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+
+## 使用说明
+
+1. 运行服务:
+   ```bash
+   go run main.go
+   ```
+
+2. 服务监听两个端口:
+   - 后端服务器在 http://127.0.0.1:8198
+   - 代理服务器在 http://127.0.0.1:8000
+
+3. 测试代理:
+   - 通过代理访问：http://127.0.0.1:8000/proxy/user/1
+   - 直接访问后端：http://127.0.0.1:8198/user/1
+
+================================================================================
+TITLE: 访问限流
+URL: https://goframe.org/examples/httpserver/rate-limit
+MARKDOWN: https://goframe.org/examples/httpserver/rate-limit.md
+CATEGORY: 示例项目 / httpserver / rate-limit
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: http, 服务器, 限流, 中间件, goframe
+================================================================================
+
+# HTTP 服务器限流
+
+Github Source: https://github.com/gogf/examples/tree/main/httpserver/rate-limit
+
+## 介绍
+
+本示例展示了如何在使用 `GoFrame` 的 HTTP 服务器中实现限流。
+它展示了如何使用 `golang.org/x/time/rate` 包实现的令牌桶算法来保护 `API` 端点免受过多请求的影响。
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.22` 或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+
+## 目录结构
+
+- `go.mod`: Go 模块文件
+- `main.go`: 主程序入口
+
+## 使用说明
+
+1. 启动服务器：
+   ```bash
+   go run main.go
+   ```
+
+2. 测试限流：
+   ```bash
+   # 正常请求
+   curl http://localhost:8000/hello?name=world
+   
+   # 快速发送多个请求测试限流
+   for i in {1..20}; do curl http://localhost:8000/hello?name=world; done
+   ```
+
+================================================================================
+TITLE: JSON数组响应
+URL: https://goframe.org/examples/httpserver/response-json-array
+MARKDOWN: https://goframe.org/examples/httpserver/response-json-array.md
+CATEGORY: 示例项目 / httpserver / response-json-array
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: http, 服务器, json, 数组, goframe
+================================================================================
+
+# HTTP 服务器 JSON 数组响应
+
+Github Source: https://github.com/gogf/examples/tree/main/httpserver/response-json-array
+
+## 介绍
+
+本示例展示了如何使用 `GoFrame` 实现一个返回 `JSON` 数组响应的 `HTTP` 服务器。它展示了如何：
+- 将 `API` 响应构造为 `JSON` 数组
+- 配置 `OpenAPI/Swagger` 文档
+- 使用 `GoFrame` 的中间件实现一致的响应处理
+- 定义类型安全的请求和响应结构
+
+本示例实现了一个返回 `JSON` 数组格式用户列表的 `/user` 端点。
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.22` 或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+
+## 目录结构
+
+- `go.mod`: Go 模块文件
+- `main.go`: 主程序入口
+
+## 使用说明
+
+1. 启动服务：
+   ```bash
+   go run main.go
+   ```
+
+2. 测试接口：http://localhost:8000/user
+
+3. 接口文档：http://127.0.0.1:8000/swagger
+
+================================================================================
+TITLE: Server-Sent Events(SSE)
+URL: https://goframe.org/examples/httpserver/sse
+MARKDOWN: https://goframe.org/examples/httpserver/sse.md
+CATEGORY: 示例项目 / httpserver / sse
+PUBLISHED: 2025-03-30
+UPDATED: 2026-02-11
+KEYWORDS: http, server, sse, server-sent events, 服务器发送事件, 流式传输, goframe
+================================================================================
+
+# Server-Sent Events(SSE)
+
+Github Source: https://github.com/gogf/examples/tree/main/httpserver/sse
+
+## 描述
+
+本示例演示了如何使用 `GoFrame` 实现服务器发送事件（SSE）。服务器发送事件是一种允许服务器通过`HTTP`连接向客户端推送更新的技术。与`WebSocket`不同，`SSE`是单向的 - 只有服务器可以向客户端发送数据。
+
+本示例实现了一个简单的`SSE`服务端实现，逐字符流式传输响应，模拟现代AI聊天应用程序中常见的实时打字效果。
+
+## 要求
+
+- [Go](https://golang.org/dl/) `1.22` 或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+
+## 结构
+
+```text
+- go.mod: Go模块文件
+- main.go: 包含SSE实现的主应用程序入口点
+```
+
+## 特性
+
+- 服务器发送事件实现
+- 模拟`AI`聊天逐字符流式响应
+- 适用于`SSE`的正确`HTTP`头
+
+## 设置
+
+1. 克隆仓库：
+    ```bash
+    git clone https://github.com/gogf/examples.git
+    cd examples/httpserver/sse
+    ```
+
+2. 安装依赖：
+    ```bash
+    go mod tidy
+    ```
+
+3. 运行应用程序：
+    ```bash
+    go run main.go
+    ```
+
+## 使用方法
+
+1. 运行示例：
+   ```bash
+   go run main.go
+   ```
+
+2. 服务器将在以下地址启动：http://127.0.0.1:8000
+
+3. 访问SSE端点：
+   - 在浏览器中，导航至：http://127.0.0.1:8000/ai/chat
+   - 您应该会看到单词逐个出现，产生打字效果
+
+## 实现细节
+
+`SSE`实现包括：
+
+- 设置正确的`SSE` HTTP头：
+  - `Content-Type: text/event-stream`
+  - `Cache-Control: no-cache`
+  - `Connection: keep-alive`
+
+- 使用适当的刷新进行流式响应
+- 使用`time.Sleep`模拟打字延迟
+- 使用`GoFrame`的路由器进行简单的HTTP路由
+
+## 注意事项
+
+- `SSE`连接保持打开状态，直到客户端明确关闭
+- 服务器必须在每条消息后刷新响应缓冲区
+- 对于生产环境，请考虑实现重连逻辑和事件ID
+- `SSE`通过常规`HTTP/HTTPS`工作，并支持浏览器中的自动重连
+
+================================================================================
+TITLE: Swagger认证
+URL: https://goframe.org/examples/httpserver/swagger-auth
+MARKDOWN: https://goframe.org/examples/httpserver/swagger-auth.md
+CATEGORY: 示例项目 / httpserver / swagger-auth
+PUBLISHED: 2025-03-17
+UPDATED: 2026-02-11
+KEYWORDS: http, server, swagger, auth, basic auth, goframe
+================================================================================
+
+# HTTP服务器Swagger认证
+
+Github Source: https://github.com/gogf/examples/tree/main/httpserver/swagger-auth
+
+## 描述
+
+本示例演示了如何使用`GoFrame`框架为`Swagger API`文档实现基础认证（`Basic Authentication`）。示例包含以下功能：
+
+1. 设置带有`OpenAPI/Swagger`文档的基础HTTP服务器
+2. 使用基础认证保护`Swagger`文档
+3. 定义并实现一个简单的`REST API`端点
+
+## 依赖要求
+
+- [Go](https://golang.org/dl/) 1.22或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+
+## 目录结构
+
+```text
+.
+├── README.MD       # 英文文档
+├── README.ZH.MD    # 中文文档
+├── go.mod          # Go模块文件
+└── main.go         # 主程序入口
+```
+
+## 特性
+
+- `OpenAPI/Swagger`文档集成
+- API文档的基础认证保护
+- `RESTful API`端点实现
+- 请求/响应验证
+- `API`文档注释
+
+## 安装设置
+
+1. 克隆仓库：
+    ```bash
+    git clone https://github.com/gogf/examples.git
+    cd examples/httpserver/swagger-auth
+    ```
+
+2. 安装依赖：
+    ```bash
+    go mod tidy
+    ```
+
+3. 运行应用：
+    ```bash
+    go run main.go
+    ```
+
+## 使用方法
+
+1. 启动服务器：
+   ```bash
+   go run main.go
+   ```
+
+2. 访问受保护的`Swagger`文档：
+   - 地址：http://localhost:8000/swagger
+   - 基础认证凭据：
+     - 用户：`admin`
+     - 密码：`123456`
+
+3. 测试API端点：
+   - 访问地址：http://localhost:8000/hello?name=GoFrame
+   - 请求方法：`GET`
+   - 响应：包含问候消息的`JSON`
+
+## 实现细节
+
+本示例展示了几个关键特性：
+
+1. `Swagger`集成：
+   - `OpenAPI JSON`地址：`/api.json`
+   - `Swagger UI`地址：`/swagger`
+   - 两者都受基础认证保护
+
+2. 基础认证：
+   - 用户：`admin`
+   - 密码：`123456`
+   - 认证域：`Restricted`
+
+3. API端点：
+   - 路径：`/hello`
+   - 方法：`GET`
+   - 必需参数：`name`
+   - 响应：带有问候消息的`JSON`
+
+## 注意事项
+
+- 基础认证使用`GoFrame`内置的`BasicAuth`方法实现
+- `API`文档根据代码注释和结构体标签自动生成
+- 服务器默认运行在`8000`端口
+- 所有`API`响应都通过中间件自动包装成标准格式
+
+================================================================================
+TITLE: 文件上传
+URL: https://goframe.org/examples/httpserver/upload-file
+MARKDOWN: https://goframe.org/examples/httpserver/upload-file.md
+CATEGORY: 示例项目 / httpserver / upload-file
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: http, 服务器, 文件, 上传, goframe
+================================================================================
+
+# HTTP 服务器文件上传
+
+Github Source: https://github.com/gogf/examples/tree/main/httpserver/upload-file
+
+## 介绍
+
+本示例展示了如何使用 `GoFrame` 在 HTTP 服务器中实现文件上传功能。它展示了：
+- 现代化且用户友好的文件上传界面
+- 服务器端文件上传处理
+- 文件上传进度跟踪
+- 适当的错误处理和验证
+- 最大文件大小配置
+
+本示例同时提供了 `REST API` 端点和 `Web` 界面用于文件上传。
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.22` 或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+
+## 目录结构
+
+- `go.mod`: Go 模块文件，用于依赖管理
+- `main.go`: 主程序入口
+- `resource/`: 静态资源目录
+  - `public/`: 公共资源
+    - `upload.html`: 上传页面
+  - `upload/`: 上传文件存储目录
+
+## 使用说明
+
+1. 启动服务：
+   ```bash
+   go run main.go
+   ```
+
+2. 上传页面：http://localhost:8000/upload.html
+
+================================================================================
+TITLE: WebSocket
+URL: https://goframe.org/examples/httpserver/websocket
+MARKDOWN: https://goframe.org/examples/httpserver/websocket.md
+CATEGORY: 示例项目 / httpserver / websocket
+PUBLISHED: 2025-02-20
+UPDATED: 2026-02-11
+KEYWORDS: websocket, server, client, goframe, https
+================================================================================
+
+# `WebSocket` 服务器和客户端
+
+Github Source: https://github.com/gogf/examples/tree/main/httpserver/websocket
+
+## 描述
+
+本示例展示了如何使用 `GoFrame` 实现 `WebSocket` 通信。示例包含 `HTTP` 和 `HTTPS` 两种实现，主要组件包括：
+
+1. 支持安全和非安全连接的 `WebSocket` 服务器
+2. 支持 `HTTP` 和 `HTTPS` 的 `WebSocket` 客户端实现
+3. `WebSocket` 消息交换示例
+
+实现展示了以下功能：
+- 基本的 `WebSocket` 服务器设置
+- 安全 `WebSocket`（`WSS`）实现
+- 客户端连接处理
+- 客户端和服务器之间的消息交换
+- 正确的连接清理
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.22` 或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+- [Gorilla WebSocket](https://github.com/gorilla/websocket)
+
+## 目录结构
+
+```text
+websocket/
+├── http/
+│   ├── client.go      # HTTP WebSocket客户端
+│   ├── server.go      # HTTP WebSocket服务器
+│   └── static/        # 静态文件目录
+├── https/
+│   ├── client.go      # HTTPS WebSocket客户端
+│   ├── server.go      # HTTPS WebSocket服务器
+│   ├── static/        # 静态文件目录
+│   └── certs/         # SSL证书
+└── README.MD
+```
+
+## 功能特性
+
+- `WebSocket` 服务器实现
+- 安全 `WebSocket`（`WSS`）支持
+- 客户端连接处理
+- 消息回显功能
+- 连接生命周期管理
+- 来源检查（可配置）
+- 错误处理
+
+## 安装设置
+
+1. 克隆仓库：
+    ```bash
+    git clone https://github.com/gogf/examples.git
+    cd examples/httpserver/websocket
+    ```
+
+2. 安装依赖：
+    ```bash
+    go mod tidy
+    ```
+
+3. 对于`HTTPS/WSS`支持，生成自签名证书（可选）：
+    ```bash
+    mkdir -p https/certs
+    openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout https/certs/server.key -out https/certs/server.crt
+    ```
+
+## 使用方法
+
+### HTTP WebSocket
+
+1. 启动服务器：
+   ```bash
+   cd http
+   go run server.go
+   ```
+
+2. 运行客户端：
+   ```bash
+   cd http
+   go run client.go
+   ```
+
+3. 通过浏览器访问演示页面：
+
+   在浏览器中打开 `http://127.0.0.1:8000` 查看 `WebSocket` 演示效果。页面提供了一个简单的聊天界面，可以实时发送和接收消息。
+
+### HTTPS WebSocket
+
+1. 启动安全服务器：
+   ```bash
+   cd https
+   go run server.go
+   ```
+
+2. 运行安全客户端：
+   ```bash
+   cd https
+   go run client.go
+   ```
+
+3. 通过浏览器访问演示页面：
+
+   在浏览器中打开 `https://127.0.0.1:8000` 查看 `WebSocket` 演示效果。
+   注意：由于使用自签名证书，浏览器可能会显示安全警告，这是正常的。
+
+## 实现细节
+
+### 服务器特性
+- `WebSocket` 升级处理
+- 消息回显功能
+- 连接生命周期管理
+- 可配置的来源检查
+- 错误处理和日志记录
+
+### 客户端特性
+- 连接建立
+- 消息发送和接收
+- 安全连接的 `TLS` 配置
+- 清理的连接关闭
+
+## 注意事项
+
+- `WebSocket` 服务器会回显收到的任何消息
+- `HTTPS`/`WSS` 示例中使用了自签名证书
+- 在生产环境中，需要实现适当的来源检查
+- 正确处理连接关闭以避免资源泄漏
+
+## 更多信息
+
+更多关于`WebSocket`实现的详细信息，请参考：
+- [GoFrame WebSocket指南](https://goframe.org/docs/web/senior-websocket)
+- [Gorilla WebSocket文档](https://github.com/gorilla/websocket)
+
+================================================================================
+TITLE: MongoDB
+URL: https://goframe.org/examples/nosql/mongodb
+MARKDOWN: https://goframe.org/examples/nosql/mongodb.md
+CATEGORY: 示例项目 / nosql / mongodb
+PUBLISHED: 2025-01-24
+UPDATED: 2026-02-11
+KEYWORDS: nosql, mongodb, database, goframe
+================================================================================
+
+# GoFrame MongoDB 示例
+
+Github Source: https://github.com/gogf/examples/tree/main/nosql/mongodb
+
+此示例演示了如何在 `GoFrame` 框架中使用 `MongoDB`。
+
+## 概述
+
+本示例展示了：
+1. 如何使用 `YAML` 配置文件配置 `MongoDB` 连接
+2. 如何创建 `MongoDB` 客户端
+3. 基本的 `MongoDB` 操作（`INSERT`、`FIND`、`UPDATE`）
+4. 如何使用 `BSON` 进行文档操作
+
+## 环境要求
+
+- `Go 1.15` 或更高版本
+- `MongoDB` 服务器
+- `GoFrame v2`
+
+## 代码结构
+
+- `main.go`: 包含主要逻辑和 `MongoDB` 客户端初始化
+- `config.yaml`: `MongoDB` 配置文件
+
+## 配置说明
+
+`MongoDB` 配置存储在 `config.yaml` 文件中：
+
+```yaml
+mongo:
+  database: "user"
+  address: "mongodb://127.0.0.1:27017/test?retryWrites=true"
+```
+
+您可以根据自己的 `MongoDB` 服务器配置修改这些设置。
+
+## 使用 Docker 运行 MongoDB
+
+如果您本地没有安装 `MongoDB`，可以使用 `Docker` 快速启动一个 `MongoDB` 实例：
+
+```bash
+# 运行 MongoDB 容器
+docker run --name mongo-test -p 27017:27017 -d mongo:latest
+
+# 验证容器是否正在运行
+docker ps
+
+# 如果需要停止容器
+docker stop mongo-test
+
+# 如果需要删除容器
+docker rm mongo-test
+```
+
+如果需要带认证的 `MongoDB`：
+
+```bash
+# 运行带认证的 MongoDB
+docker run --name mongo-test -p 27017:27017 -e MONGO_INITDB_ROOT_USERNAME=admin -e MONGO_INITDB_ROOT_PASSWORD=password -d mongo:latest
+
+# 记得相应地更新 config.yaml：
+# mongo:
+#   database: "user"
+#   address: "mongodb://admin:password@127.0.0.1:27017/test?retryWrites=true"
+```
+
+## 运行示例
+
+1. 确保 `MongoDB` 服务器正在运行
+2. 根据需要更新 `config.yaml`
+3. 运行示例：
+
+```bash
+go run main.go
+```
+
+## 更多参考
+
+更多 `MongoDB` 的使用方法请参考官方 `MongoDB` Go 驱动 [github.com/mongodb/mongo-go-driver](https://github.com/mongodb/mongo-go-driver)。
+
+================================================================================
+TITLE: NoSQL
+URL: https://goframe.org/examples/nosql
+MARKDOWN: https://goframe.org/examples/nosql.md
+CATEGORY: 示例项目 / nosql
+PUBLISHED: 2025-01-24
+UPDATED: 2026-02-11
+KEYWORDS: nosql, mongodb, redis, database, goframe
+================================================================================
+
+# `NoSQL` 示例
+
+Github Source: https://github.com/gogf/examples/tree/main/nosql
+
+## 介绍
+
+本分类包含了一些在 `GoFrame` 框架中使用 `NoSQL` 数据库的示例。
+
+## 注意事项
+
+1. 示例代码主要用于演示目的
+2. 生产环境使用时需要根据实际需求进行调整
+
+## 示例列表
+
+## 目录导航
+
+- **[Redis](https://goframe.org/examples/nosql/redis.md)** (1 篇)：演示在GoFrame中全面集成Redis用于缓存、会话存储和数据持久化。本示例展示了使用GoFrame的redis组件进行Redis连接设置和配置、基本操作包括GET/SET/DEL、数据结构操作(字符串、哈希、列表、集合、有序集合)、T…
+- **[MongoDB](https://goframe.org/examples/nosql/mongodb.md)** (1 篇)：演示在GoFrame中全面集成MongoDB用于基于文档的数据存储和检索。本示例展示了使用官方Go驱动的MongoDB连接设置和配置、文档的CRUD操作(创建、读取、更新、删除)、带有过滤器和投影的高级查询、用于数据分析的聚合管道使用、用…
+
+================================================================================
+TITLE: Redis
+URL: https://goframe.org/examples/nosql/redis
+MARKDOWN: https://goframe.org/examples/nosql/redis.md
+CATEGORY: 示例项目 / nosql / redis
+PUBLISHED: 2025-01-24
+UPDATED: 2026-02-11
+KEYWORDS: nosql, redis, cache, database, goframe
+================================================================================
+
+# GoFrame Redis 示例
+
+Github Source: https://github.com/gogf/examples/tree/main/nosql/redis
+
+此示例演示了如何在 `GoFrame` 框架中使用 `Redis`。
+
+## 概述
+
+本示例展示了：
+1. 如何使用 `YAML` 配置文件配置 `Redis` 连接
+2. 如何创建 `Redis` 客户端
+3. 基本的 `Redis` 操作（`SET/GET`）
+
+## 环境要求
+
+- `Go 1.15` 或更高版本
+- `Redis` 服务器
+- `GoFrame v2`
+
+## 代码结构
+
+- `main.go`: 包含主要逻辑和 `Redis` 客户端初始化
+- `config.yaml`: `Redis` 配置文件
+
+## 配置说明
+
+`Redis` 配置存储在 `config.yaml` 文件中：
+
+```yaml
+redis:
+  address: "127.0.0.1:6379"
+  password:
+```
+
+您可以根据自己的 `Redis` 服务器配置修改这些设置。
+
+## 使用 Docker 运行 Redis
+
+如果您本地没有安装 `Redis`，可以使用 `Docker` 快速启动一个 `Redis` 实例：
+
+```bash
+# 运行 Redis 容器
+docker run --name redis-test -p 6379:6379 -d redis:latest
+
+# 验证容器是否正在运行
+docker ps
+
+# 如果需要停止容器
+docker stop redis-test
+
+# 如果需要删除容器
+docker rm redis-test
+```
+
+如果需要带密码认证的 `Redis`：
+
+```bash
+# 运行带密码的 Redis
+docker run --name redis-test -p 6379:6379 -d redis:latest redis-server --requirepass your_password
+
+# 记得相应地更新 config.yaml：
+# redis:
+#   address: "127.0.0.1:6379"
+#   password: "your_password"
+```
+
+## 运行示例
+
+1. 确保 `Redis` 服务器正在运行
+2. 根据需要更新 `config.yaml`
+3. 运行示例：
+
+```bash
+go run main.go
+```
+
+## 更多参考
+
+更多 `Redis` 的使用方法请参考第三方组件 [github.com/redis/go-redis](https://github.com/redis/go-redis)。
+
+================================================================================
+TITLE: 基础用法
+URL: https://goframe.org/examples/observability/metric/basic
+MARKDOWN: https://goframe.org/examples/observability/metric/basic.md
+CATEGORY: 示例项目 / observability / metric / basic
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 指标, 基础, prometheus, opentelemetry, goframe
+================================================================================
+
+# 指标收集 - 基础用法
+
+Github Source: https://github.com/gogf/examples/tree/main/observability/metric/basic
+
+## 简介
+
+本示例演示了如何在 `GoFrame` 中使用 `OpenTelemetry` 和 `Prometheus` 集成来实现基础的指标收集功能。主要展示：
+- 创建和使用不同类型的指标
+- 配置指标属性
+- 导出 `Prometheus` 格式的指标
+- 设置指标暴露端点
+
+## 目录结构
+
+```text
+.
+├── go.mod            # Go模块文件
+├── go.sum            # Go模块校验和
+└── main.go           # 主程序，演示指标使用
+```
+
+## 功能特性
+
+本示例展示了以下指标类型：
+
+1. Counter (计数器)
+   - 累积型测量
+   - 只能增加
+   - 用于事件计数
+   - 示例：请求总数、字节数
+
+2. UpDownCounter (上下计数器)
+   - 双向计数器
+   - 可增可减
+   - 用于测量变化量
+   - 示例：队列长度、连接数
+
+3. Histogram (直方图)
+   - 测量值分布
+   - 可配置的桶
+   - 用于延迟/大小测量
+   - 示例：请求延迟、响应大小
+
+4. Observable指标
+   - ObservableCounter
+   - ObservableUpDownCounter
+   - ObservableGauge
+   - 通过回调更新
+   - 示例：CPU使用率、内存使用
+
+## 环境要求
+
+- `Go` `1.22` 或更高版本
+- `GoFrame` 框架
+- `GoFrame OpenTelemetry Metric` 扩展
+
+## 使用说明
+
+1. 运行示例：
+   ```bash
+   go run main.go
+   ```
+
+2. 访问指标：
+   ```bash
+   # 使用curl
+   curl http://localhost:8000/metrics
+   
+   # 或在浏览器中打开
+   http://localhost:8000/metrics
+   ```
+
+3. 指标输出示例：
+   ```text
+   # HELP goframe_metric_demo_counter 这是Counter使用的简单演示
+   goframe_metric_demo_counter{const_attr_1="1"} 11
+   
+   # HELP goframe_metric_demo_histogram 这是histogram使用的简单演示
+   goframe_metric_demo_histogram_bucket{const_attr_3="3",le="0"} 0
+   goframe_metric_demo_histogram_bucket{const_attr_3="3",le="10"} 1
+   ...
+   ```
+
+## 实现说明
+
+1. Counter实现
+   ```go
+   counter := meter.MustCounter(
+       "goframe.metric.demo.counter",
+       gmetric.MetricOption{
+           Help: "计数器使用示例",
+           Unit: "bytes",
+       },
+   )
+   counter.Inc(ctx)      // 增加1
+   counter.Add(ctx, 10)  // 增加指定值
+   ```
+
+2. UpDownCounter实现
+   ```go
+   upDownCounter := meter.MustUpDownCounter(
+       "goframe.metric.demo.updown_counter",
+       gmetric.MetricOption{
+           Help: "上下计数器使用示例",
+           Unit: "%",
+       },
+   )
+   upDownCounter.Inc(ctx)   // 增加1
+   upDownCounter.Dec(ctx)   // 减少1
+   ```
+
+3. Histogram实现
+   ```go
+   histogram := meter.MustHistogram(
+       "goframe.metric.demo.histogram",
+       gmetric.MetricOption{
+           Help: "直方图使用示例",
+           Unit: "ms",
+           Buckets: []float64{0, 10, 20, 50, 100},
+       },
+   )
+   histogram.Record(30)  // 记录测量值
+   ```
+
+4. Observable指标实现
+   ```go
+   observableGauge := meter.MustObservableGauge(
+       "goframe.metric.demo.observable_gauge",
+       gmetric.MetricOption{
+           Help: "可观察量表使用示例",
+           Unit: "%",
+       },
+   )
+   meter.MustRegisterCallback(func(ctx context.Context, obs gmetric.Observer) error {
+       obs.Observe(observableGauge, 30)
+       return nil
+   }, observableGauge)
+   ```
+
+================================================================================
+TITLE: 回调处理
+URL: https://goframe.org/examples/observability/metric/callback
+MARKDOWN: https://goframe.org/examples/observability/metric/callback.md
+CATEGORY: 示例项目 / observability / metric / callback
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 指标, 回调, prometheus, opentelemetry, goframe
+================================================================================
+
+# 指标收集 - 回调处理
+
+Github Source: https://github.com/gogf/examples/tree/main/observability/metric/callback
+
+## 简介
+
+本示例演示了如何在 `GoFrame` 中使用 `OpenTelemetry` 和 `Prometheus` 集成来实现基于回调的指标收集。主要展示：
+- 创建带有回调函数的指标
+- 通过回调自动更新指标值
+- 配置指标属性
+- 导出 `Prometheus` 格式的指标
+
+## 目录结构
+
+```text
+.
+├── go.mod            # Go 模块文件
+├── go.sum            # Go 模块校验和
+└── main.go           # 主程序，演示回调式指标使用
+```
+
+## 功能特性
+
+本示例展示了以下功能：
+
+1. 基于回调的指标
+   - 自动值更新
+   - 自定义回调函数
+   - 无需手动更新
+   - 适用于动态值监控
+
+2. 常规指标
+   - 手动值更新
+   - 直接控制值
+   - 与回调方式对比
+   - 适用于事件计数
+
+3. 指标配置
+   - 自定义属性
+   - 帮助文本
+   - 单位设置
+   - 常量标签
+
+## 环境要求
+
+- `Go` `1.22` 或更高版本
+- `GoFrame` 框架
+- `GoFrame OpenTelemetry Metric` 扩展
+
+## 使用说明
+
+1. 运行示例：
+   ```bash
+   go run main.go
+   ```
+
+2. 访问指标：
+   ```bash
+   # 使用 curl
+   curl http://localhost:8000/metrics
+   
+   # 或在浏览器中打开
+   http://localhost:8000/metrics
+   ```
+
+3. 指标输出示例：
+   ```text
+   # HELP goframe_metric_demo_counter 这是 Counter 使用的简单演示
+   goframe_metric_demo_counter{const_attr_1="1"} 11
+   
+   # HELP goframe_metric_demo_observable_counter 这是 ObservableCounter 使用的简单演示
+   goframe_metric_demo_observable_counter{const_attr_3="3"} 10
+   ```
+
+## 实现说明
+
+1. 回调式指标实现
+   ```go
+   observableCounter := meter.MustObservableCounter(
+       "goframe.metric.demo.observable_counter",
+       gmetric.MetricOption{
+           Help: "回调计数器示例",
+           Unit: "%",
+           Callback: func(ctx context.Context, obs gmetric.MetricObserver) error {
+               obs.Observe(10)  // 自动设置值为 10
+               return nil
+           },
+       },
+   )
+   ```
+
+2. 常规指标实现
+   ```go
+   counter := meter.MustCounter(
+       "goframe.metric.demo.counter",
+       gmetric.MetricOption{
+           Help: "普通计数器示例",
+           Unit: "%",
+       },
+   )
+   counter.Inc(ctx)      // 手动增加 1
+   counter.Add(ctx, 10)  // 手动增加指定值
+   ```
+
+================================================================================
+TITLE: 动态属性
+URL: https://goframe.org/examples/observability/metric/dynamic_attributes
+MARKDOWN: https://goframe.org/examples/observability/metric/dynamic_attributes.md
+CATEGORY: 示例项目 / observability / metric / dynamic_attributes
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 指标, 动态属性, prometheus, opentelemetry, goframe
+================================================================================
+
+# 指标收集 - 动态属性
+
+Github Source: https://github.com/gogf/examples/tree/main/observability/metric/dynamic_attributes
+
+## 简介
+
+本示例演示了如何在 `GoFrame` 中使用 `OpenTelemetry` 和 `Prometheus` 集成来实现动态指标属性。主要展示：
+- 在运行时为指标添加动态属性
+- 组合使用常量属性和动态属性
+- 在常规指标和可观察指标中使用属性
+- 导出带有动态属性的指标
+
+## 目录结构
+
+```text
+.
+├── go.mod            # Go模块文件
+├── go.sum            # Go模块校验和
+└── main.go           # 主程序，演示动态属性使用
+```
+
+## 功能特性
+
+本示例展示了以下功能：
+
+1. 动态属性
+   - 运行时属性赋值
+   - 属性组合使用
+   - 基于值的属性
+   - 灵活的标签管理
+
+2. 带属性的指标类型
+   - 带动态属性的计数器
+   - 带动态属性的可观察计数器
+   - 常量属性基线
+   - 属性继承机制
+
+3. 属性管理
+   - 属性创建
+   - 值类型处理
+   - 属性作用域
+   - 属性生命周期
+
+## 环境要求
+
+- `Go` `1.22` 或更高版本
+- `GoFrame` 框架
+- `GoFrame OpenTelemetry Metric` 扩展
+
+## 使用说明
+
+1. 运行示例：
+   ```bash
+   go run main.go
+   ```
+
+2. 访问指标：
+   ```bash
+   # 使用curl
+   curl http://localhost:8000/metrics
+   
+   # 或在浏览器中打开
+   http://localhost:8000/metrics
+   ```
+
+3. 指标输出示例：
+   ```text
+   # HELP goframe_metric_demo_counter 这是Counter使用的简单演示
+   goframe_metric_demo_counter{const_attr_1="1",dynamic_attr_2="2"} 11
+   
+   # HELP goframe_metric_demo_observable_counter 这是ObservableCounter使用的简单演示
+   goframe_metric_demo_observable_counter{const_attr_4="4",dynamic_attr_1="1"} 10
+   ```
+
+## 实现说明
+
+1. 常规指标的动态属性
+   ```go
+   counter := meter.MustCounter(
+       "goframe.metric.demo.counter",
+       gmetric.MetricOption{
+           Help: "计数器示例",
+           Unit: "bytes",
+           Attributes: gmetric.Attributes{
+               gmetric.NewAttribute("const_attr_1", 1), // 常量属性
+           },
+       },
+   )
+   
+   // 添加动态属性
+   counter.Add(ctx, 10, gmetric.Option{
+       Attributes: gmetric.Attributes{
+           gmetric.NewAttribute("dynamic_attr_2", 2), // 动态属性
+       },
+   })
+   ```
+
+2. 可观察指标的动态属性
+   ```go
+   observableCounter := meter.MustObservableCounter(
+       "goframe.metric.demo.observable_counter",
+       gmetric.MetricOption{
+           Help: "可观察计数器示例",
+           Unit: "%",
+           Attributes: gmetric.Attributes{
+               gmetric.NewAttribute("const_attr_4", 4), // 常量属性
+           },
+       },
+   )
+   
+   // 在回调中添加动态属性
+   meter.MustRegisterCallback(func(ctx context.Context, obs gmetric.Observer) error {
+       obs.Observe(observableCounter, 10, gmetric.Option{
+           Attributes: gmetric.Attributes{
+               gmetric.NewAttribute("dynamic_attr_1", 1), // 动态属性
+           },
+       })
+       return nil
+   }, observableCounter)
+   ```
+
+================================================================================
+TITLE: 全局属性
+URL: https://goframe.org/examples/observability/metric/global_attributes
+MARKDOWN: https://goframe.org/examples/observability/metric/global_attributes.md
+CATEGORY: 示例项目 / observability / metric / global_attributes
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 指标, 全局属性, prometheus, opentelemetry, goframe
+================================================================================
+
+# 指标收集 - 全局属性
+
+Github Source: https://github.com/gogf/examples/tree/main/observability/metric/global_attributes
+
+## 简介
+
+本示例演示了如何在 `GoFrame` 中使用 `OpenTelemetry` 和 `Prometheus` 集成来实现全局指标属性。主要展示：
+- 设置和管理全局属性
+- 在多个指标中应用全局属性
+- 配置属性作用域和匹配模式
+- 组合使用全局属性和局部属性
+
+## 目录结构
+
+```text
+.
+├── go.mod            # Go模块文件
+├── go.sum            # Go模块校验和
+└── main.go           # 主程序，演示全局属性使用
+```
+
+## 功能特性
+
+本示例展示了以下功能：
+
+1. 全局属性
+   - 全局属性配置
+   - 属性继承机制
+   - 基于模式的应用
+   - 版本控制支持
+
+2. 带全局属性的指标类型
+   - 带全局属性的计数器
+   - 带全局属性的可观察计数器
+   - 局部属性组合
+   - 属性优先级
+
+3. 属性管理
+   - 全局属性作用域
+   - 基于版本的过滤
+   - 基于模式的过滤
+   - 属性继承规则
+
+## 环境要求
+
+- `Go` `1.22` 或更高版本
+- `GoFrame` 框架
+- `GoFrame OpenTelemetry Metric` 扩展
+
+## 使用说明
+
+1. 运行示例：
+   ```bash
+   go run main.go
+   ```
+
+2. 访问指标：
+   ```bash
+   # 使用curl
+   curl http://localhost:8000/metrics
+   
+   # 或在浏览器中打开
+   http://localhost:8000/metrics
+   ```
+
+3. 指标输出示例：
+   ```text
+   # HELP goframe_metric_demo_counter 这是Counter使用的简单演示
+   goframe_metric_demo_counter{const_attr_1="1",global_attr_1="1"} 11
+   
+   # HELP goframe_metric_demo_observable_counter 这是ObservableCounter使用的简单演示
+   goframe_metric_demo_observable_counter{const_attr_2="2",global_attr_1="1"} 10
+   ```
+
+## 实现说明
+
+1. 设置全局属性
+   ```go
+   gmetric.SetGlobalAttributes(gmetric.Attributes{
+       gmetric.NewAttribute("global_attr_1", 1), // 全局属性
+   }, gmetric.SetGlobalAttributesOption{
+       Instrument:        instrument,        // 仅应用于特定的instrument
+       InstrumentVersion: instrumentVersion, // 仅应用于特定版本
+       InstrumentPattern: "",               // 空模式表示应用于所有指标
+   })
+   ```
+
+2. 带全局属性的指标
+   ```go
+   counter := meter.MustCounter(
+       "goframe.metric.demo.counter",
+       gmetric.MetricOption{
+           Help: "计数器示例",
+           Unit: "bytes",
+           Attributes: gmetric.Attributes{
+               gmetric.NewAttribute("const_attr_1", 1), // 局部常量属性
+           },
+       },
+   )
+   ```
+
+3. 在可观察指标中使用全局属性
+   ```go
+   meter.MustRegisterCallback(func(ctx context.Context, obs gmetric.Observer) error {
+       obs.Observe(observableCounter, 10) // 全局属性会自动添加
+       return nil
+   }, observableCounter)
+   ```
+
+================================================================================
+TITLE: HTTP客户端
+URL: https://goframe.org/examples/observability/metric/http_client
+MARKDOWN: https://goframe.org/examples/observability/metric/http_client.md
+CATEGORY: 示例项目 / observability / metric / http_client
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 指标, http客户端, prometheus, opentelemetry, goframe
+================================================================================
+
+# 指标收集 - HTTP客户端
+
+Github Source: https://github.com/gogf/examples/tree/main/observability/metric/http_client
+
+## 简介
+
+本示例演示了如何在 `GoFrame` 中使用 `OpenTelemetry` 和 `Prometheus` 集成来收集和监控HTTP客户端指标。主要展示：
+- 监控HTTP客户端请求
+- 跟踪请求持续时间
+- 收集响应状态码
+- 导出客户端指标数据
+
+## 目录结构
+
+```text
+.
+├── go.mod            # Go模块文件
+├── go.sum            # Go模块校验和
+└── main.go           # 主程序，演示HTTP客户端指标收集
+```
+
+## 功能特性
+
+本示例展示了以下指标：
+
+1. 请求指标
+   - 总请求数（Total Requests Count）
+   - 活跃请求数（Active Requests）
+   - 请求持续时间（Request Duration）
+   - 请求大小（Request Size）
+
+2. 响应指标
+   - 响应状态码（Response Status Codes）
+   - 响应大小（Response Size）
+   - 错误计数（Error Count）
+   - 响应持续时间（Response Duration）
+
+3. 连接指标
+   - 连接池统计（Connection Pool Stats）
+   - DNS查询持续时间（DNS Lookup Duration）
+   - TLS握手持续时间（TLS Handshake Duration）
+   - 连接建立时间（Connection Establishment Time）
+
+## 环境要求
+
+- `Go` `1.22` 或更高版本
+- `GoFrame` 框架
+- `GoFrame OpenTelemetry Metric` 扩展
+
+## 使用说明
+
+1. 运行示例：
+   ```bash
+   go run main.go
+   ```
+
+2. 访问指标：
+   ```bash
+   # 使用curl
+   curl http://localhost:8000/metrics
+   
+   # 或在浏览器中打开
+   http://localhost:8000/metrics
+   ```
+
+3. 指标输出示例：
+   ```text
+   # HELP goframe_http_client_request_duration_seconds HTTP请求的持续时间
+   goframe_http_client_request_duration_seconds_bucket{method="GET",status="200",url="https://goframe.org",le="0.1"} 1
+   
+   # HELP goframe_http_client_requests_total HTTP请求的总数
+   goframe_http_client_requests_total{method="GET",status="200",url="https://goframe.org"} 1
+   
+   # HELP goframe_http_client_response_size_bytes HTTP响应的大小
+   goframe_http_client_response_size_bytes{method="GET",status="200",url="https://goframe.org"} 12345
+   ```
+
+## 实现说明
+
+1. 配置指标导出器
+   ```go
+   // 创建Prometheus导出器，用于指标数据的导出
+   exporter, err := prometheus.New(
+       prometheus.WithoutCounterSuffixes(), // 移除计数器后缀以保持指标名称简洁
+       prometheus.WithoutUnits(),           // 移除单位后缀以保持指标名称简洁
+   )
+   if err != nil {
+       g.Log().Fatal(ctx, err)
+   }
+   ```
+
+2. 初始化OpenTelemetry提供者
+   ```go
+   // 初始化并配置OpenTelemetry提供者
+   provider := otelmetric.MustProvider(
+       otelmetric.WithReader(exporter),     // 配置指标读取器
+       otelmetric.WithBuiltInMetrics(),     // 启用内置指标收集
+   )
+   provider.SetAsGlobal()                   // 设置为全局指标提供者
+   defer provider.Shutdown(ctx)             // 确保程序退出时正确关闭提供者
+   ```
+
+3. 使用HTTP客户端
+   ```go
+   // 发起HTTP请求并自动收集指标
+   url := `https://goframe.org`
+   content := g.Client().GetContent(ctx, url)  // 发起HTTP GET请求
+   ```
+
+================================================================================
+TITLE: HTTP服务器
+URL: https://goframe.org/examples/observability/metric/http_server
+MARKDOWN: https://goframe.org/examples/observability/metric/http_server.md
+CATEGORY: 示例项目 / observability / metric / http_server
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 指标, http服务器, prometheus, opentelemetry, goframe
+================================================================================
+
+# 指标收集 - HTTP服务器
+
+Github Source: https://github.com/gogf/examples/tree/main/observability/metric/http_server
+
+## 简介
+
+本示例演示了如何在 `GoFrame` 中使用 `OpenTelemetry` 和 `Prometheus` 集成来收集和监控HTTP服务器指标。主要展示：
+- 监控HTTP服务器请求
+- 跟踪请求延迟
+- 收集错误率
+- 导出服务器端指标
+
+## 目录结构
+
+```text
+.
+├── go.mod            # Go模块文件
+├── go.sum            # Go模块校验和
+└── main.go           # 主程序，演示HTTP服务器指标收集
+```
+
+## 功能特性
+
+本示例展示了以下端点和指标：
+
+1. 端点（Endpoints）
+   - `/`: 基础端点，返回"ok"
+   - `/error`: 触发错误的端点
+   - `/sleep`: 带5秒延迟的端点
+   - `/metrics`: Prometheus指标端点
+
+2. 请求指标
+   - 总请求数（Total Requests Count）
+   - 活跃请求数（Active Requests）
+   - 请求持续时间（Request Duration）
+   - 请求大小（Request Size）
+
+3. 响应指标
+   - 响应状态码（Response Status Codes）
+   - 响应大小（Response Size）
+   - 错误计数（Error Count）
+   - 响应延迟（Response Latency）
+
+4. 服务器指标
+   - 协程数量（Goroutine Count）
+   - 内存使用（Memory Usage）
+   - GC统计（GC Statistics）
+   - 连接统计（Connection Stats）
+
+## 环境要求
+
+- `Go` `1.22` 或更高版本
+- `GoFrame` 框架
+- `GoFrame OpenTelemetry Metric` 扩展
+
+## 使用说明
+
+1. 运行示例：
+   ```bash
+   go run main.go
+   ```
+
+2. 测试不同端点：
+   ```bash
+   # 基础请求
+   curl http://localhost:8000/
+   
+   # 错误请求
+   curl http://localhost:8000/error
+   
+   # 慢请求
+   curl http://localhost:8000/sleep
+   ```
+
+3. 查看指标：
+   ```bash
+   # 使用curl
+   curl http://localhost:8000/metrics
+   
+   # 或在浏览器中打开
+   http://localhost:8000/metrics
+   ```
+
+4. 指标输出示例：
+   ```text
+   # HELP goframe_http_server_requests_total HTTP请求总数
+   goframe_http_server_requests_total{method="GET",path="/",status="200"} 1
+   
+   # HELP goframe_http_server_request_duration_seconds HTTP请求持续时间
+   goframe_http_server_request_duration_seconds_bucket{method="GET",path="/sleep",status="200",le="5.0"} 1
+   
+   # HELP goframe_http_server_panics_total 导致panic的HTTP请求总数
+   goframe_http_server_panics_total{method="GET",path="/error"} 1
+   ```
+
+## 实现说明
+
+1. 配置指标导出器
+   ```go
+   // 创建Prometheus导出器，用于指标数据的导出
+   exporter, err := prometheus.New(
+       prometheus.WithoutCounterSuffixes(), // 移除计数器后缀以保持指标名称简洁
+       prometheus.WithoutUnits(),           // 移除单位后缀以保持指标名称简洁
+   )
+   ```
+
+2. 初始化OpenTelemetry提供者
+   ```go
+   // 初始化并配置OpenTelemetry提供者
+   provider := otelmetric.MustProvider(
+       otelmetric.WithReader(exporter),     // 配置指标读取器
+       otelmetric.WithBuiltInMetrics(),     // 启用内置指标收集
+   )
+   provider.SetAsGlobal()                   // 设置为全局指标提供者
+   defer provider.Shutdown(ctx)             // 确保程序退出时正确关闭提供者
+   ```
+
+3. 配置HTTP服务器端点
+   ```go
+   s := g.Server()
+
+   // 基础端点
+   s.BindHandler("/", func(r *ghttp.Request) {
+       r.Response.Write("ok")
+   })
+
+   // 错误端点
+   s.BindHandler("/error", func(r *ghttp.Request) {
+       panic("error")
+   })
+
+   // 慢请求端点
+   s.BindHandler("/sleep", func(r *ghttp.Request) {
+       time.Sleep(time.Second * 5)
+       r.Response.Write("ok")
+   })
+
+   // 指标端点
+   s.BindHandler("/metrics", otelmetric.PrometheusHandler)
+   ```
+
+================================================================================
+TITLE: 指标计量器属性
+URL: https://goframe.org/examples/observability/metric/meter_attributes
+MARKDOWN: https://goframe.org/examples/observability/metric/meter_attributes.md
+CATEGORY: 示例项目 / observability / metric / meter_attributes
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 指标, 计量器属性, prometheus, opentelemetry, goframe
+================================================================================
+
+# 指标收集 - 计量器属性
+
+Github Source: https://github.com/gogf/examples/tree/main/observability/metric/meter_attributes
+
+## 简介
+
+本示例演示了如何在 `GoFrame` 中使用 `OpenTelemetry` 和 `Prometheus` 集成来配置和管理指标计量器级别的属性。主要展示：
+- 配置计量器级别属性
+- 在所有指标中应用属性
+- 组合计量器和指标属性
+- 管理属性继承关系
+
+## 目录结构
+
+```text
+.
+├── go.mod            # Go模块文件
+├── go.sum            # Go模块校验和
+└── main.go           # 主程序，演示计量器属性使用
+```
+
+## 功能特性
+
+本示例展示了以下功能：
+
+1. 计量器属性
+   - 全局计量器配置
+   - 计量器级别属性
+   - 属性继承机制
+
+2. 带继承属性的指标类型
+   - 带组合属性的计数器（Counter）
+   - 带组合属性的可观察计数器（Observable Counter）
+   - 属性优先级规则
+
+3. 属性管理
+   - 计量器属性配置
+   - 基于版本的属性
+   - 属性组合方式
+
+## 环境要求
+
+- `Go` `1.22` 或更高版本
+- `GoFrame` 框架
+- `GoFrame OpenTelemetry Metric` 扩展
+
+## 使用说明
+
+1. 运行示例：
+   ```bash
+   go run main.go
+   ```
+
+2. 访问指标：
+   ```bash
+   # 使用curl
+   curl http://localhost:8000/metrics
+   
+   # 或在浏览器中打开
+   http://localhost:8000/metrics
+   ```
+
+3. 指标输出示例：
+   ```text
+   # HELP goframe_metric_demo_counter 这是Counter用法的简单演示
+   goframe_metric_demo_counter{const_attr_1="1",meter_label_1="1",meter_label_2="2"} 11
+   
+   # HELP goframe_metric_demo_observable_counter 这是ObservableCounter用法的简单演示
+   goframe_metric_demo_observable_counter{const_attr_2="2",meter_label_1="1",meter_label_2="2"} 10
+   ```
+
+## 实现说明
+
+1. 配置计量器属性
+   ```go
+   // 创建全局计量器实例，配置计量器级别属性
+   meter = gmetric.GetGlobalProvider().Meter(gmetric.MeterOption{
+       Instrument:        instrument,        // 指标标识符
+       InstrumentVersion: instrumentVersion, // 指标版本
+       Attributes: gmetric.Attributes{       // 计量器级别属性
+           gmetric.NewAttribute("meter_label_1", 1),
+           gmetric.NewAttribute("meter_label_2", 2),
+       },
+   })
+   ```
+
+2. 创建带属性的指标
+   ```go
+   // 创建Counter指标，包含计量器属性和指标特定属性
+   counter = meter.MustCounter(
+       "goframe.metric.demo.counter",
+       gmetric.MetricOption{
+           Help: "这是Counter用法的简单演示",
+           Unit: "bytes",
+           Attributes: gmetric.Attributes{
+               gmetric.NewAttribute("const_attr_1", 1),
+           },
+       },
+   )
+   ```
+
+3. 注册可观察指标回调
+   ```go
+   // 注册回调函数，自动继承计量器属性
+   meter.MustRegisterCallback(func(ctx context.Context, obs gmetric.Observer) error {
+       obs.Observe(observableCounter, 10)
+       return nil
+   }, observableCounter)
+   ```
+
+================================================================================
+TITLE: 指标收集
+URL: https://goframe.org/examples/observability/metric
+MARKDOWN: https://goframe.org/examples/observability/metric.md
+CATEGORY: 示例项目 / observability / metric
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 指标, 监控, prometheus, opentelemetry, goframe
+================================================================================
+
+# 指标收集示例
+
+Github Source: https://github.com/gogf/examples/tree/main/observability/metric
+
+## 介绍
+
+本分类包含了一些在 GoFrame 框架中实现指标收集相关的示例代码。这些示例展示了如何在不同场景下使用 GoFrame 的指标收集功能。
+
+## 注意事项
+
+1. 示例代码主要用于演示目的
+2. 生产环境使用时需要根据实际需求进行调整
+
+## 示例列表
+
+## 目录导航
+
+- **[基础用法](https://goframe.org/examples/observability/metric/basic.md)** (1 篇)：演示在GoFrame中使用OpenTelemetry和Prometheus集成的全面基础指标类型及其用法。本示例展示了用于跟踪事件发生的计数器指标、用于测量分布的直方图指标、用于当前值的仪表指标、以及用于双向计数的UpDownCounte…
+- **[回调处理](https://goframe.org/examples/observability/metric/callback.md)** (1 篇)：演示在GoFrame中使用OpenTelemetry和Prometheus实现基于回调的指标收集以进行异步指标更新。本示例展示了指标的回调函数注册、通过回调自动更新指标值、异步指标观察、可观察的计数器和仪表模式、系统资源指标收集、以及定时…
+- **[动态属性](https://goframe.org/examples/observability/metric/dynamic_attributes.md)** (1 篇)：演示在GoFrame中使用OpenTelemetry和Prometheus管理动态指标属性以实现运行时属性更新。本示例展示了运行时属性修改、基于上下文的属性注入、请求作用域的指标标签、动态属性值解析、每请求指标自定义、以及灵活的标签模式。…
+- **[全局属性](https://goframe.org/examples/observability/metric/global_attributes.md)** (1 篇)：演示在GoFrame中使用OpenTelemetry和Prometheus管理全局指标属性以实现一致的指标标签。本示例展示了全局属性配置和管理、跨所有指标自动应用属性、服务级元数据(service.name、service.version…
+- **[HTTP客户端](https://goframe.org/examples/observability/metric/http_client.md)** (1 篇)：演示在GoFrame中使用OpenTelemetry和Prometheus收集全面的HTTP客户端指标以监控出站HTTP请求。本示例展示了自动HTTP客户端埋点、请求持续时间直方图、按状态码和方法分类的请求计数指标、错误率跟踪、连接池指标…
+- **[HTTP服务器](https://goframe.org/examples/observability/metric/http_server.md)** (1 篇)：演示在GoFrame中使用OpenTelemetry和Prometheus收集全面的HTTP服务器指标以监控入站HTTP请求。本示例展示了自动HTTP服务器埋点、请求延迟直方图、按端点和方法分类的吞吐量指标、HTTP状态码分布、并发请求跟…
+- **[指标计量器属性](https://goframe.org/examples/observability/metric/meter_attributes.md)** (1 篇)：演示在GoFrame中使用OpenTelemetry和Prometheus管理仪表级属性以实现作用域指标标签。本示例展示了仪表特定的属性配置、仪表内的属性作用域、隔离的指标标签、仪表级元数据管理、从仪表到指标的属性继承、以及精细的属性控制…
+- **[Prometheus集成](https://goframe.org/examples/observability/metric/prometheus.md)** (1 篇)：演示在GoFrame中不使用OpenTelemetry直接集成Prometheus指标以实现轻量级监控解决方案。本示例展示了原生Prometheus客户端库的使用、直接向Prometheus注册表注册指标、counter、gauge、hi…
+
+================================================================================
+TITLE: Prometheus集成
+URL: https://goframe.org/examples/observability/metric/prometheus
+MARKDOWN: https://goframe.org/examples/observability/metric/prometheus.md
+CATEGORY: 示例项目 / observability / metric / prometheus
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 指标, prometheus, 直接集成, goframe
+================================================================================
+
+# 指标收集 - Prometheus直接集成
+
+Github Source: https://github.com/gogf/examples/tree/main/observability/metric/prometheus
+
+## 简介
+
+本示例演示了如何在 `GoFrame` 中直接集成 `Prometheus` 指标，而不使用 `OpenTelemetry`。主要展示：
+- 直接创建Prometheus指标
+- 向Prometheus注册表注册指标
+- 通过HTTP端点暴露指标
+- 动态更新指标值
+
+## 目录结构
+
+```text
+.
+├── go.mod            # Go模块文件
+├── go.sum            # Go模块校验和
+└── prometheus.go     # 主程序，演示Prometheus直接集成
+```
+
+## 功能特性
+
+本示例展示了以下功能：
+
+1. 指标类型
+   - 计数器（Counter）：单调递增的值
+   - 仪表盘（Gauge）：可上下变化的值
+
+2. 指标操作
+   - 指标注册
+   - 值更新
+   - HTTP暴露
+   - 随机值生成
+
+3. HTTP端点
+   - `/`: 触发指标更新
+   - `/metrics`: 暴露Prometheus指标
+
+## 环境要求
+
+- `Go` `1.22` 或更高版本
+- `GoFrame` 框架
+- `Prometheus` 客户端库
+
+## 使用说明
+
+1. 运行示例：
+   ```bash
+   go run prometheus.go
+   ```
+
+2. 测试应用：
+   ```bash
+   # 生成一些指标值
+   curl http://localhost:8000/
+   
+   # 查看指标
+   curl http://localhost:8000/metrics
+   ```
+
+3. 指标输出示例：
+   ```text
+   # HELP demo_counter 这是一个演示计数器
+   # TYPE demo_counter counter
+   demo_counter 1
+   
+   # HELP demo_gauge 这是一个演示仪表盘
+   # TYPE demo_gauge gauge
+   demo_gauge 42
+   ```
+
+## 实现说明
+
+1. 定义指标变量
+   ```go
+   // 创建计数器类型指标
+   metricCounter = promauto.NewCounter(
+       prometheus.CounterOpts{
+           Name: "demo_counter", // Prometheus格式的指标名称
+           Help: "这是一个演示计数器", // 指标描述
+       },
+   )
+
+   // 创建仪表盘类型指标
+   metricGauge = promauto.NewGauge(
+       prometheus.GaugeOpts{
+           Name: "demo_gauge", // Prometheus格式的指标名称
+           Help: "这是一个演示仪表盘", // 指标描述
+       },
+   )
+   ```
+
+2. 注册指标
+   ```go
+   // 创建Prometheus注册表
+   registry := prometheus.NewRegistry()
+
+   // 注册指标
+   registry.MustRegister(
+       metricCounter, // 注册计数器指标
+       metricGauge,   // 注册仪表盘指标
+   )
+   ```
+
+3. 配置HTTP服务器
+   ```go
+   s := g.Server()
+
+   // 更新指标的处理器
+   s.BindHandler("/", func(r *ghttp.Request) {
+       metricCounter.Add(1)                       // 增加计数器
+       metricGauge.Set(float64(grand.N(1, 100))) // 设置随机仪表盘值
+       r.Response.Write("fake ok")
+   })
+
+   // 暴露指标的处理器
+   s.BindHandler("/metrics", ghttp.WrapH(promhttp.Handler()))
+   ```
+
+================================================================================
+TITLE: 可观测性
+URL: https://goframe.org/examples/observability
+MARKDOWN: https://goframe.org/examples/observability.md
+CATEGORY: 示例项目 / observability
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 可观测性, 监控, 指标, 追踪, goframe
+================================================================================
+
+# 可观测性示例
+
+Github Source: https://github.com/gogf/examples/tree/main/observability
+
+## 介绍
+
+本分类包含了一些使用 `GoFrame` 框架实现可观测性的各种示例。
+
+## 示例列表
+
+## 目录导航
+
+- **[指标收集](https://goframe.org/examples/observability/metric.md)** (9 篇)：GoFrame框架中的指标收集功能全面示例集合，基于OpenTelemetry标准和Prometheus实现。涵盖基础指标类型(Counter/Gauge/Histogram/UpDownCounter)、HTTP客户端指标收集、HTTP…
+- **[链路跟踪](https://goframe.org/examples/observability/trace.md)** (9 篇)：GoFrame框架中的分布式链路追踪功能全面示例集合，基于OpenTelemetry标准实现。涵盖HTTP服务追踪、HTTP请求与数据库联动追踪、gRPC服务链路追踪、进程内跨组件追踪、进程内gRPC调用追踪、OTLP导出器配置、多进程分…
+
+================================================================================
+TITLE: gRPC带数据库
+URL: https://goframe.org/examples/observability/trace/grpc-with-db
+MARKDOWN: https://goframe.org/examples/observability/trace/grpc-with-db.md
+CATEGORY: 示例项目 / observability / trace / grpc-with-db
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 链路跟踪, grpc, 数据库, opentelemetry, goframe
+================================================================================
+
+# 链路跟踪 - gRPC带数据库
+
+Github Source: https://github.com/gogf/examples/tree/main/observability/trace/grpc-with-db
+
+## 简介
+
+本示例演示了如何在 `GoFrame` 中实现gRPC服务与数据库交互的分布式跟踪。主要展示：
+- 配置gRPC服务的跟踪
+- 跟踪数据库操作
+- 传播跟踪上下文
+- 可视化分布式跟踪
+
+## 环境要求
+
+- `Go` `1.22` 或更高版本
+- `GoFrame` 框架
+- `GoFrame gRPCx`
+- `GoFrame MySQL` 驱动
+- `GoFrame Etcd` 注册中心
+- `GoFrame OpenTelemetry` 跟踪
+
+## 目录结构
+
+```text
+.
+├── client/          # 客户端示例
+│   └── client.go    # 带跟踪的客户端
+├── controller/      # 服务控制器
+├── protobuf/        # 协议定义
+│   └── user/        # 用户服务proto文件
+├── server/          # 服务端示例
+│   ├── server.go    # 带跟踪的服务端
+│   └── config.yaml  # 服务端配置
+├── sql.sql         # 数据库模式
+├── go.mod          # Go模块文件
+└── go.sum          # Go模块校验和
+```
+
+## 前置条件
+
+1. 运行 `MySQL` 实例：
+   ```bash
+   docker run -d --name mysql \
+   -p 3306:3306 \
+   -e MYSQL_DATABASE=test \
+   -e MYSQL_ROOT_PASSWORD=12345678 \
+   mysql:5.7
+   ```
+
+2. 初始化数据库模式：
+   ```bash
+   # 连接MySQL容器
+   docker exec -i mysql mysql -uroot -p12345678 test < sql.sql
+   ```
+
+3. 运行 `Redis` 实例：
+   ```bash
+   docker run -d --name redis \
+   -p 6379:6379 \
+   redis:6.0
+   ```
+
+4. 运行 `Jaeger` 实例：
+   ```bash
+   docker run --rm --name jaeger \
+   -e COLLECTOR_ZIPKIN_HOST_PORT=:9411 \
+   -p 6831:6831/udp \
+   -p 6832:6832/udp \
+   -p 5778:5778 \
+   -p 16686:16686 \
+   -p 4317:4317 \
+   -p 4318:4318 \
+   -p 14250:14250 \
+   -p 14268:14268 \
+   -p 14269:14269 \
+   -p 9411:9411 \
+   jaegertracing/all-in-one:1.55
+   ```
+
+5. 安装 `Protocol buffer` 编译器：
+   ```bash
+   # macOS
+   brew install protobuf
+   
+   # 安装protoc-gen-go和protoc-gen-go-grpc
+   go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
+   go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
+   ```
+
+## 配置说明
+
+服务端配置在 `server/config.yaml` 中定义：
+
+```yaml
+grpc:
+  name:            "demo"            # 服务名称
+  logStdout:        true            # 启用标准输出日志
+  errorLogEnabled:  true            # 启用错误日志
+  accessLogEnabled: true            # 启用访问日志
+  errorStack:       true            # 启用错误堆栈跟踪
+
+database:
+  logger:
+    level: "all"                    # 记录所有SQL操作
+    stdout: true                    # 打印到标准输出
+  default:
+    link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+    debug: true                     # 启用调试模式
+
+redis:
+  default:
+    address: 127.0.0.1:6379        # 默认Redis实例
+    db:      0
+  cache:
+    address: 127.0.0.1:6379        # 缓存Redis实例
+    db:      1
+```
+
+## 使用说明
+
+1. 生成协议代码：
+   ```bash
+   cd protobuf
+   protoc --go_out=paths=source_relative:. --go-grpc_out=paths=source_relative:. ./user/*.proto
+   ```
+
+2. 启动服务端：
+   ```bash
+   cd server
+   go run server.go
+   ```
+
+3. 运行客户端：
+   ```bash
+   cd client
+   go run client.go
+   ```
+
+4. 查看跟踪：
+   在浏览器中打开 http://localhost:16686 查看 `Jaeger` UI中的跟踪信息。
+
+## 实现说明
+
+1. 服务端实现
+   ```go
+   // 配置服务发现
+   grpcx.Resolver.Register(etcd.New("127.0.0.1:2379"))
+
+   // 初始化跟踪
+   shutdown, err := otlpgrpc.Init(serviceName, endpoint, traceToken)
+   
+   // 配置Redis作为ORM缓存适配器
+   g.DB().GetCache().SetAdapter(gcache.NewAdapterRedis(g.Redis()))
+   ```
+
+2. 客户端实现
+   ```go
+   // 创建新的跟踪span
+   ctx, span := gtrace.NewSpan(gctx.New(), "StartRequests")
+   defer span.End()
+
+   // 设置跟踪的baggage值
+   ctx = gtrace.SetBaggageValue(ctx, "uid", 100)
+
+   // 创建gRPC客户端
+   client := user.NewUserClient(grpcx.Client.MustNewGrpcClientConn("demo"))
+   ```
+
+================================================================================
+TITLE: HTTP服务
+URL: https://goframe.org/examples/observability/trace/http
+MARKDOWN: https://goframe.org/examples/observability/trace/http.md
+CATEGORY: 示例项目 / observability / trace / http
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 链路跟踪, http, goframe
+================================================================================
+
+# 链路跟踪 - HTTP服务
+
+Github Source: https://github.com/gogf/examples/tree/main/observability/trace/http
+
+## 简介
+
+本示例演示了如何在 `GoFrame` 中实现HTTP服务的分布式跟踪。主要展示：
+- 配置HTTP服务的跟踪
+- 跟踪HTTP请求和响应
+- 传播跟踪上下文
+- 可视化分布式跟踪
+
+## 环境要求
+
+- `Go` `1.22` 或更高版本
+- `GoFrame` 框架
+- `GoFrame OpenTelemetry` 跟踪
+
+## 目录结构
+
+```text
+.
+├── client/          # 客户端示例
+│   └── client.go    # 带跟踪的客户端
+├── server/          # 服务端示例
+│   └── server.go    # 带跟踪的服务端
+├── go.mod          # Go模块文件
+└── go.sum          # Go模块校验和
+```
+
+## 前置条件
+
+1. 运行 `Jaeger` 实例：
+   ```bash
+   docker run --rm --name jaeger \
+   -e COLLECTOR_ZIPKIN_HOST_PORT=:9411 \
+   -p 6831:6831/udp \
+   -p 6832:6832/udp \
+   -p 5778:5778 \
+   -p 16686:16686 \
+   -p 4317:4317 \
+   -p 4318:4318 \
+   -p 14250:14250 \
+   -p 14268:14268 \
+   -p 14269:14269 \
+   -p 9411:9411 \
+   jaegertracing/all-in-one:1.55
+   ```
+
+## 使用说明
+
+1. 启动服务端：
+   ```bash
+   cd server
+   go run server.go
+   ```
+
+2. 运行客户端：
+   ```bash
+   cd client
+   go run client.go
+   ```
+
+3. 查看跟踪：
+   在浏览器中打开 http://localhost:16686 查看 `Jaeger` UI中的跟踪信息。
+
+## API接口
+
+服务器提供以下HTTP接口：
+
+1. Hello World
+   ```text
+   GET /hello
+   响应: "Hello World"
+   ```
+
+## 实现说明
+
+1. 服务端实现
+   ```go
+   // 初始化跟踪
+   shutdown, err := otlphttp.Init(serviceName, endpoint, path)
+
+   // 创建HTTP服务器
+   s := g.Server()
+   s.Group("/", func(group *ghttp.RouterGroup) {
+       group.GET("/hello", HelloHandler)
+   })
+
+   // 处理请求并跟踪
+   func HelloHandler(r *ghttp.Request) {
+       ctx, span := gtrace.NewSpan(r.Context(), "HelloHandler")
+       defer span.End()
+
+       value := gtrace.GetBaggageVar(ctx, "name").String()
+       r.Response.Write("hello:", value)
+   }
+   ```
+
+2. 客户端实现
+   ```go
+   // 创建新的跟踪span
+   ctx, span := gtrace.NewSpan(gctx.New(), "StartRequests")
+   defer span.End()
+
+   // 设置跟踪的baggage值
+   ctx = gtrace.SetBaggageValue(ctx, "name", "GoFrame")
+
+   // 发送HTTP请求
+   response, err := g.Client().Get(ctx, "http://127.0.0.1:8000/hello")
+   ```
+
+================================================================================
+TITLE: HTTP带数据库
+URL: https://goframe.org/examples/observability/trace/http-with-db
+MARKDOWN: https://goframe.org/examples/observability/trace/http-with-db.md
+CATEGORY: 示例项目 / observability / trace / http-with-db
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 链路跟踪, http, 数据库, goframe
+================================================================================
+
+# 链路跟踪 - HTTP带数据库
+
+Github Source: https://github.com/gogf/examples/tree/main/observability/trace/http-with-db
+
+## 简介
+
+本示例演示了如何在 `GoFrame` 中实现HTTP服务与数据库交互的分布式跟踪。主要展示：
+- 配置HTTP服务的跟踪
+- 跟踪数据库操作
+- 传播跟踪上下文
+- 可视化分布式跟踪
+
+## 环境要求
+
+- `Go` `1.22` 或更高版本
+- `GoFrame` 框架
+- `GoFrame MySQL` 驱动
+- `GoFrame Redis` 驱动
+- `GoFrame OpenTelemetry` 跟踪
+
+## 目录结构
+
+```text
+.
+├── client/          # 客户端示例
+│   └── client.go    # 带跟踪的客户端
+├── server/          # 服务端示例
+│   ├── server.go    # 带跟踪的服务端
+│   └── config.yaml  # 服务端配置
+├── sql.sql         # 数据库模式
+├── go.mod          # Go模块文件
+└── go.sum          # Go模块校验和
+```
+
+## 前置条件
+
+1. 运行 `MySQL` 实例：
+   ```bash
+   docker run -d --name mysql \
+   -p 3306:3306 \
+   -e MYSQL_DATABASE=test \
+   -e MYSQL_ROOT_PASSWORD=12345678 \
+   mysql:5.7
+   ```
+
+2. 初始化数据库模式：
+   ```bash
+   # 连接MySQL容器
+   docker exec -i mysql mysql -uroot -p12345678 test < sql.sql
+   ```
+
+3. 运行 `Redis` 实例：
+   ```bash
+   docker run -d --name redis \
+   -p 6379:6379 \
+   redis:6.0
+   ```
+
+4. 运行 `Jaeger` 实例：
+   ```bash
+   docker run --rm --name jaeger \
+   -e COLLECTOR_ZIPKIN_HOST_PORT=:9411 \
+   -p 6831:6831/udp \
+   -p 6832:6832/udp \
+   -p 5778:5778 \
+   -p 16686:16686 \
+   -p 4317:4317 \
+   -p 4318:4318 \
+   -p 14250:14250 \
+   -p 14268:14268 \
+   -p 14269:14269 \
+   -p 9411:9411 \
+   jaegertracing/all-in-one:1.55
+   ```
+
+## 配置说明
+
+服务端配置在`server/config.yaml`中定义：
+
+```yaml
+database:
+  logger:
+    level: "all"                    # 记录所有SQL操作
+    stdout: true                    # 打印到标准输出
+  default:
+    link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+    debug: true                     # 启用调试模式
+
+redis:
+  default:
+    address: 127.0.0.1:6379        # 默认Redis实例
+    db:      0
+  cache:
+    address: 127.0.0.1:6379        # 缓存Redis实例
+    db:      1
+```
+
+## 使用说明
+
+1. 启动服务端：
+   ```bash
+   cd server
+   go run server.go
+   ```
+
+2. 运行客户端：
+   ```bash
+   cd client
+   go run client.go
+   ```
+
+3. 查看跟踪：
+   在浏览器中打开 http://localhost:16686 查看 `Jaeger` UI中的跟踪信息。
+
+## API接口
+
+服务器提供以下HTTP接口：
+
+1. 插入用户
+   ```text
+   POST /insert
+   请求: {"Name": "string"}
+   响应: {"ID": number}
+   ```
+
+2. 查询用户
+   ```text
+   GET /query
+   请求: {"ID": number}
+   响应: {"User": object}
+   ```
+
+3. 删除用户
+   ```text
+   DELETE /delete
+   请求: {"Id": number}
+   响应: {}
+   ```
+
+## 实现说明
+
+1. 服务端实现
+   ```go
+   // 配置Redis作为ORM缓存适配器
+   g.DB().GetCache().SetAdapter(gcache.NewAdapterRedis(g.Redis()))
+
+   // 启动HTTP服务器
+   s := g.Server()
+   s.Use(ghttp.MiddlewareHandlerResponse)
+   s.Group("/", func(group *ghttp.RouterGroup) {
+       group.ALL("/user", new(cTrace))
+   })
+
+   // 查询用户信息
+   func (c *cTrace) Query(ctx context.Context, req *QueryReq) (res *QueryRes, err error) {
+       one, err := g.Model("user").Ctx(ctx).Cache(gdb.CacheOption{
+           Duration: 5 * time.Second,
+           Name:     c.userCacheKey(req.ID),
+           Force:    false,
+       }).WherePri(req.ID).One()
+       if err != nil {
+           return nil, err
+       }
+       res = &QueryRes{
+           User: one,
+       }
+       return
+   }
+   ```
+
+2. 客户端实现
+   ```go
+   // 创建新的跟踪span
+   ctx, span := gtrace.NewSpan(gctx.New(), "StartRequests")
+   defer span.End()
+
+   // 发送HTTP请求
+   err = client.PostVar(ctx, "http://127.0.0.1:8000/user/insert", g.Map{
+       "name": "john",
+   }).Scan(&insertRes)
+   ```
+
+================================================================================
+TITLE: 进程内服务 (HTTP导出器)
+URL: https://goframe.org/examples/observability/trace/inprocess
+MARKDOWN: https://goframe.org/examples/observability/trace/inprocess.md
+CATEGORY: 示例项目 / observability / trace / inprocess
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 链路跟踪, 进程内, goframe, otlp-http
+================================================================================
+
+# 链路跟踪 - 进程内服务 (HTTP导出器)
+
+Github Source: https://github.com/gogf/examples/tree/main/observability/trace/inprocess
+
+## 简介
+
+本示例演示了如何使用GoFrame和基于HTTP的OpenTelemetry导出器在进程内服务中实现分布式跟踪。主要展示：
+- 使用HTTP导出器配置单进程跟踪
+- 跟踪函数调用和操作
+- 传播跟踪上下文
+- 可视化分布式跟踪
+
+## 环境要求
+
+- Go `1.22` 或更高版本
+- GoFrame框架
+- GoFrame OpenTelemetry HTTP跟踪
+
+## 目录结构
+
+```
+.
+├── main.go         # 带HTTP跟踪的主应用程序
+├── go.mod          # Go模块文件
+└── go.sum          # Go模块校验和
+```
+
+## 功能特性
+
+本示例展示了以下功能：
+
+1. 基于HTTP导出器的分布式跟踪
+   - 基于HTTP的跟踪数据传输
+   - Span管理
+   - 跟踪可视化
+
+2. 函数调用跟踪
+   - 函数进入/退出跟踪
+   - 上下文传播
+   - 错误处理
+
+3. 数据操作
+   - 用户数据检索
+   - 数据聚合
+   - 错误处理
+
+## 前置条件
+
+1. 运行Jaeger实例：
+   ```bash
+   docker run --rm --name jaeger \
+   -e COLLECTOR_ZIPKIN_HOST_PORT=:9411 \
+   -p 6831:6831/udp \
+   -p 6832:6832/udp \
+   -p 5778:5778 \
+   -p 16686:16686 \
+   -p 4317:4317 \
+   -p 4318:4318 \
+   -p 14250:14250 \
+   -p 14268:14268 \
+   -p 14269:14269 \
+   -p 9411:9411 \
+   jaegertracing/all-in-one:1.55
+   ```
+
+## 使用说明
+
+1. 运行应用程序：
+   ```bash
+   go run main.go
+   ```
+
+2. 查看跟踪：
+   在浏览器中打开 http://localhost:16686 查看Jaeger UI中的跟踪信息。
+
+## 实现说明
+
+本示例演示了：
+
+1. 用户数据操作
+   ```go
+   GetUser(ctx, id)       // 检索完整的用户数据
+   ├── GetInfo(ctx, id)   // 获取基本用户信息
+   ├── GetDetail(ctx, id) // 获取详细用户信息
+   └── GetScores(ctx, id) // 获取用户成绩
+   ```
+
+2. 跟踪上下文流程
+   ```go
+   // 创建根span
+   ctx, span := gtrace.NewSpan(ctx, "main")
+   defer span.End()
+
+   // 创建子span并传播上下文
+   ctx, span := gtrace.NewSpan(ctx, "GetUser")
+   defer span.End()
+   ```
+
+3. 错误处理
+   ```go
+   // 处理不存在的用户ID
+   if id == 100 {
+       return g.Map{
+           "id":     100,
+           "name":   "john",
+           "gender": 1,
+       }
+   }
+   return nil
+   ```
+
+4. 基于HTTP的跟踪导出
+   ```go
+   // 初始化HTTP跟踪导出器
+   shutdown, err = otlphttp.Init(serviceName, endpoint, path)
+   if err != nil {
+       g.Log().Fatal(ctx, err)
+   }
+   defer shutdown(ctx)
+   ```
+
+## 故障排除
+
+1. 应用程序问题：
+   - 检查应用程序是否正常运行
+   - 验证函数调用输出
+   - 查看错误日志
+
+2. 跟踪问题：
+   - 验证Jaeger是否运行：`docker ps | grep jaeger`
+   - 检查Jaeger UI可访问性：http://localhost:16686
+   - 确保配置中的HTTP端点正确
+
+3. HTTP导出问题：
+   - 检查HTTP连接状态
+   - 验证HTTP端点可访问性
+   - 查看HTTP错误消息
+
+## 示例输出
+
+对于用户ID 100：
+```go
+{
+    "id":      100,
+    "name":    "john",
+    "gender":  1,
+    "site":    "https://goframe.org",
+    "email":   "john@goframe.org",
+    "math":    100,
+    "english": 60,
+    "chinese": 50
+}
+```
+
+对于不存在的用户ID：
+```go
+{}
+```
+
+## 最佳实践
+
+1. 跟踪配置
+   - 设置合适的服务名称，便于在Jaeger UI中识别
+   - 配置适当的采样率，平衡性能和可观测性
+   - 使用有意义的span名称和标签
+
+2. 错误处理
+   - 在span中记录错误信息
+   - 使用合适的状态码标识错误类型
+   - 保持日志和跟踪的一致性
+
+3. 性能优化
+   - 避免创建过多的span
+   - 及时关闭span
+   - 合理使用上下文传播
+
+================================================================================
+TITLE: 进程内服务 (gRPC导出器)
+URL: https://goframe.org/examples/observability/trace/inprocess-grpc
+MARKDOWN: https://goframe.org/examples/observability/trace/inprocess-grpc.md
+CATEGORY: 示例项目 / observability / trace / inprocess-grpc
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 链路跟踪, 进程内, grpc, goframe, otlp-grpc
+================================================================================
+
+# 链路跟踪 - 进程内服务 (gRPC导出器)
+
+Github Source: https://github.com/gogf/examples/tree/main/observability/trace/inprocess-grpc
+
+## 简介
+
+本示例演示了如何使用GoFrame和基于gRPC的OpenTelemetry导出器在进程内服务中实现分布式跟踪。主要展示：
+- 使用gRPC导出器配置单进程跟踪
+- 跟踪函数调用和操作
+- 通过gRPC传播跟踪上下文
+- 可视化分布式跟踪
+
+## 环境要求
+
+- Go `1.22` 或更高版本
+- GoFrame框架
+- GoFrame OpenTelemetry gRPC跟踪
+
+## 目录结构
+
+```
+.
+├── main.go         # 带gRPC跟踪的主应用程序
+├── go.mod          # Go模块文件
+└── go.sum          # Go模块校验和
+```
+
+## 前置条件
+
+1. 运行Jaeger实例：
+   ```bash
+   docker run --rm --name jaeger \
+   -e COLLECTOR_ZIPKIN_HOST_PORT=:9411 \
+   -p 6831:6831/udp \
+   -p 6832:6832/udp \
+   -p 5778:5778 \
+   -p 16686:16686 \
+   -p 4317:4317 \
+   -p 4318:4318 \
+   -p 14250:14250 \
+   -p 14268:14268 \
+   -p 14269:14269 \
+   -p 9411:9411 \
+   jaegertracing/all-in-one:1.55
+   ```
+
+## 使用说明
+
+1. 运行应用程序：
+   ```bash
+   go run main.go
+   ```
+
+2. 查看跟踪：
+   在浏览器中打开 http://localhost:16686 查看Jaeger UI中的跟踪信息。
+
+## 实现说明
+
+本示例演示了：
+
+1. 用户数据操作
+   ```go
+   GetUser(ctx, id)       // 检索完整的用户数据
+   ├── GetInfo(ctx, id)   // 获取基本用户信息
+   ├── GetDetail(ctx, id) // 获取详细用户信息
+   └── GetScores(ctx, id) // 获取用户成绩
+   ```
+
+2. 跟踪上下文流程
+   ```go
+   // 创建带gRPC上下文的根span
+   ctx, span := gtrace.NewSpan(ctx, "main")
+   defer span.End()
+
+   // 创建带gRPC元数据的子span
+   ctx, span := gtrace.NewSpan(ctx, "GetUser")
+   defer span.End()
+   ```
+
+3. 错误处理
+   ```go
+   // 处理不存在的用户ID
+   if id == 100 {
+       return g.Map{
+           "id":     100,
+           "name":   "john",
+           "gender": 1,
+       }
+   }
+   return nil
+   ```
+
+4. 基于gRPC的跟踪导出
+   ```go
+   // 初始化gRPC跟踪导出器
+   shutdown, err = otlpgrpc.Init(serviceName, endpoint, traceToken)
+   if err != nil {
+       g.Log().Fatal(ctx, err)
+   }
+   defer shutdown(ctx)
+   ```
+
+## 示例输出
+
+对于用户ID 100：
+```go
+{
+    "id":      100,
+    "name":    "john",
+    "gender":  1,
+    "site":    "https://goframe.org",
+    "email":   "john@goframe.org",
+    "math":    100,
+    "english": 60,
+    "chinese": 50
+}
+```
+
+对于不存在的用户ID：
+```go
+{}
+```
+
+================================================================================
+TITLE: OpenTelemetry示例
+URL: https://goframe.org/examples/observability/trace/otlp
+MARKDOWN: https://goframe.org/examples/observability/trace/otlp.md
+CATEGORY: 示例项目 / observability / trace / otlp
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 链路跟踪, otlp, grpc, http, goframe
+================================================================================
+
+# OpenTelemetry链路跟踪示例
+
+Github Source: https://github.com/gogf/examples/tree/main/observability/trace/otlp
+
+## 简介
+
+本目录包含了演示在GoFrame应用程序中使用不同方法导出OpenTelemetry链路跟踪数据的示例。包括：
+
+1. 基于gRPC的导出 (`grpc/`)
+   - 使用gRPC协议传输链路跟踪数据
+   - 适用于高性能、流式链路跟踪数据导出
+   - 支持双向流和连接复用
+
+2. 基于HTTP的导出 (`http/`)
+   - 使用HTTP协议传输链路跟踪数据
+   - 适用于有HTTP代理或防火墙限制的环境
+   - 配置和调试更简单
+
+## 目录结构
+
+```
+.
+├── grpc/           # 基于gRPC的链路跟踪示例
+│   └── main.go     # gRPC链路跟踪导出器实现
+├── http/           # 基于HTTP的链路跟踪示例
+│   └── main.go     # HTTP链路跟踪导出器实现
+├── go.mod          # Go模块文件
+└── go.sum          # Go模块校验和
+```
+
+## 环境要求
+
+- Go `1.22` 或更高版本
+- GoFrame框架
+- GoFrame OpenTelemetry gRPC链路跟踪
+- GoFrame OpenTelemetry HTTP链路跟踪
+
+## 前置条件
+
+1. 运行Jaeger实例：
+   ```bash
+   docker run --rm --name jaeger \
+   -e COLLECTOR_ZIPKIN_HOST_PORT=:9411 \
+   -p 6831:6831/udp \
+   -p 6832:6832/udp \
+   -p 5778:5778 \
+   -p 16686:16686 \
+   -p 4317:4317 \
+   -p 4318:4318 \
+   -p 14250:14250 \
+   -p 14268:14268 \
+   -p 14269:14269 \
+   -p 9411:9411 \
+   jaegertracing/all-in-one:1.55
+   ```
+
+## 导出方法对比
+
+### gRPC导出 (grpc/)
+1. 优势：
+   - 更高性能
+   - 双向流传输
+   - 连接复用
+   - 更适合大量链路跟踪数据
+
+2. 配置：
+   - 需要gRPC端点
+   - 支持认证令牌
+   - 可配置连接设置
+
+3. 使用场景：
+   - 大量链路跟踪数据
+   - 微服务架构
+   - 性能关键系统
+
+### HTTP导出 (http/)
+1. 优势：
+   - 设置更简单
+   - 可通过HTTP代理
+   - 更易调试
+   - 更好的防火墙兼容性
+
+2. 配置：
+   - 需要HTTP端点
+   - 支持路径配置
+   - 标准HTTP设置
+
+3. 使用场景：
+   - 有HTTP代理的环境
+   - 简单部署要求
+   - 开发和测试
+
+## 使用说明
+
+### gRPC导出示例
+1. 进入gRPC示例目录：
+   ```bash
+   cd grpc
+   ```
+
+2. 运行示例：
+   ```bash
+   go run main.go
+   ```
+
+### HTTP导出示例
+1. 进入HTTP示例目录：
+   ```bash
+   cd http
+   ```
+
+2. 运行示例：
+   ```bash
+   go run main.go
+   ```
+
+3. 查看链路跟踪：
+   在浏览器中打开 http://localhost:16686 查看Jaeger UI中的链路跟踪信息。
+
+## 实现说明
+
+两个示例都演示了：
+
+1. 链路跟踪上下文管理
+   ```go
+   // 创建新的链路跟踪span
+   ctx, span := gtrace.NewSpan(gctx.New(), "StartRequests")
+   defer span.End()
+
+   // 设置链路跟踪的baggage值
+   ctx = gtrace.SetBaggageValue(ctx, "name", "john")
+   ```
+
+2. 错误处理
+   ```go
+   // 初始化导出器
+   shutdown, err = otlpgrpc.Init(serviceName, endpoint, traceToken)
+   if err != nil {
+       g.Log().Fatal(ctx, err)
+   }
+   defer shutdown(ctx)
+   ```
+
+3. 配置管理
+   ```go
+   // gRPC配置
+   const (
+       serviceName = "otlp-grpc-client"
+       endpoint    = "tracing-analysis-dc-bj.aliyuncs.com:8090"
+       traceToken  = "******_******"
+   )
+
+   // HTTP配置
+   const (
+       serviceName = "otlp-http-client"
+       endpoint    = "tracing-analysis-dc-hz.aliyuncs.com"
+       path        = "adapt_******_******/api/otlp/traces"
+   )
+   ```
+
+================================================================================
+TITLE: 多进程示例
+URL: https://goframe.org/examples/observability/trace/processes
+MARKDOWN: https://goframe.org/examples/observability/trace/processes.md
+CATEGORY: 示例项目 / observability / trace / processes
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 链路跟踪, 多进程, gcmd, gproc, goframe
+================================================================================
+
+# 多进程链路跟踪示例
+
+Github Source: https://github.com/gogf/examples/tree/main/observability/trace/processes
+
+## 简介
+
+本目录包含了使用GoFrame不同进程管理方式实现多进程分布式链路跟踪的示例。包括：
+
+1. 命令行进程管理 (`gcmd/`)
+   - 使用`gcmd`包进行进程管理
+   - 演示基于命令行的进程创建
+   - 展示父子进程间的链路跟踪上下文传播
+
+2. 程序化进程管理 (`gproc/`)
+   - 使用`gproc`包进行进程管理
+   - 演示程序化的进程创建
+   - 展示进程层级中的链路跟踪传播
+
+## 目录结构
+
+```
+.
+├── gcmd/           # 命令行进程管理示例
+│   ├── main.go     # 主进程实现
+│   └── sub/        # 子进程实现
+│       └── sub.go  # 子进程代码
+├── gproc/          # 进程管理示例
+│   ├── main.go     # 主进程实现
+│   └── sub/        # 子进程实现
+│       └── sub.go  # 子进程代码
+├── go.mod          # Go模块文件
+└── go.sum          # Go模块校验和
+```
+
+## 环境要求
+
+- Go `1.22` 或更高版本
+- GoFrame框架
+- GoFrame链路跟踪支持
+
+## 功能特性
+
+本示例展示了以下功能：
+
+1. 进程管理
+   ```go
+   // gcmd方式
+   Main = &gcmd.Command{
+       Name:  "main",
+       Brief: "main process",
+       Func: func(ctx context.Context, parser *gcmd.Parser) (err error) {
+           return gproc.ShellRun(ctx, `go run sub/sub.go`)
+       },
+   }
+
+   // gproc方式
+   if err := gproc.ShellRun(ctx, `go run sub/sub.go`); err != nil {
+       panic(err)
+   }
+   ```
+
+2. 链路跟踪上下文传播
+   ```go
+   // 主进程
+   ctx := gctx.GetInitCtx()
+   g.Log().Debug(ctx, `this is main process`)
+
+   // 子进程
+   ctx := gctx.GetInitCtx()
+   g.Log().Debug(ctx, `this is sub process`)
+   ```
+
+3. 日志和调试
+   - 进程标识
+   - 调试日志
+   - 错误报告
+
+## 管理方式对比
+
+### 命令行管理 (gcmd/)
+1. 特点：
+   - 命令行界面
+   - 结构化命令处理
+   - 内置帮助和文档
+   - 命令层级支持
+
+2. 使用场景：
+   - CLI应用程序
+   - 命令驱动工具
+   - 交互式应用
+
+### 程序化管理 (gproc/)
+1. 特点：
+   - 程序化进程控制
+   - 直接进程操作
+   - Shell命令执行
+   - 进程同步
+
+2. 使用场景：
+   - 后台进程
+   - 服务管理
+   - 进程自动化
+
+## 使用说明
+
+### 命令行示例
+1. 进入gcmd示例目录：
+   ```bash
+   cd gcmd
+   ```
+
+2. 运行示例：
+   ```bash
+   go run main.go
+   ```
+
+### 程序化管理示例
+1. 进入gproc示例目录：
+   ```bash
+   cd gproc
+   ```
+
+2. 运行示例：
+   ```bash
+   go run main.go
+   ```
+
+## 实现说明
+
+两个示例都演示了：
+
+1. 进程创建
+   - 主进程初始化
+   - 子进程启动
+   - 进程环境设置
+
+2. 上下文管理
+   ```go
+   // 创建和初始化上下文
+   ctx := gctx.GetInitCtx()
+
+   // 在进程间传播上下文
+   g.Log().Debug(ctx, `process message`)
+   ```
+
+3. 错误处理
+   ```go
+   // 进程执行错误处理
+   if err := gproc.ShellRun(ctx, command); err != nil {
+       panic(err)
+   }
+
+   // 命令执行错误处理
+   if err := cmd.Run(ctx); err != nil {
+       return err
+   }
+   ```
+
+================================================================================
+TITLE: OpenTelemetry Provider
+URL: https://goframe.org/examples/observability/trace/provider
+MARKDOWN: https://goframe.org/examples/observability/trace/provider.md
+CATEGORY: 示例项目 / observability / trace / provider
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 链路跟踪, provider, grpc, http, goframe
+================================================================================
+
+# OpenTelemetry Provider链路跟踪示例
+
+Github Source: https://github.com/gogf/examples/tree/main/observability/trace/provider
+
+## 简介
+
+本目录包含了在GoFrame应用程序中使用不同OpenTelemetry链路跟踪Provider配置的示例。包括：
+
+1. gRPC Provider (`grpc/`)
+   - 使用gRPC协议传输链路跟踪数据
+   - 配置带gRPC导出器的链路跟踪Provider
+   - 演示资源和采样器配置
+
+2. HTTP Provider (`http/`)
+   - 使用HTTP协议传输链路跟踪数据
+   - 配置带HTTP导出器的链路跟踪Provider
+   - 展示资源和采样器配置
+
+3. 内部组件 (`internal/`)
+   - 通用Provider初始化代码
+   - 共享常量和配置
+   - 链路跟踪设置工具函数
+
+## 目录结构
+
+```
+.
+├── grpc/           # gRPC provider示例
+│   └── main.go     # gRPC provider实现
+├── http/           # HTTP provider示例
+│   └── main.go     # HTTP provider实现
+├── internal/       # 共享组件
+│   ├── consts.go   # 常量定义
+│   ├── provider.go # Provider初始化
+│   └── request.go  # 请求工具
+├── go.mod          # Go模块文件
+└── go.sum          # Go模块校验和
+```
+
+## 环境要求
+
+- Go `1.22` 或更高版本
+- GoFrame框架
+- OpenTelemetry支持
+
+## 功能特性
+
+本示例展示了以下功能：
+
+1. Provider配置
+   ```go
+   // 资源配置
+   res, err = resource.New(ctx,
+       resource.WithFromEnv(),
+       resource.WithProcess(),
+       resource.WithTelemetrySDK(),
+       resource.WithHost(),
+       resource.WithAttributes(
+           semconv.ServiceNameKey.String(internal.GRPCServiceName),
+           semconv.HostNameKey.String(serverIP),
+       ),
+   )
+
+   // 采样器配置
+   trace.WithSampler(trace.TraceIDRatioBased(0.1))
+   ```
+
+2. 资源属性
+   - 服务名称
+   - 主机信息
+   - 进程详情
+   - 自定义属性
+
+3. 采样策略
+   ```go
+   // 可用的采样策略
+   trace.WithSampler(trace.AlwaysSample())      // 总是采样
+   trace.WithSampler(trace.NeverSample())       // 从不采样
+   trace.WithSampler(trace.ParentBased(...))    // 基于父级的采样
+   trace.WithSampler(trace.TraceIDRatioBased()) // 基于跟踪ID的采样
+   ```
+
+4. Span处理
+   ```go
+   // 简单Span处理器
+   trace.WithSpanProcessor(trace.NewSimpleSpanProcessor(exporter))
+   
+   // 批量Span处理器
+   trace.WithSpanProcessor(trace.NewBatchSpanProcessor(exporter))
+   ```
+
+## Provider对比
+
+### gRPC Provider (grpc/)
+1. 特点：
+   - 高性能流式传输
+   - 双向通信
+   - 连接复用
+   - 压缩支持
+
+2. 配置：
+   ```go
+   otlptracegrpc.NewClient(
+       otlptracegrpc.WithInsecure(),
+       otlptracegrpc.WithEndpoint(internal.Endpoint),
+       otlptracegrpc.WithHeaders(map[string]string{
+           "Authentication": internal.TraceToken,
+       }),
+       otlptracegrpc.WithCompressor(gzip.Name),
+   )
+   ```
+
+3. 使用场景：
+   - 大规模链路跟踪
+   - 性能关键系统
+   - 流式跟踪数据
+
+### HTTP Provider (http/)
+1. 特点：
+   - 标准HTTP协议
+   - 配置简单
+   - 防火墙友好
+   - 压缩支持
+
+2. 配置：
+   ```go
+   otlptracehttp.NewClient(
+       otlptracehttp.WithEndpoint(internal.HTTPEndpoint),
+       otlptracehttp.WithURLPath(internal.HTTPPath),
+       otlptracehttp.WithInsecure(),
+       otlptracehttp.WithCompression(1),
+   )
+   ```
+
+3. 使用场景：
+   - 基本链路跟踪需求
+   - HTTP代理环境
+   - 简单部署
+
+## 使用说明
+
+### gRPC Provider示例
+1. 进入gRPC示例目录：
+   ```bash
+   cd grpc
+   ```
+
+2. 运行示例：
+   ```bash
+   go run main.go
+   ```
+
+### HTTP Provider示例
+1. 进入HTTP示例目录：
+   ```bash
+   cd http
+   ```
+
+2. 运行示例：
+   ```bash
+   go run main.go
+   ```
+
+## 实现说明
+
+两个示例都演示了：
+
+1. Provider设置
+   ```go
+   // 初始化链路跟踪Provider
+   func InitTracer(opts ...trace.TracerProviderOption) (func(ctx context.Context), error) {
+       tracerProvider := trace.NewTracerProvider(opts...)
+       otel.SetTextMapPropagator(propagation.NewCompositeTextMapPropagator(
+           propagation.TraceContext{},
+           propagation.Baggage{},
+       ))
+       otel.SetTracerProvider(tracerProvider)
+       return func(ctx context.Context) {
+           // 优雅关闭
+           ctx, cancel := context.WithTimeout(ctx, time.Second)
+           defer cancel()
+           if err := tracerProvider.Shutdown(ctx); err != nil {
+               g.Log().Errorf(ctx, "关闭tracerProvider失败 err:%+v", err)
+           }
+       }, nil
+   }
+   ```
+
+2. 资源配置
+   - 服务标识
+   - 主机信息
+   - 进程属性
+   - 自定义标签
+
+3. 采样配置
+   - 采样策略选择
+   - 采样率配置
+   - 父级上下文处理
+
+4. 错误处理
+   - 连接错误
+   - 导出错误
+   - 关闭处理
+
+================================================================================
+TITLE: 链路跟踪
+URL: https://goframe.org/examples/observability/trace
+MARKDOWN: https://goframe.org/examples/observability/trace.md
+CATEGORY: 示例项目 / observability / trace
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 链路跟踪, 监控, opentelemetry, goframe
+================================================================================
+
+# 链路跟踪示例
+
+Github Source: https://github.com/gogf/examples/tree/main/observability/trace
+
+## 介绍
+
+本分类包含了一些在 GoFrame 框架中链路跟踪相关的示例代码。这些示例展示了如何在不同场景下使用 GoFrame 的链路跟踪功能。
+
+## 注意事项
+
+1. 示例代码主要用于演示目的
+2. 生产环境使用时需要根据实际需求进行调整
+
+## 示例列表
+
+## 目录导航
+
+- **[gRPC带数据库](https://goframe.org/examples/observability/trace/grpc-with-db.md)** (1 篇)：演示在GoFrame中使用OpenTelemetry实现gRPC服务与数据库操作的全面分布式跟踪。本示例展示了从gRPC调用到数据库查询的端到端trace埋点、自动gRPC方法和数据库操作跟踪、RPC通信中的trace上下文传播、服务调用…
+- **[HTTP服务](https://goframe.org/examples/observability/trace/http.md)** (1 篇)：演示在GoFrame中使用OpenTelemetry集成实现HTTP服务的全面分布式链路跟踪。本示例展示了带有自动埋点的HTTP请求和响应跟踪、跨服务边界的trace上下文传播、span创建和属性管理、向OpenTelemetry收集器导…
+- **[HTTP带数据库](https://goframe.org/examples/observability/trace/http-with-db.md)** (1 篇)：演示在GoFrame中使用OpenTelemetry实现HTTP服务与数据库操作的全面分布式跟踪。本示例展示了从HTTP请求到数据库查询的端到端trace埋点、包括MySQL和Redis操作的自动数据库操作跟踪、贯穿整个请求生命周期的tr…
+- **[进程内服务 (HTTP导出器)](https://goframe.org/examples/observability/trace/inprocess.md)** (1 篇)：演示在单进程应用中使用GoFrame和基于HTTP的OpenTelemetry导出器实现分布式跟踪以简化可观测性。本示例展示了使用HTTP OTLP导出器配置的进程内函数调用跟踪、内部操作的span创建和管理、单进程内的trace上下文传…
+- **[进程内服务 (gRPC导出器)](https://goframe.org/examples/observability/trace/inprocess-grpc.md)** (1 篇)：演示在单进程应用中使用GoFrame和高性能gRPC基础的OpenTelemetry导出器实现分布式跟踪。本示例展示了使用gRPC OTLP导出器配置的进程内函数调用跟踪、内部操作的span创建和管理、单进程内的trace上下文传播、高效…
+- **[多进程示例](https://goframe.org/examples/observability/trace/processes.md)** (1 篇)：演示使用GoFrame的进程管理方式（包括gcmd和gproc）实现跨多个进程的全面分布式跟踪。本示例展示了进程间的trace上下文传播、带有跟踪的进程生成和生命周期管理、跨进程边界的分布式span关系、多进程架构中的trace关联、带有…
+- **[OpenTelemetry示例](https://goframe.org/examples/observability/trace/otlp.md)** (1 篇)：演示在GoFrame中使用OTLP协议通过gRPC和HTTP导出器实现全面的OpenTelemetry链路跟踪数据导出方法。本示例展示了用于trace导出的OTLP（OpenTelemetry协议）配置、gRPC和HTTP导出器的设置与比…
+- **[OpenTelemetry Provider](https://goframe.org/examples/observability/trace/provider.md)** (1 篇)：演示在GoFrame中配置包括gRPC和HTTP导出器的全面OpenTelemetry链路跟踪provider配置和不同设置模式。本示例展示了trace provider的初始化和配置、用于服务识别的资源属性管理、采样策略配置和选择、基于…
+
+================================================================================
+TITLE: 依赖注入
+URL: https://goframe.org/examples/practices/injection
+MARKDOWN: https://goframe.org/examples/practices/injection.md
+CATEGORY: 示例项目 / practices / injection
+PUBLISHED: 2025-02-20
+UPDATED: 2026-02-11
+KEYWORDS: 依赖注入, 测试, goframe, di
+================================================================================
+
+# 依赖注入示例
+
+Github Source: https://github.com/gogf/examples/tree/main/practices/injection
+
+## 简介
+
+本示例展示了如何在使用`GoFrame`的应用程序中实现依赖注入。
+
+主要演示：
+1. 使用大仓模式管理代码仓库
+2. 基础依赖注入设置
+3. 使用`DI`的服务层实现
+4. 集成`gRPC`的控制器层
+5. 使用模拟依赖的单元测试
+
+实现重点在于使核心业务逻辑易于测试：
+- 使用依赖注入分离关注点
+- 为服务依赖提供清晰的接口
+- 每一层都可以独立执行单元测试，保障代码质量
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.22` 或更高版本
+- [Git](https://git-scm.com/downloads)
+- [GoFrame](https://goframe.org)
+- [MongoDB](https://www.mongodb.com)
+- [Redis](https://redis.io)
+- [github.com/samber/do](https://github.com/samber/do)
+
+## 目录结构
+
+```text
+injection/
+├── app/
+│   ├── gateway/         # API网关服务,调用user grpc服务实现HTTP接口
+│   │   ├── api/         # API定义
+│   │   ├── internal/    # 内部实现
+│   │   │   ├── cmd/         # 命令行工具
+│   │   │   ├── controller/  # 控制器
+│   │   │   ├── model/       # 数据模型
+│   │   │   └── service/     # 业务逻辑
+│   │   └── manifest/   # 配置文件
+│   └── user/           # 用户微服务
+│       ├── api/        # API定义
+│       │   ├── entity/ # 实体定义
+│       │   └── user/   # 用户API pb
+│       ├── internal/   # 内部实现
+│       │   ├── cmd/         # 命令行工具
+│       │   ├── controller/  # 控制器
+│       │   ├── dao/         # 数据访问对象
+│       │   ├── model/       # 数据模型
+│       │   └── service/     # 业务逻辑
+│       └── manifest/   # 配置文件
+├── hack/               # 开发工具
+└── utility/            # 通用工具
+    ├── injection/      # DI工具
+    └── mongohelper/    # MongoDB辅助工具
+```
+
+## 功能特性
+
+- 依赖注入使用
+- `MongoDB`和`Redis`集成
+- `gRPC`服务实现
+- 完整的单元测试
+- 清理资源的关闭处理
+- 命名依赖支持
+
+## 安装设置
+
+1. 克隆仓库：
+    ```bash
+    git clone https://github.com/gogf/examples.git
+    cd examples/practices/injection
+    ```
+
+2. 安装依赖：
+    ```bash
+    go mod tidy
+    ```
+
+3. 使用`Docker`启动所需服务：
+    ```bash
+    # 启动MongoDB
+    docker run -d --name mongo -p 27017:27017 mongo:latest
+
+    # 启动Redis
+    docker run -d --name redis -p 6379:6379 redis:latest
+    ```
+
+## 使用方法
+
+1. 运行`gRPC Server`服务：
+   ```bash
+   cd examples/practices/injection/app/user
+   go run main.go server
+   ```
+
+2. 运行`HTTP Server`服务：
+   ```bash
+   cd examples/practices/injection/app/gateway
+   go run main.go server
+   ```
+
+3. （可选）运行异步守护进程，仅演示多命令功能，无实际逻辑：
+   ```bash
+   cd examples/practices/injection/app/gateway
+   go run main.go worker
+   ```
+   
+4. （可选）运行测试：
+   ```bash
+   go test ./...
+   ```
+
+## 实现细节
+
+### 依赖注入设置
+- 使用`github.com/samber/do`包进行依赖管理
+- 支持命名和未命名依赖管理
+- 提供常用操作的辅助函数
+
+### 服务层
+
+- 清晰的关注点分离
+- 基于接口的设计
+- 易于使用模拟实现进行测试
+
+### 控制器层
+- 支持`DI`的`gRPC`集成
+- 清晰的错误处理
+- 合理的资源管理
+
+### 可测试性
+- 数据层(`dao`)、业务层(`service`)、接口层(`controller`)完整的单元测试
+- 依赖模拟，单元测试使用的数据库配置通过`manifest/config`管理
+- 通过配置文件管理微服务链接的服务地址或者域名，以便于控制依赖的服务模拟
+
+## 注意事项
+
+- 依赖注入的注册时，需要在`Shutdown`方法中正确清理资源
+- 使用依赖注入时，如果需要同类型的多个实例时使用命名依赖
+
+================================================================================
+TITLE: MVC开发实例
+URL: https://goframe.org/docs/practices/mvc-demo-chat
+MARKDOWN: https://goframe.org/docs/practices/mvc-demo-chat.md
+CATEGORY: 示例项目 / practices / mvc-demo-chat
+PUBLISHED: 2026-02-11
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, MVC模式, WebSocket, 实时聊天, 会话管理, 模板引擎, HTML渲染, WebSocket聊天, 消息广播, 昵称验证, 限流, 消息节流, 并发安全, 缓存管理, 前后端集成, 全栈应用, Go Web框架, 交互式应用, 用户管理, 实时通信
+================================================================================
+
+# MVC开发示例
+
+Github Source: https://github.com/gogf/examples/tree/main/practices/mvc-demo-chat
+
+## 简介
+
+`mvc-demo-chat`是一个展示`GoFrame MVC(Model-View-Controller)`模式实现的实时聊天应用，采用`WebSocket`技术。它提供了完整的聊天室体验，包括昵称唯一性验证、实时消息广播、用户列表管理和消息发送限流等功能。该示例展示了如何使用`GoFrame`的模板引擎、会话管理和`WebSocket`支持构建交互式全栈`Web`应用。
+
+## 项目结构
+
+```text
+mvc-demo-chat/
+├── api/                         # API接口定义
+│   └── v1/
+│       └── chat.go              # 聊天API定义
+├── internal/                    # 内部实现
+│   ├── cmd/
+│   │   └── cmd.go               # 服务器初始化和路由
+│   ├── consts/
+│   │   ├── consts.go            # 通用常量
+│   │   └── consts_chat.go       # 聊天专用常量
+│   ├── controller/
+│   │   └── chat.go              # 聊天控制器及WebSocket逻辑
+│   └── model/
+│       └── chat.go              # 聊天消息模型
+├── manifest/                    # 交付清单
+│   ├── config/
+│   │   └── config.yaml          # 服务器和日志配置
+│   ├── deploy/                  # 部署配置
+│   └── docker/                  # Docker配置
+├── resource/                    # 静态资源和模板
+│   ├── public/                  # 静态文件（CSS、JavaScript、图片）
+│   │   ├── plugin/              # 前端插件
+│   │   └── resource/            # 静态资源
+│   └── template/                # HTML模板
+│       └── chat/
+│           ├── include/         # 局部模板
+│           └── index.html       # 主页模板
+├── main.go                      # 应用程序入口
+└── go.mod                       # Go模块定义
+```
+
+## 特性
+
+- **实时WebSocket通信**：双向通信实现即时消息传递
+- **MVC架构**：使用`Model-View-Controller`模式清晰分离关注点
+- **会话管理**：用户会话处理实现昵称持久化
+- **模板渲染**：服务端HTML模板渲染与动态内容
+- **昵称唯一性验证**：确保聊天室内无重复昵称
+- **用户列表广播**：用户加入/离开时实时更新用户列表
+- **消息限流**：1秒速率限制防止消息刷屏
+- **并发安全操作**：线程安全的用户和昵称管理
+- **HTML消毒**：通过`HTML`实体编码防止`XSS`攻击
+- **错误处理**：为验证和速率限制提供友好的错误消息
+- **OpenAPI文档**：自动生成API文档和`Swagger UI`
+- **静态文件服务**：从`resource/public`提供前端资源
+
+## 要求
+
+- `Go 1.23.0`或更高版本
+
+## 安装
+
+```bash
+cd /path/to/examples/practices/mvc-demo-chat
+go mod tidy
+```
+
+## 使用
+
+**启动服务：**
+
+```bash
+go run main.go
+```
+
+服务将在`http://localhost:8199`启动。
+
+**访问应用：**
+
+- 聊天应用: http://localhost:8199/chat
+- `Swagger UI`: http://localhost:8199/swagger
+- `OpenAPI`规范: http://localhost:8199/api.json
+
+## 工作原理
+
+### 用户流程
+
+1. **输入昵称**：用户首先输入唯一昵称（`3-21`个字符）
+2. **加入聊天**：验证通过后，用户进入聊天室
+3. **发送消息**：用户可以发送消息，有1秒限流
+4. **实时更新**：所有用户即时看到新消息和用户列表变化
+5. **离开聊天**：关闭浏览器标签页会从聊天室移除用户
+
+### 消息类型
+
+应用处理三种类型的消息：
+
+- **`send`**：用户发送的常规聊天消息
+- **`list`**：有人加入或离开时的用户列表更新
+- **`error`**：验证失败或速率限制的错误消息
+
+### 会话管理
+
+用户昵称存储在会话存储中：
+
+- `ChatName`：验证后的确认昵称
+- `ChatNameTemp`：验证期间的临时昵称
+- `ChatNameError`：昵称已被占用时的错误消息
+
+## API参考
+
+### GET /chat
+
+显示聊天主页。如果用户未设置昵称则显示昵称输入表单，否则显示聊天界面。
+
+```bash
+curl http://localhost:8199/chat
+```
+
+### POST /chat/name
+
+设置用户昵称。验证唯一性和长度（最多21个字符）。
+
+**请求：**
+
+```bash
+curl -X POST http://localhost:8199/chat/name \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "john"
+  }'
+```
+
+**验证规则：**
+
+- 必填字段
+- 最多`21`个字符
+- 必须唯一（未被其他用户占用）
+
+**重复时的响应：**
+
+```json
+{
+  "code": 51,
+  "message": "Nickname \"john\" is already token by others",
+  "data": null
+}
+```
+
+### GET /chat/websocket
+
+建立`WebSocket`连接用于实时聊天通信。
+
+**WebSocket URL：**
+
+```
+ws://localhost:8199/chat/websocket
+```
+
+**消息格式：**
+
+```json
+{
+  "type": "send",
+  "data": "大家好！",
+  "name": "john"
+}
+```
+
+**服务器响应（广播给所有用户）：**
+
+```json
+{
+  "type": "send",
+  "data": "大家好！",
+  "name": "john"
+}
+```
+
+**用户列表更新：**
+
+```json
+{
+  "type": "list",
+  "data": ["alice", "bob", "john"],
+  "name": ""
+}
+```
+
+**错误响应（速率限制）：**
+
+```json
+{
+  "type": "error",
+  "data": "Message sending too frequently, why not a rest first",
+  "name": ""
+}
+```
+
+## 实现细节
+
+### 控制器架构
+
+`hChat`控制器管理所有聊天操作：
+
+```go
+type hChat struct {
+    Users *gmap.Map    // 聊天中的所有用户（websocket -> 昵称映射）
+    Names *gset.StrSet // 所有昵称用于唯一性检查
+}
+```
+
+**关键特性：**
+
+- **并发安全集合**：使用`gmap.Map`和`gset.StrSet`实现线程安全操作
+- **WebSocket管理**：维护活跃的`WebSocket`连接
+- **广播机制**：向所有连接的客户端发送消息
+
+### WebSocket生命周期
+
+1. **连接**：用户通过`/chat/websocket`连接
+2. **注册**：昵称添加到用户列表，广播给所有客户端
+3. **消息循环**：持续从客户端读取消息
+4. **断开连接**：从列表中移除用户，通知所有客户端
+5. **清理**：连接关闭时清除会话数据
+
+### 速率限制
+
+消息限流使用`GoFrame`的缓存和`TTL`：
+
+```go
+cacheKey := fmt.Sprintf("ChatWebSocket:%p", ws)
+gcache.SetIfNotExist(ctx, cacheKey, struct{}{}, consts.ChatIntervalLimit)
+```
+
+- **限制**：消息间隔1秒
+- **方法**：基于指针键的缓存
+- **反馈**：违反限制时向用户发送错误消息
+
+### HTML消毒
+
+用户输入经过消毒以防止`XSS`攻击：
+
+- **昵称**：`ghtml.Entities()`转换特殊字符
+- **消息**：`ghtml.SpecialChars()`转义HTML实体
+- **保护**：防止恶意脚本注入
+
+### 模板渲染
+
+应用使用`GoFrame`的模板引擎：
+
+- **主模板**：`resource/template/chat/index.html`
+- **包含文件**：基于会话状态的条件渲染
+  - `resource/template/chat/include/main.html`：昵称输入表单
+  - `resource/template/chat/include/chat.html`：聊天界面
+
+## 配置
+
+配置通过`manifest/config/config.yaml`管理：
+
+```yaml
+server:
+  address: ":8199"
+  serverRoot: "resource/public"
+  openapiPath: "/api.json"
+  swaggerPath: "/swagger"
+  dumpRouterMap: true
+  routeOverWrite: true
+  accessLogEnabled: true
+
+logger:
+  level: "all"
+  stdout: true
+```
+
+**关键设置：**
+
+- **serverRoot**：从`resource/public`提供静态文件
+- **accessLogEnabled**：记录所有`HTTP`请求
+- **dumpRouterMap**：启动时显示路由映射
+
+## 前端集成
+
+应用使用从`resource/public/`提供的静态资源：
+
+- **CSS**：聊天界面样式
+- **JavaScript**：`WebSocket`客户端逻辑和`DOM`操作
+- **Images**：图标和头像
+- **Plugins**：第三方前端库
+
+================================================================================
+TITLE: 快速开发示例
+URL: https://goframe.org/docs/practices/quick-demo
+MARKDOWN: https://goframe.org/docs/practices/quick-demo.md
+CATEGORY: 示例项目 / practices / quick-demo
+PUBLISHED: 2026-02-11
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, 快速开始, HTTP服务器, RESTful API, MySQL, CRUD操作, OpenAPI, Swagger, DAO模式, ORM, Web开发, Go框架, API开发, 数据库集成, 代码自动生成, 项目模板, 标准结构, 配置管理, 中间件, 响应处理
+================================================================================
+
+# 快速开发示例
+
+Github Source: https://github.com/gogf/examples/tree/main/practices/quick-demo
+
+## 简介
+
+`quick-demo`是一个快速入门`HTTP`服务示例，展示如何使用`GoFrame`框架进行快速开发。它提供了完整的`RESTful API`实现，包含用户`CRUD`操作、`MySQL`数据库集成以及`OpenAPI/Swagger`文档自动生成。该示例遵循`GoFrame`的标准项目结构和最佳实践，是学习`GoFrame`或构建新项目的理想起点。
+
+## 项目结构
+
+```text
+quick-demo/
+├── api/                  # API接口定义
+│   ├── hello/            # Hello模块API
+│   │   └── v1/
+│   │       └── hello.go  # Hello API定义
+│   └── user/             # 用户模块API
+│       └── v1/
+│           └── user.go   # 用户CRUD API定义
+├── internal/             # 内部实现
+│   ├── cmd/              # 命令层
+│   │   └── cmd.go        # 服务器初始化
+│   ├── consts/           # 常量
+│   ├── controller/       # 控制器层(自动生成 + 接口实现)
+│   │   ├── hello/        # Hello控制器
+│   │   └── user/         # 用户CRUD控制器
+│   ├── dao/              # 数据访问对象（自动生成）
+│   ├── model/            # 数据模型
+│   │   ├── do/           # 数据对象（自动生成）
+│   │   └── entity/       # 数据库实体（自动生成）
+│   └── service/          # 业务逻辑层
+├── manifest/             # 应用清单
+│   ├── config/           # 配置文件
+│   │   └── config.yaml   # 主配置
+│   ├── deploy/           # 部署配置
+│   ├── docker/           # Docker配置
+│   └── i18n/             # 国际化
+├── resource/             # 静态资源
+├── utility/              # 工具函数
+├── main.go               # 应用程序入口
+└── go.mod                # Go模块定义
+```
+
+## 特性
+
+- **RESTful API设计**：遵循`RESTful`规范的完整用户`CRUD`操作
+- **MySQL集成**：使用`GoFrame`的`DAO`模式和`ORM`进行数据库操作
+- **OpenAPI/Swagger**：自动生成`API`文档和`Swagger UI`
+- **标准结构**：遵循`GoFrame`推荐的项目结构，具有良好的可扩展性
+- **代码自动生成**：从数据库表结构自动生成`DAO`、`entity`和`model`代码
+- **请求验证**：内置请求参数验证规则
+- **配置管理**：基于`YAML`的配置，支持环境变量
+- **中间件**：统一的响应处理中间件，确保`API`响应格式一致
+- **Hello World示例**：简单示例展示基本的`HTTP`处理
+
+## 要求
+
+- `Go 1.23.0`或更高版本
+- `MySQL 8.0`或更高版本
+
+## 前置条件
+
+**使用Docker启动MySQL：**
+
+```bash
+docker run -d \
+  --name mysql \
+  -p 3306:3306 \
+  -e MYSQL_ROOT_PASSWORD=12345678 \
+  -e MYSQL_DATABASE=test \
+  mysql:8.0
+```
+
+**创建用户表：**
+
+```sql
+CREATE TABLE `user` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT COMMENT 'user id',
+  `name` varchar(50) NOT NULL COMMENT 'user name',
+  `status` int NOT NULL DEFAULT '0' COMMENT 'user status',
+  `age` int unsigned NOT NULL COMMENT 'user age',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+```
+
+## 安装
+
+```bash
+cd /path/to/examples/practices/quick-demo
+go mod tidy
+```
+
+## 使用
+
+**启动服务：**
+
+```bash
+go run main.go
+```
+
+服务将在`http://localhost:8000`启动。
+
+**访问API文档：**
+
+- `Swagger UI`: http://localhost:8000/swagger
+- `OpenAPI`规范: http://localhost:8000/api.json
+
+## API参考
+
+### Hello API
+
+**GET /hello**
+
+返回"Hello World!"消息。
+
+```bash
+curl http://localhost:8000/hello
+```
+
+### 用户APIs
+
+**创建用户**
+
+`POST /user`
+
+```bash
+curl -X POST http://localhost:8000/user \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "john",
+    "age": 25
+  }'
+```
+
+响应：
+```json
+{
+  "code": 0,
+  "message": "",
+  "data": {
+    "id": 1
+  }
+}
+```
+
+**更新用户**
+
+`PUT /user/{id}`
+
+```bash
+curl -X PUT http://localhost:8000/user/1 \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "john_updated",
+    "age": 26,
+    "status": 0
+  }'
+```
+
+**删除用户**
+
+`DELETE /user/{id}`
+
+```bash
+curl -X DELETE http://localhost:8000/user/1
+```
+
+**获取单个用户**
+
+`GET /user/{id}`
+
+```bash
+curl http://localhost:8000/user/1
+```
+
+响应：
+```json
+{
+  "code": 0,
+  "message": "",
+  "data": {
+    "id": 1,
+    "name": "john",
+    "status": 0,
+    "age": 25
+  }
+}
+```
+
+**获取用户列表**
+
+`GET /user`
+
+```bash
+# 获取所有用户
+curl http://localhost:8000/user
+
+# 按年龄过滤
+curl "http://localhost:8000/user?age=25"
+
+# 按状态过滤
+curl "http://localhost:8000/user?status=0"
+```
+
+响应：
+```json
+{
+  "code": 0,
+  "message": "",
+  "data": {
+    "list": [
+      {
+        "id": 1,
+        "name": "john",
+        "status": 0,
+        "age": 25
+      }
+    ]
+  }
+}
+```
+
+## 实现细节
+
+### API定义
+
+`API`接口使用`GoFrame`的`g.Meta`标签定义，实现自动路由和文档生成：
+
+```go
+type CreateReq struct {
+    g.Meta `path:"/user" method:"post" tags:"User" summary:"Create user"`
+    Name   string `v:"required|length:3,10" dc:"user name"`
+    Age    uint   `v:"required|between:18,200" dc:"user age"`
+}
+```
+
+### 控制器实现
+
+控制器实现每个`API`端点的业务逻辑：
+
+```go
+func (c *ControllerV1) Create(ctx context.Context, req *v1.CreateReq) (res *v1.CreateRes, err error) {
+    insertId, err := dao.User.Ctx(ctx).Data(do.User{
+        Name:   req.Name,
+        Status: v1.StatusOK,
+        Age:    req.Age,
+    }).InsertAndGetId()
+    if err != nil {
+        return nil, err
+    }
+    res = &v1.CreateRes{Id: insertId}
+    return
+}
+```
+
+### DAO模式
+
+项目使用`GoFrame`的`DAO`模式进行数据库操作，代码自动生成：
+
+- `dao/`：数据访问层（自动生成）
+- `model/do/`：数据库操作的数据对象（自动生成）
+- `model/entity/`：数据库表结构（自动生成）
+
+### 响应中间件
+
+统一响应处理中间件确保`API`响应格式一致，包含`code`、`message`和`data`字段。
+
+## 配置
+
+配置通过`manifest/config/config.yaml`管理：
+
+```yaml
+server:
+  address: ":8000"
+  openapiPath: "/api.json"
+  swaggerPath: "/swagger"
+
+database:
+  default:
+    link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+```
+
+================================================================================
+TITLE: gRPC项目示例
+URL: https://goframe.org/examples/practices/user-grpc-service
+MARKDOWN: https://goframe.org/examples/practices/user-grpc-service.md
+CATEGORY: 示例项目 / practices / user-grpc-service
+PUBLISHED: 2026-02-11
+UPDATED: 2026-02-11
+KEYWORDS: grpc, 用户, 服务, crud, mysql, dao, goframe, 微服务, protobuf, 数据库, 用户管理, 认证, 接口, 后端服务, web服务, 依赖注入, 业务逻辑, 数据访问, 模型, 实体
+================================================================================
+
+# 用户 gRPC 服务实践
+
+Github Source: https://github.com/gogf/examples/tree/main/practices/user-grpc-service
+
+## 介绍
+
+本示例展示了一个完整的基于`gRPC`和`GoFrame`框架构建的用户微服务。该示例包含：
+- 用户的完整`CRUD`操作（创建、查询、列表、删除）
+- 基于`Protocol Buffers`的`gRPC`服务实现
+- `MySQL`数据库集成与`DAO`模式数据访问
+- `Service`层业务逻辑封装
+- 从数据库`Schema`自动生成代码
+- 生产级项目结构组织
+
+## 目录结构
+
+```text
+.
+├── api/                   # API 定义
+│   ├── pbentity/          # 自动生成的protobuf实体(自动生成)
+│   └── user/              # 用户服务 API
+│       └── v1/            # API版本v1(自动生成)
+├── hack/                  # 开发工具
+│   └── config.yaml        # CLI 工具配置
+├── internal/              # 内部包
+│   ├── cmd/               # 命令定义
+│   ├── consts/            # 常量
+│   ├── controller/        # gRPC 控制器
+│   │   └── user/          # 用户控制器
+│   ├── dao/               # 数据访问对象(自动生成)
+│   ├── model/             # 数据模型
+│   │   ├── do/            # 领域对象(自动生成)
+│   │   └── entity/        # 数据库实体(自动生成)
+│   └── service/           # 业务逻辑
+│       └── user/          # 用户服务
+├── manifest/              # 部署清单
+│   ├── config/            # 配置文件
+│   │   └── config.yaml    # 应用配置
+│   ├── deploy/            # 部署文件
+│   ├── docker/            # Docker 文件
+│   ├── protobuf/          # Protocol Buffer 定义
+│   │   ├── pbentity/      # 实体定义(自动生成)
+│   │   └── user/          # 用户服务定义
+│   └── sql/               # SQL 脚本
+│       └── create.sql     # 数据库表结构
+├── main.go                # 应用入口
+├── go.mod                 # Go 模块文件
+└── Makefile               # 构建自动化
+```
+
+## 功能特性
+
+本示例展示了以下功能特性：
+
+### 服务实现
+- 基于`Protocol Buffers`的`gRPC`服务器
+- 用户`CRUD`操作（`Create`、`GetOne`、`GetList`、`Delete`）
+- 请求参数验证
+- 错误处理
+- 上下文管理
+
+### 数据库集成
+- `MySQL`数据库连接
+- `DAO`模式数据访问
+- 自动生成`DAO`、`DO`和`Entity`代码
+- 事务支持
+- 查询构建器
+
+### 项目组织
+- 标准`GoFrame`项目结构
+- 关注点分离（`Controller`、`Service`、`DAO`）
+- 配置管理
+- 日志支持
+- `Makefile`构建自动化
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.23`或更高版本
+- [MySQL](https://www.mysql.com/) `5.7`或更高版本
+- [Protocol Buffers 编译器](https://grpc.io/docs/protobuf/)
+
+## 前置准备
+
+### 安装GoFrame CLI工具
+
+```bash
+go install github.com/gogf/gf/cmd/gf/v2@latest
+```
+
+或者使用 `Makefile`：
+
+```bash
+make cli
+```
+
+### 配置 MySQL 数据库
+
+使用`Docker`运行`MySQL`数据库：
+
+```bash
+docker run -d \
+  --name mysql-user-service \
+  -p 3306:3306 \
+  -e MYSQL_ROOT_PASSWORD=12345678 \
+  -e MYSQL_DATABASE=test \
+  mysql:8.0
+```
+
+### 初始化数据库
+
+执行`SQL`脚本创建用户表：
+
+```bash
+# 连接到 MySQL
+docker exec -i mysql-user-service mysql -uroot -p12345678 test < manifest/sql/create.sql
+```
+
+或者手动执行以下`SQL`：
+
+```sql
+CREATE TABLE `user` (
+    `id` int unsigned NOT NULL AUTO_INCREMENT COMMENT 'User ID',
+    `passport` varchar(45) NOT NULL COMMENT 'User Passport',
+    `password` varchar(45) NOT NULL COMMENT 'User Password',
+    `nickname` varchar(45) NOT NULL COMMENT 'User Nickname',
+    `create_at` datetime DEFAULT NULL COMMENT 'Created Time',
+    `update_at` datetime DEFAULT NULL COMMENT 'Updated Time',
+    `delete_at` datetime DEFAULT NULL COMMENT 'Deleted Time',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uniq_passport` (`passport`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+```
+
+## 配置说明
+
+在`manifest/config/config.yaml`中更新数据库配置：
+
+```yaml
+database:
+  default:
+    link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+    debug: true
+```
+
+## 使用说明
+
+### 生成代码
+
+从数据库生成`DAO`、`DO`和`Entity`代码：
+
+```bash
+make dao
+```
+
+生成`Protocol Buffer Go`文件：
+
+```bash
+make pb
+```
+
+从数据库生成`Protocol Buffer`实体文件：
+
+```bash
+make pbentity
+```
+
+### 运行服务器
+
+启动`gRPC`服务器：
+
+```bash
+go run main.go
+```
+
+服务器将在端口`8000`上启动。
+
+### 测试服务
+
+可以使用`gRPC`客户端测试服务。以下是使用`grpcurl`的示例：
+
+1. 安装 `grpcurl`：
+   ```bash
+   brew install grpcurl
+   ```
+
+2. 列出可用的服务：
+   ```bash
+   grpcurl -plaintext localhost:8000 list
+   ```
+
+3. 创建用户：
+   ```bash
+   grpcurl -plaintext -d '{"Passport":"user001","Password":"123456","Nickname":"测试用户"}' \
+     localhost:8000 user.User/Create
+   ```
+
+4. 根据 ID 查询用户：
+   ```bash
+   grpcurl -plaintext -d '{"Id":1}' \
+     localhost:8000 user.User/GetOne
+   ```
+
+5. 获取用户列表：
+   ```bash
+   grpcurl -plaintext -d '{"Page":1,"Size":10}' \
+     localhost:8000 user.User/GetList
+   ```
+
+6. 删除用户：
+   ```bash
+   grpcurl -plaintext -d '{"Id":1}' \
+     localhost:8000 user.User/Delete
+   ```
+
+## 接口文档
+
+### 用户服务
+
+#### Create
+
+创建新用户。
+
+**请求：**
+```protobuf
+message CreateReq {
+    string Passport = 1; // 必填
+    string Password = 2; // 必填
+    string Nickname = 3; // 必填
+}
+```
+
+**响应：**
+```protobuf
+message CreateRes {}
+```
+
+#### GetOne
+
+根据`ID`获取用户详情。
+
+**请求：**
+```protobuf
+message GetOneReq {
+    uint64 Id = 1; // 必填
+}
+```
+
+**响应：**
+```protobuf
+message GetOneRes {
+    pbentity.User User = 1;
+}
+```
+
+#### GetList
+
+获取分页用户列表。
+
+**请求：**
+```protobuf
+message GetListReq {
+    int32 Page = 1;
+    int32 Size = 2;
+}
+```
+
+**响应：**
+```protobuf
+message GetListRes {
+    repeated pbentity.User Users = 1;
+}
+```
+
+#### Delete
+
+根据`ID`删除用户。
+
+**请求：**
+```protobuf
+message DeleteReq {
+    uint64 Id = 1; // 必填，最小值：1
+}
+```
+
+**响应：**
+```protobuf
+message DeleteRes {}
+```
+
+## 实现细节
+
+### Controller 层
+
+`internal/controller/user/user.go`实现了`gRPC`服务接口：
+- 处理传入的`gRPC`请求
+- 验证请求参数
+- 调用`Service`层处理业务逻辑
+- 返回格式化的响应
+
+### Service 层
+
+`internal/service/user/user.go`包含业务逻辑：
+- 根据`ID`查询用户
+- 删除用户
+- 可扩展更复杂的业务规则
+
+### DAO 层
+
+`internal/dao/user.go`提供数据库访问：
+- 从数据库`Schema`自动生成
+- 提供类型安全的数据库操作
+- 支持链式查询构建器
+
+### 数据模型
+
+- **DO (Domain Object)：** 用于数据库操作
+- **Entity：** 表示数据库表结构
+- **PBEntity：** 用于`API`响应的`Protocol Buffer`实体
+
+## 开发指南
+
+### 生成所有代码
+
+```bash
+# 生成 DAO 文件
+make dao
+
+# 生成 Service 文件
+make service
+
+# 生成 Protocol Buffer 文件
+make pb
+
+# 生成 Protocol Buffer Entity 文件
+make pbentity
+```
+
+### 构建 Docker 镜像
+
+```bash
+make image
+```
+
+### 部署到 Kubernetes
+
+```bash
+make deploy
+```
+
+## 注意事项
+
+- 启动应用前请确保`MySQL`已运行
+- 默认数据库凭据为`root:12345678`（生产环境请修改）
+- 服务默认使用端口`8000`
+- `Protocol Buffer`文件位于`manifest/protobuf`
+- `SQL Schema`位于`manifest/sql/create.sql`
+
+================================================================================
+TITLE: HTTP项目示例
+URL: https://goframe.org/examples/practices/user-http-service
+MARKDOWN: https://goframe.org/examples/practices/user-http-service.md
+CATEGORY: 示例项目 / practices / user-http-service
+PUBLISHED: 2026-02-11
+UPDATED: 2026-02-11
+KEYWORDS: http, 用户, 服务, crud, mysql, dao, goframe, rest api, 认证, 会话, 中间件, swagger, openapi, web服务, 后端, 注册, 登录, 授权, jwt, 用户管理, 接口文档
+================================================================================
+
+# 用户 HTTP 服务实践
+
+Github Source: https://github.com/gogf/examples/tree/main/practices/user-http-service
+
+## 介绍
+
+本示例展示了一个完整的基于`HTTP RESTful API`和`GoFrame`框架的用户管理服务。该示例包含：
+- 用户注册、登录和登出功能
+- 基于会话的认证和授权机制
+- 用于上下文注入和认证的`HTTP`中间件
+- 自动生成的`OpenAPI`文档和`Swagger` UI
+- `MySQL`数据库集成与`DAO`模式数据访问
+- 请求参数验证和错误处理
+- 生产级项目结构组织
+
+## 目录结构
+
+```text
+.
+├── api/                   # API 定义
+│   └── user/              # 用户服务 API
+│       ├── user.go        # 接口定义
+│       └── v1/            # API 版本 v1
+├── hack/                  # 开发工具
+│   └── config.yaml        # CLI 工具配置
+├── internal/              # 内部包
+│   ├── cmd/               # 命令定义
+│   │   └── cmd.go         # 主命令与服务器设置
+│   ├── consts/            # 常量
+│   ├── controller/        # HTTP 控制器
+│   │   └── user/          # 用户控制器(自动生成+补充实现)
+│   ├── dao/               # 数据访问对象(自动生成)
+│   ├── model/             # 数据模型
+│   │   ├── do/            # 领域对象(自动生成)
+│   │   └── entity/        # 数据库实体(自动生成)
+│   └── service/           # 业务逻辑
+│       ├── bizctx/        # 业务上下文服务
+│       ├── middleware/    # 中间件服务
+│       ├── session/       # 会话服务
+│       └── user/          # 用户服务
+├── manifest/              # 部署清单
+│   ├── config/            # 配置文件
+│   │   └── config.yaml    # 应用配置
+│   ├── deploy/            # 部署文件
+│   ├── docker/            # Docker 文件
+│   └── sql/               # SQL 脚本
+│       └── create.sql     # 数据库表结构
+├── main.go                # 应用入口
+├── go.mod                 # Go 模块文件
+└── Makefile               # 构建自动化
+```
+
+## 功能特性
+
+本示例展示了以下功能特性：
+
+### 用户管理
+- 用户注册（`SignUp`）并检查重复
+- 用户认证（`SignIn`）并验证密码
+- 用户登出（`SignOut`）并清理会话
+- 已认证用户的用户资料查询（`Profile`）
+- 用户名/昵称可用性检查
+
+### 认证与授权
+- 基于会话的用户认证
+- 用于请求处理的自定义业务上下文
+- 基于中间件的授权机制
+- 需要认证的受保护路由
+- 跨域请求的`CORS` 支持
+
+### 接口文档
+- 自动生成的`OpenAPI`规范
+- 交互式`Swagger UI`位于`/swagger`
+- `API`文档位于`/api.json`
+- 请求/响应结构定义
+- 接口描述和标签
+
+### 数据库集成
+- `MySQL`数据库连接
+- `DAO`模式数据访问
+- 自动生成`DAO`、`DO`和`Entity`代码
+- 事务支持
+- 带验证的查询构建器
+
+### 请求处理
+- 自动的请求/响应`JSON`处理
+- 使用`v`标签的内置验证
+- 标准化响应格式
+- 错误处理和状态码
+- `HTTP`方法的路由映射
+
+## 环境要求
+
+- [Go](https://golang.org/dl/) `1.23`或更高版本
+- [MySQL](https://www.mysql.com/) `5.7`或更高版本
+
+## 前置准备
+
+### 安装 GoFrame CLI 工具
+
+```bash
+go install github.com/gogf/gf/cmd/gf/v2@latest
+```
+
+或者使用 `Makefile`：
+
+```bash
+make cli
+```
+
+### 配置 MySQL 数据库
+
+使用`Docker`运行`MySQL`数据库：
+
+```bash
+docker run -d \
+  --name mysql-user-http \
+  -p 3306:3306 \
+  -e MYSQL_ROOT_PASSWORD=12345678 \
+  -e MYSQL_DATABASE=test \
+  mysql:8.0
+```
+
+### 初始化数据库
+
+执行`SQL`脚本创建用户表：
+
+```bash
+# 连接到 MySQL
+docker exec -i mysql-user-http mysql -uroot -p12345678 test < manifest/sql/create.sql
+```
+
+或者手动执行以下 SQL：
+
+```sql
+CREATE TABLE `user`(
+    `id`        int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT 'User ID',
+    `passport`  varchar(45) NOT NULL COMMENT 'User Passport',
+    `password`  varchar(45) NOT NULL COMMENT 'User Password',
+    `nickname`  varchar(45) NOT NULL COMMENT 'User Nickname',
+    `create_at` datetime DEFAULT NULL COMMENT 'Created Time',
+    `update_at` datetime DEFAULT NULL COMMENT 'Updated Time',
+    PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+```
+
+## 配置说明
+
+在`manifest/config/config.yaml`中更新数据库配置：
+
+```yaml
+server:
+  address: ":8000"
+  openapiPath: "/api.json"
+  swaggerPath: "/swagger"
+
+database:
+  default:
+    link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+    debug: true
+```
+
+## 使用说明
+
+### 生成代码
+
+从数据库生成`DAO`、`DO`和`Entity`代码：
+
+```bash
+make dao
+```
+
+### 运行服务器
+
+启动`HTTP`服务器：
+
+```bash
+go run main.go
+```
+
+服务器将在端口`8000`上启动，提供以下接口：
+- `Swagger UI`：http://localhost:8000/swagger
+- `OpenAPI`规范：http://localhost:8000/api.json
+
+### 测试服务
+
+#### 使用 Swagger UI
+
+在浏览器中打开 http://localhost:8000/swagger ，使用内置的`Swagger`界面与`API`交互。
+
+#### 使用 cURL
+
+1. **注册** - 注册新用户：
+   ```bash
+   curl -X POST http://localhost:8000/user/sign-up \
+     -H "Content-Type: application/json" \
+     -d '{
+       "Passport": "user001",
+       "Password": "123456",
+       "Password2": "123456",
+       "Nickname": "测试用户"
+     }'
+   ```
+
+2. **检查账号可用性**：
+   ```bash
+   curl -X POST http://localhost:8000/user/check-passport \
+     -H "Content-Type: application/json" \
+     -d '{"Passport": "user001"}'
+   ```
+
+3. **登录** - 用户认证：
+   ```bash
+   curl -X POST http://localhost:8000/user/sign-in \
+     -H "Content-Type: application/json" \
+     -d '{
+       "Passport": "user001",
+       "Password": "123456"
+     }' \
+     -c cookies.txt
+   ```
+
+4. **检查登录状态**：
+   ```bash
+   curl -X POST http://localhost:8000/user/is-signed-in \
+     -b cookies.txt
+   ```
+
+5. **获取用户资料**（需要认证）：
+   ```bash
+   curl -X GET http://localhost:8000/user/profile \
+     -b cookies.txt
+   ```
+
+6. **登出**：
+   ```bash
+   curl -X POST http://localhost:8000/user/sign-out \
+     -b cookies.txt
+   ```
+
+## 接口文档
+
+### 公开接口
+
+#### SignUp
+**POST** `/user/sign-up`
+
+注册新用户账号。
+
+**请求体：**
+```json
+{
+  "Passport": "string (6-16 字符，必填)",
+  "Password": "string (6-16 字符，必填)",
+  "Password2": "string (必须与 Password 相同，必填)",
+  "Nickname": "string (可选)"
+}
+```
+
+**响应：**
+```json
+{
+  "code": 0,
+  "message": "",
+  "data": {}
+}
+```
+
+#### SignIn
+**POST** `/user/sign-in`
+
+用户认证并创建会话。
+
+**请求体：**
+```json
+{
+  "Passport": "string (必填)",
+  "Password": "string (必填)"
+}
+```
+
+**响应：**
+```json
+{
+  "code": 0,
+  "message": "",
+  "data": {}
+}
+```
+
+#### CheckPassport
+**POST** `/user/check-passport`
+
+检查账号是否可用于注册。
+
+**请求体：**
+```json
+{
+  "Passport": "string (必填)"
+}
+```
+
+**响应：**
+```json
+{
+  "code": 0,
+  "message": "",
+  "data": {}
+}
+```
+
+#### CheckNickname
+**POST** `/user/check-nickname`
+
+检查昵称是否可用于注册。
+
+**请求体：**
+```json
+{
+  "Nickname": "string (必填)"
+}
+```
+
+**响应：**
+```json
+{
+  "code": 0,
+  "message": "",
+  "data": {}
+}
+```
+
+#### IsSignedIn
+**POST** `/user/is-signed-in`
+
+检查当前用户是否已登录。
+
+**响应：**
+```json
+{
+  "code": 0,
+  "message": "",
+  "data": {
+    "OK": true
+  }
+}
+```
+
+#### SignOut
+**POST** `/user/sign-out`
+
+登出当前用户并清除会话。
+
+**响应：**
+```json
+{
+  "code": 0,
+  "message": "",
+  "data": {}
+}
+```
+
+### 受保护接口
+
+#### Profile
+**GET** `/user/profile`
+
+获取当前已登录用户的资料（需要认证）。
+
+**响应：**
+```json
+{
+  "code": 0,
+  "message": "",
+  "data": {
+    "id": 1,
+    "passport": "user001",
+    "nickname": "测试用户",
+    "create_at": "2026-02-10 10:30:00",
+    "update_at": "2026-02-10 10:30:00"
+  }
+}
+```
+
+## 实现细节
+
+### Controller 层
+
+`internal/controller/user/`处理`HTTP`请求：
+- 接收并验证请求参数
+- 调用`Service`层处理业务逻辑
+- 返回标准化的`JSON`响应
+- 从`g.Meta`标签自动绑定路由
+
+### Service 层
+
+`internal/service/`包含业务逻辑：
+
+#### 用户服务
+- 带验证的用户创建
+- 认证和会话管理
+- 用户资料查询
+- 账号/昵称可用性检查
+
+#### 中间件服务
+- 自定义业务数据的上下文注入
+- 受保护路由的认证中间件
+- 跨域支持的 `CORS` 中间件
+
+#### 会话服务
+- 用户会话管理
+- 会话存储和检索
+- 请求中的用户上下文
+
+#### 业务上下文服务
+- 自定义上下文数据注入
+- 请求上下文中的用户信息
+- 会话集成
+
+### DAO 层
+
+`internal/dao/`提供数据库访问：
+- 从数据库`Schema`自动生成
+- 类型安全的数据库操作
+- 链式查询构建器
+- 事务支持
+
+### 数据模型
+
+- **DO (Domain Object)：** 用于数据库操作
+- **Entity：** 表示数据库表结构
+- **API Models：** 带验证的请求/响应结构
+
+## 其他操作
+
+### 构建 Docker 镜像
+
+```bash
+make image
+```
+
+### 部署到 Kubernetes
+
+```bash
+make deploy
+```
+
+## 注意事项
+
+- 启动应用前请确保 `MySQL` 已运行
+- 默认数据库凭据为 `root:12345678`（生产环境请修改）
+- 服务默认使用端口 `8000`
+- 会话默认存储在内存中（生产环境请配置 Redis）
+- 密码应在生产环境中加密（这是演示项目）
+- `Swagger UI`位于 http://localhost:8000/swagger
+- `OpenAPI`规范位于 http://localhost:8000/api.json
+- `SQL Schema`位于`manifest/sql/create.sql`
+
+## 安全建议
+
+这是一个演示项目。生产环境使用时请考虑：
+- 使用`bcrypt`或类似方式加密密码
+- 使用`HTTPS`进行安全通信
+- 实现速率限制
+- 添加`CSRF`保护
+- 使用`Redis`或类似方式存储会话
+- 实现适当的日志记录和监控
+- 使用`JWT`令牌实现无状态认证
+
+================================================================================
+TITLE: Consul
+URL: https://goframe.org/examples/registry/consul
+MARKDOWN: https://goframe.org/examples/registry/consul.md
+CATEGORY: 示例项目 / registry / consul
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 注册中心, consul, 服务发现, goframe
+================================================================================
+
+# 注册中心 - `Consul` 集成
+
+Github Source: https://github.com/gogf/examples/tree/main/registry/consul
+
+## 简介
+
+本示例演示了如何在 `GoFrame` 应用程序中集成 `Consul` 服务注册中心。主要展示：
+- 使用 `Consul` 注册服务
+- 使用 `Consul` 发现服务
+- 实现服务健康检查
+- 构建分布式系统
+
+## 目录结构
+
+```text
+.
+├── docker-compose/      # 运行Consul的Docker配置文件
+├── grpc/                # gRPC服务示例
+│   ├── client/          # gRPC客户端实现
+│   ├── controller/      # gRPC服务控制器
+│   ├── protobuf/        # Protocol buffer定义
+│   └── server/          # gRPC服务器实现
+│       ├── main.go      # 服务器启动代码
+│       └── config.yaml  # 服务器配置
+├── http/                # HTTP服务示例
+│   ├── client/          # HTTP客户端实现
+│   └── server/          # HTTP服务器实现
+├── go.mod               # Go模块文件
+└── go.sum               # Go模块校验和
+```
+
+## 环境要求
+
+- `Go` `1.22` 或更高版本
+- `Docker` (用于运行 `Consul`)
+- `Consul`
+
+## 使用说明
+
+1. 启动 `Consul` 服务：
+   ```bash
+   cd docker-compose
+   docker-compose up -d
+   ```
+
+2. `HTTP` 服务示例：
+   ```bash
+   # 启动HTTP服务器
+   cd http/server
+   go run server.go
+
+   # 运行HTTP客户端
+   cd http/client
+   go run client.go
+   ```
+
+3. `gRPC` 服务示例：
+   ```bash
+   # 启动gRPC服务器
+   cd grpc/server
+   go run server.go
+
+   # 运行gRPC客户端
+   cd grpc/client
+   go run client.go
+   ```
+
+## 实现说明
+
+1. `HTTP` 服务实现
+   - 服务器使用 `g.Server` 创建 `HTTP` 服务
+   - 通过 `gsvc.SetRegistry` 设置 `Consul` 注册中心
+   - 客户端使用 `g.Client()` 自动发现并访问服务
+
+2. `gRPC` 服务实现
+   - 服务器使用 `grpc.Server` 创建 `gRPC` 服务
+   - 通过 `gsvc.SetRegistry` 设置 `Consul` 注册中心
+   - 客户端使用 `grpc.Client` 自动发现并访问服务
+
+## 注意事项
+
+1. 确保 `Consul` 服务正常运行在 `127.0.0.1:8500`
+2. 服务注册时会自动添加健康检查
+3. 客户端会自动使用服务发现进行负载均衡
+
+================================================================================
+TITLE: Etcd
+URL: https://goframe.org/examples/registry/etcd
+MARKDOWN: https://goframe.org/examples/registry/etcd.md
+CATEGORY: 示例项目 / registry / etcd
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 注册中心, etcd, 服务发现, goframe
+================================================================================
+
+# 注册中心 - `Etcd` 集成
+
+Github Source: https://github.com/gogf/examples/tree/main/registry/etcd
+
+## 简介
+
+本示例演示了如何在 `GoFrame` 应用程序中集成 `Etcd` 服务注册中心。主要展示：
+- 使用 `Etcd` 注册服务
+- 使用 `Etcd` 发现服务
+- 实现服务健康检查
+- 构建分布式系统
+
+## 目录结构
+
+```text
+.
+├── grpc/                # gRPC服务示例
+│   ├── client/          # gRPC客户端实现
+│   ├── controller/      # gRPC服务控制器
+│   ├── protobuf/        # Protocol buffer定义
+│   └── server/          # gRPC服务器实现
+│       ├── main.go      # 服务器启动代码
+│       └── config.yaml  # 服务器配置
+├── http/                # HTTP服务示例
+│   ├── client/          # HTTP客户端实现
+│   └── server/          # HTTP服务器实现
+├── go.mod               # Go模块文件
+└── go.sum               # Go模块校验和
+```
+
+## 功能特性
+
+本示例展示了以下功能：
+
+1. 服务注册
+   - 自动服务注册
+   - 基于TTL的健康检查
+   - 元数据管理
+   - 租约管理
+
+2. 服务发现
+   - 动态服务发现
+   - 负载均衡
+   - 故障转移支持
+   - Watch机制监控
+
+3. 协议支持
+   - `HTTP` 服务注册与发现
+   - `gRPC` 服务注册与发现
+
+## 环境要求
+
+- `Go` `1.22` 或更高版本
+- `Docker` (用于运行 `Etcd`)
+- `Etcd` 3.4+
+
+## 使用说明
+
+1. 启动 `Etcd` 服务：
+   ```bash
+   docker run -d --name etcd -p 2379:2379 -e ALLOW_NONE_AUTHENTICATION=yes bitnami/etcd:3.4.24
+   ```
+
+2. `HTTP` 服务示例：
+   ```bash
+   # 启动HTTP服务器
+   cd http/server
+   go run server.go
+
+   # 运行HTTP客户端
+   cd http/client
+   go run client.go
+   ```
+
+3. `gRPC` 服务示例：
+   ```bash
+   # 启动gRPC服务器
+   cd grpc/server
+   go run server.go
+
+   # 运行gRPC客户端
+   cd grpc/client
+   go run client.go
+   ```
+
+## 实现说明
+
+1. `HTTP` 服务实现
+   - 服务器使用 `g.Server` 创建 `HTTP` 服务
+   - 通过 `gsvc.SetRegistry` 设置 `Etcd` 注册中心
+   - 客户端使用 `g.Client()` 自动发现并访问服务
+   - 支持自动的健康检查和租约续期
+
+2. `gRPC` 服务实现
+   - 服务器使用 `grpc.Server` 创建 `gRPC` 服务
+   - 通过 `gsvc.SetRegistry` 设置 `Etcd` 注册中心
+   - 客户端使用 `grpc.Client` 自动发现并访问服务
+   - 支持自动的健康检查和租约续期
+
+================================================================================
+TITLE: File
+URL: https://goframe.org/examples/registry/file
+MARKDOWN: https://goframe.org/examples/registry/file.md
+CATEGORY: 示例项目 / registry / file
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 注册中心, 文件, 服务发现, goframe
+================================================================================
+
+# 注册中心 - 文件系统集成
+
+Github Source: https://github.com/gogf/examples/tree/main/registry/file
+
+## 简介
+
+本示例演示了如何在 `GoFrame` 应用程序中使用基于文件系统的服务注册中心。主要展示：
+- 使用文件系统注册服务
+- 从文件中发现服务
+- 实现简单的服务发现
+- 构建基础的分布式系统
+
+## 目录结构
+
+```text
+.
+├── client/            # 客户端示例
+│   └── client.go      # 基于文件的服务发现客户端实现
+├── server/            # 服务器示例
+│   └── server.go      # 基于文件的服务注册服务器实现
+├── go.mod             # Go模块文件
+└── go.sum             # Go模块校验和
+```
+
+## 功能特性
+
+本示例展示了以下功能：
+
+1. 服务注册
+   - 基于文件的服务注册
+   - 简单的元数据存储
+   - 本地文件系统集成
+   - 自动的文件管理
+
+2. 服务发现
+   - 基于文件的服务发现
+   - 本地服务查找
+   - 基础负载均衡
+   - 简单的故障转移支持
+
+3. 协议支持
+   - `HTTP` 服务支持
+   - 可扩展支持其他协议
+
+## 环境要求
+
+- `Go` `1.22` 或更高版本
+- 本地文件系统读写权限
+
+## 使用说明
+
+1. 启动服务器：
+   ```bash
+   cd server
+   go run server.go
+   ```
+
+2. 运行客户端：
+   ```bash
+   cd client
+   go run client.go
+   ```
+
+## 实现说明
+
+1. 服务器实现
+   - 使用 `g.Server` 创建 `HTTP` 服务
+   - 通过 `gsvc.SetRegistry` 设置文件注册中心
+   - 服务信息存储在系统临时目录
+   - 自动管理服务注册文件
+
+2. 客户端实现
+   - 使用相同的临时目录路径
+   - 监控文件变化自动更新
+   - 支持基本的负载均衡
+   - 实现简单的故障转移
+
+## 注意事项
+
+1. 确保服务器和客户端使用相同的注册目录
+2. 适合开发和测试环境，不建议用于生产环境
+3. 服务信息存储在本地文件系统，需要确保读写权限
+4. 支持基本的服务发现和负载均衡功能
+
+================================================================================
+TITLE: Nacos
+URL: https://goframe.org/examples/registry/nacos
+MARKDOWN: https://goframe.org/examples/registry/nacos.md
+CATEGORY: 示例项目 / registry / nacos
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 注册中心, nacos, 服务发现, goframe
+================================================================================
+
+# 注册中心 - `Nacos` 集成
+
+Github Source: https://github.com/gogf/examples/tree/main/registry/nacos
+
+## 简介
+
+本示例演示了如何在 `GoFrame` 应用程序中集成 `Nacos` 服务注册中心。主要展示：
+- 使用 `Nacos` 注册服务
+- 使用 `Nacos` 发现服务
+- 实现服务健康检查
+- 构建分布式系统
+
+## 目录结构
+
+```text
+.
+├── docker-compose/      # Docker配置文件
+│   ├── docker-compose.yml  # Docker编排配置
+│   └── env/               # 环境变量配置
+│       └── nacos.env      # Nacos环境配置
+├── grpc/                # gRPC服务示例
+│   ├── client/          # gRPC客户端实现
+│   ├── controller/      # gRPC服务控制器
+│   ├── protobuf/        # Protocol buffer定义
+│   └── server/          # gRPC服务器实现
+│       ├── main.go      # 服务器启动代码
+│       └── config.yaml  # 服务器配置
+├── http/                # HTTP服务示例
+│   ├── client/          # HTTP客户端实现
+│   └── server/          # HTTP服务器实现
+├── go.mod               # Go模块文件
+└── go.sum               # Go模块校验和
+```
+
+## 功能特性
+
+本示例展示了以下功能：
+
+1. 服务注册
+   - 自动服务注册
+   - 健康检查配置
+   - 元数据管理
+   - 命名空间和分组管理
+
+2. 服务发现
+   - 动态服务发现
+   - 负载均衡
+   - 故障转移支持
+   - 服务订阅机制
+
+3. 协议支持
+   - `HTTP` 服务注册与发现
+   - `gRPC` 服务注册与发现
+
+## 环境要求
+
+- `Go` `1.22` 或更高版本
+- `Docker` (用于运行 `Nacos`)
+- `Nacos` 2.1.2+
+
+## 使用说明
+
+1. 启动 `Nacos` 服务：
+   ```bash
+   cd docker-compose
+   docker-compose up -d
+   ```
+
+2. `HTTP` 服务示例：
+   ```bash
+   # 启动HTTP服务器
+   cd http/server
+   go run server.go
+
+   # 运行HTTP客户端
+   cd http/client
+   go run client.go
+   ```
+
+3. `gRPC` 服务示例：
+   ```bash
+   # 启动gRPC服务器
+   cd grpc/server
+   go run server.go
+
+   # 运行gRPC客户端
+   cd grpc/client
+   go run client.go
+   ```
+
+## 实现说明
+
+1. `HTTP` 服务实现
+   - 服务器使用 `g.Server` 创建 `HTTP` 服务
+   - 通过 `gsvc.SetRegistry` 设置 `Nacos` 注册中心
+   - 客户端使用 `g.Client()` 自动发现并访问服务
+   - 支持自动的健康检查和服务发现
+
+2. `gRPC` 服务实现
+   - 服务器使用 `grpc.Server` 创建 `gRPC` 服务
+   - 通过 `gsvc.SetRegistry` 设置 `Nacos` 注册中心
+   - 客户端使用 `grpc.Client` 自动发现并访问服务
+   - 支持自动的健康检查和服务发现
+
+================================================================================
+TITLE: Polaris
+URL: https://goframe.org/examples/registry/polaris
+MARKDOWN: https://goframe.org/examples/registry/polaris.md
+CATEGORY: 示例项目 / registry / polaris
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 注册中心, polaris, 服务发现, goframe
+================================================================================
+
+# 注册中心 - `Polaris` 集成
+
+Github Source: https://github.com/gogf/examples/tree/main/registry/polaris
+
+## 简介
+
+本示例演示了如何在 `GoFrame` 应用程序中集成 `Polaris` 服务注册中心。主要展示：
+- 使用 `Polaris` 注册服务
+- 使用 `Polaris` 发现服务
+- 实现服务健康检查
+- 构建分布式系统
+
+## 目录结构
+
+```text
+.
+├── client/           # 客户端示例
+│   └── client.go     # 基于Polaris的服务发现客户端实现
+├── server/           # 服务器示例
+│   └── server.go     # 基于Polaris的服务注册服务器实现
+├── go.mod            # Go模块文件
+└── go.sum            # Go模块校验和
+```
+
+## 功能特性
+
+本示例展示了以下功能：
+
+1. 服务注册
+   - 自动服务注册
+   - 健康检查配置
+   - 元数据管理
+   - 服务路由
+   - 限流控制
+
+2. 服务发现
+   - 动态服务发现
+   - 负载均衡
+   - 故障转移支持
+   - 熔断机制
+   - 容错处理
+
+3. 协议支持
+   - `HTTP` 服务
+   - 自定义协议
+   - 协议扩展
+
+## 环境要求
+
+- `Go` `1.22` 或更高版本
+- `Polaris` 服务器
+- 本地缓存目录读写权限
+
+## 使用说明
+
+1. 配置 `Polaris` 服务器地址：
+   ```go
+   conf := config.NewDefaultConfiguration([]string{"183.47.111.80:8091"})
+   ```
+
+2. 配置本地缓存：
+   ```go
+   conf.Consumer.LocalCache.SetPersistDir("/tmp/polaris/backup")
+   api.SetLoggersDir("/tmp/polaris/log")
+   ```
+
+3. 启动服务器：
+   ```bash
+   cd server
+   go run server.go
+   ```
+
+4. 运行客户端：
+   ```bash
+   cd client
+   go run client.go
+   ```
+
+## 实现说明
+
+1. 服务器实现
+   - 使用默认配置创建 `Polaris` 客户端
+   - 配置本地缓存提升性能
+   - 支持服务路由和限流配置
+   - 提供健康检查和故障恢复
+
+2. 客户端实现
+   - 自动服务发现和负载均衡
+   - 支持熔断和容错机制
+   - 本地缓存提供离线能力
+   - 自动重试和故障转移
+
+## 高级特性
+
+1. 本地缓存
+   - 服务信息持久化
+   - 离线运行支持
+   - 性能优化
+
+2. 可靠性保障
+   - 熔断保护
+   - 限流控制
+   - 故障转移
+   - 容错处理
+
+## 注意事项
+
+1. 确保配置正确的Polaris服务器地址
+2. 本地缓存目录需要有读写权限
+3. 建议开启日志记录便于调试
+4. 合理配置熔断和限流参数
+5. 注意监控服务健康状态
+
+================================================================================
+TITLE: 注册发现
+URL: https://goframe.org/examples/registry
+MARKDOWN: https://goframe.org/examples/registry.md
+CATEGORY: 示例项目 / registry
+PUBLISHED: 2025-01-23
+UPDATED: 2026-02-11
+KEYWORDS: 注册中心, 服务发现, goframe
+================================================================================
+
+# 注册发现示例
+
+Github Source: https://github.com/gogf/examples/tree/main/registry
+
+## 介绍
+
+本分类包含了一些 `GoFrame` 框架中注册发现相关的示例代码。这些示例展示了如何在不同场景下使用 `GoFrame` 的注册发现功能。
+
+## 注意事项
+
+1. 示例代码主要用于演示目的
+2. 生产环境使用时需要根据实际需求进行调整
+
+## 示例列表
+
+## 目录导航
+
+- **[Consul](https://goframe.org/examples/registry/consul.md)** (1 篇)：演示在GoFrame中全面集成HashiCorp Consul服务注册中心实现企业级服务发现和健康监控。本示例展示了向Consul代理注册服务包括健康检查配置、使用过滤器和基于标签的查询进行服务发现、内置健康监控和自动移除不健康服务、服务…
+- **[Etcd](https://goframe.org/examples/registry/etcd.md)** (1 篇)：演示在GoFrame中全面集成Etcd服务注册中心实现分布式服务发现和注册。本示例展示了使用自动心跳机制向Etcd注册服务、服务发现和监听实时更新、基于TTL的服务健康管理、服务元数据和端点配置、关闭时自动服务注销、以及与GoFrame服…
+- **[File](https://goframe.org/examples/registry/file.md)** (1 篇)：演示在GoFrame框架中实现基于文件系统的服务注册与发现机制。本示例展示了如何使用本地文件系统作为轻量级注册中心，支持服务自动注册、服务列表查询、服务实例管理、配置文件存储、以及无需外部依赖的简单部署。主要功能包括:本地文件存储服务信息…
+- **[Nacos](https://goframe.org/examples/registry/nacos.md)** (1 篇)：演示在GoFrame中全面集成阿里巴巴Nacos服务注册中心实现动态服务管理和配置。本示例展示了使用命名空间和分组隔离向Nacos注册服务、使用实例过滤和选择策略进行服务发现、内置健康监控和心跳机制、服务元数据和基于权重的负载均衡、与Na…
+- **[Polaris](https://goframe.org/examples/registry/polaris.md)** (1 篇)：演示在GoFrame中全面集成腾讯云Polaris服务注册中心实现服务网格和流量管理。本示例展示了使用高级配置选项向Polaris注册服务、与熔断器和限流集成的服务发现、健康检查配置和自动实例隔离、服务路由和流量管理、与Polaris网格…

@@ -1,0 +1,4319 @@
+# GoFrame — 微服务开发与服务可观测性
+
+> 涵盖 gRPC 微服务（gf/contrib/rpc/grpcx）、服务注册发现、负载均衡与 OpenTelemetry 链路追踪/指标/日志可观测性
+> 站点主页: https://goframe.org
+> 全站索引: https://goframe.org/llms.txt
+> 文档版本: 2.10.x(Latest)
+> 包含文档数: 27
+
+================================================================================
+TITLE: 监控告警-基本介绍
+URL: https://goframe.org/docs/obs/metrics-intro
+MARKDOWN: https://goframe.org/docs/obs/metrics-intro.md
+CATEGORY: 服务可观测性 / 服务监控告警
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, 监控告警, OpenTelemetry, 指标类型, 插件接口化, Metrics标准, 抽象解耦设计, 同步指标, 异步指标
+================================================================================
+
+在介绍框架的监控告警之前，我们离不开业内可观测性的标准介绍， `OpenTelemetry` 关于监控告警这块的设计，以及相关规范。 `OpenTelemetry` 在这块的内容也比较多，我们选择一些重点来介绍一下。
+
+## OpenTelemetry
+
+### 相关组件
+
+我们来看一张 `OpenTelemetry` 组件的关系图，在 `OpenTelemetry Metrics` 标准的实现中，主要包含以下组件。
+
+![](https://goframe.org/markdown/f7c048b9050aa8d6c17f85e1dc1c0540.png)
+
+在标准化文档的落地时，各个组件通常都是采用接口化设计，以提高可扩展性：
+
+#### Meter Provider
+
+用于接口化管理全局的 `Meter` 创建，相当于全局的监控指标管理工厂。
+
+#### Meter
+
+用于接口化创建并管理全局的 `Instrument`，不同的 `Meter` 可以看做是不同的程序组件。例如框架中的各个组件可以看做是不同的 `Meter`，比如 `gclient` 和 `ghttp` 就是两个不同的 `Meter`。
+
+#### Instrument
+
+用于管理不同组件下的各个不同类型的指标，例如在 `ghttp` 下，就会有 `http.server.request.duration`、 `http.server.request.body_size` 等指标。
+
+#### Measurements
+
+对应指标上报的具体的 `DataPoint` 指标数据，是一系列的数值项。
+
+#### View
+
+实现对 `Measurements` 的计算、汇总、过滤、修改等操作，通常指标都是 **数值类型**，所以这个通常都使用默认的 `View` 即可。
+
+#### Metric Reader
+
+用于实现对指标的数据流读取，内部定义了具体操作指标的数据结构。`OpenTelemetry` 官方社区提供了多种灵活的 `Reader` 实现，例如 `PeriodicReader`、`ManualReader` 等。
+
+#### Metric Exporter
+
+`Exporter` 用于暴露本地指标到对应的第三方厂商，定义了具体是 `push` 还是 `pull` 的数据传输方式。`Exporter` 需要用到 `Reader`，其中 `Reader` 只有几种方式，但是 `Exporter` 会根据厂商而定，会有很多，例如：`Prometheus`、`Zipkin` 等。
+
+一个 `Instrument` 多个 `DataPoint` 的数据流如下图所示：
+
+![](https://goframe.org/markdown/5d476c4969a41f996ac8c39a6d841f81.png)
+
+### 相关类型
+
+`OpenTelemetry` 的社区实现为了满足不同的使用场景，因此类型的设计粒度比较细，分为 `int64` 和 `float64` 数据类型，并且包含 **同步** 和 **异步** 指标类型。
+
+#### 同步类型
+
+**同步类型**用于快速暴露监控指标，无论 `Metrics Reader` 是否读取该监控指标，指标的计算结果已完成，待读取使用。例如，`HTTP` 的请求总数、请求大小，这些数值必须在请求执行流程中记录到对应的监控指标数值中，适合作为同步指标来管理。
+
+| **类型** | **描述** | **示例** |
+| --- | --- | --- |
+| `Int64Counter` | `int64` 只增不减的指标。 | 请求总数、请求字节总大小 |
+| `Int64UpDownCounter` | `int64` 可增可减的指标。 | 当前活跃请求、执行队列大小 |
+| `Float64Counter` | `float64` 只增不减的指标。 | 请求总数、请求字节总大小 |
+| `Float64UpDownCounter` | `float64` 可增可减的指标。 | 请求总数、请求字节总大小 |
+| `Int64Histogram` | `int64` 可分组的指标 | 请求执行时间 `p99` |
+| `Float64Histogram` | `float64` 可分组的指标 | 请求执行时间 `p99` |
+
+#### 异步类型
+
+**异步类型**的监控指标只有在 `Metrics Reader` 开始读取该监控指标时才会执行指标计算逻辑。异步类型的监控指标需要设置一个回调函数，该回调函数用于生成指标数值，并在 `Metrics Reader` 读取指标时才会触发回调函数。例如，机器 CPU、内存、磁盘使用量的指标，如果没有目标端拉取或者使用该指标时，提前计算指标值毫无意义且浪费计算资源，适合作为异步指标来管理。
+
+| **类型** | **描述** | **示例** |
+| --- | --- | --- |
+| `Int64ObservableCouter` | `int64` 只增不减的指标。 | CPU、内存、磁盘使用量 |
+| `Int64ObservableUpDownCounter` | `int64` 可增可减的指标。 | CPU、内存、磁盘使用量 |
+| `Float64ObservableCouter` | `float64` 只增不减的指标。 | CPU、内存、磁盘使用量 |
+| `Float64ObservableUpDownCounter` | `float64` 可增可减的指标。 | 当前活跃请求、执行队列大小 |
+| `Int64ObservableGauge` | `int64` 可增可减的指标。 | CPU、内存、磁盘使用量 |
+| `Float64ObservableGauge` | `float64` 可增可减动态设置的指标。 | CPU、内存、磁盘使用量 |
+
+## 框架监控组件
+
+### 组件抽象
+
+框架通过 `gmetric` 组件来实现监控能力， `gmetric` 组件内部设计的组件层级关系同 `OpenTelemetry Metrics` 类似：
+
+![](https://goframe.org/markdown/a1f33528941fcf91e87b87aa8c0219cd.png)
+
+`gmetric` 组件使用了**抽象解耦设计**，一方面是因为框架设计需要减少外部依赖；另一方面是为了实现监控的自动开关能力。组件默认情况下使用了 `NoopPerformer` 的实现对象，在默认情况下监控能力是关闭的，只有在真正引入监控接口实现时才会自动开启监控能力。
+
+![](https://goframe.org/markdown/99374a3d9b7e4805c5c7c0bd3fefb221.png)
+
+### 指标类型
+
+框架提供的指标类型相比较 `OpenTelemetry` 社区实现去掉了 `int64` 数值类型，而是使用了统一的 `float64` 数值类型以简化使用。但同时需要注意，开发者在设计指标数值时**尽可能避免小数设计，以避免数值计算的精度问题**。特别是在 `Histogram` 类型的 `Buckets` 设计时，不建议使用小数。
+
+#### 同步类型
+
+| **类型** | **描述** | **示例** |
+| --- | --- | --- |
+| `Counter` | `float64` 只增不减的指标。 | 请求总数、请求字节总大小 |
+| `UpDownCounter` | `float64` 可增可减的指标。 | 请求总数、请求字节总大小 |
+| `Histogram` | `float64` 可分组的指标 | 请求执行时间 `p99` |
+
+#### 异步类型
+
+| **类型** | **描述** | **示例** |
+| --- | --- | --- |
+| `ObservableCounter` | `float64` 只增不减的指标。 | 请求总数、请求字节总大小 |
+| `ObservableUpDownCounter` | `float64` 可增可减的指标。 | 请求总数、请求字节总大小 |
+| `ObservableGauge` | `float64` 可增可减动态设置的指标。 | CPU、内存、磁盘使用量 |
+
+## 参考资料
+
+- [https://github.com/prometheus/client\_golang](https://github.com/prometheus/client_golang%20"https://github.com/prometheus/client_golang")
+
+- [https://github.com/open-telemetry/opentelemetry-go-contrib](https://github.com/open-telemetry/opentelemetry-go-contrib%20"https://github.com/open-telemetry/opentelemetry-go-contrib")
+
+- [https://opentelemetry.io/docs/specs/otel/metrics/api/](https://opentelemetry.io/docs/specs/otel/metrics/api/%20"https://opentelemetry.io/docs/specs/otel/metrics/api/")
+
+- [https://opentelemetry.io/docs/specs/otel/metrics/data-model](https://opentelemetry.io/docs/specs/otel/metrics/data-model%20"https://opentelemetry.io/docs/specs/otel/metrics/data-model")
+
+================================================================================
+TITLE: 服务监控告警
+URL: https://goframe.org/docs/obs/metrics
+MARKDOWN: https://goframe.org/docs/obs/metrics.md
+CATEGORY: 服务可观测性 / 服务监控告警
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: 服务监控, 告警, 监控告警, 指标暴露, GoFrame, GoFrame框架, 监控指标, 开发者, v2.7版本, 框架特性
+================================================================================
+
+监控告警特性从框架 `v2.7` 版本开始提供。
+
+开发者通过 `GoFrame` 框架可以快速地实现监控指标及指标暴露。
+
+## 目录导航
+
+- [监控告警-基本介绍](https://goframe.org/docs/obs/metrics-intro.md)：介络GoFrame框架监控告警的基础知识，重点介绍 OpenTelemetry 关于监控和告警设计的相关规范和组件，涵盖 Meter Provider、Meter、Instrument、Measurements、View、Metric…
+- [监控告警-基本使用](https://goframe.org/docs/obs/metrics-example.md)：介绍在GoFrame框架中使用 gmetric 组件进行监控指标的开发方法。详细讲解如何通过引入 otelmetric 组件利用 OpenTelemetry 实现框架的监控指标接口。涵盖全局 Provider 获取、Meter 组件对象创…
+- [监控告警-同步指标](https://goframe.org/docs/obs/metrics-sync.md)：在GoFrame框架中使用同步指标，通过gmetric提供的Counter、UpDownCounter和Histogram等类型快速暴露和记录HTTP请求的相关数据。利用Prometheus协议实现指标输出，以供外部监控工具抓取和分析，达…
+- [监控告警-异步指标](https://goframe.org/docs/obs/metrics-async.md)：在GoFrame框架下使用异步监控指标，详细说明了ObservableCounter、ObservableUpDownCounter和ObservableGauge三种异步指标的使用方法。通过定义Callback函数管理指标数值变化，并利…
+- [监控告警-指标属性](https://goframe.org/docs/obs/metrics-attributes.md)：介绍GoFrame监控告警组件中指标属性的使用，包括常量属性、变量属性和全局属性三种注入方式，通过示例演示如何结合OpenTelemetry和Prometheus实现灵活的监控和分析。
+- [监控告警-内置指标](https://goframe.org/docs/obs/metrics-builtin.md)：介绍 GoFrame 框架内置的 Go 运行时基础指标的使用方法。详细阐述如何通过 otelmetric.WithBuiltInMetrics() 参数开启 Go 基础指标，包括 cgo 调用次数、GC 周期统计、GC 暂停时间、协程数量…
+- [监控告警-组件指标](https://goframe.org/docs/obs/metrics-components.md)：列举已支持监控指标的GoFrame框架组件，包括HTTP Client和HTTP Server的详细监控指标信息。读者可通过文档链接获取各组件的具体指标实现和使用方法。其他组件（如数据库ORM、Redis、gRPC等）的监控指标将在后续版…
+
+================================================================================
+TITLE: 监控告警-基本使用
+URL: https://goframe.org/docs/obs/metrics-example
+MARKDOWN: https://goframe.org/docs/obs/metrics-example.md
+CATEGORY: 服务可观测性 / 服务监控告警
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, 监控指标, otelmetric, OpenTelemetry, 指标管理, Counter, MetricOption, gmetric, 数据读取, 指标实现
+================================================================================
+
+## 基本介绍
+
+监控指标的代码开发直接使用框架主库的 `gmetric` 组件即可，但由于 `gmetric` 组件实际上只是定义了监控指标的相关接口，并且默认提供的是 `NoopPerformer` 实现，默认监控指标特性是关闭的。因此需要引入具体的接口实现组件才能真正开启监控指标特性。框架社区提供了社区组件 `github.com/gogf/gf/contrib/metric/otelmetric/v2`，使用 `OpenTelemetry` 实现了框架的监控指标接口，引入该社区组件并执行监控指标管理对象创建即可开启监控指标特性。`otelmetric` 组件源码地址：[https://github.com/gogf/gf/tree/master/contrib/metric/otelmetric](https://github.com/gogf/gf/tree/master/contrib/metric/otelmetric)
+
+我们通过一个简单的监控指标实现示例来介绍一下监控指标组件的基本使用。
+
+```go
+package main
+
+import (
+    "go.opentelemetry.io/otel/sdk/metric"
+    "go.opentelemetry.io/otel/sdk/metric/metricdata"
+
+    "github.com/gogf/gf/contrib/metric/otelmetric/v2"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+    "github.com/gogf/gf/v2/os/gmetric"
+)
+
+var (
+    meter = gmetric.GetGlobalProvider().Meter(gmetric.MeterOption{
+        Instrument:        "github.com/gogf/gf/example/metric/basic",
+        InstrumentVersion: "v1.0",
+    })
+    counter = meter.MustCounter(
+        "goframe.metric.demo.counter",
+        gmetric.MetricOption{
+            Help: "This is a simple demo for Counter usage",
+            Unit: "bytes",
+        },
+    )
+)
+
+func main() {
+    var (
+        ctx    = gctx.New()
+        reader = metric.NewManualReader()
+    )
+
+    provider := otelmetric.MustProvider(otelmetric.WithReader(reader))
+    provider.SetAsGlobal()
+    defer provider.Shutdown(ctx)
+
+    counter.Inc(ctx)
+    counter.Add(ctx, 10)
+
+    var (
+        rm  = metricdata.ResourceMetrics{}
+        err = reader.Collect(ctx, &rm)
+    )
+    if err != nil {
+        g.Log().Fatal(ctx, err)
+    }
+    g.DumpJson(rm)
+}
+```
+
+## 指标管理组件的创建
+
+通过 `gmetric.GetGlobalProvider()` 方法可以获取全局的监控**指标管理对象**，**该对象是一个单例设计，全局只能有一个**。并通过该对象的 `Meter` 方法可以创建或获取对应的**组件对象**。组件对象用于管理该组件下所有的监控指标。在创建组件对象时通常需要定义组件（`Instrument`）的名称以及版本（虽然也可以为空，但为了方便后续维护建议都设置上）。
+
+```
+meter = gmetric.GetGlobalProvider().Meter(gmetric.MeterOption{
+    Instrument:        "github.com/gogf/gf/example/metric/basic",
+    InstrumentVersion: "v1.0",
+})
+```
+
+其中的 `gmetric.MeterOption` 数据结构如下：
+
+```go
+// MeterOption holds the creation option for a Meter.
+type MeterOption struct {
+    // Instrument is the instrumentation name to bind this Metric to a global MeterProvider.
+    // This is an optional configuration for a metric.
+    Instrument string
+
+    // InstrumentVersion is the instrumentation version to bind this Metric to a global MeterProvider.
+    // This is an optional configuration for a metric.
+    InstrumentVersion string
+
+    // Attributes holds the constant key-value pair description metadata for all metrics of Meter.
+    // This is an optional configuration for a meter.
+    Attributes Attributes
+}
+```
+
+## 监控指标对象的创建
+
+通过 `Meter` 接口对象，我们可以在该组件下创建对应的各种指标。指标有各种数据类型，因此 `Meter` 接口的定义如下：
+
+```go
+// Meter hold the functions for kinds of Metric creating.
+type Meter interface {
+    // Counter creates and returns a new Counter.
+    Counter(name string, option MetricOption) (Counter, error)
+
+    // UpDownCounter creates and returns a new UpDownCounter.
+    UpDownCounter(name string, option MetricOption) (UpDownCounter, error)
+
+    // Histogram creates and returns a new Histogram.
+    Histogram(name string, option MetricOption) (Histogram, error)
+
+    // ObservableCounter creates and returns a new ObservableCounter.
+    ObservableCounter(name string, option MetricOption) (ObservableCounter, error)
+
+    // ObservableUpDownCounter creates and returns a new ObservableUpDownCounter.
+    ObservableUpDownCounter(name string, option MetricOption) (ObservableUpDownCounter, error)
+
+    // ObservableGauge creates and returns a new ObservableGauge.
+    ObservableGauge(name string, option MetricOption) (ObservableGauge, error)
+
+    // MustCounter creates and returns a new Counter.
+    // It panics if any error occurs.
+    MustCounter(name string, option MetricOption) Counter
+
+    // MustUpDownCounter creates and returns a new UpDownCounter.
+    // It panics if any error occurs.
+    MustUpDownCounter(name string, option MetricOption) UpDownCounter
+
+    // MustHistogram creates and returns a new Histogram.
+    // It panics if any error occurs.
+    MustHistogram(name string, option MetricOption) Histogram
+
+    // MustObservableCounter creates and returns a new ObservableCounter.
+    // It panics if any error occurs.
+    MustObservableCounter(name string, option MetricOption) ObservableCounter
+
+    // MustObservableUpDownCounter creates and returns a new ObservableUpDownCounter.
+    // It panics if any error occurs.
+    MustObservableUpDownCounter(name string, option MetricOption) ObservableUpDownCounter
+
+    // MustObservableGauge creates and returns a new ObservableGauge.
+    // It panics if any error occurs.
+    MustObservableGauge(name string, option MetricOption) ObservableGauge
+
+    // RegisterCallback registers callback on certain metrics.
+    // A callback is bound to certain component and version, it is called when the associated metrics are read.
+    // Multiple callbacks on the same component and version will be called by their registered sequence.
+    RegisterCallback(callback Callback, canBeCallbackMetrics ...ObservableMetric) error
+
+    // MustRegisterCallback performs as RegisterCallback, but it panics if any error occurs.
+    MustRegisterCallback(callback Callback, canBeCallbackMetrics ...ObservableMetric)
+}
+```
+
+以本示例代码中使用的 `meter.MustCounter` 方法来介绍，该方法是创建一个 `Counter` 同步指标，同时由于我们偷懒使用了 `Must*` 方法，也就是说如果创建指标失败，那么这个方法会 `panic` 报错。在创建指标对象时，指标名称 `name` 是必需参数，另外的 `MetricOption` 是可选参数，用于进一步描述指标信息。`MetricOption` 的数据结构定义如下：
+
+```go
+// MetricOption holds the basic options for creating a metric.
+type MetricOption struct {
+    // Help provides information about this Histogram.
+    // This is an optional configuration for a metric.
+    Help string
+
+    // Unit is the unit for metric value.
+    // This is an optional configuration for a metric.
+    Unit string
+
+    // Attributes holds the constant key-value pair description metadata for this metric.
+    // This is an optional configuration for a metric.
+    Attributes Attributes
+
+    // Buckets defines the buckets into which observations are counted.
+    // For Histogram metric only.
+    // A histogram metric uses default buckets if no explicit buckets configured.
+    Buckets []float64
+
+    // Callback function for metric, which is called when metric value changes.
+    // For observable metric only.
+    // If an observable metric has either Callback attribute nor global callback configured, it does nothing.
+    Callback MetricCallback
+}
+```
+
+## 初始化监控指标实现
+
+通过 `otelmetric.MustProvider` 创建方法即可创建并初始化监控指标管理对象。
+
+```go
+provider := otelmetric.MustProvider(otelmetric.WithReader(reader))
+provider.SetAsGlobal()
+defer provider.Shutdown(ctx)
+```
+
+前面我们有介绍到，`GlobalProvider` 其实是一个单例的指标管理对象，因此这里通过 `provider.SetAsGlobal` 方法调用可以将该对象设置为全局的指标管理对象，便于后续的指标创建均基于该对象创建。
+
+我们在 `main` 函数中通过 `defer provider.Shutdown` 方法调用，便于在程序结束时优雅关闭指标管理对象，例如将对象中的指标缓存及时输出到目标端。
+
+## 监控指标对象的使用
+
+不同的指标对象有不同的操作方法用于实现指标数值的变化。以示例中的 `Counter` 指标类型为例，其接口定义如下：
+
+```go
+// Counter is a Metric that represents a single numerical value that can ever
+// goes up.
+type Counter interface {
+    Metric
+    CounterPerformer
+}
+
+// CounterPerformer performs operations for Counter metric.
+type CounterPerformer interface {
+    // Inc increments the counter by 1. Use Add to increment it by arbitrary
+    // non-negative values.
+    Inc(ctx context.Context, option ...Option)
+
+    // Add adds the given value to the counter. It panics if the value is < 0.
+    Add(ctx context.Context, increment float64, option ...Option)
+}
+```
+
+可以看到， `Counter` 指标主要可以执行 `Inc` 及 `Add` 两个操作方法。其中还有一个 `Metric` 的接口，所有的指标均实现了该接口用于获取当前指标的基础信息，其接口定义如下：
+
+```go
+// Metric models a single sample value with its metadata being exported.
+type Metric interface {
+    // Info returns the basic information of a Metric.
+    Info() MetricInfo
+}
+
+// MetricInfo exports information of the Metric.
+type MetricInfo interface {
+    Key() string                // Key returns the unique string key of the metric.
+    Name() string               // Name returns the name of the metric.
+    Help() string               // Help returns the help description of the metric.
+    Unit() string               // Unit returns the unit name of the metric.
+    Type() MetricType           // Type returns the type of the metric.
+    Attributes() Attributes     // Attributes returns the constant attribute slice of the metric.
+    Instrument() InstrumentInfo // InstrumentInfo returns the instrument info of the metric.
+}
+
+// InstrumentInfo exports the instrument information of a metric.
+type InstrumentInfo interface {
+    Name() string    // Name returns the instrument name of the metric.
+    Version() string // Version returns the instrument version of the metric.
+}
+```
+
+## 监控指标的数据读取
+
+通过上一章节介绍的 `OpenTelemetry` 组件关系我们知道，如果想要使用指标必须要通过 `MetricReader`，因此在该示例代码中我们通过 `OpenTelemetry` 官方社区开源组件中最常用的 `ManualReader` 来简单实现指标数据读取，`ManualReader` 是 `OpenTelemetry` 官方社区提供的实现。
+
+```
+reader = metric.NewManualReader()
+```
+
+并通过 `WithReader` 方法配置到 `Provider` 中：
+
+```go
+provider := otelmetric.MustProvider(otelmetric.WithReader(reader))
+```
+
+随后通过 `Collect` 方法可以获取当前所有的指标数据：
+
+```go
+var (
+    rm  = metricdata.ResourceMetrics{}
+    err = reader.Collect(ctx, &rm)
+)
+if err != nil {
+    g.Log().Fatal(ctx, err)
+}
+g.DumpJson(rm)
+```
+
+执行后，终端输出：
+
+```
+...
+    "ScopeMetrics": [
+        {
+            "Scope": {
+                "Name": "github.com/gogf/gf/example/metric/basic",
+                "Version": "v1.0",
+                "SchemaURL": ""
+            },
+            "Metrics": [
+                {
+                    "Name": "goframe.metric.demo.counter",
+                    "Description": "This is a simple demo for Counter usage",
+                    "Unit": "bytes",
+                    "Data": {
+                        "DataPoints": [
+                            {
+                                "Attributes": [],
+                                "StartTime": "2024-03-25T10:13:19.326977+08:00",
+                                "Time": "2024-03-25T10:13:19.327144+08:00",
+                                "Value": 11
+                            }
+                        ],
+                        "Temporality": "CumulativeTemporality",
+                        "IsMonotonic": true
+                    }
+                }
+            ]
+        },
+...
+```
+
+为了简化示例介绍，我们在这里省略了一些输出内容，更详细的指标及输出介绍请参考后续章节。
+
+================================================================================
+TITLE: 监控告警-同步指标
+URL: https://goframe.org/docs/obs/metrics-sync
+MARKDOWN: https://goframe.org/docs/obs/metrics-sync.md
+CATEGORY: 服务可观测性 / 服务监控告警
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame, 监控, 同步指标, Counter, UpDownCounter, Histogram, Prometheus, OpenTelemetry, 指标导出, 性能监控
+================================================================================
+
+## 基本介绍
+
+**同步类型** 用于快速暴露监控指标，无论 `metrics reader` 是否使用该监控指标，指标的计算结果已完成，待读取使用。例如，HTTP的请求总数、请求大小，这些数值必须在请求执行流程中记录到对应的监控指标数值中，适合作为同步指标来管理。
+
+`gmetric` 提供的同步类型指标包含： `Counter, UpDownCounter, Histogram`。
+
+我们用一个简单的示例来演示同步指标的基本使用。
+
+```go
+package main
+
+import (
+    "go.opentelemetry.io/otel/exporters/prometheus"
+
+    "github.com/gogf/gf/contrib/metric/otelmetric/v2"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+    "github.com/gogf/gf/v2/os/gmetric"
+)
+
+var (
+    meter = gmetric.GetGlobalProvider().Meter(gmetric.MeterOption{
+        Instrument:        "github.com/gogf/gf/example/metric/basic",
+        InstrumentVersion: "v1.0",
+    })
+    counter = meter.MustCounter(
+        "goframe.metric.demo.counter",
+        gmetric.MetricOption{
+            Help: "This is a simple demo for Counter usage",
+            Unit: "bytes",
+        },
+    )
+    upDownCounter = meter.MustUpDownCounter(
+        "goframe.metric.demo.updown_counter",
+        gmetric.MetricOption{
+            Help: "This is a simple demo for UpDownCounter usage",
+            Unit: "%",
+        },
+    )
+    histogram = meter.MustHistogram(
+        "goframe.metric.demo.histogram",
+        gmetric.MetricOption{
+            Help:    "This is a simple demo for histogram usage",
+            Unit:    "ms",
+            Buckets: []float64{0, 10, 20, 50, 100, 500, 1000, 2000, 5000, 10000},
+        },
+    )
+)
+
+func main() {
+    var ctx = gctx.New()
+
+    // Prometheus exporter to export metrics as Prometheus format.
+    exporter, err := prometheus.New(
+        prometheus.WithoutCounterSuffixes(),
+        prometheus.WithoutUnits(),
+    )
+    if err != nil {
+        g.Log().Fatal(ctx, err)
+    }
+
+    // OpenTelemetry provider.
+    provider := otelmetric.MustProvider(otelmetric.WithReader(exporter))
+    provider.SetAsGlobal()
+    defer provider.Shutdown(ctx)
+
+    // Counter.
+    counter.Inc(ctx)
+    counter.Add(ctx, 10)
+
+    // UpDownCounter.
+    upDownCounter.Inc(ctx)
+    upDownCounter.Add(ctx, 10)
+    upDownCounter.Dec(ctx)
+
+    // Record values for histogram.
+    histogram.Record(1)
+    histogram.Record(20)
+    histogram.Record(30)
+    histogram.Record(101)
+    histogram.Record(2000)
+    histogram.Record(9000)
+    histogram.Record(20000)
+
+    // HTTP Server for metrics exporting.
+    otelmetric.StartPrometheusMetricsServer(8000, "/metrics")
+}
+```
+
+## Counter&UpDownCounter
+
+其中的 `Counter` 和 `UpDownCounter` 比较简单，这里就不详细介绍了，需要注意的是 `Counter` 和 `UpDownCounter` 虽然看起来差不多，实际上也是如此，只是为了更严谨和精细化区分使用场景。如果将这两种数据类型映射到经典的 `Prometheus` 指标类型中， `Counter` 对应的就是 `Prometheus` 的 `Counter` 指标类型，而 `UpDownCounter` 对应的是 `Prometheus` 的 `Gauge` 指标类型。
+
+## Histogram
+
+`Histogram` 是一种统计类型，通过该指标可以快速统计出指标的 `p95, p99` 等百分位统计结果直方图，例如时间开销、成功/失败率等指标。但需要注意该指标比较占内存和空间，不能为其添加过多的 **动态属性**，因为不同的属性会衍生出同一种 `Histogram` 指标不同的存储数值。
+
+## Primetheus Exporter
+
+在该示例中，我们使用了比较常用的 `Prometheus` 协议输出指标内容，通常用于对外暴露指标供外部组件抓取。通过以下路由将指标通过 `Prometheus` 协议暴露：
+
+```
+otelmetric.StartPrometheusMetricsServer(8000, "/metrics")
+```
+
+执行后，访问 [http://127.0.0.1:8000/metrics](http://127.0.0.1:8000/metrics) 查看暴露的指标：
+
+![](https://goframe.org/markdown/50c5c45e521aa19633873aa9f9186ac3.png)
+
+我们这里只关注本次示例中的指标，其他自动暴露的指标在后续章节介绍。
+
+================================================================================
+TITLE: 监控告警-异步指标
+URL: https://goframe.org/docs/obs/metrics-async
+MARKDOWN: https://goframe.org/docs/obs/metrics-async.md
+CATEGORY: 服务可观测性 / 服务监控告警
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame, GoFrame框架, 异步指标, 监控告警, ObservableCounter, ObservableUpDownCounter, ObservableGauge, Callback函数, Prometheus导出, OpenTelemetry
+================================================================================
+
+## 基本介绍
+
+**异步类型** 的监控指标只有在 `metrics reader` 开始使用该监控指标时才会执行指标计算逻辑。异步类型的监控指标需要设置一个回调函数，该回调函数用于生成指标数值，并在 `metrics reader` 读取指标时才会触发回调函数。例如，机器CPU、内存、磁盘使用量的指标，如果没有目标端拉取或者使用该指标时，提前计算指标值毫无意义且浪费计算资源，适合作为异步指标来管理。
+
+`gmetric` 提供的异步类型指标包含： `ObservableCounter, ObservableUpDownCounter, OvservableGauge`。异步指标类型均是使用 `Observable` 开头命名，三种异步指标的操作都差不多，均是在不同的业务场景下有不同的使用差异。
+
+我们用一个简单的示例来演示异步指标的基本使用。
+
+```go
+package main
+
+import (
+    "context"
+
+    "go.opentelemetry.io/otel/exporters/prometheus"
+
+    "github.com/gogf/gf/contrib/metric/otelmetric/v2"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+    "github.com/gogf/gf/v2/os/gmetric"
+)
+
+var (
+    meter = gmetric.GetGlobalProvider().Meter(gmetric.MeterOption{
+        Instrument:        "github.com/gogf/gf/example/metric/basic",
+        InstrumentVersion: "v1.0",
+    })
+    observableCounter = meter.MustObservableCounter(
+        "goframe.metric.demo.observable_counter",
+        gmetric.MetricOption{
+            Help: "This is a simple demo for ObservableCounter usage",
+            Unit: "%",
+        },
+    )
+    observableUpDownCounter = meter.MustObservableUpDownCounter(
+        "goframe.metric.demo.observable_updown_counter",
+        gmetric.MetricOption{
+            Help: "This is a simple demo for ObservableUpDownCounter usage",
+            Unit: "%",
+        },
+    )
+    observableGauge = meter.MustObservableGauge(
+        "goframe.metric.demo.observable_gauge",
+        gmetric.MetricOption{
+            Help: "This is a simple demo for ObservableGauge usage",
+            Unit: "%",
+        },
+    )
+)
+
+func main() {
+    var ctx = gctx.New()
+
+    // Callback for observable metrics.
+    meter.MustRegisterCallback(func(ctx context.Context, obs gmetric.Observer) error {
+        obs.Observe(observableCounter, 10)
+        obs.Observe(observableUpDownCounter, 20)
+        obs.Observe(observableGauge, 30)
+        return nil
+    }, observableCounter, observableUpDownCounter, observableGauge)
+
+    // Prometheus exporter to export metrics as Prometheus format.
+    exporter, err := prometheus.New(
+        prometheus.WithoutCounterSuffixes(),
+        prometheus.WithoutUnits(),
+    )
+    if err != nil {
+        g.Log().Fatal(ctx, err)
+    }
+
+    // OpenTelemetry provider.
+    provider := otelmetric.MustProvider(otelmetric.WithReader(exporter))
+    provider.SetAsGlobal()
+    defer provider.Shutdown(ctx)
+
+    // HTTP Server for metrics exporting.
+    otelmetric.StartPrometheusMetricsServer(8000, "/metrics")
+}
+
+```
+
+## Meter Callback
+
+异步指标需要定义 `Callback` 函数来管理指标数值变化，只有在请求或使用该指标时才会执行该 `Callback` 函数。 `Callback` 函数中使用 `Observe` 函数来更新指标的数值，针对不同异步指标类型的 `Observe` 会产生不同的结果。
+
+- 针对 `ObservableCounter/ObservableUpDownCounter` 指标类型，使用 `Observe` 函数后将会在原有指标数值上进行增减。
+- 针对 `ObservableGauge` 指标类型，使用 `Observe` 函数后，该指标的值更会更新为 `Observe` 给定的数值。
+
+## Metric Callback
+
+除了通过 `Meter CallBack` 来实现异步指标的数值更新，也可以在创建指标时通过 `MetricOption` 指定 `Callback` 函数。例如：
+
+```
+observableCounter = meter.MustObservableCounter(
+    "goframe.metric.demo.observable_counter",
+    gmetric.MetricOption{
+        Help: "This is a simple demo for ObservableCounter usage",
+        Unit: "%",
+        Callback: func(ctx context.Context, obs gmetric.MetricObserver) error {
+            obs.Observe(10)
+            return nil
+        },
+    },
+)
+```
+
+## Primetheus Exporter
+
+通过以下路由将指标通过 `Prometheus` 协议暴露：
+
+```
+otelmetric.StartPrometheusMetricsServer(8000, "/metrics")
+```
+
+执行后，访问 [http://127.0.0.1:8000/metrics](http://127.0.0.1:8000/metrics) 查看暴露的指标：
+
+![](https://goframe.org/markdown/5e79d0fe7ae3773ee055a5d600abe7dd.png)
+
+我们这里只关注本次示例中的指标，其他自动暴露的指标在后续章节介绍。
+
+================================================================================
+TITLE: 监控告警-指标属性
+URL: https://goframe.org/docs/obs/metrics-attributes
+MARKDOWN: https://goframe.org/docs/obs/metrics-attributes.md
+CATEGORY: 服务可观测性 / 服务监控告警
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: 监控告警, 指标属性, GoFrame, 常量属性, 变量属性, 全局属性, OpenTelemetry, Prometheus, Meter, 指标注入
+================================================================================
+
+指标属性用于在更上层的指标使用中进行过滤、汇总、统计等高纬度操作。在 `GoFrame` 框架的监控告警组件中，提供了3种属性注入方式： **常量属性**、 **变量属性** 和 **全局属性**。
+:::tip
+在 `OpenTelemetry` 中叫做指标属性（ `attributes`），但在 `Prometheus` 中叫做指标标签（ `labels`），两者是一个含义。
+:::
+## 常量属性
+
+**常量属性** 是固定的一系列属性键值对，可以绑定到 `Meter` 中，也可以直接绑定到指标对象上。如果绑定到 `Meter` 上，那么 `Meter` 下所有创建的指标对象均带有该属性键值对，如果绑定到指标对象上，那么仅会在当前指标上生效。我们来看一个示例：
+
+```go
+package main
+
+import (
+    "context"
+
+    "go.opentelemetry.io/otel/exporters/prometheus"
+
+    "github.com/gogf/gf/contrib/metric/otelmetric/v2"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+    "github.com/gogf/gf/v2/os/gmetric"
+)
+
+const (
+    instrument        = "github.com/gogf/gf/example/metric/basic"
+    instrumentVersion = "v1.0"
+)
+
+var (
+    meter = gmetric.GetGlobalProvider().Meter(gmetric.MeterOption{
+        Instrument:        instrument,
+        InstrumentVersion: instrumentVersion,
+        Attributes: gmetric.Attributes{
+            gmetric.NewAttribute("meter_const_attr_1", 1),
+        },
+    })
+    counter = meter.MustCounter(
+        "goframe.metric.demo.counter",
+        gmetric.MetricOption{
+            Help: "This is a simple demo for Counter usage",
+            Unit: "bytes",
+            Attributes: gmetric.Attributes{
+                gmetric.NewAttribute("metric_const_attr_1", 1),
+            },
+        },
+    )
+    observableCounter = meter.MustObservableCounter(
+        "goframe.metric.demo.observable_counter",
+        gmetric.MetricOption{
+            Help: "This is a simple demo for ObservableCounter usage",
+            Unit: "%",
+            Attributes: gmetric.Attributes{
+                gmetric.NewAttribute("metric_const_attr_2", 2),
+            },
+        },
+    )
+)
+
+func main() {
+    var ctx = gctx.New()
+    // Callback for observable metrics.
+    meter.MustRegisterCallback(func(ctx context.Context, obs gmetric.Observer) error {
+        obs.Observe(observableCounter, 10)
+        return nil
+    }, observableCounter)
+
+    // Prometheus exporter to export metrics as Prometheus format.
+    exporter, err := prometheus.New(
+        prometheus.WithoutCounterSuffixes(),
+        prometheus.WithoutUnits(),
+    )
+    if err != nil {
+        g.Log().Fatal(ctx, err)
+    }
+
+    // OpenTelemetry provider.
+    provider := otelmetric.MustProvider(
+        otelmetric.WithReader(exporter),
+    )
+    provider.SetAsGlobal()
+    defer provider.Shutdown(ctx)
+
+    // Counter.
+    counter.Inc(ctx)
+    counter.Add(ctx, 10)
+
+    // HTTP Server for metrics exporting.
+    otelmetric.StartPrometheusMetricsServer(8000, "/metrics")
+}
+```
+
+可以看到，我们通过创建 `Meter` 对象或者 `Metric` 对象时的 `MeterOption` 或 `MetricOption` 参数中的 `Attributes` 属性字段来指定常量属性。
+
+执行后，我们访问 [http://127.0.0.1:8000/metrics](http://127.0.0.1:8000/metrics) 看看结果。可以看到绑定到 `Meter` 上的常量属性在两个指标上生效了，但是在各个指标上绑定的常量属性仅在对应的指标上生效了。
+
+![](https://goframe.org/markdown/7604946c482b5592bf13db15e99486f5.png)
+
+## 变量属性
+
+**变量属性** 是在指标运行时指定的属性键值对，通常只能在运行时才能确定属性的键值对信息，并且键值对可能根据不同的执行场景而发生变化，因此叫做变量属性。
+
+我们来看一个示例：
+
+```go
+package main
+
+import (
+    "context"
+
+    "go.opentelemetry.io/otel/exporters/prometheus"
+
+    "github.com/gogf/gf/contrib/metric/otelmetric/v2"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+    "github.com/gogf/gf/v2/os/gmetric"
+)
+
+const (
+    instrument        = "github.com/gogf/gf/example/metric/basic"
+    instrumentVersion = "v1.0"
+)
+
+var (
+    meter = gmetric.GetGlobalProvider().Meter(gmetric.MeterOption{
+        Instrument:        instrument,
+        InstrumentVersion: instrumentVersion,
+        Attributes: gmetric.Attributes{
+            gmetric.NewAttribute("meter_const_attr_1", 1),
+        },
+    })
+    counter = meter.MustCounter(
+        "goframe.metric.demo.counter",
+        gmetric.MetricOption{
+            Help: "This is a simple demo for Counter usage",
+            Unit: "bytes",
+            Attributes: gmetric.Attributes{
+                gmetric.NewAttribute("metric_const_attr_1", 1),
+            },
+        },
+    )
+    observableCounter = meter.MustObservableCounter(
+        "goframe.metric.demo.observable_counter",
+        gmetric.MetricOption{
+            Help: "This is a simple demo for ObservableCounter usage",
+            Unit: "%",
+            Attributes: gmetric.Attributes{
+                gmetric.NewAttribute("metric_const_attr_2", 2),
+            },
+        },
+    )
+)
+
+func main() {
+    var ctx = gctx.New()
+    // Callback for observable metrics.
+    meter.MustRegisterCallback(func(ctx context.Context, obs gmetric.Observer) error {
+        obs.Observe(observableCounter, 10, gmetric.Option{
+            Attributes: gmetric.Attributes{
+                gmetric.NewAttribute("dynamic_attr_1", 1),
+            },
+        })
+        return nil
+    }, observableCounter)
+
+    // Prometheus exporter to export metrics as Prometheus format.
+    exporter, err := prometheus.New(
+        prometheus.WithoutCounterSuffixes(),
+        prometheus.WithoutUnits(),
+    )
+    if err != nil {
+        g.Log().Fatal(ctx, err)
+    }
+
+    // OpenTelemetry provider.
+    provider := otelmetric.MustProvider(
+        otelmetric.WithReader(exporter),
+    )
+    provider.SetAsGlobal()
+    defer provider.Shutdown(ctx)
+
+    // Counter.
+    counter.Inc(ctx, gmetric.Option{
+        Attributes: gmetric.Attributes{
+            gmetric.NewAttribute("dynamic_attr_2", 2),
+        },
+    })
+    counter.Add(ctx, 10, gmetric.Option{
+        Attributes: gmetric.Attributes{
+            gmetric.NewAttribute("dynamic_attr_3", 3),
+        },
+    })
+
+    // HTTP Server for metrics exporting.
+    otelmetric.StartPrometheusMetricsServer(8000, "/metrics")
+}
+```
+
+可以看到，我们在运行通过 `Option` 参数中的 `Attributes` 属性字段来指定指标变量属性，变量属性比较灵活，相同的指标也可以使用不同的变量属性。
+
+同样的，执行后，我们访问 [http://127.0.0.1:8000/metrics](http://127.0.0.1:8000/metrics) 看看结果。
+
+![](https://goframe.org/markdown/17cd106aa40f6ca397486301bdaf16cd.png)
+
+## 全局属性
+
+**全局属性** 是一种更加灵活的指标属性注入方式，可以根据 `Instrument` 信息进行属性自动注入，并且可以根据 `Instrument` 名称的正则匹配来判断是否往该 `Instrument` 下所有的指标注入指标属性信息。
+
+我们来看一个示例：
+
+```go
+package main
+
+import (
+    "context"
+
+    "go.opentelemetry.io/otel/exporters/prometheus"
+
+    "github.com/gogf/gf/contrib/metric/otelmetric/v2"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+    "github.com/gogf/gf/v2/os/gmetric"
+)
+
+const (
+    instrument        = "github.com/gogf/gf/example/metric/basic"
+    instrumentVersion = "v1.0"
+)
+
+var (
+    meter = gmetric.GetGlobalProvider().Meter(gmetric.MeterOption{
+        Instrument:        instrument,
+        InstrumentVersion: instrumentVersion,
+        Attributes: gmetric.Attributes{
+            gmetric.NewAttribute("meter_const_attr_1", 1),
+        },
+    })
+    counter = meter.MustCounter(
+        "goframe.metric.demo.counter",
+        gmetric.MetricOption{
+            Help: "This is a simple demo for Counter usage",
+            Unit: "bytes",
+            Attributes: gmetric.Attributes{
+                gmetric.NewAttribute("metric_const_attr_1", 1),
+            },
+        },
+    )
+    observableCounter = meter.MustObservableCounter(
+        "goframe.metric.demo.observable_counter",
+        gmetric.MetricOption{
+            Help: "This is a simple demo for ObservableCounter usage",
+            Unit: "%",
+            Attributes: gmetric.Attributes{
+                gmetric.NewAttribute("metric_const_attr_2", 2),
+            },
+        },
+    )
+)
+
+func main() {
+    var ctx = gctx.New()
+
+    gmetric.SetGlobalAttributes(gmetric.Attributes{
+        gmetric.NewAttribute("global_attr_1", 1),
+    }, gmetric.SetGlobalAttributesOption{
+        Instrument:        instrument,
+        InstrumentVersion: instrumentVersion,
+        InstrumentPattern: "",
+    })
+
+    // Callback for observable metrics.
+    meter.MustRegisterCallback(func(ctx context.Context, obs gmetric.Observer) error {
+        obs.Observe(observableCounter, 10, gmetric.Option{
+            Attributes: gmetric.Attributes{
+                gmetric.NewAttribute("dynamic_attr_1", 1),
+            },
+        })
+        return nil
+    }, observableCounter)
+
+    // Prometheus exporter to export metrics as Prometheus format.
+    exporter, err := prometheus.New(
+        prometheus.WithoutCounterSuffixes(),
+        prometheus.WithoutUnits(),
+    )
+    if err != nil {
+        g.Log().Fatal(ctx, err)
+    }
+
+    // OpenTelemetry provider.
+    provider := otelmetric.MustProvider(
+        otelmetric.WithReader(exporter),
+    )
+    provider.SetAsGlobal()
+    defer provider.Shutdown(ctx)
+
+    // Counter.
+    counter.Inc(ctx, gmetric.Option{
+        Attributes: gmetric.Attributes{
+            gmetric.NewAttribute("dynamic_attr_2", 2),
+        },
+    })
+    counter.Add(ctx, 10, gmetric.Option{
+        Attributes: gmetric.Attributes{
+            gmetric.NewAttribute("dynamic_attr_3", 3),
+        },
+    })
+
+    // HTTP Server for metrics exporting.
+    otelmetric.StartPrometheusMetricsServer(8000, "/metrics")
+}
+```
+
+通过 `gmetric.SetGlobalAttributes` 方法设置全局属性，并且根据参数 `gmetric.SetGlobalAttributesOption` 限制影响的指标范围。
+
+同样的，执行后，我们访问 [http://127.0.0.1:8000/metrics](http://127.0.0.1:8000/metrics) 看看结果。可以看到，全局属性已经自动添加到了指标中。
+
+![](https://goframe.org/markdown/dfc79773cb999c35208fe27c98e1ab48.png)
+
+================================================================================
+TITLE: 监控告警-内置指标
+URL: https://goframe.org/docs/obs/metrics-builtin
+MARKDOWN: https://goframe.org/docs/obs/metrics-builtin.md
+CATEGORY: 服务可观测性 / 服务监控告警
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, 内置指标, 监控告警, 指标类型, 性能监控, Prometheus, OpenTelemetry, 性能优化, Go基础指标
+================================================================================
+
+## 基本介绍
+
+框架内置了 `Go` 基础指标，默认情况下是关闭的，需要手动开启，可以通过创建 `Provider` 时通过 `otelmetric.WithBuiltInMetrics()` 参数开启。
+
+```go
+package main
+
+import (
+    "go.opentelemetry.io/otel/exporters/prometheus"
+
+    "github.com/gogf/gf/contrib/metric/otelmetric/v2"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+    "github.com/gogf/gf/v2/os/gmetric"
+)
+
+const (
+    instrument        = "github.com/gogf/gf/example/metric/basic"
+    instrumentVersion = "v1.0"
+)
+
+var (
+    meter = gmetric.GetGlobalProvider().Meter(gmetric.MeterOption{
+        Instrument:        instrument,
+        InstrumentVersion: instrumentVersion,
+    })
+    counter = meter.MustCounter(
+        "goframe.metric.demo.counter",
+        gmetric.MetricOption{
+            Help: "This is a simple demo for Counter usage",
+            Unit: "bytes",
+        },
+    )
+)
+
+func main() {
+    var ctx = gctx.New()
+
+    // Prometheus exporter to export metrics as Prometheus format.
+    exporter, err := prometheus.New(
+        prometheus.WithoutCounterSuffixes(),
+        prometheus.WithoutUnits(),
+    )
+    if err != nil {
+        g.Log().Fatal(ctx, err)
+    }
+
+    // OpenTelemetry provider.
+    provider := otelmetric.MustProvider(
+        otelmetric.WithReader(exporter),
+        otelmetric.WithBuiltInMetrics(),
+    )
+    provider.SetAsGlobal()
+    defer provider.Shutdown(ctx)
+
+    // Counter.
+    counter.Inc(ctx)
+    counter.Add(ctx, 10)
+
+    // HTTP Server for metrics exporting.
+    otelmetric.StartPrometheusMetricsServer(8000, "/metrics")
+}
+```
+
+执行后，访问 [http://127.0.0.1:8000/metrics](http://127.0.0.1:8000/metrics) 查看结果。
+
+![](https://goframe.org/markdown/daf1d8449208ba307efd483c505b7b5a.png)
+
+## 内置指标说明
+
+| **指标名称** | **指标类型** | **指标单位** | **指标描述** |
+| --- | --- | --- | --- |
+| `process.runtime.go.cgo.calls` | `Counter` |  | 当前进程调用的 CGO 次数。 |
+| `process.runtime.go.gc.count` | `Counter` |  | 已完成的 GC 周期的次数。 |
+| `process.runtime.go.gc.pause_ns` | `Histogram` | `ns` | 在 GC stop-the-world 中暂停的纳秒数量。 |
+| `process.runtime.go.gc.pause_total_ns` | `Counter` | `ns` | 自程序启动以来，GC stop-the-world 的累计纳秒计数。 |
+| `process.runtime.go.goroutines` | `Gauge` |  | 当前运行的协程数量。 |
+| `process.runtime.go.lookups` | `Counter` |  | 运行时执行的指针查找的数量。 |
+| `process.runtime.go.mem.heap_alloc` | `Gauge` | `bytes` | 分配的堆对象的字节数。 |
+| `process.runtime.go.mem.heap_idle` | `Gauge` | `bytes` | 空闲（未使用）的堆内存。 |
+| `process.runtime.go.mem.heap_inuse` | `Gauge` | `bytes` | 已使用的堆内存。 |
+| `process.runtime.go.mem.heap_objects` | `Gauge` |  | 已分配的堆对象数量。 |
+| `process.runtime.go.mem.live_objects` | `Gauge` |  | 存活对象数量（Mallocs - Frees）。 |
+| `process.runtime.go.mem.heap_released` | `Gauge` | `bytes` | 已交还给操作系统的堆内存。 |
+| `process.runtime.go.mem.heap_sys` | `Gauge` | `bytes` | 从操作系统获得的堆内存。 |
+| `process.runtime.uptime` | `Counter` | `ms` | 自应用程序被初始化以来的毫秒数。 |
+
+================================================================================
+TITLE: 监控告警-组件指标
+URL: https://goframe.org/docs/obs/metrics-components
+MARKDOWN: https://goframe.org/docs/obs/metrics-components.md
+CATEGORY: 服务可观测性 / 服务监控告警
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: 监控告警, 组件指标, HTTP Client, HTTP Server, 监控指标, GoFrame, GoFrame框架, WEB服务开发, 高级特性, 性能监测
+================================================================================
+
+已支持监控指标的的框架组件，其他组件指标在后续版本中陆续提供。
+
+| 组件 | 文档地址 |
+| --- | --- |
+| `HTTP Client` | [HTTPClient-监控指标](https://goframe.org/docs/web/http-client-metrics) |
+| `HTTP Server` | [HTTPServer-监控指标](https://goframe.org/docs/web/senior-server-metrics) |
+
+================================================================================
+TITLE: 服务可观测性
+URL: https://goframe.org/docs/obs
+MARKDOWN: https://goframe.org/docs/obs.md
+CATEGORY: 服务可观测性
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, 服务可观测性, 工程完备, 开发框架, 可观测特性, 开发者, 简便实现, 技术文档, 工程实践
+================================================================================
+
+作为一款工程完备的开发框架，开发者通过 `GoFrame` 可以非常简便地实现服务的可观测特性。
+
+## 目录导航
+
+- **[服务链路跟踪](https://goframe.org/docs/obs/tracing.md)** (9 篇)：介绍 GoFrame 框架的服务链路跟踪功能，实现了标准化的分布式链路跟踪（Distributed Tracing）特性。包括准备工作、基本示例、背景知识、gRPC 示例等内容，帮助开发者监控和分析分布式系统中服务间的交互过程，有效提高系…
+- **[服务监控告警](https://goframe.org/docs/obs/metrics.md)** (8 篇)：介绍GoFrame框架的服务监控告警功能，从 v2.7 版本开始提供。开发者可以快速实现监控指标及其暴露，包括内置指标、同步指标、异步指标、指标属性等多个方面。支持 HTTP Client、HTTP Server 等组件的监控指标，便于对…
+
+================================================================================
+TITLE: 服务链路跟踪
+URL: https://goframe.org/docs/obs/tracing
+MARKDOWN: https://goframe.org/docs/obs/tracing.md
+CATEGORY: 服务可观测性 / 服务链路跟踪
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: 服务链路跟踪, 分布式链路跟踪, GoFrame, GoFrame框架, 链路跟踪实现, 标准化链路跟踪, 分布式系统, 跟踪特性, 服务跟踪, 性能监测
+================================================================================
+
+`GoFrame` 实现了标准化的分布式链路跟踪（ `Distributed Tracing`）特性。
+
+## 目录导航
+
+- [链路跟踪-背景知识](https://goframe.org/docs/obs/tracing-intro.md)：OpenTelemetry项目的背景和重要概念，包括TracerProvider、Tracer、Span、Attributes、Events、SpanContext和Propagator等组件，并说明了GoFrame框架在这些技术上的支持…
+### 链路跟踪-最佳实践
+
+- [链路跟踪-TraceID注入和获取](https://goframe.org/docs/obs/tracing-practice-inject-traceid.md)：全面介绍`GoFrame`框架中`TraceID`的注入和获取机制，`TraceID`作为服务间请求关联的唯一标识通过`Context`传递。详细讲解客户端和服务端的`TraceID`注入机制：客户端自动注入`OpenTelemetry`…
+
+- [链路跟踪-准备工作](https://goframe.org/docs/obs/tracing-prepare.md)：介绍在 GoFrame 框架中使用 Jaeger 实现链路追踪的准备工作。包括 Jaeger 的基本介绍和快速部署方法（使用 Docker all-in-one 镜像）、GoFrame 框架中示例代码的位置、以及已封装好的 Jaeger、…
+- [链路跟踪-基本示例](https://goframe.org/docs/obs/tracing-example.md)：介绍如何在单进程中使用GoFrame进行链路跟踪。通过创建Root Span来追踪方法调用链，展示如何使用gtrace.NewSpan在方法间创建Span记录方法调用过程。详细的示例代码演示了main函数创建root span、GetUs…
+- **[链路跟踪-HTTP示例](https://goframe.org/docs/obs/tracing-http-example.md)** (3 篇)：在使用GoFrame框架时进行链路跟踪。通过两个示例，演示服务间上下文数据传递以及HTTP、数据库、Redis和日志组件的完整链路跟踪，帮助开发者更好地掌握应用服务之间的请求处理过程，提高系统的监控和分析能力。
+- [链路跟踪-GRPC示例](https://goframe.org/docs/obs/tracing-grpc-example.md)：使用GoFrame框架开发一个简单的GRPC服务端和客户端，并为GRPC微服务增加链路跟踪特性。示例代码说明了如何初始化Jaeger，用Redis适配器实现缓存，以及在客户端与服务端间进行链路信息传递。
+
+================================================================================
+TITLE: 链路跟踪-背景知识
+URL: https://goframe.org/docs/obs/tracing-intro
+MARKDOWN: https://goframe.org/docs/obs/tracing-intro.md
+CATEGORY: 服务可观测性 / 服务链路跟踪
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: OpenTelemetry, 分布式链路跟踪, OpenTracing, OpenCensus, Tracer, Span, Attributes, Events, GoFrame, 传播器
+================================================================================
+
+## OpenTelemetry
+
+分布式链路跟踪（`Distributed Tracing`）的概念最早是由 `Google` 提出来的，发展至今技术已经比较成熟，也是有一些协议标准可以参考。目前在 `Tracing` 技术这块比较有影响力的是两大开源技术框架：`Netflix` 公司开源的 `OpenTracing` 和 `Google` 开源的 `OpenCensus`。两大框架都拥有比较高的开发者群体。为形成统一的技术标准，两大框架最终磨合成立了 `OpenTelemetry` 项目，简称 `otel`。具体可以参考：
+
+1. [OpenTracing介绍](https://johng.cn/observability/opentracing-introduction)
+2. [OpenTelemetry介绍](https://johng.cn/observability/opentelemetry-introduction)
+
+因此，我们的 `Tracing` 技术方案以 `OpenTelemetry` 为实施标准，协议标准的一些 `Golang` 实现开源项目：
+
+1. [https://github.com/open-telemetry/opentelemetry-go](https://github.com/open-telemetry/opentelemetry-go)
+2. [https://github.com/open-telemetry/opentelemetry-go-contrib](https://github.com/open-telemetry/opentelemetry-go-contrib)
+
+其他第三方的框架和系统（如 `Jaeger/Prometheus/Grafana` 等）也会按照标准化的规范来对接 `OpenTelemetry`，使得系统的开发和维护成本大大降低。
+
+![](https://goframe.org/markdown/63ac4d816e08ea5dd6d986f4119d03e1.jpg)
+
+## 重要概念
+
+我们先看看 `OpenTelemetry` 的架构图，我们这里不会完整介绍，只会介绍其中大家常用的几个概念。
+关于 `OpenTelemetry` 的内部技术架构设计介绍，可以参考 [OpenTelemetry架构](https://johng.cn/observability/opentelemetry-architecture) ，
+关于语义约定请参考： [https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/trace/api.md](https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/trace/api.md)
+
+![](https://goframe.org/assets/images/8fbc65f937aaac8c9b6947faa89a6964-e0357fb79deac85993c99b0c8df4fc15.png)
+
+### TracerProvider
+
+主要负责创建 `Tracer`，一般是需要第三方的分布式链路跟踪管理平台提供具体的实现。默认情况是一个空的 `TracerProvider (NoopTracerProvider)`，虽然也能创建 `Tracer` 但是内部其实不会执行具体的数据流传输逻辑。
+
+### Tracer
+
+`Tracer` 是创建和管理 `Span` 的接口。一次完整的追踪链路（Trace）由一个或多个 `Span` 组成。下图示例表示了一个由 `8` 个 `Span` 组成的追踪链路：
+
+```
+        [Span A]  ←←←(the root span)
+            |
+     +------+------+
+     |             |
+ [Span B]      [Span C] ←←←(Span C is a `ChildOf` Span A)
+     |             |
+ [Span D]      +---+-------+
+               |           |
+           [Span E]    [Span F] >>> [Span G] >>> [Span H]
+                                       ↑
+                                       ↑
+                                       ↑
+                         (Span G `FollowsFrom` Span F)
+```
+
+时间轴的展现方式会更容易理解：
+
+```
+––|–––––––|–––––––|–––––––|–––––––|–––––––|–––––––|–––––––|–> time
+
+ [Span A···················································]
+   [Span B··············································]
+      [Span D··········································]
+    [Span C········································]
+         [Span E·······]        [Span F··] [Span G··] [Span H··]
+```
+
+我们通常通过以下方式创建一个 `Tracer`：
+
+```
+gtrace.NewTracer(tracerName)
+```
+
+### Span
+
+`Span` 是一条追踪链路中的基本组成要素，一个 `Span` 表示一个独立的工作单元，比如可以表示一次函数调用、一次 `HTTP` 请求等。`Span` 会记录如下基本要素：
+
+- 操作名称（`Operation Name`）
+- 服务的开始时间和结束时间
+- `Attributes`（属性，`K/V` 键值对形式）
+- `Events`（事件，`K/V` 键值对形式）
+- `SpanContext`（跨进程传播的上下文信息）
+
+`Span` 是这么多对象中使用频率最高的，因此创建 `Span` 也非常简便，例如：
+
+```
+gtrace.NewSpan(ctx, spanName, opts...)
+```
+
+### Attributes
+
+`Attributes` 以 `K/V` 键值对的形式保存用户自定义标签，主要用于链路追踪结果的查询过滤。例如：`http.method="GET"`, `http.status_code=200`。其中 `key` 值必须为字符串，`value` 必须是字符串、布尔型或者数值型。`Span` 中的 `Attributes` 仅自己可见，不会随着 `SpanContext` 传递给后续 `Span`。设置 `Attributes` 方式例如：
+
+```
+span.SetAttributes(
+    label.String("http.remote", conn.RemoteAddr().String()),
+    label.String("http.local", conn.LocalAddr().String()),
+)
+```
+
+### Events
+
+`Events` 与 `Attributes` 类似，也是 `K/V` 键值对形式。与 `Attributes` 不同的是，`Events` 还会记录写入事件的时间戳，因此 `Events` 主要用于记录某些事件发生的时刻。`Events` 的 `key` 值同样必须为字符串，但对 `value` 类型则没有限制。例如：
+
+```
+span.AddEvent("http.request", trace.WithAttributes(
+    label.Any("http.request.header", headers),
+    label.Any("http.request.baggage", gtrace.GetBaggageMap(ctx)),
+    label.String("http.request.body", bodyContent),
+))
+```
+
+### SpanContext
+
+`SpanContext` 携带着一些用于**跨服务通信（跨进程）**的数据，主要包含：
+
+- 足够在系统中标识该 `Span` 的信息，比如：`SpanId`、`TraceId`。
+- `Baggage` - 为整条追踪链保存跨服务（跨进程）的 `K/V` 格式的用户自定义数据。`Baggage` 与 `Attributes` 类似，也是 `K/V` 键值对。与 `Attributes` 不同的是：
+  - 其 `key` 和 `value` 都只能是字符串格式
+  - `Baggage` 不仅当前 `Span` 可见，其会随着 `SpanContext` 传递给后续所有的子 `Span`。要小心谨慎地使用 `Baggage` - 因为在所有的 `Span` 中传递这些 `K/V` 会带来不小的网络和 `CPU` 开销。
+
+### Propagator
+
+`Propagator` 传播器用于端对端的上下文数据编码/解码，例如：`Client` 到 `Server` 端的数据传输，`TraceId`、`SpanId` 和 `Baggage` 都需要通过传播器来管理数据传输。业务端开发者往往对 `Propagator` 无感知，只有中间件/拦截器的开发者需要了解它的作用。`OpenTelemetry` 的标准协议实现库提供了常用的 `TextMapPropagator`，用于常见的文本数据端到端传输。此外，为保证 `TextMapPropagator` 中的传输数据兼容性，不应当包含特殊字符，具体请参考：[https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/context/api-propagators.md](https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/context/api-propagators.md)
+
+`GoFrame` 框架通过 `gtrace` 模块使用了以下传播器对象，并全局设置到了 `OpenTelemetry` 中：
+
+```go
+// defaultTextMapPropagator is the default propagator for context propagation between peers.
+defaultTextMapPropagator = propagation.NewCompositeTextMapPropagator(
+    propagation.TraceContext{},
+    propagation.Baggage{},
+)
+```
+
+## 支持组件
+:::tip
+`GoFrame` 的核心组件都已经全面支持 `OpenTelemetry` 标准，并且 **自动开启** 了链路跟踪特性，开发者无需显示调用、使用无感知。在没有注入外部 `TracerProvider` 的情况下，框架会使用默认的 `TracerProvider`，该 `TracerProvider` 只会自动创建 `TraceID` 及 `SpanID`，以便打通请求日志的链路，并不会执行复杂逻辑。
+:::
+包括但不限于以下核心组件：
+
+| 自动支持链路跟踪特性的组件 | 组件名 | 描述 |
+| --- | --- | --- |
+| `HTTP Client` | `gclient` | `HTTP` 客户端自动启用了链路跟踪特性，具体使用示例请参考后续示例章节。 |
+| `HTTP Server` | `ghttp` | `HTTP` 服务端自动启用了链路跟踪特性，具体使用示例请参考后续示例章节。 |
+| `gRPC Client` | `contrib/rpc/grpcx` | `gRPC` 客户端自动启用了链路跟踪特性，具体使用示例请参考后续示例章节。 |
+| `gRPC Server` | `contrib/rpc/grpcx` | `gRPC` 服务端自动启用了链路跟踪特性，具体使用示例请参考后续示例章节。 |
+| `Logging` | `glog` | 日志内容中需要注入当前请求的 `TraceId`，以便通过日志快速定位问题。该特性由 `glog` 组件实现，开发者在输出日志时需要调用 `Ctx` 链式操作方法将 `context.Context` 上下文变量传递到日志输出链路中。如果没有传递 `context.Context` 上下文变量，日志内容中将会丢失 `TraceId`。 |
+| `ORM` | `gdb` | 数据库的执行是很重要的链路环节，`ORM` 组件会将自身的执行情况记录到链路中，作为执行链路的一部分。 |
+| `NoSQL Redis` | `gredis` | `Redis` 的执行也是很重要的链路环节，`Redis` 组件会将自身的执行情况记录到链路中，作为执行链路的一部分。 |
+| `Utils` | `gtrace` | 对于 `Tracing` 特性的管理需要做一定的封装，主要考虑的是可扩展性和易用性两方面。该封装由 `gtrace` 模块实现，文档地址： [https://pkg.go.dev/github.com/gogf/gf/v2/net/gtrace](https://pkg.go.dev/github.com/gogf/gf/v2/net/gtrace) |
+
+## 参考资料
+
+- [https://opentracing.io](https://opentracing.io/)
+- [https://opencensus.io](https://opencensus.io/)
+- [https://opentelemetry.io](https://opentelemetry.io/)
+- [https://github.com/open-telemetry/opentelemetry-specification/tree/main/specification](https://github.com/open-telemetry/opentelemetry-specification/tree/main/specification)
+
+================================================================================
+TITLE: 链路跟踪-准备工作
+URL: https://goframe.org/docs/obs/tracing-prepare
+MARKDOWN: https://goframe.org/docs/obs/tracing-prepare.md
+CATEGORY: 服务可观测性 / 服务链路跟踪
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, OpenTelemetry, Jaeger, 分布式追踪, 链路跟踪, docker, OTLP HTTP, OTLP GRPC, 示例代码
+================================================================================
+
+对 `OpenTelemetry` 的概念有初步了解后，我们接着以 `Jaeger` 为例来演示如何在程序中使用实现链路追踪。
+
+## Jaeger
+
+[Jaeger](https://www.jaegertracing.io/) \\u02c8yā-gər\\ 是 Uber 开源的分布式追踪系统，是支持 `OpenTelemetry` 的系统之一，也是 `CNCF` 项目。本篇将使用 `Jaeger` 来演示如何在系统中引入分布式追踪。以下是 `OpenTracing + Jaeger` 的架构图，针对于使用 `OpenTelemetry` 也是如此。
+
+![](https://goframe.org/markdown/cd8d6734e501e9ac4917920666cb0867.png)
+
+## 准备工作
+
+`Jaeger` 提供了 `all-in-one` 镜像，方便我们快速开始测试：
+
+```bash
+docker run --rm --name jaeger \
+  -e COLLECTOR_ZIPKIN_HOST_PORT=:9411 \
+  -p 16686:16686 \
+  -p 4317:4317 \
+  -p 4318:4318 \
+  -p 14250:14250 \
+  -p 14268:14268 \
+  -p 14269:14269 \
+  -p 9411:9411 \
+  jaegertracing/all-in-one:1.64.0
+```
+
+`all-in-one` V1 相关文档地址：[https://www.jaegertracing.io/docs/1.64/getting-started/](https://www.jaegertracing.io/docs/1.64/getting-started/)
+
+`all-in-one` V2 相关文档地址：[https://www.jaegertracing.io/docs/2.1/getting-started/](https://www.jaegertracing.io/docs/2.1/getting-started/)
+
+如果 `Docker` 镜像拉取太慢，您可以尝试修改 `Docker` 拉取站点的镜像地址，例如：[http://mirrors.ustc.edu.cn/help/dockerhub.html?highlight=docker](http://mirrors.ustc.edu.cn/help/dockerhub.html?highlight=docker)
+
+镜像启动后，通过 [http://localhost:16686](http://localhost:16686/) 可以打开 `Jaeger UI`。
+
+![](https://goframe.org/markdown/870c4c69cfd848787f88b074f0879519.png)
+
+## 示例代码地址
+
+我们的示例代码在 `gf` 主库中，地址： [https://github.com/gogf/gf/tree/master/example/trace](https://github.com/gogf/gf/tree/master/example/trace)
+
+## Jaeger 注册封装（即将在 v2.6.0 版本移除）
+
+为方便开发者使用，我们通过社区模块的形式封装好了对 `Jaeger` 的初始化逻辑，代码地址：[https://github.com/gogf/gf/tree/master/contrib/trace/jaeger](https://github.com/gogf/gf/tree/master/contrib/trace/jaeger)
+
+## OTLP HTTP 注册封装
+
+## OTLP HTTP 注册封装
+
+为方便开发者使用，我们通过社区模块的形式封装好了对 `OTLP HTTP` 的初始化逻辑，代码地址：[https://github.com/gogf/gf/tree/master/contrib/trace/otlphttp](https://github.com/gogf/gf/tree/master/contrib/trace/otlphttp)
+
+## OTLP GRPC 注册封装
+
+为方便开发者使用，我们通过社区模块的形式封装好了对 `OTLP GRPC` 的初始化逻辑，代码地址：[https://github.com/gogf/gf/tree/master/contrib/trace/otlpgrpc](https://github.com/gogf/gf/tree/master/contrib/trace/otlpgrpc)
+
+================================================================================
+TITLE: 链路跟踪-基本示例
+URL: https://goframe.org/docs/obs/tracing-example
+MARKDOWN: https://goframe.org/docs/obs/tracing-example.md
+CATEGORY: 服务可观测性 / 服务链路跟踪
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, 链路跟踪, 单进程, Root Span, Jaeger UI, Span创建, 方法调用, GoFrame框架, OpenTelemetry, 性能瓶颈
+================================================================================
+
+## 单进程示例
+
+单进程的链路跟踪即进程内方法之间的调用链关系。这种场景的跟踪没有涉及到分布式跟踪，比较简单，以该示例作为我们入门的一个例子吧。示例代码地址： [https://github.com/gogf/gf/tree/master/example/trace/inprocess](https://github.com/gogf/gf/tree/master/example/trace/inprocess)
+
+## Root Span
+
+`Root Span` 即链路中第一个 `Span` 对象。在这里的单进程场景中，往往需要手动创建一个。随后在方法内部创建的 `Span` 都会作为它的子级 `Span`。
+:::tip
+在分布式架构的服务间通信场景中，往往不需要开发者手动创建 `root span`，而是由客户端/服务端请求的拦截器来自动创建。
+:::
+创建 `Tracer`，生成 `Root Span`：
+
+```go
+func main() {
+    const (
+        serviceName = "otlp-http-client"
+        endpoint    = "tracing-analysis-dc-hz.aliyuncs.com"
+        path        = "adapt_******_******/api/otlp/traces"
+    )
+
+    var ctx = gctx.New()
+    shutdown, err := otlphttp.Init(serviceName, endpoint, path)
+    if err != nil {
+        g.Log().Fatal(ctx, err)
+    }
+    defer shutdown()
+
+    ctx, span := gtrace.NewSpan(ctx, "main")
+    defer span.End()
+
+    // Trace 1.
+    user1 := GetUser(ctx, 1)
+    g.Dump(user1)
+
+    // Trace 2.
+    user100 := GetUser(ctx, 100)
+    g.Dump(user100)
+}
+```
+
+上述代码创建了一个 `root span`，并将该 `span` 通过 `context` 传递给 `GetUser` 方法，以便在 `GetUser` 方法中将追踪链继续延续下去。
+
+## 方法间 Span 创建
+
+```go
+// GetUser retrieves and returns hard coded user data for demonstration.
+func GetUser(ctx context.Context, id int) g.Map {
+    ctx, span := gtrace.NewSpan(ctx, "GetUser")
+    defer span.End()
+    m := g.Map{}
+    gutil.MapMerge(
+        m,
+        GetInfo(ctx, id),
+        GetDetail(ctx, id),
+        GetScores(ctx, id),
+    )
+    return m
+}
+
+// GetInfo retrieves and returns hard coded user info for demonstration.
+func GetInfo(ctx context.Context, id int) g.Map {
+    ctx, span := gtrace.NewSpan(ctx, "GetInfo")
+    defer span.End()
+    if id == 100 {
+        return g.Map{
+            "id":     100,
+            "name":   "john",
+            "gender": 1,
+        }
+    }
+    return nil
+}
+
+// GetDetail retrieves and returns hard coded user detail for demonstration.
+func GetDetail(ctx context.Context, id int) g.Map {
+    ctx, span := gtrace.NewSpan(ctx, "GetDetail")
+    defer span.End()
+    if id == 100 {
+        return g.Map{
+            "site":  "https://goframe.org",
+            "email": "john@goframe.org",
+        }
+    }
+    return nil
+}
+
+// GetScores retrieves and returns hard coded user scores for demonstration.
+func GetScores(ctx context.Context, id int) g.Map {
+    ctx, span := gtrace.NewSpan(ctx, "GetScores")
+    defer span.End()
+    if id == 100 {
+        return g.Map{
+            "math":    100,
+            "english": 60,
+            "chinese": 50,
+        }
+    }
+    return nil
+}
+```
+
+该示例代码展示了多层级方法间的链路信息传递，即是把 `ctx` 上下文变量作为第一个方法参数传递即可。在方法内部，我们通过的固定语法来创建/开始一个 `Span`：
+
+```go
+ctx, span := gtrace.NewSpan(ctx, "xxx")
+defer span.End()
+```
+
+并通过 `defer` 的方式调用 `span.End` 来结束一个 `Span`，这样可以很好地记录 `Span` 生命周期（开始和结束）信息，这些信息都将会展示到链路跟踪系统中。其中 `gtrace.NewSpan` 方法的第二个参数 `spanName` 我们直接给定方法的名称即可，这样在链路展示中比较有识别性。
+
+## 效果查看
+
+执行完上面的程序后，终端输出：
+
+![](https://goframe.org/markdown/8124c7049fb50f1885c70626b28869da.png)
+
+打开 `Jaeger UI`: [http://localhost:16686/search](http://localhost:16686/search)，可以看到链路追踪的结果：![](https://goframe.org/markdown/bd0a6f9c87f239e6730243a09de02d6d.jpg)
+
+![](https://goframe.org/markdown/fda619bc9de75bd8040ae71d18738528.png)
+
+点击详情可以查看具体信息，包括 `span` 的调用顺序、调用关系，执行时间轴，以及记录一些Attributes和 `Events` 信息，极大的方便我们定位系统中的异常和发现性能瓶颈。：
+
+![](https://goframe.org/markdown/a4e87a91b4ba860a8045e68b6cc34cae.png)
+
+其中的 `tracing-inprocess` 是我们 `Tracer` 的名称，该名称往往是服务名称，由于我们这里只有一个进程和一个 `Tracer`，因此这里只看得到一个服务名称。其中的 `main` 为我们创建的 `Root Span` 名称，其他的 `Span` 为基于该 `Root Span` 创建的子级 `Span`。由于我们在程序中调用了两次 `GetUser` 方法，因此这里也展示了两次 `GetUser` 方法的调用。每一次 `GetUser` 调用的内部又分别去调用了 `GetInfo`、`GetDetail`、`GetScores` 三个方法，方法间的调用层级关系展示得非常清晰明了，并且每个方法的调用时长都可以看得到。
+
+关于其中每个 `span` 记录的 `Tags` 和 `Process` 信息其实对应了 `OpenTelemetry` 中的 `Attributes` 和 `Events` 信息，这些信息我们放到后续章节去详细介绍。
+
+================================================================================
+TITLE: 链路跟踪-TraceID注入和获取
+URL: https://goframe.org/docs/obs/tracing-practice-inject-traceid
+MARKDOWN: https://goframe.org/docs/obs/tracing-practice-inject-traceid.md
+CATEGORY: 服务可观测性 / 服务链路跟踪 / 链路跟踪-最佳实践
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: 链路跟踪, TraceID, GoFrame, OpenTelemetry, Context, 客户端, 服务端, 日志, 请求, Response Header
+================================================================================
+
+## 一、基本介绍
+
+在链路跟踪中，`TraceID`作为在各个服务间传递的唯一标识，用于串联服务间请求关联关系，是非常重要的一项数据。`TraceID`是通过`Context`参数传递的，如果使用框架的`glog`日志组件，那么在日志打印中将会自动读取`TraceID`记录到日志内容中。因此也建议大家使用框架的`glog`日志组件来打印日志，便于完美地支持链路跟踪特性。
+
+## 二、TraceID的注入
+
+### 1、客户端
+
+如果使用 `GoFrame` 框架的 `Client`，那么所有的请求将会自带 `TraceID` 的注入。 `GoFrame` 的 `TraceID` 使用的是 `OpenTelemetry` 规范，是由十六进制字符组成的的 `32` 字节字符串。
+:::tip
+强烈建议大家统一使用 `gclient` 组件，不仅功能全面而且自带链路跟踪能力。
+:::
+### 2、服务端
+
+如果使用 `GoFrame` 框架的 `Server`，如果请求带有 `TraceID`，那么将会自动承接到 `Context` 中；否则，将会自动注入标准的 `TraceID`，并传递给后续逻辑。
+
+## 三、TraceID的获取
+
+### 1、客户端
+
+如果使用 `GoFrame` 框架的 `Client`，这里有三种方式。
+
+#### 1）自动生成TraceID（推荐）
+
+通过 `gctx.New/WithCtx` 方法创建一个带有 `TraceID` 的 `Context`，该 `Context` 参数用于传递给请求方法。随后可以通过 `gctx.CtxId` 方法获取整个链路的 `TraceID`。相关方法：
+
+```go
+// New creates and returns a context which contains context id.
+func New() context.Context
+
+// WithCtx creates and returns a context containing context id upon given parent context `ctx`.
+func WithCtx(ctx context.Context) context.Context
+```
+
+使用 `WithCtx` 方法时，如果给定的 `ctx` 参数本身已经带有 `TraceID`，那么它将会直接使用该 `TraceID`，并不会新建。
+
+#### 2）客户端自定义TraceID
+
+这里还有个高级的用法，客户端可以自定义 `TraceID`，使用 `gtrace.WithTraceID` 方法。方法定义如下：
+
+```go
+// WithTraceID injects custom trace id into context to propagate.
+func WithTraceID(ctx context.Context, traceID string) (context.Context, error)
+```
+
+#### 3）读取Response Header
+
+如果是请求 `GoFrame` 框架的 `Server`，那么在返回请求的 `Header` 中将会增加 `Trace-Id` 字段，供客户端读取。
+
+### 2、服务端
+
+如果使用 `GoFrame` 框架的 `Server`，直接通过 `gctx.CtxId` 方法即可获取 `TraceID`。相关方法：
+
+```go
+// CtxId retrieves and returns the context id from context.
+func CtxId(ctx context.Context) string
+```
+
+## 四、使用示例
+
+### 1、HTTP Response Header TraceID
+
+```go
+package main
+
+import (
+    "context"
+    "time"
+
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/ghttp"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+    s := g.Server()
+    s.BindHandler("/", func(r *ghttp.Request) {
+        traceID := gctx.CtxId(r.Context())
+        g.Log().Info(r.Context(), "handler")
+        r.Response.Write(traceID)
+    })
+    s.SetPort(8199)
+    go s.Start()
+
+    time.Sleep(time.Second)
+
+    req, err := g.Client().Get(context.Background(), "http://127.0.0.1:8199/")
+    if err != nil {
+        panic(err)
+    }
+    defer req.Close()
+    req.RawDump()
+}
+```
+
+执行后，终端输出：
+
+```
+  ADDRESS | METHOD | ROUTE |                             HANDLER                             |    MIDDLEWARE
+----------|--------|-------|-----------------------------------------------------------------|--------------------
+  :8199   | ALL    | /     | main.main.func1                                                 |
+----------|--------|-------|-----------------------------------------------------------------|--------------------
+  :8199   | ALL    | /*    | github.com/gogf/gf/v2/net/ghttp.internalMiddlewareServerTracing | GLOBAL MIDDLEWARE
+----------|--------|-------|-----------------------------------------------------------------|--------------------
+
+2022-06-06 21:14:37.245 [INFO] pid[55899]: http server started listening on [:8199]
+2022-06-06 21:14:38.247 [INFO] {908d2027560af616e218e912d2ac3972} handler
++---------------------------------------------+
+|                   REQUEST                   |
++---------------------------------------------+
+GET / HTTP/1.1
+Host: 127.0.0.1:8199
+User-Agent: GClient v2.1.0-rc4 at TXQIANGGUO-MB0
+Traceparent: 00-908d2027560af616e218e912d2ac3972-1e291041b9afa718-01
+Accept-Encoding: gzip
+
++---------------------------------------------+
+|                   RESPONSE                  |
++---------------------------------------------+
+HTTP/1.1 200 OK
+Connection: close
+Content-Length: 32
+Content-Type: text/plain; charset=utf-8
+Date: Mon, 06 Jun 2022 13:14:38 GMT
+Server: GoFrame HTTP Server
+Trace-Id: 908d2027560af616e218e912d2ac3972
+
+908d2027560af616e218e912d2ac3972
+```
+
+### 2、客户端注入 `TraceID`
+
+```go
+package main
+
+import (
+    "time"
+
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/ghttp"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+    s := g.Server()
+    s.BindHandler("/", func(r *ghttp.Request) {
+        traceID := gctx.CtxId(r.Context())
+        g.Log().Info(r.Context(), "handler")
+        r.Response.Write(traceID)
+    })
+    s.SetPort(8199)
+    go s.Start()
+
+    time.Sleep(time.Second)
+
+    ctx := gctx.New()
+    g.Log().Info(ctx, "request starts")
+    content := g.Client().GetContent(ctx, "http://127.0.0.1:8199/")
+    g.Log().Infof(ctx, "response: %s", content)
+}
+```
+
+执行后，终端输出：
+
+```html
+2022-06-06 21:17:17.447 [INFO] pid[56070]: http server started listening on [:8199]
+
+  ADDRESS | METHOD | ROUTE |                             HANDLER                             |    MIDDLEWARE
+----------|--------|-------|-----------------------------------------------------------------|--------------------
+  :8199   | ALL    | /     | main.main.func1                                                 |
+----------|--------|-------|-----------------------------------------------------------------|--------------------
+  :8199   | ALL    | /*    | github.com/gogf/gf/v2/net/ghttp.internalMiddlewareServerTracing | GLOBAL MIDDLEWARE
+----------|--------|-------|-----------------------------------------------------------------|--------------------
+
+2022-06-06 21:17:18.450 [INFO] {e843f0737b0af616d8ed185d46ba65c5} request starts
+2022-06-06 21:17:18.451 [INFO] {e843f0737b0af616d8ed185d46ba65c5} handler
+2022-06-06 21:17:18.451 [INFO] {e843f0737b0af616d8ed185d46ba65c5} response: e843f0737b0af616d8ed185d46ba65c5
+```
+
+### 3、客户端自定义 `TraceID`
+
+```go
+package main
+
+import (
+    "context"
+    "time"
+
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/ghttp"
+    "github.com/gogf/gf/v2/net/gtrace"
+    "github.com/gogf/gf/v2/os/gctx"
+    "github.com/gogf/gf/v2/text/gstr"
+)
+
+func main() {
+    s := g.Server()
+    s.BindHandler("/", func(r *ghttp.Request) {
+        traceID := gctx.CtxId(r.Context())
+        g.Log().Info(r.Context(), "handler")
+        r.Response.Write(traceID)
+    })
+    s.SetPort(8199)
+    go s.Start()
+
+    time.Sleep(time.Second)
+
+    ctx, _ := gtrace.WithTraceID(context.Background(), gstr.Repeat("a", 32))
+    g.Log().Info(ctx, "request starts")
+    content := g.Client().GetContent(ctx, "http://127.0.0.1:8199/")
+    g.Log().Infof(ctx, "response: %s", content)
+}
+```
+
+执行后，终端输出：
+
+```
+  ADDRESS | METHOD | ROUTE |                             HANDLER                             |    MIDDLEWARE
+----------|--------|-------|-----------------------------------------------------------------|--------------------
+  :8199   | ALL    | /     | main.main.func1                                                 |
+----------|--------|-------|-----------------------------------------------------------------|--------------------
+  :8199   | ALL    | /*    | github.com/gogf/gf/v2/net/ghttp.internalMiddlewareServerTracing | GLOBAL MIDDLEWARE
+----------|--------|-------|-----------------------------------------------------------------|--------------------
+
+2022-06-06 21:40:03.897 [INFO] pid[58435]: http server started listening on [:8199]
+2022-06-06 21:40:04.900 [INFO] {aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa} request starts
+2022-06-06 21:40:04.901 [INFO] {aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa} handler
+2022-06-06 21:40:04.901 [INFO] {aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa} response: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+```
+
+## 五、常见问题
+
+### 1、如果没有使用 `GoFrame` 框架的 `Client/Server`，如何获取链路的 `TraceID`？
+
+可以参考 `GoFrame` 框架的 `Client/Server` 的链路跟踪实现，并自行实现一遍，这块可能需要一定成本。
+
+如果使用的第三方 `Client/Server` 组件，请参考第三方组件相关介绍。
+
+### 2、企业内部服务没有使用标准的 `OpenTelemetry` 规范，但是每个请求都带 `RequestID` 参数，形如 `33612a70-990a-11ea-87fe-fd68517e7a2d`，如何和 `TraceID` 结合起来？
+
+根据我的分析，你这个 `RequestID` 的格式和 `TraceID` 规范非常切合，使用的是 `UUID` 字符串，而 `UUID` 可直接转换为 `TraceID`。建议在自己的 `Server` 内部第一层中间件中将 `RequestID` 转换为 `TraceID`，通过自定义 `TraceID` 的方式注入到 `Context` 中，并将该 `Context` 传递给后续业务逻辑。
+
+我来给你写个例子吧：
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/ghttp"
+    "github.com/gogf/gf/v2/net/gtrace"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+    // 内部服务
+    internalServer := g.Server("internalServer")
+    internalServer.BindHandler("/", func(r *ghttp.Request) {
+        traceID := gctx.CtxId(r.Context())
+        g.Log().Info(r.Context(), "internalServer handler")
+        r.Response.Write(traceID)
+    })
+    internalServer.SetPort(8199)
+    go internalServer.Start()
+
+    // 外部服务，访问以测试
+    // http://127.0.0.1:8299/?RequestID=33612a70-990a-11ea-87fe-fd68517e7a2d
+    userSideServer := g.Server("userSideServer")
+    userSideServer.Use(func(r *ghttp.Request) {
+        requestID := r.Get("RequestID").String()
+        if requestID != "" {
+            newCtx, err := gtrace.WithUUID(r.Context(), requestID)
+            if err != nil {
+                panic(err)
+            }
+            r.SetCtx(newCtx)
+        }
+        r.Middleware.Next()
+    })
+    userSideServer.BindHandler("/", func(r *ghttp.Request) {
+        ctx := r.Context()
+        g.Log().Info(ctx, "request internalServer starts")
+        content := g.Client().GetContent(ctx, "http://127.0.0.1:8199/")
+        g.Log().Infof(ctx, "internalServer response: %s", content)
+        r.Response.Write(content)
+    })
+    userSideServer.SetPort(8299)
+    userSideServer.Run()
+}
+```
+
+为了演示服务间的链路跟踪能力，这个示例代码中运行了两个HTTP服务，一个内部服务，提供功能逻辑；一个外部服务，供外部的接口调用，它的功能是调用内部服务来实现的。执行后，我们访问： [http://127.0.0.1:8299/?RequestID=33612a70-990a-11ea-87fe-fd68517e7a2d](http://127.0.0.1:8299/?RequestID=33612a70-990a-11ea-87fe-fd68517e7a2d)
+
+随后查看终端输出：
+
+```html
+2022-06-07 14:51:21.957 [INFO] openapi specification is disabled
+2022-06-07 14:51:21.958 [INTE] ghttp_server.go:78 78198: graceful reload feature is disabled
+
+      SERVER     | DOMAIN  | ADDRESS | METHOD | ROUTE |                             HANDLER                             |    MIDDLEWARE
+-----------------|---------|---------|--------|-------|-----------------------------------------------------------------|--------------------
+  internalServer | default | :8199   | ALL    | /     | main.main.func1                                                 |
+-----------------|---------|---------|--------|-------|-----------------------------------------------------------------|--------------------
+  internalServer | default | :8199   | ALL    | /*    | github.com/gogf/gf/v2/net/ghttp.internalMiddlewareServerTracing | GLOBAL MIDDLEWARE
+-----------------|---------|---------|--------|-------|-----------------------------------------------------------------|--------------------
+
+2022-06-07 14:51:21.959 [INFO] pid[78198]: http server started listening on [:8199]
+2022-06-07 14:51:21.965 [INFO] openapi specification is disabled
+
+      SERVER     | DOMAIN  | ADDRESS | METHOD | ROUTE |                             HANDLER                             |    MIDDLEWARE
+-----------------|---------|---------|--------|-------|-----------------------------------------------------------------|--------------------
+  userSideServer | default | :8299   | ALL    | /     | main.main.func3                                                 |
+-----------------|---------|---------|--------|-------|-----------------------------------------------------------------|--------------------
+  userSideServer | default | :8299   | ALL    | /*    | github.com/gogf/gf/v2/net/ghttp.internalMiddlewareServerTracing | GLOBAL MIDDLEWARE
+-----------------|---------|---------|--------|-------|-----------------------------------------------------------------|--------------------
+  userSideServer | default | :8299   | ALL    | /*    | main.main.func2                                                 | GLOBAL MIDDLEWARE
+-----------------|---------|---------|--------|-------|-----------------------------------------------------------------|--------------------
+
+2022-06-07 14:51:21.965 [INFO] pid[78198]: http server started listening on [:8299]
+2022-06-07 14:53:05.322 [INFO] {33612a70990a11ea87fefd68517e7a2d} request internalServer starts
+2022-06-07 14:53:05.323 [INFO] {33612a70990a11ea87fefd68517e7a2d} internalServer handler
+2022-06-07 14:53:05.323 [INFO] {33612a70990a11ea87fefd68517e7a2d} internalServer response: 33612a70990a11ea87fefd68517e7a2d
+```
+
+我们发现， `RequestID` 作为 `TraceID` 贯通了整个服务间的链路了呢！
+
+================================================================================
+TITLE: 链路跟踪-GRPC示例
+URL: https://goframe.org/docs/obs/tracing-grpc-example
+MARKDOWN: https://goframe.org/docs/obs/tracing-grpc-example.md
+CATEGORY: 服务可观测性 / 服务链路跟踪
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame, GRPC, 链路跟踪, 微服务, 客户端, 服务端, 缓存适配器, 数据库, Jaeger, protobuf
+================================================================================
+
+在本章节中，我们将之前介绍 `HTTP Client&Server` 的示例修改为 `GRPC` 微服务，并演示如何使用 `GoFrame` 框架开发一个简单的 `GRPC` 服务端和客户端，并且为 `GRPC` 微服务增加链路跟踪特性。
+
+本章节的示例代码位于： [https://github.com/gogf/gf/tree/master/example/trace/grpc\_with\_db](https://github.com/gogf/gf/tree/master/example/trace/grpc_with_db)
+
+## 目录结构
+
+![](https://goframe.org/markdown/e9fe7410038348854e83de6cb3e35e32.png)
+
+## Protobuf
+
+```
+syntax = "proto3";
+
+package user;
+
+option go_package = "protobuf/user";
+
+// User service for tracing demo.
+service User {
+  rpc Insert(InsertReq) returns (InsertRes) {}
+  rpc Query(QueryReq) returns (QueryRes) {}
+  rpc Delete(DeleteReq) returns (DeleteRes) {}
+}
+
+message InsertReq {
+  string Name = 1; // v: required#Please input user name.
+}
+message InsertRes {
+  int32 Id = 1;
+}
+
+message QueryReq {
+  int32 Id = 1; // v: min:1#User id is required for querying.
+}
+message QueryRes {
+  int32  Id = 1;
+  string Name = 2;
+}
+
+message DeleteReq {
+  int32 Id = 1; // v:min:1#User id is required for deleting.
+}
+message DeleteRes {}
+```
+
+使用 `gf gen pb` 命令编译该 `proto` 文件，将会生成对应的 `grpc` 接口文件和数据结构文件。
+
+## GRPC Server
+
+```go
+package main
+
+import (
+    _ "github.com/gogf/gf/contrib/drivers/mysql/v2"
+    _ "github.com/gogf/gf/contrib/nosql/redis/v2"
+    "github.com/gogf/gf/contrib/registry/etcd/v2"
+    "github.com/gogf/gf/example/trace/grpc_with_db/protobuf/user"
+
+    "context"
+    "fmt"
+    "time"
+
+    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
+    "github.com/gogf/gf/contrib/trace/otlpgrpc/v2"
+    "github.com/gogf/gf/v2/database/gdb"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gcache"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+type Controller struct {
+    user.UnimplementedUserServer
+}
+
+const (
+    serviceName = "otlp-grpc-server"
+    endpoint    = "tracing-analysis-dc-bj.aliyuncs.com:8090"
+    traceToken  = "******_******"
+)
+
+func main() {
+    grpcx.Resolver.Register(etcd.New("127.0.0.1:2379"))
+
+    var ctx = gctx.New()
+    shutdown, err := otlpgrpc.Init(serviceName, endpoint, traceToken)
+    if err != nil {
+        g.Log().Fatal(ctx, err)
+    }
+    defer shutdown()
+
+    // Set ORM cache adapter with redis.
+    g.DB().GetCache().SetAdapter(gcache.NewAdapterRedis(g.Redis()))
+
+    s := grpcx.Server.New()
+    user.RegisterUserServer(s.Server, &Controller{})
+    s.Run()
+}
+
+// Insert is a route handler for inserting user info into database.
+func (s *Controller) Insert(ctx context.Context, req *user.InsertReq) (res *user.InsertRes, err error) {
+    result, err := g.Model("user").Ctx(ctx).Insert(g.Map{
+        "name": req.Name,
+    })
+    if err != nil {
+        return nil, err
+    }
+    id, _ := result.LastInsertId()
+    res = &user.InsertRes{
+        Id: int32(id),
+    }
+    return
+}
+
+// Query is a route handler for querying user info. It firstly retrieves the info from redis,
+// if there's nothing in the redis, it then does db select.
+func (s *Controller) Query(ctx context.Context, req *user.QueryReq) (res *user.QueryRes, err error) {
+    err = g.Model("user").Ctx(ctx).Cache(gdb.CacheOption{
+        Duration: 5 * time.Second,
+        Name:     s.userCacheKey(req.Id),
+        Force:    false,
+    }).WherePri(req.Id).Scan(&res)
+    if err != nil {
+        return nil, err
+    }
+    return
+}
+
+// Delete is a route handler for deleting specified user info.
+func (s *Controller) Delete(ctx context.Context, req *user.DeleteReq) (res *user.DeleteRes, err error) {
+    err = g.Model("user").Ctx(ctx).Cache(gdb.CacheOption{
+        Duration: -1,
+        Name:     s.userCacheKey(req.Id),
+        Force:    false,
+    }).WherePri(req.Id).Scan(&res)
+    return
+}
+
+func (s *Controller) userCacheKey(id int32) string {
+    return fmt.Sprintf(`userInfo:%d`, id)
+}
+```
+
+服务端代码简要说明：
+
+1、首先，服务端需要通过 `jaeger.Init` 方法初始化 `Jaeger`。
+
+2、可以看到，业务逻辑和之前HTTP示例项目完全一致，只是接入层修改为了GRPC协议。
+
+3、我们仍然通过缓存适配器的方式注入Redis缓存：
+
+```go
+g.DB().GetCache().SetAdapter(gcache.NewAdapterRedis(g.Redis()))
+```
+
+5、这里也是通过 `Cache` 方法启用 `ORM` 的缓存特性，之前已经做过介绍，这里不再赘述。
+
+## GRPC Client
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/registry/etcd/v2"
+    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
+    "github.com/gogf/gf/contrib/trace/otlpgrpc/v2"
+    "github.com/gogf/gf/example/trace/grpc_with_db/protobuf/user"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/gtrace"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+const (
+     serviceName = "otlp-grpc-client"
+    endpoint    = "tracing-analysis-dc-bj.aliyuncs.com:8090"
+    traceToken  = "******_******"
+)
+
+func main() {
+    grpcx.Resolver.Register(etcd.New("127.0.0.1:2379"))
+
+    var ctx = gctx.New()
+    shutdown, err := otlpgrpc.Init(serviceName, endpoint, traceToken)
+    if err != nil {
+        g.Log().Fatal(ctx, err)
+    }
+    defer shutdown()
+
+    StartRequests()
+}
+
+func StartRequests() {
+    ctx, span := gtrace.NewSpan(gctx.New(), "StartRequests")
+    defer span.End()
+
+    client := user.NewUserClient(grpcx.Client.MustNewGrpcClientConn("demo"))
+
+    // Baggage.
+    ctx = gtrace.SetBaggageValue(ctx, "uid", 100)
+
+    // Insert.
+    insertRes, err := client.Insert(ctx, &user.InsertReq{
+        Name: "john",
+    })
+    if err != nil {
+        g.Log().Fatalf(ctx, `%+v`, err)
+    }
+    g.Log().Info(ctx, "insert id:", insertRes.Id)
+
+    // Query.
+    queryRes, err := client.Query(ctx, &user.QueryReq{
+        Id: insertRes.Id,
+    })
+    if err != nil {
+        g.Log().Errorf(ctx, `%+v`, err)
+        return
+    }
+    g.Log().Info(ctx, "query result:", queryRes)
+
+    // Delete.
+    _, err = client.Delete(ctx, &user.DeleteReq{
+        Id: insertRes.Id,
+    })
+    if err != nil {
+        g.Log().Errorf(ctx, `%+v`, err)
+        return
+    }
+    g.Log().Info(ctx, "delete id:", insertRes.Id)
+
+    // Delete with error.
+    _, err = client.Delete(ctx, &user.DeleteReq{
+        Id: -1,
+    })
+    if err != nil {
+        g.Log().Errorf(ctx, `%+v`, err)
+        return
+    }
+    g.Log().Info(ctx, "delete id:", -1)
+}
+```
+
+客户端代码简要说明：
+
+1、首先，客户端也是需要通过 `jaeger.Init` 方法初始化 `Jaeger`。
+
+2、客户端非常简单，内部初始化以及默认拦截器的设置已经由 `Katyusha` 框架封装好了，开发者只需要关心业务逻辑实现即可，
+
+## 效果查看
+
+**启动服务端：**
+
+![](https://goframe.org/markdown/3470e30ff88d5fdafcaaa175ed5d40a6.png)
+
+**启动客户端：**
+
+![](https://goframe.org/markdown/3730fb2264d7e19a4990cdf8470c3998.png)
+
+这里客户端的执行最后报了一个错误，那是我们 **故意为之**，目的是演示 `GRPC` 报错时的链路信息展示。我们打开 `jaeger` 查看一下链路跟踪信息：
+
+![](https://goframe.org/markdown/933c5a2bda5208eaf0b92231923a8334.png)
+
+可以看到本次请求涉及到两个服务： `tracing-grpc-client` 和 `tracing-grpc-server`，即客户端和服务端。整个请求链路涉及到 `17` 个 `span`，客户端 `5` 个 `span`，服务端 `12` 个 `span`，并且产生了 `2` 个错误。我们点击查看详情：
+
+![](https://goframe.org/markdown/4ebecd20a7894a222dfacffe33ccf262.png)
+
+我们点击查看一下最后接口调用错误的 `span` 情况：
+
+![](https://goframe.org/markdown/f0e9b3892dbbb628757686a311e8bbf0.png)
+
+看起来像个参数校验错误，点击查看 `Events/Logs` 中的请求参数：
+
+![](https://goframe.org/markdown/a9c5cdcd7e86c22f926fd20a141f3d68.png)
+
+查看 `Process` 中的 `Log` 信息可以看到，是由于传递的参数为 `-1`，不满足校验规则，因此在数据校验的时候报错返回了。
+
+### GRPC Client
+
+由于 `orm`、 `redis`、 `logging` 组件在之前的章节中已经介绍过链路信息，因此我们这里主要介绍 `GRPC Client&Server` 的链路信息。
+
+#### Attributes
+
+![](https://goframe.org/markdown/273442cb521050b63863e94ac9334d68.png)
+
+| Attribute/Tag | 说明 |
+| --- | --- |
+| `net.peer.ip` | 请求的目标IP。 |
+| `net.peer.port` | 请求的目标端口。 |
+| `rpc.grpc.status_code` | `GRPC` 的内部状态码， `0` 表示成功， `非0` 表示失败。 |
+| `rpc.service` | `RPC` 的服务名称，注意这里是 `RPC` 而不是 `GRPC`，因为这里是通用定义，客户端支持多种 `RPC` 通信协议， `GRPC` 只是其中一种。 |
+| `rpc.method` | `RPC` 的方法名称。 |
+| `rpc.system` | `RPC` 协议类型，如： `grpc`, `thrift` 等。 |
+
+#### Events/Logs
+
+![](https://goframe.org/markdown/3ee7778da75473938eb5acd4459304a5.png)
+
+| Event/Log | 说明 |
+| --- | --- |
+| `grpc.metadata.outgoing` | `GRPC` 客户端请求提交的 `Metadata` 信息，可能会比较大。 |
+| `grpc.request.baggage` | `GRPC` 客户端请求提交的 `Baggage` 信息，用于服务间链路信息传递。 |
+| `grpc.request.message` | `GRPC` 客户端请求提交的 `Message` 数据，可能会比较大，最大只记录 `512KB`，如果超过该大小则忽略。仅对 `Unary` 请求类型有效。 |
+| `grpc.response.message` | `GRPC` 客户端请求接收返回的的 `Message` 信息，可能会比较大。仅对 `Unary` 请求类型有效。 |
+
+### GRPC Server
+
+#### Attributes
+
+![](https://goframe.org/markdown/b6a1d35aebb050058c9305cfb49a4bff.png)
+
+`GRPC Server` 端的 `Attributes` 含义同 `GRPC Client`，在同一请求中，打印的数据基本一致。
+
+#### Events
+
+![](https://goframe.org/markdown/88e292828c1785d7e6bd1ba5af191414.png)
+
+`GRPC Server` 端的 `Events` 与 `GRPC Client` 不同的是，在同一请求中，服务端接收到的 `metadata` 为 `grpc.metadata.incoming`，其他同 `GRPC Client`。
+
+================================================================================
+TITLE: 链路跟踪-HTTP示例-Baggage
+URL: https://goframe.org/docs/obs/tracing-http-example-baggage
+MARKDOWN: https://goframe.org/docs/obs/tracing-http-example-baggage.md
+CATEGORY: 服务可观测性 / 服务链路跟踪 / 链路跟踪-HTTP示例
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame, GoFrame框架, 链路跟踪, HTTP示例, Baggage, 客户端, 服务端, Jaeger, OTLP, TraceId
+================================================================================
+
+## `baggage` 链路数据传递
+
+`baggage` 用户链路间（服务间）传递自定义的信息。
+
+示例代码地址： [https://github.com/gogf/gf/tree/master/example/trace/http](https://github.com/gogf/gf/tree/master/example/trace/http)
+
+## 客户端
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/trace/otlphttp/v2"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/gtrace"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+const (
+     serviceName = "otlp-http-client"
+    endpoint    = "tracing-analysis-dc-hz.aliyuncs.com"
+    path        = "adapt_******_******/api/otlp/traces"
+)
+
+func main() {
+    var ctx = gctx.New()
+    shutdown, err := otlphttp.Init(serviceName, endpoint, path)
+   if err != nil {
+        g.Log().Fatal(ctx, err)
+    }
+    defer shutdown()
+
+    StartRequests()
+}
+
+func StartRequests() {
+    ctx, span := gtrace.NewSpan(gctx.New(), "StartRequests")
+    defer span.End()
+
+    ctx = gtrace.SetBaggageValue(ctx, "name", "john")
+
+    content := g.Client().GetContent(ctx, "http://127.0.0.1:8199/hello")
+    g.Log().Print(ctx, content)
+}
+```
+
+客户端代码简要说明：
+
+1. 首先，客户端也是需要通过 `jaeger.Init` 方法初始化 `Jaeger`。
+2. 随后，这里通过 `gtrace.SetBaggageValue(ctx, "name", "john")` 方法设置了一个 `baggage`，该 `baggage` 将会在该请求的所有链路中传递。不过我们该示例也有两个节点，因此该 `baggage` 数据只会传递到服务端。该方法会返回一个新的 `context.Context` 上下文变量，在随后的调用链中我们将需要传递这个新的上下文变量。
+3. 其中，这里通过 `g.Client()` 创建一个HTTP客户端请求对象，该客户端会自动启用链路跟踪特性，无需开发者显示调用任何方法或者任何设置。
+4. 最后，这里使用了 `g.Log().Print(ctx, content)` 方法打印服务端的返回内容，其中的 `ctx` 便是将链路信息传递给日志组件，如果 `ctx` 上下文对象中存在链路信息时，日志组件会同时自动将 `TraceId` 输出到日志内容中。
+
+## 服务端
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/trace/otlphttp/v2"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/ghttp"
+    "github.com/gogf/gf/v2/net/gtrace"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+const (
+     serviceName = "otlp-http-server"
+    endpoint    = "tracing-analysis-dc-hz.aliyuncs.com"
+    path        = "adapt_******_******/api/otlp/traces" )
+
+func main() {
+    var ctx = gctx.New()
+    shutdown, err := otlphttp.Init(serviceName, endpoint, path)
+    if err != nil {
+        g.Log().Fatal(ctx, err)
+    }
+    defer shutdown()
+
+    s := g.Server()
+    s.Group("/", func(group *ghttp.RouterGroup) {
+        group.GET("/hello", HelloHandler)
+    })
+    s.SetPort(8199)
+    s.Run()
+}
+
+func HelloHandler(r *ghttp.Request) {
+    ctx, span := gtrace.NewSpan(r.Context(), "HelloHandler")
+    defer span.End()
+
+    value := gtrace.GetBaggageVar(ctx, "name").String()
+
+    r.Response.Write("hello:", value)
+}
+```
+
+服务端代码简要说明：
+
+1. 当然，服务端也是需要通过 `jaeger.Init` 方法初始化 `Jaeger`。
+2. 服务端启动启用链路跟踪特性，开发者无需显示调用任何方法或任何设置。
+3. 服务端通过 `gtrace.GetBaggageVar(ctx, "name").String()` 方法获取客户端提交的 `baggage` 信息，并转换为字符串返回。
+
+## 效果查看
+
+**启动服务端：**
+
+![](https://goframe.org/markdown/54c448f0e2863c1159a5470adc52aac8.png)
+
+**启动客户端：**
+
+![](https://goframe.org/markdown/8237ff1b02be36ce1b4e9c160be80d26.png)
+
+可以看到，客户端提交的 `baggage` 已经被服务端成功接收到并打印返回。并且客户端在输出日志内容的时候也同时输出的 `TraceId` 信息。 `TraceId` 是一条链路的唯一ID，可以通过该ID检索该链路的所有日志信息，并且也可以通过该 `TraceId` 在 `Jaeger` 系统上查询该调用链路详情。
+
+在 `Jaeger` 上查看链路信息：
+
+![](https://goframe.org/markdown/83cd3fa37aab22f429df13682afdbe30.png)
+
+可以看到在这里出现了两个服务名称： `tracing-http-client` 和 `tracing-http-server`，表示我们这次请求涉及到两个服务，分别是HTTP请求的客户端和服务端，并且每个服务中分别涉及到 `2` 个 `span` 链路节点。
+
+我们点击这个 `trace` 的详情，可以看得到调用链的层级关系。并且可以看得到客户端请求的地址、服务端接收的路由以及服务端路由函数名称。我们这里来介绍一下客户端的 `Atttributes` 信息和 `Events` 信息，也就是 `Jaeger` 中展示的 `Tags` 信息和 `Process` 信息。
+
+### HTTP Client Attributes
+
+![](https://goframe.org/markdown/dcbb5e8e0444a4ce3b433aaa4308222c.png)
+
+| Attribute/Tag | 说明 |
+| --- | --- |
+| `otel.instrumentation_library.name` | 当前仪表器名称，往往是当前 `span` 操作的组件名称 |
+| `otel.instrumentation_library.version` | 当前仪表器组件版本 |
+| `span.kind` | 当前 `span` 的类型，一般由组件自动写入。常见 `span` 类型为：
+
+| 类型 | 说明 |
+| --- | --- |
+| `client ` | 客户端 |
+| `server` | 服务端 |
+| `producer` | 生产者，常用于MQ |
+| `consumer` | 消费者，常用于MQ |
+| `internal` | 内部方法，一般业务使用 |
+| `undefined` | 未定义，较少使用 | |
+| `status.code` | 当前 `span` 状态， `0` 为正常， `非0` 表示失败 |
+| `status.message` | 当前 `span` 状态信息，往往在失败时会带有错误信息 |
+| `hostname` | 当前节点的主机名称 |
+| `ip.intranet` | 当前节点的主机内网地址列表 |
+| `http.address.local` | HTTP通信的本地地址和端口 |
+| `http.address.remote` | HTTP通信的目标地址和端口 |
+| `http.dns.start` | 当请求的目标地址带有域名时，开始解析的域名地址 |
+| `http.dns.done` | 当请求的目标地址带有域名时，解析结束之后的IP地址 |
+| `http.connect.start` | 开始创建连接的类型和地址 |
+| `http.connect.done` | 创建连接成功后的类型和地址 |
+
+### HTTP Client Events
+
+![](https://goframe.org/markdown/9d35a850c1713efc19d56ec3ac990013.png)
+
+| Event/Log | 说明 |
+| --- | --- |
+| `http.request.headers` | HTTP客户端请求提交的 `Header` 信息，可能会比较大。 |
+| `http.request.baggage` | HTTP客户端请求提交的 `Baggage` 信息，用于服务间链路信息传递。 |
+| `http.request.body` | HTTP客户端请求提交的 `Body` 数据，可能会比较大，最大只记录 `512KB`，如果超过该大小则忽略。 |
+| `http.response.headers` | HTTP客户端请求接收返回的的 `Header` 信息，可能会比较大。 |
+| `http.response.body` | HTTP客户端请求接收返回的 `Body` 数据，可能会比较大，最大只记录 `512KB`，如果超过该大小则忽略。 |
+
+### HTTP Server Attributes
+
+![](https://goframe.org/markdown/4df0d3d8e5de018788b9b134ea13d535.png)
+
+`HTTP Server` 端的 `Attributes` 含义同 `HTTP Client`，在同一请求中，打印的数据基本一致。
+
+### HTTP Server Events
+
+![](https://goframe.org/markdown/f951072d1f5f116b90350788ad71bc89.png)
+
+`HTTP Server` 端的 `Events` 含义同 `HTTP Client`，在同一请求中，打印的数据基本一致。
+
+================================================================================
+TITLE: 链路跟踪-HTTP示例-数据操作
+URL: https://goframe.org/docs/obs/tracing-http-example-with-database
+MARKDOWN: https://goframe.org/docs/obs/tracing-http-example-with-database.md
+CATEGORY: 服务可观测性 / 服务链路跟踪 / 链路跟踪-HTTP示例
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-08
+KEYWORDS: GoFrame, 链路跟踪, HTTP示例, 数据库操作, 缓存管理, ORM, Redis, OTLP, Trace, Jaeger
+================================================================================
+
+## `HTTP+DB+Redis+Logging`
+
+我们再来看一个相对完整一点的例子，包含几个常用核心组件的链路跟踪示例，示例代码地址： [https://github.com/gogf/gf/tree/master/example/trace/http\_with\_db](https://github.com/gogf/gf/tree/master/example/trace/http_with_db)
+
+## 客户端
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/trace/otlphttp/v2"
+    "github.com/gogf/gf/v2/database/gdb"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/ghttp"
+    "github.com/gogf/gf/v2/net/gtrace"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+const (
+    serviceName = "otlp-http-client"
+    endpoint    = "tracing-analysis-dc-hz.aliyuncs.com"
+    path        = "adapt_******_******/api/otlp/traces" )
+
+func main() {
+    var ctx = gctx.New()
+    shutdown, err := otlphttp.Init(serviceName, endpoint, path)
+    if err != nil {
+        g.Log().Fatal(ctx, err)
+    }
+    defer shutdown()
+
+    StartRequests()
+}
+
+func StartRequests() {
+    ctx, span := gtrace.NewSpan(gctx.New(), "StartRequests")
+    defer span.End()
+
+    var (
+        err    error
+        client = g.Client()
+    )
+    // Add user info.
+    var insertRes = struct {
+        ghttp.DefaultHandlerResponse
+        Data struct{ Id int64 } `json:"data"`
+    }{}
+    err = client.PostVar(ctx, "http://127.0.0.1:8199/user/insert", g.Map{
+        "name": "john",
+    }).Scan(&insertRes)
+    if err != nil {
+        panic(err)
+    }
+    g.Log().Info(ctx, "insert result:", insertRes)
+    if insertRes.Data.Id == 0 {
+        g.Log().Error(ctx, "retrieve empty id string")
+        return
+    }
+
+    // Query user info.
+    var queryRes = struct {
+        ghttp.DefaultHandlerResponse
+        Data struct{ User gdb.Record } `json:"data"`
+    }{}
+    err = client.GetVar(ctx, "http://127.0.0.1:8199/user/query", g.Map{
+        "id": insertRes.Data.Id,
+    }).Scan(&queryRes)
+    if err != nil {
+        panic(err)
+    }
+    g.Log().Info(ctx, "query result:", queryRes)
+
+    // Delete user info.
+    var deleteRes = struct {
+        ghttp.DefaultHandlerResponse
+    }{}
+    err = client.PostVar(ctx, "http://127.0.0.1:8199/user/delete", g.Map{
+        "id": insertRes.Data.Id,
+    }).Scan(&deleteRes)
+    if err != nil {
+        panic(err)
+    }
+    g.Log().Info(ctx, "delete result:", deleteRes)
+}
+```
+
+客户端代码简要说明：
+
+1. 首先，客户端也是需要通过 `jaeger.Init` 方法初始化 `Jaeger`。
+2. 在本示例中，我们通过HTTP客户端向服务端发起了 `3` 次请求：
+1. `/user/insert` 用于新增一个用户信息，成功后返回用户的ID。
+2. `/user/query` 用于查询用户，使用前一个接口返回的用户ID。
+3. `/user/delete` 用于删除用户，使用之前接口返回的用户ID。
+
+## 服务端
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "time"
+
+    "github.com/gogf/gf/contrib/trace/otlphttp/v2"
+    "github.com/gogf/gf/v2/database/gdb"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/ghttp"
+    "github.com/gogf/gf/v2/os/gcache"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+type cTrace struct{}
+
+const (
+    serviceName = "otlp-http-client"
+    endpoint    = "tracing-analysis-dc-hz.aliyuncs.com"
+    path        = "adapt_******_******/api/otlp/traces" )
+
+func main() {
+    var ctx = gctx.New()
+    shutdown, err := otlphttp.Init(serviceName, endpoint, path)
+    if err != nil {
+        g.Log().Fatal(ctx, err)
+    }
+    defer shutdown()
+
+    // Set ORM cache adapter with redis.
+    g.DB().GetCache().SetAdapter(gcache.NewAdapterRedis(g.Redis()))
+
+    // Start HTTP server.
+    s := g.Server()
+    s.Use(ghttp.MiddlewareHandlerResponse)
+    s.Group("/", func(group *ghttp.RouterGroup) {
+        group.ALL("/user", new(cTrace))
+    })
+    s.SetPort(8199)
+    s.Run()
+}
+
+type InsertReq struct {
+    Name string `v:"required#Please input user name."`
+}
+type InsertRes struct {
+    Id int64
+}
+
+// Insert is a route handler for inserting user info into database.
+func (c *cTrace) Insert(ctx context.Context, req *InsertReq) (res *InsertRes, err error) {
+    result, err := g.Model("user").Ctx(ctx).Insert(req)
+    if err != nil {
+        return nil, err
+    }
+    id, _ := result.LastInsertId()
+    res = &InsertRes{
+        Id: id,
+    }
+    return
+}
+
+type QueryReq struct {
+    Id int `v:"min:1#User id is required for querying"`
+}
+type QueryRes struct {
+    User gdb.Record
+}
+
+// Query is a route handler for querying user info. It firstly retrieves the info from redis,
+// if there's nothing in the redis, it then does db select.
+func (c *cTrace) Query(ctx context.Context, req *QueryReq) (res *QueryRes, err error) {
+    one, err := g.Model("user").Ctx(ctx).Cache(gdb.CacheOption{
+        Duration: 5 * time.Second,
+        Name:     c.userCacheKey(req.Id),
+        Force:    false,
+    }).WherePri(req.Id).One()
+    if err != nil {
+        return nil, err
+    }
+    res = &QueryRes{
+        User: one,
+    }
+    return
+}
+
+type DeleteReq struct {
+    Id int `v:"min:1#User id is required for deleting."`
+}
+type DeleteRes struct{}
+
+// Delete is a route handler for deleting specified user info.
+func (c *cTrace) Delete(ctx context.Context, req *DeleteReq) (res *DeleteRes, err error) {
+    _, err = g.Model("user").Ctx(ctx).Cache(gdb.CacheOption{
+        Duration: -1,
+        Name:     c.userCacheKey(req.Id),
+        Force:    false,
+    }).WherePri(req.Id).Delete()
+    if err != nil {
+        return nil, err
+    }
+    return
+}
+
+func (c *cTrace) userCacheKey(id int) string {
+    return fmt.Sprintf(`userInfo:%d`, id)
+}
+```
+
+服务端代码简要说明：
+
+1. 首先，客户端也是需要通过 `jaeger.Init` 方法初始化 `Jaeger`。
+2. 在本示例中，我们使用到了数据库和数据库缓存功能，以便于同时演示 `ORM` 和 `Redis` 的链路跟踪记录。
+3. 我们在程序启动时通过以下方法设置当前数据库缓存管理的适配器为 `redis`。关于缓存适配器的介绍感兴趣可以参考 [缓存管理-接口设计](https://goframe.org/docs/core/gcache-interface) 章节。
+
+```go
+g.DB().GetCache().SetAdapter(gcache.NewAdapterRedis(g.Redis()))
+```
+
+4. 在 `ORM` 的操作中，需要通过 `Ctx` 方法将上下文变量传递到组件中， `orm` 组件会自动识别当前上下文中是否包含Tracing链路信息，如果包含则自动启用链路跟踪特性。
+5. 在 `ORM` 的操作中，这里使用 `Cache` 方法缓存查询结果到 `redis` 中，并在删除操作中也使用 `Cache` 方法清除 `redis` 中的缓存结果。关于 `ORM` 的缓存管理介绍请参考 [ORM链式操作-查询缓存](https://goframe.org/docs/core/gdb-chaining-query-cache) 章节。
+
+## 效果查看
+
+**启动服务端：**
+
+![](https://goframe.org/markdown/da456bb3ba924d8310f8f2a730f6c883.png)
+
+**启动客户端：**
+
+![](https://goframe.org/markdown/1cdc85405e6cdb92d653df295edf4672.png)
+
+在 `Jaeger` 上查看链路信息：
+
+![](https://goframe.org/markdown/85c062f73b9254973232ec56fa76e1db.png)
+
+可以看到，这次请求总共产生了 `14` 个 `span`，其中客户端有 `4` 个 `span`，服务端有 `10` 个 `span`，每一个 `span` 代表一个链路节点。不过，我们注意到，这里产生了 `3` 个 `errors`。我们点击详情查看什么原因呢。
+
+![](https://goframe.org/markdown/14a27e50c9d458f751a4aca17cb6ecb4.png)
+
+我们看到好像所有的 `redis` 操作都报错了，随便点击一个 `redis` 的相关 `span`，查看一下详情呢：
+
+![](https://goframe.org/markdown/2c59e1b7feaa7094ae74bdcc987bd6a6.png)
+
+原来是 `redis` 连接不上报错了，这样的话所有的 `orm` 缓存功能都失效了，但是可以看到并没有影响接口逻辑，只是所有的查询都走了数据库。这个报错是因为我本地忘了打开 `redis server`，我赶紧启动一下本地的 `redis server`，再看看效果：
+
+![](https://goframe.org/markdown/f43bf06efa5da79a21146d9f6d93ceab.png)
+
+再把上面的客户端运行一下，查看 `jaeger`：
+
+![](https://goframe.org/markdown/4a9fdf41e5e608907176a5d3e4bfd1ff.png)
+
+![](https://goframe.org/markdown/405329a1897f8cc0c9cc28aba01505d9.png)
+
+现在就没有报错了。
+
+`HTTP Client&Server`、 `Logging` 组件在之前已经介绍过，因此这里我们主要关注 `orm` 和 `redis` 组件的链路跟踪信息。
+
+### ORM链路信息
+
+#### Attributes/Tags
+
+我们随便点开一个 `ORM` 链路 `Span`，看看 `Attributes/Tags` 信息：
+
+![](https://goframe.org/markdown/dd036ffacb33f3750edce3484387fe30.png)
+
+可以看到这里的 `span.kind` 是 `internal`，也就是之前介绍过的方法内部 `span` 类型。这里很多 `Tags` 在之前已经介绍过，因此这里主要介绍关于数据库相关的 `Tags`：
+
+| Attribute/Tag | 说明 |
+| --- | --- |
+| `<br />                db.type<br />              ` | 数据库连接类型。如 `mysql`, `mssql`, `pgsql` 等等。 |
+| `db.link` | 数据库连接信息。其中密码字段被自动隐藏。 |
+| `db.group` | 在配置文件中的数据库分组名称。 |
+
+#### Events/Process
+
+![](https://goframe.org/markdown/598498f523ea992f53d3cb58fd51eb64.png)
+
+| Event/Log | 说明 |
+| --- | --- |
+| `db.execution.sql` | 执行的具体 `SQL` 语句。由于ORM底层是预处理，该语句为方便查看自动拼接而成，仅供参考。 |
+| `db.execution.type` | 执行的 `SQL` 语句类型。常见为 `DB.ExecContext` 和 `DB.QueryContext`，分别代表写操作和读操作。 |
+| `db.execution.cost` | 当前 `SQL` 语句执行耗时，单位为 `ms` 毫秒。 |
+
+### Redis链路信息
+
+#### Attributes/Tags
+
+![](https://goframe.org/markdown/b6acd314e55ef431966734940ea867fe.png)
+
+| Attribute/Tag | 说明 |
+| --- | --- |
+| `<br />                redis.host<br />              ` | `Redis` 连接地址。 |
+| `redis.port` | `Redis` 连接端口。 |
+| `redis.db` | `Redis` 操作 `db`。 |
+
+#### Events/Process
+
+![](https://goframe.org/markdown/34139be20f62d27fb0a16fd2edf59031.png)
+
+| Event/Log | 说明 |
+| --- | --- |
+| `redis.execution.command` | `Redis` 执行指令。 |
+| `redis.execution.arguments` | `Redis` 执行指令参数。 |
+| `redis.execution.cost` | `Redis` 执行指令执行耗时，单位为 `ms` 毫秒。 |
+
+================================================================================
+TITLE: 链路跟踪-HTTP示例
+URL: https://goframe.org/docs/obs/tracing-http-example
+MARKDOWN: https://goframe.org/docs/obs/tracing-http-example.md
+CATEGORY: 服务可观测性 / 服务链路跟踪 / 链路跟踪-HTTP示例
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame, GoFrame框架, 链路跟踪, HTTP示例, baggage, 上下文数据传递, HTTP+DB+Redis+Logging, 服务链路, 示例演示, 组件跟踪
+================================================================================
+
+在本章节中，我们演示两个示例，一个用于演示 `baggage` 服务间上下文数据传递；一个用于演示较完整的 `HTTP+DB+Redis+Logging` 组件的链路跟踪。
+
+## 目录导航
+
+- [链路跟踪-HTTP示例-Baggage](https://goframe.org/docs/obs/tracing-http-example-baggage.md)：使用GoFrame框架进行链路跟踪，重点展示了通过HTTP示例实现Baggage数据在服务间传递的方法。详细说明了客户端和服务端的代码实现，包括如何设置和获取Baggage，并提供了Jaeger查看链路信息的方式，为开发者在分布式系统中实…
+- [链路跟踪-HTTP示例-数据操作](https://goframe.org/docs/obs/tracing-http-example-with-database.md)：该文档详细介绍了如何在GoFrame框架中实现链路跟踪，通过HTTP和数据库操作示例，展示了如何使用OTLP进行端到端的追踪。在示例中集成了缓存管理、数据库操作和Redis使用，通过Jaeger查看详细的链路信息，并分析了跨越客户端和服务…
+
+================================================================================
+TITLE: 环境准备
+URL: https://goframe.org/docs/micro-service/prepare-environment
+MARKDOWN: https://goframe.org/docs/micro-service/prepare-environment.md
+CATEGORY: 微服务开发
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: 环境准备, 微服务, GRPC协议, GoFrame, GoFrame框架, 依赖安装, CLI开发工具, protoc工具, 框架工具, 协议支持
+================================================================================
+
+后续微服务章节主要以 `gRPC` 协议为主，介绍微服务的开发、组件及工具使用。
+
+## 依赖安装
+
+在进一步学习之前，请先了解 `gRPC` 相关概念，并在本地开发环境中安装对应的工具：
+
+- [https://grpc.io/](https://grpc.io/)
+- [https://grpc.io/docs/languages/go/quickstart/](https://grpc.io/docs/languages/go/quickstart/)
+
+如果是 `MacOS` 环境，可以考虑使用 `brew` 工具安装依赖：
+
+```
+brew install grpc protoc-gen-go protoc-gen-go-grpc
+```
+
+依赖工具安装完成后，请参考 [https://grpc.io/docs/languages/go/quickstart/](https://grpc.io/docs/languages/go/quickstart/) 章节完成基础的 `protoc` 工具使用学习。
+
+## 框架工具
+
+`GoFrame` 框架的 `CLI` 开发工具请保证版本 `>= v2.4`。工具安装、升级请参考章节：[开发工具](https://goframe.org/docs/cli)
+
+框架工具针对 `GRPC` 协议，提供了额外的命令支持，极大地简化了基于 `GRPC` 协议的微服务开发。
+
+================================================================================
+TITLE: 工程管理
+URL: https://goframe.org/docs/micro-service/structure
+MARKDOWN: https://goframe.org/docs/micro-service/structure.md
+CATEGORY: 微服务开发
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, 微服务, 工程目录, 协议文件, 接口文件, 开发工具, 服务启动, 接口实现, 数据校验, protobuf, gRPC, gen pbentity, gen pb
+================================================================================
+
+## 基本介绍
+
+基于微服务开发的工程目录采用统一的框架工程目录结构，具体请参考章节： [工程目录设计🔥](https://goframe.org/docs/design/project-structure)
+
+我们这里以项目 [https://github.com/gogf/gf-demo-grpc](https://github.com/gogf/gf-demo-grpc) 为例说明。
+
+## 协议文件
+
+![](https://goframe.org/markdown/016fd519878bf775e744f9f2d1c46cb8.png)
+
+协议文件定义在 `manifest/protobuf` 目录下。协议文件的目录路径遵循规则： `模块名/版本号/xxx.proto`，其中版本号采用 `v1`/ `v2` 的形式进行管理，便于维护接口的版本兼容性。
+
+其中，涉及数据表结构的 `protobuf` 文件，由框架开发工具自动生成后存放在 `manifest/pbentity` 目录下。
+
+## 接口文件
+
+通过 `proto` 协议文件编译生成的接口文档统一存放在 `api` 目录下。
+
+## 开发工具
+
+### 生成数据表结构
+
+我们可以通过 `gf gen pbentity` 命令（或使用 `make pbentity` ）自动根据数据库中的数据表结构生成对应的 `protobuf` 协议文件。该命令会读取数据库表结构信息，并自动生成符合 protobuf 规范的消息定义文件。命令详细介绍请参考章节： [数据表PB-gen pbentity](https://goframe.org/docs/cli/gen-pbentity)
+
+### 编译 `proto` 协议文件
+
+框架提供了 `gf gen pb` 命令（或使用 `make pb` ）自动编译 `proto` 协议文件，并生成对应的接口文件以及控制器文件。该命令会扫描项目中的所有 proto 文件，使用 protoc 编译器生成 Go 语言的 gRPC 接口代码，并自动创建对应的控制器模板文件。
+
+## 服务的启动
+
+服务的启动控制通过 `cmd` 目录进行维护，例如： [https://github.com/gogf/gf-demo-grpc/blob/main/internal/cmd/cmd.go](https://github.com/gogf/gf-demo-grpc/blob/main/internal/cmd/cmd.go)
+
+在 cmd 文件中，我们需要初始化 gRPC 服务器，配置服务地址和端口，并注册所有的服务实现。
+
+## 接口的实现与注册
+
+控制器用于实现 `proto` 文件中定义的接口。控制器文件可以通过 `gf gen pb` 命令自动生成，同时会自动生成 `Register` 方法，该方法用于将具体的接口实现注册到 gRPC 服务对象中。
+
+注册方法示例：
+
+![](https://goframe.org/markdown/50e4eb739f08fcc6479bb32c9e9a6ade.png)
+
+在服务启动时进行注册：
+
+![](https://goframe.org/markdown/5cda3b08b1346f392c4b717b71fa2710.png)
+
+## 标签注入与数据校验
+
+### 标签自动注入
+
+使用 `gf gen pb` 命令（或 `make pb` ）进行 `proto` 文件编译时，支持自动的标签注入功能。只需要通过注释的形式写到 `proto` 文件中，这些注释将会自动作为 `dc` 标签嵌入到生成的结构体属性中。如果注释规则形如 `xxx:yyy`，那么将会自动生成对应的 `xxx` 标签。例如：
+
+![](https://goframe.org/markdown/96c4eaa4ff55045ac0d224539a903a2b.png)
+
+生成后的结构体将包含相应的标签：
+
+![](https://goframe.org/markdown/620e319d848d5b91b93d86c33862f19a.png)
+
+需要注意，在 `gRPC` 协议中，由于输入输出均采用结构体形式，因此无法实现像 `HTTP` 服务那样的默认值特性。
+
+### 数据校验插件
+
+数据校验插件会根据标签中设置的规则对请求进行自动校验。该插件需要在服务端通过拦截器的形式手动引入：
+
+![](https://goframe.org/markdown/a38675f4912ab10e2680814f0dae2e0f.png)
+
+================================================================================
+TITLE: 脚手架模块
+URL: https://goframe.org/docs/micro-service/scaffold
+MARKDOWN: https://goframe.org/docs/micro-service/scaffold.md
+CATEGORY: 微服务开发
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, 微服务, GRPC, 脚手架, 服务端, 客户端, 上下文, 负载均衡, 注册发现, etcd
+================================================================================
+
+`GoFrame` 框架包含多个微服务组件，并提供了易用的 `gRPC` 脚手架模块和工具。脚手架由 `grpcx` 社区包实现： [https://github.com/gogf/gf/tree/master/contrib/rpc/grpcx](https://github.com/gogf/gf/tree/master/contrib/rpc/grpcx) 包含多个模块。
+
+## 服务端- `Server`
+
+服务端由 `grpcx.Server` 模块维护，用于实现服务端对象的创建与维护。使用示例： [https://github.com/gogf/gf/blob/master/example/rpc/grpcx/basic/server/main.go](https://github.com/gogf/gf/blob/master/example/rpc/grpcx/basic/server/main.go)
+
+服务端的创建往往结合配置文件一起使用，关于服务端配置文件的介绍请参考章节： [服务端配置](https://goframe.org/docs/micro-service/config)
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
+    "github.com/gogf/gf/example/rpc/grpcx/basic/controller"
+)
+
+func main() {
+    s := grpcx.Server.New()
+    controller.Register(s)
+    s.Run()
+}
+```
+
+## 客户端- `Client`
+
+客户端由 `grpcx.Client` 模块维护，用于实现客户端对象的创建与维护。使用示例： [https://github.com/gogf/gf/blob/master/example/rpc/grpcx/basic/client/main.go](https://github.com/gogf/gf/blob/master/example/rpc/grpcx/basic/client/main.go)
+
+在微服务架构中，大部分场景下服务间的访问使用服务名称而非直接的地址。
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
+    "github.com/gogf/gf/example/rpc/grpcx/basic/protobuf"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+    var (
+        ctx    = gctx.New()
+        conn   = grpcx.Client.MustNewGrpcClientConn("demo")
+        client = protobuf.NewGreeterClient(conn)
+    )
+    res, err := client.SayHello(ctx, &protobuf.HelloRequest{Name: "World"})
+    if err != nil {
+        g.Log().Error(ctx, err)
+        return
+    }
+    g.Log().Debug(ctx, "Response:", res.Message)
+}
+```
+:::warning
+常见问题
+
+**是否需要保存复用创建的 `Client` 对象？**
+
+每个 `gRPC Client` 对象实际上对应一个目标服务的访问连接。在应用中，应该将该对象保存下来复用，而不是每次请求都新建 `Client` 对象。这样可以提高效率、降低资源使用、减轻 `GC` 压力。
+:::
+## 上下文- `Ctx`
+
+上下文由 `grpcx.Ctx` 模块维护，用于实现客户端与服务端之间、服务与服务之间的自定义数据传递。包含以下常用方法：
+
+```go
+func (c Ctx) NewIncoming(ctx context.Context, data ...g.Map) context.Context
+func (c Ctx) NewOutgoing(ctx context.Context, data ...g.Map) context.Context
+func (c Ctx) IncomingToOutgoing(ctx context.Context, keys ...string) context.Context
+func (c Ctx) IncomingMap(ctx context.Context) *gmap.Map
+func (c Ctx) OutgoingMap(ctx context.Context) *gmap.Map
+func (c Ctx) SetIncoming(ctx context.Context, data g.Map) context.Context
+func (c Ctx) SetOutgoing(ctx context.Context, data g.Map) context.Context
+```
+
+其中 `Outgoing` 用于客户端，表示将要传递给服务端的自定义数据，一般为 `Key-Value` 键值对组成的 `Map` 数据格式。`Incoming` 用于服务端，表示服务端接收到的客户端提交数据。框架相关的一些内嵌信息也会写入到 `Incoming` 键值对中，例如链路跟踪信息、客户端版本信息等。使用示例：
+
+`server.go`
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
+    "github.com/gogf/gf/example/rpc/grpcx/ctx/controller"
+)
+
+func main() {
+    s := grpcx.Server.New()
+    controller.Register(s)
+    s.Run()
+}
+```
+
+`controller.go`
+
+```go
+package controller
+
+import (
+    "context"
+
+    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
+    "github.com/gogf/gf/example/rpc/grpcx/ctx/protobuf"
+    "github.com/gogf/gf/v2/frame/g"
+)
+
+type Controller struct {
+    protobuf.UnimplementedGreeterServer
+}
+
+func Register(s *grpcx.GrpcServer) {
+    protobuf.RegisterGreeterServer(s.Server, &Controller{})
+}
+
+// SayHello implements helloworld.GreeterServer
+func (s *Controller) SayHello(ctx context.Context, in *protobuf.HelloRequest) (*protobuf.HelloReply, error) {
+    m := grpcx.Ctx.IncomingMap(ctx)
+    g.Log().Infof(ctx, `incoming data: %v`, m.Map())
+    return &protobuf.HelloReply{Message: "Hello " + in.GetName()}, nil
+}
+```
+
+`client.go`
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
+    "github.com/gogf/gf/example/rpc/grpcx/ctx/protobuf"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+    var (
+        conn   = grpcx.Client.MustNewGrpcClientConn("demo")
+        client = protobuf.NewGreeterClient(conn)
+        ctx    = grpcx.Ctx.NewOutgoing(gctx.New(), g.Map{
+            "UserId":   "1000",
+            "UserName": "john",
+        })
+    )
+    g.Log().Infof(ctx, `outgoing data: %v`, grpcx.Ctx.OutgoingMap(ctx).Map())
+    res, err := client.SayHello(ctx, &protobuf.HelloRequest{Name: "World"})
+    if err != nil {
+        g.Log().Error(ctx, err)
+        return
+    }
+    g.Log().Debug(ctx, "Response:", res.Message)
+}
+```
+
+执行后，服务端输出：
+
+```bash
+$ go run server.go
+2023-03-15 19:28:45.331 [DEBU] set default registry using file registry as no custom registry set
+2023-03-15 19:28:45.331 [DEBU] service register: &{Head: Deployment: Namespace: Name:demo Version: Endpoints:10.35.12.81:51707 Metadata:map[protocol:grpc]}
+2023-03-15 19:28:45.332 [INFO] pid[83753]: grpc server started listening on [:51707]
+2023-03-15 19:28:54.093 [INFO] {d049db1a39944c1711bd9f37d58a88f9} incoming data: map[:authority:service/default/default/demo/latest/ content-type:application/grpc traceparent:00-d049db1a39944c1711bd9f37d58a88f9-adbd2ba657ffea45-01 user-agent:grpc-go/1.49.0 userid:1000 username:john]
+2023-03-15 19:28:54.093 {d049db1a39944c1711bd9f37d58a88f9} /protobuf.Greeter/SayHello, 0.049ms, name:"World", message:"Hello World"
+```
+
+客户端输出：
+
+```bash
+$ go run client.go
+2023-03-15 19:28:54.087 [INFO] {d049db1a39944c1711bd9f37d58a88f9} outgoing data: map[userid:1000 username:john]
+2023-03-15 19:28:54.089 [DEBU] client conn updated with addresses [{"Addr":"10.35.12.81:51707","ServerName":"demo","Attributes":{},"BalancerAttributes":null,"Type":0,"Metadata":null}]
+2023-03-15 19:28:54.093 [DEBU] {d049db1a39944c1711bd9f37d58a88f9} Response: Hello World
+```
+
+## 负载均衡- `Balancer`
+
+负载均衡由 `grpcx.Balancer` 模块维护，用于实现当服务端存在多个访问地址时，客户端根据何种策略进行请求。当客户端未设置负载均衡策略时，默认使用轮询策略。关于负载均衡的详细介绍请参考章节： [服务负载均衡](https://goframe.org/docs/micro-service/load-balance)
+
+以下使用**随机策略**作为示例。使用随机策略时，各个服务端实例接收到的请求数分布不一定均衡，但从概率角度上能够实现负载分散。
+
+`server.go`
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
+    "github.com/gogf/gf/example/rpc/grpcx/balancer/controller"
+)
+
+func main() {
+    s := grpcx.Server.New()
+    controller.Register(s)
+    s.Run()
+}
+```
+
+`client.go`
+
+```go
+package main
+
+import (
+    "context"
+
+    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
+    "github.com/gogf/gf/example/rpc/grpcx/balancer/protobuf"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+    var (
+        ctx    context.Context
+        conn   = grpcx.Client.MustNewGrpcClientConn("demo", grpcx.Balancer.WithRandom())
+        client = protobuf.NewGreeterClient(conn)
+    )
+    for i := 0; i < 10; i++ {
+        ctx = gctx.New()
+        res, err := client.SayHello(ctx, &protobuf.HelloRequest{Name: "World"})
+        if err != nil {
+            g.Log().Error(ctx, err)
+            return
+        }
+        g.Log().Debug(ctx, "Response:", res.Message)
+    }
+}
+```
+
+其中的 `grpcx.Balancer.WithRandom()` 表示使用随机的请求策略。
+
+启动两个 `server.go` 服务端，随后运行 `client.go` 客户端，查看服务端的请求日志：
+
+`server1` 终端输出：
+
+```bash
+$ go run server.go
+2023-03-15 19:50:44.801 [DEBU] set default registry using file registry as no custom registry set
+2023-03-15 19:50:44.802 [DEBU] service register: &{Head: Deployment: Namespace: Name:demo Version: Endpoints:10.35.12.81:53962 Metadata:map[protocol:grpc]}
+2023-03-15 19:50:44.802 [INFO] pid[89290]: grpc server started listening on [:53962]
+2023-03-15 19:50:57.282 {7025612f6d954c17c5f335051bf10899} /protobuf.Greeter/SayHello, 0.003ms, name:"World", message:"Hello World"
+2023-03-15 19:50:57.283 {60567c2f6d954c17c7f335052ce05185} /protobuf.Greeter/SayHello, 0.002ms, name:"World", message:"Hello World"
+2023-03-15 19:50:57.285 {f8d09b2f6d954c17ccf33505dff1a4ea} /protobuf.Greeter/SayHello, 0.002ms, name:"World", message:"Hello World"
+2023-03-15 19:50:57.287 {f0fab02f6d954c17cdf33505438b2c80} /protobuf.Greeter/SayHello, 0.001ms, name:"World", message:"Hello World"
+```
+
+`server2` 终端输出：
+
+```bash
+$ go run server.go
+2023-03-15 19:50:51.720 [DEBU] set default registry using file registry as no custom registry set
+2023-03-15 19:50:51.721 [DEBU] service register: &{Head: Deployment: Namespace: Name:demo Version: Endpoints:10.35.12.81:53973 Metadata:map[protocol:grpc]}
+2023-03-15 19:50:51.722 [INFO] pid[89351]: grpc server started listening on [:53973]
+2023-03-15 19:50:57.280 {b89a0d2f6d954c17c4f33505a046817c} /protobuf.Greeter/SayHello, 0.002ms, name:"World", message:"Hello World"
+2023-03-15 19:50:57.282 {28bf732f6d954c17c6f33505adedff5f} /protobuf.Greeter/SayHello, 0.002ms, name:"World", message:"Hello World"
+2023-03-15 19:50:57.283 {9876832f6d954c17c8f3350580ed535b} /protobuf.Greeter/SayHello, 0.002ms, name:"World", message:"Hello World"
+2023-03-15 19:50:57.284 {684e8b2f6d954c17c9f33505d56e4b05} /protobuf.Greeter/SayHello, 0.001ms, name:"World", message:"Hello World"
+2023-03-15 19:50:57.284 {c045912f6d954c17caf3350599006197} /protobuf.Greeter/SayHello, 0.001ms, name:"World", message:"Hello World"
+2023-03-15 19:50:57.284 {500a972f6d954c17cbf33505252b0e01} /protobuf.Greeter/SayHello, 0.001ms, name:"World", message:"Hello World"
+```
+
+客户端终端输出：
+
+```bash
+$ go run client.go
+2023-03-15 19:50:57.278 [DEBU] client conn updated with addresses [{"Addr":"10.35.12.81:53962","ServerName":"demo","Attributes":{},"BalancerAttributes":null,"Type":0,"Metadata":null},{"Addr":"10.35.12.81:53973","ServerName":"demo","Attributes":{},"BalancerAttributes":null,"Type":0,"Metadata":null}]
+2023-03-15 19:50:57.281 [DEBU] {b89a0d2f6d954c17c4f33505a046817c} Response: Hello World
+2023-03-15 19:50:57.282 [DEBU] {7025612f6d954c17c5f335051bf10899} Response: Hello World
+2023-03-15 19:50:57.282 [DEBU] {28bf732f6d954c17c6f33505adedff5f} Response: Hello World
+2023-03-15 19:50:57.283 [DEBU] {60567c2f6d954c17c7f335052ce05185} Response: Hello World
+2023-03-15 19:50:57.283 [DEBU] {9876832f6d954c17c8f3350580ed535b} Response: Hello World
+2023-03-15 19:50:57.284 [DEBU] {684e8b2f6d954c17c9f33505d56e4b05} Response: Hello World
+2023-03-15 19:50:57.284 [DEBU] {c045912f6d954c17caf3350599006197} Response: Hello World
+2023-03-15 19:50:57.285 [DEBU] {500a972f6d954c17cbf33505252b0e01} Response: Hello World
+2023-03-15 19:50:57.286 [DEBU] {f8d09b2f6d954c17ccf33505dff1a4ea} Response: Hello World
+2023-03-15 19:50:57.287 [DEBU] {f0fab02f6d954c17cdf33505438b2c80} Response: Hello World
+```
+
+可以看到，客户端发送了 `10` 次请求，两个服务端分别接收到了 `4` 次和 `6` 次请求，请求的负载比较随机。
+
+## 注册发现- `Resolver`
+
+注册发现由 `grpcx.Resolver` 模块维护，该模块用于 `gRPC` 服务名称解析。`grpcx` 组件默认情况下使用本地文件系统实现注册发现，仅用于测试使用。如果是生产环境，则需要使用其他的注册发现组件。一个简单示例：
+
+`server.go`
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/registry/etcd/v2"
+    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
+    "github.com/gogf/gf/example/rpc/grpcx/resolver/controller"
+)
+
+func main() {
+    grpcx.Resolver.Register(etcd.New("127.0.0.1:2379"))
+
+    s := grpcx.Server.New()
+    controller.Register(s)
+    s.Run()
+}
+```
+
+其中的 `grpcx.Resolver.Register(etcd.New("127.0.0.1:2379"))` 用于设置服务注册发现组件为 `etcd`，仅支持 `gRPC` 协议。
+
+`client.go`
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/registry/etcd/v2"
+    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
+    "github.com/gogf/gf/example/rpc/grpcx/resolver/protobuf"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+    grpcx.Resolver.Register(etcd.New("127.0.0.1:2379"))
+
+    var (
+        ctx    = gctx.New()
+        conn   = grpcx.Client.MustNewGrpcClientConn("demo")
+        client = protobuf.NewGreeterClient(conn)
+    )
+    res, err := client.SayHello(ctx, &protobuf.HelloRequest{Name: "World"})
+    if err != nil {
+        g.Log().Error(ctx, err)
+        return
+    }
+    g.Log().Debug(ctx, "Response:", res.Message)
+}
+```
+
+启动 `etcd`：
+
+```bash
+$ etcd
+{"level":"info","ts":"2023-03-15T20:02:50.966+0800","caller":"etcdmain/etcd.go:73","msg":"Running: ","args":["etcd"]}
+{"level":"info","ts":"2023-03-15T20:02:50.967+0800","caller":"etcdmain/etcd.go:100","msg":"failed to detect default host","error":"default host not supported on darwin_amd64"}
+{"level":"warn","ts":"2023-03-15T20:02:50.967+0800","caller":"etcdmain/etcd.go:105","msg":"'data-dir' was empty; using default","data-dir":"default.etcd"}
+{"level":"info","ts":"2023-03-15T20:02:50.967+0800","caller":"etcdmain/etcd.go:116","msg":"server has been already initialized","data-dir":"default.etcd","dir-type":"member"}
+{"level":"info","ts":"2023-03-15T20:02:50.967+0800","caller":"embed/etcd.go:124","msg":"configuring peer listeners","listen-peer-urls":["http://localhost:2380"]}
+{"level":"info","ts":"2023-03-15T20:02:50.968+0800","caller":"embed/etcd.go:132","msg":"configuring client listeners","listen-client-urls":["http://localhost:2379"]}
+...
+```
+
+运行 `server.go`：
+
+```bash
+$ go run server.go
+2023-03-15 20:02:19.472 [DEBU] service register: &{Head: Deployment: Namespace: Name:demo Version: Endpoints:10.35.12.81:55066 Metadata:map[protocol:grpc]}
+2023-03-15 20:02:19.516 [DEBU] etcd put success with key "/service/default/default/demo/latest/10.35.12.81:55066", value "{"protocol":"grpc"}", lease "7587869265929863945"
+2023-03-15 20:02:19.516 [INFO] pid[92040]: grpc server started listening on [:55066]
+2023-03-15 20:02:29.310 {88c4c04e0e964c17dddec53b1adb54f7} /protobuf.Greeter/SayHello, 0.001ms, name:"World", message:"Hello World"
+```
+
+运行 `client.go`：
+
+```bash
+$ go run client.go
+2023-03-15 20:02:29.297 [DEBU] Watch key "/service/default/default/demo/latest/"
+2023-03-15 20:02:29.307 [DEBU] client conn updated with addresses [{"Addr":"10.35.12.81:55066","ServerName":"demo","Attributes":{},"BalancerAttributes":null,"Type":0,"Metadata":null}]
+2023-03-15 20:02:29.308 [DEBU] client conn updated with addresses [{"Addr":"10.35.12.81:55066","ServerName":"demo","Attributes":{},"BalancerAttributes":null,"Type":0,"Metadata":null}]
+2023-03-15 20:02:29.310 [DEBU] {88c4c04e0e964c17dddec53b1adb54f7} Response: Hello World
+```
+
+================================================================================
+TITLE: 服务端配置
+URL: https://goframe.org/docs/micro-service/config
+MARKDOWN: https://goframe.org/docs/micro-service/config.md
+CATEGORY: 微服务开发
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, 配置管理, 服务端配置, GrpcServerConfig, 日志配置, 日志组件, 服务监听, 自动映射, 错误日志, gRPC服务, 配置文件, 访问日志, 服务注册
+================================================================================
+
+## 基本介绍
+
+gRPC 服务端支持配置文件管理，所有的配置项将会自动映射到 `GrpcServerConfig` 配置对象中。配置对象定义如下：
+
+```go
+// GrpcServerConfig is the configuration for server.
+type GrpcServerConfig struct {
+    Address          string              // (optional) Address for server listening.
+    Name             string              // (optional) Name for current service.
+    Logger           *glog.Logger        // (optional) Logger for server.
+    LogPath          string              // (optional) LogPath specifies the directory for storing logging files.
+    LogStdout        bool                // (optional) LogStdout specifies whether printing logging content to stdout.
+    ErrorStack       bool                // (optional) ErrorStack specifies whether logging stack information when error.
+    ErrorLogEnabled  bool                // (optional) ErrorLogEnabled enables error logging content to files.
+    ErrorLogPattern  string              // (optional) ErrorLogPattern specifies the error log file pattern like: error-{Ymd}.log
+    AccessLogEnabled bool                // (optional) AccessLogEnabled enables access logging content to file.
+    AccessLogPattern string              // (optional) AccessLogPattern specifies the error log file pattern like: access-{Ymd}.log
+    Endpoints        []string            // (optional) Endpoints are custom endpoints for service register, it uses Address if empty.
+}
+```
+
+配置文件的自动读取逻辑与框架一致，详细介绍请参考章节： [配置管理](https://goframe.org/docs/core/gcfg)
+
+## 配置模板
+
+一个完整的配置模板示例如下，包含基础配置和日志扩展配置：
+
+```yaml
+grpc:
+  name:             "demo"  # 服务名称
+  address:          ":8000" # 自定义服务监听地址
+  logPath:          "./log" # 日志存储目录路径
+  logStdout:        true    # 日志是否输出到终端
+  errorLogEnabled:  true    # 是否开启错误日志记录
+  accessLogEnabled: true    # 是否开启访问日志记录
+  errorStack:       true    # 当产生错误时，是否记录错误堆栈
+  endpoints:        ["192.168.1.3:8000"] # 自定义服务注册地址列表
+
+  # 日志扩展配置(参数日志组件配置)
+  logger:
+    path:                  "/var/log/"   # 日志文件路径。默认为空，表示关闭，仅输出到终端
+    file:                  "{Y-m-d}.log" # 日志文件格式。默认为"{Y-m-d}.log"
+    prefix:                ""            # 日志内容输出前缀。默认为空
+    level:                 "all"         # 日志输出级别
+    stdout:                true          # 日志是否同时输出到终端。默认true
+    rotateSize:            0             # 按照日志文件大小对文件进行滚动切分。默认为0，表示关闭滚动切分特性
+    rotateExpire:          0             # 按照日志文件时间间隔对文件滚动切分。默认为0，表示关闭滚动切分特性
+    rotateBackupLimit:     0             # 按照切分的文件数量清理切分文件，当滚动切分特性开启时有效。默认为0，表示不备份，切分则删除
+    rotateBackupExpire:    0             # 按照切分的文件有效期清理切分文件，当滚动切分特性开启时有效。默认为0，表示不备份，切分则删除
+    rotateBackupCompress:  0             # 滚动切分文件的压缩比（0-9）。默认为0，表示不压缩
+    rotateCheckInterval:   "1h"          # 滚动切分的时间检测间隔，一般不需要设置。默认为1小时
+
+```
+
+其中的日志配置与 `HTTP Server` 保持一致，可以独立使用日志组件的配置项来配置 `gRPC Server` 的日志。关于日志组件的详细配置说明，请参考文档： [日志组件-配置管理](https://goframe.org/docs/core/glog-config)
+
+## 注意事项
+
+### 访问端口配置
+
+在没有配置 `address` 的情况下， `gRPC Server` 将会使用本地网卡的所有 `IP` 地址加上**随机空闲端口**来启动（默认配置为 `:0` ）。如果想要指定 `IP` 地址但使用随机空闲端口启动 `gRPC Server` ，可以使用 `ip:0` 的格式来配置 `address` ，例如： `192.168.1.1:0` 、 `10.0.1.1:0` 。
+
+### 服务注册地址
+
+服务注册地址用于对外提供服务发现和访问，可以通过 `endpoints` 配置项自定义服务注册地址。
+
+在没有配置 `endpoints` 的情况下， `gRPC Server` 将会使用 `address` 的地址来注册服务。如果没有指定 `address` 配置，或者使用的是 `0.0.0.0` 的 `address` 配置，那么将会自动获取本机的所有局域网 `IP` 地址作为服务注册的地址。如果您对注册的地址有特定要求，可以通过 `endpoints` 自定义服务注册的地址。
+
+================================================================================
+TITLE: 拦截器组件
+URL: https://goframe.org/docs/micro-service/interceptor
+MARKDOWN: https://goframe.org/docs/micro-service/interceptor.md
+CATEGORY: 微服务开发
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, gRPC拦截器, 服务端拦截器, 客户端拦截器, grpcx组件, 链路跟踪, 错误处理, 数据校验, Panic捕获, UnaryInterceptor, StreamInterceptor
+================================================================================
+
+`gRPC` 支持拦截器（Interceptor）特性，允许开发者在 RPC 调用前后添加自定义逻辑，从而提高了 `gRPC` 的灵活性和可扩展性。拦截器类似于 `HTTP` 服务中的中间件，可用于实现日志记录、认证验证、性能监控、错误处理等通用功能。
+
+## 拦截器使用
+
+### 服务端
+
+使用 `grpcx.Server.ChainUnary` 方法为服务端添加额外的一元拦截器（Unary Interceptor）。拦截器将按照添加顺序依次执行，形成拦截器链：
+
+```go
+c := grpcx.Server.NewConfig()
+c.Options = append(c.Options, []grpc.ServerOption{
+    grpcx.Server.ChainUnary(
+        grpcx.Server.UnaryValidate,
+    )}...,
+)
+s := grpcx.Server.New(c)
+user.Register(s)
+s.Run()
+```
+
+### 客户端
+
+使用 `grpcx.Client.ChainUnary` 方法为客户端添加额外的一元拦截器。客户端拦截器可以在发送请求前后执行自定义逻辑：
+
+```go
+conn = grpcx.Client.MustNewGrpcClientConn("demo", grpcx.Client.ChainUnary(
+    grpcx.Client.UnaryTracing,
+))
+```
+
+## 拦截器列表
+
+框架的 `grpcx` 组件提供了一系列常用的拦截器，部分为内置默认启用，部分可选择性引入使用。
+
+| 拦截器 | 使用位置 | 是否内置 | 功能描述 |
+| --- | --- | --- | --- |
+| `UnaryError` | 客户端 | 是 | 集成框架错误处理组件，用于统一错误处理。 |
+| `UnaryTracing` | 客户端 | 是 | 支持分布式链路跟踪，自动传播 TraceID。 |
+| `StreamTracing` | 客户端 | 是 | 支持流式 RPC 的链路跟踪（长连接）。 |
+| `UnaryError` | 服务端 | 是 | 集成框架错误处理组件，用于统一错误处理。 |
+| `UnaryRecover` | 服务端 | 是 | 自动捕获服务端处理过程中的 `panic`，防止服务崩溃。 |
+| `UnaryAllowNilRes` | 服务端 | 是 | 允许返回 `nil` 的响应对象，提高灵活性。 |
+| `UnaryValidate` | 服务端 | 否 | 基于结构体标签的自动数据校验，需要手动引入。 |
+| `UnaryTracing` | 服务端 | 是 | 支持分布式链路跟踪，自动接收和传播 TraceID。 |
+| `StreamTracing` | 服务端 | 是 | 支持流式 RPC 的链路跟踪（长连接）。 |
+
+================================================================================
+TITLE: 服务注册发现
+URL: https://goframe.org/docs/micro-service/registry-discovery
+MARKDOWN: https://goframe.org/docs/micro-service/registry-discovery.md
+CATEGORY: 微服务开发
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame框架, 服务注册, 服务发现, 微服务架构, gsvc组件, etcd, zookeeper, polaris, consul, nacos, 灵活性, 可扩展性, 服务治理
+================================================================================
+
+## 基本介绍
+
+`GoFrame` 框架提供了服务注册发现组件，由 `gsvc` 组件负责管理。该组件主要定义了服务注册发现的标准接口，采用接口化设计，具体实现由社区组件提供。开发者可以在 [https://github.com/gogf/gf/tree/master/contrib/registry](https://github.com/gogf/gf/tree/master/contrib/registry) 中找到多种注册发现的实现，包括 `etcd`、 `zookeeper`、 `polaris`、 `consul`、 `nacos` 等主流注册中心。开发者可以根据项目需求灵活选择，也可以根据 `gsvc` 组件的接口定义实现自己的注册发现组件。
+
+## 组件启用
+
+服务注册发现组件采用插件化设计，只有在引入具体的接口实现并配置后才会启用。例如，使用 `etcd` 实现注册发现的方式如下：
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/registry/etcd/v2"
+    "github.com/gogf/gf/v2/net/gsvc"
+)
+
+func main() {
+    gsvc.SetRegistry(etcd.New(`127.0.0.1:2379`))
+
+    // ...
+}
+```
+
+## 常用组件
+
+| 组件名称 | 文档说明 | 备注 |
+| --- | --- | --- |
+| `file` | [https://github.com/gogf/gf/tree/master/contrib/registry/file](https://github.com/gogf/gf/tree/master/contrib/registry/file) | 仅用于单机测试 |
+| `etcd` | [https://github.com/gogf/gf/tree/master/contrib/registry/etcd](https://github.com/gogf/gf/tree/master/contrib/registry/etcd) |  |
+| `polaris` | [https://github.com/gogf/gf/tree/master/contrib/registry/polaris](https://github.com/gogf/gf/tree/master/contrib/registry/polaris) |  |
+| `zookeeper` | [https://github.com/gogf/gf/tree/master/contrib/registry/zookeeper](https://github.com/gogf/gf/tree/master/contrib/registry/zookeeper) |  |
+| `consul` | [https://github.com/gogf/gf/tree/master/contrib/registry/consul](https://github.com/gogf/gf/tree/master/contrib/registry/consul) |  |
+| `nacos` | [https://github.com/gogf/gf/tree/master/contrib/registry/nacos](https://github.com/gogf/gf/tree/master/contrib/registry/nacos) |  |
+
+更多组件，请参考： [https://github.com/gogf/gf/tree/master/contrib/registry](https://github.com/gogf/gf/tree/master/contrib/registry)
+
+## 使用示例
+
+### `HTTP`
+
+可以使用 `gsvc.SetRegistry(etcd.New(`127.0.0.1:2379`))` 设置使用 `etcd` 作为注册发现的实现。其中 `etcd.New` 方法通过社区组件创建一个 `gsvc.Registry` 接口的实现对象，然后通过 `gsvc.SetRegistry` 方法将其设置为全局默认的注册发现组件。
+
+`server.go`
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/registry/etcd/v2"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/ghttp"
+    "github.com/gogf/gf/v2/net/gsvc"
+)
+
+func main() {
+    gsvc.SetRegistry(etcd.New(`127.0.0.1:2379`))
+
+    s := g.Server(`hello.svc`)
+    s.BindHandler("/", func(r *ghttp.Request) {
+        g.Log().Info(r.Context(), `request received`)
+        r.Response.Write(`Hello world`)
+    })
+    s.Run()
+}
+```
+
+`client.go`
+
+客户端同样需要设置相同的注册发现组件，并通过 `client.SetDiscovery` 方法启用服务发现功能：
+
+```go
+package main
+
+import (
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/gsvc"
+	"github.com/gogf/gf/v2/os/gctx"
+
+	"github.com/gogf/gf/contrib/registry/etcd/v2"
+)
+
+func main() {
+    gsvc.SetRegistry(etcd.New(`127.0.0.1:2379`))
+
+    var (
+		ctx    = gctx.New()
+		client = g.Client()
+	)
+	client.SetDiscovery(gsvc.GetRegistry())
+    res := client.GetContent(ctx, `http://hello.svc/`)
+    g.Log().Info(ctx, res)
+}
+```
+
+执行后，服务端输出：
+
+```bash
+$ go run server.go
+2023-03-15 20:55:56.256 [INFO] pid[3358]: http server started listening on [:60700]
+2023-03-15 20:55:56.256 [INFO] openapi specification is disabled
+2023-03-15 20:55:56.256 [DEBU] service register: &{Head: Deployment: Namespace: Name:hello.svc Version: Endpoints:10.35.12.81:60700 Metadata:map[insecure:true protocol:http]}
+2023-03-15 20:55:56.297 [DEBU] etcd put success with key "/service/default/default/hello.svc/latest/10.35.12.81:60700", value "{"insecure":true,"protocol":"http"}", lease "7587869265945813002"
+
+   SERVER   | DOMAIN  | ADDRESS | METHOD | ROUTE |                             HANDLER                             |    MIDDLEWARE
+------------|---------|---------|--------|-------|-----------------------------------------------------------------|--------------------
+  hello.svc | default | :60700  | ALL    | /     | main.main.func1                                                 |
+------------|---------|---------|--------|-------|-----------------------------------------------------------------|--------------------
+  hello.svc | default | :60700  | ALL    | /*    | github.com/gogf/gf/v2/net/ghttp.internalMiddlewareServerTracing | GLOBAL MIDDLEWARE
+------------|---------|---------|--------|-------|-----------------------------------------------------------------|--------------------
+
+2023-03-15 20:56:45.739 [INFO] {880eaa8104994c17ffb384495cd4c613} request received
+```
+
+客户端输出：
+
+```bash
+$ go run client.go
+2023-03-15 20:56:45.739 [INFO] {880eaa8104994c17ffb384495cd4c613} Hello world
+```
+
+### `GRPC`
+
+:::warning
+对于 `gRPC` 协议，必须使用 `grpcx.Resolver` 模块来设置服务注册发现组件。当服务端在 `config.yaml` 中没有设置 `grpc.name` 时，默认服务名称为 `default`。
+:::
+`server.go`
+
+代码中的 `etcd.New` 方法通过社区组件创建一个 `gsvc.Registry` 接口的实现对象，然后通过 `grpcx.Resolver.Register` 方法设置为全局的 `gRPC` 注册发现组件。
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/registry/etcd/v2"
+    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
+    "github.com/gogf/gf/example/registry/etcd/grpc/controller"
+)
+
+func main() {
+    grpcx.Resolver.Register(etcd.New("127.0.0.1:2379"))
+
+    s := grpcx.Server.New()
+    controller.Register(s)
+    s.Run()
+}
+```
+
+`config.yaml`
+
+服务端默认的配置文件：
+
+```yaml
+grpc:
+  name:             "demo"  # 服务名称
+  address:          ":8000" # 自定义服务监听地址
+  logPath:          "./log" # 日志存储目录路径
+  logStdout:        true    # 日志是否输出到终端
+  errorLogEnabled:  true    # 是否开启错误日志记录
+  accessLogEnabled: true    # 是否开启访问日志记录
+  errorStack:       true    # 当产生错误时，是否记录错误堆栈
+```
+
+`client.go`
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/registry/etcd/v2"
+    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
+    "github.com/gogf/gf/example/registry/etcd/grpc/protobuf"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+    grpcx.Resolver.Register(etcd.New("127.0.0.1:2379"))
+
+    var (
+        ctx    = gctx.New()
+        conn   = grpcx.Client.MustNewGrpcClientConn("demo")
+        client = protobuf.NewGreeterClient(conn)
+    )
+    res, err := client.SayHello(ctx, &protobuf.HelloRequest{Name: "World"})
+    if err != nil {
+        g.Log().Error(ctx, err)
+        return
+    }
+    g.Log().Debug(ctx, "Response:", res.Message)
+}
+```
+
+执行后，服务端输出：
+
+```bash
+$ go run server.go
+2023-03-15 21:06:57.204 [DEBU] service register: &{Head: Deployment: Namespace: Name:demo Version: Endpoints:10.35.12.81:61978 Metadata:map[protocol:grpc]}
+2023-03-15 21:06:57.257 [DEBU] etcd put success with key "/service/default/default/demo/latest/10.35.12.81:61978", value "{"protocol":"grpc"}", lease "7587869265945813015"
+2023-03-15 21:06:57.257 [INFO] pid[5786]: grpc server started listening on [:61978]
+2023-03-15 21:07:04.955 {08f0aead94994c1731591d2b653ddc18} /protobuf.Greeter/SayHello, 0.002ms, name:"World", message:"Hello World"
+```
+
+客户端输出：
+
+```bash
+$ go run client.go
+2023-03-15 21:07:04.950 [DEBU] Watch key "/service/default/default/demo/latest/"
+2023-03-15 21:07:04.952 [DEBU] client conn updated with addresses [{"Addr":"10.35.12.81:61978","ServerName":"demo","Attributes":{},"BalancerAttributes":null,"Type":0,"Metadata":null}]
+2023-03-15 21:07:04.953 [DEBU] client conn updated with addresses [{"Addr":"10.35.12.81:61978","ServerName":"demo","Attributes":{},"BalancerAttributes":null,"Type":0,"Metadata":null}]
+2023-03-15 21:07:04.955 [DEBU] {08f0aead94994c1731591d2b653ddc18} Response: Hello World
+```
+
+================================================================================
+TITLE: 服务负载均衡
+URL: https://goframe.org/docs/micro-service/load-balance
+MARKDOWN: https://goframe.org/docs/micro-service/load-balance.md
+CATEGORY: 微服务开发
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: 负载均衡, GoFrame, gsel组件, LeastConnection, Random, RoundRobin, Weight, HTTP服务, gRPC服务, 自定义策略, 客户端负载均衡
+================================================================================
+
+## 基本介绍
+
+负载均衡组件应用于客户端，用于将请求合理分配到多个服务实例上。 `GoFrame` 框架提供了解耦化设计、灵活性高、扩展性强的负载均衡组件，由 `gsel` 组件负责管理。该组件定义了负载均衡的标准接口，并提供了多种内置的负载均衡策略实现。开发者也可以根据接口定义实现自定义的负载均衡策略。
+
+## 策略列表
+
+`gsel` 组件提供了多种常用的负载均衡策略，开发者可以根据实际场景选择使用：
+
+| 策略名称 | 策略描述 |
+| --- | --- |
+| `LeastConnection` | 最小连接数策略，选择当前连接数最少的服务实例。 |
+| `Random` | 随机访问策略，从可用服务列表中随机选择一个实例。 |
+| `RoundRobin` | 轮询访问策略，按顺序循环选择服务实例。 |
+| `Weight` | 权重访问策略，根据服务权重分配请求。服务注册时需要设置 `Weight` 参数。 |
+
+## 使用示例
+
+### `HTTP`
+
+`server.go`
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/registry/etcd/v2"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/ghttp"
+    "github.com/gogf/gf/v2/net/gsvc"
+)
+
+func main() {
+    gsvc.SetRegistry(etcd.New(`127.0.0.1:2379`))
+
+    s := g.Server(`hello.svc`)
+    s.BindHandler("/", func(r *ghttp.Request) {
+        g.Log().Info(r.Context(), `request received`)
+        r.Response.Write(`Hello world`)
+    })
+    s.Run()
+}
+```
+
+`client.go`
+
+这里使用 `gsel.SetBuilder(gsel.NewBuilderRoundRobin())` 设置全局的负载均衡策略为轮询访问策略。客户端的所有请求将按顺序分配到不同的服务实例。
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/registry/etcd/v2"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/gsel"
+    "github.com/gogf/gf/v2/net/gsvc"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+    gsvc.SetRegistry(etcd.New(`127.0.0.1:2379`))
+    gsel.SetBuilder(gsel.NewBuilderRoundRobin())
+
+    client := g.Client()
+	client.SetDiscovery(gsvc.GetRegistry())
+
+    for i := 0; i < 10; i++ {
+        ctx := gctx.New()
+        res := client.GetContent(ctx, `http://hello.svc/`)
+        g.Log().Info(ctx, res)
+    }
+}
+```
+
+分别启动两个服务端，并执行客户端。
+
+`server1` 终端输出：
+
+```bash
+$ go run server.go
+2023-03-15 21:24:08.413 [INFO] pid[10219]: http server started listening on [:63956]
+2023-03-15 21:24:08.413 [INFO] openapi specification is disabled
+2023-03-15 21:24:08.413 [DEBU] service register: &{Head: Deployment: Namespace: Name:hello.svc Version: Endpoints:10.35.12.81:63956 Metadata:map[insecure:true protocol:http]}
+2023-03-15 21:24:08.455 [DEBU] etcd put success with key "/service/default/default/hello.svc/latest/10.35.12.81:63956", value "{"insecure":true,"protocol":"http"}", lease "7587869265945813020"
+
+   SERVER   | DOMAIN  | ADDRESS | METHOD | ROUTE |                             HANDLER                             |    MIDDLEWARE
+------------|---------|---------|--------|-------|-----------------------------------------------------------------|--------------------
+  hello.svc | default | :63956  | ALL    | /     | main.main.func1                                                 |
+------------|---------|---------|--------|-------|-----------------------------------------------------------------|--------------------
+  hello.svc | default | :63956  | ALL    | /*    | github.com/gogf/gf/v2/net/ghttp.internalMiddlewareServerTracing | GLOBAL MIDDLEWARE
+------------|---------|---------|--------|-------|-----------------------------------------------------------------|--------------------
+
+2023-03-15 21:24:18.357 [INFO] {e05b6049859a4c17d1de5d62eafa5a5f} request received
+2023-03-15 21:24:18.358 [INFO] {785e9349859a4c17d3de5d62049e5b51} request received
+2023-03-15 21:24:18.360 [INFO] {7076ab49859a4c17d5de5d62aaa64c85} request received
+2023-03-15 21:24:18.360 [INFO] {205fb849859a4c17d7de5d62cb2590f4} request received
+2023-03-15 21:24:18.361 [INFO] {885fc349859a4c17d9de5d6235937e31} request received
+```
+
+`server2` 终端输出：
+
+```bash
+$ go run server.go
+2023-03-15 21:24:10.769 [INFO] pid[10242]: http server started listening on [:63964]
+2023-03-15 21:24:10.770 [INFO] openapi specification is disabled
+2023-03-15 21:24:10.770 [DEBU] service register: &{Head: Deployment: Namespace: Name:hello.svc Version: Endpoints:10.35.12.81:63964 Metadata:map[insecure:true protocol:http]}
+2023-03-15 21:24:10.812 [DEBU] etcd put success with key "/service/default/default/hello.svc/latest/10.35.12.81:63964", value "{"insecure":true,"protocol":"http"}", lease "7587869265945813023"
+
+   SERVER   | DOMAIN  | ADDRESS | METHOD | ROUTE |                             HANDLER                             |    MIDDLEWARE
+------------|---------|---------|--------|-------|-----------------------------------------------------------------|--------------------
+  hello.svc | default | :63964  | ALL    | /     | main.main.func1                                                 |
+------------|---------|---------|--------|-------|-----------------------------------------------------------------|--------------------
+  hello.svc | default | :63964  | ALL    | /*    | github.com/gogf/gf/v2/net/ghttp.internalMiddlewareServerTracing | GLOBAL MIDDLEWARE
+------------|---------|---------|--------|-------|-----------------------------------------------------------------|--------------------
+
+2023-03-15 21:24:18.357 [INFO] {602d8749859a4c17d2de5d62d515e464} request received
+2023-03-15 21:24:18.359 [INFO] {e0ed9b49859a4c17d4de5d628284ae62} request received
+2023-03-15 21:24:18.360 [INFO] {e0e0b249859a4c17d6de5d62beda3001} request received
+2023-03-15 21:24:18.361 [INFO] {7087bd49859a4c17d8de5d62f892e8aa} request received
+2023-03-15 21:24:18.361 [INFO] {e8aec849859a4c17dade5d6247101836} request received
+```
+
+客户端终端输出：
+
+```bash
+$ go run client.go
+2023-03-15 21:24:18.357 [INFO] {e05b6049859a4c17d1de5d62eafa5a5f} Hello world
+2023-03-15 21:24:18.358 [INFO] {602d8749859a4c17d2de5d62d515e464} Hello world
+2023-03-15 21:24:18.358 [INFO] {785e9349859a4c17d3de5d62049e5b51} Hello world
+2023-03-15 21:24:18.359 [INFO] {e0ed9b49859a4c17d4de5d628284ae62} Hello world
+2023-03-15 21:24:18.360 [INFO] {7076ab49859a4c17d5de5d62aaa64c85} Hello world
+2023-03-15 21:24:18.360 [INFO] {e0e0b249859a4c17d6de5d62beda3001} Hello world
+2023-03-15 21:24:18.360 [INFO] {205fb849859a4c17d7de5d62cb2590f4} Hello world
+2023-03-15 21:24:18.361 [INFO] {7087bd49859a4c17d8de5d62f892e8aa} Hello world
+2023-03-15 21:24:18.361 [INFO] {885fc349859a4c17d9de5d6235937e31} Hello world
+2023-03-15 21:24:18.361 [INFO] {e8aec849859a4c17dade5d6247101836} Hello world
+```
+
+### `GRPC`
+
+`server.go`
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
+    "github.com/gogf/gf/example/rpc/grpcx/balancer/controller"
+)
+
+func main() {
+    s := grpcx.Server.New()
+    controller.Register(s)
+    s.Run()
+}
+```
+
+`client.go`
+
+```go
+package main
+
+import (
+    "context"
+
+    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
+    "github.com/gogf/gf/example/rpc/grpcx/balancer/protobuf"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+    var (
+        ctx    context.Context
+        conn   = grpcx.Client.MustNewGrpcClientConn("demo", grpcx.Balancer.WithRandom())
+        client = protobuf.NewGreeterClient(conn)
+    )
+    for i := 0; i < 10; i++ {
+        ctx = gctx.New()
+        res, err := client.SayHello(ctx, &protobuf.HelloRequest{Name: "World"})
+        if err != nil {
+            g.Log().Error(ctx, err)
+            return
+        }
+        g.Log().Debug(ctx, "Response:", res.Message)
+    }
+}
+```
+
+其中的 `grpcx.Balancer.WithRandom()` 表示使用随机请求策略，每次请求将随机选择一个可用的服务实例。启动两个 `server.go` 服务端，然后运行 `client.go` 客户端，查看服务端的请求日志：
+
+`server1` 终端输出：
+
+```bash
+$ go run server.go
+2023-03-15 19:50:44.801 [DEBU] set default registry using file registry as no custom registry set
+2023-03-15 19:50:44.802 [DEBU] service register: &{Head: Deployment: Namespace: Name:demo Version: Endpoints:10.35.12.81:53962 Metadata:map[protocol:grpc]}
+2023-03-15 19:50:44.802 [INFO] pid[89290]: grpc server started listening on [:53962]
+2023-03-15 19:50:57.282 {7025612f6d954c17c5f335051bf10899} /protobuf.Greeter/SayHello, 0.003ms, name:"World", message:"Hello World"
+2023-03-15 19:50:57.283 {60567c2f6d954c17c7f335052ce05185} /protobuf.Greeter/SayHello, 0.002ms, name:"World", message:"Hello World"
+2023-03-15 19:50:57.285 {f8d09b2f6d954c17ccf33505dff1a4ea} /protobuf.Greeter/SayHello, 0.002ms, name:"World", message:"Hello World"
+2023-03-15 19:50:57.287 {f0fab02f6d954c17cdf33505438b2c80} /protobuf.Greeter/SayHello, 0.001ms, name:"World", message:"Hello World"
+```
+
+`server2` 终端输出：
+
+```bash
+$ go run server.go
+2023-03-15 19:50:51.720 [DEBU] set default registry using file registry as no custom registry set
+2023-03-15 19:50:51.721 [DEBU] service register: &{Head: Deployment: Namespace: Name:demo Version: Endpoints:10.35.12.81:53973 Metadata:map[protocol:grpc]}
+2023-03-15 19:50:51.722 [INFO] pid[89351]: grpc server started listening on [:53973]
+2023-03-15 19:50:57.280 {b89a0d2f6d954c17c4f33505a046817c} /protobuf.Greeter/SayHello, 0.002ms, name:"World", message:"Hello World"
+2023-03-15 19:50:57.282 {28bf732f6d954c17c6f33505adedff5f} /protobuf.Greeter/SayHello, 0.002ms, name:"World", message:"Hello World"
+2023-03-15 19:50:57.283 {9876832f6d954c17c8f3350580ed535b} /protobuf.Greeter/SayHello, 0.002ms, name:"World", message:"Hello World"
+2023-03-15 19:50:57.284 {684e8b2f6d954c17c9f33505d56e4b05} /protobuf.Greeter/SayHello, 0.001ms, name:"World", message:"Hello World"
+2023-03-15 19:50:57.284 {c045912f6d954c17caf3350599006197} /protobuf.Greeter/SayHello, 0.001ms, name:"World", message:"Hello World"
+2023-03-15 19:50:57.284 {500a972f6d954c17cbf33505252b0e01} /protobuf.Greeter/SayHello, 0.001ms, name:"World", message:"Hello World"
+```
+
+客户端终端输出：
+
+```bash
+$ go run client.go
+2023-03-15 19:50:57.278 [DEBU] client conn updated with addresses [{"Addr":"10.35.12.81:53962","ServerName":"demo","Attributes":{},"BalancerAttributes":null,"Type":0,"Metadata":null},{"Addr":"10.35.12.81:53973","ServerName":"demo","Attributes":{},"BalancerAttributes":null,"Type":0,"Metadata":null}]
+2023-03-15 19:50:57.281 [DEBU] {b89a0d2f6d954c17c4f33505a046817c} Response: Hello World
+2023-03-15 19:50:57.282 [DEBU] {7025612f6d954c17c5f335051bf10899} Response: Hello World
+2023-03-15 19:50:57.282 [DEBU] {28bf732f6d954c17c6f33505adedff5f} Response: Hello World
+2023-03-15 19:50:57.283 [DEBU] {60567c2f6d954c17c7f335052ce05185} Response: Hello World
+2023-03-15 19:50:57.283 [DEBU] {9876832f6d954c17c8f3350580ed535b} Response: Hello World
+2023-03-15 19:50:57.284 [DEBU] {684e8b2f6d954c17c9f33505d56e4b05} Response: Hello World
+2023-03-15 19:50:57.284 [DEBU] {c045912f6d954c17caf3350599006197} Response: Hello World
+2023-03-15 19:50:57.285 [DEBU] {500a972f6d954c17cbf33505252b0e01} Response: Hello World
+2023-03-15 19:50:57.286 [DEBU] {f8d09b2f6d954c17ccf33505dff1a4ea} Response: Hello World
+2023-03-15 19:50:57.287 [DEBU] {f0fab02f6d954c17cdf33505438b2c80} Response: Hello World
+```
+
+================================================================================
+TITLE: 微服务开发
+URL: https://goframe.org/docs/micro-service
+MARKDOWN: https://goframe.org/docs/micro-service.md
+CATEGORY: 微服务开发
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, 微服务, HTTP协议, gRPC协议, 组件化, 服务发现, 注册组件, 链路跟踪, protobuf, 开发教程, gsvc, grpcx
+================================================================================
+
+## 基本介绍
+
+`GoFrame` 框架从 `v2.4` 版本开始全面支持微服务模式开发，提供了常用的微服务组件、开发工具和开发教程，帮助开发团队快速实现微服务架构转型。
+
+## 简单示例
+
+`GoFrame` 的微服务组件采用低耦合和通用化设计，组件化的使用方式支持大部分的微服务通信协议。在官方文档中，我们以 `HTTP` 和 `gRPC` 协议为示例，介绍微服务的开发以及组件工具的使用。由于 `HTTP Web` 开发已经有比较丰富完善的独立章节介绍，因此微服务章节主要以 `gRPC` 为例进行讲解。
+
+### `HTTP` 微服务示例
+
+[https://github.com/gogf/gf/tree/master/example/registry/file](https://github.com/gogf/gf/tree/master/example/registry/file)
+
+#### `server.go`
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/registry/file/v2"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/ghttp"
+    "github.com/gogf/gf/v2/net/gsvc"
+    "github.com/gogf/gf/v2/os/gfile"
+)
+
+func main() {
+    gsvc.SetRegistry(file.New(gfile.Temp("gsvc")))
+
+    s := g.Server(`hello.svc`)
+    s.BindHandler("/", func(r *ghttp.Request) {
+        g.Log().Info(r.Context(), `request received`)
+        r.Response.Write(`Hello world`)
+    })
+    s.Run()
+}
+```
+
+可以看到，一个 `HTTP` 微服务端和普通的 `Web Server` 基本一致，但是顶部多了一行代码：
+
+```go
+gsvc.SetRegistry(file.New(gfile.Temp("gsvc")))
+```
+
+这行代码用于启用并配置当前服务使用的服务注册发现组件。在该示例中使用的 `file.New(gfile.Temp("gsvc"))` 是基于本地文件系统的服务注册发现组件，其中的 `gfile.Temp("gsvc")` 指定了存放服务信息文件的路径。例如在 `Linux`/ `MacOS` 系统下，该路径指向 `/tmp/gsvc` 目录。
+
+:::warning
+基于文件系统的注册发现组件仅适用于本地开发和测试，不支持跨节点通信。
+:::
+
+在生产环境中，我们需要使用分布式的服务注册发现组件，例如 `etcd`、 `polaris`、 `zookeeper` 等。框架的社区组件库中已经提供了这些常用服务注册发现组件的实现。
+
+在该示例中，我们为 `Server` 设置了名称 `hello.svc`，这是该服务在微服务架构中的唯一标识。服务名称用于服务间的识别和通信，是微服务治理的基础。当启用服务注册组件后， `HTTP Server` 在运行时会自动将自己的访问地址（IP和端口）注册到服务注册中心，使得其他服务能够通过服务名称发现并访问该服务。
+
+#### `client.go`
+
+```go
+package main
+
+import (
+    "time"
+
+    "github.com/gogf/gf/contrib/registry/file/v2"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/net/gsvc"
+    "github.com/gogf/gf/v2/os/gctx"
+    "github.com/gogf/gf/v2/os/gfile"
+)
+
+func main() {
+    gsvc.SetRegistry(file.New(gfile.Temp("gsvc")))
+
+    client := g.Client()
+    for i := 0; i < 10; i++ {
+        ctx := gctx.New()
+        res, err := client.Get(ctx, `http://hello.svc/`)
+        if err != nil {
+            panic(err)
+        }
+        g.Log().Debug(ctx, res.ReadAllString())
+        res.Close()
+        time.Sleep(time.Second)
+    }
+}
+```
+
+客户端通过 `g.Client()` 创建一个 `HTTP Client` 对象，并通过 `http://hello.svc/` 地址访问服务端。其中的 `hello.svc` 是之前服务端绑定的微服务名称。当客户端使用微服务名称进行访问时，服务注册发现组件会自动在底层进行服务发现，查询该服务名称对应的实际服务地址，然后建立连接进行通信。
+
+#### 执行结果
+
+先执行 `server.go` 启动服务端，然后再执行 `client.go` 通过服务名称请求服务。
+
+执行后，客户端输出：
+
+```bash
+$ go run client.go
+2023-03-14 20:22:10.006 [DEBU] {8054f3a48c484c1760fb416bb3df20a4} Hello world
+2023-03-14 20:22:11.007 [DEBU] {6831cae08c484c1761fb416b9d4df851} Hello world
+2023-03-14 20:22:12.008 [DEBU] {9035761c8d484c1762fb416b1e648b81} Hello world
+2023-03-14 20:22:13.011 [DEBU] {a05a32588d484c1763fb416bc19ff667} Hello world
+2023-03-14 20:22:14.012 [DEBU] {40fdea938d484c1764fb416b8459fc43} Hello world
+2023-03-14 20:22:15.014 [DEBU] {686c9acf8d484c1765fb416b3697d369} Hello world
+2023-03-14 20:22:16.015 [DEBU] {906a470b8e484c1766fb416b85b9867e} Hello world
+2023-03-14 20:22:17.017 [DEBU] {28c7fd468e484c1767fb416b86e5557f} Hello world
+2023-03-14 20:22:18.018 [DEBU] {90d2ad828e484c1768fb416bfcde738f} Hello world
+2023-03-14 20:22:19.019 [DEBU] {d05559be8e484c1769fb416baad06f23} Hello world
+```
+
+服务端输出：
+
+```bash
+$ go run server.go
+2023-03-14 20:20:06.364 [INFO] pid[96421]: http server started listening on [:61589]
+2023-03-14 20:20:06.364 [INFO] openapi specification is disabled
+2023-03-14 20:20:06.364 [DEBU] service register: &{Head: Deployment: Namespace: Name:hello.svc Version: Endpoints:10.35.12.81:61589 Metadata:map[insecure:true protocol:http]}
+
+   SERVER   | DOMAIN  | ADDRESS | METHOD | ROUTE |                             HANDLER                             |    MIDDLEWARE
+------------|---------|---------|--------|-------|-----------------------------------------------------------------|--------------------
+  hello.svc | default | :61589  | ALL    | /     | main.main.func1                                                 |
+------------|---------|---------|--------|-------|-----------------------------------------------------------------|--------------------
+  hello.svc | default | :61589  | ALL    | /*    | github.com/gogf/gf/v2/net/ghttp.internalMiddlewareServerTracing | GLOBAL MIDDLEWARE
+------------|---------|---------|--------|-------|-----------------------------------------------------------------|--------------------
+
+2023-03-14 20:22:10.006 [INFO] {8054f3a48c484c1760fb416bb3df20a4} request received
+2023-03-14 20:22:11.007 [INFO] {6831cae08c484c1761fb416b9d4df851} request received
+2023-03-14 20:22:12.008 [INFO] {9035761c8d484c1762fb416b1e648b81} request received
+2023-03-14 20:22:13.010 [INFO] {a05a32588d484c1763fb416bc19ff667} request received
+2023-03-14 20:22:14.012 [INFO] {40fdea938d484c1764fb416b8459fc43} request received
+2023-03-14 20:22:15.013 [INFO] {686c9acf8d484c1765fb416b3697d369} request received
+2023-03-14 20:22:16.015 [INFO] {906a470b8e484c1766fb416b85b9867e} request received
+2023-03-14 20:22:17.016 [INFO] {28c7fd468e484c1767fb416b86e5557f} request received
+2023-03-14 20:22:18.017 [INFO] {90d2ad828e484c1768fb416bfcde738f} request received
+2023-03-14 20:22:19.019 [INFO] {d05559be8e484c1769fb416baad06f23} request received
+```
+
+### `GRPC` 微服务示例
+
+[https://github.com/gogf/gf/tree/master/example/rpc/grpcx/basic](https://github.com/gogf/gf/tree/master/example/rpc/grpcx/basic)
+
+#### `helloworld.proto`
+
+`gRPC` 和 `HTTP` 协议的一个显著区别是， `gRPC` 需要通过 `protobuf` 来定义 `API` 接口和数据结构。 `Protobuf` 是一种语言无关、平台无关的可扩展序列化数据结构，相比 `JSON` 和 `XML` 更小更快，是 `gRPC` 的核心特性。
+
+```
+syntax = "proto3";
+
+package protobuf;
+
+option go_package = "github.com/gogf/gf/grpc/example/helloworld/protobuf";
+
+// The greeting service definition.
+service Greeter {
+  // Sends a greeting
+  rpc SayHello (HelloRequest) returns (HelloReply) {}
+}
+
+// The request message containing the user's name.
+message HelloRequest {
+  string name = 1;
+}
+
+// The response message containing the greetings
+message HelloReply {
+  string message = 1;
+}
+```
+
+以上 `protobuf` 文件通过以下命令执行编译（请提前安装 `protoc` 工具）：
+
+```
+gf gen pb
+```
+
+将会生成对应的 `proto go` 数据结构文件以及 `grpc` 接口文件：
+
+```
+helloworld.pb.go
+helloworld_grpc.pb.go
+```
+
+#### `controller.go`
+
+控制器用于实现 `proto` 文件中定义的接口方法。如果使用框架的标准化工程目录结构，该控制器代码文件也可以由框架的 `gf gen pb` 工具自动生成，开发者只需要填充对应方法的具体实现逻辑即可。
+
+```go
+type Controller struct {
+    protobuf.UnimplementedGreeterServer
+}
+
+func Register(s *grpcx.GrpcServer) {
+    protobuf.RegisterGreeterServer(s.Server, &Controller{})
+}
+
+// SayHello implements helloworld.GreeterServer
+func (s *Controller) SayHello(ctx context.Context, in *protobuf.HelloRequest) (*protobuf.HelloReply, error) {
+    return &protobuf.HelloReply{Message: "Hello " + in.GetName()}, nil
+}
+```
+
+#### `config.yaml`
+
+服务端配置文件，在该配置文件中指定了微服务的名称为 `demo`。微服务名称是服务间通信的唯一标识符。当未显式配置服务端的监听端口时，服务端会自动监听一个可用的本地端口。在微服务模式下，由于使用服务名称进行通信，服务端端口通常不需要显式指定，采用随机监听即可。
+
+```
+grpc:
+  name:            "demo"
+  logPath:          "./log"
+  logStdout:        true
+  errorLogEnabled:  true
+  accessLogEnabled: true
+  errorStack:       true
+```
+
+#### `server.go`
+
+`gRPC` 服务端的启动代码。当未显式指定服务端使用的服务注册发现组件时，服务端默认使用基于文件系统的注册发现组件，该组件仅适用于单机测试。其中的 `controller.Register(s)` 调用了我们通过工具生成的控制器注册方法，将具体的接口实现注册到服务端中。
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
+    "github.com/gogf/gf/example/rpc/grpcx/basic/controller"
+)
+
+func main() {
+    s := grpcx.Server.New()
+    controller.Register(s)
+    s.Run()
+}
+```
+
+#### `client.go`
+
+`gRPC` 客户端的调用代码。在创建连接时需要指定服务端服务的名称。这里的服务名称为 `demo`，对应的是上面配置文件中设置的微服务名称。当未显式指定客户端使用的服务注册发现组件时，客户端默认使用基于文件系统的注册发现组件，该组件仅适用于单机测试。
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
+    "github.com/gogf/gf/example/rpc/grpcx/basic/protobuf"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+    var (
+        ctx    = gctx.New()
+        conn   = grpcx.Client.MustNewGrpcClientConn("demo")
+        client = protobuf.NewGreeterClient(conn)
+    )
+    res, err := client.SayHello(ctx, &protobuf.HelloRequest{Name: "World"})
+    if err != nil {
+        g.Log().Error(ctx, err)
+        return
+    }
+    g.Log().Debug(ctx, "Response:", res.Message)
+}
+```
+
+#### 执行结果
+
+服务端输出：
+
+可以看到，服务端输出了一些 `DEBU` 级别的调试信息，用于显示服务注册的详细信息。由于没有显式指定服务端的监听端口，这里随机监听了本地端口 `64517`。
+
+```bash
+$ go run server.go
+2023-03-14 20:50:58.465 [DEBU] set default registry using file registry as no custom registry set
+2023-03-14 20:50:58.466 [DEBU] service register: &{Head: Deployment: Namespace: Name:demo Version: Endpoints:10.35.12.81:64517 Metadata:map[protocol:grpc]}
+2023-03-14 20:50:58.466 [INFO] pid[98982]: grpc server started listening on [:64517]
+2023-03-14 20:52:37.059 {9898c809364a4c17da79e47f3e6c3b8f} /protobuf.Greeter/SayHello, 0.003ms, name:"World", message:"Hello World"
+```
+
+客户端输出：
+
+客户端通过微服务名称访问，并成功接收到了服务端的响应。需要注意的是，客户端和服务端日志中的链路跟踪 ID（ `TraceID`）是相同的（ `9898c809364a4c17da79e47f3e6c3b8f`），这表明它们属于同一个请求链路。 `GoFrame` 框架的微服务特性默认开启了链路跟踪能力，方便开发者进行请求链的追踪和问题排查。
+
+```bash
+$ go run client.go
+2023-03-14 20:52:37.060 [DEBU] {9898c809364a4c17da79e47f3e6c3b8f} Response: Hello World
+```
+
+## 相关文档
+
+## 目录导航
+
+- [环境准备](https://goframe.org/docs/micro-service/prepare-environment.md)：介绍GoFrame微服务开发的环境准备工作，包括gRPC协议的依赖安装指南、protoc工具的配置方法、protoc-gen-go和protoc-gen-go-grpc插件的安装，以及GoFrame框架CLI工具（v2.4+版本）的准备工…
+- [工程管理](https://goframe.org/docs/micro-service/structure.md)：详细介绍GoFrame框架微服务开发的工程管理规范，包括统一的工程目录结构设计、协议文件的组织管理、接口文件的生成和存放规则。系统讲解如何使用框架内置的gf gen pbentity命令自动生成数据表对应的protobuf协议文件，以及如…
+- [脚手架模块](https://goframe.org/docs/micro-service/scaffold.md)：介绍 GoFrame 框架 grpcx 脚手架组件的完整功能，包括 Server 服务端对象的创建与维护、Client 客户端的服务名称访问、Ctx 上下文的 Incoming/Outgoing 数据传递、Balancer 负载均衡策略（…
+- [服务端配置](https://goframe.org/docs/micro-service/config.md)：详细介绍GoFrame框架gRPC服务端的配置管理方法和最佳实践。系统讲解GrpcServerConfig配置对象的各个参数含义和使用方式，包括服务名称、监听地址、日志存储目录、错误日志记录、访问日志记录等核心配置项。提供完整的YAML格…
+- [拦截器组件](https://goframe.org/docs/micro-service/interceptor.md)：详细介绍GoFrame框架中gRPC拦截器的使用方法和内置拦截器功能。讲解如何在服务端和客户端灵活配置和使用拦截器，包括使用grpcx.Server.ChainUnary添加服务端拦截器和grpcx.Client.ChainUnary添加…
+- [服务注册发现](https://goframe.org/docs/micro-service/registry-discovery.md)：全面介绍GoFrame框架微服务架构中服务注册发现组件的使用方法和实现机制。详细讲解由gsvc组件管理的服务注册发现接口定义和社区实现，包括etcd、zookeeper、polaris、consul、nacos等多种主流注册中心的集成方式…
+- [服务负载均衡](https://goframe.org/docs/micro-service/load-balance.md)：深入讲解GoFrame框架中客户端负载均衡组件gsel的使用方法和策略配置。详细介绍框架内置的四种负载均衡策略：LeastConnection（最小连接数）、Random（随机访问）、RoundRobin（轮询访问）和Weight（权重访…
+- [服务配置管理](https://goframe.org/docs/micro-service/config-service.md)：全面介绍GoFrame框架的配置管理组件及其在微服务架构中的应用。详细讲解框架的解耦化和接口化设计，支持灵活对接多种第三方配置管理中心，包括Polaris、Apollo、Nacos、Consul等主流配置中心，以及Kubernetes…
+
+================================================================================
+TITLE: 服务配置管理
+URL: https://goframe.org/docs/micro-service/config-service
+MARKDOWN: https://goframe.org/docs/micro-service/config-service.md
+CATEGORY: 微服务开发
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, 配置管理, 微服务, Polaris, Apollo, Nacos, Consul, Kubernetes, 容器编排, 配置中心, 动态配置, 远程配置
+================================================================================
+
+## 基本介绍
+
+`GoFrame` 框架提供了功能强大的配置管理组件，采用了解耦化和接口化设计，可以灵活对接各种第三方配置管理中心。配置管理组件默认提供基于本地系统文件的实现，更多的第三方配置中心实现请参考社区组件： [https://github.com/gogf/gf/tree/master/contrib/config](https://github.com/gogf/gf/tree/master/contrib/config)
+
+社区组件提供了常用的多种配置中心实现，例如 `Polaris`、 `Apollo`、 `Nacos`、 `Consul` 以及容器编排的 `Kubernetes ConfigMap`。
+
+## 组件启用
+
+配置管理组件的启用采用了包初始化的方式。由于配置管理功能比较底层，需要保证社区组件包在 `main` 包的最顶部引入，确保配置组件在其他组件之前初始化。我们这里以 `Polaris` 为例，社区组件的使用说明： [https://github.com/gogf/gf/tree/master/contrib/config/polaris](https://github.com/gogf/gf/tree/master/contrib/config/polaris)
+
+需要提供一个独立的引入包，例如 `boot`：
+
+```go
+package boot
+
+import (
+    "github.com/gogf/gf/contrib/config/polaris/v2"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+func init() {
+    var (
+        ctx       = gctx.GetInitCtx()
+        namespace = "default"
+        fileGroup = "TestGroup"
+        fileName  = "config.yaml"
+        path      = "manifest/config/polaris.yaml"
+        logDir    = "/tmp/polaris/log"
+    )
+    // Create polaris Client that implements gcfg.Adapter.
+    adapter, err := polaris.New(ctx, polaris.Config{
+        Namespace: namespace,
+        FileGroup: fileGroup,
+        FileName:  fileName,
+        Path:      path,
+        LogDir:    logDir,
+        Watch:     true,
+    })
+    if err != nil {
+        g.Log().Fatalf(ctx, `%+v`, err)
+    }
+    // Change the adapter of default configuration instance.
+    g.Cfg().SetAdapter(adapter)
+}
+```
+
+其中配置参数说明：
+
+- `Namespace` 指定的是 `Polaris` 配置中的命名空间。
+- `FileGroup` 指定的是 `Polaris` 中的文件分组。
+- `FileName` 指定的是需要读取的 `Polaris` 中的配置文件名称。
+- `Path` 指定的是 `Polaris` 服务端配置文件路径，包括 Polaris 的链接地址、监听地址、组件输出日志路径等。
+
+`Polaris` 的服务端配置文件内容如下：
+
+```yaml
+global:
+  serverConnector:
+    addresses:
+      - 127.0.0.1:8091
+config:
+  configConnector:
+    addresses:
+      - 127.0.0.1:8093
+consumer:
+  localCache:
+    persistDir: "/tmp/polaris/backup"
+```
+
+随后在 `main.go` 顶部引入 `boot` 包，保证该包的引入在所有组件的最前面：
+
+```go
+package main
+
+import (
+    _ "github.com/gogf/gf/example/config/polaris/boot"
+
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+    var ctx = gctx.GetInitCtx()
+
+    // Available checks.
+    g.Dump(g.Cfg().Available(ctx))
+
+    // All key-value configurations.
+    g.Dump(g.Cfg().Data(ctx))
+
+    // Retrieve certain value by key.
+    g.Dump(g.Cfg().MustGet(ctx, "server.address"))
+}
+```
+
+注意其中顶部 `import` 的引入语句：
+
+```
+_ "github.com/gogf/gf/example/config/polaris/boot"
+```
+
+## 常用组件
+
+| 组件名称 | 文档说明 | 备注 |
+| --- | --- | --- |
+| `file` | 框架内置 | 默认实现 |
+| `apollo` | [https://github.com/gogf/gf/tree/master/contrib/config/apollo](https://github.com/gogf/gf/tree/master/contrib/config/apollo) |  |
+| `kubecm` | [https://github.com/gogf/gf/tree/master/contrib/config/kubecm](https://github.com/gogf/gf/tree/master/contrib/config/kubecm) | 常用于容器部署环境 |
+| `nacos` | [https://github.com/gogf/gf/tree/master/contrib/config/nacos](https://github.com/gogf/gf/tree/master/contrib/config/nacos) |  |
+| `polaris` | [https://github.com/gogf/gf/tree/master/contrib/config/polaris](https://github.com/gogf/gf/tree/master/contrib/config/polaris) |  |
+| `consul` | [https://github.com/gogf/gf/tree/master/contrib/config/consul](https://github.com/gogf/gf/tree/master/contrib/config/consul) |  |
+
+更多组件，请参考： [https://github.com/gogf/gf/tree/master/contrib/config](https://github.com/gogf/gf/tree/master/contrib/config)
+
+## 使用示例
+
+[https://github.com/gogf/gf/tree/master/example/config/polaris](https://github.com/gogf/gf/tree/master/example/config/polaris)
+
+### 运行 `polaris`
+
+```bash
+docker run -d --name polaris -p 8080:8080 -p 8090:8090 -p 8091:8091 -p 8093:8093 loads/polaris-server-standalone:1.11.2
+```
+
+### 运行示例
+
+```bash
+$ go run main.go
+true
+{}
+"failed to update local value: config file is empty"
+panic: failed to update local value: config file is empty
+
+goroutine 1 [running]:
+github.com/gogf/gf/v2/os/gcfg.(*Config).MustGet(0x0?, {0x1c1c4f8?, 0xc0000c2000?}, {0x1ac11ad?, 0x0?}, {0x0?, 0xc000002340?, 0xc000064738?})
+        /Users/john/Workspace/gogf/gf/os/gcfg/gcfg.go:167 +0x5e
+main.main()
+        /Users/john/Workspace/gogf/gf/example/config/polaris/main.go:20 +0x1b8
+```
+
+可以看到最后的 `MustGet` 方法执行报错，这是因为 `Polaris` 配置中心里并没有指定的命名空间、配置分组以及配置文件。即使查询不到任何数据，但由于涉及到配置问题因此返回了错误。由于这里使用的是 `Must*` 方法，在执行返回错误时将会直接 `panic` 而不是返回错误。
+
+那么我们进入 `polaris` 的后台添加一些测试数据再试试。
+
+### 添加测试数据
+
+进入 [http://127.0.0.1:8080/#/login](http://127.0.0.1:8080/#/login) 默认账号 `polaris` 密码 `polaris`
+
+![](https://goframe.org/markdown/b6aa368b0594187558a778aa54a428a2.png)
+
+![](https://goframe.org/markdown/acaecb43af69ec5f149e1fbe8f74dc4b.png)
+
+### 再次运行示例
+
+```bash
+$ go run main.go
+true
+{
+    "server": {
+        "openapiPath": "/api.json",
+        "swaggerPath": "/swagger",
+        "address":     ":8199",
+    },
+}
+<nil>
+":8199"
+```
+
+可以看到已经正确查询到了 `Polaris` 配置中心中的配置数据。
