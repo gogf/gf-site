@@ -3,13 +3,13 @@ slug: '/docs/cli/doc'
 title: 'Docs Download'
 sidebar_position: 10
 hide_title: true
-keywords: [GoFrame, gf command line, documentation download, gf doc, offline docs, local documentation server, mirror acceleration, resumable download, CLI tool, GoFrame documentation]
-description: "Download the official GoFrame documentation from pages.goframe.org with gf doc and serve it locally for offline reading. Supports Chinese, English and bilingual docs, the latest and archived versions, a per-language lite archive and a full archive. The command runs an interactive wizard for version and download source selection, probes GitHub and built-in mirrors for connectivity, reuses downloaded copies and resumes interrupted transfers."
+keywords: [GoFrame, gf command line, documentation download, gf doc, offline docs, local documentation server, mirror acceleration, CLI tool, GoFrame documentation]
+description: "Download the official GoFrame documentation from pages.goframe.org with gf doc and serve it locally for offline reading. Supports Chinese, English and bilingual docs, the latest and archived versions, a per-language lite archive and a full archive. The command runs an interactive wizard for version and download source selection, probes GitHub and built-in mirrors for connectivity, reuses downloaded copies and can download a corrupted archive again."
 ---
 
 `gf doc` downloads the official documentation from [pages.goframe.org](https://pages.goframe.org/) to the local disk and starts a local `HTTP` server, which is handy for offline reading and for networks where the site is hard to reach.
 
-The command ships with an interactive wizard: choose a language, a documentation version, an edition (`lite`/`full`) and a reachable download source, then it downloads the archive and serves it on `127.0.0.1`. Downloaded copies are reused and interrupted transfers resume, so repeated runs are fast and slow networks still work.
+The command ships with an interactive wizard: choose a language, a documentation version, an edition (`lite`/`full`) and a reachable download source, then it downloads the archive and serves it on `127.0.0.1`. Downloaded copies are reused, so repeated runs are fast; download and extraction failures are reported clearly, and a corrupted archive can be downloaded again.
 
 :::info
 This command is not part of a released `gf` binary yet; build the tool from the latest source. See [Tool Installation](工具安装-install.md) for details.
@@ -132,7 +132,7 @@ Each probe sends `HEAD` (falling back to `GET` when a mirror rejects `HEAD`) aga
 
 Outside the wizard there is no probing: pass `--proxy https://ghfast.top/` to download through a specific mirror, or `--source https://example.com/docs.zip` to download from an arbitrary absolute `http(s)` URL. The two options are mutually exclusive, and `--source` cannot be used with `--list`.
 
-## Cache and Resumable Downloads
+## Cache and Downloads
 
 The cache root is `<path>/docs`, defaulting to `<system temp>/goframe/docs`:
 
@@ -151,11 +151,7 @@ The cache root is `<path>/docs`, defaulting to `<system temp>/goframe/docs`:
 
 Before any network request the command looks for an extracted `index.html` under the cache and reuses it, so repeated runs start the server immediately. `--update` deletes only the selected archive (for the full edition, its archive and directory) and downloads it again; `--clean` deletes the whole cache root.
 
-Downloads are written to `<archive>.part`, with the response `ETag` or `Last-Modified` stored in `<archive>.part.meta`, and later runs resume with `Range` and `If-Range`:
-
-- `416 Range Not Satisfiable`, or a `200` answer to a ranged request, restarts the download from zero.
-- `206 Partial Content` is validated against `Content-Range`; a mismatch restarts the download.
-- A `.part` file without its metadata is discarded and downloaded again.
+Downloads are written to `<archive>.part` and renamed to `<archive>.zip` only after the transfer completes, so a partial transfer is never extracted as a complete archive. Interrupted downloads are not resumed; running the command again starts over.
 
 On a terminal the progress is drawn with an interactive progress bar; when output is redirected the command prints a progress line every 5 seconds or 10 percent instead.
 

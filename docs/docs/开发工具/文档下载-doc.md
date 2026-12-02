@@ -3,13 +3,13 @@ slug: '/docs/cli/doc'
 title: '文档下载-doc'
 sidebar_position: 10
 hide_title: true
-keywords: [GoFrame,gf命令行,文档下载,gf doc,离线文档,本地文档服务器,镜像加速,断点续传,CLI工具,GoFrame文档]
-description: 'GoFrame命令行工具的文档下载命令，通过gf doc将pages.goframe.org官方文档下载到本地并启动本地HTTP服务离线阅读。支持中文、英文、中英双语，支持最新版本与历史版本快照，支持lite按语言下载与full完整下载两种形态。命令内置交互向导，可选择版本与下载源，自动探测GitHub官方与多个镜像的连通性，已下载文档会被复用，中断的下载支持断点续传。'
+keywords: [GoFrame,gf命令行,文档下载,gf doc,离线文档,本地文档服务器,镜像加速,CLI工具,GoFrame文档]
+description: 'GoFrame命令行工具的文档下载命令，通过gf doc将pages.goframe.org官方文档下载到本地并启动本地HTTP服务离线阅读。支持中文、英文、中英双语，支持最新版本与历史版本快照，支持lite按语言下载与full完整下载两种形态。命令内置交互向导，可选择版本与下载源，自动探测GitHub官方与多个镜像的连通性，已下载文档会被复用，损坏的压缩包可以重新下载。'
 ---
 
 `gf doc` 会把 [pages.goframe.org](https://pages.goframe.org/) 的官方文档下载到本地，并在本机启动 `HTTP` 服务预览，适合离线阅读以及在网络受限的环境中查阅文档。
 
-命令内置交互向导：选择语言、文档版本、下载形态（`lite`/`full`）以及可达的下载源，然后下载并在 `127.0.0.1` 上提供服务。已下载的文档会被直接复用，中断的下载支持断点续传，因此重复执行很快，弱网环境下也能完成。
+命令内置交互向导：选择语言、文档版本、下载形态（`lite`/`full`）以及可达的下载源，然后下载并在 `127.0.0.1` 上提供服务。已下载的文档会被直接复用，因此重复执行很快；下载与解压过程会在失败时给出明确提示，损坏的压缩包可以重新下载。
 
 :::info
 该命令尚未包含在正式发布的 `gf` 工具中，需使用最新源码构建的 `gf` 工具。安装方式请参考 [工具安装](工具安装-install.md)。
@@ -132,7 +132,7 @@ both      -        gh-pages                 full     ~1.7 GB
 
 向导之外不会做探测：需要走某个镜像时用 `--proxy https://ghfast.top/`，需要完全自定义地址时用 `--source https://example.com/docs.zip`（必须是绝对 `http(s)` 地址）。两者互斥，且 `--source` 不能与 `--list` 同时使用。
 
-## 缓存与断点续传
+## 缓存与下载
 
 缓存根目录是 `<path>/docs`，默认为 `<系统临时目录>/goframe/docs`：
 
@@ -151,11 +151,7 @@ both      -        gh-pages                 full     ~1.7 GB
 
 命令在发起任何网络请求之前，会检查缓存中是否已有解压完成的 `index.html`，命中则直接复用，因此重复执行会立即启动服务。`--update` 只删除当前选中的压缩包（`full` 形态则删除其压缩包和目录）后重新下载；`--clean` 删除整个缓存根目录。
 
-下载写入 `<archive>.part`，同时把响应的 `ETag` 或 `Last-Modified` 存入 `<archive>.part.meta`，后续运行通过 `Range` 与 `If-Range` 续传：
-
-- 返回 `416 Range Not Satisfiable`，或对带 `Range` 的请求返回 `200`，则从零重新下载。
-- 返回 `206 Partial Content` 时会校验 `Content-Range`，不匹配则重新下载。
-- 只有 `.part` 文件而缺少元数据时，丢弃该文件重新下载。
+下载先写入 `<archive>.part`，传输完成后才重命名为 `<archive>.zip`，因此中途失败的传输不会被当作完整压缩包解压。中断的下载不会续传，重新执行命令会从头下载。
 
 终端中会显示交互式进度条；输出被重定向时，改为每 5 秒或每 10% 打印一行进度。
 
