@@ -41,3 +41,11 @@ dev:
 
 stop:
 	@DEV_PORT=$(DEV_PORT) bash scripts/dev-server.sh stop
+
+# Foreground docs server for local preview. Ctrl+C stops it.
+# Usage: make run [LOCALE=zh-Hans|en] [DEV_PORT=3001]
+LOCALE ?= zh-Hans
+.PHONY: run
+run:
+	@echo "docs: http://localhost:$(DEV_PORT) (locale $(LOCALE))"
+	NODE_OPTIONS=--max-old-space-size=8192 yarn docusaurus start --locale $(LOCALE) --port $(DEV_PORT) --no-open
