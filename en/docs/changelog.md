@@ -6,10 +6,20 @@ locale: "en"
 version: "2.10.x(Latest)"
 section: "Documentation"
 category: "Documentation"
-description: "- 12-03 14 move v2.10 release notes into v2.10.x section"
+description: "- 12-07 11 add v2.10.7 release notes (#339)"
 ---
 
 # Docs Changelog
+
+- [12-07 11:37](https://github.com/gogf/gf-site/commit/9fcd3eaa89ee8c1680b78e5b02bfe0a9ec8ab0a9) - [码到功成] - docs(release): add v2.10.7 release notes (#339)
+    - [v2.10.0 2026-01-28](https://goframe.org/en/release/v2.10.0)
+    - [v2.10.1 2026-05-14](https://goframe.org/en/release/v2.10.1)
+    - [v2.10.2 2026-05-14](https://goframe.org/en/release/v2.10.2)
+    - [v2.10.3 2026-08-26](https://goframe.org/en/release/v2.10.3)
+    - [v2.10.4 2026-10-28](https://goframe.org/en/release/v2.10.4)
+    - [v2.10.5 2026-11-20](https://goframe.org/en/release/v2.10.5)
+    - [v2.10.6 2026-11-27](https://goframe.org/en/release/v2.10.6)
+    - [v2.10.7 2026-12-07](https://goframe.org/en/release/v2.10.7)
 
 - [12-03 14:46](https://github.com/gogf/gf-site/commit/f2072531f62dbc5e2304bdf7883c4654233c9735) - [hailaz] - docs: move v2.10 release notes into v2.10.x section
     - [v2.10.0 2026-01-28](https://goframe.org/en/release/v2.10.0)
@@ -89,6 +99,3 @@ description: "- 12-03 14 move v2.10 release notes into v2.10.x section"
 - [12-19 00:15](https://github.com/gogf/gf-site/commit/42be19e40f8edd1728d18f87ca6691cd1f8db989) - [hailaz] - feat: 添加 GoFrame MCP HTTP 和 SSE 示例文档 (#289)
 
 - [12-11 08:57](https://github.com/gogf/gf-site/commit/06cef87106402233fd8c1d769a580bc38b902b04) - [hailaz] - Update NPM configuration, README, and add Go 1.25 release notes (#286)
-
-- [12-09 14:26](https://github.com/gogf/gf-site/commit/b4d5cb42f317f13599e451e53a587ae5a7ded522) - [hailaz] - fix: 更新版本文件，移除旧版本信息并修复视频链接
-    - [v2.1 2022-06-22](https://goframe.org/en/release/v2.1.0)

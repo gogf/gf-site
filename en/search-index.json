@@ -75,7 +75,7 @@
         "description": "GoFrame architecture & engineering design, gf CLI codegen/build tools (gen dao/service/ctrl/pb), deployment, environment setup, and FAQ",
         "url": "https://goframe.org/en/llms/design-cli-and-ops.txt",
         "docCount": 48,
-        "bytes": 296549
+        "bytes": 297007
       },
       {
         "id": "examples",
@@ -90,12 +90,12 @@
         "title": "Tutorials, Community Articles & Release Notes",
         "description": "StarBook & ProximaBook hands-on tutorials, community engineering articles, and GoFrame / Go release notes",
         "url": "https://goframe.org/en/llms/tutorials-and-community.txt",
-        "docCount": 144,
-        "bytes": 923839
+        "docCount": 145,
+        "bytes": 932794
       }
     ],
-    "generatedAt": "2026-12-07T03:16:40.567Z",
-    "totalDocuments": 734
+    "generatedAt": "2026-12-07T04:13:35.977Z",
+    "totalDocuments": 735
   },
   "documents": [
     {
@@ -5216,7 +5216,7 @@
       "locale": "en",
       "version": "2.10.x(Latest)",
       "title": "Docs Changelog",
-      "description": "- 12-03 14 move v2.10 release notes into v2.10.x section",
+      "description": "- 12-07 11 add v2.10.7 release notes (#339)",
       "url": "https://goframe.org/en/docs/changelog",
       "markdownUrl": "https://goframe.org/en/docs/changelog.md",
       "section": "Documentation",
@@ -5228,8 +5228,8 @@
       "headings": [],
       "publishedAt": null,
       "updatedAt": null,
-      "charCount": 6394,
-      "estimatedTokens": 1651,
+      "charCount": 6886,
+      "estimatedTokens": 1767,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -44714,6 +44714,179 @@
       "isCategoryIndex": false
     },
     {
+      "id": "release/v2.10.7",
+      "slug": "/release/v2.10.7",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "v2.10.7 2026-12-07",
+      "description": "GoFrame v2.10.7 release notes, rewriting gf doc as an interactive download wizard and adding an http.router attribute to the request duration metric, fixing ghttp response header leakage and X-Url-Path spoofing, gclient certificate verification, concurrent empty session reads in gsession, gdb instance cache and slice conversion, gstr number formatting, plus several performance improvements and refactors.",
+      "url": "https://goframe.org/en/release/v2.10.7",
+      "markdownUrl": "https://goframe.org/en/release/v2.10.7.md",
+      "section": "Release Notes",
+      "categoryPath": [
+        "Release Notes",
+        "v2.10.x"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "v2.10.7",
+        "Version Release",
+        "cmd/gf",
+        "gf doc",
+        "ghttp",
+        "Metrics",
+        "gclient",
+        "gdb",
+        "gsession",
+        "gstr",
+        "gconv",
+        "Bug Fixes",
+        "Security",
+        "Performance",
+        "Refactor"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "goframe-v2107-release-gf-doc-rewritten-as-an-interactive-download-wizard-an-httprouter-attribute-for-the-request-duration-metric-and-fixes-in-ghttp-gsession-gstr",
+          "text": "GoFrame v2.10.7 Release: gf doc Rewritten as an Interactive Download Wizard, an http.router Attribute for the Request Duration Metric, and Fixes in ghttp, gsession, gstr"
+        },
+        {
+          "level": 2,
+          "id": "new-features",
+          "text": "New Features"
+        },
+        {
+          "level": 3,
+          "id": "cli-tool-cmdgf",
+          "text": "CLI Tool cmd/gf"
+        },
+        {
+          "level": 3,
+          "id": "http-server-netghttp",
+          "text": "HTTP Server net/ghttp"
+        },
+        {
+          "level": 2,
+          "id": "bug-fixes",
+          "text": "Bug Fixes"
+        },
+        {
+          "level": 3,
+          "id": "http-server-netghttp-1",
+          "text": "HTTP Server net/ghttp"
+        },
+        {
+          "level": 3,
+          "id": "http-client-netgclient",
+          "text": "HTTP Client net/gclient"
+        },
+        {
+          "level": 3,
+          "id": "service-registry-netgsvc-contribrpcgrpcx",
+          "text": "Service Registry net/gsvc, contrib/rpc/grpcx"
+        },
+        {
+          "level": 3,
+          "id": "orm-databasegdb",
+          "text": "ORM database/gdb"
+        },
+        {
+          "level": 3,
+          "id": "database-drivers-contribdrivers",
+          "text": "Database Drivers contrib/drivers"
+        },
+        {
+          "level": 3,
+          "id": "session-osgsession",
+          "text": "Session os/gsession"
+        },
+        {
+          "level": 3,
+          "id": "containers-containergarray-containergmap-containergset",
+          "text": "Containers container/garray, container/gmap, container/gset"
+        },
+        {
+          "level": 3,
+          "id": "crypto-crypto",
+          "text": "Crypto crypto"
+        },
+        {
+          "level": 3,
+          "id": "encoding-encodingghtml",
+          "text": "Encoding encoding/ghtml"
+        },
+        {
+          "level": 3,
+          "id": "cron-osgcron",
+          "text": "Cron os/gcron"
+        },
+        {
+          "level": 3,
+          "id": "time-osgtime",
+          "text": "Time os/gtime"
+        },
+        {
+          "level": 3,
+          "id": "string-and-regex-textgstr-textgregex",
+          "text": "String and Regex text/gstr, text/gregex"
+        },
+        {
+          "level": 3,
+          "id": "type-conversion-utilgconv",
+          "text": "Type Conversion util/gconv"
+        },
+        {
+          "level": 3,
+          "id": "redis-contribnosqlredis",
+          "text": "Redis contrib/nosql/redis"
+        },
+        {
+          "level": 3,
+          "id": "code-generation-cmdgf",
+          "text": "Code Generation cmd/gf"
+        },
+        {
+          "level": 2,
+          "id": "performance",
+          "text": "Performance"
+        },
+        {
+          "level": 2,
+          "id": "refactor",
+          "text": "Refactor"
+        },
+        {
+          "level": 2,
+          "id": "documentation",
+          "text": "Documentation"
+        },
+        {
+          "level": 2,
+          "id": "ci-and-dependencies",
+          "text": "CI and Dependencies"
+        },
+        {
+          "level": 2,
+          "id": "new-contributors",
+          "text": "New Contributors"
+        },
+        {
+          "level": 2,
+          "id": "upgrade",
+          "text": "Upgrade"
+        }
+      ],
+      "publishedAt": "2026-12-07",
+      "updatedAt": "2026-12-07",
+      "charCount": 8434,
+      "estimatedTokens": 2118,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
       "id": "release/v2.10.6",
       "slug": "/release/v2.10.6",
       "type": "doc",
@@ -44880,7 +45053,7 @@
         }
       ],
       "publishedAt": "2026-12-01",
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-07",
       "charCount": 9380,
       "estimatedTokens": 2348,
       "hasMermaid": false,
@@ -44995,7 +45168,7 @@
         }
       ],
       "publishedAt": "2026-11-20",
-      "updatedAt": "2026-11-20",
+      "updatedAt": "2026-12-07",
       "charCount": 7526,
       "estimatedTokens": 1893,
       "hasMermaid": false,
@@ -45109,7 +45282,7 @@
         }
       ],
       "publishedAt": "2026-11-20",
-      "updatedAt": "2026-11-20",
+      "updatedAt": "2026-12-07",
       "charCount": 9898,
       "estimatedTokens": 2507,
       "hasMermaid": false,
@@ -45260,7 +45433,7 @@
         }
       ],
       "publishedAt": "2026-11-20",
-      "updatedAt": "2026-11-20",
+      "updatedAt": "2026-12-07",
       "charCount": 6113,
       "estimatedTokens": 1489,
       "hasMermaid": false,
@@ -45313,7 +45486,7 @@
         }
       ],
       "publishedAt": "2026-11-20",
-      "updatedAt": "2026-11-20",
+      "updatedAt": "2026-12-07",
       "charCount": 1083,
       "estimatedTokens": 270,
       "hasMermaid": false,
@@ -45421,7 +45594,7 @@
         }
       ],
       "publishedAt": "2026-11-20",
-      "updatedAt": "2026-11-20",
+      "updatedAt": "2026-12-07",
       "charCount": 5901,
       "estimatedTokens": 1485,
       "hasMermaid": false,
@@ -45493,7 +45666,7 @@
         }
       ],
       "publishedAt": "2026-01-27",
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-07",
       "charCount": 19620,
       "estimatedTokens": 4841,
       "hasMermaid": false,
