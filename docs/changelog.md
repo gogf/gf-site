@@ -6,10 +6,19 @@ locale: "en"
 version: "2.10.x(Latest)"
 section: "Documentation"
 category: "Documentation"
-description: "- 12-01 14 add v2.10.6 release notes (#335)"
+description: "- 12-03 14 move v2.10 release notes into v2.10.x section"
 ---
 
 # Docs Changelog
+
+- [12-03 14:46](https://github.com/gogf/gf-site/commit/f2072531f62dbc5e2304bdf7883c4654233c9735) - [hailaz] - docs: move v2.10 release notes into v2.10.x section
+    - [v2.10.0 2026-01-28](https://goframe.org/en/release/v2.10.0)
+
+- [12-02 10:51](https://github.com/gogf/gf-site/commit/acef302ecd67e9e85dc2fd5bd6abc92204627a90) - [hailaz] - docs: drop resumable download from gf doc documentation
+    - [Docs Download](https://goframe.org/en/docs/cli/doc)
+
+- [12-01 18:23](https://github.com/gogf/gf-site/commit/e8ca7d4d432c41365b31731a1263fedd034e6244) - [hailaz] - docs: add gf doc command documentation
+    - [Docs Download](https://goframe.org/en/docs/cli/doc)
 
 - [12-01 14:52](https://github.com/gogf/gf-site/commit/d40e6eb2792888e46b90a4ba7825fe94e6922c3b) - [码到功成] - docs: add v2.10.6 release notes (#335)
     - [v2.10.6 2026-11-27](https://goframe.org/en/release/v2.10.6)
@@ -51,7 +60,6 @@ description: "- 12-01 14 add v2.10.6 release notes (#335)"
     - [Concurrency-Safe Ring-gring](https://goframe.org/en/docs/components/container-gring)
     - [Concurrency-Safe Ring-Basic Usage](https://goframe.org/en/docs/components/container-gring-example)
     - [Concurrency-Safe Ring-Methods](https://goframe.org/en/docs/components/container-gring-funcs)
-    - [v2.10 2026-01-28](https://goframe.org/en/release/v2.10.0)
 
 - [01-26 17:24](https://github.com/gogf/gf-site/commit/962300efb33358fd225f37687cb789326bbe32f1) - [hailaz] - fix: Redis-使用示例.md (#299)
     - [Redis - Examples](https://goframe.org/en/docs/components/contrib-nosql-redis-example)
@@ -84,11 +92,3 @@ description: "- 12-01 14 add v2.10.6 release notes (#335)"
 
 - [12-09 14:26](https://github.com/gogf/gf-site/commit/b4d5cb42f317f13599e451e53a587ae5a7ded522) - [hailaz] - fix: 更新版本文件，移除旧版本信息并修复视频链接
     - [v2.1 2022-06-22](https://goframe.org/en/release/v2.1.0)
-
-- [12-09 13:49](https://github.com/gogf/gf-site/commit/427a6a9608a31daf4067f3a9ebe5c6e50cac6785) - [hailaz] - fix: 更新GoFrame v2.1版本视频介绍链接
-    - [v2.1 2022-06-22](https://goframe.org/en/release/v2.1.0)
-
-- [12-09 10:25](https://github.com/gogf/gf-site/commit/48303819f9d15389e1d8315bf756fd631718390f) - [hailaz] - Add release notes for Go versions 1.19 to 1.24, including major changes and enhancements
-
-- [12-02 21:54](https://github.com/gogf/gf-site/commit/a772a81048eaf4e007222d37c36259908c1ac636) - [hailaz] - docs(gen): 更新`gen dao`命令文档，添加默认值和示例 docs(gen): 增加`shardingPattern`和`genTable`参数的详细说明
-    - [Dao/Do/Entity Generating](https://goframe.org/en/docs/cli/gen-dao)
