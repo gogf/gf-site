@@ -4,7 +4,7 @@
 > 站点主页: https://goframe.org
 > 全站索引: https://goframe.org/llms.txt
 > 文档版本: 2.10.x(Latest)
-> 包含文档数: 47
+> 包含文档数: 48
 
 ================================================================================
 TITLE: 常见问题(FAQ)
@@ -233,70 +233,6 @@ Build Time: 2021-03-30 15:43:22
 ### 3、 `Win10` 提示 `gf` 命令不存在
 
 解决办法：安装 `gf.exe` 参考： [开发工具](https://goframe.org/docs/cli)
-
-================================================================================
-TITLE: 版本查看-version
-URL: https://goframe.org/docs/cli/version
-MARKDOWN: https://goframe.org/docs/cli/version.md
-CATEGORY: 开发工具
-PUBLISHED: 2024-10-21
-UPDATED: 2026-02-11
-KEYWORDS: GoFrame, GoFrame框架, gf命令行, 版本查看, gf version, CLI工具, Golang版本, 技术文档, 代码编译, 环境配置
-================================================================================
-
-## 使用方式
-
-- `gf -v`
-- `gf version`
-
-用以查看当前 `gf` 命令行工具编译时的版本信息。
-
-## 使用示例
-
-### `>= v2.5.7`
-
-```text
-$ gf version
-v2.7.2
-Welcome to GoFrame!
-Env Detail:
-  Go Version: go1.22.2 linux/amd64
-  GF Version(go.mod):
-    github.com/gogf/gf/contrib/drivers/mysql/v2@v2.7.2
-    github.com/gogf/gf/v2@v2.7.2
-CLI Detail:
-  Installed At: /data/home/v_hlaghuang/go/bin/gf
-  Built Go Version: go1.20.8
-  Built GF Version: v2.7.2
-  Git Commit: 2024-06-26 10:08:04 b11caba5b03ed54fbb1415151f7d62b6d913179d
-  Built Time: 2024-06-26 10:09:50
-Others Detail:
-  Docs: https://goframe.org
-  Now : 2024-07-17T15:48:57+08:00
-```
-
-### `< v2.5.6`
-
-```text
-$ gf version
-GoFrame CLI Tool v2.0.0, https://goframe.org
-GoFrame Version: v2.0.0-beta.0.20211214160159-19c9f0a48845 in current go.mod
-CLI Installed At: /Users/john/Workspace/Go/GOPATH/src/github.com/gogf/gf-cli/main
-CLI Built Detail:
-  Go Version:  go1.16.3
-  GF Version:  v2.0.0-beta
-  Git Commit:  2021-12-15 22:43:12 7884058b5df346d34ebab035224e415afb556c19
-  Build Time:  2021-12-15 23:00:43
-```
-
-## 注意事项
-
-在打印的版本信息中会自动检测当前项目使用的 `GoFrame` 版本（自动解析 `go.mod`），并以 `GoFrame Version` 的信息打印出来。
-
-在 `CLI Built Detail` 信息中展示的是当前二进制编译时使用的各种 `Golang` 版本以及 `GoFrame` 版本信息，编译时的 `Git` 提交版本、当前二进制文件的编译时间。
-:::warning
-大家请勿将 `GoFrame Version` 和 `CLI Built Detail` 中的 `GF Version` 混淆。
-:::
 
 ================================================================================
 TITLE: 接口规范-gen ctrl
@@ -1609,6 +1545,70 @@ gf binary is successfully installed to: /usr/local/bin
 ```
 
 ================================================================================
+TITLE: 版本查看-version
+URL: https://goframe.org/docs/cli/version
+MARKDOWN: https://goframe.org/docs/cli/version.md
+CATEGORY: 开发工具
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, gf命令行, 版本查看, gf version, CLI工具, Golang版本, 技术文档, 代码编译, 环境配置
+================================================================================
+
+## 使用方式
+
+- `gf -v`
+- `gf version`
+
+用以查看当前 `gf` 命令行工具编译时的版本信息。
+
+## 使用示例
+
+### `>= v2.5.7`
+
+```text
+$ gf version
+v2.7.2
+Welcome to GoFrame!
+Env Detail:
+  Go Version: go1.22.2 linux/amd64
+  GF Version(go.mod):
+    github.com/gogf/gf/contrib/drivers/mysql/v2@v2.7.2
+    github.com/gogf/gf/v2@v2.7.2
+CLI Detail:
+  Installed At: /data/home/v_hlaghuang/go/bin/gf
+  Built Go Version: go1.20.8
+  Built GF Version: v2.7.2
+  Git Commit: 2024-06-26 10:08:04 b11caba5b03ed54fbb1415151f7d62b6d913179d
+  Built Time: 2024-06-26 10:09:50
+Others Detail:
+  Docs: https://goframe.org
+  Now : 2024-07-17T15:48:57+08:00
+```
+
+### `< v2.5.6`
+
+```text
+$ gf version
+GoFrame CLI Tool v2.0.0, https://goframe.org
+GoFrame Version: v2.0.0-beta.0.20211214160159-19c9f0a48845 in current go.mod
+CLI Installed At: /Users/john/Workspace/Go/GOPATH/src/github.com/gogf/gf-cli/main
+CLI Built Detail:
+  Go Version:  go1.16.3
+  GF Version:  v2.0.0-beta
+  Git Commit:  2021-12-15 22:43:12 7884058b5df346d34ebab035224e415afb556c19
+  Build Time:  2021-12-15 23:00:43
+```
+
+## 注意事项
+
+在打印的版本信息中会自动检测当前项目使用的 `GoFrame` 版本（自动解析 `go.mod`），并以 `GoFrame Version` 的信息打印出来。
+
+在 `CLI Built Detail` 信息中展示的是当前二进制编译时使用的各种 `Golang` 版本以及 `GoFrame` 版本信息，编译时的 `Git` 提交版本、当前二进制文件的编译时间。
+:::warning
+大家请勿将 `GoFrame Version` 和 `CLI Built Detail` 中的 `GF Version` 混淆。
+:::
+
+================================================================================
 TITLE: 框架升级-up
 URL: https://goframe.org/docs/cli/up
 MARKDOWN: https://goframe.org/docs/cli/up.md
@@ -1795,6 +1795,7 @@ ADDITIONAL
 - [资源打包-pack](https://goframe.org/docs/cli/pack.md)：GoFrame框架提供的资源打包命令工具，通过gf pack命令将项目中的任意文件或目录（如静态资源、模板文件、配置文件等）打包成二进制资源文件或Go代码文件。打包后的资源文件可以嵌入到可执行文件中，实现单一可执行文件部署，无需另外携带资…
 - [镜像编译-docker](https://goframe.org/docs/cli/docker.md)：GoFrame提供的gf docker命令用于将Go项目编译并打包成Docker镜像。该命令支持自动执行二进制编译、镜像构建和推送等操作，支持通过命令行参数或配置文件管理构建选项。从v2.5版本起，推荐使用Makefile脚本组合gf…
 - [兼容修复-fix](https://goframe.org/docs/cli/fix.md)：GoFrame提供的gf fix命令用于自动修复GoFrame版本升级过程中的代码兼容性问题。该命令从v2.3版本开始提供，可自动检测项目中使用的GoFrame版本，并应用相应的兼容性修复规则，支持重复执行且无副作用。在框架难以保证完全向…
+- [文档下载-doc](https://goframe.org/docs/cli/doc.md)：GoFrame命令行工具的文档下载命令，通过gf doc将pages.goframe.org官方文档下载到本地并启动本地HTTP服务离线阅读。支持中文、英文、中英双语，支持最新版本与历史版本快照，支持lite按语言下载与full完整下载两…
 - [工具帮助-help](https://goframe.org/docs/cli/help.md)：GoFrame命令行工具的帮助命令使用指南，通过gf -h查看gf工具的所有命令列表和基本使用说明，通过gf [COMMAND] -h查看特定命令的详细帮助信息和参数说明。帮助命令是快速掌握工具使用方法的最佳途径，对于初学者或遇到使用问题…
 
 ================================================================================
@@ -2449,6 +2450,219 @@ OPTION
 - 或对执行目录进行完整备份
 
 该命令会直接修改源代码文件，虽然可重复执行，但建议在有版本控制的情况下使用。
+
+================================================================================
+TITLE: 文档下载-doc
+URL: https://goframe.org/docs/cli/doc
+MARKDOWN: https://goframe.org/docs/cli/doc.md
+CATEGORY: 开发工具
+PUBLISHED: 2026-12-01
+UPDATED: 2026-12-02
+KEYWORDS: GoFrame, gf命令行, 文档下载, gf doc, 离线文档, 本地文档服务器, 镜像加速, CLI工具, GoFrame文档
+================================================================================
+
+`gf doc` 会把 [pages.goframe.org](https://pages.goframe.org/) 的官方文档下载到本地，并在本机启动 `HTTP` 服务预览，适合离线阅读以及在网络受限的环境中查阅文档。
+
+命令内置交互向导：选择语言、文档版本、下载形态（`lite`/`full`）以及可达的下载源，然后下载并在 `127.0.0.1` 上提供服务。已下载的文档会被直接复用，因此重复执行很快；下载与解压过程会在失败时给出明确提示，损坏的压缩包可以重新下载。
+
+:::info
+该命令尚未包含在正式发布的 `gf` 工具中，需使用最新源码构建的 `gf` 工具。安装方式请参考 [工具安装](https://goframe.org/docs/cli/install)。
+:::
+
+## 使用方式
+
+- `gf doc`
+- `gf doc [OPTION]`
+
+不带任何参数时，向导依次询问语言、版本、下载形态和下载源，最后启动本地服务：
+
+```text
+GoFrame Docs
+Project version: v2.9.2
+? Documentation language  Chinese (recommended) / English / Chinese + English
+? Documentation version   2.10.x (latest), ~210 MB / 2.9.x (matches project), ~184 MB / ...
+? Download edition        Lite (recommended, ~210 MB) / Full (~1.7 GB, compatibility only)
+Checking connectivity for gh-pages-lite-zh.zip ...
+  GitHub official          0.42s
+  ghfast.top               0.31s
+  ...
+? Download source         GitHub official (official, 0.42s) / ghfast.top (third-party, 0.31s) / Custom proxy...
+? Start a local documentation server after download?  Yes
+```
+
+服务只监听 `http://127.0.0.1:8080`，打开该地址即可离线阅读。
+
+## 交互向导
+
+只有在没有任何显式选择、且标准输入是终端时才会进入向导。步骤依次为：
+
+| 步骤 | 提示 | 说明 |
+| --- | --- | --- |
+| 1 | `Documentation language` | `Chinese (recommended)`、`English` 或 `Chinese + English`。 |
+| 2 | `Documentation version` | 列出该语言的全部版本；最新版会被标记，与项目 `go.mod` 匹配的版本标记为 `(matches project)`，已知大小时一并显示。该语言只有一个版本时跳过此步。 |
+| 3 | `Download edition` | `Lite`（按语言打包）或 `Full`（约 1.7 GB，仅用于兼容）。 |
+| 4 | 连通性检测 | 针对解析出的分支对应的压缩包地址，并发探测 GitHub 官方与全部内置镜像，逐行打印可达源的延迟和不可达源的失败原因。 |
+| 5 | `Download source` | 列出可达源（官方优先，其余按延迟排序），并附加 `Custom proxy...`。若全部不可达，直接要求输入代理前缀。 |
+| 6 | `Start a local documentation server after download?` | 选 `Yes` 下载完成后启动服务，选 `No` 只下载。 |
+
+按 `Esc` 或 `Ctrl+C` 会取消当前提示，打印 `Cancelled.` 并退出，不会改动本地缓存。
+
+若所选语言和版本的文档已在缓存中，向导会先打印本地副本列表并询问 `Use existing local documentation?`，可选项包含每一份本地副本以及 `Download or update documentation...`。若随后选中的文档已经解压完成，还会再询问是直接启动服务、重新下载还是取消。
+
+给定 `--lang`、`--edition`、`--doc-version`、`--proxy`、`--source` 中任意一个，或设置了 `--no-input`，或标准输入不是终端时，向导整体跳过，直接采用选项与默认值拼出的下载地址。
+
+## 命令选项
+
+| 选项 | 默认值 | 说明 |
+| --- | --- | --- |
+| `-p, --path` | 系统临时目录 | 下载根目录，文档实际存放在 `<path>/docs` 下。 |
+| `-o, --port` | `8080` | 本地 `HTTP` 服务端口；服务始终只绑定 `127.0.0.1`。 |
+| `-u, --update` | `false` | 清理当前所选压缩包的缓存后重新下载。 |
+| `-c, --clean` | `false` | 清空整个文档缓存目录后退出。 |
+| `-x, --proxy` | 无 | 下载代理前缀，例如 `https://gh-proxy.com/`。只接受单个前缀，会原样拼在 GitHub 压缩包地址之前。 |
+| `-s, --source` | 无 | 以 `.zip` 结尾的自定义压缩包地址，跳过远端目录查询和所有镜像探测。 |
+| `-l, --lang` | `zh` | 文档语言：`zh`、`en` 或 `both`。 |
+| `-e, --edition` | `lite` | 下载形态：`lite` 或 `full`。 |
+| `-V, --doc-version` | `auto` | 文档版本：`auto`、`latest`，或 `2.9.x` 这类具体标识。 |
+| `-L, --list` | `false` | 打印可用文档清单后退出。 |
+| `--no-serve` | `false` | 只下载，不启动 `HTTP` 服务。 |
+| `--no-input` | `false` | 关闭所有交互提示。 |
+
+`--clean`、`--update`、`--list`、`--no-serve`、`--no-input` 属于一次性开关，不参与交互流程，也不能和向导选择混用。
+
+常规选项同样支持配置文件方式，写入项目根目录的 `hack/config.yaml` 即可：
+
+```yaml
+gfcli:
+  doc:
+    lang: zh
+    edition: lite
+    port: 9000
+```
+
+## 版本与形态
+
+`--doc-version auto`（默认）会读取当前目录 `go.mod` 中的 `github.com/gogf/gf/v2` 版本，把 `v2.9.2` 折算为 `2.9.x`，存在对应文档时使用该版本；若项目版本没有匹配的文档，或找不到 `go.mod`，则使用最新文档并打印提示。
+
+`latest` 指向当前最新文档版本 `2.10.x`。`2.9.x`、`2.8.x`、`1.16.x` 等具体标识选择固定的历史快照。组合不可用时命令直接报错，不会静默回退。
+
+下载形态：
+
+- `lite` 只下载单一语言、单一版本的压缩包，是推荐的形态，也是唯一支持 `--lang both` 的形态。
+- `full` 下载 [gogf/gf-site](https://github.com/gogf/gf-site) 的完整 `gh-pages` 分支，约 1.7 GB，仅用于兼容场景；它固定同时包含中英文，会忽略 `--lang` 和 `--doc-version`，并在设置了这两项时打印提示。
+
+`--lang both` 只有最新版本可用。历史版本只发布了 `zh` 和 `en` 快照，因此 `both` 搭配 `2.9.x` 会失败：
+
+```text
+language "both" only supports the latest documentation version, got "2.9.x"
+```
+
+可用清单在运行时按以下顺序获取：GitHub REST 分支接口（5 秒超时，可通过 `GITHUB_TOKEN` 或 `GH_TOKEN` 提高限额）、`git ls-remote`（10 秒超时），最后是编译进二进制的内置清单。因此新发布的版本无需升级 `gf` 就能被发现，GitHub 不可达时命令也仍可工作。
+
+`gf doc -L` 输出解析后的清单，最新版本带 `*`，并以完整版收尾：
+
+```text
+$ gf doc -L
+Documentation catalog source: git ls-remote
+LANGUAGE  VERSION  BRANCH                   EDITION  SIZE
+zh        2.10.x*  gh-pages-lite-zh         lite     ~210 MB
+zh        2.9.x    gh-pages-lite-zh-2.9.x   lite     ~184 MB
+zh        2.8.x    gh-pages-lite-zh-2.8.x   lite     ~182 MB
+...
+zh        1.16.x   gh-pages-lite-zh-1.16.x  lite     ~98 MB
+en        2.10.x*  gh-pages-lite-en         lite     ~261 MB
+en        2.9.x    gh-pages-lite-en-2.9.x   lite     ~181 MB
+both      2.10.x*  gh-pages-lite            lite     ~472 MB
+both      -        gh-pages                 full     ~1.7 GB
+```
+
+## 下载源与镜像
+
+默认从 GitHub 直接下载。在网络受限的环境中，向导会先探测内置镜像，只展示可达的源：
+
+`GitHub official`、`gh-proxy.com`、`ghfast.top`、`gh-proxy.org`、`gh.monlor.com`、`ghproxy.imciel.com`、`ghproxy.cn`、`cors.isteed.cc`、`ghproxy.net`、`mirror.ghproxy.com`、`hub.gitmirror.com`、`ghproxy.homeboyc.cn`、`github.akams.cn`。
+
+每个探测都会针对真实的压缩包地址发起 `HEAD` 请求（镜像拒绝 `HEAD` 时回退到 `GET`），单个探测 4 秒超时。探测并发执行，可达源排在前面，官方源始终优先于第三方镜像，其余按延迟排序。
+
+向导之外不会做探测：需要走某个镜像时用 `--proxy https://ghfast.top/`，需要完全自定义地址时用 `--source https://example.com/docs.zip`（必须是绝对 `http(s)` 地址）。两者互斥，且 `--source` 不能与 `--list` 同时使用。
+
+## 缓存与下载
+
+缓存根目录是 `<path>/docs`，默认为 `<系统临时目录>/goframe/docs`：
+
+```text
+<root>/
+  lite/
+    zh/
+      2.10.x/
+        gf-site-gh-pages-lite-zh.zip
+        gf-site-gh-pages-lite-zh/        # 解压后的站点，入口文件为 index.html
+    en/
+      2.9.x/
+        ...
+  gf-site-gh-pages/                      # full 形态
+```
+
+命令在发起任何网络请求之前，会检查缓存中是否已有解压完成的 `index.html`，命中则直接复用，因此重复执行会立即启动服务。`--update` 只删除当前选中的压缩包（`full` 形态则删除其压缩包和目录）后重新下载；`--clean` 删除整个缓存根目录。
+
+下载先写入 `<archive>.part`，传输完成后才重命名为 `<archive>.zip`，因此中途失败的传输不会被当作完整压缩包解压。中断的下载不会续传，重新执行命令会从头下载。
+
+终端中会显示交互式进度条；输出被重定向时，改为每 5 秒或每 10% 打印一行进度。
+
+压缩包先解压到 `.staging-<branch>` 临时目录，再原子移动到最终位置，因此解压中断不会留下内容残缺的文档目录。解压失败按压缩包损坏处理：交互模式下询问是否重新下载一次，非交互模式下直接失败并提示执行 `gf doc --update`。
+
+## 本地服务
+
+下载成功后，命令在 `127.0.0.1:<port>` 上提供解压后的站点：
+
+```text
+Access address http://127.0.0.1:8080 in /tmp/goframe/docs/lite/zh/2.10.x/gf-site-gh-pages-lite-zh
+```
+
+静态站点使用无扩展名路径，因此服务会预先索引目录下所有 `*.html` 页面，把 `/docs/cli` 映射到 `docs/cli.html`，未命中时再交给文件服务处理。服务只接受本机回环连接；如果只需要落在磁盘上的文档，用 `--no-serve`。
+
+## 使用示例
+
+```shell
+# 交互式：选择语言、版本、形态和镜像
+gf doc
+
+# 中文最新版，只下载不启动服务，指定目录
+gf doc -l zh -V latest --no-serve -p /data/docs
+
+# 与项目 go.mod 匹配的英文文档，走镜像，端口 9000
+gf doc -l en -x https://ghfast.top/ -o 9000
+
+# 中英双语最新版
+gf doc -l both
+
+# 固定的中文 2.9.x 快照
+gf doc -l zh -V 2.9.x
+
+# 兼容用的完整版（同时包含中英文，忽略 -l 与 -V）
+gf doc -e full --no-serve
+
+# 受限网络下使用自定义压缩包
+gf doc -s https://example.com/gf-site-gh-pages-lite-zh.zip
+
+# 刷新当前所选文档
+gf doc -l zh -u
+
+# 只查看可用清单
+gf doc -L
+
+# 清空全部缓存
+gf doc -c
+```
+
+## 常见问题
+
+- **清单回退到内置版本。** GitHub API 被限流或阻断，且 `git ls-remote` 也失败。可设置 `GITHUB_TOKEN` 提高接口限额；下载本身仍可通过镜像完成。
+- **所有下载源都不可达。** 当前网络无法访问 GitHub 及内置镜像。在向导中填写自定义代理，或用 `--source` 指定内网压缩包地址。
+- **报错 `language "both" only supports the latest documentation version`。** 历史版本没有发布双语压缩包，改用 `zh` 或 `en`。
+- **报错 `documentation for language "en" version "2.8.x" is not available`。** `2.9.x` 之前只有中文快照，请从 `gf doc -L` 中选择存在的版本。
+- **端口被占用。** 通过 `-o` 换一个端口。
+- **压缩包反复解压失败。** 执行 `gf doc --update` 丢弃缓存重新下载。
 
 ================================================================================
 TITLE: 工具帮助-help
@@ -4900,6 +5114,15 @@ MARKDOWN: https://goframe.org/docs/changelog.md
 CATEGORY: 文档
 ================================================================================
 
+- [12-03 14:46](https://github.com/gogf/gf-site/commit/f2072531f62dbc5e2304bdf7883c4654233c9735) - [hailaz] - docs: move v2.10 release notes into v2.10.x section
+    - [v2.10.0 2026-01-28](https://goframe.org/release/v2.10.0)
+
+- [12-02 10:51](https://github.com/gogf/gf-site/commit/acef302ecd67e9e85dc2fd5bd6abc92204627a90) - [hailaz] - docs: drop resumable download from gf doc documentation
+    - [文档下载-doc](https://goframe.org/docs/cli/doc)
+
+- [12-01 18:23](https://github.com/gogf/gf-site/commit/e8ca7d4d432c41365b31731a1263fedd034e6244) - [hailaz] - docs: add gf doc command documentation
+    - [文档下载-doc](https://goframe.org/docs/cli/doc)
+
 - [12-01 14:52](https://github.com/gogf/gf-site/commit/d40e6eb2792888e46b90a4ba7825fe94e6922c3b) - [码到功成] - docs: add v2.10.6 release notes (#335)
     - [v2.10.6 2026-11-27](https://goframe.org/release/v2.10.6)
 
@@ -5132,64 +5355,3 @@ CATEGORY: 文档
 - [01-29 13:36](https://github.com/gogf/gf-site/commit/a1be77e24b2e1d8615666b50d396c9bd632dcbb1) - [John] - articles updates
 
 - [01-28 17:24](https://github.com/gogf/gf-site/commit/a49c6915e1ffee10809752c4678f970956e5874e) - [John] - release v2.10.0 updates
-    - [v2.10 2026-01-28](https://goframe.org/release/v2.10.0)
-
-- [01-27 10:27](https://github.com/gogf/gf-site/commit/523c96e0a6ab42c6be9d61a03bf4a90b6ed68c45) - [John Guo] - new version v2.10.0 (#301)
-    - [分页管理](https://goframe.org/docs/web/paging)
-    - [请求输入-参数处理](https://goframe.org/docs/web/request-parameters)
-    - [数据规范-gen dao](https://goframe.org/docs/cli/gen-dao)
-    - [ORM使用配置-配置文件](https://goframe.org/docs/core/gdb-config-file)
-    - [ORM使用配置-配置方法](https://goframe.org/docs/core/gdb-config-funcs)
-    - [ORM链式操作-悲观锁 & 乐观锁](https://goframe.org/docs/core/gdb-chaining-locks)
-    - [数据校验-校验规则](https://goframe.org/docs/core/gvalid-rules)
-    - [类型转换-Scan转换](https://goframe.org/docs/core/gconv-scan)
-    - [配置管理-Loader加载器](https://goframe.org/docs/core/gcfg-loader)
-    - [配置管理-配置监听回调](https://goframe.org/docs/core/gcfg-watcher)
-    - [错误处理-其他特性](https://goframe.org/docs/core/gerror-other)
-    - [错误处理-国际化支持](https://goframe.org/docs/core/gerror-i18n)
-    - [错误处理-性能测试](https://goframe.org/docs/core/gerror-benchmark)
-    - [错误处理-最佳实践](https://goframe.org/docs/core/gerror-practice)
-    - [AES算法-gaes](https://goframe.org/docs/components/crypto-gaes)
-    - [CRC32算法-gcrc32](https://goframe.org/docs/components/crypto-gcrc32)
-    - [DES算法-gdes](https://goframe.org/docs/components/crypto-gdes)
-    - [MD5算法-gmd5](https://goframe.org/docs/components/crypto-gmd5)
-    - [RSA算法-grsa](https://goframe.org/docs/components/crypto-grsa)
-    - [SHA1算法-gsha1](https://goframe.org/docs/components/crypto-gsha1)
-    - [SHA256算法-gsha256](https://goframe.org/docs/components/crypto-gsha256)
-    - [分页管理-gpage](https://goframe.org/docs/components/util-gpage)
-    - [字典类型-gmap](https://goframe.org/docs/components/container-gmap)
-    - [字典类型-基本使用](https://goframe.org/docs/components/container-gmap-example)
-    - [字典类型-方法介绍](https://goframe.org/docs/components/container-gmap-funcs)
-    - [对象复用-gpool](https://goframe.org/docs/components/container-gpool)
-    - [对象复用-基本使用](https://goframe.org/docs/components/container-gpool-example)
-    - [并发安全环-gring](https://goframe.org/docs/components/container-gring)
-    - [并发安全环-基本使用](https://goframe.org/docs/components/container-gring-example)
-    - [并发安全环-方法介绍](https://goframe.org/docs/components/container-gring-funcs)
-    - [数组类型-garray](https://goframe.org/docs/components/container-garray)
-    - [数组类型-基本使用](https://goframe.org/docs/components/container-garray-example)
-    - [树形类型-gtree](https://goframe.org/docs/components/container-gtree)
-    - [树形类型-基本使用](https://goframe.org/docs/components/container-gtree-example)
-    - [树形类型-方法介绍](https://goframe.org/docs/components/container-gtree-funcs)
-    - [链表类型-glist](https://goframe.org/docs/components/container-glist)
-    - [链表类型-基本使用](https://goframe.org/docs/components/container-glist-example)
-    - [队列类型-gqueue](https://goframe.org/docs/components/container-gqueue)
-    - [队列类型-基本使用](https://goframe.org/docs/components/container-gqueue-example)
-    - [集合类型-gset](https://goframe.org/docs/components/container-gset)
-    - [集合类型-基本使用](https://goframe.org/docs/components/container-gset-example)
-    - [文件管理-gfile](https://goframe.org/docs/components/os-gfile)
-    - [v2.1 2022-06-22](https://goframe.org/release/v2.1.0)
-    - [v2.10 2026-01-28](https://goframe.org/release/v2.10.0)
-
-- [01-26 17:24](https://github.com/gogf/gf-site/commit/962300efb33358fd225f37687cb789326bbe32f1) - [hailaz] - fix: Redis-使用示例.md (#299)
-    - [Redis-使用示例](https://goframe.org/docs/components/contrib-nosql-redis-example)
-
-- [01-26 11:52](https://github.com/gogf/gf-site/commit/6dc1640f740ce1fef58448a7400a91cf86dae5ca) - [John Guo] - Revert "docs(container): 添加 NilChecker 与 typed nil 支持文档 (#295)" (#297)
-    - [ORM查询-AllAndCount](https://goframe.org/docs/core/gdb-chaining-query-all-and-count)
-    - [ORM查询-ScanAndCount](https://goframe.org/docs/core/gdb-chaining-query-scan-and-count)
-    - [ORM链式操作-查询缓存](https://goframe.org/docs/core/gdb-chaining-query-cache)
-    - [字典类型-gmap](https://goframe.org/docs/components/container-gmap)
-    - [字典类型-方法介绍](https://goframe.org/docs/components/container-gmap-funcs)
-    - [树形类型-gtree](https://goframe.org/docs/components/container-gtree)
-    - [树形类型-方法介绍](https://goframe.org/docs/components/container-gtree-funcs)
-    - [集合类型-gset](https://goframe.org/docs/components/container-gset)
-    - [集合类型-方法介绍](https://goframe.org/docs/components/container-gset-funcs)

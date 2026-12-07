@@ -13,6 +13,60 @@
   ],
   "items": [
     {
+      "id": "https://goframe.org/release/v2.10.0",
+      "url": "https://goframe.org/release/v2.10.0",
+      "title": "v2.10.0 2026-01-28",
+      "summary": "GoFrame v2.10版本发布说明，包含泛型容器全面支持、配置自动绑定与监听、数据库连接池优化、RSA加密与SHA256支持、类型转换增强、开发工具改进等多项重要特性和改进，以及大量问题修复和性能优化。",
+      "date_published": "2026-01-27T00:00:00+08:00",
+      "date_modified": "2026-12-03T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "v2.10",
+        "版本发布",
+        "泛型容器",
+        "配置加载器",
+        "RSA加密",
+        "SHA256",
+        "数据库优化",
+        "类型转换",
+        "开发工具"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/release/v2.10.0.md",
+      "_goframe_section": "版本发布记录",
+      "_goframe_category_path": [
+        "版本发布记录",
+        "v2.10.x"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 5647
+    },
+    {
+      "id": "https://goframe.org/docs/cli/doc",
+      "url": "https://goframe.org/docs/cli/doc",
+      "title": "文档下载-doc",
+      "summary": "GoFrame命令行工具的文档下载命令，通过gf doc将pages.goframe.org官方文档下载到本地并启动本地HTTP服务离线阅读。支持中文、英文、中英双语，支持最新版本与历史版本快照，支持lite按语言下载与full完整下载两种形态。命令内置交互向导，可选择版本与下载源，自动探测GitHub官方与多个镜像的连通性，已下载文档会被复用，损坏的压缩包可以重新下载。",
+      "date_published": "2026-12-01T00:00:00+08:00",
+      "date_modified": "2026-12-02T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "gf命令行",
+        "文档下载",
+        "gf doc",
+        "离线文档",
+        "本地文档服务器",
+        "镜像加速",
+        "CLI工具",
+        "GoFrame文档"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/cli/doc.md",
+      "_goframe_section": "开发工具",
+      "_goframe_category_path": [
+        "开发工具"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2423
+    },
+    {
       "id": "https://goframe.org/release/v2.10.6",
       "url": "https://goframe.org/release/v2.10.6",
       "title": "v2.10.6 2026-11-27",
@@ -2194,7 +2248,7 @@
         "开发工具"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1672
+      "_goframe_estimated_tokens": 1750
     },
     {
       "id": "https://goframe.org/examples/observability",
@@ -6689,33 +6743,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 5863
-    },
-    {
-      "id": "https://goframe.org/release/v2.10.0",
-      "url": "https://goframe.org/release/v2.10.0",
-      "title": "v2.10 2026-01-28",
-      "summary": "GoFrame v2.10版本发布说明，包含泛型容器全面支持、配置自动绑定与监听、数据库连接池优化、RSA加密与SHA256支持、类型转换增强、开发工具改进等多项重要特性和改进，以及大量问题修复和性能优化。",
-      "date_published": "2026-01-27T00:00:00+08:00",
-      "date_modified": "2026-01-28T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "v2.10",
-        "版本发布",
-        "泛型容器",
-        "配置加载器",
-        "RSA加密",
-        "SHA256",
-        "数据库优化",
-        "类型转换",
-        "开发工具"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/release/v2.10.0.md",
-      "_goframe_section": "版本发布记录",
-      "_goframe_category_path": [
-        "版本发布记录"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 5647
     },
     {
       "id": "https://goframe.org/docs/components/container-gring-funcs",
@@ -18734,7 +18761,7 @@
       "id": "https://goframe.org/docs/changelog",
       "url": "https://goframe.org/docs/changelog",
       "title": "文档更新记录",
-      "summary": "- 12-01 14 add v2.10.6 release notes (#335)",
+      "summary": "- 12-03 14 move v2.10 release notes into v2.10.x section",
       "tags": [
         "文档"
       ],
@@ -18744,7 +18771,7 @@
         "文档"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 5619
+      "_goframe_estimated_tokens": 4544
     }
   ]
 }
