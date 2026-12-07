@@ -191,553 +191,6 @@ I'm string!
 此外， `gbinary` 包也提供了一系列 `gbinary.DecodeTo*` 的方法，用于将二进制转换为特定的数据类型。其中， `gbinary.DecodeToInt/gbinary.DecodeToUint` 方法会对二进制长度进行自动识别解析，支持的二进制参数长度范围 `1-8`。
 
 ================================================================================
-TITLE: BASE64编解码-gbase64
-URL: https://goframe.org/docs/components/encoding-gbase64
-MARKDOWN: https://goframe.org/docs/components/encoding-gbase64.md
-CATEGORY: 组件列表 / 编码解码
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-11
-KEYWORDS: BASE64, GoFrame, 编码, 解码, gbase64, GoFrame框架, 接口文档, 编码解析, Go语言, 软件开发
-================================================================================
-
-`BASE64` 编码解析。
-
-**使用方式**：
-
-```go
-import "github.com/gogf/gf/v2/encoding/gbase64"
-```
-
-**接口文档**：
-
-[https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gbase64](https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gbase64)
-
-================================================================================
-TITLE: 经典哈希函数-ghash
-URL: https://goframe.org/docs/components/encoding-ghash
-MARKDOWN: https://goframe.org/docs/components/encoding-ghash.md
-CATEGORY: 组件列表 / 编码解码
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-11
-KEYWORDS: GoFrame, GoFrame框架, 哈希函数, Go语言, ghash, 编码, 基准测试, 重复测试, uint32, uint64
-================================================================================
-
-## 基本介绍
-
-常用经典哈希函数Go语言实现，提供 `uint32` 及 `uint64` 类型的哈希函数。
-
-**使用方式**：
-
-```go
-import "github.com/gogf/gf/v2/encoding/ghash"
-```
-
-**接口文档**：
-
-[https://pkg.go.dev/github.com/gogf/gf/v2/encoding/ghash](https://pkg.go.dev/github.com/gogf/gf/v2/encoding/ghash)
-
-## 基准测试
-
-```
-goos: darwin
-goarch: amd64
-pkg: github.com/gogf/gf/v2/encoding/ghash
-cpu: Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
-Benchmark_BKDR
-Benchmark_BKDR-12          39315165            26.88 ns/op
-Benchmark_BKDR64
-Benchmark_BKDR64-12        62891215            22.61 ns/op
-Benchmark_SDBM
-Benchmark_SDBM-12          49689925            25.40 ns/op
-Benchmark_SDBM64
-Benchmark_SDBM64-12        48860472            24.38 ns/op
-Benchmark_RS
-Benchmark_RS-12            39463418            25.52 ns/op
-Benchmark_RS64
-Benchmark_RS64-12         53318370            19.45 ns/op
-Benchmark_JS
-Benchmark_JS-12            53751033            23.20 ns/op
-Benchmark_JS64
-Benchmark_JS64-12          62440287            19.25 ns/op
-Benchmark_PJW
-Benchmark_PJW-12           42439626            27.85 ns/op
-Benchmark_PJW64
-Benchmark_PJW64-12         37491696            33.28 ns/op
-Benchmark_ELF
-Benchmark_ELF-12           38034584            31.74 ns/op
-Benchmark_ELF64
-Benchmark_ELF64-12         44047201            27.58 ns/op
-Benchmark_DJB
-Benchmark_DJB-12           46994352            22.60 ns/op
-Benchmark_DJB64
-Benchmark_DJB64-12         61980186            19.19 ns/op
-Benchmark_AP
-Benchmark_AP-12            29544234            40.58 ns/op
-Benchmark_AP64
-Benchmark_AP64-12          28123783            42.48 ns/op
-```
-
-## 重复测试
-
-测试结果与测试内容有关联性和随机性，我这里通过 `uint64` 数值的范围遍历来进行简单的重复性测试，本身不够严谨，因此仅供趣味性参考。
-
-```go
-package main
-
-import (
-    "encoding/binary"
-    "fmt"
-    "math"
-
-    "github.com/gogf/gf/v2/encoding/ghash"
-)
-
-func main() {
-    var (
-        m    = make(map[uint64]struct{})
-        b    = make([]byte, 8)
-        ok   bool
-        hash uint64
-    )
-    for i := uint64(0); i < math.MaxUint64; i++ {
-        binary.LittleEndian.PutUint64(b, i)
-        hash = ghash.PJW64(b)
-        if _, ok = m[hash]; ok {
-            fmt.Println("repeated found:", i)
-            break
-        }
-        m[hash] = struct{}{}
-    }
-}
-```
-
-测试结果如下：
-
-| 哈希函数 | 重复位置 | 备注 |
-| --- | --- | --- |
-| `AP64` | `8388640` |  |
-| `BKDR64` | `33536` |  |
-| `DJB64` | `8448` |  |
-| `ELF64` | `4096` |  |
-| `JS64` | `734` |  |
-| `PJW64` | `2` |  |
-| `RS64` | - | 32G Memory OOM |
-| `SDBM64` | - | 32G Memory OOM |
-
-================================================================================
-TITLE: 通用编解码-对象创建
-URL: https://goframe.org/docs/components/encoding-gjson-creation
-MARKDOWN: https://goframe.org/docs/components/encoding-gjson-creation.md
-CATEGORY: 组件列表 / 编码解码 / 通用编解码-gjson
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-13
-KEYWORDS: GoFrame, GoFrame框架, gjson, 对象创建, JSON, XML, 数据格式, 结构体对象, Go开发, 数据解析
-================================================================================
-
-`gjson` 模块除了最基础支持的 `JSON` 数据格式创建 `Json` 对象，还支持常用的数据格式内容创建 `Json` 对象。支持的数据格式为： `JSON`, `XML`, `INI`, `YAML`, `TOML`, `PROPERTIES`。此外，也支持直接通过 `struct` 对象创建 `Json` 对象。
-
-对象创建常用 `New` 和 `Load*` 方法，更多的方法请查看接口文档： [https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gjson](https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gjson)
-
-### 使用 `New` 方法创建
-
-#### 通过 `JSON` 数据创建
-
-```go
-jsonContent := `{"name":"john", "score":"100"}`
-j := gjson.New(jsonContent)
-fmt.Println(j.Get("name"))
-fmt.Println(j.Get("score"))
-// Output:
-// john
-// 100
-```
-
-#### 通过 `XML` 数据创建
-
-```go
-jsonContent := `<?xml version="1.0" encoding="UTF-8"?><doc><name>john</name><score>100</score></doc>`
-j := gjson.New(jsonContent)
-// Note that there's root node in the XML content.
-fmt.Println(j.Get("doc.name"))
-fmt.Println(j.Get("doc.score"))
-// Output:
-// john
-// 100
-```
-
-#### 通过 `Strcut` 对象创建
-
-```go
-type Me struct {
-    Name  string `json:"name"`
-    Score int    `json:"score"`
-}
-me := Me{
-    Name:  "john",
-    Score: 100,
-}
-j := gjson.New(me)
-fmt.Println(j.Get("name"))
-fmt.Println(j.Get("score"))
-// Output:
-// john
-// 100
-```
-
-#### 自定义 `Struct` 转换标签
-
-```go
-type Me struct {
-    Name  string `tag:"name"`
-    Score int    `tag:"score"`
-    Title string
-}
-me := Me{
-    Name:  "john",
-    Score: 100,
-    Title: "engineer",
-}
-// The parameter <tags> specifies custom priority tags for struct conversion to map,
-// multiple tags joined with char ','.
-j := gjson.NewWithTag(me, "tag")
-fmt.Println(j.Get("name"))
-fmt.Println(j.Get("score"))
-fmt.Println(j.Get("Title"))
-// Output:
-// john
-// 100
-// engineer
-```
-
-### 使用 `Load*` 方法创建
-
-最常用的是 `Load` 和 `LoadContent` 方法，前者通过文件路径读取，后者通过给定内容创建 `Json` 对象。方法内部会自动识别数据格式，并自动解析转换为 `Json` 对象。
-
-#### 通过 `Load` 方法创建
-
-1. `JSON` 文件
-
-```go
-    jsonFilePath := gtest.DataPath("json", "data1.json")
-    j, _ := gjson.Load(jsonFilePath)
-    fmt.Println(j.Get("name"))
-    fmt.Println(j.Get("score"))
-```
-
-2. `XML` 文件
-
-```go
-    jsonFilePath := gtest.DataPath("xml", "data1.xml")
-    j, _ := gjson.Load(jsonFilePath)
-    fmt.Println(j.Get("doc.name"))
-    fmt.Println(j.Get("doc.score"))
-```
-
-#### 通过 `LoadContent` 创建
-
-```go
-jsonContent := `{"name":"john", "score":"100"}`
-j, _ := gjson.LoadContent(jsonContent)
-fmt.Println(j.Get("name"))
-fmt.Println(j.Get("score"))
-// Output:
-// john
-// 100
-```
-
-================================================================================
-TITLE: 通用编解码-gjson
-URL: https://goframe.org/docs/components/encoding-gjson
-MARKDOWN: https://goframe.org/docs/components/encoding-gjson.md
-CATEGORY: 组件列表 / 编码解码 / 通用编解码-gjson
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-11
-KEYWORDS: GoFrame, GoFrame框架, gjson, 数据编码, 数据解析, 数据格式转换, JSON, XML, 动态创建, 数据层级检索
-================================================================================
-
-`gjson` 模块实现了强大的数据编码/解析功能，支持数据层级检索、动态创建修改 `Json` 对象，并支持常见数据格式的解析和转换等特点。
-
-特点：
-
-1. 支持数据层级检索；
-2. 支持运行时数据修改；
-3. 支持动态创建层级数据结构，并转换为支持的数据格式；
-4. 支持 `JSON`、 `XML`、 `INI`、 `YAML/YML`、 `TOML`、 `PROPERTIES`、 `Struct` 数据格式相互转换；
-:::info
-需要注意 `gjson` 包支持多种数据格式的读取、写入和转换，不仅仅针对 `json` 格式。
-:::
-## **使用方式**：
-
-```go
-import "github.com/gogf/gf/v2/encoding/gjson"
-```
-
-**接口文档**：
-
-[https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gjson](https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gjson)
-
-## 相关文档
-
-## 目录导航
-
-- [通用编解码-对象创建](https://goframe.org/docs/components/encoding-gjson-creation.md)：使用GoFrame框架的gjson模块创建Json对象。支持多种数据格式如JSON、XML等，并提供了New和Load*方法供使用者调用。详细展示了通过JSON、XML和结构体对象创建Json对象的方法，并提供了示例代码帮助开发者理解和应…
-- [通用编解码-层级访问](https://goframe.org/docs/components/encoding-gjson-nested-visiting.md)：在GoFrame框架中使用gjson进行层级访问，通过灵活的层级分隔符访问未知数据结构。包括设置自定义分隔符号，以及处理键名本身带有层级符号的情况。此外，讨论了涉及Go语言中的引用类型变量修改及其对底层数据的影响。
-- [通用编解码-Struct转换](https://goframe.org/docs/components/encoding-gjson-struct-converting.md)：使用GoFrame框架中的Struct方法将JSON数据转换为指定的数据格式或对象。示例展示了如何解析JSON数据并使用gjson库将其扫描为自定义用户结构体。这种数据格式转换在处理复杂数据结构时非常有用，特别是在Go语言编程中。
-- [通用编解码-动态创建修改](https://goframe.org/docs/components/encoding-gjson-dynamic-creating-and-editing.md)：使用GoFrame框架中的gjson进行数据的动态创建和修改。gjson不仅可以灵活地解析和检索未知的数据结构，还能够动态地创建和编辑数据内容。通过具体示例，展示了设置数据、创建数组和修改JSON内容的方法，使数据结构的编码和解析更加灵活…
-- [通用编解码-数据格式转换](https://goframe.org/docs/components/encoding-gjson-format-converting.md)：使用GoFrame框架进行数据格式转换，包括JSON、XML、YAML、TOML等多种格式的相互转换，并提供一个示例代码。使用gjson库，可以利用Must*方法确保数据格式的安全转换。
-- [通用编解码-方法介绍](https://goframe.org/docs/components/encoding-gjson-funcs.md)：使用GoFrame框架进行通用编解码的多种方法，包括Json对象的创建、数据访问和格式转换等。提供了包括New、Load、Encode、Decode等方法的详细说明和示例代码，有助于理解如何在GoFrame中高效处理各种数据格式。
-- [通用编解码-FAQ](https://goframe.org/docs/components/encoding-gjson-faq.md)：在使用GoFrame框架处理JSON数据时可能遇到的大数字精度丢失问题，并提供了具体的解决方案示例代码。通过调整gjson选项，可以避免精度丢失，确保数据的准确性。同时，文中还提供了相关链接供进一步参考。
-
-================================================================================
-TITLE: 通用编解码-层级访问
-URL: https://goframe.org/docs/components/encoding-gjson-nested-visiting
-MARKDOWN: https://goframe.org/docs/components/encoding-gjson-nested-visiting.md
-CATEGORY: 组件列表 / 编码解码 / 通用编解码-gjson
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-11
-KEYWORDS: GoFrame, GoFrame框架, gjson, 数据层级访问, JSON解码, Go语言, 编码, 层级分隔符, 冲突检测, 性能优化
-================================================================================
-
-## 层级访问
-
-`gjson` 支持对数据内容进行层级检索访问，层级分隔符号默认为” `.`“。该特性使得开发者可以灵活访问未知的数据结构内容变得非常简便。
-
-### 示例1，基本使用
-
-```go
-func main() {
-    data :=
-        `{
-    "users" : {
-        "count" : 2,
-        "list"  : [
-            {"name" : "Ming", "score" : 60},
-            {"name" : "John", "score" : 99.5}
-        ]
-    }
-}`
-    if j, err := gjson.DecodeToJson(data); err != nil {
-        panic(err)
-    } else {
-        fmt.Println("John Score:", j.Get("users.list.1.score"))
-    }
-    // Output:
-    // John Score: 99.5
-}
-```
-
-可以看到， `gjson.Json` 对象可以通过非常灵活的层级筛选功能( `j.GetFloat32("users.list.1.score")`)检索到对应的变量信息。
-
-### 示例2，自定义层级分隔符号
-
-```go
-func main() {
-    data :=
-        `{
-    "users" : {
-        "count" : 2,
-        "list"  : [
-            {"name" : "Ming", "score" : 60},
-            {"name" : "John", "score" : 99.5}
-        ]
-    }
-}`
-    if j, err := gjson.DecodeToJson(data); err != nil {
-        panic(err)
-    } else {
-        j.SetSplitChar('#')
-        fmt.Println("John Score:", j.Get("users#list#1#score"))
-    }
-    // Output:
-    // John Score: 99.5
-}
-```
-
-可以看到，我们可以通过 `SetSplitChar` 方法设置我们自定义的分隔符号。
-
-### 示例3，处理键名本身带有层级符号” `.`“的情况
-
-```go
-func main() {
-    data :=
-        `{
-        "users" : {
-            "count" : 100
-        },
-        "users.count" : 101
-    }`
-    if j, err := gjson.DecodeToJson(data); err != nil {
-        glog.Error(gctx.New(), err)
-    } else {
-        j.SetViolenceCheck(true)
-        fmt.Println("Users Count:", j.Get("users.count"))
-    }
-    // Output:
-    // Users Count: 101
-}
-```
-
-运行之后打印出的结果为 `101`。当键名存在” `.`“号时，我们可以通过 `SetViolenceCheck` 设置冲突检测，随后检索优先级将会按照：键名->层级，便并不会引起歧义。但是当冲突检测开关开启时，检索效率将会变低，默认为关闭状态。
-
-## 注意事项
-
-大家都知道，在 `Golang` 里面， `map/slice` 类型其实是一个”引用类型”（也叫”指针类型”），因此当你对这种类型的变量 键值对/索引项 进行修改时，会同时修改到其对应的底层数据。
-
-从效率上考虑， `gjson` 包某些获取方法返回的数据类型为 `map/slice` 时，没有对齐做值拷贝，因此当你对返回的数据进行修改时，会同时修改 `gjson` 对应的底层数据。
-
-例如：
-
-```go
-func main() {
-    jsonContent := `{"map":{"key":"value"}, "slice":[59,90]}`
-    j, _ := gjson.LoadJson(jsonContent)
-    m := j.Get("map")
-    mMap := m.Map()
-    fmt.Println(mMap)
-
-    // Change the key-value pair.
-    mMap["key"] = "john"
-
-    // It changes the underlying key-value pair.
-    fmt.Println(j.Get("map").Map())
-
-    s := j.Get("slice")
-    sArray := s.Array()
-    fmt.Println(sArray)
-
-    // Change the value of specified index.
-    sArray[0] = 100
-
-    // It changes the underlying slice.
-    fmt.Println(j.Get("slice").Array())
-
-    // output:
-    // map[key:value]
-    // map[key:john]
-    // [59 90]
-    // [100 90]
-}
-```
-
-================================================================================
-TITLE: 通用编解码-Struct转换
-URL: https://goframe.org/docs/components/encoding-gjson-struct-converting
-MARKDOWN: https://goframe.org/docs/components/encoding-gjson-struct-converting.md
-CATEGORY: 组件列表 / 编码解码 / 通用编解码-gjson
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-11
-KEYWORDS: GoFrame框架, Struct转换, JSON解析, 数据格式转换, 对象转换, gjson库, 编解码, Go语言, 数据扫描, 用户结构
-================================================================================
-
-## `Struct` 转换
-
-`Struct` 方法用于将整个 `Json` 包含的数据内容转换为指定的数据格式或者对象。
-
-```
-data :=
-    `
-{
-    "count" : 1,
-    "array" : ["John", "Ming"]
-}`
-if j, err := gjson.DecodeToJson(data); err != nil {
-    panic(err)
-} else {
-    type Users struct {
-        Count int
-        Array []string
-    }
-    users := new(Users)
-    if err := j.Scan(users); err != nil {
-        panic(err)
-    }
-    fmt.Printf(`%+v`, users)
-}
-
-// Output:
-// &{Count:1 Array:[John Ming]}
-```
-
-================================================================================
-TITLE: 通用编解码-动态创建修改
-URL: https://goframe.org/docs/components/encoding-gjson-dynamic-creating-and-editing
-MARKDOWN: https://goframe.org/docs/components/encoding-gjson-dynamic-creating-and-editing.md
-CATEGORY: 组件列表 / 编码解码 / 通用编解码-gjson
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-24
-KEYWORDS: GoFrame, GoFrame框架, gjson, 动态创建, 动态修改, 数据结构, JSON解析, 编码, 解码, Go语言
-================================================================================
-
-`gjson` 除了能够灵活解析、检索未知数据结构内容，还能够动态创建和修改数据结构内容。
-
-## 动态创建
-
-### 示例1，简单使用
-
-```go
-func main() {
-    j := gjson.New(nil)
-    j.Set("name", "John")
-    j.Set("score", 99.5)
-    fmt.Printf(
-        "Name: %s, Score: %v\n",
-        j.Get("name").String(),
-        j.Get("score").Float32(),
-    )
-    fmt.Println(j.MustToJsonString())
-
-    // Output:
-    // Name: John, Score: 99.5
-    // {"name":"John","score":99.5}
-}
-```
-
-### 示例2，创建数组
-
-```go
-func main() {
-    j := gjson.New(nil)
-    for i := 0; i < 5; i++ {
-        j.Set(fmt.Sprintf(`%d.id`, i), i)
-        j.Set(fmt.Sprintf(`%d.name`, i), fmt.Sprintf(`student-%d`, i))
-    }
-    fmt.Println(j.MustToJsonString())
-
-    // Output:
-    // [{"id":0,"name":"student-0"},{"id":1,"name":"student-1"},{"id":2,"name":"student-2"},{"id":3,"name":"student-3"},{"id":4,"name":"student-4"}]
-}
-```
-
-## 动态修改
-
-```go
-func main() {
-    data :=
-        `{
-    "users" : {
-        "count" : 2,
-        "list"  : [
-            {"name" : "Ming", "score" : 60},
-            {"name" : "John", "score" : 59}
-        ]
-    }
-}`
-    if j, err := gjson.DecodeToJson(data); err != nil {
-        panic(err)
-    } else {
-        j.Set("users.list.1.score", 100)
-        fmt.Println("John Score:", j.Get("users.list.1.score").Float32())
-        fmt.Println(j.MustToJsonString())
-    }
-    // Output:
-    // John Score: 100
-    // {"users":{"count":2,"list":[{"name":"Ming","score":60},{"name":"John","score":100}]}}
-}
-```
-
-`JSON` 数据通过 `gjson` 包读取后，可以通过 `Set` 方法改变内部变量的内容，当然也可以 `新增/删除` 内容，当需要删除内容时，设定的值为 `nil` 即可。 `gjson` 包的数据运行时修改特性非常强大，在该特性的支持下，各种数据结构的编码/解析显得异常的灵活方便。
-
-================================================================================
 TITLE: 通用编解码-数据格式转换
 URL: https://goframe.org/docs/components/encoding-gjson-format-converting
 MARKDOWN: https://goframe.org/docs/components/encoding-gjson-format-converting.md
@@ -3457,6 +2910,553 @@ func ExampleJson_Dump() {
       //}
 }
 ```
+
+================================================================================
+TITLE: BASE64编解码-gbase64
+URL: https://goframe.org/docs/components/encoding-gbase64
+MARKDOWN: https://goframe.org/docs/components/encoding-gbase64.md
+CATEGORY: 组件列表 / 编码解码
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: BASE64, GoFrame, 编码, 解码, gbase64, GoFrame框架, 接口文档, 编码解析, Go语言, 软件开发
+================================================================================
+
+`BASE64` 编码解析。
+
+**使用方式**：
+
+```go
+import "github.com/gogf/gf/v2/encoding/gbase64"
+```
+
+**接口文档**：
+
+[https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gbase64](https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gbase64)
+
+================================================================================
+TITLE: 经典哈希函数-ghash
+URL: https://goframe.org/docs/components/encoding-ghash
+MARKDOWN: https://goframe.org/docs/components/encoding-ghash.md
+CATEGORY: 组件列表 / 编码解码
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame, GoFrame框架, 哈希函数, Go语言, ghash, 编码, 基准测试, 重复测试, uint32, uint64
+================================================================================
+
+## 基本介绍
+
+常用经典哈希函数Go语言实现，提供 `uint32` 及 `uint64` 类型的哈希函数。
+
+**使用方式**：
+
+```go
+import "github.com/gogf/gf/v2/encoding/ghash"
+```
+
+**接口文档**：
+
+[https://pkg.go.dev/github.com/gogf/gf/v2/encoding/ghash](https://pkg.go.dev/github.com/gogf/gf/v2/encoding/ghash)
+
+## 基准测试
+
+```
+goos: darwin
+goarch: amd64
+pkg: github.com/gogf/gf/v2/encoding/ghash
+cpu: Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
+Benchmark_BKDR
+Benchmark_BKDR-12          39315165            26.88 ns/op
+Benchmark_BKDR64
+Benchmark_BKDR64-12        62891215            22.61 ns/op
+Benchmark_SDBM
+Benchmark_SDBM-12          49689925            25.40 ns/op
+Benchmark_SDBM64
+Benchmark_SDBM64-12        48860472            24.38 ns/op
+Benchmark_RS
+Benchmark_RS-12            39463418            25.52 ns/op
+Benchmark_RS64
+Benchmark_RS64-12         53318370            19.45 ns/op
+Benchmark_JS
+Benchmark_JS-12            53751033            23.20 ns/op
+Benchmark_JS64
+Benchmark_JS64-12          62440287            19.25 ns/op
+Benchmark_PJW
+Benchmark_PJW-12           42439626            27.85 ns/op
+Benchmark_PJW64
+Benchmark_PJW64-12         37491696            33.28 ns/op
+Benchmark_ELF
+Benchmark_ELF-12           38034584            31.74 ns/op
+Benchmark_ELF64
+Benchmark_ELF64-12         44047201            27.58 ns/op
+Benchmark_DJB
+Benchmark_DJB-12           46994352            22.60 ns/op
+Benchmark_DJB64
+Benchmark_DJB64-12         61980186            19.19 ns/op
+Benchmark_AP
+Benchmark_AP-12            29544234            40.58 ns/op
+Benchmark_AP64
+Benchmark_AP64-12          28123783            42.48 ns/op
+```
+
+## 重复测试
+
+测试结果与测试内容有关联性和随机性，我这里通过 `uint64` 数值的范围遍历来进行简单的重复性测试，本身不够严谨，因此仅供趣味性参考。
+
+```go
+package main
+
+import (
+    "encoding/binary"
+    "fmt"
+    "math"
+
+    "github.com/gogf/gf/v2/encoding/ghash"
+)
+
+func main() {
+    var (
+        m    = make(map[uint64]struct{})
+        b    = make([]byte, 8)
+        ok   bool
+        hash uint64
+    )
+    for i := uint64(0); i < math.MaxUint64; i++ {
+        binary.LittleEndian.PutUint64(b, i)
+        hash = ghash.PJW64(b)
+        if _, ok = m[hash]; ok {
+            fmt.Println("repeated found:", i)
+            break
+        }
+        m[hash] = struct{}{}
+    }
+}
+```
+
+测试结果如下：
+
+| 哈希函数 | 重复位置 | 备注 |
+| --- | --- | --- |
+| `AP64` | `8388640` |  |
+| `BKDR64` | `33536` |  |
+| `DJB64` | `8448` |  |
+| `ELF64` | `4096` |  |
+| `JS64` | `734` |  |
+| `PJW64` | `2` |  |
+| `RS64` | - | 32G Memory OOM |
+| `SDBM64` | - | 32G Memory OOM |
+
+================================================================================
+TITLE: 通用编解码-对象创建
+URL: https://goframe.org/docs/components/encoding-gjson-creation
+MARKDOWN: https://goframe.org/docs/components/encoding-gjson-creation.md
+CATEGORY: 组件列表 / 编码解码 / 通用编解码-gjson
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-13
+KEYWORDS: GoFrame, GoFrame框架, gjson, 对象创建, JSON, XML, 数据格式, 结构体对象, Go开发, 数据解析
+================================================================================
+
+`gjson` 模块除了最基础支持的 `JSON` 数据格式创建 `Json` 对象，还支持常用的数据格式内容创建 `Json` 对象。支持的数据格式为： `JSON`, `XML`, `INI`, `YAML`, `TOML`, `PROPERTIES`。此外，也支持直接通过 `struct` 对象创建 `Json` 对象。
+
+对象创建常用 `New` 和 `Load*` 方法，更多的方法请查看接口文档： [https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gjson](https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gjson)
+
+### 使用 `New` 方法创建
+
+#### 通过 `JSON` 数据创建
+
+```go
+jsonContent := `{"name":"john", "score":"100"}`
+j := gjson.New(jsonContent)
+fmt.Println(j.Get("name"))
+fmt.Println(j.Get("score"))
+// Output:
+// john
+// 100
+```
+
+#### 通过 `XML` 数据创建
+
+```go
+jsonContent := `<?xml version="1.0" encoding="UTF-8"?><doc><name>john</name><score>100</score></doc>`
+j := gjson.New(jsonContent)
+// Note that there's root node in the XML content.
+fmt.Println(j.Get("doc.name"))
+fmt.Println(j.Get("doc.score"))
+// Output:
+// john
+// 100
+```
+
+#### 通过 `Strcut` 对象创建
+
+```go
+type Me struct {
+    Name  string `json:"name"`
+    Score int    `json:"score"`
+}
+me := Me{
+    Name:  "john",
+    Score: 100,
+}
+j := gjson.New(me)
+fmt.Println(j.Get("name"))
+fmt.Println(j.Get("score"))
+// Output:
+// john
+// 100
+```
+
+#### 自定义 `Struct` 转换标签
+
+```go
+type Me struct {
+    Name  string `tag:"name"`
+    Score int    `tag:"score"`
+    Title string
+}
+me := Me{
+    Name:  "john",
+    Score: 100,
+    Title: "engineer",
+}
+// The parameter <tags> specifies custom priority tags for struct conversion to map,
+// multiple tags joined with char ','.
+j := gjson.NewWithTag(me, "tag")
+fmt.Println(j.Get("name"))
+fmt.Println(j.Get("score"))
+fmt.Println(j.Get("Title"))
+// Output:
+// john
+// 100
+// engineer
+```
+
+### 使用 `Load*` 方法创建
+
+最常用的是 `Load` 和 `LoadContent` 方法，前者通过文件路径读取，后者通过给定内容创建 `Json` 对象。方法内部会自动识别数据格式，并自动解析转换为 `Json` 对象。
+
+#### 通过 `Load` 方法创建
+
+1. `JSON` 文件
+
+```go
+    jsonFilePath := gtest.DataPath("json", "data1.json")
+    j, _ := gjson.Load(jsonFilePath)
+    fmt.Println(j.Get("name"))
+    fmt.Println(j.Get("score"))
+```
+
+2. `XML` 文件
+
+```go
+    jsonFilePath := gtest.DataPath("xml", "data1.xml")
+    j, _ := gjson.Load(jsonFilePath)
+    fmt.Println(j.Get("doc.name"))
+    fmt.Println(j.Get("doc.score"))
+```
+
+#### 通过 `LoadContent` 创建
+
+```go
+jsonContent := `{"name":"john", "score":"100"}`
+j, _ := gjson.LoadContent(jsonContent)
+fmt.Println(j.Get("name"))
+fmt.Println(j.Get("score"))
+// Output:
+// john
+// 100
+```
+
+================================================================================
+TITLE: 通用编解码-gjson
+URL: https://goframe.org/docs/components/encoding-gjson
+MARKDOWN: https://goframe.org/docs/components/encoding-gjson.md
+CATEGORY: 组件列表 / 编码解码 / 通用编解码-gjson
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame, GoFrame框架, gjson, 数据编码, 数据解析, 数据格式转换, JSON, XML, 动态创建, 数据层级检索
+================================================================================
+
+`gjson` 模块实现了强大的数据编码/解析功能，支持数据层级检索、动态创建修改 `Json` 对象，并支持常见数据格式的解析和转换等特点。
+
+特点：
+
+1. 支持数据层级检索；
+2. 支持运行时数据修改；
+3. 支持动态创建层级数据结构，并转换为支持的数据格式；
+4. 支持 `JSON`、 `XML`、 `INI`、 `YAML/YML`、 `TOML`、 `PROPERTIES`、 `Struct` 数据格式相互转换；
+:::info
+需要注意 `gjson` 包支持多种数据格式的读取、写入和转换，不仅仅针对 `json` 格式。
+:::
+## **使用方式**：
+
+```go
+import "github.com/gogf/gf/v2/encoding/gjson"
+```
+
+**接口文档**：
+
+[https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gjson](https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gjson)
+
+## 相关文档
+
+## 目录导航
+
+- [通用编解码-对象创建](https://goframe.org/docs/components/encoding-gjson-creation.md)：使用GoFrame框架的gjson模块创建Json对象。支持多种数据格式如JSON、XML等，并提供了New和Load*方法供使用者调用。详细展示了通过JSON、XML和结构体对象创建Json对象的方法，并提供了示例代码帮助开发者理解和应…
+- [通用编解码-层级访问](https://goframe.org/docs/components/encoding-gjson-nested-visiting.md)：在GoFrame框架中使用gjson进行层级访问，通过灵活的层级分隔符访问未知数据结构。包括设置自定义分隔符号，以及处理键名本身带有层级符号的情况。此外，讨论了涉及Go语言中的引用类型变量修改及其对底层数据的影响。
+- [通用编解码-Struct转换](https://goframe.org/docs/components/encoding-gjson-struct-converting.md)：使用GoFrame框架中的Struct方法将JSON数据转换为指定的数据格式或对象。示例展示了如何解析JSON数据并使用gjson库将其扫描为自定义用户结构体。这种数据格式转换在处理复杂数据结构时非常有用，特别是在Go语言编程中。
+- [通用编解码-动态创建修改](https://goframe.org/docs/components/encoding-gjson-dynamic-creating-and-editing.md)：使用GoFrame框架中的gjson进行数据的动态创建和修改。gjson不仅可以灵活地解析和检索未知的数据结构，还能够动态地创建和编辑数据内容。通过具体示例，展示了设置数据、创建数组和修改JSON内容的方法，使数据结构的编码和解析更加灵活…
+- [通用编解码-数据格式转换](https://goframe.org/docs/components/encoding-gjson-format-converting.md)：使用GoFrame框架进行数据格式转换，包括JSON、XML、YAML、TOML等多种格式的相互转换，并提供一个示例代码。使用gjson库，可以利用Must*方法确保数据格式的安全转换。
+- [通用编解码-方法介绍](https://goframe.org/docs/components/encoding-gjson-funcs.md)：使用GoFrame框架进行通用编解码的多种方法，包括Json对象的创建、数据访问和格式转换等。提供了包括New、Load、Encode、Decode等方法的详细说明和示例代码，有助于理解如何在GoFrame中高效处理各种数据格式。
+- [通用编解码-FAQ](https://goframe.org/docs/components/encoding-gjson-faq.md)：在使用GoFrame框架处理JSON数据时可能遇到的大数字精度丢失问题，并提供了具体的解决方案示例代码。通过调整gjson选项，可以避免精度丢失，确保数据的准确性。同时，文中还提供了相关链接供进一步参考。
+
+================================================================================
+TITLE: 通用编解码-层级访问
+URL: https://goframe.org/docs/components/encoding-gjson-nested-visiting
+MARKDOWN: https://goframe.org/docs/components/encoding-gjson-nested-visiting.md
+CATEGORY: 组件列表 / 编码解码 / 通用编解码-gjson
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame, GoFrame框架, gjson, 数据层级访问, JSON解码, Go语言, 编码, 层级分隔符, 冲突检测, 性能优化
+================================================================================
+
+## 层级访问
+
+`gjson` 支持对数据内容进行层级检索访问，层级分隔符号默认为” `.`“。该特性使得开发者可以灵活访问未知的数据结构内容变得非常简便。
+
+### 示例1，基本使用
+
+```go
+func main() {
+    data :=
+        `{
+    "users" : {
+        "count" : 2,
+        "list"  : [
+            {"name" : "Ming", "score" : 60},
+            {"name" : "John", "score" : 99.5}
+        ]
+    }
+}`
+    if j, err := gjson.DecodeToJson(data); err != nil {
+        panic(err)
+    } else {
+        fmt.Println("John Score:", j.Get("users.list.1.score"))
+    }
+    // Output:
+    // John Score: 99.5
+}
+```
+
+可以看到， `gjson.Json` 对象可以通过非常灵活的层级筛选功能( `j.GetFloat32("users.list.1.score")`)检索到对应的变量信息。
+
+### 示例2，自定义层级分隔符号
+
+```go
+func main() {
+    data :=
+        `{
+    "users" : {
+        "count" : 2,
+        "list"  : [
+            {"name" : "Ming", "score" : 60},
+            {"name" : "John", "score" : 99.5}
+        ]
+    }
+}`
+    if j, err := gjson.DecodeToJson(data); err != nil {
+        panic(err)
+    } else {
+        j.SetSplitChar('#')
+        fmt.Println("John Score:", j.Get("users#list#1#score"))
+    }
+    // Output:
+    // John Score: 99.5
+}
+```
+
+可以看到，我们可以通过 `SetSplitChar` 方法设置我们自定义的分隔符号。
+
+### 示例3，处理键名本身带有层级符号” `.`“的情况
+
+```go
+func main() {
+    data :=
+        `{
+        "users" : {
+            "count" : 100
+        },
+        "users.count" : 101
+    }`
+    if j, err := gjson.DecodeToJson(data); err != nil {
+        glog.Error(gctx.New(), err)
+    } else {
+        j.SetViolenceCheck(true)
+        fmt.Println("Users Count:", j.Get("users.count"))
+    }
+    // Output:
+    // Users Count: 101
+}
+```
+
+运行之后打印出的结果为 `101`。当键名存在” `.`“号时，我们可以通过 `SetViolenceCheck` 设置冲突检测，随后检索优先级将会按照：键名->层级，便并不会引起歧义。但是当冲突检测开关开启时，检索效率将会变低，默认为关闭状态。
+
+## 注意事项
+
+大家都知道，在 `Golang` 里面， `map/slice` 类型其实是一个”引用类型”（也叫”指针类型”），因此当你对这种类型的变量 键值对/索引项 进行修改时，会同时修改到其对应的底层数据。
+
+从效率上考虑， `gjson` 包某些获取方法返回的数据类型为 `map/slice` 时，没有对齐做值拷贝，因此当你对返回的数据进行修改时，会同时修改 `gjson` 对应的底层数据。
+
+例如：
+
+```go
+func main() {
+    jsonContent := `{"map":{"key":"value"}, "slice":[59,90]}`
+    j, _ := gjson.LoadJson(jsonContent)
+    m := j.Get("map")
+    mMap := m.Map()
+    fmt.Println(mMap)
+
+    // Change the key-value pair.
+    mMap["key"] = "john"
+
+    // It changes the underlying key-value pair.
+    fmt.Println(j.Get("map").Map())
+
+    s := j.Get("slice")
+    sArray := s.Array()
+    fmt.Println(sArray)
+
+    // Change the value of specified index.
+    sArray[0] = 100
+
+    // It changes the underlying slice.
+    fmt.Println(j.Get("slice").Array())
+
+    // output:
+    // map[key:value]
+    // map[key:john]
+    // [59 90]
+    // [100 90]
+}
+```
+
+================================================================================
+TITLE: 通用编解码-Struct转换
+URL: https://goframe.org/docs/components/encoding-gjson-struct-converting
+MARKDOWN: https://goframe.org/docs/components/encoding-gjson-struct-converting.md
+CATEGORY: 组件列表 / 编码解码 / 通用编解码-gjson
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame框架, Struct转换, JSON解析, 数据格式转换, 对象转换, gjson库, 编解码, Go语言, 数据扫描, 用户结构
+================================================================================
+
+## `Struct` 转换
+
+`Struct` 方法用于将整个 `Json` 包含的数据内容转换为指定的数据格式或者对象。
+
+```
+data :=
+    `
+{
+    "count" : 1,
+    "array" : ["John", "Ming"]
+}`
+if j, err := gjson.DecodeToJson(data); err != nil {
+    panic(err)
+} else {
+    type Users struct {
+        Count int
+        Array []string
+    }
+    users := new(Users)
+    if err := j.Scan(users); err != nil {
+        panic(err)
+    }
+    fmt.Printf(`%+v`, users)
+}
+
+// Output:
+// &{Count:1 Array:[John Ming]}
+```
+
+================================================================================
+TITLE: 通用编解码-动态创建修改
+URL: https://goframe.org/docs/components/encoding-gjson-dynamic-creating-and-editing
+MARKDOWN: https://goframe.org/docs/components/encoding-gjson-dynamic-creating-and-editing.md
+CATEGORY: 组件列表 / 编码解码 / 通用编解码-gjson
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-24
+KEYWORDS: GoFrame, GoFrame框架, gjson, 动态创建, 动态修改, 数据结构, JSON解析, 编码, 解码, Go语言
+================================================================================
+
+`gjson` 除了能够灵活解析、检索未知数据结构内容，还能够动态创建和修改数据结构内容。
+
+## 动态创建
+
+### 示例1，简单使用
+
+```go
+func main() {
+    j := gjson.New(nil)
+    j.Set("name", "John")
+    j.Set("score", 99.5)
+    fmt.Printf(
+        "Name: %s, Score: %v\n",
+        j.Get("name").String(),
+        j.Get("score").Float32(),
+    )
+    fmt.Println(j.MustToJsonString())
+
+    // Output:
+    // Name: John, Score: 99.5
+    // {"name":"John","score":99.5}
+}
+```
+
+### 示例2，创建数组
+
+```go
+func main() {
+    j := gjson.New(nil)
+    for i := 0; i < 5; i++ {
+        j.Set(fmt.Sprintf(`%d.id`, i), i)
+        j.Set(fmt.Sprintf(`%d.name`, i), fmt.Sprintf(`student-%d`, i))
+    }
+    fmt.Println(j.MustToJsonString())
+
+    // Output:
+    // [{"id":0,"name":"student-0"},{"id":1,"name":"student-1"},{"id":2,"name":"student-2"},{"id":3,"name":"student-3"},{"id":4,"name":"student-4"}]
+}
+```
+
+## 动态修改
+
+```go
+func main() {
+    data :=
+        `{
+    "users" : {
+        "count" : 2,
+        "list"  : [
+            {"name" : "Ming", "score" : 60},
+            {"name" : "John", "score" : 59}
+        ]
+    }
+}`
+    if j, err := gjson.DecodeToJson(data); err != nil {
+        panic(err)
+    } else {
+        j.Set("users.list.1.score", 100)
+        fmt.Println("John Score:", j.Get("users.list.1.score").Float32())
+        fmt.Println(j.MustToJsonString())
+    }
+    // Output:
+    // John Score: 100
+    // {"users":{"count":2,"list":[{"name":"Ming","score":60},{"name":"John","score":100}]}}
+}
+```
+
+`JSON` 数据通过 `gjson` 包读取后，可以通过 `Set` 方法改变内部变量的内容，当然也可以 `新增/删除` 内容，当需要删除内容时，设定的值为 `nil` 即可。 `gjson` 包的数据运行时修改特性非常强大，在该特性的支持下，各种数据结构的编码/解析显得异常的灵活方便。
 
 ================================================================================
 TITLE: 通用编解码-FAQ
@@ -17234,344 +17234,6 @@ func ExampleAnyAnyMap_UnmarshalValue() {
 ```
 
 ================================================================================
-TITLE: TCP组件
-URL: https://goframe.org/docs/components/network-gtcp
-MARKDOWN: https://goframe.org/docs/components/network-gtcp.md
-CATEGORY: 组件列表 / 网络组件 / TCP组件
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-14
-KEYWORDS: GoFrame, GoFrame框架, gtcp, TCPServer, 服务器, 编程, 网络连接, 轻量级, 并发, 例子
-================================================================================
-
-## 基本介绍
-`gtcp` 模块实现简便易用、轻量级的 `TCPServer` 服务端。
-
-**使用方式**：
-
-```go
-import "github.com/gogf/gf/v2/net/gtcp"
-```
-
-**接口文档**： [https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp](https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp)
-
-```go
-type Server
-    func GetServer(name ...interface{}) *Server
-    func NewServer(address string, handler func(*Conn), name ...string) *Server
-    func NewServerKeyCrt(address, crtFile, keyFile string, handler func(*Conn), name ...string) *Server
-    func NewServerTLS(address string, tlsConfig *tls.Config, handler func(*Conn), name ...string) *Server
-    func (s *Server) Close() error
-    func (s *Server) Run() (err error)
-    func (s *Server) SetAddress(address string)
-    func (s *Server) SetHandler(handler func(*Conn))
-    func (s *Server) SetTLSConfig(tlsConfig *tls.Config)
-    func (s *Server) SetTLSKeyCrt(crtFile, keyFile string) error
-```
-
-其中， `GetServer` 使用单例模式通过给定一个唯一的名称获取/创建一个单例 `Server`，后续可通过 `SetAddress` 和 `SetHandler` 方法动态修改Server属性； `NewServer` 则直接根据给定参数创建一个Server对象，并可指定名称。
-
-我们通过实现一个简单的 `echo服务器` 来演示 `TCPServer` 的使用：
-
-```go
-package main
-
-import (
-    "fmt"
-    "github.com/gogf/gf/v2/net/gtcp"
-)
-
-func main() {
-    gtcp.NewServer("127.0.0.1:8999", func(conn *gtcp.Conn) {
-        defer conn.Close()
-        for {
-            data, err := conn.Recv(-1)
-            if len(data) > 0 {
-                if err := conn.Send(append([]byte("> "), data...)); err != nil {
-                  fmt.Println(err)
-                }
-            }
-            if err != nil {
-                break
-            }
-        }
-    }).Run()
-}
-```
-
-在这个示例中我们使用了 `Send` 和 `Recv` 来发送和接收数据。其中 `Recv` 方法会通过阻塞方式接收数据，直到客户端”发送完毕一条数据”(执行一次 `Send`，底层Socket通信不带缓冲实现)，或者关闭链接。关于其中的链接对象 `gtcp.Conn` 的介绍，请继续阅读后续章节。
-
-执行之后我们使用 `telnet` 工具来进行测试：
-
-```bash
-john@home:~$ telnet 127.0.0.1 8999
-Trying 127.0.0.1...
-Connected to 127.0.0.1.
-Escape character is '^]'.
-hello
-> hello
-hi there
-> hi there
-```
-
-每一个客户端发起的TCP链接，TCPServer都会创建一个 `goroutine` 进行处理，直至TCP链接断开。由于goroutine比较轻量级，因此可以支撑很高的并发量。
-
-## 相关文档
-
-## 目录导航
-
-- **[TCP组件-连接对象](https://goframe.org/docs/components/network-gtcp-conn.md)** (3 篇)：此页面介绍了GoFrame框架中的gtcp模块及其提供的TCP连接对象的使用方法。包括如何使用gtcp.Conn进行可靠的TCP通信，处理数据的发送和接收。文中还描述了超时处理机制以及通过简单示例演示如何使用这些功能，展示如何在GoFra…
-- [TCP组件-工具方法](https://goframe.org/docs/components/network-gtcp-funcs.md)：GoFrame框架中的gtcp模块和一些常用的工具方法，通过这些方法可以实现TCP连接的创建、TLS安全加密通信以及数据发送和接收的功能，并提供了一个具体示例展示如何通过TCP访问指定的Web站点。
-- [TCP组件-TLS加密](https://goframe.org/docs/components/network-gtcp-tls.md)：使用GoFrame框架的gtcp模块在安全性要求较高的环境中实现TLS加密通信。通过提供的示例代码，我们讲解了如何创建TLS服务端和客户端，如何使用证书进行数据加密传输，以及如何处理可能出现的证书过期问题。这对于需要安全传输数据的开发者来…
-- [TCP组件-连接池特性](https://goframe.org/docs/components/network-gtcp-connection-pool.md)：GoFrame框架中的gtcp模块连接池特性，通过gtcp.PoolConn实现的连接池具有600秒的固定存活时间，并具备数据发送时的断开重连机制，适用于频繁短链接操作和高连接并发的场景。文章提供了两个示例，演示了连接池的基础使用及断开重…
-
-================================================================================
-TITLE: TCP组件-工具方法
-URL: https://goframe.org/docs/components/network-gtcp-funcs
-MARKDOWN: https://goframe.org/docs/components/network-gtcp-funcs.md
-CATEGORY: 组件列表 / 网络组件 / TCP组件
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-14
-KEYWORDS: GoFrame, GoFrame框架, TCP组件, gtcp模块, Go语言, 网络编程, TLS加密, 数据通信, 短链接, 工具方法
-================================================================================
-
-`gtcp` 模块也提供了一些常用的工具方法。
-
-**使用方式**：
-
-```go
-import "github.com/gogf/gf/v2/net/gtcp"
-```
-
-**接口文档**：
-
-[https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp](https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp)
-
-```go
-func LoadKeyCrt(crtFile, keyFile string) (*tls.Config, error)
-func NewNetConn(addr string, timeout ...int) (net.Conn, error)
-func NewNetConnKeyCrt(addr, crtFile, keyFile string) (net.Conn, error)
-func NewNetConnTLS(addr string, tlsConfig *tls.Config) (net.Conn, error)
-func Send(addr string, data []byte, retry ...Retry) error
-func SendPkg(addr string, data []byte, option ...PkgOption) error
-func SendPkgWithTimeout(addr string, data []byte, timeout time.Duration, option ...PkgOption) error
-func SendRecv(addr string, data []byte, receive int, retry ...Retry) ([]byte, error)
-func SendRecvPkg(addr string, data []byte, option ...PkgOption) ([]byte, error)
-func SendRecvPkgWithTimeout(addr string, data []byte, timeout time.Duration, option ...PkgOption) ([]byte, error)
-func SendRecvWithTimeout(addr string, data []byte, receive int, timeout time.Duration, retry ...Retry) ([]byte, error)
-func SendWithTimeout(addr string, data []byte, timeout time.Duration, retry ...Retry) error
-```
-
-1. `NewNetConn` 用于简化标准库连接对象 `net.Conn` 的创建；
-2. `NewNetConnTLS` 和 `NewNetConnKeyCrt` 用于创建支持TLS安全加密通信的TCP客户端；
-3. `Send*` 系列方法直接通过给定地址进行数据发送，并获取该请求的返回结果，用于短链接请求的情况；
-
-以下为一个简单的示例，我们使用工具方法来访问指定的Web站点：
-
-```go
-package main
-
-import (
-    "fmt"
-    "github.com/gogf/gf/v2/net/gtcp"
-)
-
-func main() {
-    data, err := gtcp.SendRecv("www.baidu.com:80", []byte("HEAD / HTTP/1.1\n\n"), -1)
-    if err != nil {
-        panic(err)
-    }
-    fmt.Println(string(data))
-}
-```
-
-在这个示例中，我们通过TCP访问百度首页，模拟HTTP请求头信息，并获得返回结果。 执行后，输出结果如下：
-
-```
-HTTP/1.1 302 Found
-Connection: Keep-Alive
-Content-Length: 17931
-Content-Type: text/html
-Date: Tue, 04 Jun 2019 15:53:09 GMT
-Etag: "54d9749e-460b"
-Server: bfe/1.0.8.18
-```
-
-================================================================================
-TITLE: TCP组件-连接池特性
-URL: https://goframe.org/docs/components/network-gtcp-connection-pool
-MARKDOWN: https://goframe.org/docs/components/network-gtcp-connection-pool.md
-CATEGORY: 组件列表 / 网络组件 / TCP组件
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-14
-KEYWORDS: GoFrame, GoFrame框架, TCP连接池, gtcp模块, 连接池特性, 短链接操作, 高并发, 断开重连, 数据发送, 示例程序
-================================================================================
-
-`gtcp` 模块提供了连接池的特性，由 `gtcp.PoolConn` 对象实现，连接池缓存固定存活时间为600秒，且内部实现了数据发送时的断开重连机制。连接池非常适合于频繁的短链接操作且连接并发量大的场景。我们接下来使用两个示例来演示一下连接池的作用。
-
-**使用方式**：
-
-```go
-import "github.com/gogf/gf/v2/net/gtcp"
-```
-
-**接口文档**：
-
-[https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp](https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp)
-
-```go
-type PoolConn
-    func NewPoolConn(addr string, timeout ...int) (*PoolConn, error)
-    func (c *PoolConn) Close() error
-    func (c *PoolConn) Recv(length int, retry ...Retry) ([]byte, error)
-    func (c *PoolConn) RecvLine(retry ...Retry) ([]byte, error)
-    func (c *PoolConn) RecvPkg(option ...PkgOption) ([]byte, error)
-    func (c *PoolConn) RecvPkgWithTimeout(timeout time.Duration, option ...PkgOption) ([]byte, error)
-    func (c *PoolConn) RecvWithTimeout(length int, timeout time.Duration, retry ...Retry) (data []byte, err error)
-    func (c *PoolConn) Send(data []byte, retry ...Retry) error
-    func (c *PoolConn) SendPkg(data []byte, option ...PkgOption) (err error)
-    func (c *PoolConn) SendPkgWithTimeout(data []byte, timeout time.Duration, option ...PkgOption) error
-    func (c *PoolConn) SendRecv(data []byte, receive int, retry ...Retry) ([]byte, error)
-    func (c *PoolConn) SendRecvPkg(data []byte, option ...PkgOption) ([]byte, error)
-    func (c *PoolConn) SendRecvPkgWithTimeout(data []byte, timeout time.Duration, option ...PkgOption) ([]byte, error)
-    func (c *PoolConn) SendRecvWithTimeout(data []byte, receive int, timeout time.Duration, retry ...Retry) ([]byte, error)
-    func (c *PoolConn) SendWithTimeout(data []byte, timeout time.Duration, retry ...Retry) error
-```
-
-由于 `gtcp.PoolConn` 继承于 `gtcp.Conn` 因此同时也可以使用 `gtcp.Conn` 的方法。
-
-## 示例1，基本使用
-
-```go
-package main
-
-import (
-    "fmt"
-    "time"
-    "github.com/gogf/gf/v2/net/gtcp"
-    "github.com/gogf/gf/v2/os/glog"
-    "github.com/gogf/gf/v2/os/gtime"
-)
-
-func main() {
-    // Server
-    go gtcp.NewServer("127.0.0.1:8999", func(conn *gtcp.Conn) {
-        defer conn.Close()
-        for {
-            data, err := conn.Recv(-1)
-            if len(data) > 0 {
-                if err := conn.Send(append([]byte("> "), data...)); err != nil {
-                    fmt.Println(err)
-                }
-            }
-            if err != nil {
-                break
-            }
-        }
-    }).Run()
-
-    time.Sleep(time.Second)
-
-    // Client
-    for {
-       if conn, err := gtcp.NewPoolConn("127.0.0.1:8999"); err == nil {
-           if b, err := conn.SendRecv([]byte(gtime.Datetime()), -1); err == nil {
-               fmt.Println(string(b), conn.LocalAddr(), conn.RemoteAddr())
-           } else {
-               fmt.Println(err)
-           }
-           conn.Close()
-       } else {
-           glog.Error(err)
-       }
-       time.Sleep(time.Second)
-    }
-}
-```
-
-在这个示例中，Server创建新的goroutine异步运行，Client在main goroutine中执行。Server端是一个回显服务器，Client每隔1秒向Server端发送当前的时间，经过Server端回显返回后，在Client端打印出双方的连接端口信息。
-
-执行后，结果如下：
-
-```
-> 2018-07-11 23:29:54 127.0.0.1:55876 127.0.0.1:8999
-> 2018-07-11 23:29:55 127.0.0.1:55876 127.0.0.1:8999
-> 2018-07-11 23:29:56 127.0.0.1:55876 127.0.0.1:8999
-> 2018-07-11 23:29:57 127.0.0.1:55876 127.0.0.1:8999
-> 2018-07-11 23:29:58 127.0.0.1:55876 127.0.0.1:8999
-...
-```
-
-可以看到，Client的端口一直未变，每一次通过 `gtcp.NewConn("127.0.0.1:8999")` 获得的都是同一个 `gtcp.Conn` 对象，且每一次 `conn.Close()` 时并不是真正的关闭连接，而是将该对象重新丢回到连接池里循环使用。
-
-## 示例2，连接断开情况
-
-这个例子是为了展示当服务端关闭连接后，该连接对象还是否有效的处理。
-
-```go
-package main
-
-import (
-    "fmt"
-    "time"
-    "github.com/gogf/gf/v2/net/gtcp"
-    "github.com/gogf/gf/v2/os/glog"
-    "github.com/gogf/gf/v2/os/gtime"
-)
-
-func main() {
-    // Server
-    go gtcp.NewServer("127.0.0.1:8999", func(conn *gtcp.Conn) {
-        defer conn.Close()
-        for {
-            data, err := conn.Recv(-1)
-            if len(data) > 0 {
-                if err := conn.Send(append([]byte("> "), data...)); err != nil {
-                    fmt.Println(err)
-                }
-            }
-            if err != nil {
-                break
-            }
-            return
-        }
-    }).Run()
-
-    time.Sleep(time.Second)
-
-    // Client
-    for {
-       if conn, err := gtcp.NewPoolConn("127.0.0.1:8999"); err == nil {
-           if b, err := conn.SendRecv([]byte(gtime.Datetime()), -1); err == nil {
-               fmt.Println(string(b), conn.LocalAddr(), conn.RemoteAddr())
-           } else {
-               fmt.Println(err)
-           }
-           conn.Close()
-       } else {
-           glog.Error(err)
-       }
-       time.Sleep(time.Second)
-    }
-}
-```
-
-执行后，输出结果如下：
-
-```
-> 2018-07-20 12:56:15 127.0.0.1:59368 127.0.0.1:8999
-EOF
-> 2018-07-20 12:56:17 127.0.0.1:59376 127.0.0.1:8999
-EOF
-> 2018-07-20 12:56:19 127.0.0.1:59378 127.0.0.1:8999
-EOF
-...
-```
-
-在这个示例中，Server每处理完毕一条请求之后便关闭链接。Client在第一条请求发送完毕后，由于连接池的IO复用特性，下一次获取到的将是同一个连接对象，由于Server链接已主动关闭，第二次请求写入成功（其实并未成功发送到Server端，需要通过下一次的读取操作才能检测到链接错误），但是读取却失败了（ `EOF` 表示目标连接关闭），因此这个时候Client执行 `Close` 时将会销毁该连接操作对象，而不是进一步复用。下一次再通过 `gtcp.NewPoolConn` 获得连接对象时，Client将会与Server创建一个新的连接进行数据通信。所以你看到Client的端口一直在变化，那是因为该 `gtcp.Conn` 对象已经是一个新的连接对象，之前的连接对象已经被销毁。
-
-连接对象的IO复用涉及到十分微妙的连接状态变化问题，由于点对点网络通信本身是比较复杂的环境，连接对象的状态随时可能被动发生着变化，因此，在使用gtcp连接池特性时，需要注意当通信错误产生时的连接对象重建机制，一旦产生错误，立即丢弃（ `Close`）该对象( `gtcp.PoolConn`)并重建（ `gtcp.NewPoolConn`）。
-
-================================================================================
 TITLE: 连接对象-消息包处理
 URL: https://goframe.org/docs/components/network-gtcp-conn-package
 MARKDOWN: https://goframe.org/docs/components/network-gtcp-conn-package.md
@@ -18079,6 +17741,344 @@ Server: BWS/1.1
 ...
 (略)
 ```
+
+================================================================================
+TITLE: TCP组件
+URL: https://goframe.org/docs/components/network-gtcp
+MARKDOWN: https://goframe.org/docs/components/network-gtcp.md
+CATEGORY: 组件列表 / 网络组件 / TCP组件
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-14
+KEYWORDS: GoFrame, GoFrame框架, gtcp, TCPServer, 服务器, 编程, 网络连接, 轻量级, 并发, 例子
+================================================================================
+
+## 基本介绍
+`gtcp` 模块实现简便易用、轻量级的 `TCPServer` 服务端。
+
+**使用方式**：
+
+```go
+import "github.com/gogf/gf/v2/net/gtcp"
+```
+
+**接口文档**： [https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp](https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp)
+
+```go
+type Server
+    func GetServer(name ...interface{}) *Server
+    func NewServer(address string, handler func(*Conn), name ...string) *Server
+    func NewServerKeyCrt(address, crtFile, keyFile string, handler func(*Conn), name ...string) *Server
+    func NewServerTLS(address string, tlsConfig *tls.Config, handler func(*Conn), name ...string) *Server
+    func (s *Server) Close() error
+    func (s *Server) Run() (err error)
+    func (s *Server) SetAddress(address string)
+    func (s *Server) SetHandler(handler func(*Conn))
+    func (s *Server) SetTLSConfig(tlsConfig *tls.Config)
+    func (s *Server) SetTLSKeyCrt(crtFile, keyFile string) error
+```
+
+其中， `GetServer` 使用单例模式通过给定一个唯一的名称获取/创建一个单例 `Server`，后续可通过 `SetAddress` 和 `SetHandler` 方法动态修改Server属性； `NewServer` 则直接根据给定参数创建一个Server对象，并可指定名称。
+
+我们通过实现一个简单的 `echo服务器` 来演示 `TCPServer` 的使用：
+
+```go
+package main
+
+import (
+    "fmt"
+    "github.com/gogf/gf/v2/net/gtcp"
+)
+
+func main() {
+    gtcp.NewServer("127.0.0.1:8999", func(conn *gtcp.Conn) {
+        defer conn.Close()
+        for {
+            data, err := conn.Recv(-1)
+            if len(data) > 0 {
+                if err := conn.Send(append([]byte("> "), data...)); err != nil {
+                  fmt.Println(err)
+                }
+            }
+            if err != nil {
+                break
+            }
+        }
+    }).Run()
+}
+```
+
+在这个示例中我们使用了 `Send` 和 `Recv` 来发送和接收数据。其中 `Recv` 方法会通过阻塞方式接收数据，直到客户端”发送完毕一条数据”(执行一次 `Send`，底层Socket通信不带缓冲实现)，或者关闭链接。关于其中的链接对象 `gtcp.Conn` 的介绍，请继续阅读后续章节。
+
+执行之后我们使用 `telnet` 工具来进行测试：
+
+```bash
+john@home:~$ telnet 127.0.0.1 8999
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+hello
+> hello
+hi there
+> hi there
+```
+
+每一个客户端发起的TCP链接，TCPServer都会创建一个 `goroutine` 进行处理，直至TCP链接断开。由于goroutine比较轻量级，因此可以支撑很高的并发量。
+
+## 相关文档
+
+## 目录导航
+
+- **[TCP组件-连接对象](https://goframe.org/docs/components/network-gtcp-conn.md)** (3 篇)：此页面介绍了GoFrame框架中的gtcp模块及其提供的TCP连接对象的使用方法。包括如何使用gtcp.Conn进行可靠的TCP通信，处理数据的发送和接收。文中还描述了超时处理机制以及通过简单示例演示如何使用这些功能，展示如何在GoFra…
+- [TCP组件-工具方法](https://goframe.org/docs/components/network-gtcp-funcs.md)：GoFrame框架中的gtcp模块和一些常用的工具方法，通过这些方法可以实现TCP连接的创建、TLS安全加密通信以及数据发送和接收的功能，并提供了一个具体示例展示如何通过TCP访问指定的Web站点。
+- [TCP组件-TLS加密](https://goframe.org/docs/components/network-gtcp-tls.md)：使用GoFrame框架的gtcp模块在安全性要求较高的环境中实现TLS加密通信。通过提供的示例代码，我们讲解了如何创建TLS服务端和客户端，如何使用证书进行数据加密传输，以及如何处理可能出现的证书过期问题。这对于需要安全传输数据的开发者来…
+- [TCP组件-连接池特性](https://goframe.org/docs/components/network-gtcp-connection-pool.md)：GoFrame框架中的gtcp模块连接池特性，通过gtcp.PoolConn实现的连接池具有600秒的固定存活时间，并具备数据发送时的断开重连机制，适用于频繁短链接操作和高连接并发的场景。文章提供了两个示例，演示了连接池的基础使用及断开重…
+
+================================================================================
+TITLE: TCP组件-工具方法
+URL: https://goframe.org/docs/components/network-gtcp-funcs
+MARKDOWN: https://goframe.org/docs/components/network-gtcp-funcs.md
+CATEGORY: 组件列表 / 网络组件 / TCP组件
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-14
+KEYWORDS: GoFrame, GoFrame框架, TCP组件, gtcp模块, Go语言, 网络编程, TLS加密, 数据通信, 短链接, 工具方法
+================================================================================
+
+`gtcp` 模块也提供了一些常用的工具方法。
+
+**使用方式**：
+
+```go
+import "github.com/gogf/gf/v2/net/gtcp"
+```
+
+**接口文档**：
+
+[https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp](https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp)
+
+```go
+func LoadKeyCrt(crtFile, keyFile string) (*tls.Config, error)
+func NewNetConn(addr string, timeout ...int) (net.Conn, error)
+func NewNetConnKeyCrt(addr, crtFile, keyFile string) (net.Conn, error)
+func NewNetConnTLS(addr string, tlsConfig *tls.Config) (net.Conn, error)
+func Send(addr string, data []byte, retry ...Retry) error
+func SendPkg(addr string, data []byte, option ...PkgOption) error
+func SendPkgWithTimeout(addr string, data []byte, timeout time.Duration, option ...PkgOption) error
+func SendRecv(addr string, data []byte, receive int, retry ...Retry) ([]byte, error)
+func SendRecvPkg(addr string, data []byte, option ...PkgOption) ([]byte, error)
+func SendRecvPkgWithTimeout(addr string, data []byte, timeout time.Duration, option ...PkgOption) ([]byte, error)
+func SendRecvWithTimeout(addr string, data []byte, receive int, timeout time.Duration, retry ...Retry) ([]byte, error)
+func SendWithTimeout(addr string, data []byte, timeout time.Duration, retry ...Retry) error
+```
+
+1. `NewNetConn` 用于简化标准库连接对象 `net.Conn` 的创建；
+2. `NewNetConnTLS` 和 `NewNetConnKeyCrt` 用于创建支持TLS安全加密通信的TCP客户端；
+3. `Send*` 系列方法直接通过给定地址进行数据发送，并获取该请求的返回结果，用于短链接请求的情况；
+
+以下为一个简单的示例，我们使用工具方法来访问指定的Web站点：
+
+```go
+package main
+
+import (
+    "fmt"
+    "github.com/gogf/gf/v2/net/gtcp"
+)
+
+func main() {
+    data, err := gtcp.SendRecv("www.baidu.com:80", []byte("HEAD / HTTP/1.1\n\n"), -1)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(string(data))
+}
+```
+
+在这个示例中，我们通过TCP访问百度首页，模拟HTTP请求头信息，并获得返回结果。 执行后，输出结果如下：
+
+```
+HTTP/1.1 302 Found
+Connection: Keep-Alive
+Content-Length: 17931
+Content-Type: text/html
+Date: Tue, 04 Jun 2019 15:53:09 GMT
+Etag: "54d9749e-460b"
+Server: bfe/1.0.8.18
+```
+
+================================================================================
+TITLE: TCP组件-连接池特性
+URL: https://goframe.org/docs/components/network-gtcp-connection-pool
+MARKDOWN: https://goframe.org/docs/components/network-gtcp-connection-pool.md
+CATEGORY: 组件列表 / 网络组件 / TCP组件
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-14
+KEYWORDS: GoFrame, GoFrame框架, TCP连接池, gtcp模块, 连接池特性, 短链接操作, 高并发, 断开重连, 数据发送, 示例程序
+================================================================================
+
+`gtcp` 模块提供了连接池的特性，由 `gtcp.PoolConn` 对象实现，连接池缓存固定存活时间为600秒，且内部实现了数据发送时的断开重连机制。连接池非常适合于频繁的短链接操作且连接并发量大的场景。我们接下来使用两个示例来演示一下连接池的作用。
+
+**使用方式**：
+
+```go
+import "github.com/gogf/gf/v2/net/gtcp"
+```
+
+**接口文档**：
+
+[https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp](https://pkg.go.dev/github.com/gogf/gf/v2/net/gtcp)
+
+```go
+type PoolConn
+    func NewPoolConn(addr string, timeout ...int) (*PoolConn, error)
+    func (c *PoolConn) Close() error
+    func (c *PoolConn) Recv(length int, retry ...Retry) ([]byte, error)
+    func (c *PoolConn) RecvLine(retry ...Retry) ([]byte, error)
+    func (c *PoolConn) RecvPkg(option ...PkgOption) ([]byte, error)
+    func (c *PoolConn) RecvPkgWithTimeout(timeout time.Duration, option ...PkgOption) ([]byte, error)
+    func (c *PoolConn) RecvWithTimeout(length int, timeout time.Duration, retry ...Retry) (data []byte, err error)
+    func (c *PoolConn) Send(data []byte, retry ...Retry) error
+    func (c *PoolConn) SendPkg(data []byte, option ...PkgOption) (err error)
+    func (c *PoolConn) SendPkgWithTimeout(data []byte, timeout time.Duration, option ...PkgOption) error
+    func (c *PoolConn) SendRecv(data []byte, receive int, retry ...Retry) ([]byte, error)
+    func (c *PoolConn) SendRecvPkg(data []byte, option ...PkgOption) ([]byte, error)
+    func (c *PoolConn) SendRecvPkgWithTimeout(data []byte, timeout time.Duration, option ...PkgOption) ([]byte, error)
+    func (c *PoolConn) SendRecvWithTimeout(data []byte, receive int, timeout time.Duration, retry ...Retry) ([]byte, error)
+    func (c *PoolConn) SendWithTimeout(data []byte, timeout time.Duration, retry ...Retry) error
+```
+
+由于 `gtcp.PoolConn` 继承于 `gtcp.Conn` 因此同时也可以使用 `gtcp.Conn` 的方法。
+
+## 示例1，基本使用
+
+```go
+package main
+
+import (
+    "fmt"
+    "time"
+    "github.com/gogf/gf/v2/net/gtcp"
+    "github.com/gogf/gf/v2/os/glog"
+    "github.com/gogf/gf/v2/os/gtime"
+)
+
+func main() {
+    // Server
+    go gtcp.NewServer("127.0.0.1:8999", func(conn *gtcp.Conn) {
+        defer conn.Close()
+        for {
+            data, err := conn.Recv(-1)
+            if len(data) > 0 {
+                if err := conn.Send(append([]byte("> "), data...)); err != nil {
+                    fmt.Println(err)
+                }
+            }
+            if err != nil {
+                break
+            }
+        }
+    }).Run()
+
+    time.Sleep(time.Second)
+
+    // Client
+    for {
+       if conn, err := gtcp.NewPoolConn("127.0.0.1:8999"); err == nil {
+           if b, err := conn.SendRecv([]byte(gtime.Datetime()), -1); err == nil {
+               fmt.Println(string(b), conn.LocalAddr(), conn.RemoteAddr())
+           } else {
+               fmt.Println(err)
+           }
+           conn.Close()
+       } else {
+           glog.Error(err)
+       }
+       time.Sleep(time.Second)
+    }
+}
+```
+
+在这个示例中，Server创建新的goroutine异步运行，Client在main goroutine中执行。Server端是一个回显服务器，Client每隔1秒向Server端发送当前的时间，经过Server端回显返回后，在Client端打印出双方的连接端口信息。
+
+执行后，结果如下：
+
+```
+> 2018-07-11 23:29:54 127.0.0.1:55876 127.0.0.1:8999
+> 2018-07-11 23:29:55 127.0.0.1:55876 127.0.0.1:8999
+> 2018-07-11 23:29:56 127.0.0.1:55876 127.0.0.1:8999
+> 2018-07-11 23:29:57 127.0.0.1:55876 127.0.0.1:8999
+> 2018-07-11 23:29:58 127.0.0.1:55876 127.0.0.1:8999
+...
+```
+
+可以看到，Client的端口一直未变，每一次通过 `gtcp.NewConn("127.0.0.1:8999")` 获得的都是同一个 `gtcp.Conn` 对象，且每一次 `conn.Close()` 时并不是真正的关闭连接，而是将该对象重新丢回到连接池里循环使用。
+
+## 示例2，连接断开情况
+
+这个例子是为了展示当服务端关闭连接后，该连接对象还是否有效的处理。
+
+```go
+package main
+
+import (
+    "fmt"
+    "time"
+    "github.com/gogf/gf/v2/net/gtcp"
+    "github.com/gogf/gf/v2/os/glog"
+    "github.com/gogf/gf/v2/os/gtime"
+)
+
+func main() {
+    // Server
+    go gtcp.NewServer("127.0.0.1:8999", func(conn *gtcp.Conn) {
+        defer conn.Close()
+        for {
+            data, err := conn.Recv(-1)
+            if len(data) > 0 {
+                if err := conn.Send(append([]byte("> "), data...)); err != nil {
+                    fmt.Println(err)
+                }
+            }
+            if err != nil {
+                break
+            }
+            return
+        }
+    }).Run()
+
+    time.Sleep(time.Second)
+
+    // Client
+    for {
+       if conn, err := gtcp.NewPoolConn("127.0.0.1:8999"); err == nil {
+           if b, err := conn.SendRecv([]byte(gtime.Datetime()), -1); err == nil {
+               fmt.Println(string(b), conn.LocalAddr(), conn.RemoteAddr())
+           } else {
+               fmt.Println(err)
+           }
+           conn.Close()
+       } else {
+           glog.Error(err)
+       }
+       time.Sleep(time.Second)
+    }
+}
+```
+
+执行后，输出结果如下：
+
+```
+> 2018-07-20 12:56:15 127.0.0.1:59368 127.0.0.1:8999
+EOF
+> 2018-07-20 12:56:17 127.0.0.1:59376 127.0.0.1:8999
+EOF
+> 2018-07-20 12:56:19 127.0.0.1:59378 127.0.0.1:8999
+EOF
+...
+```
+
+在这个示例中，Server每处理完毕一条请求之后便关闭链接。Client在第一条请求发送完毕后，由于连接池的IO复用特性，下一次获取到的将是同一个连接对象，由于Server链接已主动关闭，第二次请求写入成功（其实并未成功发送到Server端，需要通过下一次的读取操作才能检测到链接错误），但是读取却失败了（ `EOF` 表示目标连接关闭），因此这个时候Client执行 `Close` 时将会销毁该连接操作对象，而不是进一步复用。下一次再通过 `gtcp.NewPoolConn` 获得连接对象时，Client将会与Server创建一个新的连接进行数据通信。所以你看到Client的端口一直在变化，那是因为该 `gtcp.Conn` 对象已经是一个新的连接对象，之前的连接对象已经被销毁。
+
+连接对象的IO复用涉及到十分微妙的连接状态变化问题，由于点对点网络通信本身是比较复杂的环境，连接对象的状态随时可能被动发生着变化，因此，在使用gtcp连接池特性时，需要注意当通信错误产生时的连接对象重建机制，一旦产生错误，立即丢弃（ `Close`）该对象( `gtcp.PoolConn`)并重建（ `gtcp.NewPoolConn`）。
 
 ================================================================================
 TITLE: 连接对象-通信开发进阶
@@ -22681,116 +22681,6 @@ import "github.com/gogf/gf/v2/os/gcron"
 - [定时任务-gcron与gtimer](https://goframe.org/docs/components/os-gcron-differ-with-gtimer.md)：GoFrame框架中定时任务模块gcron与定时器模块gtimer的区别。gtimer是高性能模块，适用于各种定时任务场景，包括TCP通信和游戏开发。gcron支持crontab语法，基于gtimer实现，为用户提供了便捷的定时任务管理方…
 
 ================================================================================
-TITLE: 进程管理-链路跟踪
-URL: https://goframe.org/docs/components/os-gproc-tracing
-MARKDOWN: https://goframe.org/docs/components/os-gproc-tracing.md
-CATEGORY: 组件列表 / 系统相关 / 进程管理-gproc
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-11
-KEYWORDS: GoFrame, GoFrame框架, 进程管理, 链路跟踪, OpenTelemetry, 跨进程, 主进程, 子进程, gproc, os-gproc-tracing
-================================================================================
-
-## 基本介绍
-
-进程管理组件支持跨进程的链路跟踪特性，特别是对于一些临时运行的进程特别有用。框架整体的链路跟踪都是采用的 `OpenTelemetry` 规范。
-
-## 使用示例
-
-### 主进程
-
-`main.go`
-
-```go
-package main
-
-import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/os/gctx"
-    "github.com/gogf/gf/v2/os/gproc"
-)
-
-func main() {
-    ctx := gctx.GetInitCtx()
-    g.Log().Debug(ctx, `this is main process`)
-    if err := gproc.ShellRun(ctx, `go run sub.go`); err != nil {
-        panic(err)
-    }
-}
-```
-
-### 子进程
-
-`sub.go`
-
-```go
-package main
-
-import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/os/gctx"
-)
-
-func main() {
-    ctx := gctx.GetInitCtx()
-    g.Log().Debug(ctx, `this is sub process`)
-}
-```
-
-### 执行结果
-
-执行后，终端输出如下：
-
-```bash
-$ go run main.go
-2022-06-21 20:35:06.196 [DEBU] {00698a61e2a2fa1661da5d7993d72e8c} this is main process
-2022-06-21 20:35:07.482 [DEBU] {00698a61e2a2fa1661da5d7993d72e8c} this is sub process
-```
-
-可以看到，链路信息已经自动传递给了子进程。
-
-================================================================================
-TITLE: 进程管理-gproc
-URL: https://goframe.org/docs/components/os-gproc
-MARKDOWN: https://goframe.org/docs/components/os-gproc.md
-CATEGORY: 组件列表 / 系统相关 / 进程管理-gproc
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-11
-KEYWORDS: 进程管理, 进程间通信, 本地socket, gproc模块, GoFrame, Shell指令, 异步执行, 子进程管理, gogf, 进程资源
-================================================================================
-
-## 基本介绍
-进程管理以及进程间的通信是通过 `gproc` 模块实现的，其中进程间通信采用的是本地socket通信机制。
-
-**使用方式**：
-
-```go
-import "github.com/gogf/gf/v2/os/gproc"
-```
-
-**接口文档**：
-
-[https://pkg.go.dev/github.com/gogf/gf/v2/os/gproc](https://pkg.go.dev/github.com/gogf/gf/v2/os/gproc)
-
-**简要说明：**
-
-1. `Manager` 对象为进程管理对象，可以同时管理多个子进程(当前执行进程为父进程)；
-2. `Process` 为进程对象，表示特定执行或者获取的一个进程资源；
-3. 我们可以通过 `Shell`、 `ShellExec`、 `ShellRun` 来执行Shell指令：
-   - `Shell` 表示一个原生的Shell指令执行方式，带自定义的输入和输出控制；
-   - `ShellExec` 执行命令后将会返回输出的结果内容；
-   - `ShellRun` 执行命令后将会直接将返回内容输出到标准输出；
-   - 我们可以使用 `goroutine` 来实现异步的执行，如： `go ShellRun(...)` 等等；
-
-## 相关文档
-
-## 目录导航
-
-- [进程管理-基本使用](https://goframe.org/docs/components/os-gproc-example.md)：在GoFrame框架下进行进程管理，包括如何执行Shell命令、判断主进程与子进程的关系，以及多进程管理的基本用法。通过示例代码演示了gproc包的使用，如创建子进程、管理现有进程，并在Linux环境中实现对特定进程的监控和控制。
-- [进程管理-进程通信](https://goframe.org/docs/components/os-gproc-communication-between-processes.md)：GoFrame框架中的gproc组件用于进程通信的机制，包括常见的进程通信方式如信号、管道、共享内存等。重点说明了gproc通过Socket实现稳定和通用的进程通信方式，解析了使用Send和Receive方法进行消息传递的基本使用示例。
-- [进程管理-信号监听](https://goframe.org/docs/components/os-gproc-signal.md)：使用GoFrame框架中的gproc组件实现信号监听和处理，从而解决多个组件冗余的信号处理逻辑及程序无法平滑退出的问题。通过统一的信号注册和回调处理，确保各组件能够有效接收到退出信号并进行析构，使信号处理逻辑更加严谨。
-- [进程管理-链路跟踪](https://goframe.org/docs/components/os-gproc-tracing.md)：使用GoFrame框架进行进程管理和链路跟踪的方法。通过使用OpenTelemetry规范，支持跨进程的链路跟踪特性，非常适用于临时运行的进程。示例代码展示了如何在主进程中启动子进程并进行链路信息传递，展示了GoFrame框架在进程管理中…
-
-================================================================================
 TITLE: 内存锁-gmlock
 URL: https://goframe.org/docs/components/os-gmlock
 MARKDOWN: https://goframe.org/docs/components/os-gmlock.md
@@ -23098,42 +22988,133 @@ func main() {
 可以看到，使用 `*Func` 方法实现特定作用域的锁控制非常方便。
 
 ================================================================================
-TITLE: 上下文-gctx
-URL: https://goframe.org/docs/components/os-gctx
-MARKDOWN: https://goframe.org/docs/components/os-gctx.md
-CATEGORY: 组件列表 / 系统相关
+TITLE: 进程管理-进程通信
+URL: https://goframe.org/docs/components/os-gproc-communication-between-processes
+MARKDOWN: https://goframe.org/docs/components/os-gproc-communication-between-processes.md
+CATEGORY: 组件列表 / 系统相关 / 进程管理-gproc
 PUBLISHED: 2024-10-21
 UPDATED: 2024-11-11
-KEYWORDS: GoFrame, GoFrame框架, gctx, 上下文管理, 链路跟踪, 进程初始化, 上下文对象, 组件API, New方法, GetInitCtx
+KEYWORDS: 进程管理, 进程通信, GoFrame, gproc, Socket通信, 共享内存, 信号, 管道, 共享文件, GoFrame框架
+================================================================================
+
+:::danger
+目前 `gproc` 组件提供的进程通信特性属于实验性特性！
+:::
+> 不要通过共享内存来通信，而应该通过通信来共享内存。
+
+常见的进程通信方式有 `5` 种： `管道/信号/共享内存/共享文件/Socket`，这几种方式通常有着各自比较擅长的使用场景。
+
+- `信号`：信号常用在 `*nix` 系统中，跨平台性比较差，信息传递方式和内容单一。
+- `管道`：包括 **普通管道** 与 **命名管道**，这种方式在子父进程通信场景比较常用，跨不同关系进程之间通信不太适用。
+- `共享内存/共享文件`：按照并发架构的设计来讲，我们尽可能地少用 `锁机制`，包括共享内存（内存锁）/共享文件（文件锁）其实都是需要依靠锁机制才能保证数据流的正确性，因为锁机制带来的维护复杂度往往会比其带来的收益更高。
+
+`gproc` 实现的进程通信主要机制采用的是 `Socket`，这种机制优点是功能比较稳定、使用场景比较通用。
+
+`gproc` 的进程通信API非常简便，只需通过以下两个方法实现：
+
+```go
+func Send(pid int, data []byte) error
+func Receive() *Msg
+```
+
+我们通过 `Send` 方法向指定的进程发送数据（每调用一次相当于发送一条消息），在指定的进程中可以通过 `Receive` 方法获得数据。其中， `Receive` 方法提供了类似消息队列的形式来收取其他进程传递的数据，当队列为空时，该方法将会 `阻塞` 等待。
+
+我们来看一个进程间通信的基本使用示例：
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "github.com/gogf/gf/v2/os/gctx"
+    "github.com/gogf/gf/v2/os/gproc"
+    "github.com/gogf/gf/v2/os/gtime"
+    "github.com/gogf/gf/v2/os/gtimer"
+    "os"
+    "time"
+)
+
+var (
+    ctx = gctx.New()
+)
+
+func main() {
+    fmt.Printf("%d: I am child? %v\n", gproc.Pid(), gproc.IsChild())
+    if gproc.IsChild() {
+        gtimer.SetInterval(ctx, time.Second, func(ctx context.Context) {
+            err := gproc.Send(gproc.PPid(), []byte(gtime.Datetime()))
+            if err != nil {
+                return
+            }
+        })
+        select {}
+    } else {
+        m := gproc.NewManager()
+        p := m.NewProcess(os.Args[0], os.Args, os.Environ())
+        p.Start(ctx)
+        for {
+            msg := gproc.Receive()
+            fmt.Printf("receive from %d, data: %s\n", msg.SenderPid, string(msg.Data))
+        }
+    }
+}
+```
+
+该示例中，我们的主进程启动时创建了一个子进程，该子进程每隔1秒钟向主进程发送当前的时间，主进程收取到子进程发送的参数后输出到终端上。执行后，终端输出的内容如下：
+
+```
+29978: I am child? false
+29984: I am child? true
+receive from 29984, data: 2018-05-18 15:01:00
+receive from 29984, data: 2018-05-18 15:01:01
+receive from 29984, data: 2018-05-18 15:01:02
+receive from 29984, data: 2018-05-18 15:01:03
+receive from 29984, data: 2018-05-18 15:01:04
+...
+```
+
+================================================================================
+TITLE: 进程管理-gproc
+URL: https://goframe.org/docs/components/os-gproc
+MARKDOWN: https://goframe.org/docs/components/os-gproc.md
+CATEGORY: 组件列表 / 系统相关 / 进程管理-gproc
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: 进程管理, 进程间通信, 本地socket, gproc模块, GoFrame, Shell指令, 异步执行, 子进程管理, gogf, 进程资源
 ================================================================================
 
 ## 基本介绍
+进程管理以及进程间的通信是通过 `gproc` 模块实现的，其中进程间通信采用的是本地socket通信机制。
 
-`gctx` 组件实现了对上下文操作的封装，用以简化链路跟踪以及进程初始化上下文对象的管理。
+**使用方式**：
 
-## 常用方法
+```go
+import "github.com/gogf/gf/v2/os/gproc"
+```
 
-这里只简单介绍几个常用的方法，其他方法请查看组件API文档或者源码。
+**接口文档**：
 
-### `New`
+[https://pkg.go.dev/github.com/gogf/gf/v2/os/gproc](https://pkg.go.dev/github.com/gogf/gf/v2/os/gproc)
 
-用以创建一个带有链路跟踪能力的上下文对象。
+**简要说明：**
 
-### `GetInitCtx`
+1. `Manager` 对象为进程管理对象，可以同时管理多个子进程(当前执行进程为父进程)；
+2. `Process` 为进程对象，表示特定执行或者获取的一个进程资源；
+3. 我们可以通过 `Shell`、 `ShellExec`、 `ShellRun` 来执行Shell指令：
+   - `Shell` 表示一个原生的Shell指令执行方式，带自定义的输入和输出控制；
+   - `ShellExec` 执行命令后将会返回输出的结果内容；
+   - `ShellRun` 执行命令后将会直接将返回内容输出到标准输出；
+   - 我们可以使用 `goroutine` 来实现异步的执行，如： `go ShellRun(...)` 等等；
 
-用在启动进程或者init包方法中，用于获取当前进程带有链路跟踪能力的上下文对象，也用于进程间传递链路跟踪信息。
+## 相关文档
 
-================================================================================
-TITLE: 命令管理-gcmd
-URL: https://goframe.org/docs/components/os-gcmd
-MARKDOWN: https://goframe.org/docs/components/os-gcmd.md
-CATEGORY: 组件列表 / 系统相关
-PUBLISHED: 2024-10-21
-UPDATED: 2026-02-11
-KEYWORDS: GoFrame, GoFrame框架, 命令管理, gcmd, 核心组件, 命令行工具, 开发框架, 命令执行, 代码管理, 软件开发
-================================================================================
+## 目录导航
 
-具体请参考章节： [命令管理](https://goframe.org/docs/core/gcmd)
+- [进程管理-基本使用](https://goframe.org/docs/components/os-gproc-example.md)：在GoFrame框架下进行进程管理，包括如何执行Shell命令、判断主进程与子进程的关系，以及多进程管理的基本用法。通过示例代码演示了gproc包的使用，如创建子进程、管理现有进程，并在Linux环境中实现对特定进程的监控和控制。
+- [进程管理-进程通信](https://goframe.org/docs/components/os-gproc-communication-between-processes.md)：GoFrame框架中的gproc组件用于进程通信的机制，包括常见的进程通信方式如信号、管道、共享内存等。重点说明了gproc通过Socket实现稳定和通用的进程通信方式，解析了使用Send和Receive方法进行消息传递的基本使用示例。
+- [进程管理-信号监听](https://goframe.org/docs/components/os-gproc-signal.md)：使用GoFrame框架中的gproc组件实现信号监听和处理，从而解决多个组件冗余的信号处理逻辑及程序无法平滑退出的问题。通过统一的信号注册和回调处理，确保各组件能够有效接收到退出信号并进行析构，使信号处理逻辑更加严谨。
+- [进程管理-链路跟踪](https://goframe.org/docs/components/os-gproc-tracing.md)：使用GoFrame框架进行进程管理和链路跟踪的方法。通过使用OpenTelemetry规范，支持跨进程的链路跟踪特性，非常适用于临时运行的进程。示例代码展示了如何在主进程中启动子进程并进行链路信息传递，展示了GoFrame框架在进程管理中…
 
 ================================================================================
 TITLE: 日志管理-glog
@@ -23158,133 +23139,6 @@ KEYWORDS: GoFrame, GoFrame框架, gcache, 缓存管理, Web开发, 后端框架,
 ================================================================================
 
 缓存管理由`gcache`模块实现，具体请参考 [缓存管理](https://goframe.org/docs/core/gcache) 章节。
-
-================================================================================
-TITLE: 配置管理-gcfg
-URL: https://goframe.org/docs/components/os-gcfg
-MARKDOWN: https://goframe.org/docs/components/os-gcfg.md
-CATEGORY: 组件列表 / 系统相关
-PUBLISHED: 2024-10-21
-UPDATED: 2026-02-11
-KEYWORDS: 配置管理, GoFrame, gcfg模块, 核心组件, 应用配置, GoFrame框架, 灵活配置, 开发框架, 系统配置, 配置文件
-================================================================================
-
-配置管理由`gcfg`模块实现，具体请参考 [配置管理](https://goframe.org/docs/core/gcfg) 章节。
-
-================================================================================
-TITLE: 环境变量-genv
-URL: https://goframe.org/docs/components/os-genv
-MARKDOWN: https://goframe.org/docs/components/os-genv.md
-CATEGORY: 组件列表 / 系统相关
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-11
-KEYWORDS: GoFrame, 环境变量管理, genv, SetMap, GetWithCmd, GoFrame框架, 环境变量设置, 命令行选项, 删除环境变量, 批量设置环境变量
-================================================================================
-
-环境变量管理组件。
-
-**使用方式**：
-
-```go
-import "github.com/gogf/gf/v2/os/genv"
-```
-
-**接口文档**：
-
-[https://pkg.go.dev/github.com/gogf/gf/v2/os/genv](https://pkg.go.dev/github.com/gogf/gf/v2/os/genv)
-
-## `SetMap`
-
-```go
-func SetMap(m map[string]string) error
-```
-
-该方法用于批量设置环境变量。使用示例：
-
-```
-genv.SetMap(g.MapStrStr{
-    "APPID":     "order",
-    "THREAD":    "16",
-    "ENDPOINTS": "127.0.0.1:6379",
-})
-```
-
-## `GetWithCmd`
-
-```go
-func GetWithCmd(key string, def ...interface{}) *gvar.Var
-```
-
-该方法用于获取环境变量中指定的选项数值，如果该环境变量不存在时，则从命令行选项中读取。但是两者的名称规则会不一样。例如： `genv.GetWithCmd("gf.debug")` 将会优先去读取 `GF_DEBUG` 环境变量的值，当不存在时则去命令行中的 `gf.debug` 选项。
-
-需要注意的是参数命名转换规则：
-
-- 环境变量会将名称转换为大写，名称中的 `.` 字符转换为 `_` 字符。
-- 命令行中会将名称转换为小写，名称中的 `_` 字符转换为 `.` 字符。
-
-## `All`
-
-```go
-func All() []string
-```
-
-该方法表示返回环境变量中的字符串，并且以\` `key=value` \`的形式返回。
-
-## `Map`
-
-```go
-func Map() map[string]string
-```
-
-该方法表示返回环境变量中的字符串，并且以\` `map` \`的形式返回。
-
-## `Get`
-
-```go
-func Get(key string, def ...interface{}) *gvar.Var
-```
-
-该方法用于创建返回一个泛型类型的环境变量，如果给定的 `key` 不存在则返回一个默认的泛型类型的环境变量。
-
-## `Set`
-
-```go
-func Set(key, value string) error
-```
-
-该方法是通过存放 `key` 和 `value` 的环境变量，如果有报错则返回一个 `Error` 类型。
-
-## `SetMap`
-
-```go
-func SetMap(m map[string]string) error
-```
-
-该方法通过 `map` 类型的参数存放环境变量。
-
-## `Contains`
-
-```go
-func Contains(key string) bool
-```
-
-该方法通过检查环境变量中是否存在 `key`。
-
-## `Remove`
-
-```go
-func Remove(key ...string) error
-```
-
-该方法可以删除一个或者多个环境变量。
-
-## `Build`
-
-```go
-func Build(m map[string]string) []string
-```
-
-该方法将 `map` 的参数以数组的形式构建并且返回。
 
 ================================================================================
 TITLE: 模板引擎-gview
@@ -23439,93 +23293,6 @@ func main() {
 
 ```
 28536 was killed
-```
-
-================================================================================
-TITLE: 进程管理-进程通信
-URL: https://goframe.org/docs/components/os-gproc-communication-between-processes
-MARKDOWN: https://goframe.org/docs/components/os-gproc-communication-between-processes.md
-CATEGORY: 组件列表 / 系统相关 / 进程管理-gproc
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-11
-KEYWORDS: 进程管理, 进程通信, GoFrame, gproc, Socket通信, 共享内存, 信号, 管道, 共享文件, GoFrame框架
-================================================================================
-
-:::danger
-目前 `gproc` 组件提供的进程通信特性属于实验性特性！
-:::
-> 不要通过共享内存来通信，而应该通过通信来共享内存。
-
-常见的进程通信方式有 `5` 种： `管道/信号/共享内存/共享文件/Socket`，这几种方式通常有着各自比较擅长的使用场景。
-
-- `信号`：信号常用在 `*nix` 系统中，跨平台性比较差，信息传递方式和内容单一。
-- `管道`：包括 **普通管道** 与 **命名管道**，这种方式在子父进程通信场景比较常用，跨不同关系进程之间通信不太适用。
-- `共享内存/共享文件`：按照并发架构的设计来讲，我们尽可能地少用 `锁机制`，包括共享内存（内存锁）/共享文件（文件锁）其实都是需要依靠锁机制才能保证数据流的正确性，因为锁机制带来的维护复杂度往往会比其带来的收益更高。
-
-`gproc` 实现的进程通信主要机制采用的是 `Socket`，这种机制优点是功能比较稳定、使用场景比较通用。
-
-`gproc` 的进程通信API非常简便，只需通过以下两个方法实现：
-
-```go
-func Send(pid int, data []byte) error
-func Receive() *Msg
-```
-
-我们通过 `Send` 方法向指定的进程发送数据（每调用一次相当于发送一条消息），在指定的进程中可以通过 `Receive` 方法获得数据。其中， `Receive` 方法提供了类似消息队列的形式来收取其他进程传递的数据，当队列为空时，该方法将会 `阻塞` 等待。
-
-我们来看一个进程间通信的基本使用示例：
-
-```go
-package main
-
-import (
-    "context"
-    "fmt"
-    "github.com/gogf/gf/v2/os/gctx"
-    "github.com/gogf/gf/v2/os/gproc"
-    "github.com/gogf/gf/v2/os/gtime"
-    "github.com/gogf/gf/v2/os/gtimer"
-    "os"
-    "time"
-)
-
-var (
-    ctx = gctx.New()
-)
-
-func main() {
-    fmt.Printf("%d: I am child? %v\n", gproc.Pid(), gproc.IsChild())
-    if gproc.IsChild() {
-        gtimer.SetInterval(ctx, time.Second, func(ctx context.Context) {
-            err := gproc.Send(gproc.PPid(), []byte(gtime.Datetime()))
-            if err != nil {
-                return
-            }
-        })
-        select {}
-    } else {
-        m := gproc.NewManager()
-        p := m.NewProcess(os.Args[0], os.Args, os.Environ())
-        p.Start(ctx)
-        for {
-            msg := gproc.Receive()
-            fmt.Printf("receive from %d, data: %s\n", msg.SenderPid, string(msg.Data))
-        }
-    }
-}
-```
-
-该示例中，我们的主进程启动时创建了一个子进程，该子进程每隔1秒钟向主进程发送当前的时间，主进程收取到子进程发送的参数后输出到终端上。执行后，终端输出的内容如下：
-
-```
-29978: I am child? false
-29984: I am child? true
-receive from 29984, data: 2018-05-18 15:01:00
-receive from 29984, data: 2018-05-18 15:01:01
-receive from 29984, data: 2018-05-18 15:01:02
-receive from 29984, data: 2018-05-18 15:01:03
-receive from 29984, data: 2018-05-18 15:01:04
-...
 ```
 
 ================================================================================
@@ -23685,6 +23452,124 @@ MQ is shut down smoothly
 ```
 
 看到差别了吧！所有的信号监听函数都正常结束后，随后进程平滑退出。
+
+================================================================================
+TITLE: 进程管理-链路跟踪
+URL: https://goframe.org/docs/components/os-gproc-tracing
+MARKDOWN: https://goframe.org/docs/components/os-gproc-tracing.md
+CATEGORY: 组件列表 / 系统相关 / 进程管理-gproc
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame, GoFrame框架, 进程管理, 链路跟踪, OpenTelemetry, 跨进程, 主进程, 子进程, gproc, os-gproc-tracing
+================================================================================
+
+## 基本介绍
+
+进程管理组件支持跨进程的链路跟踪特性，特别是对于一些临时运行的进程特别有用。框架整体的链路跟踪都是采用的 `OpenTelemetry` 规范。
+
+## 使用示例
+
+### 主进程
+
+`main.go`
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+    "github.com/gogf/gf/v2/os/gproc"
+)
+
+func main() {
+    ctx := gctx.GetInitCtx()
+    g.Log().Debug(ctx, `this is main process`)
+    if err := gproc.ShellRun(ctx, `go run sub.go`); err != nil {
+        panic(err)
+    }
+}
+```
+
+### 子进程
+
+`sub.go`
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+    ctx := gctx.GetInitCtx()
+    g.Log().Debug(ctx, `this is sub process`)
+}
+```
+
+### 执行结果
+
+执行后，终端输出如下：
+
+```bash
+$ go run main.go
+2022-06-21 20:35:06.196 [DEBU] {00698a61e2a2fa1661da5d7993d72e8c} this is main process
+2022-06-21 20:35:07.482 [DEBU] {00698a61e2a2fa1661da5d7993d72e8c} this is sub process
+```
+
+可以看到，链路信息已经自动传递给了子进程。
+
+================================================================================
+TITLE: 上下文-gctx
+URL: https://goframe.org/docs/components/os-gctx
+MARKDOWN: https://goframe.org/docs/components/os-gctx.md
+CATEGORY: 组件列表 / 系统相关
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame, GoFrame框架, gctx, 上下文管理, 链路跟踪, 进程初始化, 上下文对象, 组件API, New方法, GetInitCtx
+================================================================================
+
+## 基本介绍
+
+`gctx` 组件实现了对上下文操作的封装，用以简化链路跟踪以及进程初始化上下文对象的管理。
+
+## 常用方法
+
+这里只简单介绍几个常用的方法，其他方法请查看组件API文档或者源码。
+
+### `New`
+
+用以创建一个带有链路跟踪能力的上下文对象。
+
+### `GetInitCtx`
+
+用在启动进程或者init包方法中，用于获取当前进程带有链路跟踪能力的上下文对象，也用于进程间传递链路跟踪信息。
+
+================================================================================
+TITLE: 命令管理-gcmd
+URL: https://goframe.org/docs/components/os-gcmd
+MARKDOWN: https://goframe.org/docs/components/os-gcmd.md
+CATEGORY: 组件列表 / 系统相关
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: GoFrame, GoFrame框架, 命令管理, gcmd, 核心组件, 命令行工具, 开发框架, 命令执行, 代码管理, 软件开发
+================================================================================
+
+具体请参考章节： [命令管理](https://goframe.org/docs/core/gcmd)
+
+================================================================================
+TITLE: 配置管理-gcfg
+URL: https://goframe.org/docs/components/os-gcfg
+MARKDOWN: https://goframe.org/docs/components/os-gcfg.md
+CATEGORY: 组件列表 / 系统相关
+PUBLISHED: 2024-10-21
+UPDATED: 2026-02-11
+KEYWORDS: 配置管理, GoFrame, gcfg模块, 核心组件, 应用配置, GoFrame框架, 灵活配置, 开发框架, 系统配置, 配置文件
+================================================================================
+
+配置管理由`gcfg`模块实现，具体请参考 [配置管理](https://goframe.org/docs/core/gcfg) 章节。
 
 ================================================================================
 TITLE: 时间管理-时间格式
@@ -23911,40 +23796,121 @@ func main() {
 该示例比较简单，便不多赘述。
 
 ================================================================================
-TITLE: 时间管理-gtime
-URL: https://goframe.org/docs/components/os-gtime
-MARKDOWN: https://goframe.org/docs/components/os-gtime.md
+TITLE: 时间管理-时区设置
+URL: https://goframe.org/docs/components/os-gtime-timezone
+MARKDOWN: https://goframe.org/docs/components/os-gtime-timezone.md
 CATEGORY: 组件列表 / 系统相关 / 时间管理-gtime
 PUBLISHED: 2024-10-21
-UPDATED: 2024-11-13
-KEYWORDS: GoFrame, GoFrame框架, 时间管理, gtime, 日期格式化, PHP date, 通用时间模块, 时间扩展, 时间日期方法, 自定义格式
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame, 时区设置, SetTimeZone, 时间管理, gtime, 标准库, 时间转换, 日志输出, 全局设置, 编程指南
 ================================================================================
 
-## 基本介绍
-
-通用时间管理模块，封装了常用的时间/日期相关的方法，作为标准库 `time` 的功能性扩展，提供了更多的功能特性。支持自定义的日期格式化语法，格式化语法灵感来源于 `PHP` 的 `date` 函数语法 ( [http://php.net/manual/zh/function.date.php](http://php.net/manual/zh/function.date.php) )。
-:::tip
-`gtime` 的时间格式语法对于熟悉 `PHP` 的开发者来说非常友好。
-:::
-**使用方式**：
+## `SetTimeZone` 设置全局时区
 
 ```go
-import "github.com/gogf/gf/v2/os/gtime"
+package main
+
+import (
+    "fmt"
+    "time"
+
+    "github.com/gogf/gf/v2/os/gtime"
+)
+
+func main() {
+    // 设置进程全局时区
+    err := gtime.SetTimeZone("Asia/Tokyo")
+    if err != nil {
+        panic(err)
+    }
+
+    // 使用gtime获取当前时间
+    fmt.Println(gtime.Now().String())
+
+    // 使用标准库获取当前时间
+    fmt.Println(time.Now().String())
+}
 ```
 
-**接口文档**：
+执行后，输出结果为：
 
-[https://pkg.go.dev/github.com/gogf/gf/v2/os/gtime](https://pkg.go.dev/github.com/gogf/gf/v2/os/gtime)
+```html
+2023-01-06 15:27:38
+2023-01-06 15:27:38.753909 +0900 JST m=+0.002758145
+```
 
-## 相关文档
+## 时区设置注意事项
 
-## 目录导航
+### `SetTimeZone` 方法多次调用报错
 
-- [时间管理-时间格式](https://goframe.org/docs/components/os-gtime-format.md)：GoFrame框架中的时间管理模块，重点讲解gtime.Time对象的时间格式自定义功能。通过对比标准库time.Time的Format方法，gtime提供了Layout方法以实现标准格式日期转换，同时列出了gtime模块支持的各种时间格…
-- [时间管理-时间对象](https://goframe.org/docs/components/os-gtime-time.md)：通过GoFrame创建和管理时间对象，包括通过标准库time.Time对象、Unix时间戳、时间字符串等创建gtime.Time对象的方法。同时讲解了如何使用自定义和标准库格式对时间进行格式化，并展示了时间对象的链式操作示例，帮助开发者更…
-- [时间管理-工具方法](https://goframe.org/docs/components/os-gtime-common-funcs.md)：使用GoFrame框架进行时间管理工具方法，包括获取当前时间戳、日期和时间设置的方法，如Timestamp、Date和SetTimeZone，以及如何通过StrToTime解析常见时间格式字符串为gtime.Time对象。通过GoFram…
-- [时间管理-时区设置](https://goframe.org/docs/components/os-gtime-timezone.md)：使用GoFrame框架中的gtime组件进行全局时区设置，解释SetTimeZone方法的使用限制及注意事项，并提供代码示例展示程序中如何正确管理和转换时间，尤其是在涉及多个时区的业务场景中。
-- [时间管理-方法介绍](https://goframe.org/docs/components/os-gtime-funcs.md)：GoFrame框架中与时间管理相关的方法，包括如何创建时间对象、格式化时间、设置时区与获取时间戳等多种功能的实现，可以帮助开发者更加方便地进行时间操作与管理。
+`SetTimeZone` 方法只允许全局设置一次时区，如果多次调用，并且设置的时区不一样，后续调用将会失败，并返回 `error`。
+
+### 业务项目中， `time` 包初始化问题
+
+程序时区的全局设置必须要在标准库的 `time` 包 `import` 之前调用，因为标准库的 `time` 包在 `import` 时会执行初始化，之后无法再全局修改程序时区，只能通过 `ToLocation` 方法（或者标准库 `In` 方法）对特定时间对象执行时区转换。对时间对象使用 `ToLocation` 转换的例子：
+
+```go
+package main
+
+import (
+    "fmt"
+    "time"
+
+    "github.com/gogf/gf/v2/os/gtime"
+)
+
+func main() {
+    // 设置进程全局时区
+    err := gtime.SetTimeZone("Asia/Tokyo")
+    if err != nil {
+        panic(err)
+    }
+
+    // 使用gtime获取当前时间
+    fmt.Println(gtime.Now())
+
+    // 使用标准库获取当前时间
+    fmt.Println(time.Now())
+
+    // 对特定时间对象执行时区转换
+    local, err := time.LoadLocation("Asia/Shanghai")
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(gtime.Now().ToLocation(local))
+}
+```
+
+执行后，终端输出：
+
+```html
+2023-01-06 15:37:38
+2023-01-06 15:37:38.753909 +0900 JST m=+0.002758145
+2023-01-06 14:37:38
+```
+
+在业务项目中，往往在 `main` 包之前会有很多业务的包 `import`，会引起 `time` 包的初始化问题。因此，如果需要全局设置时区，建议通过一个独立的包来调用 `SetTimeZone` 方法，并且在 `main` 包的最开头执行 `import` 规避 `time` 包初始化的问题。例如：
+
+相关参考链接： [https://stackoverflow.com/questions/54363451/setting-timezone-globally-in-golang](https://stackoverflow.com/questions/54363451/setting-timezone-globally-in-golang)
+
+```go
+package main
+
+import (
+    _ "boot/time"
+
+    "fmt"
+    "time"
+)
+
+func main() {
+    // 使用gtime获取当前时间
+    fmt.Println(gtime.Now().String())
+
+    // 使用标准库获取当前时间
+    fmt.Println(time.Now().String())
+}
+```
 
 ================================================================================
 TITLE: 文件管理-gfile
@@ -26475,6 +26441,121 @@ main pkg path on goroutine : /xxx/xx/xxx/xx
 ```
 
 ================================================================================
+TITLE: 环境变量-genv
+URL: https://goframe.org/docs/components/os-genv
+MARKDOWN: https://goframe.org/docs/components/os-genv.md
+CATEGORY: 组件列表 / 系统相关
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-11
+KEYWORDS: GoFrame, 环境变量管理, genv, SetMap, GetWithCmd, GoFrame框架, 环境变量设置, 命令行选项, 删除环境变量, 批量设置环境变量
+================================================================================
+
+环境变量管理组件。
+
+**使用方式**：
+
+```go
+import "github.com/gogf/gf/v2/os/genv"
+```
+
+**接口文档**：
+
+[https://pkg.go.dev/github.com/gogf/gf/v2/os/genv](https://pkg.go.dev/github.com/gogf/gf/v2/os/genv)
+
+## `SetMap`
+
+```go
+func SetMap(m map[string]string) error
+```
+
+该方法用于批量设置环境变量。使用示例：
+
+```
+genv.SetMap(g.MapStrStr{
+    "APPID":     "order",
+    "THREAD":    "16",
+    "ENDPOINTS": "127.0.0.1:6379",
+})
+```
+
+## `GetWithCmd`
+
+```go
+func GetWithCmd(key string, def ...interface{}) *gvar.Var
+```
+
+该方法用于获取环境变量中指定的选项数值，如果该环境变量不存在时，则从命令行选项中读取。但是两者的名称规则会不一样。例如： `genv.GetWithCmd("gf.debug")` 将会优先去读取 `GF_DEBUG` 环境变量的值，当不存在时则去命令行中的 `gf.debug` 选项。
+
+需要注意的是参数命名转换规则：
+
+- 环境变量会将名称转换为大写，名称中的 `.` 字符转换为 `_` 字符。
+- 命令行中会将名称转换为小写，名称中的 `_` 字符转换为 `.` 字符。
+
+## `All`
+
+```go
+func All() []string
+```
+
+该方法表示返回环境变量中的字符串，并且以\` `key=value` \`的形式返回。
+
+## `Map`
+
+```go
+func Map() map[string]string
+```
+
+该方法表示返回环境变量中的字符串，并且以\` `map` \`的形式返回。
+
+## `Get`
+
+```go
+func Get(key string, def ...interface{}) *gvar.Var
+```
+
+该方法用于创建返回一个泛型类型的环境变量，如果给定的 `key` 不存在则返回一个默认的泛型类型的环境变量。
+
+## `Set`
+
+```go
+func Set(key, value string) error
+```
+
+该方法是通过存放 `key` 和 `value` 的环境变量，如果有报错则返回一个 `Error` 类型。
+
+## `SetMap`
+
+```go
+func SetMap(m map[string]string) error
+```
+
+该方法通过 `map` 类型的参数存放环境变量。
+
+## `Contains`
+
+```go
+func Contains(key string) bool
+```
+
+该方法通过检查环境变量中是否存在 `key`。
+
+## `Remove`
+
+```go
+func Remove(key ...string) error
+```
+
+该方法可以删除一个或者多个环境变量。
+
+## `Build`
+
+```go
+func Build(m map[string]string) []string
+```
+
+该方法将 `map` 的参数以数组的形式构建并且返回。
+
+================================================================================
 TITLE: 对象信息-gstructs
 URL: https://goframe.org/docs/components/os-gstructs
 MARKDOWN: https://goframe.org/docs/components/os-gstructs.md
@@ -26824,123 +26905,6 @@ func main() {
 01/Nov/2018
 2018-10-31 16:00:00
 2018-11-01 00:00:00 +0800 CST
-```
-
-================================================================================
-TITLE: 时间管理-时区设置
-URL: https://goframe.org/docs/components/os-gtime-timezone
-MARKDOWN: https://goframe.org/docs/components/os-gtime-timezone.md
-CATEGORY: 组件列表 / 系统相关 / 时间管理-gtime
-PUBLISHED: 2024-10-21
-UPDATED: 2024-11-11
-KEYWORDS: GoFrame, 时区设置, SetTimeZone, 时间管理, gtime, 标准库, 时间转换, 日志输出, 全局设置, 编程指南
-================================================================================
-
-## `SetTimeZone` 设置全局时区
-
-```go
-package main
-
-import (
-    "fmt"
-    "time"
-
-    "github.com/gogf/gf/v2/os/gtime"
-)
-
-func main() {
-    // 设置进程全局时区
-    err := gtime.SetTimeZone("Asia/Tokyo")
-    if err != nil {
-        panic(err)
-    }
-
-    // 使用gtime获取当前时间
-    fmt.Println(gtime.Now().String())
-
-    // 使用标准库获取当前时间
-    fmt.Println(time.Now().String())
-}
-```
-
-执行后，输出结果为：
-
-```html
-2023-01-06 15:27:38
-2023-01-06 15:27:38.753909 +0900 JST m=+0.002758145
-```
-
-## 时区设置注意事项
-
-### `SetTimeZone` 方法多次调用报错
-
-`SetTimeZone` 方法只允许全局设置一次时区，如果多次调用，并且设置的时区不一样，后续调用将会失败，并返回 `error`。
-
-### 业务项目中， `time` 包初始化问题
-
-程序时区的全局设置必须要在标准库的 `time` 包 `import` 之前调用，因为标准库的 `time` 包在 `import` 时会执行初始化，之后无法再全局修改程序时区，只能通过 `ToLocation` 方法（或者标准库 `In` 方法）对特定时间对象执行时区转换。对时间对象使用 `ToLocation` 转换的例子：
-
-```go
-package main
-
-import (
-    "fmt"
-    "time"
-
-    "github.com/gogf/gf/v2/os/gtime"
-)
-
-func main() {
-    // 设置进程全局时区
-    err := gtime.SetTimeZone("Asia/Tokyo")
-    if err != nil {
-        panic(err)
-    }
-
-    // 使用gtime获取当前时间
-    fmt.Println(gtime.Now())
-
-    // 使用标准库获取当前时间
-    fmt.Println(time.Now())
-
-    // 对特定时间对象执行时区转换
-    local, err := time.LoadLocation("Asia/Shanghai")
-    if err != nil {
-        panic(err)
-    }
-    fmt.Println(gtime.Now().ToLocation(local))
-}
-```
-
-执行后，终端输出：
-
-```html
-2023-01-06 15:37:38
-2023-01-06 15:37:38.753909 +0900 JST m=+0.002758145
-2023-01-06 14:37:38
-```
-
-在业务项目中，往往在 `main` 包之前会有很多业务的包 `import`，会引起 `time` 包的初始化问题。因此，如果需要全局设置时区，建议通过一个独立的包来调用 `SetTimeZone` 方法，并且在 `main` 包的最开头执行 `import` 规避 `time` 包初始化的问题。例如：
-
-相关参考链接： [https://stackoverflow.com/questions/54363451/setting-timezone-globally-in-golang](https://stackoverflow.com/questions/54363451/setting-timezone-globally-in-golang)
-
-```go
-package main
-
-import (
-    _ "boot/time"
-
-    "fmt"
-    "time"
-)
-
-func main() {
-    // 使用gtime获取当前时间
-    fmt.Println(gtime.Now().String())
-
-    // 使用标准库获取当前时间
-    fmt.Println(time.Now().String())
-}
 ```
 
 ================================================================================
@@ -27638,6 +27602,42 @@ func ExampleTime_WeeksOfYear() {
       // 2
 }D
 ```
+
+================================================================================
+TITLE: 时间管理-gtime
+URL: https://goframe.org/docs/components/os-gtime
+MARKDOWN: https://goframe.org/docs/components/os-gtime.md
+CATEGORY: 组件列表 / 系统相关 / 时间管理-gtime
+PUBLISHED: 2024-10-21
+UPDATED: 2024-11-13
+KEYWORDS: GoFrame, GoFrame框架, 时间管理, gtime, 日期格式化, PHP date, 通用时间模块, 时间扩展, 时间日期方法, 自定义格式
+================================================================================
+
+## 基本介绍
+
+通用时间管理模块，封装了常用的时间/日期相关的方法，作为标准库 `time` 的功能性扩展，提供了更多的功能特性。支持自定义的日期格式化语法，格式化语法灵感来源于 `PHP` 的 `date` 函数语法 ( [http://php.net/manual/zh/function.date.php](http://php.net/manual/zh/function.date.php) )。
+:::tip
+`gtime` 的时间格式语法对于熟悉 `PHP` 的开发者来说非常友好。
+:::
+**使用方式**：
+
+```go
+import "github.com/gogf/gf/v2/os/gtime"
+```
+
+**接口文档**：
+
+[https://pkg.go.dev/github.com/gogf/gf/v2/os/gtime](https://pkg.go.dev/github.com/gogf/gf/v2/os/gtime)
+
+## 相关文档
+
+## 目录导航
+
+- [时间管理-时间格式](https://goframe.org/docs/components/os-gtime-format.md)：GoFrame框架中的时间管理模块，重点讲解gtime.Time对象的时间格式自定义功能。通过对比标准库time.Time的Format方法，gtime提供了Layout方法以实现标准格式日期转换，同时列出了gtime模块支持的各种时间格…
+- [时间管理-时间对象](https://goframe.org/docs/components/os-gtime-time.md)：通过GoFrame创建和管理时间对象，包括通过标准库time.Time对象、Unix时间戳、时间字符串等创建gtime.Time对象的方法。同时讲解了如何使用自定义和标准库格式对时间进行格式化，并展示了时间对象的链式操作示例，帮助开发者更…
+- [时间管理-工具方法](https://goframe.org/docs/components/os-gtime-common-funcs.md)：使用GoFrame框架进行时间管理工具方法，包括获取当前时间戳、日期和时间设置的方法，如Timestamp、Date和SetTimeZone，以及如何通过StrToTime解析常见时间格式字符串为gtime.Time对象。通过GoFram…
+- [时间管理-时区设置](https://goframe.org/docs/components/os-gtime-timezone.md)：使用GoFrame框架中的gtime组件进行全局时区设置，解释SetTimeZone方法的使用限制及注意事项，并提供代码示例展示程序中如何正确管理和转换时间，尤其是在涉及多个时区的业务场景中。
+- [时间管理-方法介绍](https://goframe.org/docs/components/os-gtime-funcs.md)：GoFrame框架中与时间管理相关的方法，包括如何创建时间对象、格式化时间、设置时区与获取时间戳等多种功能的实现，可以帮助开发者更加方便地进行时间操作与管理。
 
 ================================================================================
 TITLE: 文件监控-添加监控
