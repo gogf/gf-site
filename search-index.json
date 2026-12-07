@@ -74,8 +74,8 @@
         "title": "框架设计、CLI 开发工具、部署与 FAQ",
         "description": "涵盖 GoFrame 工程架构设计思想、gf CLI 代码生成与构建工具（gen dao/service/ctrl/pb）、项目部署、开发环境准备与常见问题",
         "url": "https://goframe.org/llms/design-cli-and-ops.txt",
-        "docCount": 47,
-        "bytes": 289697
+        "docCount": 48,
+        "bytes": 297358
       },
       {
         "id": "examples",
@@ -91,11 +91,11 @@
         "description": "涵盖星辰英语本与比邻微服务实战教程、社区架构实践投稿文章以及 GoFrame / Go 历史版本发布说明",
         "url": "https://goframe.org/llms/tutorials-and-community.txt",
         "docCount": 138,
-        "bytes": 916160
+        "bytes": 916172
       }
     ],
-    "generatedAt": "2026-12-01T06:58:11.115Z",
-    "totalDocuments": 726
+    "generatedAt": "2026-12-07T02:46:03.517Z",
+    "totalDocuments": 727
   },
   "documents": [
     {
@@ -11450,6 +11450,68 @@
       "isCategoryIndex": false
     },
     {
+      "id": "docs/core/gdb-timezone",
+      "slug": "/docs/core/gdb-timezone",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "ORM时区处理",
+      "description": "在GoFrame框架中处理ORM操作中的时区问题，特别是使用MySQL数据库时的时区转换。我们讲解了如何通过设置loc参数来控制time.Time对象在提交到数据库时的时区处理，并提供了相关代码示例和配置建议，帮助开发者在处理数据库操作时更好地管理时区。",
+      "url": "https://goframe.org/docs/core/gdb-timezone",
+      "markdownUrl": "https://goframe.org/docs/core/gdb-timezone.md",
+      "section": "核心组件",
+      "categoryPath": [
+        "核心组件",
+        "数据库ORM"
+      ],
+      "topicBundle": "orm",
+      "keywords": [
+        "GoFrame框架",
+        "ORM时区处理",
+        "MySQL时区",
+        "time.Time",
+        "数据库驱动",
+        "时区转换",
+        "loc参数",
+        "时区设置",
+        "配置文件",
+        "time.Parse"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "基本介绍",
+          "text": "基本介绍"
+        },
+        {
+          "level": 2,
+          "id": "转换示例",
+          "text": "转换示例"
+        },
+        {
+          "level": 3,
+          "id": "示例1设置-loclocal",
+          "text": "示例1，设置 loc=Local"
+        },
+        {
+          "level": 3,
+          "id": "示例2不设置-loc-参数",
+          "text": "示例2，不设置 loc 参数"
+        },
+        {
+          "level": 2,
+          "id": "改进建议",
+          "text": "改进建议"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2024-11-13",
+      "charCount": 3010,
+      "estimatedTokens": 944,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
       "id": "docs/core/gdb",
       "slug": "/docs/core/gdb",
       "type": "doc",
@@ -14763,68 +14825,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "docs/core/gdb-timezone",
-      "slug": "/docs/core/gdb-timezone",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "ORM时区处理",
-      "description": "在GoFrame框架中处理ORM操作中的时区问题，特别是使用MySQL数据库时的时区转换。我们讲解了如何通过设置loc参数来控制time.Time对象在提交到数据库时的时区处理，并提供了相关代码示例和配置建议，帮助开发者在处理数据库操作时更好地管理时区。",
-      "url": "https://goframe.org/docs/core/gdb-timezone",
-      "markdownUrl": "https://goframe.org/docs/core/gdb-timezone.md",
-      "section": "核心组件",
-      "categoryPath": [
-        "核心组件",
-        "数据库ORM"
-      ],
-      "topicBundle": "orm",
-      "keywords": [
-        "GoFrame框架",
-        "ORM时区处理",
-        "MySQL时区",
-        "time.Time",
-        "数据库驱动",
-        "时区转换",
-        "loc参数",
-        "时区设置",
-        "配置文件",
-        "time.Parse"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "基本介绍",
-          "text": "基本介绍"
-        },
-        {
-          "level": 2,
-          "id": "转换示例",
-          "text": "转换示例"
-        },
-        {
-          "level": 3,
-          "id": "示例1设置-loclocal",
-          "text": "示例1，设置 loc=Local"
-        },
-        {
-          "level": 3,
-          "id": "示例2不设置-loc-参数",
-          "text": "示例2，不设置 loc 参数"
-        },
-        {
-          "level": 2,
-          "id": "改进建议",
-          "text": "改进建议"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2024-11-13",
-      "charCount": 3010,
-      "estimatedTokens": 944,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "docs/core/gdb-model-generating",
       "slug": "/docs/core/gdb-model-generating",
       "type": "doc",
@@ -17867,67 +17867,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "docs/cli/version",
-      "slug": "/docs/cli/version",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "版本查看-version",
-      "description": "GoFrame命令行工具的版本信息查看命令，通过gf -v或gf version查看gf工具的详细版本信息。命令会显示多项关键信息：CLI工具本身的编译版本、当前项目go.mod中使用的GoFrame框架版本、Go编译器版本、Git提交版本和构建时间等。特别需要注意区分项目中引用的GoFrame版本与CLI工具编译时的GF版本，这两者可能不同。该命令对于排查版本兼容性问题和确认工具安装状态非常有用。",
-      "url": "https://goframe.org/docs/cli/version",
-      "markdownUrl": "https://goframe.org/docs/cli/version.md",
-      "section": "开发工具",
-      "categoryPath": [
-        "开发工具"
-      ],
-      "topicBundle": "design-cli-and-ops",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "gf命令行",
-        "版本查看",
-        "gf version",
-        "CLI工具",
-        "Golang版本",
-        "技术文档",
-        "代码编译",
-        "环境配置"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "使用方式",
-          "text": "使用方式"
-        },
-        {
-          "level": 2,
-          "id": "使用示例",
-          "text": "使用示例"
-        },
-        {
-          "level": 3,
-          "id": "-v257",
-          "text": ">= v2.5.7"
-        },
-        {
-          "level": 3,
-          "id": "-v256",
-          "text": "< v2.5.6"
-        },
-        {
-          "level": 2,
-          "id": "注意事项",
-          "text": "注意事项"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-02-11",
-      "charCount": 1298,
-      "estimatedTokens": 362,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "docs/cli/gen-ctrl",
       "slug": "/docs/cli/gen-ctrl",
       "type": "doc",
@@ -18593,6 +18532,67 @@
       "isCategoryIndex": false
     },
     {
+      "id": "docs/cli/version",
+      "slug": "/docs/cli/version",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "版本查看-version",
+      "description": "GoFrame命令行工具的版本信息查看命令，通过gf -v或gf version查看gf工具的详细版本信息。命令会显示多项关键信息：CLI工具本身的编译版本、当前项目go.mod中使用的GoFrame框架版本、Go编译器版本、Git提交版本和构建时间等。特别需要注意区分项目中引用的GoFrame版本与CLI工具编译时的GF版本，这两者可能不同。该命令对于排查版本兼容性问题和确认工具安装状态非常有用。",
+      "url": "https://goframe.org/docs/cli/version",
+      "markdownUrl": "https://goframe.org/docs/cli/version.md",
+      "section": "开发工具",
+      "categoryPath": [
+        "开发工具"
+      ],
+      "topicBundle": "design-cli-and-ops",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "gf命令行",
+        "版本查看",
+        "gf version",
+        "CLI工具",
+        "Golang版本",
+        "技术文档",
+        "代码编译",
+        "环境配置"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "使用方式",
+          "text": "使用方式"
+        },
+        {
+          "level": 2,
+          "id": "使用示例",
+          "text": "使用示例"
+        },
+        {
+          "level": 3,
+          "id": "-v257",
+          "text": ">= v2.5.7"
+        },
+        {
+          "level": 3,
+          "id": "-v256",
+          "text": "< v2.5.6"
+        },
+        {
+          "level": 2,
+          "id": "注意事项",
+          "text": "注意事项"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-02-11",
+      "charCount": 1298,
+      "estimatedTokens": 362,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
       "id": "docs/cli/up",
       "slug": "/docs/cli/up",
       "type": "doc",
@@ -18704,8 +18704,8 @@
       ],
       "publishedAt": "2024-10-21",
       "updatedAt": "2026-02-11",
-      "charCount": 4394,
-      "estimatedTokens": 1672,
+      "charCount": 4565,
+      "estimatedTokens": 1750,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -19097,6 +19097,86 @@
       "updatedAt": "2026-02-11",
       "charCount": 676,
       "estimatedTokens": 280,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/cli/doc",
+      "slug": "/docs/cli/doc",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "文档下载-doc",
+      "description": "GoFrame命令行工具的文档下载命令，通过gf doc将pages.goframe.org官方文档下载到本地并启动本地HTTP服务离线阅读。支持中文、英文、中英双语，支持最新版本与历史版本快照，支持lite按语言下载与full完整下载两种形态。命令内置交互向导，可选择版本与下载源，自动探测GitHub官方与多个镜像的连通性，已下载文档会被复用，损坏的压缩包可以重新下载。",
+      "url": "https://goframe.org/docs/cli/doc",
+      "markdownUrl": "https://goframe.org/docs/cli/doc.md",
+      "section": "开发工具",
+      "categoryPath": [
+        "开发工具"
+      ],
+      "topicBundle": "design-cli-and-ops",
+      "keywords": [
+        "GoFrame",
+        "gf命令行",
+        "文档下载",
+        "gf doc",
+        "离线文档",
+        "本地文档服务器",
+        "镜像加速",
+        "CLI工具",
+        "GoFrame文档"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "使用方式",
+          "text": "使用方式"
+        },
+        {
+          "level": 2,
+          "id": "交互向导",
+          "text": "交互向导"
+        },
+        {
+          "level": 2,
+          "id": "命令选项",
+          "text": "命令选项"
+        },
+        {
+          "level": 2,
+          "id": "版本与形态",
+          "text": "版本与形态"
+        },
+        {
+          "level": 2,
+          "id": "下载源与镜像",
+          "text": "下载源与镜像"
+        },
+        {
+          "level": 2,
+          "id": "缓存与下载",
+          "text": "缓存与下载"
+        },
+        {
+          "level": 2,
+          "id": "本地服务",
+          "text": "本地服务"
+        },
+        {
+          "level": 2,
+          "id": "使用示例",
+          "text": "使用示例"
+        },
+        {
+          "level": 2,
+          "id": "常见问题",
+          "text": "常见问题"
+        }
+      ],
+      "publishedAt": "2026-12-01",
+      "updatedAt": "2026-12-02",
+      "charCount": 6918,
+      "estimatedTokens": 2423,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -21892,396 +21972,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "docs/components/encoding-gbase64",
-      "slug": "/docs/components/encoding-gbase64",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "BASE64编解码-gbase64",
-      "description": "使用BASE64编解码功能，基于GoFrame框架的gbase64包，提供编码和解码方法。通过GitHub链接和接口文档了解更多，适用于Go语言开发者的实用组件。",
-      "url": "https://goframe.org/docs/components/encoding-gbase64",
-      "markdownUrl": "https://goframe.org/docs/components/encoding-gbase64.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "编码解码"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "BASE64",
-        "GoFrame",
-        "编码",
-        "解码",
-        "gbase64",
-        "GoFrame框架",
-        "接口文档",
-        "编码解析",
-        "Go语言",
-        "软件开发"
-      ],
-      "headings": [],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2024-11-11",
-      "charCount": 215,
-      "estimatedTokens": 62,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/components/encoding",
-      "slug": "/docs/components/encoding",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "编码解码",
-      "description": "编码和解码的基本概念及应用，探讨如何利用GoFrame框架实现高效的数据转换与信息处理。涵盖了各种编码标准及其在编程技术中的实际应用，帮助开发者掌握字符编码和数据压缩的技巧。",
-      "url": "https://goframe.org/docs/components/encoding",
-      "markdownUrl": "https://goframe.org/docs/components/encoding.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "编码解码"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "编码",
-        "解码",
-        "数据转换",
-        "信息处理",
-        "编程技术",
-        "字符编码",
-        "GoFrame",
-        "GoFrame框架",
-        "编码标准",
-        "数据压缩"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "目录导航",
-          "text": "目录导航"
-        }
-      ],
-      "publishedAt": "2024-11-04",
-      "updatedAt": "2024-11-11",
-      "charCount": 2213,
-      "estimatedTokens": 963,
-      "hasMermaid": false,
-      "isCategoryIndex": true
-    },
-    {
-      "id": "docs/components/encoding-ghash",
-      "slug": "/docs/components/encoding-ghash",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "经典哈希函数-ghash",
-      "description": "经典哈希函数在Go语言中的实现，并提供了用于uint32及uint64类型的哈希函数的使用方式。通过GoFrame框架，用户可以更高效地实现哈希功能，文档中包括了详细的接口文档和基准测试结果，帮助用户优化和理解编码性能。同时，通过简单的重复性测试，展示了不同哈希函数的特性和表现。",
-      "url": "https://goframe.org/docs/components/encoding-ghash",
-      "markdownUrl": "https://goframe.org/docs/components/encoding-ghash.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "编码解码"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "哈希函数",
-        "Go语言",
-        "ghash",
-        "编码",
-        "基准测试",
-        "重复测试",
-        "uint32",
-        "uint64"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "基本介绍",
-          "text": "基本介绍"
-        },
-        {
-          "level": 2,
-          "id": "基准测试",
-          "text": "基准测试"
-        },
-        {
-          "level": 2,
-          "id": "重复测试",
-          "text": "重复测试"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2024-11-11",
-      "charCount": 2436,
-      "estimatedTokens": 525,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/components/encoding-gjson-creation",
-      "slug": "/docs/components/encoding-gjson-creation",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "通用编解码-对象创建",
-      "description": "使用GoFrame框架的gjson模块创建Json对象。支持多种数据格式如JSON、XML等，并提供了New和Load*方法供使用者调用。详细展示了通过JSON、XML和结构体对象创建Json对象的方法，并提供了示例代码帮助开发者理解和应用。",
-      "url": "https://goframe.org/docs/components/encoding-gjson-creation",
-      "markdownUrl": "https://goframe.org/docs/components/encoding-gjson-creation.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "编码解码",
-        "通用编解码-gjson"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "gjson",
-        "对象创建",
-        "JSON",
-        "XML",
-        "数据格式",
-        "结构体对象",
-        "Go开发",
-        "数据解析"
-      ],
-      "headings": [
-        {
-          "level": 3,
-          "id": "使用-new-方法创建",
-          "text": "使用 New 方法创建"
-        },
-        {
-          "level": 3,
-          "id": "使用-load-方法创建",
-          "text": "使用 Load* 方法创建"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2024-11-13",
-      "charCount": 2287,
-      "estimatedTokens": 615,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/components/encoding-gjson",
-      "slug": "/docs/components/encoding-gjson",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "通用编解码-gjson",
-      "description": "GoFrame框架中的gjson模块，它提供了强大的数据编码和解析功能，支持多种数据格式的相互转换，包括JSON、XML、INI、YAML、TOML等。gjson模块特别适合需要进行数据层级检索和动态创建或修改数据对象的场景，同时它还支持运行时的数据修改功能，是构建网站时的理想选择。",
-      "url": "https://goframe.org/docs/components/encoding-gjson",
-      "markdownUrl": "https://goframe.org/docs/components/encoding-gjson.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "编码解码",
-        "通用编解码-gjson"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "gjson",
-        "数据编码",
-        "数据解析",
-        "数据格式转换",
-        "JSON",
-        "XML",
-        "动态创建",
-        "数据层级检索"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "使用方式",
-          "text": "使用方式："
-        },
-        {
-          "level": 2,
-          "id": "相关文档",
-          "text": "相关文档"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2024-11-11",
-      "charCount": 1867,
-      "estimatedTokens": 807,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/components/encoding-gjson-nested-visiting",
-      "slug": "/docs/components/encoding-gjson-nested-visiting",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "通用编解码-层级访问",
-      "description": "在GoFrame框架中使用gjson进行层级访问，通过灵活的层级分隔符访问未知数据结构。包括设置自定义分隔符号，以及处理键名本身带有层级符号的情况。此外，讨论了涉及Go语言中的引用类型变量修改及其对底层数据的影响。",
-      "url": "https://goframe.org/docs/components/encoding-gjson-nested-visiting",
-      "markdownUrl": "https://goframe.org/docs/components/encoding-gjson-nested-visiting.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "编码解码",
-        "通用编解码-gjson"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "gjson",
-        "数据层级访问",
-        "JSON解码",
-        "Go语言",
-        "编码",
-        "层级分隔符",
-        "冲突检测",
-        "性能优化"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "层级访问",
-          "text": "层级访问"
-        },
-        {
-          "level": 3,
-          "id": "示例1基本使用",
-          "text": "示例1，基本使用"
-        },
-        {
-          "level": 3,
-          "id": "示例2自定义层级分隔符号",
-          "text": "示例2，自定义层级分隔符号"
-        },
-        {
-          "level": 3,
-          "id": "示例3处理键名本身带有层级符号-的情况",
-          "text": "示例3，处理键名本身带有层级符号” .“的情况"
-        },
-        {
-          "level": 2,
-          "id": "注意事项",
-          "text": "注意事项"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2024-11-11",
-      "charCount": 2497,
-      "estimatedTokens": 648,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/components/encoding-gjson-struct-converting",
-      "slug": "/docs/components/encoding-gjson-struct-converting",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "通用编解码-Struct转换",
-      "description": "使用GoFrame框架中的Struct方法将JSON数据转换为指定的数据格式或对象。示例展示了如何解析JSON数据并使用gjson库将其扫描为自定义用户结构体。这种数据格式转换在处理复杂数据结构时非常有用，特别是在Go语言编程中。",
-      "url": "https://goframe.org/docs/components/encoding-gjson-struct-converting",
-      "markdownUrl": "https://goframe.org/docs/components/encoding-gjson-struct-converting.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "编码解码",
-        "通用编解码-gjson"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "GoFrame框架",
-        "Struct转换",
-        "JSON解析",
-        "数据格式转换",
-        "对象转换",
-        "gjson库",
-        "编解码",
-        "Go语言",
-        "数据扫描",
-        "用户结构"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "struct-转换",
-          "text": "Struct 转换"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2024-11-11",
-      "charCount": 451,
-      "estimatedTokens": 101,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/components/encoding-gjson-dynamic-creating-and-editing",
-      "slug": "/docs/components/encoding-gjson-dynamic-creating-and-editing",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "通用编解码-动态创建修改",
-      "description": "使用GoFrame框架中的gjson进行数据的动态创建和修改。gjson不仅可以灵活地解析和检索未知的数据结构，还能够动态地创建和编辑数据内容。通过具体示例，展示了设置数据、创建数组和修改JSON内容的方法，使数据结构的编码和解析更加灵活方便。",
-      "url": "https://goframe.org/docs/components/encoding-gjson-dynamic-creating-and-editing",
-      "markdownUrl": "https://goframe.org/docs/components/encoding-gjson-dynamic-creating-and-editing.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "编码解码",
-        "通用编解码-gjson"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "gjson",
-        "动态创建",
-        "动态修改",
-        "数据结构",
-        "JSON解析",
-        "编码",
-        "解码",
-        "Go语言"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "动态创建",
-          "text": "动态创建"
-        },
-        {
-          "level": 3,
-          "id": "示例1简单使用",
-          "text": "示例1，简单使用"
-        },
-        {
-          "level": 3,
-          "id": "示例2创建数组",
-          "text": "示例2，创建数组"
-        },
-        {
-          "level": 2,
-          "id": "动态修改",
-          "text": "动态修改"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2024-11-24",
-      "charCount": 1581,
-      "estimatedTokens": 395,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "docs/components/encoding-gjson-format-converting",
       "slug": "/docs/components/encoding-gjson-format-converting",
       "type": "doc",
@@ -22743,6 +22433,396 @@
       "updatedAt": "2024-11-11",
       "charCount": 42971,
       "estimatedTokens": 9195,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/encoding-gbase64",
+      "slug": "/docs/components/encoding-gbase64",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "BASE64编解码-gbase64",
+      "description": "使用BASE64编解码功能，基于GoFrame框架的gbase64包，提供编码和解码方法。通过GitHub链接和接口文档了解更多，适用于Go语言开发者的实用组件。",
+      "url": "https://goframe.org/docs/components/encoding-gbase64",
+      "markdownUrl": "https://goframe.org/docs/components/encoding-gbase64.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "编码解码"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "BASE64",
+        "GoFrame",
+        "编码",
+        "解码",
+        "gbase64",
+        "GoFrame框架",
+        "接口文档",
+        "编码解析",
+        "Go语言",
+        "软件开发"
+      ],
+      "headings": [],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2024-11-11",
+      "charCount": 215,
+      "estimatedTokens": 62,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/encoding",
+      "slug": "/docs/components/encoding",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "编码解码",
+      "description": "编码和解码的基本概念及应用，探讨如何利用GoFrame框架实现高效的数据转换与信息处理。涵盖了各种编码标准及其在编程技术中的实际应用，帮助开发者掌握字符编码和数据压缩的技巧。",
+      "url": "https://goframe.org/docs/components/encoding",
+      "markdownUrl": "https://goframe.org/docs/components/encoding.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "编码解码"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "编码",
+        "解码",
+        "数据转换",
+        "信息处理",
+        "编程技术",
+        "字符编码",
+        "GoFrame",
+        "GoFrame框架",
+        "编码标准",
+        "数据压缩"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "目录导航",
+          "text": "目录导航"
+        }
+      ],
+      "publishedAt": "2024-11-04",
+      "updatedAt": "2024-11-11",
+      "charCount": 2213,
+      "estimatedTokens": 963,
+      "hasMermaid": false,
+      "isCategoryIndex": true
+    },
+    {
+      "id": "docs/components/encoding-ghash",
+      "slug": "/docs/components/encoding-ghash",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "经典哈希函数-ghash",
+      "description": "经典哈希函数在Go语言中的实现，并提供了用于uint32及uint64类型的哈希函数的使用方式。通过GoFrame框架，用户可以更高效地实现哈希功能，文档中包括了详细的接口文档和基准测试结果，帮助用户优化和理解编码性能。同时，通过简单的重复性测试，展示了不同哈希函数的特性和表现。",
+      "url": "https://goframe.org/docs/components/encoding-ghash",
+      "markdownUrl": "https://goframe.org/docs/components/encoding-ghash.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "编码解码"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "哈希函数",
+        "Go语言",
+        "ghash",
+        "编码",
+        "基准测试",
+        "重复测试",
+        "uint32",
+        "uint64"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "基本介绍",
+          "text": "基本介绍"
+        },
+        {
+          "level": 2,
+          "id": "基准测试",
+          "text": "基准测试"
+        },
+        {
+          "level": 2,
+          "id": "重复测试",
+          "text": "重复测试"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2024-11-11",
+      "charCount": 2436,
+      "estimatedTokens": 525,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/encoding-gjson-creation",
+      "slug": "/docs/components/encoding-gjson-creation",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "通用编解码-对象创建",
+      "description": "使用GoFrame框架的gjson模块创建Json对象。支持多种数据格式如JSON、XML等，并提供了New和Load*方法供使用者调用。详细展示了通过JSON、XML和结构体对象创建Json对象的方法，并提供了示例代码帮助开发者理解和应用。",
+      "url": "https://goframe.org/docs/components/encoding-gjson-creation",
+      "markdownUrl": "https://goframe.org/docs/components/encoding-gjson-creation.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "编码解码",
+        "通用编解码-gjson"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "gjson",
+        "对象创建",
+        "JSON",
+        "XML",
+        "数据格式",
+        "结构体对象",
+        "Go开发",
+        "数据解析"
+      ],
+      "headings": [
+        {
+          "level": 3,
+          "id": "使用-new-方法创建",
+          "text": "使用 New 方法创建"
+        },
+        {
+          "level": 3,
+          "id": "使用-load-方法创建",
+          "text": "使用 Load* 方法创建"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2024-11-13",
+      "charCount": 2287,
+      "estimatedTokens": 615,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/encoding-gjson",
+      "slug": "/docs/components/encoding-gjson",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "通用编解码-gjson",
+      "description": "GoFrame框架中的gjson模块，它提供了强大的数据编码和解析功能，支持多种数据格式的相互转换，包括JSON、XML、INI、YAML、TOML等。gjson模块特别适合需要进行数据层级检索和动态创建或修改数据对象的场景，同时它还支持运行时的数据修改功能，是构建网站时的理想选择。",
+      "url": "https://goframe.org/docs/components/encoding-gjson",
+      "markdownUrl": "https://goframe.org/docs/components/encoding-gjson.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "编码解码",
+        "通用编解码-gjson"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "gjson",
+        "数据编码",
+        "数据解析",
+        "数据格式转换",
+        "JSON",
+        "XML",
+        "动态创建",
+        "数据层级检索"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "使用方式",
+          "text": "使用方式："
+        },
+        {
+          "level": 2,
+          "id": "相关文档",
+          "text": "相关文档"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2024-11-11",
+      "charCount": 1867,
+      "estimatedTokens": 807,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/encoding-gjson-nested-visiting",
+      "slug": "/docs/components/encoding-gjson-nested-visiting",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "通用编解码-层级访问",
+      "description": "在GoFrame框架中使用gjson进行层级访问，通过灵活的层级分隔符访问未知数据结构。包括设置自定义分隔符号，以及处理键名本身带有层级符号的情况。此外，讨论了涉及Go语言中的引用类型变量修改及其对底层数据的影响。",
+      "url": "https://goframe.org/docs/components/encoding-gjson-nested-visiting",
+      "markdownUrl": "https://goframe.org/docs/components/encoding-gjson-nested-visiting.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "编码解码",
+        "通用编解码-gjson"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "gjson",
+        "数据层级访问",
+        "JSON解码",
+        "Go语言",
+        "编码",
+        "层级分隔符",
+        "冲突检测",
+        "性能优化"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "层级访问",
+          "text": "层级访问"
+        },
+        {
+          "level": 3,
+          "id": "示例1基本使用",
+          "text": "示例1，基本使用"
+        },
+        {
+          "level": 3,
+          "id": "示例2自定义层级分隔符号",
+          "text": "示例2，自定义层级分隔符号"
+        },
+        {
+          "level": 3,
+          "id": "示例3处理键名本身带有层级符号-的情况",
+          "text": "示例3，处理键名本身带有层级符号” .“的情况"
+        },
+        {
+          "level": 2,
+          "id": "注意事项",
+          "text": "注意事项"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2024-11-11",
+      "charCount": 2497,
+      "estimatedTokens": 648,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/encoding-gjson-struct-converting",
+      "slug": "/docs/components/encoding-gjson-struct-converting",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "通用编解码-Struct转换",
+      "description": "使用GoFrame框架中的Struct方法将JSON数据转换为指定的数据格式或对象。示例展示了如何解析JSON数据并使用gjson库将其扫描为自定义用户结构体。这种数据格式转换在处理复杂数据结构时非常有用，特别是在Go语言编程中。",
+      "url": "https://goframe.org/docs/components/encoding-gjson-struct-converting",
+      "markdownUrl": "https://goframe.org/docs/components/encoding-gjson-struct-converting.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "编码解码",
+        "通用编解码-gjson"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "GoFrame框架",
+        "Struct转换",
+        "JSON解析",
+        "数据格式转换",
+        "对象转换",
+        "gjson库",
+        "编解码",
+        "Go语言",
+        "数据扫描",
+        "用户结构"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "struct-转换",
+          "text": "Struct 转换"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2024-11-11",
+      "charCount": 451,
+      "estimatedTokens": 101,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/encoding-gjson-dynamic-creating-and-editing",
+      "slug": "/docs/components/encoding-gjson-dynamic-creating-and-editing",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "通用编解码-动态创建修改",
+      "description": "使用GoFrame框架中的gjson进行数据的动态创建和修改。gjson不仅可以灵活地解析和检索未知的数据结构，还能够动态地创建和编辑数据内容。通过具体示例，展示了设置数据、创建数组和修改JSON内容的方法，使数据结构的编码和解析更加灵活方便。",
+      "url": "https://goframe.org/docs/components/encoding-gjson-dynamic-creating-and-editing",
+      "markdownUrl": "https://goframe.org/docs/components/encoding-gjson-dynamic-creating-and-editing.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "编码解码",
+        "通用编解码-gjson"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "gjson",
+        "动态创建",
+        "动态修改",
+        "数据结构",
+        "JSON解析",
+        "编码",
+        "解码",
+        "Go语言"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "动态创建",
+          "text": "动态创建"
+        },
+        {
+          "level": 3,
+          "id": "示例1简单使用",
+          "text": "示例1，简单使用"
+        },
+        {
+          "level": 3,
+          "id": "示例2创建数组",
+          "text": "示例2，创建数组"
+        },
+        {
+          "level": 2,
+          "id": "动态修改",
+          "text": "动态修改"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2024-11-24",
+      "charCount": 1581,
+      "estimatedTokens": 395,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -27752,139 +27832,6 @@
       "isCategoryIndex": true
     },
     {
-      "id": "docs/components/network-gtcp",
-      "slug": "/docs/components/network-gtcp",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "TCP组件",
-      "description": "GoFrame框架中的gtcp模块，该模块实现了简便易用、轻量级的TCPServer服务端。通过使用gtcp，用户可以轻松创建和管理TCP服务，并支持高并发连接。文档中提供了简单的代码示例，以演示如何使用gtcp模块创建一个基本的echo服务器。",
-      "url": "https://goframe.org/docs/components/network-gtcp",
-      "markdownUrl": "https://goframe.org/docs/components/network-gtcp.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "网络组件",
-        "TCP组件"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "gtcp",
-        "TCPServer",
-        "服务器",
-        "编程",
-        "网络连接",
-        "轻量级",
-        "并发",
-        "例子"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "基本介绍",
-          "text": "基本介绍"
-        },
-        {
-          "level": 2,
-          "id": "相关文档",
-          "text": "相关文档"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2024-11-14",
-      "charCount": 2794,
-      "estimatedTokens": 914,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/components/network-gtcp-funcs",
-      "slug": "/docs/components/network-gtcp-funcs",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "TCP组件-工具方法",
-      "description": "GoFrame框架中的gtcp模块和一些常用的工具方法，通过这些方法可以实现TCP连接的创建、TLS安全加密通信以及数据发送和接收的功能，并提供了一个具体示例展示如何通过TCP访问指定的Web站点。",
-      "url": "https://goframe.org/docs/components/network-gtcp-funcs",
-      "markdownUrl": "https://goframe.org/docs/components/network-gtcp-funcs.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "网络组件",
-        "TCP组件"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "TCP组件",
-        "gtcp模块",
-        "Go语言",
-        "网络编程",
-        "TLS加密",
-        "数据通信",
-        "短链接",
-        "工具方法"
-      ],
-      "headings": [],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2024-11-14",
-      "charCount": 1882,
-      "estimatedTokens": 528,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/components/network-gtcp-connection-pool",
-      "slug": "/docs/components/network-gtcp-connection-pool",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "TCP组件-连接池特性",
-      "description": "GoFrame框架中的gtcp模块连接池特性，通过gtcp.PoolConn实现的连接池具有600秒的固定存活时间，并具备数据发送时的断开重连机制，适用于频繁短链接操作和高连接并发的场景。文章提供了两个示例，演示了连接池的基础使用及断开重连操作，帮助用户深刻理解连接池在网络编程中的实际应用。",
-      "url": "https://goframe.org/docs/components/network-gtcp-connection-pool",
-      "markdownUrl": "https://goframe.org/docs/components/network-gtcp-connection-pool.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "网络组件",
-        "TCP组件"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "TCP连接池",
-        "gtcp模块",
-        "连接池特性",
-        "短链接操作",
-        "高并发",
-        "断开重连",
-        "数据发送",
-        "示例程序"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "示例1基本使用",
-          "text": "示例1，基本使用"
-        },
-        {
-          "level": 2,
-          "id": "示例2连接断开情况",
-          "text": "示例2，连接断开情况"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2024-11-14",
-      "charCount": 5181,
-      "estimatedTokens": 1384,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "docs/components/network-gtcp-conn-package",
       "slug": "/docs/components/network-gtcp-conn-package",
       "type": "doc",
@@ -28019,6 +27966,139 @@
       "updatedAt": "2024-11-14",
       "charCount": 6852,
       "estimatedTokens": 1767,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/network-gtcp",
+      "slug": "/docs/components/network-gtcp",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "TCP组件",
+      "description": "GoFrame框架中的gtcp模块，该模块实现了简便易用、轻量级的TCPServer服务端。通过使用gtcp，用户可以轻松创建和管理TCP服务，并支持高并发连接。文档中提供了简单的代码示例，以演示如何使用gtcp模块创建一个基本的echo服务器。",
+      "url": "https://goframe.org/docs/components/network-gtcp",
+      "markdownUrl": "https://goframe.org/docs/components/network-gtcp.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "网络组件",
+        "TCP组件"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "gtcp",
+        "TCPServer",
+        "服务器",
+        "编程",
+        "网络连接",
+        "轻量级",
+        "并发",
+        "例子"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "基本介绍",
+          "text": "基本介绍"
+        },
+        {
+          "level": 2,
+          "id": "相关文档",
+          "text": "相关文档"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2024-11-14",
+      "charCount": 2794,
+      "estimatedTokens": 914,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/network-gtcp-funcs",
+      "slug": "/docs/components/network-gtcp-funcs",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "TCP组件-工具方法",
+      "description": "GoFrame框架中的gtcp模块和一些常用的工具方法，通过这些方法可以实现TCP连接的创建、TLS安全加密通信以及数据发送和接收的功能，并提供了一个具体示例展示如何通过TCP访问指定的Web站点。",
+      "url": "https://goframe.org/docs/components/network-gtcp-funcs",
+      "markdownUrl": "https://goframe.org/docs/components/network-gtcp-funcs.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "网络组件",
+        "TCP组件"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "TCP组件",
+        "gtcp模块",
+        "Go语言",
+        "网络编程",
+        "TLS加密",
+        "数据通信",
+        "短链接",
+        "工具方法"
+      ],
+      "headings": [],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2024-11-14",
+      "charCount": 1882,
+      "estimatedTokens": 528,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/network-gtcp-connection-pool",
+      "slug": "/docs/components/network-gtcp-connection-pool",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "TCP组件-连接池特性",
+      "description": "GoFrame框架中的gtcp模块连接池特性，通过gtcp.PoolConn实现的连接池具有600秒的固定存活时间，并具备数据发送时的断开重连机制，适用于频繁短链接操作和高连接并发的场景。文章提供了两个示例，演示了连接池的基础使用及断开重连操作，帮助用户深刻理解连接池在网络编程中的实际应用。",
+      "url": "https://goframe.org/docs/components/network-gtcp-connection-pool",
+      "markdownUrl": "https://goframe.org/docs/components/network-gtcp-connection-pool.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "网络组件",
+        "TCP组件"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "TCP连接池",
+        "gtcp模块",
+        "连接池特性",
+        "短链接操作",
+        "高并发",
+        "断开重连",
+        "数据发送",
+        "示例程序"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "示例1基本使用",
+          "text": "示例1，基本使用"
+        },
+        {
+          "level": 2,
+          "id": "示例2连接断开情况",
+          "text": "示例2，连接断开情况"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2024-11-14",
+      "charCount": 5181,
+      "estimatedTokens": 1384,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -29503,117 +29583,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "docs/components/os-gproc-tracing",
-      "slug": "/docs/components/os-gproc-tracing",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "进程管理-链路跟踪",
-      "description": "使用GoFrame框架进行进程管理和链路跟踪的方法。通过使用OpenTelemetry规范，支持跨进程的链路跟踪特性，非常适用于临时运行的进程。示例代码展示了如何在主进程中启动子进程并进行链路信息传递，展示了GoFrame框架在进程管理中的强大功能。",
-      "url": "https://goframe.org/docs/components/os-gproc-tracing",
-      "markdownUrl": "https://goframe.org/docs/components/os-gproc-tracing.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "系统相关",
-        "进程管理-gproc"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "进程管理",
-        "链路跟踪",
-        "OpenTelemetry",
-        "跨进程",
-        "主进程",
-        "子进程",
-        "gproc",
-        "os-gproc-tracing"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "基本介绍",
-          "text": "基本介绍"
-        },
-        {
-          "level": 2,
-          "id": "使用示例",
-          "text": "使用示例"
-        },
-        {
-          "level": 3,
-          "id": "主进程",
-          "text": "主进程"
-        },
-        {
-          "level": 3,
-          "id": "子进程",
-          "text": "子进程"
-        },
-        {
-          "level": 3,
-          "id": "执行结果",
-          "text": "执行结果"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2024-11-11",
-      "charCount": 906,
-      "estimatedTokens": 247,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/components/os-gproc",
-      "slug": "/docs/components/os-gproc",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "进程管理-gproc",
-      "description": "通过GoFrame框架的gproc模块实现进程管理和进程间通信的方法。gproc使用本地socket机制进行通信，提供了多种接口如Shell、ShellExec、ShellRun以不同方式执行Shell命令，可以借助goroutine实现异步执行。在本文档中，您将了解到如何使用Manager对象进行多子进程管理，以及如何获取和控制特定的进程资源。",
-      "url": "https://goframe.org/docs/components/os-gproc",
-      "markdownUrl": "https://goframe.org/docs/components/os-gproc.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "系统相关",
-        "进程管理-gproc"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "进程管理",
-        "进程间通信",
-        "本地socket",
-        "gproc模块",
-        "GoFrame",
-        "Shell指令",
-        "异步执行",
-        "子进程管理",
-        "gogf",
-        "进程资源"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "基本介绍",
-          "text": "基本介绍"
-        },
-        {
-          "level": 2,
-          "id": "相关文档",
-          "text": "相关文档"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2024-11-11",
-      "charCount": 1363,
-      "estimatedTokens": 592,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "docs/components/os-gmlock",
       "slug": "/docs/components/os-gmlock",
       "type": "doc",
@@ -29659,48 +29628,6 @@
       "estimatedTokens": 801,
       "hasMermaid": false,
       "isCategoryIndex": false
-    },
-    {
-      "id": "docs/components/os",
-      "slug": "/docs/components/os",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "系统相关",
-      "description": "GoFrame框架中与操作系统相关的模块，包括如何在不同平台上管理和使用操作系统功能，提供系统级别的工具和组件，帮助开发者更有效地进行软件开发。",
-      "url": "https://goframe.org/docs/components/os",
-      "markdownUrl": "https://goframe.org/docs/components/os.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "系统相关"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "系统管理",
-        "操作系统",
-        "GoFrame",
-        "GoFrame框架",
-        "系统组件",
-        "平台支持",
-        "系统工具",
-        "软件开发",
-        "技术文档",
-        "框架使用"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "目录导航",
-          "text": "目录导航"
-        }
-      ],
-      "publishedAt": "2024-11-04",
-      "updatedAt": "2024-11-11",
-      "charCount": 3361,
-      "estimatedTokens": 1526,
-      "hasMermaid": false,
-      "isCategoryIndex": true
     },
     {
       "id": "docs/components/os-gmutex",
@@ -29755,32 +29682,70 @@
       "isCategoryIndex": false
     },
     {
-      "id": "docs/components/os-gctx",
-      "slug": "/docs/components/os-gctx",
+      "id": "docs/components/os-gproc-communication-between-processes",
+      "slug": "/docs/components/os-gproc-communication-between-processes",
       "type": "doc",
       "locale": "zh-Hans",
       "version": "2.10.x(Latest)",
-      "title": "上下文-gctx",
-      "description": "GoFrame框架中gctx组件的基本概念及常用方法。gctx用于简化链路跟踪及上下文对象的管理，方便进程初始化和上下文操作。主要涉及的内容包括如何创建和获取支持链路跟踪的上下文对象，以及在进程和init包中的应用。结合示例代码和API文档，可更详细地了解gctx的实际应用。",
-      "url": "https://goframe.org/docs/components/os-gctx",
-      "markdownUrl": "https://goframe.org/docs/components/os-gctx.md",
+      "title": "进程管理-进程通信",
+      "description": "GoFrame框架中的gproc组件用于进程通信的机制，包括常见的进程通信方式如信号、管道、共享内存等。重点说明了gproc通过Socket实现稳定和通用的进程通信方式，解析了使用Send和Receive方法进行消息传递的基本使用示例。",
+      "url": "https://goframe.org/docs/components/os-gproc-communication-between-processes",
+      "markdownUrl": "https://goframe.org/docs/components/os-gproc-communication-between-processes.md",
       "section": "组件列表",
       "categoryPath": [
         "组件列表",
-        "系统相关"
+        "系统相关",
+        "进程管理-gproc"
       ],
       "topicBundle": "components",
       "keywords": [
+        "进程管理",
+        "进程通信",
         "GoFrame",
-        "GoFrame框架",
-        "gctx",
-        "上下文管理",
-        "链路跟踪",
-        "进程初始化",
-        "上下文对象",
-        "组件API",
-        "New方法",
-        "GetInitCtx"
+        "gproc",
+        "Socket通信",
+        "共享内存",
+        "信号",
+        "管道",
+        "共享文件",
+        "GoFrame框架"
+      ],
+      "headings": [],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2024-11-11",
+      "charCount": 1938,
+      "estimatedTokens": 634,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/os-gproc",
+      "slug": "/docs/components/os-gproc",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "进程管理-gproc",
+      "description": "通过GoFrame框架的gproc模块实现进程管理和进程间通信的方法。gproc使用本地socket机制进行通信，提供了多种接口如Shell、ShellExec、ShellRun以不同方式执行Shell命令，可以借助goroutine实现异步执行。在本文档中，您将了解到如何使用Manager对象进行多子进程管理，以及如何获取和控制特定的进程资源。",
+      "url": "https://goframe.org/docs/components/os-gproc",
+      "markdownUrl": "https://goframe.org/docs/components/os-gproc.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "系统相关",
+        "进程管理-gproc"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "进程管理",
+        "进程间通信",
+        "本地socket",
+        "gproc模块",
+        "GoFrame",
+        "Shell指令",
+        "异步执行",
+        "子进程管理",
+        "gogf",
+        "进程资源"
       ],
       "headings": [
         {
@@ -29790,37 +29755,27 @@
         },
         {
           "level": 2,
-          "id": "常用方法",
-          "text": "常用方法"
-        },
-        {
-          "level": 3,
-          "id": "new",
-          "text": "New"
-        },
-        {
-          "level": 3,
-          "id": "getinitctx",
-          "text": "GetInitCtx"
+          "id": "相关文档",
+          "text": "相关文档"
         }
       ],
       "publishedAt": "2024-10-21",
       "updatedAt": "2024-11-11",
-      "charCount": 209,
-      "estimatedTokens": 109,
+      "charCount": 1363,
+      "estimatedTokens": 592,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
     {
-      "id": "docs/components/os-gcmd",
-      "slug": "/docs/components/os-gcmd",
+      "id": "docs/components/os",
+      "slug": "/docs/components/os",
       "type": "doc",
       "locale": "zh-Hans",
       "version": "2.10.x(Latest)",
-      "title": "命令管理-gcmd",
-      "description": "`GoFrame`框架`gcmd`命令管理组件的使用，作为核心组件之一提供强大的命令行操作能力。`gcmd`支持命令创建、管理、执行以及参数配置，包括命令对象、结构化参数、终端交互、链路跟踪等功能。适用于各种命令行应用开发场景，提高开发效率和用户体验。详细内容请参考命令管理章节，了解基本概念、基础方法和最佳实践。",
-      "url": "https://goframe.org/docs/components/os-gcmd",
-      "markdownUrl": "https://goframe.org/docs/components/os-gcmd.md",
+      "title": "系统相关",
+      "description": "GoFrame框架中与操作系统相关的模块，包括如何在不同平台上管理和使用操作系统功能，提供系统级别的工具和组件，帮助开发者更有效地进行软件开发。",
+      "url": "https://goframe.org/docs/components/os",
+      "markdownUrl": "https://goframe.org/docs/components/os.md",
       "section": "组件列表",
       "categoryPath": [
         "组件列表",
@@ -29828,24 +29783,30 @@
       ],
       "topicBundle": "components",
       "keywords": [
+        "系统管理",
+        "操作系统",
         "GoFrame",
         "GoFrame框架",
-        "命令管理",
-        "gcmd",
-        "核心组件",
-        "命令行工具",
-        "开发框架",
-        "命令执行",
-        "代码管理",
-        "软件开发"
+        "系统组件",
+        "平台支持",
+        "系统工具",
+        "软件开发",
+        "技术文档",
+        "框架使用"
       ],
-      "headings": [],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-02-11",
-      "charCount": 51,
-      "estimatedTokens": 18,
+      "headings": [
+        {
+          "level": 2,
+          "id": "目录导航",
+          "text": "目录导航"
+        }
+      ],
+      "publishedAt": "2024-11-04",
+      "updatedAt": "2024-11-11",
+      "charCount": 3361,
+      "estimatedTokens": 1526,
       "hasMermaid": false,
-      "isCategoryIndex": false
+      "isCategoryIndex": true
     },
     {
       "id": "docs/components/os-glog",
@@ -29916,129 +29877,6 @@
       "updatedAt": "2026-02-11",
       "charCount": 72,
       "estimatedTokens": 28,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/components/os-gcfg",
-      "slug": "/docs/components/os-gcfg",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "配置管理-gcfg",
-      "description": "`GoFrame`框架中`gcfg`模块实现的配置管理功能。`gcfg`支持多格式配置文件（TOML/YAML/JSON/XML/INI）、自动热更新、分层配置、环境变量覆盖等特性，帮助开发者灵活管理和组织应用配置文件。确保应用程序的稳定性与灵活性，支持接口化设计以及自定义配置适配器。详细内容请参考配置管理章节。",
-      "url": "https://goframe.org/docs/components/os-gcfg",
-      "markdownUrl": "https://goframe.org/docs/components/os-gcfg.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "系统相关"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "配置管理",
-        "GoFrame",
-        "gcfg模块",
-        "核心组件",
-        "应用配置",
-        "GoFrame框架",
-        "灵活配置",
-        "开发框架",
-        "系统配置",
-        "配置文件"
-      ],
-      "headings": [],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-02-11",
-      "charCount": 68,
-      "estimatedTokens": 27,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/components/os-genv",
-      "slug": "/docs/components/os-genv",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "环境变量-genv",
-      "description": "GoFrame框架中的genv环境变量管理组件，包括如何批量设置环境变量，以及如何通过命令行选项获取环境变量。当某个环境变量不存在时，支持从命令行选项读取。此外，还涵盖了环境变量的添加、删除、及其命名转换规则等内容。",
-      "url": "https://goframe.org/docs/components/os-genv",
-      "markdownUrl": "https://goframe.org/docs/components/os-genv.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "系统相关"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "GoFrame",
-        "环境变量管理",
-        "genv",
-        "SetMap",
-        "GetWithCmd",
-        "GoFrame框架",
-        "环境变量设置",
-        "命令行选项",
-        "删除环境变量",
-        "批量设置环境变量"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "setmap",
-          "text": "SetMap"
-        },
-        {
-          "level": 2,
-          "id": "getwithcmd",
-          "text": "GetWithCmd"
-        },
-        {
-          "level": 2,
-          "id": "all",
-          "text": "All"
-        },
-        {
-          "level": 2,
-          "id": "map",
-          "text": "Map"
-        },
-        {
-          "level": 2,
-          "id": "get",
-          "text": "Get"
-        },
-        {
-          "level": 2,
-          "id": "set",
-          "text": "Set"
-        },
-        {
-          "level": 2,
-          "id": "setmap-1",
-          "text": "SetMap"
-        },
-        {
-          "level": 2,
-          "id": "contains",
-          "text": "Contains"
-        },
-        {
-          "level": 2,
-          "id": "remove",
-          "text": "Remove"
-        },
-        {
-          "level": 2,
-          "id": "build",
-          "text": "Build"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2024-11-11",
-      "charCount": 1470,
-      "estimatedTokens": 500,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -30168,43 +30006,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "docs/components/os-gproc-communication-between-processes",
-      "slug": "/docs/components/os-gproc-communication-between-processes",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "进程管理-进程通信",
-      "description": "GoFrame框架中的gproc组件用于进程通信的机制，包括常见的进程通信方式如信号、管道、共享内存等。重点说明了gproc通过Socket实现稳定和通用的进程通信方式，解析了使用Send和Receive方法进行消息传递的基本使用示例。",
-      "url": "https://goframe.org/docs/components/os-gproc-communication-between-processes",
-      "markdownUrl": "https://goframe.org/docs/components/os-gproc-communication-between-processes.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "系统相关",
-        "进程管理-gproc"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "进程管理",
-        "进程通信",
-        "GoFrame",
-        "gproc",
-        "Socket通信",
-        "共享内存",
-        "信号",
-        "管道",
-        "共享文件",
-        "GoFrame框架"
-      ],
-      "headings": [],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2024-11-11",
-      "charCount": 1938,
-      "estimatedTokens": 634,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "docs/components/os-gproc-signal",
       "slug": "/docs/components/os-gproc-signal",
       "type": "doc",
@@ -30254,6 +30055,198 @@
       "updatedAt": "2024-11-11",
       "charCount": 3260,
       "estimatedTokens": 899,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/os-gproc-tracing",
+      "slug": "/docs/components/os-gproc-tracing",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "进程管理-链路跟踪",
+      "description": "使用GoFrame框架进行进程管理和链路跟踪的方法。通过使用OpenTelemetry规范，支持跨进程的链路跟踪特性，非常适用于临时运行的进程。示例代码展示了如何在主进程中启动子进程并进行链路信息传递，展示了GoFrame框架在进程管理中的强大功能。",
+      "url": "https://goframe.org/docs/components/os-gproc-tracing",
+      "markdownUrl": "https://goframe.org/docs/components/os-gproc-tracing.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "系统相关",
+        "进程管理-gproc"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "进程管理",
+        "链路跟踪",
+        "OpenTelemetry",
+        "跨进程",
+        "主进程",
+        "子进程",
+        "gproc",
+        "os-gproc-tracing"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "基本介绍",
+          "text": "基本介绍"
+        },
+        {
+          "level": 2,
+          "id": "使用示例",
+          "text": "使用示例"
+        },
+        {
+          "level": 3,
+          "id": "主进程",
+          "text": "主进程"
+        },
+        {
+          "level": 3,
+          "id": "子进程",
+          "text": "子进程"
+        },
+        {
+          "level": 3,
+          "id": "执行结果",
+          "text": "执行结果"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2024-11-11",
+      "charCount": 906,
+      "estimatedTokens": 247,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/os-gctx",
+      "slug": "/docs/components/os-gctx",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "上下文-gctx",
+      "description": "GoFrame框架中gctx组件的基本概念及常用方法。gctx用于简化链路跟踪及上下文对象的管理，方便进程初始化和上下文操作。主要涉及的内容包括如何创建和获取支持链路跟踪的上下文对象，以及在进程和init包中的应用。结合示例代码和API文档，可更详细地了解gctx的实际应用。",
+      "url": "https://goframe.org/docs/components/os-gctx",
+      "markdownUrl": "https://goframe.org/docs/components/os-gctx.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "系统相关"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "gctx",
+        "上下文管理",
+        "链路跟踪",
+        "进程初始化",
+        "上下文对象",
+        "组件API",
+        "New方法",
+        "GetInitCtx"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "基本介绍",
+          "text": "基本介绍"
+        },
+        {
+          "level": 2,
+          "id": "常用方法",
+          "text": "常用方法"
+        },
+        {
+          "level": 3,
+          "id": "new",
+          "text": "New"
+        },
+        {
+          "level": 3,
+          "id": "getinitctx",
+          "text": "GetInitCtx"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2024-11-11",
+      "charCount": 209,
+      "estimatedTokens": 109,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/os-gcmd",
+      "slug": "/docs/components/os-gcmd",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "命令管理-gcmd",
+      "description": "`GoFrame`框架`gcmd`命令管理组件的使用，作为核心组件之一提供强大的命令行操作能力。`gcmd`支持命令创建、管理、执行以及参数配置，包括命令对象、结构化参数、终端交互、链路跟踪等功能。适用于各种命令行应用开发场景，提高开发效率和用户体验。详细内容请参考命令管理章节，了解基本概念、基础方法和最佳实践。",
+      "url": "https://goframe.org/docs/components/os-gcmd",
+      "markdownUrl": "https://goframe.org/docs/components/os-gcmd.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "系统相关"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "命令管理",
+        "gcmd",
+        "核心组件",
+        "命令行工具",
+        "开发框架",
+        "命令执行",
+        "代码管理",
+        "软件开发"
+      ],
+      "headings": [],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-02-11",
+      "charCount": 51,
+      "estimatedTokens": 18,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/os-gcfg",
+      "slug": "/docs/components/os-gcfg",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "配置管理-gcfg",
+      "description": "`GoFrame`框架中`gcfg`模块实现的配置管理功能。`gcfg`支持多格式配置文件（TOML/YAML/JSON/XML/INI）、自动热更新、分层配置、环境变量覆盖等特性，帮助开发者灵活管理和组织应用配置文件。确保应用程序的稳定性与灵活性，支持接口化设计以及自定义配置适配器。详细内容请参考配置管理章节。",
+      "url": "https://goframe.org/docs/components/os-gcfg",
+      "markdownUrl": "https://goframe.org/docs/components/os-gcfg.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "系统相关"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "配置管理",
+        "GoFrame",
+        "gcfg模块",
+        "核心组件",
+        "应用配置",
+        "GoFrame框架",
+        "灵活配置",
+        "开发框架",
+        "系统配置",
+        "配置文件"
+      ],
+      "headings": [],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-02-11",
+      "charCount": 68,
+      "estimatedTokens": 27,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -30363,15 +30356,15 @@
       "isCategoryIndex": false
     },
     {
-      "id": "docs/components/os-gtime",
-      "slug": "/docs/components/os-gtime",
+      "id": "docs/components/os-gtime-timezone",
+      "slug": "/docs/components/os-gtime-timezone",
       "type": "doc",
       "locale": "zh-Hans",
       "version": "2.10.x(Latest)",
-      "title": "时间管理-gtime",
-      "description": "gtime模块是GoFrame框架的通用时间管理模块，拓展了Golang标准库time的功能，提供了自定义的日期格式化语法，对PHP的date函数格式有良好兼容性，使PHP开发者在Go中实现时间管理时更加便利。",
-      "url": "https://goframe.org/docs/components/os-gtime",
-      "markdownUrl": "https://goframe.org/docs/components/os-gtime.md",
+      "title": "时间管理-时区设置",
+      "description": "使用GoFrame框架中的gtime组件进行全局时区设置，解释SetTimeZone方法的使用限制及注意事项，并提供代码示例展示程序中如何正确管理和转换时间，尤其是在涉及多个时区的业务场景中。",
+      "url": "https://goframe.org/docs/components/os-gtime-timezone",
+      "markdownUrl": "https://goframe.org/docs/components/os-gtime-timezone.md",
       "section": "组件列表",
       "categoryPath": [
         "组件列表",
@@ -30381,32 +30374,42 @@
       "topicBundle": "components",
       "keywords": [
         "GoFrame",
-        "GoFrame框架",
+        "时区设置",
+        "SetTimeZone",
         "时间管理",
         "gtime",
-        "日期格式化",
-        "PHP date",
-        "通用时间模块",
-        "时间扩展",
-        "时间日期方法",
-        "自定义格式"
+        "标准库",
+        "时间转换",
+        "日志输出",
+        "全局设置",
+        "编程指南"
       ],
       "headings": [
         {
           "level": 2,
-          "id": "基本介绍",
-          "text": "基本介绍"
+          "id": "settimezone-设置全局时区",
+          "text": "SetTimeZone 设置全局时区"
         },
         {
           "level": 2,
-          "id": "相关文档",
-          "text": "相关文档"
+          "id": "时区设置注意事项",
+          "text": "时区设置注意事项"
+        },
+        {
+          "level": 3,
+          "id": "settimezone-方法多次调用报错",
+          "text": "SetTimeZone 方法多次调用报错"
+        },
+        {
+          "level": 3,
+          "id": "业务项目中-time-包初始化问题",
+          "text": "业务项目中， time 包初始化问题"
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2024-11-13",
-      "charCount": 1343,
-      "estimatedTokens": 561,
+      "updatedAt": "2024-11-11",
+      "charCount": 1891,
+      "estimatedTokens": 568,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -30878,6 +30881,93 @@
       "isCategoryIndex": false
     },
     {
+      "id": "docs/components/os-genv",
+      "slug": "/docs/components/os-genv",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "环境变量-genv",
+      "description": "GoFrame框架中的genv环境变量管理组件，包括如何批量设置环境变量，以及如何通过命令行选项获取环境变量。当某个环境变量不存在时，支持从命令行选项读取。此外，还涵盖了环境变量的添加、删除、及其命名转换规则等内容。",
+      "url": "https://goframe.org/docs/components/os-genv",
+      "markdownUrl": "https://goframe.org/docs/components/os-genv.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "系统相关"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "GoFrame",
+        "环境变量管理",
+        "genv",
+        "SetMap",
+        "GetWithCmd",
+        "GoFrame框架",
+        "环境变量设置",
+        "命令行选项",
+        "删除环境变量",
+        "批量设置环境变量"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "setmap",
+          "text": "SetMap"
+        },
+        {
+          "level": 2,
+          "id": "getwithcmd",
+          "text": "GetWithCmd"
+        },
+        {
+          "level": 2,
+          "id": "all",
+          "text": "All"
+        },
+        {
+          "level": 2,
+          "id": "map",
+          "text": "Map"
+        },
+        {
+          "level": 2,
+          "id": "get",
+          "text": "Get"
+        },
+        {
+          "level": 2,
+          "id": "set",
+          "text": "Set"
+        },
+        {
+          "level": 2,
+          "id": "setmap-1",
+          "text": "SetMap"
+        },
+        {
+          "level": 2,
+          "id": "contains",
+          "text": "Contains"
+        },
+        {
+          "level": 2,
+          "id": "remove",
+          "text": "Remove"
+        },
+        {
+          "level": 2,
+          "id": "build",
+          "text": "Build"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2024-11-11",
+      "charCount": 1470,
+      "estimatedTokens": 500,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
       "id": "docs/components/os-gstructs",
       "slug": "/docs/components/os-gstructs",
       "type": "doc",
@@ -30979,64 +31069,6 @@
       "updatedAt": "2024-11-11",
       "charCount": 4246,
       "estimatedTokens": 1071,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/components/os-gtime-timezone",
-      "slug": "/docs/components/os-gtime-timezone",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "时间管理-时区设置",
-      "description": "使用GoFrame框架中的gtime组件进行全局时区设置，解释SetTimeZone方法的使用限制及注意事项，并提供代码示例展示程序中如何正确管理和转换时间，尤其是在涉及多个时区的业务场景中。",
-      "url": "https://goframe.org/docs/components/os-gtime-timezone",
-      "markdownUrl": "https://goframe.org/docs/components/os-gtime-timezone.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "系统相关",
-        "时间管理-gtime"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "GoFrame",
-        "时区设置",
-        "SetTimeZone",
-        "时间管理",
-        "gtime",
-        "标准库",
-        "时间转换",
-        "日志输出",
-        "全局设置",
-        "编程指南"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "settimezone-设置全局时区",
-          "text": "SetTimeZone 设置全局时区"
-        },
-        {
-          "level": 2,
-          "id": "时区设置注意事项",
-          "text": "时区设置注意事项"
-        },
-        {
-          "level": 3,
-          "id": "settimezone-方法多次调用报错",
-          "text": "SetTimeZone 方法多次调用报错"
-        },
-        {
-          "level": 3,
-          "id": "业务项目中-time-包初始化问题",
-          "text": "业务项目中， time 包初始化问题"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2024-11-11",
-      "charCount": 1891,
-      "estimatedTokens": 568,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -31220,6 +31252,54 @@
       "updatedAt": "2024-11-11",
       "charCount": 10164,
       "estimatedTokens": 2493,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/os-gtime",
+      "slug": "/docs/components/os-gtime",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "时间管理-gtime",
+      "description": "gtime模块是GoFrame框架的通用时间管理模块，拓展了Golang标准库time的功能，提供了自定义的日期格式化语法，对PHP的date函数格式有良好兼容性，使PHP开发者在Go中实现时间管理时更加便利。",
+      "url": "https://goframe.org/docs/components/os-gtime",
+      "markdownUrl": "https://goframe.org/docs/components/os-gtime.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "系统相关",
+        "时间管理-gtime"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "时间管理",
+        "gtime",
+        "日期格式化",
+        "PHP date",
+        "通用时间模块",
+        "时间扩展",
+        "时间日期方法",
+        "自定义格式"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "基本介绍",
+          "text": "基本介绍"
+        },
+        {
+          "level": 2,
+          "id": "相关文档",
+          "text": "相关文档"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2024-11-13",
+      "charCount": 1343,
+      "estimatedTokens": 561,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -32041,7 +32121,7 @@
       "locale": "zh-Hans",
       "version": "2.10.x(Latest)",
       "title": "文档更新记录",
-      "description": "- 12-01 14 add v2.10.6 release notes (#335)",
+      "description": "- 12-03 14 move v2.10 release notes into v2.10.x section",
       "url": "https://goframe.org/docs/changelog",
       "markdownUrl": "https://goframe.org/docs/changelog.md",
       "section": "文档",
@@ -32053,8 +32133,8 @@
       "headings": [],
       "publishedAt": null,
       "updatedAt": null,
-      "charCount": 19844,
-      "estimatedTokens": 5619,
+      "charCount": 16096,
+      "estimatedTokens": 4544,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -46024,77 +46104,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "release/v2.10.0",
-      "slug": "/release/v2.10.0",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "v2.10 2026-01-28",
-      "description": "GoFrame v2.10版本发布说明，包含泛型容器全面支持、配置自动绑定与监听、数据库连接池优化、RSA加密与SHA256支持、类型转换增强、开发工具改进等多项重要特性和改进，以及大量问题修复和性能优化。",
-      "url": "https://goframe.org/release/v2.10.0",
-      "markdownUrl": "https://goframe.org/release/v2.10.0.md",
-      "section": "版本发布记录",
-      "categoryPath": [
-        "版本发布记录"
-      ],
-      "topicBundle": "tutorials-and-community",
-      "keywords": [
-        "GoFrame",
-        "v2.10",
-        "版本发布",
-        "泛型容器",
-        "配置加载器",
-        "RSA加密",
-        "SHA256",
-        "数据库优化",
-        "类型转换",
-        "开发工具"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "主要内容",
-          "text": "主要内容"
-        },
-        {
-          "level": 2,
-          "id": "特别致谢",
-          "text": "特别致谢"
-        },
-        {
-          "level": 2,
-          "id": "兼容提示",
-          "text": "兼容提示"
-        },
-        {
-          "level": 2,
-          "id": "组件改进",
-          "text": "组件改进"
-        },
-        {
-          "level": 2,
-          "id": "社区组件",
-          "text": "社区组件"
-        },
-        {
-          "level": 2,
-          "id": "开发工具",
-          "text": "开发工具"
-        },
-        {
-          "level": 2,
-          "id": "其他改进",
-          "text": "其他改进"
-        }
-      ],
-      "publishedAt": "2026-01-27",
-      "updatedAt": "2026-01-28",
-      "charCount": 17491,
-      "estimatedTokens": 5647,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "release/v2.1.0",
       "slug": "/release/v2.1.0",
       "type": "doc",
@@ -47037,6 +47046,78 @@
       "updatedAt": "2026-11-20",
       "charCount": 4405,
       "estimatedTokens": 1413,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.10.0",
+      "slug": "/release/v2.10.0",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "v2.10.0 2026-01-28",
+      "description": "GoFrame v2.10版本发布说明，包含泛型容器全面支持、配置自动绑定与监听、数据库连接池优化、RSA加密与SHA256支持、类型转换增强、开发工具改进等多项重要特性和改进，以及大量问题修复和性能优化。",
+      "url": "https://goframe.org/release/v2.10.0",
+      "markdownUrl": "https://goframe.org/release/v2.10.0.md",
+      "section": "版本发布记录",
+      "categoryPath": [
+        "版本发布记录",
+        "v2.10.x"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "v2.10",
+        "版本发布",
+        "泛型容器",
+        "配置加载器",
+        "RSA加密",
+        "SHA256",
+        "数据库优化",
+        "类型转换",
+        "开发工具"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "主要内容",
+          "text": "主要内容"
+        },
+        {
+          "level": 2,
+          "id": "特别致谢",
+          "text": "特别致谢"
+        },
+        {
+          "level": 2,
+          "id": "兼容提示",
+          "text": "兼容提示"
+        },
+        {
+          "level": 2,
+          "id": "组件改进",
+          "text": "组件改进"
+        },
+        {
+          "level": 2,
+          "id": "社区组件",
+          "text": "社区组件"
+        },
+        {
+          "level": 2,
+          "id": "开发工具",
+          "text": "开发工具"
+        },
+        {
+          "level": 2,
+          "id": "其他改进",
+          "text": "其他改进"
+        }
+      ],
+      "publishedAt": "2026-01-27",
+      "updatedAt": "2026-12-03",
+      "charCount": 17491,
+      "estimatedTokens": 5647,
       "hasMermaid": false,
       "isCategoryIndex": false
     },

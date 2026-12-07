@@ -3,10 +3,42 @@
   <id>https://goframe.org/</id>
   <title>GoFrame Documentation</title>
   <subtitle>GoFrame 是一款模块化、高性能、企业级的 Go 语言开发框架，提供完整的工程规范、丰富的核心组件（ORM、Web Server、微服务、OpenTelemetry 可观测性、CLI 代码生成）与开箱即用的基础库。</subtitle>
-  <updated>2026-12-01T00:00:00+08:00</updated>
+  <updated>2026-12-03T00:00:00+08:00</updated>
   <link rel="self" type="application/atom+xml" href="https://goframe.org/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://goframe.org/"/>
   <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+  <entry>
+    <id>https://goframe.org/release/v2.10.0</id>
+    <title>v2.10.0 2026-01-28</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/release/v2.10.0"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/release/v2.10.0.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-12-03T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame v2.10版本发布说明，包含泛型容器全面支持、配置自动绑定与监听、数据库连接池优化、RSA加密与SHA256支持、类型转换增强、开发工具改进等多项重要特性和改进，以及大量问题修复和性能优化。</summary>
+    <category term="版本发布记录"/>
+    <category term="GoFrame"/>
+    <category term="v2.10"/>
+    <category term="版本发布"/>
+    <category term="泛型容器"/>
+    <category term="配置加载器"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/cli/doc</id>
+    <title>文档下载-doc</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/cli/doc"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/cli/doc.md"/>
+    <published>2026-12-01T00:00:00+08:00</published>
+    <updated>2026-12-02T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame命令行工具的文档下载命令，通过gf doc将pages.goframe.org官方文档下载到本地并启动本地HTTP服务离线阅读。支持中文、英文、中英双语，支持最新版本与历史版本快照，支持lite按语言下载与full完整下载两种形态。命令内置交互向导，可选择版本与下载源，自动探测GitHub官方与多个镜像的连通性，已下载文档会被复用，损坏的压缩包可以重新下载。</summary>
+    <category term="开发工具"/>
+    <category term="GoFrame"/>
+    <category term="gf命令行"/>
+    <category term="文档下载"/>
+    <category term="gf doc"/>
+    <category term="离线文档"/>
+  </entry>
   <entry>
     <id>https://goframe.org/release/v2.10.6</id>
     <title>v2.10.6 2026-11-27</title>
@@ -914,37 +946,5 @@
     <category term="缓存管理"/>
     <category term="接口设计"/>
     <category term="Adapter接口"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/core/gcache-memory</id>
-    <title>缓存管理-内存缓存</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcache-memory"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcache-memory.md"/>
-    <published>2024-10-21T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">全面介绍`GoFrame`框架高速内存缓存组件`gcache`的使用方法。该缓存组件操作效率极高，`CPU`性能损耗在纳秒级别。讲解基本使用方法包括设置缓存、获取缓存值、删除键值、关闭缓存对象等操作。详细演示过期控制功能，如`SetIfNotExist`、`GetOrSet`等方法的使用。介绍`GetOrSetFunc`函数在并发场景下的高效执行机制，以及`LRU`缓存淘汰控制的配置和使用。</summary>
-    <category term="核心组件"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame框架"/>
-    <category term="缓存管理"/>
-    <category term="内存缓存"/>
-    <category term="高效缓存"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/components/os-gcache</id>
-    <title>缓存管理-gcache</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/os-gcache"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/os-gcache.md"/>
-    <published>2024-10-21T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">`GoFrame`框架中`gcache`模块实现的缓存管理功能。`gcache`提供并发安全的内存缓存，支持过期时间、LRU淘汰、适配器扩展等特性。用于提高Web应用性能和效率，适合高并发场景下的数据缓存需求。详细内容请参考缓存管理章节，获取缓存策略、配置和最佳实践的深入指导。</summary>
-    <category term="组件列表"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame框架"/>
-    <category term="gcache"/>
-    <category term="缓存管理"/>
-    <category term="Web开发"/>
   </entry>
 </feed>

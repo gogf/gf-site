@@ -6,10 +6,19 @@ locale: "zh-Hans"
 version: "2.10.x(Latest)"
 section: "文档"
 category: "文档"
-description: "- 12-01 14 add v2.10.6 release notes (#335)"
+description: "- 12-03 14 move v2.10 release notes into v2.10.x section"
 ---
 
 # 文档更新记录
+
+- [12-03 14:46](https://github.com/gogf/gf-site/commit/f2072531f62dbc5e2304bdf7883c4654233c9735) - [hailaz] - docs: move v2.10 release notes into v2.10.x section
+    - [v2.10.0 2026-01-28](https://goframe.org/release/v2.10.0)
+
+- [12-02 10:51](https://github.com/gogf/gf-site/commit/acef302ecd67e9e85dc2fd5bd6abc92204627a90) - [hailaz] - docs: drop resumable download from gf doc documentation
+    - [文档下载-doc](https://goframe.org/docs/cli/doc)
+
+- [12-01 18:23](https://github.com/gogf/gf-site/commit/e8ca7d4d432c41365b31731a1263fedd034e6244) - [hailaz] - docs: add gf doc command documentation
+    - [文档下载-doc](https://goframe.org/docs/cli/doc)
 
 - [12-01 14:52](https://github.com/gogf/gf-site/commit/d40e6eb2792888e46b90a4ba7825fe94e6922c3b) - [码到功成] - docs: add v2.10.6 release notes (#335)
     - [v2.10.6 2026-11-27](https://goframe.org/release/v2.10.6)
@@ -243,64 +252,3 @@ description: "- 12-01 14 add v2.10.6 release notes (#335)"
 - [01-29 13:36](https://github.com/gogf/gf-site/commit/a1be77e24b2e1d8615666b50d396c9bd632dcbb1) - [John] - articles updates
 
 - [01-28 17:24](https://github.com/gogf/gf-site/commit/a49c6915e1ffee10809752c4678f970956e5874e) - [John] - release v2.10.0 updates
-    - [v2.10 2026-01-28](https://goframe.org/release/v2.10.0)
-
-- [01-27 10:27](https://github.com/gogf/gf-site/commit/523c96e0a6ab42c6be9d61a03bf4a90b6ed68c45) - [John Guo] - new version v2.10.0 (#301)
-    - [分页管理](https://goframe.org/docs/web/paging)
-    - [请求输入-参数处理](https://goframe.org/docs/web/request-parameters)
-    - [数据规范-gen dao](https://goframe.org/docs/cli/gen-dao)
-    - [ORM使用配置-配置文件](https://goframe.org/docs/core/gdb-config-file)
-    - [ORM使用配置-配置方法](https://goframe.org/docs/core/gdb-config-funcs)
-    - [ORM链式操作-悲观锁 & 乐观锁](https://goframe.org/docs/core/gdb-chaining-locks)
-    - [数据校验-校验规则](https://goframe.org/docs/core/gvalid-rules)
-    - [类型转换-Scan转换](https://goframe.org/docs/core/gconv-scan)
-    - [配置管理-Loader加载器](https://goframe.org/docs/core/gcfg-loader)
-    - [配置管理-配置监听回调](https://goframe.org/docs/core/gcfg-watcher)
-    - [错误处理-其他特性](https://goframe.org/docs/core/gerror-other)
-    - [错误处理-国际化支持](https://goframe.org/docs/core/gerror-i18n)
-    - [错误处理-性能测试](https://goframe.org/docs/core/gerror-benchmark)
-    - [错误处理-最佳实践](https://goframe.org/docs/core/gerror-practice)
-    - [AES算法-gaes](https://goframe.org/docs/components/crypto-gaes)
-    - [CRC32算法-gcrc32](https://goframe.org/docs/components/crypto-gcrc32)
-    - [DES算法-gdes](https://goframe.org/docs/components/crypto-gdes)
-    - [MD5算法-gmd5](https://goframe.org/docs/components/crypto-gmd5)
-    - [RSA算法-grsa](https://goframe.org/docs/components/crypto-grsa)
-    - [SHA1算法-gsha1](https://goframe.org/docs/components/crypto-gsha1)
-    - [SHA256算法-gsha256](https://goframe.org/docs/components/crypto-gsha256)
-    - [分页管理-gpage](https://goframe.org/docs/components/util-gpage)
-    - [字典类型-gmap](https://goframe.org/docs/components/container-gmap)
-    - [字典类型-基本使用](https://goframe.org/docs/components/container-gmap-example)
-    - [字典类型-方法介绍](https://goframe.org/docs/components/container-gmap-funcs)
-    - [对象复用-gpool](https://goframe.org/docs/components/container-gpool)
-    - [对象复用-基本使用](https://goframe.org/docs/components/container-gpool-example)
-    - [并发安全环-gring](https://goframe.org/docs/components/container-gring)
-    - [并发安全环-基本使用](https://goframe.org/docs/components/container-gring-example)
-    - [并发安全环-方法介绍](https://goframe.org/docs/components/container-gring-funcs)
-    - [数组类型-garray](https://goframe.org/docs/components/container-garray)
-    - [数组类型-基本使用](https://goframe.org/docs/components/container-garray-example)
-    - [树形类型-gtree](https://goframe.org/docs/components/container-gtree)
-    - [树形类型-基本使用](https://goframe.org/docs/components/container-gtree-example)
-    - [树形类型-方法介绍](https://goframe.org/docs/components/container-gtree-funcs)
-    - [链表类型-glist](https://goframe.org/docs/components/container-glist)
-    - [链表类型-基本使用](https://goframe.org/docs/components/container-glist-example)
-    - [队列类型-gqueue](https://goframe.org/docs/components/container-gqueue)
-    - [队列类型-基本使用](https://goframe.org/docs/components/container-gqueue-example)
-    - [集合类型-gset](https://goframe.org/docs/components/container-gset)
-    - [集合类型-基本使用](https://goframe.org/docs/components/container-gset-example)
-    - [文件管理-gfile](https://goframe.org/docs/components/os-gfile)
-    - [v2.1 2022-06-22](https://goframe.org/release/v2.1.0)
-    - [v2.10 2026-01-28](https://goframe.org/release/v2.10.0)
-
-- [01-26 17:24](https://github.com/gogf/gf-site/commit/962300efb33358fd225f37687cb789326bbe32f1) - [hailaz] - fix: Redis-使用示例.md (#299)
-    - [Redis-使用示例](https://goframe.org/docs/components/contrib-nosql-redis-example)
-
-- [01-26 11:52](https://github.com/gogf/gf-site/commit/6dc1640f740ce1fef58448a7400a91cf86dae5ca) - [John Guo] - Revert "docs(container): 添加 NilChecker 与 typed nil 支持文档 (#295)" (#297)
-    - [ORM查询-AllAndCount](https://goframe.org/docs/core/gdb-chaining-query-all-and-count)
-    - [ORM查询-ScanAndCount](https://goframe.org/docs/core/gdb-chaining-query-scan-and-count)
-    - [ORM链式操作-查询缓存](https://goframe.org/docs/core/gdb-chaining-query-cache)
-    - [字典类型-gmap](https://goframe.org/docs/components/container-gmap)
-    - [字典类型-方法介绍](https://goframe.org/docs/components/container-gmap-funcs)
-    - [树形类型-gtree](https://goframe.org/docs/components/container-gtree)
-    - [树形类型-方法介绍](https://goframe.org/docs/components/container-gtree-funcs)
-    - [集合类型-gset](https://goframe.org/docs/components/container-gset)
-    - [集合类型-方法介绍](https://goframe.org/docs/components/container-gset-funcs)

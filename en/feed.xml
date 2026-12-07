@@ -3,10 +3,42 @@
   <id>https://goframe.org/en/</id>
   <title>GoFrame Documentation</title>
   <subtitle>GoFrame is a modular, high-performance, enterprise-grade Go application framework offering comprehensive engineering conventions, core components (ORM, Web Server, Microservices, OpenTelemetry Observability, CLI codegen), and standalone utility libraries.</subtitle>
-  <updated>2026-12-01T00:00:00+08:00</updated>
+  <updated>2026-12-03T00:00:00+08:00</updated>
   <link rel="self" type="application/atom+xml" href="https://goframe.org/en/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://goframe.org/en/"/>
   <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+  <entry>
+    <id>https://goframe.org/en/release/v2.10.0</id>
+    <title>v2.10.0 2026-01-28</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/release/v2.10.0"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/release/v2.10.0.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-12-03T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame v2.10 release notes, including comprehensive support for generic containers, automatic configuration binding and watching, database connection pool optimization, RSA encryption and SHA256 support, type conversion enhancements, development tool improvements, and numerous bug fixes and performance optimizations.</summary>
+    <category term="Release Notes"/>
+    <category term="GoFrame"/>
+    <category term="v2.10"/>
+    <category term="Version Release"/>
+    <category term="Generic Containers"/>
+    <category term="Config Loader"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/cli/doc</id>
+    <title>Docs Download</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/cli/doc"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/cli/doc.md"/>
+    <published>2026-12-01T00:00:00+08:00</published>
+    <updated>2026-12-02T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Download the official GoFrame documentation from pages.goframe.org with gf doc and serve it locally for offline reading. Supports Chinese, English and bilingual docs, the latest and archived versions, a per-language lite archive and a full archive. The command runs an interactive wizard for version and download source selection, probes GitHub and built-in mirrors for connectivity, reuses downloaded copies and can download a corrupted archive again.</summary>
+    <category term="Development Tools"/>
+    <category term="GoFrame"/>
+    <category term="gf command line"/>
+    <category term="documentation download"/>
+    <category term="gf doc"/>
+    <category term="offline docs"/>
+  </entry>
   <entry>
     <id>https://goframe.org/en/release/v2.10.6</id>
     <title>v2.10.6 2026-11-27</title>
@@ -887,38 +919,6 @@
     <category term="server"/>
     <category term="proxy"/>
     <category term="reverse"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/docs/practices/quick-demo</id>
-    <title>Quick Demo</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/practices/quick-demo"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/practices/quick-demo.md"/>
-    <published>2026-02-11T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Quick-start HTTP RESTful API with GoFrame v2.10.0, featuring user CRUD operations, MySQL integration, OpenAPI/Swagger documentation, and standard project structure for rapid development.</summary>
-    <category term="Examples"/>
-    <category term="GoFrame"/>
-    <category term="Quick Start"/>
-    <category term="HTTP Server"/>
-    <category term="RESTful API"/>
-    <category term="MySQL"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/httpserver/rate-limit</id>
-    <title>Rate Limit</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/httpserver/rate-limit"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/httpserver/rate-limit.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates rate limiting implementation in GoFrame HTTP servers for API protection and traffic control. This example showcases rate limiting middleware configuration with configurable limits, token bucket and sliding window algorithms, per-IP and per-user rate limiting strategies, custom rate limit responses and headers (X-RateLimit-*), Redis-based distributed rate limiting for scalability, and integration with GoFrame&apos;s middleware chain. Features include flexible rate limit policies, distributed rate limiting support, custom limit rules per endpoint, graceful rate limit responses, monitoring and metrics integration, and production-ready patterns. Ideal for protecting APIs from abuse and DDoS attacks, implementing fair usage policies, ensuring service stability under load, managing API quota and billing, and enabling multi-tier service levels.</summary>
-    <category term="Examples"/>
-    <category term="http"/>
-    <category term="server"/>
-    <category term="rate limit"/>
-    <category term="middleware"/>
     <category term="goframe"/>
   </entry>
 </feed>

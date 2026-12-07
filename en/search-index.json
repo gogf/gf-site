@@ -74,8 +74,8 @@
         "title": "Framework Design, CLI Tools, Deployment & FAQ",
         "description": "GoFrame architecture & engineering design, gf CLI codegen/build tools (gen dao/service/ctrl/pb), deployment, environment setup, and FAQ",
         "url": "https://goframe.org/en/llms/design-cli-and-ops.txt",
-        "docCount": 47,
-        "bytes": 283971
+        "docCount": 48,
+        "bytes": 296549
       },
       {
         "id": "examples",
@@ -91,11 +91,11 @@
         "description": "StarBook & ProximaBook hands-on tutorials, community engineering articles, and GoFrame / Go release notes",
         "url": "https://goframe.org/en/llms/tutorials-and-community.txt",
         "docCount": 144,
-        "bytes": 923827
+        "bytes": 923839
       }
     ],
-    "generatedAt": "2026-12-01T06:58:52.508Z",
-    "totalDocuments": 733
+    "generatedAt": "2026-12-07T02:47:25.475Z",
+    "totalDocuments": 734
   },
   "documents": [
     {
@@ -5216,7 +5216,7 @@
       "locale": "en",
       "version": "2.10.x(Latest)",
       "title": "Docs Changelog",
-      "description": "- 12-01 14 add v2.10.6 release notes (#335)",
+      "description": "- 12-03 14 move v2.10 release notes into v2.10.x section",
       "url": "https://goframe.org/en/docs/changelog",
       "markdownUrl": "https://goframe.org/en/docs/changelog.md",
       "section": "Documentation",
@@ -5228,8 +5228,8 @@
       "headings": [],
       "publishedAt": null,
       "updatedAt": null,
-      "charCount": 6466,
-      "estimatedTokens": 1684,
+      "charCount": 6394,
+      "estimatedTokens": 1651,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -11592,8 +11592,8 @@
       ],
       "publishedAt": "2024-11-24",
       "updatedAt": "2025-01-23",
-      "charCount": 6159,
-      "estimatedTokens": 1446,
+      "charCount": 6339,
+      "estimatedTokens": 1491,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -11864,6 +11864,86 @@
       "updatedAt": "2024-11-24",
       "charCount": 1089,
       "estimatedTokens": 253,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/cli/doc",
+      "slug": "/docs/cli/doc",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "Docs Download",
+      "description": "Download the official GoFrame documentation from pages.goframe.org with gf doc and serve it locally for offline reading. Supports Chinese, English and bilingual docs, the latest and archived versions, a per-language lite archive and a full archive. The command runs an interactive wizard for version and download source selection, probes GitHub and built-in mirrors for connectivity, reuses downloaded copies and can download a corrupted archive again.",
+      "url": "https://goframe.org/en/docs/cli/doc",
+      "markdownUrl": "https://goframe.org/en/docs/cli/doc.md",
+      "section": "Development Tools",
+      "categoryPath": [
+        "Development Tools"
+      ],
+      "topicBundle": "design-cli-and-ops",
+      "keywords": [
+        "GoFrame",
+        "gf command line",
+        "documentation download",
+        "gf doc",
+        "offline docs",
+        "local documentation server",
+        "mirror acceleration",
+        "CLI tool",
+        "GoFrame documentation"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "usage",
+          "text": "Usage"
+        },
+        {
+          "level": 2,
+          "id": "interactive-wizard",
+          "text": "Interactive Wizard"
+        },
+        {
+          "level": 2,
+          "id": "options",
+          "text": "Options"
+        },
+        {
+          "level": 2,
+          "id": "versions-and-editions",
+          "text": "Versions and Editions"
+        },
+        {
+          "level": 2,
+          "id": "sources-and-mirrors",
+          "text": "Sources and Mirrors"
+        },
+        {
+          "level": 2,
+          "id": "cache-and-downloads",
+          "text": "Cache and Downloads"
+        },
+        {
+          "level": 2,
+          "id": "local-server",
+          "text": "Local Server"
+        },
+        {
+          "level": 2,
+          "id": "examples",
+          "text": "Examples"
+        },
+        {
+          "level": 2,
+          "id": "faq",
+          "text": "FAQ"
+        }
+      ],
+      "publishedAt": "2026-12-01",
+      "updatedAt": "2026-12-02",
+      "charCount": 12029,
+      "estimatedTokens": 2768,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -12994,98 +13074,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "docs/obs/tracing-intro",
-      "slug": "/docs/obs/tracing-intro",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "Tracing - Intro",
-      "description": "The background and important concepts of the OpenTelemetry project, including components like TracerProvider, Tracer, Span, Attributes, Events, SpanContext, and Propagator, as well as the support of GoFrame framework in these technologies and how to use the gtrace module to implement tracing. Additionally, it lists GoFrame core components that support the OpenTelemetry standard, such as HTTP client, HTTP server, gRPC client and server, Logging, ORM, and NoSQL Redis.",
-      "url": "https://goframe.org/en/docs/obs/tracing-intro",
-      "markdownUrl": "https://goframe.org/en/docs/obs/tracing-intro.md",
-      "section": "Observability",
-      "categoryPath": [
-        "Observability",
-        "服务链路跟踪"
-      ],
-      "topicBundle": "microservice-and-observability",
-      "keywords": [
-        "OpenTelemetry",
-        "Distributed Tracing",
-        "OpenTracing",
-        "OpenCensus",
-        "Tracer",
-        "Span",
-        "Attributes",
-        "Events",
-        "GoFrame",
-        "Propagator"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "opentelemetry",
-          "text": "OpenTelemetry"
-        },
-        {
-          "level": 2,
-          "id": "key-concepts",
-          "text": "Key Concepts"
-        },
-        {
-          "level": 3,
-          "id": "tracerprovider",
-          "text": "TracerProvider"
-        },
-        {
-          "level": 3,
-          "id": "tracer",
-          "text": "Tracer"
-        },
-        {
-          "level": 3,
-          "id": "span",
-          "text": "Span"
-        },
-        {
-          "level": 3,
-          "id": "attributes",
-          "text": "Attributes"
-        },
-        {
-          "level": 3,
-          "id": "events",
-          "text": "Events"
-        },
-        {
-          "level": 3,
-          "id": "spancontext",
-          "text": "SpanContext"
-        },
-        {
-          "level": 3,
-          "id": "propagator",
-          "text": "Propagator"
-        },
-        {
-          "level": 2,
-          "id": "supported-components",
-          "text": "Supported Components"
-        },
-        {
-          "level": 2,
-          "id": "reference-materials",
-          "text": "Reference Materials"
-        }
-      ],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2025-02-28",
-      "charCount": 10131,
-      "estimatedTokens": 2409,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "docs/obs/tracing-prepare",
       "slug": "/docs/obs/tracing-prepare",
       "type": "doc",
@@ -13575,6 +13563,98 @@
       "updatedAt": "2024-11-24",
       "charCount": 14214,
       "estimatedTokens": 3240,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/obs/tracing-intro",
+      "slug": "/docs/obs/tracing-intro",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "Tracing - Intro",
+      "description": "The background and important concepts of the OpenTelemetry project, including components like TracerProvider, Tracer, Span, Attributes, Events, SpanContext, and Propagator, as well as the support of GoFrame framework in these technologies and how to use the gtrace module to implement tracing. Additionally, it lists GoFrame core components that support the OpenTelemetry standard, such as HTTP client, HTTP server, gRPC client and server, Logging, ORM, and NoSQL Redis.",
+      "url": "https://goframe.org/en/docs/obs/tracing-intro",
+      "markdownUrl": "https://goframe.org/en/docs/obs/tracing-intro.md",
+      "section": "Observability",
+      "categoryPath": [
+        "Observability",
+        "服务链路跟踪"
+      ],
+      "topicBundle": "microservice-and-observability",
+      "keywords": [
+        "OpenTelemetry",
+        "Distributed Tracing",
+        "OpenTracing",
+        "OpenCensus",
+        "Tracer",
+        "Span",
+        "Attributes",
+        "Events",
+        "GoFrame",
+        "Propagator"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "opentelemetry",
+          "text": "OpenTelemetry"
+        },
+        {
+          "level": 2,
+          "id": "key-concepts",
+          "text": "Key Concepts"
+        },
+        {
+          "level": 3,
+          "id": "tracerprovider",
+          "text": "TracerProvider"
+        },
+        {
+          "level": 3,
+          "id": "tracer",
+          "text": "Tracer"
+        },
+        {
+          "level": 3,
+          "id": "span",
+          "text": "Span"
+        },
+        {
+          "level": 3,
+          "id": "attributes",
+          "text": "Attributes"
+        },
+        {
+          "level": 3,
+          "id": "events",
+          "text": "Events"
+        },
+        {
+          "level": 3,
+          "id": "spancontext",
+          "text": "SpanContext"
+        },
+        {
+          "level": 3,
+          "id": "propagator",
+          "text": "Propagator"
+        },
+        {
+          "level": 2,
+          "id": "supported-components",
+          "text": "Supported Components"
+        },
+        {
+          "level": 2,
+          "id": "reference-materials",
+          "text": "Reference Materials"
+        }
+      ],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2025-02-28",
+      "charCount": 10131,
+      "estimatedTokens": 2409,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -19816,6 +19896,58 @@
       "isCategoryIndex": false
     },
     {
+      "id": "docs/core/gvalid",
+      "slug": "/docs/core/gvalid",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "Data Validation",
+      "description": "The gvalid component in the GoFrame framework is a powerful, flexible, and easily extensible tool for data and form validation. The gvalid component offers a variety of common validation rules, supports multi-data and multi-rule validation, custom error messages, internationalization processing, and more, making it the most powerful data validation module in Go language.",
+      "url": "https://goframe.org/en/docs/core/gvalid",
+      "markdownUrl": "https://goframe.org/en/docs/core/gvalid.md",
+      "section": "Core Components",
+      "categoryPath": [
+        "Core Components",
+        "Data Validation"
+      ],
+      "topicBundle": "core-components",
+      "keywords": [
+        "GoFrame",
+        "GoFrame framework",
+        "data validation",
+        "form validation",
+        "gvalid",
+        "validation rules",
+        "custom validation",
+        "internationalization",
+        "struct attribute validation",
+        "server automation validation"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "introduction",
+          "text": "Introduction"
+        },
+        {
+          "level": 2,
+          "id": "features",
+          "text": "Features"
+        },
+        {
+          "level": 2,
+          "id": "documentation",
+          "text": "Documentation"
+        }
+      ],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2024-11-27",
+      "charCount": 3768,
+      "estimatedTokens": 937,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
       "id": "docs/core/gvalid-custom-validating-message",
       "slug": "/docs/core/gvalid-custom-validating-message",
       "type": "doc",
@@ -20182,58 +20314,6 @@
       "updatedAt": "2024-11-24",
       "charCount": 864,
       "estimatedTokens": 212,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/core/gvalid",
-      "slug": "/docs/core/gvalid",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "Data Validation",
-      "description": "The gvalid component in the GoFrame framework is a powerful, flexible, and easily extensible tool for data and form validation. The gvalid component offers a variety of common validation rules, supports multi-data and multi-rule validation, custom error messages, internationalization processing, and more, making it the most powerful data validation module in Go language.",
-      "url": "https://goframe.org/en/docs/core/gvalid",
-      "markdownUrl": "https://goframe.org/en/docs/core/gvalid.md",
-      "section": "Core Components",
-      "categoryPath": [
-        "Core Components",
-        "Data Validation"
-      ],
-      "topicBundle": "core-components",
-      "keywords": [
-        "GoFrame",
-        "GoFrame framework",
-        "data validation",
-        "form validation",
-        "gvalid",
-        "validation rules",
-        "custom validation",
-        "internationalization",
-        "struct attribute validation",
-        "server automation validation"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "introduction",
-          "text": "Introduction"
-        },
-        {
-          "level": 2,
-          "id": "features",
-          "text": "Features"
-        },
-        {
-          "level": 2,
-          "id": "documentation",
-          "text": "Documentation"
-        }
-      ],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2024-11-27",
-      "charCount": 3768,
-      "estimatedTokens": 937,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -24906,49 +24986,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "docs/core/gerror-code",
-      "slug": "/docs/core/gerror-code",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "Error Handling - Error Code",
-      "description": "Error handling in the GoFrame framework, especially the use of the error code feature. Through detailed examples and guides, it helps developers easily identify and handle errors, improving code reliability and maintainability. This is an important resource for understanding the error handling mechanism of the GoFrame framework.",
-      "url": "https://goframe.org/en/docs/core/gerror-code",
-      "markdownUrl": "https://goframe.org/en/docs/core/gerror-code.md",
-      "section": "Core Components",
-      "categoryPath": [
-        "Core Components",
-        "Error Handling",
-        "错误处理-错误码特性"
-      ],
-      "topicBundle": "core-components",
-      "keywords": [
-        "GoFrame",
-        "GoFrame Framework",
-        "Error Code Feature",
-        "Error Handling",
-        "Golang",
-        "Programming",
-        "Web Development",
-        "Software Framework",
-        "Development Documentation",
-        "Technical Guide"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "directory-index",
-          "text": "Directory Index"
-        }
-      ],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2024-11-24",
-      "charCount": 1041,
-      "estimatedTokens": 259,
-      "hasMermaid": false,
-      "isCategoryIndex": true
-    },
-    {
       "id": "docs/core/gerror",
       "slug": "/docs/core/gerror",
       "type": "doc",
@@ -25030,6 +25067,49 @@
       "estimatedTokens": 247,
       "hasMermaid": false,
       "isCategoryIndex": false
+    },
+    {
+      "id": "docs/core/gerror-code",
+      "slug": "/docs/core/gerror-code",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "Error Handling - Error Code",
+      "description": "Error handling in the GoFrame framework, especially the use of the error code feature. Through detailed examples and guides, it helps developers easily identify and handle errors, improving code reliability and maintainability. This is an important resource for understanding the error handling mechanism of the GoFrame framework.",
+      "url": "https://goframe.org/en/docs/core/gerror-code",
+      "markdownUrl": "https://goframe.org/en/docs/core/gerror-code.md",
+      "section": "Core Components",
+      "categoryPath": [
+        "Core Components",
+        "Error Handling",
+        "错误处理-错误码特性"
+      ],
+      "topicBundle": "core-components",
+      "keywords": [
+        "GoFrame",
+        "GoFrame Framework",
+        "Error Code Feature",
+        "Error Handling",
+        "Golang",
+        "Programming",
+        "Web Development",
+        "Software Framework",
+        "Development Documentation",
+        "Technical Guide"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "directory-index",
+          "text": "Directory Index"
+        }
+      ],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2024-11-24",
+      "charCount": 1041,
+      "estimatedTokens": 259,
+      "hasMermaid": false,
+      "isCategoryIndex": true
     },
     {
       "id": "docs/design/tracing",
@@ -31982,113 +32062,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "docs/components/os-grpool",
-      "slug": "/docs/components/os-grpool",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "Goroutine",
-      "description": "A lightweight coroutine management tool in Go, grpool, discussing its performance advantages and resource reuse under high concurrency. Through pooling technology, it manages a large number of goroutines to reduce memory usage and optimize global scheduling, suitable for scenarios requiring asynchronous tasks and high memory usage.",
-      "url": "https://goframe.org/en/docs/components/os-grpool",
-      "markdownUrl": "https://goframe.org/en/docs/components/os-grpool.md",
-      "section": "Components",
-      "categoryPath": [
-        "Components",
-        "OS & System"
-      ],
-      "topicBundle": "components",
-      "keywords": [
-        "GoFrame",
-        "GoFrame Framework",
-        "goroutine",
-        "coroutine pool",
-        "high concurrency",
-        "grpool",
-        "task queue",
-        "resource management",
-        "asynchronous execution",
-        "memory optimization"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "introduction",
-          "text": "Introduction"
-        },
-        {
-          "level": 2,
-          "id": "pain-points",
-          "text": "Pain Points"
-        },
-        {
-          "level": 3,
-          "id": "resource-consumption-of-coroutine-execution",
-          "text": "Resource Consumption of Coroutine Execution"
-        },
-        {
-          "level": 3,
-          "id": "large-number-of-coroutines-affect-global-scheduling",
-          "text": "Large Number of Coroutines Affect Global Scheduling"
-        },
-        {
-          "level": 2,
-          "id": "concept-introduction",
-          "text": "Concept Introduction"
-        },
-        {
-          "level": 3,
-          "id": "pool",
-          "text": "Pool"
-        },
-        {
-          "level": 3,
-          "id": "job",
-          "text": "Job"
-        },
-        {
-          "level": 3,
-          "id": "worker",
-          "text": "Worker"
-        },
-        {
-          "level": 2,
-          "id": "usage-introduction",
-          "text": "Usage Introduction"
-        },
-        {
-          "level": 2,
-          "id": "usage-examples",
-          "text": "Usage Examples"
-        },
-        {
-          "level": 3,
-          "id": "using-the-default-goroutine-pool-restrict-100-goroutine-to-execute-1000-tasks",
-          "text": "Using the Default goroutine Pool, Restrict 100 goroutine to Execute 1000 Tasks"
-        },
-        {
-          "level": 3,
-          "id": "asynchronous-parameter-passing-a-common-mistake-for-beginners",
-          "text": "Asynchronous Parameter Passing: A Common Mistake for Beginners"
-        },
-        {
-          "level": 3,
-          "id": "automatically-catch-goroutine-errors-addwithrecover",
-          "text": "Automatically Catch goroutine Errors: AddWithRecover"
-        },
-        {
-          "level": 3,
-          "id": "performance-test-grpool-vs-native-goroutine",
-          "text": "Performance Test: grpool vs Native goroutine"
-        }
-      ],
-      "publishedAt": "2024-11-24",
-      "updatedAt": "2024-11-24",
-      "charCount": 11038,
-      "estimatedTokens": 2428,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "docs/components/os-gcron-pattern",
       "slug": "/docs/components/os-gcron-pattern",
       "type": "doc",
@@ -33990,6 +33963,113 @@
       "updatedAt": "2024-11-24",
       "charCount": 156,
       "estimatedTokens": 39,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/os-grpool",
+      "slug": "/docs/components/os-grpool",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "Goroutine",
+      "description": "A lightweight coroutine management tool in Go, grpool, discussing its performance advantages and resource reuse under high concurrency. Through pooling technology, it manages a large number of goroutines to reduce memory usage and optimize global scheduling, suitable for scenarios requiring asynchronous tasks and high memory usage.",
+      "url": "https://goframe.org/en/docs/components/os-grpool",
+      "markdownUrl": "https://goframe.org/en/docs/components/os-grpool.md",
+      "section": "Components",
+      "categoryPath": [
+        "Components",
+        "OS & System"
+      ],
+      "topicBundle": "components",
+      "keywords": [
+        "GoFrame",
+        "GoFrame Framework",
+        "goroutine",
+        "coroutine pool",
+        "high concurrency",
+        "grpool",
+        "task queue",
+        "resource management",
+        "asynchronous execution",
+        "memory optimization"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "introduction",
+          "text": "Introduction"
+        },
+        {
+          "level": 2,
+          "id": "pain-points",
+          "text": "Pain Points"
+        },
+        {
+          "level": 3,
+          "id": "resource-consumption-of-coroutine-execution",
+          "text": "Resource Consumption of Coroutine Execution"
+        },
+        {
+          "level": 3,
+          "id": "large-number-of-coroutines-affect-global-scheduling",
+          "text": "Large Number of Coroutines Affect Global Scheduling"
+        },
+        {
+          "level": 2,
+          "id": "concept-introduction",
+          "text": "Concept Introduction"
+        },
+        {
+          "level": 3,
+          "id": "pool",
+          "text": "Pool"
+        },
+        {
+          "level": 3,
+          "id": "job",
+          "text": "Job"
+        },
+        {
+          "level": 3,
+          "id": "worker",
+          "text": "Worker"
+        },
+        {
+          "level": 2,
+          "id": "usage-introduction",
+          "text": "Usage Introduction"
+        },
+        {
+          "level": 2,
+          "id": "usage-examples",
+          "text": "Usage Examples"
+        },
+        {
+          "level": 3,
+          "id": "using-the-default-goroutine-pool-restrict-100-goroutine-to-execute-1000-tasks",
+          "text": "Using the Default goroutine Pool, Restrict 100 goroutine to Execute 1000 Tasks"
+        },
+        {
+          "level": 3,
+          "id": "asynchronous-parameter-passing-a-common-mistake-for-beginners",
+          "text": "Asynchronous Parameter Passing: A Common Mistake for Beginners"
+        },
+        {
+          "level": 3,
+          "id": "automatically-catch-goroutine-errors-addwithrecover",
+          "text": "Automatically Catch goroutine Errors: AddWithRecover"
+        },
+        {
+          "level": 3,
+          "id": "performance-test-grpool-vs-native-goroutine",
+          "text": "Performance Test: grpool vs Native goroutine"
+        }
+      ],
+      "publishedAt": "2024-11-24",
+      "updatedAt": "2024-11-24",
+      "charCount": 11038,
+      "estimatedTokens": 2428,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -41830,15 +41910,15 @@
       "isCategoryIndex": false
     },
     {
-      "id": "quick/scaffold-boost",
-      "slug": "/quick/scaffold-boost",
+      "id": "quick/scaffold",
+      "slug": "/quick/scaffold",
       "type": "doc",
       "locale": "en",
       "version": "2.10.x(Latest)",
-      "title": "Project Initialization",
-      "description": "Learn how to initialize and bootstrap your GoFrame application. This guide walks you through the project startup process, from understanding the main entry point to configuring routes and middleware. You'll gain insights into GoFrame's architectural design and best practices for structuring your web applications.",
-      "url": "https://goframe.org/en/quick/scaffold-boost",
-      "markdownUrl": "https://goframe.org/en/quick/scaffold-boost.md",
+      "title": "Project Scaffold🌟",
+      "description": "Learn how to leverage GoFrame's powerful project scaffolding to jumpstart your development. Perfect for developers looking to build modern web applications with Go, this guide demonstrates how to seamlessly integrate front-end and back-end technologies using GoFrame's efficient project structure and tools.",
+      "url": "https://goframe.org/en/quick/scaffold",
+      "markdownUrl": "https://goframe.org/en/quick/scaffold.md",
       "section": "Project Scaffold",
       "categoryPath": [
         "Project Scaffold"
@@ -41846,73 +41926,29 @@
       "topicBundle": "getting-started",
       "keywords": [
         "GoFrame",
-        "project initialization",
-        "application startup",
-        "routing configuration",
-        "HTTP server setup",
-        "API versioning",
-        "middleware integration",
-        "Swagger documentation",
-        "project structure"
+        "project scaffold",
+        "web development",
+        "Go framework",
+        "full-stack development",
+        "rapid prototyping",
+        "project structure",
+        "web application",
+        "backend development",
+        "development workflow"
       ],
       "headings": [
         {
           "level": 2,
-          "id": "the-main-entry-point",
-          "text": "The Main Entry Point"
-        },
-        {
-          "level": 2,
-          "id": "bootstrap-process",
-          "text": "Bootstrap Process"
-        },
-        {
-          "level": 2,
-          "id": "configuring-routes",
-          "text": "Configuring Routes"
-        },
-        {
-          "level": 2,
-          "id": "route-objects",
-          "text": "Route Objects"
-        },
-        {
-          "level": 3,
-          "id": "creating-route-objects",
-          "text": "Creating Route Objects"
-        },
-        {
-          "level": 3,
-          "id": "defining-route-handlers",
-          "text": "Defining Route Handlers"
-        },
-        {
-          "level": 2,
-          "id": "running-your-application",
-          "text": "Running Your Application"
-        },
-        {
-          "level": 3,
-          "id": "server-operation",
-          "text": "Server Operation"
-        },
-        {
-          "level": 3,
-          "id": "testing-the-api",
-          "text": "Testing the API"
-        },
-        {
-          "level": 2,
-          "id": "chapter-summary",
-          "text": "Chapter Summary"
+          "id": "directory-index",
+          "text": "Directory Index"
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2024-11-26",
-      "charCount": 4902,
-      "estimatedTokens": 1203,
+      "updatedAt": "2025-05-06",
+      "charCount": 776,
+      "estimatedTokens": 194,
       "hasMermaid": false,
-      "isCategoryIndex": false
+      "isCategoryIndex": true
     },
     {
       "id": "quick/scaffold-next",
@@ -42497,15 +42533,15 @@
       "isCategoryIndex": false
     },
     {
-      "id": "quick/scaffold",
-      "slug": "/quick/scaffold",
+      "id": "quick/scaffold-boost",
+      "slug": "/quick/scaffold-boost",
       "type": "doc",
       "locale": "en",
       "version": "2.10.x(Latest)",
-      "title": "Project Scaffold🌟",
-      "description": "Learn how to leverage GoFrame's powerful project scaffolding to jumpstart your development. Perfect for developers looking to build modern web applications with Go, this guide demonstrates how to seamlessly integrate front-end and back-end technologies using GoFrame's efficient project structure and tools.",
-      "url": "https://goframe.org/en/quick/scaffold",
-      "markdownUrl": "https://goframe.org/en/quick/scaffold.md",
+      "title": "Project Initialization",
+      "description": "Learn how to initialize and bootstrap your GoFrame application. This guide walks you through the project startup process, from understanding the main entry point to configuring routes and middleware. You'll gain insights into GoFrame's architectural design and best practices for structuring your web applications.",
+      "url": "https://goframe.org/en/quick/scaffold-boost",
+      "markdownUrl": "https://goframe.org/en/quick/scaffold-boost.md",
       "section": "Project Scaffold",
       "categoryPath": [
         "Project Scaffold"
@@ -42513,29 +42549,73 @@
       "topicBundle": "getting-started",
       "keywords": [
         "GoFrame",
-        "project scaffold",
-        "web development",
-        "Go framework",
-        "full-stack development",
-        "rapid prototyping",
-        "project structure",
-        "web application",
-        "backend development",
-        "development workflow"
+        "project initialization",
+        "application startup",
+        "routing configuration",
+        "HTTP server setup",
+        "API versioning",
+        "middleware integration",
+        "Swagger documentation",
+        "project structure"
       ],
       "headings": [
         {
           "level": 2,
-          "id": "directory-index",
-          "text": "Directory Index"
+          "id": "the-main-entry-point",
+          "text": "The Main Entry Point"
+        },
+        {
+          "level": 2,
+          "id": "bootstrap-process",
+          "text": "Bootstrap Process"
+        },
+        {
+          "level": 2,
+          "id": "configuring-routes",
+          "text": "Configuring Routes"
+        },
+        {
+          "level": 2,
+          "id": "route-objects",
+          "text": "Route Objects"
+        },
+        {
+          "level": 3,
+          "id": "creating-route-objects",
+          "text": "Creating Route Objects"
+        },
+        {
+          "level": 3,
+          "id": "defining-route-handlers",
+          "text": "Defining Route Handlers"
+        },
+        {
+          "level": 2,
+          "id": "running-your-application",
+          "text": "Running Your Application"
+        },
+        {
+          "level": 3,
+          "id": "server-operation",
+          "text": "Server Operation"
+        },
+        {
+          "level": 3,
+          "id": "testing-the-api",
+          "text": "Testing the API"
+        },
+        {
+          "level": 2,
+          "id": "chapter-summary",
+          "text": "Chapter Summary"
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2025-05-06",
-      "charCount": 776,
-      "estimatedTokens": 194,
+      "updatedAt": "2024-11-26",
+      "charCount": 4902,
+      "estimatedTokens": 1203,
       "hasMermaid": false,
-      "isCategoryIndex": true
+      "isCategoryIndex": false
     },
     {
       "id": "release/golang/go1.27",
@@ -44402,77 +44482,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "release/v2.10.0",
-      "slug": "/release/v2.10.0",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "v2.10 2026-01-28",
-      "description": "GoFrame v2.10 release notes, including comprehensive support for generic containers, automatic configuration binding and watching, database connection pool optimization, RSA encryption and SHA256 support, type conversion enhancements, development tool improvements, and numerous bug fixes and performance optimizations.",
-      "url": "https://goframe.org/en/release/v2.10.0",
-      "markdownUrl": "https://goframe.org/en/release/v2.10.0.md",
-      "section": "Release Notes",
-      "categoryPath": [
-        "Release Notes"
-      ],
-      "topicBundle": "tutorials-and-community",
-      "keywords": [
-        "GoFrame",
-        "v2.10",
-        "Version Release",
-        "Generic Containers",
-        "Config Loader",
-        "RSA Encryption",
-        "SHA256",
-        "Database Optimization",
-        "Type Conversion",
-        "Development Tools"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "main-content",
-          "text": "Main Content"
-        },
-        {
-          "level": 2,
-          "id": "special-thanks",
-          "text": "Special Thanks"
-        },
-        {
-          "level": 2,
-          "id": "compatibility-notes",
-          "text": "Compatibility Notes"
-        },
-        {
-          "level": 2,
-          "id": "component-improvements",
-          "text": "Component Improvements"
-        },
-        {
-          "level": 2,
-          "id": "community-components",
-          "text": "Community Components"
-        },
-        {
-          "level": 2,
-          "id": "development-tools",
-          "text": "Development Tools"
-        },
-        {
-          "level": 2,
-          "id": "other-improvements",
-          "text": "Other Improvements"
-        }
-      ],
-      "publishedAt": "2026-01-27",
-      "updatedAt": "2026-01-27",
-      "charCount": 19620,
-      "estimatedTokens": 4841,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "release/v2.1.0",
       "slug": "/release/v2.1.0",
       "type": "doc",
@@ -45415,6 +45424,78 @@
       "updatedAt": "2026-11-20",
       "charCount": 5901,
       "estimatedTokens": 1485,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.10.0",
+      "slug": "/release/v2.10.0",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "v2.10.0 2026-01-28",
+      "description": "GoFrame v2.10 release notes, including comprehensive support for generic containers, automatic configuration binding and watching, database connection pool optimization, RSA encryption and SHA256 support, type conversion enhancements, development tool improvements, and numerous bug fixes and performance optimizations.",
+      "url": "https://goframe.org/en/release/v2.10.0",
+      "markdownUrl": "https://goframe.org/en/release/v2.10.0.md",
+      "section": "Release Notes",
+      "categoryPath": [
+        "Release Notes",
+        "v2.10.x"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "v2.10",
+        "Version Release",
+        "Generic Containers",
+        "Config Loader",
+        "RSA Encryption",
+        "SHA256",
+        "Database Optimization",
+        "Type Conversion",
+        "Development Tools"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "main-content",
+          "text": "Main Content"
+        },
+        {
+          "level": 2,
+          "id": "special-thanks",
+          "text": "Special Thanks"
+        },
+        {
+          "level": 2,
+          "id": "compatibility-notes",
+          "text": "Compatibility Notes"
+        },
+        {
+          "level": 2,
+          "id": "component-improvements",
+          "text": "Component Improvements"
+        },
+        {
+          "level": 2,
+          "id": "community-components",
+          "text": "Community Components"
+        },
+        {
+          "level": 2,
+          "id": "development-tools",
+          "text": "Development Tools"
+        },
+        {
+          "level": 2,
+          "id": "other-improvements",
+          "text": "Other Improvements"
+        }
+      ],
+      "publishedAt": "2026-01-27",
+      "updatedAt": "2026-12-03",
+      "charCount": 19620,
+      "estimatedTokens": 4841,
       "hasMermaid": false,
       "isCategoryIndex": false
     },

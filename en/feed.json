@@ -13,6 +13,60 @@
   ],
   "items": [
     {
+      "id": "https://goframe.org/en/release/v2.10.0",
+      "url": "https://goframe.org/en/release/v2.10.0",
+      "title": "v2.10.0 2026-01-28",
+      "summary": "GoFrame v2.10 release notes, including comprehensive support for generic containers, automatic configuration binding and watching, database connection pool optimization, RSA encryption and SHA256 support, type conversion enhancements, development tool improvements, and numerous bug fixes and performance optimizations.",
+      "date_published": "2026-01-27T00:00:00+08:00",
+      "date_modified": "2026-12-03T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "v2.10",
+        "Version Release",
+        "Generic Containers",
+        "Config Loader",
+        "RSA Encryption",
+        "SHA256",
+        "Database Optimization",
+        "Type Conversion",
+        "Development Tools"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/release/v2.10.0.md",
+      "_goframe_section": "Release Notes",
+      "_goframe_category_path": [
+        "Release Notes",
+        "v2.10.x"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 4841
+    },
+    {
+      "id": "https://goframe.org/en/docs/cli/doc",
+      "url": "https://goframe.org/en/docs/cli/doc",
+      "title": "Docs Download",
+      "summary": "Download the official GoFrame documentation from pages.goframe.org with gf doc and serve it locally for offline reading. Supports Chinese, English and bilingual docs, the latest and archived versions, a per-language lite archive and a full archive. The command runs an interactive wizard for version and download source selection, probes GitHub and built-in mirrors for connectivity, reuses downloaded copies and can download a corrupted archive again.",
+      "date_published": "2026-12-01T00:00:00+08:00",
+      "date_modified": "2026-12-02T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "gf command line",
+        "documentation download",
+        "gf doc",
+        "offline docs",
+        "local documentation server",
+        "mirror acceleration",
+        "CLI tool",
+        "GoFrame documentation"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/cli/doc.md",
+      "_goframe_section": "Development Tools",
+      "_goframe_category_path": [
+        "Development Tools"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2768
+    },
+    {
       "id": "https://goframe.org/en/release/v2.10.6",
       "url": "https://goframe.org/en/release/v2.10.6",
       "title": "v2.10.6 2026-11-27",
@@ -1957,33 +2011,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 2031
-    },
-    {
-      "id": "https://goframe.org/en/release/v2.10.0",
-      "url": "https://goframe.org/en/release/v2.10.0",
-      "title": "v2.10 2026-01-28",
-      "summary": "GoFrame v2.10 release notes, including comprehensive support for generic containers, automatic configuration binding and watching, database connection pool optimization, RSA encryption and SHA256 support, type conversion enhancements, development tool improvements, and numerous bug fixes and performance optimizations.",
-      "date_published": "2026-01-27T00:00:00+08:00",
-      "date_modified": "2026-01-27T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "v2.10",
-        "Version Release",
-        "Generic Containers",
-        "Config Loader",
-        "RSA Encryption",
-        "SHA256",
-        "Database Optimization",
-        "Type Conversion",
-        "Development Tools"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/release/v2.10.0.md",
-      "_goframe_section": "Release Notes",
-      "_goframe_category_path": [
-        "Release Notes"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 4841
     },
     {
       "id": "https://goframe.org/en/docs/components/container-gmap",
@@ -4015,7 +4042,7 @@
         "Development Tools"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1446
+      "_goframe_estimated_tokens": 1491
     },
     {
       "id": "https://goframe.org/en/docs/cli/install",
@@ -18617,7 +18644,7 @@
       "id": "https://goframe.org/en/docs/changelog",
       "url": "https://goframe.org/en/docs/changelog",
       "title": "Docs Changelog",
-      "summary": "- 12-01 14 add v2.10.6 release notes (#335)",
+      "summary": "- 12-03 14 move v2.10 release notes into v2.10.x section",
       "tags": [
         "Documentation"
       ],
@@ -18627,7 +18654,7 @@
         "Documentation"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1684
+      "_goframe_estimated_tokens": 1651
     }
   ]
 }
