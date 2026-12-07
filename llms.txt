@@ -4,7 +4,7 @@
 
 ## 机器可读入口 (Machine-Readable Endpoints)
 
-- [全站搜索索引 (JSON)](https://goframe.org/search-index.json): 包含当前最新版本全部 727 篇公开文档的 URL、Markdown 链接、分类、H2/H3 章节大纲、关键词、估算 Token 与更新时间（schemaVersion: 1.0）
+- [全站搜索索引 (JSON)](https://goframe.org/search-index.json): 包含当前最新版本全部 728 篇公开文档的 URL、Markdown 链接、分类、H2/H3 章节大纲、关键词、估算 Token 与更新时间（schemaVersion: 1.0）
 - [Atom Feed](https://goframe.org/feed.xml) / [JSON Feed](https://goframe.org/feed.json): 覆盖当前最新版本全部公开技术文档、实战教程与版本发布记录
 - [English Documentation Index](https://goframe.org/en/llms.txt)
 - [GoFrame Agent Skills 仓库](https://github.com/gogf/skills): 专为 Claude Code / Cursor / Codex / Copilot 等 AI 编辑器定制的 GoFrame 技能集（`npx skills add github.com/gogf/skills`）
@@ -20,9 +20,9 @@
 - [WEB 服务开发（ghttp / HTTPClient / OpenAPIv3）](https://goframe.org/llms/web-server.txt): 涵盖规范路由、中间件、请求参数解析与校验、统一响应、OpenAPIv3/Swagger 自动文档、Session、分页与 HTTPClient (81 篇, 410 KB)
 - [微服务开发与服务可观测性](https://goframe.org/llms/microservice-and-observability.txt): 涵盖 gRPC 微服务（gf/contrib/rpc/grpcx）、服务注册发现、负载均衡与 OpenTelemetry 链路追踪/指标/日志可观测性 (27 篇, 184 KB)
 - [实用组件库（数据结构、系统、编解码、网络、Redis 与加解密）](https://goframe.org/llms/components.txt): 涵盖并发安全容器（garray/gmap/gset/gtree）、文件与定时任务、JSON/YAML/XML 编解码、gredis、TCP/UDP 网络、加解密与单元测试工具 (130 篇, 712 KB)
-- [框架设计、CLI 开发工具、部署与 FAQ](https://goframe.org/llms/design-cli-and-ops.txt): 涵盖 GoFrame 工程架构设计思想、gf CLI 代码生成与构建工具（gen dao/service/ctrl/pb）、项目部署、开发环境准备与常见问题 (48 篇, 290 KB)
+- [框架设计、CLI 开发工具、部署与 FAQ](https://goframe.org/llms/design-cli-and-ops.txt): 涵盖 GoFrame 工程架构设计思想、gf CLI 代码生成与构建工具（gen dao/service/ctrl/pb）、项目部署、开发环境准备与常见问题 (48 篇, 291 KB)
 - [官方功能与工程示例 (Examples)](https://goframe.org/llms/examples.txt): 涵盖 HTTP Server、gRPC、数据库 ORM、Redis、配置中心、服务注册发现、负载均衡、可观测性与工程最佳实践示例 (61 篇, 186 KB)
-- [实战教程、社区深度文章与版本发布记录](https://goframe.org/llms/tutorials-and-community.txt): 涵盖星辰英语本与比邻微服务实战教程、社区架构实践投稿文章以及 GoFrame / Go 历史版本发布说明 (138 篇, 895 KB)
+- [实战教程、社区深度文章与版本发布记录](https://goframe.org/llms/tutorials-and-community.txt): 涵盖星辰英语本与比邻微服务实战教程、社区架构实践投稿文章以及 GoFrame / Go 历史版本发布说明 (139 篇, 903 KB)
 
 ## 从这里开始 (Start Here)
 
@@ -887,6 +887,7 @@
 - [Go语言版本发布记录](https://goframe.org/release/golang.md)：这里记录了 Go 语言各个重要版本的发布说明以及新特性介绍。
 - [v2.1 2022-06-22](https://goframe.org/release/v2.1.0.md)：本次GoFrame v2.1版本发布新增了多个业务实用特性，包括数据库组件和网络组件的改进，支持更灵活的SQL条件组合和自定义钩子事件处理。服务注册、负载均衡和系统组件功能得到增强。同时优化内存使用和改进服务发现逻辑。
 - [v2.0 2022-03-09](https://goframe.org/release/v2.0.0.md)：GoFrame v2.0版本发布，增强了工程设计和全链路跟踪功能，提供了严格规范的命名和参数传递方式。新增特性包括全面的错误码支持和组件接口化设计，提升了扩展性和开发效率。同时，ORM和日志组件功能得到重大改进，框架更…
+- [v2.10.7 2026-12-07](https://goframe.org/release/v2.10.7.md)：GoFrame v2.10.7 发布说明，重写 gf doc 命令为交互式下载向导、为请求耗时指标新增 http.router 属性，修复 ghttp 响应头泄漏与 X-Url-Path 伪造、gclient 证书校验…
 - [v2.10.6 2026-11-27](https://goframe.org/release/v2.10.6.md)：GoFrame v2.10.6 发布说明，新增 ghttp.Server 的 AutoDecodingBodyDisabled 配置与 grpcx 一元请求服务端超时，重点加固 zip 解压路径穿越、静态文件与路径搜索…
 - [v2.10.5 2026-11-20](https://goframe.org/release/v2.10.5.md)：GoFrame v2.10.5 发布说明，升级 OpenTelemetry 至 v1.45.0 与 Go 1.25，新增 slog 转发处理器，修复 ghttp、gdb、gconv、glog、gstr、gtime、gc…
 - [v2.10.4 2026-10-28](https://goframe.org/release/v2.10.4.md)：GoFrame v2.10.4 发布说明，包含 JSON 数组请求体与 HTTP 头常量等新功能，覆盖达梦、GaussDB、Oracle、MSSQL、PgSQL、SQLite、ClickHouse 等数据库驱动的大量修…
@@ -903,7 +904,7 @@
 - [v2.3 2023-01-18](https://goframe.org/release/v2.3.0.md)：此次的GoFrame框架更新包括接口化设计以减少对第三方组件耦合，提升系统灵活性。同时引入如redis的社区组件，增强易用性和性能。新增nacos和zookeeper组件接口实现以支持常用服务，升级工具提升框架使用体验…
 - [v2.2 2022-10-11](https://goframe.org/release/v2.2.0.md)：GoFrame框架v2.2.0版本发布，重构校验组件和改进数据库组件接口设计，支持达梦数据库，并新增多种配置中心实现。感谢超过44位代码贡献者的支持，使得GoFrame框架更加强大与灵活。
 
-- [文档更新记录](https://goframe.org/docs/changelog.md)：- 12-03 14 move v2.10 release notes into v2.10.x section
+- [文档更新记录](https://goframe.org/docs/changelog.md)：- 12-07 11 add v2.10.7 release notes (#339)
 
 ### 外部资源 (External Resources)
 

@@ -75,7 +75,7 @@
         "description": "涵盖 GoFrame 工程架构设计思想、gf CLI 代码生成与构建工具（gen dao/service/ctrl/pb）、项目部署、开发环境准备与常见问题",
         "url": "https://goframe.org/llms/design-cli-and-ops.txt",
         "docCount": 48,
-        "bytes": 297358
+        "bytes": 297902
       },
       {
         "id": "examples",
@@ -90,12 +90,12 @@
         "title": "实战教程、社区深度文章与版本发布记录",
         "description": "涵盖星辰英语本与比邻微服务实战教程、社区架构实践投稿文章以及 GoFrame / Go 历史版本发布说明",
         "url": "https://goframe.org/llms/tutorials-and-community.txt",
-        "docCount": 138,
-        "bytes": 916172
+        "docCount": 139,
+        "bytes": 924921
       }
     ],
-    "generatedAt": "2026-12-07T02:46:03.517Z",
-    "totalDocuments": 727
+    "generatedAt": "2026-12-07T03:42:38.424Z",
+    "totalDocuments": 728
   },
   "documents": [
     {
@@ -32121,7 +32121,7 @@
       "locale": "zh-Hans",
       "version": "2.10.x(Latest)",
       "title": "文档更新记录",
-      "description": "- 12-03 14 move v2.10 release notes into v2.10.x section",
+      "description": "- 12-07 11 add v2.10.7 release notes (#339)",
       "url": "https://goframe.org/docs/changelog",
       "markdownUrl": "https://goframe.org/docs/changelog.md",
       "section": "文档",
@@ -32133,8 +32133,8 @@
       "headings": [],
       "publishedAt": null,
       "updatedAt": null,
-      "charCount": 16096,
-      "estimatedTokens": 4544,
+      "charCount": 16632,
+      "estimatedTokens": 4679,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -46336,6 +46336,179 @@
       "isCategoryIndex": false
     },
     {
+      "id": "release/v2.10.7",
+      "slug": "/release/v2.10.7",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "v2.10.7 2026-12-07",
+      "description": "GoFrame v2.10.7 发布说明，重写 gf doc 命令为交互式下载向导、为请求耗时指标新增 http.router 属性，修复 ghttp 响应头泄漏与 X-Url-Path 伪造、gclient 证书校验、gsession 并发读取空会话、gdb 实例缓存与切片转换、gstr 数字格式化等问题，并带来多项性能优化与代码重构。",
+      "url": "https://goframe.org/release/v2.10.7",
+      "markdownUrl": "https://goframe.org/release/v2.10.7.md",
+      "section": "版本发布记录",
+      "categoryPath": [
+        "版本发布记录",
+        "v2.10.x"
+      ],
+      "topicBundle": "tutorials-and-community",
+      "keywords": [
+        "GoFrame",
+        "v2.10.7",
+        "版本发布",
+        "cmd/gf",
+        "gf doc",
+        "ghttp",
+        "监控指标",
+        "gclient",
+        "gdb",
+        "gsession",
+        "gstr",
+        "gconv",
+        "问题修复",
+        "安全加固",
+        "性能优化",
+        "代码重构"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "goframe-v2107-发布重写-gf-doc-为交互式下载向导新增请求耗时指标的-httprouter-属性修复-ghttpgsessiongstr-等模块问题",
+          "text": "GoFrame v2.10.7 发布：重写 gf doc 为交互式下载向导，新增请求耗时指标的 http.router 属性，修复 ghttp、gsession、gstr 等模块问题"
+        },
+        {
+          "level": 2,
+          "id": "新功能",
+          "text": "新功能"
+        },
+        {
+          "level": 3,
+          "id": "开发工具-cmdgf",
+          "text": "开发工具 cmd/gf"
+        },
+        {
+          "level": 3,
+          "id": "http-服务-netghttp",
+          "text": "HTTP 服务 net/ghttp"
+        },
+        {
+          "level": 2,
+          "id": "问题修复",
+          "text": "问题修复"
+        },
+        {
+          "level": 3,
+          "id": "http-服务-netghttp-1",
+          "text": "HTTP 服务 net/ghttp"
+        },
+        {
+          "level": 3,
+          "id": "http-客户端-netgclient",
+          "text": "HTTP 客户端 net/gclient"
+        },
+        {
+          "level": 3,
+          "id": "服务注册-netgsvccontribrpcgrpcx",
+          "text": "服务注册 net/gsvc、contrib/rpc/grpcx"
+        },
+        {
+          "level": 3,
+          "id": "orm-databasegdb",
+          "text": "ORM database/gdb"
+        },
+        {
+          "level": 3,
+          "id": "数据库驱动-contribdrivers",
+          "text": "数据库驱动 contrib/drivers"
+        },
+        {
+          "level": 3,
+          "id": "会话管理-osgsession",
+          "text": "会话管理 os/gsession"
+        },
+        {
+          "level": 3,
+          "id": "容器组件-containergarraycontainergmapcontainergset",
+          "text": "容器组件 container/garray、container/gmap、container/gset"
+        },
+        {
+          "level": 3,
+          "id": "加密-crypto",
+          "text": "加密 crypto"
+        },
+        {
+          "level": 3,
+          "id": "编码-encodingghtml",
+          "text": "编码 encoding/ghtml"
+        },
+        {
+          "level": 3,
+          "id": "定时任务-osgcron",
+          "text": "定时任务 os/gcron"
+        },
+        {
+          "level": 3,
+          "id": "时间-osgtime",
+          "text": "时间 os/gtime"
+        },
+        {
+          "level": 3,
+          "id": "字符串与正则-textgstrtextgregex",
+          "text": "字符串与正则 text/gstr、text/gregex"
+        },
+        {
+          "level": 3,
+          "id": "类型转换-utilgconv",
+          "text": "类型转换 util/gconv"
+        },
+        {
+          "level": 3,
+          "id": "缓存-contribnosqlredis",
+          "text": "缓存 contrib/nosql/redis"
+        },
+        {
+          "level": 3,
+          "id": "代码生成-cmdgf",
+          "text": "代码生成 cmd/gf"
+        },
+        {
+          "level": 2,
+          "id": "性能优化",
+          "text": "性能优化"
+        },
+        {
+          "level": 2,
+          "id": "代码重构",
+          "text": "代码重构"
+        },
+        {
+          "level": 2,
+          "id": "文档",
+          "text": "文档"
+        },
+        {
+          "level": 2,
+          "id": "ci-与依赖",
+          "text": "CI 与依赖"
+        },
+        {
+          "level": 2,
+          "id": "新贡献者",
+          "text": "新贡献者"
+        },
+        {
+          "level": 2,
+          "id": "升级建议",
+          "text": "升级建议"
+        }
+      ],
+      "publishedAt": "2026-12-07",
+      "updatedAt": "2026-12-07",
+      "charCount": 6113,
+      "estimatedTokens": 1995,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
       "id": "release/v2.10.6",
       "slug": "/release/v2.10.6",
       "type": "doc",
@@ -46502,7 +46675,7 @@
         }
       ],
       "publishedAt": "2026-12-01",
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-07",
       "charCount": 6850,
       "estimatedTokens": 2251,
       "hasMermaid": false,
@@ -46617,7 +46790,7 @@
         }
       ],
       "publishedAt": "2026-11-20",
-      "updatedAt": "2026-11-20",
+      "updatedAt": "2026-12-07",
       "charCount": 5722,
       "estimatedTokens": 1821,
       "hasMermaid": false,
@@ -46731,7 +46904,7 @@
         }
       ],
       "publishedAt": "2026-11-20",
-      "updatedAt": "2026-11-20",
+      "updatedAt": "2026-12-07",
       "charCount": 7319,
       "estimatedTokens": 2396,
       "hasMermaid": false,
@@ -46882,7 +47055,7 @@
         }
       ],
       "publishedAt": "2026-11-20",
-      "updatedAt": "2026-11-20",
+      "updatedAt": "2026-12-07",
       "charCount": 3435,
       "estimatedTokens": 1197,
       "hasMermaid": false,
@@ -46935,7 +47108,7 @@
         }
       ],
       "publishedAt": "2026-11-20",
-      "updatedAt": "2026-11-20",
+      "updatedAt": "2026-12-07",
       "charCount": 764,
       "estimatedTokens": 243,
       "hasMermaid": false,
@@ -47043,7 +47216,7 @@
         }
       ],
       "publishedAt": "2026-11-20",
-      "updatedAt": "2026-11-20",
+      "updatedAt": "2026-12-07",
       "charCount": 4405,
       "estimatedTokens": 1413,
       "hasMermaid": false,
@@ -47115,7 +47288,7 @@
         }
       ],
       "publishedAt": "2026-01-27",
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-07",
       "charCount": 17491,
       "estimatedTokens": 5647,
       "hasMermaid": false,

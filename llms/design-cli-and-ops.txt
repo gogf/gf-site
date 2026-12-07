@@ -5114,6 +5114,16 @@ MARKDOWN: https://goframe.org/docs/changelog.md
 CATEGORY: 文档
 ================================================================================
 
+- [12-07 11:37](https://github.com/gogf/gf-site/commit/9fcd3eaa89ee8c1680b78e5b02bfe0a9ec8ab0a9) - [码到功成] - docs(release): add v2.10.7 release notes (#339)
+    - [v2.10.0 2026-01-28](https://goframe.org/release/v2.10.0)
+    - [v2.10.1 2026-05-14](https://goframe.org/release/v2.10.1)
+    - [v2.10.2 2026-05-14](https://goframe.org/release/v2.10.2)
+    - [v2.10.3 2026-08-26](https://goframe.org/release/v2.10.3)
+    - [v2.10.4 2026-10-28](https://goframe.org/release/v2.10.4)
+    - [v2.10.5 2026-11-20](https://goframe.org/release/v2.10.5)
+    - [v2.10.6 2026-11-27](https://goframe.org/release/v2.10.6)
+    - [v2.10.7 2026-12-07](https://goframe.org/release/v2.10.7)
+
 - [12-03 14:46](https://github.com/gogf/gf-site/commit/f2072531f62dbc5e2304bdf7883c4654233c9735) - [hailaz] - docs: move v2.10 release notes into v2.10.x section
     - [v2.10.0 2026-01-28](https://goframe.org/release/v2.10.0)
 
@@ -5353,5 +5363,3 @@ CATEGORY: 文档
     - [写在最前](https://goframe.org/preface)
 
 - [01-29 13:36](https://github.com/gogf/gf-site/commit/a1be77e24b2e1d8615666b50d396c9bd632dcbb1) - [John] - articles updates
-
-- [01-28 17:24](https://github.com/gogf/gf-site/commit/a49c6915e1ffee10809752c4678f970956e5874e) - [John] - release v2.10.0 updates
