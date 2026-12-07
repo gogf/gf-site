@@ -18,7 +18,7 @@
       "title": "v2.10.0 2026-01-28",
       "summary": "GoFrame v2.10 release notes, including comprehensive support for generic containers, automatic configuration binding and watching, database connection pool optimization, RSA encryption and SHA256 support, type conversion enhancements, development tool improvements, and numerous bug fixes and performance optimizations.",
       "date_published": "2026-01-27T00:00:00+08:00",
-      "date_modified": "2026-12-03T00:00:00+08:00",
+      "date_modified": "2026-12-07T00:00:00+08:00",
       "tags": [
         "GoFrame",
         "v2.10",
@@ -41,30 +41,145 @@
       "_goframe_estimated_tokens": 4841
     },
     {
-      "id": "https://goframe.org/docs/cli/doc",
-      "url": "https://goframe.org/docs/cli/doc",
-      "title": "Docs Download",
-      "summary": "Download the official GoFrame documentation from pages.goframe.org with gf doc and serve it locally for offline reading. Supports Chinese, English and bilingual docs, the latest and archived versions, a per-language lite archive and a full archive. The command runs an interactive wizard for version and download source selection, probes GitHub and built-in mirrors for connectivity, reuses downloaded copies and can download a corrupted archive again.",
-      "date_published": "2026-12-01T00:00:00+08:00",
-      "date_modified": "2026-12-02T00:00:00+08:00",
+      "id": "https://goframe.org/release/v2.10.1",
+      "url": "https://goframe.org/release/v2.10.1",
+      "title": "v2.10.1 2026-05-14",
+      "summary": "GoFrame v2.10.1 release notes, adding automatic i18n file decoding and loading, config GetEffective and SHA512, fixing etcd registry, ORM and PgSQL driver issues, and greatly expanding test coverage for MySQL, MariaDB, PgSQL and GaussDB drivers.",
+      "date_published": "2026-11-20T00:00:00+08:00",
+      "date_modified": "2026-12-07T00:00:00+08:00",
       "tags": [
         "GoFrame",
-        "gf command line",
-        "documentation download",
-        "gf doc",
-        "offline docs",
-        "local documentation server",
-        "mirror acceleration",
-        "CLI tool",
-        "GoFrame documentation"
+        "v2.10.1",
+        "Version Release",
+        "i18n",
+        "GetEffective",
+        "SHA512",
+        "etcd",
+        "PgSQL",
+        "bytea",
+        "Test Coverage",
+        "Bug Fixes"
       ],
-      "_goframe_markdown_url": "https://goframe.org/docs/cli/doc.md",
-      "_goframe_section": "Development Tools",
+      "_goframe_markdown_url": "https://goframe.org/release/v2.10.1.md",
+      "_goframe_section": "Release Notes",
       "_goframe_category_path": [
-        "Development Tools"
+        "Release Notes",
+        "v2.10.x"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 2767
+      "_goframe_estimated_tokens": 1485
+    },
+    {
+      "id": "https://goframe.org/release/v2.10.2",
+      "url": "https://goframe.org/release/v2.10.2",
+      "title": "v2.10.2 2026-05-14",
+      "summary": "GoFrame v2.10.2 release notes, including a CLI version update and a cmd/gf code structure refactor for better readability and maintainability.",
+      "date_published": "2026-11-20T00:00:00+08:00",
+      "date_modified": "2026-12-07T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "v2.10.2",
+        "Version Release",
+        "CLI",
+        "Code Structure",
+        "Bug Fixes"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/release/v2.10.2.md",
+      "_goframe_section": "Release Notes",
+      "_goframe_category_path": [
+        "Release Notes",
+        "v2.10.x"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 270
+    },
+    {
+      "id": "https://goframe.org/release/v2.10.3",
+      "url": "https://goframe.org/release/v2.10.3",
+      "title": "v2.10.3 2026-08-26",
+      "summary": "GoFrame v2.10.3 release notes, covering DM DAO generation, MSSQL UUID, dynamic goroutine pool resizing, red-black tree node popping, loong64 support, and bug fixes across net/ghttp, gclient, net/goai, gvalid, gconv, gcfg, glog, ghash, gmap, gdb, and Nacos.",
+      "date_published": "2026-11-20T00:00:00+08:00",
+      "date_modified": "2026-12-07T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "v2.10.3",
+        "Version Release",
+        "DM Database",
+        "MSSQL UUID",
+        "goroutine pool",
+        "red-black tree",
+        "loong64",
+        "Bug Fixes"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/release/v2.10.3.md",
+      "_goframe_section": "Release Notes",
+      "_goframe_category_path": [
+        "Release Notes",
+        "v2.10.x"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1489
+    },
+    {
+      "id": "https://goframe.org/release/v2.10.4",
+      "url": "https://goframe.org/release/v2.10.4",
+      "title": "v2.10.4 2026-10-28",
+      "summary": "GoFrame v2.10.4 release notes, featuring JSON array request bodies and HTTP header constants, extensive fixes across Dameng, GaussDB, Oracle, MSSQL, PgSQL, SQLite and ClickHouse drivers, plus bug fixes and performance improvements in ORM, HTTP server, config, cache and process modules.",
+      "date_published": "2026-11-20T00:00:00+08:00",
+      "date_modified": "2026-12-07T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "v2.10.4",
+        "Version Release",
+        "JSON Array Body",
+        "HTTP Header Constants",
+        "Database Drivers",
+        "Dameng",
+        "GaussDB",
+        "Oracle",
+        "SQLite",
+        "Bug Fixes",
+        "Performance"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/release/v2.10.4.md",
+      "_goframe_section": "Release Notes",
+      "_goframe_category_path": [
+        "Release Notes",
+        "v2.10.x"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2507
+    },
+    {
+      "id": "https://goframe.org/release/v2.10.5",
+      "url": "https://goframe.org/release/v2.10.5",
+      "title": "v2.10.5 2026-11-20",
+      "summary": "GoFrame v2.10.5 release notes, upgrading OpenTelemetry to v1.45.0 and Go to 1.25, adding a slog forwarding handler, and fixing issues in net/ghttp, database/gdb, util/gconv, os/glog, text/gstr, os/gtime, os/gcache, os/gsession and container/gtree, plus ORM batch scans and gconv performance improvements.",
+      "date_published": "2026-11-20T00:00:00+08:00",
+      "date_modified": "2026-12-07T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "v2.10.5",
+        "Version Release",
+        "OpenTelemetry",
+        "slog",
+        "Go 1.25",
+        "loong64",
+        "glog",
+        "gdb",
+        "ghttp",
+        "gconv",
+        "Bug Fixes",
+        "Performance"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/release/v2.10.5.md",
+      "_goframe_section": "Release Notes",
+      "_goframe_category_path": [
+        "Release Notes",
+        "v2.10.x"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1893
     },
     {
       "id": "https://goframe.org/release/v2.10.6",
@@ -72,7 +187,7 @@
       "title": "v2.10.6 2026-11-27",
       "summary": "GoFrame v2.10.6 release notes, adding the AutoDecodingBodyDisabled option for ghttp.Server and a server-side timeout for unary grpcx requests, hardening zip extraction against path traversal and anchoring static file and path searches to their roots, fixing gdb partition queries, gtime DST offsets and timestamp overflow, gcron infinite loops, and more, plus a large batch of unit tests and modernization refactors.",
       "date_published": "2026-12-01T00:00:00+08:00",
-      "date_modified": "2026-12-01T00:00:00+08:00",
+      "date_modified": "2026-12-07T00:00:00+08:00",
       "tags": [
         "GoFrame",
         "v2.10.6",
@@ -99,6 +214,66 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 2348
+    },
+    {
+      "id": "https://goframe.org/release/v2.10.7",
+      "url": "https://goframe.org/release/v2.10.7",
+      "title": "v2.10.7 2026-12-07",
+      "summary": "GoFrame v2.10.7 release notes, rewriting gf doc as an interactive download wizard and adding an http.router attribute to the request duration metric, fixing ghttp response header leakage and X-Url-Path spoofing, gclient certificate verification, concurrent empty session reads in gsession, gdb instance cache and slice conversion, gstr number formatting, plus several performance improvements and refactors.",
+      "date_published": "2026-12-07T00:00:00+08:00",
+      "date_modified": "2026-12-07T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "v2.10.7",
+        "Version Release",
+        "cmd/gf",
+        "gf doc",
+        "ghttp",
+        "Metrics",
+        "gclient",
+        "gdb",
+        "gsession",
+        "gstr",
+        "gconv",
+        "Bug Fixes",
+        "Security",
+        "Performance",
+        "Refactor"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/release/v2.10.7.md",
+      "_goframe_section": "Release Notes",
+      "_goframe_category_path": [
+        "Release Notes",
+        "v2.10.x"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2118
+    },
+    {
+      "id": "https://goframe.org/docs/cli/doc",
+      "url": "https://goframe.org/docs/cli/doc",
+      "title": "Docs Download",
+      "summary": "Download the official GoFrame documentation from pages.goframe.org with gf doc and serve it locally for offline reading. Supports Chinese, English and bilingual docs, the latest and archived versions, a per-language lite archive and a full archive. The command runs an interactive wizard for version and download source selection, probes GitHub and built-in mirrors for connectivity, reuses downloaded copies and can download a corrupted archive again.",
+      "date_published": "2026-12-01T00:00:00+08:00",
+      "date_modified": "2026-12-02T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "gf command line",
+        "documentation download",
+        "gf doc",
+        "offline docs",
+        "local documentation server",
+        "mirror acceleration",
+        "CLI tool",
+        "GoFrame documentation"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/cli/doc.md",
+      "_goframe_section": "Development Tools",
+      "_goframe_category_path": [
+        "Development Tools"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2767
     },
     {
       "id": "https://goframe.org/articles/goframe-geo-ai-agent-guide",
@@ -198,147 +373,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 540
-    },
-    {
-      "id": "https://goframe.org/release/v2.10.1",
-      "url": "https://goframe.org/release/v2.10.1",
-      "title": "v2.10.1 2026-05-14",
-      "summary": "GoFrame v2.10.1 release notes, adding automatic i18n file decoding and loading, config GetEffective and SHA512, fixing etcd registry, ORM and PgSQL driver issues, and greatly expanding test coverage for MySQL, MariaDB, PgSQL and GaussDB drivers.",
-      "date_published": "2026-11-20T00:00:00+08:00",
-      "date_modified": "2026-11-20T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "v2.10.1",
-        "Version Release",
-        "i18n",
-        "GetEffective",
-        "SHA512",
-        "etcd",
-        "PgSQL",
-        "bytea",
-        "Test Coverage",
-        "Bug Fixes"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/release/v2.10.1.md",
-      "_goframe_section": "Release Notes",
-      "_goframe_category_path": [
-        "Release Notes",
-        "v2.10.x"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1485
-    },
-    {
-      "id": "https://goframe.org/release/v2.10.2",
-      "url": "https://goframe.org/release/v2.10.2",
-      "title": "v2.10.2 2026-05-14",
-      "summary": "GoFrame v2.10.2 release notes, including a CLI version update and a cmd/gf code structure refactor for better readability and maintainability.",
-      "date_published": "2026-11-20T00:00:00+08:00",
-      "date_modified": "2026-11-20T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "v2.10.2",
-        "Version Release",
-        "CLI",
-        "Code Structure",
-        "Bug Fixes"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/release/v2.10.2.md",
-      "_goframe_section": "Release Notes",
-      "_goframe_category_path": [
-        "Release Notes",
-        "v2.10.x"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 270
-    },
-    {
-      "id": "https://goframe.org/release/v2.10.3",
-      "url": "https://goframe.org/release/v2.10.3",
-      "title": "v2.10.3 2026-08-26",
-      "summary": "GoFrame v2.10.3 release notes, covering DM DAO generation, MSSQL UUID, dynamic goroutine pool resizing, red-black tree node popping, loong64 support, and bug fixes across net/ghttp, gclient, net/goai, gvalid, gconv, gcfg, glog, ghash, gmap, gdb, and Nacos.",
-      "date_published": "2026-11-20T00:00:00+08:00",
-      "date_modified": "2026-11-20T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "v2.10.3",
-        "Version Release",
-        "DM Database",
-        "MSSQL UUID",
-        "goroutine pool",
-        "red-black tree",
-        "loong64",
-        "Bug Fixes"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/release/v2.10.3.md",
-      "_goframe_section": "Release Notes",
-      "_goframe_category_path": [
-        "Release Notes",
-        "v2.10.x"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1489
-    },
-    {
-      "id": "https://goframe.org/release/v2.10.4",
-      "url": "https://goframe.org/release/v2.10.4",
-      "title": "v2.10.4 2026-10-28",
-      "summary": "GoFrame v2.10.4 release notes, featuring JSON array request bodies and HTTP header constants, extensive fixes across Dameng, GaussDB, Oracle, MSSQL, PgSQL, SQLite and ClickHouse drivers, plus bug fixes and performance improvements in ORM, HTTP server, config, cache and process modules.",
-      "date_published": "2026-11-20T00:00:00+08:00",
-      "date_modified": "2026-11-20T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "v2.10.4",
-        "Version Release",
-        "JSON Array Body",
-        "HTTP Header Constants",
-        "Database Drivers",
-        "Dameng",
-        "GaussDB",
-        "Oracle",
-        "SQLite",
-        "Bug Fixes",
-        "Performance"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/release/v2.10.4.md",
-      "_goframe_section": "Release Notes",
-      "_goframe_category_path": [
-        "Release Notes",
-        "v2.10.x"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 2507
-    },
-    {
-      "id": "https://goframe.org/release/v2.10.5",
-      "url": "https://goframe.org/release/v2.10.5",
-      "title": "v2.10.5 2026-11-20",
-      "summary": "GoFrame v2.10.5 release notes, upgrading OpenTelemetry to v1.45.0 and Go to 1.25, adding a slog forwarding handler, and fixing issues in net/ghttp, database/gdb, util/gconv, os/glog, text/gstr, os/gtime, os/gcache, os/gsession and container/gtree, plus ORM batch scans and gconv performance improvements.",
-      "date_published": "2026-11-20T00:00:00+08:00",
-      "date_modified": "2026-11-20T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "v2.10.5",
-        "Version Release",
-        "OpenTelemetry",
-        "slog",
-        "Go 1.25",
-        "loong64",
-        "glog",
-        "gdb",
-        "ghttp",
-        "gconv",
-        "Bug Fixes",
-        "Performance"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/release/v2.10.5.md",
-      "_goframe_section": "Release Notes",
-      "_goframe_category_path": [
-        "Release Notes",
-        "v2.10.x"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1893
     },
     {
       "id": "https://goframe.org/supportus/donate",
@@ -18644,7 +18678,7 @@
       "id": "https://goframe.org/docs/changelog",
       "url": "https://goframe.org/docs/changelog",
       "title": "Docs Changelog",
-      "summary": "- 12-03 14 move v2.10 release notes into v2.10.x section",
+      "summary": "- 12-07 11 add v2.10.7 release notes (#339)",
       "tags": [
         "Documentation"
       ],
@@ -18654,7 +18688,7 @@
         "Documentation"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1651
+      "_goframe_estimated_tokens": 1767
     }
   ]
 }

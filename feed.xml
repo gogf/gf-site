@@ -3,7 +3,7 @@
   <id>https://goframe.org/en/</id>
   <title>GoFrame Documentation</title>
   <subtitle>GoFrame is a modular, high-performance, enterprise-grade Go application framework offering comprehensive engineering conventions, core components (ORM, Web Server, Microservices, OpenTelemetry Observability, CLI codegen), and standalone utility libraries.</subtitle>
-  <updated>2026-12-03T00:00:00+08:00</updated>
+  <updated>2026-12-07T00:00:00+08:00</updated>
   <link rel="self" type="application/atom+xml" href="https://goframe.org/en/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://goframe.org/en/"/>
   <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
@@ -13,7 +13,7 @@
     <link rel="alternate" type="text/html" href="https://goframe.org/release/v2.10.0"/>
     <link rel="alternate" type="text/markdown" href="https://goframe.org/release/v2.10.0.md"/>
     <published>2026-01-27T00:00:00+08:00</published>
-    <updated>2026-12-03T00:00:00+08:00</updated>
+    <updated>2026-12-07T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
     <summary type="text">GoFrame v2.10 release notes, including comprehensive support for generic containers, automatic configuration binding and watching, database connection pool optimization, RSA encryption and SHA256 support, type conversion enhancements, development tool improvements, and numerous bug fixes and performance optimizations.</summary>
     <category term="Release Notes"/>
@@ -22,6 +22,118 @@
     <category term="Version Release"/>
     <category term="Generic Containers"/>
     <category term="Config Loader"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/release/v2.10.1</id>
+    <title>v2.10.1 2026-05-14</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/release/v2.10.1"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/release/v2.10.1.md"/>
+    <published>2026-11-20T00:00:00+08:00</published>
+    <updated>2026-12-07T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame v2.10.1 release notes, adding automatic i18n file decoding and loading, config GetEffective and SHA512, fixing etcd registry, ORM and PgSQL driver issues, and greatly expanding test coverage for MySQL, MariaDB, PgSQL and GaussDB drivers.</summary>
+    <category term="Release Notes"/>
+    <category term="GoFrame"/>
+    <category term="v2.10.1"/>
+    <category term="Version Release"/>
+    <category term="i18n"/>
+    <category term="GetEffective"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/release/v2.10.2</id>
+    <title>v2.10.2 2026-05-14</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/release/v2.10.2"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/release/v2.10.2.md"/>
+    <published>2026-11-20T00:00:00+08:00</published>
+    <updated>2026-12-07T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame v2.10.2 release notes, including a CLI version update and a cmd/gf code structure refactor for better readability and maintainability.</summary>
+    <category term="Release Notes"/>
+    <category term="GoFrame"/>
+    <category term="v2.10.2"/>
+    <category term="Version Release"/>
+    <category term="CLI"/>
+    <category term="Code Structure"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/release/v2.10.3</id>
+    <title>v2.10.3 2026-08-26</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/release/v2.10.3"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/release/v2.10.3.md"/>
+    <published>2026-11-20T00:00:00+08:00</published>
+    <updated>2026-12-07T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame v2.10.3 release notes, covering DM DAO generation, MSSQL UUID, dynamic goroutine pool resizing, red-black tree node popping, loong64 support, and bug fixes across net/ghttp, gclient, net/goai, gvalid, gconv, gcfg, glog, ghash, gmap, gdb, and Nacos.</summary>
+    <category term="Release Notes"/>
+    <category term="GoFrame"/>
+    <category term="v2.10.3"/>
+    <category term="Version Release"/>
+    <category term="DM Database"/>
+    <category term="MSSQL UUID"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/release/v2.10.4</id>
+    <title>v2.10.4 2026-10-28</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/release/v2.10.4"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/release/v2.10.4.md"/>
+    <published>2026-11-20T00:00:00+08:00</published>
+    <updated>2026-12-07T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame v2.10.4 release notes, featuring JSON array request bodies and HTTP header constants, extensive fixes across Dameng, GaussDB, Oracle, MSSQL, PgSQL, SQLite and ClickHouse drivers, plus bug fixes and performance improvements in ORM, HTTP server, config, cache and process modules.</summary>
+    <category term="Release Notes"/>
+    <category term="GoFrame"/>
+    <category term="v2.10.4"/>
+    <category term="Version Release"/>
+    <category term="JSON Array Body"/>
+    <category term="HTTP Header Constants"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/release/v2.10.5</id>
+    <title>v2.10.5 2026-11-20</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/release/v2.10.5"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/release/v2.10.5.md"/>
+    <published>2026-11-20T00:00:00+08:00</published>
+    <updated>2026-12-07T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame v2.10.5 release notes, upgrading OpenTelemetry to v1.45.0 and Go to 1.25, adding a slog forwarding handler, and fixing issues in net/ghttp, database/gdb, util/gconv, os/glog, text/gstr, os/gtime, os/gcache, os/gsession and container/gtree, plus ORM batch scans and gconv performance improvements.</summary>
+    <category term="Release Notes"/>
+    <category term="GoFrame"/>
+    <category term="v2.10.5"/>
+    <category term="Version Release"/>
+    <category term="OpenTelemetry"/>
+    <category term="slog"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/release/v2.10.6</id>
+    <title>v2.10.6 2026-11-27</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/release/v2.10.6"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/release/v2.10.6.md"/>
+    <published>2026-12-01T00:00:00+08:00</published>
+    <updated>2026-12-07T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame v2.10.6 release notes, adding the AutoDecodingBodyDisabled option for ghttp.Server and a server-side timeout for unary grpcx requests, hardening zip extraction against path traversal and anchoring static file and path searches to their roots, fixing gdb partition queries, gtime DST offsets and timestamp overflow, gcron infinite loops, and more, plus a large batch of unit tests and modernization refactors.</summary>
+    <category term="Release Notes"/>
+    <category term="GoFrame"/>
+    <category term="v2.10.6"/>
+    <category term="Version Release"/>
+    <category term="ghttp"/>
+    <category term="gdb"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/release/v2.10.7</id>
+    <title>v2.10.7 2026-12-07</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/release/v2.10.7"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/release/v2.10.7.md"/>
+    <published>2026-12-07T00:00:00+08:00</published>
+    <updated>2026-12-07T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame v2.10.7 release notes, rewriting gf doc as an interactive download wizard and adding an http.router attribute to the request duration metric, fixing ghttp response header leakage and X-Url-Path spoofing, gclient certificate verification, concurrent empty session reads in gsession, gdb instance cache and slice conversion, gstr number formatting, plus several performance improvements and refactors.</summary>
+    <category term="Release Notes"/>
+    <category term="GoFrame"/>
+    <category term="v2.10.7"/>
+    <category term="Version Release"/>
+    <category term="cmd/gf"/>
+    <category term="gf doc"/>
   </entry>
   <entry>
     <id>https://goframe.org/docs/cli/doc</id>
@@ -38,22 +150,6 @@
     <category term="documentation download"/>
     <category term="gf doc"/>
     <category term="offline docs"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/release/v2.10.6</id>
-    <title>v2.10.6 2026-11-27</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/release/v2.10.6"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/release/v2.10.6.md"/>
-    <published>2026-12-01T00:00:00+08:00</published>
-    <updated>2026-12-01T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">GoFrame v2.10.6 release notes, adding the AutoDecodingBodyDisabled option for ghttp.Server and a server-side timeout for unary grpcx requests, hardening zip extraction against path traversal and anchoring static file and path searches to their roots, fixing gdb partition queries, gtime DST offsets and timestamp overflow, gcron infinite loops, and more, plus a large batch of unit tests and modernization refactors.</summary>
-    <category term="Release Notes"/>
-    <category term="GoFrame"/>
-    <category term="v2.10.6"/>
-    <category term="Version Release"/>
-    <category term="ghttp"/>
-    <category term="gdb"/>
   </entry>
   <entry>
     <id>https://goframe.org/articles/goframe-geo-ai-agent-guide</id>
@@ -108,86 +204,6 @@
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
     <summary type="text">This page records the release notes and new features of major Go versions.</summary>
     <category term="Release Notes"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/release/v2.10.1</id>
-    <title>v2.10.1 2026-05-14</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/release/v2.10.1"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/release/v2.10.1.md"/>
-    <published>2026-11-20T00:00:00+08:00</published>
-    <updated>2026-11-20T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">GoFrame v2.10.1 release notes, adding automatic i18n file decoding and loading, config GetEffective and SHA512, fixing etcd registry, ORM and PgSQL driver issues, and greatly expanding test coverage for MySQL, MariaDB, PgSQL and GaussDB drivers.</summary>
-    <category term="Release Notes"/>
-    <category term="GoFrame"/>
-    <category term="v2.10.1"/>
-    <category term="Version Release"/>
-    <category term="i18n"/>
-    <category term="GetEffective"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/release/v2.10.2</id>
-    <title>v2.10.2 2026-05-14</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/release/v2.10.2"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/release/v2.10.2.md"/>
-    <published>2026-11-20T00:00:00+08:00</published>
-    <updated>2026-11-20T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">GoFrame v2.10.2 release notes, including a CLI version update and a cmd/gf code structure refactor for better readability and maintainability.</summary>
-    <category term="Release Notes"/>
-    <category term="GoFrame"/>
-    <category term="v2.10.2"/>
-    <category term="Version Release"/>
-    <category term="CLI"/>
-    <category term="Code Structure"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/release/v2.10.3</id>
-    <title>v2.10.3 2026-08-26</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/release/v2.10.3"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/release/v2.10.3.md"/>
-    <published>2026-11-20T00:00:00+08:00</published>
-    <updated>2026-11-20T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">GoFrame v2.10.3 release notes, covering DM DAO generation, MSSQL UUID, dynamic goroutine pool resizing, red-black tree node popping, loong64 support, and bug fixes across net/ghttp, gclient, net/goai, gvalid, gconv, gcfg, glog, ghash, gmap, gdb, and Nacos.</summary>
-    <category term="Release Notes"/>
-    <category term="GoFrame"/>
-    <category term="v2.10.3"/>
-    <category term="Version Release"/>
-    <category term="DM Database"/>
-    <category term="MSSQL UUID"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/release/v2.10.4</id>
-    <title>v2.10.4 2026-10-28</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/release/v2.10.4"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/release/v2.10.4.md"/>
-    <published>2026-11-20T00:00:00+08:00</published>
-    <updated>2026-11-20T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">GoFrame v2.10.4 release notes, featuring JSON array request bodies and HTTP header constants, extensive fixes across Dameng, GaussDB, Oracle, MSSQL, PgSQL, SQLite and ClickHouse drivers, plus bug fixes and performance improvements in ORM, HTTP server, config, cache and process modules.</summary>
-    <category term="Release Notes"/>
-    <category term="GoFrame"/>
-    <category term="v2.10.4"/>
-    <category term="Version Release"/>
-    <category term="JSON Array Body"/>
-    <category term="HTTP Header Constants"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/release/v2.10.5</id>
-    <title>v2.10.5 2026-11-20</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/release/v2.10.5"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/release/v2.10.5.md"/>
-    <published>2026-11-20T00:00:00+08:00</published>
-    <updated>2026-11-20T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">GoFrame v2.10.5 release notes, upgrading OpenTelemetry to v1.45.0 and Go to 1.25, adding a slog forwarding handler, and fixing issues in net/ghttp, database/gdb, util/gconv, os/glog, text/gstr, os/gtime, os/gcache, os/gsession and container/gtree, plus ORM batch scans and gconv performance improvements.</summary>
-    <category term="Release Notes"/>
-    <category term="GoFrame"/>
-    <category term="v2.10.5"/>
-    <category term="Version Release"/>
-    <category term="OpenTelemetry"/>
-    <category term="slog"/>
   </entry>
   <entry>
     <id>https://goframe.org/supportus/donate</id>
@@ -903,22 +919,6 @@
     <category term="metrics"/>
     <category term="prometheus"/>
     <category term="direct integration"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/examples/httpserver/proxy</id>
-    <title>Proxy</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/examples/httpserver/proxy"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/examples/httpserver/proxy.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates reverse proxy server implementation using GoFrame for request forwarding and load distribution. This example showcases reverse proxy setup and configuration with target backend servers, HTTP request and response forwarding with header preservation, custom header manipulation and transformation, connection pooling and keepalive management, error handling and failover logic, and integration with GoFrame&apos;s middleware system. Features include flexible proxy configuration, transparent request forwarding, response streaming support, custom routing rules, load balancing integration, and production-ready patterns. Ideal for building API gateways and service proxies, implementing microservices routing, adding authentication and rate limiting layers, enabling A/B testing and canary deployments, and creating development proxy servers.</summary>
-    <category term="Examples"/>
-    <category term="http"/>
-    <category term="server"/>
-    <category term="proxy"/>
-    <category term="reverse"/>
     <category term="goframe"/>
   </entry>
 </feed>
