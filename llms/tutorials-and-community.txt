@@ -4,7 +4,7 @@
 > 站点主页: https://goframe.org
 > 全站索引: https://goframe.org/llms.txt
 > 文档版本: 2.10.x(Latest)
-> 包含文档数: 138
+> 包含文档数: 139
 
 ================================================================================
 TITLE: 技术交流群
@@ -15688,12 +15688,177 @@ KEYWORDS: GoFrame, GoFrame框架, v2.0发布, 全链路跟踪, ORM改进, 组件
 6. 全新文档： [开发工具](https://goframe.org/docs/cli)
 
 ================================================================================
+TITLE: v2.10.7 2026-12-07
+URL: https://goframe.org/release/v2.10.7
+MARKDOWN: https://goframe.org/release/v2.10.7.md
+CATEGORY: 版本发布记录 / v2.10.x
+PUBLISHED: 2026-12-07
+UPDATED: 2026-12-07
+KEYWORDS: GoFrame, v2.10.7, 版本发布, cmd/gf, gf doc, ghttp, 监控指标, gclient, gdb, gsession, gstr, gconv, 问题修复, 安全加固, 性能优化, 代码重构
+================================================================================
+
+## GoFrame v2.10.7 发布：重写 `gf doc` 为交互式下载向导，新增请求耗时指标的 `http.router` 属性，修复 `ghttp`、`gsession`、`gstr` 等模块问题
+
+`GoFrame v2.10.7` 已发布。本版本重写了 `cmd/gf` 的 `doc` 命令，提供交互式下载向导；为 `net/ghttp` 请求耗时指标新增 `http.router` 属性；重点修复了 `ghttp` 记录原始请求头、信任客户端 `X-Url-Path`、`gclient` 的 `SetTLSKeyCrt` 丢失证书校验、`gsession` 并发读取空会话、`database/gdb` 实例缓存被清空等问题，同时完成了一批性能优化与现代化重构。
+
+完整变更：[https://github.com/gogf/gf/releases/tag/v2.10.7](https://github.com/gogf/gf/releases/tag/v2.10.7)
+
+代码差异：[https://github.com/gogf/gf/compare/v2.10.6...v2.10.7](https://github.com/gogf/gf/compare/v2.10.6...v2.10.7)
+
+---
+
+## 新功能
+
+### 开发工具 `cmd/gf`
+
+- 重写 `gf doc` 命令，提供交互式下载向导。[#5072](https://github.com/gogf/gf/pull/5072)（@hailaz）
+
+### HTTP 服务 `net/ghttp`
+
+- 请求耗时指标 `GetMetricOptionForRequestDuration` 新增 `http.router` 属性，便于按路由维度过滤监控数据。[#5089](https://github.com/gogf/gf/pull/5089)（@HessTina-YuI）
+
+---
+
+## 问题修复
+
+### HTTP 服务 `net/ghttp`
+
+- 不再记录原始请求头，避免敏感信息写入日志。（Security）[#5085](https://github.com/gogf/gf/pull/5085)（@hailaz）
+- 路由时忽略客户端传入的 `X-Url-Path`，防止伪造路由匹配。（Security）[#5077](https://github.com/gogf/gf/pull/5077)（@gqcn）
+- 修复向 `*ghttp.UploadFile` 提交空字符串参数时的 `panic`。[#4226](https://github.com/gogf/gf/pull/4226)（@gqcn）
+
+### HTTP 客户端 `net/gclient`
+
+- `SetTLSKeyCrt` 保留证书校验，避免配置双向证书后跳过服务端校验。（Security）[#5084](https://github.com/gogf/gf/pull/5084)（@hailaz）
+
+### 服务注册 `net/gsvc`、`contrib/rpc/grpcx`
+
+- 服务名禁止包含 `/`，服务键格式错误时返回错误而非静默处理。[#5052](https://github.com/gogf/gf/pull/5052)（@aloneangel45）
+
+### ORM `database/gdb`
+
+- `GetDefaultGroup` 不再清空实例缓存。[#5099](https://github.com/gogf/gf/pull/5099)（@yunkeweb）
+- `sliceTypeConverterFunc` 支持处理普通值。[#5047](https://github.com/gogf/gf/pull/5047)（@aloneangel45）
+
+### 数据库驱动 `contrib/drivers`
+
+- `mssql`：`TableFields` 只解析一次对象，不再逐列解析。[#5101](https://github.com/gogf/gf/pull/5101)（@lingcoder）
+- `dm`：表列表仅返回所请求 `schema` 下的表。[#5058](https://github.com/gogf/gf/pull/5058)（@mvanhorn）
+
+### 会话管理 `os/gsession`
+
+- 删除过期文件前先关闭会话文件，避免句柄泄漏。[#5093](https://github.com/gogf/gf/pull/5093)（@LanceAdd）
+- 消除非 `Unix` 平台上并发读取到空会话的问题。[#4977](https://github.com/gogf/gf/pull/4977)（@lingcoder）
+
+### 容器组件 `container/garray`、`container/gmap`、`container/gset`
+
+- `garray`：`PopLefts`、`PopRights` 不再与原数组共享底层内存。[#5041](https://github.com/gogf/gf/pull/5041)（@ruziba3vich）
+- `garray`：有序数组 `Clone` 时保留唯一性标记。[#5042](https://github.com/gogf/gf/pull/5042)（@ruziba3vich）
+- `gmap`：`ListMap` 的 `Clone` 与 `DeepCopy` 保持插入顺序。[#5066](https://github.com/gogf/gf/pull/5066)（@ruziba3vich）
+- `gset`：修复多个集合参与时 `Diff` 与 `Intersect` 的结果。[#5040](https://github.com/gogf/gf/pull/5040)（@ruziba3vich）
+
+### 加密 `crypto`
+
+- 校验解密输入并复制填充缓冲区，避免并发场景下的数据竞争。（Security）[#5076](https://github.com/gogf/gf/pull/5076)（@LanceAdd）
+
+### 编码 `encoding/ghtml`
+
+- `SpecialCharsMapOrStruct` 跳过不可设置的字段。[#5039](https://github.com/gogf/gf/pull/5039)（@ruziba3vich）
+
+### 定时任务 `os/gcron`
+
+- 拒绝超出字段取值范围的表达式值。[#5043](https://github.com/gogf/gf/pull/5043)（@ruziba3vich）
+
+### 时间 `os/gtime`
+
+- `Time.UnmarshalJSON` 支持 `null`。[#5037](https://github.com/gogf/gf/pull/5037)（@ruziba3vich）
+
+### 字符串与正则 `text/gstr`、`text/gregex`
+
+- `gstr`：`NumberFormat` 与 `PHP` 一致，采用远离零的四舍五入。[#5021](https://github.com/gogf/gf/pull/5021)（@ruziba3vich）
+- `gstr`：`PosI`、`ReplaceI` 处理 `İ` 时保持字节偏移正确。[#5022](https://github.com/gogf/gf/pull/5022)（@ruziba3vich）
+- `gstr`：`ChunkSplit` 处理非正数的 `chunkLen`。[#5038](https://github.com/gogf/gf/pull/5038)（@ruziba3vich）
+- `gregex`：`ReplaceFuncMatch` 传入真实的子匹配。[#5044](https://github.com/gogf/gf/pull/5044)（@ruziba3vich）
+
+### 类型转换 `util/gconv`
+
+- 将 `int64` 最小值字符串正确转换为 `math.MinInt64`。[#5062](https://github.com/gogf/gf/pull/5062)（@g4lb）
+
+### 缓存 `contrib/nosql/redis`
+
+- `ReceiveMessage` 忽略 `PubSub` 控制类回复。[#5080](https://github.com/gogf/gf/pull/5080)（@hailaz-superagent）
+
+### 代码生成 `cmd/gf`
+
+- `gen dao` 生成的 `DO` 文件包含 `typeMapping` 所需的导入。[#5059](https://github.com/gogf/gf/pull/5059)（@Lizjunn）
+
+---
+
+## 性能优化
+
+- `internal/utils`：减少 `RemoveSymbols` 的内存分配。[#5069](https://github.com/gogf/gf/pull/5069)（@LanceAdd）
+- `util/gconv`：`MapToMap` 使用 `reflect.MapRange` 遍历。[#5070](https://github.com/gogf/gf/pull/5070)（@LanceAdd）
+- `util/gutil`、`internal/deepcopy`：使用 `MapRange` 遍历 `map`。[#5075](https://github.com/gogf/gf/pull/5075)（@LanceAdd）
+
+---
+
+## 代码重构
+
+- `internal`：移除不可达分支并使用 `SplitSeq`。[#5078](https://github.com/gogf/gf/pull/5078)（@LanceAdd）
+- `os`：`gfpool`、`gcron`、`gproc`、`gtimer` 改用类型化容器。[#5079](https://github.com/gogf/gf/pull/5079)（@LanceAdd）
+- `util/gconv`：改用新版标准库辅助函数。[#5068](https://github.com/gogf/gf/pull/5068)（@LanceAdd）
+
+---
+
+## 文档
+
+- `README` 更新镜像站点链接。[#5065](https://github.com/gogf/gf/pull/5065)（@hailaz）
+- 新增安全策略（`SECURITY.md`），并说明遗留 `DES`/`3DES` 算法的使用注意事项。[#5083](https://github.com/gogf/gf/pull/5083)（@hailaz）
+- 新增用于正式发版的 `gf-release` 技能。[#5056](https://github.com/gogf/gf/pull/5056)（@hailaz）
+
+## CI 与依赖
+
+- 按 `SHA` 固定 `actions` 版本并收紧工作流令牌权限。[#5082](https://github.com/gogf/gf/pull/5082)（@hailaz）
+- 更新 `x/text`、`websocket` 及 `CLI` 依赖。[#5088](https://github.com/gogf/gf/pull/5088)（@hailaz）
+- `usthe/issues-translate-action` 升级到 `2.8`、`ossf/scorecard-action` 升级到 `2.6.0`。[#5090](https://github.com/gogf/gf/pull/5090)、[#5091](https://github.com/gogf/gf/pull/5091)（@dependabot）
+
+---
+
+## 新贡献者
+
+感谢以下同学首次向 `GoFrame` 提交代码（按首次贡献的 `PR` 排列）：
+
+[@mvanhorn](https://github.com/mvanhorn)（[#5058](https://github.com/gogf/gf/pull/5058)）、[@aloneangel45](https://github.com/aloneangel45)（[#5052](https://github.com/gogf/gf/pull/5052)）、[@HessTina-YuI](https://github.com/HessTina-YuI)（[#5089](https://github.com/gogf/gf/pull/5089)）、[@hailaz-superagent](https://github.com/hailaz-superagent)（[#5080](https://github.com/gogf/gf/pull/5080)）、[@yunkeweb](https://github.com/yunkeweb)（[#5099](https://github.com/gogf/gf/pull/5099)）。
+
+也感谢本版本其他修复与功能的作者：@gqcn、@LanceAdd、@lingcoder、@hailaz、@ruziba3vich、@Lizjunn、@g4lb。
+
+---
+
+## 升级建议
+
+```bash
+go get -v github.com/gogf/gf/v2@v2.10.7
+```
+
+本版本为修正版本，保持向后兼容。若你用到以下能力，建议优先验证：
+
+- `ghttp` 的服务日志、路由匹配与文件上传参数
+- `gclient` 的 `SetTLSKeyCrt` 双向证书配置
+- `gsession` 的会话文件存储
+- `gdb` 的分组切换与 `TableFields` 元数据获取
+- `garray` 的弹出操作、`gset` 的集合运算、`gstr.NumberFormat`
+
+问题与讨论：[https://github.com/gogf/gf/issues](https://github.com/gogf/gf/issues)
+
+欢迎 `Star`、提 `Issue` 和 `PR`。`GoFrame`，让 Go 开发更简单。
+
+================================================================================
 TITLE: v2.10.6 2026-11-27
 URL: https://goframe.org/release/v2.10.6
 MARKDOWN: https://goframe.org/release/v2.10.6.md
 CATEGORY: 版本发布记录 / v2.10.x
 PUBLISHED: 2026-12-01
-UPDATED: 2026-12-01
+UPDATED: 2026-12-07
 KEYWORDS: GoFrame, v2.10.6, 版本发布, ghttp, gdb, gcompress, gfile, gspath, gtime, garray, gstr, grpcx, 问题修复, 安全加固, 单元测试, 代码重构
 ================================================================================
 
@@ -15866,7 +16031,7 @@ URL: https://goframe.org/release/v2.10.5
 MARKDOWN: https://goframe.org/release/v2.10.5.md
 CATEGORY: 版本发布记录 / v2.10.x
 PUBLISHED: 2026-11-20
-UPDATED: 2026-11-20
+UPDATED: 2026-12-07
 KEYWORDS: GoFrame, v2.10.5, 版本发布, OpenTelemetry, slog, Go 1.25, loong64, glog, gdb, ghttp, gconv, 问题修复, 性能优化
 ================================================================================
 
@@ -15988,7 +16153,7 @@ URL: https://goframe.org/release/v2.10.4
 MARKDOWN: https://goframe.org/release/v2.10.4.md
 CATEGORY: 版本发布记录 / v2.10.x
 PUBLISHED: 2026-11-20
-UPDATED: 2026-11-20
+UPDATED: 2026-12-07
 KEYWORDS: GoFrame, v2.10.4, 版本发布, JSON数组请求体, HTTP头常量, 数据库驱动, 达梦, GaussDB, Oracle, SQLite, 问题修复, 性能优化
 ================================================================================
 
@@ -16120,7 +16285,7 @@ URL: https://goframe.org/release/v2.10.3
 MARKDOWN: https://goframe.org/release/v2.10.3.md
 CATEGORY: 版本发布记录 / v2.10.x
 PUBLISHED: 2026-11-20
-UPDATED: 2026-11-20
+UPDATED: 2026-12-07
 KEYWORDS: GoFrame, v2.10.3, 版本发布, 达梦数据库, MSSQL UUID, 协程池, 红黑树, loong64, 问题修复
 ================================================================================
 
@@ -16268,7 +16433,7 @@ URL: https://goframe.org/release/v2.10.2
 MARKDOWN: https://goframe.org/release/v2.10.2.md
 CATEGORY: 版本发布记录 / v2.10.x
 PUBLISHED: 2026-11-20
-UPDATED: 2026-11-20
+UPDATED: 2026-12-07
 KEYWORDS: GoFrame, v2.10.2, 版本发布, CLI, 代码结构, 问题修复
 ================================================================================
 
@@ -16310,7 +16475,7 @@ URL: https://goframe.org/release/v2.10.1
 MARKDOWN: https://goframe.org/release/v2.10.1.md
 CATEGORY: 版本发布记录 / v2.10.x
 PUBLISHED: 2026-11-20
-UPDATED: 2026-11-20
+UPDATED: 2026-12-07
 KEYWORDS: GoFrame, v2.10.1, 版本发布, i18n, GetEffective, SHA512, etcd, PgSQL, bytea, 测试覆盖, 问题修复
 ================================================================================
 
@@ -16413,7 +16578,7 @@ URL: https://goframe.org/release/v2.10.0
 MARKDOWN: https://goframe.org/release/v2.10.0.md
 CATEGORY: 版本发布记录 / v2.10.x
 PUBLISHED: 2026-01-27
-UPDATED: 2026-12-03
+UPDATED: 2026-12-07
 KEYWORDS: GoFrame, v2.10, 版本发布, 泛型容器, 配置加载器, RSA加密, SHA256, 数据库优化, 类型转换, 开发工具
 ================================================================================
 
