@@ -499,7 +499,7 @@ description: '深入对比GoFrame、Beego、Iris和Gin四大Golang Web框架的�
             <td colspan="1" class="confluenceTd">-</td>
             <td colspan="1" class="confluenceTd"><a class="external-link"
                     href="https://www.iris-go.com/docs/#/?id=testing" rel="nofollow">Testing</a></td>
-            <td colspan="1" class="confluenceTd"><a class="external-link" href="https://gin-gonic.com/docs/testing/"
+            <td colspan="1" class="confluenceTd"><a class="external-link" href="https://gin-gonic.com/en/docs/testing/"
                     rel="nofollow">Testing</a></td>
         </tr>
         <tr>
