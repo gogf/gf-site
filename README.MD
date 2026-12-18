@@ -19,6 +19,9 @@ yarn remove @docusaurus/theme-classic
 # 运行
 yarn start
 
+# 前台启动（Ctrl+C 退出，可通过 LOCALE、DEV_PORT 覆盖语言和端口）
+make run
+
 # 后台启动 / 停止（http://localhost:3001，可通过 DEV_PORT 覆盖端口）
 make dev
 make stop
