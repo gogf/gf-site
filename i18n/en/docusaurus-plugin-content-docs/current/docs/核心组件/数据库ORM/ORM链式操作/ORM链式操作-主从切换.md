@@ -3,41 +3,96 @@ slug: '/docs/core/gdb-chaining-master-slave'
 title: 'ORM Model - Master/Slave'
 sidebar_position: 9
 hide_title: true
-keywords: [GoFrame, GoFrame Framework, gdb, Master-Slave Switching, Read-Write Separation, Database Configuration, ORM Chaining Operations, SQL Requests, Node Switching, Database Load Balancing]
-description: "Implement master-slave configuration and read-write separation at the application layer using gdb in the GoFrame framework. With simple configuration, gdb can automatically switch between master and slave, significantly improving database performance and availability. This article also provides examples of using Master and Slave methods for custom node operations, helping developers better address issues related to master-slave synchronization delay and ensure data timeliness and accuracy."
+keywords: ['GoFrame', 'GoFrame Framework', 'gdb', 'ORM Chaining Operations', 'Master-Slave Switching', 'Read-Write Separation', 'Database Configuration', 'Master', 'Slave', 'PingMaster', 'PingSlave', 'Replication Lag', 'Node Switching', 'Health Check', 'Load Balancing']
+description: 'Implement application-layer master-slave routing, read-write separation, and explicit node switching with GoFrame gdb. Covers Model.Master()/Model.Slave() for handling replication lag in chaining queries, as well as DB.Master()/DB.Slave() for accessing raw *sql.DB pools and DB.PingMaster()/DB.PingSlave() for node health checks.'
 ---
 
-From the previous introduction, we know that `gdb` supports master-slave configuration and read-write separation at the application layer, and all features can be achieved through simple configuration. `gdb` will automatically switch between master and slave for SQL requests. The following is a simple master-slave configuration with one master and one slave:
+## Introduction
+
+`gdb` supports application-layer master-slave clustering and read-write separation out of the box. Simply configure `role` (`master` or `slave`) on each node in your configuration file, and `gdb` automatically routes write operations to `master` nodes and read operations to `slave` nodes (falling back to `master` when no `slave` nodes are configured). Below is a simple one-master, one-slave configuration:
 
 ```yaml
 database:
   default:
-  - type: "mysql"
-    link: "root:12345678@tcp(192.168.1.1:3306)/test"
-    role: "master"
-  - type: "mysql"
-    link: "root:12345678@tcp(192.168.1.2:3306)/test"
-    role: "slave"
+    - type: "mysql"
+      link: "root:12345678@tcp(192.168.1.1:3306)/test"
+      role: "master"
+    - type: "mysql"
+      link: "root:12345678@tcp(192.168.1.2:3306)/test"
+      role: "slave"
 ```
 
-In most scenarios, our write requests are directed to the `Master` node, while read requests are directed to the `Slave` nodes. This approach helps distribute the load on the database and improves its availability. However, in some cases, we want read operations to be executed on the `Master` node, especially in scenarios with high immediacy requirements (as there is some latency in data synchronization between master and slave nodes).
+Routing writes to `Master` and reads to `Slave` effectively distributes database load and improves availability. However, in scenarios requiring strong read-after-write consistency (where master-slave replication lag of `1–500ms` would cause stale reads), you can explicitly direct specific read operations to the `Master` node.
 
-Developers can customize which node a chaining operation is executed on using the `Master` and `Slave` methods.
+## Master/Slave Switching in Chaining Operations
 
-Let's look at a simple example. We have an order system with high daily traffic, often causing a `1-500ms` delay in database master-slave synchronization. The business requirement is to display the order list page immediately after creating an order. If the order list page reads data from the slave node by default, users may not see the newly created order due to the database master-slave synchronization delay. To solve this issue, we can configure the order list page to read data from the master node.
+In `Model` chaining operations, use `Master()` and `Slave()` to explicitly choose which node executes the query:
 
-1. When creating an order, there is no need to specify the node for the operation because write operations are executed on the master node by default. To simplify the example, we only show the key code here:
+```go
+func (m *Model) Master() *Model
+func (m *Model) Slave() *Model
+```
+
+Consider a high-traffic order system where users are immediately redirected to their order list after placing an order. If the list query reads from a slave node by default, replication lag may hide the newly created order. Forcing that query onto the master node solves the problem:
+
+1. Creating an order requires no explicit node specification because write operations always route to the `Master` node by default:
 
    ```go
-   g.Model("order").Data(g.Map{
-       "uid"   : 1000,
-       "price" : 99.99,
-       // ...
+   _, err := g.Model("order").Ctx(ctx).Data(g.Map{
+       "uid":   1000,
+       "price": 99.99,
    }).Insert()
    ```
 
-2. When querying on the order list page, we need to use the `Master` method to specify that the query operation should be conducted on the master node to avoid read delays.
+2. Immediately querying the order list uses `Master()` to read directly from the master node and avoid replication lag:
 
    ```go
-   g.Model("order").Master().Where("uid", 1000).All()
+   list, err := g.Model("order").Ctx(ctx).Master().Where("uid", 1000).All()
    ```
+
+3. Similarly, to explicitly target a slave node (effective only when `slave` nodes are configured), call `Slave()`:
+
+   ```go
+   list, err := g.Model("order").Ctx(ctx).Slave().Where("uid", 1000).All()
+   ```
+
+## Raw Connection Access and Health Checks
+
+In addition to chaining-level `Model.Master()` / `Model.Slave()`, the `gdb.DB` interface provides low-level methods to obtain the underlying master/slave `*sql.DB` pools and perform connectivity health checks:
+
+```go
+// Returns the underlying *sql.DB connection pool for a master node (optional schema override)
+Master(schema ...string) (*sql.DB, error)
+
+// Returns the underlying *sql.DB connection pool for a slave node (optional schema override; falls back to master if no slave is configured)
+Slave(schema ...string) (*sql.DB, error)
+
+// Checks connectivity and authentication for a master node (calls master.PingContext)
+PingMaster() error
+
+// Checks connectivity and authentication for a slave node (calls slave.PingContext)
+PingSlave() error
+```
+
+Example usage:
+
+```go
+db := g.DB()
+
+// 1. Check master and slave connectivity during startup or health probes
+if err := db.Ctx(ctx).PingMaster(); err != nil {
+    g.Log().Errorf(ctx, "master node ping failed: %+v", err)
+}
+if err := db.Ctx(ctx).PingSlave(); err != nil {
+    g.Log().Errorf(ctx, "slave node ping failed: %+v", err)
+}
+
+// 2. Retrieve raw *sql.DB pools directly when needed (optional schema parameter supported)
+masterSqlDB, err := db.Master()
+slaveSqlDB, err := db.Slave("analytics")
+```
+
+:::tip
+- When multiple master or slave nodes are configured, `gdb` performs weighted random load balancing based on each node's `weight`;
+- Inside a transaction (`TX`), all reads and writes run on the `Master` connection associated with that transaction to guarantee transactional consistency.
+:::

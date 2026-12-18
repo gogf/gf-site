@@ -3,8 +3,8 @@ slug: '/docs/cli/version'
 title: 'Version Check'
 sidebar_position: 1
 hide_title: true
-keywords: [GoFrame, GoFrame framework, gf command line, version check, gf version, CLI tool, Golang version, technical documentation, code compilation, environment configuration]
-description: "Use GoFrame command line tool to check version information, including usage of gf -v and gf version. The content covers examples of different version uses, showing specific version information of GoFrame in projects, explaining CLI compilation details and notes, to help users accurately understand the relationship between GoFrame version and Golang and related technologies."
+keywords: [GoFrame, GoFrame framework, gf command line, version check, gf version, gf -v, CLI tool, Env Detail, CLI Detail, GF Version(go.mod), Built GF Version, Built Go Version, go.mod, contrib, Golang version, environment configuration]
+description: 'Check detailed environment and binary version information with gf -v or gf version in the GoFrame CLI tool. Displays Env Detail (local Go version and GF Version(go.mod) listing the main GoFrame module and all contrib packages), CLI Detail (Installed At, Built Go Version, Built GF Version, Git Commit, and Built Time), and Others Detail, helping developers distinguish project dependencies from the CLI build version.'
 ---
 
 ## Usage
@@ -12,7 +12,7 @@ description: "Use GoFrame command line tool to check version information, includ
 - `gf -v`
 - `gf version`
 
-Used to check the version information compiled at the current `gf` command line tool.
+Used to view the local environment, the project's `GoFrame` dependency versions, and the build version information of the current `gf` CLI binary.
 
 ## Usage Example
 
@@ -54,9 +54,12 @@ CLI Built Detail:
 
 ## Notes
 
-The version information printed automatically detects the `GoFrame` version used by the current project (automatically parses `go.mod`) and prints it as `GoFrame Version`.
+In `>= v2.5.7`, version output is organized into three sections:
 
-The `CLI Built Detail` information displays various `Golang` version and `GoFrame` version information used at the time of the current binary compilation, the `Git` commit version at the time of compilation, and the compilation time of the current binary file.
+- **`Env Detail` (Environment and Project Dependencies)**: Displays the local `Go` version (`Go Version`) and automatically inspects the current project's `go.mod` via `go list -m all`. Under `GF Version(go.mod)`, it lists both the main framework (`github.com/gogf/gf/v2`) and all `contrib` packages along with their versions; if the current directory is not inside a `Go` module, it reports `cannot find go.mod`.
+- **`CLI Detail` (Current `gf` Binary Build Information)**: Displays the executable path (`Installed At`), the `Go` version (`Built Go Version`) and `GoFrame` version (`Built GF Version`) used to compile the binary, as well as the `Git` commit (`Git Commit`) and build timestamp (`Built Time`) embedded when built with `gf build`. (When compiled directly via `go install` without embedded build metadata, only `Installed At`, `Built Go Version`, and `Built GF Version` are shown.)
+- **`Others Detail` (Additional Info)**: Displays the official documentation URL (`Docs`) and current timestamp in `RFC3339` format (`Now`).
+
 :::warning
-Please do not confuse the `GoFrame Version` with the `GF Version` in the `CLI Built Detail`.
+Please do not confuse `GF Version(go.mod)` under `Env Detail` (the `GoFrame` main module and `contrib` versions actually used by your project) with `Built GF Version` under `CLI Detail` (the `GoFrame` version used when compiling the `gf` CLI binary). In older `< v2.5.6` output, these corresponded to `GoFrame Version` and `GF Version` under `CLI Built Detail`.
 :::

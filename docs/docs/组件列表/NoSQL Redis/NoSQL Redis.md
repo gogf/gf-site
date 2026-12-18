@@ -3,26 +3,28 @@ slug: '/docs/components/contrib-nosql-redis'
 title: 'NoSQL Redis'
 sidebar_position: 11
 hide_title: true
-keywords: [GoFrame框架,gredis组件,Redis客户端,连接池设计,命令通道,Redis操作,GoFrame文档,接口化设计,NoSQL Redis,社区组件]
-description: 'NoSQL Redis客户端在GoFrame框架中的实现，主要通过gredis组件进行Redis操作，采用连接池设计和命令通道方式，保证了组件的通用性和扩展性。本文提供安装和引用指南，强调gredis的显著特性，并链接至相关接口文档。开发者可通过社区组件实现100多项常用方法，并支持包括集群化操作在内的多种高级功能。'
+keywords: [GoFrame,GoFrame框架,gredis,gredis组件,NoSQL Redis,Redis客户端,go-redis,连接池,命令通道,分组操作,单实例,哨兵模式,集群模式,接口化设计,OpenTelemetry,社区组件]
+description: '详细介绍GoFrame框架中NoSQL Redis客户端组件gredis的架构设计与核心特性。涵盖社区驱动安装与匿名导入、通过gredis.Config统一管理连接池与单实例/主从哨兵/集群三种拓扑模式、8大操作分组111个类型安全方法、通用Do命令通道、独占Conn连接以及Client()获取底层go-redis原生客户端等完整能力。'
 notSkillReference: true
 ---
 
 ## 基本介绍
 
-`Redis` 客户端由 `gredis` 组件实现，底层采用了链接池设计。
+`Redis` 客户端由 `gredis` 组件实现，底层基于连接池进行连接复用与管理。
+
 :::tip
-为了保证通用性和扩展性， `gredis` 组件采用了 **命令通道** 的方式执行 `Redis` 操作。当您不知道命令通道的参数如何传递时，可以参考终端命令行的参数传递。也就是说，所有的操作都和命令行的参数传递保持一致。
+为了保证通用性和扩展性，`gredis` 组件在提供高频强类型分组方法的同时，保留了 **命令通道（`Do` 方法）** 来执行任意 `Redis` 操作。当您不确定某个命令的参数传递顺序时，可以直接参考 `redis-cli` 终端命令行的参数形式，两者保持一致。
 :::
+
 **使用方式**：
 
-安装：
+安装社区默认适配器（基于 `github.com/redis/go-redis/v9` 实现）：
 
 ```bash
 go get -u github.com/gogf/gf/contrib/nosql/redis/v2
 ```
 
-引用：
+在项目入口（如 `main.go`）匿名导入以注册默认适配器：
 
 ```go
 import (
@@ -37,25 +39,28 @@ import (
 - [https://pkg.go.dev/github.com/gogf/gf/v2/database/gredis](https://pkg.go.dev/github.com/gogf/gf/v2/database/gredis)
 - [https://github.com/gogf/gf/tree/master/contrib/nosql/redis](https://github.com/gogf/gf/tree/master/contrib/nosql/redis)
 
-**简要介绍：**
+**简要介绍**：
 
-`gredis` 使用了连接池来进行 `Redis` 连接管理，通过 `Config` 配置对象或者 `Set*` 方法可以对连接池的属性进行管理，通过 `Stats` 方法可以获取连接池的统计信息。 `gredis` 使用接口化的设计来解耦对 `redis` 的底层依赖，通过社区组件的方式实现了 `100+` 项常用方法，并且提供了分组的方式来管理接口。
+`gredis` 底层通过连接池管理 `Redis` 连接，连接池属性（如 `minIdle`、`maxIdle`、`maxActive`、`idleTimeout`、`maxConnLifetime`、`waitTimeout` 等）统一通过 `gredis.Config` 配置对象或配置文件进行管理（详见 [Redis-配置管理](./Redis-配置管理.md)）。如需获取运行时连接池统计指标，可通过 `g.Redis().Client()` 获取底层的 `go-redis` 原生客户端实例并调用其 `PoolStats()` 方法（详见 [Redis-高级特性](./Redis-Conn对象.md)）。
+
+`gredis` 采用接口化设计来解耦底层驱动依赖，社区默认适配器通过 **8 大操作分组** 实现了 **111 个常用类型安全方法**，涵盖通用键管理、字符串、哈希、列表、无序集合、有序集合、发布订阅与 `Lua` 脚本（详见 [Redis-分组操作](./Redis-分组操作.md)）。
+
 :::warning
-`gredis.Redis` 客户端对象提供了一个 `Close` 方法，该方法用于关闭 `Redis` 客户端（同时关闭客户端的连接池），而不是连接对象，开发者基本不会用到，非高级玩家请不要使用。
+`gredis.Redis` 客户端对象提供了一个 `Close(ctx)` 方法，该方法用于关闭整个 `Redis` 客户端及其底层连接池，而非归还单条连接对象。常规业务代码无需手动调用；如需释放由 `r.Conn(ctx)` 获取的单条连接，请调用 `conn.Close(ctx)`。
 :::
 
 ## 组件特性
 
 `gredis` 具有以下显著特性：
 
-- 使用简便，功能强大
-- 统一配置组件进行配置
-- 提供 `100+` 项常用方法社区组件实现
-- 支持单实例及集群化操作
-- 支持 `Redis` 服务所有特性
-- 支持 `OpenTelemetry` 可观测性
-- 支持单例对象、也支持动态创建对象
-- 接口化设计，很高的灵活性和扩展性
+- 使用简便，同时提供 `g.Redis()` 单例对象与 `gredis.New()` / `gredis.NewWithAdapter()` 动态创建方式
+- 集成框架统一配置组件管理配置，支持通过配置文件或 `gredis.Config` 结构体灵活配置
+- 社区适配器提供 **8 大操作分组、111 个常用类型安全方法**（详见 [Redis-分组操作](./Redis-分组操作.md)），并支持 `Do` 通用命令通道以覆盖 `Redis` 服务的全部命令
+- 支持 **单实例**、**主从哨兵（`Sentinel`）** 及 **集群（`Cluster`）** 三种部署拓扑
+- 支持 `Client()`（`v2.9.4+`）获取底层原生 `go-redis` 客户端（`goredis.UniversalClient`），便捷使用 `Pipeline`、事务、连接池统计 `PoolStats()` 等原生高级能力
+- 支持通过 `Conn` 获取独占物理连接（`v2.10.3+` 单实例与哨兵模式），安全执行发布订阅及 `MULTI`/`EXEC`、`SELECT`、`WATCH` 等连接有状态命令
+- 内置 `OpenTelemetry` 可观测性支持，自动记录 `Redis` 命令执行链路追踪信息
+- 接口化设计（`Adapter`），具备极高的灵活性和可扩展性（详见 [Redis-接口化设计](./Redis-接口化设计.md)）
 
 ## 相关文档
 import DocCardList from '@theme/DocCardList';

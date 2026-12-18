@@ -3,8 +3,8 @@ slug: '/docs/design/project-dao-pain'
 title: 'Pain Points and Improvements In ORM Component'
 sidebar_position: 0
 hide_title: true
-keywords: [DAO,GoFrame,Data Access Object,ORM,GRPC,Database Optimization,Code Encapsulation,Automatic Mapping,SQL Logs,Code Generation]
-description: "The advantages of using DAO design in the GoFrame framework, and the pain points and solutions in using existing ORM components. Through DAO design, it greatly improves development and maintenance efficiency, reduces code coupling, and increases observability support. The article details how to overcome common issues when using ORM, such as field mapping, hardcoding, and data structure inconsistencies. Additionally, the improvement design includes the encapsulation of DAO objects and support for SQL logging functionality."
+keywords: [DAO, GoFrame, GoFrame Framework, Data Access Object, ORM, GRPC, Database Optimization, Code Encapsulation, Automatic Mapping, SQL Logs, Code Generation, Columns, OpenTelemetry, Observability, Model Decoupling]
+description: "Introduces the advantages of DAO design in the GoFrame framework alongside common ORM component pain points and engineering solutions. Through DAO encapsulation, automatic field mapping and filtering, Columns() methods that eliminate string hardcoding, OpenTelemetry observability, and model decoupling, it greatly improves database development efficiency and maintainability."
 ---
 
 The design of `DAO` (Data Access Object) is actually a significant part of the engineering practices in the `GoFrame` framework.
@@ -81,7 +81,7 @@ For instance, if the field `userId` is accidentally written as `UserId` or `user
 
 ![](/markdown/46d8aae38995327c6ce26832d21f628b.png)
 
-大量的字符串硬编码
+Extensive string hardcoding
 
 ### 8. Too Many Pointer Property Definitions Caused by the Underlying ORM
 
@@ -97,7 +97,7 @@ This also affects the design of business model structure definitions, leading de
 
 ![](/markdown/bba716ea66e03727826ae6401ce01b2d.png)
 
-Notably, a common mistake is using the lower-level data entity model as the top-leve business model. This issue is particularly evident when pointer properties are used in the lower-level data entity objects.
+Notably, a common mistake is using the lower-level data entity model as the top-level business model. This issue is particularly evident when pointer properties are used in the lower-level data entity objects.
 
 ### 9. Support for Observability: Tracing, Metrics, Logging
 
@@ -131,6 +131,87 @@ When data entity structures are manually maintained, there is often a risk of in
 
 11. Etc.
 
-![](/markdown/90537635dc3b5623060fa9edfc49948a.png)
+Below is an improved `GoFrame v2` code example using `DAO` design:
 
-Code example after improvement using `DAO` design
+First, define the business input/output models in `internal/model` (no redundant ORM mapping tags are needed, and the structs remain decoupled from external `api` layer `Req`/`Res` definitions):
+
+```go
+package model
+
+// DoctorGetInfoInput defines the business input model for querying doctor information.
+type DoctorGetInfoInput struct {
+	UserId uint64
+}
+
+// DoctorInfo defines the doctor profile fields.
+type DoctorInfo struct {
+	UserId       uint64
+	DepartmentId uint64
+	Title        string
+	Hospital     string
+}
+
+// UserInfo defines the basic user profile fields.
+type UserInfo struct {
+	Id       uint64
+	Nickname string
+	Avatar   string
+	Phone    string
+}
+
+// DoctorGetInfoOutput defines the business output model for querying doctor information.
+type DoctorGetInfoOutput struct {
+	DoctorInfo *DoctorInfo
+	UserInfo   *UserInfo
+}
+```
+
+Then perform the database queries through `DAO` objects in the `internal/logic/doctor` business logic layer:
+
+```go
+package doctor
+
+import (
+	"context"
+
+	"your-project/internal/dao"
+	"your-project/internal/model"
+)
+
+type sDoctor struct{}
+
+// GetInfo queries doctor details along with the associated basic user information.
+func (s *sDoctor) GetInfo(ctx context.Context, in model.DoctorGetInfoInput) (out *model.DoctorGetInfoOutput, err error) {
+	// Nested pointer objects DoctorInfo / UserInfo do not need pre-initialization.
+	out = &model.DoctorGetInfoOutput{}
+
+	// Query doctor information:
+	// 1. dao.DoctorUser encapsulates data access for the doctor_user table.
+	// 2. Ctx(ctx) propagates context with built-in OpenTelemetry tracing support.
+	// 3. Fields(out.DoctorInfo) automatically identifies and filters columns from the target struct, avoiding SELECT *.
+	// 4. dao.DoctorUser.Columns().UserId retrieves the column name via method call, eliminating string hardcoding.
+	// 5. Scan(&out.DoctorInfo) initializes the pointer object only when data is found; otherwise it stays nil.
+	err = dao.DoctorUser.Ctx(ctx).
+		Fields(out.DoctorInfo).
+		Where(dao.DoctorUser.Columns().UserId, in.UserId).
+		Scan(&out.DoctorInfo)
+	if err != nil {
+		return nil, err
+	}
+
+	// Query basic user information.
+	err = dao.User.Ctx(ctx).
+		Fields(out.UserInfo).
+		Where(dao.User.Columns().Id, in.UserId).
+		Scan(&out.UserInfo)
+	if err != nil {
+		return nil, err
+	}
+
+	return out, nil
+}
+```
+
+:::tip
+In `GoFrame v2`, `DAO` objects auto-generated by `gf gen dao` expose table column names through the `Columns()` method (such as `dao.User.Columns().Id`). In addition, the business logic layer (`logic`/`service`) should accept and return `model.XxxInput` / `model.XxxOutput` rather than external `api` `Req`/`Res` structs, leaving `controller` to handle API-to-model conversion for better reusability and layer decoupling.
+:::

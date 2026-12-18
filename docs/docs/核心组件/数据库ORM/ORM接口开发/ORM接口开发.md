@@ -3,22 +3,42 @@ slug: '/docs/core/gdb-interface'
 title: 'ORM接口开发'
 sidebar_position: 8
 hide_title: true
-keywords: [GoFrame,GoFrame框架,ORM接口,gdb模块,数据库操作,接口设计,Open方法,Driver接口,自定义实现,SQL提交]
-description: 'GoFrame框架中gdb模块的ORM接口开发，通过灵活的接口设计，开发者可以方便地自定义数据库操作实现。DB接口作为核心接口，提供了数据库连接创建、查询与执行等方法，而Driver接口则允许用户定义自己的驱动实现。详细的接口文档和方法说明将帮助您快速上手并进行二次开发。'
+keywords: ['GoFrame', 'GoFrame框架', 'ORM接口', 'gdb模块', 'DB接口', 'Driver接口', 'Core', 'Link接口', 'Open方法', 'DoFilter', 'DoCommit', 'DoQuery', 'DoExec', '数据库驱动', '自定义实现', '接口扩展']
+description: 'GoFrame 框架中 gdb 模块的 ORM 接口开发指南。通过高度可扩展的 DB 与 Driver 接口设计，开发者可以继承 Core 或已有驱动灵活覆盖 DoFilter、DoCommit、DoQuery、DoExec 等底层方法，轻松实现自定义回调处理或接入第三方数据库驱动。'
 ---
 
-`gdb` 模块使用了非常灵活且扩展性强的接口设计，接口设计允许开发者可以非常方便地自定义实现和替换接口定义中的任何方法。
+`gdb` 模块采用了非常灵活且高扩展性的接口设计，开发者可以通过嵌入基础对象 `Core`（或官方驱动结构体），方便地自定义实现或替换 `DB` 接口定义中的任意方法。
 
 ## `DB` 接口
 
-接口文档： [https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb#DB](https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb#DB)
+接口文档：[https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb#DB](https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb#DB)
 
-`DB` 接口是数据库操作的核心接口，也是我们通过 `ORM` 操作数据库时最常用的接口，这里主要对接口的几个重要方法做说明：
+`DB` 接口是 `ORM` 数据库操作的核心接口，也是我们在业务与驱动开发中最常接触的接口。以下针对二次开发与驱动扩展中最关键的几类方法进行说明：
 
-1. `Open` 方法用于创建特定的数据库连接对象，返回的是标准库的 `*sql.DB` 通用数据库对象。
-2. `Do*` 系列方法的第一个参数 `link` 为 `Link` 接口对象，该对象在 `master-slave` 模式下可能是一个主节点对象，也可能是从节点对象，因此如果在继承的驱动对象实现中使用该 `link` 参数时，注意当前的运行模式。 `slave` 节点在大部分的数据库主从模式中往往是不可写的。
-3. `HandleSqlBeforeCommit` 方法将会在每一条 `SQL` 提交给数据库服务端执行时被调用做一些提交前的回调处理。
-4. 其他接口方法详见接口文档或者源码文件。
+1. **连接创建方法 `Open`**：
+   - 签名：`Open(config *ConfigNode) (*sql.DB, error)`，用于根据节点配置创建特定数据库的底层连接池对象，返回标准库 `*sql.DB`。
+2. **`Do*` 系列底层可覆盖方法**：
+   - 在 `GoFrame v2` 中，所有 `Do*` 系列方法的**第一个参数均为 `ctx context.Context`**。
+   - 除 `DoCommit` 外，其余 `Do*` 方法的**第二个参数为 `link Link`** 接口对象；而 `DoCommit` 的第二个参数为 `in DoCommitInput`，连接对象封装在 `in.Link` 中（注意在事务 `Begin`/`Commit`/`Rollback` 阶段 `in.Link` 为 `nil`，底层对象位于 `in.Db` 或 `in.Tx`）。
+   - 在 `master-slave` 主从模式下，`link` 可能指向主节点也可能指向从节点（可通过 `link.IsOnMaster()` 与 `link.IsTransaction()` 判断）。在自定义驱动实现中使用 `link` 时务必注意读写权限，`slave` 节点在大多数主从架构下不可写。
+3. **提交前过滤与底层提交执行（`DoFilter` 与 `DoCommit`）**：
+   - `DoFilter(ctx context.Context, link Link, sql string, args []any) (newSql string, newArgs []any, err error)`：在每条 `SQL` 提交给底层数据库驱动执行前被调用，用于完成占位符转换、方言分页改写、参数过滤与自定义 `SQL` 改写等预处理。
+   - `DoCommit(ctx context.Context, in DoCommitInput) (out DoCommitOutput, err error)`：所有底层 `SQL` 执行、预处理以及事务 `Begin`/`Commit`/`Rollback` 的统一提交入口，可用于统一日志、链路追踪扩展、审计监控与执行拦截。
+4. **完整的 `Do*` 内部接口方法列表**（摘自 `database/gdb/gdb.go`）：
+
+```go
+DoSelect(ctx context.Context, link Link, sql string, args ...any) (result Result, err error)
+DoInsert(ctx context.Context, link Link, table string, data List, option DoInsertOption) (result sql.Result, err error)
+DoUpdate(ctx context.Context, link Link, table string, data any, condition string, args ...any) (result sql.Result, err error)
+DoDelete(ctx context.Context, link Link, table string, condition string, args ...any) (result sql.Result, err error)
+DoQuery(ctx context.Context, link Link, sql string, args ...any) (result Result, err error)
+DoExec(ctx context.Context, link Link, sql string, args ...any) (result sql.Result, err error)
+DoFilter(ctx context.Context, link Link, sql string, args []any) (newSql string, newArgs []any, err error)
+DoCommit(ctx context.Context, in DoCommitInput) (out DoCommitOutput, err error)
+DoPrepare(ctx context.Context, link Link, sql string) (*Stmt, error)
+```
+
+5. 其他 `DB` 接口方法（`CRUD`、查询、事务、方言特性与类型转换等）详见 `GoDoc` 接口文档或 `database/gdb/gdb.go` 源码。
 
 ## `DB` 接口关系
 
@@ -28,7 +48,7 @@ description: 'GoFrame框架中gdb模块的ORM接口开发，通过灵活的接�
 
 ## `Driver` 接口
 
-接口文档： [https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb#Driver](https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb#Driver)
+接口文档：[https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb#Driver](https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb#Driver)
 
 开发者自定义的驱动需要实现以下接口：
 
@@ -40,7 +60,7 @@ type Driver interface {
 }
 ```
 
-其中的 `New` 方法用于根据 `Core` 数据库基础对象以及 `ConfigNode` 配置对象创建驱动对应的数据库操作对象，需要注意的是，返回的数据库对象需要实现 `DB` 接口。而数据库基础对象 `Core` 已经实现了 `DB` 接口，因此开发者只需要”继承” `Core` 对象，然后根据需要覆盖对应的接口实现方法即可。
+其中的 `New` 方法用于根据 `Core` 数据库基础对象以及 `ConfigNode` 配置节点创建对应的数据库操作对象，返回对象需要实现 `DB` 接口。由于基础对象 `*gdb.Core` 已经提供了 `DB` 接口的默认实现，开发者只需嵌入 `*gdb.Core`（或已有官方驱动如 `*mysql.Driver`），再按需覆盖对应方法即可。通过 `gdb.Register` 注册后，框架内部会自动使用 `DriverWrapper` / `DriverWrapperDB` 对驱动进行包装，统一提供表字段缓存（`TableFields`）与写入数据转换（`DoInsert`）等增强能力。
 
 ## 相关文档
 import DocCardList from '@theme/DocCardList';

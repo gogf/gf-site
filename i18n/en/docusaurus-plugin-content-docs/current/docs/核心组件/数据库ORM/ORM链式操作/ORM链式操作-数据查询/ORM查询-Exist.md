@@ -3,40 +3,74 @@ slug: '/docs/core/gdb-chaining-query-exist'
 title: 'Model Query - Exist'
 sidebar_position: 3
 hide_title: true
-keywords: [GoFrame, GoFrame Framework, ORM Query, Exist Method, Data Retrieval, MySQL Table Structure, Model Query, Where Condition, Go Language, Query Efficiency]
-description: "Using the Exist method in the GoFrame framework can effectively determine whether data meeting specific conditions exists without needing to retrieve the complete data result. Combined with MySQL table structures, it improves query efficiency using the SELECT 1 method, reducing unnecessary data transmission. This article includes method definition, MySQL table structure examples, and practical use cases to help developers better optimize model query processes."
+keywords: [GoFrame, GoFrame Framework, ORM, gdb, Exist, Model.Exist, Existence Check, Data Query, SELECT 1, LIMIT 1, MySQL Schema, Where Condition, Chaining Operations, Query Optimization, Go]
+description: 'A detailed guide to Model.Exist in the GoFrame ORM component, covering its method signature, underlying SELECT 1 with LIMIT 1 query optimization, sample MySQL table schema, and usage examples for efficiently checking record existence without fetching full rows.'
 ---
 
-The `Exist` method can retrieve whether data with the given `Where` conditions exists more efficiently instead of querying the complete data result and returning it.
+## Introduction
 
-Method definition:
+The `Exist` method efficiently checks whether any record matching the given `Where` conditions exists, without fetching full row data. Under the hood, it executes `SELECT 1 ... LIMIT 1`, stopping as soon as the first matching row is found and minimizing database I/O and network overhead.
+
+### Method Definition
+
 ```go
-func (m *Model) Exist(where ...interface{}) (bool, error)
+// Exist does "SELECT 1 FROM ... LIMIT 1" statement for the model.
+// The optional parameter `where` is the same as the parameter of Model.Where function,
+// see Model.Where.
+func (m *Model) Exist(where ...any) (bool, error)
 ```
 
-## Example SQL
-This is the `MySQL` table structure used in the following example code.
+You can chain `Where` conditions before calling `Exist()`, or pass conditions directly as the optional `where` arguments.
+
+## Example Table Schema
+
+The following examples use this `MySQL` table structure:
 
 ```sql
 CREATE TABLE `user` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(45) NOT NULL
+  `name` varchar(45) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```
 
-## Usage Example
+## Usage Examples
 
-Querying complete data:
+### Comparing Against Full Data Retrieval
+
+Fetching complete rows:
+
 ```go
-// SELECT * FROM `user` WHERE (id > 1) AND `deleted_at`=0
-g.Model("user").Where("id > ?", 1).All()
+// SELECT * FROM `user` WHERE (id > 1)
+all, err := g.Model("user").Where("id > ?", 1).All()
 ```
 
-Using the `Exist` method:
+Checking existence with `Exist`:
+
 ```go
-// SELECT 1 FROM `user` WHERE (id > 1) AND `deleted_at`=0 LIMIT 1
-g.Model("user").Where("id > ?", 1).Exist()
+// SELECT 1 FROM `user` WHERE (id > 1) LIMIT 1
+exist, err := g.Model("user").Where("id > ?", 1).Exist()
 ```
 
-As you can see, it uses `SELECT 1` at the underlying level to query the result, meaning if the result exists, it returns `1`; otherwise, it returns nothing.
+### Passing Conditions Directly
+
+`Exist` also accepts condition arguments in the same formats as `Where`:
+
+```go
+// SELECT 1 FROM `user` WHERE (id > 1) LIMIT 1
+exist, err := g.Model("user").Exist("id > ?", 1)
+
+// SELECT 1 FROM `user` WHERE `name`='john' LIMIT 1
+exist, err = g.Model("user").Exist("name", "john")
+```
+
+As shown above, `Exist` executes `SELECT 1 ... LIMIT 1`: if a matching row exists, the database returns `1` and `Exist` returns `true`; otherwise it returns `false`.
+
+:::tip
+If the table defines a soft-delete column (such as `deleted_at`) and `Unscoped()` is not called, the ORM automatically appends the soft-delete filter condition (for example, ``AND `deleted_at` IS NULL`` or ``AND `deleted_at`=0``). See [Model Time Maintaining](../ORM链式操作-时间维护/ORM链式操作-时间维护.md) for details.
+:::
+
+## Related Documentation
+
+- [Model Query - Methods](./ORM查询-常用查询方法.md)
+- [Model Query - Where](./ORM查询-Where条件.md)

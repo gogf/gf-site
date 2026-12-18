@@ -3,29 +3,70 @@ slug: '/docs/core/gdb-timezone'
 title: 'ORM - Timezone'
 sidebar_position: 5
 hide_title: true
-keywords: [GoFrame framework, ORM timezone handling, MySQL timezone, time.Time, database driver, timezone conversion, loc parameter, timezone settings, configuration file, time.Parse]
-description: "Handles timezone issues in ORM operations within the GoFrame framework, especially for timezone conversion when using the MySQL database. We explain how to control the timezone processing of time.Time objects submitted to the database by setting the loc parameter, providing relevant code examples and configuration advice to help developers better manage timezone during database operations."
+keywords: [GoFrame, GoFrame Framework, ORM Timezone, gdb, ConfigNode.Timezone, timezone configuration, MySQL timezone, time_zone, loc parameter, time.Time, time.Parse, time.ParseInLocation, database driver, timezone conversion, parseTime]
+description: 'A detailed guide to timezone handling in GoFrame ORM, covering unified multi-driver configuration via ConfigNode.Timezone (MySQL, PostgreSQL, GaussDB, MSSQL, and Dameng DM), the distinction and compatibility between MySQL loc and session variable time_zone, and concrete time.Time conversion examples.'
 ---
 
 ## Introduction
 
-Since this issue is frequently asked, we have created a separate chapter to detail how timezone handling works in `ORM`. Here, we use the `MySQL` database as an example to explain the timezone conversion, with our local timezone set to `+8` and the database timezone also `+8`.
+Because timezone behavior is one of the most frequently asked questions in database development, this chapter explains how timezone conversion works in `ORM` and how to configure it reliably. We start with `MySQL` as an example to illustrate how the underlying driver converts `time.Time` values (assuming both the local application and the database server are in `+08:00`).
 
-The most commonly used `MySQL` database driver is this third-party package: [https://github.com/go-sql-driver/mysql](https://github.com/go-sql-driver/mysql), which contains a parameter:
+The `MySQL` driver relies on the third-party package [https://github.com/go-sql-driver/mysql](https://github.com/go-sql-driver/mysql), which exposes a key DSN parameter `loc`:
 
 ![](/markdown/86813361650854a9b17490267709df8a.png)
 
-In essence, this parameter is used to convert the timezone for the `time.Time` when you submit it as a time parameter. When connecting to the database with the `loc=Local` parameter, the `driver` will automatically convert your submitted `time.Time` parameters to the local timezone set by the program; if not manually set, it defaults to the `UTC` timezone. Let's look at two examples.
+In short, `loc` determines the timezone used by the driver when converting submitted `time.Time` arguments (and when parsing time columns with `parseTime=true`). When you pass `loc=Local`, the driver converts submitted `time.Time` values to the process's local timezone; when omitted, it defaults to `UTC`.
+
+## Unified Timezone Configuration with `timezone`
+
+Instead of manually writing dialect-specific DSN parameters for each database, `gdb` provides a unified node field `timezone` (mapped to `ConfigNode.Timezone`). It accepts `Local`, `UTC`, or standard IANA timezone names (such as `Asia/Shanghai` or `America/New_York`), and each official driver translates it into the appropriate underlying DSN parameter automatically:
+
+| Driver Type | Underlying `ConfigNode.Timezone` Behavior |
+| --- | --- |
+| `mysql` / `mariadb` / `tidb` / `oceanbase` | Automatically URL-escapes `/` (e.g., `Asia/Shanghai` -> `Asia%2FShanghai`) and appends `&loc=<timezone>` |
+| `pgsql` / `gaussdb` | Automatically appends `timezone=<timezone>` to the connection string |
+| `mssql` | Sets the driver `timezone` parameter (defaults to `Local` when neither `timezone` nor `extra` sets one) |
+| `dm` (Dameng) | Loads the location via `time.LoadLocation` and converts it to DM's signed minute offset `&timeZone=<minutes>` (range `-720` to `720`, adjusting for DST when each connection opens) |
+
+**Configuration Example:**
+
+```yaml
+database:
+  default:
+    link:     "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+    timezone: "Asia/Shanghai"
+    extra:    "parseTime=true"
+```
+
+:::tip
+If `link` includes `?` query parameters, those parameters override the separate `extra` field. To combine `timezone` with `extra`, keep `link` free of a `?` query string as shown above, or place all parameters directly in `link`. For more driver details, see [ORM - Drivers & Features](./ORM驱动支持与特性.md) and [ORM Configuration - File](./ORM使用配置/ORM使用配置-配置文件.md).
+:::
+
+### MySQL `timezone` (`loc`) vs Session Variable `time_zone`
+
+In MySQL connection strings, two similar-looking parameters serve distinct purposes:
+
+- **`loc` (controlled by `ConfigNode.Timezone`)**: A client-side Go driver setting that defines the timezone used to encode/decode Go `time.Time` values (e.g., `Local`, `UTC`, `Asia%2FShanghai`).
+- **`time_zone`**: A MySQL server session variable (equivalent to running `SET time_zone = '...'`, such as `time_zone=%27%2B08%3A00%27` or `time_zone=%27%2B00%3A00%27`) that controls server-side functions like `NOW()` and `TIMESTAMP` interpretation.
+
+When `gdb` parses query parameters from `link` / `extra` into `ConfigNode`, it explicitly ignores `time_zone` (case-insensitively: `time_zone`, `TIME_ZONE`, `Time_Zone`) so that `gconv.Struct`'s fuzzy matching does not overwrite `ConfigNode.Timezone` and corrupt `loc`. You can safely specify both client `loc` and server `time_zone` together:
+
+```yaml
+database:
+  default:
+    link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test?loc=UTC&time_zone=%27%2B00%3A00%27&parseTime=true"
+```
 
 ## Conversion Examples
 
-### Example 1, Setting `loc=Local`
+### Example 1: Setting `loc=Local` (or `timezone: "Local"`)
 
 **Configuration File**
 
 ```yaml
 database:
-  link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test?loc=Local"
+  default:
+    link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test?loc=Local"
 ```
 
 **Code Example**
@@ -33,30 +74,33 @@ database:
 ```go
 t1, _ := time.Parse("2006-01-02 15:04:05", "2020-10-27 10:00:00")
 t2, _ := time.Parse("2006-01-02 15:04:05", "2020-10-27 11:00:00")
-db.Model("user").Ctx(ctx).Where("create_time>? and create_time<?", t1, t2).One()
+_, err := db.Model("user").Ctx(ctx).Where("create_time>? and create_time<?", t1, t2).One()
 // SELECT * FROM `user` WHERE create_time>'2020-10-27 18:00:00' AND create_time<'2020-10-27 19:00:00'
 ```
 
-Here, since the `time.Time` object created by `time.Parse` is in the `UTC` timezone, it will be modified to the `+8` timezone by the underlying `driver` when submitted to the database.
+Because `time.Parse` produces `time.Time` values in `UTC`, the underlying driver shifts them to `+08:00` when sending them to the database.
 
 ```go
 t1, _ := time.ParseInLocation("2006-01-02 15:04:05", "2020-10-27 10:00:00", time.Local)
 t2, _ := time.ParseInLocation("2006-01-02 15:04:05", "2020-10-27 11:00:00", time.Local)
-db.Model("user").Ctx(ctx).Where("create_time>? and create_time<?", t1, t2).One()
+_, err := db.Model("user").Ctx(ctx).Where("create_time>? and create_time<?", t1, t2).One()
 // SELECT * FROM `user` WHERE create_time>'2020-10-27 10:00:00' AND create_time<'2020-10-27 11:00:00'
 ```
 
-Here, since the `time.Time` object created by `time.ParseInLocation` is in the `+8` timezone, which is consistent with the `loc=Local` timezone, it will not be modified by the underlying `driver` when submitted to the database.
+Because `time.ParseInLocation` produces `time.Time` values already in `+08:00` (matching `loc=Local`), the underlying driver leaves them unchanged.
+
 :::warning
-Note that when inserting data that includes `time.Time` parameters, attention should also be paid to timezone conversion.
+Write operations (`Insert` / `Update`) containing `time.Time` arguments follow the exact same timezone conversion rules.
 :::
-### Example 2, Not Setting the `loc` Parameter
+
+### Example 2: Omitting `loc` and `timezone`
 
 **Configuration File**
 
 ```yaml
 database:
-  link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+  default:
+    link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
 ```
 
 **Code Example**
@@ -64,26 +108,28 @@ database:
 ```go
 t1, _ := time.Parse("2006-01-02 15:04:05", "2020-10-27 10:00:00")
 t2, _ := time.Parse("2006-01-02 15:04:05", "2020-10-27 11:00:00")
-db.Model("user").Ctx(ctx).Where("create_time>? and create_time<?", t1, t2).One()
+_, err := db.Model("user").Ctx(ctx).Where("create_time>? and create_time<?", t1, t2).One()
 // SELECT * FROM `user` WHERE create_time>'2020-10-27 10:00:00' AND create_time<'2020-10-27 11:00:00'
 ```
 
-Since the `time.Time` object created by `time.Parse` is in the `UTC` timezone, it will not be modified by the underlying `driver` when submitted to the database.
+Because `time.Parse` creates `UTC` values—matching the default `UTC` when `loc` is unset—the underlying driver leaves them unchanged.
 
 ```go
 t1, _ := time.ParseInLocation("2006-01-02 15:04:05", "2020-10-27 10:00:00", time.Local)
 t2, _ := time.ParseInLocation("2006-01-02 15:04:05", "2020-10-27 11:00:00", time.Local)
-db.Model("user").Ctx(ctx).Where("create_time>? and create_time<?", t1, t2).One()
+_, err := db.Model("user").Ctx(ctx).Where("create_time>? and create_time<?", t1, t2).One()
 // SELECT * FROM `user` WHERE create_time>'2020-10-27 02:00:00' AND create_time<'2020-10-27 03:00:00'
 ```
 
-Since the `time.Time` object created by `time.ParseInLocation` is in the `+8` timezone, it will be modified to `UTC` timezone by the underlying `driver` when submitted to the database.
-:::warning
-Note that when inserting data that includes `time.Time` parameters, attention should also be paid to timezone conversion.
-:::
-## Improvement Suggestions
+Because `time.ParseInLocation` creates `+08:00` values, the driver converts them to `UTC` (subtracting 8 hours) when `loc` is unset.
 
-It is recommended to consistently use the `loc=Local` configuration in your settings, for example (MySQL): `loc=Local&parseTime=true`. Here's a reference configuration:
+:::warning
+Be equally mindful of timezone conversion when writing records that contain `time.Time` arguments.
+:::
+
+## Recommendations
+
+Always configure timezones explicitly and consistently: use the unified `timezone` field (such as `timezone: "Local"` or `timezone: "Asia/Shanghai"`), or explicitly pass `loc` in MySQL `link` strings (for example `loc=Local&parseTime=true`). Reference configuration:
 
 ```yaml
 database:
@@ -91,9 +137,11 @@ database:
     level:  "all"
     stdout: true
   default:
-    link:  "mysql:root:12345678@tcp(192.168.1.10:3306)/mydb?loc=Local&parseTime=true"
-    debug: true
+    link:     "mysql:root:12345678@tcp(192.168.1.10:3306)/mydb"
+    timezone: "Asia/Shanghai"
+    extra:    "parseTime=true"
+    debug:    true
   order:
-    link:  "mysql:root:12345678@tcp(192.168.1.20:3306)/order?loc=Local&parseTime=true"
-    debug: true
+    link:     "mysql:root:12345678@tcp(192.168.1.20:3306)/order?loc=Local&parseTime=true"
+    debug:    true
 ```

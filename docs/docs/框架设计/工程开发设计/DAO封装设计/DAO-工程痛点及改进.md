@@ -3,8 +3,8 @@ slug: '/docs/design/project-dao-improvement'
 title: 'DAO-工程痛点及改进'
 sidebar_position: 1
 hide_title: true
-keywords: [GoFrame,GoFrame框架,DAO改进,数据库操作,数据模型,业务模型,ORM抽象,工程化设计,数据权限,自动化代码生成]
-description: '在使用GoFrame框架进行项目开发中的DAO工程痛点及其相应的改进策略。通过自动化数据模型管理、数据与业务模型隔离、自动化DAO代码管理以及引入DO数据转换模型，提升数据操作管理效率。强调数据操作权限收口的重要性，以降低项目维护成本和数据操作风险。'
+keywords: [GoFrame,GoFrame框架,DAO改进,数据库操作,数据模型,业务模型,ORM抽象,工程化设计,数据权限,自动化代码生成,DO模型,Entity模型,权限收口,gen dao,多分组配置]
+description: '深入探讨在GoFrame框架业务项目开发中的DAO工程痛点及系统化改进策略。通过自动化数据模型管理、数据与业务模型隔离、自动化DAO代码生成、引入DO数据转换模型以及基于gf gen dao多分组配置的数据操作权限收口，全面提升数据操作效率并降低维护成本与线上风险。'
 notSkillReference: true
 ---
 
@@ -69,6 +69,31 @@ notSkillReference: true
 
 ### 5、对数据操作权限进行收口
 
-由于数据操作已经由 `DAO` 包进行了统一维护，可以将 `DAO` 包迁移到了对应 `service` 层业务模块的 `internal` 目录下，实现项目工程下仅仅只有 `service` 层的对应业务逻辑代码可以通过 `DAO` 执行数据操作。
+由于数据操作已经由 `DAO` 包进行了统一维护，可以利用 `Golang` 的 `internal` 目录可见性机制，将各业务表对应的 `DAO` 包迁移到对应 `logic` 业务模块的 `internal` 目录下（例如 `internal/logic/user/internal/dao`），从而在编译期保证项目工程中仅仅只有该 `logic` 业务模块的代码可以通过 `DAO` 执行对应数据表的操作，其他模块如需访问相关数据则必须通过 `service` 接口调用。
 
-这是一个较严格的使用限制，由开发者根据需要选择性使用，框架默认的项目模板以及工具没有对数据操作权限收口。可通过框架开发工具配置来实现生成 `dao` 代码到不同的 `service` 业务模块位置下。
+这是一个较严格的使用限制，由开发者根据团队规模与业务复杂度选择性使用，框架默认的项目模板以及工具没有默认对数据操作权限进行收口。实际落地时，可以通过 `hack/config.yaml` 中 `gfcli.gen.dao` 的多分组数组配置，配合 `path`、`daoPath`、`doPath`、`entityPath`、`tables` 等参数，将不同业务模块对应的 `DAO` 代码自动生成到各自的模块 `internal` 目录下：
+
+```yaml
+gfcli:
+  gen:
+    dao:
+      # 用户模块：将 user 相关表的 DAO 收口至 internal/logic/user/internal/dao
+      - link:       "mysql:root:12345678@tcp(127.0.0.1:3306)/shop"
+        path:       "internal"
+        daoPath:    "logic/user/internal/dao"
+        doPath:     "model/do"
+        entityPath: "model/entity"
+        tables:     "user,user_profile"
+
+      # 订单模块：将 order 相关表的 DAO 收口至 internal/logic/order/internal/dao
+      - link:       "mysql:root:12345678@tcp(127.0.0.1:3306)/shop"
+        path:       "internal"
+        daoPath:    "logic/order/internal/dao"
+        doPath:     "model/do"
+        entityPath: "model/entity"
+        tables:     "order,order_item"
+```
+
+:::tip
+上述配置中，`daoPath`、`doPath`、`entityPath` 均是相对于 `path`（默认值为 `internal`）的子目录路径；`tables` 支持逗号分隔的多张表名，也支持通配符匹配（例如 `order_*`）。如需将 `DO` 与 `Entity` 也一并收口至模块私有目录，同样可以调整对应分组的 `doPath` 与 `entityPath`。更多配置说明请参考：[数据规范-gen dao](../../../开发工具/代码生成-gen/数据规范-gen%20dao.md)。
+:::

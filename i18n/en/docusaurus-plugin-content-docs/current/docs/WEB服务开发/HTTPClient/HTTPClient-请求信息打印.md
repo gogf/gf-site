@@ -3,13 +3,13 @@ slug: '/docs/web/http-client-raw-request-response'
 title: 'HTTPClient - Raw'
 sidebar_position: 6
 hide_title: true
-keywords: [GoFrame, GoFrame Framework, HTTP Client, Request Information Printing, Raw Request, Debugging, Response Information, HTTP Request, Go Language, Web Development]
-description: "Use the HTTP client feature in the GoFrame framework to obtain and print raw input and output information of HTTP requests. The main methods include Raw, RawDump, RawRequest, and RawResponse, which are useful for debugging HTTP requests. The example demonstrates the method of sending POST requests using the GoFrame framework and printing the request and response."
+keywords: [GoFrame, GoFrame Framework, HTTPClient, gclient, HTTP Client, Request Information Printing, Raw Request, Raw Response, Raw, RawDump, RawRequest, RawResponse, Debugging, User-Agent, HTTP Request, Web Development]
+description: "A guide to inspecting and dumping raw HTTP request and response payloads using GoFrame's gclient HTTP client, covering Raw, RawDump, RawRequest, and RawResponse for debugging. Includes a complete POST request example with proper response closing and up-to-date terminal output reflecting the default GClient User-Agent format."
 ---
 
 ## Introduction
 
-The `http` client supports obtaining and printing the raw input and output information of HTTP requests, which is convenient for debugging. The related methods are as follows:
+The `HTTP` client (`gclient`) supports retrieving and printing the raw request and response details of an `HTTP` call for convenient debugging. The related methods are:
 
 ```go
 func (r *Response) Raw() string
@@ -18,7 +18,7 @@ func (r *Response) RawRequest() string
 func (r *Response) RawResponse() string
 ```
 
-As you can see, all methods are bound to the `Response` object, which means they can only be printed after the request is completed.
+All of these methods are bound to the `Response` object, meaning they are called after the request completes. Internally, reading the response body for `RawResponse`, `Raw`, or `RawDump` re-wraps `Response.Body` so subsequent reads of the response body continue to work normally.
 
 ## Usage Example
 
@@ -26,34 +26,35 @@ As you can see, all methods are bound to the `Response` object, which means they
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gctx"
 )
 
 func main() {
-    response, err := g.Client().Post(
-        gctx.New(),
-        "https://goframe.org",
-        g.Map{
-            "name": "john",
-        },
-    )
-    if err != nil {
-        panic(err)
-    }
-    response.RawDump()
+	response, err := g.Client().Post(
+		gctx.New(),
+		"https://goframe.org",
+		g.Map{
+			"name": "john",
+		},
+	)
+	if err != nil {
+		panic(err)
+	}
+	defer response.Close()
+	response.RawDump()
 }
 ```
 
-After execution, the terminal output is:
+After execution, the terminal output looks similar to:
 
-```
+```text
 +---------------------------------------------+
 |                   REQUEST                   |
 +---------------------------------------------+
 POST / HTTP/1.1
 Host: goframe.org
-User-Agent: GoFrameHTTPClient v2.0.0-beta
+User-Agent: GClient v2.10.6 at my-hostname
 Content-Length: 9
 Content-Type: application/x-www-form-urlencoded
 Accept-Encoding: gzip
@@ -75,3 +76,7 @@ Expires: Thu, 01 Jan 1970 00:00:00 GMT
 Server: nginx
 ...
 ```
+
+:::tip
+By default, `gclient` formats the `User-Agent` header as `GClient <gf.VERSION> at <hostname>` (for example, `GClient v2.10.6 at my-hostname`). You can override it with `SetAgent` or `SetHeader("User-Agent", ...)`.
+:::

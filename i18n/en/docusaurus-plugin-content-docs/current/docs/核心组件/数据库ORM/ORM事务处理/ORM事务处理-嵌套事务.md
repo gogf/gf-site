@@ -3,15 +3,17 @@ slug: '/docs/core/gdb-transaction-nested'
 title: 'ORM Transaction - Nested'
 sidebar_position: 2
 hide_title: true
-keywords: [GoFrame, GoFrame Framework, ORM, Nested Transactions, Transaction Handling, Database, SQL, Transaction Save Point, Rollback, Closure]
-description: "Using the ORM functionality in the GoFrame framework to handle nested transactions. The article explains in detail the basic principles, methods, and log information of nested transactions, provides examples of regular operations and closure operations, and points out potential issues. Finally, a reference example of nested transactions in a project is provided to help developers understand how to apply this in real-world projects."
+keywords: ['GoFrame', 'GoFrame Framework', 'ORM', 'Nested Transactions', 'Transaction Handling', 'Database', 'SQL', 'Transaction Save Point', 'SAVEPOINT', 'SavePoint', 'RollbackTo', 'Rollback', 'Closure', 'gdb.TX', 'PropagationNested', 'Query Cache']
+description: 'A comprehensive guide to handling nested transactions with GoFrame ORM, explaining implicit transaction propagation through context, the Transaction Save Point mechanism, differences between db.Begin and tx.Begin, closure-based nesting, custom SavePoint/RollbackTo usage, layered architecture examples, and transaction-scoped query cache disabling.'
 ---
 
-The `GoFrame ORM` supports database nested transactions, which are commonly used in business projects, especially in mutual calls between business modules, to ensure that the database operations of each business module are within a transaction. This is achieved by implicitly passing and associating the same transaction object through the `context`. It should be noted that database services often do not support nested transactions but rely on the `ORM` component layer to implement this using the `Transaction Save Point` feature. Similarly, we recommend using the `Transaction` closure method to implement nested transactions. For completeness, we will still introduce nested transaction operations starting from the most basic transaction operation methods here.
+`GoFrame ORM` supports nested database transactions, which are widely used in business applications—especially when multiple business modules call each other and all their database operations must participate in the same transaction. Under the hood, the same transaction object is implicitly propagated and associated across call layers through `context.Context`. Because most database servers do not natively support true nested transactions, the `ORM` layer implements nesting through the `Transaction Save Point` (`SAVEPOINT`) mechanism.
+
+In `GoFrame ORM`, the default transaction propagation behavior for `db.Transaction` is `PropagationNested` (see [ORM Transactions - Propagation](ORM事务处理-事务传播.md)). We strongly recommend using the `Transaction` closure method for nested transactions. For completeness, this guide begins with the low-level manual methods before showing the recommended closure approach.
 
 ## 1. Example SQL
 
-A simple example `SQL`, containing two fields `id` and `name`:
+A simple example table with two columns, `id` and `name`:
 
 ```sql
 CREATE TABLE `user` (
@@ -21,37 +23,46 @@ CREATE TABLE `user` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```
 
-## 2. Regular Operations (Not Recommended)
+## 2. Manual Operations (Not Recommended)
 
 ```go
 db := g.DB()
+table := "user"
 
-tx, err := db.Begin()
+tx, err := db.Begin(ctx)
 if err != nil {
-    panic(err)
+	panic(err)
 }
 if err = tx.Begin(); err != nil {
-    panic(err)
+	panic(err)
 }
-_, err = tx.Model(table).Data(g.Map{"id": 1, "name": "john"}).Insert()
+if _, err = tx.Model(table).Data(g.Map{"id": 1, "name": "john"}).Insert(); err != nil {
+	panic(err)
+}
 if err = tx.Rollback(); err != nil {
-    panic(err)
+	panic(err)
 }
-_, err = tx.Model(table).Data(g.Map{"id": 2, "name": "smith"}).Insert()
+if _, err = tx.Model(table).Data(g.Map{"id": 2, "name": "smith"}).Insert(); err != nil {
+	panic(err)
+}
 if err = tx.Commit(); err != nil {
-    panic(err)
+	panic(err)
 }
 ```
 
-### 1. `db.Begin` and `tx.Begin`
+### 1. `db.Begin` vs. `tx.Begin`
 
-In our nested transaction example, we see `db.Begin` and `tx.Begin` as two ways to start transactions. What is the difference between them? `db.Begin` actually starts a transaction operation on the database service and returns a transaction operation object `tx`. All subsequent transaction operations are managed through this `tx` transaction object. `tx.Begin` starts a nested transaction in the current transaction operation, and by default uses automatic naming for the nested transaction `SavePoint`. The naming format is `transactionN`, where `N` represents the nesting level. If you see the log showing ``SAVEPOINT `transaction1` ``, it indicates the current nesting level is `2` (starting from `0`).
+Notice that both `db.Begin(ctx)` and `tx.Begin()` appear in the nested transaction example. Here is how they differ:
 
-### 2. More Detailed Logs
+- `db.Begin(ctx)` opens a real transaction on the database server and returns a `gdb.TX` transaction object `tx` (while automatically injecting `tx` into `tx.GetCtx()`). Subsequent operations are managed via `tx` or `tx.GetCtx()`.
+- `tx.Begin()` starts a nested transaction level within the current transaction by executing a `SAVEPOINT` statement and incrementing the nesting counter. Savepoints are automatically named `transactionN`, where `N` is the zero-based nesting depth. For example, ``SAVEPOINT `transaction1` `` indicates nesting level `2` (zero-based).
+- While the nesting depth is greater than `0`, `tx.Commit()` executes ``RELEASE SAVEPOINT `transactionN` `` and `tx.Rollback()` executes ``ROLLBACK TO SAVEPOINT `transactionN` ``. Only at the outermost level does `Commit()` or `Rollback()` execute the actual `COMMIT` or `ROLLBACK`.
 
-`goframe`'s `ORM` has a very comprehensive logging mechanism. If you enable `SQL` logging, you will see the following log information displaying the detailed execution process of the entire database request:
+### 2. Detailed SQL Logs
 
-```html
+`GoFrame ORM` features comprehensive SQL logging. With debug logging enabled (`db.SetDebug(true)`), you will see the full execution sequence:
+
+```text
 2021-05-22 21:12:10.776 [DEBU] [  4 ms] [default] [txid:1] BEGIN
 2021-05-22 21:12:10.776 [DEBU] [  0 ms] [default] [txid:1] SAVEPOINT `transaction0`
 2021-05-22 21:12:10.789 [DEBU] [ 13 ms] [default] [txid:1] SHOW FULL COLUMNS FROM `user`
@@ -61,11 +72,11 @@ In our nested transaction example, we see `db.Begin` and `tx.Begin` as two ways 
 2021-05-22 21:12:10.792 [DEBU] [  1 ms] [default] [txid:1] COMMIT
 ```
 
-Here, `[txid:1]` indicates the transaction ID recorded by the `ORM` component, and each real transaction operation will have a different ID, while nested transactions within the same real transaction share the same transaction ID.
+Here, `[txid:1]` is the transaction ID tracked by the `ORM` component. Concurrent top-level transactions receive distinct transaction IDs, whereas nested transactions within the same top-level transaction share the same transaction ID.
 
-After execution, query the database result:
+Querying the table afterward shows:
 
-```
+```text
 mysql> select * from `user`;
 +----+-------+
 | id | name  |
@@ -75,61 +86,66 @@ mysql> select * from `user`;
 1 row in set (0.00 sec)
 ```
 
-You can see that the first operation was successfully rolled back, and only the second operation was successfully executed and committed.
+The first insert was rolled back to the savepoint, while the second insert was executed and committed.
 
 ## 3. Closure Operations (Recommended)
 
-We can also implement nested transactions through closure operations using the `Transaction` method.
+Nested transactions can be implemented cleanly via the `Transaction` closure method (note that the transaction interface parameter type is uppercase `gdb.TX`).
 
 ```go
-db.Transaction(ctx, func(ctx context.Context, tx gdb.Tx) error {
-    // Nested transaction 1.
-    if err := tx.Transaction(ctx, func(ctx context.Context, tx gdb.Tx) error {
-        _, err := tx.Model(table).Ctx(ctx).Data(g.Map{"id": 1, "name": "john"}).Insert()
-        return err
-    }); err != nil {
-        return err
-    }
-    // Nested transaction 2, panic.
-    if err := tx.Transaction(ctx, func(ctx context.Context, tx gdb.Tx) error {
-        _, err := tx.Model(table).Ctx(ctx).Data(g.Map{"id": 2, "name": "smith"}).Insert()
-        // Create a panic that can make this transaction rollback automatically.
-        panic("error")
-        return err
-    }); err != nil {
-        return err
-    }
-    return nil
+err := db.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
+	// Nested transaction 1.
+	if err := tx.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
+		_, err := tx.Model(table).Ctx(ctx).Data(g.Map{"id": 1, "name": "john"}).Insert()
+		return err
+	}); err != nil {
+		return err
+	}
+	// Nested transaction 2, panic.
+	if err := tx.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
+		_, err := tx.Model(table).Ctx(ctx).Data(g.Map{"id": 2, "name": "smith"}).Insert()
+		if err != nil {
+			return err
+		}
+		// Trigger a panic so the nested transaction rolls back automatically,
+		// and returning the resulting error rolls back the outer transaction as well.
+		panic("error")
+	}); err != nil {
+		return err
+	}
+	return nil
 })
 ```
 
-In the nested transaction closure, you do not necessarily have to use the `tx` object and can instead directly use the `db` object or `dao` package. This approach is more common, especially in method-level calls, as it means developers do not have to worry about passing the `tx` object or determine whether the current transaction should be nested; everything is automatically managed by the component, greatly reducing the mental workload for developers. However, be sure to pass the `ctx` context variable through every level. For example:
+Inside nested closures, you do not need to reference `tx` directly; instead, you can use `db` or generated `dao` objects—which is the standard pattern in real-world projects. Across multi-layer method calls, developers neither have to pass `tx` manually nor worry about whether a transaction is already active—everything is managed automatically via `ctx`. **However, you must ensure the closure's `ctx` is propagated through every layer.** For example:
 
 ```go
-db.Transaction(ctx, func(ctx context.Context, tx gdb.Tx) error {
-    // Nested transaction 1.
-    if err := db.Transaction(ctx, func(ctx context.Context, tx gdb.Tx) error {
-        _, err := db.Model(table).Ctx(ctx).Data(g.Map{"id": 1, "name": "john"}).Insert()
-        return err
-    }); err != nil {
-        return err
-    }
-    // Nested transaction 2, panic.
-    if err := db.Transaction(ctx, func(ctx context.Context, tx gdb.Tx) error {
-        _, err := db.Model(table).Ctx(ctx).Data(g.Map{"id": 2, "name": "smith"}).Insert()
-        // Create a panic that can make this transaction rollback automatically.
-        panic("error")
-        return err
-    }); err != nil {
-        return err
-    }
-    return nil
+err := db.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
+	// Nested transaction 1.
+	if err := db.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
+		_, err := db.Model(table).Ctx(ctx).Data(g.Map{"id": 1, "name": "john"}).Insert()
+		return err
+	}); err != nil {
+		return err
+	}
+	// Nested transaction 2, panic.
+	if err := db.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
+		_, err := db.Model(table).Ctx(ctx).Data(g.Map{"id": 2, "name": "smith"}).Insert()
+		if err != nil {
+			return err
+		}
+		// Trigger a panic so this nested transaction rolls back automatically.
+		panic("error")
+	}); err != nil {
+		return err
+	}
+	return nil
 })
 ```
 
-If you have enabled `SQL` logging, you will see the following log information displaying the detailed execution process of the entire database request:
+With SQL debug logging enabled, you will see the following execution log:
 
-```html
+```text
 2021-05-22 21:18:46.672 [DEBU] [  2 ms] [default] [txid:1] BEGIN
 2021-05-22 21:18:46.672 [DEBU] [  0 ms] [default] [txid:1] SAVEPOINT `transaction0`
 2021-05-22 21:18:46.673 [DEBU] [  0 ms] [default] [txid:1] SHOW FULL COLUMNS FROM `user`
@@ -142,33 +158,35 @@ If you have enabled `SQL` logging, you will see the following log information di
 ```
 
 :::warning
-If the `ctx` context variable is not passed through each layer, the nested transaction will fail. Let's look at an erroneous example:
+If `ctx` is not passed down through every layer, the operation runs outside the transaction context and cannot be rolled back. Consider this erroneous example:
 
 ```go
-db.Transaction(ctx, func(ctx context.Context, tx gdb.Tx) error {
-    // Nested transaction 1.
-    if err := db.Transaction(ctx, func(ctx context.Context, tx gdb.Tx) error {
-        _, err := db.Model(table).Ctx(ctx).Data(g.Map{"id": 1, "name": "john"}).Insert()
-        return err
-    }); err != nil {
-        return err
-    }
-    // Nested transaction 2, panic.
-    if err := db.Transaction(ctx, func(ctx context.Context, tx gdb.Tx) error {
-        _, err := db.Model(table).Data(g.Map{"id": 2, "name": "smith"}).Insert()
-        // Create a panic that can make this transaction rollback automatically.
-        panic("error")
-        return err
-    }); err != nil {
-        return err
-    }
-    return nil
+err := db.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
+	// Nested transaction 1.
+	if err := db.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
+		_, err := db.Model(table).Ctx(ctx).Data(g.Map{"id": 1, "name": "john"}).Insert()
+		return err
+	}); err != nil {
+		return err
+	}
+	// Nested transaction 2, panic.
+	if err := db.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
+		// Wrong: missing .Ctx(ctx) here causes the INSERT to execute outside the transaction!
+		_, err := db.Model(table).Data(g.Map{"id": 2, "name": "smith"}).Insert()
+		if err != nil {
+			return err
+		}
+		panic("error")
+	}); err != nil {
+		return err
+	}
+	return nil
 })
 ```
 
-Open the `SQL` execution log, and after execution, you will see the following log content:
+Inspecting the SQL execution log reveals:
 
-```html
+```text
 2021-05-22 21:29:38.841 [DEBU] [  3 ms] [default] [txid:1] BEGIN
 2021-05-22 21:29:38.842 [DEBU] [  1 ms] [default] [txid:1] SAVEPOINT `transaction0`
 2021-05-22 21:29:38.843 [DEBU] [  1 ms] [default] [txid:1] SHOW FULL COLUMNS FROM `user`
@@ -180,45 +198,50 @@ Open the `SQL` execution log, and after execution, you will see the following lo
 2021-05-22 21:29:38.848 [DEBU] [  0 ms] [default] [txid:1] ROLLBACK
 ```
 
-You can see that the second `INSERT` operation ``INSERT INTO `user`(`id`,`name`) VALUES(2,'smith') `` has no transaction ID printed, indicating it was not used within a transaction and hence will be truly committed to the database execution and cannot be rolled back.
+Notice that the second `INSERT` statement (``INSERT INTO `user`(`id`,`name`) VALUES(2,'smith') ``) has no `[txid:1]` prefix, meaning it executed outside the transaction, was committed immediately, and cannot be rolled back.
 :::
-## 4. `SavePoint/RollbackTo`
 
-Developers can also flexibly use the `Transaction Save Point` feature and implement custom `SavePoint` naming and designated `Point` rollback operations.
+:::note
+Query Cache Behavior in Nested Transactions: When querying with `db.Model(...).Ctx(ctx).Cache(...)` or `dao.Xxx.Ctx(ctx).Cache(...)` (including `PageCache`) inside a transaction or nested transaction, query caching is automatically disabled whenever `ctx` carries an active transaction (detected via `gdb.TXFromCtx`). Even if shared DAO methods enable caching, transactional reads always see the latest uncommitted changes within the current transaction (including nested savepoints), and data read before a savepoint or transaction rollback will never remain in the cache.
+:::
+
+## 4. `SavePoint` / `RollbackTo`
+
+Developers can also directly use the `Transaction Save Point` API with custom savepoint names and targeted rollbacks:
 
 ```go
-tx, err := db.Begin()
+tx, err := db.Begin(ctx)
 if err != nil {
-    panic(err)
+	panic(err)
 }
 defer func() {
-    if err := recover(); err != nil {
-        _ = tx.Rollback()
-    }
+	if p := recover(); p != nil {
+		_ = tx.Rollback()
+	}
 }()
 if _, err = tx.Model(table).Data(g.Map{"id": 1, "name": "john"}).Insert(); err != nil {
-    panic(err)
+	panic(err)
 }
 if err = tx.SavePoint("MyPoint"); err != nil {
-    panic(err)
+	panic(err)
 }
 if _, err = tx.Model(table).Data(g.Map{"id": 2, "name": "smith"}).Insert(); err != nil {
-    panic(err)
+	panic(err)
 }
 if _, err = tx.Model(table).Data(g.Map{"id": 3, "name": "green"}).Insert(); err != nil {
-    panic(err)
+	panic(err)
 }
 if err = tx.RollbackTo("MyPoint"); err != nil {
-    panic(err)
+	panic(err)
 }
 if err = tx.Commit(); err != nil {
-    panic(err)
+	panic(err)
 }
 ```
 
-If you open the `SQL` log, you will see the following log information displaying the detailed execution process of the entire database request:
+With SQL debug logging enabled, you will see:
 
-```html
+```text
 2021-05-22 21:38:51.992 [DEBU] [  3 ms] [default] [txid:1] BEGIN
 2021-05-22 21:38:52.002 [DEBU] [  9 ms] [default] [txid:1] SHOW FULL COLUMNS FROM `user`
 2021-05-22 21:38:52.002 [DEBU] [  0 ms] [default] [txid:1] INSERT INTO `user`(`id`,`name`) VALUES(1,'john')
@@ -229,9 +252,9 @@ If you open the `SQL` log, you will see the following log information displaying
 2021-05-22 21:38:52.006 [DEBU] [  0 ms] [default] [txid:1] COMMIT
 ```
 
-After execution, query the database result:
+Querying the database afterward gives:
 
-```
+```text
 mysql> select * from `user`;
 +----+------+
 | id | name |
@@ -241,76 +264,71 @@ mysql> select * from `user`;
 1 row in set (0.00 sec)
 ```
 
-You can see that by saving a `SavePoint` named `MyPoint` after the first `Insert` operation, the subsequent operations were all rolled back using the `RollbackTo` method, so only the first `Insert` operation was successfully committed and executed.
+By creating a savepoint named `MyPoint` after the first `Insert`, the two subsequent inserts were rolled back via `RollbackTo("MyPoint")`, so only the first record was committed.
 
 ## 5. Reference Example of Nested Transactions in a Project
 
-To simplify the example, let's use a user module-related example, such as user registration, saving user's basic information (`user`) and detailed information (`user_detail`) to two tables through transaction operations. If any table operation fails, the entire registration operation will fail. To demonstrate the nested transaction effect, we separate the basic information and detailed information management into two `dao` objects.
+To keep things simple, consider a user registration workflow that saves basic user info (`user`) and detailed user info (`user_detail`) across two tables in a single transaction. If either operation fails, the entire registration fails. To illustrate cross-DAO and nested service transactions, basic and detailed user persistence are split into two `dao` objects.
 
-Assume our project follows the `goframe` standard project structuring divided into three layers: `api-service-dao`; our nested transaction operation might look like this.
+Assuming the project follows the standard `GoFrame` three-layer architecture (`controller` - `service` - `dao`), nested transactions look like this:
 
 ### `controller`
 
 ```go
-// User registration HTTP interface
+// HTTP handler for user registration
 func (*cUser) Signup(r *ghttp.Request) {
-    // ....
-    service.User().Signup(r.Context(), userServiceSignupReq)
-    // ...
+	// ...
+	if err := service.User().Signup(r.Context(), userServiceSignupReq); err != nil {
+		r.SetError(err)
+	}
+	// ...
 }
 ```
 
-Indicates the handling of the HTTP request and passes the `Context` context variable to subsequent processes.
+Receives the `HTTP` request and passes `context.Context` down to the service layer.
 
 ### `service`
 
 ```go
-// User registration business logic handling
-func (*userService) Signup(ctx context.Context, r *model.UserServiceSignupReq) {
-    // ....
-    dao.User.Transaction(ctx, func(ctx context.Context, tx gdb.Tx) error {
-        err := dao.User.Ctx(ctx).Save(r.UserInfo)
-        if err != nil {
-            return err
-        }
-        err := dao.UserDetail.Ctx(ctx).Save(r.UserDetail)
-        if err != nil {
-            return err
-        }
-        return nil
-    })
-    // ...
+// Business logic for user registration
+func (*userService) Signup(ctx context.Context, r *model.UserServiceSignupReq) error {
+	return dao.User.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
+		if _, err := dao.User.Ctx(ctx).Save(r.UserInfo); err != nil {
+			return err
+		}
+		if _, err := dao.UserDetail.Ctx(ctx).Save(r.UserDetail); err != nil {
+			return err
+		}
+		return nil
+	})
 }
 ```
 
-As you can see, the `user` table and `user_detail` table internally use nested transactions to perform unified transaction operations. Note that within the closure, use the `Ctx` method to pass the context variable to the next level. If there are calls to other `service` objects within the closure, you also need to pass the `ctx` variable, for example:
+Both `user` and `user_detail` operations participate in the same transaction through the propagated `ctx`. Be sure to pass the closure's `ctx` via `.Ctx(ctx)` to each DAO call. If the closure also calls other `service` methods (which may themselves open a `Transaction`), simply passing `ctx` down automatically triggers nested savepoint transactions:
 
 ```go
-func (*userService) Signup(ctx context.Context, r *model.UserServiceSignupReq) {
-    // ....
-    dao.User.Transaction(ctx, func(ctx context.Context, tx gdb.Tx) (err error) {
-        if err = dao.User.Ctx(ctx).Save(r.UserInfo); err != nil {
-            return err
-        }
-        if err = dao.UserDetail.Ctx(ctx).Save(r.UserDetail); err != nil {
-            return err
-        }
-        if err = service.XXXA().Call(ctx, ...); err != nil {
-            return err
-        }
-        if err = service.XXXB().Call(ctx, ...); err != nil {
-            return err
-        }
-        if err = service.XXXC().Call(ctx, ...); err != nil {
-            return err
-        }
-        // ...
-        return nil
-    })
-    // ...
+func (*userService) Signup(ctx context.Context, r *model.UserServiceSignupReq) error {
+	return dao.User.Transaction(ctx, func(ctx context.Context, tx gdb.TX) (err error) {
+		if _, err = dao.User.Ctx(ctx).Save(r.UserInfo); err != nil {
+			return err
+		}
+		if _, err = dao.UserDetail.Ctx(ctx).Save(r.UserDetail); err != nil {
+			return err
+		}
+		if err = service.XXXA().Call(ctx); err != nil {
+			return err
+		}
+		if err = service.XXXB().Call(ctx); err != nil {
+			return err
+		}
+		if err = service.XXXC().Call(ctx); err != nil {
+			return err
+		}
+		return nil
+	})
 }
 ```
 
 ### `dao`
 
-The code for the `dao` layer can be fully automated and maintained by `goframe cli` tools.
+The `dao` layer code is automatically generated and maintained by the `gf` CLI tool.

@@ -3,36 +3,30 @@ slug: '/quick/scaffold-api-gen-dao'
 title: 'Step2 - Generate dao/do/entity'
 hide_title: true
 sidebar_position: 2
-keywords: [GoFrame,CLI Tool,Data Access Object,Automated Generation,Data Model,Database Configuration,Make Command,Data Transformation,Code Generation,ORM Component]
-description: "Use the scaffolding tool in the GoFrame framework for automated data access object generation, ensure the CLI tool is configured correctly, then execute the code generation through commands, and generate corresponding dao, do, and entity files after creating the database tables to simplify CRUD operations. It demonstrates the specific file structure and usage, as well as the principles of generating different types of files."
+keywords: ['GoFrame', 'GoFrame framework', 'CLI tool', 'gf gen dao', 'make dao', 'hack/config.yaml', 'DAO', 'DO', 'Entity', 'Data Access Object', 'Data Transformation Model', 'Data Model', 'code generation', 'ORM component', 'CRUD']
+description: 'Learn how to configure hack/config.yaml and run make dao or gf gen dao to automatically generate dao, do, and entity files for your database tables. This guide reflects the latest single-repo template configuration and GoFrame v2.10.6 generated templates, including anonymous *internal.UserDao embedding and any-typed do structs.'
 ---
 
 ## CLI Tool Configuration
 
-Before using the scaffolding tool, please check whether the local `cli` tool configuration is correct. The default configuration is as follows:
+Before running code generation, verify that your local `CLI` configuration file `hack/config.yaml` is set up properly. The default configuration in the latest single-repo project template is as follows:
 
 ```yaml title="hack/config.yaml"
-
 # CLI tool, only in development environment.
 # https://goframe.org/docs/cli
 gfcli:
   gen:
     dao:
-    - link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
-      descriptionTag: true
-
-  docker:
-    build: "-a amd64 -s linux -p temp -ew"
-    tagPrefixes:
-    - my.image.pub/my-app
+      - link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+        descriptionTag: true
 ```
 
-- The `dao` section configuration is the configuration for the command to be executed this time, where `link` is the database configuration required for connection. `descriptionTag` indicates adding field descriptions to the `description` tag in the generated `entity` code file. If the `entity` object of the data table is used in the API `api` definition, this tag can serve as a parameter description. We need to change this `link` configuration to our database connection address. For a detailed introduction to the `link` configuration item, please refer to the section [ORM Configuration - File](../../../docs/核心组件/数据库ORM/ORM使用配置/ORM使用配置-配置文件.md).
-- The `docker` configuration item is a configuration template provided by default, used for image compilation. It is not explained in detail here, but those interested can refer to the development manual's relevant sections on development tools.
+- The `gfcli.gen.dao` section configures `dao` generation, where `link` specifies the database connection DSN and `descriptionTag` appends database column comments as `description` struct tags on generated `entity` structs (useful as OpenAPI parameter descriptions when reusing `entity` structs in `api` definitions). Update `link` to point to your actual database; for DSN syntax details, see [ORM Configuration - File](../../../docs/核心组件/数据库ORM/ORM使用配置/ORM使用配置-配置文件.md).
+- If you later need to configure cross-compilation (`build`) or container image builds (`docker`), you can add those CLI sections to `hack/config.yaml` as needed. See [CLI Tool](../../../docs/开发工具/开发工具.md) for all options.
 
 ## Execute Code Generation
 
-After creating the data tables, we execute `make dao` in the project's root directory to automatically generate the corresponding `dao/do/entity` files.
+After creating the database table, run `make dao` from the project root directory to generate the corresponding `dao`, `do`, and `entity` files:
 
 ```text
 $ make dao
@@ -44,65 +38,64 @@ done!
 ```
 
 :::tip
-The `make` command is a directive provided by default under `*nix` systems, including `Linux/MacOS`. If on other systems such as `Windows`, which do not support the `make` command by default, you can use the `gf gen dao` command as a replacement.
+The `make` command is available by default on `*nix` systems (`Linux` / `macOS`). On systems without `make` (such as `Windows`), run `gf gen dao` directly instead.
 :::
 
 ![goframe dao, do, entity](QQ_1731806701346.png)
 
-Each table will generate three types of `Go` files:
-- `dao`: Access the underlying data source through object methods, implemented based on the `ORM` component.
-- `do`: Data transformation model for converting business models to data models, maintained by the tool and cannot be modified by users. The tool will overwrite this directory each time code files are generated.
-- `entity`: Data model, maintained by the tool and cannot be modified by users. The tool will overwrite this directory each time code files are generated.
+Three categories of `Go` files are generated for each table:
 
-For a more detailed introduction, please refer to the section [Dao/Do/Entity Generating](../../../docs/开发工具/代码生成-gen/数据规范-gen%20dao.md)
+- `dao`: Data Access Object for interacting with the underlying database table via `GoFrame`'s `ORM` component.
+- `do`: Data transformation object used when passing write/update payloads or query conditions to DAO operations. Maintained automatically by the CLI—do not edit manually, as every generation overwrites this directory.
+- `entity`: Data model struct mapping one-to-one with table columns. Maintained automatically by the CLI—do not edit manually, as every generation overwrites this directory.
+
+For full configuration and details, see [Dao/Do/Entity Generating](../../../docs/开发工具/代码生成-gen/数据规范-gen%20dao.md).
 
 :::info
-The code generated by the scaffolding tool includes a top-level file comment. If the file comment contains the description `Code generated and maintained by GoFrame CLI tool. DO NOT EDIT.`, it means the file is maintained by the scaffolding tool and will be overwritten with each code generation.
+Every CLI-generated file includes a header comment. If the comment states `Code generated and maintained by GoFrame CLI tool. DO NOT EDIT.`, the file is fully managed by the CLI and will be overwritten on every code generation run.
 :::
 
-### dao
+### `dao`
 
 Two `dao` files are generated:
-- `internal/dao/internal/user.go` is used to wrap access to the data table `user`. This file automatically generates some data structures and methods to simplify `CRUD` operations on the data table. This file is overwritten each time it is generated and is automatically maintained by the development tools, so developers do not need to worry about it.
-- `internal/dao/user.go` is actually a further encapsulation of `internal/dao/internal/user.go`, used for direct access by other modules. Developers can modify this file as desired or extend the capabilities of `dao`.
 
-Since the generated `internal/dao/internal/user.go` file is completely maintained by the development tools, we only need to care about this generated source file `internal/dao/user.go`, and make any functional extensions if needed.
+- `internal/dao/internal/user.go`: Encapsulates low-level access structures and helper methods for the `user` table to simplify `CRUD` operations. Automatically maintained and overwritten on every generation—no manual edits needed.
+- `internal/dao/user.go`: Wraps `internal/dao/internal/user.go` for direct use by other internal modules. Generated only once if missing, so developers can safely edit it to add custom query methods.
 
-Sample source code: https://github.com/gogf/quick-demo/blob/main/internal/dao/user.go
+Since `internal/dao/internal/user.go` is fully managed by the CLI, you only need to work with `internal/dao/user.go` whenever you want to extend table-specific methods.
+
+Sample source code: [https://github.com/gogf/quick-demo/blob/main/internal/dao/user.go](https://github.com/gogf/quick-demo/blob/main/internal/dao/user.go)
 
 ```go title="internal/dao/user.go"
 // =================================================================================
-// This is auto-generated by GoFrame CLI tool only once. Fill this file as you wish.
+// This file is auto-generated by the GoFrame CLI tool. You may modify it as needed.
 // =================================================================================
 
 package dao
 
 import (
-    "demo/internal/dao/internal"
+	"demo/internal/dao/internal"
 )
 
-// internalUserDao is internal type for wrapping internal DAO implements.
-type internalUserDao = *internal.UserDao
-
-// userDao is the data access object for table user.
-// You can define custom methods on it to extend its functionality as you wish.
+// userDao is the data access object for the table user.
+// You can define custom methods on it to extend its functionality as needed.
 type userDao struct {
-    internalUserDao
+	*internal.UserDao
 }
 
 var (
-    // User is globally public accessible object for table user operations.
-    User = userDao{
-        internal.NewUserDao(),
-    }
+	// User is a globally accessible object for table user operations.
+	User = userDao{
+		internal.NewUserDao(),
+	}
 )
 
-// Fill with you ideas below.
+// Add your custom methods and functionality below.
 ```
 
-### do
+### `do`
 
-Sample source code: https://github.com/gogf/quick-demo/blob/main/internal/model/do/user.go
+Sample source code: [https://github.com/gogf/quick-demo/blob/main/internal/model/do/user.go](https://github.com/gogf/quick-demo/blob/main/internal/model/do/user.go)
 
 ```go title="internal/model/do/user.go"
 // =================================================================================
@@ -112,24 +105,24 @@ Sample source code: https://github.com/gogf/quick-demo/blob/main/internal/model/
 package do
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/frame/g"
 )
 
 // User is the golang structure of table user for DAO operations like Where/Data.
 type User struct {
-    g.Meta `orm:"table:user, do:true"`
-    Id     interface{} // user id
-    Name   interface{} // user name
-    Status interface{} // user status
-    Age    interface{} // user age
+	g.Meta `orm:"table:user, do:true"`
+	Id     any // user id
+	Name   any // user name
+	Status any // user status
+	Age    any // user age
 }
 ```
 
-The usage of the `do` data transformation model will be demonstrated in subsequent code logic.
+We will demonstrate how `do` transformation models are used in practice in the upcoming business logic step.
 
-### entity
+### `entity`
 
-Sample source code: https://github.com/gogf/quick-demo/blob/main/internal/model/entity/user.go
+Sample source code: [https://github.com/gogf/quick-demo/blob/main/internal/model/entity/user.go](https://github.com/gogf/quick-demo/blob/main/internal/model/entity/user.go)
 
 ```go title="internal/model/entity/user.go"
 // =================================================================================
@@ -147,10 +140,10 @@ type User struct {
 }
 ```
 
-We can see that this `entity` data structure definition corresponds directly to the data table fields.
+As you can see, the `entity` struct fields correspond one-to-one with the columns of the `user` table.
 
 ## Learning Summary
 
-It can be felt that using the convenient scaffolding tools of the `GoFrame` framework, we are liberated from some repetitive coding labor, greatly improving production efficiency. Operations on the database will become very simple.
+With `GoFrame`'s CLI code generator, repetitive database boilerplate is eliminated automatically, greatly improving development speed and keeping database access clean and type-safe.
 
-In the next step, we will design the `CRUD` API, to see how to quickly define an API in the `GoFrame` framework.
+In the next step, we will design the `CRUD` API contract and see how cleanly APIs are defined in `GoFrame`.

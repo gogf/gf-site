@@ -2,30 +2,26 @@
 slug: '/docs/components/crypto-gsha256'
 title: 'SHA256算法-gsha256'
 hide_title: true
-keywords: [GoFrame,GoFrame框架,SHA256算法,哈希计算,gsha256,HMAC-SHA256,数据摘要,密码学哈希,数据完整性]
-description: '在GoFrame框架中使用SHA256算法进行哈希计算。gsha256组件提供完整的SHA256哈希功能，支持字符串、字节数组、文件的哈希计算，以及HMAC-SHA256签名验证，适用于数据完整性校验、密码存储、数字签名等场景。'
+keywords: [GoFrame, GoFrame框架, gsha256, SHA256, SHA-256, 哈希算法, 数据摘要, 密码学哈希, 文件校验, Encrypt, EncryptFile, MustEncryptFile, 数据完整性, 数字指纹, crypto, gconv]
+description: '在GoFrame框架中使用gsha256组件进行SHA-256摘要计算。gsha256自v2.9.7起提供，基于Go标准库crypto/sha256封装，导出Encrypt、EncryptFile与MustEncryptFile三个核心函数，支持任意类型数据与大文件流式SHA-256哈希计算，返回64位小写十六进制摘要字符串，适用于数据完整性校验、文件指纹及内容去重场景。'
 ---
 
 ## 基本介绍
 
-`gsha256`组件提供了`SHA-256`哈希算法的完整实现，用于生成数据的`256位（32字节）`哈希值。该组件从`v2.10.0`版本开始提供。
+`gsha256` 组件提供了 `SHA-256` 密码学哈希算法的便捷封装，用于生成数据的 `256` 位（`32` 字节）摘要值，并以 `64` 位小写十六进制字符串形式返回。该组件自 `GoFrame v2.9.7` 版本开始提供，底层基于 Go 标准库 `crypto/sha256` 实现。
 
 ### 主要特性
 
-1. **字符串哈希**：计算字符串的`SHA-256`哈希值
-2. **字节数组哈希**：计算字节数组的`SHA-256`哈希值
-3. **文件哈希**：计算文件内容的`SHA-256`哈希值
-4. **HMAC签名**：支持`HMAC-SHA256`消息认证码
-5. **多种输出格式**：支持十六进制字符串和原始字节输出
+1. **任意类型输入**：`Encrypt(v any)` 内部通过 `gconv.Bytes(v)` 将字符串、字节切片、数值、结构体等任意类型转换为字节切片后计算 `SHA-256` 摘要。
+2. **文件流式哈希**：`EncryptFile` 与 `MustEncryptFile` 内部使用 `io.Copy` 流式读取文件内容写入 `sha256.New()`，无需将大文件一次性加载到内存。
+3. **统一十六进制输出**：所有公开函数均返回标准 `64` 字符长度的小写十六进制编码摘要字符串。
 
 ### 应用场景
 
-1. **数据完整性校验**：验证数据在传输或存储过程中是否被篡改
-2. **密码存储**：存储密码的哈希值而不是明文（建议配合盐值使用）
-3. **文件校验**：生成和验证文件的数字指纹
-4. **数字签名**：作为签名算法的哈希部分
-5. **区块链应用**：计算区块哈希值
-6. **API签名验证**：使用`HMAC-SHA256`验证`API`请求的真实性
+1. **数据完整性校验**：验证数据在传输或存储过程中是否被篡改。
+2. **文件校验与指纹**：生成并比对安装包、镜像、附件等文件的 `SHA-256` 校验和。
+3. **内容寻址与去重**：以 `256` 位高抗碰撞哈希作为内容唯一指纹，避免重复存储。
+4. **通用密码学摘要**：满足绝大多数现代业务与合规要求的数据摘要计算。
 
 ## 使用方式
 
@@ -37,152 +33,89 @@ import "github.com/gogf/gf/v2/crypto/gsha256"
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/crypto/gsha256](https://pkg.go.dev/github.com/gogf/gf/v2/crypto/gsha256)
 
-## 基本使用
+## API 方法一览
 
-### 字符串哈希
+`gsha256` 包共导出以下三个函数：
+
+| 方法签名 | 说明 |
+| --- | --- |
+| `Encrypt(v any) string` | 对任意类型变量 `v` 计算 `SHA-256` 摘要，内部通过 `gconv.Bytes(v)` 转换后计算，返回 `64` 位小写十六进制字符串。 |
+| `EncryptFile(path string) (encrypt string, err error)` | 流式读取指定路径 `path` 的文件内容并计算 `SHA-256` 摘要；文件打开或读取失败时返回空字符串及包装后的 `gerror` 错误。 |
+| `MustEncryptFile(path string) string` | `EncryptFile` 的快捷版本，计算失败时直接 `panic`，适合在启动初始化、脚本或单元测试等明确不允许失败的场景使用。 |
+
+## 使用示例
+
+### 计算任意类型数据的 `SHA-256` 摘要
+
+`Encrypt` 接收 `any` 类型参数，内部使用 `gconv.Bytes` 自动转换，因此可直接传入 `string`、`[]byte`、数值或结构体等类型：
 
 ```go
 package main
 
 import (
-    "fmt"
-    "github.com/gogf/gf/v2/crypto/gsha256"
+	"fmt"
+
+	"github.com/gogf/gf/v2/crypto/gsha256"
 )
 
+type User struct {
+	Name string
+	Age  int
+}
+
 func main() {
-    // 计算字符串的SHA-256哈希
-    text := "Hello, GoFrame!"
-    hash := gsha256.Encrypt(text)
-    fmt.Println("SHA-256 Hash:", hash)
-    // 输出: SHA-256 Hash: 8b3d9c5e1a2f4b8d... (64个十六进制字符)
+	// 计算字符串的 SHA-256 摘要（64 位小写十六进制字符串）
+	strHash := gsha256.Encrypt("pibigstar")
+	fmt.Println("String SHA-256:", strHash)
+	// Output:
+	// String SHA-256: b5568f1b35aeb9eb7528336dea6c211a2cdcec1f333d98141b8adf346717907e
+
+	// 计算字节切片的 SHA-256 摘要
+	bytesHash := gsha256.Encrypt([]byte("Hello Go Frame"))
+	fmt.Println("Bytes  SHA-256:", bytesHash)
+	// Output:
+	// Bytes  SHA-256: 8fd86e81f66886d4ef7007c2df565f7f61dce2000d8b67ac7163be547c3115ef
+
+	// 计算结构体的 SHA-256 摘要（内部经 gconv.Bytes 转换）
+	userHash := gsha256.Encrypt(&User{Name: "GoFrame", Age: 6})
+	fmt.Println("Struct SHA-256:", userHash)
 }
 ```
 
-### 字节数组哈希
+### 计算文件内容的 `SHA-256` 摘要
+
+`EncryptFile` 与 `MustEncryptFile` 均采用流式读取，适合常规文件及大文件完整性校验：
 
 ```go
 package main
 
 import (
-    "fmt"
-    "github.com/gogf/gf/v2/crypto/gsha256"
+	"fmt"
+	"os"
+	"path/filepath"
+
+	"github.com/gogf/gf/v2/crypto/gsha256"
 )
 
 func main() {
-    // 计算字节数组的SHA-256哈希
-    data := []byte("Hello, GoFrame!")
-    hash := gsha256.EncryptBytes(data)
-    fmt.Printf("SHA-256 Hash: %x\n", hash)
-    // 输出32字节的哈希值
-}
-```
+	filePath := filepath.Join(os.TempDir(), "gsha256_demo.txt")
+	if err := os.WriteFile(filePath, []byte("Hello Go Frame"), 0o644); err != nil {
+		panic(err)
+	}
+	defer func() { _ = os.Remove(filePath) }()
 
-### 文件哈希
+	// 推荐：显式处理错误
+	hash, err := gsha256.EncryptFile(filePath)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println("EncryptFile:    ", hash)
+	// Output:
+	// EncryptFile:     8fd86e81f66886d4ef7007c2df565f7f61dce2000d8b67ac7163be547c3115ef
 
-```go
-package main
-
-import (
-    "fmt"
-    "github.com/gogf/gf/v2/crypto/gsha256"
-)
-
-func main() {
-    // 计算文件的SHA-256哈希
-    filePath := "/path/to/file.txt"
-    hash, err := gsha256.EncryptFile(filePath)
-    if err != nil {
-        panic(err)
-    }
-    fmt.Println("File SHA-256 Hash:", hash)
-}
-```
-
-### HMAC-SHA256签名
-
-```go
-package main
-
-import (
-    "fmt"
-    "github.com/gogf/gf/v2/crypto/gsha256"
-)
-
-func main() {
-    // 使用密钥生成HMAC-SHA256签名
-    data := "Hello, GoFrame!"
-    key := "my-secret-key"
-    
-    // 生成HMAC签名
-    signature := gsha256.MustEncryptHmac(data, key)
-    fmt.Println("HMAC-SHA256 Signature:", signature)
-    
-    // 验证签名（比较哈希值是否相同）
-    expectedSignature := gsha256.MustEncryptHmac(data, key)
-    if signature == expectedSignature {
-        fmt.Println("Signature is valid!")
-    }
-}
-```
-
-### 字节形式的HMAC签名
-
-```go
-package main
-
-import (
-    "fmt"
-    "github.com/gogf/gf/v2/crypto/gsha256"
-)
-
-func main() {
-    data := []byte("Hello, GoFrame!")
-    key := []byte("my-secret-key")
-    
-    // 生成字节形式的HMAC签名
-    signature := gsha256.MustEncryptHmacBytes(data, key)
-    fmt.Printf("HMAC-SHA256 Signature: %x\n", signature)
-    // 输出32字节的签名值
-}
-```
-
-## 实际应用示例
-
-### 密码哈希存储
-
-```go
-package main
-
-import (
-    "fmt"
-    "github.com/gogf/gf/v2/crypto/gsha256"
-    "github.com/gogf/gf/v2/util/grand"
-)
-
-func main() {
-    // 用户密码
-    password := "myPassword123"
-    
-    // 生成随机盐值
-    salt := grand.S(16)
-    
-    // 计算密码+盐值的哈希
-    passwordHash := gsha256.Encrypt(password + salt)
-    
-    fmt.Println("Salt:", salt)
-    fmt.Println("Password Hash:", passwordHash)
-    
-    // 存储 salt 和 passwordHash 到数据库
-    
-    // 验证密码时
-    inputPassword := "myPassword123"
-    computedHash := gsha256.Encrypt(inputPassword + salt)
-    
-    if computedHash == passwordHash {
-        fmt.Println("Password is correct!")
-    } else {
-        fmt.Println("Password is incorrect!")
-    }
+	// 便捷版本：发生错误时直接 panic
+	mustHash := gsha256.MustEncryptFile(filePath)
+	fmt.Println("MustEncryptFile:", mustHash)
 }
 ```
 
@@ -192,170 +125,147 @@ func main() {
 package main
 
 import (
-    "fmt"
-    "github.com/gogf/gf/v2/crypto/gsha256"
-    "github.com/gogf/gf/v2/os/gfile"
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+
+	"github.com/gogf/gf/v2/crypto/gsha256"
 )
 
+func verifyFileChecksum(filePath, expectedChecksum string) (bool, error) {
+	actual, err := gsha256.EncryptFile(filePath)
+	if err != nil {
+		return false, err
+	}
+	return strings.EqualFold(actual, strings.TrimSpace(expectedChecksum)), nil
+}
+
 func main() {
-    filePath := "/path/to/important/file.dat"
-    
-    // 计算原始文件的哈希值
-    originalHash, err := gsha256.EncryptFile(filePath)
-    if err != nil {
-        panic(err)
-    }
-    fmt.Println("Original Hash:", originalHash)
-    
-    // 保存哈希值用于后续验证
-    gfile.PutContents(filePath+".sha256", originalHash)
-    
-    // 稍后验证文件完整性
-    currentHash, err := gsha256.EncryptFile(filePath)
-    if err != nil {
-        panic(err)
-    }
-    
-    savedHash := gfile.GetContents(filePath + ".sha256")
-    
-    if currentHash == savedHash {
-        fmt.Println("File integrity verified!")
-    } else {
-        fmt.Println("File has been modified!")
-    }
+	filePath := filepath.Join(os.TempDir(), "gsha256_verify.dat")
+	if err := os.WriteFile(filePath, []byte("Hello Go Frame"), 0o644); err != nil {
+		panic(err)
+	}
+	defer func() { _ = os.Remove(filePath) }()
+
+	ok, err := verifyFileChecksum(
+		filePath,
+		"8fd86e81f66886d4ef7007c2df565f7f61dce2000d8b67ac7163be547c3115ef",
+	)
+	if err != nil {
+		fmt.Println("Verification failed:", err)
+		return
+	}
+	fmt.Println("Checksum matched:", ok)
+	// Output:
+	// Checksum matched: true
 }
 ```
 
-### API请求签名
+### 数据去重（以哈希作为唯一标识）
 
 ```go
 package main
 
 import (
-    "fmt"
-    "github.com/gogf/gf/v2/crypto/gsha256"
-    "github.com/gogf/gf/v2/encoding/gjson"
-    "github.com/gogf/gf/v2/util/gconv"
-    "sort"
-    "strings"
+	"fmt"
+
+	"github.com/gogf/gf/v2/crypto/gsha256"
 )
 
 func main() {
-    // API请求参数
-    params := map[string]interface{}{
-        "user_id":   "12345",
-        "timestamp": "1609459200",
-        "action":    "get_user_info",
-    }
-    
-    // API密钥
-    apiSecret := "my-api-secret-key"
-    
-    // 生成签名
-    signature := generateSignature(params, apiSecret)
-    fmt.Println("API Signature:", signature)
-    
-    // 验证签名
-    receivedSignature := signature // 从请求中获取
-    computedSignature := generateSignature(params, apiSecret)
-    
-    if receivedSignature == computedSignature {
-        fmt.Println("Signature is valid!")
-    } else {
-        fmt.Println("Signature is invalid!")
-    }
-}
+	seen := make(map[string]struct{})
+	data := []string{
+		"data1",
+		"data2",
+		"data1", // 重复
+		"data3",
+		"data2", // 重复
+	}
 
-// generateSignature 生成API签名
-func generateSignature(params map[string]interface{}, secret string) string {
-    // 1. 将参数按键名排序
-    keys := make([]string, 0, len(params))
-    for k := range params {
-        keys = append(keys, k)
-    }
-    sort.Strings(keys)
-    
-    // 2. 拼接参数字符串
-    var parts []string
-    for _, k := range keys {
-        parts = append(parts, fmt.Sprintf("%s=%s", k, gconv.String(params[k])))
-    }
-    signString := strings.Join(parts, "&")
-    
-    // 3. 使用HMAC-SHA256生成签名
-    return gsha256.MustEncryptHmac(signString, secret)
+	var uniqueData []string
+	for _, item := range data {
+		hash := gsha256.Encrypt(item)
+		if _, exists := seen[hash]; !exists {
+			seen[hash] = struct{}{}
+			uniqueData = append(uniqueData, item)
+		}
+	}
+
+	fmt.Println("Unique Data:", uniqueData)
+	// Output:
+	// Unique Data: [data1 data2 data3]
 }
 ```
 
-### 数据去重（使用哈希作为唯一标识）
+### 需要 `HMAC-SHA256` 签名或原始字节摘要时
+
+`gsha256` 仅导出上述三个十六进制摘要函数，不包含 `HMAC` 签名或原始 `[32]byte` 输出接口。如果业务需要 `HMAC-SHA256`（例如 `API` 请求签名）或原始字节摘要，可直接使用 Go 标准库 `crypto/hmac` 与 `crypto/sha256`：
 
 ```go
 package main
 
 import (
-    "fmt"
-    "github.com/gogf/gf/v2/crypto/gsha256"
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/hex"
+	"fmt"
+	"sort"
+	"strings"
+
+	"github.com/gogf/gf/v2/util/gconv"
 )
 
+func generateHMACSHA256(params map[string]any, secret string) string {
+	keys := make([]string, 0, len(params))
+	for k := range params {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+
+	parts := make([]string, 0, len(keys))
+	for _, k := range keys {
+		parts = append(parts, fmt.Sprintf("%s=%s", k, gconv.String(params[k])))
+	}
+	signString := strings.Join(parts, "&")
+
+	mac := hmac.New(sha256.New, []byte(secret))
+	mac.Write([]byte(signString))
+	return hex.EncodeToString(mac.Sum(nil))
+}
+
 func main() {
-    // 使用哈希值去重大量数据
-    seen := make(map[string]bool)
-    
-    data := []string{
-        "data1",
-        "data2",
-        "data1", // 重复
-        "data3",
-        "data2", // 重复
-    }
-    
-    var uniqueData []string
-    
-    for _, item := range data {
-        // 计算数据的哈希值
-        hash := gsha256.Encrypt(item)
-        
-        // 检查是否已经存在
-        if !seen[hash] {
-            seen[hash] = true
-            uniqueData = append(uniqueData, item)
-        }
-    }
-    
-    fmt.Println("Unique Data:", uniqueData)
-    // 输出: Unique Data: [data1 data2 data3]
+	params := map[string]any{
+		"user_id":   "12345",
+		"timestamp": "1609459200",
+		"action":    "get_user_info",
+	}
+	apiSecret := "my-api-secret-key"
+
+	sig := generateHMACSHA256(params, apiSecret)
+	fmt.Println("API Signature:", sig)
+
+	// 使用恒定时间比较校验签名，防止时序攻击
+	expected := generateHMACSHA256(params, apiSecret)
+	if hmac.Equal([]byte(sig), []byte(expected)) {
+		fmt.Println("Signature is valid!")
+	}
 }
 ```
 
 ## 注意事项
 
-### SHA-256的不可逆性
-
-`SHA-256`是一种单向哈希函数，**无法从哈希值还原出原始数据**。这使其适合存储敏感信息（如密码）的哈希值，但不适合需要恢复原始数据的场景。
-
-### 密码存储建议
-
-对于密码存储，建议：
-
-1. **使用盐值**：为每个密码生成随机盐值，防止彩虹表攻击
-2. **使用专用算法**：考虑使用`bcrypt`、`scrypt`或`Argon2`等专为密码设计的算法
-3. **多次哈希**：可以对哈希结果再次哈希（如`PBKDF2`），增加破解难度
-
-### 碰撞抵抗性
-
-虽然`SHA-256`具有很强的碰撞抵抗性（找到两个不同输入产生相同哈希值的难度极大），但在某些对安全性要求极高的场景，可以考虑使用`SHA-384`或`SHA-512`。
-
-### 性能考虑
-
-- 文件哈希计算的时间与文件大小成正比
-- 对于大文件，考虑分块计算或异步处理
-- `HMAC`操作比普通哈希略慢，因为需要进行额外的密钥处理
+1. **单向摘要不可逆**：`SHA-256` 是单向密码学哈希算法，无法从摘要值还原原始数据，仅适用于摘要校验与指纹生成；如需可逆加密，请使用 [AES算法-gaes](./AES算法-gaes.md) 或 [RSA算法-grsa](./RSA算法-grsa.md)。
+2. **密码存储建议**：请勿仅使用单次 `SHA-256`（即便拼接盐值）存储用户口令；生产环境应使用专为口令设计的抗暴力破解慢哈希算法（如 `bcrypt`、`scrypt`、`Argon2`）。
+3. **结构体与非字节类型转换**：`Encrypt` 内部依赖 `gconv.Bytes(v)` 进行类型转换。若需要跨语言、跨版本严格一致的摘要结果，建议先自行将业务对象规范化序列化为明确的 `[]byte` 或 `string` 后再传入 `gsha256.Encrypt`。
+4. **错误返回 vs Panic**：生产业务代码建议优先使用 `EncryptFile` 并妥善处理返回的 `error`；`MustEncryptFile` 在文件不存在或无读权限时会直接 `panic`。
+5. **需要原始字节或 `HMAC-SHA256` 时**：`gsha256` 仅导出 `Encrypt`、`EncryptFile` 与 `MustEncryptFile`；如需 `[32]byte` 原始摘要或 `HMAC-SHA256`，请直接使用标准库 `crypto/sha256` 与 `crypto/hmac`。
 
 ## 与其他哈希算法对比
 
-| 算法 | 输出长度 | 安全性 | 速度 | 适用场景 |
-|------|---------|--------|------|---------|
-| `MD5` | `128位` | 已破解 | 快 | 仅用于非安全场景的校验 |
-| `SHA-1` | `160位` | 理论破解 | 较快 | 不推荐用于安全场景 |
-| **`SHA-256`** | **`256位`** | **安全** | **中等** | **推荐用于大多数场景** |
-| `SHA-512` | `512位` | 非常安全 | 稍慢 | 高安全性要求场景 |
+| 算法 | 对应组件 | 输出位宽 | 十六进制长度 | 安全性 | 适用场景 |
+| --- | --- | --- | --- | --- | --- |
+| `MD5` | [MD5算法-gmd5](./MD5算法-gmd5.md) | `128` 位（`16` 字节） | `32` 字符 | 已不安全（存在碰撞攻击） | 仅用于非安全场景的普通校验 |
+| `SHA-1` | [SHA1算法-gsha1](./SHA1算法-gsha1.md) | `160` 位（`20` 字节） | `40` 字符 | 存在实际碰撞攻击 | 历史兼容，不推荐用于安全场景 |
+| **`SHA-256`** | **`gsha256`** | **`256` 位（`32` 字节）** | **`64` 字符** | **安全** | **绝大多数通用安全摘要与校验场景** |
+| `SHA-512` | [SHA512算法-gsha512](./SHA512算法-gsha512.md) | `512` 位（`64` 字节） | `128` 字符 | 高安全性 | 高安全要求、大文件校验及 64 位平台高性能摘要 |

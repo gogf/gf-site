@@ -3,50 +3,87 @@ slug: '/docs/web/session'
 title: 'Session'
 sidebar_position: 7
 hide_title: true
-keywords: [GoFrame,GoFrame framework,Session management,gsession,HTTP service,SessionId,Concurrency safety,ghttp.Request,gsession module,Session storage]
-description: "The Session management features in the GoFrame framework, including the basic concepts of Session, the implementation of the gsession module, and its applications in different scenarios. The document discusses in detail the methods of SessionId transmission, initialization, destruction, and provides four common Session storage implementations and their characteristics, offering a rich set of tools for developers in Session management in HTTP and other service environments."
+keywords: [GoFrame, GoFrame Framework, Session Management, gsession, HTTP Service, SessionId, gfsessionid, Concurrency Safety, ghttp.Request, Session Storage, StorageFile, StorageMemory, StorageRedis, StorageRedisHashTable, RegenerateId, SessionMaxAge, SessionCookieOutput, ServerConfig]
+description: "A comprehensive overview of Session management via the gsession component in GoFrame. Covers core abstractions (Manager, Session, Storage), a comparison of the four built-in storage backends, common ghttp.Server Session configuration options, lazy initialization and logout destruction, preventing session fixation attacks with RegenerateId, and Redis driver import guidance."
 ---
 
-The `GoFrame` framework provides comprehensive `Session` management capabilities, implemented by the `gsession` component. Since the `Session` mechanism is most commonly used in `HTTP` services, the subsequent chapters will focus on the use of `Session` in the context of `HTTP` services.
+The `GoFrame` framework provides comprehensive `Session` management capabilities implemented by the `gsession` component. Because sessions are most commonly used in `HTTP` services, the sections below focus on using `Session` with `ghttp.Server`.
 
 ## Introduction
 
 API Documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/os/gsession](https://pkg.go.dev/github.com/gogf/gf/v2/os/gsession)
 
-You can obtain a `Session` object at any time through `ghttp.Request` since both `Cookie` and `Session` are related to request sessions and thus are part of the `Request` member objects and are publicly accessible. The default expiration time for `Session` in the `GoFrame` framework is `24 hours`.
+You can access the `Session` object for the current request at any time via `ghttp.Request` (or via `g.RequestFromCtx(ctx).Session` inside strict routing controllers), as both `Cookie` and `Session` are exposed directly as public fields on `Request`. The default `Session` expiration time in `GoFrame` is `24 hours`.
 
-The `SessionId` is transmitted by default through `Cookie`, but it also supports transmission via `Header` from the client. The identification name of `SessionId` can be modified through the `SetSessionIdName` of `ghttp.Server`. The operations of `Session` are concurrency-safe, which is why the framework does not operate data directly in a `map` form in its `Session` design. During the `HTTP` request flow, we can obtain the `Session` object through the `ghttp.Request` object and perform the corresponding data operations.
+By default, `SessionId` is transmitted via `Cookie`, and when absent from cookies, `ghttp.Request` also automatically falls back to reading it from the request `Header` (the default key name is `gfsessionid`, customizable via `ghttp.Server`'s `SetSessionIdName` or the `sessionIdName` config option). All `Session` operations are **concurrency-safe**, which is why the framework encapsulates session data rather than exposing a raw `map`.
 
-In addition, the `SessionId` in `ghttp.Server` is generated using the client's `RemoteAddr + Header` request information via the `guid` module, ensuring randomness and uniqueness: [https://github.com/gogf/gf/blob/master/net/ghttp/ghttp_request.go](https://github.com/gogf/gf/blob/master/net/ghttp/ghttp_request.go)
+In addition, `ghttp.Server` generates `SessionId` values from the client's `RemoteAddr + Header` information using the `guid` package to ensure randomness and uniqueness: [https://github.com/gogf/gf/blob/master/net/ghttp/ghttp_request.go](https://github.com/gogf/gf/blob/master/net/ghttp/ghttp_request.go).
 
 ## `gsession` Module
 
-The management functionality of `Session` is implemented by the independent `gsession` module and is perfectly integrated into `ghttp.Server`. Since this module is decoupled and independent, it can be applied to more different scenarios, such as `TCP` communication, `gRPC` API services, etc. The `gsession` module has three important objects/APIs:
+`Session` management is implemented by the standalone `gsession` module and seamlessly integrated into `ghttp.Server`. Because it is decoupled from `ghttp`, it can also be used in other scenarios such as `TCP` or `gRPC` services. The `gsession` module defines three core types:
 
-1. `gsession.Manager`: Manages `Session` objects, `Storage` persistence storage objects, and expiration time control.
-2. `gsession.Session`: A single `Session` management object, used for CRUD operations on `Session` parameters and other data management operations.
-3. `gsession.Storage`: This is an API definition used for the persistent storage of `Session` objects, data writing/reading, and survival updates. Developers can implement customized persistent storage features based on this API. For the API definition, see: [https://github.com/gogf/gf/blob/master/os/gsession/gsession_storage.go](https://github.com/gogf/gf/blob/master/os/gsession/gsession_storage.go)
+1. `gsession.Manager`: Manages `Session` instances, the `Storage` backend, and session `TTL` expiration control.
+2. `gsession.Session`: Represents a single request-scoped session, providing concurrency-safe CRUD operations and `RegenerateId` rotation.
+3. `gsession.Storage`: The storage interface responsible for persistence, reading/writing data, and refreshing `TTL`. Developers can implement custom storage backends by embedding `gsession.StorageBase`. See [Session - Storage Interface](Session-Storage接口开发.md).
 
 ## Storage Implementations
 
-`gsession` implements and provides developers with four common `Session` storage implementations:
+`gsession` ships with four built-in `Session` storage implementations:
 
-| Storage | Distributed Support | Persistence Support | Memory Usage | Execution Efficiency | Brief Introduction |
+| Storage | Distributed | Persistent | Memory Usage | Performance | Overview |
 | --- | --- | --- | --- | --- | --- |
-| `StorageFile` | No | Yes | Medium | Medium | Based on file storage (default). A more efficient persistent storage method under single-node deployment: [Session - File](Session-File.md) |
-| `StorageMemory` | No | No | High | High | Based on pure memory storage. Single-node deployment, highest performance, but cannot be persisted, and is lost on restart: [Session - Memory](Session-Memory.md) |
-| `StorageRedis` | Yes | Yes | Medium | Medium | Based on `Redis` storage (`Key-Value`). Remote `Redis` node stores `Session` data, supporting multi-node deployment: [Session - Redis-KeyValue](Session-Redis-KeyValue.md) |
-| `StorageRedisHashTable` | Yes | Yes | Low | Low | Based on `Redis` storage (`HashTable`). Remote `Redis` node stores `Session` data, supporting multi-node deployment: [Session - Redis-HashTable](Session-Redis-HashTable.md) |
+| `StorageFile` | No | Yes | Low | Medium | Local file storage (default). Supports restart persistence and atomic writes for single-node deployments: [Session - File](Session-File.md) |
+| `StorageMemory` | No | No | High | High | Pure in-memory storage backed by `gcache`. Highest performance for single-node deployments, lost on restart: [Session - Memory](Session-Memory.md) |
+| `StorageRedis` | Yes | Yes | Low | Medium | `Redis` `Key-Value` storage. Persists full session `JSON` in remote `Redis` with distributed sharing and async `TTL` renewal: [Session - Redis-KeyValue](Session-Redis-KeyValue.md) |
+| `StorageRedisHashTable` | Yes | Yes | Low | Low | `Redis` `HashTable` storage. Performs per-field operations directly against `Redis Hash`, ideal for large per-user sessions: [Session - Redis-HashTable](Session-Redis-HashTable.md) |
 
-Each method has its advantages and disadvantages. For detailed introductions, please refer to the corresponding sections.
+:::tip
+When using `StorageRedis` or `StorageRedisHashTable` with `g.Redis()`, you **must** anonymously import the community `Redis` adapter `_ "github.com/gogf/gf/contrib/nosql/redis/v2"` and configure the `redis` section in your configuration file; otherwise, a runtime error stating that the `Redis` adapter is missing will occur.
+:::
+
+## Common `ghttp.Server` Session Configuration Options
+
+You can configure `Session` behavior via `config.yaml`, `s.SetConfigWithMap(...)`, or `Server` setter methods:
+
+| YAML Key | `ServerConfig` Field | Type | Default | `Server` Setter | Description |
+| --- | --- | --- | --- | --- | --- |
+| `sessionMaxAge` | `SessionMaxAge` | `time.Duration` | `24h` | `SetSessionMaxAge` | Maximum server-side `TTL` for `Session` data |
+| `sessionIdName` | `SessionIdName` | `string` | `"gfsessionid"` | `SetSessionIdName` | Key name used to identify `SessionId` in both `Cookie` and request `Header` |
+| `sessionCookieOutput` | `SessionCookieOutput` | `bool` | `true` | `SetSessionCookieOutput` | Whether to automatically output `SessionId` via the `Set-Cookie` response header when created or modified |
+| `sessionCookieMaxAge` | `SessionCookieMaxAge` | `time.Duration` | `24h` | `SetSessionCookieMaxAge` | Lifetime of the `SessionId` cookie; `0` means it expires when the browser session ends |
+| `sessionPath` | `SessionPath` | `string` | `gsession.DefaultStorageFilePath` | Via config file or `SetConfig` | Root directory for default file storage (`StorageFile`); files are stored under `<SessionPath>/<ServerName>` |
+| `sessionStorage` | `SessionStorage` | `gsession.Storage` | `StorageFile` | `SetSessionStorage` | Built-in or custom `gsession.Storage` implementation |
+
+YAML configuration example:
+
+```yaml
+server:
+  address:             ":8199"
+  sessionMaxAge:       "24h"
+  sessionIdName:       "gfsessionid"
+  sessionCookieOutput: true
+  sessionCookieMaxAge: "24h"
+  sessionPath:         "/tmp/gsessions"
+```
+
+:::note
+The `SessionId` cookie also inherits the server's global `Cookie` settings (`cookiePath`, `cookieDomain`, `cookieSameSite`, `cookieSecure`, and `cookieHttpOnly`). See [Cookie](../Cookie.md) for security configuration details.
+:::
 
 ## Initialization of `Session`
 
-Taking a common HTTP request as an example, the `Session` object in `ghttp.Request` adopts a "**Lazy Initialization**" design approach. By default, there is a `Session` property object in the `Request`, but it is not initialized (an empty object). The initialization is only executed when methods of the `Session` property object are used. This design ensures that the execution performance of requests not utilizing the `Session` feature is maintained, while also ensuring the ease of use of the component.
+In `HTTP` requests, `ghttp.Request.Session` uses **Lazy Initialization**: every `Request` holds an uninitialized `Session` instance by default, and underlying storage access (`Storage.GetSession`) or new `SessionId` generation only happens when application code invokes a `Session` method. This avoids unnecessary overhead for requests that never touch session state while keeping the API convenient.
 
-## Destruction/Logout of `Session`
+## Regenerating `Session ID` (Preventing Session Fixation)
 
-When a user's `Session` is no longer needed, for instance, when a user logs out, the session needs to be hard-deleted from storage. This can be done by calling the `RemoveAll` method.
+After a user successfully authenticates (logs in) or undergoes a privilege change, you should immediately call `r.Session.RegenerateId(true)` or `r.Session.MustRegenerateId(true)` to issue a fresh `SessionId` and remove the old session record, effectively preventing **Session Fixation Attacks**.
+
+For implementation details, Cookie vs. pure Header delivery behavior, and complete login examples, see [Session - RegenerateId](Session-RegenerateId.md).
+
+## Destruction / Logout of `Session`
+
+When a user's `Session` is no longer needed (for example, on logout), call `r.Session.RemoveAll()` to permanently remove the session from both the underlying storage and request memory.
 
 ## Documentation
 

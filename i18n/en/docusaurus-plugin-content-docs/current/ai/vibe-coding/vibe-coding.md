@@ -3,17 +3,31 @@ slug: '/ai/vibe-coding'
 title: 'AI Vibe Coding'
 sidebar_position: 0
 hide_title: true
-description: 'The future of software development lies in deep integration with AI. The GoFrame framework will continue to strengthen its AI compatibility, helping AI generate higher-quality project code and resolve engineering challenges. This section provides ongoing updates on AI tool tips and introductions, covering AI editor configuration, code generation best practices, and development efficiency improvements — empowering developers to thrive in the AI era and make AI a true productivity partner for GoFrame projects.'
-keywords: ['AI', 'GoFrame', 'AI programming', 'AI tools', 'code generation', 'software development', 'AI compatibility', 'engineering efficiency', 'AI editor', 'best practices', 'development tips', 'artificial intelligence', 'large language model', 'GoFrame AI', 'AI era', 'code quality', 'engineering problems', 'skills introduction', 'tool usage', 'AI development']
+description: 'The future of software development is deeply integrated with AI. GoFrame delivers a complete AI-assisted development toolchain combining GoFrame Skills (the goframe-v2 skill set), the gf agents CLI command for symlinking AGENTS.md and .agents/ across 67 local AI coding tools, and AI-native website documentation endpoints (llms.txt, 9 Topic Bundles, per-page .md sources, and search-index.json).'
+keywords: ['AI', 'GoFrame', 'AI Vibe Coding', 'AI programming', 'GoFrame Skills', 'goframe-v2', 'gf agents', 'AGENTS.md', 'llms.txt', 'Topic Bundles', 'search-index.json', 'AI editor', 'code generation', 'best practices', 'AI toolchain', 'MCP', 'RAG', 'LLM']
 ---
-
-
 
 ## About This Section
 
-The future of software development is defined by deep integration with `AI`. As large language models continue to evolve, `AI` is fundamentally transforming how developers work — from code generation and architecture design to troubleshooting, `AI` has become an indispensable productivity tool.
+The future of software development is defined by deep integration with `AI`. As large language models continue to evolve, `AI` is fundamentally transforming how developers work — from code generation and architecture design to troubleshooting, `AI` has become an indispensable productivity partner.
 
-The `GoFrame` open-source team will invest significantly more effort in enhancing `AI` compatibility, enabling `AI` to generate higher-quality project code and resolve engineering problems more effectively. Whether it's providing richer context information, more standardized interface designs, or deep integration with mainstream `AI` editors, `GoFrame` will continuously explore best practices for collaborating with `AI`.
+The `GoFrame` open-source team continuously invests in native `AI` compatibility so assistants can understand `GoFrame` engineering conventions accurately with minimal context overhead and produce production-grade code. This section brings together `GoFrame`'s `AI` developer toolchain, local editor setup guides, and best practices.
+
+## GoFrame AI Toolchain Overview
+
+`GoFrame` provides three complementary `AI` pillars spanning **coding convention injection**, **multi-editor team configuration**, and **machine-readable official documentation**:
+
+| Pillar | Focus | Primary Entry / Command | Best For |
+| --- | --- | --- | --- |
+| **[GoFrame Skills](./GoFrame%20Skills.md)** | Official `Agent Skills` package (identifier: `goframe-v2`) | `npx skills add github.com/gogf/skills` | Teaching mainstream `AI` editors `GoFrame v2` conventions, component idioms, and real-world patterns for token-efficient code generation, refactoring, migration, and unit testing |
+| **[Local Agent Setup (`gf agents`)](./本地Agent配置-gf%20agents.md)** | Built-in `gf CLI` symlink manager (`v2.10.4+`) | `gf agents` / `gf agents --agent=<tool>` | Binding a repository's canonical `AGENTS.md` and `.agents/` directory to **67** local `AI` coding tools (`v2.10.6`) via relative symlinks, eliminating multi-editor config drift across teams |
+| **[AI Docs Index & LLMs Support (`llms.txt`)](./AI文档索引与LLMs支持.md)** | Build-time `AI`-native machine-readable docs layer | `/en/llms.txt`, `/en/llms/<bundle>.txt`, `/en/<slug>.md`, `/en/search-index.json` | Feeding authoritative, noise-free documentation into `Cursor @Docs`, `Claude Projects`, `MCP` servers, and custom `Agent` / `RAG` pipelines via 9 domain-scoped `Topic Bundles` and clean `.md` endpoints |
+
+## Recommended Workflow
+
+1. **Install the official skill set**: Run `npx skills add github.com/gogf/skills` to install `goframe-v2` so your `AI` editor follows `GoFrame` conventions out of the box.
+2. **Standardize team repositories**: Maintain `AGENTS.md` and `.agents/skills/` as your repository's single source of truth. Teammates using built-in tools (`Cursor`, `Codex`, `GitHub Copilot`, `Antigravity`, `Warp`, `Zed`, etc.) get immediate discovery, while teammates using editors with private paths (`Claude Code`, `Gemini CLI`, `Windsurf`, `Trae`, `Roo Code`, etc.) run `gf agents` once locally to link everything automatically.
+3. **Connect authoritative docs on demand**: For deep component lookups, long-context projects, or custom `RAG` pipelines, point your tool to `https://goframe.org/en/llms.txt`, download relevant `Topic Bundles` (such as `orm.txt` or `web-server.txt`), or append `.md` to any documentation URL for clean Markdown source.
 
 ## Related Content
 

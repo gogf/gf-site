@@ -3,14 +3,15 @@ slug: '/docs/core/gdb-result-empty-check'
 title: 'ORM Result - Empty Check'
 sidebar_position: 1
 hide_title: true
-keywords: [GoFrame, GoFrame Framework, ORM, Result Processing, Empty Check, Data Set, Data Record, Data Field Value, Struct Object, Struct Array]
-description: "Using the GoFrame framework for empty checks in ORM result processing. This includes handling data sets, multiple data records, data field values, as well as result processing methods for Struct objects and Struct arrays. By using methods like IsEmpty and IsNil, you can easily determine if the query result is empty."
+keywords: [GoFrame, GoFrame Framework, ORM, gdb, Result Processing, Empty Check, IsEmpty, IsNil, sql.ErrNoRows, errors.Is, gdb.Result, gdb.Record, gdb.Value, gdb.Array, gvar.Vars, Struct Object, Struct Slice]
+description: 'A detailed guide to checking empty query results in GoFrame ORM, covering gdb.Result collections, gdb.Record single rows, gdb.Value single-column values, gdb.Array column value slices, and scanning into struct objects and struct slices with nil checks and errors.Is(err, sql.ErrNoRows).'
 ---
 
+Checking whether a query result is empty in `GoFrame ORM` is straightforward. In most cases, you can check whether the returned value is `nil` or has length `0`, or call the `IsEmpty` / `IsNil` methods.
 
-Using `GoFrame ORM` for checking if the returned result is empty is very simple. In most scenarios, you can directly check if the returned data is `nil` or has a length of `0`, or use the `IsEmpty/IsNil` methods.
+## I. Data Sets (Multiple Records)
 
-## I. Data Sets (Multiple)
+`All` returns `gdb.Result` (underlying type `[]Record`), so you can check whether its length is `0`:
 
 ```go
 r, err := g.Model("order").Where("status", 1).All()
@@ -22,7 +23,7 @@ if len(r) == 0 {
 }
 ```
 
-You can also use the `IsEmpty` method:
+You can also use the `Result.IsEmpty` method:
 
 ```go
 r, err := g.Model("order").Where("status", 1).All()
@@ -34,7 +35,9 @@ if r.IsEmpty() {
 }
 ```
 
-## II. Data Records (Single)
+## II. Data Records (Single Record)
+
+`One` returns `gdb.Record` (underlying type `map[string]Value`), so you can check whether its length is `0`:
 
 ```go
 r, err := g.Model("order").Where("status", 1).One()
@@ -46,7 +49,7 @@ if len(r) == 0 {
 }
 ```
 
-You can also use the `IsEmpty` method:
+You can also use the `Record.IsEmpty` method:
 
 ```go
 r, err := g.Model("order").Where("status", 1).One()
@@ -60,24 +63,30 @@ if r.IsEmpty() {
 
 ## III. Data Field Value
 
-The return is a "generic" variable, so you can only use `IsEmpty` to determine if it is empty.
+`Value` returns a runtime generic variable `gdb.Value` (an alias of `*gvar.Var`) for a single column. Always specify a **single column** with `Fields` (or pass the column name directly, such as `.Value("amount")`) to avoid a multi-column invalid parameter error.
+
+When no matching row is found, `Value` returns `nil`. Because both `IsNil` and `IsEmpty` on `*gvar.Var` safely handle a `nil` receiver, you can call them directly:
 
 ```go
-r, err := g.Model("order").Where("status", 1).Value()
+r, err := g.Model("order").Fields("amount").Where("status", 1).Value()
 if err != nil {
     return err
 }
 if r.IsEmpty() {
-    // Result is empty
+    // No record found, or field value is a zero value (e.g., 0, "", false, NULL)
 }
 ```
 
+:::tip Difference between `IsNil` and `IsEmpty`
+- `r.IsNil()`: Returns `true` only when no row was found (`r == nil`) or the database column is `NULL`. Use this when you need to distinguish `NULL` from valid zero values like `0`, `""`, or `false`.
+- `r.IsEmpty()`: Returns `true` whenever `IsNil()` is `true` and also for zero/empty values (`0`, `""`, `false`, etc.).
+:::
+
 ## IV. Field Value Array
 
-The returned field value array is of type `[]gdb.Value`, so you can directly check if the length is `0`.
+`Array` queries a single column's values across rows and returns `gdb.Array` (an alias of `gvar.Vars`, underlying type `[]*gvar.Var`). As with `Value`, specify a single column with `Fields` (or pass the column name directly, such as `.Array("id")`). To check for an empty result, simply check whether its length is `0`:
 
 ```go
-// Array/FindArray
 r, err := g.Model("order").Fields("id").Where("status", 1).Array()
 if err != nil {
     return err
@@ -85,17 +94,23 @@ if err != nil {
 if len(r) == 0 {
     // Result is empty
 }
+// gdb.Array (gvar.Vars) provides convenient typed slice conversions such as r.Int64s(), r.Ints(), r.Strings(), etc.
+ids := r.Int64s()
 ```
 
 ## V. `Struct` Object (🔥Note🔥)
 
-For `Struct` conversion object, there is a slight difference. Let's look at an example.
+When scanning into a `Struct` object via `Scan` (or `Record.Struct`), **the empty-check behavior depends on whether the target pointer is already initialized**.
 
-When the passed object is **a null pointer**, if data is found in the query, this object will be **automatically created** internally. If no data is found, the null pointer remains a null pointer and no internal handling is done.
+### 1. Passing an Uninitialized Nil Pointer (Recommended)
+
+When the target variable is **a nil pointer** (passing a `**Struct` such as `&user` to `Scan`):
+- If a record is found, the ORM **automatically allocates and populates** the struct;
+- If no record is found, the pointer remains `nil` and **no** `sql.ErrNoRows` error is returned.
 
 ```go
 var user *User
-err := g.Model("order").Where("status", 1).Scan(&user)
+err := g.Model("user").Where("status", 1).Scan(&user)
 if err != nil {
     return err
 }
@@ -104,28 +119,40 @@ if user == nil {
 }
 ```
 
-When the passed object is **already an initialized object**, if data is found, it will be assigned internally to this object. **If no data is found, you cannot use `nil` to check for an empty result**. Therefore, `ORM` will return an `sql.ErrNoRows` error, indicating to the developer that no data has been found and no assignments were made, allowing further empty result checks.
+### 2. Passing an Already Initialized Object
+
+When the target object is **already initialized** (for example, `user := new(User)`, passing `*Struct` or a `**Struct` pointing to a non-nil struct to `Scan`):
+- If a record is found, the ORM populates the object's fields;
+- **If no record is found, the caller cannot use `user == nil` to detect an empty result**. Therefore, the ORM returns `sql.ErrNoRows` to notify the caller that no row was matched and the object still holds its initial values.
 
 ```go
 var user = new(User)
-err := g.Model("order").Where("status", 1).Scan(&user)
-if err != nil && err != sql.ErrNoRows {
+err := g.Model("user").Where("status", 1).Scan(user)
+if err != nil && !errors.Is(err, sql.ErrNoRows) {
     return err
 }
-if err == sql.ErrNoRows {
+if errors.Is(err, sql.ErrNoRows) {
     // Result is empty
 }
 ```
-:::tip
-Therefore, we recommend that developers do not pass an already initialized object to `ORM`, but rather pass a pointer to a pointer of the object (`**struct` type). Internally, `ORM` will smartly perform automatic initialization based on the query result.
-:::
-## VI. `Struct` Array
 
-When the passed object array is initially an empty array (length `0`), if data is found, it will be automatically assigned internally to the array. If no data is found, the empty array remains an empty array, and no internal handling is done.
+:::tip
+We recommend not pre-initializing the target object. Instead, declare a nil pointer `var user *User` and pass its address (`**Struct`, i.e. `&user`) to `Scan` so the ORM allocates it only when data is found, letting you uniformly check `user == nil`. See [Avoid Object Initialization and sql.ErrNoRows Judgment in Queries](../ORM最佳实践/查询时避免返回对象初始化及sql.ErrNoRows判断.md).
+:::
+
+## VI. `Struct` Slice
+
+When scanning into a `Struct` slice via `Scan` (or `Result.Structs`), the behavior similarly depends on whether the passed slice is empty:
+
+### 1. Passing an Empty Slice (Recommended)
+
+When the passed slice is empty (length `0`, such as `var users []*User`):
+- If records are found, the ORM automatically allocates and populates the slice;
+- If no records are found, the slice remains empty and **no** `sql.ErrNoRows` error is returned.
 
 ```go
 var users []*User
-err := g.Model("order").Where("status", 1).Scan(&users)
+err := g.Model("user").Where("status", 1).Scan(&users)
 if err != nil {
     return err
 }
@@ -134,19 +161,24 @@ if len(users) == 0 {
 }
 ```
 
-When the passed object array is not an empty array, if data is found, it will be overridden internally onto the array from index `0`. If no data is found, you cannot judge the empty result using length `0`. Therefore, `ORM` will return an `sql.ErrNoRows` error, indicating that no data has been found and no assignments were made, allowing further empty result checks.
+### 2. Passing a Pre-Allocated Non-Empty Slice
+
+When the passed slice already has a non-zero length (such as `make([]*User, 100)`):
+- If records are found, the ORM overwrites elements starting from index `0`;
+- **If no records are found, the caller cannot use `len(users) == 0` to detect an empty result**. Therefore, the ORM returns `sql.ErrNoRows` to indicate that no rows were matched and the slice was not modified. Make sure to exclude `sql.ErrNoRows` before returning other errors so the empty-result branch remains reachable:
 
 ```go
 var users = make([]*User, 100)
-err := g.Model("order").Where("status", 1).Scan(&users)
-if err != nil {
+err := g.Model("user").Where("status", 1).Scan(&users)
+if err != nil && !errors.Is(err, sql.ErrNoRows) {
     return err
 }
-if err == sql.ErrNoRows {
+if errors.Is(err, sql.ErrNoRows) {
     // Result is empty
 }
 ```
+
 :::warning
-Due to `Golang` reflection features employed in `struct` conversion, there is a certain performance overhead. If you are dealing with conversions of large numbers of query result data into `struct` array objects and need to improve conversion performance, please refer to the custom implementation of the corresponding `struct` `UnmarshalValue` method:
+Because `struct` conversion relies on `Go` reflection, it incurs some runtime overhead. If you convert large query result sets into `struct` slices and need higher throughput, consider implementing the custom `UnmarshalValue` method on your target `struct`:
 [Type Conversion - Interface](../../类型转换/类型转换-UnmarshalValue.md)
 :::

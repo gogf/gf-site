@@ -3,19 +3,36 @@ slug: '/docs/components/contrib-nosql-redis-do-and-serialization'
 title: 'Redis - Do'
 sidebar_position: 2
 hide_title: true
-keywords: [Redis Command Interaction, Do Method, Automatic Serialization and Deserialization, GoFrame Framework, Struct Access, Map Access, gredis Library, JSON Serialization, Redis API, Go Language]
-description: "In applications built with the GoFrame framework, interact with Redis commands and automatically serialize and deserialize data. First, we explain the powerful extensibility of the Do method, which allows the execution of any Redis command. Then we show how to use map and struct to access and store data and simplify programming with JSON serialization. By combining the GoFrame framework and Redis, developers can manage data more efficiently."
+keywords: [GoFrame, GoFrame framework, gredis, Redis command interaction, Do method, MustDo, automatic serialization, automatic deserialization, JSON serialization, gvar.Var, struct access, map access, slice access, byte slice, Redis API, community driver]
+description: "Guide to executing arbitrary Redis commands via GoFrame gredis Do and MustDo methods, including the mandatory community adapter blank import, automatic JSON serialization for struct, map, slice, and array arguments, the raw []byte pass-through exception, and type-safe deserialization with gvar.Var."
 ---
 
 ## `Do` Method
 
-`Do` is a universal command interaction method that executes synchronous instructions by sending corresponding `Redis API` commands to the `Redis Server` to utilize the `Redis Server` services. The biggest feature of the `Do` method is its strong extensibility by interacting with the server using `Redis` commands, which can implement other commands not provided by the `Redis` operation methods. Usage example:
+`Do` is the universal command interaction method for sending synchronous commands to `Redis Server` and receiving replies as `*gvar.Var`. Because `Do` speaks raw `Redis` command names and arguments directly, it offers complete extensibility: any command not wrapped by the 8 strongly typed group interfaces (see [Redis - Group Operations](./Redis-分组操作.md)) can be executed through `Do`.
+
+In addition to `Do(ctx, command, args...) (*gvar.Var, error)`, `gredis.Redis` also provides `MustDo(ctx, command, args...) *gvar.Var`, which panics if an error occurs.
+
+:::note
+Before running any example, make sure you blank-import the community `Redis` driver adapter:
+
+```go
+import _ "github.com/gogf/gf/contrib/nosql/redis/v2"
+```
+
+Otherwise, calling `g.Redis()` will fail or panic because no default `Adapter` is registered (`redis adapter is not set, missing configuration or adapter register?`).
+:::
+
+Usage example:
 
 ```go
 package main
 
 import (
     "fmt"
+
+    _ "github.com/gogf/gf/contrib/nosql/redis/v2"
+
     "github.com/gogf/gf/v2/frame/g"
     "github.com/gogf/gf/v2/os/gctx"
 )
@@ -24,14 +41,21 @@ func main() {
     var (
         ctx = gctx.New()
     )
-    v, _ := g.Redis().Do(ctx, "SET", "k", "v")
+    v, err := g.Redis().Do(ctx, "SET", "k", "v")
+    if err != nil {
+        g.Log().Fatal(ctx, err)
+    }
     fmt.Println(v.String())
 }
 ```
 
 ## Automatic Serialization/Deserialization
 
-When the given parameters are `map`, `slice`, or `struct`, `gredis` internally supports automatic `json` serialization and can use the conversion functions of `gvar.Var` for deserialization when reading data.
+When arguments passed to `Do` (or to grouped command methods) have an underlying kind of `struct`, `map`, `slice`, or `array`, the community adapter `contrib/nosql/redis` automatically serializes them into `JSON` using `gjson.Marshal` before sending them to `Redis`. When reading data back, use `*gvar.Var` conversion methods such as `.Map()`, `.Struct(&dst)`, or `.Structs(&dst)` to deserialize cleanly.
+
+:::tip
+**`[]byte` exception**: Arguments of type `[]byte` bypass `JSON` marshaling and are written to `Redis` as raw bytes directly (useful for binary payloads or pre-encoded data).
+:::
 
 ### `map` Access
 
@@ -40,6 +64,9 @@ package main
 
 import (
     "fmt"
+
+    _ "github.com/gogf/gf/contrib/nosql/redis/v2"
+
     "github.com/gogf/gf/v2/container/gvar"
     "github.com/gogf/gf/v2/frame/g"
     "github.com/gogf/gf/v2/os/gctx"
@@ -47,7 +74,7 @@ import (
 
 func main() {
     var (
-        ctx = gctx.New()
+        ctx    = gctx.New()
         err    error
         result *gvar.Var
         key    = "user"
@@ -60,7 +87,7 @@ func main() {
     if err != nil {
         panic(err)
     }
-    result, err = g.Redis().Do(ctx,"GET", key)
+    result, err = g.Redis().Do(ctx, "GET", key)
     if err != nil {
         panic(err)
     }
@@ -75,6 +102,9 @@ package main
 
 import (
     "fmt"
+
+    _ "github.com/gogf/gf/contrib/nosql/redis/v2"
+
     "github.com/gogf/gf/v2/container/gvar"
     "github.com/gogf/gf/v2/frame/g"
     "github.com/gogf/gf/v2/os/gctx"
@@ -87,13 +117,13 @@ func main() {
     }
 
     var (
-        ctx = gctx.New()
+        ctx    = gctx.New()
         err    error
         result *gvar.Var
         key    = "user"
-        user   = g.Map{
-            "id":   10000,
-            "name": "john",
+        user   = User{
+            Id:   10000,
+            Name: "john",
         }
     )
 

@@ -3,13 +3,21 @@ slug: '/docs/core/gdb-chaining-object-parameter'
 title: 'ORM链式操作-对象输入'
 sidebar_position: 5
 hide_title: true
-keywords: [GoFrame,GoFrame框架,ORM链式操作,对象输入,gdb,struct映射,数据库ORM,映射关系,Go语言,类型转换]
-description: '该文档介绍了如何在GoFrame框架中使用链式操作的对象输入功能，支持不同类型的数据参数，使得gdb具有极高的灵活性。详细说明了使用struct对象进行参数输入时的映射关系以及标签的优先级，以实现数据库ORM的有效转换。'
+keywords: [GoFrame,GoFrame框架,ORM,ORM链式操作,对象输入,struct映射,orm标签,gconv标签,json标签,Data,Where,WherePri,WhereOr,有序容器,ListMap,TreeMap,复合索引]
+description: '详细介绍在 GoFrame 框架中使用 ORM 链式操作的对象输入能力，说明 Data、Where、WherePri、WhereOr 等方法对 string/map/slice/struct 及有序容器的支持规则，解析 struct 字段的 orm/gconv/param/c/p/json 标签优先级以及通过 gmap.ListMap/TreeMap 保持 WHERE 条件字段顺序以命中复合索引的技巧。'
 ---
 
-`Data/Where/WherePri/And/Or` 方法支持任意的 `string/map/slice/struct/*struct` 数据类型参数，该特性为 `gdb` 提供了很高的灵活性。当使用 `struct`/ `*struct` 对象作为输入参数时，将会被自动解析为 `map` 类型，只有 `struct` 的 **公开属性** 能够被转换，并且支持 `orm`/ `gconv`/ `json` 标签，用于定义转换后的键名，即与表字段的映射关系。
+`Data`、`Where`、`WherePri`、`WhereOr` 等链式操作方法支持任意的 `string`、`map`、`slice`、`struct`/`*struct` 以及有序容器对象作为输入参数，为 `gdb` 提供了极高的灵活性。
 
-例如:
+## `struct` 对象映射与标签优先级
+
+当使用 `struct`/`*struct` 对象作为输入参数时，`gdb` 会自动将其解析为字段键值对进行表字段映射：
+
+- 只有 `struct` 的**公开属性**（首字母大写）能够被转换。
+- 支持通过 `orm`、`gconv`、`param`、`c`、`p`、`json` 标签指定转换后的数据库表字段名，优先级依次为 `orm` > `gconv` > `param` > `c` > `p` > `json`。
+- 将 `struct` 传入 `Where` 时，生成的条件字段会按照结构体字段的定义顺序依次拼接。
+
+示例：
 
 ```go
 type User struct {
@@ -17,13 +25,13 @@ type User struct {
     Name     string `orm:"user_name"`
     NickName string `orm:"nick_name"`
 }
-// 或者
+// 或者使用 gconv / c 标签
 type User struct {
     Uid      int    `gconv:"user_id"`
     Name     string `gconv:"user_name"`
     NickName string `gconv:"nick_name"`
 }
-// 或者
+// 或者使用 json 标签
 type User struct {
     Uid      int    `json:"user_id"`
     Name     string `json:"user_name"`
@@ -31,4 +39,32 @@ type User struct {
 }
 ```
 
-其中， `struct` 的属性应该是公开属性（首字母大写）， `orm` 标签对应的是数据表的字段名称。表字段的对应关系标签既可以使用 `orm`，也可以用 `gconv`，还可以使用传统的 `json` 标签，但是当三种标签都存在时， `orm` 标签的优先级更高。为避免将 `struct` 对象转换为 `JSON` 数据格式返回时与 `JSON` 编码标签冲突，推荐使用 `orm` 标签来实现数据库 `ORM` 的映射关系。更详细的转换规则请查看 [类型转换-Map转换](../../类型转换/类型转换-Map转换.md) 章节。
+为避免将 `struct` 对象序列化为 `JSON` 返回时与 `JSON` 编码标签产生冲突，推荐优先使用 `orm` 标签定义数据库表字段映射关系。更详细的转换规则请参考 [类型转换-Map转换](../../类型转换/类型转换-Map转换.md) 章节。
+
+## 有序容器输入与复合索引匹配
+
+由于 `Go` 原生 `map` 的遍历顺序是随机的，当需要严格控制 `WHERE` 条件中字段的拼接顺序（例如匹配数据库复合索引的最左前缀顺序）时，可以向 `Where` / `WhereOr` 传入实现了 `Iterator(f func(key, value any) bool)` 接口的有序容器对象，例如 `gmap.ListMap`（按写入顺序遍历）或 `gmap.TreeMap`（按键排序遍历）：
+
+```go
+package main
+
+import (
+    "github.com/gogf/gf/v2/container/gmap"
+    "github.com/gogf/gf/v2/frame/g"
+)
+
+func main() {
+    // 使用 ListMap 严格保持 WHERE 条件的字段顺序，便于命中复合索引 (tenant_id, status, create_time)
+    whereMap := gmap.NewListMap()
+    whereMap.Set("tenant_id", 1001)
+    whereMap.Set("status", 1)
+    whereMap.Set("create_time >=", "2026-01-01 00:00:00")
+
+    // SELECT * FROM `order` WHERE `tenant_id`=1001 AND `status`=1 AND `create_time`>='2026-01-01 00:00:00'
+    _, _ = g.Model("order").Where(whereMap).All()
+}
+```
+
+:::tip
+有序容器对象同样支持与 `OmitEmpty`、`OmitEmptyWhere`、`OmitNil`、`OmitNilWhere` 等空值过滤方法组合使用。
+:::

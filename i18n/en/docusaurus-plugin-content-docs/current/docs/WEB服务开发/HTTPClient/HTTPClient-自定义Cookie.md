@@ -3,20 +3,39 @@ slug: '/docs/web/http-client-cookie'
 title: 'HTTPClient - Cookie'
 sidebar_position: 2
 hide_title: true
-keywords: [HTTPClient, Custom Cookie, GoFrame, GoFrame Framework, SetCookie, SetCookieMap, HTTP Client, ghttp, Cookie, Server]
-description: "Customize the Cookie content sent to the server using the HTTP client in the GoFrame framework, mainly implemented through the SetCookie and SetCookieMap methods. Demonstrated with simple server and client examples on how to set and receive custom Cookie parameters, achieving personalized HTTP client requests."
+keywords: [HTTPClient, gclient, Custom Cookie, GoFrame, GoFrame Framework, SetCookie, SetCookieMap, Cookie, SetBrowserMode, Browser Mode, HTTP Client, ghttp, CookieJar, Session Persistence, Server]
+description: "A complete guide to customizing and managing Cookies with GoFrame's gclient HTTP client, including in-place SetCookie and SetCookieMap, chainable Cookie for per-request overrides, and SetBrowserMode for automatically storing and sending server-issued Cookies. Includes runnable server and client examples with proper response closing."
 ---
 
-When an HTTP client initiates a request, it can customize the `Cookie` content sent to the server. This feature is implemented using the `SetCookie*` related methods.
+## Introduction
 
-Method list:
+When sending requests with the `HTTP` client (`gclient`), you can customize the `Cookie` headers sent to the server, or enable browser mode to automatically store and send back server-issued `Cookie`s across subsequent requests.
+
+Related methods:
 
 ```go
+// Sets a single Cookie pair on the current client instance (in place)
 func (c *Client) SetCookie(key, value string) *Client
+
+// Sets multiple Cookie pairs on the current client instance (in place)
 func (c *Client) SetCookieMap(m map[string]string) *Client
+
+// Chainable method: clones the client and sets Cookie items for the chained request
+func (c *Client) Cookie(m map[string]string) *Client
+
+// Enables browser mode: automatically saves server Set-Cookie headers and sends them on subsequent requests
+func (c *Client) SetBrowserMode(enabled bool) *Client
 ```
 
-Let's look at an example of a client customizing `Cookie`.
+:::tip
+- `SetCookie` and `SetCookieMap` mutate the current `Client` instance in place;
+- `Cookie` is a chainable method that first calls `Clone()`, applying cookies only to the chained request—ideal when sharing a base client across concurrent requests;
+- `SetBrowserMode(true)` initializes a standard library `cookiejar.Jar` on the client, making it easy to maintain login sessions or `Session Cookie`s returned by the server.
+:::
+
+## Usage Examples
+
+Below is a simple server and client example demonstrating how to customize and manage `Cookie`s.
 
 ### Server
 
@@ -24,84 +43,151 @@ Let's look at an example of a client customizing `Cookie`.
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := g.Server()
-    s.BindHandler("/", func(r *ghttp.Request){
-        r.Response.Write(r.Cookie.Map())
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.BindHandler("/", func(r *ghttp.Request) {
+		r.Response.Write(r.Cookie.Map())
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-As this is an example, the server logic is straightforward, directly returning all received `Cookie` parameters to the client.
+For demonstration purposes, the server simply returns all received `Cookie` parameters back to the client.
 
 ### Client
 
-1. Using the `SetCookie` method
+#### 1. Using the `SetCookie` Method
 
 ```go
 package main
 
 import (
-       "fmt"
+	"fmt"
 
-       "github.com/gogf/gf/v2/frame/g"
-       "github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gctx"
 )
 
 func main() {
-       c := g.Client()
-       c.SetCookie("name", "john")
-       c.SetCookie("score", "100")
-       if r, e := c.Get(gctx.New(), "http://127.0.0.1:8199/"); e != nil {
-           panic(e)
-       } else {
-           fmt.Println(r.ReadAllString())
-       }
+	c := g.Client()
+	c.SetCookie("name", "john")
+	c.SetCookie("score", "100")
+	r, err := c.Get(gctx.New(), "http://127.0.0.1:8199/")
+	if err != nil {
+		panic(err)
+	}
+	defer r.Close()
+	fmt.Println(r.ReadAllString())
 }
 ```
 
-Create a custom HTTP request client object using `g.Client()` and set custom `Cookie` using the `c.SetCookie` method. Here, we set two example `Cookie` parameters, one `name`, and one `score`.
+Create an `HTTP` client using `g.Client()` and set custom `Cookie` parameters `name` and `score` via `c.SetCookie`.
 
-2. Using the `SetCookieMap` method
+#### 2. Using the `SetCookieMap` Method
 
-This method is simpler and allows setting `Cookie` key-value pairs in bulk.
+`SetCookieMap` lets you set multiple `Cookie` key-value pairs in one call:
 
 ```go
 package main
 
 import (
-       "fmt"
+	"fmt"
 
-       "github.com/gogf/gf/v2/frame/g"
-       "github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gctx"
 )
 
 func main() {
-       c := g.Client()
-       c.SetCookieMap(g.MapStrStr{
-           "name":  "john",
-           "score": "100",
-       })
-       if r, e := c.Get(gctx.New(), "http://127.0.0.1:8199/"); e != nil {
-           panic(e)
-       } else {
-           fmt.Println(r.ReadAllString())
-       }
+	c := g.Client()
+	c.SetCookieMap(g.MapStrStr{
+		"name":  "john",
+		"score": "100",
+	})
+	r, err := c.Get(gctx.New(), "http://127.0.0.1:8199/")
+	if err != nil {
+		panic(err)
+	}
+	defer r.Close()
+	fmt.Println(r.ReadAllString())
 }
 ```
 
-3. Execution Result
+#### 3. Using the Chainable `Cookie` Method
 
-After executing the client code, the terminal will print the server's response as follows:
+To attach `Cookie`s for a single request chain without mutating the original client instance, use the chainable `Cookie` method:
 
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+	r, err := g.Client().Cookie(g.MapStrStr{
+		"name":  "john",
+		"score": "100",
+	}).Get(gctx.New(), "http://127.0.0.1:8199/")
+	if err != nil {
+		panic(err)
+	}
+	defer r.Close()
+	fmt.Println(r.ReadAllString())
+}
 ```
+
+#### 4. Using `SetBrowserMode` to Automatically Persist Server Cookies
+
+When you want the client to automatically save `Set-Cookie` headers returned by the server and include them on subsequent requests, enable browser mode:
+
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+	ctx := gctx.New()
+	c := g.Client().SetBrowserMode(true)
+
+	// First request (e.g., login): Set-Cookie headers returned by the server are saved in the CookieJar
+	r1, err := c.Post(ctx, "http://127.0.0.1:8199/login", g.Map{
+		"username": "john",
+		"password": "secret",
+	})
+	if err != nil {
+		panic(err)
+	}
+	r1.Close()
+
+	// Subsequent requests automatically carry the stored Cookies
+	r2, err := c.Get(ctx, "http://127.0.0.1:8199/")
+	if err != nil {
+		panic(err)
+	}
+	defer r2.Close()
+	fmt.Println(r2.ReadAllString())
+}
+```
+
+### Execution Result
+
+After running the `SetCookie`, `SetCookieMap`, or `Cookie` client example above, the terminal prints the server response:
+
+```text
 map[name:john score:100]
 ```
 
-As you can see, the server has received the custom `Cookie` parameters from the client.
+As shown, the server has received the custom `Cookie` parameters sent by the client.

@@ -3,100 +3,106 @@ slug: '/docs/web/senior-hook'
 title: 'HOOK事件回调'
 sidebar_position: 6
 hide_title: true
-keywords: [GoFrame,GoFrame框架,HOOK事件,事件回调,ghttp.Server,中间件,路由优先级,权限控制,跨域请求,接口鉴权]
-description: 'GoFrame框架中ghttp.Server提供的HOOK事件回调功能，该功能类似于中间件，通过自定义监听处理特定事件，绑定事件回调注册顺序明确回调调用优先级。详细讲解了HOOK事件的使用方法、接口鉴权控制、跨域请求处理等实际应用场景，并结合示例代码展示事件回调的具体执行方式及优先级机制。'
+keywords: [GoFrame,GoFrame框架,HOOK事件,事件回调,HookName,BindHookHandler,BindHookHandlerByMap,RouterGroup.Hook,HookBeforeServe,HookAfterServe,HookBeforeOutput,HookAfterOutput,ExitHook,ExitAll,ghttp.Server,路由优先级]
+description: '详细介绍GoFrame v2框架中ghttp.Server、Domain及RouterGroup提供的HOOK事件回调机制，涵盖HookName强类型参数与完整注册方法签名、请求生命周期四大钩子事件、路由匹配优先级与ExitHook及ExitAll流程控制、接口鉴权与静态文件请求判断技巧、与Middleware中间件在作用域及执行模型上的核心区别，并提供多组基于v2.10.6且可直接编译运行的事件回调完整示例代码。'
 ---
+
+## 基本介绍
 
 ![](/markdown/25a101c86afb67b0c4f69162657c7853.png)
 
-`ghttp.Server` 提供了事件回调注册功能，类似于其他框架的 `中间件` 功能，相比较于 `中间件`，事件回调的特性更加简单。
+`ghttp.Server` 提供了事件回调注册功能，类似于其他框架的 `中间件` 功能；相比较于 `中间件`，事件回调的特性更加简单直接，并且作用于 `Server` 级别（含静态文件请求）。
 
-`ghttp.Server` 支持用户对于某一事件进行自定义监听处理，按照 `pattern` 方式进行绑定注册( `pattern` 格式与路由注册一致)。 **支持多个方法对同一事件进行监听**， `ghttp.Server` 将会按照 `路由优先级` 及 `回调注册顺序` 进行回调方法调用。同一事件时先注册的HOOK回调函数优先级越高。 相关方法如下：
+`ghttp.Server` 支持用户对某一事件进行自定义监听处理，按照 `pattern` 方式进行绑定注册（`pattern` 格式与路由注册一致）。**支持多个方法对同一事件进行监听**，`ghttp.Server` 将会按照 `路由优先级` 及 `回调注册顺序` 进行回调方法调用——同一路由规则、同一事件下，先注册的 `HOOK` 回调函数优先执行。
 
-```go
-func (s *Server) BindHookHandler(pattern string, hook string, handler HandlerFunc) error
-func (s *Server) BindHookHandlerByMap(pattern string, hookmap map[string]HandlerFunc) error
-```
+### 注册方法
 
-当然域名对象也支持事件回调注册：
+`Server` 对象事件回调注册方法：
 
 ```go
-func (d *Domain) BindHookHandler(pattern string, hook string, handler HandlerFunc) error
-func (d *Domain) BindHookHandlerByMap(pattern string, hookmap map[string]HandlerFunc) error
+func (s *Server) BindHookHandler(pattern string, hook HookName, handler HandlerFunc)
+func (s *Server) BindHookHandlerByMap(pattern string, hookMap map[HookName]HandlerFunc)
 ```
 
-支持的 `Hook` 事件列表：
+`Domain` 域名对象事件回调注册方法：
 
-1. `ghttp.HookBeforeServe`
+```go
+func (d *Domain) BindHookHandler(pattern string, hook HookName, handler HandlerFunc)
+func (d *Domain) BindHookHandlerByMap(pattern string, hookMap map[HookName]HandlerFunc)
+```
 
-在进入/初始化服务对象之前，该事件是最常用的事件，特别是针对于权限控制、跨域请求等处理。
+`RouterGroup` 分组路由事件回调注册方法：
 
-2. `ghttp.HookAfterServe`
+```go
+func (g *RouterGroup) Hook(pattern string, hook HookName, handler HandlerFunc) *RouterGroup
+```
 
-在完成服务执行流程之后。
+:::note
+在 GoFrame v2 中，`hook` 参数的类型为强类型 `ghttp.HookName`（底层类型为 `string`），`BindHookHandlerByMap` 的参数类型为 `map[ghttp.HookName]ghttp.HandlerFunc`，且 `BindHookHandler` 与 `BindHookHandlerByMap` 均无返回值。
+:::
 
-3. `ghttp.HookBeforeOutput`
+### 支持的 `Hook` 事件列表
 
-向客户端输出返回内容之前。
+| 事件常量（`ghttp.HookName`） | 常量值 | 触发时机与典型用途 |
+| --- | --- | --- |
+| `ghttp.HookBeforeServe` | `"HOOK_BEFORE_SERVE"` | 在进入路由处理器或静态文件服务之前触发，最常用，适用于权限控制、鉴权拦截、参数预处理、跨域处理等 |
+| `ghttp.HookAfterServe` | `"HOOK_AFTER_SERVE"` | 在完成路由处理器或静态文件服务执行之后触发 |
+| `ghttp.HookBeforeOutput` | `"HOOK_BEFORE_OUTPUT"` | 在向客户端输出响应缓冲区内容之前触发，可用于统一改写响应内容或响应头 |
+| `ghttp.HookAfterOutput` | `"HOOK_AFTER_OUTPUT"` | 在向客户端输出响应内容之后触发，可用于审计日志、统计上报等 |
 
-4. `ghttp.HookAfterOutput`
-
-向客户端输出返回内容之后。
-
-
-具体调用时机请参考图例所示。
+具体调用时机请参考顶部流程图所示。
 
 ## 回调优先级
 
-由于事件的绑定也是使用的路由规则，因此它的优先级和 [路由管理-路由规则](../路由管理/路由管理-路由规则.md) 章节介绍的优先级是一样的。
+由于事件的绑定同样使用路由规则，因此它的匹配优先级与 [路由管理-路由规则](../路由管理/路由管理-路由规则.md) 章节介绍的优先级完全一致。
 
-但是事件调用时和路由注册调用时的机制不一样， **同一个路由规则下允许绑定多个事件回调方法**，该路由下的事件调用会 `按照优先级进行调用`，假如优先级相等的路由规则，将会按照事件注册的顺序进行调用。
+但事件调用时与普通路由注册的机制不同：**同一个路由规则下允许绑定多个事件回调方法**，匹配的事件回调会**按照路由优先级从高到低依次调用**；当多个回调的路由优先级相等时，则按照**事件注册的先后顺序**依次调用。
 
 ### 关于全局回调
 
-我们往往使用绑定 `/*` 这样的 `HOOK` 路由来实现全局的回调处理，这样是可以的。但是 `HOOK` 执行的优先是最低的，路由注册的越精确，优先级越高，越模糊的路由优先级越低， `/*` 就属于最模糊的路由。
+我们常使用绑定 `/*` 这样的 `HOOK` 路由来实现全局回调处理，这是完全可行的。需要注意的是，路由注册得越精确优先级越高，越模糊优先级越低，`/*` 属于最模糊的路由，因此其执行优先级最低。
 
-为降低不同的模块耦合性，所有的路由往往不是在同一个地方进行注册。例如用户模块注册的 `HOOK`( `/user/*`)，它将会被优先调用随后才可能是全局的 `HOOK`；如果仅仅依靠注册顺序来控制优先级，在模块多路由多的时候优先级便很难管理。
+为降低不同模块之间的耦合性，所有路由通常不会在同一个地方注册。例如用户模块注册的 `HOOK`（`/user/*`）会先于全局 `HOOK`（`/*`）被调用；若仅依靠注册顺序控制优先级，在模块和路由较多时将很难维护。
 
 ### 业务函数调用顺序
 
-建议 相同的业务(同一业务模块) 的多个处理函数(例如: A、B、C)放到同一个 `HOOK` 回调函数中进行处理，在注册的回调函数中自行管理业务处理函数的调用顺序(函数调用顺序: A-B-C)。
-
-虽然同样的需求，注册多个相同 `HOOK` 的回调函数也可以实现，功能上不会有问题，但从设计的角度来讲，内聚性降低了，不便于业务函数管理。
+建议将同一业务模块的多个处理函数（例如 `A`、`B`、`C`）放到同一个 `HOOK` 回调函数中统一编排调用顺序（`A -> B -> C`）。虽然注册多个相同 `HOOK` 的回调函数在功能上也能实现，但从工程设计角度会降低内聚性，不利于维护。
 
 ## `ExitHook` 方法
 
-当路由匹配到多个 `HOOK` 方法时，默认是按照路由匹配优先级顺序执行 `HOOK` 方法。当在 `HOOK` 方法中调用 `Request.ExitHook` 方法后，后续的 `HOOK` 方法将不会被继续执行，作用类似 `HOOK` 方法覆盖。
+当路由匹配到多个 `HOOK` 方法时，默认按照路由匹配优先级与注册顺序依次执行全部 `HOOK`。如果在某个 `HOOK` 方法中调用 `r.ExitHook()`，则当前事件的后续 `HOOK` 方法将不再继续执行（但正常的业务路由处理器仍会继续执行），起到类似 `HOOK` 覆盖的作用。
 
 ## 接口鉴权控制
 
-事件回调注册比较常见的应用是在对调用的接口进行鉴权控制/权限控制。该操作需要绑定 `ghttp.HookBeforeServe` 事件，在该事件中会对所有匹配的接口请求(例如绑定 `/*` 事件回调路由)服务执行前进行回调处理。当鉴权不通过时，需要调用 `r.ExitAll()` 方法退出后续的服务执行(包括后续的事件回调执行)。
+事件回调非常常见的应用场景是对接口进行统一鉴权或权限控制：绑定 `ghttp.HookBeforeServe` 事件（例如绑定 `/*` 或指定前缀），在服务执行前进行校验。当鉴权不通过时，需要调用 `r.ExitAll()` 方法彻底退出后续服务执行（包括后续的 `HOOK` 回调与业务路由处理器）。
 
-此外，在权限校验的事件回调函数中执行 `r.Redirect*` 方法，又没有调用 `r.ExitAll()` 方法退出业务执行，往往会产生 `http multiple response writeheader calls` 错误提示。因为 `r.Redirect*` 方法会往返回的header中写入 `Location` 头；而随后的业务服务接口往往会往header写入 `Content-Type`/ `Content-Length` 头，这两者有冲突造成的。
+此外，如果在权限校验的事件回调函数中执行了 `r.Redirect*` 方法，但没有调用 `r.ExitAll()` 退出业务执行，往往会产生 `http: superfluous response.WriteHeader call`（重复写入响应头）告警。因为 `r.Redirect*` 会往响应头写入 `Location` 并提交状态码，而随后的业务处理器又会尝试写入 `Content-Type` 或状态码，从而产生冲突。
 
 ## 中间件与事件回调
 
-中间件（ `Middleware`）与事件回调（ `HOOK`）是 `GoFrame` 框架的两大流程控制特性，两者都可用于控制请求流程，并且也都支持绑定特定的路由规则。但两者区别也是非常明显的。
+中间件（`Middleware`）与事件回调（`HOOK`）是 `GoFrame` 框架的两大流程控制特性，两者都可用于控制请求流程，并且都支持绑定路由规则，但区别非常明显：
 
-1. 首先，中间件侧重于应用级的流程控制，而事件回调侧重于服务级流程控制；也就是说中间件的作用域仅限于应用，而事件回调的“权限”更强大，属于 `Server` 级别，并可处理静态文件的请求回调。
-2. 其次，中间件设计采用了“洋葱”设计模型；而事件回调采用的是特定事件的钩子触发设计。
-3. 最后，中间件相对来说灵活性更高，也是比较推荐的流程控制方式；而事件回调比较简单，但灵活性较差。
+1. **作用域不同**：中间件侧重于应用/路由级流程控制，仅对匹配的业务路由生效；事件回调侧重于服务级流程控制，属于 `Server` 级别，同时可拦截静态文件请求。
+2. **执行模型不同**：中间件采用“洋葱模型”（通过 `r.Middleware.Next()` 在同一函数内包裹前置与后置逻辑）；事件回调采用特定生命周期节点的钩子触发模型。
+3. **灵活性不同**：中间件灵活性更高，大多数业务场景推荐优先使用中间件；事件回调结构更简单，适合服务级全局拦截或静态资源钩子场景。
 
 ### `Request.URL` 与 `Request.Router`
 
-`Request.Router` 是匹配到的路由对象，包含路由注册信息，一般来说开发者不会用到。 `Request.URL` 是底层请求的URL对象（继承自标准库 `http.Request`），包含请求的URL地址信息，特别是 `Request.URL.Path` 表示请求的URI地址。
+`Request.Router` 是匹配到的路由对象，包含路由注册信息，一般业务代码中较少直接使用。`Request.URL` 是底层请求的 URL 对象（继承自标准库 `http.Request`），包含请求的完整 URL 信息，特别是 `Request.URL.Path` 表示请求的 URI 路径。
 
-因此，假如在服务回调函数中使用的话， `Request.Router` 是有值的，因为只有匹配到了路由才会调用服务回调方法。但是在事件回调函数中，该对象可能为 `nil`（表示没有匹配到服务回调函数路由）。特别是在使用事件回调对请求接口鉴权的时候，应当使用 `Request.URL` 对象获取请求的URL信息，而不是 `Request.Router`。
+在普通业务路由处理器中，`Request.Router` 一定非空（只有匹配到路由才会执行处理器）；但在事件回调函数中，`Request.Router` 可能为 `nil`（例如请求未匹配到任何业务路由或访问静态文件时）。因此，在事件回调中进行接口鉴权或路径判断时，**应当使用 `r.URL.Path` 获取请求路径，而不是依赖 `r.Router`**。
 
 ## 静态文件事件
+
 :::tip
-如果仅仅是提供API接口服务（包括前置静态文件服务代理如 `nginx`），不涉及到静态文件服务，那么可以忽略该小节。
+如果服务仅提供 API 接口（静态文件由前置代理如 `nginx` 处理），不开启 `GoFrame` 内置静态文件服务，可忽略本小节。
 :::
-需要注意的是，事件回调同样能够匹配到符合路由规则的静态文件访问（ [静态文件](静态文件服务.md) 特性在 `gf` 框架中是默认关闭的，我们可以使用 `WebServer` 相关配置来手动开启，具体查看 [服务配置](../服务配置/服务配置.md) 章节）。
 
-例如，我们注册了一个 `/*` 的全局匹配事件回调路由，那么 `/static/js/index.js` 或者 `/upload/images/thumb.jpg` 等等静态文件访问也会被匹配到，会进入到注册的事件回调函数中进行处理。
+需要注意的是，事件回调同样能够匹配到符合路由规则的静态文件访问（[静态文件服务](静态文件服务.md) 特性在 `GoFrame` 中默认关闭，可通过 `Server` 配置手动开启，详见 [服务配置](../服务配置/服务配置.md) 章节）。
 
-我们可以在事件回调函数中使用 `Request.IsFileRequest()` 方法来判断该请求是否是静态文件请求，如果业务逻辑不需要静态文件的请求事件回调，那么在事件回调函数中直接忽略即可，以便进行选择性地处理。
+例如，注册了一个 `/*` 全局事件回调路由时，`/static/js/index.js` 或 `/upload/images/thumb.jpg` 等静态文件访问也会触发该事件回调。
+
+可以在事件回调函数中通过 `r.IsFileRequest()` 判断当前请求是否为静态文件请求；如果业务逻辑不需要对静态文件执行拦截，直接 `return` 忽略即可。
 
 ## 事件回调示例
 
@@ -106,31 +112,30 @@ func (d *Domain) BindHookHandlerByMap(pattern string, hookmap map[string]Handler
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
-    "github.com/gogf/gf/v2/os/glog"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/os/glog"
 )
 
 func main() {
-    // 基本事件回调使用
-    p := "/:name/info/{uid}"
-    s := g.Server()
-    s.BindHookHandlerByMap(p, map[string]ghttp.HandlerFunc{
-        ghttp.HookBeforeServe:  func(r *ghttp.Request) { glog.Println(ghttp.HookBeforeServe) },
-        ghttp.HookAfterServe:   func(r *ghttp.Request) { glog.Println(ghttp.HookAfterServe) },
-        ghttp.HookBeforeOutput: func(r *ghttp.Request) { glog.Println(ghttp.HookBeforeOutput) },
-        ghttp.HookAfterOutput:  func(r *ghttp.Request) { glog.Println(ghttp.HookAfterOutput) },
-    })
-    s.BindHandler(p, func(r *ghttp.Request) {
-        r.Response.Write("用户:", r.Get("name"), ", uid:", r.Get("uid"))
-    })
-    s.SetPort(8199)
-    s.Run()
+	// 基本事件回调使用
+	p := "/:name/info/{uid}"
+	s := g.Server()
+	s.BindHookHandlerByMap(p, map[ghttp.HookName]ghttp.HandlerFunc{
+		ghttp.HookBeforeServe:  func(r *ghttp.Request) { glog.Print(r.Context(), ghttp.HookBeforeServe) },
+		ghttp.HookAfterServe:   func(r *ghttp.Request) { glog.Print(r.Context(), ghttp.HookAfterServe) },
+		ghttp.HookBeforeOutput: func(r *ghttp.Request) { glog.Print(r.Context(), ghttp.HookBeforeOutput) },
+		ghttp.HookAfterOutput:  func(r *ghttp.Request) { glog.Print(r.Context(), ghttp.HookAfterOutput) },
+	})
+	s.BindHandler(p, func(r *ghttp.Request) {
+		r.Response.Write("用户:", r.Get("name"), ", uid:", r.Get("uid"))
+	})
+	s.SetPort(8199)
+	s.Run()
 }
-
 ```
 
-当访问 [http://127.0.0.1:8199/john/info/10000](http://127.0.0.1:8199/john/info/10000) 时，运行WebServer进程的终端将会按照事件的执行流程打印出对应的事件名称。
+当访问 [http://127.0.0.1:8199/john/info/10000](http://127.0.0.1:8199/john/info/10000) 时，运行 `WebServer` 的终端会按照生命周期顺序依次打印出 4 个事件名称（`HOOK_BEFORE_SERVE` -> `HOOK_AFTER_SERVE` -> `HOOK_BEFORE_OUTPUT` -> `HOOK_AFTER_OUTPUT`）。
 
 ### 示例2，相同事件注册
 
@@ -138,53 +143,55 @@ func main() {
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
-// 优先调用的HOOK
+// 优先调用的 HOOK
 func beforeServeHook1(r *ghttp.Request) {
-    r.SetParam("name", "GoFrame")
-    r.Response.Writeln("set name")
+	r.SetParam("name", "GoFrame")
+	r.Response.Writeln("set name")
 }
 
-// 随后调用的HOOK
+// 随后调用的 HOOK
 func beforeServeHook2(r *ghttp.Request) {
-    r.SetParam("site", "https://goframe.org")
-    r.Response.Writeln("set site")
+	r.SetParam("site", "https://goframe.org")
+	r.Response.Writeln("set site")
 }
 
-// 允许对同一个路由同一个事件注册多个回调函数，按照注册顺序进行优先级调用。
-// 为便于在路由表中对比查看优先级，这里讲HOOK回调函数单独定义为了两个函数。
+// 允许对同一个路由同一个事件注册多个回调函数，按照注册顺序依次调用。
 func main() {
-    s := g.Server()
-    s.BindHandler("/", func(r *ghttp.Request) {
-        r.Response.Writeln(r.Get("name"))
-        r.Response.Writeln(r.Get("site"))
-    })
-    s.BindHookHandler("/", ghttp.HookBeforeServe, beforeServeHook1)
-    s.BindHookHandler("/", ghttp.HookBeforeServe, beforeServeHook2)
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.BindHandler("/", func(r *ghttp.Request) {
+		r.Response.Writeln(r.Get("name"))
+		r.Response.Writeln(r.Get("site"))
+	})
+	s.BindHookHandler("/", ghttp.HookBeforeServe, beforeServeHook1)
+	s.BindHookHandler("/", ghttp.HookBeforeServe, beforeServeHook2)
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-执行后，终端输出的路由表信息如下：
+启动后，终端输出的路由表信息如下：
 
 ```text
-SERVER | ADDRESS | DOMAIN  | METHOD | P | ROUTE |        HANDLER        |    MIDDLEWARE
-|---------|---------|---------|--------|---|-------|-----------------------|-------------------|
-  default |  :8199  | default | ALL    | 1 | /     | main.main.func1       |
-|---------|---------|---------|--------|---|-------|-----------------------|-------------------|
-  default |  :8199  | default | ALL    | 2 | /     | main.beforeServeHook1 | HOOK_BEFORE_SERVE
-|---------|---------|---------|--------|---|-------|-----------------------|-------------------|
-  default |  :8199  | default | ALL    | 1 | /     | main.beforeServeHook2 | HOOK_BEFORE_SERVE
-|---------|---------|---------|--------|---|-------|-----------------------|-------------------|
+----------|--------|-------|-----------------------|--------------------
+| ADDRESS | METHOD | ROUTE |        HANDLER        |    MIDDLEWARE     |
+----------|--------|-------|-----------------------|--------------------
+| :8199   | ALL    | /     | main.main.func1       |                   |
+----------|--------|-------|-----------------------|--------------------
+| :8199   | ALL    | /     | main.beforeServeHook2 | HOOK_BEFORE_SERVE |
+----------|--------|-------|-----------------------|--------------------
 ```
+
+:::note
+在 GoFrame v2 中，当仅使用默认 `Server` 与默认 `Domain` 时，启动路由表会自动精简为 `ADDRESS`、`METHOD`、`ROUTE`、`HANDLER`、`MIDDLEWARE` 5 列；同时 `GetRoutes()` 会按 `Method|Route|Domain|Type` 去重展示，因此同一路由下的多个同类 `HOOK` 在路由表中仅显示一条记录，但**实际请求处理时所有注册的 `HOOK` 仍会按注册顺序全部执行**。
+:::
 
 手动访问 [http://127.0.0.1:8199/](http://127.0.0.1:8199/) 后，页面输出内容为：
 
-```
+```text
 set name
 set site
 GoFrame
@@ -197,42 +204,43 @@ https://goframe.org
 package main
 
 import (
-    "fmt"
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"fmt"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := g.Server()
-    // 多事件回调示例，事件1
-    pattern1 := "/:name/info"
-    s.BindHookHandlerByMap(pattern1, map[string]ghttp.HandlerFunc{
-        ghttp.HookBeforeServe: func(r *ghttp.Request) {
-            r.SetParam("uid", 1000)
-        },
-    })
-    s.BindHandler(pattern1, func(r *ghttp.Request) {
-        r.Response.Write("用户:", r.Get("name"), ", uid:", r.Get("uid"))
-    })
+	s := g.Server()
+	// 多事件回调示例，事件1
+	pattern1 := "/:name/info"
+	s.BindHookHandlerByMap(pattern1, map[ghttp.HookName]ghttp.HandlerFunc{
+		ghttp.HookBeforeServe: func(r *ghttp.Request) {
+			r.SetParam("uid", 1000)
+		},
+	})
+	s.BindHandler(pattern1, func(r *ghttp.Request) {
+		r.Response.Write("用户:", r.Get("name"), ", uid:", r.Get("uid"))
+	})
 
-    // 多事件回调示例，事件2
-    pattern2 := "/{object}/list/{page}.java"
-    s.BindHookHandlerByMap(pattern2, map[string]ghttp.HandlerFunc{
-        ghttp.HookBeforeOutput: func(r *ghttp.Request) {
-            r.Response.SetBuffer([]byte(
-                fmt.Sprintf("通过事件修改输出内容, object:%s, page:%s", r.Get("object"), r.GetRouterString("page"))),
-            )
-        },
-    })
-    s.BindHandler(pattern2, func(r *ghttp.Request) {
-        r.Response.Write(r.Router.Uri)
-    })
-    s.SetPort(8199)
-    s.Run()
+	// 多事件回调示例，事件2
+	pattern2 := "/{object}/list/{page}.java"
+	s.BindHookHandlerByMap(pattern2, map[ghttp.HookName]ghttp.HandlerFunc{
+		ghttp.HookBeforeOutput: func(r *ghttp.Request) {
+			r.Response.SetBuffer([]byte(
+				fmt.Sprintf("通过事件修改输出内容, object:%s, page:%s", r.Get("object"), r.GetRouter("page").String()),
+			))
+		},
+	})
+	s.BindHandler(pattern2, func(r *ghttp.Request) {
+		r.Response.Write(r.Router.Uri)
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-通过事件1设置了访问 `/:name/info` 路由规则时的GET参数；通过事件2，改变了当访问的路径匹配路由 `/{object}/list/{page}.java` 时的输出结果。执行之后，访问以下URL查看效果：
+通过事件 1 在访问 `/:name/info` 路由时注入了自定义请求参数 `uid`；通过事件 2 改写了匹配路由 `/{object}/list/{page}.java` 时的最终输出缓冲区内容。运行后，可访问以下 URL 查看效果：
 
 - [http://127.0.0.1:8199/user/info](http://127.0.0.1:8199/user/info)
 - [http://127.0.0.1:8199/user/list/1.java](http://127.0.0.1:8199/user/list/1.java)
@@ -244,78 +252,78 @@ func main() {
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := g.Server()
-    s.BindHandler("/priority/show", func(r *ghttp.Request) {
-        r.Response.Writeln("priority service")
-    })
+	s := g.Server()
+	s.BindHandler("/priority/show", func(r *ghttp.Request) {
+		r.Response.Writeln("priority service")
+	})
 
-    s.BindHookHandlerByMap("/priority/:name", map[string]ghttp.HandlerFunc{
-        ghttp.HookBeforeServe: func(r *ghttp.Request) {
-            r.Response.Writeln("/priority/:name")
-        },
-    })
-    s.BindHookHandlerByMap("/priority/*any", map[string]ghttp.HandlerFunc{
-        ghttp.HookBeforeServe: func(r *ghttp.Request) {
-            r.Response.Writeln("/priority/*any")
-        },
-    })
-    s.BindHookHandlerByMap("/priority/show", map[string]ghttp.HandlerFunc{
-        ghttp.HookBeforeServe: func(r *ghttp.Request) {
-            r.Response.Writeln("/priority/show")
-        },
-    })
-    s.SetPort(8199)
-    s.Run()
+	s.BindHookHandlerByMap("/priority/:name", map[ghttp.HookName]ghttp.HandlerFunc{
+		ghttp.HookBeforeServe: func(r *ghttp.Request) {
+			r.Response.Writeln("/priority/:name")
+		},
+	})
+	s.BindHookHandlerByMap("/priority/*any", map[ghttp.HookName]ghttp.HandlerFunc{
+		ghttp.HookBeforeServe: func(r *ghttp.Request) {
+			r.Response.Writeln("/priority/*any")
+		},
+	})
+	s.BindHookHandlerByMap("/priority/show", map[ghttp.HookName]ghttp.HandlerFunc{
+		ghttp.HookBeforeServe: func(r *ghttp.Request) {
+			r.Response.Writeln("/priority/show")
+		},
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-在这个示例中，我们往注册了3个路由规则的事件回调，并且都能够匹配到路由注册的地址 `/priority/show`，这样我们便可以通过访问这个地址来看看路由执行的顺序是怎么样的。
+在这个示例中，我们注册了 3 个均可匹配 `/priority/show` 的事件回调，用来观察不同路由规则之间的优先级执行顺序。
 
-执行后我们访问 [http://127.0.0.1:8199/priority/show](http://127.0.0.1:8199/priority/show) ，随后我们看到页面输出以下信息：
+运行后访问 [http://127.0.0.1:8199/priority/show](http://127.0.0.1:8199/priority/show) ，页面按精确度从高到低依次输出：
 
-```
+```text
 /priority/show
 /priority/:name
 /priority/*any
 priority service
 ```
 
-### 示例5，允许跨域请求
+### 示例5，分组路由 `Hook` 允许跨域请求
 
-在 [路由管理-中间件/拦截器](../%E8%B7%AF%E7%94%B1%E7%AE%A1%E7%90%86/%E8%B7%AF%E7%94%B1%E7%AE%A1%E7%90%86-%E4%B8%AD%E9%97%B4%E4%BB%B6%E6%8B%A6%E6%88%AA%E5%99%A8/%E4%B8%AD%E9%97%B4%E4%BB%B6%E6%8B%A6%E6%88%AA%E5%99%A8-%E5%9F%BA%E6%9C%AC%E4%BB%8B%E7%BB%8D.md) 和 [CORS跨域处理](CORS跨域处理.md) 章节也有介绍跨域处理的示例，大多数情况下，我们使用中间件来处理跨域请求的实现居多。
+在 [路由管理-中间件/拦截器](../%E8%B7%AF%E7%94%B1%E7%AE%A1%E7%90%86/%E8%B7%AF%E7%94%B1%E7%AE%A1%E7%90%86-%E4%B8%AD%E9%97%B4%E4%BB%B6%E6%8B%A6%E6%88%AA%E5%99%A8/%E4%B8%AD%E9%97%B4%E4%BB%B6%E6%8B%A6%E6%88%AA%E5%99%A8-%E5%9F%BA%E6%9C%AC%E4%BB%8B%E7%BB%8D.md) 和 [CORS跨域处理](CORS跨域处理.md) 章节中已介绍使用内置中间件 `ghttp.MiddlewareCORS` 处理跨域（推荐方式）。
 
-`HOOK` 和中间件都能实现跨域请求处理，我们这里使用HOOK来实现简单的跨域处理。 首先我们来看一个简单的接口示例：
+`HOOK` 同样可以实现跨域处理，下面通过 `RouterGroup.Hook` 演示。先看一个未启用跨域的接口：
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func Order(r *ghttp.Request) {
-    r.Response.Write("GET")
+	r.Response.Write("GET")
 }
 
 func main() {
-    s := g.Server()
-    s.Group("/api.v1", func(group *ghttp.RouterGroup) {
-        group.GET("/order", Order)
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.Group("/api.v1", func(group *ghttp.RouterGroup) {
+		group.GET("/order", Order)
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-接口地址是 [http://localhost:8199/api.v1/order](http://localhost:8199/api.v1/order) ，当然这个接口是不允许跨域的。我们打开一个不同的域名，例如：百度首页(正好用了 `jQuery`，方便调试)，然后按 `F12` 打开开发者面板，在 `console` 下执行以下 `AJAX` 请求：
+接口地址是 [http://localhost:8199/api.v1/order](http://localhost:8199/api.v1/order) ，默认不允许跨域。我们在不同源页面的浏览器开发者工具 `Console` 中执行 `AJAX` 请求：
 
-```
+```javascript
 $.get("http://localhost:8199/api.v1/order", function(result){
     console.log(result)
 });
@@ -325,35 +333,35 @@ $.get("http://localhost:8199/api.v1/order", function(result){
 
 ![](/markdown/a6db04d4319bfebb80ff75d5d0f64e6a.png)
 
-返回了不允许跨域的错误，接着我们修改一下测试代码，如下：
+返回了不允许跨域的错误。接着通过 `group.Hook` 绑定 `ghttp.HookBeforeServe` 事件：
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func Order(r *ghttp.Request) {
-    r.Response.Write("GET")
+	r.Response.Write("GET")
 }
 
 func main() {
-    s := g.Server()
-    s.Group("/api.v1", func(group *ghttp.RouterGroup) {
-        group.Hook("/*any", ghttp.HookBeforeServe, func(r *ghttp.Request) {
-            r.Response.CORSDefault()
-        })
-        group.GET("/order", Order)
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.Group("/api.v1", func(group *ghttp.RouterGroup) {
+		group.Hook("/*any", ghttp.HookBeforeServe, func(r *ghttp.Request) {
+			r.Response.CORSDefault()
+		})
+		group.GET("/order", Order)
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-我们增加了针对于路由 `/api.v1/*any` 的绑定事件 `ghttp.HookBeforeServe`，该事件将会在所有服务执行之前调用，该事件的回调方法中，我们通过调用 `CORSDefault` 方法使用默认的跨域设置允许跨域请求。该绑定的事件路由规则使用了模糊匹配规则，表示所有 `/api.v1` 开头的接口地址都允许跨域请求。
+这里为 `/api.v1/*any` 绑定了 `ghttp.HookBeforeServe` 事件回调，在所有 `/api.v1` 下的服务执行之前调用 `r.Response.CORSDefault()` 允许跨域请求。
 
-返回刚才的百度首页，再次执行请求 `AJAX` 请求，这次便成功了：
+再次在浏览器控制台执行 `AJAX` 请求，这次便成功了：
 
 ![](/markdown/60e832386a9f7ae79a1022d33cb58db6.png)

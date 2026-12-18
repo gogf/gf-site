@@ -3,67 +3,85 @@ slug: '/docs/web/response-redirect'
 title: 'Response - Redirect'
 sidebar_position: 2
 hide_title: true
-keywords: [GoFrame, GoFrame Framework, Data Return, Page Redirect, RedirectTo, RedirectBack, Location Header, Web Redirection, HTTP Address, Referer Header]
-description: "Using RedirectTo and RedirectBack methods in the GoFrame framework to implement page redirect functions. It realizes page-to-page redirection through Location Header, including redirecting to a specified address and returning to the previous page. This example demonstrates how to set up page redirection in a local service to help developers understand HTTP address handling and the application of the Referer Header."
+keywords: [GoFrame, GoFrame Framework, Response Output, Page Redirect, RedirectTo, RedirectBack, Location Header, HTTP Redirection, Status 302, Status 301, Referer Header, ghttp.Response, Exit, HTTP URL, StatusFound]
+description: "A practical guide to HTTP redirection in GoFrame using ghttp.Response's RedirectTo and RedirectBack methods. Explains how the Location and Referer headers work, the optional status code parameter (defaulting to 302 / http.StatusFound), and the automatic r.Request.Exit() behavior that immediately stops handler execution, with runnable examples."
 ---
 
-We can achieve page-to-page redirection through `RedirectTo/RedirectBack`, which is implemented via `Location Header`. Relevant methods:
+## Related Methods
+
+You can redirect clients between pages using `RedirectTo` and `RedirectBack`, which work via the `Location` response header (`ghttp.HeaderLocation`). Related methods:
 
 ```go
-func (r *Response) RedirectBack(code ...int)
 func (r *Response) RedirectTo(location string, code ...int)
+func (r *Response) RedirectBack(code ...int)
 ```
+
+Parameters and behavior:
+
+1. **Optional `code` parameter**: Specifies the HTTP redirect status code, defaulting to `302` (`http.StatusFound`, temporary redirect). You may explicitly pass `301` (`http.StatusMovedPermanently`), `303` (`http.StatusSeeOther`), `307` (`http.StatusTemporaryRedirect`), or `308` (`http.StatusPermanentRedirect`) as needed.
+2. **Automatic handler exit**: After setting the `Location` header and status code, both `RedirectTo` and `RedirectBack` internally call `r.Request.Exit()` to terminate the current route handler immediately, so subsequent statements in the handler will not execute.
 
 ## `RedirectTo`
 
-`RedirectTo` is used to guide the client to a specified address, which can be a relative path of a local service or a complete `HTTP` address. Usage example:
+`RedirectTo` guides the client to a target address, which can be a relative path on the local server or a full `HTTP`/`HTTPS` URL. Example:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"net/http"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := g.Server()
-    s.BindHandler("/", func(r *ghttp.Request) {
-        r.Response.RedirectTo("/login")
-    })
-    s.BindHandler("/login", func(r *ghttp.Request) {
-        r.Response.Writeln("Login First")
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.BindHandler("/", func(r *ghttp.Request) {
+		// Uses 302 by default and calls r.Exit() automatically
+		r.Response.RedirectTo("/login")
+	})
+	s.BindHandler("/permanent", func(r *ghttp.Request) {
+		// Specify a 301 permanent redirect status code
+		r.Response.RedirectTo("https://goframe.org", http.StatusMovedPermanently)
+	})
+	s.BindHandler("/login", func(r *ghttp.Request) {
+		r.Response.Writeln("Login First")
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-After running, we access [http://127.0.0.1:8199/](http://127.0.0.1:8199/) through the browser and you will find that the browser immediately redirects to the page [http://127.0.0.1:8199/login](http://127.0.0.1:8199/login).
+After running, visit [http://127.0.0.1:8199/](http://127.0.0.1:8199/) in a browser and it will immediately redirect to [http://127.0.0.1:8199/login](http://127.0.0.1:8199/login).
 
 ## `RedirectBack`
 
-`RedirectBack` is used to guide the client back to the previous page address, which is obtained through the `Referer Header`. Usually, browser clients will pass this Header. Usage example:
+`RedirectBack` redirects the client back to the previous page, implemented internally as `r.Response.RedirectTo(r.Request.GetReferer(), code...)`. The previous page URL is read from the `Referer` request header (normally sent by browsers when navigating from a link). Example:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := g.Server()
-    s.BindHandler("/page", func(r *ghttp.Request) {
-        r.Response.Writeln(`<a href="/back">back</a>`)
-    })
-    s.BindHandler("/back", func(r *ghttp.Request) {
-        r.Response.RedirectBack()
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.BindHandler("/page", func(r *ghttp.Request) {
+		r.Response.Writeln(`<a href="/back">back</a>`)
+	})
+	s.BindHandler("/back", func(r *ghttp.Request) {
+		r.Response.RedirectBack()
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-After running, we access [http://127.0.0.1:8199/page](http://127.0.0.1:8199/page) through the browser and click the `back` link on the page. You can observe that after clicking, the page redirects back.
+After running, visit [http://127.0.0.1:8199/page](http://127.0.0.1:8199/page) in a browser and click the `back` link—the browser immediately redirects back to `/page`.
+
+:::tip
+If a client visits `/back` directly or a privacy policy strips the `Referer` header, `r.GetReferer()` returns an empty string. In production, consider checking `r.GetReferer()` and falling back to `r.Response.RedirectTo("/")` when it is empty.
+:::

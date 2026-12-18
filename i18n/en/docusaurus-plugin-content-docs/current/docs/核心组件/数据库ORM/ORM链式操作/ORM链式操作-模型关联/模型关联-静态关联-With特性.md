@@ -3,15 +3,15 @@ slug: '/docs/core/gdb-chaining-relation-with'
 title: 'Model Association - With'
 sidebar_position: 1
 hide_title: true
-keywords: [GoFrame, With Feature, ORM, Model Association, Data Query, Transaction Operation, Data Structure, Go Language, Database, SQL]
-description: "The With feature in the GoFrame framework demonstrates how to achieve model association and data queries through examples. It introduces data structure definition, transaction operations, data writing and querying, helping developers better understand and use the GoFrame framework for efficient development."
+keywords: [GoFrame, GoFrame Framework, With Feature, WithAll, ORM, gdb, Model Association, Static Association, Batch Chunking, chunk, Recursive Association, TableName, gmeta, Data Query, Transaction, Multi-field Sorting, unscoped]
+description: "Comprehensive guide to GoFrame ORM's With/WithAll static model association feature, covering table and struct definitions, transactional inserts, single and list association queries, where/multi-field order/unscoped/chunk sub-tags, per-layer batched nested queries, TableName() custom table resolution, and DB.With/TX.With entry points."
 ---
 
 ## 1. Design Background
 
-Everyone knows that usability and maintainability have always been the focus of `goframe`, and it's also a significant difference between `goframe` and other frameworks and components. `goframe` does not adopt other common `ORM` model association designs like `BelongsTo`, `HasOne`, `HasMany`, `ManyToMany`, which are cumbersome to maintain due to foreign key constraints, additional tag annotations, etc., imposing a certain cognitive load on developers. Therefore, the framework is inclined not to inject overly complex tag content, associated attributes, or methods into model structures and consistently tries to simplify the design with the goal of making model association queries as understandable and easy to use as possible. Before learning more about the `With` feature, it is recommended to first understand [Model Association - ScanList](模型关联-动态关联-ScanList.md).
+Usability and maintainability have always been central goals of `GoFrame`, setting it apart from many other frameworks and libraries. `GoFrame` does not adopt traditional `ORM` association patterns such as `BelongsTo`, `HasOne`, `HasMany`, and `ManyToMany`, which often require verbose foreign-key annotations and heavy boilerplate that increase cognitive load. Instead, `GoFrame` minimizes invasive tags and methods on model structs so that association queries stay clear and easy to maintain. Before diving into `With`, it is recommended to read [Model Association - ScanList](模型关联-动态关联-ScanList.md).
 
-Through a series of project practices, we found that although `ScanList` maintains model associations from a runtime business logic perspective, this association maintenance is not as straightforward as expected. Therefore, we continue to improve and introduce the `With` model association feature, which can easily maintain the association relationships through models. Of course, this feature is still dedicated to enhancing the usability and maintainability of the overall framework, and it can be seen as a combination and improvement of `ScanList` and model association maintenance.
+In real-world projects, we found that while `ScanList` keeps association logic explicit at runtime, writing repetitive binding code for many associations can still be tedious. To simplify this further, `GoFrame` introduced the `With` feature, allowing lightweight declarative model associations directly on struct fields while building on top of `ScanList`.
 
 :::warning
 The `With` feature is currently experimental.
@@ -19,113 +19,119 @@ The `With` feature is currently experimental.
 
 ## 2. An Example
 
-Let's start with a simple example to help better understand the `With` feature, which is an improved version of the same example from the previous `ScanList` section.
+Let's walk through an example based on the same domain as the `ScanList` chapter to illustrate how `With` works.
 
-### 1. Data Structure
+### 1. Table Structure
 
 ```sql
 # User Table
 CREATE TABLE `user` (
-  id int(10) unsigned NOT NULL AUTO_INCREMENT,
-  name varchar(45) NOT NULL,
-  PRIMARY KEY (id)
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(45) NOT NULL,
+  PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 # User Detail
 CREATE TABLE `user_detail` (
-  uid  int(10) unsigned NOT NULL AUTO_INCREMENT,
-  address varchar(45) NOT NULL,
-  PRIMARY KEY (uid)
+  `uid` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `address` varchar(45) NOT NULL,
+  PRIMARY KEY (`uid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 # User Scores
 CREATE TABLE `user_scores` (
-  id int(10) unsigned NOT NULL AUTO_INCREMENT,
-  uid int(10) unsigned NOT NULL,
-  score int(10) unsigned NOT NULL,
-  PRIMARY KEY (id)
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `uid` int(10) unsigned NOT NULL,
+  `score` int(10) unsigned NOT NULL,
+  PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
 
-### 2. Data Structure
+### 2. Data Model
 
-Based on the table definitions, we can tell:
+From the table definitions:
 
-1. The user table and user details have a `1:1` relationship.
-2. The user table and user scores have a `1:N` relationship.
-3. We did not demonstrate a `N:N` relationship here because, compared to a `1:N` query, it's just an additional association or one more query, and the final processing method is similar to `1:N`.
+1. `user` and `user_detail` have a `1:1` relationship.
+2. `user` and `user_scores` have a `1:N` relationship.
+3. `N:N` relationships are omitted here because they simply involve one additional association or query and are handled in the same way as `1:N`.
 
-The `Golang` model can be defined as follows:
+The `Go` models can be defined as follows:
 
 ```go
 // User Detail
 type UserDetail struct {
-    g.Meta `orm:"table:user_detail"`
-    Uid        int    `json:"uid"`
-    Address    string `json:"address"`
+	g.Meta  `orm:"table:user_detail"`
+	Uid     int    `json:"uid"`
+	Address string `json:"address"`
 }
+
 // User Scores
 type UserScores struct {
-    g.Meta `orm:"table:user_scores"`
-    Id         int `json:"id"`
-    Uid        int `json:"uid"`
-    Score      int `json:"score"`
+	g.Meta `orm:"table:user_scores"`
+	Id     int `json:"id"`
+	Uid    int `json:"uid"`
+	Score  int `json:"score"`
 }
+
 // User Information
 type User struct {
-    g.Meta `orm:"table:user"`
-    Id         int           `json:"id"`
-    Name       string        `json:"name"`
-    UserDetail *UserDetail   `orm:"with:uid=id"`
-    UserScores []*UserScores `orm:"with:uid=id"`
+	g.Meta     `orm:"table:user"`
+	Id         int           `json:"id"`
+	Name       string        `json:"name"`
+	UserDetail *UserDetail   `orm:"with:uid=id"`
+	UserScores []*UserScores `orm:"with:uid=id"`
 }
 ```
 
 ### 3. Data Insertion
 
-To simplify the example, we create `5` user records, using transactional operations:
+To keep the example simple, we create `5` users inside a transaction:
 
-- User information, `id` ranges from `1-5`, `name` ranges from `name_1` to `name_5`.
-- Simultaneously create `5` user detail records, where `address` data ranges from `address_1` to `address_5`.
-- Each user has `5` score entries, scoring `1-5`.
+- `5` users with `id` `1-5` and `name` from `name_1` to `name_5`.
+- `5` user detail records with `address` from `address_1` to `address_5`.
+- `5` score records per user with `score` `1-5`.
+
+:::tip
+Inside a `g.DB().Transaction` callback, always execute queries via `tx.Model(...)` (or pass the transaction context via `g.Model(...).Ctx(ctx)`), otherwise the writes will not participate in the transaction.
+:::
 
 ```go
-g.DB().Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
-    for i := 1; i <= 5; i++ {
-        // User.
-        user := User{
-            Name: fmt.Sprintf(`name_%d`, i),
-        }
-        lastInsertId, err := g.Model(user).Data(user).OmitEmpty().InsertAndGetId()
-        if err != nil {
-            return err
-        }
-        // Detail.
-        userDetail := UserDetail{
-            Uid:     int(lastInsertId),
-            Address: fmt.Sprintf(`address_%d`, lastInsertId),
-        }
-        _, err = g.Model(userDetail).Data(userDetail).OmitEmpty().Insert()
-        if err != nil {
-            return err
-        }
-        // Scores.
-        for j := 1; j <= 5; j++ {
-            userScore := UserScores{
-                Uid:   int(lastInsertId),
-                Score: j,
-            }
-            _, err = g.Model(userScore).Data(userScore).OmitEmpty().Insert()
-            if err != nil {
-                return err
-            }
-        }
-    }
-    return nil
+err := g.DB().Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
+	for i := 1; i <= 5; i++ {
+		// User.
+		user := User{
+			Name: fmt.Sprintf(`name_%d`, i),
+		}
+		lastInsertId, err := tx.Model(user).Data(user).OmitEmpty().InsertAndGetId()
+		if err != nil {
+			return err
+		}
+		// Detail.
+		userDetail := UserDetail{
+			Uid:     int(lastInsertId),
+			Address: fmt.Sprintf(`address_%d`, lastInsertId),
+		}
+		_, err = tx.Model(userDetail).Data(userDetail).OmitEmpty().Insert()
+		if err != nil {
+			return err
+		}
+		// Scores.
+		for j := 1; j <= 5; j++ {
+			userScore := UserScores{
+				Uid:   int(lastInsertId),
+				Score: j,
+			}
+			_, err = tx.Model(userScore).Data(userScore).OmitEmpty().Insert()
+			if err != nil {
+				return err
+			}
+		}
+	}
+	return nil
 })
 ```
 
-After execution, the database data is as follows:
+After execution, the database contains:
 
 ```text
 mysql> show tables;
@@ -134,7 +140,7 @@ mysql> show tables;
 +----------------+
 | user           |
 | user_detail    |
-| user_score     |
+| user_scores    |
 +----------------+
 3 rows in set (0.01 sec)
 
@@ -162,7 +168,7 @@ mysql> select * from `user_detail`;
 +-----+-----------+
 5 rows in set (0.00 sec)
 
-mysql> select * from `user_score`;
+mysql> select * from `user_scores`;
 +----+-----+-------+
 | id | uid | score |
 +----+-----+-------+
@@ -197,49 +203,51 @@ mysql> select * from `user_score`;
 
 ### 4. Data Query
 
-With the new `With` feature, data querying is quite straightforward. For example, to query one record:
+Querying a single record together with all associated models is concise with `WithAll`:
 
 ```go
-// Redefine it to avoid scrolling
+// Shown again for convenient reference
 // User Detail
 type UserDetail struct {
-    g.Meta `orm:"table:user_detail"`
-    Uid        int    `json:"uid"`
-    Address    string `json:"address"`
+	g.Meta  `orm:"table:user_detail"`
+	Uid     int    `json:"uid"`
+	Address string `json:"address"`
 }
+
 // User Scores
 type UserScores struct {
-    g.Meta `orm:"table:user_scores"`
-    Id         int `json:"id"`
-    Uid        int `json:"uid"`
-    Score      int `json:"score"`
+	g.Meta `orm:"table:user_scores"`
+	Id     int `json:"id"`
+	Uid    int `json:"uid"`
+	Score  int `json:"score"`
 }
+
 // User Information
 type User struct {
-    g.Meta `orm:"table:user"`
-    Id         int           `json:"id"`
-    Name       string        `json:"name"`
-    UserDetail *UserDetail   `orm:"with:uid=id"`
-    UserScores []*UserScores `orm:"with:uid=id"`
+	g.Meta     `orm:"table:user"`
+	Id         int           `json:"id"`
+	Name       string        `json:"name"`
+	UserDetail *UserDetail   `orm:"with:uid=id"`
+	UserScores []*UserScores `orm:"with:uid=id"`
 }
 
 var user *User
-// WithAll will query fields with with tags, in this example, it will query tables corresponding to the UserDetail and UserScores structures
-g.Model(tableUser).WithAll().Where("id", 3).Scan(&user)
+// WithAll queries all fields tagged with "with", loading both UserDetail and UserScores tables
+err := g.Model(User{}).WithAll().Where("id", 3).Scan(&user)
 ```
 
-The above statement will query information for a user with ID `3`, including user information, user details, and user score information. The above statement will automatically execute the following `SQL` statements in the database:
+This retrieves user `3` along with their detail and score records by executing the following `SQL` statements automatically:
 
 ```text
 2021-05-02 22:29:52.634 [DEBU] [  2 ms] [default] SHOW FULL COLUMNS FROM `user`
 2021-05-02 22:29:52.635 [DEBU] [  1 ms] [default] SELECT * FROM `user` WHERE `id`=3 LIMIT 1
 2021-05-02 22:29:52.636 [DEBU] [  1 ms] [default] SHOW FULL COLUMNS FROM `user_detail`
 2021-05-02 22:29:52.637 [DEBU] [  1 ms] [default] SELECT `uid`,`address` FROM `user_detail` WHERE `uid`=3 LIMIT 1
-2021-05-02 22:29:52.643 [DEBU] [  6 ms] [default] SHOW FULL COLUMNS FROM `user_score`
-2021-05-02 22:29:52.644 [DEBU] [  0 ms] [default] SELECT `id`,`uid`,`score` FROM `user_score` WHERE `uid`=3
+2021-05-02 22:29:52.643 [DEBU] [  6 ms] [default] SHOW FULL COLUMNS FROM `user_scores`
+2021-05-02 22:29:52.644 [DEBU] [  0 ms] [default] SELECT `id`,`uid`,`score` FROM `user_scores` WHERE `uid`=3
 ```
 
-After execution, the information printed by `g.Dump(user)` is as follows:
+Output of `g.Dump(user)`:
 
 ```js
 {
@@ -281,15 +289,15 @@ After execution, the information printed by `g.Dump(user)` is as follows:
 
 ### 5. List Query
 
-Let's see an example of querying a list through the `With` feature:
+Here is an example of querying a list of records with `With`:
 
 ```go
 var users []*User
-// With(UserDetail{}) only queries the table corresponding to UserDetail in the User structure
-g.Model(users).With(UserDetail{}).Where("id>?", 3).Scan(&users)
+// With(UserDetail{}) only queries the table corresponding to UserDetail
+err := g.Model(users).With(UserDetail{}).Where("id>?", 3).Scan(&users)
 ```
 
-After execution, the data printed by `g.Dump(users)` is as follows:
+Output of `g.Dump(users)`:
 
 ```js
 [
@@ -314,77 +322,126 @@ After execution, the data printed by `g.Dump(users)` is as follows:
 ]
 ```
 
-### 6. Conditions and Sorting
+### 6. Conditions and Multi-Field Sorting
 
-When associating with the `With` feature, additional association conditions can be specified, as well as sorting rules for multiple data results. For example:
+You can attach extra filter conditions and sorting rules to an association. The `order` sub-tag supports multiple comma-separated sort fields:
 
 ```go
 type User struct {
-    g.Meta `orm:"table:user"`
-    Id         int           `json:"id"`
-    Name       string        `json:"name"`
-    UserDetail *UserDetail   `orm:"with:uid=id, where:uid > 3"`
-    UserScores []*UserScores `orm:"with:uid=id, where:score>1 and score<5, order:score desc"`
+	g.Meta     `orm:"table:user"`
+	Id         int           `json:"id"`
+	Name       string        `json:"name"`
+	UserDetail *UserDetail   `orm:"with:uid=id, where:uid > 3"`
+	UserScores []*UserScores `orm:"with:uid=id, where:score>1 and score<5, order:score desc, id asc"`
 }
 ```
 
-Use the `where` sub-tag and `order` sub-tag in the `orm` tag to specify additional association conditions and sorting rules.
+Use the `where` and `order` sub-tags in `orm` to specify extra association filters and ordering. When `order` contains comma-separated sort columns (such as `order:score desc, id asc`), ORM merges them into `ORDER BY score desc,id asc`.
 
 ### 7. `unscoped` Tag
 
-The `with` struct tag supports the `unscoped` feature, for example:
+The `with` struct tag supports `unscoped` to disable soft-delete and automatic time maintenance filtering on the associated table:
 
 ```go
 type User struct {
-    g.Meta `orm:"table:user"`
-    Id         int          `json:"id"`
-    Name       string       `json:"name"`
-    UserDetail *UserDetail  `orm:"with:uid=id, unscoped:true"`
-    UserScores []*UserScore `orm:"with:uid=id, unscoped:true"`
+	g.Meta     `orm:"table:user"`
+	Id         int           `json:"id"`
+	Name       string        `json:"name"`
+	UserDetail *UserDetail   `orm:"with:uid=id, unscoped:true"`
+	UserScores []*UserScores `orm:"with:uid=id, unscoped:true"`
 }
 ```
+
+### 8. Batch Chunking (`chunk` Tag)
+
+In list association queries (including nested associations), `With` collects all unique parent relation keys at the current layer and executes a batched `WHERE ... IN (...)` query. To avoid hitting database `IN`-list or parameter limits (such as Oracle's `1000` expressions limit or SQL Server's `2100` parameters limit), list association queries automatically split the `IN` key list into chunks of **`500`** keys by default (`defaultWithChunkSize = 500`) and merge the results.
+
+You can customize the chunk size per field with the `chunk` sub-tag, or set `chunk:0` to disable chunking:
+
+```go
+type User struct {
+	g.Meta     `orm:"table:user"`
+	Id         int           `json:"id"`
+	Name       string        `json:"name"`
+	UserDetail *UserDetail   `orm:"with:uid=id, chunk:200"` // Query at most 200 relation keys per chunk
+	UserScores []*UserScores `orm:"with:uid=id, chunk:0"`   // Disable chunking and query all keys in a single IN
+}
+```
+
+:::tip
+- Chunking applies only to data fetching: results from all chunks are merged and bound once, keeping all child records of a given parent in the same chunk while ensuring deeper nested relations stay batched per layer rather than multiplying with chunk count.
+- `where`, `order`, `unscoped`, and `cache` apply to each chunk query, and model hooks (`Hook`) fire once per chunk query.
+:::
+
+### 9. Summary of `orm` Association Sub-Tags
+
+| Sub-Tag | Required | Example | Description |
+| --- | --- | --- | --- |
+| `with` | Yes | `with:uid=id` / `with:uid` | Maps the related table column to the current struct's association column |
+| `where` | No | `where:score>1 and score<5` | Adds extra `WHERE` conditions to the association query |
+| `order` | No | `order:score desc, id asc` | Specifies ordering for the association query; supports comma-separated multiple fields |
+| `unscoped` | No | `unscoped:true` | When `true`, disables soft-delete and automatic time filtering for the associated table |
+| `chunk` | No | `chunk:200` / `chunk:0` | Maximum number of relation keys per `IN` batch in list queries; defaults to `500`, `0` disables chunking |
 
 ## 3. Detailed Explanation
 
-You might be curious about some of the usages above, such as the `gmeta` package, the `WithAll` method, the `with` statement in the `orm` tag, and the `Model` method's struct parameter recognizing table names, etc. That's right, let's talk about them in detail.
+Let's dive deeper into table name resolution (`TableName()` and `gmeta`), `with` tag syntax, `With`/`WithAll`, and the `DB.With`/`TX.With` shortcut entry points.
 
-### 1. `gmeta` Package
+### 1. Table Name Resolution (`TableName()` and `gmeta`)
 
-In the above data structures, you can see a `g.Meta` struct is embedded in an `embed` way, like:
+When using `With` or passing a struct directly to `Model(...)`, ORM resolves the database table name in the following **priority order**:
+
+1. **`TableName() string` interface (highest priority)**: Implement `TableName() string` on the struct to return a custom or dynamic table name (for example, returning `dao.UserDetail.Table()`).
+2. **Embedded `g.Meta` (`gmeta.Meta`) with `orm:"table:..."` tag**: Statically declare the table name via metadata. See [Metadata](../../../../组件列表/实用工具/元数据-gmeta.md) for details.
+3. **Snake-case struct name (fallback)**: If neither `TableName() string` nor a `g.Meta` `table` tag is present, ORM automatically converts the struct name to `snake_case` (e.g., `UserDetail` -> `user_detail`, `UserScores` -> `user_scores`).
+
+Example using `g.Meta`:
 
 ```go
 type UserDetail struct {
-    g.Meta `orm:"table:user_detail"`
-    Uid        int    `json:"uid"`
-    Address    string `json:"address"`
+	g.Meta  `orm:"table:user_detail"`
+	Uid     int    `json:"uid"`
+	Address string `json:"address"`
 }
 ```
 
-Within the `GoFrame` framework, there are many such small component packages for implementing specific functions. The `gmeta` package is mainly used to embed into user-defined structures, and using tags to mark the struct (like `g.Meta`) in the `gmeta` package with custom tag content (such as `` `orm:"table:user_detail"` ``), and can dynamically obtain these custom tag contents with specific methods at runtime. For more details, refer to the chapter: [Metadata](../../../../组件列表/实用工具/元数据-gmeta.md).
+Example implementing `TableName() string`:
 
-Therefore, embedding `g.Meta` here is to label the data table name associated with the struct.
+```go
+type UserDetail struct {
+	Uid     int    `json:"uid"`
+	Address string `json:"address"`
+}
+
+// When the parent struct uses a pointer field (e.g., *UserDetail), prefer a pointer receiver
+// without dereferencing it to avoid nil-pointer dereferences; for value fields (UserDetail),
+// a value receiver works directly.
+func (*UserDetail) TableName() string {
+	return "user_detail"
+}
+```
 
 ### 2. Model Association Specification
 
-In the following structure:
+Given the struct below:
 
 ```go
 type User struct {
-    g.Meta `orm:"table:user"`
-    Id         int          `json:"id"`
-    Name       string       `json:"name"`
-    UserDetail *UserDetail  `orm:"with:uid=id"`
-    UserScores []*UserScore `orm:"with:uid=id"`
+	g.Meta     `orm:"table:user"`
+	Id         int           `json:"id"`
+	Name       string        `json:"name"`
+	UserDetail *UserDetail   `orm:"with:uid=id"`
+	UserScores []*UserScores `orm:"with:uid=id"`
 }
 ```
 
-We bind the `orm` tag to the specified struct property, and specify the association relationship between the current struct (table) and the target struct (table) through the `with` statement in the `orm` tag. The syntax of the `with` statement is as follows:
+Bind an `orm` tag on the target struct field using the `with` directive to specify how the associated table connects to the current struct's table:
 
 ```text
-with:target_table_association_field=current_structure_association_field
+with:related_table_field=current_struct_field
 ```
 
-The field names are **case-insensitive and ignore special characters**. For example, the following forms of associations can all be automatically recognized:
+Field matching is **case-insensitive and ignores special characters**, so all of the following are recognized automatically:
 
 ```text
 with:UID=ID
@@ -392,346 +449,406 @@ with:Uid=Id
 with:U_ID=id
 ```
 
-If the association fields of both tables have the same name, you can just write one, such as:
+If both tables use the same association column name, you can write it once:
 
 ```text
 with:uid
 ```
 
-In this example, the table corresponding to the `UserDetail` property is `user_detail`, and the table corresponding to the `UserScores` property is `user_score`. Both are associated with the `user` table of the current `User` struct using `uid`, and the associated field of the target `user` table is `id`.
+In this example, `UserDetail` maps to `user_detail` and `UserScores` maps to `user_scores`; both join their `uid` column to the `id` column of `user`.
 
-### 3. `With/WithAll`
+### 3. `With` / `WithAll` and Shortcut Entry Points
 
-#### 1) Introduction
+#### 1) Overview
 
-By default, even if the properties in our struct have `orm` tags with `with` statements, the `ORM` component will not enable the `With` feature for association queries by default. It needs to be enabled by the `With/WithAll` method.
+By default, even when struct fields carry `with` tags, ORM does not run association queries unless you explicitly enable them via `With` or `WithAll`:
 
-- `With`: Specify the association query tables by specifying the property objects.
-- `WithAll`: Enable association queries for all property structures with `with` statements in the operating object.
+- `Model.With(objects ...any) *Model`: Enables association queries for the specified target objects. Can be chained multiple times or given multiple objects in one call.
+- `Model.WithAll() *Model`: Enables association queries for all fields carrying a `with` tag.
+- `DB.With(objects ...any) *Model` / `TX.With(object any) *Model`: Shortcut entry points on `gdb.DB` and `gdb.TX` that initialize a `*gdb.Model` from the primary model's metadata, after which you chain `.With(...)` or `.WithAll()` to select associations.
 
-In our example, the `WithAll` method is used, so all property model association queries in the `User` table are automatically enabled. As long as the property struct is associated with a table and the `orm` tag contains a `with` statement, it will automatically query data and bind data according to the model structure association relationship. If we only enable association queries for some properties rather than all property models, we can use the `With` method to specify. And the `With` method can specify multiple associated model automatic queries. The `WithAll` in this example is equivalent to:
+```go
+// DB.With shortcut: pass the primary model User{} first, then chain association models
+var user *User
+err := g.DB().With(User{}).With(UserDetail{}, UserScores{}).Where("id", 3).Scan(&user)
+
+// Or combine with WithAll
+err = g.DB().With(User{}).WithAll().Where("id", 3).Scan(&user)
+
+// TX.With shortcut inside a transaction
+err = g.DB().Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
+	var u *User
+	return tx.With(User{}).WithAll().Where("id", 3).Scan(&u)
+})
+```
+
+:::tip
+When calling `g.DB().With(User{})` or `tx.With(User{})`, the initial `With` call resolves the primary table from `User{}` and returns the `*gdb.Model`. Do not mix the primary model and association models in that first `DB.With(...)` call—chain `.With(User{}).With(UserDetail{}, UserScores{})` or `.With(User{}).WithAll()` instead.
+:::
+
+In our example, `WithAll()` enables every `with`-tagged field on `User` and is equivalent to:
 
 ```go
 var user *User
-g.Model(tableUser).With(UserDetail{}, UserScore{}).Where("id", 3).Scan(&user)
+err := g.Model(User{}).With(UserDetail{}, UserScores{}).Where("id", 3).Scan(&user)
 ```
 
-Or like this:
+Or referencing the struct fields directly:
 
 ```go
 var user *User
-g.Model(tableUser).With(User{}.UserDetail, User{}.UserScore).Where("id", 3).Scan(&user)
+err := g.Model(User{}).With(User{}.UserDetail, User{}.UserScores).Where("id", 3).Scan(&user)
 ```
 
-#### 2) Only Associate User Detail Model
+#### 2) Associating Only `UserDetail`
 
-If we only need to query user details and not user scores, we can use the `With` method to enable association queries for the specified object corresponding tables, such as:
+To query only user details without user scores:
 
 ```go
 var user *User
-g.Model(tableUser).With(UserDetail{}).Where("id", 3).Scan(&user)
+err := g.Model(User{}).With(UserDetail{}).Where("id", 3).Scan(&user)
 ```
 
-Or like this:
+Or:
 
 ```go
 var user *User
-g.Model(tableUser).With(User{}.UserDetail).Where("id", 3).Scan(&user)
+err := g.Model(User{}).With(User{}.UserDetail).Where("id", 3).Scan(&user)
 ```
 
-After execution, the data printed by `g.Dump(user)` is:
+Output of `g.Dump(user)`:
 
 ```js
 {
-        "id": 3,
-        "name": "name_3",
-        "UserDetail": {
-                "uid": 3,
-                "address": "address_3"
+    "id": 3,
+    "name": "name_3",
+    "UserDetail": {
+        "uid": 3,
+        "address": "address_3"
+    },
+    "UserScores": []
+}
+```
+
+#### 3) Associating Only `UserScores`
+
+To query only user scores:
+
+```go
+var user *User
+err := g.Model(User{}).With(UserScores{}).Where("id", 3).Scan(&user)
+```
+
+Or:
+
+```go
+var user *User
+err := g.Model(User{}).With(User{}.UserScores).Where("id", 3).Scan(&user)
+```
+
+Output of `g.Dump(user)`:
+
+```js
+{
+    "id": 3,
+    "name": "name_3",
+    "UserDetail": null,
+    "UserScores": [
+        {
+            "id": 11,
+            "uid": 3,
+            "score": 1
         },
-        "UserScores": []
+        {
+            "id": 12,
+            "uid": 3,
+            "score": 2
+        },
+        {
+            "id": 13,
+            "uid": 3,
+            "score": 3
+        },
+        {
+            "id": 14,
+            "uid": 3,
+            "score": 4
+        },
+        {
+            "id": 15,
+            "uid": 3,
+            "score": 5
+        }
+    ]
 }
 ```
 
-#### 3) Only Associate User Score Model
+#### 4) Querying Without Associations
 
-We can also associate and query only user score information, such as:
-
-```go
-var user *User
-g.Model(tableUser).With(UserScore{}).Where("id", 3).Scan(&user)
-```
-
-Or like this:
+If no association query is needed, simply call `Scan` without `With`/`WithAll`:
 
 ```go
 var user *User
-g.Model(tableUser).With(User{}.UserScore).Where("id", 3).Scan(&user)
+err := g.Model(User{}).Where("id", 3).Scan(&user)
 ```
 
-After execution, the data printed by `g.Dump(user)` is:
+Output of `g.Dump(user)`:
 
 ```js
 {
-        "id": 3,
-        "name": "name_3",
-        "UserDetail": null,
-        "UserScores": [
-                {
-                        "id": 11,
-                        "uid": 3,
-                        "score": 1
-                },
-                {
-                        "id": 12,
-                        "uid": 3,
-                        "score": 2
-                },
-                {
-                        "id": 13,
-                        "uid": 3,
-                        "score": 3
-                },
-                {
-                        "id": 14,
-                        "uid": 3,
-                        "score": 4
-                },
-                {
-                        "id": 15,
-                        "uid": 3,
-                        "score": 5
-                }
-        ]
-}
-```
-
-#### 4) Do Not Associate Any Model Query
-
-If we do not need any association query, it's simpler, for example:
-
-```go
-var user *User
-g.Model(tableUser).Where("id", 3).Scan(&user)
-```
-
-After execution, the data printed by `g.Dump(user)` is:
-
-```js
-{
-        "id": 3,
-        "name": "name_3",
-        "UserDetail": null,
-        "UserScores": []
+    "id": 3,
+    "name": "name_3",
+    "UserDetail": null,
+    "UserScores": []
 }
 ```
 
 ## 4. Usage Restrictions
 
-### 1. Field Query and Filtering
+### 1. Field Querying and Filtering
 
-As seen in our example above, we have not specified the fields to query, but in the `SQL` logs printed, the query statement is not a simple `SELECT *` but executed concrete field queries. Under the `With` feature, automatic field query mapping according to the associated model object properties will happen, and it will automatically filter out fields that cannot be mapped.
+Notice in the SQL logs above that even though we did not manually specify `Fields(...)`, ORM queried explicit column lists rather than `SELECT *`. Under `With`, ORM automatically selects columns matching the associated struct's fields and filters out unmapped attributes.
 
-Therefore, under the `With` feature, we cannot query only some corresponding properties’ fields. To query and assign only specific fields, it is recommended to trim the `model` data structure according to business scenarios and create data structures that meet specific business scenarios, rather than using one data structure to fit multiple different scenarios.
+Consequently, you cannot cherry-pick a subset of fields on an associated struct via `Fields(...)`. When a scenario only needs a subset of columns, define a trimmed struct tailored to that scenario instead of reusing a single monolithic entity struct everywhere.
 
-Let's use an example for better illustration. Suppose we have an entity object data structure `Content`, a common content model in a `CMS` system as follows, which corresponds to the fields of the data table:
+For example, suppose a CMS has a full `Content` entity struct mapping every table column:
 
 ```go
 type Content struct {
-    Id             uint        `orm:"id,primary"       json:"id"`               // Auto-increment ID
-    Key            string      `orm:"key"              json:"key"`              // Unique key name, generally not commonly used
-    Type           string      `orm:"type"             json:"type"`             // Content model: topic, ask, article, etc., defined by the program
-    CategoryId     uint        `orm:"category_id"      json:"category_id"`      // Category ID
-    UserId         uint        `orm:"user_id"          json:"user_id"`          // User ID
-    Title          string      `orm:"title"            json:"title"`            // Title
-    Content        string      `orm:"content"          json:"content"`          // Content
-    Sort           uint        `orm:"sort"             json:"sort"`             // Sort order, lower value means higher priority, default is the timestamp when added, can be used to pin
-    Brief          string      `orm:"brief"            json:"brief"`            // Summary
-    Thumb          string      `orm:"thumb"            json:"thumb"`            // Thumbnail
-    Tags           string      `orm:"tags"             json:"tags"`             // Tag names list, stored in JSON
-    Referer        string      `orm:"referer"          json:"referer"`          // Content Source, e.g., GitHub/Gitee
-    Status         uint        `orm:"status"           json:"status"`           // Status 0: Normal, 1: Disabled
-    ReplyCount     uint        `orm:"reply_count"      json:"reply_count"`      // Reply count
-    ViewCount      uint        `orm:"view_count"       json:"view_count"`       // View count
-    ZanCount       uint        `orm:"zan_count"        json:"zan_count"`        // Likes
-    CaiCount       uint        `orm:"cai_count"        json:"cai_count"`        // Dislikes
-    CreatedAt      *gtime.Time `orm:"created_at"       json:"created_at"`       // Creation time
-    UpdatedAt      *gtime.Time `orm:"updated_at"       json:"updated_at"`       // Update time
+	Id         uint        `orm:"id,primary"       json:"id"`          // Auto-increment ID
+	Key        string      `orm:"key"              json:"key"`         // Unique key name
+	Type       string      `orm:"type"             json:"type"`        // Content type: topic, ask, article, etc.
+	CategoryId uint        `orm:"category_id"      json:"category_id"` // Category ID
+	UserId     uint        `orm:"user_id"          json:"user_id"`     // User ID
+	Title      string      `orm:"title"            json:"title"`       // Title
+	Content    string      `orm:"content"          json:"content"`     // Body content
+	Sort       uint        `orm:"sort"             json:"sort"`        // Sort order, lower value comes first
+	Brief      string      `orm:"brief"            json:"brief"`       // Summary
+	Thumb      string      `orm:"thumb"            json:"thumb"`       // Thumbnail
+	Tags       string      `orm:"tags"             json:"tags"`        // Tag list stored as JSON
+	Referer    string      `orm:"referer"          json:"referer"`     // Source referer, e.g., github/gitee
+	Status     uint        `orm:"status"           json:"status"`      // Status: 0 normal, 1 disabled
+	ReplyCount uint        `orm:"reply_count"      json:"reply_count"` // Reply count
+	ViewCount  uint        `orm:"view_count"       json:"view_count"`  // View count
+	ZanCount   uint        `orm:"zan_count"        json:"zan_count"`   // Like count
+	CaiCount   uint        `orm:"cai_count"        json:"cai_count"`   // Dislike count
+	CreatedAt  *gtime.Time `orm:"created_at"       json:"created_at"`  // Creation time
+	UpdatedAt  *gtime.Time `orm:"updated_at"       json:"updated_at"`  // Update time
 }
 ```
 
-The content list page does not need to display such detailed content, especially the `Content` field, which is very large. We only need to query a few fields for the list page. Therefore, we can define a separate data structure for list returns (field trimming) instead of directly using the data table entity object data structure. For example:
+A content list view does not need the large `Content` body column—define a lean list item struct instead:
 
 ```go
 type ContentListItem struct {
-    Id         uint        `json:"id"`          // Auto-increment ID
-    CategoryId uint        `json:"category_id"` // Category ID
-    UserId     uint        `json:"user_id"`     // User ID
-    Title      string      `json:"title"`       // Title
-    CreatedAt  *gtime.Time `json:"created_at"`  // Creation time
-    UpdatedAt  *gtime.Time `json:"updated_at"`  // Update time
+	Id         uint        `json:"id"`          // Auto-increment ID
+	CategoryId uint        `json:"category_id"` // Category ID
+	UserId     uint        `json:"user_id"`     // User ID
+	Title      string      `json:"title"`       // Title
+	CreatedAt  *gtime.Time `json:"created_at"`  // Creation time
+	UpdatedAt  *gtime.Time `json:"updated_at"`  // Update time
 }
 ```
 
-### 2. Must Exist Association Field Property
+### 2. Association Key Fields Must Exist on Both Structs
 
-The `With` feature is achieved by recognizing data structure associations and automatically executing multiple SQL queries, so associated fields must exist as object properties for automatic retrieval of association field values. Simply put, the fields in the `with` tag must be present in the attributes of the associated object.
+Because `With` executes multiple SQL queries by inspecting struct fields, the key columns referenced in the `with` tag must exist as fields on the corresponding parent and child structs so ORM can read and match their values automatically.
 
 ## 5. Recursive Association
 
-If the associated model properties also have `with` tags, recursive association querying will occur. The `With` feature supports unlimited levels of recursive association. The following example is for reference only:
+If an associated struct also contains fields with `with` tags, ORM recursively loads nested associations to arbitrary depth.
+
+Starting from `v2.10.6`, recursive associations on list queries use **per-layer batched querying**: at each level, ORM gathers all related structs across parent records and issues batched `WHERE ... IN (...)` queries per layer (respecting `chunk` and the default `500`-key batch limit). This eliminates nested `N+1` queries for pointer structs (`*Struct`), value structs (`Struct`), and child slices (`[]*Child` / `[]Child`), and properly propagates errors from nested relation scans instead of silently ignoring them.
+
+Reference example for recursive association:
 
 ```go
 // User Detail
 type UserDetail struct {
-    g.Meta `orm:"table:user_detail"`
-    Uid        int    `json:"uid"`
-    Address    string `json:"address"`
+	g.Meta  `orm:"table:user_detail"`
+	Uid     int    `json:"uid"`
+	Address string `json:"address"`
 }
 
 // User Scores - Required Courses
 type UserScoresRequired struct {
-    g.Meta `orm:"table:user_scores"`
-    Id         int `json:"id"`
-    Uid        int `json:"uid"`
-    Score      int `json:"score"`
+	g.Meta `orm:"table:user_scores"`
+	Id     int `json:"id"`
+	Uid    int `json:"uid"`
+	Score  int `json:"score"`
 }
 
-// User Scores - Elective Courses
+// User Scores - Optional Courses
 type UserScoresOptional struct {
-    g.Meta `orm:"table:user_scores"`
-    Id         int `json:"id"`
-    Uid        int `json:"uid"`
-    Score      int `json:"score"`
+	g.Meta `orm:"table:user_scores"`
+	Id     int `json:"id"`
+	Uid    int `json:"uid"`
+	Score  int `json:"score"`
 }
 
 // User Scores
 type UserScores struct {
-    g.Meta `orm:"table:user_scores"`
-    Id         int                  `json:"id"`
-    Uid        int                  `json:"uid"`
-    Required   []UserScoresRequired `orm:"with:id, where:type=1"`
-    Optional   []UserScoresOptional `orm:"with:id, where:type=2"`
+	g.Meta   `orm:"table:user_scores"`
+	Id       int                  `json:"id"`
+	Uid      int                  `json:"uid"`
+	Required []UserScoresRequired `orm:"with:id, where:type=1"`
+	Optional []UserScoresOptional `orm:"with:id, where:type=2"`
 }
 
 // User Information
 type User struct {
-    g.Meta `orm:"table:user"`
-    Id         int           `json:"id"`
-    Name       string        `json:"name"`
-    UserDetail *UserDetail   `orm:"with:uid=id"`
-    UserScores []*UserScores `orm:"with:uid=id"`
+	g.Meta     `orm:"table:user"`
+	Id         int           `json:"id"`
+	Name       string        `json:"name"`
+	UserDetail *UserDetail   `orm:"with:uid=id"`
+	UserScores []*UserScores `orm:"with:uid=id"`
 }
 ```
 
 ## 6. Model Examples
 
-Based on the current data tables, more model writing examples are provided for reference.
+Below are additional model definition patterns for the same tables.
 
-### 1. Nested Associated Models
+### 1. Embedded Associated Models
 
 ```go
 type UserDetail struct {
-    g.Meta `orm:"table:user_detail"`
-    Uid        int    `json:"uid"`
-    Address    string `json:"address"`
+	g.Meta  `orm:"table:user_detail"`
+	Uid     int    `json:"uid"`
+	Address string `json:"address"`
 }
 
 type UserScores struct {
-    g.Meta `orm:"table:user_scores"`
-    Id         int `json:"id"`
-    Uid        int `json:"uid"`
-    Score      int `json:"score"`
+	g.Meta `orm:"table:user_scores"`
+	Id     int `json:"id"`
+	Uid    int `json:"uid"`
+	Score  int `json:"score"`
 }
 
 type User struct {
-    g.Meta  `orm:"table:user"`
-    *UserDetail `orm:"with:uid=id"`
-    Id          int           `json:"id"`
-    Name        string        `json:"name"`
-    UserScores  []*UserScores `orm:"with:uid=id"`
+	g.Meta      `orm:"table:user"`
+	*UserDetail `orm:"with:uid=id"`
+	Id          int           `json:"id"`
+	Name        string        `json:"name"`
+	UserScores  []*UserScores `orm:"with:uid=id"`
 }
 ```
 
-Nested models also support nesting to allow automatic data assignment for embedded structures, such as:
+Embedded associated structs can also embed other structs and still be populated automatically:
 
 ```go
 type UserDetail struct {
-    Uid     int    `json:"uid"`
-    Address string `json:"address"`
+	Uid     int    `json:"uid"`
+	Address string `json:"address"`
 }
 
 type UserDetailEmbedded struct {
-    UserDetail
+	UserDetail
 }
 
 type UserScores struct {
-    Id    int `json:"id"`
-    Uid   int `json:"uid"`
-    Score int `json:"score"`
+	Id    int `json:"id"`
+	Uid   int `json:"uid"`
+	Score int `json:"score"`
 }
 
 type User struct {
-    *UserDetailEmbedded `orm:"with:uid=id"`
-    Id                  int           `json:"id"`
-    Name                string        `json:"name"`
-    UserScores          []*UserScores `orm:"with:uid=id"`
+	*UserDetailEmbedded `orm:"with:uid=id"`
+	Id                  int           `json:"id"`
+	Name                string        `json:"name"`
+	UserScores          []*UserScores `orm:"with:uid=id"`
 }
 ```
 
-### 2. Basic Model Nesting
+### 2. Embedded Base Model
 
 ```go
 type UserDetail struct {
-    g.Meta `orm:"table:user_detail"`
-    Uid        int    `json:"uid"`
-    Address    string `json:"address"`
+	g.Meta  `orm:"table:user_detail"`
+	Uid     int    `json:"uid"`
+	Address string `json:"address"`
 }
 
 type UserScores struct {
-    g.Meta `orm:"table:user_scores"`
-    Id         int `json:"id"`
-    Uid        int `json:"uid"`
-    Score      int `json:"score"`
+	g.Meta `orm:"table:user_scores"`
+	Id     int `json:"id"`
+	Uid    int `json:"uid"`
+	Score  int `json:"score"`
 }
 
 type UserEmbedded struct {
-    Id   int    `json:"id"`
-    Name string `json:"name"`
+	Id   int    `json:"id"`
+	Name string `json:"name"`
 }
 
 type User struct {
-    g.Meta `orm:"table:user"`
-    UserEmbedded
-    *UserDetail `orm:"with:uid=id"`
-    UserScores  []*UserScores `orm:"with:uid=id"`
+	g.Meta `orm:"table:user"`
+	UserEmbedded
+	*UserDetail `orm:"with:uid=id"`
+	UserScores  []*UserScores `orm:"with:uid=id"`
 }
 ```
 
 ### 3. Models Without `meta` Information
 
-The `meta` structure in the model is crucial for specifying the table name. When there is no `meta` information, the table name for query will automatically use the `CaseSnake` name of the struct. For example, `UserDetail` will automatically use the `user_detail` table name, and `UserScores` will automatically use the `user_scores` table name.
+When a struct neither implements `TableName() string` nor embeds `g.Meta`, ORM automatically converts the struct name to `CaseSnake` (`snake_case`) as the table name. For example, `UserDetail` maps to `user_detail` and `UserScores` maps to `user_scores`.
 
 ```go
 type UserDetail struct {
-    Uid     int    `json:"uid"`
-    Address string `json:"address"`
+	Uid     int    `json:"uid"`
+	Address string `json:"address"`
 }
 
 type UserScores struct {
-    Id    int `json:"id"`
-    Uid   int `json:"uid"`
-    Score int `json:"score"`
+	Id    int `json:"id"`
+	Uid   int `json:"uid"`
+	Score int `json:"score"`
 }
 
 type User struct {
-    *UserDetail `orm:"with:uid=id"`
-    Id          int           `json:"id"`
-    Name        string        `json:"name"`
-    UserScores  []*UserScores `orm:"with:uid=id"`
+	*UserDetail `orm:"with:uid=id"`
+	Id          int           `json:"id"`
+	Name        string        `json:"name"`
+	UserScores  []*UserScores `orm:"with:uid=id"`
+}
+```
+
+### 4. Custom Table Name via `TableName()` Interface
+
+If you prefer not to embed `g.Meta`, implement `TableName() string` directly (useful for dynamic sharded table names or reusing generated `dao` table constants):
+
+```go
+type UserDetail struct {
+	Uid     int    `json:"uid"`
+	Address string `json:"address"`
+}
+
+func (*UserDetail) TableName() string {
+	return "user_detail"
+}
+
+type UserScores struct {
+	Id    int `json:"id"`
+	Uid   int `json:"uid"`
+	Score int `json:"score"`
+}
+
+func (*UserScores) TableName() string {
+	return "user_scores"
+}
+
+type User struct {
+	Id         int           `json:"id"`
+	Name       string        `json:"name"`
+	UserDetail *UserDetail   `orm:"with:uid=id"`
+	UserScores []*UserScores `orm:"with:uid=id"`
+}
+
+func (User) TableName() string {
+	return "user"
 }
 ```
 
 ## 7. Future Improvements
 
-- Currently, the `With` feature is only implemented for query operations and does not support write or update operations.
+- Currently, the `With` feature supports query operations only and does not support association writes or updates.

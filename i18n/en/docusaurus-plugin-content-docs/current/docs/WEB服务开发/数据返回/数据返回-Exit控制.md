@@ -3,77 +3,138 @@ slug: '/docs/web/response-exit-exitall-exithook'
 title: 'Response - Exit'
 sidebar_position: 3
 hide_title: true
-keywords: [GoFrame, GoFrame framework, Exit, ExitAll, ExitHook, service function, HOOK event, flow control, data return, permission control]
-description: "Data return control methods in the GoFrame framework, including Exit, ExitAll, and ExitHook. Exit is used to exit the current executing logic method, while ExitAll forcibly interrupts the current execution flow, which is very suitable for permission control. ExitHook is used to control the execution order when multiple HOOK methods are matched to a route. These methods are effective in service functions and HOOK event callback functions and improve usability with minimal runtime overhead."
+keywords: [GoFrame, GoFrame Framework, Exit, ExitAll, ExitHook, IsExited, ghttp.Request, Middleware Flow Control, Handler, HOOK Event, Flow Control, Response Output, Authorization Control, WriteExit, CORS]
+description: "A detailed guide to request flow exit control in GoFrame using Exit, ExitAll, ExitHook, and IsExited on ghttp.Request. Clarifies exact execution scopes across route handlers, global and group middlewares, and HOOK callbacks, with runnable examples covering early handler exit, middleware authorization interception, and checking exited state."
 ---
 
-## `Exit`, `ExitAll`, and `ExitHook`
+## Related Methods
 
-1. `Exit`: Only exits the current executing logic method without exiting the subsequent request flow, can be used as a substitute for `return`.
-2. `ExitAll`: Forcibly interrupts the current execution flow, and neither the subsequent logic in the current executing method nor all subsequent logic methods will be executed, commonly used for permission control.
-3. `ExitHook`: When multiple `HOOK` methods are matched to a route, the `HOOK` methods are executed in the order of route matching priority by default. When calling the `ExitHook` method in a `HOOK` method, subsequent `HOOK` methods will not be executed, similar to `HOOK` method overriding.
-4. These three exit functions are only effective in service functions and `HOOK` event callback functions and cannot control the execution flow of middleware.
+```go
+func (r *Request) Exit()
+func (r *Request) ExitAll()
+func (r *Request) ExitHook()
+func (r *Request) IsExited() bool
+```
 
-Since the `ExitAll` and `ExitHook` methods are rarely used at the application layer, only the use of the `Exit` method is introduced here.
+## `Exit`, `ExitAll`, `ExitHook`, and `IsExited`
+
+| Method | Effective Scope | Behavior |
+| --- | --- | --- |
+| `r.Exit()` | Route handlers, global/group middlewares, individual `HOOK` callbacks, custom status handlers | Immediately exits **only the current** executing function without setting the request-wide exit flag (`r.IsExited()` remains `false`) and without interrupting subsequent scheduled steps. Commonly used as a convenient alternative to `return`. |
+| `r.ExitAll()` | Route handlers, global/group middlewares, `HOOK` callbacks, custom status handlers | Marks the request as exited (`r.IsExited()` becomes `true`), exits the current function immediately, and **aborts all subsequent unexecuted middlewares, route handlers (including object `Init`/`Shut`), and subsequent `HOOK` phases** (`HookAfterServe`, `HookBeforeOutput`, `HookAfterOutput`). Commonly used for authentication/authorization interception and preflight short-circuiting. For example, GoFrame's built-in `r.Response.CORS()` handles `OPTIONS` preflight requests by calling `r.Request.ExitAll()`. |
+| `r.ExitHook()` | `HOOK` event callbacks only | When multiple `HOOK` callbacks match a route for the same hook phase, they execute in priority order by default. Calling `ExitHook()` exits the current hook and skips remaining callbacks in that same hook phase (acting like hook overriding), without aborting the main serving pipeline. Do not call outside `HOOK` callbacks. |
+| `r.IsExited()` | Anywhere in the request lifecycle | Returns whether `r.ExitAll()` has been called for the current request (the underlying `exitAll` state), commonly used in outer post-middlewares to detect early termination. |
+
 :::tip
-The `Exit*` flow exit features are implemented using the `panic...recover...` mechanism at the underlying level, with CPU execution costs of approximately tens of nanoseconds (`ns`), improving usability with minimal runtime overhead.
+1. The `Exit*` flow control feature is implemented internally via `panic...recover...` (in `ghttp`, global middlewares, group middlewares, route handlers, and status handlers are all wrapped by `niceCallFunc`). The CPU overhead is only a few tens of nanoseconds (`ns`), enabling clean early exit even from nested helper functions.
+2. When an inner middleware or route handler calls `r.ExitAll()`, any **outer middleware** that has already invoked `r.Middleware.Next()` still resumes executing its post-`Next()` code (because each middleware frame recovers the internal exit panic), and the server still flushes buffered headers, status, and body to the client. Outer middlewares can check `if r.IsExited()` to skip post-processing when needed.
 :::
-## `Exit` Return Method
+
+## Using `Exit`
+
+First, consider an example without calling `Exit`:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := g.Server()
-    s.BindHandler("/", func(r *ghttp.Request) {
-        if r.Get("type").Int() == 1 {
-            r.Response.Writeln("john")
-        }
-        r.Response.Writeln("smith")
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.BindHandler("/", func(r *ghttp.Request) {
+		if r.Get("type").Int() == 1 {
+			r.Response.Writeln("john")
+		}
+		r.Response.Writeln("smith")
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-After execution, we visit [http://127.0.0.1:8199/?type=1](http://127.0.0.1:8199/?type=1), and see the page output:
+After running, visiting [http://127.0.0.1:8199/?type=1](http://127.0.0.1:8199/?type=1) outputs:
 
-```john
+```text
+john
 smith
 ```
 
-Let's slightly adjust the above code:
+Now add `r.Exit()` to the code above:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := g.Server()
-    s.BindHandler("/", func(r *ghttp.Request) {
-        if r.Get("type").Int() == 1 {
-            r.Response.Writeln("john")
-            r.Exit()
-        }
-        r.Response.Writeln("smith")
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.BindHandler("/", func(r *ghttp.Request) {
+		if r.Get("type").Int() == 1 {
+			r.Response.Writeln("john")
+			r.Exit()
+		}
+		r.Response.Writeln("smith")
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-After execution, we visit [http://127.0.0.1:8199/?type=1](http://127.0.0.1:8199/?type=1) again, and see the page output:
+After running, visiting [http://127.0.0.1:8199/?type=1](http://127.0.0.1:8199/?type=1) outputs only:
 
-```john
+```text
+john
 ```
 
-In addition, the `Response` object provides many `Write*Exit` methods, which indicate that the content is output and the `Exit` method is immediately called to exit the current service method.
+In addition, `ghttp.Response` provides convenient `Write*Exit` methods (such as `WriteExit`, `WritelnExit`, `WriteJsonExit`, and `WriteStatusExit`) that write content and immediately call `r.Request.Exit()` to exit the current handler.
+
+## Using `ExitAll` and `IsExited` in Middleware
+
+In authentication, rate-limiting, or preflight middlewares, you can call `r.ExitAll()` to immediately halt all subsequent middlewares, route handlers, and hooks, while outer middlewares can inspect `r.IsExited()`:
+
+```go
+package main
+
+import (
+	"net/http"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+)
+
+func MiddlewareAudit(r *ghttp.Request) {
+	r.Middleware.Next()
+	if r.IsExited() {
+		g.Log().Infof(r.Context(), "request %s was terminated early", r.URL.Path)
+	}
+}
+
+func MiddlewareAuth(r *ghttp.Request) {
+	if r.GetHeader("X-Token") == "" {
+		r.Response.WriteStatus(http.StatusUnauthorized, "unauthorized")
+		// Abort all subsequent middlewares, route handlers, and hooks
+		r.ExitAll()
+	}
+	r.Middleware.Next()
+}
+
+func main() {
+	s := g.Server()
+	s.Group("/api", func(group *ghttp.RouterGroup) {
+		group.Middleware(MiddlewareAudit, MiddlewareAuth)
+		group.GET("/profile", func(r *ghttp.Request) {
+			r.Response.WriteJson(g.Map{"user": "john"})
+		})
+	})
+	s.SetPort(8199)
+	s.Run()
+}
+```
+
+When a request hits `/api/profile` without the `X-Token` header, `MiddlewareAuth` writes HTTP `401` and calls `r.ExitAll()`, preventing the `/api/profile` handler from running, while the outer `MiddlewareAudit` detects the early termination via `r.IsExited()`.

@@ -1,47 +1,72 @@
 ---
 slug: '/docs/web/api-document-swagger-ui'
 title: 'API Document - Custom UI'
-sidebar_position: 1
+sidebar_position: 3000
 hide_title: true
-keywords: [GoFrame,GoFrame Framework,SwaggerUI,API Documentation,OpenAPI,UI Template,Custom API,gogf,API Docs,Redoc]
-description: "Use SwaggerUI in the GoFrame framework to customize the API documentation UI, replacing the default Redoc component UI. Demonstrate how to quickly implement API documentation replacement with example code, connect internal enterprise resources, and avoid external dependencies. Detailed demonstration of integrating API documentation with third-party platforms, using GoFrame Server for UI template switching, enhancing the flexibility and customizability of document display."
+keywords: [GoFrame, GoFrame Framework, SwaggerUI, API Documentation, OpenAPI, OpenAPIv3, UI Template, SetSwaggerUITemplate, swaggerUITemplate, swaggerPath, openapiPath, Redoc, openapi-ui, Custom API Docs, ghttp]
+description: "A complete guide to customizing the OpenAPI documentation UI in GoFrame, replacing the built-in Redoc v2.5.3 template with SwaggerUI, openapi-ui, or self-hosted internal assets without external CDN dependencies. Covers both SetSwaggerUITemplate and the server.swaggerUITemplate config option, internal HookBeforeServe behavior, and ready-to-use templates."
 ---
 
 ## Introduction
 
-The `OpenAPI` API documentation UI provided by default in `GoFrame`'s `Server` is the open-source `redoc` component, which does not support the `Try It Out` feature on the page. Many developers ask if it's possible to use the `SwaggerUI` page to display the `OpenAPI` API documentation. Some enterprises do not support connecting to certain external resources, so can the internal API documentation UI be replaced with resources accessible internally?
+By default, `GoFrame`'s `Server` renders its `OpenAPI` documentation UI using the open-source `Redoc` component. The built-in template pins the external CDN version to `Redoc v2.5.3` and enables `show-object-schema-examples="true"` so object schema examples are shown directly:
 
-Anyone familiar with `OpenAPI` knows that it is merely a general API definition specification, and the displayed API documentation UI can be easily replaced. Moreover, there are many such UI APIs and platforms! Switching the API documentation UI page in `GoFrame Server`, or integrating the API documentation into a third-party documentation platform, is very simple! For details, see the example: [gf/example/httpserver/swagger-set-template/main.go](https://github.com/gogf/gf/blob/master/example/httpserver/swagger-set-template/main.go).
+```html
+<!DOCTYPE html>
+<html>
+	<head>
+	<title>API Reference</title>
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<style>
+		body {
+			margin:  0;
+			padding: 0;
+		}
+	</style>
+	</head>
+	<body>
+		<redoc spec-url="{SwaggerUIDocUrl}" show-object-schema-examples="true"></redoc>
+		<script src="https://cdn.redoc.ly/redoc/v2.5.3/bundles/redoc.standalone.js"> </script>
+	</body>
+</html>
+```
 
-## Usage Example
+Because `Redoc` does not include an interactive `Try It Out` panel—and because some enterprise intranet environments cannot reach public CDNs—developers often want to switch the UI to `SwaggerUI` or `openapi-ui`, or point the assets to internally hosted resources.
 
-Let's use code to illustrate how to quickly switch the API documentation UI to `SwaggerUI`. Links related to `SwaggerUI`:
+`OpenAPI` itself is simply a standard specification format, so the presentation UI can be swapped freely. In `GoFrame Server`, you can replace the built-in UI template either programmatically with `s.SetSwaggerUITemplate` or via the configuration key `server.swaggerUITemplate`.
+
+## Usage Examples
+
+Below is an example showing how to quickly switch the API documentation UI to `SwaggerUI`. Useful `SwaggerUI` links:
 
 - [https://github.com/swagger-api/swagger-ui](https://github.com/swagger-api/swagger-ui)
 - [https://github.com/swagger-api/swagger-ui/blob/master/docs/usage/installation.md](https://github.com/swagger-api/swagger-ui/blob/master/docs/usage/installation.md)
 
-main.go
+### Option 1: Configure in Code via `SetSwaggerUITemplate`
+
+`main.go`:
 
 ```go
 package main
 
 import (
-    "context"
-    "fmt"
+	"context"
+	"fmt"
 
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 // HelloReq hello request
 type HelloReq struct {
-    g.Meta `path:"/hello" method:"get" sort:"1"`
-    Name   string `v:"required" dc:"Your name"`
+	g.Meta `path:"/hello" method:"get"`
+	Name   string `v:"required" dc:"Your name"`
 }
 
 // HelloRes hello response
 type HelloRes struct {
-    Reply string `dc:"Reply content"`
+	Reply string `dc:"Reply content"`
 }
 
 // Hello Controller
@@ -49,15 +74,15 @@ type Hello struct{}
 
 // Say function
 func (Hello) Say(ctx context.Context, req *HelloReq) (res *HelloRes, err error) {
-    g.Log().Debugf(ctx, `receive say: %+v`, req)
-    res = &HelloRes{
-        Reply: fmt.Sprintf(`Hi %s`, req.Name),
-    }
-    return
+	g.Log().Debugf(ctx, `receive say: %+v`, req)
+	res = &HelloRes{
+		Reply: fmt.Sprintf(`Hi %s`, req.Name),
+	}
+	return
 }
 
 const (
-    MySwaggerUITemplate = `
+	MySwaggerUITemplate = `
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -84,19 +109,19 @@ const (
 )
 
 func main() {
-    s := g.Server()
-    s.Use(ghttp.MiddlewareHandlerResponse)
-    s.Group("/", func(group *ghttp.RouterGroup) {
-        group.Bind(
-            new(Hello),
-        )
-    })
-    s.SetSwaggerUITemplate(MySwaggerUITemplate)
-    s.Run()
+	s := g.Server()
+	s.Use(ghttp.MiddlewareHandlerResponse)
+	s.Group("/", func(group *ghttp.RouterGroup) {
+		group.Bind(
+			new(Hello),
+		)
+	})
+	s.SetSwaggerUITemplate(MySwaggerUITemplate)
+	s.Run()
 }
 ```
 
-config.yaml
+`config.yaml`:
 
 ```yaml
 server:
@@ -105,37 +130,81 @@ server:
   swaggerPath: "/swagger"
 ```
 
-Here we define a single `Hello` API. As you can see, we use an endpoint to display the `SwaggerUI` `HTML` page and define the path to the `OpenAPI` API file as `/api.json`, without using the server's built-in UI page. After execution, the terminal outputs:
+### Option 2: Configure in `config.yaml` via `server.swaggerUITemplate`
 
-```html
-2022-05-18 20:41:09.160 [INFO] openapi specification is serving at address: http://127.0.0.1:8199/api.json
-2022-05-18 20:41:09.161 [INFO] pid[57888]: http server started listening on [:8199]
+In addition to `s.SetSwaggerUITemplate`, `ServerConfig` natively supports setting `swaggerUITemplate` in your configuration file (mapped to `ServerConfig.SwaggerUITemplate`), allowing you to swap UI templates or switch CDN URLs without recompiling Go code:
 
-  ADDRESS | METHOD |   ROUTE   |                             HANDLER                             |    MIDDLEWARE
-----------|--------|-----------|-----------------------------------------------------------------|--------------------
-  :8199   | ALL    | /*        | github.com/gogf/gf/v2/net/ghttp.internalMiddlewareServerTracing | GLOBAL MIDDLEWARE
-----------|--------|-----------|-----------------------------------------------------------------|--------------------
-  :8199   | ALL    | /api.json | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec           |
-----------|--------|-----------|-----------------------------------------------------------------|--------------------
-  :8199   | GET    | /hello    | main.(*Hello).Say                                               |
-----------|--------|-----------|-----------------------------------------------------------------|--------------------
-  :8199   | GET    | /swagger  | main.main.func1.1                                               |
-----------|--------|-----------|-----------------------------------------------------------------|--------------------
+```yaml
+server:
+  address:     ":8199"
+  openapiPath: "/api.json"
+  swaggerPath: "/swagger"
+  swaggerUITemplate: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="SwaggerUI"/>
+        <title>SwaggerUI</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.10.5/swagger-ui.min.css" />
+    </head>
+    <body>
+    <div id="swagger-ui"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.10.5/swagger-ui-bundle.js" crossorigin></script>
+    <script>
+        window.onload = () => {
+            window.ui = SwaggerUIBundle({
+                url:    '{SwaggerUIDocUrl}',
+                dom_id: '#swagger-ui',
+            });
+        };
+    </script>
+    </body>
+    </html>
 ```
 
-Visit this link: [http://127.0.0.1:8199/swagger/](http://127.0.0.1:8199/swagger/)
+### Runtime Behavior and Startup Output
 
-The page is displayed as follows:
+In the example above, we define a `Hello` endpoint, enable both `openapiPath: "/api.json"` and `swaggerPath: "/swagger"` in `config.yaml`, and replace the built-in `Redoc` UI template via `s.SetSwaggerUITemplate(MySwaggerUITemplate)` (or `server.swaggerUITemplate`).
+
+When the server starts, `ghttp.Server` automatically registers a static path for `swaggerPath` (`s.AddStaticPath(s.config.SwaggerPath, "/goframe/swaggerui")`) together with a `HookBeforeServe` hook (`s.BindHookHandler(s.config.SwaggerPath+"/*", ghttp.HookBeforeServe, s.swaggerUI)`). When `/swagger/` is requested and `openapiPath` is non-empty, `s.swaggerUI` replaces the `{SwaggerUIDocUrl}` placeholder in the template with `openapiPath` (`/api.json`) and writes out the rendered `HTML` page.
+
+After starting the server, the terminal output looks similar to:
+
+```text
+2026-01-01 12:00:00.000 [INFO] pid[57888]: http server started listening on [:8199]
+2026-01-01 12:00:00.000 [INFO] swagger ui is serving at address: http://127.0.0.1:8199/swagger/
+2026-01-01 12:00:00.000 [INFO] openapi specification is serving at address: http://127.0.0.1:8199/api.json
+
+  ADDRESS | METHOD |   ROUTE    |                         HANDLER                         |               MIDDLEWARE
+----------|--------|------------|---------------------------------------------------------|------------------------------------------
+  :8199   | ALL    | /*         | github.com/gogf/gf/v2/net/ghttp.MiddlewareHandlerResponse | GLOBAL MIDDLEWARE
+----------|--------|------------|---------------------------------------------------------|------------------------------------------
+  :8199   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec   |
+----------|--------|------------|---------------------------------------------------------|------------------------------------------
+  :8199   | GET    | /hello     | main.(*Hello).Say                                       |
+----------|--------|------------|---------------------------------------------------------|------------------------------------------
+  :8199   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI     | HOOK_BEFORE_SERVE
+----------|--------|------------|---------------------------------------------------------|------------------------------------------
+```
+
+:::tip
+- Keep the `{SwaggerUIDocUrl}` placeholder inside your custom template so the server can automatically substitute the configured `server.openapiPath`;
+- Both `openapiPath` and `swaggerPath` must be non-empty for the `s.swaggerUI` hook to render and return the UI template.
+:::
+
+Visit [http://127.0.0.1:8199/swagger/](http://127.0.0.1:8199/swagger/) to view the rendered page:
 
 ![](/markdown/c4942cfdd7b4a35c570e4e741619d6c0.png)
 
-Developers customize other API documentation UIs in a similar way.
+Other OpenAPI UI tools (such as `Scalar`, `RapiDoc`, or `Knife4j`) or self-hosted internal assets can be configured in the exact same way.
 
 ## Common UI Templates
 
-### swagger-ui
+### `swagger-ui`
 
-```
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -160,9 +229,9 @@ Developers customize other API documentation UIs in a similar way.
 </html>
 ```
 
-### openapi-ui
+### `openapi-ui`
 
-```
+```html
 <!doctype html>
 <html lang="en">
   <head>

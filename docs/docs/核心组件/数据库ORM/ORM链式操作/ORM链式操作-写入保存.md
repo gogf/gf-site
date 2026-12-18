@@ -3,97 +3,149 @@ slug: '/docs/core/gdb-chaining-insert-save'
 title: 'ORM链式操作-写入保存'
 sidebar_position: 1
 hide_title: true
-keywords: [ORM链式操作,数据写入,GoFrame,Insert,Replace,Save,数据库,批量操作,SQL,RawSQL]
-description: 'GoFrame框架中ORM链式操作的写入保存方法，包括Insert、Replace、Save等方法的使用。这些方法支持自动单条或批量的数据写入，适用于多种数据库环境，并提供详细示例帮助理解如何结合使用Data方法进行数据操作。'
+keywords: [GoFrame,GoFrame框架,ORM,ORM链式操作,数据写入,数据保存,Insert,InsertIgnore,InsertAndGetId,Replace,Save,OnConflict,OnDuplicate,OnDuplicateEx,Batch批量写入,Counter自增,RawSQL]
+description: '详细介绍 GoFrame 框架中 ORM 链式操作的数据写入与保存方法，涵盖 Insert、InsertIgnore、InsertAndGetId、Replace、Save、OnConflict、OnDuplicate、OnDuplicateEx 与 Batch 分批写入的完整用法，包含 gdb.Counter 冲突累加、gdb.Raw 原生更新片段与多数据库 Upsert/MERGE 机制说明。'
 ---
 
 ## 常用方法
 
 ### `Insert/Replace/Save`
 
-这几个链式操作方法用于数据的写入，并且支持自动的单条或者批量的数据写入，区别如下：
+这几个链式操作方法用于数据的写入，均支持单条或者批量写入，方法定义如下：
+
+```go
+func (m *Model) Insert(data ...any) (result sql.Result, err error)
+func (m *Model) Replace(data ...any) (result sql.Result, err error)
+func (m *Model) Save(data ...any) (result sql.Result, err error)
+```
+
+三者的区别如下：
 
 1. `Insert`
-   
-    使用 `INSERT INTO` 语句进行数据库写入，如果写入的数据中存在主键或者唯一索引时，返回失败，否则写入一条新数据。
+
+   使用 `INSERT INTO` 语句进行数据库写入，如果写入的数据中存在主键或者唯一索引冲突时返回失败，否则写入一条新记录。
 
 2. `Replace`
 
-    使用 `REPLACE INTO` 语句进行数据库写入，如果写入的数据中存在主键或者唯一索引时，会删除原有的记录，必定会写入一条新记录。
+   使用 `REPLACE INTO` 语句进行数据库写入（对于不支持原生 `REPLACE INTO` 的数据库，如 `PgSQL`、`Oracle`、`MSSQL`、`DM`、`GaussDB`，驱动底层通过 `Upsert` 或 `MERGE` 实现），如果写入的数据中存在主键或唯一索引冲突，则替换/更新原有记录，否则写入新记录。
 
 3. `Save`
 
-    使用 `INSERT INTO` 语句进行数据库写入，如果写入的数据中存在主键或者唯一索引时，更新原有数据，否则写入一条新数据。对于部分数据库，例如 `PgSQL, SQL server, Oracle` 可以使用 `OnConflict` 方法指定冲突键。
+   实现 `Upsert`（存在即更新、不存在即写入）操作：在 `MySQL` 中生成 `INSERT INTO ... ON DUPLICATE KEY UPDATE ...`，在 `PgSQL`/`SQLite` 中生成 `INSERT INTO ... ON CONFLICT (...) DO UPDATE SET ...`，在 `Oracle`/`MSSQL`/`DM`/`GaussDB` 中通过 `MERGE` 语句实现。
 
-    ```go
-    db.Model(table).Data(g.Map{
-        "id":          1,
-        "passport":    "p1",
-        "password":    "pw1",
-    }).OnConflict("id").Save()
-    ```
+这几个方法通常结合 `Data` 方法使用，也可以直接向写入方法传入数据参数。
 
-
-> 在部分数据库类型中，并不支持 `Replace/Save` 方法，具体请参考 [链式操作](../ORM链式操作/ORM链式操作.md) 介绍章节。
-
-这几个方法需要结合 `Data` 方法使用，该方法用于传递数据参数，用于数据写入/更新等写操作。
+> 不同数据库驱动对 `Replace/Save/InsertIgnore` 的具体实现与支持情况，可参考 [ORM链式操作](../ORM链式操作/ORM链式操作.md) 及对应驱动章节。
 
 ### `InsertIgnore`
 
-用于写入数据时如果写入的数据中存在主键或者唯一索引时，忽略错误继续执行写入。该方法定义如下：
+用于写入数据时，如果存在主键或者唯一索引冲突则忽略冲突记录、不报错并继续执行写入。方法定义如下：
 
 ```go
-func (m *Model) InsertIgnore(data ...interface{}) (result sql.Result, err error)
+func (m *Model) InsertIgnore(data ...any) (result sql.Result, err error)
 ```
 
 ### `InsertAndGetId`
 
-用于写入数据时并直接返回自增字段的 `ID`。该方法定义如下：
+用于写入数据并直接返回数据库生成的自增主键 `ID`。方法定义如下：
 
 ```go
-func (m *Model) InsertAndGetId(data ...interface{}) (lastInsertId int64, err error)
+func (m *Model) InsertAndGetId(data ...any) (lastInsertId int64, err error)
 ```
+
+### `OnConflict`
+
+用于显式指定冲突检测列（主键或唯一索引列），方法定义如下：
+
+```go
+func (m *Model) OnConflict(onConflict ...any) *Model
+```
+
+`OnConflict` 支持传入逗号分隔的列名字符串、多个列名参数或 `[]string`。在 `PgSQL`、`SQLite`、`Oracle`、`MSSQL`、`DM`、`GaussDB` 等通过 `ON CONFLICT` 或 `MERGE` 实现冲突处理的数据库中，`OnConflict` 不仅配合 `Save` 使用，也同样适用于底层基于 `Upsert`/`MERGE` 实现的 `Replace` 和 `InsertIgnore` 操作（对于 `MySQL` 驱动则无需指定 `OnConflict`）：
+
+```go
+// Save：指定单列或联合冲突键
+db.Model("user").Data(g.Map{
+    "id":       1,
+    "passport": "p1",
+    "password": "pw1",
+}).OnConflict("id").Save()
+
+// Replace / InsertIgnore 在 Oracle、PgSQL、GaussDB、MSSQL、DM 等驱动中同样支持 OnConflict
+db.Model("user").Data(g.Map{
+    "tenant_id": 100,
+    "passport":  "p1",
+    "password":  "pw1",
+}).OnConflict("tenant_id", "passport").InsertIgnore()
+```
+
+:::tip
+对于 `PgSQL`、`Oracle`、`DM`、`MSSQL`、`GaussDB` 等驱动，当未调用 `OnConflict` 时，如果写入数据中包含表的主键字段，驱动通常会自动探测并使用主键作为冲突键；但当需要按唯一索引或联合唯一索引判定冲突时，务必显式调用 `OnConflict`。
+:::
 
 ### `OnDuplicate/OnDuplicateEx`
 
-`OnDuplicate/OnDuplicateEx` 方法需要结合 `Save` 方法一起使用，用于指定 `Save` 方法的更新/不更新字段，参数为字符串、字符串数组、 `Map`。例如：
+`OnDuplicate` 与 `OnDuplicateEx` 需要配合 `Save` 方法使用，用于在发生键冲突时精确控制需要更新或排除更新的字段。方法定义如下：
 
 ```go
+func (m *Model) OnDuplicate(onDuplicate ...any) *Model
+func (m *Model) OnDuplicateEx(onDuplicateEx ...any) *Model
+```
+
+`OnDuplicate` 支持传入字符串（逗号分隔）、多个字段名、字符串切片、`Map`，以及直接传入 `gdb.Raw` 原生更新 `SQL` 片段：
+
+```go
+// 仅更新指定字段
 OnDuplicate("nickname, age")
 OnDuplicate("nickname", "age")
+
+// 通过 Map 自定义字段更新表达式或映射源字段
 OnDuplicate(g.Map{
     "nickname": gdb.Raw("CONCAT('name_', VALUES(`nickname`))"),
 })
 OnDuplicate(g.Map{
     "nickname": "passport",
 })
+
+// 直接传入 gdb.Raw 指定完整的冲突更新 SQL 片段
+OnDuplicate(gdb.Raw("`nickname`=VALUES(`nickname`), `update_count`=`update_count`+1"))
 ```
 
-其中 `OnDuplicateEx` 用于排除指定忽略更新的字段，排除的字段需要在写入的数据集合中。
+`OnDuplicateEx` 用于从写入数据集合中排除指定字段，其余字段在冲突时自动更新：
 
-#### 使用 `gdb.Counter` 实现字段自增
+```go
+// 冲突时更新除 passport、password 以外的其余写入字段
+db.Model("user").Data(g.Map{
+    "id":       1,
+    "passport": "p1",
+    "password": "pw1",
+    "nickname": "john",
+}).OnDuplicateEx("passport", "password").Save()
+```
 
-在使用 `OnDuplicate` 方法时，可以结合 `gdb.Counter` 类型来实现字段的自增操作。`gdb.Counter` 类型包含两个属性：`Field` 和 `Value`，分别表示要自增的字段名和自增的值。
+#### 使用 `gdb.Counter` 实现冲突时字段累加
+
+在使用 `OnDuplicate` 方法时，可以结合 `gdb.Counter` 类型实现冲突时的原子数值增减。`gdb.Counter` 包含 `Field`（目标字段名）与 `Value`（增量，支持正负数）两个属性：
 
 ```go
 _, err := db.Model("user").OnConflict("id").OnDuplicate(g.Map{
-    "count": gdb.Counter{Field: "count", Value: 1},       // count = count + 1
+    "count":  gdb.Counter{Field: "count", Value: 1},    // count = count + 1
     "amount": gdb.Counter{Field: "amount", Value: 9.99}, // amount = amount + 9.99
 }).Data(g.Map{
-    "id":       1,
-    "name":     "john",
-    "count":    0,
-    "amount":   0,
+    "id":     1,
+    "name":   "john",
+    "count":  0,
+    "amount": 0,
 }).Save()
 ```
 
-上述示例中，当插入数据时遇到 `id` 冲突，会将现有记录的 `count` 字段值增加 `1`，将 `amount` 字段值增加 `9.99`。这在需要统计计数或累加金额等场景中非常有用。
+当写入数据触发 `id` 冲突时，会将现有记录的 `count` 字段累加 `1`、`amount` 字段累加 `9.99`，非常适合统计计数和金额累加场景。
 
 ## 使用示例
 
-### 示例1，基本使用
+### 示例1：基本使用
 
-数据写入/保存方法需要结合 `Data` 方法使用，方法的参数类型可以为 `Map/Struct/Slice`：
+数据写入/保存方法通常结合 `Data` 方法使用，参数类型支持 `Map`、`Struct`、`Slice`：
 
 ```go
 // INSERT INTO `user`(`name`) VALUES('john')
@@ -109,7 +161,7 @@ g.Model("user").Data(g.Map{"uid": 10000, "name": "john"}).Replace()
 g.Model("user").Data(g.Map{"uid": 10001, "name": "john"}).Save()
 ```
 
-也可以不使用 `Data` 方法，而给写入/保存方法直接传递数据参数：
+也可以不调用 `Data`，直接给写入/保存方法传递数据参数：
 
 ```go
 g.Model("user").Insert(g.Map{"name": "john"})
@@ -117,7 +169,7 @@ g.Model("user").Replace(g.Map{"uid": 10000, "name": "john"})
 g.Model("user").Save(g.Map{"uid": 10001, "name": "john"})
 ```
 
-数据参数也常用 `struct` 类型，例如当表字段为 `uid/name/site` 时：
+数据参数也常使用 `struct` 类型，例如当表字段为 `uid`/`name`/`site` 时：
 
 ```go
 type User struct {
@@ -134,9 +186,9 @@ user := &User{
 g.Model("user").Data(user).Insert()
 ```
 
-### 示例2，数据批量写入
+### 示例2：数据批量写入与 `Batch` 分批
 
-通过给 `Data` 方法输入 `Slice` 数组类型的参数，用以实现批量写入。数组元素需要为 `Map` 或者 `Struct` 类型，以便于数据库组件自动获取字段信息并生成批量操作 `SQL`。
+通过给 `Data` 方法传入 `Slice` 切片类型的参数即可实现批量写入，切片元素可以是 `Map` 或 `Struct`：
 
 ```go
 // INSERT INTO `user`(`name`) VALUES('john_1'),('john_2'),('john_3')
@@ -147,7 +199,7 @@ g.Model("user").Data(g.List{
 }).Insert()
 ```
 
-可以通过 `Batch` 方法指定批量操作中分批写入条数数量（默认是 `10`），以下示例将会被拆分为两条写入请求：
+默认情况下（`Batch` 值为 `0`），未调用 `Batch` 时会将整个切片中的所有记录合并为单条 `SQL` 一次性写入。若单次写入数据量较大（例如避免超过数据库最大占位符或单条 `SQL` 包大小限制），可以通过 `Batch(batch int)` 方法指定每批写入的条数。以下示例将会被拆分为两条写入请求：
 
 ```go
 // INSERT INTO `user`(`name`) VALUES('john_1'),('john_2')
@@ -159,28 +211,41 @@ g.Model("user").Data(g.List{
 }).Batch(2).Insert()
 ```
 
-### 示例3，数据批量保存
+### 示例3：数据批量保存
 
-批量保存操作与单条保存操作原理是一样的，当写入的数据中存在主键或者唯一索引时将会更新原有记录值，否则新写入一条记录。
-
-> `oracle, dm, mssql` 不支持批量保存。
+批量保存与单条保存原理一致：当写入的数据中存在主键或者唯一索引冲突时更新原有记录，否则写入新记录。当前主流驱动（包括 `MySQL`、`PgSQL`、`SQLite` 以及通过 `MERGE` 语句实现的 `Oracle`、`DM`、`MSSQL`、`GaussDB`）均已支持批量 `Save`：
 
 ```go
+// MySQL 示例：
 // INSERT INTO `user`(`uid`,`name`) VALUES(10000,'john_1'),(10001,'john_2'),(10002,'john_3')
 // ON DUPLICATE KEY UPDATE `uid`=VALUES(`uid`),`name`=VALUES(`name`)
 g.Model("user").Data(g.List{
-    {"uid":10000, "name": "john_1"},
-    {"uid":10001, "name": "john_2"},
-    {"uid":10002, "name": "john_3"},
+    {"uid": 10000, "name": "john_1"},
+    {"uid": 10001, "name": "john_2"},
+    {"uid": 10002, "name": "john_3"},
+}).Save()
+```
+
+对于需要显式指定冲突键的数据库（例如按唯一键而非主键冲突更新），可链式组合 `OnConflict` 与 `Batch`：
+
+```go
+g.Model("user").OnConflict("uid").Batch(100).Data(g.List{
+    {"uid": 10000, "name": "john_1"},
+    {"uid": 10001, "name": "john_2"},
+    {"uid": 10002, "name": "john_3"},
 }).Save()
 ```
 
 ## `RawSQL` 语句嵌入
 
-`gdb.Raw` 是字符串类型，该类型的参数将会直接作为 `SQL` 片段嵌入到提交到底层的 `SQL` 语句中，不会被自动转换为字符串参数类型、也不会被当做预处理参数。更详细的介绍请参考章节： [ORM高级特性-RawSQL](../ORM高级特性/ORM高级特性-RawSQL.md)。例如：
+`gdb.Raw` 是字符串类型，该类型的参数将会直接作为 `SQL` 片段嵌入到最终提交的 `SQL` 语句中，不会被自动转换为字符串字面量，也不会被当作预处理占位参数。更详细的介绍请参考章节： [ORM高级特性-RawSQL](../ORM高级特性/ORM高级特性-RawSQL.md)。
+
+如果不使用 `gdb.Raw`，表达式会被当作普通字符串值绑定：
 
 ```go
-// INSERT INTO `user`(`id`,`passport`,`password`,`nickname`,`create_time`) VALUES('id+2','john','123456','now()')
+// 实际生成的 SQL 会把表达式当作普通字符串字面量写入：
+// INSERT INTO `user`(`id`,`passport`,`password`,`nickname`,`create_time`) VALUES('id+2','john','123456','JohnGuo','now()')
+// 当 id 为整型或 create_time 为日期时间类型时，执行将触发字段类型转换错误
 g.Model("user").Data(g.Map{
     "id":          "id+2",
     "passport":    "john",
@@ -188,13 +253,12 @@ g.Model("user").Data(g.Map{
     "nickname":    "JohnGuo",
     "create_time": "now()",
 }).Insert()
-// 执行报错：Error Code: 1136. Column count doesn't match value count at row 1
 ```
 
 使用 `gdb.Raw` 改造后：
 
 ```go
-// INSERT INTO `user`(`id`,`passport`,`password`,`nickname`,`create_time`) VALUES(id+2,'john','123456',now())
+// INSERT INTO `user`(`id`,`passport`,`password`,`nickname`,`create_time`) VALUES(id+2,'john','123456','JohnGuo',now())
 g.Model("user").Data(g.Map{
     "id":          gdb.Raw("id+2"),
     "passport":    "john",

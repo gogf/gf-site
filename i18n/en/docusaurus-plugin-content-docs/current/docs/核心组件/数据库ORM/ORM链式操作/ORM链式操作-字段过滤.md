@@ -3,67 +3,125 @@ slug: '/docs/core/gdb-chaining-fields-filtering'
 title: 'ORM Model - Fields Filtering'
 sidebar_position: 6
 hide_title: true
-keywords: [GoFrame, GoFrame Framework, ORM, Field Filtering, Fields, FieldsEx, OmitEmpty, OmitNil, GoFrame DAO, Table]
-description: "How to perform field filtering when operating databases with the GoFrame framework. It describes in detail the purposes and examples of the Fields and FieldsEx methods, and explores how the OmitEmpty and OmitNil features help filter out empty data during database writing. Additionally, it discusses the impact of null values on query conditions."
+keywords: [GoFrame, GoFrame Framework, ORM, ORM Chaining Operations, Field Filtering, Fields, FieldsPrefix, FieldsEx, FieldsExPrefix, Join Field Exclusion, OmitEmpty, OmitEmptyWhere, OmitEmptyData, OmitNil, OmitNilWhere, OmitNilData, DO Object, Automatic Field Filtering]
+description: "Detailed guide on field filtering in GoFrame ORM operations. Covers Fields, FieldsPrefix, FieldsEx, and FieldsExPrefix for single-table and JOIN queries, OmitEmpty and OmitNil empty/nil value filtering methods, automatic nil filtering with generated DO structs, and built-in table schema field filtering."
 ---
 
 ## `Fields/FieldsEx` Field Filtering
 
-1. `Fields` is used to specify the fields of the table to be operated on, including query fields, write fields, update fields, etc.;
-2. `FieldsEx` is used for specifying exception fields and can be used for query fields, write fields, update fields, etc.;
+Method signatures:
 
-### `Fields` Example
+```go
+func (m *Model) Fields(fieldNamesOrMapStruct ...any) *Model
+func (m *Model) FieldsPrefix(prefixOrAlias string, fieldNamesOrMapStruct ...any) *Model
+func (m *Model) FieldsEx(fieldNamesOrMapStruct ...any) *Model
+func (m *Model) FieldsExPrefix(prefixOrAlias string, fieldNamesOrMapStruct ...any) *Model
+```
 
-1. Suppose the `user` table has 4 fields: `uid`, `nickname`, `passport`, `password`.
-2. Query field filtering
-    ```go
-    // SELECT `uid`,`nickname` FROM `user` ORDER BY `uid` asc
-    g.Model("user").Fields("uid, nickname").Order("uid asc").All()
-    ```
+1. `Fields`: Specifies the table columns to operate on (queries, inserts, updates). Accepts strings, string slices, `map`, `struct`, and `gdb.Raw`.
+2. `FieldsPrefix`: Works like `Fields`, but automatically prepends the given table name or alias prefix to each column, making it convenient for multi-table `Join` queries.
+3. `FieldsEx`: Specifies columns to exclude from queries, inserts, or updates. In `Join` queries, it excludes columns from the **main table**.
+4. `FieldsExPrefix`: Works like `FieldsEx`, but targets a specific table name or alias prefix, making it easy to exclude columns from either the main table or joined tables in `Join` queries.
 
-3. Write field filtering
-    ```go
-    m := g.Map{
-        "uid"      : 10000,
-        "nickname" : "John Guo",
-        "passport" : "john",
-        "password" : "123456",
-    }
-    g.Model(table).Fields("nickname,passport,password").Data(m).Insert()
-    // INSERT INTO `user`(`nickname`,`passport`,`password`) VALUES('John Guo','john','123456')
-    ```
-4. Supports `gdb.Raw` input
-    ```go
-    // SELECT 1 FROM `user` WHERE `id`=10
-    g.Model("user").Fields(gdb.Raw("1")).Where("id", 10).Value()
-    ```
+### `Fields` Examples
 
-### `FieldsEx` Example
+Suppose the `user` table has 4 columns: `uid`, `nickname`, `passport`, `password`.
 
-1. Suppose the `user` table has 4 fields: `uid`, `nickname`, `passport`, `password`.
-2. Query field exclusion
+1. Query field filtering
 
-    ```go
-    // SELECT `uid`,`nickname` FROM `user`
-    g.Model("user").FieldsEx("passport, password").All()
-    ```
+   ```go
+   // SELECT `uid`,`nickname` FROM `user` ORDER BY `uid` asc
+   g.Model("user").Fields("uid, nickname").Order("uid asc").All()
+   ```
 
-1. Write field exclusion
-    ```go
-    m := g.Map{
-        "uid"      : 10000,
-        "nickname" : "John Guo",
-        "passport" : "john",
-        "password" : "123456",
-    }
-    g.Model(table).FieldsEx("uid").Data(m).Insert()
-    // INSERT INTO `user`(`nickname`,`passport`,`password`) VALUES('John Guo','john','123456')
-    ```
+2. Write field filtering
 
+   ```go
+   m := g.Map{
+       "uid":      10000,
+       "nickname": "John Guo",
+       "passport": "john",
+       "password": "123456",
+   }
+   // INSERT INTO `user`(`nickname`,`passport`,`password`) VALUES('John Guo','john','123456')
+   g.Model("user").Fields("nickname,passport,password").Data(m).Insert()
+   ```
+
+3. Using `gdb.Raw`
+
+   ```go
+   // SELECT 1 FROM `user` WHERE `id`=10
+   g.Model("user").Fields(gdb.Raw("1")).Where("id", 10).Value()
+   ```
+
+### `FieldsPrefix` Example
+
+In `Join` queries, `FieldsPrefix` automatically prefixes each selected column with its table name or alias to avoid column ambiguity:
+
+```go
+// SELECT `u`.`uid`,`u`.`nickname`,`ud`.`site` FROM `user` AS `u` LEFT JOIN `user_detail` AS `ud` ON (ud.uid=u.uid) WHERE `u`.`uid`=1
+g.Model("user", "u").
+    LeftJoin("user_detail", "ud", "ud.uid=u.uid").
+    FieldsPrefix("u", "uid, nickname").
+    FieldsPrefix("ud", "site").
+    Where("u.uid", 1).
+    All()
+```
+
+### `FieldsEx` and `FieldsExPrefix` Examples
+
+Suppose the `user` table has columns `uid`, `nickname`, `passport`, `password`, and the `user_detail` table has columns `uid`, `site`, `address`.
+
+1. Single-table query field exclusion
+
+   ```go
+   // SELECT `uid`,`nickname` FROM `user`
+   g.Model("user").FieldsEx("passport, password").All()
+   ```
+
+2. Write field exclusion
+
+   ```go
+   m := g.Map{
+       "uid":      10000,
+       "nickname": "John Guo",
+       "passport": "john",
+       "password": "123456",
+   }
+   // INSERT INTO `user`(`nickname`,`passport`,`password`) VALUES('John Guo','john','123456')
+   g.Model("user").FieldsEx("uid").Data(m).Insert()
+   ```
+
+3. Field exclusion in `Join` queries
+
+   In `Join` queries, you can exclude columns directly with `FieldsEx` (for the main table) and `FieldsExPrefix` (for any aliased or named table) without listing all remaining columns manually. `gdb` automatically expands the prefixed columns of all joined tables and omits the excluded ones:
+
+   ```go
+   // Exclude passport and password from main table `u`, and uid from joined table `ud`
+   // SELECT `u`.`uid`,`u`.`nickname`,`ud`.`site`,`ud`.`address` FROM `user` AS `u` LEFT JOIN `user_detail` AS `ud` ON (ud.uid=u.uid) WHERE `u`.`uid`=1
+   g.Model("user", "u").
+       LeftJoin("user_detail", "ud", "ud.uid=u.uid").
+       FieldsEx("passport", "password").
+       FieldsExPrefix("ud", "uid").
+       Where("u.uid", 1).
+       All()
+   ```
+
+   You can also use `FieldsExPrefix` for both the main table and joined tables (when a table prefix is configured, both the unprefixed table name and the prefixed table name are recognized):
+
+   ```go
+   // SELECT `u`.`uid`,`u`.`nickname`,`ud`.`site`,`ud`.`address` FROM `user` AS `u` LEFT JOIN `user_detail` AS `ud` ON (ud.uid=u.uid) WHERE `u`.`uid`=1
+   g.Model("user").As("u").
+       LeftJoin("user_detail", "ud", "ud.uid=u.uid").
+       FieldsExPrefix("u", "passport", "password").
+       FieldsExPrefix("ud", "uid").
+       Where("u.uid", 1).
+       All()
+   ```
 
 ## `OmitEmpty` Empty Value Filtering
 
-When there are empty values like `nil`, `""`, `0` in a `map`/ `struct`, by default, `gdb` will consider them as normal input parameters, and hence, they will be updated to the data table. The `OmitEmpty` feature helps filter out these empty fields before writing data to the database.
+When a `map` or `struct` contains empty values (such as `nil`, `""`, `0`, or empty slices), `gdb` treats them as normal input values by default and writes them into the table or includes them in `WHERE` clauses. `OmitEmpty` automatically filters out empty fields before executing the database operation.
 
 Related methods:
 
@@ -73,31 +131,31 @@ func (m *Model) OmitEmptyWhere() *Model
 func (m *Model) OmitEmptyData() *Model
 ```
 
-The `OmitEmpty` method filters out empty data fields from both `Where` and `Data`, while the `OmitEmptyWhere/OmitEmptyData` methods allow specific field filtering.
+`OmitEmpty` filters empty values from both `Where` and `Data`, whereas `OmitEmptyWhere` and `OmitEmptyData` apply empty-value filtering specifically to `Where` conditions or `Data` payloads, respectively.
 
 ### Insert/Update Operations
 
-Empty values affect insert/update operation methods like `Insert`, `Replace`, `Update`, `Save`. As in the following operation (taking `map` as an example, the same applies to `struct`):
+Empty values affect write operations such as `Insert`, `Replace`, `Update`, and `Save`. For example (shown with `map`, same applies to `struct`):
 
 ```go
-// UPDATE `user` SET `name`='john',update_time=null WHERE `id`=1
+// UPDATE `user` SET `name`='john',`update_time`=null WHERE `id`=1
 g.Model("user").Data(g.Map{
-    "name"        : "john",
-    "update_time" : nil,
+    "name":        "john",
+    "update_time": nil,
 }).Where("id", 1).Update()
 ```
 
-To handle empty values, we can use the `OmitEmpty` method to filter them out. For example, the above example can be modified as follows:
+Filtering empty values with `OmitEmpty`:
 
 ```go
 // UPDATE `user` SET `name`='john' WHERE `id`=1
 g.Model("user").OmitEmpty().Data(g.Map{
-    "name"        : "john",
-    "update_time" : nil,
+    "name":        "john",
+    "update_time": nil,
 }).Where("id", 1).Update()
 ```
 
-For `struct` data parameters, we can also perform empty value filtering. An operation example:
+Empty value filtering also applies to `struct` arguments:
 
 ```go
 type User struct {
@@ -109,32 +167,32 @@ type User struct {
     UpdateTime string `orm:"update_time"`
 }
 user := User{
-    Id        : 1,
-    NickName  : "john",
+    Id:         1,
+    NickName:   "john",
     UpdateTime: gtime.Now().String(),
 }
-g.Model("user").OmitEmpty().Data(user).Insert()
 // INSERT INTO `user`(`id`,`nickname`,`update_time`) VALUES(1,'john','2019-10-01 12:00:00')
+g.Model("user").OmitEmpty().Data(user).Insert()
 ```
+
 :::warning
-Note that in batch insert/update operations, the `OmitEmpty` method will be ineffective because fields for each inserted record must be consistent.
+Note that `OmitEmpty` does not take effect on batch insert/update operations because every record in a batch statement must share a uniform set of columns.
 :::
-Regarding the `omitempty` tag and the `OmitEmpty` method:
 
-1. For empty value filtering in `struct`, people might think of the `omitempty` tag. This tag is commonly used for filtering empty values in `json` conversion and in some third-party `ORM` libraries for filtering out `struct` fields with empty values, meaning when a property is empty, it is not converted.
-2. The `omitempty` tag and the `OmitEmpty` method achieve the same effect. In `ORM` operations, we do not recommend using the `omitempty` tag on `struct` to control field empty value filtering. Instead, we suggest using the `OmitEmpty` method. Once the tag is applied, it binds to the `struct`, and there is no way to control it flexibly; however, with the `OmitEmpty` method, developers can selectively filter empty values based on the business scenario, allowing for more flexible operations.
+Regarding the `omitempty` tag vs. the `OmitEmpty` method:
 
-### Data Query Operations
+1. For `struct` empty-value filtering, developers often think of the `omitempty` tag commonly used in `JSON` serialization or some third-party `ORM` libraries.
+2. In `GoFrame ORM`, we recommend using the `OmitEmpty` method rather than `omitempty` struct tags. A struct tag permanently binds the behavior to the struct definition, whereas `OmitEmpty` lets you decide dynamically per operation based on the business scenario.
 
-Empty values also affect data query operations, mainly impacting `where` condition parameters. We can filter empty values in condition parameters using the `OmitEmpty` method.
+### Query Operations
 
-Examples of use:
+Empty values also affect `Where` conditions. Use `OmitEmpty` or `OmitEmptyWhere` to ignore empty condition fields:
 
 ```go
 // SELECT * FROM `user` WHERE `passport`='john' LIMIT 1
 r, err := g.Model("user").Where(g.Map{
-    "nickname" : "",
-    "passport" : "john",
+    "nickname": "",
+    "passport": "john",
 }).OmitEmpty().One()
 ```
 
@@ -148,17 +206,17 @@ type User struct {
     UpdateTime string `orm:"update_time"`
 }
 user := User{
-    Passport : "john",
+    Passport: "john",
 }
-r, err := g.Model("user").OmitEmpty().Where(user).One()
 // SELECT * FROM `user` WHERE `passport`='john' LIMIT 1
+r, err := g.Model("user").OmitEmpty().Where(user).One()
 ```
 
-## `OmitNil` Empty Value Filtering
+## `OmitNil` Nil Value Filtering
 
 ### Overview
 
-When there are empty values like `nil` in a `map`/ `struct`, by default, `gdb` will consider them as normal input parameters, and hence, they will be updated to the data table. The `OmitNil` feature helps filter out these empty fields before writing data to the database. The difference between `OmitNil` and `OmitEmpty` is that `OmitNil` only filters fields with `nil` values, while other empty values like `""`, `0` will not be filtered.
+When a `map` or `struct` contains `nil` values, `gdb` treats them as normal parameters by default. `OmitNil` filters out fields whose value is `nil` before executing the operation. Unlike `OmitEmpty`, `OmitNil` **only** omits `nil` values; other zero values such as `""`, `0`, or `false` are preserved.
 
 Related methods:
 
@@ -168,31 +226,31 @@ func (m *Model) OmitNilWhere() *Model
 func (m *Model) OmitNilData() *Model
 ```
 
-The `OmitNil` method filters out empty fields from both `Where` and `Data`, while the `OmitNilWhere/OmitNilData` methods allow specific field filtering.
+`OmitNil` filters `nil` values from both `Where` and `Data`, whereas `OmitNilWhere` and `OmitNilData` apply `nil`-value filtering specifically to `Where` conditions or `Data` payloads, respectively.
 
 ### Using `do` Objects for Field Filtering
 
-If you use the `GoFrame` project directory and use the `gf gen dao` or `make dao` command, the corresponding table `dao/entity/do` files will be automatically generated based on the configured database. If `do` objects are used in database operations, unassigned fields will be automatically filtered. For example:
+In a standard `GoFrame` project, running `gf gen dao` or `make dao` generates `dao`, `entity`, and `do` files from your database schema. Generated `do` structs include `g.Meta` tagged with `orm:"table:..., do:true"` and define fields as `any` or pointer types. When passed to `Data` or `Where`, `gdb` automatically enables `OmitNil` filtering to omit unassigned `nil` fields while preserving explicitly assigned zero values like `""` or `0`:
 
-Generated `do` object struct definition
+Generated `do` struct example:
 
 ```go
 // User is the golang structure of table user for DAO operations like Where/Data.
 type User struct {
     g.Meta   `orm:"table:user, do:true"`
-    Id       interface{} // User ID
-    Passport interface{} // User Passport
-    Password interface{} // User Password
-    Nickname interface{} // User Nickname
+    Id       any         // User ID
+    Passport any         // User Passport
+    Password any         // User Password
+    Nickname any         // User Nickname
     CreateAt *gtime.Time // Created Time
     UpdateAt *gtime.Time // Updated Time
 }
 ```
 
-Data Insertion:
+Data insertion:
 
 ```go
-dao.User.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
+err = dao.User.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
     _, err = dao.User.Ctx(ctx).Data(do.User{
         Passport: in.Passport,
         Password: in.Password,
@@ -202,7 +260,7 @@ dao.User.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
 })
 ```
 
-Data Query:
+Data query:
 
 ```go
 var user *entity.User
@@ -212,26 +270,23 @@ err = dao.User.Ctx(ctx).Where(do.User{
 }).Scan(&user)
 ```
 
-## `Filter` Field Filtering (Built-in)
+## Automatic Field Filtering (Built-in)
 
-~~`gdb` can automatically synchronize the **table structure** to the program cache (cache does not expire until the program restarts/redeploys) and can filter out non-compliant table structure items from the submitted parameters. This feature can be achieved using the `Filter` method. It is commonly used in scenarios involving input `map/struct/[]map/[]string` parameters for insert/delete operations.~~
+`gdb` automatically loads and caches table schema metadata and strips unknown fields that do not exist in the target table from input parameters (`map`, `struct`, `[]map`, etc.) during write and query operations, requiring no extra method call.
 
-~~Usage example, suppose the `user` table has 4 fields: `uid`, `nickname`, `passport`, `password`:~~
+For example, suppose the `user` table only has 4 columns: `uid`, `nickname`, `passport`, `password`:
 
 ```go
-r, err := g.Model("user").Filter().Data(g.Map{
-    "id"          : 1,
-    "uid"         : 1,
-    "passport"    : "john",
-    "password"    : "123456",
+// The non-existent `id` field is filtered out automatically without causing an unknown column SQL error
+// INSERT INTO `user`(`uid`,`passport`,`password`) VALUES(1,'john','123456')
+r, err := g.Model("user").Data(g.Map{
+    "id":       1,
+    "uid":      1,
+    "passport": "john",
+    "password": "123456",
 }).Insert()
-// INSERT INTO user(uid,passport,password) VALUES(1, "john", "123456")
 ```
 
-~~Here, `id` is a non-existent field, and it will be filtered out during data insertion to prevent execution errors in the constructed SQL.~~
-:::tip
-~~The database is not designed to automatically filter for the `Data` method. Instead, developers need to specify filtering manually by calling the `Filter` method. This aims to kindly remind developers of possible mistakes/wrongly passed field names. Automatically filtering may cause unpredictable business logic anomalies, for example, the `Filter` method can cause the automatic filtering of essential fields due to incorrect spelling of field names, leading to incomplete data in the database.~~
-:::
-:::warning
-From version `GoFrame v1.15.7`, based on overall community feedback, to enhance component usability, the `filter` feature is enabled by default and no longer needs to be explicitly called, making the `Filter` method deprecated.
+:::note
+Automatic field filtering is built in and enabled by default in `GoFrame v2`. The legacy `v1` `Model.Filter()` method has been completely removed; simply use `Data` and `Where` directly without calling `Filter()`.
 :::

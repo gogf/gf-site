@@ -3,92 +3,150 @@ slug: '/docs/web/response-stream'
 title: '数据返回-Stream返回'
 sidebar_position: 6
 hide_title: true
-keywords: [GoFrame,GoFrame框架,HTTP流式数据返回,流式数据,v2.4,SSE,数据返回,流式处理,事件流,Go语言]
-description: '使用GoFrame框架实现HTTP流式数据返回，适用于框架版本小于v2.4及以上的版本。通过简化的代码实现高效的流式数据传输，适用于需要长连接和持续数据更新的场景，并提供注意事项和相关资料的参考。'
+keywords: [GoFrame,GoFrame框架,HTTP流式数据返回,流式数据,SSE,Server-Sent Events,Flush,规范路由,MiddlewareHandlerResponse,MiddlewareGzip,WriteTimeout,数据返回,流式处理,事件流,Go语言]
+description: '详细介绍如何在GoFrame框架中基于响应刷新机制实现HTTP流式数据返回与SSE服务器推送事件流。文档提供基础路由写法、规范路由控制器完整示例以及早期版本兼容实现，深入讲解客户端断开连接监听、与内置统一响应处理中间件和Gzip压缩中间件的自动兼容机制、避免误用ExitAll的原因，以及长连接场景下合理配置服务端写入超时与反向代理关闭缓冲等生产实践注意事项。'
 ---
 
-我们可以很简单实现`HTTP SSE`流式数据返回。
+`GoFrame` 支持通过 `r.Response.Flush()` 简洁地实现 `HTTP SSE`（Server-Sent Events）及各类流式数据返回。
 
-## 框架版本 >= `v2.4`
+## 基础用法（`v2.4` 及以上版本）
 
-由于以上操作有点繁琐，因此在该版本以后做了一些操作上的改进，如果当前使用的框架版本在 `v2.4` 正式版以上，那么可以使用以下方式快速实现流式数据返回。
-
-```go
-package main
-
-import (
-    "time"
-
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
-)
-
-func main() {
-    s := g.Server()
-    s.BindHandler("/", func(r *ghttp.Request) {
-        r.Response.Header().Set("Content-Type", "text/event-stream")
-        r.Response.Header().Set("Cache-Control", "no-cache")
-        r.Response.Header().Set("Connection", "keep-alive")
-
-        for i := 0; i < 100; i++ {
-            r.Response.Writefln("data: %d", i)
-            r.Response.Flush()
-            time.Sleep(time.Millisecond * 200)
-        }
-    })
-    s.SetPort(8999)
-    s.Run()
-}
-```
-
-
-## 框架版本 < `v2.4`
-
-如果当前使用的框架版本小于 `v2.4` 正式版，使用以下方式返回（标准库原生写法）。
+自 `v2.4` 正式版起，`r.Response.Flush()` 会在输出缓冲区内容后自动调用底层 `http.Flusher.Flush()`，因此可以直接使用 `Write*` + `Flush()` 实现流式数据推送：
 
 ```go
 package main
 
 import (
-    "fmt"
-    "net/http"
-    "time"
+	"time"
 
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := g.Server()
-    s.BindHandler("/", func(r *ghttp.Request) {
-        rw := r.Response.RawWriter()
-        flusher, ok := rw.(http.Flusher)
-        if !ok {
-            http.Error(rw, "Streaming unsupported!", http.StatusInternalServerError)
-            return
-        }
-        r.Response.Header().Set("Content-Type", "text/event-stream")
-        r.Response.Header().Set("Cache-Control", "no-cache")
-        r.Response.Header().Set("Connection", "keep-alive")
+	s := g.Server()
+	s.BindHandler("/", func(r *ghttp.Request) {
+		r.Response.Header().Set(ghttp.HeaderContentType, "text/event-stream")
+		r.Response.Header().Set("Cache-Control", "no-cache")
+		r.Response.Header().Set("Connection", "keep-alive")
 
-        for i := 0; i < 100; i++ {
-            _, err := fmt.Fprintf(rw, "data: %d\n", i)
-            if err != nil {
-                panic(err)
-            }
-            flusher.Flush()
-            time.Sleep(time.Millisecond * 200)
-        }
-    })
-    s.SetPort(8999)
-    s.Run()
+		for i := 0; i < 100; i++ {
+			select {
+			case <-r.Context().Done():
+				// 客户端已断开连接，及时退出循环
+				return
+			default:
+				r.Response.Writef("data: %d\n\n", i)
+				r.Response.Flush()
+				time.Sleep(time.Millisecond * 200)
+			}
+		}
+	})
+	s.SetPort(8999)
+	s.Run()
 }
 ```
 
+## 规范路由中使用 `SSE`
+
+在实际项目开发中，推荐使用规范路由（`func(ctx context.Context, req *Req) (res *Res, err error)`）结合 `ghttp.MiddlewareHandlerResponse`。在控制器方法中，通过 `g.RequestFromCtx(ctx)` 获取当前请求对象，设置 `text/event-stream` 响应头并持续写入与 `Flush()` 即可，内置中间件会自动识别流式响应并跳过统一 `JSON` 包装：
+
+```go
+package main
+
+import (
+	"context"
+	"time"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+)
+
+type EventsReq struct {
+	g.Meta `path:"/events" method:"get"`
+}
+
+type EventsRes struct{}
+
+type StreamController struct{}
+
+func (c *StreamController) Events(ctx context.Context, req *EventsReq) (res *EventsRes, err error) {
+	r := g.RequestFromCtx(ctx)
+	r.Response.Header().Set(ghttp.HeaderContentType, "text/event-stream")
+	r.Response.Header().Set("Cache-Control", "no-cache")
+	r.Response.Header().Set("Connection", "keep-alive")
+
+	for i := 0; i < 10; i++ {
+		select {
+		case <-ctx.Done():
+			// 客户端断开连接时优雅退出
+			return nil, nil
+		default:
+			r.Response.Writef("data: message %d\n\n", i)
+			r.Response.Flush()
+			time.Sleep(time.Millisecond * 200)
+		}
+	}
+	return nil, nil
+}
+
+func main() {
+	s := g.Server()
+	s.Group("/", func(group *ghttp.RouterGroup) {
+		group.Middleware(ghttp.MiddlewareHandlerResponse)
+		group.Bind(&StreamController{})
+	})
+	s.SetPort(8999)
+	s.Run()
+}
+```
+
+## 兼容写法（`v2.4` 以下版本）
+
+如果当前使用的框架版本低于 `v2.4` 正式版，可以通过 `RawWriter()` 断言标准库 `http.Flusher` 接口实现：
+
+```go
+package main
+
+import (
+	"fmt"
+	"net/http"
+	"time"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+)
+
+func main() {
+	s := g.Server()
+	s.BindHandler("/", func(r *ghttp.Request) {
+		rw := r.Response.RawWriter()
+		flusher, ok := rw.(http.Flusher)
+		if !ok {
+			http.Error(rw, "Streaming unsupported!", http.StatusInternalServerError)
+			return
+		}
+		r.Response.Header().Set("Content-Type", "text/event-stream")
+		r.Response.Header().Set("Cache-Control", "no-cache")
+		r.Response.Header().Set("Connection", "keep-alive")
+
+		for i := 0; i < 100; i++ {
+			_, err := fmt.Fprintf(rw, "data: %d\n\n", i)
+			if err != nil {
+				panic(err)
+			}
+			flusher.Flush()
+			time.Sleep(time.Millisecond * 200)
+		}
+	})
+	s.SetPort(8999)
+	s.Run()
+}
+```
 
 ## 示例结果
 
-执行后访问 [http://127.0.0.1:8999/](http://127.0.0.1:8999/) 可以看到数据通过流式方式不断地将数据返回给调用端。
+执行后访问 [http://127.0.0.1:8999/](http://127.0.0.1:8999/)（或规范路由示例的 `/events`）可以看到数据通过流式方式持续推送给调用端：
 
 ![](/markdown/1a8b7fecfb331ebe454633ac06b27592.png)
 
@@ -98,8 +156,14 @@ func main() {
 
 ## 注意事项
 
-- 如果是在控制器中使用， `Request` 对象的获取可以通过 `g.RequestFromCtx(ctx)` 方法。
-- 如果有前置统一输入输出处理的中间件，请将该方法放置于中间件作用域之外，或者使用 `r.ExitAll()` 方法跳出中间件控制。
+1. **在规范路由控制器中获取 `Request`**：可以通过 `g.RequestFromCtx(ctx)` 获取当前请求的 `*ghttp.Request` 对象。
+2. **与内置中间件的兼容性（无需盲目调用 `r.ExitAll()`）**：
+   - 内置 `ghttp.MiddlewareHandlerResponse` 在检测到 `r.Response.BufferLength() > 0 || r.Response.BytesWritten() > 0`，或者响应头 `Content-Type` 为流式类型（`text/event-stream`、`application/octet-stream`、`multipart/x-mixed-replace`）时，会**自动跳过**统一 `JSON` 结构包装。
+   - 内置 `ghttp.MiddlewareGzip`（自 `v2.10.5` 起）在检测到 `r.Response.IsHeaderWrote()` 为 `true`（即响应头已经随 `Flush()` 发往客户端）时，会**自动跳过** Gzip 压缩，避免破坏流式传输。
+   - 因此**不建议**在流式处理函数中盲目调用 `r.ExitAll()`，否则会导致 `HookAfterServe`、`HookBeforeOutput`、`HookAfterOutput` 等后置回调被跳过，也可能影响日志或监控类中间件的正常统计。
+   - 如果项目中使用了**自定义**的统一响应包装中间件，只需在后置逻辑中参考 `MiddlewareHandlerResponse` 增加对 `r.Response.BytesWritten() > 0`、`r.Response.IsHeaderWrote()` 或流式 `Content-Type` 的判断跳过即可。
+3. **注意 `ServerConfig.WriteTimeout` 配置**：`ServerConfig.WriteTimeout` 默认值为 `0`（不超时）。在长连接流式输出（如 AI 对话流、实时日志、SSE 推送）场景下，**切勿将 `WriteTimeout` 设置过短**，否则底层 `net/http.Server` 会在超时到达时强制断开连接。若前面部署了 `Nginx` 等反向代理，也请关闭代理缓冲（例如设置响应头 `X-Accel-Buffering: no` 或配置 `proxy_buffering off;`）。
+4. **及时感知客户端断开**：在流式推送循环中务必监听 `ctx.Done()`（或 `r.Context().Done()`），以便在客户端主动断开连接后立即释放服务端资源与 Goroutine。
 
 ## 参考资料
 

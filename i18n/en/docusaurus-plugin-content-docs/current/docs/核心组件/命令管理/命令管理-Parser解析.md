@@ -3,31 +3,35 @@ slug: '/docs/core/gcmd-parser'
 title: 'Command - Args Parsing'
 sidebar_position: 2
 hide_title: true
-keywords: [GoFrame, GoFrame Framework, Command Line Parsing, gcmd, Parser Parsing, Go Development, Code Example, Option Management, Command Line Options, Development Documentation]
-description: "The command line parsing feature of the GoFrame framework, focusing on the Parser parsing method of the gcmd component. By customizing option names and value parsing, it can efficiently manage and parse command line options. Includes code examples and detailed API documentation to help developers understand and apply it in actual projects."
+keywords: [GoFrame,GoFrame Framework,Command Line Parsing,gcmd,Parser,Parse,ParseArgs,ParserOption,ParserFromCtx,GetOpt,GetArg,MarshalJSON,Combined Short Options,Strict Mode,Command Line Options,Go Development]
+description: 'Detailed guide to the Parser in GoFrame gcmd component, covering Parse, ParseArgs, ParserFromCtx, and MarshalJSON methods, along with ParserOption case-sensitivity and strict mode settings, default parsing fallback when supportedOptions is nil, combined valueless short options parsing, and runnable Go examples.'
 ---
 
 ## Introduction
 
-The main aspect of command line parsing is option parsing. The `gcmd` component provides a `Parse` method for customizing option parsing, including specifying which option names exist and whether each option has values. With this configuration, all parameters and options can be parsed and categorized.
+Command-line parsing primarily focuses on parsing options. The `gcmd` component provides `Parse` and `ParseArgs` for custom option parsing, allowing you to declare supported option names and specify whether each option expects a value. Based on this configuration, all positional arguments and options are accurately parsed and categorized.
+
 :::tip
-In most cases, we do not need to explicitly create a `Parser` object, as we manage multiple commands through hierarchical management and object management. However, the underlying implementation still uses the `Parser` approach, so understanding the principle in this chapter will suffice.
+In most scenarios, you do not need to create a `Parser` object explicitly, as `gcmd` offers hierarchical `Command` objects and structured object-based command management. Because both rely on `Parser` under the hood, understanding its mechanics in this chapter is sufficient.
 :::
-Related methods:
+
+## Related Methods
 
 For more `Parser` methods, please refer to the API documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/os/gcmd#Parser](https://pkg.go.dev/github.com/gogf/gf/v2/os/gcmd#Parser)
 
 ```go
 func Parse(supportedOptions map[string]bool, option ...ParserOption) (*Parser, error)
-func ParseWithArgs(args []string, supportedOptions map[string]bool, option ...ParserOption) (*Parser, error)
+func ParseArgs(args []string, supportedOptions map[string]bool, option ...ParserOption) (*Parser, error)
 func ParserFromCtx(ctx context.Context) *Parser
+
 func (p *Parser) GetArg(index int, def ...string) *gvar.Var
 func (p *Parser) GetArgAll() []string
-func (p *Parser) GetOpt(name string, def ...interface{}) *gvar.Var
+func (p *Parser) GetOpt(name string, def ...any) *gvar.Var
 func (p *Parser) GetOptAll() map[string]string
+func (p *Parser) MarshalJSON() ([]byte, error)
 ```
 
-Where `ParserOption` is as follows:
+Where `ParserOption` is defined as:
 
 ```go
 // ParserOption manages the parsing options.
@@ -37,7 +41,25 @@ type ParserOption struct {
 }
 ```
 
-Parsing example:
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `CaseSensitive` | `bool` | `false` | Whether option name matching is case-sensitive. Case-insensitive by default |
+| `Strict` | `bool` | `false` | Whether strict parsing mode is enabled. When `true`, parsing stops and returns an error if an option not declared in `supportedOptions` is passed |
+
+Method overview:
+
+- `Parse`: Parses `os.Args` of the current process directly.
+- `ParseArgs`: Parses a custom `args []string` slice, ideal for unit tests or non-standard command-line inputs.
+- `ParserFromCtx`: Retrieves the `*Parser` instance injected by `gcmd` from `context.Context` (via context key `gcmd.CtxKeyParser`).
+- `GetArg` / `GetArgAll`: Retrieves parsed positional arguments; `GetArg` returns `nil` if the index is out of bounds and no default value is supplied.
+- `GetOpt` / `GetOptAll`: Retrieves parsed option values; `GetOpt` returns `nil` if the option is absent and no default value is supplied. To check whether a valueless option was provided, use `p.GetOpt(name) != nil`.
+- `MarshalJSON`: `Parser` implements `json.Marshaler`, serializing its internal state (`parsedArgs`, `parsedOptions`, `passedOptions`, `supportedOptions`) to `JSON` for convenient debugging and logging.
+
+## Option Configuration and Parsing Features
+
+### Option Aliases and Value Flags
+
+`supportedOptions` accepts a `map[string]bool`:
 
 ```go
 parser, err := gcmd.Parse(g.MapStrBool{
@@ -46,36 +68,140 @@ parser, err := gcmd.Parse(g.MapStrBool{
     "a,arch":    true,
     "o,os":      true,
     "p,path":    true,
+    "y,yes":     false,
 })
 ```
 
-As you can see, the option input parameter is actually of `map` type. The key is the option name, with different names for the same option separated by the `,` symbol. For instance, in this example, the `n` and `name` options are the same option. When the user inputs `-n john`, both `n` and `name` options will receive the data `john`.
+- **Key (Option Name)**: Multiple names for the same option (such as short and long names) can be separated by `,` (whitespace is trimmed automatically). For example, `"n,name"` binds `n` and `name` to the same option: when the user passes `-n john`, both `parser.GetOpt("n")` and `parser.GetOpt("name")` return `"john"`.
+- **Value (Whether an Argument Is Needed)**: The boolean value indicates whether the option consumes a following value. This distinction is critical for flag-style options that take no value. For example, given `-f force`:
+  - If `"f": true` (requires a value), option `f` receives `"force"`.
+  - If `"f": false` (valueless flag), option `f` is set to `""` (present), and `force` is parsed as a positional argument rather than an option value.
 
-The value is a boolean type indicating whether the option requires value parsing. This option configuration is crucial, as some options do not need to receive data, serving merely as a flag. For example, with the input `-f force`, if data needs to be parsed, the value for option `f` is `force`; otherwise, `force` is a command line argument rather than an option.
+### Default Parsing Algorithm Fallback (`supportedOptions == nil`)
 
-## Usage Example
+When `supportedOptions` is `nil`, both `Parse` and `ParseArgs` fall back to the default parsing algorithm of `gcmd` (internally calling `command.Init`), automatically recognizing arguments and options and returning a `*Parser`:
 
 ```go
-func ExampleParse() {
-    os.Args = []string{"gf", "build", "main.go", "-o=gf.exe", "-y"}
-    p, err := gcmd.Parse(g.MapStrBool{
-        "o,output": true,
-        "y,yes":    false,
-    })
-    if err != nil {
-        panic(err)
-    }
-    fmt.Println(p.GetOpt("o"))
-    fmt.Println(p.GetOpt("output"))
-    fmt.Println(p.GetOpt("y") != nil)
-    fmt.Println(p.GetOpt("yes") != nil)
-    fmt.Println(p.GetOpt("none") != nil)
+p, err := gcmd.ParseArgs([]string{
+    "gf", "--force", "remove", "-fq", "-p=www", "path", "-n", "root",
+}, nil)
+```
 
-    // Output:
-    // gf.exe
-    // gf.exe
-    // true
-    // true
-    // false
+:::note
+When `supportedOptions == nil`, the fallback default parsing algorithm does not apply `ParserOption` (`CaseSensitive`/`Strict`) and updates the package-level default parsed state. To accurately distinguish valueless options or enable strict mode, explicitly pass `supportedOptions`.
+:::
+
+### Combined Valueless Short Options
+
+When multiple options are configured in `supportedOptions` as valueless (`false`), `Parser` supports combining them into a single option token such as `-dav` or `-fq`. The parser automatically splits the token into individual valueless options (e.g., `d`/`a`/`v` or `f`/`q`) and populates all of their configured aliases:
+
+```go
+p, err := gcmd.ParseArgs(
+    []string{"gf", "-dav"},
+    map[string]bool{
+        "d,debug":   false,
+        "a,all":     false,
+        "v,verbose": false,
+    },
+)
+// p.GetOpt("d") != nil && p.GetOpt("debug") != nil   => true
+// p.GetOpt("a") != nil && p.GetOpt("all") != nil     => true
+// p.GetOpt("v") != nil && p.GetOpt("verbose") != nil => true
+```
+
+## Usage Examples
+
+### Parsing `os.Args` with `Parse`
+
+```go
+package main
+
+import (
+	"fmt"
+	"os"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gcmd"
+)
+
+func main() {
+	os.Args = []string{"gf", "build", "main.go", "-o=gf.exe", "-y"}
+	p, err := gcmd.Parse(g.MapStrBool{
+		"o,output": true,
+		"y,yes":    false,
+	})
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(p.GetOpt("o"))
+	fmt.Println(p.GetOpt("output"))
+	fmt.Println(p.GetOpt("y") != nil)
+	fmt.Println(p.GetOpt("yes") != nil)
+	fmt.Println(p.GetOpt("none") != nil)
+	fmt.Println(p.GetOpt("none", "default"))
 }
+```
+
+Output:
+
+```text
+gf.exe
+gf.exe
+true
+true
+false
+default
+```
+
+### Using `ParseArgs`, Combined Options, and `MarshalJSON`
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+
+	"github.com/gogf/gf/v2/os/gcmd"
+)
+
+func main() {
+	p, err := gcmd.ParseArgs(
+		[]string{"gf", "--force", "remove", "-fq", "-p=www", "path", "-n", "root"},
+		map[string]bool{
+			"n,name":   true,
+			"p,prefix": true,
+			"f,force":  false,
+			"q,quiet":  false,
+		},
+		gcmd.ParserOption{
+			Strict: true,
+		},
+	)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println("Args:", p.GetArgAll())
+	fmt.Println("n/name:", p.GetOpt("n"), p.GetOpt("name"))
+	fmt.Println("p/prefix:", p.GetOpt("p"), p.GetOpt("prefix"))
+	fmt.Println("f/force:", p.GetOpt("f") != nil, p.GetOpt("force") != nil)
+	fmt.Println("q/quiet:", p.GetOpt("q") != nil, p.GetOpt("quiet") != nil)
+
+	data, err := json.Marshal(p)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println("JSON:", string(data))
+}
+```
+
+Output:
+
+```text
+Args: [gf remove path]
+n/name: root root
+p/prefix: www www
+f/force: true true
+q/quiet: true true
+JSON: {"parsedArgs":["gf","remove","path"],"parsedOptions":{"f":"","force":"","n":"root","name":"root","p":"www","prefix":"www","q":"","quiet":""},"passedOptions":{"f,force":false,"n,name":true,"p,prefix":true,"q,quiet":false},"supportedOptions":{"f":false,"force":false,"n":true,"name":true,"p":true,"prefix":true,"q":false,"quiet":false}}
 ```

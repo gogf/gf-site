@@ -3,16 +3,20 @@ slug: '/docs/cli/run'
 title: 'Auto Compiling'
 sidebar_position: 6
 hide_title: true
-keywords: [GoFrame, auto compile, hot compile feature, go file auto monitor, command line arguments, compile run, binary files, file path monitoring, GoFrame framework, gf run command]
-description: "When building a project with the GoFrame framework, learn how to achieve automatic compilation through the gf run command. Although Go language does not inherently support hot compilation features, the gf run command can automatically compile and run a new version of the program when go files in the project change, aiming to improve development efficiency."
+keywords: [GoFrame, GoFrame framework, gf run, auto compile, hot reload, file watching, watchPaths, ignorePatterns, go build, command line arguments, live reload, configuration file, hack/config.yaml, gfcli.run, local development, graceful shutdown]
+description: 'The gf run command provided by the GoFrame CLI offers a hot-compiled-like experience for running Go applications. It watches .go file changes (write, create, remove, rename) in the working directory with debouncing, automatically rebuilds and restarts the process, and cleans up the temporary binary on exit. Developers can configure path, extra build flags, process args, watched directory paths (watchPaths), and ignored directory glob patterns (ignorePatterns) via CLI flags or the gfcli.run node in hack/config.yaml.'
 ---
 
 ## Precautions
 
-Since `Go` does not support hot compilation features, every code change requires manually stopping, compiling, and running the code files. The `run` command does not implement hot compilation but provides an automatic compilation feature. When developers modify the `go` files in the project, this command will automatically compile the current program, stop the existing one, and run the new version.
+Since `Go` does not natively support hot compilation, every code change typically requires manually stopping, rebuilding, and restarting the program. The `gf run` command provides an automatic compile-and-run workflow: whenever `.go` files in the watched directories change, it automatically rebuilds the binary, terminates the previous process, and starts the newly built version.
+
 :::tip
-The `run` command will recursively monitor all `go` file changes in the **current working directory** to implement automatic compilation.
+1. `gf run` **only monitors `.go` files** for write, create, remove, and rename events (with a `1500ms` debounce delay). Modifying non-`.go` files such as `.yaml`, `.json`, or template files does **not** trigger a rebuild.
+2. By default, it recursively watches the current working directory `.`, automatically ignoring `node_modules`, `vendor`, hidden directories starting with `.` (such as `.git`, `.idea`, `.vscode`), and directories starting with `_`.
+3. On shutdown (such as `Ctrl+C`), on non-`Windows` platforms it forwards the signal to the child process and waits up to `30` seconds for graceful exit before force-killing it, then deletes the temporary built binary file.
 :::
+
 ## Usage Help
 
 ```text
@@ -24,72 +28,120 @@ ARGUMENT
     FILE    building file path.
 
 OPTION
-    -p, --path         output directory path for built binary file. it's "./" in default
-    -e, --extra        the same options as "go run"/"go build" except some options as follows defined
-    -a, --args         custom arguments for your process
-    -w, --watchPaths   watch additional paths for live reload, separated by ",". i.e. "manifest/config/*.yaml"
-    -h, --help         more information about this command
+    -p, --path             output directory path for built binary file. it's "./" in default
+    -e, --extra            the same options as "go run"/"go build" except some options as follows defined
+    -a, --args             custom arguments for your process
+    -w, --watchPaths       watch additional paths for live reload, separated by ",". i.e. "internal,api"
+    -i, --ignorePatterns   custom ignore patterns for watch, separated by ",". i.e. ".git,node_modules". default patterns:
+                           node_modules, vendor, .*, _*. Glob syntax: "*" matches any chars, "?" matches single char,
+                           "[abc]" matches char class. Note: patterns match directory names only, not paths
+    -h, --help             more information about this command
 
 EXAMPLE
     gf run main.go
     gf run main.go --args "server -p 8080"
     gf run main.go -mod=vendor
-    gf run main.go -w "manifest/config/*.yaml"
+    gf run main.go -w internal,api
+    gf run main.go -i ".git,node_modules"
 
 DESCRIPTION
     The "run" command is used for running go codes with hot-compiled-like feature,
     which compiles and runs the go codes asynchronously when codes change.
-
 ```
 
-Example of configuration file format:
+### Parameter Description
+
+| Parameter | Short | Default | Description | Example |
+| --- | --- | --- | --- | --- |
+| `FILE` | - | None (required) | Entry `Go` file path to compile and run. | `main.go` |
+| `path` | `-p` | `./` | Output directory path for the temporary compiled binary file. | `./bin` |
+| `extra` | `-e` | Empty | Extra build options passed to the underlying `go build` command. | `"-tags=dev"` |
+| `args` | `-a` | Empty | Custom command-line arguments passed to the started binary process. | `"server -p 8080"` |
+| `watchPaths` | `-w` | `.` (current directory) | **Existing directory paths** to watch for `.go` changes. Multiple paths are separated by `,` on the CLI or configured as a YAML list in config files. **Specifying this option replaces the default `.` root watch path**. | `internal,api` |
+| `ignorePatterns` | `-i` | `node_modules, vendor, .*, _*` | Custom `glob` patterns for **directory names** to ignore when watching, separated by `,` on the CLI or configured as a YAML list. Supports `filepath.Match` syntax (`*`, `?`, `[abc]`, `[a-z]`, `[^abc]`/`[!abc]`). **Matches directory base names only, not full paths (must not contain `/`)**. | `".git,node_modules,tmp"` |
+
+:::warning Important Notes on `watchPaths` and `ignorePatterns`
+- **`watchPaths` must be existing directory paths—wildcards are not supported**: Internally, `gf run` resolves each watch root via `gfile.RealPath`. Passing glob patterns such as `api/*.go` or `manifest/config/*.yaml` prints `watch path 'api/*.go' not found, skipping` and skips them; if no valid directories remain, it falls back to watching `.`.
+- **`watchPaths` replaces the default `.` root**: When omitted, `gf run` watches `.`. Once `-w internal,api` is specified, only `internal` and `api` (and their non-ignored subdirectories) are watched, instead of the entire current directory.
+- **`ignorePatterns` overrides the default ignore list**: Specifying custom `-i`/`ignorePatterns` replaces `node_modules, vendor, .*, _*`. Be sure to include any default directory patterns you still want excluded (for example, `-i ".git,node_modules,vendor,.*,tmp"`).
+:::
+
+### Configuration File Example
+
+`gf run` supports configuring parameters under the `gfcli.run` node in `hack/config.yaml`:
 
 ```yaml
 gfcli:
   run:
-    path:  "./bin"
+    path: "./bin"
     extra: ""
-    args:  "all"
+    args: "server -p 8080"
     watchPaths:
-    - api/*.go
-    - internal/controller/*.go
+      - internal
+      - api
+    ignorePatterns:
+      - node_modules
+      - vendor
+      - ".*"
+      - "_*"
+      - tmp
 ```
 
-Parameter introduction:
+## Usage Examples
 
-| Name | Default | Meaning | Example |
-| --- | --- | --- | --- |
-| `path` | `./` | Specifies the directory to store the compiled binary files. |  |
-| `extra` |  | Specifies the command arguments for underlying `go build` |  |
-| `args` |  | Specifies the command line arguments for running the binary files |  |
-| `watchPath` |  | Specifies the file path format for local project file monitoring. Multiple paths can be separated by `,`. This parameter's format is the same as the `filepath.Match` method parameter in the standard library | `internal/*.go` |
+### Basic Usage
 
-## Usage Example
-
-Generally, `gf run main.go` is sufficient
+Run the entry file directly to monitor `.go` file changes in the current working directory:
 
 ```text
-$ gf run main.go --swagger
-2020-12-31 00:40:16.948 build: main.go
-2020-12-31 00:40:16.994 producing swagger files...
-2020-12-31 00:40:17.145 done!
-2020-12-31 00:40:17.216 gf pack swagger packed/swagger.go -n packed -y
-2020-12-31 00:40:17.279 done!
-2020-12-31 00:40:17.282 go build -o bin/main  main.go
-2020-12-31 00:40:18.696 go file changes: "/Users/john/Workspace/Go/GOPATH/src/github.com/gogf/gf-demos/packed/swagger.go": WRITE
-2020-12-31 00:40:18.696 build: main.go
-2020-12-31 00:40:18.775 producing swagger files...
-2020-12-31 00:40:18.911 done!
-2020-12-31 00:40:19.045 gf pack swagger packed/swagger.go -n packed -y
-2020-12-31 00:40:19.136 done!
-2020-12-31 00:40:19.144 go build -o bin/main  main.go
-2020-12-31 00:40:21.367 bin/main
-2020-12-31 00:40:21.372 build running pid: 40954
-2020-12-31 00:40:21.437 [DEBU] [ghttp] SetServerRoot path: /Users/john/Workspace/Go/GOPATH/src/github.com/gogf/gf-demos/public
-2020-12-31 00:40:21.440 40954: http server started listening on [:8199]
+$ gf run main.go
+watching 3 paths
+build: main.go
+go build -o main  main.go
+main 
+build running pid: 40954
+2026-01-15 10:20:32.410 [INFO] pid[40954]: http server started listening on [:8000]
 ...
+watched file changes: "/path/to/my-app/internal/controller/hello/hello_v1_hello.go": WRITE
+build: main.go
+go build -o main  main.go
+main 
+build running pid: 41208
+2026-01-15 10:21:06.485 [INFO] pid[41208]: http server started listening on [:8000]
+```
+
+### Passing Application Arguments and Build Options
+
+In `GoFrame v2`, pass custom startup arguments for your application via `-a`/`--args`, and pass extra `go build` flags via `-e`/`--extra`:
+
+```bash
+# Pass custom startup arguments to your application
+gf run main.go --args "server -p 8080"
+
+# Specify runtime GoFrame options such as the configuration file
+gf run main.go -a "--gf.gcfg.file=config.dev.yaml"
+
+# Pass extra build tags or flags to the underlying go build command
+gf run main.go -e "-tags=dev -race"
+```
+
+### Customizing Watched Directories and Ignore Patterns
+
+For large repositories containing static assets or temporary directories, narrow the watch scope with `-w` and `-i` to reduce file descriptor usage:
+
+```bash
+# Watch only .go file changes inside internal and api
+gf run main.go -w internal,api
+
+# Customize ignored directory names (remember to include .git, node_modules, etc.)
+gf run main.go -i ".git,node_modules,vendor,.*,tmp,dist"
 ```
 
 ## Common Issues
 
-[too many open files on macOS](https://github.com/fsnotify/fsnotify/issues/129)
+### `too many open files` on macOS
+
+If the watched tree contains many subdirectories on `macOS`, you may hit the open file descriptor limit. Recommended workarounds:
+
+1. Use `-w` (such as `gf run main.go -w internal,api`) to watch only Go source directories, or use `-i` to exclude large output directories (such as `dist`, `web`, `tmp`).
+2. Increase the system file descriptor limit with `ulimit -n`. See [too many open files on macOS](https://github.com/fsnotify/fsnotify/issues/129) for details.

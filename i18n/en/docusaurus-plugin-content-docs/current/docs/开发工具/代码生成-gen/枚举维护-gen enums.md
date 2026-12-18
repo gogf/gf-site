@@ -3,30 +3,30 @@ slug: '/docs/cli/gen-enums'
 title: 'Enums Maintenance'
 sidebar_position: 3
 hide_title: true
-keywords: [GoFrame, GoFrame framework, Enum maintenance, OpenAPIv3, API documentation, Enum values, Source code analysis, Command line tool, Development efficiency, Data validation]
-description: "Use GoFrame command line tool to maintain and generate enum value information, especially for enum parameters in OpenAPIv3 documents. Automatically generate and load enum values by parsing source code to reduce manual maintenance costs, improve development efficiency, and enhance collaboration between backend and frontend."
+keywords: [GoFrame, GoFrame Framework, gf gen enums, Enum Maintenance, OpenAPIv3, API Documentation, Enum Values, Source Code Analysis, AST Parsing, packed_enums.go, gtag, Command Line Tool, CLI Tool, Development Efficiency, Data Validation, hack/config.yaml]
+description: "Use GoFrame CLI's gf gen enums command to parse source code in the specified directory and generate an enum registration Go file (defaulting to internal/packed/packed_enums.go) for OpenAPIv3 documentation and enums validation rules. Powered by AST analysis, it automatically discovers and registers enum definitions at startup, reducing manual maintenance overhead and preventing enum mismatches between code and API docs."
 ---
 :::tip
-This feature is an **experimental feature**, available from version `v2.4`.
+This feature is an **experimental feature**, available starting from version `v2.4`.
 :::
 ## Introduction
 
-This command is used to analyze the source code in the specified code directory and generate enum values and `Go` code files according to specifications, **mainly to improve the maintenance of enum values in `OpenAPIv3` documents**.
+This command analyzes the source code in the specified directory and generates enum metadata and a `Go` registration file according to conventions, **mainly to improve the maintenance of enum values in `OpenAPIv3` documents**, and also to enable automatic enum validation via the `enums` validation rule.
 
 ## Addressed Pain Points
 
 ### Pain Points Description
 
 - The issue of not displaying the optional items of enum values in the `API` documentation.
-- The difficulty in maintaining enum values in the `API` documentation, and the issue of code and documentation being maintained separately. This reduces the collaboration efficiency with the caller, especially between frontend and backend.
+- The difficulty in maintaining enum values in the `API` documentation, and the issue of code and documentation being maintained separately, which reduces collaboration efficiency with callers (especially between frontend and backend).
 
-> For example, in the following API definition, tasks have multiple states which are enum values. It's costly for the backend to maintain and easy to miss states maintenance, causing incomplete state enum values.
+> For example, in the following API definition, tasks have multiple states which are enum values. Maintaining them manually on the backend is costly and error-prone, easily causing incomplete state enum values.
 
 ![](/markdown/3e2d58612c094dcf26ed2f17371ae482.png)
 
 ### Pain Points Resolution
 
-The tool parses source code and generates enum values into the startup package `Go` file, automatically loading enum values when the service runs, reducing manual maintenance costs and avoiding omitted enum value maintenance.
+The tool parses source code and generates enum values into a startup package `Go` file (by default `internal/packed/packed_enums.go`), automatically registering and loading enum values via `init()` when the service runs, reducing manual maintenance costs and avoiding omitted enum values.
 
 > For example, in the following API definition, using the tool to maintain enum values improves development efficiency.
 
@@ -40,51 +40,62 @@ USAGE
     gf gen enums [OPTION]
 
 OPTION
-    -s, --src        source folder path to be parsed
-    -p, --path       output go file path storing enums content
+    -s, --src        source folder path to be parsed (default: "api")
+    -p, --path       output go file path storing enums content (default: "internal/packed/packed_enums.go")
     -x, --prefixes   only exports packages that starts with specified prefixes
     -h, --help       more information about this command
 
 EXAMPLE
     gf gen enums
-    gf gen enums -p internal/boot/boot_enums.go
-    gf gen enums -p internal/boot/boot_enums.go -s .
+    gf gen enums -p internal/packed/packed_enums.go
+    gf gen enums -p internal/packed/packed_enums.go -s .
     gf gen enums -x github.com/gogf
 ```
+
+:::tip
+If you are using the framework's recommended project scaffold and have the `make` tool installed, you can also use the `make enums` shortcut command.
+:::
 
 Parameter Description:
 
 | Name | Required | Default | Description |
 | --- | --- | --- | --- |
-| `src` | No | `.` | Specify the source code directory path for analysis, default is the current project root directory |
-| `path` | No | `internal/boot/boot_enums.go` | Specify the path for the generated enum registration Go code file |
-| `prefixes` | No | - | Only generate enum values for package names with specified prefixes, supports multiple prefix configurations |
+| `src` | No | `api` | Specify the source code directory path for analysis; defaults to the project's `api` directory |
+| `path` | No | `internal/packed/packed_enums.go` | Specify the path for the generated enum registration `Go` file |
+| `prefixes` | No | - | Only export enum values for packages whose import paths start with the specified prefixes; supports multiple prefixes |
 
 :::info
-This command uses `AST` parsing to recursively analyze `enums` definitions for all dependency packages. If the business project dependencies are complex, the generated `enums` may be many, but most of the time we only care about the `enums` definitions of our own project or specific dependency packages, hence the `prefixes` parameter can be used to control the generation of `enums` for only specific package name prefixes.
+This command uses `AST` parsing under the hood to recursively analyze `enums` definitions across dependency packages. If your project has complex dependencies, many `enums` may be generated; when you only care about your own project or specific dependency packages, use the `prefixes` option to export only `enums` matching the specified package path prefixes.
 :::
 
-Example of the tool configuration item in `yaml` format:
+Example of the tool configuration in `yaml` format:
+
 ```yaml title="hack/config.yaml"
 gfcli:
   gen:
     enums:
       src:  "api"
-      path: "internal/boot/boot_enums.go"
-      prefixes: 
-      - github.com/gogf
-      - myexample/project
+      path: "internal/packed/packed_enums.go"
+      prefixes:
+        - github.com/gogf
+        - myexample/project
 ```
 
 ## Usage of the Generated File
 
-Execute the `gf gen enums` command to generate the enum analysis file `internal/boot/boot_enums.go`. After generating the file, it needs to be anonymously imported in the project's entry file:
+Running `gf gen enums` generates the enum registration file at `internal/packed/packed_enums.go` by default (which registers global enum metadata via `gtag.SetGlobalEnums` inside `init()`).
+
+To ensure the enum definitions are loaded automatically at startup, anonymously import the package containing the generated file in your project's entry file `main.go`:
 
 ```go
 import (
-    _ "project_module_name/internal/boot"
+	_ "project_module_name/internal/packed"
 )
 ```
+
+:::tip
+If you are using the official `GoFrame` standard project scaffold, `main.go` already includes `_ "project_module_name/internal/packed"` by default. Running `gf gen enums` or `make enums` takes effect immediately without modifying `main.go` or creating an extra package. If you customize `-p`/`path` to a different output directory (such as `internal/boot/boot_enums.go`), make sure to anonymously import that custom package path in `main.go`.
+:::
 
 ## Further Reading
 
@@ -94,4 +105,4 @@ Please refer to the section: [Golang Enums](../../框架设计/Golang枚举值�
 
 ### How to Validate Enum Values
 
-If enum values are standardized and files are generated by command for enum value maintenance, then in parameter validation, the `enums` rule can be used to validate enum value fields. For specific rule introduction, please refer to the section: [Data Validation - Rules](../../核心组件/数据校验/数据校验-校验规则.md)
+If enum values are standardized and the enum maintenance file is generated with this command, you can use the `enums` rule in parameter validation to validate enum value fields. For specific rule details, please refer to the section: [Data Validation - Rules](../../核心组件/数据校验/数据校验-校验规则.md)

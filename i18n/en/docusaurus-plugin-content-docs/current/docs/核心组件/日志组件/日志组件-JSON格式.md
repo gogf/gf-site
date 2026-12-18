@@ -3,15 +3,24 @@ slug: '/docs/core/glog-json'
 title: 'Logging - JSON Format'
 sidebar_position: 7
 hide_title: true
-keywords: [Logging Component, JSON Format, GoFrame, GoFrame Framework, glog, Log Analysis, Struct Log, Log Output, map Parameters, gjson]
-description: "Using the glog component in the GoFrame framework to output logs in JSON format, suitable for parsing by log analysis tools. You will learn how to implement JSON log format output through map or struct parameters, and achieve more complex JSON content output in conjunction with the gjson.MustEncode method."
+keywords: [GoFrame,GoFrame framework,logging component,JSON format,glog,HandlerJson,SetDefaultHandler,SetHandlers,JSONL,ELK,Elasticsearch,flat JSON,structured logging,map parameter,struct parameter,gjson,CtxKeys]
+description: 'A detailed guide to outputting JSON-formatted logs with the GoFrame glog component. Highlights the built-in glog.HandlerJson for pure single-line JSON (JSONL) output—including v2.10.3 automatic flattening of map/struct payloads and top-level CtxKeys fields for direct ELK/Elasticsearch ingestion—and covers passing map/struct arguments or gjson.MustEncode in default text mode.'
 ---
 
-`glog` is very friendly to log analysis tools and supports outputting logs in `JSON` format for easier parsing and analysis of log content later on.
+`glog` is designed to work smoothly with log collection and analysis pipelines. It supports both pure single-line `JSON` (`JSONL`) log entries via the built-in `glog.HandlerJson` and inline `JSON` serialization of `map`/`struct` values in the default text output mode.
 
-## Using `map/struct` Parameters
+## Pure Single-Line `JSON` with `glog.HandlerJson` (Recommended)
 
-Supporting JSON data format log output is very simple; just provide a `map` or `struct` type parameter to the printing method.
+When shipping logs directly to `ELK` (`Elasticsearch` + `Logstash` + `Kibana`), `Loki`, `Fluent Bit`, or cloud logging services (such as `LTS`/`SLS`), use the built-in `glog.HandlerJson` so that every log line is a complete, valid `JSON` object:
+
+- Call `glog.SetDefaultHandler(glog.HandlerJson)` to enable it globally for all loggers without custom handlers (including package-level `glog.*` calls);
+- Call `logger.SetHandlers(glog.HandlerJson)` to enable it on a specific logger instance.
+
+Starting from `GoFrame v2.10.3` (PR `#4791`), `glog.HandlerJson` provides enhanced flat JSON support:
+
+1. **Automatic flattening of `map`/`struct` content**: passing a `g.Map`, Go `struct`, or JSON object string flattens its fields directly into top-level JSON properties (instead of nesting an escaped JSON string under `"Content"`), making fields immediately indexable in `Elasticsearch`;
+2. **Top-level `CtxKeys` fields**: context values configured via `CtxKeys` (see [Logging - Context](./日志组件-Context.md)) are exported as individual top-level JSON fields;
+3. **Reserved-key and context-key protection**: metadata keys (`Time`, `TraceId`, `CtxStr`, `Level`, `CallerFunc`, `CallerPath`, `Prefix`, `Content`, `Stack`) and existing context keys cannot be overwritten by flattened log payloads.
 
 Example usage:
 
@@ -19,55 +28,107 @@ Example usage:
 package main
 
 import (
-    "context"
+	"context"
 
-    "github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/glog"
 )
 
 func main() {
-    ctx := context.TODO()
-    g.Log().Debug(ctx, g.Map{"uid": 100, "name": "john"})
-    type User struct {
-        Uid  int    `json:"uid"`
-        Name string `json:"name"`
-    }
-    g.Log().Debug(ctx, User{100, "john"})
+	logger := glog.New()
+	logger.SetHandlers(glog.HandlerJson)
+	logger.SetCtxKeys("Env", "ClientIP")
+
+	ctx := context.Background()
+	ctx = context.WithValue(ctx, "Env", "prod")
+	ctx = context.WithValue(ctx, "ClientIP", "1.2.3.4")
+
+	// Passing a map flattens its fields to the top-level JSON object
+	logger.Info(ctx, g.Map{"uid": 100, "name": "john"})
+
+	// Passing a struct likewise flattens its fields to the top-level JSON object
+	type User struct {
+		Uid  int    `json:"uid"`
+		Name string `json:"name"`
+	}
+	logger.Info(ctx, User{Uid: 100, Name: "john"})
+
+	// Plain-text messages are emitted under the "Content" field
+	logger.Warning(ctx, "slow query detected")
 }
 ```
 
-After execution, the terminal outputs:
+After execution, the terminal outputs (each line is a standalone valid JSON object):
 
-```html
-2019-06-02 15:28:52.653 [DEBU] {"name":"john","uid":100}
-2019-06-02 15:28:52.653 [DEBU] {"uid":100,"name":"john"}
+```json
+{"ClientIP":"1.2.3.4","CtxStr":"prod, 1.2.3.4","Env":"prod","Level":"INFO","Time":"2026-07-02T15:28:52.653+08:00","name":"john","uid":100}
+{"ClientIP":"1.2.3.4","CtxStr":"prod, 1.2.3.4","Env":"prod","Level":"INFO","Time":"2026-07-02T15:28:52.653+08:00","name":"john","uid":100}
+{"ClientIP":"1.2.3.4","Content":"slow query detected","CtxStr":"prod, 1.2.3.4","Env":"prod","Level":"WARN","Time":"2026-07-02T15:28:52.653+08:00"}
 ```
 
-## Combining `gjson.MustEncode`
+:::tip More Custom Formats
+For full `HandlerJson` field rules (including `CtxStr` deprecation), `HandlerStructure`, and custom JSON `Handler` implementations, refer to [Logging - Handler](./日志组件-Handler.md).
+:::
 
-Additionally, you can achieve JSON content output in conjunction with `gjson.MustEncode`, for example:
+## Using `map`/`struct` Parameters in Default Text Mode
+
+Without `glog.HandlerJson`, passing a `map` or `struct` directly to a logging method serializes that argument as JSON in the message body (note that the leading timestamp and level prefix remain plain text, so the full line is not pure JSON).
+
+Example usage:
 
 ```go
 package main
 
 import (
-    "context"
+	"context"
 
-    "github.com/gogf/gf/v2/encoding/gjson"
-    "github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/frame/g"
 )
 
 func main() {
-    ctx := context.TODO()
-    type User struct {
-        Uid  int    `json:"uid"`
-        Name string `json:"name"`
-    }
-    g.Log().Debugf(ctx, `user json: %s`, gjson.MustEncode(User{100, "john"}))
+	ctx := context.TODO()
+	g.Log().Debug(ctx, g.Map{"uid": 100, "name": "john"})
+	type User struct {
+		Uid  int    `json:"uid"`
+		Name string `json:"name"`
+	}
+	g.Log().Debug(ctx, User{100, "john"})
 }
 ```
 
 After execution, the terminal outputs:
 
-```html
-2022-04-25 18:09:45.029 [DEBU] user json: {"uid":100,"name":"john"}
+```text
+2026-07-02T15:28:52.653+08:00 [DEBU] {"name":"john","uid":100}
+2026-07-02T15:28:52.653+08:00 [DEBU] {"uid":100,"name":"john"}
+```
+
+## Combining with `gjson.MustEncode`
+
+When embedding a JSON snippet inside a formatted message string, you can also combine `glog` with `gjson.MustEncode`:
+
+```go
+package main
+
+import (
+	"context"
+
+	"github.com/gogf/gf/v2/encoding/gjson"
+	"github.com/gogf/gf/v2/frame/g"
+)
+
+func main() {
+	ctx := context.TODO()
+	type User struct {
+		Uid  int    `json:"uid"`
+		Name string `json:"name"`
+	}
+	g.Log().Debugf(ctx, `user json: %s`, gjson.MustEncode(User{100, "john"}))
+}
+```
+
+After execution, the terminal outputs:
+
+```text
+2026-07-02T18:09:45.029+08:00 [DEBU] user json: {"uid":100,"name":"john"}
 ```

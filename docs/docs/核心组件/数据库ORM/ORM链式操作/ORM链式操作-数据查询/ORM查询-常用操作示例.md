@@ -3,53 +3,52 @@ slug: '/docs/core/gdb-chaining-query-example'
 title: 'ORM查询-常用操作示例'
 sidebar_position: 9
 hide_title: true
-keywords: [GoFrame,ORM查询,数据库操作,链式查询,常用条件,统计方法,字段唯一性,查询示例,GoFrame框架,参数过滤]
-description: '使用GoFrame框架进行ORM查询的常用操作示例，包括IN、LIKE、MIN/MAX/AVG/SUM等操作，同时介绍了WhereIn、WhereNotIn、WhereBetween等链式查询方法的使用，通过案例帮助理解不同的查询策略和参数过滤方式。'
+keywords: [GoFrame, GoFrame框架, ORM查询, gdb, 链式查询, WhereIn, WhereLike, WhereBetween, WhereNull, Distinct, CountColumn, FieldCount, FieldSum, FieldMin, FieldMax, FieldAvg, 聚合统计, 数据库操作]
+description: '汇总GoFrame框架ORM链式查询的常用操作示例，覆盖IN、LIKE、BETWEEN、NULL、DISTINCT条件过滤，Min/Max/Avg/Sum/Count/CountColumn快捷统计方法，以及FieldCount、FieldSum、FieldMin、FieldMax、FieldAvg聚合列拼接方法与详细示例。'
 ---
 
 ## `in` 查询
 
-使用字符串、 `slice` 参数类型。当使用 `slice` 参数类型时，预处理占位符只需要一个 `?` 即可。
+支持使用字符串或 `slice` 参数类型。当使用 `slice` 参数类型时，预处理占位符只需要一个 `?` 即可：
 
 ```go
-// SELECT * FROM user WHERE uid IN(100,10000,90000)
+// SELECT * FROM `user` WHERE uid IN(100,10000,90000)
 g.Model("user").Where("uid IN(?,?,?)", 100, 10000, 90000).All()
 g.Model("user").Where("uid", g.Slice{100, 10000, 90000}).All()
 
-// SELECT * FROM user WHERE gender=1 AND uid IN(100,10000,90000)
+// SELECT * FROM `user` WHERE gender=1 AND uid IN(100,10000,90000)
 g.Model("user").Where("gender=? AND uid IN(?)", 1, g.Slice{100, 10000, 90000}).All()
 
-// SELECT COUNT(*) FROM user WHERE age in(18,50)
+// SELECT COUNT(1) FROM `user` WHERE age IN(18,50)
 g.Model("user").Where("age IN(?,?)", 18, 50).Count()
 g.Model("user").Where("age", g.Slice{18, 50}).Count()
 ```
 
-使用任意 `map` 参数类型。
+使用任意 `map` 参数类型：
 
 ```go
-// SELECT * FROM user WHERE gender=1 AND uid IN(100,10000,90000)
+// SELECT * FROM `user` WHERE `gender`=1 AND `uid` IN(100,10000,90000)
 g.Model("user").Where(g.Map{
-    "gender" : 1,
-    "uid"    : g.Slice{100,10000,90000},
+    "gender": 1,
+    "uid":    g.Slice{100, 10000, 90000},
 }).All()
 ```
 
-使用 `struct` 参数类型，注意查询条件的顺序和 `struct` 的属性定义顺序有关。
+使用 `struct` 参数类型，注意查询条件的顺序与 `struct` 的属性定义顺序一致：
 
 ```go
 type User struct {
-    Id     []int  `orm:"uid"`
-    Gender int    `orm:"gender"`
+    Id     []int `orm:"uid"`
+    Gender int   `orm:"gender"`
 }
-// SELECT * FROM `user` WHERE uid IN(100,10000,90000) AND gender=1
+// SELECT * FROM `user` WHERE `uid` IN(100,10000,90000) AND `gender`=1
 g.Model("user").Where(User{
     Gender: 1,
     Id:     []int{100, 10000, 90000},
 }).All()
-
 ```
 
-为提高易用性，当传递的 `slice` 参数为空或 `nil` 时，查询并不会报错，而是转换为一个 `false` 条件语句。
+为保证安全性与易用性，当传递的 `slice` 参数为空切片时，查询不会报错，而是自动转换为恒假条件 `0=1`；当参数为 `nil` 时，转换为 `IS NULL`：
 
 ```go
 // SELECT * FROM `user` WHERE 0=1
@@ -58,48 +57,47 @@ g.Model("user").Where("uid", g.Slice{}).All()
 g.Model("user").Where("uid", nil).All()
 ```
 
-`ORM` 同时也提供了常用条件方法 `WhereIn/WhereNotIn/WhereOrIn/WhereOrNotIn` 方法，用于常用的 `In` 查询条件过滤。方法定义如下：
+`ORM` 同时提供了常用条件方法 `WhereIn` / `WhereNotIn` / `WhereOrIn` / `WhereOrNotIn`，用于便捷构建 `IN` 查询条件。方法定义如下：
 
 ```go
-func (m *Model) WhereIn(column string, in interface{}) *Model
-func (m *Model) WhereNotIn(column string, in interface{}) *Model
-func (m *Model) WhereOrIn(column string, in interface{}) *Model
-func (m *Model) WhereOrNotIn(column string, in interface{}) *Model
+func (m *Model) WhereIn(column string, in any) *Model
+func (m *Model) WhereNotIn(column string, in any) *Model
+func (m *Model) WhereOrIn(column string, in any) *Model
+func (m *Model) WhereOrNotIn(column string, in any) *Model
 ```
 
 使用示例：
 
 ```go
 // SELECT * FROM `user` WHERE (`gender`=1) AND (`type` IN(1,2,3))
-g.Model("user").Where("gender", 1).WhereIn("type", g.Slice{1,2,3}).All()
+g.Model("user").Where("gender", 1).WhereIn("type", g.Slice{1, 2, 3}).All()
 
 // SELECT * FROM `user` WHERE (`gender`=1) AND (`type` NOT IN(1,2,3))
-g.Model("user").Where("gender", 1).WhereNotIn("type", g.Slice{1,2,3}).All()
+g.Model("user").Where("gender", 1).WhereNotIn("type", g.Slice{1, 2, 3}).All()
 
 // SELECT * FROM `user` WHERE (`gender`=1) OR (`type` IN(1,2,3))
-g.Model("user").Where("gender", 1).WhereOrIn("type", g.Slice{1,2,3}).All()
+g.Model("user").Where("gender", 1).WhereOrIn("type", g.Slice{1, 2, 3}).All()
 
 // SELECT * FROM `user` WHERE (`gender`=1) OR (`type` NOT IN(1,2,3))
-g.Model("user").Where("gender", 1).WhereOrNotIn("type", g.Slice{1,2,3}).All()
+g.Model("user").Where("gender", 1).WhereOrNotIn("type", g.Slice{1, 2, 3}).All()
 ```
 
-## `like         ` 查询
+## `like` 查询
 
 ```go
 // SELECT * FROM `user` WHERE name like '%john%'
 g.Model("user").Where("name like ?", "%john%").All()
 // SELECT * FROM `user` WHERE birthday like '1990-%'
 g.Model("user").Where("birthday like ?", "1990-%").All()
-
 ```
 
-从 `goframe v1.16` 版本开始， `goframe` 的 `ORM` 同时也提供了常用条件方法 `WhereLike/WhereNotLike/WhereOrLike/WhereOrNotLike` 方法，用于常用的 `Like` 查询条件过滤。方法定义如下：
+`ORM` 提供了常用条件方法 `WhereLike` / `WhereNotLike` / `WhereOrLike` / `WhereOrNotLike`，用于便捷构建 `LIKE` 查询条件。方法定义如下：
 
 ```go
-func (m *Model) WhereLike(column string, like interface{}) *Model
-func (m *Model) WhereNotLike(column string, like interface{}) *Model
-func (m *Model) WhereOrLike(column string, like interface{}) *Model
-func (m *Model) WhereOrNotLike(column string, like interface{}) *Model
+func (m *Model) WhereLike(column string, like string) *Model
+func (m *Model) WhereNotLike(column string, like any) *Model
+func (m *Model) WhereOrLike(column string, like any) *Model
+func (m *Model) WhereOrNotLike(column string, like any) *Model
 ```
 
 使用示例：
@@ -118,9 +116,9 @@ g.Model("user").Where("gender", 1).WhereOrLike("name", "john%").All()
 g.Model("user").Where("gender", 1).WhereOrNotLike("name", "john%").All()
 ```
 
-## `min/max/avg/sum`
+## `min/max/avg/sum` 统计查询
 
-我们直接将统计方法使用在 `Fields` 方法上，例如：
+### 1. 直接在 `Fields` 中使用聚合表达式
 
 ```go
 // SELECT MIN(score) FROM `user` WHERE `uid`=1 LIMIT 1
@@ -132,11 +130,13 @@ g.Model("user").Fields("MAX(score)").Where("uid", 1).Value()
 // SELECT AVG(score) FROM `user` WHERE `uid`=1 LIMIT 1
 g.Model("user").Fields("AVG(score)").Where("uid", 1).Value()
 
-// SELECT SUM(score) FROM `user` WHERE `uid`=1  LIMIT 1
+// SELECT SUM(score) FROM `user` WHERE `uid`=1 LIMIT 1
 g.Model("user").Fields("SUM(score)").Where("uid", 1).Value()
 ```
 
-从 `goframe v1.16` 版本开始， `goframe` 的 `ORM` 同时也提供了常用统计方法 `Min/Max/Avg/Sum` 方法，用于常用的字段统计查询。方法定义如下：
+### 2. 快捷统计执行方法 `Min` / `Max` / `Avg` / `Sum`
+
+`ORM` 提供了快捷统计方法，直接执行查询并返回 `float64` 统计值：
 
 ```go
 func (m *Model) Min(column string) (float64, error)
@@ -145,7 +145,7 @@ func (m *Model) Avg(column string) (float64, error)
 func (m *Model) Sum(column string) (float64, error)
 ```
 
-上面的示例使用快捷统计方法改造后：
+使用示例：
 
 ```go
 // SELECT MIN(`score`) FROM `user` WHERE `uid`=1 LIMIT 1
@@ -161,6 +161,32 @@ g.Model("user").Where("uid", 1).Avg("score")
 g.Model("user").Where("uid", 1).Sum("score")
 ```
 
+### 3. 聚合列拼接方法 `FieldSum` / `FieldMin` / `FieldMax` / `FieldAvg`
+
+当需要在同一次查询中组合普通字段与多个聚合统计列（尤其是配合 `Group` 分组查询或 `Scan` 映射到结构体）时，可以使用 `Field*` 系列链式方法。它们会将格式化后的聚合列追加到查询字段列表中，并支持通过可选参数 `as` 指定列别名：
+
+```go
+func (m *Model) FieldSum(column string, as ...string) *Model
+func (m *Model) FieldMin(column string, as ...string) *Model
+func (m *Model) FieldMax(column string, as ...string) *Model
+func (m *Model) FieldAvg(column string, as ...string) *Model
+```
+
+使用示例：
+
+```go
+// SELECT `class`,SUM(`score`) AS `total_score`,MIN(`score`) AS `min_score`,MAX(`score`) AS `max_score`,AVG(`score`) AS `avg_score`
+// FROM `student` GROUP BY `class`
+g.Model("student").
+    Fields("class").
+    FieldSum("score", "total_score").
+    FieldMin("score", "min_score").
+    FieldMax("score", "max_score").
+    FieldAvg("score", "avg_score").
+    Group("class").
+    All()
+```
+
 ## `count` 查询
 
 ```go
@@ -168,19 +194,23 @@ g.Model("user").Where("uid", 1).Sum("score")
 g.Model("user").Where("birthday", "1990-10-01").Count()
 // SELECT COUNT(uid) FROM `user` WHERE `birthday`='1990-10-01'
 g.Model("user").Fields("uid").Where("birthday", "1990-10-01").Count()
-
 ```
 
-从 `goframe v1.16` 版本开始， `goframe` 的 `ORM` 同时也提供了一个按照字段进行 `Count` 的常用方法 `CountColumn`。方法定义如下：
+`ORM` 同时提供了按指定列统计的 `CountColumn` 方法，以及用于拼接 `COUNT(column)` 查询列的 `FieldCount` 方法：
 
 ```go
 func (m *Model) CountColumn(column string) (int, error)
+func (m *Model) FieldCount(column string, as ...string) *Model
 ```
 
 使用示例：
 
 ```go
+// 立即执行统计并返回条数：SELECT COUNT(`uid`) FROM `user` WHERE `birthday`='1990-10-01'
 g.Model("user").Where("birthday", "1990-10-01").CountColumn("uid")
+
+// 在分组查询中拼接带别名的 COUNT 列：SELECT `status`,COUNT(`id`) AS `total` FROM `order` GROUP BY `status`
+g.Model("order").Fields("status").FieldCount("id", "total").Group("status").All()
 ```
 
 ## `distinct` 查询
@@ -190,10 +220,9 @@ g.Model("user").Where("birthday", "1990-10-01").CountColumn("uid")
 g.Model("user").Fields("DISTINCT uid,name").All()
 // SELECT COUNT(DISTINCT uid,name) FROM `user`
 g.Model("user").Fields("DISTINCT uid,name").Count()
-
 ```
 
-从 `goframe v1.16` 版本开始， `goframe` 的 `ORM` 同时也提供了一个字段唯一性过滤标记方法 `Distinct`。方法定义如下：
+`ORM` 同时提供了字段唯一性过滤标记方法 `Distinct`。方法定义如下：
 
 ```go
 func (m *Model) Distinct() *Model
@@ -217,16 +246,15 @@ g.Model("user").Fields("group, age").Distinct().All()
 ```go
 // SELECT * FROM `user` WHERE age between 18 and 20
 g.Model("user").Where("age between ? and ?", 18, 20).All()
-
 ```
 
-从 `goframe v1.16` 版本开始， `goframe` 的 `ORM` 同时也提供了常用条件方法 `WhereBetween/WhereNotBetween/WhereOrBetween/WhereOrNotBetween` 方法，用于常用的 `Between` 查询条件过滤。方法定义如下：
+`ORM` 提供了常用条件方法 `WhereBetween` / `WhereNotBetween` / `WhereOrBetween` / `WhereOrNotBetween`，用于便捷构建 `BETWEEN` 查询条件。方法定义如下：
 
 ```go
-func (m *Model) WhereBetween(column string, min, max interface{}) *Model
-func (m *Model) WhereNotBetween(column string, min, max interface{}) *Model
-func (m *Model) WhereOrBetween(column string, min, max interface{}) *Model
-func (m *Model) WhereOrNotBetween(column string, min, max interface{}) *Model
+func (m *Model) WhereBetween(column string, min, max any) *Model
+func (m *Model) WhereNotBetween(column string, min, max any) *Model
+func (m *Model) WhereOrBetween(column string, min, max any) *Model
+func (m *Model) WhereOrNotBetween(column string, min, max any) *Model
 ```
 
 使用示例：
@@ -247,7 +275,7 @@ g.Model("user").Where("gender", 0).WhereOrNotBetween("age", 16, 20).All()
 
 ## `null` 查询
 
-`ORM` 提供了常用条件方法 `WhereNull/WhereNotNull/WhereOrNull/WhereOrNotNull` 方法，用于常用的 `Null` 查询条件过滤。方法定义如下：
+`ORM` 提供了常用条件方法 `WhereNull` / `WhereNotNull` / `WhereOrNull` / `WhereOrNotNull`，用于便捷构建 `NULL` 查询条件。方法定义如下：
 
 ```go
 func (m *Model) WhereNull(columns ...string) *Model

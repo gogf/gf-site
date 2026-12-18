@@ -1,9 +1,9 @@
 .PHONY: build verify-ai
 build:
-	cp versions.json versions.json.bak
-	cp versions.build.json versions.json
+	@cp versions.json versions.json.bak
+	@trap 'mv versions.json.bak versions.json' EXIT; \
+	cp versions.build.json versions.json && \
 	yarn run build
-	mv versions.json.bak versions.json
 
 # Verify AI Agent optimization artifacts in ./build (llms.txt, topic bundles,
 # per-page .md mirrors, search-index.json, feeds, JSON-LD, Mermaid SSR, robots.txt).

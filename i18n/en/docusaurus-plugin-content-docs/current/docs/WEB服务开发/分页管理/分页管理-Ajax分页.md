@@ -3,11 +3,20 @@ slug: '/docs/web/paging-ajax'
 title: 'Pagination - Ajax Paging'
 sidebar_position: 2
 hide_title: true
-keywords: [Ajax Pagination, Pagination Management, Javascript Pagination, GoFrame, GoFrame Framework, Golang, Page Rendering, Front-end Development, Dynamic Pagination, Web Development]
-description: "Technical details on implementing pagination management using the Ajax method. Unlike traditional pagination, Ajax pagination dynamically retrieves and renders pagination content using Javascript methods for a smoother user experience. The sample code demonstrates how to integrate Ajax pagination functionality in the GoFrame framework, providing a practical backend pagination solution."
+keywords: [Ajax Pagination, Pagination Management, JavaScript Pagination, fetch, GoFrame, GoFrame Framework, gpage, util/gpage, AjaxActionName, Request.GetPage, ghttp, gview, Page Rendering, Frontend Development, Deprecated, Web Development]
+description: "Technical details on implementing Ajax pagination in the GoFrame framework with util/gpage. By configuring AjaxActionName, pagination links invoke a frontend JavaScript handler that uses the native fetch API to load and render page content without a full page reload. Note that util/gpage and Request.GetPage are marked Deprecated since v2.10.0 and scheduled for removal in v3.0."
 ---
 
-The difference between `Ajax` pagination and other pagination methods is that the pagination links are implemented using `Javascript` methods. This `Javascript` method is the pagination method, with fixed parameters for the pagination `URL` address corresponding to the pagination. This `Javascript` method retrieves the pagination content corresponding to the `URL` link via `Ajax` and renders it onto the page.
+:::warning Deprecation Notice
+Starting from `v2.10.0`, the `util/gpage` package and the `ghttp.Request.GetPage` method are marked as **Deprecated** and are scheduled to be removed in `v3.0`.
+
+**Recommended Alternatives:**
+1. **Use ORM pagination**: GoFrame's `gdb` ORM component provides comprehensive pagination support (such as `Page`, `Limit`, `Offset`, and `ScanAndCount`).
+2. **Custom pagination logic**: Implement pagination in the business layer according to your requirements and render pagination with a modern frontend `UI` component library.
+3. **Structured API pagination**: Return standard pagination data structures (total count, current page, page size, and item list) from backend APIs and let the frontend framework handle pagination display.
+:::
+
+The difference between `Ajax` pagination and other pagination methods is that pagination links invoke a `JavaScript` function whose single parameter is fixed to the pagination `URL`. This `JavaScript` function fetches the page content for that `URL` via `Ajax` and renders it into the page.
 
 A complete example is as follows:
 
@@ -15,29 +24,33 @@ A complete example is as follows:
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
-    "github.com/gogf/gf/v2/os/gview"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/os/gview"
 )
 
 func main() {
-    s := g.Server()
-    s.BindHandler("/page/ajax", func(r *ghttp.Request) {
-        page := r.GetPage(100, 10)
-        page.AjaxActionName = "DoAjax"
-        buffer, _ := gview.ParseContent(`
+	s := g.Server()
+	s.BindHandler("/page/ajax", func(r *ghttp.Request) {
+		page := r.GetPage(100, 10)
+		page.AjaxActionName = "DoAjax"
+		buffer, _ := gview.ParseContent(r.Context(), `
         <html>
             <head>
                 <style>
                     a,span {padding:8px; font-size:16px;}
                     div{margin:5px 5px 20px 5px}
                 </style>
-                <script src="https://cdn.bootcss.com/jquery/2.0.3/jquery.min.js"></script>
                 <script>
                 function DoAjax(url) {
-                     $.get(url, function(data,status) {
-                         $("body").html(data);
-                     });
+                    fetch(url)
+                        .then(function(response) {
+                            return response.text();
+                        })
+                        .then(function(html) {
+                            const doc = new DOMParser().parseFromString(html, "text/html");
+                            document.body.innerHTML = doc.body.innerHTML;
+                        });
                 }
                 </script>
             </head>
@@ -49,24 +62,29 @@ func main() {
             </body>
         </html>
         `, g.Map{
-            "page1": page.GetContent(1),
-            "page2": page.GetContent(2),
-            "page3": page.GetContent(3),
-            "page4": page.GetContent(4),
-        })
-        r.Response.Write(buffer)
-    })
-    s.SetPort(8199)
-    s.Run()
+			"page1": page.GetContent(1),
+			"page2": page.GetContent(2),
+			"page3": page.GetContent(3),
+			"page4": page.GetContent(4),
+		})
+		r.Response.Write(buffer)
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-In this example, we define a `DoAjax(url)` method to perform pagination operations. For demonstration purposes, its logic is quite simple, loading the content of the specified pagination page and replacing the current page's pagination content.
+In this example, we define a `DoAjax(url)` function to perform pagination updates. For demonstration purposes, its logic is kept simple: it uses the browser's native `fetch` API to request the target pagination `URL` and replaces the current page body with the fetched pagination content:
 
-```
+```javascript
 function DoAjax(url) {
-     $.get(url, function(data,status) {
-         $("body").html(data);
-     });
+    fetch(url)
+        .then(function(response) {
+            return response.text();
+        })
+        .then(function(html) {
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            document.body.innerHTML = doc.body.innerHTML;
+        });
 }
 ```

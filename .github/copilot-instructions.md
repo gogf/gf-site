@@ -36,7 +36,7 @@
   - **文档**: 默认内容为中文 (`zh-Hans`)。
 - **版本控制**:
   - 项目维护多个版本。编辑时请注意区分 `docs/` (当前版本) 与 `versioned_docs/` (历史版本)。
-  - `versions.json` 跟踪所有版本，但 `versions.build.json` 用于实际构建过程。
+  - `versions.json` 仅保留少量版本以加速本地开发，`versions.build.json` 跟踪所有归档版本并用于正式生产构建。
 - **Frontmatter**: 确保保留标准的 Docusaurus frontmatter (`slug`, `title`, `sidebar_position`)。
 - **Markdown 校验**: 每次修改文档后，需检查是否存在 Markdown 语法错误（如未闭合的标签、错误的链接格式等）。
 - **Mermaid**: Mermaid 图表已启用 (配置中 `markdown: { mermaid: true }`)。

@@ -3,42 +3,42 @@ slug: '/docs/core/gdb-sharding-table'
 title: 'ORM Sharding - Table Sharding'
 sidebar_position: 1000
 hide_title: true
-keywords: ['Table Sharding', 'Horizontal Sharding', 'Table Partitioning', 'sharding', 'table sharding']
-description: 'GoFrame ORM Table Sharding provides a simple and efficient table partitioning feature, supporting custom sharding rules to easily handle large data volume scenarios.'
+keywords: ['GoFrame', 'GoFrame Framework', 'ORM', 'gdb', 'Table Sharding', 'Horizontal Sharding', 'Table Partitioning', 'Sharding', 'ShardingConfig', 'ShardingRule', 'DefaultShardingRule', 'ShardingValue', 'Hook Dynamic Sharding', 'Time-Based Sharding', 'Large Table Optimization']
+description: 'GoFrame ORM Table Sharding provides a simple and efficient horizontal table partitioning solution with a built-in hash-modulo DefaultShardingRule, custom ShardingRule support for time-based or business-key routing, and dynamic table routing via the Hook mechanism to handle large single-table datasets.'
 ---
 
 ## Basic Introduction
 
-`ORM` Table Sharding is a data partitioning solution provided by `GoFrame ORM` that allows developers to distribute data from a logical table across multiple physical tables. Table sharding is an effective approach to address issues with large table data volumes. By distributing data across different tables, query performance and system scalability can be significantly improved.
+`ORM` Table Sharding is a data partitioning solution provided by `GoFrame ORM` that allows developers to distribute data from a logical table across multiple physical tables. Table sharding is an effective approach to addressing large single-table data volumes, significantly improving query performance and simplifying table maintenance.
 
 ## Advantages of Table Sharding
 
-1. **Improved Query Performance**: Reduces single table data volume, decreases index depth, and improves query efficiency
-2. **Optimized Write Performance**: Distributes write pressure, reduces lock contention, and increases concurrent write capacity
-3. **Simplified Maintenance**: Facilitates data backup, recovery, and archiving by shard
-4. **Overcomes Single Table Data Limitations**: Avoids database single table data volume limits
-5. **Increased Availability**: Failure of a single shard does not affect the entire system
+1. **Improved Query Performance**: Reduces single-table data volume, lowers `B+`-tree index depth, and improves query and index efficiency.
+2. **Optimized Write Performance**: Spreads write hotspots across tables, reduces lock contention, and increases concurrent write throughput.
+3. **Simplified Maintenance and Archival**: Makes per-shard backup, recovery, cleanup, and cold/hot archival easier (such as dropping expired monthly log tables directly).
+4. **Overcomes Single-Table Growth Limits**: Avoids performance degradation and rising operational overhead as a single table grows too large.
+5. **Reduced Maintenance and Lock Blast Radius**: `DDL` changes or maintenance operations on one sharded table do not block reads and writes on other shard tables.
 
 ## Application Scenarios
 
-1. **Large-Scale User Systems**: Sharding by user ID to handle massive user data
-2. **Order Systems**: Sharding by order ID or time to process high-concurrency order writes and queries
-3. **Logging Systems**: Sharding by time for easier log storage and cleanup
-4. **IoT Data**: Sharding by device ID or time to handle massive sensor data
-5. **Social Media**: Sharding by user ID to handle large volumes of user-generated social data
+1. **Large-Scale User Systems**: Hash sharding by user `ID` to handle massive user datasets.
+2. **Order Systems**: Sharding by order `ID` or creation time for high-concurrency order writes and historical lookups.
+3. **Logging Systems**: Sharding by month or date for high-throughput log ingestion and periodic cleanup.
+4. **IoT Data**: Sharding by device `ID` or timestamp for high-frequency sensor telemetry.
+5. **Social Media**: Sharding by user `ID` to store large volumes of user-generated posts, messages, and interactions.
 
 ## Basic Usage
 
-`GoFrame ORM` provides simple and easy-to-use table sharding APIs through the `Sharding` and `ShardingValue` methods.
+`GoFrame ORM` provides simple and easy-to-use table sharding `API`s through the `Sharding` and `ShardingValue` methods.
 
 ### Sharding Configuration
 
 ```go
-// Create sharding configuration
+// Create table sharding configuration
 shardingConfig := gdb.ShardingConfig{
     Table: gdb.ShardingTableConfig{
-        Enable: true,      // Enable table sharding
-        Prefix: "user_",   // Table prefix
+        Enable: true,    // Enable table sharding
+        Prefix: "user_", // Table prefix
         Rule: &gdb.DefaultShardingRule{
             TableCount: 4, // Number of sharded tables
         },
@@ -48,12 +48,12 @@ shardingConfig := gdb.ShardingConfig{
 // Use sharding configuration and sharding value
 model := db.Model("user").
     Sharding(shardingConfig).
-    ShardingValue(10001) // Sharding value, used to calculate which table the data routes to, typically the primary key ID value
+    ShardingValue(10001) // Sharding value used to calculate the target physical table (typically primary key ID or business key)
 ```
 
 ### Default Sharding Rule
 
-`GoFrame ORM` includes a built-in default sharding rule `DefaultShardingRule`, which determines the table name based on the hash modulo of the sharding value:
+`GoFrame ORM` includes a built-in default sharding rule `DefaultShardingRule`, which determines the target table name based on the hash modulo of the sharding value:
 
 ```go
 // Default sharding rule implementation
@@ -74,7 +74,7 @@ func (r *DefaultShardingRule) TableName(ctx context.Context, config ShardingTabl
 
 ## Complete Example
 
-First, using `MySQL` database as an example, we need to create the corresponding database table structure. For table sharding examples, we need to create multiple physical tables with the same structure:
+First, using `MySQL` as an example, pre-create multiple physical tables with identical schema structures:
 
 ```sql
 CREATE TABLE `user_0` (
@@ -102,9 +102,9 @@ CREATE TABLE `user_3` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```
 
-### Basic CRUD Operations
+### Basic `CRUD` Operations
 
-The following example demonstrates how to perform basic `CRUD` operations in a sharded table environment:
+The following example demonstrates basic `CRUD` operations with table sharding enabled:
 
 ```go
 package main
@@ -123,7 +123,7 @@ type User struct {
 }
 
 func main() {
-    // Create sharding configuration
+    // Create table sharding configuration
     shardingConfig := gdb.ShardingConfig{
         Table: gdb.ShardingTableConfig{
             Enable: true,    // Enable table sharding
@@ -183,7 +183,7 @@ func main() {
 
 ### Custom Sharding Rules
 
-You can create custom sharding rules by implementing the `ShardingRule` interface:
+You can create custom table sharding rules by implementing the `ShardingRule` interface:
 
 ```go
 package main
@@ -205,7 +205,7 @@ type TimeShardingRule struct{}
 
 // TableName implements monthly table sharding rule
 func (r *TimeShardingRule) TableName(ctx context.Context, config gdb.ShardingTableConfig, value any) (string, error) {
-    // Convert sharding value to time
+    // Convert sharding value to time.Time
     t, ok := value.(time.Time)
     if !ok {
         return "", fmt.Errorf("sharding value must be time.Time for TimeShardingRule")
@@ -215,9 +215,9 @@ func (r *TimeShardingRule) TableName(ctx context.Context, config gdb.ShardingTab
     return fmt.Sprintf("%s%04d%02d", config.Prefix, t.Year(), t.Month()), nil
 }
 
-// SchemaName implements database sharding interface
+// SchemaName implements the schema sharding interface method
 func (r *TimeShardingRule) SchemaName(ctx context.Context, config gdb.ShardingSchemaConfig, value any) (string, error) {
-    // Not implementing database sharding, return empty string
+    // Schema sharding is not used here; return empty string
     return "", nil
 }
 
@@ -256,39 +256,92 @@ func main() {
 
 ## Important Considerations
 
-1. **Sharding Value Must Be Provided**: When table sharding is enabled, a sharding value must be provided via the `ShardingValue` method, otherwise an error will be returned
-2. **Sharding Rule Must Be Set**: When table sharding is enabled, a sharding rule must be set, otherwise an error will be returned
-3. **Cross-Shard Query Limitations**: By default, queries are only routed to a single sharded table; for cross-shard queries, custom implementation is required
-4. **Transaction Limitations**: Table sharding transactions can only be performed within the same database; cross-database table sharding transactions require distributed transactions
-5. **Table Structure Consistency**: All sharded tables should maintain consistent structure
+1. **Sharding Value Must Be Provided**: When table sharding is enabled, a sharding value must be provided via `ShardingValue`, otherwise an invalid parameter error is returned.
+2. **Sharding Rule Must Be Set**: When table sharding is enabled, `Rule` must be set, otherwise an invalid parameter error is returned.
+3. **Cross-Shard Query Limitations**: By default, each query routes to a single sharded table; cross-shard aggregations must be queried and merged at the application layer.
+4. **Transaction Limitations**: Table sharding transactions operate within the same database; cross-database sharding transactions require distributed transactions.
+5. **Table Structure Consistency**: All sharded tables should maintain identical columns and indexes.
 
 ## Advanced Usage
 
 ### Using `Hook` for Dynamic Table Sharding
 
-`GoFrame ORM` provides a powerful `Hook` mechanism that can be used to implement more flexible sharding strategies:
+`GoFrame ORM` provides a powerful `Hook` mechanism for flexible dynamic table routing. Note that `gdb.Model` does not have a `GetWhere()` method:
+
+- In the `Select` hook, pass routing keys via `ctx` or inspect `in.Sql` and `in.Args` to set `in.Table`;
+- In the `Insert` hook, inspect `in.Data` (`gdb.List`) directly to determine `in.Table`;
+- In the `Update` and `Delete` hooks, use `ctx` or inspect `in.Condition` and `in.Args` to set `in.Table`.
 
 ```go
-// Using Hook for dynamic table sharding
-model := db.Model("log").Hook(gdb.HookHandler{
-    Select: func(ctx context.Context, in *gdb.HookSelectInput) (result gdb.Result, err error) {
-        // Dynamically determine table name based on query conditions
-        in.Table = "log_" + determineTableSuffix(in.Model.GetWhere())
-        return in.Next(ctx)
-    },
-    Insert: func(ctx context.Context, in *gdb.HookInsertInput) (result sql.Result, err error) {
-        // Dynamically determine table name based on insert data
-        in.Table = "log_" + determineTableSuffixFromData(in.Data)
-        return in.Next(ctx)
-    },
-    // Other Hook methods...
-})
+package main
+
+import (
+    "context"
+    "database/sql"
+    "fmt"
+    "time"
+
+    _ "github.com/gogf/gf/contrib/drivers/mysql/v2"
+
+    "github.com/gogf/gf/v2/database/gdb"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gtime"
+)
+
+type monthCtxKey struct{}
+
+// determineTableSuffixFromCtx extracts the year-month suffix from context (defaults to current year-month)
+func determineTableSuffixFromCtx(ctx context.Context) string {
+    if month, ok := ctx.Value(monthCtxKey{}).(string); ok && month != "" {
+        return month
+    }
+    return time.Now().Format("200601")
+}
+
+// determineTableSuffixFromData extracts the year-month suffix from the "time" field in insert data
+func determineTableSuffixFromData(data gdb.List) string {
+    if len(data) > 0 {
+        if t := gtime.New(data[0]["time"]); t != nil {
+            return t.Format("Ym")
+        }
+    }
+    return time.Now().Format("200601")
+}
+
+func main() {
+    db := g.DB()
+    model := db.Model("log").Hook(gdb.HookHandler{
+        Select: func(ctx context.Context, in *gdb.HookSelectInput) (result gdb.Result, err error) {
+            // Determine target table name from context (or parse in.Sql / in.Args)
+            in.Table = fmt.Sprintf("log_%s", determineTableSuffixFromCtx(ctx))
+            return in.Next(ctx)
+        },
+        Insert: func(ctx context.Context, in *gdb.HookInsertInput) (result sql.Result, err error) {
+            // Determine target table name from insert data
+            in.Table = fmt.Sprintf("log_%s", determineTableSuffixFromData(in.Data))
+            return in.Next(ctx)
+        },
+        Update: func(ctx context.Context, in *gdb.HookUpdateInput) (result sql.Result, err error) {
+            // Determine target table name from context (or parse in.Condition / in.Args)
+            in.Table = fmt.Sprintf("log_%s", determineTableSuffixFromCtx(ctx))
+            return in.Next(ctx)
+        },
+        Delete: func(ctx context.Context, in *gdb.HookDeleteInput) (result sql.Result, err error) {
+            // Determine target table name from context (or parse in.Condition / in.Args)
+            in.Table = fmt.Sprintf("log_%s", determineTableSuffixFromCtx(ctx))
+            return in.Next(ctx)
+        },
+    })
+
+    ctx := context.WithValue(context.Background(), monthCtxKey{}, "202503")
+    _, _ = model.Ctx(ctx).Where("level", "info").All()
+}
 ```
 
-For more information about the `Hook` feature, please refer to the chapter: [ORM Chain Operations-Hook Feature](../ORM链式操作/ORM链式操作-Hook特性.md)
+For more information about the `Hook` feature, please refer to: [ORM Chain Operations-Hook Feature](../ORM链式操作/ORM链式操作-Hook特性.md)
 
 ## Conclusion
 
-The table sharding feature of `GoFrame ORM` provides a simple yet powerful data partitioning solution suitable for handling large-scale data scenarios. By properly configuring sharding strategies, you can significantly improve system performance and scalability. Whether using the built-in default sharding rules or implementing custom sharding logic, `GoFrame` provides flexible API support.
+The table sharding feature of `GoFrame ORM` provides a simple yet powerful horizontal partitioning solution suited for handling large single-table datasets. Properly designed sharding strategies can significantly improve query and write performance. Whether using the built-in `DefaultShardingRule` or custom logic via `ShardingRule` and `Hook`, `GoFrame` offers flexible `API` support.
 
-In practical applications, it is recommended to choose appropriate sharding keys and strategies based on business characteristics, and pay attention to handling cross-shard queries and transaction issues.
+In practice, choose appropriate sharding keys and partitioning strategies based on your query patterns, and plan ahead for cross-shard queries and transaction requirements.

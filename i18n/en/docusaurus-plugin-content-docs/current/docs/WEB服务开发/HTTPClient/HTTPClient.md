@@ -3,63 +3,139 @@ slug: '/docs/web/http-client'
 title: 'HTTPClient'
 sidebar_position: 9
 hide_title: true
-keywords: [GoFrame,GoFrame Framework,HTTP Client,gclient,HTTP Request,Chain Operations,HTTP Methods,Custom Requests,Connection Pool,Return Objects]
-description: "The powerful HTTP client component gclient provided by the GoFrame framework supports convenient chain operations for HTTP requests. The client supports custom request settings and return object operations, with detailed instructions on setting parameters such as timeout, Cookie, Header, etc."
+keywords: [GoFrame, GoFrame Framework, HTTP Client, gclient, HTTP Request, Chain Operations, HTTP Methods, Custom Requests, Connection Pool, Return Objects, NewWithTimeout, NewWithHttpClient, DoRequestObj, SetTransportTimeout, SetDiscovery, SetBodyContent]
+description: "A comprehensive overview of GoFrame's high-performance HTTP client component gclient. Covers constructors including g.Client, gclient.New, NewWithTimeout, and NewWithHttpClient, default 30-second timeout and Transport connection pool settings, Set* configuration and chainable methods, structured DoRequestObj requests, Response handling and closing rules, and key behavioral notes such as opt-in service discovery since v2.9.0."
 ---
 
 ## Introduction
 
-The `GoFrame` framework offers a powerful and easy-to-use `HTTP` client, implemented by the `gclient` component. Object creation can be done through the package method `gclient.New()` or by calling the `g.Client()` method. It is recommended to use `g.Client()` to conveniently create an `HTTP` client object. Since `gclient.Client` is internally extended from the standard library's `http.Client` object, any features present in `http.Client` are also supported by `gclient.Client`.
+The `GoFrame` framework provides a powerful and easy-to-use `HTTP` client implemented by the `gclient` component. You can create a client instance via `gclient.New()` or the shortcut `g.Client()`, specify a custom overall timeout with `gclient.NewWithTimeout()`, or wrap an existing `*http.Client` using `gclient.NewWithHttpClient()`. Because `gclient.Client` embeds and extends the standard library's `http.Client`, all standard `http.Client` capabilities are also supported.
 
-**Method List**: [https://pkg.go.dev/github.com/gogf/gf/v2/net/gclient](https://pkg.go.dev/github.com/gogf/gf/v2/net/gclient)
+**API Documentation**: [https://pkg.go.dev/github.com/gogf/gf/v2/net/gclient](https://pkg.go.dev/github.com/gogf/gf/v2/net/gclient)
+
+### Constructors & Default Settings
+
+```go
+// Create an HTTP client with a default overall timeout of 30 seconds (called by g.Client())
+func New() *Client
+
+// Create an HTTP client with a specified overall timeout (added in v2.10.3)
+func NewWithTimeout(timeout time.Duration) *Client
+
+// Create a client wrapping a custom *http.Client (panics if client is nil)
+func NewWithHttpClient(client *http.Client) *Client
+```
 
 **Brief Explanation**:
 
-1. You can use `New` to create a custom HTTP client object `Client`, which can then be used to execute requests. This object employs a connection pool design internally, so it does not have a `Close` method. An `HTTP` client object can also be created via the `g.Client()` shortcut method.
-2. The client provides a series of methods named after `HTTP Methods`. Invoking these methods will initiate the corresponding `HTTP Method` requests. The commonly used methods are `Get` and `Post`, while `DoRequest` is the core request method that users can call to implement custom `HTTP Method` requests.
-3. The result of the request is a `*ClientResponse` object. You can obtain the corresponding return results through this object. The `ReadAll`/`ReadAllString` methods can be used to obtain the returned content. After use, this object needs to be closed through the `Close` method to prevent memory overflow.
-4. The `*Bytes` method is used to obtain the binary data returned by the server. If the request fails, it returns `nil`; the `*Content` method is used to request string result data. If the request fails, it returns an empty string; the `Set*` method is for setting parameters of the `Client`.
-5. The `*Var` method directly requests and retrieves HTTP API results as a generic type for easy conversion. If the request fails or the request result is empty, an empty `g.Var` generic object is returned, which does not affect the invocation of conversion methods.
-6. As can be seen, the data parameter `data` for the client's request parameters is of the `interface{}` type, meaning any data type can be passed. Common parameter data types are `string`/`map`. If the parameter is of `map` type, the parameter value will be automatically `urlencode` encoded.
+1. You can create a `gclient.Client` via `g.Client()`, `gclient.New()`, or `gclient.NewWithTimeout(timeout)` and reuse it across requests. Because connection lifecycle management is handled by the underlying `http.Transport`, `Client` itself does not have a `Close` method. Both `g.Client()` and `gclient.New()` default to an overall request timeout of **30 seconds**.
+2. The client provides methods named after standard `HTTP` methods (`Get`, `Post`, `Put`, `Delete`, `Head`, `Patch`, `Connect`, `Options`, `Trace`, and `PostForm`), as well as the core `DoRequest` method for sending requests with any custom `HTTP Method`.
+3. Request methods return a `*gclient.Response` object, from which you can read the response body using `ReadAll` or `ReadAllString`. You **must** call `Close` on every non-nil response after use (typically via `defer r.Close()`) to avoid file descriptor and memory leaks.
+4. `*Bytes` methods (such as `GetBytes`, `PostBytes`, `RequestBytes`) return the raw response body as `[]byte` and automatically close the response (returning `nil` on failure); `*Content` methods (`GetContent`, `PostContent`, `RequestContent`) return the body as a `string` (returning `""` on failure); `*Var` methods (`GetVar`, `PostVar`, `RequestVar`) wrap the result into a generic `*gvar.Var` for convenient struct scanning (returning an empty `*gvar.Var` on failure or empty response).
+5. The client also provides `DoRequestObj(ctx, req, res)` for struct-driven requests that read `path` and `method` tags from `g.Meta`, substitute path placeholders, and scan the response into `res`. For full strongly-typed client SDK generation, see [HTTPClient - Client SDK](./HTTPClient-客户端SDK.md).
+6. The `data ...any` parameter accepts arbitrary types (commonly `string`, `[]byte`, `map`, or `struct`). When `Content-Type` has a media type of `application/json` or `application/xml` (even with parameters like `charset=utf-8`), non-string values are automatically serialized to `JSON` or `XML`; for other media types, `map`/`struct` values are URL-encoded by default (unless disabled via `NoUrlEncode()`). See [HTTPClient - ContentType](./HTTPClient-自定义ContentType.md) for details.
 
 :::warning
-Please use the given methods to create a `Client` object, and do not use `new(ghttp.Client)` or `&ghttp.Client{}` to create a client object, otherwise, hmm.
+Always create `Client` instances with `g.Client()`, `gclient.New()`, `gclient.NewWithTimeout()`, or `gclient.NewWithHttpClient()`. Do **not** construct one directly via `new(gclient.Client)` or `&gclient.Client{}`, as its internal `Transport`, default headers, and built-in middlewares will remain uninitialized.
 :::
-## Chain Operations
 
-The client in the `GoFrame` framework supports convenient chain operations. The commonly used methods are as follows (the document method list may lag behind the source code, so it is recommended to check the API documentation or source code [https://pkg.go.dev/github.com/gogf/gf/v2/net/gclient](https://pkg.go.dev/github.com/gogf/gf/v2/net/gclient)):
+## Configuration Methods
+
+The `Set*` methods modify the current `Client` instance in place (most return `*Client` for convenient chaining), covering timeouts, `Transport` customization, service discovery, TLS certificates, and request options:
 
 ```go
-func (c *Client) Timeout(t time.Duration) *Client
-func (c *Client) Cookie(m map[string]string) *Client
+// Timeout configuration (transport-phase timeouts added in v2.10.3)
+func (c *Client) SetTimeout(t time.Duration) *Client
+func (c *Client) SetTransportTimeout(responseHeaderTimeout, tlsHandshakeTimeout, expectContinueTimeout time.Duration) *Client
+func (c *Client) SetResponseHeaderTimeout(t time.Duration) *Client
+func (c *Client) SetTLSHandshakeTimeout(t time.Duration) *Client
+func (c *Client) SetExpectContinueTimeout(t time.Duration) *Client
+
+// Transport & TLS configuration
+func (c *Client) SetTransport(transport http.RoundTripper) *Client
+func (c *Client) SetTLSKeyCrt(crtFile, keyFile string) error
+func (c *Client) SetTLSConfig(tlsConfig *tls.Config) error
+
+// Service discovery & load balancing configuration
+func (c *Client) SetDiscovery(discovery gsvc.Discovery)
+func (c *Client) SetBuilder(builder gsel.Builder)
+
+// Headers, cookies, proxy, retry, and encoding configuration
+func (c *Client) SetPrefix(prefix string) *Client
+func (c *Client) SetHeader(key, value string) *Client
+func (c *Client) SetHeaderMap(m map[string]string) *Client
+func (c *Client) SetHeaderRaw(headers string) *Client
+func (c *Client) SetAgent(agent string) *Client
+func (c *Client) SetContentType(contentType string) *Client
+func (c *Client) SetCookie(key, value string) *Client
+func (c *Client) SetCookieMap(m map[string]string) *Client
+func (c *Client) SetBrowserMode(enabled bool) *Client
+func (c *Client) SetBasicAuth(user, pass string) *Client
+func (c *Client) SetProxy(proxyURL string)
+func (c *Client) SetRetry(retryCount int, retryInterval time.Duration) *Client
+func (c *Client) SetRedirectLimit(redirectLimit int) *Client
+func (c *Client) SetNoUrlEncode(noUrlEncode bool) *Client
+```
+
+For detailed guides, see [HTTPClient - Timeout & Retry](./HTTPClient-超时与重试.md), [HTTPClient - Transport](./HTTPClient-自定义Transport.md), [HTTPClient - Proxy](./HTTPClient-代理Proxy设置.md), and [HTTPClient - Service Discovery & Load Balancing](./HTTPClient-服务发现与负载均衡.md).
+
+## Chain Operations
+
+`GoFrame`'s HTTP client supports convenient chainable operations. Commonly used methods are listed below (the documentation may lag behind the source code; refer to the API docs at [https://pkg.go.dev/github.com/gogf/gf/v2/net/gclient](https://pkg.go.dev/github.com/gogf/gf/v2/net/gclient) for the complete list):
+
+```go
+func (c *Client) Prefix(prefix string) *Client
 func (c *Client) Header(m map[string]string) *Client
 func (c *Client) HeaderRaw(headers string) *Client
+func (c *Client) Discovery(discovery gsvc.Discovery) *Client
+func (c *Client) Cookie(m map[string]string) *Client
 func (c *Client) ContentType(contentType string) *Client
 func (c *Client) ContentJson() *Client
 func (c *Client) ContentXml() *Client
+func (c *Client) Timeout(t time.Duration) *Client
 func (c *Client) BasicAuth(user, pass string) *Client
 func (c *Client) Retry(retryCount int, retryInterval time.Duration) *Client
-func (c *Client) Prefix(prefix string) *Client
 func (c *Client) Proxy(proxyURL string) *Client
 func (c *Client) RedirectLimit(redirectLimit int) *Client
-func (c *Client) Dump(dump ...bool) *Client
+func (c *Client) NoUrlEncode() *Client
 func (c *Client) Use(handlers ...HandlerFunc) *Client
 ```
 
 Brief Explanation:
 
-1. The `Timeout` method is used to set the current request timeout.
-2. The `Cookie` method is used to set custom `Cookie` information for the current request.
-3. The `Header*` methods are used to set custom `Header` information for the current request.
-4. The `Content*` methods are used to set the `Content-Type` information for the current request, and they support automatically checking submitted parameters and encoding according to this information.
-5. The `BasicAuth` method is used to set the `HTTP Basic Auth` validation information.
-6. The `Retry` method is used to set the number of retries and retry interval after a request failure.
-7. The `Proxy` method is used to set up an http access proxy.
-8. The `RedirectLimit` method is used to limit the number of redirect hops.
+1. `Prefix` sets the URL prefix for the chained request (e.g., `http://127.0.0.1:8199/api/v1`).
+2. `Header` / `HeaderRaw` sets custom HTTP headers for the chained request.
+3. `Discovery` configures service discovery for the chained request; pass `nil` to disable discovery for a specific call. See [HTTPClient - Service Discovery & Load Balancing](./HTTPClient-服务发现与负载均衡.md).
+4. `Cookie` sets custom cookies for the chained request.
+5. `ContentType` / `ContentJson` / `ContentXml` sets the `Content-Type` header and automatically encodes structured payloads to `JSON` or `XML` based on the resolved media type.
+6. `Timeout` sets the overall timeout for the chained request.
+7. `BasicAuth` sets `HTTP Basic Auth` credentials.
+8. `Retry` sets the retry count and retry interval on request failure. See [HTTPClient - Timeout & Retry](./HTTPClient-超时与重试.md).
+9. `Proxy` sets an `http` or `socks5` proxy for the chained request. See [HTTPClient - Proxy](./HTTPClient-代理Proxy设置.md).
+10. `RedirectLimit` limits the maximum number of HTTP redirects.
+11. `NoUrlEncode` disables automatic URL encoding of form/query parameters.
+12. `Use` registers client interceptor/middleware handlers. See [HTTPClient - Middleware](./HTTPClient-拦截器中间件.md).
+
+:::tip
+Except for `Use`—which appends middleware directly onto the current client instance—all chainable methods above call `c.Clone()` first before applying the option. This keeps the original client instance unmodified and safe to reuse as a shared base configuration.
+:::
+
+## Structured Requests
+
+`gclient.Client` includes the `DoRequestObj` method for sending requests directly from structured request/response objects decorated with `g.Meta` tags:
+
+```go
+func (c *Client) DoRequestObj(ctx context.Context, req, res any) error
+```
+
+- Automatically reads the `path` and `method` tags from `req`'s `g.Meta` and substitutes `{param}` path placeholders from matching fields in `req`;
+- Sends the request via `RequestVar` and scans non-empty responses into the target response pointer `res`.
+
+If you need unified response envelope unwrapping, business error-code mapping, and automated strongly-typed SDK generation via `gf gen ctrl`, see [HTTPClient - Client SDK](./HTTPClient-客户端SDK.md).
 
 ## Return Objects
 
-`gclient.Response` is the corresponding return result object of an HTTP request, which inherits from `http.Response` and can use all methods of `http.Response`. It also adds the following methods:
+`gclient.Response` represents the response of an HTTP request. It embeds `*http.Response`, so all standard `http.Response` fields and methods are directly accessible, plus the following helper methods:
 
 ```go
 func (r *Response) GetCookie(key string) string
@@ -70,15 +146,26 @@ func (r *Response) RawRequest() string
 func (r *Response) RawResponse() string
 func (r *Response) ReadAll() []byte
 func (r *Response) ReadAllString() string
+func (r *Response) SetBodyContent(content []byte)
 func (r *Response) Close() error
 ```
 
-It should be noted that `Response` requires a manual call to the `Close` method to close it. This means that regardless of whether you use the returned `Response` object or not, you need to assign this return object to a variable and manually call its `Close` method for closure (often using `defer r.Close()`), otherwise, it will cause file handle overflow and memory overflow.
+Brief Explanation:
+
+- `Raw` / `RawDump` / `RawRequest` / `RawResponse` inspect and print raw HTTP request/response wire content for debugging (see [HTTPClient - Request Dumping](./HTTPClient-请求信息打印.md));
+- `SetBodyContent` replaces the response body bytes and updates `ContentLength`, which is especially useful when reading or rewriting response bodies in post-middleware (see [HTTPClient - Middleware](./HTTPClient-拦截器中间件.md));
+- **Closing Responses**: `Response` must always be closed manually via `Close()`. Even if you do not read the body, assign the returned response to a variable and invoke `defer r.Close()` after checking the error to prevent connection and file descriptor leaks.
 
 ## Important Notes
 
-1. The `ghttp` client defaults to disabling the `KeepAlive` feature and the verification function for the server's `TLS` certificate. If you need to enable it, you can customize the client's `Transport` attribute.
-2. These advanced functions such as **Connection Pool Parameter Setting** and **Connection Proxy Settings** can also be achieved by customizing the client's `Transport` attribute. This data inherits from the standard library's `http.Transport` object.
+:::warning
+**Breaking Default Change for Service Discovery (Since `v2.9.0`)**: Starting in `GoFrame v2.9.0` (`#4174`), `gclient` initializes `discovery` to `nil` by default. Even if you have registered a global registry via `gsvc.SetRegistry(...)`, clients created with `g.Client()`, `gclient.New()`, `gclient.NewWithTimeout()`, or `gclient.NewWithHttpClient()` will **not** enable service discovery automatically. To resolve requests by service name, explicitly call `client.SetDiscovery(gsvc.GetRegistry())` or chain `client.Discovery(gsvc.GetRegistry())`. See [HTTPClient - Service Discovery & Load Balancing](./HTTPClient-服务发现与负载均衡.md).
+:::
+
+1. **Default `Transport` & Connection Pool Settings**: `gclient.New()` and `gclient.NewWithTimeout()` clone `http.DefaultTransport` (inheriting standard defaults such as `Proxy`, `IdleConnTimeout`, `TLSHandshakeTimeout`, `ExpectContinueTimeout`, and `ForceAttemptHTTP2`), then configure `TLSClientConfig: &tls.Config{InsecureSkipVerify: true}` (HTTPS server certificate verification disabled by default), `DisableKeepAlives: true` (HTTP keep-alive connection reuse disabled by default), `MaxIdleConnsPerHost: 50`, and `MaxConnsPerHost: 100`. To enable persistent connection pooling or strict TLS certificate verification, set `DisableKeepAlives = false` on the `*http.Transport` or customize TLS via `SetTLSConfig` / `SetTransport`. See [HTTPClient - Transport](./HTTPClient-自定义Transport.md).
+2. **Default & Fine-Grained Timeouts**: `g.Client()` and `gclient.New()` use a default overall timeout of **30 seconds**. Since `v2.10.3`, `NewWithTimeout` and transport-phase timeout methods (`SetTransportTimeout`, `SetResponseHeaderTimeout`, `SetTLSHandshakeTimeout`, `SetExpectContinueTimeout`) are available. See [HTTPClient - Timeout & Retry](./HTTPClient-超时与重试.md).
+3. **Built-in Observability Middleware**: Clients created via `NewWithHttpClient` (including `g.Client()`, `gclient.New()`, and `gclient.NewWithTimeout()`) automatically register `internalMiddlewareObservability`, collecting OpenTelemetry traces and metrics whenever global tracing or metrics providers are enabled. See [HTTPClient - Metrics](./HTTPClient-监控指标.md).
+4. **Advanced Features**: For connection pool tuning, mutual TLS (mTLS) and certificate verification, Unix Socket transport, HTTP/SOCKS5 proxies, and strongly-typed client SDKs, see [HTTPClient - Transport](./HTTPClient-自定义Transport.md), [HTTPClient - Proxy](./HTTPClient-代理Proxy设置.md), and [HTTPClient - Client SDK](./HTTPClient-客户端SDK.md).
 
 ## Documentation
 

@@ -3,20 +3,37 @@ slug: '/docs/components/contrib-nosql-redis-do-and-serialization'
 title: 'Redis-命令交互'
 sidebar_position: 2
 hide_title: true
-keywords: [Redis命令交互,Do方法,自动序列化与反序列化,GoFrame框架,结构体存取,map存取,gredis库,json序列化,Redis API,Go语言]
-description: '在使用GoFrame框架构建的应用中，通过Redis命令交互以及自动化的方式来序列化和反序列化数据。首先，我们讲解了Do方法的强大扩展性，它允许任何Redis命令的执行。随后我们展示了如何使用map和struct来存取数据，并利用json序列化简化编程。通过GoFrame框架与Redis的结合，开发者可以更加高效地进行数据管理。'
+keywords: [GoFrame,GoFrame框架,gredis,Redis命令交互,Do方法,MustDo,自动序列化,自动反序列化,JSON序列化,gvar.Var,结构体存取,map存取,slice存取,字节切片,Redis API,社区驱动]
+description: '介绍在GoFrame框架中使用gredis组件的Do与MustDo通用命令通道执行任意Redis命令，详细说明引入社区适配器驱动的必要性，以及传入struct、map、slice、array时的自动JSON序列化机制、[]byte原样字节写入例外规则和借助gvar.Var进行类型安全反序列化的完整示例。'
 notSkillReference: true
 ---
 
 ## `Do` 方法
 
-`Do` 是通用的命令交互方法，执行同步指令，通过向 `Redis Server` 发送对应的 `Redis API` 命令，来使用 `Redis Server` 的服务。 `Do` 方法最大的特点是使用 `Redis` 命令与服务端交互，因此扩展很强，没有提供 `Redis` 操作方法的其他命令都可以通过 `Do` 方法来实现。使用示例：
+`Do` 是通用的命令交互方法，用于向 `Redis Server` 发送同步指令并获取返回值（`*gvar.Var`）。`Do` 方法最大的特点是直接使用原生 `Redis` 命令名与参数和服务端交互，扩展性极强：凡是 8 大强类型分组接口（见 [Redis-分组操作](./Redis-分组操作.md)）未封装的命令，均可通过 `Do` 方法直接执行。
+
+除 `Do(ctx, command, args...) (*gvar.Var, error)` 外，`gredis.Redis` 还提供 `MustDo(ctx, command, args...) *gvar.Var`（内部发生错误时直接 `panic`）。
+
+:::note
+运行示例前，请务必在代码中匿名导入社区 `Redis` 驱动适配器：
+
+```go
+import _ "github.com/gogf/gf/contrib/nosql/redis/v2"
+```
+
+否则调用 `g.Redis()` 时会因未注册默认 `Adapter` 而报错或 `panic`（`redis adapter is not set, missing configuration or adapter register?`）。
+:::
+
+使用示例：
 
 ```go
 package main
 
 import (
     "fmt"
+
+    _ "github.com/gogf/gf/contrib/nosql/redis/v2"
+
     "github.com/gogf/gf/v2/frame/g"
     "github.com/gogf/gf/v2/os/gctx"
 )
@@ -25,14 +42,21 @@ func main() {
     var (
         ctx = gctx.New()
     )
-    v, _ := g.Redis().Do(ctx, "SET", "k", "v")
+    v, err := g.Redis().Do(ctx, "SET", "k", "v")
+    if err != nil {
+        g.Log().Fatal(ctx, err)
+    }
     fmt.Println(v.String())
 }
 ```
 
 ## 自动序列化/反序列化
 
-当给定的参数为 `map`, `slice`, `struct` 时， `gredis` 内部支持自动对其使用 `json` 序列化，并且读取数据时可使用 `gvar.Var` 的转换功能实现反序列化。
+当传递给 `Do`（以及各分组方法）的参数底层类型为 `struct`、`map`、`slice` 或 `array` 时，社区适配器 `contrib/nosql/redis` 内部会自动使用 `gjson.Marshal` 对其进行 `JSON` 序列化后再写入 `Redis`；读取数据时，可直接借助返回的 `*gvar.Var` 对象的 `.Map()`、`.Struct(&dst)`、`.Structs(&dst)` 等转换方法完成反序列化。
+
+:::tip
+**`[]byte` 例外规则**：如果参数本身是 `[]byte` 字节切片，底层会跳过 `JSON` 序列化而直接作为原始字节写入 `Redis`（便于存储二进制数据或已编码的字节流）。
+:::
 
 ### `map` 存取
 
@@ -41,6 +65,9 @@ package main
 
 import (
     "fmt"
+
+    _ "github.com/gogf/gf/contrib/nosql/redis/v2"
+
     "github.com/gogf/gf/v2/container/gvar"
     "github.com/gogf/gf/v2/frame/g"
     "github.com/gogf/gf/v2/os/gctx"
@@ -48,7 +75,7 @@ import (
 
 func main() {
     var (
-        ctx = gctx.New()
+        ctx    = gctx.New()
         err    error
         result *gvar.Var
         key    = "user"
@@ -61,7 +88,7 @@ func main() {
     if err != nil {
         panic(err)
     }
-    result, err = g.Redis().Do(ctx,"GET", key)
+    result, err = g.Redis().Do(ctx, "GET", key)
     if err != nil {
         panic(err)
     }
@@ -76,6 +103,9 @@ package main
 
 import (
     "fmt"
+
+    _ "github.com/gogf/gf/contrib/nosql/redis/v2"
+
     "github.com/gogf/gf/v2/container/gvar"
     "github.com/gogf/gf/v2/frame/g"
     "github.com/gogf/gf/v2/os/gctx"
@@ -88,13 +118,13 @@ func main() {
     }
 
     var (
-        ctx = gctx.New()
+        ctx    = gctx.New()
         err    error
         result *gvar.Var
         key    = "user"
-        user   = g.Map{
-            "id":   10000,
-            "name": "john",
+        user   = User{
+            Id:   10000,
+            Name: "john",
         }
     )
 

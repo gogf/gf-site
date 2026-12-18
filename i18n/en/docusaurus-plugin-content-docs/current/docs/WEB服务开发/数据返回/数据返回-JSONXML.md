@@ -3,28 +3,30 @@ slug: '/docs/web/response-json-xml'
 title: 'Response - JSON/XML'
 sidebar_position: 1
 hide_title: true
-keywords: [GoFrame, GoFrame Framework, JSON, XML, Data Return, JSONP, Response, WriteJson, WriteXml, HTTP Server]
-description: "Using the Response object of the GoFrame framework to implement data return functions, supporting JSON and XML format output. Through methods such as WriteJson and WriteXml, content output can be easily achieved. Sample code demonstrates how to use GoFrame to build an HTTP server and provide implementation with support for the JSONP protocol."
+keywords: [GoFrame, GoFrame Framework, JSON, XML, JSONP, Response Output, ghttp.Response, WriteJson, WriteJsonExit, WriteJsonP, WriteJsonPExit, WriteXml, WriteXmlExit, Content-Type, HTTP Server]
+description: "A detailed guide to returning JSON, JSONP, and XML responses using ghttp.Response in GoFrame. Covers exact no-return-value method signatures for WriteJson, WriteJsonExit, WriteJsonP, WriteJsonPExit, WriteXml, and WriteXmlExit, accurate Content-Type headers (application/json, application/javascript, text/xml), and JSONP callback parameter handling with runnable examples."
 ---
 
-Related methods:
+## Related Methods
 
 ```go
-func (r *Response) WriteJson(content interface{}) error
-func (r *Response) WriteJsonExit(content interface{}) error
-func (r *Response) WriteJsonP(content interface{}) error
-func (r *Response) WriteJsonPExit(content interface{}) error
-func (r *Response) WriteXml(content interface{}, rootTag ...string) error
-func (r *Response) WriteXmlExit(content interface{}, rootTag ...string) error
+func (r *Response) WriteJson(content any)
+func (r *Response) WriteJsonExit(content any)
+func (r *Response) WriteJsonP(content any)
+func (r *Response) WriteJsonPExit(content any)
+func (r *Response) WriteXml(content any, rootTag ...string)
+func (r *Response) WriteXmlExit(content any, rootTag ...string)
 ```
 
-`Response` provides native support for `JSON/XML` data format output, implemented through the following methods:
+`Response` provides native support for outputting `JSON`, `JSONP`, and `XML` formats:
 
-1. `WriteJson*` methods are used to return `JSON` data format, with parameters of any type, such as `string`, `map`, `struct`, etc. The returned `Content-Type` is `application/json`.
-2. `WriteXml*` methods are used to return `XML` data format, with parameters of any type, such as `string`, `map`, `struct`, etc. The returned `Content-Type` is `application/xml`.
+1. `WriteJson*` outputs `JSON` data from any type (`string`, `[]byte`, `map`, `struct`, etc.) and automatically sets the response header `Content-Type: application/json`.
+2. `WriteJsonP*` outputs `JSONP` data and automatically sets the response header `Content-Type: application/javascript`.
+3. `WriteXml*` outputs `XML` data from any type, supports customizing the root element name via the optional `rootTag` parameter (defaults to `doc`), and automatically sets the response header `Content-Type: text/xml`.
+4. All 6 methods have **no return value**: when `content` is a `string` or `[]byte`, it is written directly to the response buffer as-is; for other types, serialization is performed automatically, and any encoding error triggers an internal `panic` that the framework catches and turns into an HTTP `500` error response.
 
 :::tip
-While supporting the `JSON` data format, it also supports the `JSONP` protocol.
+The `Write*Exit` variants immediately call `r.Exit()` after writing content to terminate the current handler, serving as a convenient alternative to `return`.
 :::
 
 ## `JSON`
@@ -33,26 +35,26 @@ While supporting the `JSON` data format, it also supports the `JSONP` protocol.
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := g.Server()
-    s.Group("/", func(group *ghttp.RouterGroup) {
-        group.ALL("/json", func(r *ghttp.Request) {
-            r.Response.WriteJson(g.Map{
-                "id":   1,
-                "name": "john",
-            })
-        })
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.Group("/", func(group *ghttp.RouterGroup) {
+		group.ALL("/json", func(r *ghttp.Request) {
+			r.Response.WriteJson(g.Map{
+				"id":   1,
+				"name": "john",
+			})
+		})
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-After execution, we test it using the `curl` tool:
+After starting the server, test it with `curl`:
 
 ```bash
 $ curl -i http://127.0.0.1:8199/json
@@ -67,76 +69,82 @@ Content-Length: 22
 
 ## `JSONP`
 
-Note that when using the `JSONP` protocol, you must provide the `callback` parameter via `Query`.
+`WriteJsonP` retrieves the callback function name via `r.Request.Get("callback")` (regardless of submission method—`Query`, `Form`, `Body`, etc., although browser `JSONP` requests typically pass `callback` in the `Query` string). If a non-empty `callback` parameter is present, the JSON payload is wrapped as `callback(jsonData)`; otherwise, the raw `JSON` payload is written directly.
+
+:::note
+If the `content` passed to `WriteJsonP` is already a `string` or `[]byte`, it is written directly to the response without performing `JSON` marshaling or `callback` wrapping.
+:::
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := g.Server()
-    s.Group("/", func(group *ghttp.RouterGroup) {
-        group.ALL("/jsonp", func(r *ghttp.Request) {
-            r.Response.WriteJsonP(g.Map{
-                "id":   1,
-                "name": "john",
-            })
-        })
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.Group("/", func(group *ghttp.RouterGroup) {
+		group.ALL("/jsonp", func(r *ghttp.Request) {
+			r.Response.WriteJsonP(g.Map{
+				"id":   1,
+				"name": "john",
+			})
+		})
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-After execution, we test it using the `curl` tool:
+After starting the server, test it with `curl`:
 
 ```bash
 $ curl -i "http://127.0.0.1:8199/jsonp?callback=MyCallback"
 HTTP/1.1 200 OK
+Content-Type: application/javascript
 Server: GoFrame HTTP Server
 Date: Sun, 05 Jan 2020 02:50:42 GMT
 Content-Length: 34
-Content-Type: text/plain; charset=utf-8
 
 MyCallback({"id":1,"name":"john"})
 ```
 
 ## `XML`
 
+`WriteXml` uses `doc` as the default root element name, and you can customize it via the optional second argument `rootTag` (for example, `r.Response.WriteXml(data, "user")`).
+
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := g.Server()
-    s.Group("/", func(group *ghttp.RouterGroup) {
-        group.ALL("/xml", func(r *ghttp.Request) {
-            r.Response.Write(`<?xml version="1.0" encoding="UTF-8"?>`)
-            r.Response.WriteXml(g.Map{
-                "id":   1,
-                "name": "john",
-            })
-        })
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.Group("/", func(group *ghttp.RouterGroup) {
+		group.ALL("/xml", func(r *ghttp.Request) {
+			r.Response.Write(`<?xml version="1.0" encoding="UTF-8"?>`)
+			r.Response.WriteXml(g.Map{
+				"id":   1,
+				"name": "john",
+			})
+		})
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-After execution, we test it using the `curl` tool:
+After starting the server, test it with `curl`:
 
 ```bash
 $ curl -i http://127.0.0.1:8199/xml
 HTTP/1.1 200 OK
-Content-Type: application/xml
+Content-Type: text/xml
 Server: GoFrame HTTP Server
 Date: Sun, 05 Jan 2020 03:00:55 GMT
 Content-Length: 76

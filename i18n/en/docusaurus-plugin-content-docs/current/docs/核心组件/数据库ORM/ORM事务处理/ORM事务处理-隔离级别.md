@@ -3,113 +3,135 @@ slug: '/docs/core/gdb-transaction-isolation-level'
 title: 'ORM Transactions - Isolation Levels'
 sidebar_position: 5000
 hide_title: true
-keywords: ['Transaction', 'Isolation Level', 'ORM', 'Database', 'Dirty Read', 'Non-repeatable Read', 'Phantom Read', 'Read Uncommitted', 'Read Committed', 'Repeatable Read', 'Serializable']
-description: 'A comprehensive guide to GoFrame ORM transaction isolation levels, including basic concepts, characteristics of different isolation levels, advantages and application scenarios, as well as code examples and practical use cases in GoFrame.'
+keywords: ['GoFrame', 'GoFrame Framework', 'ORM', 'Transaction', 'Isolation Level', 'Database', 'TxOptions', 'BeginWithOptions', 'TransactionWithOptions', 'sql.IsolationLevel', 'Dirty Read', 'Non-repeatable Read', 'Phantom Read', 'Read Uncommitted', 'Read Committed', 'Repeatable Read', 'Serializable']
+description: 'A comprehensive guide to GoFrame ORM transaction isolation levels, covering dirty reads, non-repeatable reads, and phantom reads, standard SQL isolation levels mapped to Go sql.IsolationLevel constants, configuring isolation via TxOptions in BeginWithOptions and TransactionWithOptions, and practical examples such as e-commerce orders and bank transfers.'
 ---
 
-Transaction isolation level is an important feature of database transaction processing that defines the degree to which one transaction may be affected by other concurrent transactions. The `GoFrame ORM` component supports standard `SQL` transaction isolation levels, allowing developers to choose appropriate isolation levels based on application requirements.
+Transaction isolation level is a fundamental feature of database transaction processing that defines how isolated one transaction is from concurrent transactions. `GoFrame ORM` supports standard `SQL` transaction isolation levels by reusing the `sql.IsolationLevel` enum from Go's standard `database/sql` package, allowing developers to pick the right balance between consistency and concurrency.
 
 ## Basic Concepts
 
-Transaction isolation levels primarily address the following issues that may occur during concurrent transaction execution:
+Transaction isolation levels primarily address three concurrency anomalies:
 
-1. **Dirty Read**: A transaction reads data that has been modified by another transaction that has not yet been committed.
-2. **Non-repeatable Read**: Within the same transaction, multiple reads of the same data return different results.
-3. **Phantom Read**: Within the same transaction, multiple executions of the same query return different data sets (row count changes).
+1. **Dirty Read**: A transaction reads data modified by another transaction that has not yet been committed.
+2. **Non-repeatable Read**: Reading the same row multiple times within the same transaction produces different values because another committed transaction modified it.
+3. **Phantom Read**: Re-executing the same range query within the same transaction returns a different set of rows because another committed transaction inserted or deleted matching rows.
 
 ## Types of Isolation Levels
 
-`GoFrame ORM` supports the following standard transaction isolation levels:
+`GoFrame ORM` forwards `gdb.TxOptions.Isolation` (of type `sql.IsolationLevel`) directly to the underlying database driver. Common standard isolation levels are summarized below:
 
-| Isolation Level | Dirty Read | Non-repeatable Read | Phantom Read | Description |
-|-----------------|------------|---------------------|--------------|-------------|
-| Read Uncommitted | Possible | Possible | Possible | Lowest isolation level, allows reading uncommitted data changes |
-| Read Committed | Not possible | Possible | Possible | Only allows reading data that has been committed |
-| Repeatable Read | Not possible | Not possible | Possible | MySQL's default level, ensures consistent data reads within the same transaction |
-| Serializable | Not possible | Not possible | Not possible | Highest isolation level, completely serialized execution |
+| Isolation Level | Go Constant (`database/sql`) | Dirty Read | Non-repeatable Read | Phantom Read | Description |
+|-----------------|------------------------------|------------|---------------------|--------------|-------------|
+| Default (`Default`) | `sql.LevelDefault` | Database-dependent | Database-dependent | Database-dependent | Zero value; uses the driver or database default isolation level |
+| Read Uncommitted | `sql.LevelReadUncommitted` | Possible | Possible | Possible | Lowest isolation level; allows reading uncommitted changes |
+| Read Committed | `sql.LevelReadCommitted` | Not possible | Possible | Possible | Reads only committed data; default for PostgreSQL, Oracle, SQL Server, etc. |
+| Repeatable Read | `sql.LevelRepeatableRead` | Not possible | Not possible | Possible | Default for MySQL (InnoDB); guarantees consistent snapshot reads within a transaction |
+| Serializable | `sql.LevelSerializable` | Not possible | Not possible | Not possible | Highest isolation level; execution behaves as if fully serialized |
+
+:::note
+Go's standard `database/sql` package also defines `sql.LevelWriteCommitted`, `sql.LevelSnapshot`, and `sql.LevelLinearizable`. Support for each constant depends on the underlying database engine and driver.
+:::
 
 ## Advantages and Application Scenarios
 
-Different isolation levels are suitable for different application scenarios:
+Different isolation levels fit different workloads:
 
 ### Read Uncommitted
 
 **Advantages**:
-- Best performance, no lock overhead
+- Best performance with minimal lock overhead
 - Highest concurrency
 
 **Application Scenarios**:
-- Scenarios with extremely low data consistency requirements
-- Read-only statistical analysis that allows for some imprecise data
-- High-performance requirements where data inconsistency can be tolerated
+- Workloads with very loose data consistency requirements
+- Approximate read-only statistical analysis where slight inaccuracy is acceptable
+- Extreme throughput requirements where uncommitted reads are tolerable
 
 ### Read Committed
 
 **Advantages**:
-- Avoids dirty read issues
-- Good concurrent performance
-- Default level for most databases
+- Prevents dirty reads
+- Strong concurrent performance
+- Default level for most relational databases (e.g., PostgreSQL, Oracle, SQL Server)
 
 **Application Scenarios**:
-- Scenarios that need to avoid dirty reads but can accept non-repeatable reads
-- Read-heavy applications
-- Scenarios with moderate consistency requirements but also concerned with performance
+- Applications that must avoid dirty reads while tolerating non-repeatable reads
+- General read-heavy web applications
+- Workloads balancing moderate consistency with high concurrency
 
 ### Repeatable Read
 
 **Advantages**:
-- Avoids dirty reads and non-repeatable reads
-- MySQL's default isolation level
-- Ensures data read consistency within the same transaction
+- Prevents dirty reads and non-repeatable reads
+- Default isolation level for MySQL (InnoDB)
+- Guarantees consistent snapshot reads across multiple queries within a transaction
 
 **Application Scenarios**:
-- Scenarios requiring multiple consistent reads within a transaction
-- Financial applications
-- Business logic with higher data consistency requirements
+- Workflows performing multiple related reads that must see a consistent snapshot
+- E-commerce order processing and financial reconciliation
+- Business logic with strong consistency requirements
 
 ### Serializable
 
 **Advantages**:
-- Completely avoids concurrency issues
-- Provides the highest level of data consistency guarantee
+- Completely eliminates dirty reads, non-repeatable reads, and phantom reads
+- Provides the strongest data consistency guarantee
 
 **Application Scenarios**:
-- Critical business operations with extremely high data consistency requirements
-- Core financial transactions such as bank transfers
-- Scenarios where data integrity is more important than performance
+- Mission-critical operations with strict consistency requirements
+- Core financial transfers and ledger updates
+- Scenarios where data integrity takes precedence over throughput
 
-## Using Transaction Isolation Levels in GoFrame
+## Using Transaction Isolation Levels in `GoFrame`
 
-`GoFrame ORM` supports setting transaction isolation levels through the `TxOptions` struct. Here are examples using different isolation levels:
+`GoFrame ORM` configures transaction isolation levels via the `gdb.TxOptions` struct:
+
+```go
+type TxOptions struct {
+	// Propagation specifies the transaction propagation behavior.
+	// If empty, DefaultTxOptions().Propagation (PropagationNested) is used.
+	Propagation Propagation
+	// Isolation is the transaction isolation level.
+	// If zero (sql.LevelDefault), the driver or database default level is used.
+	Isolation sql.IsolationLevel
+	// ReadOnly marks the transaction as read-only.
+	ReadOnly bool
+}
+```
+
+The following examples show how to configure isolation levels using `BeginWithOptions` and `TransactionWithOptions`.
 
 ### Basic Usage
 
 ```go
 // Start a transaction with a specific isolation level
 tx, err := db.BeginWithOptions(ctx, gdb.TxOptions{
-    Isolation: sql.LevelReadCommitted,
+	Isolation: sql.LevelReadCommitted,
 })
 if err != nil {
-    // Handle error
-    return
+	// Handle error
+	return err
 }
-// Ensure the transaction will eventually be committed or rolled back
+// Ensure the transaction rolls back on panic
 defer func() {
-    if err := recover(); err != nil {
-        tx.Rollback()
-        panic(err)
-    }
+	if p := recover(); p != nil {
+		_ = tx.Rollback()
+		panic(p)
+	}
 }()
 
-// Execute transaction operations
-_, err = tx.Insert(ctx, "user", g.Map{"name": "john"})
-// SQL: INSERT INTO user(name) VALUES('john')
+// Execute transaction operations (note: tx.Insert does not accept ctx; it uses tx's bound context)
+if _, err = tx.Insert("user", g.Map{"name": "john"}); err != nil {
+	_ = tx.Rollback()
+	return err
+}
+// SQL: INSERT INTO `user`(`name`) VALUES('john')
 
 // Commit the transaction
 if err = tx.Commit(); err != nil {
-    // Handle error
-    tx.Rollback()
-    return
+	_ = tx.Rollback()
+	return err
 }
 ```
 
@@ -120,23 +142,33 @@ if err = tx.Commit(); err != nil {
 ```go
 // Use Read Committed isolation level
 tx, err := db.BeginWithOptions(ctx, gdb.TxOptions{
-    Isolation: sql.LevelReadCommitted,
+	Isolation: sql.LevelReadCommitted,
 })
 if err != nil {
-    return
+	return err
 }
-defer tx.Rollback()
+defer func() {
+	if err != nil {
+		_ = tx.Rollback()
+	}
+}()
 
 // Query user balance
 balance, err := tx.Model("account").Where("user_id", 1).Value("balance")
-// SQL: SELECT balance FROM account WHERE user_id=1
+if err != nil {
+	return err
+}
+// SQL: SELECT `balance` FROM `account` WHERE `user_id`=1 LIMIT 1
 
 // Update balance
 _, err = tx.Model("account").Where("user_id", 1).Update(g.Map{"balance": balance.Int() + 100})
-// SQL: UPDATE account SET balance=balance+100 WHERE user_id=1
+if err != nil {
+	return err
+}
+// SQL: UPDATE `account` SET `balance`=? WHERE `user_id`=1
 
 if err = tx.Commit(); err != nil {
-    return
+	return err
 }
 ```
 
@@ -145,27 +177,37 @@ if err = tx.Commit(); err != nil {
 ```go
 // Use Repeatable Read isolation level (MySQL default)
 tx, err := db.BeginWithOptions(ctx, gdb.TxOptions{
-    Isolation: sql.LevelRepeatableRead,
+	Isolation: sql.LevelRepeatableRead,
 })
 if err != nil {
-    return
+	return err
 }
-defer tx.Rollback()
+defer func() {
+	if err != nil {
+		_ = tx.Rollback()
+	}
+}()
 
 // First query for user data
 user1, err := tx.Model("user").Where("id", 1).One()
-// SQL: SELECT * FROM user WHERE id=1
+if err != nil {
+	return err
+}
+// SQL: SELECT * FROM `user` WHERE `id`=1 LIMIT 1
 
 // ... other operations
 
-// Second query for the same user data
-// With Repeatable Read, even if other transactions have modified this data,
-// the result here will be the same as the first query
+// Second query for the same user: under Repeatable Read, even if another transaction modifies
+// and commits this row, the snapshot read returns the same result as the first query
 user2, err := tx.Model("user").Where("id", 1).One()
-// SQL: SELECT * FROM user WHERE id=1
+if err != nil {
+	return err
+}
+// SQL: SELECT * FROM `user` WHERE `id`=1 LIMIT 1
+fmt.Println(user1, user2)
 
 if err = tx.Commit(); err != nil {
-    return
+	return err
 }
 ```
 
@@ -174,243 +216,158 @@ if err = tx.Commit(); err != nil {
 ```go
 // Use Serializable isolation level
 tx, err := db.BeginWithOptions(ctx, gdb.TxOptions{
-    Isolation: sql.LevelSerializable,
+	Isolation: sql.LevelSerializable,
 })
 if err != nil {
-    return
+	return err
 }
-defer tx.Rollback()
+defer func() {
+	if err != nil {
+		_ = tx.Rollback()
+	}
+}()
 
-// Query all users matching the condition
+// Query all active users
 users, err := tx.Model("user").Where("status", "active").All()
-// SQL: SELECT * FROM user WHERE status='active'
+if err != nil {
+	return err
+}
+// SQL: SELECT * FROM `user` WHERE `status`='active'
+fmt.Println("active users:", len(users))
 
-// At the Serializable level, other transactions cannot simultaneously modify or add records
-// that match this condition, ensuring query result consistency during transaction execution
-
+// At the Serializable level, execution is strictly isolated from concurrent transactions, preventing phantom reads
 if err = tx.Commit(); err != nil {
-    return
+	return err
 }
 ```
 
-### Using Transaction Closure Functions
+### Using Transaction Closure Functions (Recommended)
 
-`GoFrame ORM` also provides convenient transaction closure functions that can specify isolation levels:
+`GoFrame ORM` provides `TransactionWithOptions` to specify isolation level, propagation behavior, and read-only mode while automatically managing commits and rollbacks:
 
 ```go
 err := db.TransactionWithOptions(ctx, gdb.TxOptions{
-    Isolation: sql.LevelSerializable,
+	Isolation: sql.LevelSerializable,
 }, func(ctx context.Context, tx gdb.TX) error {
-    // Execute transaction operations
-    _, err := tx.Insert("user", g.Map{"name": "john"})
-    if err != nil {
-        return err
-    }
-    
-    // All operations will be automatically committed if no error is returned
-    // or rolled back if an error is returned
-    return nil
+	// Execute transaction operations
+	_, err := tx.Insert("user", g.Map{"name": "john"})
+	// SQL: INSERT INTO `user`(`name`) VALUES('john')
+	if err != nil {
+		// Returning an error automatically rolls back the transaction
+		return err
+	}
+
+	// Returning nil automatically commits the transaction
+	return nil
 })
 ```
 
+## Important Considerations
+
+1. Higher isolation levels increase lock contention or serialization conflicts and reduce concurrency; choose the level that matches your business needs.
+2. Database engines and drivers vary in how they implement and support specific `sql.IsolationLevel` constants; consult your database and driver documentation.
+3. `MySQL` (InnoDB) defaults to `Repeatable Read`, whereas `PostgreSQL`, `Oracle`, and `SQL Server` typically default to `Read Committed`.
+4. When using higher isolation levels, implement retry handling for deadlocks or serialization failures where appropriate.
+5. If `Isolation` is left unset (zero value `sql.LevelDefault`), `GoFrame ORM` uses the database or driver default isolation level.
+6. `Isolation` only takes effect when a **new database transaction is started** (e.g., a top-level transaction or `PropagationRequiresNew`). When an inner `TransactionWithOptions` joins an existing transaction (`PropagationRequired`, `PropagationNested`, `PropagationSupports`, `PropagationMandatory`), the outer transaction's isolation level remains in effect.
+7. Query caching (`Model.Cache` / `Model.PageCache`) is automatically disabled for all queries executed inside a transaction—including `db.Model(...).Ctx(ctx)` carrying a transaction context—ensuring reads strictly observe the database's transactional isolation view.
+
 ## Practical Application Examples
 
-### Example 1: Bank Transfer (Repeatable Read)
+### E-Commerce Order Processing
+
+For arithmetic column updates such as decrementing stock, use `Model.Decrement` / `Model.Increment` or `&gdb.Counter{...}` rather than raw SQL concatenation (note that `gdb.Raw` is a string type `type Raw string`, not a parameterized function).
 
 ```go
-package main
+// Process an order using Repeatable Read isolation level
+err := db.TransactionWithOptions(ctx, gdb.TxOptions{
+	Isolation: sql.LevelRepeatableRead,
+}, func(ctx context.Context, tx gdb.TX) error {
+	// 1. Check product stock
+	stock, err := tx.Model("product").Where("id", productId).Value("stock")
+	// SQL: SELECT `stock` FROM `product` WHERE `id`=? LIMIT 1
+	if err != nil {
+		return err
+	}
 
-import (
-    _ "github.com/gogf/gf/contrib/drivers/mysql/v2"
-    "context"
-    "database/sql"
-    "fmt"
-    "github.com/gogf/gf/v2/database/gdb"
-    "github.com/gogf/gf/v2/frame/g"
-)
+	// 2. Verify sufficient stock
+	if stock.Int() < quantity {
+		return gerror.New("insufficient stock")
+	}
 
-func main() {
-    ctx := context.Background()
-    db := g.DB()
-    
-    // Transfer money from account A to account B
-    err := db.TransactionWithOptions(ctx, gdb.TxOptions{
-        Isolation: sql.LevelRepeatableRead, // Use Repeatable Read for financial transactions
-    }, func(ctx context.Context, tx gdb.TX) error {
-        // Get account A balance
-        balanceA, err := tx.Model("account").Where("id", 1).Value("balance")
-        if err != nil {
-            return err
-        }
-        
-        // Check if account A has sufficient funds
-        if balanceA.Int() < 100 {
-            return fmt.Errorf("insufficient funds")
-        }
-        
-        // Deduct from account A
-        _, err = tx.Model("account").Where("id", 1).Update(g.Map{
-            "balance": gdb.Raw("balance - 100"),
-        })
-        if err != nil {
-            return err
-        }
-        
-        // Add to account B
-        _, err = tx.Model("account").Where("id", 2).Update(g.Map{
-            "balance": gdb.Raw("balance + 100"),
-        })
-        if err != nil {
-            return err
-        }
-        
-        // Record the transaction
-        _, err = tx.Insert("transaction_log", g.Map{
-            "from_account": 1,
-            "to_account": 2,
-            "amount": 100,
-            "time": gdb.Raw("NOW()"),
-        })
-        
-        return err
-    })
-    
-    if err != nil {
-        fmt.Println("Transfer failed:", err)
-        return
-    }
-    
-    fmt.Println("Transfer completed successfully")
-}
+	// 3. Create order
+	orderId, err := tx.Model("order").InsertAndGetId(g.Map{
+		"user_id":    userId,
+		"product_id": productId,
+		"quantity":   quantity,
+		"status":     "pending",
+	})
+	// SQL: INSERT INTO `order`(`user_id`,`product_id`,`quantity`,`status`) VALUES(?,?,?,'pending')
+	if err != nil {
+		return err
+	}
+	fmt.Println("Order created, ID:", orderId)
+
+	// 4. Decrement stock using parameterized Decrement
+	_, err = tx.Model("product").Where("id", productId).Decrement("stock", quantity)
+	// SQL: UPDATE `product` SET `stock`=`stock`-? WHERE `id`=?
+	return err
+})
 ```
 
-### Example 2: Inventory Management (Read Committed)
+### Bank Transfer
 
 ```go
-package main
+// Process a bank transfer using Serializable isolation level
+err := db.TransactionWithOptions(ctx, gdb.TxOptions{
+	Isolation: sql.LevelSerializable,
+}, func(ctx context.Context, tx gdb.TX) error {
+	// 1. Check source account balance
+	sourceBalance, err := tx.Model("account").Where("id", sourceAccountId).Value("balance")
+	// SQL: SELECT `balance` FROM `account` WHERE `id`=? LIMIT 1
+	if err != nil {
+		return err
+	}
+	if sourceBalance.Float64() < amount {
+		return gerror.New("insufficient balance")
+	}
 
-import (
-    _ "github.com/gogf/gf/contrib/drivers/mysql/v2"
-    "context"
-    "database/sql"
-    "fmt"
-    "github.com/gogf/gf/v2/database/gdb"
-    "github.com/gogf/gf/v2/frame/g"
-)
+	// 2. Deduct from source account
+	_, err = tx.Model("account").Where("id", sourceAccountId).Decrement("balance", amount)
+	// SQL: UPDATE `account` SET `balance`=`balance`-? WHERE `id`=?
+	if err != nil {
+		return err
+	}
 
-func main() {
-    ctx := context.Background()
-    db := g.DB()
-    
-    // Process an order
-    err := db.TransactionWithOptions(ctx, gdb.TxOptions{
-        Isolation: sql.LevelReadCommitted, // Use Read Committed for inventory management
-    }, func(ctx context.Context, tx gdb.TX) error {
-        // Check product inventory
-        inventory, err := tx.Model("product").Where("id", 101).Value("inventory")
-        if err != nil {
-            return err
-        }
-        
-        // Check if inventory is sufficient
-        if inventory.Int() < 1 {
-            return fmt.Errorf("product out of stock")
-        }
-        
-        // Reduce inventory
-        _, err = tx.Model("product").Where("id", 101).Update(g.Map{
-            "inventory": gdb.Raw("inventory - 1"),
-            "sales": gdb.Raw("sales + 1"),
-        })
-        if err != nil {
-            return err
-        }
-        
-        // Create order
-        _, err = tx.Insert("order", g.Map{
-            "product_id": 101,
-            "user_id": 1001,
-            "quantity": 1,
-            "status": "created",
-            "create_time": gdb.Raw("NOW()"),
-        })
-        
-        return err
-    })
-    
-    if err != nil {
-        fmt.Println("Order processing failed:", err)
-        return
-    }
-    
-    fmt.Println("Order processed successfully")
-}
+	// 3. Credit target account
+	_, err = tx.Model("account").Where("id", targetAccountId).Increment("balance", amount)
+	// SQL: UPDATE `account` SET `balance`=`balance`+? WHERE `id`=?
+	if err != nil {
+		return err
+	}
+
+	// 4. Record transaction history
+	_, err = tx.Model("transaction").Insert(g.Map{
+		"source_account_id": sourceAccountId,
+		"target_account_id": targetAccountId,
+		"amount":            amount,
+		"time":              gtime.Now(),
+	})
+	// SQL: INSERT INTO `transaction`(`source_account_id`,`target_account_id`,`amount`,`time`) VALUES(?,?,?,?)
+	return err
+})
 ```
 
-### Example 3: Concurrent Data Analysis (Read Uncommitted)
-
-```go
-package main
-
-import (
-    _ "github.com/gogf/gf/contrib/drivers/mysql/v2"
-    "context"
-    "database/sql"
-    "fmt"
-    "github.com/gogf/gf/v2/database/gdb"
-    "github.com/gogf/gf/v2/frame/g"
-)
-
-func main() {
-    ctx := context.Background()
-    db := g.DB()
-    
-    // Generate statistical report
-    err := db.TransactionWithOptions(ctx, gdb.TxOptions{
-        Isolation: sql.LevelReadUncommitted, // Use Read Uncommitted for statistical analysis
-    }, func(ctx context.Context, tx gdb.TX) error {
-        // Get total sales
-        sales, err := tx.Model("product").Sum("sales")
-        if err != nil {
-            return err
-        }
-        
-        // Get average price
-        avgPrice, err := tx.Model("product").Avg("price")
-        if err != nil {
-            return err
-        }
-        
-        // Get product count
-        count, err := tx.Model("product").Count()
-        if err != nil {
-            return err
-        }
-        
-        // Save report
-        _, err = tx.Insert("sales_report", g.Map{
-            "total_sales": sales,
-            "avg_price": avgPrice,
-            "product_count": count,
-            "create_time": gdb.Raw("NOW()"),
-        })
-        
-        return err
-    })
-    
-    if err != nil {
-        fmt.Println("Report generation failed:", err)
-        return
-    }
-    
-    fmt.Println("Report generated successfully")
-}
-```
+:::tip
+If you need to update multiple counter columns in a single `UPDATE` statement, pass `&gdb.Counter{Field: "stock", Value: -float64(quantity)}` inside the `g.Map` passed to `Data` / `Update`; it generates the same parameterized SQL as `Decrement` / `Increment`.
+:::
 
 ## Conclusion
 
-Choosing the right transaction isolation level is a balance between data consistency and performance. In real-world applications, it's recommended to select an appropriate isolation level based on specific business scenario requirements:
+Transaction isolation levels are a key concurrency control mechanism. Through `gdb.TxOptions`, `GoFrame ORM` exposes standard `SQL` isolation levels so developers can strike the right balance between data consistency and concurrent performance.
 
-- For general web applications, "Read Committed" is usually a good choice
-- For financial and order processing, "Repeatable Read" provides better data consistency guarantees
-- For extremely important financial transactions, "Serializable" can be considered, but be aware of the performance impact
+In practice, choose an isolation level suited to your workload:
+
+- For general web applications, `Read Committed` (`sql.LevelReadCommitted`) is usually a solid balance of consistency and throughput.
+- For financial ledgers and order processing, `Repeatable Read` (`sql.LevelRepeatableRead`) provides stronger read consistency across queries within a transaction.
+- For mission-critical financial transactions requiring strict consistency, consider `Serializable` (`sql.LevelSerializable`) while accounting for performance impact and retry strategies.

@@ -3,46 +3,97 @@ slug: '/docs/core/gdb-chaining-query-all-and-count'
 title: 'Model Query - AllAndCount'
 sidebar_position: 2
 hide_title: true
-keywords: [GoFrame,GoFrame Framework,ORM Query,AllAndCount,Paging Query,Data Query,Total Count Query,v2.5.0,Record List,Simplify Query Logic]
-description: "This document introduces the AllAndCount method provided in the GoFrame framework from version v2.5.0, which is used to simultaneously retrieve data record lists and total counts in paging query scenarios, simplifying query logic. By ignoring Limit/Page operations during queries, the AllAndCount method provides a convenient way to retrieve and count data."
+keywords: [GoFrame, GoFrame Framework, ORM, gdb, AllAndCount, Model.AllAndCount, Pagination Query, Total Count, useFieldForCount, COUNT, PageCache, Short-Circuit, Limit, Page, Data Query]
+description: 'A detailed guide to Model.AllAndCount in GoFrame ORM, covering its method signature, execution flow, useFieldForCount rules for single-field, multi-field, and Distinct queries, early short-circuit return when totalCount is 0, automatic omission of Limit/Page/Order during counting, and PageCache integration.'
 ---
 
 ## Introduction
-This method has been provided since version `v2.5.0` and is used for querying both the data record list and the total count, generally used in paging query scenarios to simplify paging query logic.
 
-Method definition:
+Available since `v2.5.0`, `AllAndCount` retrieves both the list of matching records (`Result`) and the total matching row count (`totalCount`) in a single chained call, simplifying pagination queries.
+
+### Method Definition
 
 ```go
 // AllAndCount retrieves all records and the total count of records from the model.
 // If useFieldForCount is true, it will use the fields specified in the model for counting;
 // otherwise, it will use a constant value of 1 for counting.
 // It returns the result as a slice of records, the total count of records, and an error if any.
-// The where parameter is an optional list of conditions to use when retrieving records.
-//
-// Example:
-//
-//    var model Model
-//    var result Result
-//    var count int
-//    where := []interface{}{"name = ?", "John"}
-//    result, count, err := model.AllAndCount(true)
-//    if err != nil {
-//        // Handle error.
-//    }
-//    fmt.Println(result, count)
 func (m *Model) AllAndCount(useFieldForCount bool) (result Result, totalCount int, err error)
 ```
 
-When querying the total count inside the method, the `Limit/Page` operations in the query will be ignored.
+### Execution Flow and `useFieldForCount` Rules
 
-## Usage Example
+1. **`Count()` runs first with early short-circuit when `totalCount == 0`**:
+   - Internally, `AllAndCount` clones the model and executes `Count()` first, automatically omitting `Limit`, `Offset`, `Page`, and `Order` clauses.
+   - If `totalCount == 0`, it **short-circuits and returns immediately** (`nil, 0, nil`) without issuing the second data query, saving an unnecessary database round-trip.
+2. **`useFieldForCount` counting rules**:
+   - The specified field expression is passed into `COUNT(...)` **only** when `useFieldForCount == true` **and** exactly **one** field expression is set (`len(m.fields) == 1`, such as `Fields("uid")`, `Fields("DISTINCT uid")`, or `Fields("uid").Distinct()`).
+   - In all other cases (`useFieldForCount == false`, no `Fields` specified, or multiple fields such as `Fields("uid", "name")` / `Fields("uid, name")`), `countModel.fields` is cleared so `Count()` falls back to `SELECT COUNT(1)` — preventing invalid SQL such as `COUNT(uid, name)` or incorrect `COUNT(DISTINCT 1)`.
+
+| Query Setup | `useFieldForCount` | Generated Count SQL |
+| --- | --- | --- |
+| `Fields("uid", "name")` | `false` | `SELECT COUNT(1) FROM ...` |
+| `Fields("uid", "name")` | `true` | `SELECT COUNT(1) FROM ...` (auto-fallback for multiple fields) |
+| `Fields("uid")` | `true` | ``SELECT COUNT(`uid`) FROM ...`` |
+| `Fields("DISTINCT uid")` | `true` | `SELECT COUNT(DISTINCT uid) FROM ...` |
+| `Fields("uid").Distinct()` | `true` | ``SELECT COUNT(DISTINCT `uid`) FROM ...`` |
+| `Fields("uid").Distinct()` | `false` | `SELECT COUNT(1) FROM ...` |
+| No `Fields` specified | `true` / `false` | `SELECT COUNT(1) FROM ...` |
+
+3. **Separate pagination caching via `PageCache`**:
+   - When `PageCache(countOption, dataOption)` is configured on the model, `AllAndCount` applies `countOption` to the count query and `dataOption` to the data query. See [Model Query - Paging/Chunk](./ORM查询-分页与分块查询.md) for details.
+
+## Usage Examples
+
+### Multi-Field Paginated Query
+
+For multi-field queries, passing `false` is recommended; passing `true` with multiple fields also safely falls back to `COUNT(1)`:
 
 ```go
-// SELECT `uid`,`name` FROM `user` WHERE `status`='deleted' LIMIT 0,10
-// SELECT COUNT(`uid`,`name`) FROM `user` WHERE `status`='deleted'
-all, count, err := Model("user").Fields("uid", "name").Where("status", "deleted").Limit(0, 10).AllAndCount(true)
+// 1. Count query first: SELECT COUNT(1) FROM `user` WHERE `status`='deleted'
+// 2. Data query if count > 0: SELECT `uid`,`name` FROM `user` WHERE `status`='deleted' LIMIT 0,10
+all, count, err := g.Model("user").
+	Fields("uid", "name").
+	Where("status", "deleted").
+	Limit(0, 10).
+	AllAndCount(false)
 
-// SELECT `uid`,`name` FROM `user` WHERE `status`='deleted' LIMIT 0,10
-// SELECT COUNT(1) FROM `user` WHERE `status`='deleted'
-all, count, err := Model("user").Fields("uid", "name").Where("status", "deleted").Limit(0, 10).AllAndCount(false)
+// Passing true with multiple fields automatically falls back to COUNT(1) instead of invalid COUNT(`uid`,`name`)
+// 1. SELECT COUNT(1) FROM `user` WHERE `status`='deleted'
+// 2. SELECT `uid`,`name` FROM `user` WHERE `status`='deleted' LIMIT 0,10
+all, count, err = g.Model("user").
+	Fields("uid", "name").
+	Where("status", "deleted").
+	Page(1, 10).
+	AllAndCount(true)
 ```
+
+### Single-Field Distinct Counting
+
+When you need to count distinct values of a single column alongside retrieving the paginated list, combine a single field expression with `useFieldForCount = true`:
+
+```go
+// 1. SELECT COUNT(DISTINCT `uid`) FROM `user_order` WHERE `status`=1
+// 2. SELECT DISTINCT `uid` FROM `user_order` WHERE `status`=1 LIMIT 0,10
+all, count, err := g.Model("user_order").
+	Fields("uid").
+	Distinct().
+	Where("status", 1).
+	Page(1, 10).
+	AllAndCount(true)
+
+// Or pass a single DISTINCT expression directly to Fields:
+// 1. SELECT COUNT(DISTINCT uid) FROM `user_order` WHERE `status`=1
+// 2. SELECT DISTINCT uid FROM `user_order` WHERE `status`=1 LIMIT 0,10
+all, count, err = g.Model("user_order").
+	Fields("DISTINCT uid").
+	Where("status", 1).
+	Page(1, 10).
+	AllAndCount(true)
+```
+
+## Related Documentation
+
+- [Model Query - ScanAndCount](./ORM查询-ScanAndCount.md)
+- [Model Query - Paging/Chunk](./ORM查询-分页与分块查询.md)
+- [Model Query - Methods](./ORM查询-常用查询方法.md)

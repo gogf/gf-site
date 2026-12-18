@@ -3,8 +3,8 @@ slug: '/docs/core/gvalid-parameter-type-struct-example'
 title: 'Struct Validation - Example'
 sidebar_position: 0
 hide_title: true
-keywords: [Struct Validation, GoFrame Framework, gvalid, Parameter Validation, Field Alias, Validation Rules, Chain Operation, Nested Validation, Recursive Validation, Go]
-description: "Conducting validation for Struct type data using the GoFrame framework, including detailed explanations of validation tag rules and methods for different data types, such as basic validation, using map for custom rules, and recursive validation of structs. Example code demonstrates how to set field aliases and customize error messages, implementing complex validation logic for different attributes within a struct object."
+keywords: [GoFrame,GoFrame Framework,Data Validation,gvalid,Struct Validation,Parameter Validation,Field Alias,Validation Rules,v tag,valid tag,p tag,param tag,nv tag,Chained Operations,Nested Validation,Recursive Validation]
+description: 'Comprehensive guide to validating Go structs with the GoFrame gvalid component. Explains the [FieldAlias@]ValidationRule[#ErrorMessage] tag format, v/valid validation tags, automatic p/param alias tags, the nv tag for skipping recursive validation, map-based rule overrides, and recursive validation for both anonymous embedded structs and named nested struct fields.'
 ---
 
 `Struct` validation is often used in the following chain operation method:
@@ -23,10 +23,17 @@ Before introducing `Struct` parameter type validation, let's introduce some comm
 
 Where:
 
-- `FieldAlias` and `ErrorMessage` are **optional fields**, and `ValidationRule` is a **mandatory field.**
-- `FieldAlias` is an optional field, specifying the alias of the corresponding `struct` field used in validation. The `error` object returned after validation will use this alias. This is particularly useful when dealing with request forms, as field names in forms often do not match the property names in the `struct`. In most scenarios, you don't need to set the field alias and can directly use the property name by default.
-- `ValidationRule` is the validation rule for the current property. Multiple validation rules can be combined using the `|` symbol, for example: `required|between:1,100`.
-- `ErrorMessage` is an optional field, representing a custom error message that overrides the default error message when the rule validation fails.
+- `FieldAlias` and `ErrorMessage` are **optional fields**, and `ValidationRule` is a **mandatory field**.
+- `FieldAlias` is an optional field specifying the alias of the corresponding `struct` property used during validation. The `error` object returned after validation will also use this alias. This is particularly useful when dealing with request forms, as form field names often differ from `struct` property names. In most scenarios, you do not need to set a field alias and can simply use the property name directly.
+- `ValidationRule` is the validation rule for the current property. Multiple validation rules are combined using the `|` symbol, for example: `required|between:1,100`.
+- `ErrorMessage` is an optional field representing a custom error message that overrides the default error message when validation fails.
+
+:::tip Related Struct Tags
+In addition to the `valid` / `v` validation tags, `gvalid` also recognizes the following auxiliary tags during struct validation (see `util/gvalid/gvalid.go`):
+
+- **Parameter alias tag `param` / `p`**: If `alias@rule` is not explicitly specified inside `v`/`valid`, `gvalid` automatically reads the field's `param` or `p` tag as the parameter alias (priority: `alias@` in `v`/`valid` > `param` > `p` > original field name);
+- **Skip recursive validation tag `nv`**: Adding `` `nv:""` `` to a nested `struct`, `slice`, `array`, or `map` field skips recursive validation into that field (while any direct `v`/`valid` rule on the outer field still runs); see [Data Validation - Skip Validation](../../数据校验-跳过校验.md).
+:::
 
 ## Validation `tag` Usage Example
 
@@ -62,11 +69,11 @@ func main() {
 }
 ```
 
-As you can see, we can bind validation rules and error messages using `gvalid tag` when defining the `struct`. In this sample code, the rule `same:password1` is the same as using `same:Pass1`. **This means that data validation can use both the original `struct` property name and the alias simultaneously. However, the returned result will only use the alias, which is the primary purpose of the alias.** Also, when validating a `struct` object, you can pass validation and error message parameters, which will override the corresponding parameters bound when the `struct` is defined.
+As you can see, we can bind validation rules and error messages using `v`/`valid` tags when defining the `struct`. In this sample code, the rule `same:password1` has the same effect as `same:Pass1`. **This means that data validation can reference either the original `struct` property name or its alias, while the returned error object always uses the alias—which is the primary purpose of field aliases.** Also, when validating a `struct` object, you can pass validation rules and custom messages via `.Rules(...)` and `.Messages(...)`, which will override the corresponding settings bound in the `struct` tags.
 
 After executing the above example, the output is:
 
-```
+```text
 [
     {
         "uid": {
@@ -81,6 +88,7 @@ After executing the above example, the output is:
     {
         "password2": {
             "password3": "Invalid password format",
+            "same":      "The two passwords do not match, please re-enter",
         },
     },
 ]
@@ -139,7 +147,9 @@ In the above example, the `Age` property has a default value of `0`, which can c
 
 ## Struct Recursive Validation (Nested Validation)
 
-Supports recursive struct validation (nested validation), meaning if a property is a struct (nested structs are also supported), it will automatically perform recursive validation on that property. Example usage:
+`gvalid` supports recursive struct validation (nested validation): whether a field is an anonymous embedded struct (`embedded`) or a regular named nested struct field, its inner fields are validated recursively automatically.
+
+For example, with an anonymous embedded struct (`embedded`):
 
 ```go
 package main
@@ -174,7 +184,7 @@ func main() {
 }
 ```
 
-Or when properties are nested structs (`embedded`):
+Or when a property is a named nested struct field:
 
 ```go
 package main
@@ -211,7 +221,7 @@ func main() {
 
 Once executed, the terminal output is:
 
-```
+```text
 {
     "password1": {
         "same": "The two passwords do not match",
@@ -222,4 +232,4 @@ Once executed, the terminal output is:
 }
 ```
 
-For more introductions on recursive validation, please refer to the section: [Data Validation - Recursive](../../数据校验-递归校验.md)
+For more details on recursive validation, please refer to [Data Validation - Recursive](../../数据校验-递归校验.md). To skip recursive validation on specific nested fields, see [Data Validation - Skip Validation](../../数据校验-跳过校验.md).

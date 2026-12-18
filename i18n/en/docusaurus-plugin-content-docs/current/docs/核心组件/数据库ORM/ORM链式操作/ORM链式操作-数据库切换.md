@@ -3,35 +3,76 @@ slug: '/docs/core/gdb-chaining-schema'
 title: 'ORM Model - Schema'
 sidebar_position: 12
 hide_title: true
-keywords: [GoFrame, GoFrame Framework, ORM, Chaining Operations, Database Switching, DB Object, Model Object, Configuration Group, Schema Method, Cross-Domain Operations]
-description: "When using the GoFrame framework for ORM chaining operations, the database can be switched. We can achieve various database switching schemes through different configuration groups, changing the database configuration of singleton objects at runtime, using the Schema method for chaining operations, and including the database name in table names. These methods provide developers with flexible database operation options."
+keywords: [GoFrame, GoFrame Framework, ORM, ORM Chaining Operations, Database Switching, Schema Switching, DB Object, Model Object, Configuration Group, DB.Schema, Model.Schema, Model.DB, GetSchema, Cross-Database Query, Cross-Database Join, Multi-Database Operations]
+description: "Detailed guide on dynamically switching databases (schemas) during ORM chaining operations in the GoFrame framework. Covers configuration group switching, creating concurrency-safe Schema objects via DB.Schema, chaining Model.Schema and Model.DB, cross-database table names and joins, and why DB.SetSchema was removed in GoFrame v2."
 ---
 
-We know that the database configuration supports configuring a default database, so the `DB` object and `Model` object are bound to a specific database when initialized. There are several ways to switch databases at runtime (assuming our databases include a `user` user database and an `order` database):
+Database configuration in `GoFrame` supports specifying a default database (`Schema`), so both `DB` and `Model` objects are bound to a specific database upon initialization. You can retrieve the currently bound schema name via `g.DB().GetSchema()`.
 
-1. Achieved through different configuration groups. This requires configuring different group settings in the configuration file, and then you can obtain a singleton object of a specific database in the program via `g.DB("group name")`.
-2. Switch the database of a singleton object at runtime using the `DB.SetSchema` method. Note that since the database configuration of the singleton object is modified, the impact is global:
-   ```go
-   g.DB().SetSchema("user-schema")
-   g.DB().SetSchema("order-schema")
-   ```
+When you need to switch databases at runtime (for example, between a `user-schema` database and an `order-schema` database), `GoFrame` provides the following concurrency-safe approaches:
 
-3. Create a `Schema` database object using the chaining operation `Schema` method, and create a model object through this database object to perform subsequent chaining operations:
-   ```go
-   g.DB().Schema("user-schema").Model("user").All()
-   g.DB().Schema("order-schema").Model("order").All()
-   ```
+## Switching Methods
 
-4. You can also set the corresponding database for the current chaining operation using the chaining operation `Model.Schema` method. If not set, the default connected database of the `DB` or `TX` is used:
-   ```go
-   g.Model("user").Schema("user-schema").All()
-   g.Model("order").Schema("order-schema").All()
-   ```
-   :::tip
-   Note the difference between the two usage methods: the former creates a `Model` object after the `Schema` object and then executes operations; the latter achieves database switching by modifying the database name of the current `Model` object operation.
-   :::
-5. Additionally, if the current database operation's configured user has permission, cross-domain operations can be achieved directly by including the database name in the table name, even for cross-domain association queries:
-   ```go
-   // SELECT * FROM `order`.`order` o LEFT JOIN `user`.`user` u ON (o.uid=u.id) WHERE u.id=1 LIMIT 1
-   g.Model("order.order o").LeftJoin("user.user u", "o.uid=u.id").Where("u.id", 1).One()
-   ```
+### 1. Switching via Configuration Groups
+
+Define separate database configuration groups in the configuration file, and then retrieve the singleton `DB` object for a specific group via `g.DB("group")`:
+
+```go
+// Use the default configuration group
+g.DB().Model("user").All()
+// Switch to the database configured under the "order" group
+g.DB("order").Model("order").All()
+```
+
+If you already have a `Model` object, you can also switch its underlying `DB` instance via the `Model.DB` chaining method:
+
+```go
+g.Model("order").DB(g.DB("order")).All()
+```
+
+### 2. Creating a `Schema` Object via `DB.Schema`
+
+Use `DB.Schema` to create a `*gdb.Schema` object bound to the specified database from the current configuration group, and then create `Model` objects from it for subsequent chaining operations. Internally, it creates a new `DB` instance for the same group (sharing the original `logger` and `cache`) without mutating the original singleton `DB`, making it concurrency-safe:
+
+```go
+g.DB().Schema("user-schema").Model("user").All()
+g.DB().Schema("order-schema").Model("order").All()
+```
+
+### 3. Setting the Schema on a Model via `Model.Schema`
+
+You can also use the chaining method `Model.Schema` to set the target database for the current `Model` operation. If not set, the default database of the associated `DB` or `TX` is used:
+
+```go
+g.Model("user").Schema("user-schema").All()
+g.Model("order").Schema("order-schema").All()
+```
+
+:::tip
+Note the difference between `DB.Schema` and `Model.Schema`:
+- `g.DB().Schema("...").Model("...")` creates a `Schema` object bound to the target database first and derives `Model` objects from it, which is convenient when executing multiple operations against the same schema.
+- `g.Model("...").Schema("...")` sets the target schema directly on the current `Model` chain, which is convenient for switching the database for a single model operation.
+:::
+
+:::note
+`GoFrame v2` removed the `DB.SetSchema` method from `v1` because mutating a singleton `DB` globally is not concurrency-safe, retaining only the read-only `DB.GetSchema() string` method. To switch databases at runtime, use concurrency-safe `g.DB().Schema("...").Model("...")`, `Model.Schema("...")`, or separate configuration groups.
+:::
+
+### 4. Prefixing the Database Name in Table Names (Cross-Database Queries)
+
+If the configured database user has cross-database privileges, you can specify the database name directly in the table name to execute cross-database queries or even cross-database joins:
+
+```go
+// SELECT * FROM `order`.`order` o LEFT JOIN `user`.`user` u ON (o.uid=u.id) WHERE u.id=1 LIMIT 1
+g.Model("order.order o").LeftJoin("user.user u", "o.uid=u.id").Where("u.id", 1).One()
+```
+
+## Related Methods
+
+| Method Signature | Description |
+| --- | --- |
+| `g.DB(name ...string) gdb.DB` | Returns the singleton `DB` object for the given configuration group (`default` if omitted) |
+| `DB.GetSchema() string` | Returns the current database (`Schema`) name bound to the `DB` object |
+| `DB.Schema(schema string) *gdb.Schema` | Creates and returns a new `*gdb.Schema` bound to the specified schema without affecting the original `DB` |
+| `Model.Schema(schema string) *gdb.Model` | Sets the target `Schema` for the current `Model` chaining operation |
+| `Model.DB(db gdb.DB) *gdb.Model` | Switches the underlying `DB` object for the current `Model` chaining operation |

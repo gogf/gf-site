@@ -3,55 +3,110 @@ slug: '/docs/core/gdb-chaining-query-scan-and-count'
 title: 'Model Query - ScanAndCount'
 sidebar_position: 4
 hide_title: true
-keywords: [GoFrame, GoFrame Framework, ORM Query, ScanAndCount, Pagination Query, Limit, Page, Data Query, Total Count Query, Chaining Query]
-description: "When using the GoFrame framework for ORM queries, simplify pagination query scenarios. With the ScanAndCount method, data queries and total count queries can be completed in a single operation, effectively reducing code redundancy and improving development efficiency. Suitable for situations where both data and its total count need to be obtained, such as pagination queries."
+keywords: [GoFrame, GoFrame Framework, ORM, gdb, ScanAndCount, Model.ScanAndCount, Pagination Query, Struct Mapping, Total Count, useFieldForCount, Short-Circuit, PageCache, Limit, Page, Chaining Query]
+description: 'A detailed guide to Model.ScanAndCount in GoFrame ORM, covering its method signature, parameters, pagination and join examples, early short-circuit behavior skipping Scan when totalCount is 0, single-field useFieldForCount rules, and PageCache integration.'
 ---
 
 ## Introduction
 
-In pagination query scenarios, we often need to first call the `Scan` method combined with the `Limit/Page` chaining operation method to query the list, and then remove the `Limit/Page` chaining operation method to query the total count. This process is quite cumbersome, so from version `v2.5.0`, the framework provides the `ScanAndCount` method to simplify pagination query scenarios.
+In pagination queries, the traditional approach requires calling `Scan` with `Limit`/`Page` to fetch the current page into a struct slice, and then issuing a separate `Count` query without pagination clauses to get the total count. Available since `v2.5.0`, `ScanAndCount` combines both operations into a single chained call, reducing boilerplate and keeping query logic concise.
 
-## Example Usage
+### Method Definition
+
+```go
+// ScanAndCount scans a single record or record array that matches the given conditions and counts the total number
+// of records that match those conditions.
+func (m *Model) ScanAndCount(pointer any, totalCount *int, useFieldForCount bool) (err error)
+```
+
+**Parameters:**
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `pointer` | `any` | Pointer to the target destination (`*struct`, `**struct`, `*[]struct`, or `*[]*struct`), following the same rules as `Scan`. |
+| `totalCount` | `*int` | Non-nil pointer to an `int` receiving the total matching row count. |
+| `useFieldForCount` | `bool` | Whether to use the model's specified field expression in `COUNT(...)`. Pass `false` for typical pagination queries. |
+
+## Usage Examples
+
+### Traditional Pagination vs. `ScanAndCount`
+
 :::tip
-The sample code is derived from business project cases and is for reference and understanding only, it cannot run independently.
+The examples below illustrate a typical layered project structure (`dao`/`do`/`entity`/`model`) for reference.
 :::
-Using traditional pagination query logic code:
+
+Traditional pagination query:
 
 ```go
 // GetList retrieves the user list of the instance.
 func (s sUserInfo) GetList(ctx context.Context, in model.UserInfoGetListInput) (items []entity.UserInfo, total int, err error) {
-    items = make([]entity.UserInfo, 0)
-    orm := dao.UserInfo.Ctx(ctx).Where(do.UserInfo{
-        ResourceId: in.ResourceId,
-        Status:     in.Statuses,
-    })
-    err = orm.Order(in.OrderBy, in.OrderDirection).Limit(in.Offset, in.Limit).Scan(&items)
-    if err != nil {
-        return
-    }
-    total, err = orm.Count()
-    return
+	items = make([]entity.UserInfo, 0)
+	orm := dao.UserInfo.Ctx(ctx).Where(do.UserInfo{
+		ResourceId: in.ResourceId,
+		Status:     in.Statuses,
+	})
+	err = orm.Order(in.OrderBy, in.OrderDirection).Limit(in.Offset, in.Limit).Scan(&items)
+	if err != nil {
+		return
+	}
+	total, err = orm.Count()
+	return
 }
 ```
 
-Using the `ScanAndCount` method for pagination queries:
+Simplified pagination query with `ScanAndCount`:
 
 ```go
 // GetList retrieves the user list of the instance.
 func (s sUserInfo) GetList(ctx context.Context, in model.UserInfoGetListInput) (items []entity.UserInfo, total int, err error) {
-    items = make([]entity.UserInfo, 0)
-    err = dao.UserInfo.Ctx(ctx).Where(do.UserInfo{
-            ResourceId: in.ResourceId,
-            Status:     in.Statuses,
-        }).
-        Order(in.OrderBy, in.OrderDirection).
-        Limit(in.Offset, in.Limit).
-        ScanAndCount(&items, &total, false)
-    return
+	items = make([]entity.UserInfo, 0)
+	err = dao.UserInfo.Ctx(ctx).Where(do.UserInfo{
+		ResourceId: in.ResourceId,
+		Status:     in.Statuses,
+	}).
+		Order(in.OrderBy, in.OrderDirection).
+		Limit(in.Offset, in.Limit).
+		ScanAndCount(&items, &total, false)
+	return
 }
 ```
 
-## Notes
+### Paginated `Join` Query with `ScanAndCount`
 
-- It is only used in scenarios where both data and total count need to be queried, generally in pagination scenarios.
-- The third parameter of `ScanAndCount`, `useFieldForCount`, indicates whether to use `Fields` as the parameter for `Count` operation. Generally, it should be `false`, meaning that the `COUNT(1)` query is performed for the total count. Passing `true` means using the fields of the query as the parameter for the `COUNT` method.
+```go
+type UserItem struct {
+	Id       int
+	Passport string
+	Name     string
+	Age      int
+}
+
+var (
+	users []UserItem
+	total int
+)
+// 1. SELECT COUNT(1) FROM `user` AS `u1` LEFT JOIN `user_detail` AS `u2` ON (u2.id=u1.id) WHERE u1.id < 100
+// 2. SELECT u1.passport,u1.id,u2.name,u2.age FROM `user` AS `u1` LEFT JOIN `user_detail` AS `u2` ON (u2.id=u1.id) WHERE u1.id < 100 LIMIT 0,10
+err := g.Model("user").As("u1").
+	LeftJoin("user_detail", "u2", "u2.id=u1.id").
+	Fields("u1.passport,u1.id,u2.name,u2.age").
+	Where("u1.id < ?", 100).
+	Page(1, 10).
+	ScanAndCount(&users, &total, false)
+```
+
+## Execution Behavior and Notes
+
+- **When to use**: Intended for scenarios that require both the paginated records and the total record count.
+- **Count first with `0`-row short-circuit**: `ScanAndCount` clones the model and runs `Count()` first (automatically ignoring `Limit`/`Offset`/`Page` and `Order`). If `*totalCount == 0`, it **returns immediately without executing `Scan`**, avoiding an unnecessary data query.
+- **`useFieldForCount` rules**:
+  - The specified field expression is used inside `COUNT(...)` **only** when `useFieldForCount == true` **and** a single field expression is explicitly set (`len(m.fields) == 1`, such as `Fields("uid")`, `Fields("DISTINCT uid")`, or `Fields("uid").Distinct()`).
+  - When `useFieldForCount == false`, when multiple fields are specified (e.g., `Fields("id, name")` or `Fields("u1.*, u2.name")`), or when `Fields` is not called (and `Scan` infers columns from the struct), `countModel.fields` is cleared and falls back to `SELECT COUNT(1)` — avoiding invalid `COUNT(col1, col2)` or incorrect `COUNT(DISTINCT 1)`.
+- **Independent pagination caching**: Pair with `PageCache(countOption, dataOption)` to configure separate cache strategies for the count and list queries. See [Model Query - Paging/Chunk](./ORM查询-分页与分块查询.md).
+
+## Related Documentation
+
+- [Model Query - AllAndCount](./ORM查询-AllAndCount.md)
+- [Model Query - Scan](./ORM查询-Scan映射.md)
+- [Model Query - Paging/Chunk](./ORM查询-分页与分块查询.md)
+- [Model Query - Join](./ORM查询-Join查询.md)

@@ -3,52 +3,81 @@ slug: '/docs/core/gdb-senior-type-converting'
 title: 'ORM Senior - Type Conversion'
 sidebar_position: 7
 hide_title: true
-keywords: [GoFrame, GoFrame Framework, ORM, Type Conversion, gdb, gvar.Var, Database Operations, Data Structures, Product Table, Data Type Conversion]
-description: "Using the gdb module in the GoFrame framework to achieve advanced ORM features, focusing on the data type conversion function of database record results. The gdb module flexibly supports multiple data type conversions and demonstrates with examples how to retrieve and process product information from database tables in Go code."
+keywords: [GoFrame, GoFrame Framework, ORM, gdb, Type Conversion, Value, Record, Result, gvar.Var, WherePri, One, IsEmpty, Float64, Float32, Int, String, Data Type Conversion]
+description: 'A practical guide to record value type conversion in GoFrame gdb. Explains how gdb.Value aliases *gvar.Var to provide dozens of built-in conversion methods, and walks through a complete MySQL table definition and GoFrame v2 chaining query example using WherePri, One, and IsEmpty safely.'
 ---
 
-The data record result (`Value`) of `gdb` supports very flexible type conversion and has built-in support for dozens of common data types.
+## Introduction
 
-> The `Value` type is an alias for the `*gvar.Var` type, so you can use all the conversion methods of the `gvar.Var` data type. For details, please refer to the [Generic](../../../组件列表/数据结构/泛型类型-gvar/泛型类型-gvar.md) section.
+Query results in `gdb` are represented by three core types (defined in `database/gdb/gdb.go`):
 
-Example usage:
+- `gdb.Value`: type alias for `*gvar.Var`, representing a single column value;
+- `gdb.Record`: `map[string]Value`, representing a single row;
+- `gdb.Result`: `[]Record`, representing a slice of rows.
 
-First, the data table is defined as follows:
+Because `Value` is an alias for `*gvar.Var`, it inherits dozens of built-in type conversion methods such as `Int()`, `Int64()`, `Uint()`, `Float32()`, `Float64()`, `String()`, `Bool()`, `GTime()`, `Bytes()`, and `Struct()`. For the complete method reference, see [Generic](../../../组件列表/数据结构/泛型类型-gvar/泛型类型-gvar.md).
 
-```
-# Product Table
+:::tip
+To see how database column types are automatically recognized as local Go types (for instance, keeping `decimal` as `string` to preserve precision), refer to [ORM Senior - Type Recognition](./ORM高级特性-类型识别.md). For bidirectional custom type conversion, see [ORM Senior - Custom Type Conversion](./ORM高级特性-自定义类型转换.md).
+:::
+
+## Usage Example
+
+### Table Structure
+
+```sql
 CREATE TABLE `goods` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
-  `title` varchar(300) NOT NULL COMMENT 'Product Name',
-  `price` decimal(10,2) NOT NULL COMMENT 'Product Price',
-  ...
+  `title` varchar(300) NOT NULL DEFAULT '' COMMENT 'Product Name',
+  `price` decimal(10,2) NOT NULL DEFAULT '0.00' COMMENT 'Product Price',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4;
 ```
 
-Next, the data in the table is as follows:
+Suppose the table contains the following row:
 
-```
+```text
 id   title     price
 1    IPhoneX   5999.99
 ```
 
-Finally, the sample code is as follows:
+### Sample Code
 
 ```go
-if r, err := g.Model("goods").FindOne(1); err == nil {
-    fmt.Printf("goods    id: %d\n",   r["id"].Int())
-    fmt.Printf("goods title: %s\n",   r["title"].String())
-    fmt.Printf("goods proce: %.2f\n", r["price"].Float32())
-} else {
-    g.Log().Error(gctx.New(), err)
+package main
+
+import (
+	"fmt"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+	var ctx = gctx.New()
+
+	r, err := g.Model("goods").Ctx(ctx).WherePri(1).One()
+	if err != nil {
+		g.Log().Error(ctx, err)
+		return
+	}
+	if !r.IsEmpty() {
+		fmt.Printf("goods    id: %d\n", r["id"].Int())
+		fmt.Printf("goods title: %s\n", r["title"].String())
+		fmt.Printf("goods price: %.2f\n", r["price"].Float64())
+	}
 }
 ```
 
 After execution, the output is:
 
-```
+```text
 goods    id: 1
 goods title: IPhoneX
-goods proce: 5999.99
+goods price: 5999.99
 ```
+
+:::note
+1. When no matching row exists, `One()` returns `(nil, nil)`. Always check `!r.IsEmpty()` before indexing fields such as `r["id"]`.
+2. `decimal` columns are recognized internally as `string` in `gdb` to prevent floating-point rounding errors. In the example above, `r["price"].Float64()` converts the price for display; for exact monetary arithmetic, pass `r["price"].String()` directly to a decimal library.
+:::

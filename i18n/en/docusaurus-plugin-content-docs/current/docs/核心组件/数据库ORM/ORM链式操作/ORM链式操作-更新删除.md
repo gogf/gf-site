@@ -3,21 +3,29 @@ slug: '/docs/core/gdb-chaining-update-delete'
 title: 'ORM Model - Update/Delete'
 sidebar_position: 2
 hide_title: true
-keywords: [GoFrame, GoFrame framework, ORM chaining operations, data update, data delete, Counter feature, increment operation, decrement operation, RawSQL, soft delete]
-description: "Performing ORM chaining operations for data update and delete in the GoFrame framework. Emphasizes the importance of using the Update and Delete methods with Where conditions. Additionally, explores the feature of using Counter parameters to increase or decrease field values, and using the Increment and Decrement methods for field operations. It also explains techniques for embedding native SQL statements and implementing soft delete to ensure flexibility and security in data processing."
+keywords: [GoFrame, GoFrame framework, ORM, ORM chaining operations, data update, data delete, Update, UpdateAndGetAffected, Delete, Where condition, Counter feature, Increment, Decrement, atomic increment, RawSQL, soft delete]
+description: "Detailed guide on performing ORM chaining update and delete operations in GoFrame. Covers Update, UpdateAndGetAffected, and Delete with mandatory WHERE safety checks, Counter atomic arithmetic updates, Increment and Decrement with any numeric amount, embedding SQL expressions via gdb.Raw, and soft delete support."
 ---
+
 :::warning
-For security assurance and to prevent mistakes, the `Update` and `Delete` methods must have `Where` conditions to be executed; otherwise, an error will return with a message like: `there should be WHERE condition statement for XXX operation`. `goframe` is an enterprise-grade framework with rigorous module design and detailed handling of engineering practices.
+To ensure production data safety and prevent accidental full-table modifications, both `Update` and `Delete` require a `Where` condition before execution; otherwise, an error is returned, such as `there should be WHERE condition statement for UPDATE operation` or `there should be WHERE condition statement for DELETE operation`. `GoFrame` is an enterprise-grade framework with strict engineering safeguards across its modules.
 :::
+
 ## `Update` Method
 
-`Update` is used for data updates and often needs to be used in conjunction with `Data` and `Where` methods. The `Data` method specifies the data to be updated, while the `Where` method specifies the condition range for the update. The `Update` method also supports directly passing data and condition parameters.
+`Update` is used for updating records and is typically combined with `Data` and `Where`. The `Data` method specifies the fields and values to update, while `Where` specifies the condition range. `Update` also supports passing data and condition parameters directly.
+
+Method signature:
+
+```go
+func (m *Model) Update(dataAndWhere ...any) (result sql.Result, err error)
+```
 
 Example usage:
 
 ```go
-// UPDATE `user` SET `name`='john guo' WHERE name='john'
-g.Model("user").Data(g.Map{"name" : "john guo"}).Where("name", "john").Update()
+// UPDATE `user` SET `name`='john guo' WHERE `name`='john'
+g.Model("user").Data(g.Map{"name": "john guo"}).Where("name", "john").Update()
 g.Model("user").Data("name='john guo'").Where("name", "john").Update()
 
 // UPDATE `user` SET `status`=1 WHERE `status`=0 ORDER BY `login_time` asc LIMIT 10
@@ -26,36 +34,62 @@ g.Model("user").Data("status", 1).Order("login_time asc").Where("status", 0).Lim
 // UPDATE `user` SET `status`=1 WHERE 1
 g.Model("user").Data("status=1").Where(1).Update()
 g.Model("user").Data("status", 1).Where(1).Update()
-g.Model("user").Data(g.Map{"status" : 1}).Where(1).Update()
+g.Model("user").Data(g.Map{"status": 1}).Where(1).Update()
 ```
 
-You can also directly pass `data` and `where` parameters to the `Update` method:
+You can also pass `data` and `where` arguments directly to `Update`:
 
 ```go
-// UPDATE `user` SET `name`='john guo' WHERE name='john'
-g.Model("user").Update(g.Map{"name" : "john guo"}, "name", "john")
+// UPDATE `user` SET `name`='john guo' WHERE `name`='john'
+g.Model("user").Update(g.Map{"name": "john guo"}, "name", "john")
 g.Model("user").Update("name='john guo'", "name", "john")
 
 // UPDATE `user` SET `status`=1 WHERE 1
 g.Model("user").Update("status=1", 1)
-g.Model("user").Update(g.Map{"status" : 1}, 1)
+g.Model("user").Update(g.Map{"status": 1}, 1)
+```
+
+### `UpdateAndGetAffected`
+
+If you need the number of affected rows directly, use the `UpdateAndGetAffected` convenience method, which executes `Update` and returns `result.RowsAffected()`:
+
+```go
+// UpdateAndGetAffected performs update statement and returns the affected rows number.
+func (m *Model) UpdateAndGetAffected(dataAndWhere ...any) (affected int64, err error)
+```
+
+Example usage:
+
+```go
+// UPDATE `user` SET `status`=1 WHERE `id`=10
+affected, err := g.Model("user").Ctx(ctx).
+    Data(g.Map{"status": 1}).
+    Where("id", 10).
+    UpdateAndGetAffected()
+
+// You can also pass data and where arguments directly
+affected, err = g.Model("user").Ctx(ctx).
+    UpdateAndGetAffected(g.Map{"status": 1}, "id", 10)
 ```
 
 ## `Counter` Update Feature
 
-You can use the `Counter` type parameter to numerically operate on specific fields, such as increasing and decreasing.
+You can use `gdb.Counter` to perform atomic arithmetic updates on specific columns (a positive `Value` increments; a negative `Value` decrements).
 
-`Counter` data structure definition:
+`Counter` struct definition:
 
 ```go
 // Counter is the type for update count.
 type Counter struct {
+    // Field is the field name.
     Field string
+
+    // Value is the value.
     Value float64
 }
 ```
 
-Example using `Counter` for field increment:
+Example using `Counter` to increment a column by itself:
 
 ```go
 updateData := g.Map{
@@ -65,10 +99,12 @@ updateData := g.Map{
     },
 }
 // UPDATE `article` SET `views`=`views`+1 WHERE `id`=1
-result, err := db.Update("article", updateData, "id", 1)
+result, err := g.DB().Update(ctx, "article", updateData, "id", 1)
+// Or using Model chaining:
+// result, err := g.Model("article").Ctx(ctx).Data(updateData).Where("id", 1).Update()
 ```
 
-`Counter` can also be used for incrementing by a non-own field, for example:
+`Counter` can also compute the new value based on another column:
 
 ```go
 updateData := g.Map{
@@ -78,19 +114,21 @@ updateData := g.Map{
     },
 }
 // UPDATE `article` SET `views`=`clicks`+1 WHERE `id`=1
-result, err := db.Update("article", updateData, "id", 1)
+result, err := g.DB().Update(ctx, "article", updateData, "id", 1)
 ```
 
 ## `Increment/Decrement`
 
-We can use the `Increment` and `Decrement` methods to perform commonly used operations for incrementing/decrementing specified fields. The definitions for the two methods are as follows:
+Use `Increment` and `Decrement` for convenient column increment/decrement operations. The `amount` parameter accepts integer or floating-point values (`any`). Their signatures are:
 
 ```go
 // Increment increments a column's value by a given amount.
-func (m *Model) Increment(column string, amount float64) (sql.Result, error)
+// The parameter `amount` can be type of float or integer.
+func (m *Model) Increment(column string, amount any) (sql.Result, error)
 
 // Decrement decrements a column's value by a given amount.
-func (m *Model) Decrement(column string, amount float64) (sql.Result, error)
+// The parameter `amount` can be type of float or integer.
+func (m *Model) Decrement(column string, amount any) (sql.Result, error)
 ```
 
 Example usage:
@@ -104,21 +142,24 @@ g.Model("article").Where("id", 1).Decrement("views", 10000)
 
 ## `RawSQL` Statement Embedding
 
-`gdb.Raw` is a string type, and the parameter of this type will be directly embedded as an `SQL` fragment into the SQL statement submitted to the underlying layer. It will not be automatically converted to a string parameter type, nor treated as a pre-processing parameter. For more detailed introduction, please refer to the chapter: [ORM Senior - RawSQL](../ORM高级特性/ORM高级特性-RawSQL.md). For example:
+`gdb.Raw` is a string type whose value is embedded directly as a raw `SQL` fragment into the generated statement, without being quoted as a string literal or bound as a prepared placeholder. For details, see [ORM Senior - RawSQL](../ORM高级特性/ORM高级特性-RawSQL.md).
+
+Without `gdb.Raw`, string values are bound as literal strings rather than evaluated as `SQL` expressions:
 
 ```go
-// UPDATE `user` SET login_count='login_count+1',update_time='now()' WHERE id=1
+// The generated SQL treats the expressions as literal strings:
+// UPDATE `user` SET `login_count`='login_count+1',`update_time`='now()' WHERE `id`=1
+// When login_count is numeric or update_time is a datetime column, execution fails with a type conversion error.
 g.Model("user").Data(g.Map{
     "login_count": "login_count+1",
     "update_time": "now()",
 }).Where("id", 1).Update()
-// Execution error: Error Code: 1136. Column count doesn't match value count at row 1
 ```
 
 Revised with `gdb.Raw`:
 
 ```go
-// UPDATE `user` SET login_count=login_count+1,update_time=now() WHERE id=1
+// UPDATE `user` SET `login_count`=login_count+1,`update_time`=now() WHERE `id`=1
 g.Model("user").Data(g.Map{
     "login_count": gdb.Raw("login_count+1"),
     "update_time": gdb.Raw("now()"),
@@ -127,26 +168,37 @@ g.Model("user").Data(g.Map{
 
 ## `Delete` Method
 
-The `Delete` method is used for data deletion.
+`Delete` removes matching records from the table. Like `Update`, it requires a `Where` condition; otherwise it returns `there should be WHERE condition statement for DELETE operation`.
+
+Method signature:
+
+```go
+func (m *Model) Delete(where ...any) (result sql.Result, err error)
+```
 
 Example usage:
 
 ```go
-// DELETE FROM `user` WHERE uid=10
+// DELETE FROM `user` WHERE `uid`=10
 g.Model("user").Where("uid", 10).Delete()
-// DELETE FROM `user` ORDER BY `login_time` asc LIMIT 10
-g.Model("user").Order("login_time asc").Limit(10).Delete()
+
+// DELETE FROM `user` WHERE `status`=0 ORDER BY `login_time` asc LIMIT 10
+g.Model("user").Where("status", 0).Order("login_time asc").Limit(10).Delete()
+
+// If you intentionally need to delete the first 10 ordered rows without filtering, pass Where(1) explicitly
+// DELETE FROM `user` WHERE 1 ORDER BY `login_time` asc LIMIT 10
+g.Model("user").Where(1).Order("login_time asc").Limit(10).Delete()
 ```
 
-You can also directly pass `where` parameters to the `Delete` method:
+You can also pass `where` arguments directly to `Delete`:
 
 ```go
 // DELETE FROM `user` WHERE `uid`=10
 g.Model("user").Delete("uid", 10)
-// DELETE FROM `user` WHERE `score`<60
+// DELETE FROM `user` WHERE `score` < 60
 g.Model("user").Delete("score < ", 60)
 ```
 
 ## Soft Delete Feature
 
-For soft delete feature details, please refer to the chapter: [ORM Model - Time Fields](ORM链式操作-时间维护/ORM链式操作-时间维护.md)
+For details on soft deletes, see [ORM Model - Time Fields](ORM链式操作-时间维护/ORM链式操作-时间维护.md).

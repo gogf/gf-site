@@ -3,13 +3,13 @@ slug: '/docs/core/gvalid-parameter-type-map-sequence'
 title: 'Map Validation - Sequence'
 sidebar_position: 1
 hide_title: true
-keywords: [Map Validation,Validation Order,GoFrame,Parameter Validation,golang,map Type,Rule Order,Validation Error Information,gogf,Data Validation]
-description: "Implementing the order of Map validation in the GoFrame framework. By modifying the rule parameter type to []string, the order of the returned error messages can be consistent with the set rules, solving the issue of non-fixed validation results caused by the unordered nature of map types in golang. This tutorial provides detailed example code and execution results to help users understand how to perform order validation using GoFrame."
+keywords: [GoFrame,GoFrame Framework,Data Validation,gvalid,Map Validation,Validation Order,Sequential Validation,Parameter Validation,Go,map Type,Slice Rules,Rule Order,FirstItem,FirstError,Messages,Chained Methods]
+description: 'Learn how to enforce deterministic validation order for Map validation in the GoFrame gvalid component. Because Go maps are unordered, changing the rules parameter to a []string slice using the field@rule#message format preserves rule order in error outputs, while custom messages can also be passed via the chained .Messages(...) method and inspected deterministically with FirstItem and FirstError.'
 ---
 
 ## Introduction
 
-If you execute the previous example code several times, you will find that the returned results are unordered, and the order of the fields and rules is completely random. Even if we use other methods like `FirstItem`, `FirstString()` to obtain validation results, they are the same, and the returned validation results are not fixed. This is because the rules we pass are of the `map` type, and the `map` type in `golang` does not have order, so the validation results are random, and the same validation method may return different result values each time it is executed.
+If you execute the previous example code several times, you will find that the returned results are unordered, and the order of the fields and rules is completely random. Even if we use methods like `FirstItem` or `FirstError()` to obtain validation results, the returned validation results are still not fixed. This is because the rules we passed are of the `map` type, and the `map` type in Go does not guarantee iteration order, so the validation results are random and repeated executions may return different first errors.
 
 ## Sequential Validation
 
@@ -33,8 +33,8 @@ func main() {
             "password2": "1234567",
         }
         rules = []string{
-            "passport@required|length:6,16#账号不能为空|账号长度应当在{min}到{max}之间",
-            "password@required|length:6,16|same:password2#密码不能为空|密码长度应当在{min}到{max}之间|两次密码输入不相等",
+            "passport@required|length:6,16#Account cannot be empty|Account length must be between {min} and {max}",
+            "password@required|length:6,16|same:password2#Password cannot be empty|Password length must be between {min} and {max}|The two passwords do not match",
             "password2@required|length:6,16#",
         }
     )
@@ -49,10 +49,10 @@ func main() {
 
 After execution, the terminal output:
 
-```
-map[length:账号长度应当在6到16之间 required:账号不能为空]
-passport map[length:账号长度应当在6到16之间 required:账号不能为空]
-账号不能为空
+```text
+map[length:Account length must be between 6 and 16 required:Account cannot be empty]
+passport map[length:Account length must be between 6 and 16 required:Account cannot be empty]
+Account cannot be empty
 ```
 
-As you can see, if we want the validation results to maintain order, we just need to change the type of the `rules` parameter to `[]string` and set them according to a certain rule. Furthermore, the `msgs` parameter can be defined directly in the `rules` parameter or passed separately (using a third parameter). For detailed rules on writing validation rules in `rules`, please refer to the chapter [Struct Validation - Example](../数据校验-Struct校验/Struct校验-基本使用.md).
+As you can see, to make validation results deterministic in order, simply change the type of the `rules` parameter to `[]string` using the sequence tag format. Furthermore, custom error messages can either be defined inline in the `rules` slice (`#message`) or passed separately via the chained `.Messages(...)` method. For detailed syntax on writing validation rules, please refer to [Struct Validation - Example](../数据校验-Struct校验/Struct校验-基本使用.md).

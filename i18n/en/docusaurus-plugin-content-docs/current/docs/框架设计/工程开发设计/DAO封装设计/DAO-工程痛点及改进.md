@@ -3,8 +3,8 @@ slug: '/docs/design/project-dao-improvement'
 title: 'Pain Points and Improvements In Business Project'
 sidebar_position: 1
 hide_title: true
-keywords: [GoFrame, GoFrame Framework, DAO Improvement, Database Operation, Data Model, Business Model, ORM Abstraction, Engineering Design, Data Permission, Automated Code Generation]
-description: "The DAO engineering pain points and corresponding improvement strategies in project development using the GoFrame framework. Enhance data operation management efficiency through automated data model management, separation of data and business models, automated DAO code management, and introduction of DO data conversion models. Emphasize the importance of data operation permission consolidation to reduce maintenance costs and risks associated with data operations."
+keywords: [GoFrame, GoFrame Framework, DAO Improvement, Database Operation, Data Model, Business Model, ORM Abstraction, Engineering Design, Data Permission, Automated Code Generation, DO Model, Entity Model, Permission Consolidation, gen dao, Multi-Group Configuration]
+description: "Explores DAO engineering pain points and systematic improvement strategies in GoFrame business projects. Enhance data operation efficiency while reducing maintenance costs and risks through automated data model management, separation of data and business models, automated DAO code generation, DO conversion models, and multi-group gf gen dao permission consolidation."
 ---
 
 ## 1. Introduction
@@ -68,6 +68,31 @@ Avoid using data models directly as `DAO` parameters to avoid pitfalls. The GoFr
 
 ### 5. Consolidating Data Operation Permissions
 
-Since data operations are centrally maintained by the `DAO` package, it can be migrated to the `internal` directory of the corresponding `logic` layer business module, ensuring that only `logic` layer business logic code can execute data operations through `DAO`.
+Since data operations are centrally maintained by the `DAO` package, you can leverage Go's `internal` package visibility rule to place each business domain's `DAO` package under the `internal` subdirectory of its corresponding `logic` module (for example, `internal/logic/user/internal/dao`). This guarantees at compile time that only the business logic inside that specific `logic` module can access its underlying tables through `DAO`, while other modules must interact with that data through the exposed `service` interface.
 
-This is a stricter usage limitation, used selectively based on developer needs. The default project templates and tools of the framework do not consolidate data operation permissions. This consolidation can be achieved through framework development tool configurations to generate `dao` code for different `logic` business module locations.
+This is a stricter architectural constraint that teams can adopt selectively depending on project scale and complexity; GoFrame's default project templates and CLI do not enforce it out of the box. To put it into practice, use the multi-group array configuration under `gfcli.gen.dao` in `hack/config.yaml` with `path`, `daoPath`, `doPath`, `entityPath`, and `tables` so `gf gen dao` automatically generates each module's `DAO` files into its own `internal` directory:
+
+```yaml
+gfcli:
+  gen:
+    dao:
+      # User module: scope DAO for user tables to internal/logic/user/internal/dao
+      - link:       "mysql:root:12345678@tcp(127.0.0.1:3306)/shop"
+        path:       "internal"
+        daoPath:    "logic/user/internal/dao"
+        doPath:     "model/do"
+        entityPath: "model/entity"
+        tables:     "user,user_profile"
+
+      # Order module: scope DAO for order tables to internal/logic/order/internal/dao
+      - link:       "mysql:root:12345678@tcp(127.0.0.1:3306)/shop"
+        path:       "internal"
+        daoPath:    "logic/order/internal/dao"
+        doPath:     "model/do"
+        entityPath: "model/entity"
+        tables:     "order,order_item"
+```
+
+:::tip
+In the configuration above, `daoPath`, `doPath`, and `entityPath` are all subdirectories relative to `path` (which defaults to `internal`). The `tables` option accepts comma-separated table names as well as wildcard patterns (such as `order_*`). If you also want to scope `DO` and `Entity` to a module's private directory, simply customize `doPath` and `entityPath` for that group as well. For more options, refer to [Dao/Do/Entity Generating](../../../开发工具/代码生成-gen/数据规范-gen%20dao.md).
+:::

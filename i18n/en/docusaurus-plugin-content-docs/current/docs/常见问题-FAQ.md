@@ -3,189 +3,347 @@ slug: '/docs/faq'
 title: 'Frequently Asked Questions (FAQ)'
 sidebar_position: 10
 hide_title: true
-description: "Common questions and answers when developing with the GoFrame framework and Golang, including how to handle program exceptions, create new goroutines, shield json output fields, solve compatibility issues, configure the environment, and fix glog errors, to help developers optimize and debug applications."
-keywords: [GoFrame,GoFrame framework,Golang,program exception handling,goroutine,json output,compatibility issues,environment configuration,glog errors,multi-environment configuration]
+description: 'Frequently asked questions and practical solutions for developing with GoFrame (v2.10+) and Go. Covers goroutine panic recovery (grpool.AddWithRecover and g.Go), hiding JSON struct fields, Go 1.25 minimum toolchain requirements, contrib database and Redis driver registration, tablewriter v1 compatibility, multi-environment config loading, running gcron alongside HTTP Server, core struct tags (v/p/d/c/in/body/nv/orm/dc), HTTP context cancel errors, and gf CLI installation and zsh alias conflicts.'
+keywords: [GoFrame, GoFrame Framework, FAQ, Frequently Asked Questions, Golang, Panic Recovery, grpool, g.Go, tablewriter, contrib drivers, Go 1.25, gcron, struct tag, gtag, glog, context cancel, GOPROXY, gf CLI, zsh alias conflict, multi-environment config]
 ---
 
-Message:
+Notes:
 
-- Please use the search function in the upper right corner of the page to quickly search for frequently asked questions.
-- Everyone is welcome to actively participate in editing and record how they filled the pits they encountered. **Many hands make light work**
+- Use the search box in the top-right corner of the page to quickly search across all FAQs.
+- Community contributions are always welcome—help document tricky pitfalls and their fixes so others can benefit.
 
 ## I. Golang Basics
 
-### 1. Program throws an exception, but the program crashes directly and is not automatically captured by the framework
+### 1. A panic crashes the process directly without being caught by the framework
 
-Using the `GoFrame` framework is rigorous and safe. If a program throws an exception, it will be captured by the framework by default. If it is not automatically captured, it may be due to the program logic opening new `goroutine`s independently, causing an exception in the new `goroutine`. So there are two options for you to choose from:
+`GoFrame` is designed for safety and automatically recovers panics inside framework-managed request and job lifecycles. If a panic crashes the entire process without being recovered, your business logic likely spawned a raw `goroutine` via `go func(){...}()` where the panic occurred. Consider these two guidelines:
 
-- It is not recommended to open `goroutine` in a request to handle the request, as this may cause `goroutine` to expand rapidly. When there are too many `goroutine`s, it will also affect the overall scheduling of the program at the `Go` engine level.
-- If it is really necessary to start a new `goroutine`, consider using `grpool.AddWithRecover` to create a new `goroutine`, which captures exceptions automatically. For more detailed information, please refer to: [Goroutine](组件列表/系统相关/协程管理-grpool.md).
+- Avoid spawning unbounded raw `goroutine`s inside `HTTP` / `RPC` request handlers; excessive goroutines can grow out of control and degrade Go runtime scheduling performance.
+- When asynchronous execution is genuinely needed, use panic-safe goroutine helpers:
+  - **Goroutine pool**: Use `grpool.AddWithRecover(ctx context.Context, userFunc grpool.Func, recoverFunc grpool.RecoverFunc) error`, where `grpool.Func` is `func(ctx context.Context)` and `grpool.RecoverFunc` is `func(ctx context.Context, exception error)` (passing `nil` silently swallows the panic). See [Goroutine Pool - grpool](./组件列表/系统相关/协程管理-grpool.md).
+  - **Lightweight single async task**: Use the facade helper `g.Go(ctx, func(ctx context.Context) { ... }, func(ctx context.Context, exception error) { ... })`, which catches panics automatically and invokes the recovery callback. See [Object Management-g](./组件列表/框架管理/对象管理-g.md).
 
-### 2. Shield some fields in `json` output
+### 2. Hide specific fields from `json` output
 
-You can achieve this through structure nesting using `*struct{}` type with no space usage and the `omitempty` feature, which does not output fields if they are empty.
+You can shadow fields via struct embedding by leveraging a zero-size `*struct{}` field combined with `omitempty`:
 
 ```go
+package main
+
+import (
+	"encoding/json"
+	"testing"
+)
+
 type User struct {
-    Pwd string `json:"pwd"`
-    Age int    `json:"age"`
+	Pwd string `json:"pwd"`
+	Age int    `json:"age"`
 }
 
 type UserOut struct {
-    User
-    Pwd *struct{} `json:"pwd,omitempty"` // The json name of this field must match the nested field json name, or it will be invalid
+	User
+	Pwd *struct{} `json:"pwd,omitempty"` // The json tag name must match the embedded field's json tag name
 }
 
 func TestJson(t *testing.T) {
-    u := User{Pwd: "123", Age: 1}
-    bb := UserOut{User: u}
-    b, _ := json.MarshalIndent(bb, "", "    ")
-    t.Log(string(b))
+	u := User{Pwd: "123", Age: 1}
+	bb := UserOut{User: u}
+	b, _ := json.MarshalIndent(bb, "", "    ")
+	t.Log(string(b))
 }
 ```
 
-## II. Compatibility Issues
+## II. Compatibility and Dependencies
 
-### 1. `client_tracing.go:73:3: undefined: attribute.Any`
+### 1. Compilation fails because the Go version is lower than `1.25`
 
-The following error:
+Starting with `GoFrame v2.10.6`, the main module `go.mod` requires `go 1.25.0`. If your local machine or CI pipeline runs an older Go toolchain, `go mod tidy` or `go build` will fail with an error such as `go: github.com/gogf/gf/v2@v2.10.6 requires go >= 1.25.0` or undefined standard-library/language features.
+
+**Solution**:
+
+- **Recommended**: Upgrade your local and CI Go toolchain to `Go 1.25.0` or newer.
+- If you cannot upgrade Go immediately, pin an earlier compatible `GoFrame v2` release in `go.mod` instead of pulling `@latest`.
+
+### 2. Database ORM or Redis reports missing driver / unregistered adapter
+
+For example, database queries fail with `cannot find driver for "mysql"`, or `g.Redis()` fails because no adapter is registered.
+
+**Cause**: To keep the core `github.com/gogf/gf/v2` module lean and decoupled from third-party dependencies, starting from `GoFrame v2.1`, all official database drivers live in separate modules under `contrib/drivers/*`, and the default Redis adapter lives in `contrib/nosql/redis/v2`. They are not bundled in the main module.
+
+**Solution**: Install the required `contrib` module(s) with `go get` and add a **blank import** at the top of your entry file (such as `main.go`):
 
 ```bash
-D:\Program Files\Go\bin\pkg\mod\github.com\gogf\gf@v1.16.6\net\ghttp\internal\client\client_tracing.go:73:3: undefined: attribute.Any
-D:\Program Files\Go\bin\pkg\mod\github.com\gogf\gf@v1.16.6\net\ghttp\internal\client\client_tracing_tracer.go:150:3: undefined: attribute.Any
-D:\Program Files\Go\bin\pkg\mod\github.com\gogf\gf@v1.16.6\net\ghttp\internal\client\client_tracing_tracer.go:151:3: undefined: attribute.Any
+# Install the needed database driver (MySQL example)
+go get github.com/gogf/gf/contrib/drivers/mysql/v2@latest
+
+# If using Redis, install the Redis adapter module as well
+go get github.com/gogf/gf/contrib/nosql/redis/v2@latest
 ```
 
-This error is caused by the `otel` package that `goframe` depends on having too low a version (the `otel` package is a third-party package used by `OpenTelemetry` implemented in `Golang`, commonly used, with many third-party basic components relying on it), while other third-party dependencies in the project have higher versions of the `otel` package. According to the `Golang module` management strategy, the project will use the latest `otel` package, which leads to version incompatibility.
+```go
+package main
 
-The root cause is the `otel` package having made incompatible upgrades during its iteration. However, the `otel` package has now stabilized, reducing the likelihood of incompatibilities.
+import (
+	_ "github.com/gogf/gf/contrib/drivers/mysql/v2"
+	_ "github.com/gogf/gf/contrib/nosql/redis/v2"
 
-The solution is to upgrade the `goframe` version. The latest version of `goframe` has updated to use a stable `otel` package. If you are already using the latest version of `v1` ( `v1.16`), then upgrade to `v2` to resolve this.
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gctx"
+)
 
-### 2. `go mod tidy` failure while using `gf` dependency `v1.16.2`
+func main() {
+	ctx := gctx.New()
+	_ = g.DB().PingMaster()
+	_, _ = g.Redis().Do(ctx, "PING")
+}
+```
 
-`found (v0.36.0), but does not contain package go.opentelemetry.io/otel/metric/registry`
+See [ORM Driver Support and Features](./核心组件/数据库ORM/ORM驱动支持与特性.md) for all 12 official database drivers, and [NoSQL Redis](./组件列表/NoSQL%20Redis/NoSQL%20Redis.md) for Redis setup details.
+
+### 3. `tablewriter` compatibility error `table.SetHeader undefined` after upgrade (only for `GoFrame < v2.10.0`)
+
+:::warning Version Scope Warning
+This compilation error **only applies to legacy `GoFrame < v2.10.0` releases**. Starting from `GoFrame v2.10.0`, the framework migrated to the new `tablewriter v1` API (`v2.10.6` formally requires `github.com/olekukonko/tablewriter v1.1.0` in `go.mod`).
+
+- **If you are on `GoFrame >= v2.10.0`, do NOT downgrade `tablewriter` to `v0.0.5`—doing so will break compilation!**
+- **Recommended fix**: Upgrade `GoFrame` directly to the latest `v2.10.x` release (e.g., `v2.10.6`) via `gf up` or `go get -u github.com/gogf/gf/v2@latest && go mod tidy`.
+:::
+
+On `GoFrame < v2.10.0`, running `go get -u` may upgrade the indirect dependency `github.com/olekukonko/tablewriter` to `v1.x` (e.g., `v1.0.9`), producing errors like:
+
+```text
+net/ghttp/ghttp_server.go:300:9: table.SetHeader undefined (type *tablewriter.Table has no field or method SetHeader)
+net/ghttp/ghttp_server.go:301:9: table.SetRowLine undefined (type *tablewriter.Table has no field or method SetRowLine)
+net/ghttp/ghttp_server.go:302:9: table.SetBorder undefined (type *tablewriter.Table has no field or method SetBorder)
+net/ghttp/ghttp_server.go:303:9: table.SetCenterSeparator undefined (type *tablewriter.Table has no field or method SetCenterSeparator)
+```
+
+**Cause**: `GoFrame < v2.10.0` called the `tablewriter v0.0.5` API. Running `go get -u` on `gf` or `contrib` modules upgrades indirect dependencies to incompatible `tablewriter v1.x` versions.
+
+**Solutions**:
+
+1. **Preferred**: Upgrade `GoFrame` to `v2.10.0+` (see [Framework Upgrade - up](./开发工具/框架升级-up.md)).
+2. **Workaround ONLY if you must stay on `GoFrame < v2.10.0`**:
+
+```bash
+# Linux / macOS: drop indirect requires and re-tidy
+go list -m -f '{{if and .Indirect (not .Main)}}{{.Path}}{{end}}' all | xargs -I {} go mod edit -droprequire={} && go mod tidy
+
+# Windows CMD: drop indirect requires and re-tidy
+(FOR /F "tokens=*" %G IN ('go list -m -f "{{if and .Indirect (not .Main)}}{{.Path}}{{end}}" all') DO @go mod edit -droprequire=%G) & go mod tidy
+
+# If still unresolved (ONLY for GoFrame < v2.10.0), pin tablewriter back to v0.0.5 in go.mod:
+# Before: github.com/olekukonko/tablewriter v1.0.9 // indirect
+# After:  github.com/olekukonko/tablewriter v0.0.5 // indirect
+# Save go.mod and run: go mod tidy
+```
+
+### 4. `client_tracing.go:73:3: undefined: attribute.Any` (legacy `GoFrame v1` only)
+
+:::note Legacy Version Notice
+This entry applies only to legacy `GoFrame v1` projects (`v1.16.6` and earlier).
+:::
+
+Sample error:
+
+```text
+.../pkg/mod/github.com/gogf/gf@v1.16.6/net/ghttp/internal/client/client_tracing.go:73:3: undefined: attribute.Any
+.../pkg/mod/github.com/gogf/gf@v1.16.6/net/ghttp/internal/client/client_tracing_tracer.go:150:3: undefined: attribute.Any
+.../pkg/mod/github.com/gogf/gf@v1.16.6/net/ghttp/internal/client/client_tracing_tracer.go:151:3: undefined: attribute.Any
+```
+
+This occurs because legacy `GoFrame v1` depends on an older `OpenTelemetry` (`otel`) release that conflicts with newer `otel` packages pulled in by other dependencies.
+
+**Solution**: Upgrade to the latest `GoFrame v2` release (which uses stable `otel` packages). If you must remain on `v1`, upgrade to the final `v1` release `v1.16.9`.
+
+### 5. `go mod tidy` fails when using `gf v1.16.2` (legacy `GoFrame v1` only)
+
+Error message: `found (v0.36.0), but does not contain package go.opentelemetry.io/otel/metric/registry`
 
 ![](/markdown/08e4b24634f2819f4e6439c9cf9e08a8.png)
 
-Solution, upgrade `gf` dependency to `v1.16.9` then `go mod tidy`
+**Solution**: Upgrade the `v1` dependency to `v1.16.9` (or migrate to `GoFrame v2`) and run `go mod tidy` again.
 
 ## III. Database Issues
 
-Please refer to the section: [ORM - FAQ](核心组件/数据库ORM/ORM常见问题.md)
+Please refer to: [ORM - FAQ](./核心组件/数据库ORM/ORM常见问题.md).
 
 ## IV. Usage Issues
 
 ### 1. How to load different configuration files for different environments?
 
-Different environments refer to: Development environment / Testing environment / Pre-production environment / Production environment, etc.
+Different environments typically include development, testing, staging, and production.
 
-- First of all, in some internet projects, especially under distributed or microservice architecture, a configuration management center is often used, corresponding to different environments, so such a problem will not arise.
-- Secondly, if it is under the traditional project management method, the configuration files may be managed together in the code repository, which is not recommended. If you still want to do this, you can let the program automatically select the configuration file or specify the configuration directory through system environment variables or command-line startup parameters, reference [Configuration](核心组件/配置管理/配置管理.md) section. For example: `./app --gf.gcfg.file config-prod.toml ` then the default configuration file is modified to `config-prod.toml` file by command-line startup parameters.
+- In distributed or microservice architectures, a dedicated configuration center is usually deployed per environment, eliminating local config-file switching altogether.
+- In file-based deployments, avoid committing production secrets to Git and avoid branching on environment names inside business code to load config files. Instead, specify the configuration file or directory dynamically via **command-line options** or **environment variables** (see [Configuration](./核心组件/配置管理/配置管理.md)):
+  - CLI flag: `./app --gf.gcfg.file=config-prod.toml`
+  - Environment variable: `GF_GCFG_FILE=config-prod.toml ./app`
+- If your application needs to check the current deployment stage (`develop` / `testing` / `staging` / `product`), use the `gmode` component (`--gf.gmode` / `GF_GMODE`); see [Running Mode-gmode](./组件列表/实用工具/运行模式-gmode.md).
 
-We do not recommend distinguishing and reading different environment configuration files through code logic in the program.
+### 2. `glog` reports `"ERROR: logging before flag.Parse"`
 
+Google publishes an unrelated logging package also named `glog` (`github.com/golang/glog`). Check your file's `import` block and replace `github.com/golang/glog` with `GoFrame`'s logging package `github.com/gogf/gf/v2/os/glog` (or use `g.Log()`). See [Logging](./核心组件/日志组件/日志组件.md).
 
-### 2. `glog with "ERROR: logging before flag.Parse"`
+### 3. How to use `gcron` and `HTTP Server` together?
 
-There is a simple logging library package from `Golang` also called `glog`, check the package name at the top of your file `import`, change `github.com/golang/glog` to the framework's logging component, please refer to: [Logging](核心组件/日志组件/日志组件.md)
-
-### 3. How to use `gcron` and `http` at the same time?
+In `GoFrame v2`, both `gcron.AddSingleton` and logging functions require `context.Context` as their first argument. Because `g.Server().Run()` blocks until shutdown, **always register cron jobs before calling `g.Server().Run()`**:
 
 ```go
+package main
+
+import (
+	"context"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gcron"
+	"github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/os/glog"
+)
+
 func main() {
-    // Scheduled task 1
-    gcron.AddSingleton("*/5 * * * * *", func() {
-        task.Test()
-        glog.Debug("gcron1")
-    })
+	ctx := gctx.New()
 
-    // Scheduled task 2
-    gcron.AddSingleton("*/10 * * * * *", func() {
-        glog.Debug("gcron2")
-    })
+	// Scheduled job 1: runs every 5 seconds in singleton mode (skips if previous run is still active)
+	_, err := gcron.AddSingleton(ctx, "*/5 * * * * *", func(ctx context.Context) {
+		g.Log().Debug(ctx, "gcron1 running")
+	})
+	if err != nil {
+		g.Log().Fatal(ctx, err)
+	}
 
-    // Receive http requests
-    g.Server().Run()
+	// Scheduled job 2: runs every 10 seconds
+	_, err = gcron.AddSingleton(ctx, "*/10 * * * * *", func(ctx context.Context) {
+		glog.Debug(ctx, "gcron2 running")
+	})
+	if err != nil {
+		g.Log().Fatal(ctx, err)
+	}
+
+	// Start HTTP Server (blocking; must be called after registering cron jobs)
+	g.Server().Run()
 }
 ```
 
-Note, `gcron` must be before `g.Server().Run`.
+For more scheduling features (including graceful stop via `gcron.StopGracefully()`), see [Cron Jobs - gcron](./组件列表/系统相关/定时任务-gcron/定时任务-gcron.md).
 
-### 4. What `struct tag`s does `GoFrame` have?
+### 4. What `struct tag`s does `GoFrame` support?
 
-Parameter requests, data validation, `OpenAPIv3`, command management, database ORM.
+`GoFrame` uses struct tags extensively across request parameter binding, type conversion, data validation, `OpenAPIv3` documentation generation, CLI parsing, and database ORM. All standard tag constants are centrally defined in `util/gtag/gtag.go`:
 
-| Tag (Abbreviation) | Full Name | Description | Documents |
+| Tag (Short) | Full Name | Description | Documentation |
 | --- | --- | --- | --- |
-| `v` | `valid` | Data validation tag. | [Struct Validation - Example](核心组件/数据校验/数据校验-参数类型/数据校验-Struct校验/Struct校验-基本使用.md) |
-| `p` | `param` | Custom request parameter matching. | [Request - Parameter Binding](WEB服务开发/请求输入/请求输入-对象处理.md) |
-| `d` | `default` | Default value binding for request parameters. | [Request - Default Value](WEB服务开发/请求输入/请求输入-默认值绑定.md) |
-| `orm` | `orm` | ORM tag, used to specify table name, association relationships. | [Dao/Do/Entity Generating](开发工具/代码生成-gen/数据规范-gen%20dao.md)<br />[Model Association - With](核心组件/数据库ORM/ORM链式操作/ORM链式操作-模型关联/模型关联-静态关联-With特性.md) |
-| `dc` | `description` | Generic struct property description, used by both ORM and interfaces. Belongs to the framework's default property description tag. |  |
+| `v` | `valid` | Data validation rules tag. | [Struct Validation - Example](./核心组件/数据校验/数据校验-参数类型/数据校验-Struct校验/Struct校验-基本使用.md) |
+| `nv` | `nv` | Skips recursive validation for this struct field (`gtag.NoValidation`; recommended form: `` `nv:""` ``). | [Validation - Skip Validation](./核心组件/数据校验/数据校验-跳过校验.md) |
+| `p` | `param` | Custom HTTP request parameter name mapping. | [Request - Parameter Binding](./WEB服务开发/请求输入/请求输入-对象处理.md) |
+| `d` | `default` | Default value binding for request parameters. | [Request - Default Value](./WEB服务开发/请求输入/请求输入-默认值绑定.md) |
+| `c` | `gconv` | Target field name mapping for `gconv` struct/map conversions (default lookup priority: `gconv` > `param` > `c` > `p` > `json`). | [Type Conversion - Struct](./核心组件/类型转换/类型转换-Struct转换.md) |
+| `in` | `in` | Specifies parameter location (`header`, `path`, `query`, `cookie`) for request binding and `OpenAPIv3` specs. | [Request - Parameter Binding](./WEB服务开发/请求输入/请求输入-对象处理.md) |
+| `body` | `body` | Binds the entire raw HTTP request body to a struct field; currently only `body:"*"` (`gtag.BodyValueAll`) is supported. | [Tag Management - gtag](./组件列表/实用工具/标签管理-gtag.md) |
+| `orm` | `orm` | ORM tag for table names, column mappings, and model associations. | [Dao/Do/Entity Generating](./开发工具/代码生成-gen/数据规范-gen%20dao.md)<br />[Model Association - With](./核心组件/数据库ORM/ORM链式操作/ORM链式操作-模型关联/模型关联-静态关联-With特性.md) |
+| `dc` / `des` | `description` | General field description used by ORM, CLI commands, and `OpenAPIv3` docs. | [Tag Management - gtag](./组件列表/实用工具/标签管理-gtag.md) |
+| `sm` / `sum` | `summary` | Summary metadata commonly used on `g.Meta` and `OpenAPIv3` request structs. | [API Document - OpenAPIv3](./WEB服务开发/接口文档/接口文档-OpenAPIv3.md) |
+| `eg` | `example` | Field example value for `OpenAPIv3` documentation. | [API Document - OpenAPIv3](./WEB服务开发/接口文档/接口文档-OpenAPIv3.md) |
 
-Others:
+Additional references:
 
-- Command-line structured management parameters: [Command - Structure](核心组件/命令管理/命令管理-结构化参数.md)
-- Framework commonly used tag labels are centrally managed under the `gtag` component: [https://github.com/gogf/gf/blob/master/util/gtag/gtag.go](https://github.com/gogf/gf/blob/master/util/gtag/gtag.go)
-- In the interface documentation section, as the label form is used to generate the `OpenAPI` documentation, there are many tags, please refer to the section: [API Document](WEB服务开发/接口文档/接口文档.md)
+- All 41 standard tag constants, placeholder expansion, and global enum registry: [Tag Management - gtag](./组件列表/实用工具/标签管理-gtag.md) (source: `util/gtag/gtag.go`)
+- Structured CLI command parameter tags (`arg`, `brief`, `root`, `ad`, etc.): [Command - Structure](./核心组件/命令管理/命令管理-结构化参数.md)
+- Complete `OpenAPIv3` specification tags (`path`, `method`, `mime`, `status`, `security`, etc.): [API Document](./WEB服务开发/接口文档/接口文档.md)
 
-### 5. `HTTP Server` throws `context cancel` error
+### 5. `HTTP Server` logs `context cancel` errors
 
-From version `v2.5` of the framework, the `Request` object of the framework's `HTTP Server` will directly inherit from the standard library's `http.Request` object, which includes the `context` object. When the client, such as a browser or `HTTP Client`, cancels the request, the server will receive a `context cancel` operation (`context.Done`), but the server will not directly report a `context cancel` error. This error often occurs when business logic calls underlying components such as databases or messaging, where these components recognize the `context cancel` operation, stop execution, and pass the `context cancel` error up to notify the upper layer that execution has already terminated.
+Starting from `GoFrame v2.5`, the `HTTP Server`'s `Request` directly inherits the standard library `http.Request` context. When a client (such as a browser or HTTP client) cancels a request or disconnects on timeout, the server context receives `context canceled` (`context.Done()`). While the server itself does not directly emit an error, downstream components such as databases, Redis, or RPC clients detect the canceled context, abort execution immediately, and return `context canceled` up the call stack.
 
-This behavior is in line with the standard library design. There is no need for the server to continue execution after the client terminates the request.
+This matches standard Go `net/http` design—once the client disconnects, there is no reason to keep consuming server resources. If a specific endpoint must continue processing even after client disconnection, refer to [Frequent server context cancel errors](./WEB服务开发/常见问题.md) (using `ghttp.MiddlewareNeverDoneCtx` or `r.GetNeverDoneCtx()`).
 
-[Frequent server context cancel errors](../docs/WEB服务开发/常见问题.md)
+## V. Environment and Tooling
 
-## V. Environment Related
+### 1. `go build` / `go get` times out on `Linux` (`connection timed out`)
 
-### 1. `go build main.go` on `Linux` hints connection time out `connection timed out`
+In network environments that cannot directly reach `proxy.golang.org`, dependency downloads may fail with a timeout (historical example):
 
-```bash
-go: github.com/gogf/gf@v1.14.6-0.20201214132204-c685876e6f67: Get "https://proxy.golang.org/github.com/gogf/gf/@v/v1.14.6-0.20201214132204-c685876e6f67.mod":
+```text
+go: github.com/gogf/gf@v1.14.6-0.20201214132204-c685876e6f67: Get "https://proxy.golang.org/...":
 dial tcp 172.217.160.113:443:
 connect: connection timed out
 ```
 
-Solution:
+**Solution**: Configure an accessible Go module proxy (persisted via `go env -w`):
+
+```bash
+go env -w GO111MODULE=on
+go env -w GOPROXY=https://goproxy.cn,direct
+```
+
+Or export it temporarily in the current shell:
 
 ```bash
 export GO111MODULE=on
-export GOPROXY=https://goproxy.cn
+export GOPROXY=https://goproxy.cn,direct
 ```
 
-Please refer to:
+See also: [Go Module](./其他资料/准备开发环境/Go%20Module.md) and [https://goproxy.cn](https://goproxy.cn).
 
-- [Go Module](其他资料/准备开发环境/Go%20Module.md)
-- [https://goproxy.cn](https://goproxy.cn)
+### 2. `gf` command not found or `zsh` alias conflict on `Linux` / `macOS`
 
-### 2. `gf` command not found on `Linux`
+In `GoFrame v2`, troubleshoot `gf` CLI installation issues according to how you installed it:
+
+#### Case A: `gf: command not found` after `go install`
+
+Running `go install github.com/gogf/gf/cmd/gf/v2@latest` installs the binary into `$(go env GOPATH)/bin` (or `$(go env GOBIN)`). If that directory is not in your `PATH`, the shell will report `command not found`.
+
+**Solution**: Add `$(go env GOPATH)/bin` to your shell profile (`~/.bashrc` or `~/.zshrc`) and reload:
 
 ```bash
-./gf install
-After installation
-execute gf -v
-gf: command not found
-and there is no gf file in the /usr/bin directory
-
-Solution:
-Copy the sh file to the /usr/bin directory
-cp gf /usr/bin
-
-Then execute
-gf -v
-
-You will see
-GoFrame CLI Tool v1.15.4, https://goframe.org
-Install Path: /bin/gf
-Build Detail:
-Go Version: go1.16.2
-GF Version: v1.15.3
-Git Commit: 22011e76dc3e14006936164cc89e2d4c9190a36d
-Build Time: 2021-03-30 15:43:22
+echo 'export PATH="$PATH:$(go env GOPATH)/bin"' >> ~/.zshrc   # Use ~/.bashrc for bash
+source ~/.zshrc
 ```
 
-### 3. `gf` command not found on `Win10`
+#### Case B: `command not found` after downloading a precompiled binary
 
-Solution: Install `gf.exe` Refer to: [CLI Tool](开发工具/开发工具.md)
+Run `./gf install -y` (using `sudo` if the target system path requires elevated privileges) to install into a writable directory in `$PATH` (such as `/usr/local/bin`), or copy it manually:
+
+```bash
+chmod +x ./gf
+sudo mv ./gf /usr/local/bin/gf
+```
+
+After installation, running `gf -v` in `GoFrame v2` outputs version details similar to:
+
+```text
+v2.10.6
+Welcome to GoFrame!
+Env Detail:
+  Go Version: go1.25.0 ...
+  GF Version(go.mod): v2.10.6
+CLI Detail:
+  Installed At: /usr/local/bin/gf
+  Built Go Version: go1.25.0
+  Built GF Version: v2.10.6
+Others Detail:
+  Docs: https://goframe.org
+```
+
+:::note Legacy v1 Reference
+Legacy `GoFrame v1` CLI builds (such as `v1.15.4`) printed `GoFrame CLI Tool v1.15.4, https://goframe.org` and occasionally required manual copying via `cp gf /usr/bin`. For `v2` projects, always use the `cmd/gf/v2` CLI.
+:::
+
+#### Case C: `gf` conflicts with `git fetch` alias in `zsh` (`oh-my-zsh`)
+
+The default `oh-my-zsh` `git` plugin defines `alias gf='git fetch'`. If running `gf -v` triggers `git` errors or executes `git fetch`, that alias is shadowing the `gf` binary.
+
+**Solution**: Remove or override the alias at the end of `~/.zshrc` (after `source $ZSH/oh-my-zsh.sh`):
+
+```bash
+unalias gf 2>/dev/null
+# Or: alias gf=gf
+```
+
+Reload your shell with `source ~/.zshrc` (or open a new terminal) and verify with `which gf` and `gf -v`.
+
+### 3. `gf` command not found on `Windows`
+
+- **Option 1 (Recommended)**: Install via `go install github.com/gogf/gf/cmd/gf/v2@latest`, ensure `%GOPATH%\bin` (check via `go env GOPATH`) is added to your Windows `Path` environment variable, reopen the terminal, and verify with `gf -v`.
+- **Option 2**: Download `gf_windows_*.exe` from [GitHub Releases](https://github.com/gogf/gf/releases), rename it to `gf.exe`, and place it in a directory included in `Path`.
+
+For full installation instructions, refer to: [CLI Installation - install](./开发工具/工具安装-install.md) and [CLI Tool](./开发工具/开发工具.md).

@@ -3,33 +3,41 @@ slug: '/docs/core/gdb-sharding-schema'
 title: 'ORM Sharding - Database Sharding'
 sidebar_position: 2000
 hide_title: true
-keywords: ['Database Sharding', 'Horizontal Sharding', 'Schema Sharding', 'sharding', 'database sharding']
-description: 'GoFrame ORM Database Sharding provides flexible and efficient database partitioning functionality, supporting custom sharding rules to easily implement horizontal database scaling.'
+keywords: ['GoFrame', 'GoFrame Framework', 'ORM', 'gdb', 'Database Sharding', 'Horizontal Sharding', 'Schema Sharding', 'Sharding', 'ShardingConfig', 'ShardingRule', 'DefaultShardingRule', 'ShardingValue', 'Dynamic Sharding', 'Hook Sharding', 'Multi-Tenant']
+description: 'GoFrame ORM Database Sharding (Schema Sharding) routes a logical table across multiple schemas within the same database configuration group using a built-in hash-modulo DefaultShardingRule, custom ShardingRule implementations, or dynamic Hook handlers, with clear guidance on same-instance boundaries and multi-node scaling.'
 ---
 
 ## Basic Introduction
 
-`ORM` Database Sharding (`Schema Sharding`) is a data partitioning solution provided by `GoFrame ORM` that allows developers to distribute data from a logical table across multiple physical databases. Database sharding is an important approach for implementing horizontal database scaling. By distributing data across different database nodes, system processing capacity and scalability can be significantly improved.
+`ORM` Database Sharding (`Schema Sharding`) is a schema-based data partitioning feature provided by `GoFrame ORM`. It allows developers to route operations on a logical table to **multiple logical databases (`Schema`s) within the same database instance (or the same master-slave configuration group)**, enabling clean logical isolation, better control over per-schema table counts, and finer-grained database administration.
+
+:::warning Architectural Scope and Limitations
+In `GoFrame v2.10.6`, `Schema` sharding (`ShardingSchemaConfig`) works internally by replacing `node.Name` (the target `Schema` name) inside `Core.getSqlDb`. It **only supports switching among multiple `Schema`s within the same database configuration group (the same physical database instance or master-slave group)**, and **does not support routing requests to different physical database configuration groups** defined in your configuration file (see the comment on `getActualSchema` in `database/gdb/gdb_model_sharding.go`).
+
+If your architecture requires distributing data across multiple independent physical database servers or configuration groups, consider one of the following approaches:
+
+1. Define multiple independent database configuration groups in your config file (e.g., `db_0`, `db_1`) and select the target physical instance dynamically in application code via `g.DB(groupName)`;
+2. Use a distributed database proxy/middleware (such as `ShardingSphere-Proxy`, `Vitess`, or `MyCat`) for transparent cross-node sharding.
+:::
 
 ## Advantages of Database Sharding
 
-1. **Overcomes Single Machine Performance Bottlenecks**: By distributing data across multiple database nodes, overcomes the performance limitations of a single database server
-2. **Improves Concurrent Processing Capacity**: Distributes read and write pressure across multiple database nodes, improving overall concurrent processing capacity
-3. **Enhances System Availability**: Failure of a single database node does not affect the entire system, improving system availability
-4. **Geographic Distribution Advantages**: Can distribute data based on geographic location, reducing access latency and improving user experience
-5. **Flexible Data Management**: Can distribute different types of data to different database nodes based on business requirements
+1. **Logical Data Isolation**: Separating tenants, business lines, or modules into dedicated `Schema`s naturally isolates schemas and data, reducing the risk of cross-tenant errors.
+2. **Controlled Single-Schema Scale**: Spreading many tables or sharded tables across multiple `Schema`s prevents metadata overhead caused by having too many tables in a single database.
+3. **Simplified Operations and Backup/Restore**: Supports per-`Schema` access control, backup, restoration, migration, and archival with finer operational granularity.
+4. **Smooth Path to Physical Sharding**: Partitioning by `Schema` early decouples routing logic from table layout, making it easier to migrate individual `Schema`s to separate physical servers later.
+5. **Extensible Routing Rules**: Includes the built-in hash-modulo `DefaultShardingRule` and allows arbitrary routing logic via the `ShardingRule` interface.
 
 ## Application Scenarios
 
-1. **Large-Scale User Systems**: Sharding by user ID or geographic location to handle global user distribution
-2. **E-commerce Platforms**: Sharding by merchant or product category to process large-scale product data
-3. **Financial Systems**: Sharding by account type or business line to achieve business isolation and high availability
-4. **Multi-tenant SaaS Platforms**: Sharding by tenant to ensure data isolation and security
-5. **Big Data Analysis Systems**: Sharding by time or data type to optimize large-scale data processing
+1. **Multi-Tenant `SaaS` Platforms**: Sharding by tenant `ID` across `Schema`s to ensure logical data isolation and simplify per-tenant backup or migration.
+2. **Business Line and Module Separation**: Assigning dedicated `Schema`s by business line, account type, or regional identifier to maintain clear data boundaries.
+3. **Multi-Level Sharding with Table Sharding**: Combining `Schema` sharding with table sharding to route first to a target `Schema` and then to a physical table, avoiding table bloat in a single schema.
+4. **Periodic Archival Management**: Partitioning schemas by year or business cycle to simplify cold/hot data separation and cleanup.
 
 ## Basic Usage
 
-`GoFrame ORM` provides simple and easy-to-use database sharding APIs through the `Sharding` and `ShardingValue` methods.
+`GoFrame ORM` provides simple and intuitive `Schema` sharding `API`s through the `Sharding` and `ShardingValue` methods.
 
 ### Database Sharding Configuration
 
@@ -37,10 +45,10 @@ description: 'GoFrame ORM Database Sharding provides flexible and efficient data
 // Create database sharding configuration
 shardingConfig := gdb.ShardingConfig{
     Schema: gdb.ShardingSchemaConfig{
-        Enable: true,     // Enable database sharding
-        Prefix: "db_",    // Database prefix
+        Enable: true,  // Enable schema sharding
+        Prefix: "db_", // Schema prefix
         Rule: &gdb.DefaultShardingRule{
-            SchemaCount: 2, // Number of database shards
+            SchemaCount: 2, // Number of schema shards
         },
     },
 }
@@ -48,12 +56,12 @@ shardingConfig := gdb.ShardingConfig{
 // Use sharding configuration and sharding value
 model := db.Model("user").
     Sharding(shardingConfig).
-    ShardingValue(10001) // Sharding value, used to calculate which database the data routes to
+    ShardingValue(10001) // Sharding value used to compute the target schema
 ```
 
 ### Default Database Sharding Rule
 
-`GoFrame ORM` includes a built-in default database sharding rule `DefaultShardingRule`, which determines the database name based on the hash modulo of the sharding value:
+`GoFrame ORM` includes a built-in default rule `DefaultShardingRule`, which determines the target `Schema` name using the hash modulo of the sharding value:
 
 ```go
 // Default database sharding rule implementation
@@ -74,14 +82,14 @@ func (r *DefaultShardingRule) SchemaName(ctx context.Context, config ShardingSch
 
 ## Complete Example
 
-First, using `MySQL` database as an example, we need to create multiple databases and corresponding table structures. For database sharding examples, we need to create multiple databases with the same table structure:
+First, using `MySQL` as an example, create multiple databases (`Schema`s) with identical table structures on the **same database instance**:
 
 ```sql
--- Create databases needed for sharding
+-- Create schemas needed for sharding on the same database instance
 CREATE DATABASE IF NOT EXISTS `db_0`;
 CREATE DATABASE IF NOT EXISTS `db_1`;
 
--- Create tables with identical structure in each database
+-- Create tables with identical structure in each schema
 -- Create table in db_0
 USE `db_0`;
 CREATE TABLE `user` (
@@ -99,9 +107,9 @@ CREATE TABLE `user` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```
 
-### Basic CRUD Operations
+### Basic `CRUD` Operations
 
-The following example demonstrates how to perform basic `CRUD` operations in a database sharding environment:
+The following example demonstrates basic `CRUD` operations with `Schema` sharding enabled:
 
 ```go
 package main
@@ -120,13 +128,13 @@ type User struct {
 }
 
 func main() {
-    // Create database sharding configuration
+    // Create schema sharding configuration
     shardingConfig := gdb.ShardingConfig{
         Schema: gdb.ShardingSchemaConfig{
-            Enable: true,  // Enable database sharding
-            Prefix: "db_", // Database prefix
+            Enable: true,  // Enable schema sharding
+            Prefix: "db_", // Schema prefix
             Rule: &gdb.DefaultShardingRule{
-                SchemaCount: 2, // Number of database shards
+                SchemaCount: 2, // Number of schema shards
             },
         },
     }
@@ -150,7 +158,7 @@ func main() {
         panic(err)
     }
     // INSERT INTO `user`(`id`,`name`) VALUES(1,'John')
-    // Note: The operation is actually performed on the user table in the db_1 database
+    // Note: Executed against the user table in schema db_1 on the same instance
 
     // Query data
     var result User
@@ -159,7 +167,7 @@ func main() {
         panic(err)
     }
     // SELECT * FROM `user` WHERE `id`=1 LIMIT 1
-    // Note: The query is actually performed on the user table in the db_1 database
+    // Note: Queried from the user table in schema db_1
     g.DumpJson(result)
 
     // Update data
@@ -170,7 +178,7 @@ func main() {
         panic(err)
     }
     // UPDATE `user` SET `name`='John Doe' WHERE `id`=1
-    // Note: The update is actually performed on the user table in the db_1 database
+    // Note: Updated in the user table in schema db_1
 
     // Delete data
     _, err = model.Where("id", user.Id).Delete()
@@ -178,13 +186,13 @@ func main() {
         panic(err)
     }
     // DELETE FROM `user` WHERE `id`=1
-    // Note: The deletion is actually performed on the user table in the db_1 database
+    // Note: Deleted from the user table in schema db_1
 }
 ```
 
 ### Custom Database Sharding Rules
 
-You can create custom database sharding rules by implementing the `ShardingRule` interface:
+You can implement custom `Schema` sharding rules via the `ShardingRule` interface:
 
 ```go
 package main
@@ -199,37 +207,37 @@ import (
     "github.com/gogf/gf/v2/frame/g"
 )
 
-// RegionShardingRule implements region-based database sharding
+// RegionShardingRule implements region-based schema sharding
 type RegionShardingRule struct {
-    // Mapping from region to database
+    // Mapping from region to schema name
     RegionMapping map[string]string
 }
 
-// SchemaName implements region-based database sharding rule
+// SchemaName implements region-based schema sharding rule
 func (r *RegionShardingRule) SchemaName(ctx context.Context, config gdb.ShardingSchemaConfig, value any) (string, error) {
-    // Convert sharding value to region information
+    // Convert sharding value to region string
     region, ok := value.(string)
     if !ok {
         return "", fmt.Errorf("sharding value must be string for RegionShardingRule")
     }
 
-    // Get the database name corresponding to the region
+    // Look up the schema name corresponding to the region
     if dbName, exists := r.RegionMapping[region]; exists {
         return dbName, nil
     }
 
-    // If no corresponding region is found, use the default database
+    // Fall back to default schema if region is not mapped
     return config.Prefix + "default", nil
 }
 
-// TableName implements table sharding interface
+// TableName implements the table sharding interface method
 func (r *RegionShardingRule) TableName(ctx context.Context, config gdb.ShardingTableConfig, value any) (string, error) {
-    // Not implementing table sharding, return empty string
+    // Table sharding is not used here; return empty string
     return "", nil
 }
 
 func main() {
-    // Create mapping from region to database
+    // Create mapping from region to schema name
     regionMapping := map[string]string{
         "east":  "db_east",
         "west":  "db_west",
@@ -237,12 +245,12 @@ func main() {
         "south": "db_south",
     }
 
-    // Create region-based database sharding configuration
+    // Create region-based schema sharding configuration
     shardingConfig := gdb.ShardingConfig{
         Schema: gdb.ShardingSchemaConfig{
-            Enable: true,                                              // Enable database sharding
-            Prefix: "db_",                                             // Database prefix
-            Rule:   &RegionShardingRule{RegionMapping: regionMapping}, // Custom database sharding rule
+            Enable: true,                                              // Enable schema sharding
+            Prefix: "db_",                                             // Schema prefix
+            Rule:   &RegionShardingRule{RegionMapping: regionMapping}, // Custom sharding rule
         },
     }
 
@@ -252,7 +260,7 @@ func main() {
     // Create sharded model
     db := g.DB()
     db.SetDebug(true)
-    model := g.DB().Model("user").
+    model := db.Model("user").
         Sharding(shardingConfig).
         ShardingValue(region) // Use region as sharding value
 
@@ -266,72 +274,136 @@ func main() {
         panic(err)
     }
     // INSERT INTO `user`(`id`,`name`,`region`) VALUES(1001,'John','east')
-    // Note: The operation is actually performed on the user table in the db_east database
+    // Note: Executed against the user table in schema db_east on the same instance
 }
 ```
 
 ### Combining Database and Table Sharding
 
-`GoFrame ORM` supports configuring both database and table sharding simultaneously for more granular data partitioning:
+`GoFrame ORM` supports configuring both `Schema` sharding and table sharding simultaneously for multi-level partitioning:
 
 ```go
-// Configure both database and table sharding
+// Configure both schema and table sharding
 shardingConfig := gdb.ShardingConfig{
     Schema: gdb.ShardingSchemaConfig{
-        Enable: true,     // Enable database sharding
-        Prefix: "db_",    // Database prefix
+        Enable: true,  // Enable schema sharding
+        Prefix: "db_", // Schema prefix
         Rule: &gdb.DefaultShardingRule{
-            SchemaCount: 2, // Number of database shards
+            SchemaCount: 2, // Number of schema shards
         },
     },
     Table: gdb.ShardingTableConfig{
-        Enable: true,     // Enable table sharding
-        Prefix: "user_",  // Table prefix
+        Enable: true,    // Enable table sharding
+        Prefix: "user_", // Table prefix
         Rule: &gdb.DefaultShardingRule{
             TableCount: 4, // Number of table shards
         },
     },
 }
 
-// Use database and table sharding configuration
+// Use combined schema and table sharding configuration
 model := g.DB().Model("user").
     Sharding(shardingConfig).
-    ShardingValue(10001)  // The same sharding value is used to calculate both database and table
+    ShardingValue(10001) // The same sharding value computes both target schema and table
 ```
 
 ## Using `Hook` for Dynamic Database Sharding
 
-`GoFrame ORM` provides a powerful `Hook` mechanism that can be used to implement more flexible database sharding strategies:
+`GoFrame ORM` provides a flexible `Hook` mechanism for dynamic `Schema` routing. Inside `Hook` handlers:
+
+- `HookSelectInput` exposes `in.Sql`, `in.Args`, and `ctx`, allowing you to pass routing keys (such as tenant `ID`) via `ctx` or inspect `in.Sql`/`in.Args` to set `in.Schema`;
+- `HookInsertInput` exposes `in.Data` (`gdb.List`), allowing you to inspect the records being inserted to set `in.Schema`;
+- `HookUpdateInput` and `HookDeleteInput` expose `in.Condition` and `in.Args`, which can also be combined with `ctx` to determine `in.Schema`.
 
 ```go
-// Using Hook for dynamic database sharding
-model := db.Model("user").Hook(gdb.HookHandler{
-    Select: func(ctx context.Context, in *gdb.HookSelectInput) (result gdb.Result, err error) {
-        // Dynamically determine database based on query conditions
-        in.Schema = determineSchema(in.Model.GetWhere())
-        return in.Next(ctx)
-    },
-    Insert: func(ctx context.Context, in *gdb.HookInsertInput) (result sql.Result, err error) {
-        // Dynamically determine database based on insert data
-        in.Schema = determineSchemaFromData(in.Data)
-        return in.Next(ctx)
-    },
-    // Other Hook methods...
-})
+package main
+
+import (
+    "context"
+    "database/sql"
+    "fmt"
+
+    _ "github.com/gogf/gf/contrib/drivers/mysql/v2"
+
+    "github.com/gogf/gf/v2/database/gdb"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/util/gconv"
+)
+
+type tenantCtxKey struct{}
+
+// determineSchemaFromCtx resolves the target schema from context
+func determineSchemaFromCtx(ctx context.Context) string {
+    if tenantId, ok := ctx.Value(tenantCtxKey{}).(int); ok && tenantId > 0 {
+        return fmt.Sprintf("db_%d", tenantId%2)
+    }
+    return ""
+}
+
+// determineSchemaFromData resolves the target schema from inserted records
+func determineSchemaFromData(data gdb.List) string {
+    if len(data) > 0 {
+        if tenantId := gconv.Int(data[0]["tenant_id"]); tenantId > 0 {
+            return fmt.Sprintf("db_%d", tenantId%2)
+        }
+    }
+    return ""
+}
+
+func main() {
+    db := g.DB()
+    model := db.Model("user").Hook(gdb.HookHandler{
+        Select: func(ctx context.Context, in *gdb.HookSelectInput) (result gdb.Result, err error) {
+            // Dynamically determine target schema from context (or inspect in.Sql / in.Args)
+            if schema := determineSchemaFromCtx(ctx); schema != "" {
+                in.Schema = schema
+            }
+            return in.Next(ctx)
+        },
+        Insert: func(ctx context.Context, in *gdb.HookInsertInput) (result sql.Result, err error) {
+            // Dynamically determine target schema from insert data
+            if schema := determineSchemaFromData(in.Data); schema != "" {
+                in.Schema = schema
+            }
+            return in.Next(ctx)
+        },
+        Update: func(ctx context.Context, in *gdb.HookUpdateInput) (result sql.Result, err error) {
+            // Dynamically determine target schema from context (or inspect in.Condition / in.Args)
+            if schema := determineSchemaFromCtx(ctx); schema != "" {
+                in.Schema = schema
+            }
+            return in.Next(ctx)
+        },
+        Delete: func(ctx context.Context, in *gdb.HookDeleteInput) (result sql.Result, err error) {
+            // Dynamically determine target schema from context (or inspect in.Condition / in.Args)
+            if schema := determineSchemaFromCtx(ctx); schema != "" {
+                in.Schema = schema
+            }
+            return in.Next(ctx)
+        },
+    })
+
+    ctx := context.WithValue(context.Background(), tenantCtxKey{}, 1001)
+    _, _ = model.Ctx(ctx).Where("id", 1).All()
+}
 ```
 
-For more information about the `Hook` feature, please refer to the chapter: [ORM Chain Operations-Hook Feature](../ORM链式操作/ORM链式操作-Hook特性.md)
+:::note
+Modifying `in.Schema` in a `Hook` switches schemas via `SlaveLink(in.Schema)` / `MasterLink(in.Schema)` under the same database configuration group, so it shares the same single-group scope limitation.
+:::
+
+For more information about the `Hook` feature, please refer to: [ORM Chain Operations-Hook Feature](../ORM链式操作/ORM链式操作-Hook特性.md)
 
 ## Important Considerations
 
-1. **Sharding Value Must Be Provided**: When database sharding is enabled, a sharding value must be provided via the `ShardingValue` method, otherwise an error will be returned
-2. **Sharding Rule Must Be Set**: When database sharding is enabled, a sharding rule must be set, otherwise an error will be returned
-3. **Cross-Database Transaction Limitations**: By default, transactions cannot span multiple databases; distributed transactions must be used to solve this
-4. **Database Configuration Requirements**: All database shard nodes need to be correctly configured in the configuration file to ensure connectivity
-5. **Cross-Database Query Limitations**: By default, queries are only routed to a single database shard; for cross-database queries, custom implementation is required
+1. **Sharding Value Must Be Provided**: When `Schema` sharding is enabled, a sharding value must be provided via `ShardingValue`, otherwise an invalid parameter error is returned.
+2. **Sharding Rule Must Be Set**: When `Schema` sharding is enabled, `Rule` must be configured, otherwise an invalid parameter error is returned.
+3. **Same-Instance Multi-Schema Scope and Privileges**: Current `Schema` sharding only switches schemas within the same database configuration group (same physical instance or master-slave group) and does not route across separate physical database configuration groups. Ensure the configured database user has read/write permissions on all target `Schema`s and that all schemas and tables are pre-created. For cross-server sharding, configure separate database groups and route via `g.DB(groupName)`.
+4. **Cross-Schema Transaction Limitations**: When `Hook`/`Sharding` switches `Schema`, `gdb` acquires a link targeting the resolved `Schema`, so atomic transactions spanning multiple schemas or physical nodes are not supported by default; use distributed transactions or explicit transaction handling when strong consistency across schemas is required.
+5. **Cross-Schema Query Limitations**: By default, each query routes to a single target `Schema`. Cross-schema aggregations must be queried and merged at the application layer.
 
 ## Conclusion
 
-The database sharding feature of `GoFrame ORM` provides a flexible and powerful horizontal database partitioning solution suitable for scenarios requiring large-scale data processing capabilities. By properly configuring database sharding strategies, you can significantly improve system performance and scalability. Whether using the built-in default database sharding rules or implementing custom sharding logic, `GoFrame` provides flexible API support.
+The `Schema Sharding` feature in `GoFrame ORM` offers a convenient same-instance multi-schema routing capability suited for multi-tenant logical isolation, business module separation, and multi-level partitioning combined with table sharding. Whether using the built-in `DefaultShardingRule` or custom routing via `ShardingRule` and `Hook`, `GoFrame` provides a consistent `API`.
 
-In practical applications, it is recommended to choose appropriate database sharding strategies based on business characteristics and data distribution, and pay attention to handling cross-database queries and transaction issues.
+In production architecture design, evaluate your data volume and hardware limits carefully: use built-in `Schema` sharding for logical multi-schema routing within a single instance/cluster, and combine multi-group routing (`g.DB(groupName)`) or a dedicated distributed database/proxy when horizontal scaling across physical servers is required.
