@@ -3,13 +3,18 @@ slug: '/docs/components/os-gmutex'
 title: '互斥锁-gmutex'
 sidebar_position: 2
 hide_title: true
-keywords: [GoFrame框架,gmutex互斥锁,互斥锁教程,并发读写控制,锁机制优化,TryLock方法,Func方法示例,基准测试,并发安全,Go编程]
-description: 'GoFrame框架中的gmutex互斥锁，该锁支持并发读写控制，与标准库sync.RWMutex类似。其特点是包含Try*方法和*Func方法，用于非阻塞锁机制和特定作用域锁控制。通过示例代码展示了其便捷的使用方式，以及与标准库锁的基准测试对比，展示了其性能优势。适用于需要高效锁机制的并发编程场景。'
+keywords: [GoFrame, GoFrame框架, gmutex, os/gmutex, 互斥锁, 读写锁, gmutex.Mutex, gmutex.RWMutex, sync.Mutex, sync.RWMutex, LockFunc, RLockFunc, TryLockFunc, TryRLockFunc, 并发安全, Deprecated]
+description: '详细介绍GoFrame框架系统相关模块中的互斥锁组件os/gmutex，重点说明自v2.5.2版本重构后分别直接内嵌标准库排他互斥锁与读写互斥锁的两种锁类型职责区分。文章全面涵盖排他锁与读写锁的继承能力、非阻塞尝试加锁方法与作用域闭包锁方法的异常安全特性、已废弃构造函数的迁移替代指引、标准库同等性能说明以及多个可直接编译运行的完整代码示例。'
 ---
 
-`gmutex.Mutex` 互斥锁对象支持读写控制，互斥锁功能逻辑与标准库 `sync.RWMutex` 类似，可并发读但不可并发写。
+## 基本介绍
 
-> 互斥锁的设计细节，推荐阅读轻量级高清版的实现源码： [https://github.com/gogf/gf/blob/master/os/gmutex/gmutex.go](https://github.com/gogf/gf/blob/master/os/gmutex/gmutex.go)
+`gmutex` 模块（`github.com/gogf/gf/v2/os/gmutex`）自 `GoFrame v2.5.2` 起已重构为直接内嵌 `Go` 标准库的 `sync.Mutex` 与 `sync.RWMutex`，在完全继承标准库锁能力与性能的基础上，扩展了便捷的作用域闭包锁方法（`*Func` 系列）：
+
+- **`gmutex.Mutex`**：内嵌标准库 `sync.Mutex`，**排他互斥锁**（不支持读写分离，无 `RLock`/`RUnlock`），继承 `Lock`、`Unlock`、`TryLock`，扩展提供 `LockFunc`、`TryLockFunc`。
+- **`gmutex.RWMutex`**：内嵌标准库 `sync.RWMutex`，**读写互斥锁**（支持并发读、排他写），继承 `Lock`、`Unlock`、`TryLock`、`RLock`、`RUnlock`、`TryRLock`、`RLocker`，扩展提供 `LockFunc`、`RLockFunc`、`TryLockFunc`、`TryRLockFunc`。
+
+> 互斥锁实现非常轻量清晰，推荐直接阅读源码：[os/gmutex](https://github.com/gogf/gf/tree/master/os/gmutex)
 
 **使用方式**：
 
@@ -21,134 +26,196 @@ import "github.com/gogf/gf/v2/os/gmutex"
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/os/gmutex](https://pkg.go.dev/github.com/gogf/gf/v2/os/gmutex)
 
+## 类型与方法列表
+
 ```go
-type Mutex
-    func (m *Mutex) LockFunc(f func())
-    func (m *Mutex) TryLockFunc(f func()) (result bool)
-type RWMutex
-    func New() *RWMutex
-    func (m *RWMutex) LockFunc(f func())
-    func (m *RWMutex) RLockFunc(f func())
-    func (m *RWMutex) TryLockFunc(f func()) (result bool)
-    func (m *RWMutex) TryRLockFunc(f func()) (result bool)
+// Deprecated: use Mutex or RWMutex instead.
+func New() *RWMutex
+
+type Mutex struct {
+	sync.Mutex
+}
+func (m *Mutex) LockFunc(f func())
+func (m *Mutex) TryLockFunc(f func()) (result bool)
+
+type RWMutex struct {
+	sync.RWMutex
+}
+func (m *RWMutex) LockFunc(f func())
+func (m *RWMutex) RLockFunc(f func())
+func (m *RWMutex) TryLockFunc(f func()) (result bool)
+func (m *RWMutex) TryRLockFunc(f func()) (result bool)
 ```
 
-1. 该互斥锁模块最大的特点是支持 `Try*` 方法以及 `*Func` 方法。
-2. `Try*` 方法用于实现尝试获得特定类型的锁，如果获得锁成功则立即返回 `true`，否则立即返回 `false`，不会阻塞等待，这对于需要使用非阻塞锁机制的业务逻辑非常实用。
-3. `*Func` 方法使用闭包匿名函数的方式实现特定作用域的并发安全锁控制，这对于特定代码块的并发安全控制特别方便，由于内部使用了 `defer` 来释放锁，因此即使函数内部产生异常错误，也不会影响锁机制的安全性控制。
+:::warning 废弃提示
+`gmutex.New()`（返回 `*RWMutex`）已标注为 **`Deprecated`**。与标准库 `sync.Mutex` / `sync.RWMutex` 一致，`gmutex.Mutex` 与 `gmutex.RWMutex` 零值即可直接使用，推荐直接使用 `var mu gmutex.Mutex` / `gmutex.Mutex{}`（排他锁）或 `var mu gmutex.RWMutex` / `gmutex.RWMutex{}`（读写锁）。
+:::
 
-### 基准测试
+核心特性说明：
 
-`gmutex.Mutex` 与标准库的 `sync.Mutex` 及 `sync.RWMutex` 的基准测试对比结果： [gmutex\_bench\_test.go](https://github.com/gogf/gf/blob/master/os/gmutex/gmutex_bench_test.go)
+1. **非阻塞尝试加锁（`Try*` 系列）**：继承自标准库 `TryLock` / `TryRLock` 及扩展的 `TryLockFunc` / `TryRLockFunc`，尝试获取锁成功时立即返回 `true`（并执行回调），获取失败则不阻塞直接返回 `false`，适用于非阻塞并发控制场景。
+2. **作用域闭包锁（`*Func` 系列）**：通过匿名函数将加锁与释放锁限定在特定代码块内，内部使用 `defer` 释放锁，即使回调函数内部发生 `panic` 也能确保锁被安全释放，避免死锁。
 
-```
-goos: linux
-goarch: amd64
-pkg: github.com/gogf/gf/v2/os/gmutex
-Benchmark_Mutex_LockUnlock-4           50000000            31.5 ns/op
-Benchmark_RWMutex_LockUnlock-4         30000000            54.1 ns/op
-Benchmark_RWMutex_RLockRUnlock-4       50000000            27.9 ns/op
-Benchmark_GMutex_LockUnlock-4          50000000            27.2 ns/op
-Benchmark_GMutex_TryLock-4             100000000           16.7 ns/op
-Benchmark_GMutex_RLockRUnlock-4        50000000            38.0 ns/op
-Benchmark_GMutex_TryRLock-4            100000000           16.8 ns/op
+## 性能说明
+
+由于 `gmutex.Mutex` 和 `gmutex.RWMutex` 自 `v2.5.2` 起直接内嵌了 Go 标准库的 `sync.Mutex` 和 `sync.RWMutex`（取代了早期基于 `channel` 的实现），其底层加锁/解锁性能与标准库基本一致，不会引入额外的并发调度开销。
+
+基准测试源码参考：[gmutex_z_bench_test.go](https://github.com/gogf/gf/blob/master/os/gmutex/gmutex_z_bench_test.go)
+
+```bash
+go test -bench=. -run=^$ ./os/gmutex
 ```
 
-### 示例1，基本使用
+## 使用示例
+
+### 示例 1：`gmutex.RWMutex` 读写锁
 
 ```go
 package main
 
 import (
-    "time"
+	"sync"
+	"time"
 
-    "github.com/gogf/gf/v2/os/gctx"
-    "github.com/gogf/gf/v2/os/glog"
-    "github.com/gogf/gf/v2/os/gmutex"
+	"github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/os/glog"
+	"github.com/gogf/gf/v2/os/gmutex"
 )
 
 func main() {
-    ctx := gctx.New()
-    mu := gmutex.New()
-    for i := 0; i < 10; i++ {
-        go func(n int) {
-            mu.Lock()
-            defer mu.Unlock()
-            glog.Print(ctx, "Lock:", n)
-            time.Sleep(time.Second)
-        }(i)
-    }
-    for i := 0; i < 10; i++ {
-        go func(n int) {
-            mu.RLock()
-            defer mu.RUnlock()
-            glog.Print(ctx, "RLock:", n)
-            time.Sleep(time.Second)
-        }(i)
-    }
-    time.Sleep(15 * time.Second)
+	var (
+		ctx = gctx.New()
+		mu  gmutex.RWMutex
+		wg  sync.WaitGroup
+	)
+	for i := 0; i < 5; i++ {
+		wg.Add(1)
+		go func(n int) {
+			defer wg.Done()
+			mu.Lock()
+			defer mu.Unlock()
+			glog.Print(ctx, "Lock:", n)
+			time.Sleep(time.Second)
+		}(i)
+	}
+	for i := 0; i < 5; i++ {
+		wg.Add(1)
+		go func(n int) {
+			defer wg.Done()
+			mu.RLock()
+			defer mu.RUnlock()
+			glog.Print(ctx, "RLock:", n)
+			time.Sleep(time.Second)
+		}(i)
+	}
+	wg.Wait()
 }
 ```
 
-执行后，终端输出：
+执行后，终端输出类似如下：
 
-```html
-2019-07-13 16:19:55.417 Lock: 0
-2019-07-13 16:19:56.421 Lock: 1
-2019-07-13 16:19:57.424 RLock: 0
-2019-07-13 16:19:57.424 RLock: 4
-2019-07-13 16:19:57.425 RLock: 8
-2019-07-13 16:19:57.425 RLock: 2
-2019-07-13 16:19:57.425 RLock: 7
-2019-07-13 16:19:57.425 RLock: 5
-2019-07-13 16:19:57.425 RLock: 9
-2019-07-13 16:19:57.425 RLock: 1
-2019-07-13 16:19:57.425 RLock: 6
-2019-07-13 16:19:57.425 RLock: 3
-2019-07-13 16:19:58.429 Lock: 3
-2019-07-13 16:19:59.433 Lock: 4
-2019-07-13 16:20:00.438 Lock: 5
-2019-07-13 16:20:01.443 Lock: 6
-2019-07-13 16:20:02.448 Lock: 7
-2019-07-13 16:20:03.452 Lock: 8
-2019-07-13 16:20:04.456 Lock: 9
-2019-07-13 16:20:05.461 Lock: 2
+```text
+2026-12-18 15:30:01.102 Lock: 0
+2026-12-18 15:30:02.104 Lock: 1
+2026-12-18 15:30:03.106 RLock: 0
+2026-12-18 15:30:03.106 RLock: 2
+2026-12-18 15:30:03.106 RLock: 4
+2026-12-18 15:30:03.106 RLock: 1
+2026-12-18 15:30:03.106 RLock: 3
+2026-12-18 15:30:04.108 Lock: 2
+2026-12-18 15:30:05.110 Lock: 3
+2026-12-18 15:30:06.112 Lock: 4
 ```
 
-这里使用 `glog` 打印的目的，是可以方便地看到打印输出的时间。可以看到，在第3秒的时候，读锁抢占到了机会，由于 `gmutex.Mutex` 对象支持并发读但不支持并发写，因此读锁抢占后迅速执行完毕；而写锁依旧保持每秒打印一条日志继续执行。
+使用 `glog` 打印可以清晰看到每条输出的时间戳：当读锁抢占到执行机会时，由于 `gmutex.RWMutex` 支持并发读而不支持并发写，多个读协程会在同一时刻并发执行；而写锁则严格互斥，每秒仅执行一个。
 
-### 示例2， `*Func` 使用
+### 示例 2：`gmutex.Mutex` 与 `*Func` 作用域锁
 
 ```go
 package main
 
 import (
-    "time"
+	"sync"
+	"time"
 
-    "github.com/gogf/gf/v2/os/glog"
-
-    "github.com/gogf/gf/v2/os/gmutex"
+	"github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/os/glog"
+	"github.com/gogf/gf/v2/os/gmutex"
 )
 
 func main() {
-    mu := gmutex.New()
-    go mu.LockFunc(func() {
-        glog.Println("lock func1")
-        time.Sleep(1 * time.Second)
-    })
-    time.Sleep(time.Millisecond)
-    go mu.LockFunc(func() {
-        glog.Println("lock func2")
-    })
-    time.Sleep(2 * time.Second)
+	var (
+		ctx = gctx.New()
+		mu  gmutex.Mutex
+		wg  sync.WaitGroup
+	)
+	wg.Add(2)
+	go func() {
+		defer wg.Done()
+		mu.LockFunc(func() {
+			glog.Print(ctx, "lock func1")
+			time.Sleep(time.Second)
+		})
+	}()
+	time.Sleep(10 * time.Millisecond)
+	go func() {
+		defer wg.Done()
+		mu.LockFunc(func() {
+			glog.Print(ctx, "lock func2")
+		})
+	}()
+	wg.Wait()
+}
+```
+
+执行后，终端输出类似如下：
+
+```text
+2026-12-18 15:31:10.381 lock func1
+2026-12-18 15:31:11.383 lock func2
+```
+
+### 示例 3：`TryLockFunc` 非阻塞尝试加锁
+
+```go
+package main
+
+import (
+	"fmt"
+	"sync"
+	"time"
+
+	"github.com/gogf/gf/v2/os/gmutex"
+)
+
+func main() {
+	var (
+		mu gmutex.Mutex
+		wg sync.WaitGroup
+	)
+	wg.Add(2)
+	go func() {
+		defer wg.Done()
+		mu.LockFunc(func() {
+			fmt.Println("goroutine 1 acquired lock")
+			time.Sleep(200 * time.Millisecond)
+		})
+	}()
+	time.Sleep(20 * time.Millisecond)
+	go func() {
+		defer wg.Done()
+		ok := mu.TryLockFunc(func() {
+			fmt.Println("goroutine 2 acquired lock")
+		})
+		fmt.Println("goroutine 2 TryLockFunc:", ok)
+	}()
+	wg.Wait()
 }
 ```
 
 执行后，终端输出：
 
-```html
-2019-07-13 16:28:10.381 lock func1
-2019-07-13 16:28:11.385 lock func2
+```text
+goroutine 1 acquired lock
+goroutine 2 TryLockFunc: false
 ```
-
-可以看到，使用 `*Func` 方法实现特定作用域的锁控制非常方便。

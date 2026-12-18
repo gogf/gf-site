@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-IGNORE_FILES="来杯咖啡.md"
+IGNORE_FILES=""
 EN_DIR="i18n/en/docusaurus-plugin-content-docs/current"
 
 # Convert IGNORE_FILES to array

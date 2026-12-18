@@ -4,7 +4,7 @@ title: '元数据-gmeta'
 sidebar_position: 2
 hide_title: true
 keywords: [GoFrame, GoFrame框架, gmeta, gmeta.Meta, g.Meta, 元数据, 结构体元数据, 结构体标签, Struct Tag, 动态获取, gmeta.Data, gmeta.Get, gvar.Var, gtag占位符, ORM元数据, 实用工具]
-description: '详细介绍GoFrame框架实用工具中的元数据组件util/gmeta，说明如何通过嵌入gmeta.Meta（别名g.Meta）为自定义结构体附加元数据标签并在运行时动态获取。涵盖type Meta struct{}定义、gmeta.Data(object any) map[string]string与gmeta.Get(object any, key string) *gvar.Var的准确签名、返回值边界行为、JSON与Map序列化无侵入特性及可编译示例。'
+description: '详细介绍GoFrame框架实用工具中的元数据组件util/gmeta，说明如何通过嵌入gmeta.Meta（常用别名为g.Meta）为自定义结构体附加元数据标签并在程序运行时动态获取这些标签内容。文章全面涵盖空结构体定义、Data与Get方法的准确签名与返回值边界说明、非结构体与未嵌入元数据的返回值区别、标签占位符展开机制、序列化无侵入特性以及可直接编译运行的完整代码示例。'
 ---
 
 ## 基本介绍

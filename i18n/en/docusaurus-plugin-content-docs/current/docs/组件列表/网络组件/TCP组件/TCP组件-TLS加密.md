@@ -3,150 +3,195 @@ slug: '/docs/components/network-gtcp-tls'
 title: 'TCP - TLS'
 sidebar_position: 2
 hide_title: true
-keywords: [GoFrame, GoFrame Framework, gtcp, TLS Encryption, Network Communication, Go Language, Server, Client, Secure Communication, Network Security]
-description: "Using GoFrame framework's gtcp module to implement TLS encrypted communication in environments with high security requirements. Through provided sample code, we explain how to create TLS servers and clients, how to use certificates for encrypted data transmission, and how to handle potential certificate expiration issues. This is crucial for developers who need to securely transmit data."
+keywords: [GoFrame,GoFrame Framework,gtcp,TLS Encryption,Secure Communication,Network Communication,NewServerTLS,NewServerKeyCrt,NewConnTLS,NewConnKeyCrt,LoadKeyCrt,InsecureSkipVerify,TCP Server,TCP Client,TLS Certificate]
+description: "Detailed guide on implementing secure TLS encrypted network communication with the gtcp module in GoFrame. Explains server and client creation APIs using certificate and key files, proper error handling for NewServerKeyCrt and context-aware logging, plus complete compilable examples including skipping certificate verification for testing."
 ---
 
-The `gtcp` module supports `TLS` encrypted communication servers and clients, which are essential in scenarios with high security demands. A `TLS` server can be created using either the `NewServerTLS` or `NewServerKeyCrt` methods. A `TLS` client can be created using either the `NewConnKeyCrt` or `NewConnTLS` methods.
+## Introduction
 
-Examples:
+The `gtcp` module supports `TLS` encrypted communication for both servers and clients, which is essential in scenarios with strict security requirements:
 
-[https://github.com/gogf/gf/tree/master/.example/net/gtcp/tls](https://github.com/gogf/gf/tree/master/.example/net/gtcp/tls)
+- `TLS` Server Creation: use `NewServerTLS` or `NewServerKeyCrt` (note that `NewServerKeyCrt` returns `(*Server, error)`, so check the error before starting the server);
+- `TLS` Client Creation: use `NewConnTLS` or `NewConnKeyCrt`;
+- Certificate Loading: use `LoadKeyCrt` to load a `*tls.Config` object from certificate and key files.
+
+## Usage Examples
+
+### Basic TLS Encrypted Communication
+
+Before running the following example, prepare your certificate file `server.crt` and private key file `server.key` in the working directory (you can generate a self-signed test certificate with `openssl`, or use valid CA-signed files):
 
 ```go
 package main
 
 import (
-    "fmt"
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/gtcp"
-    "github.com/gogf/gf/v2/util/gconv"
-    "time"
+	"fmt"
+	"time"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/gtcp"
+	"github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/util/gconv"
 )
 
 func main() {
-    address := "127.0.0.1:8999"
-    crtFile := "server.crt"
-    keyFile := "server.key"
-    // TLS Server
-    go gtcp.NewServerKeyCrt(address, crtFile, keyFile, func(conn *gtcp.Conn) {
-        defer conn.Close()
-        for {
-            data, err := conn.Recv(-1)
-            if len(data) > 0 {
-                fmt.Println(string(data))
-            }
-            if err != nil {
-                // if client closes, err will be: EOF
-                g.Log().Error(err)
-                break
-            }
-        }
-    }).Run()
+	var (
+		ctx     = gctx.New()
+		address = "127.0.0.1:8999"
+		crtFile = "server.crt"
+		keyFile = "server.key"
+	)
 
-    time.Sleep(time.Second)
+	// TLS Server
+	s, err := gtcp.NewServerKeyCrt(address, crtFile, keyFile, func(conn *gtcp.Conn) {
+		defer conn.Close()
+		for {
+			data, err := conn.Recv(-1)
+			if len(data) > 0 {
+				fmt.Println(string(data))
+			}
+			if err != nil {
+				// If client closes the connection, err will be io.EOF
+				g.Log().Error(ctx, err)
+				break
+			}
+		}
+	})
+	if err != nil {
+		panic(err)
+	}
+	go func() {
+		if err := s.Run(); err != nil {
+			g.Log().Error(ctx, err)
+		}
+	}()
 
-    // Client
-    conn, err := gtcp.NewConnKeyCrt(address, crtFile, keyFile)
-    if err != nil {
-        panic(err)
-    }
-    defer conn.Close()
-    for i := 0; i < 10; i++ {
-        if err := conn.Send([]byte(gconv.String(i))); err != nil {
-            g.Log().Error(err)
-        }
-        time.Sleep(time.Second)
-        if i == 5 {
-            conn.Close()
-            break
-        }
-    }
+	time.Sleep(time.Second)
 
-    // exit after 5 seconds
-    time.Sleep(5 * time.Second)
+	// TLS Client
+	conn, err := gtcp.NewConnKeyCrt(address, crtFile, keyFile)
+	if err != nil {
+		panic(err)
+	}
+	defer conn.Close()
+	for i := 0; i < 10; i++ {
+		if err := conn.Send([]byte(gconv.String(i))); err != nil {
+			g.Log().Error(ctx, err)
+		}
+		time.Sleep(time.Second)
+		if i == 5 {
+			conn.Close()
+			break
+		}
+	}
+
+	// Exit after 5 seconds
+	time.Sleep(5 * time.Second)
 }
 ```
 
-After execution, you may see an error reported when the client is running:
+### Skipping Client Certificate Verification (Testing Only)
 
-```
+If you use a self-signed or expired certificate, running the example above may cause the client to fail certificate verification with an error such as:
+
+```text
 panic: x509: certificate has expired or is not yet valid
 ```
 
-This is because our certificate was manually created and has expired. For demonstration purposes, we ignored the client's verification of the certificate in the client code.
+For local testing and demonstration purposes, you can load `*tls.Config` via `gtcp.LoadKeyCrt`, set `tlsConfig.InsecureSkipVerify = true`, and connect using `gtcp.NewConnTLS`:
+
+:::warning
+Setting `InsecureSkipVerify = true` skips server certificate verification. Use it only in local development or testing environments; always use valid trusted certificates in production.
+:::
 
 ```go
 package main
 
 import (
-    "fmt"
-    "github.com/gogf/gf/v2/net/gtcp"
-    "github.com/gogf/gf/v2/util/gconv"
-    "time"
+	"fmt"
+	"time"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/gtcp"
+	"github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/util/gconv"
 )
 
 func main() {
-    address := "127.0.0.1:8999"
-    crtFile := "server.crt"
-    keyFile := "server.key"
-    // TLS Server
-    go gtcp.NewServerKeyCrt(address, crtFile, keyFile, func(conn *gtcp.Conn) {
-        defer conn.Close()
-        for {
-            data, err := conn.Recv(-1)
-            if len(data) > 0 {
-                fmt.Println(string(data))
-            }
-            if err != nil {
-                // if client closes, err will be: EOF
-                g.Log().Error(err)
-                break
-            }
-        }
-    }).Run()
+	var (
+		ctx     = gctx.New()
+		address = "127.0.0.1:8999"
+		crtFile = "server.crt"
+		keyFile = "server.key"
+	)
 
-    time.Sleep(time.Second)
+	// TLS Server
+	s, err := gtcp.NewServerKeyCrt(address, crtFile, keyFile, func(conn *gtcp.Conn) {
+		defer conn.Close()
+		for {
+			data, err := conn.Recv(-1)
+			if len(data) > 0 {
+				fmt.Println(string(data))
+			}
+			if err != nil {
+				// If client closes the connection, err will be io.EOF
+				g.Log().Error(ctx, err)
+				break
+			}
+		}
+	})
+	if err != nil {
+		panic(err)
+	}
+	go func() {
+		if err := s.Run(); err != nil {
+			g.Log().Error(ctx, err)
+		}
+	}()
 
-    // Client
-    tlsConfig, err := gtcp.LoadKeyCrt(crtFile, keyFile)
-    if err != nil {
-        panic(err)
-    }
-    tlsConfig.InsecureSkipVerify = true
+	time.Sleep(time.Second)
 
-    conn, err := gtcp.NewConnTLS(address, tlsConfig)
-    if err != nil {
-        panic(err)
-    }
-    defer conn.Close()
-    for i := 0; i < 10; i++ {
-        if err := conn.Send([]byte(gconv.String(i))); err != nil {
-            g.Log().Error(err)
-        }
-        time.Sleep(time.Second)
-        if i == 5 {
-            conn.Close()
-            break
-        }
-    }
+	// TLS Client
+	tlsConfig, err := gtcp.LoadKeyCrt(crtFile, keyFile)
+	if err != nil {
+		panic(err)
+	}
+	tlsConfig.InsecureSkipVerify = true
 
-    // exit after 5 seconds
-    time.Sleep(5 * time.Second)
+	conn, err := gtcp.NewConnTLS(address, tlsConfig)
+	if err != nil {
+		panic(err)
+	}
+	defer conn.Close()
+	for i := 0; i < 10; i++ {
+		if err := conn.Send([]byte(gconv.String(i))); err != nil {
+			g.Log().Error(ctx, err)
+		}
+		time.Sleep(time.Second)
+		if i == 5 {
+			conn.Close()
+			break
+		}
+	}
+
+	// Exit after 5 seconds
+	time.Sleep(5 * time.Second)
 }
 ```
 
-Upon execution, the terminal output is:
+After execution, the terminal output looks similar to:
 
-```0
+```text
+0
 1
 2
 3
 4
 5
-2019-06-05 00:13:12.488 [ERRO] EOF
+2026-12-18 00:13:12.488 [ERRO] {189cwi9mo40cfp73guzhugo100tnuedg} EOF
 Stack:
-1. /Users/john/Workspace/Go/GOPATH/src/github.com/gogf/gf/v2/geg/net/gtcp/tls/gtcp_server_client.go:25
+1. main.main.func1
+    /path/to/main.go:30
 ```
 
-Here, the client closes the connection after `5` seconds, resulting in the server receiving an `EOF` error when receiving data. In practice, this kind of error can be ignored; the server can simply close the client's connection upon encountering this error.
+Here, the client closes the connection after sending the `5`th message, so the server receives an `EOF` error when reading data. In production code, `io.EOF` typically indicates a normal client disconnect; the server can simply break out of the loop and close the connection without logging an error.

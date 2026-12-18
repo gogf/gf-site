@@ -3,7 +3,7 @@ slug: '/docs/core/gvalid-parameter-type-map'
 title: 'Data Type - Map'
 hide_title: true
 keywords: [GoFrame, Data Validation, Map Validation, Parameter Validation, GoFrame Framework, Validation Rules, Input Validation, Data Integrity, Golang, Development Framework]
-description: "Data validation using the GoFrame framework, particularly for Map type data validation methods. With the GoFrame framework, developers can easily implement input data validation to ensure data validity and integrity. The page details the steps for using validation rules to enhance the security and reliability of applications."
+description: 'Overview of Map data validation in the GoFrame gvalid component. Serves as a documentation hub guiding developers through basic Map validation usage and validation ordering, helping ensure the validity and integrity of Map input data while improving application security and reliability.'
 ---
 
 import DocCardList from '@theme/DocCardList';

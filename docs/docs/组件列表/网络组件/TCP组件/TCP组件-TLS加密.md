@@ -3,150 +3,195 @@ slug: '/docs/components/network-gtcp-tls'
 title: 'TCP组件-TLS加密'
 sidebar_position: 2
 hide_title: true
-keywords: [GoFrame,GoFrame框架,gtcp,TLS加密,网络通信,Go语言,服务器,客户端,安全通信,网络安全]
-description: '使用GoFrame框架的gtcp模块在安全性要求较高的环境中实现TLS加密通信。通过提供的示例代码，我们讲解了如何创建TLS服务端和客户端，如何使用证书进行数据加密传输，以及如何处理可能出现的证书过期问题。这对于需要安全传输数据的开发者来说至关重要。'
+keywords: [GoFrame,GoFrame框架,gtcp,TLS加密,安全通信,网络通信,NewServerTLS,NewServerKeyCrt,NewConnTLS,NewConnKeyCrt,LoadKeyCrt,InsecureSkipVerify,TCP服务器,TCP客户端,TLS证书]
+description: '详细介绍如何在 GoFrame 框架中使用 gtcp 模块实现安全可靠的 TLS 加密网络通信。本文讲解了通过证书与私钥文件创建加密服务端和客户端的核心接口、正确处理服务端创建返回错误与上下文日志打印的规范写法，并结合完整可编译示例演示自签名或过期证书场景下跳过校验的调试方法。'
 ---
 
-`gtcp` 模块支持 `TLS` 加密通信服务端及客户端，在对安全要求比较高的场景中非常必要。 `TLS` 服务端创建可以通过 `NewServerTLS` 或者 `NewServerKeyCrt` 方法实现。 `TLS` 客户端创建可以通过 `NewConnKeyCrt` 或者 `NewConnTLS` 方法实现。
+## 基本介绍
 
-使用示例：
+`gtcp` 模块支持 `TLS` 加密通信服务端及客户端，在对数据安全性要求较高的场景中非常必要：
 
-[https://github.com/gogf/gf/tree/master/.example/net/gtcp/tls](https://github.com/gogf/gf/tree/master/.example/net/gtcp/tls)
+- `TLS` 服务端创建：可通过 `NewServerTLS` 或 `NewServerKeyCrt` 方法实现（注意 `NewServerKeyCrt` 返回 `(*Server, error)`，需先检查错误再启动服务）；
+- `TLS` 客户端创建：可通过 `NewConnTLS` 或 `NewConnKeyCrt` 方法实现；
+- 证书加载：可通过 `LoadKeyCrt` 方法从证书文件与私钥文件加载并生成 `*tls.Config` 配置对象。
+
+## 使用示例
+
+### 基础 TLS 加密通信
+
+运行以下示例前，请在当前目录准备好对应的证书文件 `server.crt` 和私钥文件 `server.key`（可使用 `openssl` 生成测试用的自签名证书，或替换为正式签发的证书路径）：
 
 ```go
 package main
 
 import (
-    "fmt"
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/gtcp"
-    "github.com/gogf/gf/v2/util/gconv"
-    "time"
+	"fmt"
+	"time"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/gtcp"
+	"github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/util/gconv"
 )
 
 func main() {
-    address := "127.0.0.1:8999"
-    crtFile := "server.crt"
-    keyFile := "server.key"
-    // TLS Server
-    go gtcp.NewServerKeyCrt(address, crtFile, keyFile, func(conn *gtcp.Conn) {
-        defer conn.Close()
-        for {
-            data, err := conn.Recv(-1)
-            if len(data) > 0 {
-                fmt.Println(string(data))
-            }
-            if err != nil {
-                // if client closes, err will be: EOF
-                g.Log().Error(err)
-                break
-            }
-        }
-    }).Run()
+	var (
+		ctx     = gctx.New()
+		address = "127.0.0.1:8999"
+		crtFile = "server.crt"
+		keyFile = "server.key"
+	)
 
-    time.Sleep(time.Second)
+	// TLS Server
+	s, err := gtcp.NewServerKeyCrt(address, crtFile, keyFile, func(conn *gtcp.Conn) {
+		defer conn.Close()
+		for {
+			data, err := conn.Recv(-1)
+			if len(data) > 0 {
+				fmt.Println(string(data))
+			}
+			if err != nil {
+				// 客户端关闭连接时，err 为 io.EOF
+				g.Log().Error(ctx, err)
+				break
+			}
+		}
+	})
+	if err != nil {
+		panic(err)
+	}
+	go func() {
+		if err := s.Run(); err != nil {
+			g.Log().Error(ctx, err)
+		}
+	}()
 
-    // Client
-    conn, err := gtcp.NewConnKeyCrt(address, crtFile, keyFile)
-    if err != nil {
-        panic(err)
-    }
-    defer conn.Close()
-    for i := 0; i < 10; i++ {
-        if err := conn.Send([]byte(gconv.String(i))); err != nil {
-            g.Log().Error(err)
-        }
-        time.Sleep(time.Second)
-        if i == 5 {
-            conn.Close()
-            break
-        }
-    }
+	time.Sleep(time.Second)
 
-    // exit after 5 seconds
-    time.Sleep(5 * time.Second)
+	// TLS Client
+	conn, err := gtcp.NewConnKeyCrt(address, crtFile, keyFile)
+	if err != nil {
+		panic(err)
+	}
+	defer conn.Close()
+	for i := 0; i < 10; i++ {
+		if err := conn.Send([]byte(gconv.String(i))); err != nil {
+			g.Log().Error(ctx, err)
+		}
+		time.Sleep(time.Second)
+		if i == 5 {
+			conn.Close()
+			break
+		}
+	}
+
+	// 等待 5 秒后退出
+	time.Sleep(5 * time.Second)
 }
 ```
 
-执行后，可以看到客户端执行时报错：
+### 跳过客户端证书校验（测试环境）
 
-```
+如果使用的是手动签发的自签名证书或已过期证书，执行上述示例时客户端可能会报证书校验错误，例如：
+
+```text
 panic: x509: certificate has expired or is not yet valid
 ```
 
-那是因为我们的证书是手动创建的，并且已经过期了，为了演示方便，我们在客户端代码中去掉客户端对证书的校验。
+为了便于在本地测试环境中调试，可以先通过 `gtcp.LoadKeyCrt` 加载 `*tls.Config`，将 `tlsConfig.InsecureSkipVerify` 设置为 `true` 后，再使用 `gtcp.NewConnTLS` 建立连接：
+
+:::warning
+`InsecureSkipVerify = true` 会跳过服务端证书合法性校验，仅建议在本地开发或测试环境中使用，生产环境请务必配置受信任的正式证书。
+:::
 
 ```go
 package main
 
 import (
-    "fmt"
-    "github.com/gogf/gf/v2/net/gtcp"
-    "github.com/gogf/gf/v2/util/gconv"
-    "time"
+	"fmt"
+	"time"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/gtcp"
+	"github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/util/gconv"
 )
 
 func main() {
-    address := "127.0.0.1:8999"
-    crtFile := "server.crt"
-    keyFile := "server.key"
-    // TLS Server
-    go gtcp.NewServerKeyCrt(address, crtFile, keyFile, func(conn *gtcp.Conn) {
-        defer conn.Close()
-        for {
-            data, err := conn.Recv(-1)
-            if len(data) > 0 {
-                fmt.Println(string(data))
-            }
-            if err != nil {
-                // if client closes, err will be: EOF
-                g.Log().Error(err)
-                break
-            }
-        }
-    }).Run()
+	var (
+		ctx     = gctx.New()
+		address = "127.0.0.1:8999"
+		crtFile = "server.crt"
+		keyFile = "server.key"
+	)
 
-    time.Sleep(time.Second)
+	// TLS Server
+	s, err := gtcp.NewServerKeyCrt(address, crtFile, keyFile, func(conn *gtcp.Conn) {
+		defer conn.Close()
+		for {
+			data, err := conn.Recv(-1)
+			if len(data) > 0 {
+				fmt.Println(string(data))
+			}
+			if err != nil {
+				// 客户端关闭连接时，err 为 io.EOF
+				g.Log().Error(ctx, err)
+				break
+			}
+		}
+	})
+	if err != nil {
+		panic(err)
+	}
+	go func() {
+		if err := s.Run(); err != nil {
+			g.Log().Error(ctx, err)
+		}
+	}()
 
-    // Client
-    tlsConfig, err := gtcp.LoadKeyCrt(crtFile, keyFile)
-    if err != nil {
-        panic(err)
-    }
-    tlsConfig.InsecureSkipVerify = true
+	time.Sleep(time.Second)
 
-    conn, err := gtcp.NewConnTLS(address, tlsConfig)
-    if err != nil {
-        panic(err)
-    }
-    defer conn.Close()
-    for i := 0; i < 10; i++ {
-        if err := conn.Send([]byte(gconv.String(i))); err != nil {
-            g.Log().Error(err)
-        }
-        time.Sleep(time.Second)
-        if i == 5 {
-            conn.Close()
-            break
-        }
-    }
+	// TLS Client
+	tlsConfig, err := gtcp.LoadKeyCrt(crtFile, keyFile)
+	if err != nil {
+		panic(err)
+	}
+	tlsConfig.InsecureSkipVerify = true
 
-    // exit after 5 seconds
-    time.Sleep(5 * time.Second)
+	conn, err := gtcp.NewConnTLS(address, tlsConfig)
+	if err != nil {
+		panic(err)
+	}
+	defer conn.Close()
+	for i := 0; i < 10; i++ {
+		if err := conn.Send([]byte(gconv.String(i))); err != nil {
+			g.Log().Error(ctx, err)
+		}
+		time.Sleep(time.Second)
+		if i == 5 {
+			conn.Close()
+			break
+		}
+	}
+
+	// 等待 5 秒后退出
+	time.Sleep(5 * time.Second)
 }
 ```
 
-执行后，终端输出结果为：
+执行后，终端输出结果类似如下：
 
-```0
+```text
+0
 1
 2
 3
 4
 5
-2019-06-05 00:13:12.488 [ERRO] EOF
+2026-12-18 00:13:12.488 [ERRO] {189cwi9mo40cfp73guzhugo100tnuedg} EOF
 Stack:
-1. /Users/john/Workspace/Go/GOPATH/src/github.com/gogf/gf/v2/geg/net/gtcp/tls/gtcp_server_client.go:25
+1. main.main.func1
+    /path/to/main.go:30
 ```
 
-其中客户端在 `5` 秒后关闭了连接，因此服务端在接收数据时获取到了一个 `EOF` 错误，这种错误在正式使用中我们直接忽略，报错时服务端直接关闭客户端连接即可。
+其中客户端在发送第 `5` 条消息后主动关闭了连接，因此服务端在接收数据时获取到了一个 `EOF` 错误。在正式业务中遇到 `io.EOF` 时通常属于正常断开，服务端直接跳出循环并关闭客户端连接即可，无需作为错误日志告警。

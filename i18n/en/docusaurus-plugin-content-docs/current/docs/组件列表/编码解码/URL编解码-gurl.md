@@ -3,11 +3,13 @@ slug: '/docs/components/encoding-gurl'
 title: 'URL'
 sidebar_position: 5
 hide_title: true
-keywords: [GoFrame,GoFrame Framework,URL Encoding and Decoding,gurl,URL Parameter Construction,URL Parameter Encoding,URL Parameter Decoding,URL Parsing,Encoding and Decoding,Go Language]
-description: "Perform URL encoding and decoding using the gurl package in the GoFrame framework, including how to construct URL parameters, encode and decode URL parameters, and parse URLs to obtain their different components. These features are very useful for network programming and data transmission in the Go language, suitable for developers with similar needs to reference."
+keywords: [GoFrame, GoFrame framework, gurl, URL encoding, URL decoding, Encode, Decode, RawEncode, RawDecode, BuildQuery, ParseURL, RFC 3986, query string, URL parsing, codec, Go]
+description: "Complete guide to the encoding/gurl package in GoFrame for URL query encoding and decoding, RFC 3986 raw encoding and decoding, query string construction, and URL component parsing. Covers all six exported functions (Encode, Decode, RawEncode, RawDecode, BuildQuery, ParseURL), highlights the differences in space and plus-sign handling, and provides runnable examples."
 ---
 
-`URL` encoding and decoding.
+## Introduction
+
+The `gurl` component wraps Go's standard `net/url` package to provide convenient APIs for URL encoding and decoding, RFC 3986 raw encoding and decoding, query string construction, and bitmask-based URL component parsing.
 
 **Usage**:
 
@@ -19,114 +21,211 @@ import "github.com/gogf/gf/v2/encoding/gurl"
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gurl](https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gurl)
 
-## `URL` Parameter Construction
+## API Reference
 
-```go
-package main
-
-import (
-    "fmt"
-    "github.com/gogf/gf/v2/encoding/gurl"
-    "net/url"
-)
-
-func main() {
-    // Construct URL parameters
-    values := url.Values{}
-    values.Add("name", "gopher")
-    values.Add("limit", "20")
-    values.Add("page", "7")
-
-    // Generate URL encoded query string limit=20&name=gopher&page=7
-    urlStr := gurl.BuildQuery(values)
-    fmt.Println(urlStr)
-}
-```
-
-After execution, the output will be:
-
-```
-limit=20&name=gopher&page=7
-```
-
-## `URL` Parameter Encoding and Decoding
-
-```go
-package main
-
-import (
-    "fmt"
-    "github.com/gogf/gf/v2/encoding/gurl"
-    "log"
-)
-
-func main() {
-    // Encode string for safe placement in URL queries.
-    encodeStr := gurl.Encode("limit=20&name=gopher&page=7")
-    fmt.Println(encodeStr)
-
-    // Perform URL decoding
-    decodeStr, err := gurl.Decode("limit%3D20%26name%3Dgopher%26page%3D7")
-    if err != nil {
-        log.Fatal(err)
-    }
-    fmt.Println(decodeStr)
-}
-```
-
-After execution, the output will be:
-
-```
-limit%3D20%26name%3Dgopher%26page%3D7
-limit=20&name=gopher&page=7
-```
-
-## Parsing `URL`
-
-`component` parameter value options:
-
-| Parameter Value | Description |
+| Signature | Description |
 | --- | --- |
-| -1 | all |
-| 1 | scheme |
-| 2 | host |
-| 4 | port |
-| 8 | user |
-| 16 | pass |
-| 32 | path |
-| 64 | query |
-| 128 | fragment |
+| `Encode(str string) string` | Escapes a string for safe placement in a URL query (wraps `url.QueryEscape`), encoding spaces as `+`. |
+| `Decode(str string) (string, error)` | Inverse of `Encode` (wraps `url.QueryUnescape`), decoding `%XX` sequences and converting `+` to a space. Returns an error if any `%` is not followed by two hexadecimal digits. |
+| `RawEncode(str string) string` | Encodes a string according to `RFC 3986` (similar to PHP's `rawurlencode`), encoding spaces as `%20` instead of `+`. |
+| `RawDecode(str string) (string, error)` | Inverse of `RawEncode` (wraps `url.PathUnescape`, similar to PHP's `rawurldecode`), decoding `%XX` sequences while preserving literal `+` characters. |
+| `BuildQuery(queryData url.Values) string` | Generates a URL-encoded query string sorted alphabetically by key (wraps `queryData.Encode()`). |
+| `ParseURL(str string, component int) (map[string]string, error)` | Parses a URL and returns the components selected by the bitmask `component`. |
+
+## `Encode`/`Decode` vs. `RawEncode`/`RawDecode`
+
+The main difference between the two pairs lies in how spaces and `+` characters are handled:
+
+| Function | Underlying Implementation | Space Handling | Literal `+` Handling | Typical Use Cases |
+| --- | --- | --- | --- | --- |
+| `Encode` | `url.QueryEscape` | Encodes spaces as `+` | Encodes `+` as `%2B` | URL query parameters (`application/x-www-form-urlencoded`) |
+| `Decode` | `url.QueryUnescape` | Decodes both `+` and `%20` as spaces | Decodes `%2B` as `+` | Decoding query strings produced by `Encode` or HTML forms |
+| `RawEncode` | `url.QueryEscape` with `+` replaced by `%20` | Encodes spaces as `%20` | Encodes `+` as `%2B` | `RFC 3986` path segments, OAuth, and signature generation requiring `%20` |
+| `RawDecode` | `url.PathUnescape` | Decodes `%20` as spaces | Preserves literal `+`; decodes `%2B` as `+` | Decoding URL paths or strings encoded by `RawEncode` |
+
+:::note Behavior Fix in `v2.10.6`
+Starting from `v2.10.6`, `RawDecode` calls `url.PathUnescape` directly so literal `+` characters are preserved instead of being turned into spaces (for example, `gurl.RawDecode("a+b%20c%2Bd")` returns `"a+b c+d"`).
+:::
+
+## Examples
+
+### 1. Building a Query String (`BuildQuery`)
 
 ```go
 package main
 
 import (
-    "fmt"
-    "github.com/gogf/gf/v2/encoding/gurl"
-    "log"
+	"fmt"
+	"net/url"
+
+	"github.com/gogf/gf/v2/encoding/gurl"
 )
 
 func main() {
-    // Parse URL and return its components
-    data, err := gurl.ParseURL("http://127.0.0.1:8199/goods?limit=20&name=gopher&page=7", -1)
-    if err != nil {
-        log.Fatal(err)
-    }
-    fmt.Println(data)
-    fmt.Println(data["host"])
-    fmt.Println(data["query"])
-    fmt.Println(data["path"])
-    fmt.Println(data["scheme"])
-    fmt.Println(data["fragment"])
+	// Construct URL query parameters
+	values := url.Values{}
+	values.Add("name", "gopher")
+	values.Add("limit", "20")
+	values.Add("page", "7")
+
+	// Generate a URL-encoded query string sorted by key
+	urlStr := gurl.BuildQuery(values)
+	fmt.Println(urlStr)
 }
 ```
 
-After execution, the output will be:
+Output:
 
-```
-map[fragment: host:127.0.0.1 pass: path:/goods port:8199 query:limit=20&name=gopher&page=7 scheme:http user:]
-127.0.0.1
+```text
 limit=20&name=gopher&page=7
-/goods
-http
 ```
+
+### 2. Query Encoding and Decoding (`Encode` / `Decode`)
+
+```go
+package main
+
+import (
+	"fmt"
+	"log"
+
+	"github.com/gogf/gf/v2/encoding/gurl"
+)
+
+func main() {
+	raw := "https://golang.org/x/crypto?go-get=1 +"
+
+	// Escape string for safe placement in a URL query (space becomes "+")
+	encodeStr := gurl.Encode(raw)
+	fmt.Println("Encode:", encodeStr)
+
+	// Unescape query string (both "+" and "%20" decode to space)
+	decodeStr, err := gurl.Decode(encodeStr)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("Decode:", decodeStr)
+}
+```
+
+Output:
+
+```text
+Encode: https%3A%2F%2Fgolang.org%2Fx%2Fcrypto%3Fgo-get%3D1+%2B
+Decode: https://golang.org/x/crypto?go-get=1 +
+```
+
+### 3. `RFC 3986` Raw Encoding and Decoding (`RawEncode` / `RawDecode`)
+
+```go
+package main
+
+import (
+	"fmt"
+	"log"
+
+	"github.com/gogf/gf/v2/encoding/gurl"
+)
+
+func main() {
+	raw := "https://golang.org/x/crypto?go-get=1 +"
+
+	// Encode according to RFC 3986 (space becomes "%20", "+" becomes "%2B")
+	rawEncoded := gurl.RawEncode(raw)
+	fmt.Println("RawEncode:", rawEncoded)
+
+	// Decode RFC 3986 encoded string
+	rawDecoded, err := gurl.RawDecode(rawEncoded)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("RawDecode:", rawDecoded)
+
+	// RawDecode preserves literal "+" while decoding "%20" to space
+	keepPlus, err := gurl.RawDecode("a+b%20c%2Bd")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("Keep plus:", keepPlus)
+}
+```
+
+Output:
+
+```text
+RawEncode: https%3A%2F%2Fgolang.org%2Fx%2Fcrypto%3Fgo-get%3D1%20%2B
+RawDecode: https://golang.org/x/crypto?go-get=1 +
+Keep plus: a+b c+d
+```
+
+### 4. Parsing URL Components (`ParseURL`)
+
+The `component` parameter accepts a single flag or a bitwise OR (`|`) combination of flags. Pass `-1` to return all components:
+
+| Value | Map Key | Description |
+| --- | --- | --- |
+| `-1` | All keys | Returns all 8 components listed below |
+| `1` | `scheme` | URL scheme (e.g., `http`, `https`) |
+| `2` | `host` | Hostname without port |
+| `4` | `port` | Port number |
+| `8` | `user` | Username |
+| `16` | `pass` | Password |
+| `32` | `path` | Path |
+| `64` | `query` | Raw query string (without `?`) |
+| `128` | `fragment` | Fragment identifier (without `#`) |
+
+```go
+package main
+
+import (
+	"fmt"
+	"log"
+
+	"github.com/gogf/gf/v2/encoding/gurl"
+)
+
+func main() {
+	rawURL := "http://username:password@127.0.0.1:8199/goods?limit=20&name=gopher#top"
+
+	// Parse all components
+	data, err := gurl.ParseURL(rawURL, -1)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("scheme:", data["scheme"])
+	fmt.Println("user:", data["user"])
+	fmt.Println("pass:", data["pass"])
+	fmt.Println("host:", data["host"])
+	fmt.Println("port:", data["port"])
+	fmt.Println("path:", data["path"])
+	fmt.Println("query:", data["query"])
+	fmt.Println("fragment:", data["fragment"])
+
+	// Combine flags with bitwise OR to extract host(2), port(4), and path(32) only
+	part, err := gurl.ParseURL(rawURL, 2|4|32)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("partial:", part)
+}
+```
+
+Output:
+
+```text
+scheme: http
+user: username
+pass: password
+host: 127.0.0.1
+port: 8199
+path: /goods
+query: limit=20&name=gopher
+fragment: top
+partial: map[host:127.0.0.1 path:/goods port:8199]
+```
+
+## Related Components
+
+- [HTML](./HTML编解码-ghtml.md)
+- [BASE64](./BASE64编解码-gbase64.md)
+- [Charset Conversion](./字符集转换-gcharset.md)

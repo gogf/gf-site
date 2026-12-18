@@ -1,6 +1,6 @@
 ---
 slug: '/articles/framework-comparison-goframe-beego-iris-gin'
-title: 'Golang Framework Comparison: GoFrame, Beego, Iris and Gin'
+title: 'Golang Framework Comparison: GoFrame, Beego, Iris, and Gin'
 sidebar_position: 0
 hide_title: true
 keywords:
@@ -9,131 +9,133 @@ keywords:
     Beego,
     Iris,
     Gin,
-    Framework Comparison,
-    Go Web Framework,
-    Web Development,
-    Performance Comparison,
+    Golang Framework Comparison,
+    Web Framework,
+    Framework Selection,
+    Technology Selection,
+    Modular Design,
+    Engineering,
+    Ease of Use,
+    Framework Performance,
+    Development Efficiency,
   ]
-description: 'A comprehensive comparison of popular Golang frameworks including GoFrame, Beego, Iris and Gin, analyzing their features, performance, and use cases'
+description: 'An in-depth comparison of the features, advantages, and practical experience of four major Golang Web frameworks—GoFrame, Beego, Iris, and Gin—analyzed across modular design, ease of use, documentation completeness, and engineering maturity to guide team technology selection, complete with real-world project experience and framework migration insights.'
 ---
 
 Migrated from the old official website community contribution article: https://wiki.goframe.org/pages/viewpage.action?pageId=3673375
 
-![Solve problems? Bring problems?](golang-framework-choose.jpeg)
-Solve problems? Bring problems?
-
-Due to work requirements, I have encountered many development frameworks over the years. While there are numerous Golang development frameworks, they are primarily Web "frameworks". The quotation marks are used here because most "frameworks", from their design and functional positioning, can at best be considered as components. When projects need to use them, developers often have to search for other components elsewhere or build their own. For Web development, these "frameworks" all have complete Web development capabilities with little difference, and they are all secondary encapsulations of the standard library net/http.Server. Due to the large number of frameworks available, I have selected only a few that I have previously evaluated for technical selection, am familiar with, and are currently popular and typical Golang "frameworks". I will make a simple horizontal comparison from the perspective of business project development frameworks, to provide a reference for everyone when selecting a project framework."
+Due to work requirements, I have used quite a few development frameworks over the years. While there are many Golang development frameworks, most of them are primarily Web "frameworks". I put "frameworks" in quotes here because, in terms of design and functional positioning, most of them are at best a single component—when building a real project, you still have to hunt down other components elsewhere or reinvent the wheel yourself. For Web development specifically, these "frameworks" all offer complete Web development capabilities with little difference, and all of them are wrappers built on top of the standard library `net/http.Server`. Since there are so many frameworks, I have selected only a few popular and representative Golang "frameworks" that I have previously evaluated for technology selection and am fairly familiar with, and made a straightforward horizontal comparison from the perspective of a development framework suited for business projects to serve as a reference when selecting a framework.
 
 ## Evaluation Criteria
 
 <table class="relative-table wrapped confluenceTable">
     <tbody>
         <tr>
-            <th class="confluenceTh">Criteria</th>
+            <th class="confluenceTh">Criterion</th>
             <th class="confluenceTh">Description</th>
         </tr>
         <tr>
             <td class="confluenceTd"><strong>Basic Introduction</strong></td>
-            <td class="confluenceTd">Information sourced from official websites.</td>
+            <td class="confluenceTd">Sourced from each framework's official website.</td>
         </tr>
         <tr>
             <td class="confluenceTd"><strong>Modular Design</strong></td>
-            <td class="confluenceTd">Support for modular plug-and-play design, low coupling between modules, and ability to use components independently.</td>
+            <td class="confluenceTd">Whether it supports a modular, pluggable, loosely coupled design, and whether individual components can be used independently.</td>
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>Module Completeness</strong></td>
-            <td colspan="1" class="confluenceTd">Richness of framework modules and their ability to cover common development needs.</td>
+            <td colspan="1" class="confluenceTd">Whether the framework provides a rich set of functional modules that cover common day-to-day development needs.</td>
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>Ease of Use</strong></td>
-            <td colspan="1" class="confluenceTd">Beyond basic usability, focuses on team's ability to adopt quickly and maintain with low cost in the long term.</td>
+            <td colspan="1" class="confluenceTd">Ease of use is not just about whether a framework feels convenient, but more importantly whether a team can adopt it quickly at low cost and maintain it at low cost over the long term.</td>
         </tr>
         <tr>
-            <td class="confluenceTd"><strong>Documentation Quality</strong></td>
-            <td class="confluenceTd">Reference materials including documentation, videos, examples, and case studies. Local language support is also considered.</td>
+            <td class="confluenceTd"><strong>Documentation Completeness</strong></td>
+            <td class="confluenceTd">Based on reference materials provided on the official website, including but not limited to documentation, videos, examples, and case studies. Native Chinese documentation support is also taken into account.</td>
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>Engineering Completeness</strong></td>
-            <td colspan="1" class="confluenceTd">Rapid project integration capability, project standards, design patterns, development toolchain, documentation quality, code readability, and maintainability.</td>
+            <td colspan="1" class="confluenceTd">Whether it enables rapid project onboarding, provides project conventions, design patterns, and a development toolchain, and whether its documentation is comprehensive, source code is readable, and long-term maintenance is straightforward.</td>
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>Development Mode</strong></td>
-            <td colspan="1" class="confluenceTd">Supported or officially recommended development patterns.</td>
+            <td colspan="1" class="confluenceTd">Development patterns supported or officially recommended by the framework.</td>
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>Engineering Standards</strong></td>
-            <td colspan="1" class="confluenceTd">Development standards including directory structure, design patterns, coding standards, and naming conventions.</td>
+            <td colspan="1" class="confluenceTd">Development standards for project adoption, such as directory structure, design standards, coding standards, and naming conventions.</td>
         </tr>
         <tr>
             <td class="confluenceTd"><strong>Community Activity</strong></td>
-            <td class="confluenceTd">Ease of communication with official team, speed of problem resolution, and bug fix response time.</td>
+            <td class="confluenceTd">Whether communication between maintainers and the community is convenient, whether questions are answered promptly, and whether bugs are handled quickly.</td>
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>Development Toolchain</strong></td>
-            <td colspan="1" class="confluenceTd">CLI development tools for project initialization, cross-compilation, code generation, swagger support, hot reloading, etc.</td>
+            <td colspan="1" class="confluenceTd">CLI development tools used during project development, such as project initialization, cross-compilation, code generation, Swagger, hot reload, and more.</td>
         </tr>
         <tr>
-            <td colspan="1" class="confluenceTd"><strong>Web: Performance Tests</strong></td>
+            <td colspan="1" class="confluenceTd"><strong>Web: Performance Benchmarks</strong></td>
             <td colspan="1" class="confluenceTd">
-                <p>Third-party benchmarks from <a class="external-link" href="https://github.com/the-benchmarker/web-frameworks"
+                <p>Based on third-party benchmarks at <a class="external-link" href="https://github.com/the-benchmarker/web-frameworks"
                         rel="nofollow">https://github.com/the-benchmarker/web-frameworks</a>.</p>
             </td>
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>Web: Route Conflict Handling</strong></td>
-            <td colspan="1" class="confluenceTd">Solutions for handling route registration conflicts, which are common in business projects.</td>
+            <td colspan="1" class="confluenceTd">Whether there is a solid solution for handling route registration conflicts, which are fairly common in business projects.</td>
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>Web: Domain Support</strong></td>
-            <td colspan="1" class="confluenceTd">Support for domain binding, including multiple domain capabilities.</td>
+            <td colspan="1" class="confluenceTd">Whether Web routing supports domain binding, including binding multiple domains.</td>
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>Web: File Service</strong></td>
-            <td colspan="1" class="confluenceTd">Static resource serving capabilities.</td>
+            <td colspan="1" class="confluenceTd">Whether the Web server provides static resource serving capabilities.</td>
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>Web: Graceful Restart/Shutdown</strong></td>
-            <td colspan="1" class="confluenceTd">Ability to restart without affecting ongoing requests and gracefully shut down by completing active requests while refusing new ones.</td>
+            <td colspan="1" class="confluenceTd">Whether the Web server can restart without disrupting in-flight requests, and shut down gracefully by waiting for active requests to complete while refusing new ones.</td>
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>ORM</strong></td>
-            <td colspan="1" class="confluenceTd">Built-in or third-party ORM support, which is crucial for business projects.</td>
+            <td colspan="1" class="confluenceTd">Whether the framework includes an ORM component (core to business projects), whether built in-house or integrated via third-party packages.</td>
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>Session</strong></td>
-            <td colspan="1" class="confluenceTd">Session management support, either general-purpose or web-specific.</td>
+            <td colspan="1" class="confluenceTd">Whether the framework provides a session management component, either general-purpose or specific to Web services.</td>
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>I18N Support</strong></td>
-            <td colspan="1" class="confluenceTd">Internationalization component support (common but non-core component).</td>
+            <td colspan="1" class="confluenceTd">Internationalization component support (commonly used, though non-core).</td>
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>Configuration Management</strong></td>
-            <td colspan="1" class="confluenceTd">Core framework capability for configuration management.</td>
+            <td colspan="1" class="confluenceTd">Configuration management is also an essential core component capability for a framework.</td>
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>Logging Component</strong></td>
-            <td colspan="1" class="confluenceTd">Core framework capability for logging.</td>
+            <td colspan="1" class="confluenceTd">A logging component is also an essential core component capability for a framework.</td>
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>Data Validation</strong></td>
-            <td colspan="1" class="confluenceTd">Core framework capability for data validation.</td>
+            <td colspan="1" class="confluenceTd">Data validation is also an essential core component capability for a framework.</td>
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>Cache Management</strong></td>
-            <td colspan="1" class="confluenceTd">Core framework capability for cache management, including memory and Redis support, either built-in or via third-party components.</td>
+            <td colspan="1" class="confluenceTd">Cache management is also an essential core component capability, whether in-memory or Redis, built in-house or integrated via third-party packages.</td>
         </tr>
         <tr>
-            <td colspan="1" class="confluenceTd"><strong>Resource Bundling</strong></td>
-            <td colspan="1" class="confluenceTd">Support for bundling static resources, configuration files, and other assets into the executable. Framework components automatically support resource discovery.</td>
+            <td colspan="1" class="confluenceTd"><strong>Resource Packaging</strong></td>
+            <td colspan="1" class="confluenceTd">Supports compiling dependent file resources such as static assets and configuration files into the binary executable, with automatic resource lookup across framework components.</td>
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>Distributed Tracing</strong></td>
-            <td colspan="1" class="confluenceTd">Framework capability for distributed tracing, essential for microservice architectures.</td>
+            <td colspan="1" class="confluenceTd">Whether the framework provides distributed tracing capabilities, which are indispensable in microservice architectures.</td>
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>Testing Framework</strong></td>
-            <td colspan="1" class="confluenceTd">Unit testing support and standards, whether using standard library or third-party testing frameworks.</td>
+            <td colspan="1" class="confluenceTd">Whether the framework supports unit test integration and provides unit testing conventions, whether using the standard library or a third-party testing framework.</td>
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>Key Advantages</strong></td>
@@ -141,17 +143,17 @@ Due to work requirements, I have encountered many development frameworks over th
         </tr>
         <tr>
             <td colspan="1" class="confluenceTd"><strong>Key Disadvantages</strong></td>
-            <td colspan="1" class="confluenceTd">Notable limitations or weaknesses.</td>
+            <td colspan="1" class="confluenceTd">Notable weaknesses or limitations of the framework.</td>
         </tr>
     </tbody>
 </table>
 
 ## Horizontal Comparison
 
-- For the comparison parameters below that involve scoring, the maximum score is based on a 10-point scale.
-- Items marked with "-" indicate that the feature is not supported or requires third-party plugin support.
-- For the features below, if official documentation is available, direct links will be provided. If documentation cannot be found but the author knows the feature exists, it will be briefly noted.
-- Different "frameworks" implement features differently, with significant variations in documentation, functionality, and usability. Readers can refer to the links for more details.
+- For comparison criteria below that involve scoring, scores are out of a maximum of 10.
+- Items marked with "-" indicate that the feature is not supported or requires a third-party plugin.
+- Where official documentation is available for a feature below, a direct link is provided; where documentation could not be found but the author knows the feature exists, it is briefly noted.
+- Different "frameworks" implement features differently and vary substantially in documentation, functionality, and ease of use. Readers are encouraged to follow the links to explore further.
 
 <table class="relative-table wrapped confluenceTable">
     <tbody>
@@ -163,7 +165,7 @@ Due to work requirements, I have encountered many development frameworks over th
             <th colspan="1" class="confluenceTh">Gin</th>
         </tr>
         <tr>
-            <td colspan="1" class="confluenceTd"><strong>Comparison Version</strong></td>
+            <td colspan="1" class="confluenceTd"><strong>Compared Version</strong></td>
             <td colspan="1" class="confluenceTd">v1.15.2</td>
             <td colspan="1" class="confluenceTd">v1.12.3</td>
             <td colspan="1" class="confluenceTd">v12.0.2</td>
@@ -171,8 +173,8 @@ Due to work requirements, I have encountered many development frameworks over th
         </tr>
         <tr>
             <td><strong>Project Type</strong></td>
-            <td class="confluenceTd">Open Source (China)</td>
-            <td class="confluenceTd">Open Source (China)</td>
+            <td class="confluenceTd">Open Source (Domestic / China)</td>
+            <td class="confluenceTd">Open Source (Domestic / China)</td>
             <td colspan="1" class="confluenceTd">Open Source (International)</td>
             <td colspan="1" class="confluenceTd">Open Source (International)</td>
         </tr>
@@ -194,14 +196,10 @@ Due to work requirements, I have encountered many development frameworks over th
             <td>
                 <p><strong>Basic Introduction</strong></p>
             </td>
-            <td colspan="1" class="confluenceTd">A comprehensive, easy-to-use, modular, high-quality, high-performance,
-                enterprise-level development framework.</td>
-            <td colspan="1" class="confluenceTd">The most user-friendly enterprise-level Go application development
-                framework.</td>
-            <td colspan="1" class="confluenceTd">The fastest growing Go Web framework. Provides complete MVC
-                functionality and is future-oriented.</td>
-            <td colspan="1" class="confluenceTd">An HTTP Web framework written in Go. It provides Martini-style APIs
-                with better performance.</td>
+            <td colspan="1" class="confluenceTd">An engineering-complete, easy-to-use, modular, high-quality, high-performance, enterprise-grade development framework.</td>
+            <td colspan="1" class="confluenceTd">The easiest-to-use enterprise-grade Go application development framework.</td>
+            <td colspan="1" class="confluenceTd">The fastest-growing Go Web framework, providing complete MVC functionality and built for the future.</td>
+            <td colspan="1" class="confluenceTd">An HTTP Web framework written in Go, offering a Martini-like API with much better performance.</td>
         </tr>
         <tr>
             <td><strong>Project URL</strong></td>
@@ -276,9 +274,9 @@ Due to work requirements, I have encountered many development frameworks over th
         <tr>
             <td><strong>Development Mode</strong></td>
             <td colspan="1" class="confluenceTd"><a class="external-link"
-                    href="https://goframe.org/pages/viewpage.action?pageId=1114411" rel="nofollow">Module Import</a>、<a
+                    href="https://goframe.org/pages/viewpage.action?pageId=1114411" rel="nofollow">Module Import</a>, <a
                     class="external-link" href="https://goframe.org//pages/viewpage.action?pageId=3672442"
-                    rel="nofollow">Three-tier Architecture</a>、MVC</td>
+                    rel="nofollow">Three-Tier Architecture</a>, MVC</td>
             <td colspan="1" class="confluenceTd"><a class="external-link" href="https://beego.me/docs/mvc/"
                     rel="nofollow">MVC</a></td>
             <td colspan="1" class="confluenceTd"><a class="external-link"
@@ -288,8 +286,8 @@ Due to work requirements, I have encountered many development frameworks over th
         <tr>
             <td><strong>Engineering Standards</strong></td>
             <td colspan="1" class="confluenceTd"><a class="external-link"
-                    href="https://goframe.org/pages/viewpage.action?pageId=3672442" rel="nofollow">Layered Design</a>,
-                <a class="external-link" href="https://goframe.org/pages/viewpage.action?pageId=3672526"
+                    href="https://goframe.org/pages/viewpage.action?pageId=3672442" rel="nofollow">Layered Design</a>, <a
+                    class="external-link" href="https://goframe.org/pages/viewpage.action?pageId=3672526"
                     rel="nofollow">Object Design</a></td>
             <td colspan="1" class="confluenceTd"><a class="external-link"
                     href="https://beego.me/docs/intro/#beego-%E9%A1%B9%E7%9B%AE%E7%BB%93%E6%9E%84"
@@ -300,14 +298,14 @@ Due to work requirements, I have encountered many development frameworks over th
         <tr>
             <td><strong>Development Toolchain</strong></td>
             <td colspan="1" class="confluenceTd"><a class="external-link"
-                    href="https://goframe.org/pages/viewpage.action?pageId=1114260" rel="nofollow">gf工具链</a></td>
+                    href="https://goframe.org/pages/viewpage.action?pageId=1114260" rel="nofollow">gf Toolchain</a></td>
             <td colspan="1" class="confluenceTd"><a class="external-link" href="https://beego.me/docs/install/bee.md"
-                    rel="nofollow">bee工具链</a></td>
+                    rel="nofollow">bee Toolchain</a></td>
             <td colspan="1" class="confluenceTd">-</td>
             <td colspan="1" class="confluenceTd">-</td>
         </tr>
         <tr>
-            <td><strong>Web: Performance Test</strong></td>
+            <td><strong>Web: Performance Benchmarks</strong></td>
             <td class="confluenceTd">8</td>
             <td class="confluenceTd">8</td>
             <td colspan="1" class="confluenceTd">8</td>
@@ -333,7 +331,7 @@ Due to work requirements, I have encountered many development frameworks over th
         <tr>
             <td><strong>Web: WebSocket</strong></td>
             <td colspan="1" class="confluenceTd"><a
-                    href="https://wiki.goframe.org/pages/viewpage.action?pageId=1114298">WebSocket服务</a></td>
+                    href="https://wiki.goframe.org/pages/viewpage.action?pageId=1114298">WebSocket Service</a></td>
             <td colspan="1" class="confluenceTd">Yes</td>
             <td colspan="1" class="confluenceTd">Yes</td>
             <td colspan="1" class="confluenceTd">-</td>
@@ -341,7 +339,7 @@ Due to work requirements, I have encountered many development frameworks over th
         <tr>
             <td><strong>Web: Group Routing</strong></td>
             <td colspan="1" class="confluenceTd"><a
-                    href="https://wiki.goframe.org/pages/viewpage.action?pageId=1114517">Group Route Registration</a></td>
+                    href="https://wiki.goframe.org/pages/viewpage.action?pageId=1114517">Route Registration - Group Routes</a></td>
             <td colspan="1" class="confluenceTd"><a class="external-link"
                     href="https://beego.me/docs/mvc/controller/router.md#namespace" rel="nofollow">Namespace</a></td>
             <td colspan="1" class="confluenceTd"><a class="external-link"
@@ -375,12 +373,12 @@ Due to work requirements, I have encountered many development frameworks over th
             <td colspan="1" class="confluenceTd">Yes</td>
         </tr>
         <tr>
-            <td><strong>Web: Multi-port/Instance</strong></td>
+            <td><strong>Web: Multi-Port/Instance</strong></td>
             <td colspan="1" class="confluenceTd"><a class="external-link"
                     href="https://goframe.org/pages/viewpage.action?pageId=1114155#id-%E5%BC%80%E5%A7%8B%E4%BD%BF%E7%94%A8-%E5%A4%9A%E7%AB%AF%E5%8F%A3%E7%9B%91%E5%90%AC"
-                    rel="nofollow">Multi-port Listening</a>、<a class="external-link"
+                    rel="nofollow">Multi-Port Listening</a>, <a class="external-link"
                     href="https://goframe.org/pages/viewpage.action?pageId=1114155#id-%E5%BC%80%E5%A7%8B%E4%BD%BF%E7%94%A8-%E5%A4%9A%E5%AE%9E%E4%BE%8B%E6%94%AF%E6%8C%81"
-                    rel="nofollow">Multi-instance Support</a></td>
+                    rel="nofollow">Multi-Instance Support</a></td>
             <td colspan="1" class="confluenceTd">-</td>
             <td colspan="1" class="confluenceTd"><a class="external-link"
                     href="https://www.iris-go.com/docs/#/?id=run-multiple-service-using-iris"
@@ -419,7 +417,7 @@ Due to work requirements, I have encountered many development frameworks over th
             <td colspan="1" class="confluenceTd">-</td>
         </tr>
         <tr>
-            <td colspan="1" class="confluenceTd"><strong>I18NSupported</strong></td>
+            <td colspan="1" class="confluenceTd"><strong>I18N Support</strong></td>
             <td colspan="1" class="confluenceTd"><a class="external-link"
                     href="https://goframe.org/pages/viewpage.action?pageId=1114191" rel="nofollow">I18N</a></td>
             <td colspan="1" class="confluenceTd"><a class="external-link" href="https://beego.me/docs/module/i18n.md"
@@ -482,12 +480,12 @@ Due to work requirements, I have encountered many development frameworks over th
             <td colspan="1" class="confluenceTd"><a class="external-link"
                     href="https://goframe.org/pages/viewpage.action?pageId=1114671" rel="nofollow">Resource Management</a></td>
             <td colspan="1" class="confluenceTd"><a class="external-link" href="https://beego.me/docs/install/bee.md"
-                    rel="nofollow">bee tool bale command</a></td>
+                    rel="nofollow">bee Tool bale Command</a></td>
             <td colspan="1" class="confluenceTd">-</td>
             <td colspan="1" class="confluenceTd">-</td>
         </tr>
         <tr>
-            <td colspan="1" class="confluenceTd"><strong>Service Tracing</strong></td>
+            <td colspan="1" class="confluenceTd"><strong>Distributed Tracing</strong></td>
             <td colspan="1" class="confluenceTd"><a
                     href="https://wiki.goframe.org/pages/viewpage.action?pageId=3673684">Service Tracing</a></td>
             <td colspan="1" class="confluenceTd">-</td>
@@ -507,76 +505,76 @@ Due to work requirements, I have encountered many development frameworks over th
         <tr>
             <td colspan="1" class="confluenceTd"><strong>Key Advantages</strong></td>
             <td colspan="1" class="confluenceTd">
-                GoFrame primarily focuses on engineering and enterprise-level development, with excellent modular design and engineering design principles. For business projects, it provides development standards, project specifications, naming conventions, design patterns, development toolchain, rich modules, high-quality code and documentation, and has an active community. The author is also an experienced PHP developer, making PHP developers transitioning to Go feel at home.
+                GoFrame focuses primarily on engineering practices and enterprise-grade development, with outstanding modular and engineering design principles. For business projects, it provides development standards, project conventions, naming conventions, design patterns, a development toolchain, rich modules, high-quality code and documentation, and an active community. Its author is also a veteran PHP developer, so developers transitioning from PHP to Go will feel right at home.
             </td>
             <td colspan="1" class="confluenceTd">
-                Beego was one of the earliest open-source frameworks, being the first comprehensive Golang development framework. It has maintained significant influence in the Golang ecosystem, with its author Xiemengjun organizing the influential GopherCN community events for many years. Beego offers rich development modules, is ready to use out of the box, provides MVC-based project structure, development toolchain, and primarily focuses on Web development, though it can also be used for non-Web projects.
+                Beego was open-sourced relatively early and was the earliest full-featured Golang development framework, maintaining strong influence in the Golang community—its author, Asta Xie, has organized the influential GopherCN conferences in China for many years. Beego provides rich development modules out of the box, an MVC-based project structure, and a development toolchain. It is positioned primarily for Web development, though it can also be used for non-Web projects.
             </td>
-            <td colspan="1" class="confluenceTd">Iris focuses mainly on Web development, providing a series of functional components for Web development based on the MVC pattern. Iris has developed rapidly this year, evolving from a Web Server component and gradually moving towards Beego's design direction.</td>
-            <td colspan="1" class="confluenceTd">Gin focuses on being a lightweight Web Server that is simple and easy to understand. It features well-designed routing and middleware systems and can be considered an enhanced version of the standard net/http.Server with improved routing capabilities. It's a great choice for those who love building their own components.</td>
+            <td colspan="1" class="confluenceTd">Iris focuses primarily on Web development, offering a suite of Web development components built around the MVC pattern. It has grown rapidly over the past year, evolving from a Web Server component and gradually moving toward Beego's design direction.</td>
+            <td colspan="1" class="confluenceTd">Gin focuses on being a lightweight Web Server that is simple and easy to understand, with clean routing and middleware designs. It can be seen as an enhanced router-powered Web server replacing the standard library net/http.Server—ideal for developers who love building their own wheels.</td>
         </tr>
         <tr>
             <td><strong>Key Disadvantages</strong></td>
-            <td class="confluenceTd">Relatively late to open source, takes a passive approach to promotion, currently mainly targets domestic users, and hasn't expanded internationally.</td>
-            <td class="confluenceTd">Started early but development has slowed in recent years after the author's entrepreneurial ventures. Non-modular design with heavy reliance on third-party modules.</td>
+            <td class="confluenceTd">Open-sourced relatively late with very low-key promotion; currently targets mainly domestic users in China and has not yet been actively promoted overseas.</td>
+            <td class="confluenceTd">Started early, but development has slowed in recent years after the author founded a startup. Non-modular design with heavy reliance on third-party heavyweight modules.</td>
             <td colspan="1" class="confluenceTd">
-                <p>Claims to have the best performance but results are average. Non-modular design. Has started moving towards Beego's direction in the last two years, but the overall framework capabilities are still incomplete and need improvement.</p>
+                <p>Claims to have the strongest performance, but real-world results are average. Non-modular design. Over the last two years it has started evolving toward Beego's direction, but overall framework capabilities are still incomplete and need further work.</p>
             </td>
-            <td colspan="1" class="confluenceTd">Simple and easy to use functionality, which is both an advantage and a disadvantage.</td>
+            <td colspan="1" class="confluenceTd">Simple and easy-to-use functionality is both its strength and its weakness.</td>
         </tr>
     </tbody>
 </table>
 
 ## Experience Sharing
 
-Different scenarios require different choices. Choose the right tool to solve the right problem.
+Different requirements call for different choices. Choose the right tool to solve the right problem.
 
-In open source, there's no absolute better or worse. Open source authors sharing their technical achievements in the spirit of open source for learning and use is itself a commendable and valuable contribution.
+In open source, there is no absolute "better" or "worse". The fact that open-source authors embrace the open-source spirit and share their technical achievements for others to learn from and use is itself no easy feat and truly commendable.
 
-Finally, I'd like to share my team's experience and the challenges we faced during our transition to the `Golang` technology stack, hoping it can provide some reference for others in their framework selection process.
+Finally, I would like to share my team's experience and the detours we took while transitioning to the `Golang` tech stack, hoping this can serve as a useful reference when you are selecting a framework.
 
 ## Initial Pain Points
 
-Here's some background on our team's transition to the `Golang` technology stack. The main points are:
+Here is some background on our team's transition to the `Golang` tech stack. The main points are:
 
-1.  Initially, our backend team's primary technology stack was `PHP`. Due to business growth requirements, we underwent a microservices transformation. The first version of microservices used `PHP` + `JsonRpc` for communication.
-2.  As projects multiplied, the company formed its own `DevOps` team, shifting the underlying deployment to `Docker` + `Kubernetes` container architecture, and introduced the `Golang` technology stack.
-3.  Due to several pain points, after comparing `PHP` and `Golang` for a period, the team decided to quickly transition to the `Golang` stack. The main pain points were:
-    1.  `PHP` projects had higher overall development and maintenance costs in later stages when business logic became complex. This was mainly due to its excessive flexibility, unstructured variable design, and varying developer skill levels.
-    2.  After cloud containerization deployment, `PHP`'s `DevOps` efficiency was too low. Complex `Composer` version management and oversized `Docker` images affected `DevOps` efficiency. In comparison, `Golang` is extremely efficient.
-    3.  While the `JsonRpc` communication protocol design offered high interface extensibility and flexibility, it was difficult to quickly determine interface input and output definitions between services, relying solely on documentation and examples for integration and maintenance. Due to the separation of code and documentation, interface documentation often lagged behind interface changes. As services increased, the unstructured communication protocol management further raised the development and maintenance costs of service interfaces.
-    4.  The `JsonRpc` communication protocol, essentially based on `HTTP1.x` + `Json`, had low execution efficiency and couldn't be considered a true microservice communication protocol, making it difficult to integrate with mainstream service governance frameworks. In contrast, the `HTTP2.x`-based `gRPC` protocol comes with mature microservice development frameworks and service governance solutions.
-    5.  From a business perspective, the migration from `PHP` to `Golang` stack presented an opportunity for technical reconstruction, allowing us to review business system design and pay off technical debt during the process.
+1. Initially, our backend team's primary tech stack was `PHP`. As the business grew, we undertook a microservices migration. The first version of our microservices communicated via `PHP` + `JsonRpc`.
+2. As the number of projects increased, the company built its own `DevOps` team, migrated underlying deployments to a `Docker` + `Kubernetes` container architecture, and introduced the `Golang` tech stack.
+3. Driven by several pain points, after comparing `PHP` and `Golang` for some time, the team decided to rapidly transition to `Golang`. The main pain points were:
+    1. Once business logic grew complex, `PHP` projects incurred high overall development and maintenance costs in mid-to-late stages, mainly due to excessive flexibility, unstructured variable designs, and uneven developer skill levels.
+    2. After migrating to cloud containerized deployments, `PHP`'s `DevOps` efficiency was too low. Complex `Composer` version management and bloated `Docker` images slowed down `DevOps` workflows. By contrast, `Golang` was extraordinarily efficient.
+    3. Under the `JsonRpc` protocol design, interfaces were highly extensible and flexible, yet services could not easily determine exact input and output schemas—integration and maintenance relied entirely on documentation and examples. Because code and documentation were separate, API docs frequently lagged behind interface changes. As the number of services grew, unstructured communication protocol management further increased development and maintenance costs.
+    4. Because `JsonRpc` was essentially built on `HTTP1.x` + `Json`, its execution efficiency was too low to qualify as a true microservices communication protocol, making it hard to integrate with mainstream service governance frameworks. By comparison, the `HTTP2.x`-based `gRPC` protocol comes with mature microservice development frameworks and service governance solutions.
+    5. From a business perspective, migrating from `PHP` to `Golang` was also an opportunity for technical refactoring—allowing us to rethink business system design and pay down technical debt along the way.
 
 ## Further Pain Points
 
-`Golang` is indeed simple enough, and compared to other interpreted languages, it doesn't have excessive syntactic sugar and language features, which allowed our team to quickly get started and complete the technical reconstruction of some business systems. However, this was followed by more serious pain points. Here are the main ones:
+`Golang` is indeed simple enough. Compared with interpreted languages, it has very little syntactic sugar or complex language features, so the team ramped up quickly and refactored several business systems in short order. However, even more serious pain points soon followed:
 
-1.  **Too Many Reinvented Wheels:** `Golang` is so simple that our team members unleashed their long-suppressed creative energy, fully embracing the "build and forget" mentality, developing/encapsulating numerous wheels of various sizes. These wheels could meet basic functionalities, such as logging, configuration, caching, etc. However, building a wheel is not just about implementing basic functionality as a half-finished product - it needs to ensure functionality, stability, extensibility, and maintainability. It should be validated through more production practices and requires long-term maintenance and continuous iterative improvements. Otherwise, they are just a collection of mismatched tools. Building wheels might feel good momentarily, but maintenance becomes a nightmare. Even now, we are still painfully working on unifying dozens of these scattered tools across more than `100` `Golang` projects. Of course, this issue is also closely related to organizational structure and team management.
-2.  **Lack of Systematic Approach:**
-    1.  We firmly believed in the principle of one `package` doing one thing, and specifically used **single repository packages** for package management, meaning each `package` was maintained as an independent `git` repository. In reality, there was no necessity for **single repository packages** and such `package` design; instead, independent single repository packages increased the maintenance cost of components and frameworks.
-    2.  This single repository package design made it difficult to form a cohesive technical system and establish a unified technical framework for team management. Single repository packages appeared isolated, while building a technical system requires not only establishing standards and specifications but also needs a technical framework for accurate implementation. A systematic, unified technical framework involves at least dozens of basic technical components and cannot be designed in complete isolation. While implementing basic functionality in each `package` is simple, organizing them cohesively is not an easy task. This requires technical managers with deep technical knowledge, vision, and foresight, rather than having the limited perspective of ordinary developers who only focus on individual `packages`.
-    3.  This isolated single repository package design provided weak standardization constraints for business projects, as each component could be independently replaced, which exacerbated the issues mentioned in point 1 (we even had several logging components, though they all met basic logging specification requirements). Eventually, our initially proud single repository package design turned into scattered pieces. For example, even adding standardized trace functionality became extremely costly to implement due to the scattered and inconsistent nature of single repository packages.
-    4.  Besides making it difficult to establish a technical system and accurately implement technical specifications, each component was also poorly designed in terms of usability. For example, our logging components, cache components, database components, and HTTP/gRPC Server components all needed to interface with configuration management functionality. Single repository packages needed to ensure low coupling design, so developers had to manually read configurations, convert them to target configuration objects, and inject them into corresponding component initialization methods before using these objects in business logic - steps that were repeated across multiple business projects. Actually, `goframe`'s usability design in this aspect is quite good. While each package is independently designed, under a unified technical framework system, it provides a coupled singleton module that encapsulates commonly used objects, automatically implementing configuration reading, configuration object conversion, configuration object injection, and component object initialization. Developers only need to call a single singleton method. This common singleton module became part of our technical framework system, greatly improving the development and maintenance efficiency of business projects.
-3.  **Version Inconsistency:** As business projects continued to multiply, the inconsistency in wheel versions became increasingly apparent. What does version inconsistency mean? Here's an example: We have a wheel called `httpClient` with about `10` versions released; we have more than `100` `Golang` projects, with almost every version being used somewhere. When we submit a `bug fix`, it's difficult to get all projects updated. Similar situations exist with other wheels, and we have dozens of various wheels being used independently across different projects.
+1. **Too Many Reinvented Wheels:** `Golang` was so simple that team members unleashed long-pent-up enthusiasm and fully embraced a "build it and walk away" wheel-reinventing mentality, creating or wrapping countless wheels of every size. These wheels covered basic functions such as logging, configuration, and caching. However, building a wheel is not just throwing together a half-baked prototype that handles the basics—it requires functionality, stability, extensibility, maintainability, validation across production workloads, and long-term maintenance and iteration. Otherwise, all you end up with is a pile of mismatched toys. Reinventing wheels feels great in the moment, but maintaining them is a nightmare. Even today, we are still painfully working to unify dozens of these fragmented libraries scattered across more than `100` `Golang` projects. Of course, this also ties closely to organizational structure and team management.
+2. **Lack of a Cohesive System:**
+    1. We firmly believed that one `package` should do one thing, and deliberately adopted a **single-repo-per-package** layout, meaning every `package` was maintained in its own standalone `git` repository. In reality, there is no necessary link between **single-repo packages** and good `package` design; instead, independent single-repo packages increased the maintenance overhead of both components and the framework.
+    2. This single-repo-per-package layout made it difficult to build a coherent technical system or establish a unified technical framework for team-wide engineering management. Isolated packages stand alone, whereas building a real technical system requires not only standards and guidelines, but also a technical framework to enforce them consistently. A systematic, unified technical framework involves dozens of foundational components and cannot be designed in total isolation. Implementing basic functionality in each `package` is easy, but organizing them into a cohesive whole is hard—it requires technical leaders with real depth, broader perspective, and foresight, rather than the narrow view of focusing solely on an individual `package`.
+    3. This isolated single-repo design exerted weak standardization constraints on business projects, since any component could be swapped out independently—making Pain Point 1 even worse (we even ended up with multiple logging libraries, even though all of them satisfied the basic logging spec). Eventually, the single-repo design we were once so proud of turned into a pile of loose sand. For instance, simply adding standardized distributed tracing became prohibitively expensive because the packages were so fragmented and inconsistent.
+    4. Beyond making it hard to establish a technical system and enforce engineering standards, individual components also suffered from poor usability. For example, our logging, caching, database, and HTTP/gRPC server components all needed configuration management. Because single-repo packages had to remain loosely coupled, developers had to manually load configs, convert them into target config structs, and inject them into each component's initialization method before using them in business logic—repeating the exact same boilerplate across every business project. `goframe`'s usability design here is actually very good: each package is still designed independently, while under the unified framework architecture it also provides a coupled singleton module that wraps commonly used objects—automatically reading configuration, converting and injecting config objects, and initializing component instances so developers only need to call a single singleton method. That shared singleton module became part of our framework architecture and greatly improved project development and maintenance efficiency.
+3. **Version Inconsistency:** As business projects multiplied, version drift across internal wheels grew increasingly severe. What does version inconsistency look like? Take one of our wheels, `httpClient`: we released roughly `10` versions of it across our `100+` `Golang` projects, and nearly every version was in use somewhere. Whenever we committed a `bug fix`, it was nearly impossible to roll it out to every project. The same applied to dozens of other internal wheels used independently across projects.
 
-After reflection and analysis, we concluded the following points:
+After reflecting on these lessons, we arrived at the following conclusions:
 
-1.  The team needs a unified technical framework, not a hodgepodge of single repository packages.
-2.  We only need to maintain one framework version, not versions of dozens of single repository packages.
-3.  Framework components must be modular and loosely coupled, ensuring internal components can also be used independently.
-4.  Core components must strictly prohibit single repository package design and must be maintained uniformly by the framework.
+1. The team needs a unified technical framework, not a patchwork of single-repo packages.
+2. We should only need to maintain a single framework version, not separate versions for dozens of single-repo packages.
+3. Framework components must still be modular and loosely coupled so that internal components can also be imported independently.
+4. Core components must strictly avoid single-repo-per-package fragmentation and must be maintained uniformly by the framework.
 
 ## The Final Choice
 
-After taking so many detours, we were determined to establish a systematic `Golang` development framework. Beyond requiring quick team learning and low maintenance costs, our primary demand was that core components couldn't be half-finished products - the framework had to be stable, mature, and validated in large-scale production environments. Subsequently, we re-evaluated popular technical frameworks in the industry, including those mentioned above. Our original intention was to unify our internal wheels into a systematic framework while looking for valuable references from open-source projects.
+After taking so many detours, we resolved to establish a systematic `Golang` development framework. Beyond easy onboarding and low maintenance cost, our primary requirement was that core components could not be half-finished—the framework had to be battle-tested in large-scale production, stable, and mature. We re-evaluated popular frameworks in the industry, including the ones compared above. Initially, our plan was to unify our internal wheels into a cohesive framework while drawing valuable inspiration from open-source projects.
 
-Later, we found `goframe`, and after careful evaluation and study of its framework design, we discovered that its design philosophy aligned perfectly with our experience and conclusions!
+Then we came across `goframe`. After carefully evaluating and studying its architecture, we discovered that its design philosophy matched our hard-earned conclusions almost word for word!
 
-Here, I must mention an embarrassing situation. Actually, before switching to `Golang` (mid-2019), we did some research. At that time, `goframe`'s version wasn't very high, and our team members responsible for evaluation had a preconceived notion - seeing so many modules and documentation, they felt it must be complex and probably not performant, so they quickly passed on it without much investigation. Later, we chose some seemingly simple open-source wheels and did our own secondary encapsulation.
+I have to admit something a bit embarrassing here. Back before we switched to `Golang` (around mid-2019), we had done an initial survey. At that time `goframe` was still at an earlier version, and the team members doing the evaluation had a preconceived bias: seeing so many modules and so much documentation, they assumed it must be bloated and slow, and passed on it without looking closely. Instead, we picked a few seemingly lightweight open-source libraries and wrapped them ourselves.
 
-This time, after a period of careful research and source code study, we reached a conclusion: `goframe`'s framework architecture, modularization, and engineering design philosophy are excellent, with high execution efficiency. The modules are not only rich but also of remarkably high quality! Compared to our previous half-finished wheels, it's like comparing an apprentice to a master. **It took the team over a year of stumbling through pitfalls to realize that we truly needed a unified technical framework rather than a pile of unsystematic wheels, when in fact, they had already paved a bright path ahead and had been quietly working on it all along.**
+This time, after thorough research and source code study, we reached a clear conclusion: `goframe`'s architecture, modularity, and engineering philosophy are superb, its runtime performance is high, and its modules are not only rich but remarkably high quality! Compared with `goframe`, the half-finished wheels we had built ourselves paled in comparison. **Our team spent over a year stepping on landmines before realizing we genuinely needed a unified technical framework rather than a pile of unsystematic wheels—only to find that `goframe` had already paved that bright road ahead and had been steadily advancing it all along.**
 
-After internal team research and discussion, we decided to gradually refactor our business projects using `goframe`. Since `goframe` is modularly designed, we could also make necessary replacements for some modules. The refactoring process went smoothly - restructuring the basic technical framework didn't affect business logic. Instead, through `goframe`'s engineering philosophy and excellent development toolchain, after unifying our technical framework, we greatly improved project development and maintenance efficiency, allowing the team to focus on business development. The department has also subsequently achieved more output. Currently, we have migrated most of our business projects to `goframe`. Our platform handles tens of millions of daily traffic.
+After internal evaluation and discussion, we decided to gradually refactor our business projects onto `goframe`. Because `goframe` is modularly designed, we could also swap in custom replacements for specific modules where needed. The refactoring went smoothly—rebuilding the foundational technical framework did not disrupt business logic. On the contrary, by adopting `goframe`'s engineering philosophy and strong development toolchain under a unified framework, we dramatically improved development and maintenance efficiency, freeing the team to focus on business delivery and increasing overall department output. Today, the majority of our business projects have migrated to `goframe`, powering a platform handling tens of millions of daily requests.
 
-Finally, we thank the open-source authors for their quiet contributions! We are also working to encourage our team to embrace the spirit of sourcing from and giving back to the community, and we will participate more in community contributions in the future.
+Finally, thank you to all open-source authors for your quiet, dedicated contributions! We are also actively encouraging our team to embrace the spirit of learning from and giving back to the community, and we look forward to contributing more in the future.

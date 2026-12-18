@@ -3,8 +3,8 @@ slug: '/docs/components/text-gstr'
 title: 'String Processing'
 sidebar_position: 0
 hide_title: true
-keywords: [GoFrame,String processing,Text processing component,String judgment,Case conversion,String comparison,Split and join,Naming conversion,GoFrame framework,String conversion]
-description: "gstr provides powerful and convenient text processing components, including string judgment, case conversion, string comparison, splitting and joining, naming conversion, and more, offering more comprehensive and rich features than the Golang standard library."
+keywords: [GoFrame, GoFrame framework, gstr, string processing, text processing component, string judgment, case conversion, string comparison, split and join, naming conversion, CaseConvert, List2, ReplaceFunc, IsGNUVersion, NotFoundIndex, position finding, substring extraction]
+description: 'Complete reference for the GoFrame text/gstr string processing component, providing rich string utilities beyond the Go standard library including NotFoundIndex, judgment and length, case and naming conversion (CaseConvert/CaseTypeMatch), splitting and destructuring (List2/List3), position lookup, callback replacement (ReplaceFunc/ReplaceIFunc), substring limiting, version validation and comparison (IsGNUVersion), and similarity calculation.'
 ---
 
 `gstr` provides powerful and convenient text processing components, with a large number of commonly used string processing methods built in, making it more comprehensive and rich compared to the `Golang` standard library, suitable for dealing with most business scenarios.
@@ -18,9 +18,25 @@ import "github.com/gogf/gf/v2/text/gstr"
 **API Documentation**:
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/text/gstr](https://pkg.go.dev/github.com/gogf/gf/v2/text/gstr)
+
 :::tip
 The list of common methods below might be outdated compared to code updates with new features. For more methods and examples, please refer to the code documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/text/gstr](https://pkg.go.dev/github.com/gogf/gf/v2/text/gstr)
 :::
+
+## Constants
+
+### `NotFoundIndex`
+
+- Description: `NotFoundIndex` is the index constant (`-1`) returned when a substring or slice element is not found by searching functions (such as `Pos`, `PosRune`, `PosI`, `PosIRune`, `PosR`, `PosRRune`, `PosRI`, `PosRIRune`, and `SearchArray`).
+
+- Definition:
+
+```go
+const (
+	NotFoundIndex = -1
+)
+```
+
 ## String Judgment
 
 ### `IsNumeric`
@@ -557,6 +573,106 @@ func ExampleFields() {
 ```
 
 
+### `List2`
+
+- Description: `List2` splits `str` by `delimiter` and unpacks the result into two strings `(part1, part2)`. Missing parts default to `""`; if there are more than 2 segments, the remaining segments are rejoined with `delimiter` as `part2`.
+
+- Format:
+
+```go
+List2(str, delimiter string) (part1, part2 string)
+```
+
+- Example:
+
+```go
+func ExampleList2() {
+	fmt.Println(gstr.List2("1:2", ":"))
+	fmt.Println(gstr.List2("1:2:3", ":"))
+	fmt.Println(gstr.List2("1", ":"))
+
+	// Output:
+	// 1 2
+	// 1 2:3
+	// 1 
+}
+```
+
+
+### `ListAndTrim2`
+
+- Description: `ListAndTrim2` works like `List2`, but splits using `SplitAndTrim` (trimming whitespace from each segment and ignoring empty items) before unpacking into `(part1, part2)`.
+
+- Format:
+
+```go
+ListAndTrim2(str, delimiter string) (part1, part2 string)
+```
+
+- Example:
+
+```go
+func ExampleListAndTrim2() {
+	fmt.Println(gstr.ListAndTrim2("1::2", ":"))
+	fmt.Println(gstr.ListAndTrim2("1::2::3", ":"))
+
+	// Output:
+	// 1 2
+	// 1 2:3
+}
+```
+
+
+### `List3`
+
+- Description: `List3` splits `str` by `delimiter` and unpacks the result into three strings `(part1, part2, part3)`. Missing parts default to `""`; if there are more than 3 segments, the remaining segments are rejoined with `delimiter` as `part3`.
+
+- Format:
+
+```go
+List3(str, delimiter string) (part1, part2, part3 string)
+```
+
+- Example:
+
+```go
+func ExampleList3() {
+	fmt.Println(gstr.List3("1:2:3", ":"))
+	fmt.Println(gstr.List3("1:2:3:4", ":"))
+	fmt.Println(gstr.List3("1:2", ":"))
+
+	// Output:
+	// 1 2 3
+	// 1 2 3:4
+	// 1 2 
+}
+```
+
+
+### `ListAndTrim3`
+
+- Description: `ListAndTrim3` works like `List3`, but splits using `SplitAndTrim` (trimming whitespace from each segment and ignoring empty items) before unpacking into `(part1, part2, part3)`.
+
+- Format:
+
+```go
+ListAndTrim3(str, delimiter string) (part1, part2, part3 string)
+```
+
+- Example:
+
+```go
+func ExampleListAndTrim3() {
+	fmt.Println(gstr.ListAndTrim3("1::2:3", ":"))
+	fmt.Println(gstr.ListAndTrim3("1::2:", ":"))
+
+	// Output:
+	// 1 2 3
+	// 1 2 
+}
+```
+
+
 ## Escape Processing
 
 ### `AddSlashes`
@@ -684,7 +800,7 @@ func ExampleCount() {
 
 ### `CountI`
 
-- Description: `Count` calculates the number of times `substr` occurs in `s`, case-insensitively. If not found, returns `0`.
+- Description: `CountI` calculates the number of times `substr` occurs in `s`, case-insensitively. If not found, it returns `0`.
 
 - Format:
 
@@ -769,7 +885,7 @@ func ExampleCountChars() {
 
 ### `SearchArray`
 
-- Description: `SearchArray` searches string `'s'` in `[]string 'a'` case-sensitively and returns its index in `'a'`. If `'s'` is not found, it returns `-1`.
+- Description: `SearchArray` searches for string `s` in string slice `a` case-sensitively and returns its index in `a`. If `s` is not found, it returns `-1` (`gstr.NotFoundIndex`).
 
 - Format:
 
@@ -796,7 +912,7 @@ func ExampleSearchArray() {
 
 ### `InArray`
 
-- Description: `InArray` verifies whether the `[]string 'a'` contains the string `' s '`.
+- Description: `InArray` checks whether string slice `a` contains string `s` (case-sensitive).
 
 - Format:
 
@@ -823,7 +939,7 @@ func ExampleInArray() {
 
 ### `PrefixArray`
 
-- Description: `PrefixArray` adds the prefix `'prefix'` to each string in `[]string array`.
+- Description: `PrefixArray` prepends `prefix` in place to each element of string slice `array`.
 
 - Format:
 
@@ -850,6 +966,84 @@ func ExamplePrefixArray() {
 
 
 ## Naming Conversion
+
+### `CaseType` Constants
+
+`gstr` defines the `CaseType` string type and 8 built-in naming convention constants for dynamic conversion with `CaseTypeMatch` and `CaseConvert`:
+
+```go
+type CaseType string
+
+const (
+	Camel           CaseType = "Camel"           // UpperCamelCase (e.g. AnyKindOfString)
+	CamelLower      CaseType = "CamelLower"      // lowerCamelCase (e.g. anyKindOfString)
+	Snake           CaseType = "Snake"           // snake_case (e.g. any_kind_of_string)
+	SnakeFirstUpper CaseType = "SnakeFirstUpper" // Acronym-aware snake_case (e.g. RGBCodeMd5 -> rgb_code_md5)
+	SnakeScreaming  CaseType = "SnakeScreaming"  // SCREAMING_SNAKE_CASE (e.g. ANY_KIND_OF_STRING)
+	Kebab           CaseType = "Kebab"           // kebab-case (e.g. any-kind-of-string)
+	KebabScreaming  CaseType = "KebabScreaming"  // SCREAMING-KEBAB-CASE (e.g. ANY-KIND-OF-STRING)
+	Lower           CaseType = "Lower"           // lowercase (delegates to ToLower)
+)
+```
+
+
+### `CaseTypeMatch`
+
+- Description: `CaseTypeMatch` matches a case name string `caseStr` case-insensitively (via `Equal`) against the built-in `CaseType` constants; if no built-in constant matches, it returns `CaseType(caseStr)`.
+
+- Format:
+
+```go
+CaseTypeMatch(caseStr string) CaseType
+```
+
+- Example:
+
+```go
+func ExampleCaseTypeMatch() {
+	fmt.Println(gstr.CaseTypeMatch("camel"))
+	fmt.Println(gstr.CaseTypeMatch("camelLower"))
+	fmt.Println(gstr.CaseTypeMatch("snakeScreaming"))
+	fmt.Println(gstr.CaseTypeMatch("kebab"))
+
+	// Output:
+	// Camel
+	// CamelLower
+	// SnakeScreaming
+	// Kebab
+}
+```
+
+
+### `CaseConvert`
+
+- Description: `CaseConvert` is the unified entry point for converting string `s` to the naming style specified by `caseType` (commonly paired with `CaseTypeMatch`). If `s` or `caseType` is empty, or `caseType` is unrecognized, `s` is returned unchanged.
+
+- Format:
+
+```go
+CaseConvert(s string, caseType CaseType) string
+```
+
+- Example:
+
+```go
+func ExampleCaseConvert() {
+	fmt.Println(gstr.CaseConvert("any_kind_of_string", gstr.Camel))
+	fmt.Println(gstr.CaseConvert("any_kind_of_string", gstr.CamelLower))
+	fmt.Println(gstr.CaseConvert("any_kind_of_string", gstr.SnakeScreaming))
+	fmt.Println(gstr.CaseConvert("any_kind_of_string", gstr.Kebab))
+	fmt.Println(gstr.CaseConvert("RGBCodeMd5", gstr.SnakeFirstUpper))
+
+	// Output:
+	// AnyKindOfString
+	// anyKindOfString
+	// ANY_KIND_OF_STRING
+	// any-kind-of-string
+	// rgb_code_md5
+}
+```
+
 
 ### `CaseCamel`
 
@@ -1170,7 +1364,7 @@ func ExampleContainsI() {
 
 ### `ContainsAny`
 
-- Description: `ContainsAny` verifies whether `s` contains `chars`.
+- Description: `ContainsAny` checks whether `s` contains **any Unicode code point (character)** present in `chars` (case-sensitive; delegates to `strings.ContainsAny`, rather than substring matching).
 
 - Format:
 
@@ -1182,26 +1376,14 @@ ContainsAny(s, chars string) bool
 
 ```go
 func ExampleContainsAny() {
-      {
-          var (
-              s      = `goframe`
-              chars  = "g"
-              result = gstr.ContainsAny(s, chars)
-          )
-          fmt.Println(result)
-      }
-      {
-          var (
-              s      = `goframe`
-              chars  = "G"
-              result = gstr.ContainsAny(s, chars)
-          )
-          fmt.Println(result)
-      }
+	fmt.Println(gstr.ContainsAny("goframe", "xyzf")) // Contains character 'f' -> true
+	fmt.Println(gstr.ContainsAny("goframe", "g"))    // Contains character 'g' -> true
+	fmt.Println(gstr.ContainsAny("goframe", "G"))    // Case-sensitive, no 'G' -> false
 
-      // Output:
-      // true
-      // false
+	// Output:
+	// true
+	// true
+	// false
 }
 ```
 
@@ -1315,11 +1497,11 @@ func ExampleReverse() {
 
 ### `NumberFormat`
 
-- Description: `NumberFormat` formats a number with thousand separators.
+- Description: `NumberFormat` formats a number with grouped thousands separators.
 
-  - Parameter `decimal` sets the number of decimal points.
+  - Parameter `decimals` sets the number of decimal places.
   - Parameter `decPoint` sets the decimal point separator.
-  - Parameter `thousand` sets the thousand separator.
+  - Parameter `thousandsSep` sets the thousands separator.
 - Format:
 
 ```go
@@ -1401,7 +1583,7 @@ func ExampleHideStr() {
 
 ### `Nl2Br`
 
-- Description: `Nl2Br` inserts HTML line break `(' br ' |<br />)` before all newline characters in a string: \n\r, \r\n, \r, \n.
+- Description: `Nl2Br` replaces all newline sequences (`\r\n`, `\n\r`, `\r`, `\n`) in `str` with `HTML` line break tags (`<br>` by default, or `<br />` when the optional `isXhtml` parameter is `true`).
 
 - Format:
 
@@ -1664,9 +1846,9 @@ func ExamplePosI() {
 ```
 
 
-### `PosRuneI`
+### `PosIRune`
 
-- Description: `PosRuneI` functions similarly to `PosI`, but supports `haystack` and `needle` as `unicode` strings.
+- Description: `PosIRune` functions similarly to `PosI`, but supports `haystack` and `needle` as `unicode` strings.
 
 - Format:
 
@@ -1734,9 +1916,9 @@ func ExamplePosR() {
 ```
 
 
-### `PosRuneR`
+### `PosRRune`
 
-- Description: `PosRuneR` functions similarly to `PosR`, but supports `haystack` and `needle` as `unicode` strings.
+- Description: `PosRRune` functions similarly to `PosR`, but supports `haystack` and `needle` as `unicode` strings.
 
 - Format:
 
@@ -2020,6 +2202,62 @@ func ExampleReplaceIByMap() {
 ```
 
 
+### `ReplaceFunc`
+
+- Description: `ReplaceFunc` replaces each non-overlapping occurrence of `search` in `origin` (case-sensitively) with the string returned by callback `f`, passing each matched substring to `f`. If `search` is empty or longer than `origin`, `origin` is returned unchanged.
+
+- Format:
+
+```go
+ReplaceFunc(origin string, search string, f func(string) string) string
+```
+
+- Example:
+
+```go
+func ExampleReplaceFunc() {
+	var (
+		origin = "gf is best, gf is nice"
+		result = gstr.ReplaceFunc(origin, "gf", func(s string) string {
+			return "GoFrame"
+		})
+	)
+	fmt.Println(result)
+
+	// Output:
+	// GoFrame is best, GoFrame is nice
+}
+```
+
+
+### `ReplaceIFunc`
+
+- Description: `ReplaceIFunc` works like `ReplaceFunc`, except matching `search` **case-insensitively** while passing the actual matched substring from `origin` to callback `f`.
+
+- Format:
+
+```go
+ReplaceIFunc(origin string, search string, f func(string) string) string
+```
+
+- Example:
+
+```go
+func ExampleReplaceIFunc() {
+	var (
+		origin = "GF is best, gf is nice, Gf is excellent"
+		result = gstr.ReplaceIFunc(origin, "gf", func(s string) string {
+			return "GoFrame"
+		})
+	)
+	fmt.Println(result)
+
+	// Output:
+	// GoFrame is best, GoFrame is nice, GoFrame is excellent
+}
+```
+
+
 ## Substring Extraction
 
 ### `Str`
@@ -2188,7 +2426,7 @@ func ExampleSubStrRune() {
 
 ### `StrLimit`
 
-- Description: `StrLimit` takes a substring from the beginning of `str` with length `length`, adds `suffix...`, and returns the new string.
+- Description: `StrLimit` truncates `str` by byte length: if `len(str) <= length`, it returns `str` unchanged; otherwise it takes the first `length` bytes and appends `suffix` (optional, defaults to `"..."`).
 
 - Format:
 
@@ -2216,7 +2454,7 @@ func ExampleStrLimit() {
 
 ### `StrLimitRune`
 
-- Description: `StrLimitRune` takes a substring from the beginning of `unicode` string `str` with length `length`, adds `suffix...`, and returns the new string.
+- Description: `StrLimitRune` truncates `str` by `Unicode` character (`rune`) count: if its rune count is `<= length`, it returns `str` unchanged; otherwise it takes the first `length` runes and appends `suffix` (optional, defaults to `"..."`).
 
 - Format:
 
@@ -2600,6 +2838,34 @@ func ExampleHasSuffix() {
 
 ## Version Comparison
 
+### `IsGNUVersion`
+
+- Description: `IsGNUVersion` checks whether `version` is a valid standard `GNU` version string (optional `v`/`V` prefix followed by 1 to 3 dot-separated non-negative numeric segments, e.g., `v1.0`, `1.0.0`, `v2.10.6`).
+
+- Format:
+
+```go
+IsGNUVersion(version string) bool
+```
+
+- Example:
+
+```go
+func ExampleIsGNUVersion() {
+	fmt.Println(gstr.IsGNUVersion("v1.0.0"))
+	fmt.Println(gstr.IsGNUVersion("2.10"))
+	fmt.Println(gstr.IsGNUVersion("v1.1.0.0"))
+	fmt.Println(gstr.IsGNUVersion("v1.1.-1"))
+
+	// Output:
+	// true
+	// true
+	// false
+	// false
+}
+```
+
+
 ### `CompareVersion`
 
 - Description: `CompareVersion` compares `a` and `b` as standard `GNU` versions.
@@ -2689,7 +2955,7 @@ func ExampleLevenshtein() {
 
 ### `SimilarText`
 
-- Description: `SimilarText` calculates the similarity between two strings.
+- Description: `SimilarText` calculates the similarity between two strings and returns the number of matching characters. `percent` is an **output pointer parameter** (pass `nil` if unneeded): when non-nil, the computed similarity percentage (`0` to `100`) is written to `*percent`.
 
 - Format:
 
@@ -2701,16 +2967,16 @@ SimilarText(first, second string, percent *float64) int
 
 ```go
 func ExampleSimilarText() {
-      var (
-          first   = `AaBbCcDd`
-          second  = `ad`
-          percent = 0.80
-          result  = gstr.SimilarText(first, second, &percent)
-      )
-      fmt.Println(result)
+	var (
+		first   = `AaBbCcDd`
+		second  = `ad`
+		percent float64
+		result  = gstr.SimilarText(first, second, &percent)
+	)
+	fmt.Println(result, percent)
 
-      // Output:
-      // 2
+	// Output:
+	// 2 40
 }
 ```
 

@@ -1,97 +1,97 @@
 ---
-slug: '/articles/database-sharding-in-go'
-title: 'Database Sharding in Go: A Practical E-commerce Case Study'
+slug: '/articles/go-ecommerce-database-sharding-millions'
+title: 'Breaking Performance Bottlenecks: Practical Database Sharding for Tens of Millions of Records in a Go E-commerce System'
 hide_title: true
-keywords: ['GoFrame', 'Database Sharding', 'Database Partitioning', 'Horizontal Scaling', 'MySQL Sharding', 'E-commerce System', 'Go Implementation', 'High Performance']
-description: 'A comprehensive guide on implementing database sharding in Go using a real-world e-commerce system case study, covering design principles and practical implementation with MySQL to handle large-scale data challenges.'
+keywords: ['GoFrame', 'Database Sharding', 'Database Partitioning', 'Horizontal Scaling', 'MySQL Sharding']
+description: 'Using a real-world e-commerce system as a case study with Go and MySQL, this article details the design philosophy and practical implementation of database and table sharding to help developers tackle large-scale data challenges with ease.'
 ---
 
 ## Introduction
 
-As business scales grow, the performance bottlenecks of single databases become increasingly apparent. When data volume reaches a certain threshold, excessive data in a single table or high load on a single database can significantly degrade read and write performance, potentially leading to system unavailability. Database sharding has become an indispensable part of large-scale system architecture as an effective solution to this challenge.
+As business scale expands, the performance bottlenecks of a single database become increasingly evident. Once data volume grows past a certain threshold—whether a single table becomes too large or a single database instance is overloaded—read and write performance degrades sharply and may even lead to system downtime. Database and table sharding has become an indispensable technique in large-scale system architectures to solve this problem.
 
-This article uses an e-commerce system as a practical case study, demonstrating database sharding design and implementation using the `GoFrame` framework and `MySQL` database, helping developers tackle large-scale data challenges effectively.
+Starting from a practical e-commerce business scenario, this article uses the `GoFrame` framework and `MySQL` to walk through the design principles and concrete implementation of database and table sharding, helping developers confidently handle massive data volumes.
 
-## Database Sharding Use Cases
+## Database Sharding Business Scenarios
 
-### What is Database Sharding?
+### What Is Database Sharding?
 
-Database sharding involves distributing table data across different databases or tables according to specific rules, addressing performance issues caused by large data volumes in single databases or tables.
+Database and table sharding distributes data from a single logical table across multiple databases or multiple physical tables according to defined rules, resolving performance bottlenecks caused by excessive data in a single database or table.
 
-- **Database Sharding**: Distributing data across different database instances to address limitations in database connections, single-machine disk space, and computing power.
-- **Table Sharding**: Spreading data across multiple tables within the same database to improve query efficiency when dealing with large data volumes.
+- **Database Sharding**: Distributes data across multiple database instances, primarily addressing limits on database connections, single-node disk capacity, and single-node computing power.
+- **Table Sharding**: Distributes data across multiple tables within the same database, primarily addressing slow query performance caused by overly large single tables.
 
 ### Suitable Scenarios
 
-Database sharding is particularly useful in these scenarios:
+Database and table sharding is well suited for the following business scenarios:
 
 1. **User Systems**: User data in large internet applications can be sharded by user ID across multiple databases and tables.
-2. **Order Systems**: E-commerce platform order data can be sharded by order ID or time dimension to handle high-concurrency order processing.
-3. **Logging Systems**: System logs and operation logs with rapidly growing data volumes are typically sharded by time dimension.
-4. **Social Media**: User relationships and content data in social platforms can be sharded by user ID or content ID.
-5. **IoT Applications**: Massive device-generated data can be sharded by device ID or time.
+2. **Order Systems**: E-commerce order data can be sharded by order ID or time dimension to handle high-concurrency order processing.
+3. **Logging Systems**: System logs and audit/operation logs that grow rapidly in volume are typically sharded by time.
+4. **Social Media**: User social graphs and content data on social platforms can be sharded by user ID or content ID.
+5. **IoT Applications**: Massive telemetry generated by connected devices can be sharded by device ID or time.
 
-### Why Sharding is Necessary
+### Why Database Sharding Is Necessary
 
-1. **Performance Enhancement**: Reduces single table data volume, decreases index depth, improves query efficiency; distributes database load to increase concurrent processing capability.
-2. **Breaking Limitations**: Overcomes single-machine database limitations in storage capacity, connections, and computing power.
-3. **High Availability**: Database-level sharding enables fault isolation, improving overall system availability.
-4. **Scalability**: Supports horizontal scaling through adding database nodes or tables as business grows.
-5. **Maintenance Efficiency**: Enables independent backup, recovery, and archiving operations per shard, simplifying database maintenance.
+1. **Performance Improvement**: Reduces single-table row counts and index depth to speed up queries, while spreading load across database instances to increase concurrency.
+2. **Breaking Single-Node Limits**: Overcomes single-machine limits on storage capacity, connection counts, and CPU/memory resources.
+3. **High Availability**: Database sharding enables database-level fault isolation, improving overall system availability.
+4. **Scalability**: Supports horizontal scaling by adding database nodes or tables as the business grows.
+5. **Easier Maintenance**: Enables independent backup, recovery, and archiving per shard, simplifying database operations.
 
 ## E-commerce Order System Case Study
 
-Let's explore implementing database sharding with `GoFrame` using an e-commerce order system as an example.
+Below, we use an e-commerce order system as a case study to demonstrate how to implement database and table sharding with the `GoFrame` framework.
 
 ### Business Requirements Analysis
 
-Consider an e-commerce platform generating massive order data daily, where a single table can no longer handle the load, necessitating database sharding.
+Suppose our e-commerce platform generates a large volume of order records every day. As the business grows, a single table can no longer sustain the load, so we need a database and table sharding design.
 
-**Order Table Structure**:
+**Order Table Schema**:
 - Order ID: Unique identifier
-- User ID: Ordering user
+- User ID: User who placed the order
 - Order Amount: Total order amount
-- Order Status: Current order status
-- Create Time: Order creation time
-- Update Time: Order update time
+- Order Status: Current status of the order
+- Create Time: Timestamp when the order was created
+- Update Time: Timestamp when the order was last updated
 
 **Business Characteristics**:
-- Large and rapidly growing order data volume
-- Queries primarily based on order ID and user ID
-- Historical order queries are less frequent but require long-term storage
-- System needs to support rapid capacity expansion
+- Large and rapidly growing order volume
+- Most queries filter by order ID and user ID
+- Historical orders are queried infrequently, but must be retained long term
+- The system must support rapid capacity scaling
 
 ### Sharding Strategy Design
 
-Based on business characteristics, we adopt the following sharding strategy:
+Based on these business characteristics, we adopt the following sharding strategy:
 
-1. **Database Sharding**: **Shard by user ID modulo** to distribute different users' orders across database instances
-2. **Table Sharding**: **Shard by order creation time monthly** for efficient historical data archiving and query optimization
+1. **Database Sharding Strategy**: **Shard databases by modulo of user ID**, distributing different users' orders across multiple database instances.
+2. **Table Sharding Strategy**: **Shard tables monthly by order creation time**, making historical data archiving and query optimization straightforward.
 
-**Sharding Structure**:
-- Databases: `db_0, db_1` (by user ID modulo)
-- Tables: `order_202501, order_202502, ...` (named by month)
+**Sharding Layout**:
+- Sharded Databases: `db_0, db_1` (by modulo of user ID)
+- Sharded Tables: `order_202501, order_202502, ...` (named by year and month)
 
-### Technical Implementation
+### Key Technical Implementation Details
 
 #### 1. Database Preparation
 
-First, create the sharded databases and corresponding table structures:
+First, pre-create the sharded databases and corresponding monthly tables:
 
 ```sql
--- Create databases
+-- Create sharded databases
 CREATE DATABASE IF NOT EXISTS `db_0`;
 CREATE DATABASE IF NOT EXISTS `db_1`;
 
--- Create monthly sharded tables in each database (example for January and February 2025)
+-- Create monthly sharded tables in each database (using January and February 2025 as examples)
 USE `db_0`;
 CREATE TABLE `order_202501` (
   `order_id` varchar(32) NOT NULL COMMENT 'Order ID',
   `user_id` int(11) NOT NULL COMMENT 'User ID',
-  `amount` decimal(10,2) NOT NULL COMMENT 'Order Amount',
-  `status` tinyint(4) NOT NULL COMMENT 'Order Status',
-  `create_time` datetime NOT NULL COMMENT 'Create Time',
-  `update_time` datetime NOT NULL COMMENT 'Update Time',
+  `amount` decimal(10,2) NOT NULL COMMENT 'Order amount',
+  `status` tinyint(4) NOT NULL COMMENT 'Order status',
+  `create_time` datetime NOT NULL COMMENT 'Creation time',
+  `update_time` datetime NOT NULL COMMENT 'Update time',
   PRIMARY KEY (`order_id`),
   KEY `idx_user_id` (`user_id`),
   KEY `idx_create_time` (`create_time`)
@@ -100,23 +100,23 @@ CREATE TABLE `order_202501` (
 CREATE TABLE `order_202502` (
   `order_id` varchar(32) NOT NULL COMMENT 'Order ID',
   `user_id` int(11) NOT NULL COMMENT 'User ID',
-  `amount` decimal(10,2) NOT NULL COMMENT 'Order Amount',
-  `status` tinyint(4) NOT NULL COMMENT 'Order Status',
-  `create_time` datetime NOT NULL COMMENT 'Create Time',
-  `update_time` datetime NOT NULL COMMENT 'Update Time',
+  `amount` decimal(10,2) NOT NULL COMMENT 'Order amount',
+  `status` tinyint(4) NOT NULL COMMENT 'Order status',
+  `create_time` datetime NOT NULL COMMENT 'Creation time',
+  `update_time` datetime NOT NULL COMMENT 'Update time',
   PRIMARY KEY (`order_id`),
   KEY `idx_user_id` (`user_id`),
   KEY `idx_create_time` (`create_time`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='February 2025 Order Table';
 
--- Create same table structure in db_1
+-- Create tables with the exact same schema in db_1
 USE `db_1`;
 CREATE TABLE `order_202501` (
-  -- Same structure as db_0
+  -- Same schema as in db_0
 );
 
 CREATE TABLE `order_202502` (
-  -- Same structure as db_0
+  -- Same schema as in db_0
 );
 ```
 
@@ -139,28 +139,28 @@ database:
 
 #### 3. Custom Sharding Rules
 
-Implement custom sharding rules supporting **database sharding by user ID** and **table sharding by time**:
+Next, we implement custom sharding rules supporting **database sharding by user ID** and **table sharding by time**:
 
 ```go
-// ShardingValue represents sharding parameters
+// ShardingValue holds the sharding key values
 type ShardingValue struct {
-    UserId     int64       
+    UserId     int64
     CreateTime time.Time
 }
 
-// OrderShardingRule defines order sharding rules
+// OrderShardingRule implements custom sharding rules for orders
 type OrderShardingRule struct {
     SchemaCount int64 // Number of database shards
 }
 
-// Implement SchemaName method of ShardingRule interface
+// SchemaName implements the SchemaName method of the ShardingRule interface
 func (r *OrderShardingRule) SchemaName(
     ctx context.Context, config gdb.ShardingSchemaConfig, value any,
 ) (string, error) {
     if r.SchemaCount <= 0 {
         return "", gerror.New("schema count should be greater than 0")
     }
-    // Get user ID
+    // Extract user ID
     sv, ok := value.(ShardingValue)
     if !ok {
         return "", gerror.New("invalid sharding value")
@@ -169,16 +169,16 @@ func (r *OrderShardingRule) SchemaName(
     if userId <= 0 {
         return "", gerror.New("invalid user_id for sharding")
     }
-    // Determine database by user ID modulo
+    // Determine target database shard by modulo of user ID
     schemaIndex := userId % int64(r.SchemaCount)
     return fmt.Sprintf("%s%d", config.Prefix, schemaIndex), nil
 }
 
-// Implement TableName method of ShardingRule interface
+// TableName implements the TableName method of the ShardingRule interface
 func (r *OrderShardingRule) TableName(
     ctx context.Context, config gdb.ShardingTableConfig, value any,
 ) (string, error) {
-    // Get order creation time
+    // Extract order creation time
     sv, ok := value.(ShardingValue)
     if !ok {
         return "", gerror.New("invalid sharding value")
@@ -187,7 +187,7 @@ func (r *OrderShardingRule) TableName(
     if createTime.IsZero() {
         return "", gerror.New("invalid create_time for sharding")
     }
-    // Determine table by month
+    // Determine target table shard by year and month
     tableName := fmt.Sprintf(
         "%s%d%02d", config.Prefix, createTime.Year(), createTime.Month(),
     )
@@ -197,66 +197,292 @@ func (r *OrderShardingRule) TableName(
 
 #### 4. Order Model Definition
 
+The order model maps to the order table structure for database operations:
+
 ```go
-// Order model structure
+// Order defines the order entity model
 type Order struct {
-    OrderId    string    `json:"order_id"    description:"Order ID"`
-    UserId     int64     `json:"user_id"     description:"User ID"`
-    Amount     float64   `json:"amount"      description:"Order Amount"`
-    Status     int       `json:"status"      description:"Order Status"`
-    CreateTime time.Time `json:"create_time" description:"Create Time"`
-    UpdateTime time.Time `json:"update_time" description:"Update Time"`
-}
-
-// OrderService handles order business logic
-type OrderService struct{}
-
-// CreateOrder creates a new order
-func (s *OrderService) CreateOrder(ctx context.Context, userId int64, amount float64) (string, error) {
-    // Generate order ID (can't use auto-increment with sharding)
-    orderId := grand.S()
-    
-    // Create order object
-    order := &Order{
-        OrderId:    orderId,
-        UserId:     userId,
-        Amount:     amount,
-        Status:     1,
-        CreateTime: time.Now(),
-        UpdateTime: time.Now(),
-    }
-    
-    // Get sharding value
-    sv := ShardingValue{
-        UserId:     userId,
-        CreateTime: order.CreateTime,
-    }
-    
-    // Insert order with sharding
-    _, err := g.DB().Model("order").Data(order).HookSharding(sv).Insert()
-    if err != nil {
-        return "", err
-    }
-    
-    return orderId, nil
+    OrderId    string    `json:"order_id"    dc:"Order ID"`
+    UserId     int64     `json:"user_id"     dc:"User ID"`
+    Amount     float64   `json:"amount"      dc:"Order amount"`
+    Status     int       `json:"status"      dc:"Order status"`
+    CreateTime time.Time `json:"create_time" dc:"Creation time"`
+    UpdateTime time.Time `json:"update_time" dc:"Update time"`
 }
 ```
 
-## Best Practices and Considerations
+#### 5. Order Service Implementation
 
-Based on the above analysis and practical experience, here are the best practices for database sharding:
+Here is the core logic of the order service. To keep the example concise, only several key methods are shown:
 
-1. **Early Planning**: Consider sharding strategy during initial system design to avoid high costs of later modifications.
-2. **Careful Shard Key Selection**: Choose shard keys that are frequently queried, evenly distributed, and unlikely to change.
-3. **Global Unique IDs**: Use solutions like the Snowflake algorithm to generate globally unique IDs instead of auto-increment primary keys.
-4. **Data Migration Strategy**: Plan for smooth data migration and implement proper monitoring and rollback mechanisms.
-5. **Performance Monitoring**: Implement comprehensive monitoring for sharded databases to identify and address performance issues early.
-6. **Consistent Hash**: Consider using consistent hashing for more flexible scaling when adding or removing database nodes.
-7. **Transaction Handling**: Be cautious with cross-shard transactions and implement proper compensation mechanisms when needed.
-8. **Testing**: Thoroughly test sharding logic, especially edge cases and failure scenarios.
+```go
+func NewOrderService() *OrderService {
+    orderModel := g.DB().Model("order")
+    shardingConfig := gdb.ShardingConfig{
+        // Database sharding configuration
+        Schema: gdb.ShardingSchemaConfig{
+            Enable: true,                                         // Enable database sharding
+            Prefix: "db_",                                        // Database shard prefix
+            Rule:   &sharding.OrderShardingRule{SchemaCount: 2},  // Database sharding rule
+        },
+        // Table sharding configuration
+        Table: gdb.ShardingTableConfig{
+            Enable: true,                                         // Enable table sharding
+            Prefix: "order_",                                     // Table shard prefix
+            Rule:   &sharding.OrderShardingRule{SchemaCount: 2},  // Table sharding rule
+        },
+    }
+    return &OrderService{
+        orderModel: orderModel.Sharding(shardingConfig),
+    }
+}
+
+// CreateOrder creates a new order
+func (s *OrderService) CreateOrder(ctx context.Context, userId int64, amount float64) (string, error) {
+    // Generate order ID (auto-increment IDs cannot be used after sharding)
+    // Here we use guid.S() to generate a globally unique 32-byte ID string
+    orderId := guid.S()
+
+    // Build the order entity
+    now := gtime.Now()
+    order := model.Order{
+        OrderId:    orderId,
+        UserId:     userId,
+        Amount:     amount,
+        Status:     StatusPending, // Constant representing pending payment
+        CreateTime: now,
+        UpdateTime: now,
+    }
+
+    // Create a sharded model bound to the sharding value
+    model := s.orderModel.ShardingValue(ShardingValue{
+        UserId:     order.UserId,
+        CreateTime: order.CreateTime,
+    })
+
+    // Insert the order record
+    if _, err := model.Data(order).Insert(); err != nil {
+        return "", err
+    }
+
+    return orderId, nil
+}
+
+// GetOrderById queries an order by its order ID
+func (s *OrderService) GetOrderById(ctx context.Context, orderId string, userId int64, createTime time.Time) (*model.Order, error) {
+    // Create a sharded model bound to the sharding value
+    model := s.orderModel.ShardingValue(ShardingValue{
+        UserId:     userId,
+        CreateTime: createTime,
+    })
+
+    // Query the order
+    var order model.Order
+    err := model.Where("order_id", orderId).Scan(&order)
+    if err != nil {
+        return nil, err
+    }
+
+    return &order, nil
+}
+
+// Other order-related methods...
+```
+
+#### 6. Order API Implementation
+
+```go
+// CreateReq defines the request parameters for creating an order
+type CreateReq struct {
+    UserId int64   `v:"required|min:1#User ID cannot be empty|User ID must be greater than 0"`
+    Amount float64 `v:"required|min:0.01#Order amount cannot be empty|Order amount must be greater than 0"`
+}
+
+// CreateRes defines the response for creating an order
+type CreateRes struct {
+    OrderId string `json:"orderId"`
+}
+
+// CreateOrder handles the create-order API request
+func (c *OrderController) CreateOrder(ctx context.Context, req *CreateReq) (res *CreateRes, err error) {
+    orderId, err := c.orderService.CreateOrder(ctx, req.UserId, req.Amount)
+    if err != nil {
+        return nil, err
+    }
+    return &CreateRes{OrderId: orderId}, nil
+}
+
+// GetReq defines the request parameters for querying order details
+type GetReq struct {
+    OrderId    string `v:"required#Order ID cannot be empty"`
+    UserId     int64  `v:"required|min:1#User ID cannot be empty|User ID must be greater than 0"`
+    CreateTime string `v:"required#Creation time cannot be empty"`
+}
+
+// GetRes defines the response for querying order details
+type GetRes struct {
+    *model.Order // Embed the order entity
+}
+
+// GetOrder handles the get-order-details API request
+func (c *OrderController) GetOrder(ctx context.Context, req *GetReq) (res *GetRes, err error) {
+    order, err := c.orderService.GetOrderById(ctx, req.OrderId, req.UserId, req.CreateTime)
+    if err != nil {
+        return nil, err
+    }
+
+    return &GetRes{Order: order}, nil
+}
+
+// Other API endpoint implementations...
+```
+
+### Migrating from a Single Table to Sharded Databases and Tables
+
+After implementing core sharding functionality, we frequently face a practical challenge: how do we smoothly migrate existing single-table data into the new sharded architecture? Below is a field-tested migration procedure that safeguards business continuity and data consistency throughout the transition:
+
+1. **Confirm Data Backups**: Ensure existing data has at least one reliable archive, such as a cold backup or snapshot.
+2. **Provision Sharded Databases and Tables**: Estimate business growth rate—typically planning for `3~5` years of growth—to determine shard counts, then create the target sharded databases and tables.
+3. **Enable Dual-Write Synchronization**: During expansion, ensure newly written data is mirrored to both old and new databases.
+    - Specifically, subscribe to the legacy database's `binlog` to asynchronously replicate changes into the new sharded tables.
+    - Make the `binlog` subscriber distributed whenever possible to maximize throughput and minimize replication lag.
+    - At this stage, dual-write requires no changes to existing business code.
+4. **Migrate Historical Data**: Backfill historical data from the legacy table into the new shards (without deleting data from the legacy table).
+5. **Verify Data Integrity**: Confirm that all legacy data has been synced to the new sharded tables via `binlog` with zero replication backlog.
+6. **Switch Sharding Rules**: Deploy the new application release with updated sharding rules so traffic reads from and writes to the new shards.
+7. **Stop Data Synchronization**: Once the new release is live and the legacy table receives no new writes or reads—and all final changes have been synced—shut down `binlog` replication and let the application operate solely on the new shards.
+8. **Clean Up Legacy Data**: (Optional) After verifying complete data integrity on the new shards, safely clean up data in the legacy database.
+
+The diagram below illustrates the end-to-end migration flow from a single table to sharded databases and tables:
+
+```mermaid
+flowchart TD
+    subgraph P["Preparation Phase"]
+        A1("Confirm Data Backup") --> A2("Provision Sharded Tables")
+    end
+
+    subgraph S["Data Synchronization Phase"]
+        B1("Dual-Write Data") --> B2("Migrate Historical Data")
+        B1 --> B3["Subscribe to binlog"]
+        B1 --> B4["Distributed Processing"]
+        B2 --> B5("Verify Data Integrity")
+    end
+
+    subgraph C["Cutover Phase"]
+        C1("Update Sharding Rules") --> C2["Deploy New Application Version"]
+    end
+
+    subgraph E["Cleanup Phase"]
+        D1("Stop Data Synchronization") --> D2("Clean Up Legacy Data")
+    end
+
+    P --> S
+    S --> C
+    C --> E
+
+    style P fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style S fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style C fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style E fill:#f9f9f9,stroke:#333,stroke-width:2px
+
+    classDef default fill:#fff,stroke:#333,stroke-width:1px
+    classDef critical fill:#d4f4fa,stroke:#333,stroke-width:2px
+    class B1,B2,B5,C1 critical
+```
+
+The diagram highlights the four major phases of sharding migration: **Preparation Phase**, **Data Synchronization Phase**, **Cutover Phase**, and **Cleanup Phase**:
+
+- **Light-gray boxes** represent the main migration phases
+- **Light-blue nodes** highlight critical operations (Dual-Write Data, Migrate Historical Data, Verify Data Integrity, Update Sharding Rules)
+- **White nodes** represent concrete execution steps
+
+Across the entire migration, data synchronization and cutover are the most critical stages—extra care must be taken to guarantee data consistency.
+
+## Key Considerations in Database Sharding Implementation
+
+### 1. Primary Key Design
+
+Primary key design is a core concern in a sharded environment:
+
+- **Avoid Auto-Increment IDs**: Auto-increment sequences collide across independent shards, causing duplicate primary keys.
+- **Globally Unique IDs**: Use a globally unique ID generation strategy, such as:
+  - **UUID**: Globally unique, though unordered, which reduces B-tree index locality and efficiency.
+  - **Snowflake Algorithm**: Open-source distributed ID generator created by `Twitter` that guarantees both global uniqueness and time-based ordering.
+  - **Segment Allocation**: Pre-allocate ID ranges from a central store and request a new range once exhausted.
+  - **Redis Atomic Increment**: Use Redis atomic counters to generate globally monotonic IDs.
+
+In our example, the order ID is a string generated with `GoFrame`'s built-in unique ID component `guid.S()`. You can likewise adopt Snowflake or another distributed ID generator as needed.
+
+### 2. Shard Key Selection
+
+Your choice of shard key directly determines sharding effectiveness and performance:
+
+- **Choose High-Frequency Query Filters**: Pick columns frequently used in query predicates to minimize cross-shard queries.
+- **Ensure Even Data Distribution**: Shard key values should distribute evenly to avoid hot spots and data skew.
+- **Choose Immutable Fields**: Changing a shard key later is extremely expensive, so pick fields that rarely or never change.
+
+In our case study, using **user ID for database sharding and creation time for table sharding** delivers both fast lookups and even distribution.
+
+### 3. Cross-Shard Query Handling
+
+Cross-shard queries are one of the trickiest aspects of sharding. Common approaches include:
+
+- **Avoid Cross-Shard Queries**: Design shard keys and access patterns carefully to keep queries targeted to a single shard whenever possible.
+- **Application-Layer Aggregation**: When multi-shard queries are unavoidable, merge and aggregate shard results in the application layer.
+
+In our case study, requiring both user ID and creation time for order operations avoids cross-shard queries altogether.
+
+### 4. Index Design
+
+Index design requires extra care in sharded databases:
+
+- **Index Shard Keys**: Always index shard key columns to ensure efficient query routing and execution.
+- **Avoid Excessive Indexes**: Too many redundant indexes degrade write throughput; keep indexes lean.
+
+### 5. SQL Compatibility
+
+In a sharded database environment, certain SQL features face limitations:
+
+- **Restricted JOIN Operations**: Cross-shard JOINs perform poorly and should be avoided.
+- **Sorting and Pagination**: Cross-shard `ORDER BY` and pagination must be handled in the application layer.
+- **Aggregate Functions**: Avoid relying on cross-shard `COUNT`, `SUM`, and similar aggregate queries in hot business paths.
+- **Transaction Scope**: Keep each transaction scoped to a single shard whenever possible.
+
+### 6. Dynamic Scaling
+
+As business volume continues to grow, a sharded system must support dynamic scaling to absorb increasing data loads:
+
+- **Consistent Hashing**: Sharding with consistent hashing minimizes the subset of data that must be relocated when adding new nodes instead of requiring full resharding.
+
+- **Smooth Online Migration**: Perform online data migration without disrupting live traffic. Common strategies include:
+  - **Dual-Write Mode**: Write new mutations to both old and new shards during migration.
+  - **Archive-First Migration**: Migrate historical records first, then catch up on incremental changes.
+  - **Batched Migration**: Move data in controlled batches to limit performance impact on production.
+
+- **Dynamic Routing Rules**: Support updating routing rules dynamically without restarting services for seamless cutover.
+
+- **Capacity Planning**: Plan shard capacity ahead of time with sufficient headroom to avoid frequent resharding.
+
+> In `GoFrame`, dynamic scaling can be supported via dynamic configuration reloading and sharding rule updates. For example, when adding a new database shard, you can register the new data source in configuration and update the shard count in your sharding rule.
+
+## Best Practices
+
+Based on the analysis and hands-on experience above, here are best practices for database and table sharding:
+
+1. **Plan Ahead**: Factor sharding into early architecture design to avoid costly retrofits later.
+2. **Choose Shard Keys Carefully**: Prefer fields that are frequently queried, evenly distributed, and immutable.
+3. **Use Globally Unique IDs**: Replace auto-increment primary keys with Snowflake or other globally unique ID generators.
+4. **Avoid Cross-Shard Operations**: Design business workflows to minimize cross-shard queries, sorting, and transactions.
+5. **Use Selective Data Redundancy**: Strategically denormalize related attributes to eliminate cross-shard JOINs.
+6. **Aggregate in the Application Layer**: Merge and process complex multi-shard query results in application code.
+7. **Leverage Asynchronous Processing**: Offload non-real-time operations to asynchronous pipelines.
+8. **Plan Capacity Early**: Design expansion paths upfront and leave generous room for growth.
+9. **Monitor and Alert**: Establish comprehensive monitoring to catch shard anomalies and resource saturation early.
 
 ## Conclusion
 
-Database sharding is a powerful solution for handling large-scale data in modern applications. Through this e-commerce system case study, we've demonstrated how to implement database sharding effectively using Go and the GoFrame framework. While sharding adds complexity to the system, proper planning and implementation can significantly improve system scalability and performance.
+Through an e-commerce order system case study, this article presented a complete solution for implementing `MySQL` database and table sharding with `GoFrame`. As a proven approach for overcoming large-scale data bottlenecks, sharding significantly boosts both system performance and scalability.
 
-Remember that sharding is not always the best solution for every scenario. Evaluate your specific business needs, data growth patterns, and maintenance capabilities before implementing a sharding strategy. Start with a simple and maintainable solution, then evolve it as your system grows.
+In real-world systems, always select sharding strategies tailored to your business and data characteristics, and plan carefully for cross-shard queries and distributed transactions. `GoFrame`'s built-in sharding support streamlines the implementation so developers can stay focused on core business logic.
+
+As your business continues to evolve, you can further enhance the architecture—such as introducing dedicated distributed ID generators, adding caching layers, and automating dynamic scaling—to keep pace with growing demand.

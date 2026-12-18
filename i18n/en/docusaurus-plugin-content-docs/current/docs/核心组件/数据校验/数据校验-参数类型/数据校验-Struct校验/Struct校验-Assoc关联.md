@@ -3,16 +3,16 @@ slug: '/docs/core/gvalid-parameter-type-struct-assoc'
 title: 'Struct Validation - Assoc'
 sidebar_position: 1
 hide_title: true
-keywords: [GoFrame, GoFrame Framework, gvalid, Struct Validation, Assoc Method, Parameter Validation, Struct Validation, goframe v2.0, gvalid tag, Client Request Validation]
-description: "To avoid issues caused by default values in structs, the GoFrame framework introduces the Assoc method, which allows strict struct validation based on given parameters. This method is especially useful in scenarios involving client request parameters, ensuring that validation rules are not affected by default values."
+keywords: [GoFrame, GoFrame Framework, gvalid, Struct Validation, Assoc Method, Parameter Validation, Structure Validation, GoFrame v2.0, gvalid tag, Client Request Validation]
+description: 'Detailed guide to using the Assoc method (v2.0+) in the GoFrame gvalid component to avoid validation pitfalls caused by struct field default values. Assoc validates structs strictly against the provided parameters rather than struct field values while still reading validation rules from struct gvalid tags, making it especially useful for validating client request parameters.'
 ---
 
-## Introduction
+To avoid confusion caused by default values in structs, starting from `GoFrame v2.0`, we added an `Assoc` method so that struct validation is performed strictly against the given parameters rather than the struct's field values (avoiding interference from struct field default values), while validation rules are still automatically read from the struct's `gvalid tag`.
 
-To avoid confusion caused by default values in structs, starting from version `goframe v2.0`, we have added an `Assoc` method. This method allows struct validation to be strictly based on the given parameters rather than on the struct's property values (to avoid the effect of default struct property values). The validation rules will still be automatically read from the `gvalid tag` within the struct.
 :::tip
-This is particularly useful for scenarios that require validation of client request parameters.
+This feature is particularly useful for scenarios involving validation of client request parameters.
 :::
+
 ## Usage Example
 
 ```go
@@ -42,9 +42,9 @@ func main() {
 }
 ```
 
-After execution, the terminal output is:
+After execution, the terminal outputs:
 
-```
+```text
 [
     {
         "Type": {
@@ -54,4 +54,4 @@ After execution, the terminal output is:
 ]
 ```
 
-As you can see, the validation rule `required` for the `Type` attribute in the struct was not affected by the default value and was still executed as expected.
+As shown above, the `required` validation rule for the struct field `Type` is not affected by its default value and still executes the expected validation check.

@@ -3,17 +3,17 @@ slug: '/docs/components/container-glist'
 title: 'List'
 sidebar_position: 3
 hide_title: true
-keywords: [GoFrame, GoFrame Framework, Linked List, Doubly Linked List, Concurrent Safe, glist, Component, Go Language, Programming, Data Structure]
-description: "The glist component in the GoFrame framework supports concurrent safe doubly linked lists. glist provides data structures and concurrent control for linked lists, suitable for scenarios requiring doubly linked lists, thereby improving the development efficiency and runtime performance of Go language programs."
+keywords: [GoFrame, GoFrame Framework, Linked List, Doubly Linked List, Concurrent Safe, glist, TList, TElement, NewT, NewTFrom, List, Element, Data Structure, Generic List, Method Reference, Go Language]
+description: "Overview of GoFrame's container/glist concurrency-safe doubly linked list package, covering both traditional List/Element and the v2.10+ native generic TList[T]/TElement[T]. Highlights the generic constructor names glist.NewT and glist.NewTFrom and links to usage examples and the complete method reference."
 ---
 
 ## Introduction
 
-A doubly linked list with a concurrent safety switch.
+A doubly linked list with an optional concurrency-safety switch.
 
 **Usage Scenarios**:
 
-Doubly linked list.
+Doubly linked list scenarios requiring fast `O(1)` front/back insertions, removals, and relative element movement in either concurrent-safe or non-concurrent-safe mode.
 
 **Usage**:
 
@@ -24,6 +24,58 @@ import "github.com/gogf/gf/v2/container/glist"
 **API Documentation**:
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/container/glist](https://pkg.go.dev/github.com/gogf/gf/v2/container/glist)
+
+:::tip
+For runnable examples see [List - Usage](./链表类型-基本使用.md); for complete signatures and behaviors of all 40+ exported methods see [List - Methods](./链表类型-方法介绍.md).
+:::
+
+## Generic Support and Constructors
+
+:::tip
+Version requirement: `v2.10.0`
+:::
+
+Starting from `v2.10`, `glist` provides the native generic doubly linked list `TList[T]` and generic node type `TElement[T]`, eliminating `any` boxing overhead and delivering compile-time type safety:
+
+| Variant | List Type | Element Type | Constructors |
+| :--- | :--- | :--- | :--- |
+| **Generic (`v2.10+`, Recommended)** | `glist.TList[T any]` | `glist.TElement[T any]` | `glist.NewT[T any](safe ...bool) *TList[T]`<br />`glist.NewTFrom[T any](array []T, safe ...bool) *TList[T]` |
+| **Traditional (`any`)** | `glist.List` | `glist.Element` (`= list.Element`) | `glist.New(safe ...bool) *List`<br />`glist.NewFrom(array []any, safe ...bool) *List` |
+
+:::warning Constructor Naming Note
+Unlike other generic containers (`NewTArray`, `NewTSet`, `NewTPool`, `NewTRing`), `glist`'s generic constructors are named **`glist.NewT`** and **`glist.NewTFrom`** — **not** `NewTList` or `NewTListFrom`. The optional `safe` parameter enables concurrency safety (defaults to `false`) and cannot be changed after initialization.
+:::
+
+### Quick Example
+
+```go
+package main
+
+import (
+    "fmt"
+
+    "github.com/gogf/gf/v2/container/glist"
+)
+
+func main() {
+    // Create an empty generic list with NewT (pass true for concurrency safety)
+    l1 := glist.NewT[int](true)
+    l1.PushBack(10)
+    l1.PushFront(5)
+
+    // Initialize a generic list from a slice with NewTFrom
+    l2 := glist.NewTFrom([]string{"GoFrame", "TList"}, true)
+    l2.IteratorAsc(func(e *glist.TElement[string]) bool {
+        fmt.Println(e.Value)
+        return true
+    })
+
+    fmt.Println(l1.String(), l2.String())
+}
+```
+
+- `TList[T]` supports `O(1)` front/back insertions and deletions, and also provides `ToList`, `AppendList`, and `AssignList` for interoperating with Go's standard library `*container/list.List` (see [List - Methods](./链表类型-方法介绍.md)).
+- Prefer generic `TList[T]` in new projects for compile-time type checking and assertion-free code.
 
 ## Documentation
 import DocCardList from '@theme/DocCardList';

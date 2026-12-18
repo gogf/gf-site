@@ -60,7 +60,7 @@ curl -sSL https://goframe.org/quick/install.md
 Compared with scraping HTML pages, the `.md` endpoints provide:
 
 - **Standardized YAML Frontmatter**: Includes `title`, `url`, `markdown_url`, `locale`, `version`, `section`, `category`, `published`, `updated`, `description`, and `keywords`.
-- **Normalized Markdown body**: Strips `MDX` imports and HTML comments, expands `<DocCardList />` into clean bullet lists, converts `<Tabs>` / `<TabItem>` blocks into plain Markdown headings, and resolves relative doc links and image paths to full `https://goframe.org` URLs.
+- **Normalized Markdown body**: Strips `MDX` imports and HTML comments, expands `DocCardList` components into clean bullet lists, converts `Tabs` / `TabItem` blocks into plain Markdown headings, and resolves relative doc links and image paths to full `https://goframe.org` URLs.
 
 ## 9 Topic Bundles
 

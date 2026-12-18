@@ -3,35 +3,35 @@ slug: '/course/proxima-book'
 title: 'Microservice Tutorial - Proxima Book'
 hide_title: true
 sidebar_position: 1
-keywords: [GoFrame, GoFrame Framework, Proxima Notebook, Microservices, gRPC, etcd, Service Registry, GoFrame Microservices, Golang Microservices, Golang Tutorial, Programming Tips, Project Development, Developer Guide, Tech Stack, Software Development, Computer Science]
-description: 'This book uses the Proxima Notebook project as a practical example to help readers quickly master GoFrame microservices development. Perfect for developers who are familiar with GoFrame and want to advance into microservices development.'
+keywords: [GoFrame, GoFrame Framework, Proxima Book, Microservices, gRPC, etcd, Service Registration, GoFrame Microservices, Golang Microservices, Golang Tutorial, Programming Tips, Project Development, Developer Guide, Tech Stack, Software Development, Computer Science]
+description: 'This book uses the GoFrame framework and the Proxima Book project as a practical example to help readers quickly master GoFrame microservices development. It is ideal for developers who are already comfortable with GoFrame and want to advance into microservices development.'
 ---
 
 ## Introduction
 ---
-The **Proxima Notebook** is an intermediate-level practical tutorial for GoFrame. Unlike the beginner-level tutorial [Starbook](../starbook/starbook.md), this book focuses primarily on **microservices** development.
+**Proxima Book** is an intermediate-level practical tutorial for `GoFrame`. Unlike the beginner-level tutorial [Star English Book](../starbook/starbook.md), **microservices** development is the central theme of this book.
 
 ## Motivation
 ---
-Many online tutorials overwhelm readers with technical jargon, complex architectural layers, and intimidating explanations. After spending hours reading through numerous articles, developers often find themselves unable to write a single line of code.
+Online tutorials often dump a barrage of technical jargon, layers upon layers of architecture, or intimidating walls of text right at the start. Readers end up overwhelmed—spending hours reading stacks of articles without writing a single line of code.
 
-As the saying goes, "Hearing is not as good as seeing, seeing is not as good as doing." Hands-on practice is the best way to master microservices. This book takes you on a journey from the basics of the `GoFrame` framework to building a real microservices project, demystifying the process along the way. You'll discover that developing microservices isn't as complicated as it seems. The real complexity lies not in the development itself, but in microservices governance.
+As the saying goes, "Hearing is not as good as seeing, and seeing is not as good as doing." Hands-on practice is the best remedy for mastering microservices. Starting from the `GoFrame` framework, this book walks you through building a real microservices project and lifts the veil of mystery around it. By the end, you'll discover that developing microservices is actually quite straightforward. Of course, this doesn't mean microservices are simple—their complexity lies not in development itself, but in microservices governance.
 
-Our goal is to share professional, practical programming tips and experiences through a project-based approach, helping you achieve real mastery!
+The author's goal is to share professional, practical programming tips and real-world experience through a project-driven approach so you can truly gain mastery!
 
 ## Target Audience
 ---
-This book is designed for developers who are already familiar with `GoFrame` and want to advance their skills in microservices development.
+Developers who are already comfortable with `GoFrame` and want to further master microservices development.
 
 ## Contact the Author
 ---
-While writing this book, some errors or omissions are inevitable. If you have any questions or suggestions, feel free to leave a comment below or contact me directly. I'll respond as soon as possible!
+Errors or shortcomings are inevitable while writing this book. If you have any questions or suggestions, feel free to leave a comment below or reach out to me directly—I will reply as soon as possible!
 - Email: `tyyn1022@gmail.com` `tyyn1022@163.com`
 - Website: [https://oldme.net](https://oldme.net)
-- WeChat: `NobodyIsRight` (Please mention your purpose when adding)
+- WeChat: `NobodyIsRight` (please include a note stating your purpose when adding!)
 
 ## Troubleshooting
 ---
-Encountering problems during development is normal. The key is knowing how to solve them. When facing issues, try to resolve them independently first. Consulting the `GoFrame` documentation and using search engines are excellent problem-solving approaches. If you still can't find a solution, feel free to contact me, and I'll do my best to help.
+Encountering various issues during development is completely normal—knowing how to solve them is what matters. When you run into a problem, please try troubleshooting it yourself first. Checking the `GoFrame` documentation and using search engines are both great ways to find answers. If you still can't resolve it, feel free to contact me and I will do my best to help.
 
 import DocCardList from '@theme/DocCardList';

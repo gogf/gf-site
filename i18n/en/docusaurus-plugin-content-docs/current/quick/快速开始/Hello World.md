@@ -3,44 +3,50 @@ slug: '/quick/hello-world'
 title: 'Hello World'
 hide_title: true
 sidebar_position: 2
-keywords: [GoFrame framework, Web Server, Go language, modular framework, route binding, automatic API documentation, g.Server, network request, Server object, GoFrame tutorial]
-description: "Building a simple 'Hello World' Web Server using the GoFrame framework. GoFrame is a modular Go language framework that offers a convenient way to construct a web server. This article provides a detailed analysis of the code example, including the creation of a Server object, route binding, port setting, and interpretation of the running results, offering a quick start path for beginners."
+keywords: ['GoFrame framework', 'Web Server', 'Go language', 'modular framework', 'route binding', 'automatic API documentation', 'g.Server', 'network request', 'Server object', 'GoFrame tutorial']
+description: 'Build a simple Hello World Web Server using the GoFrame framework. GoFrame is a modular Go framework that makes constructing web servers straightforward. This guide walks through the code example in detail—including Server creation, route binding, port configuration, Go module setup, and interpreting the runtime output—providing a quick-start path for beginners.'
 ---
 
-The `Web Server` module is a core component of `GoFrame`, a comprehensive modular framework. We'll start our journey with web service development, as it's an excellent way to introduce the framework's capabilities.
+`GoFrame` is a modular framework with well-established foundational components. The `Web Server` module is one of its core modules, so we'll start our journey with `Web` service development to make learning and understanding the framework as easy as possible.
 
 ## Hello World
 
-Let's create a simple web server:
+Let's build a simple `Web Server` program first.
 
-```go title="main.go"
-package main
+- Create a `main.go` file:
+  ```go title="main.go"
+  package main
 
-import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
-)
+  import (
+      "github.com/gogf/gf/v2/frame/g"
+      "github.com/gogf/gf/v2/net/ghttp"
+  )
 
-func main() {
-    s := g.Server()
-    s.BindHandler("/", func(r *ghttp.Request) {
-        r.Response.Write("Hello World!")
-    })
-    s.SetPort(8000)
-    s.Run()
-}
-```
+  func main() {
+      s := g.Server()
+      s.BindHandler("/", func(r *ghttp.Request) {
+          r.Response.Write("Hello World!")
+      })
+      s.SetPort(8000)
+      s.Run()
+  }
+  ```
+- Initialize `go mod` and install dependencies:
+  ```shell
+  go mod init main
+  go mod tidy
+  ```
 
-Let's break down this code:
-- The `g.Server()` method returns a default `Server` object implemented as a **singleton**. This means multiple calls return the same instance. The `g` package is a convenience wrapper that initializes and provides access to commonly used components.
-- Routes and their handlers are registered using the `Server` object's `BindHandler` method. In this example, we've mapped the root path `/` to a handler that returns "Hello World".
-- The handler function receives a `*ghttp.Request` parameter (`r`) containing the current request's context. Here, we use `r.Response.Write` to send our response.
-- The `SetPort` method configures the server's listening port (8000 in this case). If not specified, a random port is assigned.
-- Finally, the `Run()` method starts the server and blocks until the program is terminated.
+Let's examine this code:
+- At any time, you can obtain a default `Server` object via `g.Server()`. This method follows the **singleton pattern**, meaning repeated calls return the same `Server` instance. The `g` package is a convenience coupling package provided by the framework that wraps and initializes commonly used component objects for quick access in business projects.
+- The `BindHandler` method on the `Server` object binds a route path to a route handler function. In this example, we bind the `/` route and configure its handler to return `Hello World!`.
+- Inside the route handler, the input parameter `r *ghttp.Request` represents the current request object and carries the request context. Here, we call `r.Response.Write` directly to send the response back to the client.
+- The `SetPort` method configures the listening port for the `Server`. In this example, it listens on port `8000`; if no port is specified, the server binds to a random available port by default.
+- The `Run()` method starts the `Server` and blocks while listening for incoming requests.
 
-## Running the Server
+## Execution Result
 
-When you run the program, you'll see output similar to this in your terminal:
+Run the program, and you will see log output similar to the following in your terminal:
 ```html
 $ go run main.go
 2024-10-27 21:30:39.412 [INFO] pid[58889]: http server started listening on [:8000]
@@ -52,22 +58,25 @@ $ go run main.go
 ----------|--------|-------|-----------------|-------------
 ```
 
-The output provides several key pieces of information:
-- Process ID (`58889`) and listening address (`:8000`, which means the server is listening on all local IP addresses on port `8000`)
-- A notice about OpenAPI specification being disabled (the framework includes automatic API documentation generation, which we'll cover in detail later)
-- A routing table showing:
-  - `ADDRESS`: The listening address for each route. Note that a single process can host multiple `Server` instances, each with its own address
-  - `METHOD`: The HTTP methods the route handles (`ALL` means it accepts any method: GET, POST, PUT, DELETE, etc.)
-  - `ROUTE`: The URL path pattern
-  - `HANDLER`: The route's callback function name (shown as `main.main.func1` since we used an anonymous function)
-  - `MIDDLEWARE`: Any middleware attached to the route (we'll cover middleware, a powerful request interceptor feature, in later chapters)
+The default startup logs include the following information:
+- The current process ID (`58889`) and the listening address (`:8000`, which means listening on port `8000` across all local IP addresses).
+- Because the framework includes automatic API documentation generation—which is not enabled in this example—it logs `openapi specification is disabled`. Automatic API documentation generation is covered in detail in the corresponding chapter of the development manual and is omitted here.
+- Finally, the server prints its route table. Since we only registered the `/` route, only a single route entry is displayed. In the route table:
 
-Visit http://127.0.0.1:8000/ in your browser to see the result:
+  | Route Field | Description |
+  |-------------|-------------|
+  | `ADDRESS` | The listening address of the route. A single process can run multiple `Server` instances simultaneously, each listening on a different address. |
+  | `METHOD` | The `HTTP Method` handled by the route, such as `GET/POST/PUT/DELETE`. Here `ALL` indicates that all `HTTP` methods are matched. |
+  | `ROUTE` | The specific URL route path being listened on. |
+  | `HANDLER` | The name of the route handler function. Because this example uses an anonymous closure, a temporary function name `main.main.func1` is shown. |
+  | `MIDDLEWARE` | The names of middleware functions bound to this route. Middleware is a classic interceptor mechanism in `Server` that will be covered in detail in subsequent chapters. |
+
+Once the server is running, visit http://127.0.0.1:8000/ in your browser to see the output:
 
 ![img_1.png](img_1.png)
 
-## What's Next
+## Learning Summary
 
-Great job! You've just created your first web server with `GoFrame`!
+Awesome! You have built your first `Web Server` application with the `GoFrame` framework!
 
-In the next section, we'll explore how to handle client-submitted data in your web server.
+In the next chapter, we will learn how to retrieve parameter data submitted by clients in a `Web Server`.

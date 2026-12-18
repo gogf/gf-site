@@ -3,13 +3,17 @@ slug: '/docs/components/os-gmlock'
 title: '内存锁-gmlock'
 sidebar_position: 1
 hide_title: true
-keywords: [内存锁,动态互斥锁,GoFrame,gmlock,并发安全,TryLock,Remove方法,动态创建互斥锁,GoFrame框架,锁管理]
-description: '内存锁模块提供了基于GoFrame框架的动态互斥锁功能，支持给定键名动态生成锁，实现并发安全和TryLock特性。通过GoFrame提供的方法，可以方便地在需要动态创建大量互斥锁的场景中应用，如在多goroutine并发处理中有效管理锁，确保资源安全访问。'
+keywords: [GoFrame, GoFrame框架, gmlock, os/gmlock, 内存锁, 动态互斥锁, 并发安全, TryLock, TryRLock, LockFunc, RLockFunc, Remove, Locker, sync.RWMutex, 锁管理]
+description: '详细介绍GoFrame框架系统相关模块中的内存锁（动态互斥锁）组件os/gmlock，解析其按字符串键名动态维护并发安全读写互斥锁的底层实现机制。文章全面涵盖包级默认锁快捷方法与独立锁管理器实例的全部读写锁、非阻塞尝试加锁、作用域闭包锁以及删除与清空接口，重点提示动态键无自动过期机制需手动释放的内存管理规范，并提供符合新版本规范的可编译示例。'
 ---
 
-内存锁模块，也称之为 `动态互斥锁` 模块，支持按照 `给定键名动态生成互斥锁`，并发安全并支持 `Try*Lock` 特性。
+## 基本介绍
 
-> 当维护大量动态互斥锁的场景时，如果不再使用的互斥锁对象，请手动调用 `Remove` 方法删除掉。
+`gmlock` 内存锁模块（`github.com/gogf/gf/v2/os/gmlock`），也称之为**动态互斥锁**模块，支持按照**给定字符串键名动态生成并管理读写互斥锁**（底层通过并发安全的 `gmap` 维护键名到 `*sync.RWMutex` 的映射），同时支持写锁、读锁、非阻塞 `Try*` 以及作用域闭包 `*Func` 特性。
+
+:::warning 内存管理提示
+`gmlock` 中的动态锁对象**没有自动过期机制**。在需要维护大量动态键名（如按订单 ID、用户 ID 加锁）的场景下，当某个键不再使用时请及时手动调用 `Remove(key)`（或在独立 `Locker` 上调用 `Clear()`）释放锁对象，防止内存持续增长。
+:::
 
 **使用方式**：
 
@@ -17,133 +21,179 @@ description: '内存锁模块提供了基于GoFrame框架的动态互斥锁功�
 import "github.com/gogf/gf/v2/os/gmlock"
 ```
 
-**使用场景**： 需要 `动态创建互斥锁`，或者需要 `维护大量动态锁` 的场景；
+**使用场景**：需要按业务键名动态创建互斥锁、或需要按资源维度进行细粒度并发控制的进程内场景。
 
 **接口文档**：
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/os/gmlock](https://pkg.go.dev/github.com/gogf/gf/v2/os/gmlock)
 
+## 接口列表
+
 ```go
+// 包级默认 Locker 快捷方法
 func Lock(key string)
-func LockFunc(key string, f func())
-func RLock(key string)
-func RLockFunc(key string, f func())
-func RUnlock(key string)
-func Remove(key string)
 func TryLock(key string) bool
-func TryLockFunc(key string, f func()) bool
-func TryRLock(key string) bool
-func TryRLockFunc(key string, f func()) bool
 func Unlock(key string)
-type Locker
-    func New() *Locker
-    func (l *Locker) Clear()
-    func (l *Locker) Lock(key string)
-    func (l *Locker) LockFunc(key string, f func())
-    func (l *Locker) RLock(key string)
-    func (l *Locker) RLockFunc(key string, f func())
-    func (l *Locker) RUnlock(key string)
-    func (l *Locker) Remove(key string)
-    func (l *Locker) TryLock(key string) bool
-    func (l *Locker) TryLockFunc(key string, f func()) bool
-    func (l *Locker) TryRLock(key string) bool
-    func (l *Locker) TryRLockFunc(key string, f func()) bool
-    func (l *Locker) Unlock(key string)
+func RLock(key string)
+func TryRLock(key string) bool
+func RUnlock(key string)
+func LockFunc(key string, f func())
+func RLockFunc(key string, f func())
+func TryLockFunc(key string, f func()) bool
+func TryRLockFunc(key string, f func()) bool
+func Remove(key string)
+
+// 独立 Locker 实例
+type Locker struct { ... }
+func New() *Locker
+func (l *Locker) Lock(key string)
+func (l *Locker) TryLock(key string) bool
+func (l *Locker) Unlock(key string)
+func (l *Locker) RLock(key string)
+func (l *Locker) TryRLock(key string) bool
+func (l *Locker) RUnlock(key string)
+func (l *Locker) LockFunc(key string, f func())
+func (l *Locker) RLockFunc(key string, f func())
+func (l *Locker) TryLockFunc(key string, f func()) bool
+func (l *Locker) TryRLockFunc(key string, f func()) bool
+func (l *Locker) Remove(key string)
+func (l *Locker) Clear()
 ```
 
-### 示例1，基本使用
+## 使用示例
+
+### 示例 1：基本使用
 
 ```go
 package main
 
 import (
-    "time"
-    "sync"
-    "github.com/gogf/gf/v2/os/glog"
-    "github.com/gogf/gf/v2/os/gmlock"
+	"sync"
+	"time"
+
+	"github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/os/glog"
+	"github.com/gogf/gf/v2/os/gmlock"
 )
 
 func main() {
-    key := "lock"
-    wg  := sync.WaitGroup{}
-    for i := 0; i < 10; i++ {
-        wg.Add(1)
-        go func(i int) {
-            gmlock.Lock(key)
-            glog.Println(i)
-            time.Sleep(time.Second)
-            gmlock.Unlock(key)
-            wg.Done()
-        }(i)
-    }
-    wg.Wait()
+	var (
+		ctx = gctx.New()
+		key = "lock"
+		wg  sync.WaitGroup
+	)
+	for i := 0; i < 10; i++ {
+		wg.Add(1)
+		go func(i int) {
+			defer wg.Done()
+			gmlock.Lock(key)
+			defer gmlock.Unlock(key)
+			glog.Print(ctx, i)
+			time.Sleep(time.Second)
+		}(i)
+	}
+	wg.Wait()
 }
 ```
 
-该示例中，模拟了同时开启 `10` 个 `goroutine`，但同一时刻只能有一个 `goroutine` 获得锁，获得锁的 `goroutine` 执行 `1` 秒后退出，其他 `goroutine` 才能获得锁。
+该示例中模拟了同时开启 `10` 个 `goroutine` 竞争同一键名的写锁，同一时刻只有一个 `goroutine` 获得锁并在执行 `1` 秒后释放，其余 `goroutine` 依次获取锁执行。
 
-执行后，输出结果为：
+执行后，输出类似如下：
 
-```html
-2018-10-15 23:57:28.295 9
-2018-10-15 23:57:29.296 0
-2018-10-15 23:57:30.296 1
-2018-10-15 23:57:31.296 2
-2018-10-15 23:57:32.296 3
-2018-10-15 23:57:33.297 4
-2018-10-15 23:57:34.297 5
-2018-10-15 23:57:35.297 6
-2018-10-15 23:57:36.298 7
-2018-10-15 23:57:37.298 8
+```text
+2026-12-18 15:35:28.295 9
+2026-12-18 15:35:29.296 0
+2026-12-18 15:35:30.296 1
+2026-12-18 15:35:31.296 2
+2026-12-18 15:35:32.296 3
+2026-12-18 15:35:33.297 4
+2026-12-18 15:35:34.297 5
+2026-12-18 15:35:35.297 6
+2026-12-18 15:35:36.298 7
+2026-12-18 15:35:37.298 8
 ```
 
-### 示例2，TryLock非阻塞锁
+### 示例 2：`TryLock` 非阻塞锁
 
-`TryLock` 方法是有返回值的，它表示用来尝试获取锁，如果获取成功，则返回 `true`；如果获取失败（即互斥锁已被其他 `goroutine` 获取），则返回 `false`。
+`TryLock` 方法用于非阻塞尝试获取指定键名的写锁：获取成功返回 `true`，若该键已被其他 `goroutine` 持有写锁或读锁则立即返回 `false`。
 
 ```go
 package main
 
 import (
-    "sync"
-    "github.com/gogf/gf/v2/os/glog"
-    "time"
-    "github.com/gogf/gf/v2/os/gmlock"
+	"sync"
+	"time"
+
+	"github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/os/glog"
+	"github.com/gogf/gf/v2/os/gmlock"
 )
 
 func main() {
-    key := "lock"
-    wg  := sync.WaitGroup{}
-    for i := 0; i < 10; i++ {
-        wg.Add(1)
-        go func(i int) {
-            if gmlock.TryLock(key) {
-                glog.Println(i)
-                time.Sleep(time.Second)
-                gmlock.Unlock(key)
-            } else {
-                glog.Println(false)
-            }
-            wg.Done()
-        }(i)
-    }
-    wg.Wait()
+	var (
+		ctx = gctx.New()
+		key = "lock"
+		wg  sync.WaitGroup
+	)
+	for i := 0; i < 10; i++ {
+		wg.Add(1)
+		go func(i int) {
+			defer wg.Done()
+			if gmlock.TryLock(key) {
+				defer gmlock.Unlock(key)
+				glog.Print(ctx, i)
+				time.Sleep(time.Second)
+			} else {
+				glog.Print(ctx, false)
+			}
+		}(i)
+	}
+	wg.Wait()
 }
 ```
 
-同理，在该示例中，同时也只有 `1` 个 `goroutine` 能获得锁，其他 `goroutine` 在 `TryLock` 失败便直接退出了。
+同理，该示例中同一时刻只有 `1` 个 `goroutine` 能成功获得锁，其他 `goroutine` 在 `TryLock` 返回 `false` 后直接退出。
 
-执行后，输出结果为：
+执行后，输出类似如下：
 
-```html
-2018-10-16 00:01:59.172 9
-2018-10-16 00:01:59.172 false
-2018-10-16 00:01:59.172 false
-2018-10-16 00:01:59.172 false
-2018-10-16 00:01:59.172 false
-2018-10-16 00:01:59.172 false
-2018-10-16 00:01:59.172 false
-2018-10-16 00:01:59.172 false
-2018-10-16 00:01:59.172 false
-2018-10-16 00:01:59.176 false
+```text
+2026-12-18 15:36:59.172 9
+2026-12-18 15:36:59.172 false
+2026-12-18 15:36:59.172 false
+2026-12-18 15:36:59.172 false
+2026-12-18 15:36:59.172 false
+2026-12-18 15:36:59.172 false
+2026-12-18 15:36:59.172 false
+2026-12-18 15:36:59.172 false
+2026-12-18 15:36:59.172 false
+2026-12-18 15:36:59.176 false
+```
+
+### 示例 3：独立 `Locker`、闭包锁 `*Func` 与锁清理
+
+对于独立业务模块，推荐使用 `gmlock.New()` 创建独立的 `Locker` 实例（避免与全局默认锁键名冲突），并配合 `LockFunc` / `TryLockFunc` 与 `Remove` / `Clear` 管理锁生命周期：
+
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/gogf/gf/v2/os/gmlock"
+)
+
+func main() {
+	locker := gmlock.New()
+	orderKey := "order:10001"
+
+	locker.LockFunc(orderKey, func() {
+		fmt.Println("processing", orderKey)
+	})
+
+	// 业务完成后及时清理不再使用的动态锁
+	locker.Remove(orderKey)
+
+	// 或清空整个 Locker 实例中的全部动态锁
+	locker.Clear()
+}
 ```

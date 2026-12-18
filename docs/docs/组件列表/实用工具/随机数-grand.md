@@ -4,7 +4,7 @@ title: '随机数-grand'
 sidebar_position: 0
 hide_title: true
 keywords: [GoFrame, GoFrame框架, grand, util/grand, 随机数, 随机整数, 随机字符串, 随机时间间隔, grand.D, grand.Intn, grand.N, grand.S, grand.Str, grand.Perm, 概率计算, crypto/rand]
-description: '详细介绍GoFrame框架实用工具中的高性能随机数模块util/grand，基于crypto/rand异步缓冲通道兼顾随机质量与高并发性能。涵盖Intn与N随机整数区间语义、D(min, max time.Duration)随机时间间隔生成、B/S/Str/Digits/Letters/Symbols随机字节与字符串方法、Perm随机排列以及Meet/MeetProb概率计算方法与可编译示例。'
+description: '详细介绍GoFrame框架实用工具中的高性能随机数模块util/grand，解析其基于加密随机源异步缓冲通道兼顾随机质量与高并发读取性能的底层设计。文章全面涵盖半开区间与闭区间随机整数生成方法、闭区间随机时间间隔生成及粒度保持机制、随机字节与支持多语言字符的随机字符串方法、随机排列以及概率命中计算方法，并提供可直接编译运行的完整代码示例。'
 ---
 
 ## 基本介绍

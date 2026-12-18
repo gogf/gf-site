@@ -60,7 +60,7 @@ curl -sSL https://goframe.org/en/quick/install.md
 与直接抓取网页 HTML 相比，`.md` 端点提供以下处理优化：
 
 - **统一 YAML Frontmatter**：头部附带 `title`、`url`、`markdown_url`、`locale`、`version`、`section`、`category`、`published`、`updated`、`description`、`keywords` 等元信息。
-- **组件与链接标准化**：自动移除 `MDX` 导入与 HTML 注释，将目录索引组件（`<DocCardList />`）展开为标准 Markdown 链接列表，将标签页（`<Tabs>` / `<TabItem>`）转换为清晰的纯文本小节，并将所有站内相对链接与图片路径转换为以 `https://goframe.org` 开头的绝对地址。
+- **组件与链接标准化**：自动移除 `MDX` 导入与 HTML 注释，将目录索引组件（`DocCardList`）展开为标准 Markdown 链接列表，将标签页（`Tabs` / `TabItem`）转换为清晰的纯文本小节，并将所有站内相对链接与图片路径转换为以 `https://goframe.org` 开头的绝对地址。
 
 ## 9 个主题全文上下文分片 (Topic Bundles)
 

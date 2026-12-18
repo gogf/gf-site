@@ -215,7 +215,6 @@ package main
 import (
 	"context"
 	"fmt"
-	"sync"
 
 	"github.com/gogf/gf/v2/os/gctx"
 	"github.com/gogf/gf/v2/util/gutil"
@@ -238,15 +237,14 @@ func main() {
 	})
 
 	// 3. Go 安全启动异步协程
-	var wg sync.WaitGroup
-	wg.Add(1)
+	done := make(chan struct{})
 	gutil.Go(ctx, func(ctx context.Context) {
-		defer wg.Done()
 		panic("async worker panic")
 	}, func(ctx context.Context, exception error) {
+		defer close(done)
 		fmt.Println("Go recovered:", exception)
 	})
-	wg.Wait()
+	<-done
 }
 ```
 
