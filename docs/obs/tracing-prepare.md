@@ -7,24 +7,24 @@ version: "2.10.x(Latest)"
 section: "服务可观测性"
 category: "服务可观测性 / 服务链路跟踪"
 published: "2024-10-21"
-updated: "2026-02-11"
-description: "介绍在 GoFrame 框架中使用 Jaeger 实现链路追踪的准备工作。包括 Jaeger 的基本介绍和快速部署方法（使用 Docker all-in-one 镜像）、GoFrame 框架中示例代码的位置、以及已封装好的 Jaeger、OTLP HTTP、OTLP GRPC 注册模块的使用方法，帮助开发者快速搭建 OpenTelemetry 分布式链路追踪环境。"
-keywords: ["GoFrame", "GoFrame框架", "OpenTelemetry", "Jaeger", "分布式追踪", "链路跟踪", "docker", "OTLP HTTP", "OTLP GRPC", "示例代码"]
+updated: "2026-12-18"
+description: "介绍在 GoFrame v2.10.6 中基于 OpenTelemetry 与 Jaeger 搭建分布式链路跟踪测试环境的准备工作。内容涵盖 Jaeger all-in-one 容器的快速启动命令（原生开放 4317 OTLP gRPC 与 4318 OTLP HTTP 接收端口）、官方示例仓库地址，以及使用 otlphttp 与 otlpgrpc 社区封装组件对接本地 Jaeger 的标准初始化代码示例。"
+keywords: ["GoFrame", "GoFrame框架", "OpenTelemetry", "Jaeger", "分布式追踪", "链路跟踪", "Docker", "OTLP", "OTLP HTTP", "OTLP GRPC", "otlphttp", "otlpgrpc", "4317", "4318", "示例代码"]
 ---
 
 # 链路跟踪-准备工作
 
-对 `OpenTelemetry` 的概念有初步了解后，我们接着以 `Jaeger` 为例来演示如何在程序中使用实现链路追踪。
+对 `OpenTelemetry` 的概念有初步了解后，我们接着以 `Jaeger` 为例来演示如何在程序中使用 `GoFrame` 实现分布式链路追踪。
 
 ## Jaeger
 
-[Jaeger](https://www.jaegertracing.io/) \\u02c8yā-gər\\ 是 Uber 开源的分布式追踪系统，是支持 `OpenTelemetry` 的系统之一，也是 `CNCF` 项目。本篇将使用 `Jaeger` 来演示如何在系统中引入分布式追踪。以下是 `OpenTracing + Jaeger` 的架构图，针对于使用 `OpenTelemetry` 也是如此。
+[Jaeger](https://www.jaegertracing.io/)（`/ˈyā-gər/`）是 `Uber` 开源的分布式追踪系统，是原生支持 `OpenTelemetry` 与 `OTLP` 协议的主流系统之一，也是 `CNCF` 毕业项目。本系列文档将以 `Jaeger` 作为后端展示系统，演示如何在业务中引入分布式链路追踪。以下是 `OpenTracing + Jaeger` 的经典架构图，对接 `OpenTelemetry` 时整体架构同样适用：
 
 ![](https://goframe.org/markdown/cd8d6734e501e9ac4917920666cb0867.png)
 
-## 准备工作
+## 启动本地 Jaeger 环境
 
-`Jaeger` 提供了 `all-in-one` 镜像，方便我们快速开始测试：
+`Jaeger` 官方提供了 `all-in-one` 容器镜像，且默认已原生开启 `OTLP gRPC`（`4317` 端口）和 `OTLP HTTP`（`4318` 端口）数据接收能力，方便我们在本地快速开展联调测试：
 
 ```bash
 docker run --rm --name jaeger \
@@ -39,30 +39,107 @@ docker run --rm --name jaeger \
   jaegertracing/all-in-one:1.64.0
 ```
 
-`all-in-one` V1 相关文档地址：[https://www.jaegertracing.io/docs/1.64/getting-started/](https://www.jaegertracing.io/docs/1.64/getting-started/)
+常用端口说明：
+- `16686`：`Jaeger UI` 查询界面端口
+- `4317`：`OTLP gRPC` 链路数据接收端口（供 `otlpgrpc` 上报使用）
+- `4318`：`OTLP HTTP` 链路数据接收端口（供 `otlphttp` 上报使用，默认路径为 `/v1/traces`）
 
-`all-in-one` V2 相关文档地址：[https://www.jaegertracing.io/docs/2.1/getting-started/](https://www.jaegertracing.io/docs/2.1/getting-started/)
+参考文档：
+- `Jaeger all-in-one` V1 文档：[https://www.jaegertracing.io/docs/1.64/getting-started/](https://www.jaegertracing.io/docs/1.64/getting-started/)
+- `Jaeger all-in-one` V2 文档：[https://www.jaegertracing.io/docs/2.1/getting-started/](https://www.jaegertracing.io/docs/2.1/getting-started/)
 
-如果 `Docker` 镜像拉取太慢，您可以尝试修改 `Docker` 拉取站点的镜像地址，例如：[http://mirrors.ustc.edu.cn/help/dockerhub.html?highlight=docker](http://mirrors.ustc.edu.cn/help/dockerhub.html?highlight=docker)
+如果 `Docker` 镜像拉取较慢，可以尝试配置国内镜像加速地址。
 
-镜像启动后，通过 [http://localhost:16686](http://localhost:16686/) 可以打开 `Jaeger UI`。
+容器启动后，在浏览器访问 [http://localhost:16686](http://localhost:16686/) 即可打开 `Jaeger UI`：
 
 ![](https://goframe.org/markdown/870c4c69cfd848787f88b074f0879519.png)
 
 ## 示例代码地址
 
-我们的示例代码在 `gf` 主库中，地址： [https://github.com/gogf/gf/tree/master/example/trace](https://github.com/gogf/gf/tree/master/example/trace)
+完整的链路跟踪示例代码已统一托管在 `GoFrame` 官方示例仓库中：[https://github.com/gogf/examples/tree/main/observability/trace](https://github.com/gogf/examples/tree/main/observability/trace)
 
-## Jaeger 注册封装（即将在 v2.6.0 版本移除）
-
-为方便开发者使用，我们通过社区模块的形式封装好了对 `Jaeger` 的初始化逻辑，代码地址：[https://github.com/gogf/gf/tree/master/contrib/trace/jaeger](https://github.com/gogf/gf/tree/master/contrib/trace/jaeger)
-
-## OTLP HTTP 注册封装
+:::tip
+旧版独立 `Jaeger` 导出器模块已随 `OpenTelemetry` 官方废弃方案在 `GoFrame v2.8.0` 中移除。当前 `Jaeger` 容器已原生开启 `OTLP` 接收端口（`4317` gRPC / `4318` HTTP），直接使用下文介绍的 `otlphttp` 或 `otlpgrpc` 组件即可将链路数据上报至 `Jaeger`、`OpenTelemetry Collector` 或各大云厂商 APM 平台。
+:::
 
 ## OTLP HTTP 注册封装
 
-为方便开发者使用，我们通过社区模块的形式封装好了对 `OTLP HTTP` 的初始化逻辑，代码地址：[https://github.com/gogf/gf/tree/master/contrib/trace/otlphttp](https://github.com/gogf/gf/tree/master/contrib/trace/otlphttp)
+为方便开发者快速接入，`GoFrame` 社区提供了 `OTLP HTTP` 初始化封装模块，源码地址：[https://github.com/gogf/gf/tree/master/contrib/trace/otlphttp](https://github.com/gogf/gf/tree/master/contrib/trace/otlphttp)
+
+安装模块：
+
+```bash
+go get -u github.com/gogf/gf/contrib/trace/otlphttp/v2
+```
+
+对接上文启动的本地 `Jaeger` 容器（`4318` 端口，路径 `/v1/traces`）的标准初始化代码：
+
+```go
+package main
+
+import (
+	"github.com/gogf/gf/contrib/trace/otlphttp/v2"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+	const (
+		serviceName = "demo-http-service"
+		endpoint    = "127.0.0.1:4318"
+		path        = "/v1/traces"
+	)
+
+	ctx := gctx.New()
+	shutdown, err := otlphttp.Init(serviceName, endpoint, path)
+	if err != nil {
+		g.Log().Fatal(ctx, err)
+	}
+	defer shutdown(ctx)
+
+	// 启动业务逻辑...
+}
+```
 
 ## OTLP GRPC 注册封装
 
-为方便开发者使用，我们通过社区模块的形式封装好了对 `OTLP GRPC` 的初始化逻辑，代码地址：[https://github.com/gogf/gf/tree/master/contrib/trace/otlpgrpc](https://github.com/gogf/gf/tree/master/contrib/trace/otlpgrpc)
+同样地，`GoFrame` 社区也提供了 `OTLP gRPC` 初始化封装模块，源码地址：[https://github.com/gogf/gf/tree/master/contrib/trace/otlpgrpc](https://github.com/gogf/gf/tree/master/contrib/trace/otlpgrpc)
+
+安装模块：
+
+```bash
+go get -u github.com/gogf/gf/contrib/trace/otlpgrpc/v2
+```
+
+对接上文启动的本地 `Jaeger` 容器（`4317` 端口，本地无需鉴权令牌传 `""`）的标准初始化代码：
+
+```go
+package main
+
+import (
+	"github.com/gogf/gf/contrib/trace/otlpgrpc/v2"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+	const (
+		serviceName = "demo-grpc-service"
+		endpoint    = "127.0.0.1:4317"
+		traceToken  = ""
+	)
+
+	ctx := gctx.New()
+	shutdown, err := otlpgrpc.Init(serviceName, endpoint, traceToken)
+	if err != nil {
+		g.Log().Fatal(ctx, err)
+	}
+	defer shutdown(ctx)
+
+	// 启动业务逻辑...
+}
+```
+
+:::note
+关于 `otlphttp.Init` 与 `otlpgrpc.Init` 的详细参数、默认行为（`gzip` 压缩、全量采样、`BatchSpanProcessor` 与 `1s` 优雅关闭超时），以及生产环境自定义 `TLS`、按比例采样、`OpenTelemetry Collector` 配置和 `gtrace` 启动控制项，请参阅 [链路跟踪-OTLP上报与自定义配置](https://goframe.org/docs/obs/tracing-otlp)。
+:::

@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Data Validation / 数据校验-自定义规则"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Use custom rules in the GoFrame framework to perform complete data validation on structs. By adding the metadata g.Meta to a struct, you can register and use custom validation rules such as UserCreateReq to validate user creation requests. Sample code demonstrates how to implement and apply custom validation methods to ensure data uniqueness and validity."
-keywords: ["GoFrame", "Custom Rule", "Complete Data Validation", "UserCreateReq", "Validation Component", "Struct Validation", "GoFrame Framework", "gvalid", "Data Validation", "Validation Rule"]
+updated: "2026-12-18"
+description: "Learn how to validate an entire Go struct object using custom rules in the GoFrame gvalid component. By embedding g.Meta metadata with a custom rule tag and running g.Validator().RuleFunc(...).Data(user).Run(ctx), you can perform whole-object checks such as verifying username uniqueness in the database for a UserCreateReq."
+keywords: ["GoFrame", "GoFrame Framework", "Data Validation", "gvalid", "Custom Rule", "Complete Data Validation", "g.Meta", "Metadata", "RuleFunc", "RuleFuncInput", "Struct Validation", "UserCreateReq", "Uniqueness Check", "Database Validation", "Validator", "Run"]
 ---
 
 # Custom Rule - Input Object
@@ -73,10 +73,10 @@ func main() {
 }
 ```
 
-As you can see, by embedding `g.Meta` metadata into the struct and binding the custom rule `UserCreateReq`, when we validate the struct object through `CheckStruct`, we can use `UserCreateReq` to achieve validation.
+As you can see, by embedding `g.Meta` metadata into the struct and binding the custom rule `UserCreateReq`, when we validate the struct object via `Data(user).Run(ctx)`, `gvalid` automatically triggers `UserCreateReq` to validate the entire struct object.
 
 After executing the above example, the terminal output:
 
-```
-The name "john" is already taken
+```text
+The name "john" is already taken by others
 ```

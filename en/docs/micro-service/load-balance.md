@@ -7,29 +7,103 @@ version: "2.10.x(Latest)"
 section: "Microservices"
 category: "Microservices"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "The load balancing component in the GoFrame framework, the gsel component, provides multiple built-in load balancing strategies including LeastConnection, Random, RoundRobin, and Weight. Developers can choose the appropriate strategy based on their needs or implement a custom one, with practical application examples of load balancing strategies shown through HTTP and GRPC."
-keywords: ["load balancing", "GoFrame", "gsel component", "LeastConnection", "Random", "RoundRobin", "Weight", "HTTP service", "GRPC service", "custom strategy"]
+updated: "2026-12-18"
+description: "In-depth guide to client-side load balancing with the GoFrame gsel component. Maps all four built-in strategies (default RoundRobin, Random, LeastConnection, and Weight) to their exact net/gsel builder constructors and grpcx.Balancer options. Explains both global policy configuration via gsel.SetBuilder and per-client overrides via client.SetBuilder, demonstrates setting node weights through gsvc.MDWeight metadata, and provides complete HTTP and gRPC multi-instance examples."
+keywords: ["GoFrame", "GoFrame Framework", "load balancing", "gsel component", "RoundRobin", "Random", "LeastConnection", "Weight", "gsvc.MDWeight", "SetBuilder", "grpcx.Balancer", "HTTP service", "gRPC service", "custom strategy", "client-side load balancing", "microservices"]
 ---
 
 # Service Load Balancing
 
 ## Introduction
 
-The load balancing component is used on the client side. The `GoFrame` framework provides a decoupled design with high flexibility and strong extensibility for the load balancing component, which is managed by the `gsel` component. This component defines the interface for load balancing and provides multiple built-in load balancing strategy implementations. Developers can also implement custom load balancing strategies based on the interface.
+Client-side load balancing distributes outgoing requests evenly across multiple backend service instances. `GoFrame` provides a decoupled, flexible, and extensible load balancing package managed by `gsel`. It defines standard interfaces (`gsel.Builder` and `gsel.Selector`), ships with four built-in strategies, and works seamlessly with [Service Registry and Discovery](https://goframe.org/en/docs/micro-service/registry-discovery) (`gsvc`). Developers can also implement custom load balancing strategies against these interfaces.
 
 ## Strategy List
 
-The `gsel` component provides several commonly used load balancing strategies for developers to choose from:
+`gsel` provides four built-in load balancing strategies, with `RoundRobin` (`gsel.NewBuilderRoundRobin()`) as the global default:
 
-| Strategy Name | Strategy Description |
-| --- | --- |
-| `LeastConnection` | Least number of connections. |
-| `Random` | Random access. |
-| `RoundRobin` | Round-robin access. |
-| `Weight` | Weighted access. The `Weight` parameter needs to be set during service registration. |
+| Strategy | `net/gsel` Builder (`HTTP` / Global) | `grpcx.Balancer` Option (`gRPC`) | Policy Name (`Name()`) | Description |
+| --- | --- | --- | --- | --- |
+| `RoundRobin` (Default) | `gsel.NewBuilderRoundRobin()` | `grpcx.Balancer.WithRoundRobin()` | `BalancerRoundRobin` | Cycles sequentially through available service instances. |
+| `Random` | `gsel.NewBuilderRandom()` | `grpcx.Balancer.WithRandom()` | `BalancerRandom` | Randomly picks an available service instance. |
+| `LeastConnection` | `gsel.NewBuilderLeastConnection()` | `grpcx.Balancer.WithLeastConnection()` | `BalancerLeastConnection` | Picks the service instance with the fewest active connections. |
+| `Weight` | `gsel.NewBuilderWeight()` | `grpcx.Balancer.WithWeight()` | `BalancerWeight` | Routes requests proportionally to the integer weight stored in `gsvc.MDWeight` (`"weight"`) service metadata. |
 
-## Usage Example
+:::tip Custom Load Balancing Strategies
+To implement a custom strategy, implement the `gsel.Builder` and `gsel.Selector` interfaces:
+- **HTTP clients**: apply globally via `gsel.SetBuilder(myBuilder)` or per client instance via `client.SetBuilder(myBuilder)`;
+- **gRPC clients**: register once via `grpcx.Balancer.Register(myBuilder)`, then select it per connection with `grpcx.Balancer.WithName(myBuilder.Name())`.
+:::
+
+## Configuring the `Weight` Strategy
+
+When using the `Weight` strategy (`gsel.NewBuilderWeight()` or `grpcx.Balancer.WithWeight()`), the weight selector reads the integer weight from each node's service metadata key `gsvc.MDWeight` (`"weight"`) and performs weighted random selection across nodes.
+
+:::warning Positive Weight Required on All Nodes
+If a service instance omits `gsvc.MDWeight` (or sets it `<= 0`), its effective weight is `0` and the node will not be included in the weighted candidate pool. If no instance has a positive weight, the selector cannot pick any node.
+:::
+
+### Setting Node Weight on a `gRPC` Server
+
+`grpcx.GrpcServer` provides `Service(services ...gsvc.Service)` so you can attach custom service metadata (including `gsvc.MDWeight`) before calling `Run()`:
+
+```go
+package main
+
+import (
+	"github.com/gogf/gf/contrib/registry/etcd/v2"
+	"github.com/gogf/gf/contrib/rpc/grpcx/v2"
+	"github.com/gogf/gf/v2/net/gsvc"
+
+	"main/controller" // Example module path
+)
+
+func main() {
+	grpcx.Resolver.Register(etcd.New("127.0.0.1:2379"))
+
+	s := grpcx.Server.New()
+	// Bind service metadata with weight (e.g., 10 for instance A, 30 for instance B)
+	s.Service(&gsvc.LocalService{
+		Name: "demo",
+		Metadata: gsvc.Metadata{
+			gsvc.MDWeight: 10,
+		},
+	})
+	controller.Register(s)
+	s.Run()
+}
+```
+
+On the gRPC client, enable weighted balancing with `grpcx.Balancer.WithWeight()`:
+
+```go
+conn := grpcx.Client.MustNewGrpcClientConn("demo", grpcx.Balancer.WithWeight())
+```
+
+### Registering Weighted Metadata via `gsvc.Register` (e.g., `HTTP` Services)
+
+When registering a service manually through `gsvc.Register` (for example, assigning different weights to `HTTP` service instances), populate `gsvc.MDWeight` in `gsvc.LocalService.Metadata` (see [Service Registry and Discovery - Component Configuration](https://goframe.org/en/docs/micro-service/registry-discovery-components) for all metadata constants):
+
+```go
+service := &gsvc.LocalService{
+	Name:      "hello.svc",
+	Endpoints: gsvc.NewEndpoints("10.0.1.20:8000"),
+	Metadata: gsvc.Metadata{
+		gsvc.MDProtocol: "http",
+		gsvc.MDInsecure: true,
+		gsvc.MDWeight:   10,
+	},
+}
+registered, err := gsvc.Register(ctx, service)
+if err != nil {
+	g.Log().Fatal(ctx, err)
+}
+defer func() {
+	_ = gsvc.Deregister(ctx, registered)
+}()
+```
+
+## Usage Examples
 
 ### `HTTP`
 
@@ -39,50 +113,65 @@ The `gsel` component provides several commonly used load balancing strategies fo
 package main
 
 import (
-    "github.com/gogf/gf/contrib/registry/etcd/v2"
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
-    "github.com/gogf/gf/v2/net/gsvc"
+	"github.com/gogf/gf/contrib/registry/etcd/v2"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/net/gsvc"
 )
 
 func main() {
-    gsvc.SetRegistry(etcd.New(`127.0.0.1:2379`))
+	gsvc.SetRegistry(etcd.New(`127.0.0.1:2379`))
 
-    s := g.Server(`hello.svc`)
-    s.BindHandler("/", func(r *ghttp.Request) {
-        g.Log().Info(r.Context(), `request received`)
-        r.Response.Write(`Hello world`)
-    })
-    s.Run()
+	s := g.Server(`hello.svc`)
+	s.BindHandler("/", func(r *ghttp.Request) {
+		g.Log().Info(r.Context(), `request received`)
+		r.Response.Write(`Hello world`)
+	})
+	s.Run()
 }
 ```
 
 `client.go`
 
-Here, `gsel.SetBuilder(gsel.NewBuilderRoundRobin())` is used to set the global load balancing strategy to round-robin access.
+For `HTTP` clients, load balancing strategies can be configured at either the **global level** or the **client instance level**:
+
+- **Global configuration**: call `gsel.SetBuilder(...)` (e.g., `gsel.SetBuilder(gsel.NewBuilderRoundRobin())`), which sets the default strategy for newly created `g.Client()` instances (and `grpcx` clients without an explicit balancer option);
+- **Client instance-level configuration**: call `client.SetBuilder(builder gsel.Builder)` to override the strategy for a specific `gclient.Client` instance.
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/contrib/registry/etcd/v2"
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/gsel"
-    "github.com/gogf/gf/v2/net/gsvc"
-    "github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/contrib/registry/etcd/v2"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/gsel"
+	"github.com/gogf/gf/v2/net/gsvc"
+	"github.com/gogf/gf/v2/os/gctx"
 )
 
 func main() {
-    gsvc.SetRegistry(etcd.New(`127.0.0.1:2379`))
-    gsel.SetBuilder(gsel.NewBuilderRoundRobin())
+	gsvc.SetRegistry(etcd.New(`127.0.0.1:2379`))
 
-    for i := 0; i < 10; i++ {
-        ctx := gctx.New()
-        res := g.Client().GetContent(ctx, `http://hello.svc/`)
-        g.Log().Info(ctx, res)
-    }
+	// Approach 1: Set global default load balancing strategy (RoundRobin by default)
+	gsel.SetBuilder(gsel.NewBuilderRoundRobin())
+
+	client := g.Client()
+	client.SetDiscovery(gsvc.GetRegistry())
+
+	// Approach 2 (optional): Override load balancing strategy for this client instance
+	// client.SetBuilder(gsel.NewBuilderRandom())
+
+	for i := 0; i < 10; i++ {
+		ctx := gctx.New()
+		res := client.GetContent(ctx, `http://hello.svc/`)
+		g.Log().Info(ctx, res)
+	}
 }
 ```
+
+:::note
+`gclient` builds and caches a `Selector` keyed by service prefix on the first request to that service. Call `client.SetBuilder(...)` before sending requests to the target service.
+:::
 
 Start two servers separately and run the client.
 
@@ -148,7 +237,9 @@ $ go run client.go
 2023-03-15 21:24:18.361 [INFO] {e8aec849859a4c17dade5d6247101836} Hello world
 ```
 
-### `GRPC`
+### `gRPC`
+
+Complete runnable example: [https://github.com/gogf/examples/tree/main/grpc/balancer](https://github.com/gogf/examples/tree/main/grpc/balancer)
 
 `server.go`
 
@@ -156,14 +247,15 @@ $ go run client.go
 package main
 
 import (
-    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
-    "github.com/gogf/gf/example/rpc/grpcx/balancer/controller"
+	"github.com/gogf/gf/contrib/rpc/grpcx/v2"
+
+	"main/controller" // Example module path; see https://github.com/gogf/examples/tree/main/grpc/balancer
 )
 
 func main() {
-    s := grpcx.Server.New()
-    controller.Register(s)
-    s.Run()
+	s := grpcx.Server.New()
+	controller.Register(s)
+	s.Run()
 }
 ```
 
@@ -173,33 +265,36 @@ func main() {
 package main
 
 import (
-    "context"
+	"context"
 
-    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
-    "github.com/gogf/gf/example/rpc/grpcx/balancer/protobuf"
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/contrib/rpc/grpcx/v2"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gctx"
+
+	"main/protobuf" // Example module path; see https://github.com/gogf/examples/tree/main/grpc/balancer
 )
 
 func main() {
-    var (
-        ctx    context.Context
-        conn   = grpcx.Client.MustNewGrpcClientConn("demo", grpcx.Balancer.WithRandom())
-        client = protobuf.NewGreeterClient(conn)
-    )
-    for i := 0; i < 10; i++ {
-        ctx = gctx.New()
-        res, err := client.SayHello(ctx, &protobuf.HelloRequest{Name: "World"})
-        if err != nil {
-            g.Log().Error(ctx, err)
-            return
-        }
-        g.Log().Debug(ctx, "Response:", res.Message)
-    }
+	var (
+		ctx    context.Context
+		conn   = grpcx.Client.MustNewGrpcClientConn("demo", grpcx.Balancer.WithRandom())
+		client = protobuf.NewGreeterClient(conn)
+	)
+	defer conn.Close()
+
+	for i := 0; i < 10; i++ {
+		ctx = gctx.New()
+		res, err := client.SayHello(ctx, &protobuf.HelloRequest{Name: "World"})
+		if err != nil {
+			g.Log().Error(ctx, err)
+			return
+		}
+		g.Log().Debug(ctx, "Response:", res.Message)
+	}
 }
 ```
 
-The `grpcx.Balancer.WithRandom()` indicates using a random request strategy. Start two `server.go` servers and then run the `client.go` client to check the server request logs:
+`grpcx.Balancer.WithRandom()` enables the random load balancing policy for this connection (if omitted, the connection uses the global default from `gsel.GetBuilder()`, which defaults to `RoundRobin`). Start two `server.go` instances and run `client.go` to observe request distribution:
 
 `server1` terminal output:
 
@@ -245,3 +340,9 @@ $ go run client.go
 2023-03-15 19:50:57.286 [DEBU] {f8d09b2f6d954c17ccf33505dff1a4ea} Response: Hello World
 2023-03-15 19:50:57.287 [DEBU] {f0fab02f6d954c17cdf33505438b2c80} Response: Hello World
 ```
+
+## Related Documentation
+
+- [Service Registry and Discovery](https://goframe.org/en/docs/micro-service/registry-discovery)
+- [Service Registry and Discovery - Component Configuration](https://goframe.org/en/docs/micro-service/registry-discovery-components)
+- [GRPC Interceptor Component](https://goframe.org/en/docs/micro-service/interceptor)

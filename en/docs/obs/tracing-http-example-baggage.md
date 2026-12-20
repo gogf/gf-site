@@ -7,18 +7,18 @@ version: "2.10.x(Latest)"
 section: "Observability"
 category: "Observability / 服务链路跟踪 / 链路跟踪-HTTP示例"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Using the GoFrame framework for tracing, focusing on demonstrating the method of transmitting Baggage data between services through an HTTP example. It provides a detailed explanation of client and server code implementation, including how to set and get Baggage, and offers a way to view link information through Jaeger, providing a practical guide for developers to achieve efficient tracing in distributed systems."
-keywords: ["GoFrame", "GoFrame framework", "tracing", "HTTP example", "Baggage", "client", "server", "Jaeger", "OTLP", "TraceId"]
+updated: "2026-12-18"
+description: "Learn how to propagate custom OpenTelemetry Baggage data across HTTP services in GoFrame v2.10.6. Includes compilable client and server examples initialized with otlphttp.Init against local Jaeger (4318) and defer shutdown(ctx), plus accurate v2.10.6 reference tables highlighting the Span Attributes and Events recorded by HTTP Client (gclient) versus HTTP Server (ghttp)."
+keywords: ["GoFrame", "GoFrame framework", "tracing", "HTTP example", "Baggage", "gclient", "ghttp", "client", "server", "Jaeger", "OTLP", "otlphttp", "TraceID", "Attributes", "Events"]
 ---
 
 # Tracing HTTP - Baggage
 
-## `baggage` Link Data Transmission
+## `Baggage` Cross-Service Data Propagation
 
-`baggage` transmits custom information between links (between services).
+`Baggage` is used to propagate custom key-value context data across service and process boundaries along a distributed trace.
 
-Example code address: [https://github.com/gogf/gf/tree/master/example/trace/http](https://github.com/gogf/gf/tree/master/example/trace/http)
+Complete example code: [https://github.com/gogf/examples/tree/main/observability/trace/http](https://github.com/gogf/examples/tree/main/observability/trace/http)
 
 ## Client
 
@@ -26,46 +26,46 @@ Example code address: [https://github.com/gogf/gf/tree/master/example/trace/http
 package main
 
 import (
-    "github.com/gogf/gf/contrib/trace/otlphttp/v2"
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/gtrace"
-    "github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/contrib/trace/otlphttp/v2"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/gtrace"
+	"github.com/gogf/gf/v2/os/gctx"
 )
 
 const (
-     serviceName = "otlp-http-client"
-    endpoint    = "tracing-analysis-dc-hz.aliyuncs.com"
-    path        = "adapt_******_******/api/otlp/traces"
+	serviceName = "tracing-http-client"
+	endpoint    = "127.0.0.1:4318"
+	path        = "/v1/traces"
 )
 
 func main() {
-    var ctx = gctx.New()
-    shutdown, err := otlphttp.Init(serviceName, endpoint, path)
-   if err != nil {
-        g.Log().Fatal(ctx, err)
-    }
-    defer shutdown()
+	var ctx = gctx.New()
+	shutdown, err := otlphttp.Init(serviceName, endpoint, path)
+	if err != nil {
+		g.Log().Fatal(ctx, err)
+	}
+	defer shutdown(ctx)
 
-    StartRequests()
+	StartRequests()
 }
 
 func StartRequests() {
-    ctx, span := gtrace.NewSpan(gctx.New(), "StartRequests")
-    defer span.End()
+	ctx, span := gtrace.NewSpan(gctx.New(), "StartRequests")
+	defer span.End()
 
-    ctx = gtrace.SetBaggageValue(ctx, "name", "john")
+	ctx = gtrace.SetBaggageValue(ctx, "name", "john")
 
-    content := g.Client().GetContent(ctx, "http://127.0.0.1:8199/hello")
-    g.Log().Print(ctx, content)
+	content := g.Client().GetContent(ctx, "http://127.0.0.1:8199/hello")
+	g.Log().Print(ctx, content)
 }
 ```
 
-Brief explanation of client code:
+Brief explanation of the client code:
 
-1. First, the client also needs to initialize `Jaeger` through the `jaeger.Init` method.
-2. Then, using `gtrace.SetBaggageValue(ctx, "name", "john")`, a `baggage` is set, which will be transmitted in all links of the request. However, in this example, there are only two nodes, so the `baggage` data will only be transmitted to the server. This method will return a new `context.Context` variable, which we will need to pass in the subsequent call chain.
-3. Here, an HTTP client request object is created using `g.Client()`, which automatically enables tracing features without requiring developers to explicitly call any methods or settings.
-4. Finally, `g.Log().Print(ctx, content)` is used to print the server's return content, where `ctx` is used to pass link information to the logging component. If the `ctx` context object contains link information, the logging component will automatically include the `TraceId` in the log content.
+1. First, the client initializes `OTLP HTTP` exporting via `otlphttp.Init` (targeting local `Jaeger` on port `4318`; for cloud APM backends or OpenTelemetry Collector configuration, see [Tracing - OTLP Reporting and Custom Configuration](https://goframe.org/en/docs/obs/tracing-otlp)) and defers `shutdown(ctx)` so buffered spans are flushed before exit.
+2. Next, `gtrace.SetBaggageValue(ctx, "name", "john")` attaches a `Baggage` entry that automatically propagates downstream along the trace. It returns a new `context.Context`, which must be passed into subsequent calls.
+3. The HTTP client returned by `g.Client()` has OpenTelemetry tracing and context propagation enabled automatically—no extra wiring is needed.
+4. Finally, `g.Log().Print(ctx, content)` logs the response. Because `ctx` carries the active span context, `glog` automatically embeds the `TraceID` into the log line.
 
 ## Server
 
@@ -73,51 +73,52 @@ Brief explanation of client code:
 package main
 
 import (
-    "github.com/gogf/gf/contrib/trace/otlphttp/v2"
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
-    "github.com/gogf/gf/v2/net/gtrace"
-    "github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/contrib/trace/otlphttp/v2"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/net/gtrace"
+	"github.com/gogf/gf/v2/os/gctx"
 )
 
 const (
-     serviceName = "otlp-http-server"
-    endpoint    = "tracing-analysis-dc-hz.aliyuncs.com"
-    path        = "adapt_******_******/api/otlp/traces" )
+	serviceName = "tracing-http-server"
+	endpoint    = "127.0.0.1:4318"
+	path        = "/v1/traces"
+)
 
 func main() {
-    var ctx = gctx.New()
-    shutdown, err := otlphttp.Init(serviceName, endpoint, path)
-    if err != nil {
-        g.Log().Fatal(ctx, err)
-    }
-    defer shutdown()
+	var ctx = gctx.New()
+	shutdown, err := otlphttp.Init(serviceName, endpoint, path)
+	if err != nil {
+		g.Log().Fatal(ctx, err)
+	}
+	defer shutdown(ctx)
 
-    s := g.Server()
-    s.Group("/", func(group *ghttp.RouterGroup) {
-        group.GET("/hello", HelloHandler)
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.Group("/", func(group *ghttp.RouterGroup) {
+		group.GET("/hello", HelloHandler)
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 
 func HelloHandler(r *ghttp.Request) {
-    ctx, span := gtrace.NewSpan(r.Context(), "HelloHandler")
-    defer span.End()
+	ctx, span := gtrace.NewSpan(r.Context(), "HelloHandler")
+	defer span.End()
 
-    value := gtrace.GetBaggageVar(ctx, "name").String()
+	value := gtrace.GetBaggageVar(ctx, "name").String()
 
-    r.Response.Write("hello:", value)
+	r.Response.Write("hello:", value)
 }
 ```
 
-Brief explanation of server code:
+Brief explanation of the server code:
 
-1. Of course, the server also needs to initialize `Jaeger` through the `jaeger.Init` method.
-2. The server starts with tracing enabled, and developers do not need to call any methods or configure any settings explicitly.
-3. The server uses `gtrace.GetBaggageVar(ctx, "name").String()` to obtain the `baggage` information submitted by the client and converts it to a string for return.
+1. The server likewise initializes `OTLP HTTP` exporting via `otlphttp.Init` and defers `shutdown(ctx)` for graceful flushing.
+2. `ghttp` automatically installs its built-in server tracing middleware to extract incoming `TraceContext` and `Baggage` headers with zero configuration.
+3. Inside `HelloHandler`, `gtrace.GetBaggageVar(ctx, "name").String()` reads the propagated `Baggage` value and writes it to the response.
 
-## View the Effects
+## Viewing the Results
 
 **Start the server:**
 
@@ -127,15 +128,15 @@ Brief explanation of server code:
 
 ![](https://goframe.org/markdown/8237ff1b02be36ce1b4e9c160be80d26.png)
 
-As you can see, the `baggage` submitted by the client has been successfully received and printed by the server. Also, the client outputs the `TraceId` information when logging. `TraceId` is a unique ID for a link, and it can be used to retrieve all log information for that link as well as query the detailed call chain on the `Jaeger` system.
+The `Baggage` set by the client is received and echoed by the server, and the client log automatically prints the `TraceID`. You can use this `TraceID` both to correlate logs across services and to look up the full trace in `Jaeger UI`.
 
-View the link information on `Jaeger`:
+Inspecting the trace in `Jaeger`:
 
 ![](https://goframe.org/markdown/83cd3fa37aab22f429df13682afdbe30.png)
 
-As seen here, there are two service names: `tracing-http-client` and `tracing-http-server`, indicating that this request involves two services, specifically the HTTP request client and server, and each service involves `2` `span` link nodes.
+Two services appear—`tracing-http-client` and `tracing-http-server`—with `2` spans on each side.
 
-When clicking on the details of this `trace`, you can see the hierarchical relationship of the call chain. Additionally, you can find the client's request address, the server's received route, and the server route function names. Let's introduce the `Attributes` and `Events` information of the client, or the `Tags` and `Process` information shown in `Jaeger`.
+Click into the trace details to view the full cross-service call hierarchy, including the outbound URL, matched server route, and child spans. Below is the accurate breakdown of `Attributes` and `Events` recorded in `GoFrame v2.10.6` (displayed as `Tags` and `Logs` in `Jaeger UI`).
 
 ### HTTP Client Attributes
 
@@ -143,49 +144,54 @@ When clicking on the details of this `trace`, you can see the hierarchical relat
 
 | Attribute/Tag | Description |
 | --- | --- |
-| `otel.instrumentation_library.name` | Current instrument name, usually the component name of the current `span` operation |
-| `otel.instrumentation_library.version` | Current instrument component version |
-| `span.kind` | Type of the current `span`, generally written by the component automatically. Common `span` types include:
-
-| Type | Description |
-| --- | --- |
-| `client` | Client |
-| `server` | Server |
-| `producer` | Producer, commonly used in MQ |
-| `consumer` | Consumer, commonly used in MQ |
-| `internal` | Internal method, generally used in business |
-| `undefined` | Undefined, rarely used | |
-| `status.code` | Current `span` status, `0` is normal, `non-zero` indicates failure |
-| `status.message` | Current `span` status information, often contains error information when failed |
-| `hostname` | Hostname of the current node |
-| `ip.intranet` | Intranet address list of the current node |
-| `http.address.local` | Local address and port of HTTP communication |
-| `http.address.remote` | Target address and port of HTTP communication |
-| `http.dns.start` | Domain name address to resolve when the target address of the request contains a domain name |
-| `http.dns.done` | IP address after domain name resolution when the request target address contains a domain name |
-| `http.connect.start` | Type and address where connection creation starts |
-| `http.connect.done` | Type and address after successful connection creation |
+| `otel.scope.name` / `otel.library.name` | Instrumentation scope name (`github.com/gogf/gf/v2/net/gclient.Client`) |
+| `otel.scope.version` / `otel.library.version` | Current `GoFrame` version |
+| `span.kind` | Span kind, set to `client` for HTTP client spans (common kinds: `client`, `server`, `producer`, `consumer`, `internal`, `unspecified`) |
+| `otel.status_code` / `status.code` | Span status; set to `ERROR` when the request fails |
+| `otel.status_description` / `status.message` | Error message recorded on failure |
+| `hostname` | Current host name (from `gtrace.CommonLabels()`) |
+| `host.name` | OpenTelemetry semantic-convention host name (from `gtrace.CommonLabels()`) |
+| `ip.intranet` | Intranet IP address list of the current node (from `gtrace.CommonLabels()`) |
+| `http.address.local` | Local socket address and port of the established HTTP connection (client-only) |
+| `http.address.remote` | Remote socket address and port of the established HTTP connection (client-only) |
+| `http.dns.start` | Target hostname when DNS lookup starts (client-only) |
+| `http.dns.done` | Resolved IP address list after DNS lookup completes (client-only) |
+| `http.connect.start` | Network protocol and target address when dialing starts, e.g., `tcp@127.0.0.1:8199` (client-only) |
+| `http.connect.done` | Network protocol and target address after dialing completes (client-only) |
 
 ### HTTP Client Events
 
 ![](https://goframe.org/markdown/9d35a850c1713efc19d56ec3ac990013.png)
 
-| Event/Log | Description |
-| --- | --- |
-| `http.request.headers` | `Header` information submitted by the HTTP client request, which may be large. |
-| `http.request.baggage` | `Baggage` information submitted by the HTTP client request for inter-service link information transmission. |
-| `http.request.body` | `Body` data submitted by the HTTP client request, which may be large. Only records up to `512KB`, exceeding which will be ignored. |
-| `http.response.headers` | `Header` information returned by the HTTP client request, which may be large. |
-| `http.response.body` | `Body` data returned by the HTTP client request, which may be large. Only records up to `512KB`, exceeding which will be ignored. |
+| Event | Event Attribute | Description |
+| --- | --- | --- |
+| `http.request` | `http.request.headers` | Request `Headers` sent by the HTTP client |
+| `http.request` | `http.request.baggage` | `Baggage` data propagated with the HTTP request |
+| `http.response` | `http.response.headers` | Response `Headers` received by the HTTP client |
+
+:::note
+Starting in `GoFrame v2.8` (`#3810`), built-in `gclient` and `ghttp` tracing **no longer records** `http.request.body` or `http.response.body` by default to prevent sensitive data leakage and oversized span payloads (the historical UI screenshots above may still display legacy fields). If you explicitly need body capture, add custom middleware using `gtrace.SafeContentForHttp` / `gtrace.SafeContent`—see [Tracing - OTLP Reporting and Custom Configuration](https://goframe.org/en/docs/obs/tracing-otlp).
+:::
 
 ### HTTP Server Attributes
 
 ![](https://goframe.org/markdown/4df0d3d8e5de018788b9b134ea13d535.png)
 
-The `Attributes` of the `HTTP Server` side are the same as those of the `HTTP Client`, and similar data is printed in the same request.
+`HTTP Server` (`ghttp` built-in tracing middleware) differs from `HTTP Client` in the following ways:
+- `otel.scope.name` is `github.com/gogf/gf/v2/net/ghttp.Server` and `span.kind` is `server`;
+- Common host labels still include `hostname`, `host.name`, and `ip.intranet` from `gtrace.CommonLabels()`;
+- If `r.GetError() != nil`, the span status is marked `ERROR` with the error message;
+- The server does **not** record client-only network dial attributes (`http.address.*`, `http.dns.*`, `http.connect.*`).
 
 ### HTTP Server Events
 
 ![](https://goframe.org/markdown/f951072d1f5f116b90350788ad71bc89.png)
 
-The `Events` of the `HTTP Server` side are the same as those of the `HTTP Client`, and similar data is printed in the same request.
+Compared with `HTTP Client`, `HTTP Server` additionally records `http.request.url` on the `http.request` event:
+
+| Event | Event Attribute | Description |
+| --- | --- | --- |
+| `http.request` | `http.request.url` | Full request URL received by the server (server-only) |
+| `http.request` | `http.request.headers` | Request `Headers` received by the server |
+| `http.request` | `http.request.baggage` | `Baggage` extracted from the incoming request context |
+| `http.response` | `http.response.headers` | Response `Headers` written by the server |

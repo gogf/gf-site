@@ -7,625 +7,816 @@ version: "2.10.x(Latest)"
 section: "核心组件"
 category: "核心组件 / 缓存管理"
 published: "2024-10-21"
-updated: "2026-02-11"
-description: "全面介绍`GoFrame`框架缓存管理组件`gcache`的常用方法。详细讲解`Set`用于设置键值对缓存，`SetAdapter`用于更改底层适配器，`SetIfNotExist`用于条件性写入，`SetMap`用于批量设置等功能。每个方法都提供了完整的函数签名和实际代码示例，帮助开发者理解如何使用这些方法进行高效的缓存管理操作。文档包括各种场景下的使用示例和输出结果，便于开发者快速掌握。"
-keywords: ["GoFrame", "缓存管理", "数据存储", "方法介绍", "高效缓存", "Go语言", "接口实现", "缓存适配器", "数据处理", "缓存更新"]
+updated: "2026-12-18"
+description: "全面介绍GoFrame框架v2.10.6缓存管理组件gcache的所有公开类型、常量、构造函数与方法，包括Func与DurationNoExpire、New/NewWithAdapter与内存及Redis适配器构造、SetIfNotExistFunc/Lock、GetOrSetFunc/Lock写锁语义、Close行为以及全部Must*快捷方法的签名与示例。"
+keywords: ["GoFrame", "GoFrame框架", "缓存管理", "gcache", "方法介绍", "Func", "DurationNoExpire", "NewWithAdapter", "NewAdapterMemory", "NewAdapterMemoryLru", "NewAdapterRedis", "SetIfNotExistFunc", "SetIfNotExistFuncLock", "GetOrSetFuncLock", "MustGet", "缓存适配器"]
 ---
 
 # 缓存管理-方法介绍
 
 :::tip
-以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： [https://pkg.go.dev/github.com/gogf/gf/v2/os/gcache](https://pkg.go.dev/github.com/gogf/gf/v2/os/gcache)
+以下整理了 `gcache` 组件基于 `GoFrame v2.10.6` 的公开类型、常量与常用方法。完整接口与最新代码文档请参考：[https://pkg.go.dev/github.com/gogf/gf/v2/os/gcache](https://pkg.go.dev/github.com/gogf/gf/v2/os/gcache)。
+
+除 `SetAdapter`、`GetAdapter`、`Clear`、`Close` 为 `*gcache.Cache` 实例专属方法外，其余数据操作方法均同时提供对应的包级函数（如 `gcache.Set`、`gcache.Get`、`gcache.MustGet` 等），直接操作懒加载的全局默认缓存实例。
 :::
-## `Set`
 
-- 说明：使用`key-value`键值对设置缓存，键值可以是任意类型。
-- 格式:
+## 类型与常量
 
-```go
-Set(ctx context.Context, key interface{}, value interface{}, duration time.Duration) error
-```
+### `Func`
 
-- 示例：将`slice`切片设置到键名`k1`的缓存中。
+- 说明：缓存回源计算回调函数类型，用于 `SetIfNotExistFunc`、`SetIfNotExistFuncLock`、`GetOrSetFunc`、`GetOrSetFuncLock` 等方法。当返回 `value == nil` 或 `err != nil` 时，不会将结果写入缓存。
+- 定义：
 
 ```go
-func ExampleCache_Set() {
-      c := gcache.New()
-      c.Set(ctx, "k1", g.Slice{1, 2, 3, 4, 5, 6, 7, 8, 9}, 0)
-      fmt.Println(c.Get(ctx, "k1"))
-
-      // Output:
-      // [1,2,3,4,5,6,7,8,9] <nil>
-}
+type Func = func(ctx context.Context) (value any, err error)
 ```
 
-## `SetAdapter`
+### `DurationNoExpire`
 
-- 说明: `SetAdapter` 更改此缓存对象的底层适配器。请注意，此设置函数不是并发安全的。
+- 说明：表示缓存键值对永不过期的时长常量，等价于 `time.Duration(0)`。
+- 定义：
+
+```go
+const DurationNoExpire = time.Duration(0)
+```
+
+## 创建与适配器
+
+### `New`
+
+- 说明：创建并返回一个使用默认内存适配器 `AdapterMemory` 的 `*Cache` 对象。可选参数 `lruCap` 用于开启内存缓存的 `LRU` 容量淘汰控制（传入 `lruCap` 时内部使用 `NewAdapterMemoryLru(lruCap[0])`，不传时使用 `NewAdapterMemory()`）。注意 `LRU` 特性仅内存适配器支持。
 - 格式：
 
 ```go
-SetAdapter(adapter Adapter)
+func New(lruCap ...int) *Cache
 ```
 
-- 示例：可以自己根据需要实现任意缓存适配器，实现接口方法即可。
+- 示例：
 
 ```go
-func ExampleCache_SetAdapters() {
-      c := gcache.New()
-      adapter := gcache.New()
-      c.SetAdapter(adapter)
-      c.Set(ctx, "k1", g.Slice{1, 2, 3, 4, 5, 6, 7, 8, 9}, 0)
-      fmt.Println(c.Get(ctx, "k1"))
+func ExampleNew() {
+    ctx := gctx.New()
+    // 创建普通内存缓存对象；传入容量参数（如 gcache.New(100)）可开启 LRU 淘汰
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      // Output:
-      // [1,2,3,4,5,6,7,8,9] <nil>
+    _ = c.Set(ctx, "k1", "v1", gcache.DurationNoExpire)
+    fmt.Println(c.MustGet(ctx, "k1"))
+
+    // Output:
+    // v1
 }
 ```
 
-## `SetIfNotExist`
+### `NewWithAdapter`
 
-- 说明: 当指定 `key` 的键值不存在时设置其对应的键值 `value` 并返回 `true`，否则什么都不做并返回 `false`。
-- 格式:
+- 说明：使用指定的 `Adapter` 实现直接创建并返回一个 `*Cache` 对象。当需要使用自定义适配器或 `Redis` 适配器时，应优先使用此方法，避免先调用 `gcache.New()` 再调用 `SetAdapter` 时多创建一个无用的默认内存适配器及其每秒后台定时器。
+- 格式：
 
 ```go
-SetIfNotExist(ctx context.Context, key interface{}, value interface{}, duration time.Duration) (ok bool, err error)
+func NewWithAdapter(adapter Adapter) *Cache
 ```
 
-- 示例：通过 `SetIfNotExist` 直接 `判断写入`，并设置过期时间。
+- 示例：
 
 ```go
-func ExampleCache_SetIfNotExist() {
-      c := gcache.New()
-      // Write when the key name does not exist, and set the expiration time to 1000 milliseconds
-      k1, err := c.SetIfNotExist(ctx, "k1", "v1", 1000*time.Millisecond)
-      fmt.Println(k1, err)
+func ExampleNewWithAdapter() {
+    ctx := gctx.New()
+    c := gcache.NewWithAdapter(gcache.NewAdapterMemoryLru(100))
+    defer c.Close(ctx)
 
-      // Returns false when the key name already exists
-      k2, err := c.SetIfNotExist(ctx, "k1", "v2", 1000*time.Millisecond)
-      fmt.Println(k2, err)
+    _ = c.Set(ctx, "k1", "v1", gcache.DurationNoExpire)
+    fmt.Println(c.MustGet(ctx, "k1"))
 
-      // Print the current list of key values
-      keys1, _ := c.Keys(ctx)
-      fmt.Println(keys1)
-
-      // It does not expire if `duration` == 0. It deletes the `key` if `duration` < 0 or given `value` is nil.
-      c.SetIfNotExist(ctx, "k1", 0, -10000)
-
-      // Wait 1 second for K1: V1 to expire automatically
-      time.Sleep(1200 * time.Millisecond)
-
-      // Print the current key value pair again and find that K1: V1 has expired
-      keys2, _ := c.Keys(ctx)
-      fmt.Println(keys2)
-
-      // Output:
-      // true <nil>
-      // false <nil>
-      // [k1]
-      // [<nil>]
+    // Output:
+    // v1
 }
 ```
 
-## `SetMap`
+### `NewAdapterMemory`
 
-- 说明: 批量设置键值对，输入参数类型为 `map[interface{}]interface{}`。
-- 格式:
+- 说明：创建并返回一个不限制容量的内存缓存适配器 `*AdapterMemory`。
+- 格式：
 
 ```go
-SetMap(ctx context.Context, data map[interface{}]interface{}, duration time.Duration) error
+func NewAdapterMemory() *AdapterMemory
+```
+
+### `NewAdapterMemoryLru`
+
+- 说明：创建并返回一个启用 `LRU` 淘汰控制、最大容量为 `cap` 的内存缓存适配器 `*AdapterMemory`。
+- 格式：
+
+```go
+func NewAdapterMemoryLru(cap int) *AdapterMemory
+```
+
+### `NewAdapterRedis`
+
+- 说明：基于给定的 `*gredis.Redis` 客户端对象，创建并返回一个 `Redis` 缓存适配器 `*AdapterRedis`。详细用法与注意事项请参考 [缓存管理-Redis缓存](https://goframe.org/docs/core/gcache-redis)。
+- 格式：
+
+```go
+func NewAdapterRedis(redis *gredis.Redis) *AdapterRedis
+```
+
+### `SetAdapter`
+
+- 说明：`SetAdapter` 用于更改当前 `*Cache` 对象的底层适配器。请注意，该方法**不是并发安全的**，不应在多个 `goroutine` 中并发调用。若是新建缓存对象并指定适配器，推荐直接使用 `NewWithAdapter`。
+- 格式：
+
+```go
+func (c *Cache) SetAdapter(adapter Adapter)
+```
+
+- 示例：
+
+```go
+func ExampleCache_SetAdapter() {
+    ctx := gctx.New()
+    c := gcache.New()
+    // 替换为新的内存适配器（实际场景常用于替换为 Redis 或自定义适配器）
+    adapter := gcache.NewAdapterMemory()
+    c.SetAdapter(adapter)
+    defer c.Close(ctx)
+
+    _ = c.Set(ctx, "k1", g.Slice{1, 2, 3}, 0)
+    fmt.Println(c.Get(ctx, "k1"))
+
+    // Output:
+    // [1,2,3] <nil>
+}
+```
+
+### `GetAdapter`
+
+- 说明：`GetAdapter` 返回当前 `*Cache` 对象正在使用的底层 `Adapter` 接口实现。
+- 格式：
+
+```go
+func (c *Cache) GetAdapter() Adapter
+```
+
+- 示例：
+
+```go
+func ExampleCache_GetAdapter() {
+    ctx := gctx.New()
+    c := gcache.NewWithAdapter(gcache.NewAdapterMemory())
+    defer c.Close(ctx)
+
+    _ = c.Set(ctx, "k1", "v1", 0)
+    adapter := c.GetAdapter().(*gcache.AdapterMemory)
+    fmt.Println(adapter.Get(ctx, "k1"))
+
+    // Output:
+    // v1 <nil>
+}
+```
+
+## 写入与更新方法
+
+### `Set`
+
+- 说明：使用 `key`-`value` 键值对设置缓存，键名与键值均可为任意类型（`any`），并在 `duration` 后过期。`duration == 0`（即 `gcache.DurationNoExpire`）表示永不过期；`duration < 0` 或 `value == nil` 时在适配器规范下表示立即过期/删除对应键。
+- 格式：
+
+```go
+func (c *Cache) Set(ctx context.Context, key any, value any, duration time.Duration) error
+```
+
+- 示例：将切片设置到键名 `k1` 的缓存中。
+
+```go
+func ExampleCache_Set() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
+
+    _ = c.Set(ctx, "k1", g.Slice{1, 2, 3, 4, 5, 6, 7, 8, 9}, 0)
+    fmt.Println(c.Get(ctx, "k1"))
+
+    // Output:
+    // [1,2,3,4,5,6,7,8,9] <nil>
+}
+```
+
+### `SetMap`
+
+- 说明：批量设置键值对缓存，输入参数类型为 `map[any]any`，统一在 `duration` 后过期。
+- 格式：
+
+```go
+func (c *Cache) SetMap(ctx context.Context, data map[any]any, duration time.Duration) error
 ```
 
 - 示例：
 
 ```go
 func ExampleCache_SetMap() {
-       c := gcache.New()
-      // map[interface{}]interface{}
-      data := g.MapAnyAny{
-          "k1": "v1",
-          "k2": "v2",
-          "k3": "v3",
-      }
-      c.SetMap(ctx, data, 1000*time.Millisecond)
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      // Gets the specified key value
-      v1, _ := c.Get(ctx, "k1")
-      v2, _ := c.Get(ctx, "k2")
-      v3, _ := c.Get(ctx, "k3")
+    data := g.MapAnyAny{
+        "k1": "v1",
+        "k2": "v2",
+        "k3": "v3",
+    }
+    _ = c.SetMap(ctx, data, 1000*time.Millisecond)
 
-      fmt.Println(v1, v2, v3)
+    v1, _ := c.Get(ctx, "k1")
+    v2, _ := c.Get(ctx, "k2")
+    v3, _ := c.Get(ctx, "k3")
+    fmt.Println(v1, v2, v3)
 
-      // Output:
-      // v1 v2 v3
+    // Output:
+    // v1 v2 v3
 }
 ```
 
-## `Size`
+### `SetIfNotExist`
 
-- 说明: `Size` 返回缓存中的 `项数`。
-- 格式:
+- 说明：当指定 `key` 在缓存中不存在时写入 `value` 并返回 `true`；如果 `key` 已存在则什么都不做并返回 `false`（不会覆盖或删除已存在的键）。
+- 格式：
 
 ```go
-Size(ctx context.Context) (size int, err error)
+func (c *Cache) SetIfNotExist(ctx context.Context, key any, value any, duration time.Duration) (ok bool, err error)
+```
+
+- 示例：通过 `SetIfNotExist` 判断不存在时写入，并演示过期后键自动失效。
+
+```go
+func ExampleCache_SetIfNotExist() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
+
+    // 当键名不存在时写入，设置过期时间为 1000 毫秒
+    ok1, err := c.SetIfNotExist(ctx, "k1", "v1", 1000*time.Millisecond)
+    fmt.Println(ok1, err)
+
+    // 当键名已存在时不做任何修改并返回 false
+    ok2, err := c.SetIfNotExist(ctx, "k1", "v2", 1000*time.Millisecond)
+    fmt.Println(ok2, err)
+
+    // 打印当前的键名列表
+    keys1, _ := c.Keys(ctx)
+    fmt.Println(keys1)
+
+    // 等待超过 1 秒，让 k1 自动过期
+    time.Sleep(1200 * time.Millisecond)
+
+    // 再次打印键名列表，k1 已过期，返回空切片
+    keys2, _ := c.Keys(ctx)
+    fmt.Println(keys2)
+
+    // Output:
+    // true <nil>
+    // false <nil>
+    // [k1]
+    // []
+}
+```
+
+### `SetIfNotExistFunc`
+
+- 说明：当指定 `key` 在缓存中不存在时，执行回源函数 `f`，将其结果写入缓存并返回 `true`；如果 `key` 已存在则什么都不做并返回 `false`。注意函数 `f` 在写锁**外**执行。
+- 格式：
+
+```go
+func (c *Cache) SetIfNotExistFunc(ctx context.Context, key any, f Func, duration time.Duration) (ok bool, err error)
 ```
 
 - 示例：
 
 ```go
-func ExampleCache_Size() {
-      c := gcache.New()
+func ExampleCache_SetIfNotExistFunc() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      // Add 10 elements without expiration
-      for i := 0; i < 10; i++ {
-          c.Set(ctx, i, i, 0)
-      }
+    ok1, err := c.SetIfNotExistFunc(ctx, "k1", func(ctx context.Context) (value any, err error) {
+        return "v1", nil
+    }, 0)
+    fmt.Println(ok1, err)
 
-      // Size returns the number of items in the cache.
-      n, _ := c.Size(ctx)
-      fmt.Println(n)
+    ok2, err := c.SetIfNotExistFunc(ctx, "k1", func(ctx context.Context) (value any, err error) {
+        return "v2", nil
+    }, 0)
+    fmt.Println(ok2, err)
 
-      // Output:
-      // 10
+    fmt.Println(c.MustGet(ctx, "k1"))
+
+    // Output:
+    // true <nil>
+    // false <nil>
+    // v1
 }
 ```
 
-## `Update`
+### `SetIfNotExistFuncLock`
 
-- 说明: `Update` 更新 `key` 的对应的键值，但不更改其 `过期时间`，并返回旧值。如果缓存中不存在 `key`，则返回的 `exist` 值为 `false`。
-- 格式:
+- 说明：功能与 `SetIfNotExistFunc` 类似，当 `key` 不存在时执行回源函数 `f` 并写入缓存。两者在内存适配器 `AdapterMemory` 中的区别在于：`SetIfNotExistFuncLock` 在**写互斥锁内**执行函数 `f`，可保证高并发场景下对同一个不存在的 `key` 只执行一次 `f`（若 `f` 返回 `nil` 或 `error`，则不会写入缓存）。注意在 `AdapterRedis` 中不提供分布式锁。
+- 格式：
 
 ```go
-Update(ctx context.Context, key interface{}, value interface{}) (oldValue *gvar.Var, exist bool, err error)
+func (c *Cache) SetIfNotExistFuncLock(ctx context.Context, key any, f Func, duration time.Duration) (ok bool, err error)
 ```
 
-- 示例：通过 `SetMap` 添加多个缓存，通过 `Update` 指定 `key` 修改 `value`。
+- 示例：
+
+```go
+func ExampleCache_SetIfNotExistFuncLock() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
+
+    ok1, err := c.SetIfNotExistFuncLock(ctx, "k1", func(ctx context.Context) (value any, err error) {
+        return "v1", nil
+    }, 0)
+    fmt.Println(ok1, err)
+
+    ok2, err := c.SetIfNotExistFuncLock(ctx, "k1", func(ctx context.Context) (value any, err error) {
+        return "v2", nil
+    }, 0)
+    fmt.Println(ok2, err)
+
+    fmt.Println(c.MustGet(ctx, "k1"))
+
+    // Output:
+    // true <nil>
+    // false <nil>
+    // v1
+}
+```
+
+### `Update`
+
+- 说明：`Update` 更新已存在 `key` 对应的键值，但**不更改其原有过期时间**，并返回更新前的旧值 `oldValue` 与是否存在标志 `exist`。如果缓存中不存在 `key`，则什么都不做，`exist` 返回 `false`。
+- 格式：
+
+```go
+func (c *Cache) Update(ctx context.Context, key any, value any) (oldValue *gvar.Var, exist bool, err error)
+```
+
+- 示例：通过 `SetMap` 添加多个缓存，通过 `Update` 修改指定 `key` 的值。
 
 ```go
 func ExampleCache_Update() {
-      c := gcache.New()
-      c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2", "k3": "v3"}, 0)
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      k1, _ := c.Get(ctx, "k1")
-      fmt.Println(k1)
-      k2, _ := c.Get(ctx, "k2")
-      fmt.Println(k2)
-      k3, _ := c.Get(ctx, "k3")
-      fmt.Println(k3)
+    _ = c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2", "k3": "v3"}, 0)
 
-      re, exist, _ := c.Update(ctx, "k1", "v11")
-      fmt.Println(re, exist)
+    oldVal1, exist1, _ := c.Update(ctx, "k1", "v11")
+    fmt.Println(oldVal1.Val(), exist1)
 
-      re1, exist1, _ := c.Update(ctx, "k4", "v44")
-      fmt.Println(re1, exist1)
+    oldVal2, exist2, _ := c.Update(ctx, "k4", "v44")
+    fmt.Println(oldVal2.Val(), exist2)
 
-      kup1, _ := c.Get(ctx, "k1")
-      fmt.Println(kup1)
-      kup2, _ := c.Get(ctx, "k2")
-      fmt.Println(kup2)
-      kup3, _ := c.Get(ctx, "k3")
-      fmt.Println(kup3)
+    fmt.Println(c.MustGet(ctx, "k1"))
+    fmt.Println(c.MustGet(ctx, "k2"))
+    fmt.Println(c.MustGet(ctx, "k3"))
 
-      // Output:
-      // v1
-      // v2
-      // v3
-      // v1 true
-      //  false
-      // v11
-      // v2
-      // v3
+    // Output:
+    // v1 true
+    // <nil> false
+    // v11
+    // v2
+    // v3
 }
 ```
 
-## `UpdateExpire`
+### `UpdateExpire`
 
-- 说明: `UpdateExpire` 更新 `key` 的过期时间并返回旧的 `过期时间值`。如果缓存中不存在 `key`，则返回 `-1`。
-- 格式:
+- 说明：`UpdateExpire` 更新已存在 `key` 的过期时间，并返回旧的剩余过期时间 `oldDuration`。如果缓存中不存在 `key`，则什么都不做并返回 `-1`；如果 `duration < 0`，则使该键立即过期/删除。
+- 格式：
 
 ```go
-UpdateExpire(ctx context.Context, key interface{}, duration time.Duration) (oldDuration time.Duration, err error)
+func (c *Cache) UpdateExpire(ctx context.Context, key any, duration time.Duration) (oldDuration time.Duration, err error)
 ```
 
 - 示例：通过 `UpdateExpire` 更新 `key` 的过期时间并打印查看。
 
 ```go
 func ExampleCache_UpdateExpire() {
-      c := gcache.New()
-      c.Set(ctx, "k1", "v1", 1000*time.Millisecond)
-      expire, _ := c.GetExpire(ctx, "k1")
-      fmt.Println(expire)
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.UpdateExpire(ctx, "k1", 500*time.Millisecond)
+    _ = c.Set(ctx, "k1", "v1", 1000*time.Millisecond)
+    expire1, _ := c.GetExpire(ctx, "k1")
+    fmt.Println(expire1)
 
-      expire1, _ := c.GetExpire(ctx, "k1")
-      fmt.Println(expire1)
+    _, _ = c.UpdateExpire(ctx, "k1", 500*time.Millisecond)
 
-      // Output:
-      // 1s
-      // 500ms
+    expire2, _ := c.GetExpire(ctx, "k1")
+    fmt.Println(expire2)
+
+    // May Output:
+    // 1s
+    // 500ms
 }
 ```
 
-## `Values`
+## 查询与遍历方法
 
-- 说明: 通过 `Values` 获取缓存中的所有值，以切片方式返回。
-- 格式:
+### `Get`
 
-```go
-Values(ctx context.Context) (values []interface{}, err error)
-```
-
-- 示例：
+- 说明：`Get` 检索并返回给定 `key` 关联的缓存值。如果 `key` 不存在、其值为 `nil` 或已过期，则返回 `nil`（或其 `IsNil()` 为 `true`；注意存入 `0`、空字符串 `""` 等非 `nil` 零值不会返回 `nil`）。如果仅需判断 `key` 是否存在，建议使用 `Contains`。
+- 格式：
 
 ```go
-func ExampleCache_Values() {
-      c := gcache.New()
-
-      c.Set(ctx, "k1", g.Map{"k1": "v1", "k2": "v2"}, 0)
-
-      // Values returns all values in the cache as slice.
-      data, _ := c.Values(ctx)
-      fmt.Println(data)
-
-      // May Output:
-      // [map[k1:v1 k2:v2]]
-}
-```
-
-## `Close`
-
-- 说明: 关闭缓存，让 `GC` 回收资源，默认情况下 `可不关闭`。
-- 格式:
-
-```go
-Close(ctx context.Context) error
-```
-
-- 示例：通过 `Close` 即可关闭缓存。
-
-```go
-func ExampleCache_Close() {
-       c := gcache.New()
-
-      c.Set(ctx, "k1", "v", 0)
-      data, _ := c.Get(ctx, "k1")
-      fmt.Println(data)
-
-      // Close closes the cache if necessary.
-      c.Close(ctx)
-
-      data1, _ := c.Get(ctx, "k1")
-
-      fmt.Println(data1)
-
-       // Output:
-      // v
-      // v
-}
-```
-
-## `Contains`
-
-- 说明: 如果缓存中存在指定的 `key`，则 `Contains` 返回 `true`，否则返回 `false`。
-- 格式:
-
-```go
-Contains(ctx context.Context, key interface{}) (bool, error)
-```
-
-- 示例：
-
-```go
-func ExampleCache_Contains() {
-       c := gcache.New()
-
-      // Set Cache
-      c.Set(ctx, "k", "v", 0)
-
-      data, _ := c.Contains(ctx, "k")
-      fmt.Println(data)
-
-      // return false
-      data1, _ := c.Contains(ctx, "k1")
-      fmt.Println(data1)
-
-       // Output:
-      // true
-      // false
-}
-```
-
-## `Data`
-
-- 说明: 数据以 `map` 类型返回缓存中所有 `键值对('key':'value')` 的拷贝。
-- 格式:
-
-```go
-Data(ctx context.Context) (data map[interface{}]interface{}, err error)
-```
-
-- 示例：获取所有缓存数据以 `map[interface{}]interface{}` 返回
-
-```go
-func ExampleCache_Data() {
-        c := gcache.New()
-
-      c.SetMap(ctx, g.MapAnyAny{"k1": "v1"}, 0)
-      //c.Set(ctx, "k5", "v5", 0)
-
-      data, _ := c.Data(ctx)
-      fmt.Println(data)
-
-       // Output:
-      // map[k1:v1]
-}
-```
-
-## `Get`
-
-- 说明: `Get` 检索并返回给定 `key` 的关联值。如果它不存在、值为零或已过期，则返回 `nil`。
-- 格式:
-
-```go
-Get(ctx context.Context, key interface{}) (*gvar.Var, error)
+func (c *Cache) Get(ctx context.Context, key any) (*gvar.Var, error)
 ```
 
 - 示例：
 
 ```go
 func ExampleCache_Get() {
-         c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      // Set Cache Object
-      c.Set(ctx, "k1", "v1", 0)
+    _ = c.Set(ctx, "k1", "v1", 0)
+    _ = c.Set(ctx, "kZero", 0, 0)
 
-      data, _ := c.Get(ctx, "k1")
-      fmt.Println(data)
-       // Output:
-      // v1
+    v1, _ := c.Get(ctx, "k1")
+    vZero, _ := c.Get(ctx, "kZero")
+    vMiss, _ := c.Get(ctx, "kNotExist")
+    fmt.Println(v1, vZero.Int(), vMiss.Val())
+
+    // Output:
+    // v1 0 <nil>
 }
 ```
 
-## `GetExpire`
+### `GetOrSet`
 
-- 说明: `GetExpire` 检索并返回缓存中 `key` 的过期时间。注意，如果 `key` 为永不过期，则返回 `0`。如果缓存中不存在 `key`，则返回 `-1`。
-- 格式:
+- 说明：检索并返回 `key` 对应的缓存值；如果 `key` 不存在，则先将 `key`-`value` 写入缓存（过期时间为 `duration`）再返回该值。若 `key` 已存在则直接返回已有值，不会覆盖。
+- 格式：
 
 ```go
-GetExpire(ctx context.Context, key interface{}) (time.Duration, error)
+func (c *Cache) GetOrSet(ctx context.Context, key any, value any, duration time.Duration) (result *gvar.Var, err error)
+```
+
+- 示例：
+
+```go
+func ExampleCache_GetOrSet() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
+
+    data1, _ := c.GetOrSet(ctx, "k", "v", 10*time.Second)
+    fmt.Println(data1)
+
+    // 键已存在时直接返回旧值，不会覆盖
+    data2, _ := c.GetOrSet(ctx, "k", "v2", 10*time.Second)
+    fmt.Println(data2)
+
+    // Output:
+    // v
+    // v
+}
+```
+
+### `GetOrSetFunc`
+
+- 说明：检索并返回 `key` 对应的缓存值；如果 `key` 不存在，则执行回源函数 `f`，当 `f` 返回非 `nil` 值且无错误时将其写入缓存并返回；如果 `key` 已存在，则直接返回已有缓存值（不执行 `f`，也不会覆盖）。注意 `GetOrSetFunc` 在缓存**锁外**执行 `f`，支持在 `f` 内部嵌套调用，但在高并发未命中时 `f` 可能会被执行多次。
+- 格式：
+
+```go
+func (c *Cache) GetOrSetFunc(ctx context.Context, key any, f Func, duration time.Duration) (result *gvar.Var, err error)
+```
+
+- 示例：`k1` 写入回源函数返回值，`k2` 的回源函数返回 `nil` 时不会写入缓存。
+
+```go
+func ExampleCache_GetOrSetFunc() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
+
+    _, _ = c.GetOrSetFunc(ctx, "k1", func(ctx context.Context) (value any, err error) {
+        return "v1", nil
+    }, 10*time.Second)
+    v1, _ := c.Get(ctx, "k1")
+    fmt.Println(v1)
+
+    // 回源函数返回 nil 时不会写入缓存
+    _, _ = c.GetOrSetFunc(ctx, "k2", func(ctx context.Context) (value any, err error) {
+        return nil, nil
+    }, 10*time.Second)
+    v2, _ := c.Get(ctx, "k2")
+    fmt.Println(v2.Val())
+
+    // Output:
+    // v1
+    // <nil>
+}
+```
+
+### `GetOrSetFuncLock`
+
+- 说明：与 `GetOrSetFunc` 类似，在 `key` 不存在时执行回源函数 `f` 并缓存其非 `nil` 结果，若 `key` 已存在则直接返回现有值而不覆盖。两者的核心区别在于：在内存适配器 `AdapterMemory` 中，`GetOrSetFuncLock` 在**写互斥锁内**执行回源函数 `f`，从而保证高并发下对同一个不存在的 `key` 只执行一次 `f`（而 `GetOrSetFunc` 在锁外执行 `f`）。注意在 `AdapterRedis` 中未加分布式锁，其行为与 `GetOrSetFunc` 一致。
+- 格式：
+
+```go
+func (c *Cache) GetOrSetFuncLock(ctx context.Context, key any, f Func, duration time.Duration) (result *gvar.Var, err error)
+```
+
+- 示例：并发调用 `GetOrSetFuncLock` 时，写互斥锁保证回源函数只执行一次，后续调用直接返回已缓存的值。
+
+```go
+func ExampleCache_GetOrSetFuncLock() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
+
+    // 首次未命中：在写互斥锁内执行回源函数并写入缓存
+    v1, _ := c.GetOrSetFuncLock(ctx, "k1", func(ctx context.Context) (value any, err error) {
+        return "v1", nil
+    }, 0)
+    fmt.Println(v1)
+
+    // 键已存在：直接返回已有值，不会执行回源函数
+    v2, _ := c.GetOrSetFuncLock(ctx, "k1", func(ctx context.Context) (value any, err error) {
+        return "update v1", nil
+    }, 0)
+    fmt.Println(v2)
+
+    // Output:
+    // v1
+    // v1
+}
+```
+
+### `Contains`
+
+- 说明：检查缓存中是否存在指定的 `key`，存在返回 `true`，否则返回 `false`。
+- 格式：
+
+```go
+func (c *Cache) Contains(ctx context.Context, key any) (bool, error)
+```
+
+- 示例：
+
+```go
+func ExampleCache_Contains() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
+
+    _ = c.Set(ctx, "k", "v", 0)
+
+    exist1, _ := c.Contains(ctx, "k")
+    fmt.Println(exist1)
+
+    exist2, _ := c.Contains(ctx, "k1")
+    fmt.Println(exist2)
+
+    // Output:
+    // true
+    // false
+}
+```
+
+### `GetExpire`
+
+- 说明：`GetExpire` 检索并返回缓存中 `key` 的剩余过期时间。若 `key` 不存在，返回 `-1`；按 `Adapter` 接口约定，若 `key` 永不过期则返回 `0`（注：`AdapterRedis` 对无过期键返回 `0`，`AdapterMemory` 内部以极大过期时间戳表示永不过期）。
+- 格式：
+
+```go
+func (c *Cache) GetExpire(ctx context.Context, key any) (time.Duration, error)
 ```
 
 - 示例：
 
 ```go
 func ExampleCache_GetExpire() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      // Set cache without expiration
-      c.Set(ctx, "k", "v", 10000*time.Millisecond)
+    // 设置缓存，过期时间为 10 秒
+    _ = c.Set(ctx, "k", "v", 10*time.Second)
 
-      expire, _ := c.GetExpire(ctx, "k")
-      fmt.Println(expire)
+    expire, _ := c.GetExpire(ctx, "k")
+    fmt.Println(expire)
 
-       // Output:
-      // 10s
+    // May Output:
+    // 10s
 }
 ```
 
-## `GetOrSet`
+### `Size`
 
-- 说明: 检索并返回 `key` 的值，或者设置 `key-value` 对，如果缓存中不存在 `key`，则直接设置。
-- 格式:
+- 说明：`Size` 返回缓存中的未过期条目数量。注意在 `AdapterRedis` 中底层调用 `DBSIZE`，返回的是整个 `Redis DB` 的键总数。
+- 格式：
 
 ```go
-GetOrSet(ctx context.Context, key interface{}, value interface{}, duration time.Duration) (result *gvar.Var, err error)
+func (c *Cache) Size(ctx context.Context) (size int, err error)
 ```
 
-- 示例：用 `GetOrSet` 判断 `key` 不存在则直接设置，并设置 `duration` 时间。
+- 示例：
 
 ```go
-func ExampleCache_GetOrSet() {
-      c := gcache.New()
+func ExampleCache_Size() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      data, _ := c.GetOrSet(ctx, "k", "v", 10000*time.Millisecond)
-      fmt.Println(data)
+    // 写入 10 个不过期元素
+    for i := 0; i < 10; i++ {
+        _ = c.Set(ctx, i, i, 0)
+    }
 
-      data1, _ := c.Get(ctx, "k")
-      fmt.Println(data1)
+    n, _ := c.Size(ctx)
+    fmt.Println(n)
 
-      // Output:
-      // v
-      // v
+    // Output:
+    // 10
 }
 ```
 
-## `GetOrSetFunc`
+### `Data`
 
-- 说明: 检索并返回 `key` 的值，如果 `key` 对应的值不存在则使用函数 `func` 的结果设置 `key`，如果缓存中存在 `key`，则返回其结果。
-- 格式:
+- 说明：`Data` 以 `map[any]any` 类型返回缓存中所有未过期键值对的拷贝。注意在 `AdapterRedis` 中该方法底层调用 `KEYS *` 与 `MGET`，生产环境应避免调用。
+- 格式：
 
 ```go
-GetOrSetFunc(ctx context.Context, key interface{}, f func(ctx context.Context) (interface{}, error), duration time.Duration) (result *gvar.Var, err error)
+func (c *Cache) Data(ctx context.Context) (data map[any]any, err error)
 ```
 
-- 示例： `k1` 的设置返回 `func` 执行结果， `k2` 返回 `nil` 则不执行任何操作。
+- 示例：
 
 ```go
-func ExampleCache_GetOrSetFunc() {
-      c := gcache.New()
+func ExampleCache_Data() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.GetOrSetFunc(ctx, "k1", func(ctx context.Context) (value interface{}, err error) {
-          return "v1", nil
-      }, 10000*time.Millisecond)
-      v, _ := c.Get(ctx, "k1")
-      fmt.Println(v)
+    _ = c.SetMap(ctx, g.MapAnyAny{"k1": "v1"}, 0)
 
-      c.GetOrSetFunc(ctx, "k2", func(ctx context.Context) (value interface{}, err error) {
-          return nil, nil
-      }, 10000*time.Millisecond)
-      v1, _ := c.Get(ctx, "k2")
-      fmt.Println(v1)
+    data, _ := c.Data(ctx)
+    fmt.Println(data)
 
-      // Output:
-      // v1
+    // Output:
+    // map[k1:v1]
 }
 ```
 
-## `GetOrSetFuncLock`
+### `Keys`
 
-- 说明: 与 `GetOrSetFunc` 一致，但是不能重复或者 `覆盖注册` 缓存。
-- 格式:
-
-```go
-GetOrSetFuncLock(ctx context.Context, key interface{}, f func(ctx context.Context) (interface{}, error), duration time.Duration) (result *gvar.Var, err error)
-```
-
-- 示例：第1次的设置返回 `func` 执行结果，第2次设置操作则失效。
+- 说明：`Keys` 以 `[]any` 切片形式返回缓存中所有未过期的键名。注意在 `AdapterRedis` 中该方法底层调用 `KEYS *`，生产环境应避免调用。
+- 格式：
 
 ```go
-func ExampleCache_GetOrSetFuncLock() {
-      c := gcache.New()
-
-      c.GetOrSetFuncLock(ctx, "k1", func(ctx context.Context) (value interface{}, err error) {
-          return "v1", nil
-      }, 0)
-      v, _ := c.Get(ctx, "k1")
-      fmt.Println(v)
-
-      c.GetOrSetFuncLock(ctx, "k1", func(ctx context.Context) (value interface{}, err error) {
-          return "update v1", nil
-      }, 0)
-      v, _ = c.Get(ctx, "k1")
-      fmt.Println(v)
-
-      c.Remove(ctx, g.Slice{"k1"}...)
-
-      // Output:
-      // v1
-      // v1
-}
-```
-
-## `Keys`
-
-- 说明: 缓存中所有的 `key` 所有键名并以 `切片格式(Slice)` 返回。
-- 格式:
-
-```go
-Keys(ctx context.Context) (keys []interface{}, err error)
+func (c *Cache) Keys(ctx context.Context) (keys []any, err error)
 ```
 
 - 示例：
 
 ```go
 func ExampleCache_Keys() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.SetMap(ctx, g.MapAnyAny{"k1": "v1"}, 0)
+    _ = c.SetMap(ctx, g.MapAnyAny{"k1": "v1"}, 0)
 
-      // Print the current list of key values
-      keys1, _ := c.Keys(ctx)
-      fmt.Println(keys1)
+    keys, _ := c.Keys(ctx)
+    fmt.Println(keys)
 
-      // Output:
-      // [k1]
+    // Output:
+    // [k1]
 }
 ```
 
-## `KeyStrings`
+### `KeyStrings`
 
-- 说明: `KeyStrings` 以字符串 `切片` 的形式返回缓存中的 `所有键`。
-- 格式:
+- 说明：`KeyStrings` 以 `[]string` 字符串切片形式返回缓存中所有未过期的键名。
+- 格式：
 
 ```go
-func (c *Cache) KeyStrings(ctx context.Context) ([]string, error) {
-      keys, err := c.Keys(ctx)
-      if err != nil {
-          return nil, err
-      }
-      return gconv.Strings(keys), nil
-}
+func (c *Cache) KeyStrings(ctx context.Context) ([]string, error)
 ```
 
 - 示例：
 
 ```go
 func ExampleCache_KeyStrings() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2"}, 0)
+    _ = c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2"}, 0)
 
-      // KeyStrings returns all keys in the cache as string slice.
-      keys,_ := c.KeyStrings(ctx)
-      fmt.Println(keys)
+    keys, _ := c.KeyStrings(ctx)
+    fmt.Println(keys)
 
-      // May Output:
-      // [k1 k2]
+    // May Output:
+    // [k1 k2]
 }
 ```
 
-## `Remove`
+### `Values`
 
-- 说明: 移除从缓存中 `删除一个或多个键`，并返回最后一个删除的键值。
-- 格式:
+- 说明：`Values` 以 `[]any` 切片形式返回缓存中所有未过期的键值。注意在 `AdapterRedis` 中该方法底层调用 `KEYS *` 与 `MGET`，生产环境应避免调用。
+- 格式：
 
 ```go
-Remove(ctx context.Context, keys ...interface{}) (lastValue *gvar.Var, err error)
+func (c *Cache) Values(ctx context.Context) (values []any, err error)
+```
+
+- 示例：
+
+```go
+func ExampleCache_Values() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
+
+    _ = c.Set(ctx, "k1", g.Map{"k1": "v1", "k2": "v2"}, 0)
+
+    values, _ := c.Values(ctx)
+    fmt.Println(values)
+
+    // May Output:
+    // [map[k1:v1 k2:v2]]
+}
+```
+
+## 删除与生命周期方法
+
+### `Remove`
+
+- 说明：`Remove` 从缓存中删除一个或多个键，并返回最后一个被删除键对应的值（`*gvar.Var`）。
+- 格式：
+
+```go
+func (c *Cache) Remove(ctx context.Context, keys ...any) (lastValue *gvar.Var, err error)
 ```
 
 - 示例：
 
 ```go
 func ExampleCache_Remove() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2"}, 0)
+    _ = c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2"}, 0)
 
-      c.Remove(ctx, "k1")
+    removed, _ := c.Remove(ctx, "k1")
+    fmt.Println(removed)
 
-      data, _ := c.Data(ctx)
-      fmt.Println(data)
+    data, _ := c.Data(ctx)
+    fmt.Println(data)
 
-      // Output:
-      // map[k2:v2]
+    // Output:
+    // v1
+    // map[k2:v2]
 }
 ```
 
-## `Removes`
+### `Removes`
 
-- 说明: 从缓存中 `删除多个键`。
-- 格式:
+- 说明：`Removes` 接收键名切片 `[]any`，批量从缓存中删除多个键。
+- 格式：
 
 ```go
-func (c *Cache) Removes(ctx context.Context, keys []interface{}) error {
-      _, err := c.Remove(ctx, keys...)
-      return err
-}
+func (c *Cache) Removes(ctx context.Context, keys []any) error
 ```
 
 - 示例：
 
 ```go
 func ExampleCache_Removes() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2", "k3": "v3", "k4": "v4"}, 0)
+    _ = c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2", "k3": "v3", "k4": "v4"}, 0)
 
-      c.Removes(ctx, g.Slice{"k1", "k2", "k3"})
+    _ = c.Removes(ctx, g.Slice{"k1", "k2", "k3"})
 
-      data, _ := c.Data(ctx)
-      fmt.Println(data)
+    data, _ := c.Data(ctx)
+    fmt.Println(data)
 
-      // Output:
-      // map[k4:v4]
+    // Output:
+    // map[k4:v4]
 }
 ```
 
-## `Clear`
+### `Clear`
 
-- 说明: 清除 `所有缓存`。
-- 格式:
+- 说明：`Clear` 清除缓存中的所有数据。该方法为敏感操作，请谨慎使用（尤其是 `AdapterRedis` 底层执行 `FLUSHDB` 会清空整个 `Redis DB`）。
+- 格式：
 
 ```go
 func (c *Cache) Clear(ctx context.Context) error
@@ -635,412 +826,369 @@ func (c *Cache) Clear(ctx context.Context) error
 
 ```go
 func ExampleCache_Clear() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2", "k3": "v3", "k4": "v4"}, 0)
+    _ = c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2", "k3": "v3", "k4": "v4"}, 0)
 
-      c.Clear(ctx)
+    _ = c.Clear(ctx)
 
-      data, _ := c.Data(ctx)
-      fmt.Println(data)
+    data, _ := c.Data(ctx)
+    fmt.Println(data)
 
-      // Output:
-      // map[]
+    // Output:
+    // map[]
 }
 ```
 
-## `MustGet`
+### `Close`
 
-- 说明: `MustGet` 检索并返回给定 `key` 的关联值。如果它不存在、值为零或已过期，则返回 `nil` 如果 `err` 返回不为空则会 `panic(err)`。
-- 格 式:
+- 说明：关闭缓存对象以便释放后台资源。对于默认的内存适配器 `AdapterMemory`，`Close` 仅标记缓存已关闭并停止其后台的过期清理定时任务（`gtimer`），从而让不再被引用的缓存对象能够被 `GC` 回收，**不会清空内存中已存储的数据**；对于 `AdapterRedis`，`Close` 为空操作，不会关闭底层的 `*gredis.Redis` 客户端。
+- 格式：
 
 ```go
-func (c *Cache) MustGet(ctx context.Context, key interface{}) *gvar.Var {
-      v, err := c.Get(ctx, key)
-      if err != nil {
-          panic(err)
-      }
-      return v
+func (c *Cache) Close(ctx context.Context) error
+```
+
+- 示例：调用 `Close` 停止后台过期清理定时器，已有内存数据仍可读直到对象不再被引用后由 `GC` 回收。
+
+```go
+func ExampleCache_Close() {
+    ctx := gctx.New()
+    c := gcache.New()
+
+    _ = c.Set(ctx, "k1", "v", 0)
+    data1, _ := c.Get(ctx, "k1")
+    fmt.Println(data1)
+
+    // 停止后台过期清理定时任务（不清空已有内存数据）
+    _ = c.Close(ctx)
+
+    data2, _ := c.Get(ctx, "k1")
+    fmt.Println(data2)
+
+    // Output:
+    // v
+    // v
 }
+```
+
+## `Must*` 快捷方法
+
+以下 `Must*` 方法与对应的常规方法行为一致，但在发生错误时直接调用 `panic(err)` 而不是返回 `error`。
+
+### `MustGet`
+
+- 说明：与 `Get` 行为一致，检索并返回给定 `key` 关联的缓存值。如果 `key` 不存在、其值为 `nil` 或已过期，则返回 `nil`（存入 `0` 等零值不会返回 `nil`）；如果发生错误则 `panic(err)`。
+- 格式：
+
+```go
+func (c *Cache) MustGet(ctx context.Context, key any) *gvar.Var
 ```
 
 - 示例：
 
 ```go
 func ExampleCache_MustGet() {
-       c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-       c.Set(ctx, "k1", "v1", 0)
-       k2 := c.MustGet(ctx, "k2")
+    _ = c.Set(ctx, "k1", "v1", 0)
+    _ = c.Set(ctx, "kZero", 0, 0)
 
-       k1 := c.MustGet(ctx, "k1")
-      fmt.Println(k1)
+    fmt.Println(c.MustGet(ctx, "k1"))
+    fmt.Println(c.MustGet(ctx, "kZero").Int())
+    fmt.Println(c.MustGet(ctx, "k2").Val())
 
-      fmt.Println(k2)
-
-       // Output:
-      // v1
-      //
+    // Output:
+    // v1
+    // 0
+    // <nil>
 }
 ```
 
-## `MustGetOrSet`
+### `MustGetOrSet`
 
-- 说明: 检索并返回 `key` 的值，或者设置 `key-value` 对，如果缓存中不存在 `key`，则直接设置。如果 `err` 返回不为空则会 `panic(err)`。
-- 格 式:
+- 说明：与 `GetOrSet` 行为一致；如果发生错误则 `panic(err)`。
+- 格式：
 
 ```go
-func (c *Cache) MustGetOrSet(ctx context.Context, key interface{}, value interface{}, duration time.Duration) *gvar.Var {
-      v, err := c.GetOrSet(ctx, key, value, duration)
-      if err != nil {
-          panic(err)
-      }
-      return v
-}
+func (c *Cache) MustGetOrSet(ctx context.Context, key any, value any, duration time.Duration) *gvar.Var
 ```
 
 - 示例：
 
 ```go
 func ExampleCache_MustGetOrSet() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      // Create a cache object,
-      // Of course, you can also easily use the gcache package method directly
-      c := gcache.New()
+    k1 := c.MustGetOrSet(ctx, "k1", "v1", 0)
+    fmt.Println(k1)
 
-      // MustGetOrSet acts like GetOrSet, but it panics if any error occurs.
-      k1 := c.MustGetOrSet(ctx, "k1", "v1", 0)
-      fmt.Println(k1)
+    k2 := c.MustGetOrSet(ctx, "k1", "v2", 0)
+    fmt.Println(k2)
 
-      k2 := c.MustGetOrSet(ctx, "k1", "v2", 0)
-      fmt.Println(k2)
-
-      // Output:
-      // v1
-      // v1
-
+    // Output:
+    // v1
+    // v1
 }
 ```
 
-## `MustGetOrSetFunc`
+### `MustGetOrSetFunc`
 
-- 说明: 检索并返回 `key` 的值，如果 `key` 对应的值不存在则使用函数 `func` 的结果设置 `key`，如果缓存中存在 `key`，则返回其结果。如果 `err` 返回不为空则会 `panic(err)`。
-- 格 式:
+- 说明：与 `GetOrSetFunc` 行为一致（在锁外执行回源函数 `f`）；如果发生错误则 `panic(err)`。
+- 格式：
 
 ```go
-func (c *Cache) MustGetOrSetFunc(ctx context.Context, key interface{}, f func(ctx context.Context) (interface{}, error), duration time.Duration) *gvar.Var {
-      v, err := c.GetOrSetFunc(ctx, key, f, duration)
-      if err != nil {
-          panic(err)
-      }
-      return v
-}
+func (c *Cache) MustGetOrSetFunc(ctx context.Context, key any, f Func, duration time.Duration) *gvar.Var
 ```
 
 - 示例：
 
 ```go
 func ExampleCache_MustGetOrSetFunc() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.MustGetOrSetFunc(ctx, 1, func(ctx context.Context) (interface{}, error) {
-          return 111, nil
-      }, 10000*time.Millisecond)
-      v := c.MustGet(ctx, 1)
-      fmt.Println(v)
+    c.MustGetOrSetFunc(ctx, 1, func(ctx context.Context) (any, error) {
+        return 111, nil
+    }, 10*time.Second)
+    fmt.Println(c.MustGet(ctx, 1))
 
-      c.MustGetOrSetFunc(ctx, 2, func(ctx context.Context) (interface{}, error) {
-          return nil, nil
-      }, 10000*time.Millisecond)
-      v1 := c.MustGet(ctx, 2)
-      fmt.Println(v1)
+    c.MustGetOrSetFunc(ctx, 2, func(ctx context.Context) (any, error) {
+        return nil, nil
+    }, 10*time.Second)
+    fmt.Println(c.MustGet(ctx, 2).Val())
 
-      // Output:
-      // 111
-      //
+    // Output:
+    // 111
+    // <nil>
 }
 ```
 
-## `MustGetOrSetFuncLock`
+### `MustGetOrSetFuncLock`
 
-- 说明: 与 `MustGetOrSetFunc` 一致，但是不能重复或者 `覆盖注册` 缓存。如果 `err` 返回不为空则会 `panic(err)`。
-- 格 式:
+- 说明：与 `GetOrSetFuncLock` 行为一致。与 `MustGetOrSetFunc` 的区别在于，在内存适配器 `AdapterMemory` 下，`MustGetOrSetFuncLock` 在**写互斥锁内**执行回源函数 `f`，保证高并发下对同一未命中键仅执行一次 `f`（若 `key` 已存在则两者均直接返回已有缓存值、不会覆盖）。如果发生错误则 `panic(err)`。
+- 格式：
 
 ```go
-func (c *Cache) MustGetOrSetFuncLock(ctx context.Context, key interface{}, f func(ctx context.Context) (interface{}, error), duration time.Duration) *gvar.Var {
-      v, err := c.GetOrSetFuncLock(ctx, key, f, duration)
-      if err != nil {
-          panic(err)
-      }
-      return v
-}
+func (c *Cache) MustGetOrSetFuncLock(ctx context.Context, key any, f Func, duration time.Duration) *gvar.Var
 ```
 
 - 示例：
 
 ```go
 func ExampleCache_MustGetOrSetFuncLock() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.MustGetOrSetFuncLock(ctx, "k1", func(ctx context.Context) (interface{}, error) {
-          return "v1", nil
-      }, 0)
-      v := c.MustGet(ctx, "k1")
-      fmt.Println(v)
+    c.MustGetOrSetFuncLock(ctx, "k1", func(ctx context.Context) (any, error) {
+        return "v1", nil
+    }, 0)
+    fmt.Println(c.MustGet(ctx, "k1"))
 
-      // Modification failed
-      c.MustGetOrSetFuncLock(ctx, "k1", func(ctx context.Context) (interface{}, error) {
-          return "update v1", nil
-      }, 0)
-      v = c.MustGet(ctx, "k1")
-      fmt.Println(v)
+    // 键已存在，直接返回已有值，不执行回源函数
+    c.MustGetOrSetFuncLock(ctx, "k1", func(ctx context.Context) (any, error) {
+        return "update v1", nil
+    }, 0)
+    fmt.Println(c.MustGet(ctx, "k1"))
 
-      // Output:
-      // v1
-      // v1
+    // Output:
+    // v1
+    // v1
 }
 ```
 
-## `MustContains`
+### `MustContains`
 
-- 说明: 如果缓存中存在指定的 `key`，则 `Contains` 返回 `true`，否则返回 `false`。如果 `err` 返回不为空则会 `panic(err)`。
-- 格 式:
+- 说明：与 `Contains` 行为一致；如果发生错误则 `panic(err)`。
+- 格式：
 
 ```go
-func (c *Cache) MustContains(ctx context.Context, key interface{}) bool {
-      v, err := c.Contains(ctx, key)
-      if err != nil {
-          panic(err)
-      }
-      return v
-}
+func (c *Cache) MustContains(ctx context.Context, key any) bool
 ```
 
 - 示例：
 
 ```go
 func ExampleCache_MustContains() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      // Set Cache
-      c.Set(ctx, "k", "v", 0)
+    _ = c.Set(ctx, "k", "v", 0)
 
-      // Contains returns true if `key` exists in the cache, or else returns false.
-      // return true
-      data := c.MustContains(ctx, "k")
-      fmt.Println(data)
+    fmt.Println(c.MustContains(ctx, "k"))
+    fmt.Println(c.MustContains(ctx, "k1"))
 
-      // return false
-      data1 := c.MustContains(ctx, "k1")
-      fmt.Println(data1)
-
-      // Output:
-      // true
-      // false
-
+    // Output:
+    // true
+    // false
 }
 ```
 
-## `MustGetExpire`
+### `MustGetExpire`
 
-- 说明:  `MustGetExpire` 检索并返回缓存中 `key` 的过期时间。注意，如果 `key` 为永不过期，则返回 `0`。如果缓存中不存在 `key`，则返回 `-1`，如果 `err` 返回不为空则会 `panic(err)`。
-- 格 式:
+- 说明：与 `GetExpire` 行为一致，检索并返回缓存中 `key` 的剩余过期时间；如果发生错误则 `panic(err)`。
+- 格式：
 
 ```go
-func (c *Cache) MustGetExpire(ctx context.Context, key interface{}) time.Duration {
-      v, err := c.GetExpire(ctx, key)
-      if err != nil {
-          panic(err)
-      }
-      return v
-}
+func (c *Cache) MustGetExpire(ctx context.Context, key any) time.Duration
 ```
 
 - 示例：
 
 ```go
 func ExampleCache_MustGetExpire() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      // Set cache without expiration
-      c.Set(ctx, "k", "v", 10000*time.Millisecond)
+    // 设置缓存，过期时间为 10 秒
+    _ = c.Set(ctx, "k", "v", 10*time.Second)
 
-      // MustGetExpire acts like GetExpire, but it panics if any error occurs.
-      expire := c.MustGetExpire(ctx, "k")
-      fmt.Println(expire)
+    expire := c.MustGetExpire(ctx, "k")
+    fmt.Println(expire)
 
-      // May Output:
-      // 10s
+    // May Output:
+    // 10s
 }
 ```
 
-## `MustSize`
+### `MustSize`
 
-- 说明:  `MustSize` 返回缓存中的项数。如果 `err` 返回不为空则会 `panic(err)`。
-- 格 式:
+- 说明：与 `Size` 行为一致，返回缓存中的未过期项数；如果发生错误则 `panic(err)`。
+- 格式：
 
 ```go
-func (c *Cache) MustSize(ctx context.Context) int {
-      v, err := c.Size(ctx)
-      if err != nil {
-          panic(err)
-      }
-      return v
-}
+func (c *Cache) MustSize(ctx context.Context) int
 ```
 
 - 示例：
 
 ```go
 func ExampleCache_MustSize() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      // Add 10 elements without expiration
-      for i := 0; i < 10; i++ {
-          c.Set(ctx, i, i, 0)
-      }
+    for i := 0; i < 10; i++ {
+        _ = c.Set(ctx, i, i, 0)
+    }
 
-      // Size returns the number of items in the cache.
-      n := c.MustSize(ctx)
-      fmt.Println(n)
+    fmt.Println(c.MustSize(ctx))
 
-      // Output:
-      // 10
+    // Output:
+    // 10
 }
 ```
 
-## `MustData`
+### `MustData`
 
-- 说明: 数据以 `map` 类型返回缓存中所有 `键值对('key':'value')` 的拷贝。如果 `err` 返回不为空则会 `panic(err)`。
-- 格 式:
+- 说明：与 `Data` 行为一致，以 `map[any]any` 返回所有未过期键值对的拷贝；如果发生错误则 `panic(err)`。
+- 格式：
 
 ```go
-func (c *Cache) MustData(ctx context.Context) map[interface{}]interface{} {
-      v, err := c.Data(ctx)
-      if err != nil {
-          panic(err)
-      }
-      return v
-}
+func (c *Cache) MustData(ctx context.Context) map[any]any
 ```
 
 - 示例：
 
 ```go
 func ExampleCache_MustData() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.SetMap(ctx, g.MapAnyAny{"k1": "v1"}, 0)
+    _ = c.SetMap(ctx, g.MapAnyAny{"k1": "v1"}, 0)
 
-      data := c.MustData(ctx)
-      fmt.Println(data)
+    fmt.Println(c.MustData(ctx))
 
-      // Set Cache
-      c.Set(ctx, "k5", "v5", 0)
-      data1, _ := c.Get(ctx, "k1")
-      fmt.Println(data1)
-
-      // Output:
-      // map[k1:v1]
-      // v1
+    // Output:
+    // map[k1:v1]
 }
 ```
 
-## `MustKeys`
+### `MustKeys`
 
-- 说明: `MustKeys` 以 `(slice)切片` 的形式返回缓存中的所有键，如果 `err` 返回不为空则会 `panic(err)`。
-- 格 式:
+- 说明：与 `Keys` 行为一致，以 `[]any` 切片返回所有未过期的键名；如果发生错误则 `panic(err)`。
+- 格式：
 
 ```go
-func (c *Cache) MustKeys(ctx context.Context) []interface{} {
-      v, err := c.Keys(ctx)
-      if err != nil {
-          panic(err)
-      }
-      return v
-}
+func (c *Cache) MustKeys(ctx context.Context) []any
 ```
 
 - 示例：
 
 ```go
 func ExampleCache_MustKeys() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2"}, 0)
+    _ = c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2"}, 0)
 
-      // MustKeys acts like Keys, but it panics if any error occurs.
-      keys1 := c.MustKeys(ctx)
-      fmt.Println(keys1)
+    fmt.Println(c.MustKeys(ctx))
 
-      // May Output:
-      // [k1 k2]
-
+    // May Output:
+    // [k1 k2]
 }
 ```
 
-## `MustKeyStrings`
+### `MustKeyStrings`
 
-- 说明: `MustKeyStrings` 以 `字符串(slice)切片` 的形式返回缓存中的 `所有键`。如果 `err` 返回不为空则会 `panic(err)`。
-- 格 式:
+- 说明：与 `KeyStrings` 行为一致，以 `[]string` 字符串切片返回所有未过期的键名；如果发生错误则 `panic(err)`。
+- 格式：
 
 ```go
-func (c *Cache) MustKeyStrings(ctx context.Context) []string {
-      v, err := c.KeyStrings(ctx)
-      if err != nil {
-          panic(err)
-      }
-      return v
-}
+func (c *Cache) MustKeyStrings(ctx context.Context) []string
 ```
 
 - 示例：
 
 ```go
 func ExampleCache_MustKeyStrings() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2"}, 0)
+    _ = c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2"}, 0)
 
-      // MustKeyStrings returns all keys in the cache as string slice.
-      // MustKeyStrings acts like KeyStrings, but it panics if any error occurs.
-      keys := c.MustKeyStrings(ctx)
-      fmt.Println(keys)
+    fmt.Println(c.MustKeyStrings(ctx))
 
-      // May Output:
-      // [k1 k2]
+    // May Output:
+    // [k1 k2]
 }
 ```
 
-## `MustValues`
+### `MustValues`
 
-- 说明: `MustValues` 以 `(slice)切片` 的形式返回缓存中的所有值，如果 `err` 返回不为空则会 `panic(err)`。
-- 格 式:
+- 说明：与 `Values` 行为一致，以 `[]any` 切片返回所有未过期的键值；如果发生错误则 `panic(err)`。
+- 格式：
 
 ```go
-func (c *Cache) MustValues(ctx context.Context) []interface{} {
-      v, err := c.Values(ctx)
-      if err != nil {
-          panic(err)
-      }
-      return v
-}
+func (c *Cache) MustValues(ctx context.Context) []any
 ```
 
 - 示例：
 
 ```go
 func ExampleCache_MustValues() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      // Write value
-      c.Set(ctx, "k1", "v1", 0)
+    _ = c.Set(ctx, "k1", "v1", 0)
 
-      // Values returns all values in the cache as slice.
-      data := c.MustValues(ctx)
-      fmt.Println(data)
+    fmt.Println(c.MustValues(ctx))
 
-      // Output:
-      // [v1]
+    // Output:
+    // [v1]
 }
 ```

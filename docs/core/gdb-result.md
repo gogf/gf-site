@@ -16,6 +16,6 @@ keywords: ["GoFrame", "GoFrame框架", "ORM结果处理", "数据库处理", "gd
 
 ## 目录导航
 
-- [ORM结果处理-结果类型](https://goframe.org/docs/core/gdb-result-types.md)：GoFrame框架中ORM结果处理的几种结果类型，包括Value、Record和Result的数据结构定义。通过示例详细讲解了如何将数据表记录转换为struct对象，以及Result/Record类型在特定字段检索场景下的应用。
-- [ORM结果处理-为空判断](https://goframe.org/docs/core/gdb-result-empty-check.md)：使用GoFrame框架进行ORM结果处理中的为空判断。包括处理数据集合、多条数据记录、数据字段值，以及Struct对象和Struct数组的结果处理方法。通过使用IsEmpty和IsNil等方法，可以轻松地判断查询结果是否为空。
+- [ORM结果处理-结果类型](https://goframe.org/docs/core/gdb-result-types.md)：全面介绍GoFrame框架ORM结果处理的核心数据类型，涵盖Value、Array(gvar.Vars)、Record、Result、Map、List以及写操作结果SqlResult的定义与常用方法，详细说明Record/Result转S…
+- [ORM结果处理-为空判断](https://goframe.org/docs/core/gdb-result-empty-check.md)：详细讲解在GoFrame框架中进行ORM查询结果的为空判断方法，覆盖Result多条记录集合、Record单条数据记录、Value单列字段值、Array字段值切片以及Struct对象和Struct数组扫描时的nil判断与errors.Is…
 - [ORM结果处理-空数组结构返回](https://goframe.org/docs/core/gdb-result-empty-array.md)：在GoFrame框架中处理ORM查询结果，当未查询到数据时，通过初始化空数组避免返回null值，从而增强与前端的友好交互。这种改进可以在数据需要展示于网页时，确保返回格式的预测性与稳定性。

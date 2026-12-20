@@ -7,127 +7,239 @@ version: "2.10.x(Latest)"
 section: "Project Scaffold"
 category: "Project Scaffold"
 published: "2024-11-24"
-updated: "2024-11-26"
-description: "Learn how to initialize and bootstrap your GoFrame application. This guide walks you through the project startup process, from understanding the main entry point to configuring routes and middleware. You'll gain insights into GoFrame's architectural design and best practices for structuring your web applications."
-keywords: ["GoFrame", "project initialization", "application startup", "routing configuration", "HTTP server setup", "API versioning", "middleware integration", "Swagger documentation", "project structure"]
+updated: "2026-12-18"
+description: "Walk through the startup lifecycle of a GoFrame project using the latest single-repo scaffold source code. Learn how main.go delegates to internal/cmd, how group routing and standardized routes bind API contracts to controller implementations, and how the HTTP server runs, serves Swagger UI, and shuts down gracefully."
+keywords: ["GoFrame", "project initialization", "application startup", "main.go", "internal/cmd", "bootstrap", "route registration", "HTTP Server", "group routing", "standardized routing", "route object", "ControllerV1", "OpenAPI", "Swagger UI", "graceful shutdown"]
 ---
 
 # Project Initialization
 
-New to the project structure? Don't worry! This chapter builds on our [Project Structure Guide🔥](https://goframe.org/en/docs/design/project-structure) to explain how your application starts up and how different components work together.
+If you are starting your first project and feel overwhelmed by the directory tree, do not worry—you can review our [Project Structure Guide🔥](https://goframe.org/en/docs/design/project-structure) to learn what each directory does. Next, using the default single-repo scaffold (`template-single`) as our example, we will walk through the actual source code to see how a project boots up and how the directories connect together (if you are building a multi-service repository, see [Mono-Repo Scaffold](https://goframe.org/en/quick/scaffold-mono)).
 
-## The Main Entry Point
+## `main.go`
 
-Every GoFrame application begins with `main.go`. This file delegates to the `internal/cmd` package to orchestrate the application startup. In our project template, it specifically calls the `Run` command of the `Main` object in the `internal/cmd` package.
+Every `GoFrame` application starts from `main.go`, which delegates to the command defined in `internal/cmd` to bootstrap the service. In the default scaffold template, `main.go` invokes the `Run` method of the `Main` command object in `internal/cmd`.
 
-All core business logic resides in the `internal` directory - a Go feature that prevents external packages from importing these files, enhancing security and maintaining clean architecture.
+All core business logic resides under `internal/`, a native `Go` package visibility feature that prevents external modules from importing internal packages—improving both encapsulation and architectural clarity.
 
 :::tip
-Framework core components require a `context` parameter. We use `gctx.GetInitCtx` to inherit trace information from the parent process. If no parent process exists, it creates a new context with tracing capabilities for downstream operations.
+Core framework components require a `context.Context` parameter. Calling `gctx.GetInitCtx()` inherits distributed tracing context from a parent process if present; otherwise, it creates a new initialized tracing context for downstream calls.
 :::
 
-![main.go](https://goframe.org/en/assets/images/QQ_1731652866651-7a2f5087db01d571657a9d33d2cded6b.png)
+```go title="main.go"
+package main
+
+import (
+	"github.com/gogf/gf/v2/os/gctx"
+
+	"demo/internal/cmd"
+)
+
+func main() {
+	cmd.Main.Run(gctx.GetInitCtx())
+}
+```
 
 ## Bootstrap Process
 
-The `Main` object's `Run` command handles bootstrap initialization, where you can place dynamic startup logic. By default, our template:
-1. Creates an HTTP server
-2. Registers routes using group routing
-3. Starts the HTTP server
-4. Blocks for incoming requests while monitoring system signals
-5. Gracefully shuts down when receiving exit signals
+The `Main` command's `Run` method orchestrates application startup, providing a central place in `Func` for dynamic initialization. By default, the project template creates an `HTTP Server`, binds routes via a route group, and starts serving requests. Once started, the `HTTP Server` blocks to serve traffic while listening for OS signals asynchronously, performing a graceful shutdown before exiting when a termination signal arrives.
 
 :::tip
-For detailed command-line management information, see: [Command Management](https://goframe.org/en/docs/core/gcmd)
+`GoFrame`'s command-line manager uses a structured command design. For more details, see [Command Management](https://goframe.org/en/docs/core/gcmd).
 :::
 
-![main command](https://goframe.org/en/assets/images/QQ_1731653678736-039876bb04a0ab2b525b6bcfbd536896.png)
+```go title="internal/cmd/cmd.go"
+package cmd
 
-## Configuring Routes
+import (
+	"context"
 
-The template uses group routing via the `Group` method - one of several routing approaches supported by GoFrame's HTTP server.
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/os/gcmd"
+
+	"demo/internal/controller/hello"
+)
+
+var (
+	Main = gcmd.Command{
+		Name:  "main",
+		Usage: "main",
+		Brief: "start http server",
+		Func: func(ctx context.Context, parser *gcmd.Parser) (err error) {
+			s := g.Server()
+			s.Group("/", func(group *ghttp.RouterGroup) {
+				group.Middleware(ghttp.MiddlewareHandlerResponse)
+				group.Bind(
+					hello.NewV1(),
+				)
+			})
+			s.Run()
+			return nil
+		},
+	}
+)
+```
+
+## Route Registration
+
+The template registers routes using `Group` (group routing). `GoFrame`'s `HTTP Server` **supports multiple route registration styles**, with group routing being the most common and readable:
 
 ```go
 s := g.Server()
 s.Group("/", func(group *ghttp.RouterGroup) {
-    group.Middleware(ghttp.MiddlewareHandlerResponse)
-    group.Bind(
-        hello.NewV1(),
-    )
+	group.Middleware(ghttp.MiddlewareHandlerResponse)
+	group.Bind(
+		hello.NewV1(),
+	)
 })
 ```
 
-This setup:
-- Registers a middleware using `Middleware` to standardize route responses
-- Binds route objects returned by `hello.NewV1()` using the `Bind` method
-- Automatically registers all public methods of the route object
-- Supports API versioning (default version is `v1`)
+- Inside the route group callback, `Middleware` attaches the built-in `ghttp.MiddlewareHandlerResponse` middleware to standardize JSON response wrapping and error handling.
+- Next, `Bind` binds the controller returned by `hello.NewV1()`, automatically registering all exported handler methods on that object. The scaffold supports API versioning out of the box, organizing controllers under `v1` by default and instantiating them via `NewV1()`.
 
 :::tip
-For comprehensive routing documentation, see: [Router Guide 🔥](https://goframe.org/en/docs/web/router)
+For comprehensive HTTP routing documentation, see [Router Guide🔥](https://goframe.org/en/docs/web/router).
 :::
 
 ## Route Objects
 
 ### Creating Route Objects
-Let's look at how `hello.NewV1()` works:
 
-![Route Object Creation](https://goframe.org/en/assets/images/QQ_1731655173428-2886901f3a087735f674c068b0db4a1b.png)
+The route object is returned by `hello.NewV1()`, defined in `internal/controller/hello/hello_new.go`:
 
-Notice it returns an API interface rather than a concrete object:
+```go title="internal/controller/hello/hello_new.go"
+// =================================================================================
+// Code generated and maintained by GoFrame CLI tool. DO NOT EDIT.
+// =================================================================================
 
-![API Interface](https://goframe.org/en/assets/images/QQ_1731655571221-c2f9d404770e21eea958013453bf1316.png)
+package hello
 
-Why use an interface instead of returning the `ControllerV1` object directly?
+import (
+	"demo/api/hello"
+)
 
-This design enables early error detection. If your `controller` doesn't implement all required API methods, you'll get compilation errors and IDE warnings, rather than runtime failures.
+type ControllerV1 struct{}
+
+func NewV1() hello.IHelloV1 {
+	return &ControllerV1{}
+}
+```
+
+Notice that `NewV1` returns the `hello.IHelloV1` interface rather than the concrete `*ControllerV1` struct. That interface is defined in `api/hello/hello.go`:
+
+```go title="api/hello/hello.go"
+// =================================================================================
+// Code generated and maintained by GoFrame CLI tool. DO NOT EDIT.
+// =================================================================================
+
+package hello
+
+import (
+	"context"
+
+	"demo/api/hello/v1"
+)
+
+type IHelloV1 interface {
+	Hello(ctx context.Context, req *v1.HelloReq) (res *v1.HelloRes, err error)
+}
+```
+
+Why return the `hello.IHelloV1` interface instead of `*ControllerV1` directly?
+
+Imagine defining dozens of endpoints under `api/` while accidentally forgetting to implement one or two in the controller. Without an interface contract, those missing handlers might only surface at runtime. By returning `hello.IHelloV1`, any missing or mismatched method is caught immediately at **compile time** and highlighted by modern IDEs.
 
 :::tip
-- This pattern is optional but recommended for robust code organization
-- Most of this code can be auto-generated using the `gf gen ctrl` command based on API definitions
+- Using an interface contract is optional rather than mandatory, but it is recommended by the scaffold for stricter maintainability.
+- Most of these contract and constructor files (`api/hello/hello.go`, `hello_new.go`, etc.) are generated automatically from `api/` definitions via `gf gen ctrl`.
 :::
 
-### Defining Route Handlers
-Here's a typical route handler:
+### Handler Definitions
 
-![Route Handler](https://goframe.org/en/assets/images/QQ_1731655216354-f7727e56a70b50375d3385d4047e46ce.png)
+The handler implementation is located in `internal/controller/hello/hello_v1_hello.go`:
 
-Route parameters are defined in the `HelloReq` input object:
+```go title="internal/controller/hello/hello_v1_hello.go"
+package hello
 
-![Request Object](https://goframe.org/en/assets/images/QQ_1731655423345-31aa4c6047a8078ac46144f3afd36fb0.png)
+import (
+	"context"
+
+	"github.com/gogf/gf/v2/frame/g"
+
+	"demo/api/hello/v1"
+)
+
+func (c *ControllerV1) Hello(ctx context.Context, req *v1.HelloReq) (res *v1.HelloRes, err error) {
+	g.RequestFromCtx(ctx).Response.Writeln("Hello World!")
+	return
+}
+```
+
+The route path, HTTP method, and API metadata for `Hello` are declared on the `HelloReq` input struct in `api/hello/v1/hello.go`:
+
+```go title="api/hello/v1/hello.go"
+package v1
+
+import (
+	"github.com/gogf/gf/v2/frame/g"
+)
+
+type HelloReq struct {
+	g.Meta `path:"/hello" tags:"Hello" method:"get" summary:"You first hello api"`
+}
+type HelloRes struct {
+	g.Meta `mime:"text/html" example:"string"`
+}
+```
 
 :::tip
-This approach of using middleware for standardized responses and route objects is called **standardized routing**.
-Learn more in our [Standard Router Guide](https://goframe.org/en/docs/web/router-registering-strict-router).
+Combining response middleware with typed `Req/Res` structs carrying route metadata is known in `GoFrame` as **Standardized Routing**.
+Learn more in [Standard Router Guide](https://goframe.org/en/docs/web/router-registering-strict-router).
 :::
 
-## Running Your Application
+## Running the Service
 
-### Server Operation
+### Blocking Execution
 
-The HTTP server starts with the `Run` method, which:
-- Blocks for incoming requests
-- Monitors process signals
-- Handles server restart/shutdown
+Calling `s.Run()` starts the `HTTP Server`, which then blocks to handle incoming client requests while listening for OS signals for graceful reloads or shutdowns.
 
-You'll see this output on startup:
+Running `gf run main.go` (or `go run main.go`) produces terminal output similar to:
 
-![Server Output](https://goframe.org/en/assets/images/QQ_1731657619286-249ff67bb281ec599a3b42ffe6678df7.png)
+```text
+$ gf run main.go
+build: main.go
+go build -o ./main  main.go
+./main
+build running pid: 27058
+2026-04-15 10:30:00.884 [INFO] pid[27058]: http server started listening on [:8000]
+2026-04-15 10:30:00.884 [INFO] {a01c3191691508185404e6627370bd00} swagger ui is serving at address: http://127.0.0.1:8000/swagger/
+2026-04-15 10:30:00.884 [INFO] {a01c3191691508185404e6627370bd00} openapi specification is serving at address: http://127.0.0.1:8000/api.json
 
-Notice that API documentation and Swagger UI are automatically enabled.
+  ADDRESS | METHOD |   ROUTE    |                        HANDLER                        |           MIDDLEWARE
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+  :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec |
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+  :8000   | GET    | /hello     | demo/internal/controller/hello.(*ControllerV1).Hello  | ghttp.MiddlewareHandlerResponse
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+  :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI   | HOOK_BEFORE_SERVE
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+```
 
-### Testing the API
+As shown above, both the `OpenAPI` specification (`/api.json`) and `Swagger UI` (`/swagger/`) are enabled out of the box.
 
-Visit http://127.0.0.1:8000/hello to test the API:
+### Viewing the Result
 
-![API Response](https://goframe.org/en/assets/images/QQ_1731657717720-15765c9e41d8b5341b12c1a4e2712140.png)
+Visit [http://127.0.0.1:8000/hello](http://127.0.0.1:8000/hello) in your browser to see the endpoint response:
 
-Access the API documentation at http://127.0.0.1:8000/swagger:
+![demo hello world](https://goframe.org/en/assets/images/QQ_1731657717720-15765c9e41d8b5341b12c1a4e2712140.png)
 
-![Swagger UI](https://goframe.org/en/assets/images/QQ_1731657799765-cc1bb004c10359cf16bdb5898621f8f4.png)
+Visit [http://127.0.0.1:8000/swagger/](http://127.0.0.1:8000/swagger/) to explore the auto-generated `Swagger UI`:
+
+![demo swagger ui](https://goframe.org/en/assets/images/QQ_1731657799765-cc1bb004c10359cf16bdb5898621f8f4.png)
 
 ## Chapter Summary
 
-You now understand how a GoFrame application bootstraps and runs. While we've covered the basics, there's much more to explore in our detailed documentation.
+In this chapter, you walked through the latest scaffold source code to understand application bootstrapping, standardized route registration, and interface-backed controller contracts. Many additional details are available in the dedicated component manuals.
 
-Next, we'll build a complete CRUD API using this template, implementing database operations for creating, reading, updating, and deleting records.
+In the next chapter, we will build a complete `CRUD` API on top of this scaffold to create, read, update, and delete database records.

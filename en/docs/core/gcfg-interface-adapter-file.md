@@ -7,20 +7,20 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Configuration / 配置管理-接口化设计"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "In the GoFrame framework, configuration management is implemented primarily through AdapterFile for file-based configuration loading and reading. Users can conveniently use configuration management through the g.Cfg singleton object or create configuration management objects via the gcfg.NewWithAdapter method. Example code demonstrates how to implement and execute these configuration operations in Golang."
-keywords: ["GoFrame", "GoFrame framework", "configuration management", "AdapterFile", "g.Cfg object", "file-based configuration", "gcfg.NewWithAdapter", "configuration component", "configuration loading", "Golang"]
+updated: "2026-12-18"
+description: "Comprehensive guide to AdapterFile in the GoFrame gcfg component, the default file-based configuration management implementation. Covers two usage approaches: convenient access via the g.Cfg() singleton object, or creating a custom configuration manager via gcfg.NewWithAdapter, with complete YAML and Go examples for loading and reading server and database configurations."
+keywords: ["GoFrame", "GoFrame Framework", "Configuration Management", "AdapterFile", "g.Cfg Object", "File-Based Configuration", "gcfg.NewWithAdapter", "Configuration Component", "Configuration Loading", "Golang"]
 ---
 
 # Configuration - AdapterFile
 
 ## `AdapterFile`
 
-`AdapterFile` is the default configuration management implementation in the framework, based on file loading and reading.
+`AdapterFile` is the framework's default configuration management implementation, providing file-based configuration loading and reading.
 
-## Use through `g.Cfg` Singleton Object
+## Using via the `g.Cfg` Singleton Object
 
-In most scenarios, we can conveniently use the file-based configuration management implementation through the g.Cfg singleton object already encapsulated by the framework. For example:
+In most scenarios, you can conveniently use the file-based configuration management implementation through the framework's encapsulated `g.Cfg` singleton object. For example:
 
 `config.yaml`
 
@@ -56,16 +56,16 @@ func main() {
 }
 ```
 
-After running, the terminal output:
+After running, the terminal outputs:
 
-```html
+```text
 :8888
 map[debug:true link:mysql:root:12345678@tcp(127.0.0.1:3306)/test]
 ```
 
-## Use via `gcfg.NewWithAdapter`
+## Using via `gcfg.NewWithAdapter`
 
-We can also create a configuration management object based on a given `Adapter` via the configuration component's `NewWithAdapter` method. Here, we provide an `AdapterFile` interface object.
+You can also create a configuration management object based on a given `Adapter` using the configuration component's `NewWithAdapter` method—in this case, passing an `AdapterFile` adapter instance.
 
 `config.yaml`
 
@@ -106,9 +106,9 @@ func main() {
 }
 ```
 
-After running, the terminal output:
+After running, the terminal outputs:
 
-```html
+```text
 :8888
 map[debug:true link:mysql:root:12345678@tcp(127.0.0.1:3306)/test]
 ```

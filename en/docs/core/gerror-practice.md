@@ -7,16 +7,16 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Error Handling"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Effectively handle errors in the GoFrame framework, including printing stack information of error objects and correctly using the Wrap method to encapsulate error objects, avoiding duplication of error messages. Through specific code examples, demonstrate how to optimize error handling and improve the stability of GoFrame framework applications."
-keywords: ["GoFrame", "GoFrame Framework", "Error Handling", "Best Practices", "Error Stack", "Wrap Method", "Error Object", "Golang", "Print Error", "Error Message"]
+updated: "2026-12-18"
+description: "Summarizes key best practices for error handling with GoFrame gerror, focusing on printing stack traces with %+v, understanding the output difference between the default brief stack mode and GF_GERROR_STACK_MODE=detail mode, and avoiding duplicate error messages when wrapping errors with Wrap/Wrapf."
+keywords: ["GoFrame", "GoFrame Framework", "Error Handling", "Best Practices", "gerror", "Error Stack", "Wrap", "Wrapf", "Error Object", "Golang", "Print Error", "Error Message", "Stack Mode", "GF_GERROR_STACK_MODE", "brief", "detail"]
 ---
 
 # Error Handling - Best Practices
 
 ## Print Stack Information in Error Objects
 
-When printing error objects via `fmt/glog` or other packages, stack information is not output by default. For example:
+When printing error objects via `fmt` / `glog` or other packages, stack information is not output by default. For example:
 
 ```go
 package main
@@ -33,13 +33,13 @@ func main() {
 }
 ```
 
-After execution, the terminal output:
+After execution, the terminal outputs:
 
-```html
+```text
 err: json.Marshal failed: json: unsupported type: func()
 ```
 
-To print stack information from an error object, use the `%+v` formatting option. For example:
+To print stack trace information from an error object, use the `%+v` formatting verb. For example:
 
 ```go
 package main
@@ -56,23 +56,37 @@ func main() {
 }
 ```
 
-After execution, the terminal output:
+In the default brief stack mode (`brief`), internal `GoFrame` framework stack frames are automatically filtered out, leaving only user business frames. After execution, the terminal output looks like:
+
+```text
+err: json.Marshal failed: json: unsupported type: func()
+1. json.Marshal failed
+   1).  main.main
+        /path/to/project/main.go:10
+2. json: unsupported type: func()
+```
+
+:::tip Stack Printing Mode
+Since `v2.6.0`, error stack printing defaults to `brief` mode, which hides internal framework frames (`github.com/gogf/gf/`) so you can focus on business code. If you want to inspect the complete call stack including internal framework frames, switch to `detail` mode via the environment variable `GF_GERROR_STACK_MODE=detail` or command-line argument `--gf.gerror.stack.mode=detail` (see [Error Handling - Other Features](https://goframe.org/en/docs/core/gerror-other)).
+
+With `GF_GERROR_STACK_MODE=detail`, the example above prints internal framework frames as well:
 
 ```text
 err: json.Marshal failed: json: unsupported type: func()
 1. json.Marshal failed
    1).  github.com/gogf/gf/v2/internal/json.Marshal
-        /Users/john/Workspace/Go/GOPATH/src/github.com/gogf/gf/internal/json/json.go:30
+        /path/to/pkg/mod/github.com/gogf/gf/v2@v2.10.6/internal/json/json.go:30
    2).  github.com/gogf/gf/v2/encoding/gjson.Encode
-        /Users/john/Workspace/Go/GOPATH/src/github.com/gogf/gf/encoding/gjson/gjson_stdlib_json_util.go:41
+        /path/to/pkg/mod/github.com/gogf/gf/v2@v2.10.6/encoding/gjson/gjson_stdlib_json_util.go:41
    3).  main.main
-        /Users/john/Workspace/Go/GOPATH/src/github.com/gogf/gf/.test/main.go:10
+        /path/to/project/main.go:10
 2. json: unsupported type: func()
 ```
+:::
 
-## Avoid Repeated Error Message Printing When Using the Wrap Method
+## Avoid Repeated Error Message Printing When Using the `Wrap` Method
 
-Do not print the error object into the error message when `Wrap`ping an error object, as `Wrap` inherently encapsulates the target error object within the newly created error object. Including the error again in the error string can cause duplications when printing the error stack. For instance (the stack information is not printed for simplification):
+Do not format the original error object into the wrapper message when calling `Wrap`, because `Wrap` already encapsulates the target error inside the newly created error object. Including the original error text again causes duplicate error messages when printing the error or its stack trace. For example (stack trace omitted for simplicity):
 
 ```go
 package main
@@ -91,13 +105,13 @@ func main() {
 }
 ```
 
-After execution, the terminal output shows duplicate error messages:
+After execution, the terminal output shows duplicated error messages:
 
 ```text
 err: error occurred: json.Marshal failed: json: unsupported type: func(): json.Marshal failed: json: unsupported type: func()
 ```
 
-Let's fix the above code example as shown below:
+Fix the example above as follows:
 
 ```go
 package main
@@ -116,8 +130,15 @@ func main() {
 }
 ```
 
-After execution, the terminal output:
+After execution, the terminal outputs:
 
 ```text
 err: error occurred: json.Marshal failed: json: unsupported type: func()
 ```
+
+## Related Documentation
+
+- [Error Handling - Methods](https://goframe.org/en/docs/core/gerror-funcs)
+- [Error Handling - Stack](https://goframe.org/en/docs/core/gerror-stack)
+- [Error Handling - Other Features](https://goframe.org/en/docs/core/gerror-other)
+- [Error Handling - Interface Design](https://goframe.org/en/docs/core/gerror-interface)

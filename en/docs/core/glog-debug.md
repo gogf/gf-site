@@ -7,56 +7,66 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Logging"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "The way to record debug information using Debug/Debugf methods in GoFrame framework, suitable for development and testing environments. Demonstrates how to control the output of debug information using SetDebug method with code examples, as well as how to disable debug logs via command line parameters and environment variables."
-keywords: ["GoFrame", "log component", "debug information", "Debug method", "test environment", "SetDebug", "example code", "log output", "command line parameters", "environment variables"]
+updated: "2026-12-18"
+description: "Learn how to record and control debug logs using Debug and Debugf in the GoFrame glog component for development and testing environments. Covers dynamically toggling debug output with SetDebug, as well as disabling default debug logging at package initialization via the --gf.glog.debug=false command-line flag or the GF_GLOG_DEBUG=false environment variable."
+keywords: ["GoFrame", "GoFrame framework", "logging component", "debug information", "glog", "Debug", "Debugf", "SetDebug", "LEVEL_DEBU", "command-line flags", "environment variables", "GF_GLOG_DEBUG", "gf.glog.debug", "development environment", "testing environment", "log output"]
 ---
 
 # Logging - Debug Info
 
-`Debug/Debugf` are very useful methods for recording debug information, commonly used in development/testing environments. When the application goes live, you can easily enable/disable them using `SetDebug` or configuration files.
+## Basic Usage
+
+`Debug` / `Debugf` are convenient methods for recording debug information, commonly used in development and testing environments. In production, you can easily enable or disable debug logging via `SetDebug`, configuration files, command-line arguments, or environment variables (enabled by default).
 
 ```go
 package main
 
 import (
-    "context"
-    "time"
+	"context"
+	"time"
 
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/os/gtime"
-    "github.com/gogf/gf/v2/os/gtimer"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gtime"
+	"github.com/gogf/gf/v2/os/gtimer"
 )
 
 func main() {
-    ctx := context.TODO()
-    gtimer.SetTimeout(ctx, 3*time.Second, func(ctx context.Context) {
-        g.Log().SetDebug(false)
-    })
-    for {
-        g.Log().Debug(ctx, gtime.Datetime())
-        g.Log().Info(ctx, gtime.Datetime())
-        time.Sleep(time.Second)
-    }
+	ctx := context.TODO()
+	gtimer.SetTimeout(ctx, 3*time.Second, func(ctx context.Context) {
+		g.Log().SetDebug(false)
+	})
+	for {
+		g.Log().Debug(ctx, gtime.Datetime())
+		g.Log().Info(ctx, gtime.Datetime())
+		time.Sleep(time.Second)
+	}
 }
 ```
 
-In this example, the `glog.Debug` method is used to output debug information. After 3 seconds, the output of debug information is turned off. After execution, the output result shows only 3 log entries. Subsequent debug log information is not output because it is turned off using the `SetDebug` method.
+In this example, `g.Log().Debug` emits debug logs, and after 3 seconds `g.Log().SetDebug(false)` disables debug output (which clears the `LEVEL_DEBU` bit from the logger's level mask). After execution, only 3 `[DEBU]` entries are printed, and subsequent debug logs are suppressed:
 
-```html
-2022-01-05 15:59:05.674 [DEBU] 2022-01-05 15:59:05
-2022-01-05 15:59:05.675 [INFO] 2022-01-05 15:59:05
-2022-01-05 15:59:06.684 [DEBU] 2022-01-05 15:59:06
-2022-01-05 15:59:06.684 [INFO] 2022-01-05 15:59:06
-2022-01-05 15:59:07.692 [DEBU] 2022-01-05 15:59:07
-2022-01-05 15:59:07.692 [INFO] 2022-01-05 15:59:07
-2022-01-05 15:59:08.708 [INFO] 2022-01-05 15:59:08
-2022-01-05 15:59:09.717 [INFO] 2022-01-05 15:59:09
-2022-01-05 15:59:10.728 [INFO] 2022-01-05 15:59:10
-2022-01-05 15:59:11.733 [INFO] 2022-01-05 15:59:11
+```text
+2026-01-05T15:59:05.674+08:00 [DEBU] 2026-01-05 15:59:05
+2026-01-05T15:59:05.675+08:00 [INFO] 2026-01-05 15:59:05
+2026-01-05T15:59:06.684+08:00 [DEBU] 2026-01-05 15:59:06
+2026-01-05T15:59:06.684+08:00 [INFO] 2026-01-05 15:59:06
+2026-01-05T15:59:07.692+08:00 [DEBU] 2026-01-05 15:59:07
+2026-01-05T15:59:07.692+08:00 [INFO] 2026-01-05 15:59:07
+2026-01-05T15:59:08.708+08:00 [INFO] 2026-01-05 15:59:08
+2026-01-05T15:59:09.717+08:00 [INFO] 2026-01-05 15:59:09
+2026-01-05T15:59:10.728+08:00 [INFO] 2026-01-05 15:59:10
+2026-01-05T15:59:11.733+08:00 [INFO] 2026-01-05 15:59:11
 ```
 
-> We can also disable debug information via command line parameters or system environment variables.
->
-> 1. Modify the command line startup parameter - `gf.glog.debug=false`;
-> 2. Modify the specified environment variable - `GF_GLOG_DEBUG=false`;
+## Disabling via Command-Line Flag or Environment Variable
+
+In addition to calling `SetDebug(false)` in code, you can disable default debug logging at process startup via a command-line argument or an environment variable:
+
+1. **Command-line startup argument**: `--gf.glog.debug=false` (for example, `./main --gf.glog.debug=false`; single-dash `-gf.glog.debug=false` is also accepted);
+2. **Environment variable**: `GF_GLOG_DEBUG=false` (for example, `GF_GLOG_DEBUG=false ./main`).
+
+:::note
+- Both the command-line argument and environment variable are evaluated during `glog` package initialization (`init()`), with command-line arguments taking precedence over environment variables.
+- This setting applies to both the package-level default logger (`glog.DefaultLogger()`) and subsequently created `glog.New()` instances (`DefaultConfig()` clears `LEVEL_DEBU` when debug is disabled).
+- If a logger's level is later explicitly configured via a configuration file (`level: "all"`) or via `SetLevel` / `SetLevelStr` / `SetDebug(true)`, the explicit setting takes effect.
+:::

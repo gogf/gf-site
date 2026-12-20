@@ -7,28 +7,42 @@ version: "2.10.x(Latest)"
 section: "Web Server"
 category: "Web Server / Session"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Using the ghttp.Server of the GoFrame framework to implement file storage for sessions. By default, session storage uses a combination of memory and files through StorageFile for persistent management. Thanks to the gcache module, session data operations are efficient, especially suitable for scenarios with more reads and fewer writes. Meanwhile, the demonstration example shows how to set and get sessions in a GoFrame project."
-keywords: ["GoFrame", "GoFrame Framework", "Session", "File Storage", "ghttp.Server", "StorageFile", "gcache", "Serialization", "Deserialization", "Session Management"]
+updated: "2026-12-18"
+description: "A complete guide to persistent file-backed Session storage using StorageFile in GoFrame. Explains per-request lazy loading, 8-byte millisecond timestamp TTL verification, dirty-only writes with Unix atomic snapshot replacement, asynchronous batched TTL refresh every 10 seconds, hourly expired file cleanup, custom directory paths, AES encryption options, and provides a runnable example."
+keywords: ["GoFrame", "GoFrame Framework", "Session", "File Storage", "ghttp.Server", "StorageFile", "NewStorageFile", "DefaultStorageFilePath", "DefaultStorageFileUpdateTTLInterval", "DefaultStorageFileClearExpiredInterval", "SetCryptoEnabled", "SetCryptoKey", "Atomic Write", "JSON Serialization", "Session Management", "Session Persistence"]
 ---
 
 # Session - File
 
-## File Storage
+## File Storage (`StorageFile`)
 
-By default, the session storage of `ghttp.Server` uses a combination of `memory + file`, implemented through the `StorageFile` object. The specific principles are:
+By default, when `SessionStorage` is not explicitly configured on `ghttp.Server`, the server uses file storage implemented by `gsession.StorageFile`. It is well suited for single-node deployments that require persistent `Session` storage surviving process restarts.
 
-1. Session data operations are entirely memory-based;
-2. The `gcache` process caching module controls data expiration;
-3. File storage is used for persistent management of session data;
-4. Session serialization and file persistence storage are executed only when a session is marked as `dirty` (data has been updated);
-5. Deserialization from file storage to restore session data to memory only occurs when the session does not exist in memory, reducing IO calls;
-6. Serialization/deserialization uses the `json.Marshal/UnMarshal` methods from the standard library.
+### How It Works
 
-As can be seen from the principles, session data operations are very efficient in scenarios with more reads and fewer writes.
+`StorageFile` stores each session in an individual `<sessionId>.session` file inside the storage directory. The first `8` bytes of the file store a millisecond timestamp, followed by the `JSON`-serialized session payload. The request lifecycle works as follows:
+
+1. **Per-Request Lazy Load and In-Memory Operations**: On the first `Session` access within a request, `StorageFile.GetSession` reads the corresponding `.session` file, checks the leading `8`-byte millisecond timestamp against `TTL` (returning `nil` if expired), and deserializes the payload via `json.UnmarshalUseNumber` into the request-scoped in-memory `*gmap.StrAnyMap`. Subsequent reads and writes within the same request operate in memory. (Note: `StorageFile` in `v2` does not use `gcache` for cross-request memory caching; each request loads the latest file content on its first `Session` operation.)
+2. **Dirty-Only Flush and Atomic Snapshot Writes**: When the request finishes (`Session.Close()`), **only if the `Session` is marked `dirty` (modified during the request)** does `SetSession` serialize the map with `json.Marshal` and persist it along with the refreshed timestamp. On `Unix` platforms (`Linux`, `macOS`, etc.), writes create a temporary file in the same directory, write the complete snapshot, close it, and atomically replace the target `.session` file via `os.Rename`, preventing torn or corrupted reads under concurrency.
+3. **Path Traversal Protection**: Before opening or removing any session file, `StorageFile` validates that `sessionId` resolves to a local path and checks symbolic links so files outside the storage directory can never be accessed.
+
 :::tip
-A detail to note is that because file storage involves file operations, to reduce IO overhead and improve session operation performance, the TTL of the corresponding session is not immediately refreshed after each session request ends. It is only immediately refreshed when it involves update operations (marked as `dirty`). For read requests, the TTL of the session files corresponding to read operations in the previous minute is updated every `one minute`, allowing the session to automatically persist.
+To reduce disk `I/O` overhead, `StorageFile` handles read-only `TTL` renewal and expired file cleanup asynchronously using background timers:
+
+- **Asynchronous `TTL` Refresh for Read-Only Requests**: If a request only reads a non-empty `Session` without modifying it (`!dirty && size > 0`), `UpdateTTL` adds the `sessionId` to an in-memory set (when `TTL >= 10s`) instead of writing immediately. A background timer runs every **`10 seconds`** (`gsession.DefaultStorageFileUpdateTTLInterval = 10 * time.Second`) to batch-update the leading `8`-byte timestamp of those `.session` files, keeping active sessions alive without adding per-request write latency.
+- **Periodic Expired File Cleanup**: A background timer runs every **`1 hour`** (`gsession.DefaultStorageFileClearExpiredInterval = time.Hour`) to scan `*.session` files in the directory and delete expired ones automatically.
 :::
+
+### Storage Directory and Encryption Options
+
+- **Default Storage Directory**: `gsession.DefaultStorageFilePath` defaults to `gfile.Temp("gsessions")` (a `gsessions` folder under the OS temp directory). When `ghttp.Server` initializes its default file storage with `ServerConfig.SessionPath` (which defaults to `DefaultStorageFilePath`), files are saved under `<SessionPath>/<ServerName>`. You can also construct `gsession.NewStorageFile(path, ttl)` manually and register it with `s.SetSessionStorage(...)` (passing `""` uses the default path; a non-empty `path` must already exist and be writable).
+- **`AES` File Encryption**: `StorageFile` supports `AES` encryption so `.session` files are not stored on disk as plaintext `JSON`. Enable it via `storage.SetCryptoEnabled(true)`; `storage.SetCryptoKey(key []byte)` is also provided to configure the key (note: in `v2.10.6`, encryption and decryption use the package variable `gsession.DefaultStorageFileCryptoKey`, which defaults to the `32`-byte key `[]byte("Session storage file crypto key!")`).
+
+```go
+storage := gsession.NewStorageFile("", time.Hour)
+storage.SetCryptoEnabled(true)
+s.SetSessionStorage(storage)
+```
 
 ## Usage Example
 
@@ -36,36 +50,37 @@ A detail to note is that because file storage involves file operations, to reduc
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
-    "github.com/gogf/gf/v2/os/gtime"
-    "time"
+	"time"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/os/gtime"
 )
 
 func main() {
-    s := g.Server()
-    s.SetSessionMaxAge(time.Minute)
-    s.Group("/", func(group *ghttp.RouterGroup) {
-        group.ALL("/set", func(r *ghttp.Request) {
-            r.Session.Set("time", gtime.Timestamp())
-            r.Response.Write("ok")
-        })
-        group.ALL("/get", func(r *ghttp.Request) {
-            r.Response.Write(r.Session.Data())
-        })
-        group.ALL("/del", func(r *ghttp.Request) {
-            _ = r.Session.RemoveAll()
-            r.Response.Write("ok")
-        })
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.SetSessionMaxAge(time.Minute)
+	s.Group("/", func(group *ghttp.RouterGroup) {
+		group.ALL("/set", func(r *ghttp.Request) {
+			r.Session.MustSet("time", gtime.Timestamp())
+			r.Response.Write("ok")
+		})
+		group.ALL("/get", func(r *ghttp.Request) {
+			r.Response.Write(r.Session.MustData())
+		})
+		group.ALL("/del", func(r *ghttp.Request) {
+			_ = r.Session.RemoveAll()
+			r.Response.Write("ok")
+		})
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-In this instance, to easily observe expiration and invalidation, we set the session expiration time to `1 minute`. After execution:
+In this example, to make expiration easy to observe, the `Session` expiration time is set to `1 minute`. After starting the server:
 
-1. First, visit [http://127.0.0.1:8199/set](http://127.0.0.1:8199/set) to set a session variable;
-2. Then, visit [http://127.0.0.1:8199/get](http://127.0.0.1:8199/get) to see that the session variable is set and successfully retrieved;
-3. Next, stop the program, restart it, and visit [http://127.0.0.1:8199/get](http://127.0.0.1:8199/get) again to see that the session variable has been restored from file storage;
-4. After waiting for 1 minute, visit [http://127.0.0.1:8199/get](http://127.0.0.1:8199/get) again to see that the session can no longer be retrieved because it has expired.
+1. First, visit [http://127.0.0.1:8199/set](http://127.0.0.1:8199/set) to set a `Session` variable;
+2. Then, visit [http://127.0.0.1:8199/get](http://127.0.0.1:8199/get) to verify that the `Session` variable is set and retrieved;
+3. Next, stop and restart the program, then visit [http://127.0.0.1:8199/get](http://127.0.0.1:8199/get) again to see that the `Session` variable has been restored from file storage;
+4. Stop accessing the endpoint and wait `1 minute`, then visit [http://127.0.0.1:8199/get](http://127.0.0.1:8199/get) again to confirm that the `Session` can no longer be retrieved because it has expired.

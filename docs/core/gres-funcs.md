@@ -7,20 +7,186 @@ version: "2.10.x(Latest)"
 section: "核心组件"
 category: "核心组件 / 资源管理"
 published: "2024-10-21"
-updated: "2026-02-11"
-description: "全面介绍`GoFrame`框架资源管理组件`gres`的常用方法。详细讲解`Add`方法用于添加压缩内容到资源对象，`Load`方法用于加载文件数据，`Get`方法返回指定路径文件，`GetWithIndex`用于目录索引文件搜索（适用于`HTTP`静态服务），`GetContent`直接返回文件内容，`Contains`检查资源是否存在，`ScanDir`等方法用于扫描目录中的文件。每个方法都提供了完整的函数签名和实际代码示例，帮助开发者掌握资源管理操作。"
-keywords: ["GoFrame", "资源管理", "方法介绍", "Add", "Load", "Get", "GetWithIndex", "GetContent", "Contains", "ScanDir"]
+updated: "2026-12-18"
+description: "全面介绍 GoFrame 框架资源管理组件 gres 的核心结构体、包级函数与对象方法。涵盖资源管理器实例获取与创建（Instance、New）、打包与解包方法（Option、PackWithOption、PackToFileWithOption、PackToGoFileWithOption、Unpack、UnpackContent 及废弃方法说明）、默认资源操作方法（Add、Load、Get、GetWithIndex、GetContent、Contains、IsEmpty、ScanDir、ScanDirFile、Export 与 ExportOption、Dump）以及 gres.File 对象和 http.File 接口的全部方法说明与可运行示例。"
+keywords: ["GoFrame", "GoFrame框架", "资源管理", "方法介绍", "gres", "Instance", "New", "PackWithOption", "PackToFileWithOption", "PackToGoFileWithOption", "Unpack", "UnpackContent", "ExportOption", "gres.File", "Add", "Load", "Get", "GetWithIndex", "GetContent", "Contains", "IsEmpty", "ScanDir", "ScanDirFile", "Export", "Dump"]
 ---
 
 # 资源管理-方法介绍
 
 :::tip
-以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： [https://pkg.go.dev/github.com/gogf/gf/v2/os/gres](https://pkg.go.dev/github.com/gogf/gf/v2/os/gres)
+以下常用方法基于 `GoFrame v2.10` 源码整理，更多完整细节与最新变更可参考接口文档：[https://pkg.go.dev/github.com/gogf/gf/v2/os/gres](https://pkg.go.dev/github.com/gogf/gf/v2/os/gres)
 :::
-## Add
 
-- 说明：`Add`将`content`解压并添加到默认资源对象中。`prefix`是非必要参数，表示存储到当前资源对象中的每个文件的前缀。
+`gres` 包内置了默认资源管理器单例（通过 `gres.Instance()` 获取），包级函数 `Add`、`Load`、`Get`、`GetWithIndex`、`GetContent`、`Contains`、`IsEmpty`、`ScanDir`、`ScanDirFile`、`Export`、`Dump` 均直接操作该默认实例，且 `*gres.Resource` 对象上也提供了同名的实例方法。资源管理器内部路径分隔符统一为 `gres.Separator`（即 `"/"`）。
 
+:::note 资源内部路径格式说明
+资源管理器中存储的路径与本地文件系统的相对路径（如 `../res/myfile`）不同，均是以打包时确定的虚拟路径为准（统一使用 `/` 分隔符，如 `demo/hello.txt`、`config/config.yaml` 或带前缀的 `/public/index.html`）。可通过 `gres.Dump()` 查看所有已加载资源的准确内部路径。
+:::
+
+## 资源管理器实例
+
+### `Instance`
+
+- 说明：`Instance` 按实例名称获取对应的 `*Resource` 单例对象。不传参数或传入空字符串时，默认使用 `gres.DefaultName`（即 `"default"`），返回默认资源管理器实例。
+- 格式：
+
+```go
+func Instance(name ...string) *Resource
+```
+
+### `New`
+
+- 说明：`New` 创建并返回一个全新的独立 `*Resource` 资源管理器实例，适用于需要隔离多套资源树的场景。
+- 格式：
+
+```go
+func New() *Resource
+```
+
+- 示例：
+
+```go
+package main
+
+import (
+    "fmt"
+
+    "github.com/gogf/gf/v2/os/gres"
+)
+
+func main() {
+    // 获取命名单例资源管理器
+    resDefault := gres.Instance()
+    resCustom := gres.Instance("custom")
+
+    // 创建独立的资源管理器对象
+    resIsolated := gres.New()
+
+    fmt.Println(resDefault.IsEmpty(), resCustom.IsEmpty(), resIsolated.IsEmpty())
+    // Output:
+    // true true true
+}
+```
+
+## 打包与解包方法
+
+### `Option` 结构体
+
+- 说明：`Option` 用于配置 `Pack*WithOption` 系列打包方法的路径行为。
+
+```go
+type Option struct {
+    Prefix   string // 存储到资源管理器中每个文件路径的前缀；支持自定义 "/" 作为根前缀
+    KeepPath bool   // 打包时保留传入的源路径结构（通常用于相对路径，在 Prefix 为空时生效）
+}
+```
+
+### `PackWithOption`
+
+- 说明：将 `srcPaths` 指定的文件或目录打包并 `gzip` 压缩为 `[]byte` 字节切片。`srcPaths` 支持多个路径，使用英文逗号 `,` 分隔。
+- 格式：
+
+```go
+func PackWithOption(srcPaths string, option Option) ([]byte, error)
+```
+
+### `PackToFileWithOption`
+
+- 说明：将 `srcPaths` 指定的文件或目录打包并写入目标二进制文件 `dstPath`。`srcPaths` 支持英文逗号 `,` 分隔多个路径。
+- 格式：
+
+```go
+func PackToFileWithOption(srcPaths, dstPath string, option Option) error
+```
+
+### `PackToGoFileWithOption`
+
+- 说明：将 `srcPath` 指定的文件或目录打包并生成包名为 `pkgName` 的 `Go` 源码文件 `goFilePath`。`srcPath` 支持英文逗号 `,` 分隔多个路径。
+- 格式：
+
+```go
+func PackToGoFileWithOption(srcPath, goFilePath, pkgName string, option Option) error
+```
+
+:::warning 已废弃的打包方法
+以下旧版打包函数已在源码中标记为 `Deprecated`，仅保留向下兼容，建议统一迁移至对应的 `*WithOption` 方法：
+- `func Pack(srcPaths string, keyPrefix ...string) ([]byte, error)` — 请改用 `PackWithOption`
+- `func PackToFile(srcPaths, dstPath string, keyPrefix ...string) error` — 请改用 `PackToFileWithOption`
+- `func PackToGoFile(srcPath, goFilePath, pkgName string, keyPrefix ...string) error` — 请改用 `PackToGoFileWithOption`
+:::
+
+### `Unpack`
+
+- 说明：`Unpack` 从指定文件路径 `path` 读取打包内容并解包返回 `[]*File` 文件列表。
+- 格式：
+
+```go
+func Unpack(path string) ([]*File, error)
+```
+
+### `UnpackContent`
+
+- 说明：`UnpackContent` 将打包后的字符串内容 `content`（支持原始 `gzip` 二进制字节转换的字符串、`BASE64` 字符串及历史兼容的十六进制字符串）解包为 `[]*File` 文件列表。
+- 格式：
+
+```go
+func UnpackContent(content string) ([]*File, error)
+```
+
+- 打包与解包综合示例：
+
+```go
+package main
+
+import (
+    "fmt"
+
+    "github.com/gogf/gf/v2/os/gres"
+)
+
+func main() {
+    // 1. 打包目录为压缩字节切片（示例假设当前目录存在 public 目录）
+    content, err := gres.PackWithOption("public", gres.Option{
+        Prefix: "/",
+    })
+    if err != nil {
+        panic(err)
+    }
+
+    // 2. 直接解包内容为 []*gres.File
+    files, err := gres.UnpackContent(string(content))
+    if err != nil {
+        panic(err)
+    }
+    for _, f := range files {
+        fmt.Println(f.Name(), f.FileInfo().Size())
+    }
+
+    // 3. 打包为二进制文件并通过 Unpack 解包
+    if err = gres.PackToFileWithOption("public", "data.bin", gres.Option{KeepPath: true}); err != nil {
+        panic(err)
+    }
+    if _, err = gres.Unpack("data.bin"); err != nil {
+        panic(err)
+    }
+
+    // 4. 打包为 Go 源码文件
+    if err = gres.PackToGoFileWithOption("public", "internal/packed/data.go", "packed", gres.Option{
+        KeepPath: true,
+    }); err != nil {
+        panic(err)
+    }
+}
+```
+
+## 资源加载与检索方法
+
+以下示例中的 `packedContent` 均为包含目录 `demo` 和文件 `demo/hello.txt`（内容为 `"hello goframe"`）的合法 `BASE64` 打包内容，可直接编译运行。
+
+### `Add`
+
+- 说明：`Add` 将打包内容 `content` 解压并添加到默认资源对象中。可选参数 `prefix` 用于为本次添加的每个文件路径追加统一前缀。
 - 格式：
 
 ```go
@@ -32,19 +198,27 @@ func Add(content string, prefix ...string) error
 ```go
 package main
 
-import "github.com/gogf/gf/v2/os/gres"
+import (
+    "fmt"
+
+    "github.com/gogf/gf/v2/os/gres"
+)
+
+const packedContent = "H4sIAAAAAAAC/wvwZmYRYYAAxSgGJMACxCmpufkBKCr2z1l6hBfIAmE+qAr9jNScnHy9kooSMEMhPT+tKDE3NcCbkUmEGbfhMPDWkQFuFaoOdMtgYEmjEobVAd6sbCA5JiDMA9LRYJUA0L07fd8AAAA="
 
 func main() {
-      if err := gres.Add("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"); err != nil {
-          panic("add binary content to resource manager failed: " + err.Error())
-      }
+    if err := gres.Add(packedContent); err != nil {
+        panic("add binary content to resource manager failed: " + err.Error())
+    }
+    fmt.Println(string(gres.GetContent("demo/hello.txt")))
+    // Output:
+    // hello goframe
 }
 ```
 
-## `Load`
+### `Load`
 
-- 说明：`Load`加载、解压并将路径为`path`的文件数据读取到默认资源对象中。`prefix`是非必要参数，表示存储到当前资源对象中的每个文件的前缀。
-
+- 说明：`Load` 从本地文件路径 `path` 读取打包数据，解压并添加到默认资源对象中。可选参数 `prefix` 表示为加载的每个文件追加的路径前缀。
 - 格式：
 
 ```go
@@ -59,16 +233,16 @@ package main
 import "github.com/gogf/gf/v2/os/gres"
 
 func main() {
-      if err := gres.Load("../res/myfile"); err != nil {
-          panic("load binary content to resource manager failed: " + err.Error())
-      }
+    if err := gres.Load("data.bin"); err != nil {
+        panic("load binary content to resource manager failed: " + err.Error())
+    }
+    gres.Dump()
 }
 ```
 
-## `Get`
+### `Get`
 
-- 说明：`Get` 返回指定路径的文件。
-
+- 说明：`Get` 返回默认资源对象中指定路径 `path` 对应的 `*File` 对象；若路径不存在，返回 `nil`。
 - 格式：
 
 ```go
@@ -81,27 +255,31 @@ func Get(path string) *File
 package main
 
 import (
-      "fmt"
-      "github.com/gogf/gf/v2/os/gctx"
-      "github.com/gogf/gf/v2/os/glog"
-      "github.com/gogf/gf/v2/os/gres"
+    "fmt"
+
+    "github.com/gogf/gf/v2/os/gres"
 )
 
-func main() {
-      file := gres.Get("../res/myfile")
-      if file == nil {
-          glog.Error(gctx.New(), "get file failed!")
-          return
-      }
+const packedContent = "H4sIAAAAAAAC/wvwZmYRYYAAxSgGJMACxCmpufkBKCr2z1l6hBfIAmE+qAr9jNScnHy9kooSMEMhPT+tKDE3NcCbkUmEGbfhMPDWkQFuFaoOdMtgYEmjEobVAd6sbCA5JiDMA9LRYJUA0L07fd8AAAA="
 
-      fmt.Println("Get File Name:", file.Name())
+func main() {
+    if err := gres.Add(packedContent); err != nil {
+        panic(err)
+    }
+    file := gres.Get("demo/hello.txt")
+    if file == nil {
+        fmt.Println("file not found")
+        return
+    }
+    fmt.Println("File Name:", file.Name())
+    // Output:
+    // File Name: demo/hello.txt
 }
 ```
 
-## `GetWithIndex`
+### `GetWithIndex`
 
-- 说明： `GetWithIndex` 用给定路径path搜索文件，如果文件是目录，那么它会在这个目录下进行索引文件搜索。 `GetWithIndex` 通常用于http静态文件服务。
-
+- 说明：`GetWithIndex` 按给定路径 `path` 搜索资源；如果命中的是目录，则会依次在该目录下查找 `indexFiles` 列表中的索引文件并返回首个命中的文件。`GetWithIndex` 通常用于 `HTTP` 静态文件服务。
 - 格式：
 
 ```go
@@ -114,27 +292,31 @@ func GetWithIndex(path string, indexFiles []string) *File
 package main
 
 import (
-      "fmt"
-      "github.com/gogf/gf/v2/os/gctx"
-      "github.com/gogf/gf/v2/os/glog"
-      "github.com/gogf/gf/v2/os/gres"
+    "fmt"
+
+    "github.com/gogf/gf/v2/os/gres"
 )
 
-func main() {
-      file := gres.GetWithIndex("../res", []string{"myfile", "myconfig"})
-      if file == nil {
-          glog.Error(gctx.New(), "get file failed!")
-          return
-      }
+const packedContent = "H4sIAAAAAAAC/wvwZmYRYYAAxSgGJMACxCmpufkBKCr2z1l6hBfIAmE+qAr9jNScnHy9kooSMEMhPT+tKDE3NcCbkUmEGbfhMPDWkQFuFaoOdMtgYEmjEobVAd6sbCA5JiDMA9LRYJUA0L07fd8AAAA="
 
-      fmt.Println("Get File Name:", file.Name())
+func main() {
+    if err := gres.Add(packedContent); err != nil {
+        panic(err)
+    }
+    file := gres.GetWithIndex("demo", []string{"index.html", "hello.txt"})
+    if file == nil {
+        fmt.Println("file not found")
+        return
+    }
+    fmt.Println("Matched File:", file.Name())
+    // Output:
+    // Matched File: demo/hello.txt
 }
 ```
 
-## `GetContent`
+### `GetContent`
 
-- 说明：`GetContent` 在默认资源对象中直接返回路径为 `path` 的内容。
-
+- 说明：`GetContent` 直接返回默认资源对象中路径 `path` 对应的文件内容字节切片；若路径不存在，返回 `nil`。
 - 格式：
 
 ```go
@@ -147,20 +329,27 @@ func GetContent(path string) []byte
 package main
 
 import (
-      "fmt"
-      "github.com/gogf/gf/v2/os/gres"
+    "fmt"
+
+    "github.com/gogf/gf/v2/os/gres"
 )
 
+const packedContent = "H4sIAAAAAAAC/wvwZmYRYYAAxSgGJMACxCmpufkBKCr2z1l6hBfIAmE+qAr9jNScnHy9kooSMEMhPT+tKDE3NcCbkUmEGbfhMPDWkQFuFaoOdMtgYEmjEobVAd6sbCA5JiDMA9LRYJUA0L07fd8AAAA="
+
 func main() {
-      fileContent := gres.GetContent("../res/myfile")
-      fmt.Println("Get File Content:", fileContent)
+    if err := gres.Add(packedContent); err != nil {
+        panic(err)
+    }
+    fileContent := gres.GetContent("demo/hello.txt")
+    fmt.Println("File Content:", string(fileContent))
+    // Output:
+    // File Content: hello goframe
 }
 ```
 
-## `Contains`
+### `Contains`
 
-- 说明： `Contains` 检查路径为 `path` 的资源是否存在于默认资源对象中。
-
+- 说明：`Contains` 检查路径 `path` 是否存在于默认资源对象中。
 - 格式：
 
 ```go
@@ -173,23 +362,28 @@ func Contains(path string) bool
 package main
 
 import (
-      "fmt"
-      "github.com/gogf/gf/v2/os/gres"
+    "fmt"
+
+    "github.com/gogf/gf/v2/os/gres"
 )
 
+const packedContent = "H4sIAAAAAAAC/wvwZmYRYYAAxSgGJMACxCmpufkBKCr2z1l6hBfIAmE+qAr9jNScnHy9kooSMEMhPT+tKDE3NcCbkUmEGbfhMPDWkQFuFaoOdMtgYEmjEobVAd6sbCA5JiDMA9LRYJUA0L07fd8AAAA="
+
 func main() {
-      if gres.Contains("../res/myfile") {
-          fmt.Println("myfile is exist!")
-      } else{
-          fmt.Println("myfile is not exist!")
-      }
+    if err := gres.Add(packedContent); err != nil {
+        panic(err)
+    }
+    fmt.Println(gres.Contains("demo/hello.txt"))
+    fmt.Println(gres.Contains("demo/not-exist.txt"))
+    // Output:
+    // true
+    // false
 }
 ```
 
-## `IsEmpty`
+### `IsEmpty`
 
-- 说明： `IsEmpty` 检查并返回资源管理器是否为空。
-
+- 说明：`IsEmpty` 检查并返回默认资源管理器是否为空。
 - 格式：
 
 ```go
@@ -202,27 +396,31 @@ func IsEmpty() bool
 package main
 
 import (
-      "fmt"
-      "github.com/gogf/gf/v2/os/gres"
+    "fmt"
+
+    "github.com/gogf/gf/v2/os/gres"
 )
 
+const packedContent = "H4sIAAAAAAAC/wvwZmYRYYAAxSgGJMACxCmpufkBKCr2z1l6hBfIAmE+qAr9jNScnHy9kooSMEMhPT+tKDE3NcCbkUmEGbfhMPDWkQFuFaoOdMtgYEmjEobVAd6sbCA5JiDMA9LRYJUA0L07fd8AAAA="
+
 func main() {
-      fmt.Println(gres.IsEmpty())
+    fmt.Println(gres.IsEmpty())
 
-      gres.Add("xxxxxxxxxxxxxxxxx")
+    if err := gres.Add(packedContent); err != nil {
+        panic(err)
+    }
 
-      fmt.Println(gres.IsEmpty())
+    fmt.Println(gres.IsEmpty())
 
-      // Output:
-      // true
-      // false
+    // Output:
+    // true
+    // false
 }
 ```
 
-## `ScanDir`
+### `ScanDir`
 
-- 说明：`ScanDir` 返回给定路径下的文件，参数 `path` 应该是文件夹类型。参数 `pattern` 支持多个文件名模式，使用 `，` 符号分隔多个模式。如果参数 `recursive` 为 `true`，它会递归地扫描目录。
-
+- 说明：`ScanDir` 扫描给定目录路径 `path` 下的子文件与子目录（返回结果不包含 `path` 本身）。参数 `pattern` 支持多个文件名匹配模式，使用英文逗号 `,` 分隔（如 `"*.txt,*.go"`）。如果参数 `recursive` 为 `true`，则递归扫描子目录。
 - 格式：
 
 ```go
@@ -235,25 +433,30 @@ func ScanDir(path string, pattern string, recursive ...bool) []*File
 package main
 
 import (
-      "fmt"
-      "github.com/gogf/gf/v2/os/gres"
+    "fmt"
+
+    "github.com/gogf/gf/v2/os/gres"
 )
 
+const packedContent = "H4sIAAAAAAAC/wvwZmYRYYAAxSgGJMACxCmpufkBKCr2z1l6hBfIAmE+qAr9jNScnHy9kooSMEMhPT+tKDE3NcCbkUmEGbfhMPDWkQFuFaoOdMtgYEmjEobVAd6sbCA5JiDMA9LRYJUA0L07fd8AAAA="
+
 func main() {
-      files := gres.ScanDir("../res", "*.doc,*.go", true)
-      if len(files) > 0 {
-          for _, file := range files {
-              fmt.Println("ScanDir Result:", file.Name())
-          }
-      }
+    if err := gres.Add(packedContent); err != nil {
+        panic(err)
+    }
+    files := gres.ScanDir("demo", "*.txt,*.go", true)
+    for _, file := range files {
+        fmt.Println("ScanDir Result:", file.Name())
+    }
+    // Output:
+    // ScanDir Result: demo/hello.txt
 }
 ```
 
-## `ScanDirFile`
+### `ScanDirFile`
 
-- 说明：`ScanDirFile` 返回所有具有给定 `path` 的绝对路径的子文件，如果参数 `recursive` 为 `true`，则会递归扫描目录。
-
-- 注意：只返回文件，不返回目录。
+- 说明：`ScanDirFile` 扫描给定目录路径 `path` 下的所有子文件，如果参数 `recursive` 为 `true`，则会递归扫描子目录。
+- 注意：只返回文件，不包含目录。
 - 格式：
 
 ```go
@@ -266,23 +469,35 @@ func ScanDirFile(path string, pattern string, recursive ...bool) []*File
 package main
 
 import (
-      "fmt"
-      "github.com/gogf/gf/v2/os/gres"
+    "fmt"
+
+    "github.com/gogf/gf/v2/os/gres"
 )
 
+const packedContent = "H4sIAAAAAAAC/wvwZmYRYYAAxSgGJMACxCmpufkBKCr2z1l6hBfIAmE+qAr9jNScnHy9kooSMEMhPT+tKDE3NcCbkUmEGbfhMPDWkQFuFaoOdMtgYEmjEobVAd6sbCA5JiDMA9LRYJUA0L07fd8AAAA="
+
 func main() {
-      files := gres.ScanDirFile("../res", "*.*", true)
-      if len(files) > 0 {
-          for _, file := range files {
-              fmt.Println("ScanDirFile Result:", file.Name())
-          }
-      }
+    if err := gres.Add(packedContent); err != nil {
+        panic(err)
+    }
+    files := gres.ScanDirFile("demo", "*", true)
+    for _, file := range files {
+        fmt.Println("ScanDirFile Result:", file.Name())
+    }
+    // Output:
+    // ScanDirFile Result: demo/hello.txt
 }
 ```
 
-## `Export`
+### `Export` 与 `ExportOption`
 
-- 说明：`Export` 将指定路径 `src` 及其所有子文件递归保存到指定的系统路径 `dst`。
+- 说明：`Export` 将资源管理器中的指定路径 `src`（文件或目录）及其所有子文件递归导出保存到本地文件系统路径 `dst`。可通过可选参数 `ExportOption` 移除导出路径中的指定前缀：
+
+```go
+type ExportOption struct {
+    RemovePrefix string // 导出时从资源文件名左侧移除的前缀
+}
+```
 
 - 格式：
 
@@ -296,22 +511,30 @@ func Export(src, dst string, option ...ExportOption) error
 package main
 
 import (
-      "fmt"
-      "github.com/gogf/gf/v2/os/gres"
+    "fmt"
+
+    "github.com/gogf/gf/v2/os/gres"
 )
 
+const packedContent = "H4sIAAAAAAAC/wvwZmYRYYAAxSgGJMACxCmpufkBKCr2z1l6hBfIAmE+qAr9jNScnHy9kooSMEMhPT+tKDE3NcCbkUmEGbfhMPDWkQFuFaoOdMtgYEmjEobVAd6sbCA5JiDMA9LRYJUA0L07fd8AAAA="
+
 func main() {
-      err := gres.Export("../res/src", "../res/dst")
-      if err != nil {
-          fmt.Println("gres.Export Error:", err)
-      }
+    if err := gres.Add(packedContent); err != nil {
+        panic(err)
+    }
+    // 将资源中的 demo 目录导出到本地 ./exported 目录，并移除 "demo" 前缀（最终生成 ./exported/hello.txt）
+    err := gres.Export("demo", "./exported", gres.ExportOption{
+        RemovePrefix: "demo",
+    })
+    if err != nil {
+        fmt.Println("gres.Export Error:", err)
+    }
 }
 ```
 
-## `Dump`
+### `Dump`
 
-- 说明：`Dump` 打印默认资源对象的文件。
-
+- 说明：`Dump` 在标准输出中打印默认资源对象里的所有文件列表（含修改时间、大小、路径及文件总数 `TOTAL FILES`）。
 - 格式：
 
 ```go
@@ -324,12 +547,92 @@ func Dump()
 package main
 
 import (
-      "github.com/gogf/gf/v2/os/gres"
+    "github.com/gogf/gf/v2/os/gres"
 )
 
-func main() {
-      gres.Add("xxxxxxxxx")
+const packedContent = "H4sIAAAAAAAC/wvwZmYRYYAAxSgGJMACxCmpufkBKCr2z1l6hBfIAmE+qAr9jNScnHy9kooSMEMhPT+tKDE3NcCbkUmEGbfhMPDWkQFuFaoOdMtgYEmjEobVAd6sbCA5JiDMA9LRYJUA0L07fd8AAAA="
 
-      gres.Dump()
+func main() {
+    if err := gres.Add(packedContent); err != nil {
+        panic(err)
+    }
+    gres.Dump()
+}
+```
+
+## `File` 对象方法
+
+通过 `Get`、`GetWithIndex`、`ScanDir`、`ScanDirFile`、`Unpack`、`UnpackContent` 等方法返回的 `*gres.File` 对象封装了内存中的资源条目，既提供便捷的资源访问方法，也完整实现了标准库 `http.File`（含 `io.ReadSeeker`、`io.Closer`）及 `json.Marshaler` 接口。
+
+### 基础方法
+
+| 方法签名 | 说明 |
+| --- | --- |
+| `func (f *File) Name() string` | 返回文件在资源管理器中的完整路径名称。 |
+| `func (f *File) Open() (io.ReadCloser, error)` | 打开文件并返回 `io.ReadCloser`，支持并发读取多个文件。 |
+| `func (f *File) Content() []byte` | 读取并返回文件的全部字节内容；若读取失败返回 `nil`。 |
+| `func (f *File) FileInfo() os.FileInfo` | 返回该文件对应的 `os.FileInfo` 元数据信息（名称、大小、修改时间、是否目录等）。 |
+| `func (f *File) Export(dst string, option ...ExportOption) error` | 将当前文件或目录及其全部子文件递归导出到本地系统路径 `dst`。 |
+| `func (f File) MarshalJSON() ([]byte, error)` | 实现 `json.Marshaler` 接口，序列化为包含 `name`、`size`、`time`、`file` 字段的 `JSON` 对象。 |
+
+### `http.File` 与 `io.ReadSeeker` 接口方法
+
+| 方法签名 | 说明 |
+| --- | --- |
+| `func (f *File) Read(b []byte) (n int, err error)` | 实现 `io.Reader` 接口，按内部读指针顺序读取文件内容。 |
+| `func (f *File) Seek(offset int64, whence int) (n int64, err error)` | 实现 `io.Seeker` 接口，移动文件内部读指针位置。 |
+| `func (f *File) Stat() (os.FileInfo, error)` | 实现 `http.File` 接口，返回 `f.FileInfo()`。 |
+| `func (f *File) Readdir(count int) ([]os.FileInfo, error)` | 实现 `http.File` 接口，读取当前目录下的直接子项信息（`count <= 0` 或超过总数时返回全部子项）。 |
+| `func (f *File) Close() error` | 实现 `io.Closer` / `http.File` 接口（内存文件关闭为空操作，固定返回 `nil`）。 |
+
+- 示例：
+
+```go
+package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "io"
+
+    "github.com/gogf/gf/v2/os/gres"
+)
+
+const packedContent = "H4sIAAAAAAAC/wvwZmYRYYAAxSgGJMACxCmpufkBKCr2z1l6hBfIAmE+qAr9jNScnHy9kooSMEMhPT+tKDE3NcCbkUmEGbfhMPDWkQFuFaoOdMtgYEmjEobVAd6sbCA5JiDMA9LRYJUA0L07fd8AAAA="
+
+func main() {
+    if err := gres.Add(packedContent); err != nil {
+        panic(err)
+    }
+
+    file := gres.Get("demo/hello.txt")
+    if file == nil {
+        return
+    }
+    defer file.Close()
+
+    // 1. 获取基本信息与全部内容
+    info, _ := file.Stat()
+    fmt.Printf("Name: %s, Size: %d, IsDir: %v\n", file.Name(), info.Size(), info.IsDir())
+    fmt.Printf("Content: %s\n", string(file.Content()))
+
+    // 2. 通过 io.ReadSeeker 接口分块读取与重置偏移
+    buf := make([]byte, 5)
+    n, _ := file.Read(buf)
+    fmt.Printf("Read first 5 bytes: %s\n", string(buf[:n]))
+    _, _ = file.Seek(0, io.SeekStart)
+
+    // 3. 序列化为 JSON
+    jsonBytes, _ := json.Marshal(file)
+    fmt.Printf("JSON: %s\n", string(jsonBytes))
+
+    // 4. 通过 Open 获取独立的 io.ReadCloser
+    rc, err := file.Open()
+    if err != nil {
+        panic(err)
+    }
+    defer rc.Close()
+    allBytes, _ := io.ReadAll(rc)
+    fmt.Printf("Open+ReadAll: %s\n", string(allBytes))
 }
 ```

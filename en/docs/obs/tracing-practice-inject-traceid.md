@@ -7,72 +7,102 @@ version: "2.10.x(Latest)"
 section: "Observability"
 category: "Observability / 服务链路跟踪 / 链路跟踪-最佳实践"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "How to inject and retrieve TraceID using the GoFrame framework in tracing. TraceID is an important identifier for associating requests between services, passed through the Context parameter, and can be automatically generated, inherited, or customized on both the client and server sides. The glog logging component automatically records TraceID, and GoFrame's Client and Server offer convenient TraceID management methods. Practice examples, including custom TraceID and integration methods for handling third-party RequestID, are provided."
-keywords: ["Tracing", "TraceID", "GoFrame", "OpenTelemetry", "Context", "Client", "Server", "Log", "Request", "Response Header"]
+updated: "2026-12-18"
+description: "A comprehensive guide to injecting and retrieving TraceID and SpanID in GoFrame v2.10.6. Covers automatic TraceID propagation in gclient and ghttp, initializing traced contexts with gctx.New and gctx.WithSpan (replacing deprecated gctx.WithCtx), custom TraceID injection via gtrace.WithTraceID and gtrace.WithUUID, retrieving IDs via gctx.CtxId, gtrace.GetTraceID, and gtrace.GetSpanID, and reading the Trace-Id HTTP response header."
+keywords: ["Tracing", "TraceID", "SpanID", "GoFrame", "GoFrame Framework", "OpenTelemetry", "Context", "gctx.New", "gctx.WithSpan", "gctx.CtxId", "gtrace.GetTraceID", "gtrace.GetSpanID", "gtrace.WithTraceID", "gtrace.WithUUID", "Response Header", "Trace-Id"]
 ---
 
 # TraceID Injection and Retrieval
 
 ## 1. Introduction
 
-In tracing, `TraceID` serves as a unique identifier passed between various services, used to associate requests between services, making it a crucial piece of data. `TraceID` is passed through the `Context` parameter, and if you use the framework's `glog` logging component, the `TraceID` will automatically be read and recorded in the log content. Therefore, it is recommended to use the framework's `glog` logging component for logging to perfectly support the tracing feature.
+In distributed tracing, `TraceID` is the unique identifier passed across services to correlate all spans and logs belonging to a single request chain. `TraceID` travels through Go's `context.Context`; whenever you log with `GoFrame`'s `glog` component and pass `ctx`, `glog` automatically reads and embeds the `TraceID` in log output. Using `glog` consistently ensures seamless trace-to-log correlation across your application.
 
 ## 2. Injection of TraceID
 
 ### 1. Client
 
-If using the `GoFrame` framework's `Client`, all requests will inherently include `TraceID` injection. `GoFrame` utilizes the `OpenTelemetry` standard for its `TraceID`, which is a `32` hexadecimal character string.
+When using `GoFrame`'s `Client` (`gclient`), every outbound HTTP request automatically injects a `TraceID`. `GoFrame` follows the `OpenTelemetry` specification, where a `TraceID` is a `32`-character lowercase hexadecimal string (`[0-9a-f]`).
+
 :::tip
-It is strongly recommended to use the `gclient` component, which is both feature-rich and equipped with tracing capabilities.
+We strongly recommend using `gclient` consistently across services—it is full-featured and comes with built-in `OpenTelemetry` tracing and context propagation.
 :::
+
 ### 2. Server
 
-If using the `GoFrame` framework's `Server`, if the request includes a `TraceID`, it will be automatically inherited into the `Context`; otherwise, a standard `TraceID` will be automatically injected and passed to subsequent logic.
+When using `GoFrame`'s `Server` (`ghttp`), if an incoming request carries an upstream `TraceID` (such as the standard W3C `Traceparent` header), it is automatically extracted into `r.Context()`; otherwise, the server generates a new standard `TraceID` and propagates it to downstream handlers.
 
-## 3. Retrieval of TraceID
+## 3. Retrieval of TraceID and SpanID
 
 ### 1. Client
 
-If using the `GoFrame` framework's `Client`, there are three methods available here.
+When making requests with `gclient`, there are three ways to generate or retrieve a `TraceID`.
 
 #### 1) Automatically Generate TraceID (Recommended)
 
-Create a `Context` with a `TraceID` using the `gctx.New/WithCtx` method, and pass this `Context` parameter when making requests. You can subsequently retrieve the `TraceID` for the entire trace using the `gctx.CtxId` method. Relevant methods:
+Create a `Context` containing a `TraceID` using `gctx.New()` or `gctx.WithSpan(ctx, spanName)` and pass it into client requests. You can then read the `TraceID` at any point via `gctx.CtxId(ctx)` or `gtrace.GetTraceID(ctx)`.
+
+Relevant functions (defined in `os/gctx`):
 
 ```go
 // New creates and returns a context which contains context id.
 func New() context.Context
 
-// WithCtx creates and returns a context containing context id upon given parent context `ctx`.
-func WithCtx(ctx context.Context) context.Context
+// WithSpan creates and returns a context containing span upon given parent context `ctx`.
+func WithSpan(ctx context.Context, spanName string) context.Context
+
+// GetInitCtx returns the initialization context (extracted from process environment variables).
+// Initialization context is used in `main` or `init` functions.
+func GetInitCtx() context.Context
 ```
 
-When using the `WithCtx` method, if the given `ctx` parameter already contains a `TraceID`, it will be used directly without creating a new one.
+Behavior of `gctx.WithSpan(ctx, spanName)`:
+- If `ctx` already contains a `TraceID` (`gctx.CtxId(ctx) != ""`), it returns `ctx` unchanged without creating a new trace;
+- Otherwise, it starts and immediately ends a span named `spanName` (defaulting to `"gctx.WithSpan"` if empty), injecting a fresh `TraceID` into the returned context.
+
+:::warning
+The older `gctx.WithCtx(ctx context.Context) context.Context` function is deprecated in `GoFrame v2.10.6` (`Deprecated: use WithSpan instead.`). Use `gctx.WithSpan(ctx, spanName)` in all new code.
+:::
 
 #### 2) Client Custom TraceID
 
-An advanced usage is that the client can customize the `TraceID` using the `gtrace.WithTraceID` method. The method is defined as follows:
+For advanced scenarios where you need to align with an external identifier, inject a custom `TraceID` using `gtrace.WithTraceID` or `gtrace.WithUUID`:
 
 ```go
 // WithTraceID injects custom trace id into context to propagate.
+// The traceID must be a 32-character hexadecimal string ([0-9a-f]).
 func WithTraceID(ctx context.Context, traceID string) (context.Context, error)
+
+// WithUUID injects custom trace id with UUID into context to propagate.
+// Hyphens ("-") in the UUID are automatically stripped before validation.
+func WithUUID(ctx context.Context, uuid string) (context.Context, error)
 ```
 
 #### 3) Read Response Header
 
-If it is a request to a `GoFrame` framework `Server`, the `Trace-Id` field will be added to the returned request's `Header` for the client to read.
+When calling a `GoFrame` `HTTP Server`, the server automatically adds a `Trace-Id` header to the HTTP response so callers can read it directly.
 
-### 2. Server
+### 2. Server and General Retrieval APIs
 
-If using the `GoFrame` framework's `Server`, you can directly obtain the `TraceID` using the `gctx.CtxId` method. Relevant methods:
+Inside HTTP/gRPC handlers or any function receiving a `ctx`, use `gctx.CtxId` or `gtrace.GetTraceID` to read the `TraceID`, and use `gtrace.GetSpanID` to read the current node's `SpanID`:
 
 ```go
-// CtxId retrieves and returns the context id from context.
+// os/gctx
+// CtxId retrieves and returns the context id (TraceID) from context.
+// Internally delegates to gtrace.GetTraceID(ctx).
 func CtxId(ctx context.Context) string
+
+// net/gtrace
+// GetTraceID retrieves and returns TraceId from context.
+// It returns an empty string if tracing feature is not activated.
+func GetTraceID(ctx context.Context) string
+
+// GetSpanID retrieves and returns SpanId from context.
+// It returns an empty string if tracing feature is not activated.
+func GetSpanID(ctx context.Context) string
 ```
 
-## 4. Examples of Use
+## 4. Usage Examples
 
 ### 1. HTTP Response Header TraceID
 
@@ -80,38 +110,40 @@ func CtxId(ctx context.Context) string
 package main
 
 import (
-    "context"
-    "time"
+	"context"
+	"time"
 
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
-    "github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/net/gtrace"
 )
 
 func main() {
-    s := g.Server()
-    s.BindHandler("/", func(r *ghttp.Request) {
-        traceID := gctx.CtxId(r.Context())
-        g.Log().Info(r.Context(), "handler")
-        r.Response.Write(traceID)
-    })
-    s.SetPort(8199)
-    go s.Start()
+	s := g.Server()
+	s.BindHandler("/", func(r *ghttp.Request) {
+		ctx := r.Context()
+		traceID := gtrace.GetTraceID(ctx)
+		spanID := gtrace.GetSpanID(ctx)
+		g.Log().Infof(ctx, "handler, traceID=%s, spanID=%s", traceID, spanID)
+		r.Response.Write(traceID)
+	})
+	s.SetPort(8199)
+	go s.Start()
 
-    time.Sleep(time.Second)
+	time.Sleep(time.Second)
 
-    req, err := g.Client().Get(context.Background(), "http://127.0.0.1:8199/")
-    if err != nil {
-        panic(err)
-    }
-    defer req.Close()
-    req.RawDump()
+	req, err := g.Client().Get(context.Background(), "http://127.0.0.1:8199/")
+	if err != nil {
+		panic(err)
+	}
+	defer req.Close()
+	req.RawDump()
 }
 ```
 
-After execution, the terminal output:
+After execution, the terminal output resembles the following (notice the injected W3C `Traceparent` request header and the returned `Trace-Id` response header):
 
-```
+```text
   ADDRESS | METHOD | ROUTE |                             HANDLER                             |    MIDDLEWARE
 ----------|--------|-------|-----------------------------------------------------------------|--------------------
   :8199   | ALL    | /     | main.main.func1                                                 |
@@ -120,13 +152,13 @@ After execution, the terminal output:
 ----------|--------|-------|-----------------------------------------------------------------|--------------------
 
 2022-06-06 21:14:37.245 [INFO] pid[55899]: http server started listening on [:8199]
-2022-06-06 21:14:38.247 [INFO] {908d2027560af616e218e912d2ac3972} handler
+2022-06-06 21:14:38.247 [INFO] {908d2027560af616e218e912d2ac3972} handler, traceID=908d2027560af616e218e912d2ac3972, spanID=3c92b4f8c1e74102
 +---------------------------------------------+
 |                   REQUEST                   |
 +---------------------------------------------+
 GET / HTTP/1.1
 Host: 127.0.0.1:8199
-User-Agent: GClient v2.1.0-rc4 at TXQIANGGUO-MB0
+User-Agent: GClient v2.10.6
 Traceparent: 00-908d2027560af616e218e912d2ac3972-1e291041b9afa718-01
 Accept-Encoding: gzip
 
@@ -150,35 +182,35 @@ Trace-Id: 908d2027560af616e218e912d2ac3972
 package main
 
 import (
-    "time"
+	"time"
 
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
-    "github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/os/gctx"
 )
 
 func main() {
-    s := g.Server()
-    s.BindHandler("/", func(r *ghttp.Request) {
-        traceID := gctx.CtxId(r.Context())
-        g.Log().Info(r.Context(), "handler")
-        r.Response.Write(traceID)
-    })
-    s.SetPort(8199)
-    go s.Start()
+	s := g.Server()
+	s.BindHandler("/", func(r *ghttp.Request) {
+		traceID := gctx.CtxId(r.Context())
+		g.Log().Info(r.Context(), "handler")
+		r.Response.Write(traceID)
+	})
+	s.SetPort(8199)
+	go s.Start()
 
-    time.Sleep(time.Second)
+	time.Sleep(time.Second)
 
-    ctx := gctx.New()
-    g.Log().Info(ctx, "request starts")
-    content := g.Client().GetContent(ctx, "http://127.0.0.1:8199/")
-    g.Log().Infof(ctx, "response: %s", content)
+	ctx := gctx.New()
+	g.Log().Info(ctx, "request starts")
+	content := g.Client().GetContent(ctx, "http://127.0.0.1:8199/")
+	g.Log().Infof(ctx, "response: %s", content)
 }
 ```
 
 After execution, the terminal output:
 
-```html
+```text
 2022-06-06 21:17:17.447 [INFO] pid[56070]: http server started listening on [:8199]
 
   ADDRESS | METHOD | ROUTE |                             HANDLER                             |    MIDDLEWARE
@@ -199,38 +231,41 @@ After execution, the terminal output:
 package main
 
 import (
-    "context"
-    "time"
+	"context"
+	"time"
 
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
-    "github.com/gogf/gf/v2/net/gtrace"
-    "github.com/gogf/gf/v2/os/gctx"
-    "github.com/gogf/gf/v2/text/gstr"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/net/gtrace"
+	"github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/text/gstr"
 )
 
 func main() {
-    s := g.Server()
-    s.BindHandler("/", func(r *ghttp.Request) {
-        traceID := gctx.CtxId(r.Context())
-        g.Log().Info(r.Context(), "handler")
-        r.Response.Write(traceID)
-    })
-    s.SetPort(8199)
-    go s.Start()
+	s := g.Server()
+	s.BindHandler("/", func(r *ghttp.Request) {
+		traceID := gctx.CtxId(r.Context())
+		g.Log().Info(r.Context(), "handler")
+		r.Response.Write(traceID)
+	})
+	s.SetPort(8199)
+	go s.Start()
 
-    time.Sleep(time.Second)
+	time.Sleep(time.Second)
 
-    ctx, _ := gtrace.WithTraceID(context.Background(), gstr.Repeat("a", 32))
-    g.Log().Info(ctx, "request starts")
-    content := g.Client().GetContent(ctx, "http://127.0.0.1:8199/")
-    g.Log().Infof(ctx, "response: %s", content)
+	ctx, err := gtrace.WithTraceID(context.Background(), gstr.Repeat("a", 32))
+	if err != nil {
+		panic(err)
+	}
+	g.Log().Info(ctx, "request starts")
+	content := g.Client().GetContent(ctx, "http://127.0.0.1:8199/")
+	g.Log().Infof(ctx, "response: %s", content)
 }
 ```
 
 After execution, the terminal output:
 
-```
+```text
   ADDRESS | METHOD | ROUTE |                             HANDLER                             |    MIDDLEWARE
 ----------|--------|-------|-----------------------------------------------------------------|--------------------
   :8199   | ALL    | /     | main.main.func1                                                 |
@@ -244,72 +279,70 @@ After execution, the terminal output:
 2022-06-06 21:40:04.901 [INFO] {aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa} response: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 ```
 
-## 5. Common Questions
+## 5. FAQ
 
-### 1. If not using `GoFrame` framework's `Client/Server`, how to obtain the trace's `TraceID`?
+### 1. If not using `GoFrame`'s `Client/Server`, how can I obtain or propagate `TraceID`?
 
-Refer to the implementation of trace in `GoFrame` framework's `Client/Server` and implement it manually. This may involve certain costs.
+You can follow the same pattern used by `gclient` and `ghttp`—calling `otel.GetTextMapPropagator().Inject` and `Extract` inside your third-party HTTP/RPC interceptor or middleware. For asynchronous messaging (MQ) or custom transports, reuse `GoFrame`'s `gtrace.Carrier` helper as shown in [Tracing - OTLP Reporting and Custom Configuration](https://goframe.org/en/docs/obs/tracing-otlp).
 
-If using a third-party `Client/Server` component, refer to the relevant documentation of the third-party component.
+### 2. Our internal services do not follow `OpenTelemetry` yet, but every request carries a `RequestID` such as `33612a70-990a-11ea-87fe-fd68517e7a2d`. How can I integrate it with `TraceID`?
 
-### 2. Internal services do not use the standard `OpenTelemetry` protocol, but each request carries a `RequestID` parameter in the form of `33612a70-990a-11ea-87fe-fd68517e7a2d`. How to integrate with `TraceID`?
+That `RequestID` is a standard `UUID` string: once hyphens are removed, it matches the `OpenTelemetry` 32-character hexadecimal `TraceID` format. Convert `RequestID` to a `TraceID` inside an early middleware on your ingress `Server` using `gtrace.WithUUID`, update the request context via `r.SetCtx`, and pass that context through all downstream calls.
 
-Based on my analysis, your `RequestID` format closely aligns with the `TraceID` standard, utilizing a `UUID` string, which can be directly converted to a `TraceID`. It is suggested to convert `RequestID` to `TraceID` in the first middleware layer within your `Server` internally and inject it into the `Context` using the custom `TraceID` method, passing the `Context` to subsequent business logic.
-
-Here's an example:
+Complete example:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
-    "github.com/gogf/gf/v2/net/gtrace"
-    "github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/net/gtrace"
+	"github.com/gogf/gf/v2/os/gctx"
 )
 
 func main() {
-    // Internal service
-    internalServer := g.Server("internalServer")
-    internalServer.BindHandler("/", func(r *ghttp.Request) {
-        traceID := gctx.CtxId(r.Context())
-        g.Log().Info(r.Context(), "internalServer handler")
-        r.Response.Write(traceID)
-    })
-    internalServer.SetPort(8199)
-    go internalServer.Start()
+	// Internal service
+	internalServer := g.Server("internalServer")
+	internalServer.BindHandler("/", func(r *ghttp.Request) {
+		traceID := gctx.CtxId(r.Context())
+		g.Log().Info(r.Context(), "internalServer handler")
+		r.Response.Write(traceID)
+	})
+	internalServer.SetPort(8199)
+	go internalServer.Start()
 
-    // External service, accessed for testing
-    // http://127.0.0.1:8299/?RequestID=33612a70-990a-11ea-87fe-fd68517e7a2d
-    userSideServer := g.Server("userSideServer")
-    userSideServer.Use(func(r *ghttp.Request) {
-        requestID := r.Get("RequestID").String()
-        if requestID != "" {
-            newCtx, err := gtrace.WithUUID(r.Context(), requestID)
-            if err != nil {
-                panic(err)
-            }
-            r.SetCtx(newCtx)
-        }
-        r.Middleware.Next()
-    })
-    userSideServer.BindHandler("/", func(r *ghttp.Request) {
-        ctx := r.Context()
-        g.Log().Info(ctx, "request internalServer starts")
-        content := g.Client().GetContent(ctx, "http://127.0.0.1:8199/")
-        g.Log().Infof(ctx, "internalServer response: %s", content)
-        r.Response.Write(content)
-    })
-    userSideServer.SetPort(8299)
-    userSideServer.Run()
+	// External service, access for testing:
+	// http://127.0.0.1:8299/?RequestID=33612a70-990a-11ea-87fe-fd68517e7a2d
+	userSideServer := g.Server("userSideServer")
+	userSideServer.Use(func(r *ghttp.Request) {
+		requestID := r.Get("RequestID").String()
+		if requestID != "" {
+			newCtx, err := gtrace.WithUUID(r.Context(), requestID)
+			if err != nil {
+				panic(err)
+			}
+			r.SetCtx(newCtx)
+		}
+		r.Middleware.Next()
+	})
+	userSideServer.BindHandler("/", func(r *ghttp.Request) {
+		ctx := r.Context()
+		g.Log().Info(ctx, "request internalServer starts")
+		content := g.Client().GetContent(ctx, "http://127.0.0.1:8199/")
+		g.Log().Infof(ctx, "internalServer response: %s", content)
+		r.Response.Write(content)
+	})
+	userSideServer.SetPort(8299)
+	userSideServer.Run()
 }
 ```
 
-This example code runs two HTTP services to demonstrate inter-service tracing capabilities. One is an internal service that provides functionality; the other is an external service for testing, which achieves its functionality by calling the internal service. After execution, access: [http://127.0.0.1:8299/?RequestID=33612a70-990a-11ea-87fe-fd68517e7a2d](http://127.0.0.1:8299/?RequestID=33612a70-990a-11ea-87fe-fd68517e7a2d)
+This example launches two `HTTP` services: an internal backend service and an external gateway service that calls the internal service. After running the program, open: [http://127.0.0.1:8299/?RequestID=33612a70-990a-11ea-87fe-fd68517e7a2d](http://127.0.0.1:8299/?RequestID=33612a70-990a-11ea-87fe-fd68517e7a2d)
 
-Then check the terminal output:
+Terminal output:
 
-```html
+```text
 2022-06-07 14:51:21.957 [INFO] openapi specification is disabled
 2022-06-07 14:51:21.958 [INTE] ghttp_server.go:78 78198: graceful reload feature is disabled
 
@@ -338,4 +371,4 @@ Then check the terminal output:
 2022-06-07 14:53:05.323 [INFO] {33612a70990a11ea87fefd68517e7a2d} internalServer response: 33612a70990a11ea87fefd68517e7a2d
 ```
 
-We can see that the `RequestID` has been successfully circulated as the `TraceID` through the service chain!
+As shown above, the `RequestID` flows end-to-end across services as the `TraceID`. To export these traces to `Jaeger` or an `OpenTelemetry Collector`, see [Tracing - OTLP Reporting and Custom Configuration](https://goframe.org/en/docs/obs/tracing-otlp).

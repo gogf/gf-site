@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "Framework Design"
 category: "Framework Design / 工程开发设计"
 published: "2024-11-24"
-updated: "2025-02-28"
-description: "GoFrame framework's support for microservices-mono-repo management mode, detailing how to conduct code development and service collaboration in this mode. Discusses the pros and cons of mono-repo management and how to optimize microservice collaboration by dividing repository responsibilities, managing code visibility, unifying image repositories, and more. Also, provides relevant framework commands to help developers efficiently manage and deploy microservice projects."
-keywords: ["GoFrame", "Microservices", "Single Repo Management", "Code Development", "Permission Management", "Service Collaboration", "Large Repo Management", "Code Repository", "Containerization Support", "Framework Commands"]
+updated: "2026-12-18"
+description: "Comprehensive guide to GoFrame framework's support for microservices mono-repo management, covering gf init scaffolding commands for mono-repos and sub-services, go.work multi-module coordination, repository scope division, visibility control, API compatibility, Docker and Kustomize deployment, and built-in Makefile engineering commands."
+keywords: ["GoFrame", "GoFrame Framework", "Microservices", "Mono-Repo Management", "Single Repo Management", "Code Development", "Permission Management", "Service Collaboration", "Code Repository", "Containerization Support", "kustomize", "go.work", "gf init", "Makefile", "Framework Commands"]
 ---
 
 # Mono-Repo Management
@@ -20,7 +20,20 @@ This article aims to introduce `GoFrame` framework's support for microservices-m
 
 Before starting this chapter, it is recommended to first understand the basic concepts and respective pros and cons of monolith repositories (`monolith`), microservices-multi-repo management (`multi-repo`), and microservices-mono-repo management (`mono-repo`): [What are the advantages and disadvantages of monolith and multi-repo, and which solution is better for microservices?](https://johng.cn/management/monorepo-vs-multirepo)
 
-Management constraints of code repositories do not belong to the framework’s responsibilities. The `GoFrame` framework's scaffold itself also supports commands to initialize two kinds of repository projects - single repository (`mono-repo`) and multiple repositories (`monolith/multi-repo`), to meet the needs of different teams. The specific choice of code repository management mode is decided by the development team based on their own needs, scenarios, and habits.
+Management constraints of code repositories do not belong to the framework’s responsibilities. The `GoFrame` framework's scaffold supports initializing both single-repository (`mono-repo`) and standalone/multi-repository (`monolith/multi-repo`) projects to meet the needs of different teams. The specific repository management strategy is up to each team based on its own requirements, scenarios, and habits.
+
+Use `gf init` to scaffold a mono-repo project and add new sub-services (for full options, see [Project Creation](https://goframe.org/en/docs/cli/init)):
+
+```bash
+# 1. Initialize a mono-repo project (using the built-in template-mono template)
+gf init my-mono-repo -m
+
+# 2. Enter the app directory and create a new sub-service (using the built-in template-mono-app template)
+cd my-mono-repo/app
+gf init user-svc -a
+```
+
+By default, a mono-repo maintains a single root `go.mod` to unify dependency versions across all services, and `gf init <app> -a` automatically computes the module import path relative to the parent module (for example, `my-mono-repo/app/user-svc`). If certain sub-services or shared components need independent `go.mod` files within the same repository, you can place a Go workspace file (`go.work`) at the repository root (via `go work init` and `go work use ./app/svc-a ./app/svc-b`) so cross-service local resolution, IDE navigation, and multi-module builds work seamlessly without publishing intermediate versions.
 :::tip
 To simplify and clarify the description of microservices-mono-repo management (`mono-repo`), we will refer to it as **large repo management** moving forward.
 :::
@@ -105,48 +118,70 @@ Use `make image.push TAG=xxx` to specify the tag name of the compiled image.
 
 The framework offers common commands for containerized deployment of `Kubernetes` clusters, as well as integrated compile-deploy development commands.
 
-- `make deploy TAG=xxx`
+- `make deploy _ENV=develop`
 
-Deploys the current service to a `kubernetes` cluster connected via local `kubeconfig`, where `TAG` is used to specify the `overlays` directory under the `deploy` directory. Deployment `yaml` file management uses the industry-standard `kustomize` tool. For detailed documentation, please refer to: [https://kubernetes.io/zh-cn/docs/tasks/manage-kubernetes-objects/kustomization/](https://kubernetes.io/zh-cn/docs/tasks/manage-kubernetes-objects/kustomization/)
+Deploys the current service to the `Kubernetes` cluster connected via local `kubeconfig`, where `_ENV` specifies the target environment directory under `manifest/deploy/kustomize/overlays/${_ENV}` (such as `develop`, `staging`, or `production`). Deployment `YAML` files are managed using the industry-standard `kustomize` tool. For detailed documentation, please refer to: [https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/)
 
 ![](https://goframe.org/markdown/353b86069be6e3cb8834aab4aad32e84.png)
 
-- `make image.push deploy TAG=xxx`
+- `make image.push deploy TAG=xxx _ENV=develop`
 
-This command is a development debugging directive used for compiling binaries, building and pushing `Docker` images, deploying `Kubernetes` applications, and restarting the application with a single command.
+This is an integrated development and debugging command that builds the binary, builds and pushes the `Docker` image (tagged with `TAG`), deploys the `Kubernetes` manifests (from `overlays/${_ENV}`), and restarts the deployment in a single command.
+
+:::tip
+Note the variable conventions in the scaffolded `hack/hack.mk`: `TAG` sets the Docker image tag for `make image` / `make image.push`, whereas `make deploy` uses `_ENV` to select the `manifest/deploy/kustomize/overlays/${_ENV}` directory.
+:::
 
 ### 4. Other Framework Commands under Large Repos
 
-The framework provides a wealth of tool command support for project engineering management. These commands often need to be executed in specific service directories, such as `./app/service-name`
+The framework provides a rich set of built-in tool commands defined in `hack/hack-cli.mk` and `hack/hack.mk`. These commands are typically executed inside a specific service directory, such as `./app/service-name`:
 
 #### 1) `make cli`
 
-Used to upgrade the local framework `CLI` to the latest stable version.
+Installs or upgrades the local `gf` `CLI` tool to the latest stable version.
 
 #### 2) `make up`
 
-Used to upgrade the local framework to the latest stable version in the community.
+Runs `gf up -a` to upgrade the local GoFrame framework and `CLI` tool to the latest stable community release.
 
-For more information, please refer to the documentation: [Version Upgrade](https://goframe.org/en/docs/cli/up)
+For more information, please refer to: [Version Upgrade](https://goframe.org/en/docs/cli/up)
 
-#### 3) `make dao`
+#### 3) `make ctrl`
 
-Used to generate `DAO/Entity/DO` code files.
+Runs `gf gen ctrl` to parse interface definitions under `api` and automatically generate `controller` skeletons, interface constraints, and client `SDK` code.
 
-For more information, please refer to the documentation: [Dao/Do/Entity Generating](https://goframe.org/en/docs/cli/gen-dao)
+For more information, please refer to: [Controller Generating](https://goframe.org/en/docs/cli/gen-ctrl)
 
-#### 4) `make service`
+#### 4) `make dao`
 
-Parses the `logic` directory and automatically generates internal call interfaces. In `Goland IDE`, this command is often used in conjunction with an automated `Watcher` file change to auto-generate content; see the official documentation for details.
+Runs `gf gen dao` to generate `DAO/DO/Entity` code files.
 
-For more information, please refer to the documentation: [Service Generating](https://goframe.org/en/docs/cli/gen-service)
+For more information, please refer to: [Dao/Do/Entity Generating](https://goframe.org/en/docs/cli/gen-dao)
 
-#### 5) `make enums`
+#### 5) `make service`
 
-Used to parse specified code directories (default is `api` directory) and auto-generate `enums` load code.
+Runs `gf gen service` to parse `internal/logic` and automatically generate the `internal/service` interface layer. In `GoLand IDE`, this command is often paired with a `File Watcher` for automatic regeneration on save.
 
-For more information, please refer to the documentation: [Enums Maintenance](https://goframe.org/en/docs/cli/gen-enums)
+For more information, please refer to: [Service Generating](https://goframe.org/en/docs/cli/gen-service)
 
-#### 6) More Commands
+#### 6) `make enums`
 
-For more command support, please refer to the framework's official tools introduction section: [CLI Tool](https://goframe.org/en/docs/cli)
+Runs `gf gen enums` to parse the specified code directory (defaults to `api`) and automatically generate enum loading code.
+
+For more information, please refer to: [Enums Maintenance](https://goframe.org/en/docs/cli/gen-enums)
+
+#### 7) `make pb`
+
+Runs `gf gen pb` to compile `.proto` protocol files under `manifest/protobuf` and generate `Go` / `gRPC` code into the `api` directory.
+
+For more information, please refer to: [Protobuf Compiling](https://goframe.org/en/docs/cli/gen-pb)
+
+#### 8) `make pbentity`
+
+Runs `gf gen pbentity` to automatically generate `protobuf` entity definitions from database table schemas.
+
+For more information, please refer to: [Protobuf Entity Generating](https://goframe.org/en/docs/cli/gen-pbentity)
+
+#### 9) More Commands
+
+For more command support, please refer to the framework's official CLI documentation: [CLI Tool](https://goframe.org/en/docs/cli)

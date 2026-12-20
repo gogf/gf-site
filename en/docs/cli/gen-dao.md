@@ -7,20 +7,20 @@ version: "2.10.x(Latest)"
 section: "Development Tools"
 category: "Development Tools / 代码生成-gen"
 published: "2024-11-24"
-updated: "2025-12-02"
-description: "Usage and parameter configuration of the gen dao command in the GoFrame framework. The gen dao command is a key tool for generating data access objects, data transformation models, and entity data models, supporting detailed configuration through command line parameters and configuration files, applicable to various database types. By flexibly using command options, different project code generation requirements can be met, ensuring the implementation of engineering design specifications."
-keywords: ["GoFrame", "gen dao", "data access object", "data transformation model", "Go code generation", "configuration file management", "command line tool", "database connection", "ORM configuration", "project engineering specification"]
+updated: "2026-12-18"
+description: "Usage and configuration guide for GoFrame CLI's gf gen dao command, which automatically generates dao, do, entity, and optional table field definition Go files from database schemas. Built-in drivers support MySQL, MariaDB, TiDB, PostgreSQL, MSSQL, Oracle, SQLite, and ClickHouse out of the box, with Dameng (dm) enabled via -tags dm, plus wildcard table matching, fileNameCase, typeMapping, fieldMapping, shardingPattern, and genTable."
+keywords: ["GoFrame", "GoFrame Framework", "gf gen dao", "gen dao", "Data Access Object", "Data Transformation Model", "Entity Model", "Go Code Generation", "ORM Configuration", "fileNameCase", "shardingPattern", "typeMapping", "fieldMapping", "genTable", "Database Drivers", "DM Driver", "hack/config.yaml"]
 ---
 
 # Dao/Do/Entity Generating
 
-The `gen dao` command is the most frequently used command in the `CLI` and is crucial for the accurate implementation of the framework’s engineering specifications. This command is used to generate `dao` data access objects, `do` data transformation models, and `entity` instance data model `Go` code files. Due to the numerous parameters and options for this command, it is recommended to manage generation rules using configuration files.
+The `gen dao` command is the most frequently used command in the `CLI` and is crucial for accurately implementing the framework's engineering specifications. It generates `dao` (Data Access Object), `do` (Data Transformation Object), `entity` (Entity Data Model), and optional `table` (table field definition) `Go` code files. Because this command has many parameters and options, managing generation rules via a configuration file is recommended.
 :::tip
 For an introduction to the framework's project engineering specifications, please see the section [Code Layering](https://goframe.org/en/docs/design/project-layer).
 :::
 ## Usage
 
-In most scenarios, execute `gf gen dao` in the project's root directory. Below is the command line help information. The following command line output is for reference only:
+In most scenarios, simply run `gf gen dao` in the project's root directory. Below is the command-line help output:
 
 ```text
 $ gf gen dao -h
@@ -30,11 +30,11 @@ USAGE
 OPTION
     -p, --path                  directory path for generated files (default: "internal")
     -l, --link                  database configuration, the same as the ORM configuration of GoFrame
-    -t, --tables                generate models only for given tables, multiple table names separated with ','        
-    -x, --tablesEx              generate models excluding given tables, multiple table names separated with ','       
-    -sp, --shardingPattern      sharding pattern for table name, e.g. "users_?" will be replace tables "users_001,    
+    -t, --tables                generate models only for given tables, multiple table names separated with ','
+    -x, --tablesEx              generate models excluding given tables, multiple table names separated with ','
+    -sp, --shardingPattern      sharding pattern for table name, e.g. "users_?" will be replace tables "users_001,
                                 users_002,..." to "users" dao
-    -g, --group                 specifying the configuration group name of database for generated ORM instance,       
+    -g, --group                 specifying the configuration group name of database for generated ORM instance,
                                 it's not necessary and the default value is "default" (default: "default")
     -f, --prefix                add prefix for all table of specified link/database tables
     -r, --removePrefix          remove specified prefix of the table, multiple prefix separated with ','
@@ -43,16 +43,21 @@ OPTION
                                 | Case            | Example            |
                                 |---------------- |--------------------|
                                 | Camel           | AnyKindOfString    |
-                                | CamelLower      | anyKindOfString    |
+                                | CamelLower      | anyKindOfString    | default
                                 | Snake           | any_kind_of_string |
                                 | SnakeScreaming  | ANY_KIND_OF_STRING |
                                 | SnakeFirstUpper | rgb_code_md5       |
                                 | Kebab           | any-kind-of-string |
                                 | KebabScreaming  | ANY-KIND-OF-STRING | (default: "CamelLower")
+    -fc, --fileNameCase         generated go file name case for dao/table/do/entity files, cases are as follows:
+                                | Case            | Example            |
+                                |---------------- |--------------------|
+                                | Snake           | any_kind_of_string | default
+                                | SnakeFirstUpper | rgb_code_md5       | (default: "Snake")
     -i, --importPrefix          custom import prefix for generated go files
     -d, --daoPath               directory path for storing generated dao files under path (default: "dao")
-    -tp, --tablePath            directory path for storing generated table files under path (default: "table")        
-    -o, --doPath                directory path for storing generated do files under path (default: "model/do")        
+    -tp, --tablePath            directory path for storing generated table files under path (default: "table")
+    -o, --doPath                directory path for storing generated do files under path (default: "model/do")
     -e, --entityPath            directory path for storing generated entity files under path (default: "model/entity")
     -t0, --tplDaoTablePath      template file path for dao table file
     -t1, --tplDaoIndexPath      template file path for dao index file
@@ -61,7 +66,7 @@ OPTION
     -t4, --tplDaoEntityPath     template file path for dao entity file
     -s, --stdTime               use time.Time from stdlib instead of gtime.Time for generated time/date fields of tables
     -w, --withTime              add created time for auto produced go files
-    -n, --gJsonSupport          use gJsonSupport to use *gjson.Json instead of string for generated json fields of    
+    -n, --gJsonSupport          use gJsonSupport to use *gjson.Json instead of string for generated json fields of
                                 tables
     -v, --overwriteDao          overwrite all dao files both inside/outside internal folder
     -c, --descriptionTag        add comment to description tag for each field
@@ -69,10 +74,9 @@ OPTION
     -m, --noModelComment        no model comment will be added for each field
     -a, --clear                 delete all generated go files that do not exist in database
     -gt, --genTable             generate table files
-    -y, --typeMapping           custom local type mapping for generated struct attributes relevant to fields of table 
+    -y, --typeMapping           custom local type mapping for generated struct attributes relevant to fields of table
     -fm, --fieldMapping         custom local type mapping for generated struct attributes relevant to specific fields of
                                 table
-    -/--genItems
     -h, --help                  more information about this command
 
 EXAMPLE
@@ -107,11 +111,11 @@ CONFIGURATION SUPPORT
               import: github.com/shopspring/decimal
 ```
 :::tip
-If using the framework-recommended project engineering scaffold and the system has the `make` tool installed, the shortcut command `make dao` can also be used.
+If you are using the framework-recommended project scaffold and have the `make` tool installed, you can also use the `make dao` shortcut command.
 :::
 ## Configuration Example
 
-File configuration example:
+Configuration file example:
 
 ```yaml title="hack/config.yaml"
 gfcli:
@@ -126,50 +130,145 @@ gfcli:
       prefix: "primary_"
       tables: "user, userDetail"
 
-    # sqlite requires manual compilation of gf with sqlite driver, modify the import path file (gf\cmd\gf\internal\cmd\cmd_gen_dao.go) to uncomment for sqlite driver, gcc is required for sqlite driver
-    - link: "sqlite:./file.db"
+    # The sqlite driver is built in by default (pure Go, no CGO/gcc required on 64-bit platforms)
+    - link: "sqlite::@file(./file.db)"
 ```
 
 ## Parameter Description
 
-| Name | Default Value | Meaning | Example |
+| Name | Default Value | Description | Example |
 | --- | --- | --- | --- |
-| `gfcli.gen.dao` |  | `dao` code generation configuration items, can have multiple configuration items to form an array, supporting multiple database generation. Different databases can set different generation rules, for example, they can be generated to different locations or files. | - |
-| `link`|  | **Required Parameter**. It consists of two parts, the first part represents your connected database type `mysql`, `postgresql`, etc., while the second part is the `dsn` information for the connection. For specific details, please refer to the section [ORM - Configuration](https://goframe.org/en/docs/core/gdb-config). | - |
-| `path` | `internal` | The storage **directory** address for generated `dao` and `model` files. | `./app` |
-| `group` | `default` | Database group name in the database configuration. Only one name can be configured. The group name in the database configuration file is often not modified once determined. | `default`<br />`order`<br />`user` |
-| `prefix` |  | Prefixes for the generated database objects and files to distinguish between different databases or the same table names in different databases, to prevent data table name overwriting. | `order_`<br />`user_` |
-| `removePrefix` |  | Removes specified prefix names from data tables. Multiple prefixes are separated by commas. | `gf_` |
-| `removeFieldPrefix` |  | Removes specified prefix names from field names. Multiple prefixes are separated by commas. | `f_` |
-| `tables` |  | Specifies which tables in the current database need code generation. If empty, all tables in the database will be generated. | `user, user_detail` |
-| `tablesEx` |  | `Tables Excluding`, specifies which tables in the current database are excluded from code generation. | `product, order` |
-| `jsonCase` | `CamelLower` | Specifies the naming rules for `json` tags in generated data entity objects in `model`, the parameter is case-insensitive. Optional parameters: `Camel`, `CamelLower`, `Snake`, `SnakeScreaming`, `SnakeFirstUpper`, `Kebab`, `KebabScreaming`. For a detailed introduction, please refer to the command line help example. | `Snake` |
-| `stdTime` | `false` | When a data table field type is a time type, the generated property type uses the standard library `time.Time` instead of the framework's `*gtime.Time` type. | `true` |
-| `withTime` | `false` | Adds generation time comments to each automatically generated code file |  |
-| `gJsonSupport` | `false` | When a data table field type is `JSON`, the generated property type uses `*gjson.Json` type. | `true` |
-| `overwriteDao` | `false` | Whether to regenerate and overwrite files outside the `dao/internal` directory for each `dao` code generation. Note that files outside the `dao/internal` directory may have been custom extended by the developer, and overwriting may introduce risk. | `true` |
-| `importPrefix` | Automatically detected via `go.mod` | Used to specify the `import` path prefix for generated `Go` files. Especially necessary when the `gen dao` command is not used at the project's root directory or when intending to generate code files to a custom directory. | `github.com/gogf/gf` |
-| `descriptionTag` | `false` | Specifies whether to add a `description` tag with the schema for each data model struct field, where the content is the corresponding data table field comment. | `true` |
-| `noJsonTag` | `false` | The generated data model does not include json tags for fields |  |
-| `noModelComment` | `false` | Specifies whether to disable automatic generation of comments for model struct fields, where the content is derived from the data table field comments. | `true` |
-| `clear` | `false` | Automatically deletes local `dao/do/entity` code files that do not correspond to any data tables in the database. Use this parameter with caution! |  |
-| `daoPath` | `dao` | Directory for storing generated `DAO` files |  |
-| `doPath` | `model/do` | Directory for storing generated `DO` files |  |
-| `entityPath` | `model/entity` | Directory for storing generated `Entity` files |  |
-| `tablePath` | `table` | Directory for storing generated `Table` files |  |
-| `tplDaoIndexPath` |  | Custom `DAO Index` code generation template file path, please refer to the source code for use |  |
-| `tplDaoInternalPath` |  | Custom `DAO Internal` code generation template file path, please refer to the source code for use |  |
-| `tplDaoDoPath` |  | Custom `DO` code generation template file path, please refer to the source code for use |  |
-| `tplDaoEntityPath` |  | Custom `Entity` code generation template file path, please refer to the source code for use |  |
-| `tplDaoTablePath` |  | Custom `Table` code generation template file path, please refer to the source code for use |  |
-| `typeMapping` |  | **Supported from version v2.5**. Used to customize the mapping of data table fields types to corresponding types in generated Go files. |  |
-| `fieldMapping` |   | **Supported from version v2.8**. Used to customize the mapping of specific data table fields to corresponding field types in generated Go files.|    | 
-| `shardingPattern` |   | **Supported from version v2.9**. Used to customize data table sharding rules.|    | 
-| `genTable` | `false` | **Supported from version v2.9.5**. Used to control whether to generate database table field definition files. Each table will generate a corresponding `Go` file containing detailed definitions of all fields in that table, such as field name, type, index, whether nullable, etc. These generated files are mainly used for `gdb` to internally understand table structure. Each table has a `SetXxxTableFields` function that can register table field definitions to the database instance.| `true` | 
+| `gfcli.gen.dao` | - | Configuration node for `dao` code generation. Supports either a single object or an array of objects to generate code for multiple databases with separate rules and output directories. | - |
+| `link` | - | Database connection string in two parts: the database type (e.g., `mysql`, `pgsql`, `sqlite`, `oracle`) and the `dsn`. When omitted, it automatically falls back to `database.<group>` in the project's configuration file (`g.DB(group)`). Refer to [ORM - Configuration](https://goframe.org/en/docs/core/gdb-config). | `mysql:root:12345678@tcp(127.0.0.1:3306)/test` |
+| `path` | `internal` | Output **directory** path for generated `dao`, `table`, and `model` files. | `./app` |
+| `group` | `default` | Database configuration group name. Only one group name can be specified per entry, and it generally remains fixed once determined. | `default`<br />`order`<br />`user` |
+| `prefix` | - | Prefix added to generated database objects and file names to distinguish different databases or identical table names across databases and prevent overwrites. | `order_`<br />`user_` |
+| `removePrefix` | - | Removes specified prefixes from table names. Multiple prefixes are separated by `,`. | `gf_` |
+| `removeFieldPrefix` | - | Removes specified prefixes from column names. Multiple prefixes are separated by `,`. **Since `v2.10.5`**, when prefixes are stripped, both `entity` and `do` structs automatically retain `orm:"original_column_name"` tags for accurate column mapping, and `fieldMapping` matches against the prefix-stripped field name. | `f_` |
+| `tables` | - | Specifies tables in the database to generate code for. If empty, all tables in the database are generated. **Since `v2.10.0`, wildcard patterns are supported** using `*` and `?` (e.g., `user_*` matches all tables starting with `user_`; `user_*, order_*` matches multiple groups). | `user, user_detail`<br />`user_*, order_*` |
+| `tablesEx` | - | `Tables Excluding`: specifies tables to exclude from code generation. **Since `v2.10.0`, wildcard patterns are supported**, where `*` matches any sequence of characters (including empty) and `?` matches a single character (e.g., `temp_*`, `test_?`). | `product, order`<br />`temp_*, test_?` |
+| `jsonCase` | `CamelLower` | Naming rule for `json` tags on generated entity structs (case-insensitive). Options: `Camel`, `CamelLower`, `Snake`, `SnakeScreaming`, `SnakeFirstUpper`, `Kebab`, `KebabScreaming`. | `Snake` |
+| `fileNameCase` | `Snake` | **Supported since `v2.10.1`** (short flag `-fc`). Controls the filename casing style for generated `dao`/`table`/`do`/`entity` `.go` files, commonly `Snake` or `SnakeFirstUpper` (also supports other `gstr.CaseType` values). | `SnakeFirstUpper` |
+| `stdTime` | `false` | Uses the standard library's `time.Time` instead of GoFrame's `*gtime.Time` for date/time table columns. | `true` |
+| `withTime` | `false` | Adds a creation timestamp comment to each auto-generated code file. | `true` |
+| `gJsonSupport` | `false` | Uses `*gjson.Json` instead of `string` for `JSON` table columns. | `true` |
+| `overwriteDao` | `false` | Whether to overwrite `dao` index files outside `dao/internal` on each generation. Note that those outer files may contain custom developer methods, so overwriting carries risk. | `true` |
+| `importPrefix` | Auto-detected via `go.mod` | Custom `import` path prefix for generated `Go` files. Essential when running `gen dao` outside the project root or generating files into a custom directory. | `github.com/gogf/gf` |
+| `descriptionTag` | `false` | Adds a `description` struct tag to each model field populated from the database column comment. | `true` |
+| `noJsonTag` | `false` | Omits `json` tags from generated model struct fields. | `true` |
+| `noModelComment` | `false` | Disables auto-generation of field comments derived from database column comments on model structs. | `true` |
+| `clear` | `false` | Automatically deletes local `dao/do/entity/table` files whose tables no longer exist in the database. Use with caution! | `true` |
+| `daoPath` | `dao` | Output directory for generated `DAO` files (relative to `path`). | `dao` |
+| `doPath` | `model/do` | Output directory for generated `DO` files (relative to `path`). | `model/do` |
+| `entityPath` | `model/entity` | Output directory for generated `Entity` files (relative to `path`). | `model/entity` |
+| `tablePath` | `table` | Output directory for generated `Table` files (relative to `path`). | `table` |
+| `tplDaoIndexPath` | - | Custom template file path for `DAO Index` files; refer to the source code for template variables. | - |
+| `tplDaoInternalPath` | - | Custom template file path for `DAO Internal` files; refer to the source code for template variables. | - |
+| `tplDaoDoPath` | - | Custom template file path for `DO` files; refer to the source code for template variables. | - |
+| `tplDaoEntityPath` | - | Custom template file path for `Entity` files; refer to the source code for template variables. | - |
+| `tplDaoTablePath` | - | Custom template file path for `Table` files; refer to the source code for template variables. | - |
+| `typeMapping` | See below | **Supported since `v2.5`**. Customizes the mapping from database column types to generated `Go` field types. | See below |
+| `fieldMapping` | - | **Supported since `v2.8`**. Customizes the mapping from specific table columns to generated `Go` field types. | See below |
+| `shardingPattern` | - | **Supported since `v2.9`**. Configures table sharding patterns. | See below |
+| `genTable` | `false` | **Supported since `v2.9.5`**. Generates a `Go` table field definition file for each table containing field names, types, indexes, nullability, etc., along with a `SetXxxTableFields` helper to register schema metadata on a `gdb.DB` instance. | `true` |
+
+### Parameter: `tables`
+
+The `tables` parameter specifies which database tables to generate code for. **Starting from version `v2.10.0`, wildcard patterns are supported** to match multiple tables concisely.
+
+#### Wildcard Support
+
+Supported wildcards:
+- `*`: matches zero or more arbitrary characters
+- `?`: matches any single character
+
+#### Use Cases
+
+When a database contains many tables sharing common prefixes or naming patterns, wildcards avoid listing every table manually and simplify maintenance:
+- User tables: `user_info`, `user_profile`, `user_settings`, etc.
+- Order tables: `order_main`, `order_detail`, `order_log`, etc.
+- Product tables: `product_category`, `product_item`, `product_stock`, etc.
+
+#### Configuration Examples
+
+**Single wildcard pattern:**
+```yaml
+gfcli:
+  gen:
+    dao:
+    - link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+      tables: "user_*"  # Match all tables starting with 'user_'
+```
+
+**Multiple wildcard patterns:**
+```yaml
+gfcli:
+  gen:
+    dao:
+    - link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+      tables: "user_*, order_*, product_*"  # Match multiple table groups
+```
+
+**Mixed patterns and exact names:**
+```yaml
+gfcli:
+  gen:
+    dao:
+    - link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+      tables: "user_*, order_main, product_?"  # Mix wildcards and exact names
+```
+
+#### Matching Examples
+
+Suppose the database contains the following tables:
+```text
+user_info
+user_profile
+user_settings
+order_main
+order_detail
+product_a
+product_b
+admin_log
+```
+
+Matched results for different wildcard patterns:
+
+| Pattern | Matched Tables |
+| --- | --- |
+| `user_*` | `user_info`, `user_profile`, `user_settings` |
+| `order_*` | `order_main`, `order_detail` |
+| `product_?` | `product_a`, `product_b` |
+| `user_*, order_*` | `user_info`, `user_profile`, `user_settings`, `order_main`, `order_detail` |
+| `*_log` | `admin_log` |
+
+#### Notes
+
+1. **Version requirement**: Wildcard matching requires `GoFrame CLI` version `>= v2.10.0`.
+2. **Difference from `shardingPattern`**: Wildcards select which tables to generate, creating a separate `DAO` file for each matched table; `shardingPattern` groups multiple sharded tables into one logical table with a single `DAO` file.
+3. **Precedence**: When both `tables` and `tablesEx` are configured, `tables` is matched first and then tables matching `tablesEx` are excluded.
+4. **Performance**: Wildcard patterns query all table names in the database before filtering; for databases with a very large number of tables, prefer specific patterns.
+
+### Parameter: `fileNameCase`
+
+The `fileNameCase` parameter (short flag `-fc`) is **supported since `v2.10.1`** and controls the filename casing conversion applied to generated `dao`, `table`, `do`, and `entity` files. Its default value is `Snake`.
+
+When table names contain alphanumeric abbreviations (such as `sys_i18n_message`), the default `Snake` conversion inserts underscores around digits, whereas `SnakeFirstUpper` preserves the original token boundaries:
+
+| Table Name | `fileNameCase: "Snake"` (Default) | `fileNameCase: "SnakeFirstUpper"` |
+| --- | --- | --- |
+| `sys_i18n_message` | `sys_i_18_n_message.go` | `sys_i18n_message.go` |
+| `SYS_I18N_MESSAGE` | `sys_i_18_n_message.go` | `sys_i18n_message.go` |
+| `user_test` | `user_test_table.go` | `user_test_table.go` |
+
+:::info
+For all-uppercase table names (common in `Oracle` and `DM`), the generator lowercases the name before applying case conversion. For table names ending in `_test`, a `_table` suffix is automatically appended so the `Go` toolchain does not treat the generated file as a test file.
+:::
 
 ### Parameter: `typeMapping`
 
-The `typeMapping` parameter supports configuring the database field types corresponding to `Go` data types, and the default value is:
+The `typeMapping` parameter maps database column types to generated `Go` data types. Its built-in defaults are:
+
 ```yaml
 decimal:
   type: float64
@@ -179,46 +278,63 @@ numeric:
   type: float64
 smallmoney:
   type: float64
+uuid:
+  type:   uuid.UUID
+  import: github.com/google/uuid
 ```
-This configuration supports importing third-party packages via the `import` configuration item, for example:
+
+Third-party packages can be imported using the `import` field, for example:
+
 ```yaml
 decimal:
   type:   decimal.Decimal
   import: github.com/shopspring/decimal
 ```
 
+:::info
+When an `import` path is configured in `typeMapping` or `fieldMapping` (including the built-in `uuid` -> `github.com/google/uuid` mapping) and that dependency is not yet listed in your project's `go.mod`, `gf gen dao` automatically runs `go get <import>` to fetch it during code generation.
+:::
+
 ### Parameter: `fieldMapping`
 
-The `fieldMapping` parameter provides fine-grained field type mapping configuration, supporting the configuration of specific database fields' generated `Go` data types. Apart from a different configuration name, the configuration content is the same as `typeMapping`. Example configuration:
+The `fieldMapping` parameter provides fine-grained, column-level `Go` type mapping. Except for its `table_name.field_name` key format, its configuration fields are identical to `typeMapping`:
+
 ```yaml
 paid_orders.amount:
   type:   decimal.Decimal
   import: github.com/shopspring/decimal
 ```
-In the example, `paid_orders` is the table name, `amount` is the field name, `type` represents the data type name in the generated `Go` code, and `import` represents third-party packages that need to be imported in the generated code.
+
+In this example, `paid_orders` is the table name, `amount` is the column name, `type` specifies the `Go` type name in generated code, and `import` specifies the third-party package to import.
+
+:::tip
+When `removeFieldPrefix` is also configured:
+1. Use the **prefix-stripped field name** in `fieldMapping` (for example, if the raw column is `f_amount` and `removeFieldPrefix: "f_"`, configure `paid_orders.amount`).
+2. Starting from `v2.10.5`, stripped fields retain `orm:"original_column_name"` tags in both `entity` and `do` structs so `ORM` queries and writes continue to map to the actual database column name.
+:::
 
 ### Parameter: `shardingPattern`
 
-The `shardingPattern` parameter is used to configure sharding rules. This parameter was added in version `v2.9` to identify and handle sharding tables. Sharding tables are multiple tables with the same structure that are split according to certain rules, such as time-based sharding tables like `orders_202301`, `orders_202302`, or user ID-based sharding tables like `users_0001`, `users_0002`.
+The `shardingPattern` parameter configures database/table sharding rules. Added in version `v2.9`, it identifies and handles sharded tables (`Sharding Tables`) that share the same schema, such as time-sharded tables (`orders_202301`, `orders_202302`) or user-ID-sharded tables (`users_0001`, `users_0002`).
 
 #### Parameter Description
 
 - Type: String array
-- Format: Use `?` as a wildcard to match the sharding part in table names
-- Purpose: Identify multiple tables matching the same pattern as a single logical table and generate sharding-enabled `DAO` code
+- Format: Use `?` as a wildcard to match the sharding suffix in table names
+- Purpose: Group multiple tables matching the same pattern into a single logical table and generate sharding-enabled `DAO` code
 
 #### How It Works
 
-When using the `shardingPattern` parameter, the `gen dao` command will:
+When `shardingPattern` is configured, `gen dao`:
 
-1. Match table names in the database according to the provided pattern
-2. Identify multiple tables matching the same pattern as a single logical table
-3. Remove the sharding identifier part from the table name
-4. Generate sharding-enabled `DAO` code for that logical table
+1. Sorts all sharding patterns by length **descending** (since `v2.10.0`) so more specific longer patterns are matched first
+2. Matches database table names against patterns and groups tables matching the same pattern into one logical table
+3. Strips the sharding suffix from the logical table name
+4. Generates sharding-enabled `DAO` code for that logical table
 
 #### Parameter Example
 
-Suppose the database has the following tables:
+Suppose the database contains the following tables:
 
 ```text
 users_0001
@@ -227,80 +343,87 @@ users_0003
 products
 ```
 
-Using the following `shardingPattern` configuration:
+Configure `shardingPattern` as follows:
 
-```yaml
-gendao:
-  - link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
-    shardingPattern:
-      - "users_?"
+```yaml title="hack/config.yaml"
+gfcli:
+  gen:
+    dao:
+      - link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+        shardingPattern:
+          - "users_?"
 ```
 
-The generated result will include:
+The generated output includes:
 
-1. A `DAO` file named `users.go`, instead of generating separate `DAO` files for each sharding table
-2. The `DAO` file will contain sharding configuration code to automatically handle operations on different sharding tables
-3. The products table will generate a normal `products.go` `DAO` file
+1. A single `users.go` `DAO` file instead of separate `DAO` files for each shard table
+2. Sharding handler boilerplate in `users.go` to route operations across shard tables
+3. A regular `products.go` `DAO` file for the `products` table
 
 Generated `DAO` file example:
 ```go
 // ...
 
 type usersDao struct {
-    *internal.UsersDao
+	*internal.UsersDao
 }
 
 var (
-    // Users is a globally accessible object for table users_0001 operations.
-    Users = usersDao{internal.NewUsersDao(userShardingHandler)}
+	// Users is a globally accessible object for table users_0001 operations.
+	Users = usersDao{
+		internal.NewUsersDao(usersShardingHandler),
+	}
 )
 
-// userShardingHandler is the handler for sharding operations.
+// usersShardingHandler is the handler for sharding operations.
 // You can fill this sharding handler with your custom implementation.
-func userShardingHandler(m *gdb.Model) *gdb.Model {
-    m = m.Sharding(gdb.ShardingConfig{
-        Table: gdb.ShardingTableConfig{
-            Enable: true,
-            Prefix: "",
-            // Replace Rule field with your custom sharding rule.
-            // Or you can use "&gdb.DefaultShardingRule{}" for default sharding rule.
-            Rule: nil,
-        },
-        Schema: gdb.ShardingSchemaConfig{},
-    })
-    return m
+func usersShardingHandler(m *gdb.Model) *gdb.Model {
+	m = m.Sharding(gdb.ShardingConfig{
+		Table: gdb.ShardingTableConfig{
+			Enable: true,
+			Prefix: "users_",
+			// Replace Rule field with your custom sharding rule.
+			// Or you can use "&gdb.DefaultShardingRule{}" for default sharding rule.
+			Rule: nil,
+		},
+		Schema: gdb.ShardingSchemaConfig{},
+	})
+	return m
 }
 
 // ...
 ```
-You need to set the sharding rules in the `Sharding` function within the `userShardingHandler` function in the `DAO` file, and you can also set database sharding rules. If you generate sharding `DAO` files but do not manually set the sharding rules, calling the `DAO` object directly will result in an error.
+You must fill in the sharding `Rule` inside `usersShardingHandler` in the generated `DAO` file (and optionally configure `Schema` for database sharding). Calling a sharded `DAO` without configuring its sharding rule will return an error.
 
 #### Multiple Sharding Patterns
 
-Configuration example for specifying multiple sharding patterns simultaneously:
+Example specifying multiple sharding patterns simultaneously:
 
-```yaml
-gendao:
-  - link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
-    shardingPattern:
-      - "users_?"
-      - "orders_?"
+```yaml title="hack/config.yaml"
+gfcli:
+  gen:
+    dao:
+      - link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+        shardingPattern:
+          - "users_?"
+          - "users_order_?"
+          - "orders_?"
 ```
 
-This will process sharding tables with both `users_` and `orders_` prefixes, generating `users.go` and `orders.go` `DAO` files.
+This handles sharded tables with `users_`, `users_order_`, and `orders_` prefixes, generating `users.go`, `users_order.go`, and `orders.go`. Starting from `v2.10.0`, overlapping patterns are automatically matched in descending order of pattern length, so a table like `users_order_0001` matches the more specific `users_order_?` instead of being misclassified by `users_?`.
 
 #### Notes
 
-1. Sharding tables must have the same table structure.
-2. The sharding identifier can be numbers, dates, or other formats, as long as it can be matched with the `?` wildcard.
-3. The generated `DAO` code will automatically include all matching sharding tables. If new sharding tables are added later, you need to regenerate the `DAO` code.
-4. You need to add a `Sharding` method for each sharding table in the generated `DAO` file to specify the sharding rules. Please refer to the section: [ORM Sharding - Table Sharding Feature](https://goframe.org/en/docs/core/gdb-sharding-table).
+1. Sharded tables belonging to the same logical table must have identical table schemas.
+2. The sharding suffix can be numeric, date-based, or any other format matched by `?`.
+3. The outer `dao` file is written only once (unless `overwriteDao` is enabled); re-run `gf gen dao` whenever the table schema changes to keep models synchronized.
+4. Configure the sharding rule inside the generated `xxxShardingHandler` function. Refer to [ORM Sharding - Table Sharding Feature](https://goframe.org/en/docs/core/gdb-sharding-table).
 
 ### Parameter: `genTable`
 
-The `genTable` parameter is used to control whether to generate database table field definition files. This parameter was added in version `v2.9.5`. Each table will generate a corresponding `Go` file containing detailed definitions of all fields in that table, such as field name, type, index, whether nullable, etc. These generated files are mainly used for `gdb` to internally understand table structure, and include a `SetXxxTableFields` function.
+The `genTable` parameter controls whether to generate database table field definition files. Added in version `v2.9.5`, it generates a `Go` file per table containing detailed metadata for every column (name, type, index, nullability, default, comment, etc.) along with a `SetXxxTableFields` helper function.
 
-Registering table field information to the database instance allows `gdb` to build SQL without relying on the actual database connection, making it convenient for users to use `ToSQL` and `CatchSQL` to directly obtain the final SQL.
+Registering table field definitions on a database instance lets `gdb` construct `SQL` without needing a live database connection, making it convenient to use `ToSQL` and `CatchSQL` to inspect generated `SQL`.
 
 Generated `Table` file example:
 ```go
@@ -397,7 +520,6 @@ var User = map[string]*gdb.TableField{
 func SetUserTableFields(ctx context.Context, db gdb.DB, schema ...string) error {
 	return db.GetCore().SetTableFields(ctx, "user", User, schema...)
 }
-
 ```
 
 ## Usage Example
@@ -406,36 +528,52 @@ Repository address: [https://github.com/gogf/focus-single](https://github.com/go
 
 ![](https://goframe.org/markdown/a02af38b70bb31224361565570e40789.png)
 
-1. Files in the following `3` directories are generated by the `dao` command:
+1. Files in the following `3` default directories (plus `/internal/table` when `genTable` is enabled) are generated by the `dao` command:
 
 | Path | Description | Detailed Introduction |
 | --- | --- | --- |
-| `/internal/dao` | Data Access Object | Accesses the underlying data source through the object-oriented way, based on the `ORM` component. Often used in combination with `entity` and `do`. Files in this directory can be extended and modified by developers. |
-| `/internal/model/do` | Data Transformation Model | The data transformation model is used for converting business models to data models, maintained by tools, and should not be modified by users. The tool will overwrite this directory each time code files are generated. For an introduction to `do` files, please refer to:<br />- [Data and Business Models](https://goframe.org/en/docs/design/project-models)<br />- [Pain Points and Improvements In Business Project](https://goframe.org/en/docs/design/project-dao-improvement)<br />- [Utilizing Pointer Properties and Do Objects for Flexible Modification Interfaces](https://goframe.org/en/docs/core/gdb-practice-using-pointer-and-do-for-update-api) |
-| `/internal/model/entity` | Data Model | The data model is maintained by tools and should not be modified by users. The tool will overwrite this directory each time code files are generated. |
+| `/internal/dao` | Data Access Object | Accesses the underlying data source in an object-oriented way based on the `ORM` component, typically used together with `entity` and `do`. Outer files in this directory can be extended by developers, while `dao/internal` is overwritten by the tool. |
+| `/internal/model/do` | Data Transformation Model | Used for converting business models to data models; maintained by the tool and overwritten on every generation. Do not edit manually. Refer to:<br />- [Data and Business Models](https://goframe.org/en/docs/design/project-models)<br />- [Pain Points and Improvements In Business Project](https://goframe.org/en/docs/design/project-dao-improvement)<br />- [Utilizing Pointer Properties and Do Objects for Flexible Modification Interfaces](https://goframe.org/en/docs/core/gdb-practice-using-pointer-and-do-for-update-api) |
+| `/internal/model/entity` | Data Model | Maintained by the tool and overwritten on every generation. Do not edit manually. |
 
 2. Models in the `model` directory are divided into two categories: **Data Models** and **Business Models**.
 
-**Data Models:** Automatically generated by the `CLI` tool in the `model/entity` directory. The database tables will all be generated in this directory, and the files in this directory correspond to data models. Data models are data structures that correspond one-to-one with database tables; developers usually do not need to modify them and should not, as data models are automatically updated by the `CLI` tool when there are changes to the database table structures. Data models are generated and maintained uniformly by the `CLI` tool.
+**Data Models:** Automatically generated by the `CLI` tool in `model/entity`. Every database table has a corresponding one-to-one data model here; developers should not modify these files manually and instead regenerate them whenever database schemas change.
 
-**Business Models:** Business models are data structures related to the business, defined as needed, such as service input and output data structure definitions and some internal data structure definitions. Business models are defined and maintained by developers according to business needs, defined in the `model` directory.
+**Business Models:** Business-specific data structures defined as needed (such as `service` input/output structs and internal domain types), maintained manually by developers under the `model` directory.
 
-3. Files in the `dao` folder are named after database table names, with one file and its corresponding `DAO` object for each database table. Operations on database tables are implemented through `DAO` objects and related methods. The `dao` operation adopts a standardized design, requiring the `ctx` parameter to be passed, and the generated code must be operated by creating objects through the `Ctx` or `Transaction` method to chain operation on database tables.
+3. Files in the `dao` directory are named after database tables, with one file and one `DAO` object per table. Operations on database tables adopt a standardized design requiring `ctx`, creating chainable ORM models via `Ctx` or `Transaction`.
 
 ![](https://goframe.org/markdown/f0da330685c6cfd82ba1c0254dfdbe39.png)
 
 ## Notes
 
-### Databases Requiring Manual Compilation
+### Database Driver Support
 
-The `gen dao` command involves data access-related code generation and supports several commonly used database types by default. If Oracle database support is needed, developers must modify the source code files and manually compile and install the `CLI` tool locally, as the driver for these databases require `CGO` support and cannot be precompiled for general use.
+Database driver support in `gf gen dao` is as follows:
 
-![](https://goframe.org/markdown/7f849959c13d224393b93d6b371e8ae0.png)
+| Database Type | Support Mode | Notes |
+| --- | --- | --- |
+| `mysql` / `mariadb` / `tidb` | Built-in | Registered by `contrib/drivers/mysql/v2`; works out of the box |
+| `pgsql` | Built-in | PostgreSQL driver; works out of the box |
+| `mssql` | Built-in | SQL Server driver; works out of the box |
+| `oracle` | Built-in | Pure `Go` driver (`go-ora`); requires no `CGO` or Oracle Instant Client |
+| `sqlite` | Built-in | Pure `Go` driver (`modernc.org/sqlite`); requires no `CGO`/`gcc` on 64-bit platforms |
+| `clickhouse` | Built-in | ClickHouse driver; works out of the box |
+| `dm` (Dameng) | Build-tag opt-in (`v2.10.3+`) | Enabled via `-tags dm` with no source code edits; prebuilt GitHub Releases binaries do not include `-tags dm` |
+| `gaussdb` / `oceanbase` / `sqlitecgo` | Manual import & rebuild | Requires adding the driver import in `cmd/gf/internal/cmd/cmd_gen_dao.go` and rebuilding locally |
+
+- **Enabling Dameng (`dm`)**: No source modification is required—install the CLI directly with `-tags dm`:
+
+```bash
+go install -tags dm github.com/gogf/gf/cmd/gf/v2@latest
+```
+
+- **Enabling non-built-in drivers (`gaussdb`, `oceanbase`, `sqlitecgo`)**: Clone the `gf` repository, add an anonymous import for the desired driver package (e.g., `_ "github.com/gogf/gf/contrib/drivers/gaussdb/v2"`) in `cmd/gf/internal/cmd/cmd_gen_dao.go`, and rebuild/install `gf` (`sqlitecgo` is only needed for 32-bit platforms and requires `CGO_ENABLED=1` and `gcc`; for `oceanbase` in MySQL compatibility mode, you can also connect directly via the `mysql:` driver).
 
 ### About `bool` Type Corresponding to Database Table Fields
 
-Since most database types do not have `bool` type table field types,
-we recommend using `bit(1)` to represent a field’s `bool` type instead of `tinyint(1)` or `int(1)`. Because the `tinyint(1)/int(1)` field type represents a range of `-127~127`, it is usually used as a status field type. While the `bit(1)` type range is `0/1`, which can accurately represent the `bool` type's two values `false/true`.
+Since most databases do not have a native `bool` column type, we recommend using `bit(1)` to represent boolean fields rather than `tinyint(1)` or `int(1)`. Because `tinyint(1)`/`int(1)` spans `-127~127`, it is commonly used for status codes, whereas `bit(1)` spans `0/1` and maps cleanly to `false`/`true`.
 
 For example, table fields:
 

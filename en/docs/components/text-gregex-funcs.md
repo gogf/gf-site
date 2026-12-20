@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "Components"
 category: "Components / Text Processing / 正则表达式-gregex"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Using GoFrame framework for regular expression matching, including common methods such as IsMatch, Match, MatchAll, and more, with function definitions and examples. The GoFrame framework is used in various regex processing scenarios for its efficient execution performance. This document provides teaching through specific examples to help you better understand and apply these features."
-keywords: ["GoFrame", "GoFrame framework", "regular expressions", "IsMatch", "Match", "MatchAll", "Quote", "Replace", "ReplaceFunc", "ReplaceFuncMatch", "Split"]
+updated: "2026-12-18"
+description: "Complete reference for all public methods of the GoFrame text/gregex regular expression component, covering IsMatch/IsMatchString checks, Match/MatchAll subpattern extraction, Quote metacharacter escaping, Replace/ReplaceFunc/ReplaceFuncMatch callback replacements, Split regex splitting, and Validate pattern validation with signatures and runnable examples."
+keywords: ["GoFrame", "GoFrame framework", "gregex", "regular expressions", "IsMatch", "IsMatchString", "Match", "MatchString", "MatchAll", "MatchAllString", "Quote", "Replace", "ReplaceString", "ReplaceFunc", "ReplaceStringFunc", "ReplaceFuncMatch", "ReplaceStringFuncMatch", "Split", "Validate"]
 ---
 
 # Regular Expressions - Methods
@@ -31,7 +31,7 @@ IsMatch(pattern string, src []byte) bool
 IsMatchString(pattern string, src string) bool
 ```
 
-- Tip: `regexp` has already handled and cached the `Regex` object at the bottom level to significantly improve execution efficiency, so there is no need to explicitly recreate it each time.
+- Tip: `gregex` automatically compiles and concurrent-safely caches `*regexp.Regexp` objects under the hood to maximize performance, so there is no need to recompile patterns manually.
 - Example:
 
 ```go
@@ -216,19 +216,19 @@ func ExampleReplaceFunc() {
       g.Dump(err)
 
       // ReplaceStringFunc
-      resultStr, _ := gregex.ReplaceStringFunc(patternStr, str, func(match string) string {
+      resultStr, err := gregex.ReplaceStringFunc(patternStr, str, func(match string) string {
           g.Dump(match)
           return strings.Replace(match, "2020", "2023", -1)
       })
       g.Dump(resultStr)
       g.Dump(err)
 
-         // Output:
+      // Output:
       // "2018~2020"
-      // "hello gf 2018~2023!" // ReplaceFunc result
+      // "hello GoFrame 2018~2023!"
       // <nil>
       // "2018~2020"
-      // "hello gf 2018-2023!" // ReplaceStringFunc result
+      // "hello GoFrame 2018~2023!"
       // <nil>
 }
 ```
@@ -289,7 +289,7 @@ func ExampleReplaceStringFuncMatch() {
 
 ## `Split`
 
-- Description: Splits the text content using the specified regular expression. Without metacharacters, equivalent to `strings.SplitN`.
+- Description: Splits the text content using the specified regular expression (internally calls `r.Split(src, -1)`). Without regex metacharacters, it is equivalent to `strings.Split`; returns `nil` if `pattern` fails to compile.
 - Format:
 
 ```go
@@ -327,15 +327,12 @@ Validate(pattern string) error
 ```go
 func ExampleValidate() {
       // Valid match statement
-      g.Dump(gregex.Validate(`\d+`))
+      fmt.Println(gregex.Validate(`\d+`))
       // Mismatched statement
-      g.Dump(gregex.Validate(`[a-9]\d+`))
+      fmt.Println(gregex.Validate(`[a-9]\d+`))
 
       // Output:
       // <nil>
-      // {
-      //     Code: "invalid character class range",
-      //     Expr: "a-9",
-      // }
+      // regexp.Compile failed for pattern "[a-9]\d+": error parsing regexp: invalid character class range: `a-9`
 }
 ```

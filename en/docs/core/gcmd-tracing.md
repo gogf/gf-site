@@ -7,8 +7,8 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Command Line"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Using the command management component of the GoFrame framework for tracing. Through the OpenTelemetry specification, GoFrame can achieve cross-process tracing, which is especially suitable for processes that run temporarily. The example demonstrates how to call sub-processes from the main process and automatically pass link information."
+updated: "2026-12-18"
+description: "A detailed introduction to the cross-process tracing feature of the GoFrame framework's command management component. Based on the OpenTelemetry specification, it automatically propagates trace information between main and child processes, which is especially useful for short-lived processes by obtaining the initialization context via gctx.GetInitCtx()."
 keywords: ["GoFrame", "GoFrame Framework", "Command Management", "Tracing", "OpenTelemetry", "Main Process", "Sub Process", "gcmd", "gproc", "gctx"]
 ---
 
@@ -16,9 +16,9 @@ keywords: ["GoFrame", "GoFrame Framework", "Command Management", "Tracing", "Ope
 
 ## Introduction
 
-The `GoFrame` command management component also supports cross-process tracing features, which are particularly useful for processes that run temporarily.
+The `GoFrame` command management component also supports cross-process tracing, which is particularly useful for short-lived processes.
 
-The overall tracing of the framework adopts the `OpenTelemetry` specification.
+Tracing across the entire framework adheres to the `OpenTelemetry` specification.
 
 ## Usage Example
 
@@ -95,4 +95,4 @@ $ go run main.go
 2022-06-21 20:35:07.482 [DEBU] {00698a61e2a2fa1661da5d7993d72e8c} this is sub process
 ```
 
-You can see that the link information has been automatically passed to the sub-process.
+As you can see, the trace information has been automatically propagated to the sub-process.

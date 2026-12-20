@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "组件列表"
 category: "组件列表 / 文本处理 / 正则表达式-gregex"
 published: "2024-10-21"
-updated: "2024-11-13"
-description: "使用GoFrame框架进行正则表达式匹配，包括了IsMatch、Match、MatchAll等常用方法，并提供了函数定义和示例。GoFrame框架以其高效的执行性能被用于多种正则处理场景，本文档通过具体示例教学，帮助您更好地理解和应用这些功能。"
-keywords: ["GoFrame", "GoFrame框架", "正则表达式", "IsMatch", "Match", "MatchAll", "Quote", "Replace", "ReplaceFunc", "ReplaceFuncMatch", "Split"]
+updated: "2026-12-18"
+description: "详细介绍GoFrame框架中text/gregex正则表达式组件的全部公开方法，涵盖IsMatch/IsMatchString匹配判断、Match/MatchAll子模式提取、Quote特殊符号转义、Replace/ReplaceFunc/ReplaceFuncMatch回调替换、Split正则切割以及Validate表达式校验，并提供完整函数签名与运行示例。"
+keywords: ["GoFrame", "GoFrame框架", "gregex", "正则表达式", "IsMatch", "IsMatchString", "Match", "MatchString", "MatchAll", "MatchAllString", "Quote", "Replace", "ReplaceString", "ReplaceFunc", "ReplaceStringFunc", "ReplaceFuncMatch", "ReplaceStringFuncMatch", "Split", "Validate"]
 ---
 
 # 正则表达式-方法介绍
@@ -31,7 +31,7 @@ IsMatch(pattern string, src []byte) bool
 IsMatchString(pattern string, src string) bool
 ```
 
-- Tip: ` regexp` 已经在底层处理并缓存了 `Regex` 对象，以极大地提高执行效率，无需每次显式重新创建，下同。
+- Tip：`gregex` 已经在底层处理并并发安全地缓存了 `*regexp.Regexp` 对象，以极大地提高执行效率，无需每次显式重新编译，下同。
 - 示例：
 
 ```go
@@ -160,7 +160,7 @@ func ExampleQuote() {
 }
 ```
 
-## `           Replace/ReplaceString`
+## `Replace/ReplaceString`
 
 - 说明：用来替换所有匹配的字符串并返回一个源字符串的拷贝。
 - 格式:
@@ -216,19 +216,19 @@ func ExampleReplaceFunc() {
       g.Dump(err)
 
       // ReplaceStringFunc
-      resultStr, _ := gregex.ReplaceStringFunc(patternStr, str, func(match string) string {
+      resultStr, err := gregex.ReplaceStringFunc(patternStr, str, func(match string) string {
           g.Dump(match)
           return strings.Replace(match, "2020", "2023", -1)
       })
       g.Dump(resultStr)
       g.Dump(err)
 
-         // Output:
+      // Output:
       // "2018~2020"
-      // "hello gf 2018~2023!" // ReplaceFunc result
+      // "hello GoFrame 2018~2023!"
       // <nil>
       // "2018~2020"
-      // "hello gf 2018-2023!" // ReplaceStringFunc result
+      // "hello GoFrame 2018~2023!"
       // <nil>
 }
 ```
@@ -289,7 +289,7 @@ func ExampleReplaceStringFuncMatch() {
 
 ## `Split`
 
-- 说明：将文本内容由指定的正则表达式进行切割。不包含元字符，相当于 `strings.SplitN`。
+- 说明：将文本内容由指定的正则表达式进行切割（底层调用 `r.Split(src, -1)`）。当 `pattern` 不包含元字符时，相当于 `strings.Split`；若 `pattern` 编译失败则返回 `nil`。
 - 格式：
 
 ```go
@@ -327,15 +327,12 @@ Validate(pattern string) error
 ```go
 func ExampleValidate() {
       // Valid match statement
-      g.Dump(gregex.Validate(`\d+`))
+      fmt.Println(gregex.Validate(`\d+`))
       // Mismatched statement
-      g.Dump(gregex.Validate(`[a-9]\d+`))
+      fmt.Println(gregex.Validate(`[a-9]\d+`))
 
       // Output:
       // <nil>
-      // {
-      //     Code: "invalid character class range",
-      //     Expr: "a-9",
-      // }
+      // regexp.Compile failed for pattern "[a-9]\d+": error parsing regexp: invalid character class range: `a-9`
 }
 ```

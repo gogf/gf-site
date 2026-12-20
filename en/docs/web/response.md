@@ -7,67 +7,97 @@ version: "2.10.x(Latest)"
 section: "Web Server"
 category: "Web Server / Response Output"
 published: "2024-11-24"
-updated: "2024-11-27"
-description: "In the GoFrame framework, the HTTP Server's data return processing is handled through the ghttp.Response object and its various Write methods. These allow for efficient data output, including JSON and XML format returns, as well as template output. Additionally, the document covers the use of data buffers and setting HTTP header information to help developers better manage HTTP responses."
-keywords: ["GoFrame", "GoFrame Framework", "HTTP Server", "ghttp.Response", "Data Return", "Buffer Mechanism", "Write Method", "WriteJson", "WriteTpl", "Header Operations"]
+updated: "2026-12-18"
+description: "A comprehensive guide to HTTP Server response handling in GoFrame using the ghttp.Response object. Covers the buffered output mechanism, Flush for immediate output, accurate v2 method signatures for Write, WriteJson, WriteJsonP, WriteXml, WriteTpl, and WriteStatus, as well as setting HTTP response headers with standard http.Header methods and canonical ghttp.Header* constants."
+keywords: ["GoFrame", "GoFrame Framework", "HTTP Server", "ghttp.Response", "Response Output", "Buffer Mechanism", "Flush", "Write Method", "WriteJson", "WriteJsonP", "WriteXml", "WriteTpl", "WriteStatus", "Header Operations", "ghttp.Header Constants"]
 ---
 
 # Response
 
 ## Introduction
 
-The data return of the `HTTP Server` is implemented through the `ghttp.Response` object, which implements the standard library's `http.ResponseWriter` API. Data output is achieved using the `Write*` related methods, and the data output utilizes a `Buffer` mechanism, thus the processing efficiency of the data is relatively high. At any time, you can output buffered data to the client and clear buffer data through the `OutputBuffer` method.
+In `HTTP Server`, response output is handled by the `ghttp.Response` object, which embeds a buffered writer (wrapping the standard library's `http.ResponseWriter`, accessible via `RawWriter()`). Data output is performed through `Write*` methods with a built-in `Buffer` mechanism: data is first written into an in-memory buffer and sent to the client once request handling finishes, delivering high performance and allowing middleware to inspect or rewrite responses cleanly. At any time, you can call `Flush()` to immediately send buffered data to the client and clear the buffer.
 
-Common methods: For a more detailed list of APIs, please refer to [https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#Response](https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#Response)
+Common methods (for the complete API reference, see [https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#Response](https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#Response)):
 
 ```go
-func (r *Response) Write(content ...interface{})
-func (r *Response) WriteExit(content ...interface{})
-func (r *Response) WriteJson(content interface{}) error
-func (r *Response) WriteJsonExit(content interface{}) error
-func (r *Response) WriteJsonP(content interface{}) error
-func (r *Response) WriteJsonPExit(content interface{}) error
-func (r *Response) WriteOver(content ...interface{})
-func (r *Response) WriteOverExit(content ...interface{})
-func (r *Response) WriteStatus(status int, content ...interface{})
-func (r *Response) WriteStatusExit(status int, content ...interface{})
+func (r *Response) Write(content ...any)
+func (r *Response) WriteExit(content ...any)
+func (r *Response) WriteJson(content any)
+func (r *Response) WriteJsonExit(content any)
+func (r *Response) WriteJsonP(content any)
+func (r *Response) WriteJsonPExit(content any)
+func (r *Response) WriteOver(content ...any)
+func (r *Response) WriteOverExit(content ...any)
+func (r *Response) WriteStatus(status int, content ...any)
+func (r *Response) WriteStatusExit(status int, content ...any)
 func (r *Response) WriteTpl(tpl string, params ...gview.Params) error
 func (r *Response) WriteTplContent(content string, params ...gview.Params) error
 func (r *Response) WriteTplDefault(params ...gview.Params) error
-func (r *Response) WriteXml(content interface{}, rootTag ...string) error
-func (r *Response) WriteXmlExit(content interface{}, rootTag ...string) error
-func (r *Response) Writef(format string, params ...interface{})
-func (r *Response) WritefExit(format string, params ...interface{})
-func (r *Response) Writefln(format string, params ...interface{})
-func (r *Response) WriteflnExit(format string, params ...interface{})
-func (r *Response) Writeln(content ...interface{})
-func (r *Response) WritelnExit(content ...interface{})
+func (r *Response) WriteXml(content any, rootTag ...string)
+func (r *Response) WriteXmlExit(content any, rootTag ...string)
+func (r *Response) Writef(format string, params ...any)
+func (r *Response) WritefExit(format string, params ...any)
+func (r *Response) Writefln(format string, params ...any)
+func (r *Response) WriteflnExit(format string, params ...any)
+func (r *Response) Writeln(content ...any)
+func (r *Response) WritelnExit(content ...any)
+func (r *Response) Flush()
 ```
 
-Brief Explanation:
+Brief explanation:
 
-1. The `Write*` methods are used to append data to the return data buffer. The parameters can be of any data format, and they are automatically analyzed through assertions.
-2. The `Write*Exit` methods append data to the return data buffer and then exit the currently executing `HTTP Handler` method, which can be used as an alternative to the `return` method.
-3. The `WriteOver*` methods are used for buffer overwrite, and the original buffer data will be overwritten with the newly written data.
-4. The `WriteStatus*` methods are used to set the status code for the current request execution return.
-5. The `WriteJson*`/ `WriteXml` methods are used for specific data format output, providing a convenient method for developers.
-6. The `WriteTpl*` methods are used for template output, parsing and outputting template files, or parsing and outputting the given template content directly.
-7. For other methods, see the API documentation;
+1. `Write*` methods append data of any type to the response buffer with automatic type conversion.
+2. `Write*Exit` methods append data to the response buffer and immediately exit the currently executing `HTTP Handler`, commonly used as a convenient alternative to `return`.
+3. `WriteOver*` methods clear the existing response buffer and overwrite it with the new content.
+4. `WriteStatus*` methods set the HTTP status code and optional response body (defaulting to the standard status text when `content` is omitted).
+5. `WriteJson*`, `WriteJsonP*`, and `WriteXml*` methods output formatted data. Note that they have **no return value** (if encoding fails, they panic internally and the framework recovers it as an HTTP `500` error).
+6. `WriteTpl*` methods parse and output template files or raw template content, returning any `error` encountered during parsing.
+7. `Flush()` immediately flushes buffered content to the client and clears the buffer, commonly used in `SSE` and streaming responses.
 
-Additionally, it is worth mentioning that `Header` operations can be implemented using standard library methods, for example:
+## `Header` Operations
 
+Response headers can be read and modified using standard `http.Header` methods, for example:
+
+```go
+r.Response.Header().Set("Content-Type", "text/plain; charset=utf-8")
 ```
-Response.Header().Set("Content-Type", "text/plain; charset=utf-8")
+
+Since `v2.10.4`, the `ghttp` package exports canonical HTTP header name constants (formatted according to `net/textproto.CanonicalMIMEHeaderKey`, avoiding repeated re-canonicalization on `Header().Get/Set/Del` calls). Using these constants is recommended:
+
+```go
+r.Response.Header().Set(ghttp.HeaderContentType, "text/plain; charset=utf-8")
+r.Response.Header().Set(ghttp.HeaderContentDisposition, `attachment; filename="report.csv"`)
 ```
+
+Commonly used exported constants:
+
+| Constant | Header Value | Typical Use |
+| --- | --- | --- |
+| `ghttp.HeaderContentType` | `Content-Type` | Media type of the content |
+| `ghttp.HeaderContentLength` | `Content-Length` | Content length in bytes |
+| `ghttp.HeaderContentEncoding` | `Content-Encoding` | Response encoding (e.g., `gzip`) |
+| `ghttp.HeaderContentDisposition` | `Content-Disposition` | File download attachment filename |
+| `ghttp.HeaderLocation` | `Location` | HTTP redirect target URL |
+| `ghttp.HeaderServer` | `Server` | Server identifier header |
+| `ghttp.HeaderTraceId` | `Trace-Id` | Distributed tracing ID header |
+| `ghttp.HeaderAcceptRanges` | `Accept-Ranges` | Byte-range request support |
+| `ghttp.HeaderWwwAuthenticate` | `Www-Authenticate` | HTTP authentication challenge |
+| `ghttp.HeaderAccessControlAllowOrigin` | `Access-Control-Allow-Origin` | CORS allowed origin |
+| `ghttp.HeaderAccessControlExposeHeaders` | `Access-Control-Expose-Headers` | CORS response headers exposed to browsers |
+
+:::tip
+In addition to the response headers above, `ghttp` also exports request header constants (`HeaderAuthorization`, `HeaderAcceptEncoding`, `HeaderOrigin`, `HeaderReferer`, `HeaderXForwardedFor`, `HeaderXRealIp`, `HeaderXRequestedWith`) and full CORS header constants. See `net/ghttp/ghttp_header.go` for the complete list.
+:::
 
 ## Documentation
 
 ## Directory Index
 
-- [Response - Buffering](https://goframe.org/en/docs/web/response-buffering.md): How to achieve data response buffering control in the GoFrame framework. Using a buffer can improve execution…
-- [Response - JSON/XML](https://goframe.org/en/docs/web/response-json-xml.md): Using the Response object of the GoFrame framework to implement data return functions, supporting JSON and XML format…
-- [Response - Redirect](https://goframe.org/en/docs/web/response-redirect.md): Using RedirectTo and RedirectBack methods in the GoFrame framework to implement page redirect functions. It realizes…
-- [Response - Exit](https://goframe.org/en/docs/web/response-exit-exitall-exithook.md): Data return control methods in the GoFrame framework, including Exit, ExitAll, and ExitHook. Exit is used to exit the…
-- [Response - File Downloading](https://goframe.org/en/docs/web/response-file-downloading.md): Implement file downloading in applications built with the GoFrame framework through the Response object. The ServeFile…
-- [Response - Template Parsing](https://goframe.org/en/docs/web/response-template.md): The operation of using Response methods for template parsing and data returns in the GoFrame framework, including…
-- [Response - Streaming](https://goframe.org/en/docs/web/response-stream.md): Implement HTTP streaming data returns using the GoFrame framework, suitable for framework versions less than v2.4 and…
+- [Response - Buffering](https://goframe.org/en/docs/web/response-buffering.md): A detailed guide to response buffering control on ghttp.Response in GoFrame. Covers all key buffer and state-inspection…
+- [Response - JSON/XML](https://goframe.org/en/docs/web/response-json-xml.md): A detailed guide to returning JSON, JSONP, and XML responses using ghttp.Response in GoFrame. Covers exact…
+- [Response - Redirect](https://goframe.org/en/docs/web/response-redirect.md): A practical guide to HTTP redirection in GoFrame using ghttp.Response's RedirectTo and RedirectBack methods. Explains…
+- [Response - Exit](https://goframe.org/en/docs/web/response-exit-exitall-exithook.md): A detailed guide to request flow exit control in GoFrame using Exit, ExitAll, ExitHook, and IsExited on ghttp.Request.…
+- [Response - File Downloading](https://goframe.org/en/docs/web/response-file-downloading.md): A complete guide to serving static files, attachment downloads, and in-memory streaming downloads via ghttp.Response in…
+- [Response - Template Parsing](https://goframe.org/en/docs/web/response-template.md): A complete guide to template parsing and rendering with ghttp.Response and ghttp.Request in GoFrame. Covers WriteTpl*/P…
+- [Response - Streaming](https://goframe.org/en/docs/web/response-stream.md): A complete guide to implementing HTTP streaming and SSE (Server-Sent Events) responses in GoFrame using…

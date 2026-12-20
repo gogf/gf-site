@@ -7,39 +7,42 @@ version: "2.10.x(Latest)"
 section: "开发工具"
 category: "开发工具"
 published: "2024-10-21"
-updated: "2026-02-11"
-description: "GoFrame框架命令行工具gf的安装指南，提供多种安装方式包括预编译二进制文件下载和通过go install命令安装。支持MacOS、Linux和Windows等多种操作系统，对于Mac/Linux系统提供一键快捷下载命令。install命令用于将gf工具安装到系统环境变量路径中，使用户可在任意目录下直接使用gf命令。文档详细说明了不同版本（v2/v1）的下载和安装方法，并提供了完整的安装示例和注意事项，包括MacOS zsh别名冲突的解决方案。"
-keywords: ["工具安装", "GoFrame", "GoFrame框架", "gf工具", "命令行工具", "预编译二进制", "系统环境变量", "MacOS", "Windows安装", "go install"]
+updated: "2026-12-18"
+description: "GoFrame 框架命令行工具 gf 的安装指南，介绍预编译二进制文件下载安装与通过 go install 从源码编译安装两种方式，涵盖 macOS、Linux 与 Windows 平台。详细说明 install 命令将二进制安装到系统环境变量路径的用法、当前 v2.10.6 版本使用 go install 所需的 Go 1.26+ 环境要求、启用达梦数据库（dm）gen dao 支持的 -tags dm 编译选项，以及 zsh 环境下自动追加 ~/.zshrc 别名配置的冲突解决方案。"
+keywords: ["工具安装", "GoFrame", "GoFrame框架", "gf工具", "命令行工具", "预编译二进制", "系统环境变量", "macOS", "Linux", "Windows安装", "go install", "Go 1.26", "zshrc", "alias", "达梦数据库", "dm"]
 ---
 
 # 工具安装-install
 
-该命令仅针对于预编译二进制下载安装。如果通过 `go install` 命名安装的工具的话，不需要手动再使用 `install` 命令安装 `gf` 工具。
+该命令仅针对于预编译二进制下载安装。如果通过 `go install` 命令安装 `gf` 工具，则不需要手动再使用 `install` 命令进行安装。
 
 ## 下载安装
 
 ### 最新版下载
 
-#### `Mac`&`Linux`  快捷下载命令
+#### `macOS` & `Linux` 快捷下载命令
 
 ```bash
 wget -O gf https://github.com/gogf/gf/releases/latest/download/gf_$(go env GOOS)_$(go env GOARCH) && chmod +x gf && ./gf install -y && rm ./gf
 ```
 
-#### Windows 需手动下载
+#### `Windows` 需手动下载
 
-确定自己当前项目的 `goframe` 依赖版本，查看自己的系统信息：
+确定自己当前项目的 `GoFrame` 依赖版本，并查看自己的系统架构信息：
 
 ```bash
 go env GOOS
 go env GOARCH
 ```
 
-下载地址： [releases](https://github.com/gogf/gf/releases)
+下载地址：[releases](https://github.com/gogf/gf/releases)
 
 ### 通过 `go install` 安装
 
-注意：需要将 `$GOPATH/bin` 加入到系统环境变量中，通过 `go env GOPATH` 查看。
+:::note 环境要求
+1. 需要将 `$GOPATH/bin` 加入到系统环境变量 `PATH` 中，可通过 `go env GOPATH` 查看 `GOPATH` 路径。
+2. 当前 `v2.10.6` 版本的 `cmd/gf/go.mod` 要求 `go 1.26.0`，使用 `go install github.com/gogf/gf/cmd/gf/v2@latest` 从源码编译安装需要本地安装 **`Go 1.26+`**（或在较新 `Go` 环境下保持 `GOTOOLCHAIN=auto` 自动切换工具链）。
+:::
 
 #### 最新版本
 
@@ -47,50 +50,62 @@ go env GOARCH
 go install github.com/gogf/gf/cmd/gf/v2@latest
 ```
 
-#### 指定版本(版本需要 >= v2.5.5)
+#### 指定版本（版本需要 `>= v2.5.5`）
 
 ```bash
-go install github.com/gogf/gf/cmd/gf/v2@v2.5.5
+go install github.com/gogf/gf/cmd/gf/v2@v2.10.6
+```
+
+#### 启用达梦（`dm`）数据库支持
+
+`gf gen dao` 默认内置了 `mysql`、`pgsql`、`mssql`、`sqlite`、`oracle`、`clickhouse` 驱动；如需支持达梦（`dm`）数据库代码生成，编译安装时需要显式指定 `-tags dm` 构建标签：
+
+```bash
+go install -tags dm github.com/gogf/gf/cmd/gf/v2@latest
 ```
 
 ### 其它版本下载
 
-#### v2 版本
+#### `v2` 版本
 
-预编译二进制下载： [releases](https://github.com/gogf/gf/releases)
+- 预编译二进制下载：[releases](https://github.com/gogf/gf/releases)
+- 源码：[gf/cmd/gf](https://github.com/gogf/gf/tree/master/cmd/gf)
 
-源码：[gf/cmd/gf](https://github.com/gogf/gf/tree/master/cmd/gf)
+#### `v1` 版本
 
-#### v1 版本
-
-预编译二进制下载： [releases](https://github.com/gogf/gf-cli/releases)
-
-源码： [gogf/gf-cli](https://github.com/gogf/gf-cli)
+- 预编译二进制下载：[releases](https://github.com/gogf/gf-cli/releases)
+- 源码：[gogf/gf-cli](https://github.com/gogf/gf-cli)
 
 ## 使用方式
 
-项目地址： [https://github.com/gogf/gf/tree/master/cmd/gf](https://github.com/gogf/gf/tree/master/cmd/gf)
+项目地址：[https://github.com/gogf/gf/tree/master/cmd/gf](https://github.com/gogf/gf/tree/master/cmd/gf)
 
-使用方式： `./gf install`
+使用方式：
 
-该命令往往是在 `gf` 命令行工具下载到本地后执行（注意执行权限），用于将 `gf` 命令安装到系统环境变量默认支持的目录路径中，以便于在系统任何的地方直接可以使用 `gf` 工具。
+```bash
+./gf install
+```
+
+该命令通常在下载 `gf` 预编译二进制文件到本地后执行（`macOS`/`Linux` 下需先赋予可执行权限 `chmod +x`），用于检测 `$GOPATH/bin` 与 `$PATH` 中的可写目录，并将 `gf` 二进制安装到选定的系统目录中，以便在系统任意位置直接使用 `gf` 命令。
+
+- 如需跳过交互式目录选择、直接安装到默认推荐路径，可附加全局参数 `-y`：`./gf install -y`。
+- 首次下载后直接无参数运行 `./gf` 时，工具也会自动检测系统是否已安装当前二进制，并提示是否执行安装。
 
 :::note
-部分系统需要管理员权限支持。
-
-如果是 `MacOS` 下使用 `zsh` 的小伙伴可能会遇到别名冲突问题，可以通过 `alias gf=gf` 来解决，运行一次之后 `gf` 工具会自动修改 `profile` 中的别名设置，用户重新登录（或者重开终端）就好了。
+1. 安装到系统目录（如 `/usr/local/bin`）时，部分系统可能需要管理员权限（`sudo`）。
+2. 在非 `Windows` 系统（如 `macOS`、`Linux`）下使用 `zsh`（例如安装了 `oh-my-zsh`，默认存在 `alias gf='git fetch'`）时，可能会遇到命令别名冲突。`gf` 工具运行时会自动检测 `~/.zshrc` 文件：若该文件存在且尚未包含 `alias gf=gf`，工具会自动向 `~/.zshrc` 追加 `alias gf=gf`。随后执行 `source ~/.zshrc` 或重新打开终端即可生效。
 :::
 
 ## 使用示例
 
-```bash
+```text
 $ ./gf_darwin_amd64 install
 I found some installable paths for you(from $PATH):
   Id | Writable | Installed | Path
    0 |     true |      true | /usr/local/bin
    1 |     true |     false | /Users/john/Workspace/Go/GOPATH/bin
    2 |     true |     false | /Users/john/.gvm/bin
-   4 |     true |     false | /Users/john/.ft
+   3 |     true |     false | /Users/john/.ft
 please choose one installation destination [default 0]:
-gf binary is successfully installed to: /usr/local/bin
+gf binary is successfully installed to: /usr/local/bin/gf
 ```

@@ -7,113 +7,200 @@ version: "2.10.x(Latest)"
 section: "Project Scaffold"
 category: "Project Scaffold"
 published: "2024-11-24"
-updated: "2025-01-23"
-description: "Master GoFrame's project scaffolding to quickly build robust business applications. Learn essential steps from installing the framework tools to creating and running your first project, complete with HTTP server setup and API documentation. This guide covers everything you need to kickstart your GoFrame development journey."
-keywords: ["GoFrame", "project scaffolding", "CLI tools", "project setup", "web development", "API documentation", "Swagger integration", "development workflow", "framework installation", "version management"]
+updated: "2026-12-18"
+description: "Learn how to build standardized Go applications with the GoFrame project scaffold. This guide covers installing and verifying the gf CLI (including the Go 1.26.0 requirement for source builds), creating single-repo, mono-repo, interactive, or remote-template projects with gf init, exploring the project layout, running with gf run hot reload, viewing Swagger UI, and upgrading GoFrame."
+keywords: ["GoFrame", "project scaffolding", "gf CLI", "CLI installation", "go install", "gf init", "gf run", "gf up", "single-repo", "mono-repo", "project structure", "OpenAPI", "Swagger", "hot reload", "Go 1.26"]
 ---
 
 # Introduction
 
-In this chapter, we'll walk you through building a complete API project using GoFrame's scaffolding tools.
+Starting from this chapter, we will walk through building a complete, real-world API project using the official `GoFrame` project scaffold.
 
 :::warning
-**Important Note:** GoFrame is a professional-grade, engineered development framework for Go that's thoughtfully designed, easy to use, and backed by comprehensive documentation and an active community. **Once you experience the productivity benefits of GoFrame, you'll never want to go back to manual development**.
+**Important Note:** `GoFrame` is an enterprise-grade, engineering-oriented development framework for `Go`—thoughtfully designed, easy to use, well documented, and backed by an active community. **Once you master GoFrame's workflow, you will never want to go back to manual boilerplate development.**
 
-If you encounter any challenges while following this quick start guide, feel free to drop a comment in the discussion section 💬. We're here to help and will provide solutions as quickly as possible 🌟🌟.
+If you encounter any issues while following this quick start guide, feel free to leave a comment in the discussion section 💬. We will do our best to respond promptly 🌟🌟.
 :::
 
 ## Installing the Framework Tools
 
-GoFrame provides a suite of development tools that streamline your workflow with convenient commands for project scaffolding, code generation, and framework updates. You can download these tools from: [https://github.com/gogf/gf/releases](https://github.com/gogf/gf/releases)
+The `gf` CLI tool streamlines daily development with convenient commands for project scaffolding, code generation, hot-reload execution, and framework/tool upgrades.
 
-### Pre-compiled Installation
+### Method 1: Source Code Installation
 
-We offer pre-compiled binaries hosted on GitHub for immediate use across different platforms.
+You can compile and install the binary from source using `go install`, which works universally across operating systems and architectures:
 
-#### macOS Installation
+```bash
+go install github.com/gogf/gf/cmd/gf/v2@latest
+```
+
+:::note Go Version Requirement
+- Building the `v2.10.6` `gf` CLI from source requires **`Go 1.26.0` or higher** (`cmd/gf/go.mod` specifies `go 1.26.0`, which is newer than the `go 1.25.0` requirement in the core framework `go.mod`).
+- If your local environment runs `Go 1.25.x` or earlier and disables automatic toolchain downloads via `GOTOOLCHAIN=local`, `go install` will fail to compile. Upgrade your local `Go` toolchain to `1.26.0+`, keep the default `GOTOOLCHAIN=auto`, or use the Pre-compiled Installation method below.
+- Make sure `$(go env GOPATH)/bin` is added to your system `PATH` so you can invoke `gf` from any directory.
+:::
+
+### Method 2: Pre-compiled Installation
+
+Pre-compiled binaries are published by the community on `GitHub Releases` for immediate use. Download page: [https://github.com/gogf/gf/releases](https://github.com/gogf/gf/releases)
+
+#### `macOS`
 
 ```bash
 wget -O gf "https://github.com/gogf/gf/releases/latest/download/gf_$(go env GOOS)_$(go env GOARCH)" && chmod +x gf && ./gf install -y && rm ./gf
 ```
 
-Common installation issues and solutions:
+Common issues and solutions:
 
-- If `wget` is missing, install it using `brew install wget`
-- 🔥 For `zsh` users: There might be a conflict with the `gf` alias (git fetch). After installation, **restart your terminal** to resolve this
-- Missing Go environment variables: Ensure your Go development environment is properly set up by following our [Environment Setup Guide](https://goframe.org/en/docs/install-go)
-- For other issues, try the Source Code Installation method below
+- If `wget` is not installed, install it first with `brew install wget`.
+- 🔥 If you use `zsh`, there may be a conflict with the default `gf` alias (`git fetch`). After installation (and running `gf` at least once), **restart your terminal** to apply the updated shell configuration.
+- If your `Go` environment is not ready and lacks `GOOS` or `GOARCH`, please check our [Environment Setup Guide](https://goframe.org/en/docs/install-go).
+- For any other installation issues, use **Method 1: Source Code Installation** above.
 
-#### Linux Installation
+#### `Linux`
 
 ```bash
 wget -O gf "https://github.com/gogf/gf/releases/latest/download/gf_$(go env GOOS)_$(go env GOARCH)" && chmod +x gf && ./gf install -y && rm ./gf
 ```
 
 If `wget` is not installed:
-- `Ubuntu/Debian:` `apt-get install wget -y`
-- `CentOS/RedHat:` `yum install wget -y`
 
-#### Windows Installation
+- On `Ubuntu/Debian`: `apt-get install wget -y`
+- On `CentOS/RedHat`: `yum install wget -y`
 
-Download the appropriate binary file and run it. If the installation fails, use the Source Code Installation method instead.
+#### `Windows`
 
-### Source Code Installation
+Download the matching binary from `GitHub Releases`, double-click it, and follow the terminal prompts to complete installation. If that fails, use **Method 1: Source Code Installation** above.
 
-For a universal installation method, compile from source using `go install`:
+### Verifying the Installation
 
-```bash
-go install github.com/gogf/gf/cmd/gf/v2@latest
-```
+Run `gf -v`. If you see output similar to the following, the `gf` CLI is installed and ready to use 👍
 
-### Verifying Your Installation
-
-Run `gf -v` to verify the installation. A successful installation will show output similar to this:
-
-```html
+```text
 $ gf -v
-v2.7.4
+v2.10.6
 Welcome to GoFrame!
 Env Detail:
-  Go Version: go1.23.1 darwin/arm64
+  Go Version: go1.26.0 darwin/arm64
   GF Version(go.mod): cannot find go.mod
 CLI Detail:
   Installed At: /Users/john/go/bin/gf
-  Built Go Version: go1.23.1
-  Built GF Version: v2.7.4
+  Built Go Version: go1.26.0
+  Built GF Version: v2.10.6
 Others Detail:
   Docs: https://goframe.org
-  Now : 2024-10-29T13:30:30+08:00
+  Now : 2026-04-15T10:30:00+08:00
 ```
 
-Note: The `Go/GF Version` shows the versions used to build the binary, while `GoFrame Version` indicates the framework version used in your current project (detected from `go.mod`).
+Under `CLI Detail`, `Built Go Version` and `Built GF Version` indicate the `Go` and `GoFrame` versions used to build the `gf` binary itself. Under `Env Detail`, `GF Version(go.mod)` automatically detects the `GoFrame` version declared in the current directory's `go.mod`.
 
 :::info
-Important Note: 🔥 If you're using `zsh`, remember to restart your terminal after installation to resolve any potential `gf` alias conflicts with `git fetch`.
+Common Tip: 🔥 If you are using `zsh`, remember to **restart your terminal** after installation to avoid conflicts with the default `gf` (`git fetch`) alias.
 :::
 
-## Creating a Project
+## Creating a Project Scaffold
+
+Run the following command to create a new project named `demo` using the default single-repo scaffold (`template-single`):
 
 ```bash
 gf init demo -u
 ```
 
-This command creates a project scaffold named `demo`. The `-u` flag updates the project's GoFrame dependencies to their latest versions. GoFrame uses a unique project structure optimized for various development scenarios. For detailed information about the project structure, see: [Project Structure Guide🔥](https://goframe.org/en/docs/design/project-structure).
+This creates a `demo` folder in the current directory, and the `-u` flag automatically updates the project's `GoFrame` dependency to the latest release. `GoFrame` adopts a clean layered directory structure; for detailed explanations of every directory, see [Project Structure Guide](https://goframe.org/en/docs/design/project-structure).
 
-The scaffold provides a versatile structure suitable for web applications, CLI tools, and microservices. By default, it generates an HTTP Web Server template. After understanding the directory structure, feel free to remove any unnecessary directories.
+The generated single-repo scaffold includes a ready-to-run `HTTP Web Server` template with the following layout:
 
-![](https://goframe.org/markdown/4590d75ced1c7976fb64103d7b543758.png)
+```text
+demo/
+├── Makefile                    # Common development & build shortcut targets
+├── README.MD
+├── go.mod                      # Go Module and dependency declarations
+├── go.sum
+├── main.go                     # Application entry point
+├── api/                        # External API definitions (request/response structs & contracts)
+│   └── hello/
+│       ├── hello.go
+│       └── v1/
+│           └── hello.go
+├── hack/                       # Local CLI tool configuration & build scripts
+│   ├── config.yaml
+│   ├── hack-cli.mk
+│   └── hack.mk
+├── internal/                   # Private core application code (not importable externally)
+│   ├── cmd/                    # CLI command bootstrap and server startup
+│   │   └── cmd.go
+│   ├── consts/                 # Project constants
+│   ├── controller/             # API controller implementations
+│   │   └── hello/
+│   ├── dao/                    # Data Access Objects (generated by gf gen dao)
+│   ├── model/                  # Data models (do / entity)
+│   │   ├── do/
+│   │   └── entity/
+│   └── service/                # Business service interface definitions
+├── manifest/                   # Configuration, deployment, Docker, i18n, and protobuf files
+│   ├── config/
+│   │   └── config.yaml
+│   ├── deploy/                 # Kubernetes Kustomize deployment manifests
+│   ├── docker/                 # Dockerfile and image build scripts
+│   ├── i18n/                   # Internationalization resource files
+│   └── protobuf/               # Protobuf schema definitions
+├── resource/                   # Static assets and view templates
+│   ├── public/
+│   └── template/
+└── utility/                    # Shared utility packages
+```
 
-## Running Your Project
+The scaffold directory layout is designed for versatility across web services, CLI tools, and microservices. Once you understand the purpose of each directory, feel free to trim any folders your project does not need.
 
-Start your project with this command:
+### More Initialization Options & Mono-Repo Mode
+
+Beyond the basic `gf init demo -u` command, `gf init` supports an interactive wizard, Mono-Repo (`template-mono`) scaffolding, custom `Go Module` paths, and remote repository templates:
+
+| Flag | Short | Description |
+| --- | --- | --- |
+| `--mono` | `-m` | Initialize a Mono-Repo project (`template-mono`) for multi-service / microservice architectures |
+| `--monoApp` | `-a` | Initialize a new sub-application (`template-mono-app`) inside an existing Mono-Repo |
+| `--update` | `-u` | Automatically upgrade `GoFrame` dependencies to the latest version after initialization |
+| `--module` | `-g` | Specify a custom `Go Module` path in `go.mod` (defaults to the project name) |
+| `--repo` | `-r` | Download a project template from a remote repository URL (supports subdirectories and `@version`) |
+| `--select` | `-s` | Enable interactive version selection when using `-r` |
+| `--interactive` | `-i` | Launch interactive remote template selection (running `gf init` with no arguments also starts an interactive wizard) |
+
+Common examples:
+
+```bash
+# Run with no arguments to enter the interactive wizard (built-in/remote, single/mono, module path, upgrade)
+gf init
+
+# Create a single-repo project with a custom Go Module path
+gf init demo -g "github.com/myorg/demo" -u
+
+# Initialize a Mono-Repo project and add a sub-application
+gf init my-mono -m
+gf init app/my-svc -a
+
+# Initialize from a remote repository or subdirectory, optionally selecting a version interactively
+gf init -r github.com/gogf/examples/httpserver/jwt my-jwt
+gf init -r github.com/gogf/template-single my-project -s
+gf init -i
+```
+
+:::tip Mono-Repo Scaffold & Full CLI Reference
+- If you want to manage multiple `HTTP API` services, backend microservices, and background jobs in a single repository, check out the [Mono-Repo Scaffold](https://goframe.org/en/quick/scaffold-mono) guide for `template-mono` and `template-mono-app`.
+- For all flags and remote template capabilities, see [Project Initialization - init](https://goframe.org/en/docs/cli/init).
+:::
+
+## Running the Project Template
+
+Switch into the project directory and start the server:
 
 ```bash
 cd demo && gf run main.go
 ```
 
-The `gf run` command enables hot-reloading during development. You can also use standard `go run` if preferred.
+`gf run` provides hot-reloading during development (automatically recompiling and restarting on file changes). You can also use standard `go run main.go` if preferred.
 
-You'll see output similar to:
+You will see terminal output similar to the following:
 
 ```text
 $ cd demo && gf run main.go
@@ -121,40 +208,33 @@ build: main.go
 go build -o ./main  main.go
 ./main
 build running pid: 76159
-2022-08-22 12:20:59.058 [INFO] swagger ui is serving at address: http://127.0.0.1:8000/swagger/
-2022-08-22 12:20:59.058 [INFO] openapi specification is serving at address: http://127.0.0.1:8000/api.json
-2022-08-22 12:20:59.059 [INFO] pid[76159]: http server started listening on [:8000]
+2026-04-15 10:35:12.058 [INFO] pid[76159]: http server started listening on [:8000]
+2026-04-15 10:35:12.058 [INFO] {a01c3191691508185404e6627370bd00} swagger ui is serving at address: http://127.0.0.1:8000/swagger/
+2026-04-15 10:35:12.058 [INFO] {a01c3191691508185404e6627370bd00} openapi specification is serving at address: http://127.0.0.1:8000/api.json
 
-  ADDRESS | METHOD |   ROUTE    |                             HANDLER                             |           MIDDLEWARE
-----------|--------|------------|-----------------------------------------------------------------|----------------------------------
-  :8000   | ALL    | /*         | github.com/gogf/gf/v2/net/ghttp.internalMiddlewareServerTracing | GLOBAL MIDDLEWARE
-----------|--------|------------|-----------------------------------------------------------------|----------------------------------
-  :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec           |
-----------|--------|------------|-----------------------------------------------------------------|----------------------------------
-  :8000   | GET    | /hello     | demo/internal/controller.(*cHello).Hello                        | ghttp.MiddlewareHandlerResponse
-----------|--------|------------|-----------------------------------------------------------------|----------------------------------
-  :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI             | HOOK_BEFORE_SERVE
-----------|--------|------------|-----------------------------------------------------------------|----------------------------------
+  ADDRESS | METHOD |   ROUTE    |                        HANDLER                        |           MIDDLEWARE
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+  :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec |
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+  :8000   | GET    | /hello     | demo/internal/controller/hello.(*ControllerV1).Hello  | ghttp.MiddlewareHandlerResponse
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+  :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI   | HOOK_BEFORE_SERVE
+----------|--------|------------|-------------------------------------------------------|----------------------------------
 ```
 
-By default, your application will:
-- Run on port `8000`
-- Enable `OpenAPI` documentation
-- Provide a `Swagger UI` interface
-- Display all route information in the terminal
-- Include a sample `/hello` endpoint
+By default, the server listens on port `8000`, exposes the `OpenAPI` specification (`/api.json`) and `Swagger UI` (`/swagger/`), and dumps the complete registered route table to the terminal. The starter template includes a sample `GET /hello` endpoint.
 
-Try accessing: [http://127.0.0.1:8000/hello](http://127.0.0.1:8000/hello)
+Try accessing the sample endpoint: [http://127.0.0.1:8000/hello](http://127.0.0.1:8000/hello)
 
 ![](https://goframe.org/markdown/b5926140d8b840d44e15996bd019677a.png)
 
-Explore the `API documentation` through `Swagger UI`:
+Explore the `Swagger UI` API documentation page: [http://127.0.0.1:8000/swagger/](http://127.0.0.1:8000/swagger/)
 
 ![](https://goframe.org/markdown/e59aa12576f6d575b2abf0fb8ebbf19d.png)
 
 ## Upgrading the Framework
 
-To update to the latest framework version, run this command in your project's root directory (where `go.mod` is located):
+At any time, you can upgrade both your project's `GoFrame` dependency and the `gf` CLI tool to the latest version by running the following command in the project root directory (where `go.mod` is located):
 
 ```bash
 gf up -a
@@ -162,9 +242,6 @@ gf up -a
 
 ## Chapter Summary
 
-In this chapter, you've learned how to:
-- Install the GoFrame CLI tools
-- Create a new project using the scaffold
-- Run and test your application
+In this chapter, you learned how to install and verify the `GoFrame CLI` tool, initialize single-repo or mono-repo scaffolds with `gf init`, and run your starter application with `gf run`.
 
-Next, we'll explore the project startup process in detail.
+In the next chapter, [Project Initialization](https://goframe.org/en/quick/scaffold-boost), we will walk through the scaffold source code to see how startup and route registration work. If you are building a multi-service repository, you can also jump to [Mono-Repo Scaffold](https://goframe.org/en/quick/scaffold-mono).

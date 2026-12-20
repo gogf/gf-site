@@ -7,20 +7,20 @@ version: "2.10.x(Latest)"
 section: "Project Scaffold"
 category: "Project Scaffold / 接口开发"
 published: "2024-11-24"
-updated: "2024-11-25"
-description: "Define CRUD APIs in the project's api directory, adopting a RESTful style of API design, using HTTP Method to standardize API requests. API definitions use g.Meta to manage metadata information, including route address, request method, and API description. The request parameters and return data structures define detailed parameter validation rules. Starting with version v1 for API version control to maintain future compatibility. APIs flexibly receive parameters to meet the diverse needs of API requests."
-keywords: ["GoFrame", "API Definition", "RESTful", "HTTP Method", "Versioning", "Parameter Validation", "User Management", "Metadata Management", "Data Return", "Golang"]
+updated: "2026-12-18"
+description: "Define CRUD APIs in the project's api directory following RESTful design principles and standard HTTP Methods. Use g.Meta to manage endpoint metadata including route paths, request methods, and summaries, define detailed validation rules on request structs, adopt v1 API versioning for future compatibility, and leverage GoFrame's flexible parameter reception."
+keywords: ["GoFrame", "API definition", "RESTful", "HTTP Method", "versioning", "parameter validation", "user management", "metadata management", "response data", "Golang"]
 ---
 
 # Step3 - Write API Definition
 
-In the `api` directory of the project, we begin defining our `CRUD` APIs.
-- We use the `RESTful` style for API design, fully utilizing the `GET/POST/PUT/DELETE` HTTP Methods. This standardized design results in very elegant APIs.
-- Similarly, we start with version `v1`. Using version numbers is a good development habit, which helps in maintaining compatibility in future APIs.
+In the project's `api` directory, let's start defining our `CRUD` endpoints.
+- We design our APIs in a `RESTful` style, making full use of `GET/POST/PUT/DELETE` `HTTP` methods—standardized endpoints designed this way are clean and elegant.
+- Likewise, we start with version `v1` by default. Using version numbers is a good development practice that makes maintaining backward compatibility much easier in the future.
 
 ![user api definition](https://goframe.org/en/assets/images/QQ_1732094808338-5f9ffafa066a9807c0f608bb42264581.png)
 
-## `Create`
+## Create API
 ```go title="api/user/v1/user.go"
 type CreateReq struct {
     g.Meta `path:"/user" method:"post" tags:"User" summary:"Create user"`
@@ -31,21 +31,21 @@ type CreateRes struct {
     Id int64 `json:"id" dc:"user id"`
 }
 ```
-Brief Introduction:
-- In API definitions, `g.Meta` is used to manage API metadata information, which are defined as tags on the `g.Meta` property. These metadata include `path` (route address), `method` (request method), `tags` (API group for generating API documentation), and `summary` (API description). These metadata are part of `OpenAPIv3`, which we won't go into detail here. For those interested, refer to the chapter: [API Document - OpenAPIv3](https://goframe.org/en/docs/web/api-document-openapiv3).
-- The `Name` and `Age` attributes here are the parameter definitions for our API. The `dc` tag is a shorthand for `description`, indicating the meaning of the parameter; the `v` tag is a shorthand for `valid`, indicating the validation rules for the parameter. We use three built-in validation rules here:
+Brief overview:
+- In API definitions, `g.Meta` is used to manage endpoint metadata via struct tags on the embedded `g.Meta` field. The metadata here includes `path` (route path), `method` (request method), `tags` (API grouping for generated documentation), and `summary` (API summary). These fields come from the `OpenAPIv3` specification; we won't go into full detail here, so just understand their basic purpose. For more details, refer to [API Documentation - OpenAPIv3](https://goframe.org/en/docs/web/api-document-openapiv3).
+- The `Name` and `Age` fields define the input parameters for our endpoint. The `dc` tag is short for `description`, describing what the parameter means; the `v` tag is short for `valid`, defining the parameter's validation rules. Here we use `3` built-in validation rules:
   - `required`: The parameter is mandatory.
-  - `length`: Validates the parameter's length.
-  - `between`: Validates the parameter's range.
-  Learn about these here, and refer to the section [Data Validation - Rules](https://goframe.org/en/docs/core/gvalid-rules) for more validation rules.
-- The request parameter structure `CreateReq` does not specify parameter reception methods because the `GoFrame` framework supports very flexible parameter reception methods, automatically recognizing `Query String/Form/Json/Xml` submission methods and mapping the submitted parameters to the request parameter receiving objects.
-- Only the return parameter structures have `json` tags because the returned data usually needs to be converted to `json` format for use by the frontend, and parameter naming in `snake` style is more in line with frontend naming conventions.
+  - `length`: Validates the parameter's string length.
+  - `between`: Validates the parameter's numeric range.
+  - You only need a high-level understanding here; for all available validation rules, see [Data Validation - Rules](https://goframe.org/en/docs/core/gvalid-rules).
+- In the request struct `CreateReq`, we do not specify how parameters are submitted because `GoFrame` supports flexible parameter reception—it automatically detects `Query String/Form/Json/Xml` formats and maps submitted inputs onto the request struct.
+- Only the response struct includes `json` tags because returned data is typically serialized to `json` for frontend consumption, where `snake_case` field names better match frontend conventions.
 
 :::tip
-In a `RESTful` style API design, we typically use `POST` from the `HTTP Method` to denote write operations and `PUT` to denote update operations.
+In `RESTful` API design, we typically use the `POST` `HTTP Method` for creation/write operations and `PUT` for update operations.
 :::
 
-## `Delete`
+## Delete API
 
 ```go title="api/user/v1/user.go"
 type DeleteReq struct {
@@ -55,11 +55,11 @@ type DeleteReq struct {
 type DeleteRes struct{}
 ```
 
-The route tag `path` uses `/user/{id}`, where `{id}` indicates a field-matching route, passed through the `URL Path`, with the parameter name `id`. As seen, we define an `Id` parameter in the request parameter object, and the `id` parameter from the route will **map directly without case sensitivity** to this `Id`.
+Here, the `path` route tag uses `/user/{id}`, where `{id}` represents a field-matching path parameter passed through the `URL Path` with the parameter name `id`. Notice that we defined an `Id` field in the request struct—the `id` parameter matched from the route is mapped directly onto `Id` **case-insensitively**.
 
-For example: In the route `/user/1`, the `id` parameter value is `1`; in the route `/user/100`, the `id` parameter value is `100`.
+For example, in `/user/1`, the value of `id` is `1`; in `/user/100`, the value of `id` is `100`.
 
-## `Update`
+## Update API
 
 ```go title="api/user/v1/user.go"
 // Status marks user status.
@@ -81,11 +81,11 @@ type UpdateRes struct{}
 ```
 
 Here:
-- We define a user status type `Status`, using the conventional `enums` definition style in `Golang`. Just for understanding here.
-- The validation for the `Status` parameter uses the `in:0,1` rule, which checks that the passed `Status` value must be one of the two constants we defined, `StatusOK/StatusDisabled`, i.e., `0/1`.
-- The API parameters use pointers to avoid default type values affecting our update API. For example, if `Status` is not defined as a pointer, it will be affected by the default value `0`. During processing logic, it's hard to determine whether the caller has passed the parameter and whether to actually change the value to `0`. By using pointers, when users don't pass the parameter, its default value is `nil`, making it easy to judge in processing logic.
+- We define a user status type `Status` using the idiomatic `Golang` convention for `enums`. Just familiarize yourself with the pattern here.
+- Validation for `Status` uses the `in:0,1` rule, which verifies that any provided `Status` value must match one of our two defined constants: `StatusOK/StatusDisabled` (`0/1`).
+- Optional update fields use pointer types to prevent zero values from interfering with partial updates. For instance, if `Status` were not a pointer, its zero value would be `0`, making it difficult for business logic to tell whether the caller explicitly wanted to update the status to `0` or simply omitted the field. With a pointer, an omitted parameter defaults to `nil`, making it straightforward to handle in business logic.
 
-## `GetOne` 
+## Query API (Single)
 
 ```go title="api/user/v1/user.go"
 type GetOneReq struct {
@@ -97,26 +97,26 @@ type GetOneRes struct {
 }
 ```
 
-Here, the return result uses the `*entity.User` structure, which was generated by the `make dao` command earlier. This data structure corresponds to the database table fields one-to-one.
+Here, the response uses the `*entity.User` struct—the `entity` generated earlier by `make dao`—whose fields correspond one-to-one with the database table columns.
 
-## `GetList` 
+## Query API (List)
 
 ```go title="api/user/v1/user.go"
 type GetListReq struct {
     g.Meta `path:"/user" method:"get" tags:"User" summary:"Get users"`
     Age    *uint   `v:"between:18,200" dc:"user age"`
-    Status *Status `v:"in:0,1" dc:"user age"`
+    Status *Status `v:"in:0,1" dc:"user status"`
 }
 type GetListRes struct {
     List []*entity.User `json:"list" dc:"user list"`
 }
 ```
-This API can query by `Age` and `Status`, returning multiple records `List []*entity.User`.
+This endpoint queries users filtered by `Age` and `Status` and returns multiple records via `List []*entity.User`.
 
 ## Learning Summary
 
-Sample code for this chapter: https://github.com/gogf/quick-demo/blob/main/api/user/v1/user.go
+Example source code for this chapter: https://github.com/gogf/quick-demo/blob/main/api/user/v1/user.go
 
-As shown, defining `api` APIs in the `GoFrame` framework's scaffolding project is quite elegant, with support for automatic data validation, metadata injection, flexible route configuration, and other practical features. This method of API definition allows for the automatic generation of API documentation, where the code serves as documentation, ensuring consistency between code and documentation.
+As you can see, defining `api` endpoints in a `GoFrame` scaffolded project is remarkably elegant, with built-in support for automatic data validation, metadata injection, flexible route configuration, and more. This style of API definition enables automatic API documentation generation—treating code as documentation and keeping code and docs consistently in sync.
 
-Moreover, this is not the full charm of `GoFrame`, just a single petal on the rose. Next, we will use scaffold tools to automatically generate the corresponding `controller` control code for us.
+And this isn't even all of `GoFrame`'s charm—just a single petal on the rose. In the next step, we will use the scaffolding CLI tool to automatically generate the corresponding `controller` code for us.

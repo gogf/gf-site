@@ -7,30 +7,39 @@ version: "2.10.x(Latest)"
 section: "Web Server"
 category: "Web Server / Pagination"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Use the gpage of the GoFrame framework for pagination management and realize dynamic page rendering by replacing page number content with built-in variables through the custom URL template function. The article provides detailed code examples demonstrating how to achieve personalized pagination URL configuration by setting the UrlTemplate property, offering developers a flexible and efficient solution."
-keywords: ["GoFrame", "GoFrame framework", "gpage", "pagination management", "URL template", "custom URL", "built-in variables", "page rendering", "code examples", "template replacement"]
+updated: "2026-12-18"
+description: "Guide to configuring custom pagination URL templates in GoFrame's util/gpage module via the UrlTemplate property and the built-in page placeholder variable, with a complete runnable example. Note that util/gpage and ghttp.Request.GetPage have been marked Deprecated since v2.10.0 and are scheduled for removal in v3.0."
+keywords: ["GoFrame", "GoFrame framework", "gpage", "util/gpage", "pagination management", "URL template", "UrlTemplate", "custom URL", "built-in variable", "Request.GetPage", "ghttp", "gview", "page rendering", "code example", "template replacement", "Deprecated"]
 ---
 
 # Pagination - URL Template
 
-`gpage` supports custom `URL` templates, where the `{.page}` built-in variable can be used to replace the content of the page number. Let's look at a simple example:
+:::warning Deprecation Notice
+Starting from `v2.10.0`, the `util/gpage` package and the `ghttp.Request.GetPage` method are marked as **Deprecated** and are scheduled to be removed in `v3.0`.
+
+**Recommended Alternatives:**
+1. **Use ORM pagination**: GoFrame's `gdb` ORM component provides comprehensive pagination support (such as `Page`, `Limit`, `Offset`, and `ScanAndCount`).
+2. **Custom pagination logic**: Implement pagination in the business layer according to your requirements and render pagination with a modern frontend `UI` component library.
+3. **Structured API pagination**: Return standard pagination data structures (total count, current page, page size, and item list) from backend APIs and let the frontend framework handle pagination display.
+:::
+
+`gpage` supports custom `URL` templates, where the built-in `{.page}` variable is replaced with the page number. Let's look at a simple example:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
-    "github.com/gogf/gf/v2/os/gview"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/os/gview"
 )
 
 func main() {
-    s := g.Server()
-    s.BindHandler("/page/template/{page}.html", func(r *ghttp.Request) {
-        page := r.GetPage(100, 10)
-        page.UrlTemplate = "/order/list/{.page}.html"
-        buffer, _ := gview.ParseContent(`
+	s := g.Server()
+	s.BindHandler("/page/template/{page}.html", func(r *ghttp.Request) {
+		page := r.GetPage(100, 10)
+		page.UrlTemplate = "/order/list/{.page}.html"
+		buffer, _ := gview.ParseContent(r.Context(), `
         <html>
             <head>
                 <style>
@@ -46,18 +55,18 @@ func main() {
             </body>
         </html>
         `, g.Map{
-            "page1": page.GetContent(1),
-            "page2": page.GetContent(2),
-            "page3": page.GetContent(3),
-            "page4": page.GetContent(4),
-        })
-        r.Response.Write(buffer)
-    })
-    s.SetPort(8199)
-    s.Run()
+			"page1": page.GetContent(1),
+			"page2": page.GetContent(2),
+			"page3": page.GetContent(3),
+			"page4": page.GetContent(4),
+		})
+		r.Response.Write(buffer)
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-In the code, we can set the `URL` template using the `UrlTemplate` property. After executing, the result is as follows:
+In the code above, we set the custom `URL` template via the `UrlTemplate` property. After execution, the result is as follows:
 
 ![](https://goframe.org/markdown/a67f2f6285ed959812f70fd066e7453a.png)

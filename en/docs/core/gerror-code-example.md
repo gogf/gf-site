@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Error Handling / 错误处理-错误码特性"
 published: "2024-11-24"
-updated: "2024-12-17"
-description: "In the GoFrame framework, the NewCode and WrapCode methods are used for error handling, allowing the creation and wrapping of error objects with custom error codes and stack information. This document provides example code based on the GoFrame framework to help developers better understand the application of error codes in programs."
-keywords: ["GoFrame", "GoFrame Framework", "Error Handling", "Error Code", "Stack Information", "NewCode", "WrapCode", "error", "gerror", "gcode"]
+updated: "2026-12-18"
+description: "Comprehensive guide to creating and manipulating error objects with error codes in GoFrame gerror, covering NewCode/NewCodef, WrapCode/WrapCodef, NewCodeSkip/WrapCodeSkip for skipping caller stack frames, Code/HasCode for traversing error chains, (*Error).SetCode for dynamically updating codes, and the gerror.ICode extension interface for custom error types."
+keywords: ["GoFrame", "GoFrame Framework", "Error Handling", "Error Code", "Stack Information", "NewCode", "NewCodef", "NewCodeSkip", "WrapCode", "WrapCodef", "WrapCodeSkip", "HasCode", "SetCode", "ICode", "error", "gerror", "gcode"]
 ---
 
 # Error Code - Example
@@ -18,15 +18,15 @@ keywords: ["GoFrame", "GoFrame Framework", "Error Handling", "Error Code", "Stac
 
 ### `NewCode/NewCodef`
 
-- Description: It functions the same as the `New/Newf` method, used to create an `error` object with custom error information, includes stack information, and adds an error code object as input.
+- Description: Functions the same as `New/Newf`, creating an `error` object with an error code and stack trace. In `NewCode`, `text` is a variadic parameter joined with `", "` when multiple strings are provided; if `text` is omitted, `err.Error()` automatically falls back to `code.Message()`.
 - Format:
 
     ```go
     // NewCode creates and returns an error that has error code and given text.
-    NewCode(code gcode.Code, text ...string) error
+    func NewCode(code gcode.Code, text ...string) error
 
     // NewCodef returns an error that has error code and formats as the given format and args.
-    NewCodef(code gcode.Code, format string, args ...interface{}) error
+    func NewCodef(code gcode.Code, format string, args ...any) error
     ```
 
 - Examples:
@@ -55,17 +55,17 @@ keywords: ["GoFrame", "GoFrame Framework", "Error Handling", "Error Code", "Stac
 
 ### `WrapCode/WrapCodef`
 
-- Description: It functions the same as the `Wrap/Wrapf` methods, used to wrap other `error` objects, constructing multi-level error information that includes stack information, and adds an input parameter for error codes.
+- Description: Functions the same as `Wrap/Wrapf`, wrapping another `error` object into a multi-level error chain with stack information while attaching the specified `gcode.Code`. Returns `nil` if the given `err` is `nil`.
 - Format:
 
     ```go
     // WrapCode wraps error with code and text.
     // It returns nil if given err is nil.
-    WrapCode(code gcode.Code, err error, text ...string) error
+    func WrapCode(code gcode.Code, err error, text ...string) error
 
     // WrapCodef wraps error with code and format specifier.
     // It returns nil if given `err` is nil.
-    WrapCodef(code gcode.Code, err error, format string, args ...interface{}) error
+    func WrapCodef(code gcode.Code, err error, format string, args ...any) error
     ```
 
 - Examples:
@@ -96,22 +96,22 @@ keywords: ["GoFrame", "GoFrame Framework", "Error Handling", "Error Code", "Stac
 
 ### `NewCodeSkip/NewCodeSkipf`
 
-- Description: It functions the same as `NewCode/NewCodef`, used to create an `error` object with an error code but ignores part of the stack information (ignoring upwards from the current method call position).
+- Description: Functions the same as `NewCode/NewCodef`, creating an `error` object with an error code while skipping `skip` caller stack frames upward from the current call site. Useful when building helper functions that construct errors without polluting the stack trace with wrapper helpers.
 - Format:
 
     ```go
     // NewCodeSkip creates and returns an error which has error code and is formatted from given text.
     // The parameter `skip` specifies the stack callers skipped amount.
-    func NewCodeSkip(code, skip int, text string) error
+    func NewCodeSkip(code gcode.Code, skip int, text ...string) error
 
     // NewCodeSkipf returns an error that has error code and formats as the given format and args.
     // The parameter `skip` specifies the stack callers skipped amount.
-    func NewCodeSkipf(code, skip int, format string, args ...interface{}) error
+    func NewCodeSkipf(code gcode.Code, skip int, format string, args ...any) error
     ```
 
 ### `WrapCodeSkip/WrapCodeSkipf`
 
-- Description: It functions the same as `WrapCodeSkip/WrapCodeSkipf`, used to wrap an `error` object with an error code but ignores part of the stack information (ignoring upwards from the current method call position).
+- Description: Functions the same as `WrapCode/WrapCodef`, wrapping an `error` object with an error code while skipping `skip` caller stack frames upward from the current call site. Returns `nil` if the given `err` is `nil`.
 - Format:
 
     ```go
@@ -123,14 +123,14 @@ keywords: ["GoFrame", "GoFrame Framework", "Error Handling", "Error Code", "Stac
     // WrapCodeSkipf wraps error with code and text that is formatted with given format and args.
     // It returns nil if given err is nil.
     // The parameter `skip` specifies the stack callers skipped amount.
-    func WrapCodeSkipf(code gcode.Code, skip int, err error, format string, args ...interface{}) error
+    func WrapCodeSkipf(code gcode.Code, skip int, err error, format string, args ...any) error
     ```
 
 ## `Code`
 
-- Description: Retrieve the error code from the error object. This method will recursively retrieve it. If the current error object does not have an error code, it will trace back to find the error code of its preceding error object, and so on. When the given `error` does not carry error code information, this method returns the predefined error code `gcode.CodeNil`.
+- Description: Retrieves the error code from an error object. Returns `gcode.CodeNil` if `err == nil`. If `err` implements `gerror.ICode`, it returns `e.Code()` (for `*gerror.Error`, if the current level's code is `gcode.CodeNil`, it recursively checks wrapped lower-level errors); if `err` does not implement `ICode` but implements `gerror.IUnwrap`, it recursively calls `Code(e.Unwrap())`. If no error in the chain carries an error code, `gcode.CodeNil` is returned.
 - Format:
-  
+
     ```go
     // Code returns the error code of `current error`.
     // It returns `CodeNil` if it has no error code neither it does not implement interface Code.
@@ -138,7 +138,7 @@ keywords: ["GoFrame", "GoFrame Framework", "Error Handling", "Error Code", "Stac
     ```
 
 - Examples:
-  
+
     ```go
     func ExampleCode() {
         err1 := gerror.NewCode(gcode.CodeInternalError, "permission denied")
@@ -154,16 +154,16 @@ keywords: ["GoFrame", "GoFrame Framework", "Error Handling", "Error Code", "Stac
 
 ## `HasCode`
 
-- Description: This method checks whether the given error object contains the specified error code. Similar to the `Code` method, it will also trace back to find the error code of the preceding errors.
+- Description: Checks whether the given error object contains the specified error code. Similar to `Code`, it traverses the error chain via `IUnwrap` to inspect lower-level errors.
 - Format:
-  
+
     ```go
     // HasCode checks and reports whether `err` has `code` in its chaining errors.
     func HasCode(err error, code gcode.Code) bool
     ```
 
 - Examples:
-  
+
     ```go
     func ExampleHasCode() {
         err1 := gerror.NewCode(gcode.CodeInternalError, "permission denied")
@@ -176,3 +176,58 @@ keywords: ["GoFrame", "GoFrame Framework", "Error Handling", "Error Code", "Stac
         // true
     }
     ```
+
+## `(*Error).SetCode`
+
+- Description: `*gerror.Error` provides `SetCode` to dynamically update or assign its internal `gcode.Code` after creation (a call on a `nil` receiver is safely ignored).
+- Format:
+
+    ```go
+    // SetCode updates the internal code with given code.
+    func (err *Error) SetCode(code gcode.Code)
+    ```
+
+- Example:
+
+    ```go
+    package main
+
+    import (
+        "fmt"
+
+        "github.com/gogf/gf/v2/errors/gcode"
+        "github.com/gogf/gf/v2/errors/gerror"
+    )
+
+    func main() {
+        err := gerror.New("invalid user id")
+        fmt.Println("Before:", gerror.Code(err))
+
+        var e *gerror.Error
+        if gerror.As(err, &e) {
+            e.SetCode(gcode.CodeInvalidParameter)
+        }
+        fmt.Println("After:", gerror.Code(err))
+    }
+    ```
+
+    Execution output example:
+
+    ```text
+    Before: -1
+    After: 53:Invalid Parameter
+    ```
+
+## Custom Error Code Interface `ICode`
+
+`gerror.Code` and `gerror.HasCode` are designed around interfaces rather than tightly coupling to `*gerror.Error`. The `gerror` package exports the `ICode` interface (source: `errors/gerror/gerror.go`):
+
+```go
+// ICode is the interface for Code feature.
+type ICode interface {
+    error
+    Code() gcode.Code
+}
+```
+
+Any custom error struct that implements `Code() gcode.Code` seamlessly integrates with `gerror.Code`, `gerror.HasCode`, and framework middleware such as `ghttp` response handlers. For all extension interfaces in `gerror`, see [Error Handling - Interface Design](https://goframe.org/en/docs/core/gerror-interface).

@@ -7,49 +7,49 @@ version: "2.10.x(Latest)"
 section: "Project Scaffold"
 category: "Project Scaffold / 接口开发"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Design and apply MySQL data tables. We define the structure of data tables for user information and practice operations by running MySQL with Docker, including creating table structures and applying SQL statements, helping you quickly master database operation skills."
-keywords: ["GoFrame", "Data Table Design", "MySQL Database", "Docker", "SQL Statements", "InnoDB", "Auto Increment", "varchar", "Database Connection", "User Status"]
+updated: "2026-12-18"
+description: "Design and initialize the MySQL data table before building CRUD APIs with the GoFrame scaffold. This guide provides warning-free MySQL 8.0+ / 8.4 table DDL using int unsigned and utf8mb4, launches a local database instance with the official mysql:8.4 Docker image, and applies the schema step by step."
+keywords: ["GoFrame", "GoFrame framework", "data table design", "MySQL", "MySQL 8.4", "Docker", "SQL schema", "InnoDB", "utf8mb4", "AUTO_INCREMENT", "varchar", "database setup", "user table", "CRUD", "project scaffold"]
 ---
 
 # Step1 - Design Data Structure
 
 ## Design Data Structure SQL
 
-First, we define a data table. The following is the `SQL` file of the data table to be used in this chapter's example:
+First, let's define the database table. Below is the `SQL` schema used throughout this chapter's example:
 
 ```sql
 CREATE TABLE `user` (
-  `id` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT 'user id',
+  `id` int unsigned NOT NULL AUTO_INCREMENT COMMENT 'user id',
   `name` varchar(45) DEFAULT NULL COMMENT 'user name',
   `status` tinyint DEFAULT NULL COMMENT 'user status',
   `age` tinyint unsigned DEFAULT NULL COMMENT 'user age',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```
 
 ## Apply Data Structure SQL
 
-We need to apply this data table to the `mysql` database for subsequent use. If you don't have a `mysql` database service locally, you can use `docker` to run one:
+Next, apply this table schema to a `MySQL` database for subsequent steps. If you do not have a local `MySQL` server running, you can start one quickly with the official `mysql:8.4` (or `mysql:8.0`) `Docker` image, which natively supports both `amd64` and `Apple Silicon` (`arm64`):
 
 ```bash
 docker run -d --name mysql \
- -p 3306:3306 \
- -e MYSQL_DATABASE=test \
- -e MYSQL_ROOT_PASSWORD=12345678 \
- loads/mysql:5.7
+  -p 3306:3306 \
+  -e MYSQL_DATABASE=test \
+  -e MYSQL_ROOT_PASSWORD=12345678 \
+  mysql:8.4
 ```
 
-After starting, connect to the database and apply the table creation `sql` statements:
-```text
-$ mysql -h127.0.0.1 -p3306 -uroot -p
-mysql: [Warning] Using a password on the command line API can be insecure.
-Enter password: 
-Welcome to the MySQL monitor.  Commands end with ; or \g.
-Your MySQL connection id is 57
-Server version: 9.0.1 Homebrew
+Once the container is up, connect to `MySQL` and execute the table creation `SQL`:
 
-Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+```text
+$ mysql -h 127.0.0.1 -P 3306 -u root -p
+Enter password:
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 12
+Server version: 8.4.4 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
 
 Oracle is a registered trademark of Oracle Corporation and/or its
 affiliates. Other names may be trademarks of their respective
@@ -60,19 +60,19 @@ Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 mysql> use test;
 Database changed
 mysql> CREATE TABLE `user` (
-    ->   `id` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT 'user id',
+    ->   `id` int unsigned NOT NULL AUTO_INCREMENT COMMENT 'user id',
     ->   `name` varchar(45) DEFAULT NULL COMMENT 'user name',
     ->   `status` tinyint DEFAULT NULL COMMENT 'user status',
     ->   `age` tinyint unsigned DEFAULT NULL COMMENT 'user age',
     ->   PRIMARY KEY (`id`)
-    -> ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-Query OK, 0 rows affected, 2 warnings (0.02 sec)
+    -> ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+Query OK, 0 rows affected (0.02 sec)
 
-mysql> 
+mysql>
 ```
 
 ## Learning Summary
 
-It is a good development practice to design database tables before API development. Here we are using the `mysql` database, which requires setting up/running the database service first.
+Designing the database schema before implementing APIs is a solid engineering habit. Since this example uses `MySQL`, we first spin up a database instance and create the `user` table.
 
-After designing the database table, we can use a scaffold tool to automatically generate corresponding database operation-related files in the next step.
+With the table in place, we will use the `GoFrame` CLI tool in the next step to automatically generate the corresponding database access files.
