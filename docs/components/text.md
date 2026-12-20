@@ -16,5 +16,5 @@ keywords: ["文本处理", "GoFrame", "GoFrame框架", "组件", "编程", "开�
 
 ## 目录导航
 
-- [字符串处理-gstr](https://goframe.org/docs/components/text-gstr.md)：gstr提供了强大便捷的文本处理组件，包含字符串判断、大小写转换、字符串比较、切分组合、命名转换等多种功能，相较于Golang标准库更加全面丰富。
+- [字符串处理-gstr](https://goframe.org/docs/components/text-gstr.md)：GoFrame框架text/gstr字符串处理组件完整方法参考，提供比Go标准库更丰富的字符串操作函数，涵盖常量NotFoundIndex、判断与长度、大小写与命名风格转换（CaseConvert/CaseTypeMatch）、切分组合与…
 - **[正则表达式-gregex](https://goframe.org/docs/components/text-gregex.md)** (3 篇)：GoFrame框架中gregex库的基本功能和用法。gregex是对标准库regexp的封装，提供了简化的正则表达式使用方式，并通过解析缓存设计优化了执行效率，使得正则操作更加高效便捷。

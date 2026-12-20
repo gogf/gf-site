@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "框架设计"
 category: "框架设计 / 工程开发设计 / DAO封装设计"
 published: "2024-10-21"
-updated: "2026-01-30"
-description: "在GoFrame框架中使用DAO设计的优点，以及现有ORM组件使用中的痛点和解决方案。通过DAO设计，极大地提高了开发和维护效率，降低了代码的耦合度，还增加了可观测性支持。文章详细描述了如何克服使用ORM时的常见问题，如字段映射、硬编码和数据结构不一致等。此外，改进方案设计还包括对DAO对象的封装和SQL日志功能的支持。"
-keywords: ["DAO", "GoFrame", "数据访问对象", "ORM", "GRPC", "数据库优化", "代码封装", "自动映射", "SQL日志", "代码生成"]
+updated: "2026-12-18"
+description: "介绍在GoFrame框架中使用DAO设计的优点，以及现有ORM组件使用中的痛点与工程化解决方案。通过DAO对象封装、自动字段映射与过滤、Columns方法消除字符串硬编码、OpenTelemetry可观测性支持与模型解耦设计，大幅提升数据库开发维护效率并降低耦合与线上风险。"
+keywords: ["DAO", "GoFrame", "GoFrame框架", "数据访问对象", "ORM", "GRPC", "数据库优化", "代码封装", "自动映射", "SQL日志", "代码生成", "Columns", "OpenTelemetry", "可观测性", "模型解耦"]
 ---
 
 # DAO-组件痛点及改进
@@ -138,6 +138,87 @@ keywords: ["DAO", "GoFrame", "数据访问对象", "ORM", "GRPC", "数据库优�
 
 11、等等。
 
-![](https://goframe.org/markdown/90537635dc3b5623060fa9edfc49948a.png)
+采用 `DAO` 设计改进后的 `GoFrame v2` 代码示例如下：
 
-采用 `DAO` 设计改进后的代码示例
+首先在 `internal/model` 中定义业务层的输入输出模型（无需为 `ORM` 编写冗余的字段映射标签，并与外部 `api` 层的 `Req/Res` 定义解耦）：
+
+```go
+package model
+
+// DoctorGetInfoInput 查询医生信息的业务输入模型
+type DoctorGetInfoInput struct {
+	UserId uint64
+}
+
+// DoctorInfo 医生信息
+type DoctorInfo struct {
+	UserId       uint64
+	DepartmentId uint64
+	Title        string
+	Hospital     string
+}
+
+// UserInfo 用户基础信息
+type UserInfo struct {
+	Id       uint64
+	Nickname string
+	Avatar   string
+	Phone    string
+}
+
+// DoctorGetInfoOutput 查询医生信息的业务输出模型
+type DoctorGetInfoOutput struct {
+	DoctorInfo *DoctorInfo
+	UserInfo   *UserInfo
+}
+```
+
+随后在 `internal/logic/doctor` 业务逻辑层中通过 `DAO` 对象执行数据查询：
+
+```go
+package doctor
+
+import (
+	"context"
+
+	"your-project/internal/dao"
+	"your-project/internal/model"
+)
+
+type sDoctor struct{}
+
+// GetInfo 查询医生及关联的用户基础信息
+func (s *sDoctor) GetInfo(ctx context.Context, in model.DoctorGetInfoInput) (out *model.DoctorGetInfoOutput, err error) {
+	// 内部子对象 DoctorInfo / UserInfo 无需预初始化
+	out = &model.DoctorGetInfoOutput{}
+
+	// 查询医生信息：
+	// 1. dao.DoctorUser 为 DAO 数据访问对象封装
+	// 2. Ctx(ctx) 传递上下文，内置支持 OpenTelemetry 链路跟踪
+	// 3. Fields(out.DoctorInfo) 根据目标结构体自动识别并过滤查询字段，避免 SELECT *
+	// 4. dao.DoctorUser.Columns().UserId 通过方法获取字段名，避免字符串硬编码
+	// 5. Scan(&out.DoctorInfo) 仅在查到数据时才自动初始化对象，否则保持为 nil
+	err = dao.DoctorUser.Ctx(ctx).
+		Fields(out.DoctorInfo).
+		Where(dao.DoctorUser.Columns().UserId, in.UserId).
+		Scan(&out.DoctorInfo)
+	if err != nil {
+		return nil, err
+	}
+
+	// 查询基础用户信息
+	err = dao.User.Ctx(ctx).
+		Fields(out.UserInfo).
+		Where(dao.User.Columns().Id, in.UserId).
+		Scan(&out.UserInfo)
+	if err != nil {
+		return nil, err
+	}
+
+	return out, nil
+}
+```
+
+:::tip
+在 `GoFrame v2` 中，由 `gf gen dao` 自动生成的 `DAO` 对象通过 `Columns()` 方法返回字段名结构体（例如 `dao.User.Columns().Id`）；同时，业务逻辑层（`logic`/`service`）推荐使用 `model.XxxInput` / `model.XxxOutput` 作为方法入参和出参，由上层 `controller` 负责与外部 `api` 层的 `Req`/`Res` 进行转换，从而实现业务复用与层级解耦。
+:::

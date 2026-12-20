@@ -4,7 +4,7 @@
 > 站点主页: https://goframe.org
 > 全站索引: https://goframe.org/llms.txt
 > 文档版本: 2.10.x(Latest)
-> 包含文档数: 23
+> 包含文档数: 26
 
 ================================================================================
 TITLE: GoFrame Skills
@@ -12,47 +12,50 @@ URL: https://goframe.org/ai/goframe-skills
 MARKDOWN: https://goframe.org/ai/goframe-skills.md
 CATEGORY: AI 辅助开发 / vibe-coding
 PUBLISHED: 2026-02-28
-UPDATED: 2026-02-28
-KEYWORDS: GoFrame, Skills, AI编程, AI编辑器, 代码生成, 代码优化, 问题解答, Claude Code, Cursor, GitHub Copilot, Windsurf, Cline, Continue, OpenCode, Codex, agent-skills, npx skills, 安装, 更新, 最佳实践
+UPDATED: 2026-12-18
+KEYWORDS: GoFrame, GoFrame Skills, goframe-v2, Skills, AI编程, AI编辑器, gf agents, AGENTS.md, 代码生成, 代码优化, Claude Code, Cursor, GitHub Copilot, Windsurf, Antigravity, Codex, Gemini CLI, agent-skills, npx skills, 最佳实践
 ================================================================================
 
-## 关于GoFrame Skills
+## 关于 GoFrame Skills
 
-`GoFrame Skills` 是专为`GoFrame`框架量身定制的`AI`技能集，旨在让`AI`编辑器深度理解`GoFrame`的开发规范与最佳实践，从而生成高质量、生产就绪的代码。它提供：
+`GoFrame Skills`（技能标识名：`goframe-v2`）是专为 `GoFrame v2` 框架量身定制的 `AI` 技能集，旨在让 `AI` 编辑器深度理解 `GoFrame` 的开发规范与最佳实践，从而生成高质量、生产就绪的代码。它提供：
 
-- **完整的文档覆盖**：涵盖命令行管理、配置管理、日志组件、错误处理、数据校验、类型转换、缓存管理、模板引擎、数据库`ORM`、`I18N`国际化等核心组件的设计介绍、使用说明、最佳实践和注意事项。
-- **丰富的实战示例**：包含`HTTP`服务、`gRPC`微服务、服务注册发现、配置中心集成、可观测性、`JWT`认证、文件上传、限流、反向代理等多种项目类型的完整代码示例。
-- **`AI`驱动开发**：赋能`AI`深度理解`GoFrame`约定与最佳实践，生成符合框架规范的高质量代码。
+- **完整的文档覆盖**：涵盖命令行管理、配置管理、日志组件、错误处理、数据校验、类型转换、缓存管理、模板引擎、数据库 `ORM`、`I18N` 国际化等核心组件的设计介绍、使用说明、最佳实践和注意事项。
+- **丰富的实战示例**：包含 `HTTP` 服务、`gRPC` 微服务、服务注册发现、配置中心集成、可观测性、`JWT` 认证、文件上传、限流、反向代理等多种项目类型的完整代码示例。
+- **`AI` 驱动开发**：赋能 `AI` 深度理解 `GoFrame` 约定与最佳实践（如 `gf init` 工程分层、`DO` 数据库操作规范、自动软删除与时间维护等），生成符合框架规范的高质量代码。
 
 :::info 提示
-目前`GoFrame Skills`处于`Beta`阶段，欢迎通过 [Issues](https://github.com/gogf/skills/issues) 和 [Pull Requests](https://github.com/gogf/skills/pulls) 参与贡献。
+- 技能包在 `SKILL.md` 中的规范标识名为 **`goframe-v2`**（`name: goframe-v2`）。安装完成后，可以在编辑器的已安装技能列表中确认是否存在 `goframe-v2`，或在支持技能斜杠命令的编辑器中直接输入 `/goframe-v2` 显式调用。
+- 目前 `GoFrame Skills` 处于 `Beta` 阶段，欢迎通过 [Issues](https://github.com/gogf/skills/issues) 和 [Pull Requests](https://github.com/gogf/skills/pulls) 参与贡献。
 :::
 
 ## 支持的 AI 编辑器
 
-`GoFrame Skills` 基于开放的 [Agent Skills](https://agentskills.io/) 规范构建，支持市面上所有主流的`AI`编辑器。以下是部分已支持的编辑器：
+`GoFrame Skills` 基于开放的 [Agent Skills](https://agentskills.io/) 规范构建，支持市面上主流的 `AI` 编辑器与命令行编码助手。以下是部分已支持的工具：
 
-| 编辑器 | 编辑器 | 编辑器 | 编辑器 |
+| 编辑器 / 工具 | 编辑器 / 工具 | 编辑器 / 工具 | 编辑器 / 工具 |
 |---|---|---|---|
 | `Claude Code` | `Cursor` | `GitHub Copilot` | `Windsurf` |
-| `Cline` | `Continue` | `Roo Code` | `OpenCode` |
-| `Codex` | `Gemini CLI` | `Augment` | `Trae` |
+| `Antigravity` | `Codex` | `Gemini CLI` | `OpenCode` |
+| `Cline` | `Continue` | `Roo Code` | `Augment` |
+| `Trae` | `Kimi Code CLI` | `Qoder` | `Lingma` |
+| `CodeBuddy` | `iFlow CLI` | `Warp` | `Zed` |
 | `Amp` | `Goose` | `OpenHands` | `Kilo Code` |
 | `Qwen Code` | `Zencoder` | `Replit` | `Junie` |
 
-完整的支持列表请参考：[Supported Agents](https://github.com/vercel-labs/skills?tab=readme-ov-file#supported-agents)。
+完整的安装器支持列表请参考 [Supported Agents](https://github.com/vercel-labs/skills?tab=readme-ov-file#supported-agents)；在项目本地多工具软链场景下，`GoFrame CLI` 内置的 [gf agents](https://goframe.org/ai/local-agents) 命令（`v2.10.6`）已内置支持 **67** 款 `AI` 编码工具。
 
-安装工具会自动检测当前系统中已安装的`AI`编辑器，并将技能安装到对应的目录。
+安装工具会自动检测当前系统中已安装的 `AI` 编辑器，并将技能安装到对应的目录。
 
 ## 安装 GoFrame Skills
 
-`GoFrame Skills`通过`npx skills`命令行工具进行安装，直接执行以下命令即可：
+`GoFrame Skills` 通过 `npx skills` 命令行工具进行安装，直接执行以下命令即可：
 
 ```bash
 npx skills add github.com/gogf/skills
 ```
 
-执行后，工具会自动检测本机已安装的`AI`编辑器，并交互式地引导完成安装。
+执行后，工具会自动检测本机已安装的 `AI` 编辑器，并交互式地引导完成 `goframe-v2` 技能安装。
 
 ### 安装范围
 
@@ -60,8 +63,8 @@ npx skills add github.com/gogf/skills
 
 | 范围 | 参数 | 安装路径 | 说明 |
 |---|---|---|---|
-| 项目级（默认） | 无 | `./<agent>/skills/` | 随项目提交，团队共享 |
-| 全局 | `-g` | `~/<agent>/skills/` | 对所有项目生效 |
+| 项目级（默认） | 无 | `./.agents/skills/` 或 `./<agent>/skills/` | 随项目提交，团队共享 |
+| 全局 | `-g` | `~/<agent>/skills/` | 对本机所有项目生效 |
 
 全局安装示例：
 
@@ -69,11 +72,41 @@ npx skills add github.com/gogf/skills
 npx skills add github.com/gogf/skills -g
 ```
 
+### 多人多编辑器团队协作（配合 `gf agents`）
+
+在多人协作项目中，团队成员往往使用不同的 `AI` 编辑器（例如有人使用 `Claude Code`，有人使用 `Cursor`、`Codex`、`Gemini CLI`、`Windsurf`、`Trae` 或 `Antigravity`）。如果为每款编辑器各自提交一份 `./<agent>/skills/` 副本，容易造成配置冗余和版本漂移。
+
+推荐结合 `GoFrame CLI` 的 `gf agents` 命令采用**单一规范源**方案：
+
+1. 将 `goframe-v2` 等团队共享技能统一安装到规范目录 `.agents/skills/`，并在项目根目录维护 `AGENTS.md`，将二者一并提交至 `Git` 仓库：
+
+```text
+.
+├── AGENTS.md
+└── .agents/
+    └── skills/
+        └── goframe-v2/
+```
+
+2. 团队成员克隆项目后按个人编辑器按需接入：
+   - 使用 `Cursor`、`Codex`、`GitHub Copilot`、`Antigravity`、`Cline`、`OpenCode`、`Warp`、`Zed` 等**原生支持**工具的成员，直接打开项目即可自动识别 `.agents/skills/` 与 `AGENTS.md`；
+   - 使用 `Claude Code`、`Gemini CLI`、`Windsurf`、`Trae`、`Roo Code`、`Qwen Code`、`Qoder`、`CodeBuddy` 等依赖私有目录工具的成员，只需在项目内运行一次 `gf agents`（交互式选择）或显式指定工具名创建本地相对软链：
+
+```bash
+# 交互式选择本地 AI 工具
+gf agents
+
+# 或直接为指定工具创建本地相对软链（例如 Claude Code）
+gf agents --agent=claude
+```
+
+详细的目录约定、安全护栏与 67 款工具映射表请参考：[本地Agent配置 (gf agents)](https://goframe.org/ai/local-agents)。
+
 ## 更新 GoFrame Skills
 
 ### 检查更新
 
-运行以下命令检查`GoFrame Skills`是否有可用的新版本：
+运行以下命令检查 `GoFrame Skills` 是否有可用的新版本：
 
 ```bash
 npx skills check
@@ -89,11 +122,11 @@ npx skills update
 
 ## 常见使用场景
 
-安装`GoFrame Skills`后，`AI`编辑器将具备对`GoFrame`框架的深度理解能力。以下是一些典型的使用场景：
+安装 `GoFrame Skills` 后，`AI` 编辑器将具备对 `GoFrame` 框架的深度理解能力。以下是一些典型的使用场景：
 
 ### 代码生成
 
-根据自然语言描述，`AI`可以自动生成符合`GoFrame`规范的项目结构和代码片段，帮助开发者快速搭建项目框架。
+根据自然语言描述，`AI` 可以自动生成符合 `GoFrame` 规范的项目结构和代码片段，帮助开发者快速搭建项目框架。
 
 **示例 Prompt：**
 
@@ -103,7 +136,7 @@ npx skills update
 
 ### 功能开发
 
-在现有项目基础上，`AI`能够理解`GoFrame`的模块划分、依赖注入等设计模式，快速为项目添加新功能模块。
+在现有项目基础上，`AI` 能够理解 `GoFrame` 的模块划分、依赖注入等设计模式，快速为项目添加新功能模块。
 
 **示例 Prompt：**
 
@@ -113,7 +146,7 @@ npx skills update
 
 ### 代码优化
 
-`AI`可以分析现有的项目代码，结合框架最佳实践提供优化建议，改善代码的性能、可读性和可维护性。
+`AI` 可以分析现有的项目代码，结合框架最佳实践提供优化建议，改善代码的性能、可读性和可维护性。
 
 **示例 Prompt：**
 
@@ -123,7 +156,7 @@ npx skills update
 
 ### 问题解答
 
-针对开发者在使用`GoFrame`过程中遇到的问题，`AI`能够结合框架文档和最佳实践提供专业、准确的解答与解决方案。
+针对开发者在使用 `GoFrame` 过程中遇到的问题，`AI` 能够结合框架文档和最佳实践提供专业、准确的解答与解决方案。
 
 **示例 Prompt：**
 
@@ -134,7 +167,7 @@ npx skills update
 
 ### 代码迁移与升级
 
-当需要将旧版`GoFrame`项目升级到新版本，或从其他框架迁移到`GoFrame`时，`AI`可以提供针对性的迁移方案和代码改写建议。
+当需要将旧版 `GoFrame` 项目升级到新版本，或从其他框架迁移到 `GoFrame` 时，`AI` 可以提供针对性的迁移方案和代码改写建议。
 
 **示例 Prompt：**
 
@@ -145,7 +178,7 @@ npx skills update
 
 ### 单元测试生成
 
-`AI`可以根据现有的`GoFrame`业务代码，自动生成符合`GoFrame`测试规范的单元测试用例，提升项目的测试覆盖率。
+`AI` 可以根据现有的 `GoFrame` 业务代码，自动生成符合 `GoFrame` 测试规范的单元测试用例，提升项目的测试覆盖率。
 
 **示例 Prompt：**
 
@@ -156,20 +189,23 @@ npx skills update
 
 ## 常见问题
 
-### GoFrame Skills没有被AI编辑器触发？
+### GoFrame Skills 没有被 AI 编辑器触发？
 
-- 在`AI`编辑器的`Chat`窗口询问"当前已安装的技能有哪些？"以确认技能是否正确安装。如果未被识别出，那么请查询自己的编辑器识别的技能目录是什么（可参考[Supported Agents](https://github.com/vercel-labs/skills?tab=readme-ov-file#supported-agents)），并重新使用安装命令交互式安装到正确的目录下。
-- 由于`Skills`的触发机制依赖给定提示词中的关键字，可尝试在提示词中增加更详细和明确的信息，例如"帮助我开发一个用户服务"的提示词也许无法触发`GoFrame Skills`，但"使用`GoFrame`开发一个用户服务"、"使用`GoFrame Skills`开发一个用户服务"或者"使用`Go`开发一个用户服务"则更有可能被正确识别和触发。
+- 在 `AI` 编辑器的 `Chat` 窗口询问“当前已安装的技能有哪些？”，确认列表中包含 **`goframe-v2`** 技能标识。如果未被识别，请检查当前编辑器对应的技能目录（可参考 [Supported Agents](https://github.com/vercel-labs/skills?tab=readme-ov-file#supported-agents)），或当项目使用 `.agents/skills/` 规范源时运行 `gf agents --agent=<your-tool>` 建立本地软链。
+- 在支持斜杠技能调用的编辑器中，可以直接在提示词中输入 **`/goframe-v2`** 显式触发该技能。
+- 由于 `Skills` 的自动触发依赖项目上下文（如 `go.mod` 引用 `github.com/gogf/gf/v2`）与提示词关键字，建议在提示词中明确提及框架名称，例如相比“帮助我开发一个用户服务”，使用“使用 `GoFrame` 开发一个用户服务”或“使用 `/goframe-v2` 开发一个用户服务”能更可靠地触发技能。
 
-### GoFrame Skills生成的代码质量不符合预期？
+### GoFrame Skills 生成的代码质量不符合预期？
 
-- 通常来讲，你不太需要怀疑`GoFrame Skills`的质量，因为它是基于框架最佳实践和官方文档构建的。如果生成的代码不符合预期，可能是提示词不够明确或具体，建议优化提示词以获得更符合需求的代码。
-- 使用不同的模型可能会产生不同的代码质量和风格，可以根据实际需求选择合适的模型。例如使用`Claude Haiku 4.5`模式生成的代码质量或者技能效果远不及`Claude Opus 4.6`模型。
+- 通常来讲，不需要怀疑 `GoFrame Skills` 的内容质量，因为它是基于框架最佳实践和官方文档构建的。如果生成的代码不符合预期，往往是因为提示词不够明确或具体，建议补充接口契约、数据表结构、错误码等上下文信息。
+- 使用不同的模型会产生不同的代码质量和技能遵循度，建议根据任务复杂度选择能力更强的推理或编程模型。
 
 ## 相关链接
 
-- `GoFrame Skills`仓库：[https://github.com/gogf/skills](https://github.com/gogf/skills)
-- 通用`skills`安装工具：[https://github.com/vercel-labs/skills](https://github.com/vercel-labs/skills)
+- `GoFrame Skills` 仓库：[https://github.com/gogf/skills](https://github.com/gogf/skills)
+- 通用 `skills` 安装工具：[https://github.com/vercel-labs/skills](https://github.com/vercel-labs/skills)
+- [本地Agent配置 (gf agents)](https://goframe.org/ai/local-agents)
+- [AI文档索引与LLMs支持 (llms.txt)](https://goframe.org/ai/llms-txt)
 
 ================================================================================
 TITLE: AI Vibe Coding
@@ -177,21 +213,442 @@ URL: https://goframe.org/ai/vibe-coding
 MARKDOWN: https://goframe.org/ai/vibe-coding.md
 CATEGORY: AI 辅助开发 / vibe-coding
 PUBLISHED: 2026-02-28
-UPDATED: 2026-02-28
-KEYWORDS: AI, GoFrame, AI编程, AI工具, 代码生成, 软件开发, AI适配, 工程效率, AI编辑器, 最佳实践, 开发技巧, 人工智能, 大模型, GoFrame AI, AI时代, 代码质量, 工程问题, 技能介绍, 工具使用, AI开发
+UPDATED: 2026-12-18
+KEYWORDS: AI, GoFrame, AI Vibe Coding, AI编程, GoFrame Skills, goframe-v2, gf agents, AGENTS.md, llms.txt, Topic Bundles, search-index.json, AI编辑器, 代码生成, 最佳实践, AI工具链, MCP, RAG, 大模型
 ================================================================================
 
 ## 关于本栏目
 
-未来软件开发的大趋势是与`AI`的深度结合。随着大模型能力的持续演进，`AI`正在深刻改变开发者的工作方式 - 从代码生成、架构设计到问题排查，`AI`已成为不可或缺的生产力工具。
+未来软件开发的大趋势是与 `AI` 的深度结合。随着大模型能力的持续演进，`AI` 正在深刻改变开发者的工作方式——从代码生成、架构设计到问题排查，`AI` 已成为不可或缺的生产力工具。
 
-`GoFrame`开源团队未来也会倾注更多的精力以增强对`AI`的适配能力，使得`AI`能更高质量地生成项目代码、解决工程问题。无论是提供更完善的上下文信息、更规范的接口设计，还是与主流`AI`编辑器的深度集成，`GoFrame`都将持续探索与`AI`协作的最佳实践。
+`GoFrame` 开源团队持续投入框架对 `AI` 的原生适配能力，让 `AI` 能够以更低的上下文成本、更准确地理解 `GoFrame` 工程规范并产出生产级代码。本栏目集中汇总 `GoFrame` 的 `AI` 辅助开发工具链、编辑器配置方案与最佳实践。
+
+## GoFrame AI 能力全景
+
+`GoFrame` 目前围绕**编码规范注入**、**团队本地环境协同**与**官网全量文档机器可读**三个层面，构建了彼此互补的 `AI` 基础设施：
+
+| 能力模块 | 核心定位 | 关键入口 / 命令 | 适用场景 |
+| --- | --- | --- | --- |
+| **[GoFrame Skills](https://goframe.org/ai/goframe-skills)** | 官方 `Agent Skills` 技能集（标识名：`goframe-v2`） | `npx skills add github.com/gogf/skills` | 让主流 `AI` 编辑器主动遵循 `GoFrame v2` 工程规范、组件约定与实战模式，低 Token 占用指导代码生成、重构、迁移与单测编写 |
+| **[本地Agent配置 (`gf agents`)](https://goframe.org/ai/local-agents)** | `gf CLI` 内置的多编辑器配置同步工具（`v2.10.4+`） | `gf agents` / `gf agents --agent=<tool>` | 将项目单一规范源（`AGENTS.md` 与 `.agents/`）通过相对符号链接统一映射到 **67** 款本地 `AI` 编程工具（`v2.10.6`），彻底消除多人多编辑器配置漂移 |
+| **[AI文档索引与LLMs支持 (`llms.txt`)](https://goframe.org/ai/llms-txt)** | 官网构建期生成的 `AI` 原生机器可读文档体系 | `/llms.txt`、`/llms/<bundle>.txt`、`/<slug>.md`、`/search-index.json` | 面向 `Cursor @Docs`、`Claude Projects`、`MCP` 与自定义 `Agent`/`RAG` 管线，提供中英文双语、按领域切分的 9 个 `Topic Bundles` 与纯净 `.md` 原文端点 |
+
+## 推荐上手路径
+
+1. **安装官方技能集**：执行 `npx skills add github.com/gogf/skills` 安装 `goframe-v2` 技能，为日常编码注入 `GoFrame` 核心规范与示例。
+2. **统一团队仓库规范**：在项目根目录维护 `AGENTS.md` 与 `.agents/skills/` 并提交至 `Git`；使用原生工具（如 `Cursor`、`Codex`、`GitHub Copilot`、`Antigravity`、`Warp`、`Zed` 等）的成员开箱即用，使用私有路径工具（如 `Claude Code`、`Gemini CLI`、`Windsurf`、`Trae`、`Roo Code` 等）的成员在本地运行一次 `gf agents` 即可完成软链绑定。
+3. **按需接入官网权威文档**：当需要深度查证特定组件细节或搭建长上下文知识库 / `RAG` 时，直接接入 `https://goframe.org/llms.txt`、按领域选用对应的 `Topic Bundles`（如 `orm.txt`、`web-server.txt`），或在任意文档 URL 后追加 `.md` 拉取纯净 Markdown 原文。
 
 ## 相关内容
 
 ## 目录导航
 
-- [GoFrame Skills](https://goframe.org/ai/goframe-skills.md)：GoFrame Skills 是专为 GoFrame 框架定制的 AI 技能集，帮助 AI 编辑器深度理解 GoFrame 的规范与最佳实践，从而生成高质量、生产就绪的代码。本文介绍如何安装、更新 GoFrame Skills，支持哪些主…
+- [GoFrame Skills](https://goframe.org/ai/goframe-skills.md)：GoFrame Skills（技能标识名 goframe-v2）是专为 GoFrame v2 框架定制的 AI 技能集，帮助 AI 编辑器深度理解 GoFrame 的开发规范与最佳实践，从而生成高质量、生产就绪的代码。本文介绍技能安装与更…
+- [本地Agent配置 (gf agents)](https://goframe.org/ai/local-agents.md)：gf agents 是 GoFrame CLI 自 v2.10.4 起提供的本地 AI 编码助手配置工具，通过相对符号链接将各类编辑器的私有技能目录、斜杠命令目录与规则文件统一映射到项目的 AGENTS.md 与 .agents/ 规范源…
+- [AI文档索引与LLMs支持 (llms.txt)](https://goframe.org/ai/llms-txt.md)：GoFrame 官网内置了完整的 AI 原生机器可读文档体系，支持中英文 llms.txt 入口索引、任意文档 URL 追加 .md 获取纯净 Markdown 原文、9 个按领域聚合的 Topic Bundles 全文上下文分片，以及结…
+
+================================================================================
+TITLE: 本地Agent配置 (gf agents)
+URL: https://goframe.org/ai/local-agents
+MARKDOWN: https://goframe.org/ai/local-agents.md
+CATEGORY: AI 辅助开发 / vibe-coding
+PUBLISHED: 2026-12-18
+UPDATED: 2026-12-18
+KEYWORDS: GoFrame, gf agents, AI编程, AI Agent, AGENTS.md, .agents, 符号链接, symlink, Claude Code, Cursor, Codex, Gemini CLI, Windsurf, Trae, Roo Code, GoFrame Skills, 团队协作, CLI工具
+================================================================================
+
+## 关于 gf agents
+
+在多人协作项目中，不同开发者往往使用不同的 `AI` 编码助手（如 `Claude Code`、`Cursor`、`Codex`、`GitHub Copilot`、`Gemini CLI`、`Windsurf`、`Trae`、`Roo Code` 等），而各工具约定的项目规则文件与技能目录并不统一（例如 `CLAUDE.md`、`GEMINI.md`、`.windsurfrules`、`.claude/skills/`、`.trae/skills/`）。如果为每款工具分别维护一份副本，很快就会出现配置漂移与同步负担。
+
+自 `GoFrame v2.10.4` 起，`gf CLI` 正式新增了 `gf agents` 命令，用于将本地 `AI` 编码助手的私有路径通过**相对符号链接**统一映射到项目的单一规范源（`AGENTS.md` 与 `.agents/`），实现“一处维护，多工具共享”。
+
+## 项目规范源目录约定
+
+`gf agents` 运行时会从当前工作目录向上逐级查找（`DiscoverProjectRoot`），定位同时包含 `AGENTS.md` 与 `.agents/` 目录的最近目录作为项目根目录。标准目录布局如下：
+
+```text
+.
+├── AGENTS.md
+└── .agents/
+    ├── skills/
+    └── prompts/
+```
+
+| 路径 | 级别 | 作用 |
+| --- | --- | --- |
+| `AGENTS.md` | 必需 | 项目级 `AI` 规范文档。`CLAUDE.md`、`GEMINI.md`、`.windsurfrules`、`QWEN.md` 等工具私有规则文件会软链到此文件。 |
+| `.agents/` | 必需（目录） | 规范的 `AI` 资源根目录。 |
+| `.agents/skills/` | 共享技能目录 | 团队共享的 `Agent Skills` 目录，会软链到 `.claude/skills`、`.windsurf/skills`、`.trae/skills` 等路径。 |
+| `.agents/prompts/` | 可选 | 共享的斜杠命令 / Prompt 目录，会软链到 `.claude/commands`、`.cursor/commands`、`.codex/prompts`、`.gemini/commands`、`.grok/commands` 等路径。 |
+
+:::info 安全空操作约定
+如果当前目录及其所有上级目录中缺少 `.agents/` 目录或 `AGENTS.md`，`gf agents` 会输出提示信息：
+
+`skip: current project is missing .agents/ or AGENTS.md; gf agents did nothing`
+
+随后以成功状态直接退出，不会创建、修改或删除任何文件。因此可以安全地集成到项目初始化脚本或通用 `Makefile` 中。
+:::
+
+## 支持的 AI 工具与分组机制
+
+截至 `GoFrame v2.10.6`，`gf agents` 内置的统一注册表共收录了 **67** 款主流 `AI` 编码工具，并严格依据 `skills`（`.agents/skills`）与 `md`（`AGENTS.md`）两类核心资源的接入方式划分为两大分组：
+
+- **原生支持组（`Built-in support`，共 18 款）**：工具原生直接读取 `.agents/skills` 与 `AGENTS.md`，无需创建技能或规则软链，克隆仓库后即可开箱使用。
+- **需软链配置组（`Needs setup`，共 49 款）**：工具在 `skills` 或 `md` 上依赖私有路径，需要通过 `gf agents` 创建相对软链映射到规范源。
+
+:::tip 关于可选的 prompts 资源
+`prompts`（`.agents/prompts`）被视为可选增强能力，**不会**影响工具的分组归类。例如 `Cursor`、`Codex` 与 `Grok` 虽然支持将 `.agents/prompts` 软链到各自私有命令目录，但在 `skills` 与 `md` 上均为原生支持，因此仍归类在 **原生支持组**。如需同时为这些工具建立可选的 `prompts` 软链，只需通过 `--agent` 显式指定工具名执行一次即可。
+:::
+
+### 原生支持组（Built-in support）
+
+以下工具原生读取 `.agents/skills` 与 `AGENTS.md`：
+
+| 工具名称 | CLI 标识（含别名） | 可选 `prompts` 软链 |
+| --- | --- | --- |
+| `Amp` | `amp` | 无 |
+| `Antigravity` | `antigravity`（别名：`antigravity-cli`） | 无 |
+| `Cline` | `cline` | 无 |
+| `Codex` | `codex` | `.codex/prompts` -> `.agents/prompts` |
+| `Cursor` | `cursor` | `.cursor/commands` -> `.agents/prompts` |
+| `Deep Agents` | `deepagents` | 无 |
+| `Dexto` | `dexto` | 无 |
+| `Firebender` | `firebender` | 无 |
+| `GitHub Copilot` | `github-copilot` | 无 |
+| `Grok` | `grok` | `.grok/commands` -> `.agents/prompts` |
+| `Kimi Code CLI` | `kimi-cli`（别名：`kimi-code-cli`） | 无 |
+| `Loaf` | `loaf` | 无 |
+| `OpenCode` | `opencode` | 无 |
+| `PromptScript` | `promptscript` | 无 |
+| `Replit` | `replit` | 无 |
+| `Universal` | `universal` | 无 |
+| `Warp` | `warp` | 无 |
+| `Zed` | `zed` | 无 |
+
+### 需软链配置组（Needs setup，部分常用工具）
+
+以下列出常用需软链工具的资源映射关系（完整 49 款清单可通过交互式选择器查看）：
+
+| 工具名称 | CLI 标识（含别名） | `skills` 映射 | `prompts` 映射 | `md` 映射 |
+| --- | --- | --- | --- | --- |
+| `Claude Code` | `claude`（别名：`claude-code`） | `.claude/skills` | `.claude/commands` | `CLAUDE.md` |
+| `Gemini CLI` | `gemini-cli` | 原生（`.agents/skills`） | `.gemini/commands` | `GEMINI.md` |
+| `Windsurf` | `windsurf` | `.windsurf/skills` | 无 | `.windsurfrules` |
+| `Trae` | `trae`（别名：`trae-cn`） | `.trae/skills` | 无 | 原生（`AGENTS.md`） |
+| `Roo Code` | `roo` | `.roo/skills` | 无 | `.roo/rules/AGENTS.md` |
+| `Qwen Code` | `qwen-code` | `.qwen/skills` | 无 | `QWEN.md` |
+| `Continue` | `continue` | `.continue/skills` | 无 | `.continuerules` |
+| `Augment` | `augment` | `.augment/skills` | 无 | `.augment-guidelines` |
+| `Junie` | `junie` | `.junie/skills` | 无 | `.junie/guidelines.md` |
+| `Goose` | `goose` | `.goose/skills` | 无 | 原生（`AGENTS.md`） |
+| `OpenHands` | `openhands` | `.openhands/skills` | 无 | 原生（`AGENTS.md`） |
+| `CodeBuddy` | `codebuddy` | `.codebuddy/skills` | 无 | 原生（`AGENTS.md`） |
+| `Kilo Code` | `kilo` | `.kilocode/skills` | 无 | 未注册 |
+| `Kiro CLI` | `kiro-cli` | `.kiro/skills` | 无 | 未注册 |
+| `Qoder` | `qoder`（别名：`qoder-cn`） | `.qoder/skills` | 无 | 未注册 |
+| `Zencoder` | `zencoder`（别名：`zenflow`） | `.zencoder/skills` | 无 | 未注册 |
+| `OpenClaw` | `openclaw` | `skills`（根路径冲突保护，需 `--force`） | 无 | 原生（`AGENTS.md`） |
+
+:::warning 关于根路径冲突保护（rootCollision）
+`OpenClaw` 的技能路径位于仓库根目录 `skills/`，可能与项目自身业务目录冲突。默认执行 `link` 时会自动跳过该路径；仅在明确传入 `--force` 且目标路径不存在真实目录时才会创建该软链。
+:::
+
+## 命令选项与使用方式
+
+### 选项说明
+
+| 选项 | 短选项 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `--agent` | `-a` | 空（交互模式） | 指定单个受支持的工具标识或其别名，例如 `claude` 或 `claude-code`。 |
+| `--action` | 无 | `link` | 执行动作，支持 `link`（创建或校验软链）与 `unlink`（移除受管软链）。 |
+| `--force` | `-f` | `false` | 强制重建指向错误目标的软链、将 `Git` 检出的降级软链存根替换为真实软链，并启用 `rootCollision` 路径创建。 |
+
+### 交互式选择（TTY 终端）
+
+在交互式终端中直接运行：
+
+```bash
+gf agents
+```
+
+工具会分两步引导完成配置：
+
+1. **选择工具**：按字母顺序分两组展示所有已注册工具——绿色分组 `── Built-in support (no setup needed) ──` 在前，黄色分组 `── Needs setup (symlink) ──` 在后。
+2. **确认动作**：
+   - 若选择了**需软链配置组**的工具，继续选择 `link`（创建/校验软链）或 `unlink`（移除受管软链）；
+   - 若选择了**原生支持组**的工具，终端直接输出就绪状态摘要并退出，不会多余修改文件系统。
+
+在非交互环境（如 CI 流水线或重定向标准输入）中无参执行 `gf agents` 时，命令会自动打印使用帮助并正常退出。
+
+### 非交互单工具命令
+
+适合写入本地初始化习惯、脚本文档或快捷指令：
+
+```bash
+# 为 Claude Code 创建 skills / prompts / md 相对软链（支持别名 claude-code）
+gf agents --agent=claude
+
+# 使用短选项为 Windsurf 创建软链
+gf agents -a windsurf
+
+# 为原生工具 Codex 显式创建可选的 .codex/prompts 软链
+gf agents --agent=codex
+
+# 移除 Claude Code 的受管软链（不会删除真实文件或指向其他目标的软链）
+gf agents --agent=claude --action=unlink
+
+# 强制重建指向错误目标的软链，或替换 Git 降级软链存根
+gf agents --agent=claude --force
+```
+
+执行完成后，命令会以紧凑的 `RESOURCE / STATUS / DETAIL` 表格输出每类资源的处理结果，例如：
+
+```text
+Agent: Claude Code
+Action: link
+
+RESOURCE  STATUS   DETAIL
+skills    applied  created: .claude/skills -> ../.agents/skills
+prompts   applied  created: .claude/commands -> ../.agents/prompts
+md        applied  created: CLAUDE.md -> AGENTS.md
+```
+
+在 `GoFrame` 源码仓库中，根目录 `Makefile` 也提供了同名封装：
+
+```bash
+make agents
+make agents agent=claude
+```
+
+### 安全约束说明
+
+为了避免误操作在项目中一次性生成几十个无关编辑器的隐藏目录与规则文件，`gf agents` 在设计上严格执行以下安全护栏：
+
+- **禁止批量选择器**：`--agent=all` 或逗号分隔列表（如 `--agent=claude,windsurf`）会被直接拒绝并返回错误提示，每次仅处理单个明确指定的工具。
+- **保护用户真实文件**：无论是 `link`、`--force` 还是 `unlink`，引擎都**不会**自动删除非软链的真实目录或普通文件内容。遇到真实文件冲突时会报告 `conflict` 状态由开发者手动处理。
+- **精准处理 Git 降级存根**：在 Windows 等未开启 `core.symlinks` 的 `Git` 环境中，软链可能被检出为内容仅为目标相对路径的普通文本文件（degraded symlink stub）。传入 `--force` 时，`gf agents` 仅识别并替换此类存根文件为真实软链，绝不触碰普通文件。
+- **安全解除绑定**：`--action=unlink` 仅移除确实指向项目规范源的受管软链；指向其他路径的自定义软链或真实文件会被完整保留。
+
+## 与 GoFrame Skills 结合的团队协作工作流
+
+将 `gf agents` 与 [GoFrame Skills](https://goframe.org/ai/goframe-skills) 配合使用，可以在多人多编辑器团队中建立标准化的 `AI` 辅助开发流程：
+
+### 1. 维护项目单一规范源
+
+在项目根目录创建 `AGENTS.md`（记录团队代码规范、目录约定、构建与测试命令），并建立 `.agents/skills/`（及可选的 `.agents/prompts/`）。使用 `npx skills` 安装官方 `GoFrame Skills` 并将其纳入规范源：
+
+```bash
+npx skills add github.com/gogf/skills
+```
+
+### 2. 规范版本控制策略
+
+将 `AGENTS.md` 与 `.agents/` 提交至 `Git` 仓库作为团队唯一事实源；按需在 `.gitignore` 中忽略工具私有的本地软链路径（例如 `CLAUDE.md`、`.claude/skills`、`.claude/commands`、`GEMINI.md`、`.windsurf/skills`、`.windsurfrules`、`.trae/skills` 等），保持仓库根目录整洁。
+
+### 3. 团队成员按需一键绑定
+
+新成员拉取代码后，根据个人日常使用的工具执行对应步骤：
+
+- 使用 `Cursor`、`Codex`、`GitHub Copilot`、`Antigravity`、`Cline`、`OpenCode`、`Warp`、`Zed` 等原生支持工具：直接打开项目即可生效；
+- 使用 `Claude Code`、`Gemini CLI`、`Windsurf`、`Trae`、`Roo Code`、`Qwen Code` 等工具：在项目内任意目录运行一次 `gf agents`（交互选择）或 `gf agents --agent=<tool>` 即可完成本地软链绑定。
+
+### 4. 持续演进与自动同步
+
+当团队迭代 `AGENTS.md` 规范、补充内部业务技能，或执行 `npx skills update` 升级 `GoFrame Skills` 后，所有成员通过符号链接自动获取最新内容，无需逐一修改各编辑器配置文件。
+
+## 相关文档
+
+- [GoFrame Skills](https://goframe.org/ai/goframe-skills)
+- [AI文档索引与LLMs支持 (llms.txt)](https://goframe.org/ai/llms-txt)
+- [框架开发工具 CLI](https://goframe.org/docs/cli)
+
+================================================================================
+TITLE: AI文档索引与LLMs支持 (llms.txt)
+URL: https://goframe.org/ai/llms-txt
+MARKDOWN: https://goframe.org/ai/llms-txt.md
+CATEGORY: AI 辅助开发 / vibe-coding
+PUBLISHED: 2026-12-18
+UPDATED: 2026-12-18
+KEYWORDS: GoFrame, llms.txt, AI文档索引, LLMs, Topic Bundles, search-index.json, Markdown, Cursor, Claude Projects, RAG, AI Agent, MCP, 上下文分片, 机器可读文档, Atom Feed, JSON Feed, GoFrame Skills
+================================================================================
+
+## 概述
+
+为了让大语言模型（`LLM`）、`AI` 编码编辑器以及自定义 `Agent` / `RAG` 系统能够低噪声、高精度地读取 `GoFrame` 官方文档，官网在构建阶段自动生成了一套完整的 `AI` 原生机器可读文档体系，遵循 [llmstxt.org](https://llmstxt.org/) 开放规范，并同时提供**中文**与**英文**双语支持。
+
+这套文档体系具备以下核心特性：
+
+- **仅索引最新稳定版（`current`）**：自动过滤历史归档版本与草稿页面，确保 `AI` 始终参考最新版本的 `API` 与最佳实践，避免旧版写法污染上下文。
+- **纯净 Markdown 输出**：自动去除页面导航栏、`MDX` 组件导入和多余注释，展开目录卡片并规范化所有内部文档与图片链接为完整绝对地址。
+- **分层按需加载**：从轻量的全站目录索引（`llms.txt`）、结构化检索元数据（`search-index.json`），到按领域切分的 9 个主题分片（`Topic Bundles`）与单页 `.md` 原文，覆盖从快速问答到深度代码生成的不同上下文预算。
+
+## 机器可读入口总览
+
+| 入口类型 | 中文站点地址 | 英文站点地址 | 用途说明 |
+| --- | --- | --- | --- |
+| `LLMs` 入口索引 | `https://goframe.org/llms.txt` | `https://goframe.org/en/llms.txt` | `AI` 总入口，包含机器可读端点、9 个分片目录、推荐入门路径与全站文档清单 |
+| 单页纯净 Markdown | `https://goframe.org/<slug>.md` | `https://goframe.org/en/<slug>.md` | 任意当前版本公开文档 URL 追加 `.md` 获取清洗后的纯净 Markdown 原文 |
+| 主题全文上下文分片 | `https://goframe.org/llms/<bundle-id>.txt` | `https://goframe.org/en/llms/<bundle-id>.txt` | 按领域聚合的 9 个完整文本分片，适配大模型上下文窗口 |
+| 全站结构化检索索引 | `https://goframe.org/search-index.json` | `https://goframe.org/en/search-index.json` | `schemaVersion: 1.0` 结构化元数据，含章节大纲、关键词与估算 Token 数 |
+| 文档更新订阅源 | `https://goframe.org/feed.xml` / `feed.json` | `https://goframe.org/en/feed.xml` / `feed.json` | `Atom 1.0` 与 `JSON Feed 1.1` 格式，便于增量追踪最新文档与版本发布 |
+
+## LLMs.txt 入口索引
+
+访问中英文入口即可浏览全站面向 `AI` 的结构化目录：
+
+- 中文入口：[https://goframe.org/llms.txt](https://goframe.org/llms.txt)
+- 英文入口：[https://goframe.org/en/llms.txt](https://goframe.org/en/llms.txt)
+
+每个 `llms.txt` 文件按以下逻辑组织：
+
+1. **机器可读入口（`Machine-Readable Endpoints`）**：列出 `search-index.json`、`Atom` / `JSON Feed`、另一语言站点的 `llms.txt`、`GoFrame Skills` 仓库地址以及 `.md` 访问约定。
+2. **按主题打包的全文上下文（`Topic Bundles`）**：按固定顺序展示 9 个领域分片的链接、涵盖范围、文档篇数与文件体积。
+3. **从这里开始（`Start Here`）**：精选 8 篇高频基础入口文档（前言、安装、Hello World、`g` 对象管理、`gdb` 数据库 ORM、规范路由、`gf gen` 代码生成、`GoFrame Skills`），帮助 `Agent` 快速建立对 `GoFrame` 架构的整体认知。
+4. **核心文档分栏目录**：按快速开始、项目脚手架、核心组件、WEB 服务开发、微服务开发、服务可观测性、组件列表、框架设计、开发工具、项目部署、AI 辅助开发、示例项目、其他资料与 FAQ 分类列出所有页面的 `.md` 链接与摘要。
+5. **可选参考（`Optional`）**：遵循 `llmstxt.org` 规范，将实战教程、社区深度文章、版本发布记录与外部资源归入 `Optional` 分区，便于上下文受限的 `Agent` 按优先级裁剪。
+
+## 单页纯净 Markdown 访问 (.md)
+
+官网约定：**对当前版本任意公开文档页面的 URL 直接追加 `.md` 后缀，即可获取其纯净 Markdown 原文**。例如：
+
+```bash
+# 获取中文「框架安装」纯净 Markdown
+curl -sSL https://goframe.org/quick/install.md
+
+# 获取中文「数据库 ORM」纯净 Markdown
+curl -sSL https://goframe.org/docs/core/gdb.md
+
+# 获取英文「框架安装」纯净 Markdown
+curl -sSL https://goframe.org/en/quick/install.md
+```
+
+与直接抓取网页 HTML 相比，`.md` 端点提供以下处理优化：
+
+- **统一 YAML Frontmatter**：头部附带 `title`、`url`、`markdown_url`、`locale`、`version`、`section`、`category`、`published`、`updated`、`description`、`keywords` 等元信息。
+- **组件与链接标准化**：自动移除 `MDX` 导入与 HTML 注释，将目录索引组件（`DocCardList`）展开为标准 Markdown 链接列表，将标签页（`Tabs` / `TabItem`）转换为清晰的纯文本小节，并将所有站内相对链接与图片路径转换为以 `https://goframe.org` 开头的绝对地址。
+
+## 9 个主题全文上下文分片 (Topic Bundles)
+
+如果将整站所有文档合并为单个 `llms-full.txt`，文件体积往往远超常规大模型的有效上下文窗口，导致内容被截断或检索信噪比下降。因此，GoFrame 官网按业务领域将当前版本正文拆分为 **9 个语义内聚的主题分片**：
+
+| 分片 ID | 中文分片地址 | 涵盖内容 |
+| --- | --- | --- |
+| `getting-started` | `https://goframe.org/llms/getting-started.txt` | 框架简介、安装运行、Hello World、工程脚手架目录规范与 AI 辅助开发指南 |
+| `orm` | `https://goframe.org/llms/orm.txt` | `gdb` 数据库连接配置、链式操作、事务管理、关联模型、分库分表、软删除、Hook 与性能优化 |
+| `core-components` | `https://goframe.org/llms/core-components.txt` | `g` 对象管理、`gcfg` 配置、`glog` 日志、`gvalid` 校验、`gerror` 错误、`gconv` 类型转换、`gcache` 缓存、`gview` 模板、`gcmd` 命令与 `I18N` |
+| `web-server` | `https://goframe.org/llms/web-server.txt` | `ghttp` 规范路由、中间件、请求解析与校验、统一响应、`OpenAPIv3`/`Swagger`、`Session`、分页与 `HTTPClient` |
+| `microservice-and-observability` | `https://goframe.org/llms/microservice-and-observability.txt` | `gRPC` 微服务（`contrib/rpc/grpcx`）、服务注册发现、负载均衡与 `OpenTelemetry` 链路追踪/指标/日志可观测性 |
+| `components` | `https://goframe.org/llms/components.txt` | 并发安全容器（`garray`/`gmap`/`gset`/`gtree`）、系统与定时任务、编解码、`gredis`、网络、加解密与单元测试工具 |
+| `design-cli-and-ops` | `https://goframe.org/llms/design-cli-and-ops.txt` | 工程架构设计、`gf CLI` 代码生成与构建工具（`gen dao`/`service`/`ctrl`/`pb`）、项目部署、开发环境与 FAQ |
+| `examples` | `https://goframe.org/llms/examples.txt` | 官方功能与工程示例（HTTP Server、gRPC、ORM、Redis、配置中心、注册中心、可观测性等） |
+| `tutorials-and-community` | `https://goframe.org/llms/tutorials-and-community.txt` | 实战教程（星辰英语本、比邻微服务）、社区实践文章与版本发布记录 |
+
+:::tip 英文分片地址
+将路径中的 `/llms/` 替换为 `/en/llms/` 即可获取对应的英文分片，例如：`https://goframe.org/en/llms/orm.txt`。每个分片中每篇文档均带有统一的分隔线与 `TITLE`、`URL`、`MARKDOWN`、`CATEGORY`、`PUBLISHED`、`UPDATED`、`KEYWORDS` 元数据头，便于分块与溯源。
+:::
+
+## 结构化检索索引 (search-index.json)
+
+`https://goframe.org/search-index.json`（英文：`https://goframe.org/en/search-index.json`）面向自动化 `Agent`、`MCP Server` 与自定义检索引擎提供结构化目录契约（`schemaVersion: "1.0"`）：
+
+- **`site` 对象**：包含站点名称、语言、文档版本号、中英文 `llms.txt` 与 `search-index.json` 链接、`Atom`/`JSON Feed` 地址、9 个 `topicBundles` 摘要统计（`docCount`、`bytes`）、生成时间与总文档数。
+- **`documents` 数组**：每篇公开文档均提供以下关键字段：
+  - 基本标识：`id`、`slug`、`title`、`description`、`url`、`markdownUrl`
+  - 分类归属：`section`、`categoryPath`、`topicBundle`、`keywords`、`isCategoryIndex`
+  - 结构与成本估算：`headings`（包含所有 `H2`/`H3` 标题文本与锚点 `id`）、`charCount`、`estimatedTokens`、`hasMermaid`
+  - 时效信息：`publishedAt`、`updatedAt`
+
+借助 `search-index.json`，`Agent` 可以采用高效的**两阶段检索模式**：先在索引中依据 `title`、`keywords`、`headings` 与 `topicBundle` 精确定位 1~5 篇目标文档，并根据 `estimatedTokens` 控制上下文预算，再并发拉取对应条目的 `markdownUrl` 获取完整正文。
+
+## 在主流 AI 工具中接入
+
+### Cursor（`@Docs` 与即时查证）
+
+1. 打开 `Cursor Settings` -> `Features` / `Indexing & Docs` -> `Docs`，点击新增文档源。
+2. 填入 `https://goframe.org/llms.txt`（或按当前项目需求单独添加特定分片，例如 `https://goframe.org/llms/web-server.txt` 与 `https://goframe.org/llms/orm.txt`）。
+3. 在对话中通过 `@Docs` 引用已索引的 `GoFrame` 文档；针对单一组件细节排查，也可以直接将对应页面 URL 追加 `.md` 贴入对话中供模型精准阅读。
+
+### Claude Projects / 知识库
+
+在创建围绕 `GoFrame` 开发的 `Claude Project` 或其他长上下文知识库时，建议按项目类型挑选对应的 `Topic Bundles` 下载并上传作为项目知识文件，例如：
+
+- **常规 Web 后端项目**：下载 `getting-started.txt`、`core-components.txt`、`web-server.txt`、`orm.txt`。
+- **微服务项目**：额外加入 `microservice-and-observability.txt` 与 `design-cli-and-ops.txt`。
+
+```bash
+curl -sSLO https://goframe.org/llms/orm.txt
+curl -sSLO https://goframe.org/llms/web-server.txt
+```
+
+相比直接导入网页截图或 HTML 文件，分片文本无导航噪声、保留完整 Go 代码块并自带出处链接，显著提升回答准确率。
+
+### 自定义 Agent / RAG / MCP 集成
+
+使用 `curl` + `jq` 即可快速基于 `search-index.json` 筛选目标文档并抓取纯净 Markdown：
+
+```bash
+# 检索 ORM 分片中包含 "事务" 的文档及其 Markdown 链接与估算 Token
+curl -sSL https://goframe.org/search-index.json \
+  | jq -r '.documents[]
+    | select(.topicBundle == "orm" and ((.title + " " + .description) | contains("事务")))
+    | "\(.title) (\(.estimatedTokens) tokens) -> \(.markdownUrl)"'
+```
+
+也可以在 Go 程序中直接使用 `GoFrame` 的 `g.Client()` 拉取结构化索引与正文，用于构建内部知识库或 `MCP` 工具：
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"strings"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gctx"
+)
+
+type SearchIndex struct {
+	SchemaVersion string `json:"schemaVersion"`
+	Documents     []struct {
+		Title           string `json:"title"`
+		TopicBundle     string `json:"topicBundle"`
+		MarkdownURL     string `json:"markdownUrl"`
+		EstimatedTokens int    `json:"estimatedTokens"`
+	} `json:"documents"`
+}
+
+func main() {
+	ctx := gctx.New()
+	raw := g.Client().GetContent(ctx, "https://goframe.org/search-index.json")
+
+	var idx SearchIndex
+	if err := json.Unmarshal([]byte(raw), &idx); err != nil {
+		g.Log().Fatalf(ctx, "unmarshal search-index failed: %v", err)
+	}
+
+	for _, doc := range idx.Documents {
+		if doc.TopicBundle == "web-server" && strings.Contains(doc.Title, "规范路由") {
+			fmt.Printf("%s (%d tokens): %s\n", doc.Title, doc.EstimatedTokens, doc.MarkdownURL)
+			// 按需获取纯净 Markdown 原文
+			md := g.Client().GetContent(ctx, doc.MarkdownURL)
+			fmt.Printf("Loaded %d bytes of Markdown\n", len(md))
+			break
+		}
+	}
+}
+```
+
+如需构建定时增量同步的 `RAG` 管线，可定期轮询 `https://goframe.org/feed.json`（或比对 `search-index.json` 中每条记录的 `updatedAt`），仅重新拉取发生变更的 `markdownUrl` 并更新向量分块。
+
+## 与 GoFrame Skills 及 gf agents 的配合
+
+`GoFrame` 的三项 `AI` 基础设施各有侧重、相互补充：
+
+- **[GoFrame Skills](https://goframe.org/ai/goframe-skills)**：面向日常编码提炼的框架规范、代码分层约定与高频最佳实践，以较低 Token 占用主动指导代码生成。
+- **[本地Agent配置 (gf agents)](https://goframe.org/ai/local-agents)**：将项目本地的 `AGENTS.md` 与 `.agents/` 统一软链到团队成员各自使用的 `AI` 编辑器。
+- **`llms.txt` / `.md` / `Topic Bundles` / `search-index.json`**：提供官网最新全量文档的权威查证、长上下文注入与自定义 `RAG`/`Agent` 检索入口。
 
 ================================================================================
 TITLE: 下载与使用
@@ -199,45 +656,58 @@ URL: https://goframe.org/quick/install
 MARKDOWN: https://goframe.org/quick/install.md
 CATEGORY: 快速开始
 PUBLISHED: 2024-11-04
-UPDATED: 2025-02-14
-KEYWORDS: GoFrame, GoFrame框架, 安装GoFrame, 模块化框架, 低耦合设计, Web Server接口开发, Go语言环境, 项目框架, 基础组件, HTTP Server
+UPDATED: 2026-12-18
+KEYWORDS: GoFrame, GoFrame框架, 安装GoFrame, 下载GoFrame, Go 1.25, v2.10.6, go get, go.mod, gf CLI, 模块化框架, 低耦合设计, Web Server接口开发, Go语言环境, 项目框架, 基础组件, HTTP Server
 ================================================================================
 
 大家好，欢迎访问 `GoFrame` 框架的快速开始章节！
-由于 `GoFrame` 是一款模块化、低耦合设计的开发框架，包含了常用的基础组件和开发工具，既可以作为完整的业务项目框架使用也可以作为独立的组件库使用。
+由于 `GoFrame` 是一款模块化、低耦合设计的开发框架，包含了常用的基础组件和开发工具，既可以作为完整的业务项目框架使用，也可以作为独立的组件库使用。
 
-我们本章节从框架的下载安装使用开始，到指导大家完成一个较完善的`Web Server`接口开发。
+我们本章节从框架的下载安装使用开始，到指导大家完成一个较完善的 `Web Server` 接口开发。
 
 :::info
-如果您还未准备好`Go`开发环境，建议您在进一步开始之前，先查阅环境安装文档：[环境安装](https://goframe.org/docs/install-go)
-了解一些基础的`Go`语言知识再进行下一步。
+如果您还未准备好 `Go` 开发环境，建议您在进一步开始之前，先查阅环境安装文档：[环境安装](https://goframe.org/docs/install-go)，了解一些基础的 `Go` 语言知识再进行下一步。
 
 如果您在快速开始的任何章节中遇到任何问题，欢迎在评论区留言💬，我们将尽可能及时为您提供解答🌟🌟。
 :::
 
 ## 限制
 
-为保证框架的稳定性和安全性，`GoFrame`框架要求的最低的基础`Go`语言版本通常会比最新的`Go`语言版本低`1~3`个版本。
+为保证框架的稳定性和安全性，`GoFrame` 框架要求的最低基础 `Go` 语言版本通常会比最新的 `Go` 语言版本低 `1~3` 个版本。
 
-当前最新框架版本要求的最低`Go`语言版本：
+当前最新框架版本（`v2.10.5+` / `v2.10.6`）要求的最低 `Go` 语言版本：
+
 ```bash
-golang版本 >= 1.20
+Go >= 1.25.0
 ```
 
+:::tip 提示
+如果本机 `Go` 版本低于 `1.25.0`，在拉取 `GoFrame v2.10.5+` 时可能会报错或触发 `Go` 自动下载工具链，建议提前升级至 `Go 1.25` 或更高版本。
+:::
+
 ## 安装
-初始化`go.mod`：
+
+初始化 `go.mod`：
+
 ```bash
 go mod init hello
 ```
 
-下载框架最新版本：
+下载框架最新正式版本：
+
 ```bash
-go get -u -v github.com/gogf/gf/v2
+go get -v github.com/gogf/gf/v2@latest
 ```
+
+:::tip 提示
+- 推荐使用 `github.com/gogf/gf/v2@latest` 而非 `-u` 参数，以避免在已有项目中连带升级无关的间接依赖。
+- 如需使用脚手架创建项目或代码生成能力，可同时安装 `gf` 命令行工具：`go install github.com/gogf/gf/cmd/gf/v2@latest`。
+:::
 
 ## 运行
 
 我们尝试运行以下代码：
+
 ```go title="main.go"
 package main
 
@@ -251,18 +721,22 @@ func main() {
     fmt.Println("Hello GoFrame:", gf.VERSION)
 }
 ```
-这段简单的代码示例是打印当前引入的`GoFrame`框架版本。通过以下命令执行：
+
+这段简单的代码示例用于打印当前引入的 `GoFrame` 框架版本。通过以下命令执行：
+
 ```bash
 go run main.go
 ```
+
 您将会在终端看到：
+
 ```bash
-Hello GoFrame: v2.8.3
+Hello GoFrame: v2.10.6
 ```
 
-恭喜您！这表示您已经成功引用了`GoFrame`到当前项目中。
+恭喜您！这表示您已经成功引用了 `GoFrame` 到当前项目中。
 
-下一步，我们将使用`GoFrame`开发一个简单的`HTTP Server`服务。
+下一步，我们将使用 `GoFrame` 开发一个简单的 `HTTP Server` 服务。
 
 ================================================================================
 TITLE: Hello World
@@ -357,17 +831,17 @@ URL: https://goframe.org/quick/request-input
 MARKDOWN: https://goframe.org/quick/request-input.md
 CATEGORY: 快速开始
 PUBLISHED: 2024-11-04
-UPDATED: 2025-02-14
-KEYWORDS: GoFrame, GoFrame框架, 请求参数, HTTP参数获取, Web Server开发, Query String, HTTP方法, 参数处理, ghttp, Go编程
+UPDATED: 2026-12-18
+KEYWORDS: GoFrame, GoFrame框架, 请求参数, HTTP参数获取, r.Get, gvar.Var, AutoDecodingBodyDisabled, ServerConfig, Web Server开发, Query String, Form参数, JSON解析, XML解析, HTTP方法, ghttp, Go编程
 ================================================================================
 
-在前面章节中，我们学会了如何开发一个简单的`Web Server`程序。
-在本章节中，我们将会尝试着在`Web Server`中获取客户端提交的参数信息。
-为简化示例，我们使用`Query String`的方式来传递请求参数。
+在前面章节中，我们学会了如何开发一个简单的 `Web Server` 程序。
+在本章节中，我们将会尝试着在 `Web Server` 中获取客户端提交的参数信息。
+为简化示例，我们使用 `Query String` 的方式来传递请求参数。
 
 ## 参数示例
 
-我们将之前的`Hello World`示例程序进行简单的改造：
+我们将之前的 `Hello World` 示例程序进行简单的改造：
 
 ```go title="main.go"
 package main
@@ -390,13 +864,20 @@ func main() {
     s.Run()
 }
 ```
-在`GoFrame`框架中，获取参数非常便捷。在本示例中，我们通过`r.Get`方法获取客户端提交的参数，该方法能够获取所有`HTTP Method`提交的参数，
-比如`Query String/Form/Body`等，其内部将会根据客户端提交的类型自动识别解析，比如支持自动识别参数格式例如`json/xml`等。该方法的定义如下：
+
+在 `GoFrame` 框架中，获取参数非常便捷。在本示例中，我们通过 `r.Get` 方法获取客户端提交的参数，该方法能够获取所有 `HTTP Method` 提交的参数，比如 `Query String`、`Form`、`Body` 等，其内部将会根据客户端提交的内容自动识别解析，例如支持自动识别 `json` / `xml` 等请求体格式。该方法的定义如下：
+
 ```go
-func (r *Request) Get(key string, def ...interface{}) *gvar.Var
+func (r *Request) Get(key string, def ...any) *gvar.Var
 ```
-可以看到，`Get`方法接受两个参数，第一个为参数名称，第二个参数为非必须参数，表示默认值。返回结果为一个`*gvar.Var`对象，该对象为`GoFrame`框架
-提供的运行时泛型对象，开发者可以根据业务场景需要将参数转换为各种类型。
+
+:::tip 关于无 `Content-Type` 声明时的自动请求体解码
+默认情况下，即使客户端未显式声明 `Content-Type`（例如未设置 `application/json` 或 `application/xml`），框架也会自动嗅探并尝试按 `json` / `xml` 格式解码请求体。
+
+自 `GoFrame v2.10.6` 起，如果业务希望严格依据 `Content-Type` 请求头解析请求体，可通过 `ServerConfig.AutoDecodingBodyDisabled`（或在配置文件中配置 `server.autoDecodingBodyDisabled: true`）关闭无 `Content-Type` 声明时的自动请求体嗅探解码。详情请参考：[服务配置-配置文件模板](https://goframe.org/docs/web/server-config-file-template)。
+:::
+
+可以看到，`Get` 方法接受两个参数，第一个为参数名称，第二个参数为非必须参数，表示默认值。返回结果为一个 `*gvar.Var` 对象，该对象为 `GoFrame` 框架提供的运行时泛型对象，开发者可以根据业务场景需要将参数转换为各种类型。
 
 ## 执行结果
 
@@ -404,15 +885,16 @@ func (r *Request) Get(key string, def ...interface{}) *gvar.Var
 
 ![img.png](https://goframe.org/assets/images/img-0c2fc34c17e9ca5ab24ca490b332cc85.png)
 
-我们访问 http://127.0.0.1:8000/ 可以看到，页面输出结果同样符合预期。当未传递`name`参数时，程序将会使用默认值`unknown`，并且`age`参数会使用`int`类型的默认值`0`。
+我们访问 http://127.0.0.1:8000/ 可以看到，页面输出结果同样符合预期。当未传递 `name` 参数时，程序将会使用默认值 `unknown`，并且 `age` 参数会使用 `int` 类型的默认值 `0`。
 
 ![alt text](https://goframe.org/assets/images/QQ_1730178667265-2756e74c7ed56021caad46f6071172b0.png)
 
 ## 学习小结
 
-在本章节中，我们学会了如何在HTTP路由函数中获取客户端提交的参数。
+在本章节中，我们学会了如何在 `HTTP` 路由函数中获取客户端提交的参数。
 
 但大家可以看到，在本示例的代码中，存在一些显而易见的问题：
+
 - 参数的接收使用了**硬编码的参数名称**，如果在真实的项目开发中，很容易由于名称拼写错误引发异常。
 - 硬编码的参数名称不能确定业务含义和数据类型，很难进行长期管理维护，例如难以对参数进行描述说明、类型校验等基本操作。
 
@@ -762,24 +1244,27 @@ URL: https://goframe.org/quick/common-response
 MARKDOWN: https://goframe.org/quick/common-response.md
 CATEGORY: 快速开始
 PUBLISHED: 2024-11-04
-UPDATED: 2025-02-14
-KEYWORDS: GoFrame框架, 统一返回结构, JSON格式, 接口数据结构, 路由函数, 中间件定义, 执行结果, 错误处理, 示例代码, 接口文档生成
+UPDATED: 2026-12-18
+KEYWORDS: GoFrame, GoFrame框架, 统一返回结构, JSON格式, 接口数据结构, 路由函数, 中间件定义, ResponseMiddleware, MiddlewareHandlerResponse, DefaultHandlerResponse, ghttp, 执行结果, 错误处理, 示例代码, 接口文档生成
 ================================================================================
 
-本章节我们将使用固定的数据格式返回结果，无论路由函数执行成功还是失败，我们以`json`格式返回结果给调用端。
+本章节我们将使用固定的数据格式返回结果，无论路由函数执行成功还是失败，均以 `json` 格式返回结果给调用端。
 
 ## 返回格式定义
 
 我们定义一个统一的数据结构：
+
 ```go
 type Response struct {
-    Message string      `json:"message" dc:"消息提示"`
-    Data    interface{} `json:"data"    dc:"执行结果"`
+    Message string `json:"message" dc:"消息提示"`
+    Data    any    `json:"data"    dc:"执行结果"`
 }
 ```
-由于我们需要返回`json`数据格式，因此我们给每个字段都加上`json`标签。
+
+由于我们需要返回 `json` 数据格式，因此我们给每个字段都加上 `json` 标签。
 
 ## 接口数据结构
+
 ```go
 type HelloReq struct {
     g.Meta `path:"/" method:"get"`
@@ -790,10 +1275,12 @@ type HelloRes struct {
     Content string `json:"content" dc:"返回结果"`
 }
 ```
-- 我们给`HelloRes`增加了一个`Content`属性，用于路由函数返回具体的数据。
-- 由于需要通过`json`数据格式返回数据，因此所有的属性字段均增加`json`标签。
+
+- 我们给 `HelloRes` 增加了一个 `Content` 属性，用于路由函数返回具体的数据。
+- 由于需要通过 `json` 数据格式返回数据，因此所有的属性字段均增加 `json` 标签。
 
 ## 路由函数
+
 ```go
 type Hello struct{}
 
@@ -808,12 +1295,13 @@ func (Hello) Say(ctx context.Context, req *HelloReq) (res *HelloRes, err error) 
     return
 }
 ```
-我们这里通过`HelloRes`返回数据结构返回执行结果，而不是像前面的示例那样通过`g.RequestFromCtx(ctx)`获取原始的请求对象直接`Write`结果。
+
+我们这里通过 `HelloRes` 返回数据结构返回执行结果，而不是像前面的示例那样通过 `g.RequestFromCtx(ctx)` 获取原始的请求对象直接 `Write` 结果。
 
 ## 中间件定义
 
 ```go
-func Middleware(r *ghttp.Request) {
+func ResponseMiddleware(r *ghttp.Request) {
     r.Middleware.Next()
 
     var (
@@ -832,10 +1320,12 @@ func Middleware(r *ghttp.Request) {
     })
 }
 ```
+
 在该中间件中：
-- 通过`r.GetHandlerResponse()`方法获取路由函数的执行结果，即路由函数返回的第一个结果参数`*HelloRes`。
-- 通过`r.GetError()`获取路由函数的执行状态，即路由函数返回的第二个结果参数`error`，如果该结果不为`nil`，表示该路由函数执行产生了错误。
-- 通过`r.Response.WriteJson`将结果整合到统一的返回数据结构`Response`，并编码为`json`格式返回给调用端。
+
+- 通过 `r.GetHandlerResponse()` 方法获取路由函数的执行结果，即路由函数返回的第一个结果参数 `*HelloRes`。
+- 通过 `r.GetError()` 获取路由函数的执行状态，即路由函数返回的第二个结果参数 `error`，如果该结果不为 `nil`，表示该路由函数执行产生了错误。
+- 通过 `r.Response.WriteJson` 将结果整合到统一的返回数据结构 `Response`，并编码为 `json` 格式返回给调用端。
 
 ## 完整示例代码
 
@@ -851,8 +1341,8 @@ import (
 )
 
 type Response struct {
-    Message string      `json:"message" dc:"消息提示"`
-    Data    interface{} `json:"data"    dc:"执行结果"`
+    Message string `json:"message" dc:"消息提示"`
+    Data    any    `json:"data"    dc:"执行结果"`
 }
 
 type HelloReq struct {
@@ -908,6 +1398,7 @@ func main() {
     s.Run()
 }
 ```
+
 该示例中的所有代码我们已经做过了介绍，我们直接执行即可。
 
 ## 执行结果
@@ -916,16 +1407,29 @@ func main() {
 
 ![img_3.png](https://goframe.org/assets/images/img_3-95068b619441aaedcbb89a74335dc5ed.png)
 
-我们尝试一下错误的参数请求 http://127.0.0.1:8000/ 可以看到，页面输出了错误的结果信息，返回数据类型也是`json`格式。
+我们尝试一下错误的参数请求 http://127.0.0.1:8000/ 可以看到，页面输出了错误的结果信息，返回数据类型也是 `json` 格式。
 
 ![img_5.png](https://goframe.org/assets/images/img_5-b3c9d57ba55f7ed62917ba8002b38769.png)
 
 ## 学习小结
 
-在本章节中，我们学会了使用常用的`json`格式对接口进行统一的数据格式封装，这在有着成百上千接口的业务项目中是非常有必要的。
+在本章节中，我们学会了使用常用的 `json` 格式对接口进行统一的数据格式封装，这在有着成百上千接口的业务项目中是非常有必要的。
 
-可以看到，我们已经将参数完整地进行了结构化，结构中带有详细的输入输出参数描述、类型定义甚至数据校验规则，
-那么我们能否基于这些信息自动化地生成接口文档呢？答案也是肯定的，我们将在下一章节介绍。
+:::tip 框架已内置默认统一响应中间件
+上述自定义 `ResponseMiddleware` 主要用于演示原理。在实际工程项目与 `gf init` 脚手架中，`GoFrame` 已内置了开箱即用的 `ghttp.MiddlewareHandlerResponse` 中间件与默认返回结构 `ghttp.DefaultHandlerResponse`：
+
+```go
+type DefaultHandlerResponse struct {
+    Code    int    `json:"code"    dc:"Error code"`
+    Message string `json:"message" dc:"Error message"`
+    Data    any    `json:"data"    dc:"Result data for certain request according API definition"`
+}
+```
+
+在路由分组中直接注册 `group.Middleware(ghttp.MiddlewareHandlerResponse)` 即可自动完成错误码提取（`gerror.Code`）、常见 HTTP 状态码映射以及自定义输出/流式响应跳过，无需重复编写样板代码。详细信息请参考：[中间件/拦截器-内置中间件](https://goframe.org/docs/web/router-middleware-builtin)。
+:::
+
+可以看到，我们已经将参数完整地进行了结构化，结构中带有详细的输入输出参数描述、类型定义甚至数据校验规则，那么我们能否基于这些信息自动化地生成接口文档呢？答案也是肯定的，我们将在下一章节介绍。
 
 ================================================================================
 TITLE: 生成接口文档
@@ -933,11 +1437,11 @@ URL: https://goframe.org/quick/api-doc
 MARKDOWN: https://goframe.org/quick/api-doc.md
 CATEGORY: 快速开始
 PUBLISHED: 2024-11-04
-UPDATED: 2025-02-14
-KEYWORDS: GoFrame, GoFrame框架, 接口文档生成, OpenAPIv3, Swagger UI, 自动化接口文档, 接口数据结构, GoFrame教程, web开发, API文档
+UPDATED: 2026-12-18
+KEYWORDS: GoFrame, GoFrame框架, 接口文档生成, OpenAPIv3, Swagger UI, CommonResponse, CommonResponseDataField, GetOpenApi, 自动化接口文档, 接口数据结构, g.Meta, SetOpenApiPath, SetSwaggerPath, GoFrame教程, web开发, API文档
 ================================================================================
 
-使用`GoFrame`框架自动化生成接口文档非常简单。
+使用 `GoFrame` 框架自动化生成接口文档非常简单。
 
 我们首先对前面章节的接口数据结构进行简单的完善，以便生成的接口文档更加优雅。
 
@@ -954,12 +1458,13 @@ type HelloRes struct {
 }
 ```
 
-可以看到，基于前面章节的接口数据结构定义，我们在其`g.Meta`中增加了两个标签：
-- `tags`: 该接口属于哪个分类，或者接口模块。
-- `summary`: 接口描述。
+可以看到，基于前面章节的接口数据结构定义，我们在其 `g.Meta` 中增加了两个标签：
+
+- `tags`：该接口属于哪个分类，或者接口模块。
+- `summary`：接口描述。
 
 :::info
-这些标签都是`OpenAPIv3`标准接口协议的规范字段，在开发手册对应章节有关于接口文档生成以及标签的详细讲解，我们这里不作过多介绍。
+这些标签都是 `OpenAPIv3` 标准接口协议的规范字段，在开发手册的 [接口文档-OpenAPIv3](https://goframe.org/docs/web/api-document-openapiv3) 章节有关于接口文档生成以及标签的详细讲解，我们这里不作过多介绍。
 :::
 
 ## 完整代码示例
@@ -976,8 +1481,8 @@ import (
 )
 
 type Response struct {
-    Message string      `json:"message" dc:"消息提示"`
-    Data    interface{} `json:"data"    dc:"执行结果"`
+    Message string `json:"message" dc:"消息提示"`
+    Data    any    `json:"data"    dc:"执行结果"`
 }
 
 type HelloReq struct {
@@ -1035,60 +1540,78 @@ func main() {
     s.Run()
 }
 ```
+
 在本示例中：
-- 通过`s.SetOpenApiPath("/api.json")`启用`OpenAPIv3`的接口文档生成，并指定生成的文件路径`/api.json`。
-- 通过`s.SetSwaggerPath("/swagger")`启用内置的`Swagger`接口文档UI，并指定客访问的UI地址为`/swagger`。内置的`Swagger UI`可自定义修改，具体可参考开发手册相应章节。
 
-### 关于`OpenAPIv3`
+- 通过 `s.SetOpenApiPath("/api.json")` 启用 `OpenAPIv3` 的接口文档生成，并指定生成的文件路径 `/api.json`。
+- 通过 `s.SetSwaggerPath("/swagger")` 启用内置的 `Swagger` 接口文档 UI，并指定可访问的 UI 地址为 `/swagger`。内置的 `Swagger UI` 可自定义修改，具体可参考开发手册相应章节。
 
-`OpenAPIv3`是目前业内的接口文档标准协议，用于接口文档的定义，通常使用`json`格式生成。该接口文档`json`文件可以用许多接口管理工具打开，例如`Swagger UI/PostMan/APIFox`等等。
+:::tip 在接口文档中展示统一响应外层结构
+本示例的 `ResponseMiddleware` 中间件会将路由返回的 `*HelloRes` 包装进自定义的 `Response{Message, Data}` 结构体中输出，但在默认情况下，`OpenAPIv3` / `Swagger` 响应文档只会直接展示 `HelloRes` 的结构，不会包含外层 `message` 与 `data` 字段。
 
-### 关于`Swagger`
+如果希望生成的接口文档与实际返回的统一响应结构保持一致，可在 `s.Run()` 之前通过 `s.GetOpenApi().Config` 配置通用响应包装：
 
-`Swagger`是常用的接口文档UI展示工具，支持多种接口文档格式，最常用的接口文档格式当然是`OpenAPIv3`。
+```go
+openapi := s.GetOpenApi()
+openapi.Config.CommonResponse = Response{}
+openapi.Config.CommonResponseDataField = "Data"
+```
 
-在本示例中，如果需要使用内置的`Swagger UI`查看接口文档，需要同时启用`OpenAPIv3`和`Swagger UI`。即调用`SetOpenApiPath`和`SetSwaggerPath`方法设置对应的访问路径。
+其中 `CommonResponse` 指定外层通用响应结构体，`CommonResponseDataField` 指定需要被具体接口返回结构（如 `HelloRes`）替换的 `Go` 结构体字段名（此处为 `"Data"`）。如果使用的是框架内置的 `ghttp.MiddlewareHandlerResponse`，可将 `CommonResponse` 设置为 `ghttp.DefaultHandlerResponse{}`。更多多状态码响应扩展用法请参考：[接口文档-扩展Response](https://goframe.org/docs/web/api-document-extendable-response)。
+:::
+
+### 关于 `OpenAPIv3`
+
+`OpenAPIv3` 是目前业内的接口文档标准协议，用于接口文档的定义，通常使用 `json` 格式生成。该接口文档 `json` 文件可以用许多接口管理工具打开，例如 `Swagger UI`、`Postman`、`Apifox` 等等。
+
+### 关于 `Swagger`
+
+`Swagger` 是常用的接口文档 UI 展示工具，支持多种接口文档格式，最常用的接口文档格式当然是 `OpenAPIv3`。
+
+在本示例中，如果需要使用内置的 `Swagger UI` 查看接口文档，需要同时启用 `OpenAPIv3` 和 `Swagger UI`，即调用 `SetOpenApiPath` 和 `SetSwaggerPath` 方法设置对应的访问路径。
 
 ## 执行结果
 
 ### 终端输出
 
 执行后，终端输出：
+
 ```text
 2024-10-28 21:56:42.747 [INFO] pid[87280]: http server started listening on [:8000]
 2024-10-28 21:56:42.747 [INFO] {d84db2976ea202187ba40f5d0657e4d7} swagger ui is serving at address: http://127.0.0.1:8000/swagger/
 2024-10-28 21:56:42.747 [INFO] {d84db2976ea202187ba40f5d0657e4d7} openapi specification is serving at address: http://127.0.0.1:8000/api.json
 
-  ADDRESS | METHOD |   ROUTE    |                        HANDLER                        |    MIDDLEWARE      
-----------|--------|------------|-------------------------------------------------------|--------------------
-  :8000   | GET    | /          | main.(*Hello).Say                                     | main.Middleware    
-----------|--------|------------|-------------------------------------------------------|--------------------
-  :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec |                    
-----------|--------|------------|-------------------------------------------------------|--------------------
-  :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI   | HOOK_BEFORE_SERVE  
-----------|--------|------------|-------------------------------------------------------|--------------------
+  ADDRESS | METHOD |   ROUTE    |                        HANDLER                        |       MIDDLEWARE       
+----------|--------|------------|-------------------------------------------------------|------------------------
+  :8000   | GET    | /          | main.(*Hello).Say                                     | main.ResponseMiddleware
+----------|--------|------------|-------------------------------------------------------|------------------------
+  :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec |                        
+----------|--------|------------|-------------------------------------------------------|------------------------
+  :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI   | HOOK_BEFORE_SERVE      
+----------|--------|------------|-------------------------------------------------------|------------------------
 ```
 
 我们可以看到，终端输出的提示信息发生了一些变化：
-- 终端输出了`swagger`的地址`http://127.0.0.1:8000/swagger/`点击该地址可以直接打开`Swagger UI`界面。
-- 终端输出了`openapi`的接口文档地址`http://127.0.0.1:8000/api.json`，该地址文件可以使用很多接口文档UI查看工具打开。
-- 路由信息也多了两行地址，对应的是`swagger`和`openapi`的地址。其中`swagger`的路由地址使用了`Server`的`HOOK`钩子特性，`HOOK`是一种比中间件更加自由的请求拦截方式，可以同时拦截动态接口和静态资源请求。有固定的几种埋点`HOOK`，这里使用的埋点是`HOOK_BEFORE_SERVE`，具体的细节请查看开发手册中`Web Server`的相关章节，这里不展开介绍。
+
+- 终端输出了 `swagger` 的地址 `http://127.0.0.1:8000/swagger/`，点击该地址可以直接打开 `Swagger UI` 界面。
+- 终端输出了 `openapi` 的接口文档地址 `http://127.0.0.1:8000/api.json`，该地址文件可以使用很多接口文档 UI 查看工具打开。
+- 路由信息也多了两行地址，对应的是 `swagger` 和 `openapi` 的地址。其中 `swagger` 的路由地址使用了 `Server` 的 `HOOK` 钩子特性，`HOOK` 是一种比中间件更加自由的请求拦截方式，可以同时拦截动态接口和静态资源请求。有固定的几种埋点 `HOOK`，这里使用的埋点是 `HOOK_BEFORE_SERVE`，具体的细节请查看开发手册中 `Web Server` 的相关章节，这里不展开介绍。
 
 ### `Swagger UI`
 
-我们点击`swagger`地址 http://127.0.0.1:8000/swagger/ 查看：
+我们点击 `swagger` 地址 http://127.0.0.1:8000/swagger/ 查看：
 
 ![alt text](https://goframe.org/assets/images/QQ_1730124029804-1835ad61671d5cffe9307bcde763ff02.png)
 
- - 由于我们只定义了一个接口，所以`Swagger`页面只看一个接口定义，在`Test`分类下展示的具体的接口名称`Hello world test case`。
-
-- 在接口详情中，展示了接口的输入与输出数据结构。甚至对于输入的数据结构，`GoFrame`生成的接口文档能够自动识别其校验规则，比如是否必需参数。并展示了各个参数的数据类型、参数描述。
+- 由于我们只定义了一个接口，所以 `Swagger` 页面只看到一个接口定义，在 `Test` 分类下展示具体的接口名称 `Hello world test case`。
+- 在接口详情中，展示了接口的输入与输出数据结构。甚至对于输入的数据结构，`GoFrame` 生成的接口文档能够自动识别其校验规则，比如是否必需参数，并展示了各个参数的数据类型和参数描述。
 
 ## 学习小结
 
 通过本章节的学习，我们学习到了以下几点知识：
+
 - 通过对路由接口进行规范化的输入输出数据结构定义，可以很好地维护接口，特别是业务较复杂、接口比较多的项目。
-- 通过`GoFrame`框架自动化接口文档生成特性，可以很方便地生成基于`OpenAPIv3`标准化的接口文档、`Swagger UI`展示页面，极大降低接口维护成本、提高服务间协作效率。
+- 通过 `GoFrame` 框架自动化接口文档生成特性，可以很方便地生成基于 `OpenAPIv3` 标准化的接口文档和 `Swagger UI` 展示页面，并可配合 `CommonResponse` 与 `CommonResponseDataField` 完整呈现统一响应结构，极大降低接口维护成本、提高服务间协作效率。
 
 ================================================================================
 TITLE: What's Next
@@ -1119,33 +1642,39 @@ URL: https://goframe.org/quick/scaffold-index
 MARKDOWN: https://goframe.org/quick/scaffold-index.md
 CATEGORY: 项目脚手架
 PUBLISHED: 2024-11-04
-UPDATED: 2026-02-09
-KEYWORDS: GoFrame, GoFrame框架, 业务项目, 脚手架, 安装工具, 工程目录, 项目模板, 运行项目, 接口文档, 版本升级
+UPDATED: 2026-12-18
+KEYWORDS: GoFrame, GoFrame框架, 项目脚手架, gf工具, CLI安装, go install, gf init, gf run, gf up, 单仓模式, 大仓模式, Mono-Repo, 工程目录, OpenAPI, Swagger, 热编译
 ================================================================================
 
-从本章节开始，我们主要主要以完整的业务项目为主，介绍如何使用框架提供的脚手架完成一个简单的接口项目。
+从本章节开始，我们主要以完整的业务项目为主，介绍如何使用框架提供的脚手架完成一个简单的接口项目。
 
 :::warning
-**在进一步开始之前请您注意**，由于 `GoFrame` 算得上真正意义的 `Golang` 企业级、工程化的开发框架，她设计严谨、易于使用、文档丰富且社区活跃， **一旦您学习并掌握了框架的使用，您将难以回到过去刀耕火种的开发年代**。
+**在进一步开始之前请您注意**，由于 `GoFrame` 算得上真正意义的 `Golang` 企业级、工程化的开发框架，她设计严谨、易于使用、文档丰富且社区活跃，**一旦您学习并掌握了框架的使用，您将难以回到过去刀耕火种的开发年代**。
 
 如果您在快速开始的任何章节中遇到任何问题，欢迎在评论区留言💬，我们将尽可能及时为您提供解答🌟🌟。
 :::
 
 ## 安装框架工具
 
-框架提供的开发工具为开发者提供了便捷的开发指令简化开发工作，提供了例如工程脚手架、代码自动生成、工具及框架更新等实用命令。
+框架提供的 `gf` 开发工具为开发者提供了便捷的开发指令以简化日常开发工作，包含工程脚手架初始化、代码自动生成、热编译运行、工具及框架升级等实用命令。
 
 ### 方式一：源码安装
 
-通过下载源码到本地编译生成二进制后安装到系统目录，使用的是`go install`命令，这是万能的安装方式：
+通过下载源码到本地编译生成二进制后安装到系统目录，使用的是 `go install` 命令，这是最通用的安装方式：
 
 ```bash
 go install github.com/gogf/gf/cmd/gf/v2@latest
 ```
 
+:::note Go 版本要求
+- 从源码编译安装 `v2.10.6` 版本的 `gf` CLI 工具要求 **`Go 1.26.0` 及以上版本**（`cmd/gf/go.mod` 中声明的 `go` 版本为 `1.26.0`，高于主框架 `go.mod` 要求的 `1.25.0`）。
+- 若您的本地环境为 `Go 1.25.x` 或更低版本，且设置了 `GOTOOLCHAIN=local` 禁用了自动工具链下载，执行 `go install` 时将触发编译报错。您可以将本地 `Go` 升级至 `1.26.0+`、保持默认的 `GOTOOLCHAIN=auto`，或改用下方的【预编译安装】方式。
+- 请确保已将 `$(go env GOPATH)/bin` 加入系统环境变量 `PATH`，以便在任意目录直接执行 `gf` 命令。
+:::
+
 ### 方式二：预编译安装
 
-预编译安装是开源社区预编译好的二进制文件，供开发者直接使用，二进制文件托管存放到 `github` 仓库中。工具下载地址： [https://github.com/gogf/gf/releases](https://github.com/gogf/gf/releases)
+预编译安装是由开源社区提前编译好的可执行二进制文件，托管在 `GitHub Releases` 中供开发者直接下载使用。工具下载地址：[https://github.com/gogf/gf/releases](https://github.com/gogf/gf/releases)
 
 #### `Mac` 环境
 
@@ -1155,11 +1684,10 @@ wget -O gf "https://github.com/gogf/gf/releases/latest/download/gf_$(go env GOOS
 
 您可能会遇到以下常见问题：
 
-- 如果当前系统没有安装 `wget` 命令，那么请使用 `brew install wget` 安装后继续执行该命令。
-- 🔥如果您使用的是 `zsh` 终端，可能会存在 `gf` 别名冲突（ `git fetch` 快捷指令），那么安装后（至少执行一次）请 **重启终端软件** 来继续使用。
-- 您的`Golang`
-开发环境未准备好，缺少`GOOS`或`GOARCH`环境变量，建议您先查阅环境安装文档：[环境安装](https://goframe.org/docs/install-go)。
-- 若无法解决的其他问题，那么可以使用后续的【源码编译安装】方式。
+- 如果当前系统没有安装 `wget` 命令，请先使用 `brew install wget` 安装后再继续执行该命令。
+- 🔥 如果您使用的是 `zsh` 终端，可能会存在 `gf` 别名冲突（`git fetch` 快捷指令），安装后（至少执行一次）请 **重启终端软件** 来继续使用。
+- 如果您的 `Golang` 开发环境未准备好，缺少 `GOOS` 或 `GOARCH` 环境变量，建议先查阅环境安装文档：[环境安装](https://goframe.org/docs/install-go)。
+- 若遇到其他无法解决的问题，可使用前文的【源码安装】方式。
 
 #### `Linux` 环境
 
@@ -1174,58 +1702,137 @@ wget -O gf "https://github.com/gogf/gf/releases/latest/download/gf_$(go env GOOS
 
 #### `Windows` 环境
 
-手动下载对应的二进制文件，双击按照终端指令安装即可。如果双击安装失败，请采用最后万能的【源码编译安装】方式。
+前往 `GitHub Releases` 页面手动下载对应架构的预编译二进制文件，双击并按照终端提示完成安装即可。如果双击安装失败，请采用前文的【源码安装】方式。
 
 ### 验证安装
 
-执行 `gf -v` 指令如果能打印出例如以下信息，表示您已成功安装好了框架脚手架工具 👍
+执行 `gf -v` 指令，如果能打印出类似以下信息，表示您已成功安装好框架脚手架工具 👍
 
-```html
+```text
 $ gf -v
-v2.7.4
+v2.10.6
 Welcome to GoFrame!
 Env Detail:
-  Go Version: go1.23.1 darwin/arm64
+  Go Version: go1.26.0 darwin/arm64
   GF Version(go.mod): cannot find go.mod
 CLI Detail:
   Installed At: /Users/john/go/bin/gf
-  Built Go Version: go1.23.1
-  Built GF Version: v2.7.4
+  Built Go Version: go1.26.0
+  Built GF Version: v2.10.6
 Others Detail:
   Docs: https://goframe.org
-  Now : 2024-10-29T13:30:30+08:00
+  Now : 2026-04-15T10:30:00+08:00
 ```
 
-注意其中的 `Go/GF Version` 是当前编译的二进制文件使用的 `Golang` 及 `GoFrame` 框架版本，其中的 `GoFrame Version` 是当前项目使用的 `GoFrame` 框架版本（自动检测当前目录下的 `go.mod`）。
+其中，`CLI Detail` 下的 `Built Go Version` 与 `Built GF Version` 分别表示编译当前 `gf` 二进制文件所使用的 `Golang` 与 `GoFrame` 版本；`Env Detail` 下的 `GF Version(go.mod)` 则会自动检测当前工作目录 `go.mod` 中项目所使用的 `GoFrame` 框架版本。
 
 :::info
-常见问题注意事项：🔥如果您使用的是 `zsh` 终端，可能会存在 `gf` 别名冲突（ `git fetch` 快捷指令），那么安装后（至少执行一次）请 **重启终端软件** 来继续使用。
+常见问题注意事项：🔥 如果您使用的是 `zsh` 终端，可能会存在 `gf` 别名冲突（`git fetch` 快捷指令），安装后（至少执行一次）请 **重启终端软件** 来继续使用。
 :::
 
 ## 创建项目模板
+
+执行以下命令，使用默认的单仓脚手架模板（`template-single`）创建一个名为 `demo` 的项目：
 
 ```bash
 gf init demo -u
 ```
 
-该命令创建一个工程脚手架目录，项目名称是 `demo`，其中的 `-u` 参数用户指定是否更新项目中使用的 `goframe` 框架为最新版本。
-`GoFrame`框架有独特的项目工程结构，工程目录结构介绍具体请参考： [工程目录设计](https://goframe.org/docs/design/project-structure)。
+该命令会在当前目录下创建 `demo` 工程目录，其中的 `-u` 参数用于自动将项目依赖的 `GoFrame` 框架更新至最新版本。`GoFrame` 框架采用清晰的工程化分层目录设计，各目录的职责与设计原则请参考：[工程目录设计](https://goframe.org/docs/design/project-structure)。
 
-框架的脚手架目录是按照通用性设计的，可以满足WEB、终端、微服务等业务开发场景。默认会生成一个 `HTTP Web Server` 的模板项目。在理解完成目录含义后，如果其中有不需要的目录，可以自行删除。
+生成的单仓模板默认提供一个开箱即用的 `HTTP Web Server` 示例工程，目录结构如下：
 
-![](https://goframe.org/markdown/4590d75ced1c7976fb64103d7b543758.png)
+```text
+demo/
+├── Makefile                    # 常用开发与构建快捷命令入口
+├── README.MD
+├── go.mod                      # Go Module 与依赖管理文件
+├── go.sum
+├── main.go                     # 程序入口文件
+├── api/                        # 对外接口定义（请求/响应结构体与接口契约）
+│   └── hello/
+│       ├── hello.go
+│       └── v1/
+│           └── hello.go
+├── hack/                       # 本地开发工具配置与构建脚本
+│   ├── config.yaml
+│   ├── hack-cli.mk
+│   └── hack.mk
+├── internal/                   # 项目内部核心代码（外部包无法导入）
+│   ├── cmd/                    # 命令行引导与服务启动入口
+│   │   └── cmd.go
+│   ├── consts/                 # 项目常量定义
+│   ├── controller/             # 接口控制器实现
+│   │   └── hello/
+│   ├── dao/                    # 数据访问对象（由 gf gen dao 自动生成）
+│   ├── model/                  # 数据模型（do / entity）
+│   │   ├── do/
+│   │   └── entity/
+│   └── service/                # 业务服务接口定义
+├── manifest/                   # 配置、部署、Docker、国际化与协议文件
+│   ├── config/
+│   │   └── config.yaml
+│   ├── deploy/                 # Kubernetes Kustomize 部署编排文件
+│   ├── docker/                 # Dockerfile 与镜像构建脚本
+│   ├── i18n/                   # 国际化多语言资源目录
+│   └── protobuf/               # Protobuf 协议定义目录
+├── resource/                   # 静态资源与模板文件目录
+│   ├── public/
+│   └── template/
+└── utility/                    # 项目公共工具包
+```
+
+框架的脚手架目录按照通用性设计，能够满足 `Web`、命令行工具、微服务等多种业务开发场景。在理解各目录职责后，您可以按需精简或删除不需要的目录。
+
+### 更多初始化方式与大仓模式
+
+除最常用的 `gf init demo -u` 之外，`gf init` 还支持交互式引导、大仓模式（`Mono-Repo`）、自定义 `Go Module` 路径以及从远程仓库拉取模板等能力：
+
+| 选项 | 缩写 | 说明 |
+| --- | --- | --- |
+| `--mono` | `-m` | 初始化大仓模式项目（`template-mono`），适用于多服务协作与微服务架构 |
+| `--monoApp` | `-a` | 在已有大仓中初始化一个新的子应用（`template-mono-app`） |
+| `--update` | `-u` | 创建完成后自动更新 `GoFrame` 依赖至最新版本 |
+| `--module` | `-g` | 自定义 `go.mod` 中的 `Go Module` 路径（默认使用项目名） |
+| `--repo` | `-r` | 从指定远程仓库 URL 拉取模板（支持仓库子目录与 `@version` 标签） |
+| `--select` | `-s` | 配合 `-r` 使用，开启远程仓库模板的交互式版本选择 |
+| `--interactive` | `-i` | 进入交互式远程模板选择向导（直接执行无参 `gf init` 亦可进入交互式创建向导） |
+
+常见使用示例：
+
+```bash
+# 无参进入交互式引导，按提示选择内置/远程模板、单仓/大仓、模块名与是否升级依赖
+gf init
+
+# 初始化单仓项目并自定义 Go Module 路径
+gf init demo -g "github.com/myorg/demo" -u
+
+# 初始化大仓（Mono-Repo）项目及大仓子应用
+gf init my-mono -m
+gf init app/my-svc -a
+
+# 从远程仓库或指定子目录拉取模板，并支持交互式选择版本
+gf init -r github.com/gogf/examples/httpserver/jwt my-jwt
+gf init -r github.com/gogf/template-single my-project -s
+gf init -i
+```
+
+:::tip 大仓模式与完整命令说明
+- 如果您需要在一个仓库中统一管理多个 `HTTP API`、后端微服务和定时任务，推荐阅读 [大仓模式脚手架](https://goframe.org/quick/scaffold-mono) 了解 `template-mono` 与 `template-mono-app` 的完整工作流。
+- 关于 `gf init` 的全部参数和远程仓库模板机制，请参考 [项目创建-init](https://goframe.org/docs/cli/init)。
+:::
 
 ## 运行项目模板
 
-项目模板可以执行以下命令运行：
+进入项目目录并执行以下命令即可启动项目模板：
 
 ```bash
 cd demo && gf run main.go
 ```
 
-其中的 `gf run` 是框架开发工具的动态编译命令，也可以替换为 `go run` 命令。
+其中的 `gf run` 是框架开发工具提供的热编译运行命令（代码变更时自动重新编译并重启），也可以直接替换为标准 `go run main.go` 命令。
 
-执行后，终端输出：
+执行后，终端输出类似如下信息：
 
 ```text
 $ cd demo && gf run main.go
@@ -1233,35 +1840,33 @@ build: main.go
 go build -o ./main  main.go
 ./main
 build running pid: 76159
-2022-08-22 12:20:59.058 [INFO] swagger ui is serving at address: http://127.0.0.1:8000/swagger/
-2022-08-22 12:20:59.058 [INFO] openapi specification is serving at address: http://127.0.0.1:8000/api.json
-2022-08-22 12:20:59.059 [INFO] pid[76159]: http server started listening on [:8000]
+2026-04-15 10:35:12.058 [INFO] pid[76159]: http server started listening on [:8000]
+2026-04-15 10:35:12.058 [INFO] {a01c3191691508185404e6627370bd00} swagger ui is serving at address: http://127.0.0.1:8000/swagger/
+2026-04-15 10:35:12.058 [INFO] {a01c3191691508185404e6627370bd00} openapi specification is serving at address: http://127.0.0.1:8000/api.json
 
-  ADDRESS | METHOD |   ROUTE    |                             HANDLER                             |           MIDDLEWARE
-----------|--------|------------|-----------------------------------------------------------------|----------------------------------
-  :8000   | ALL    | /*         | github.com/gogf/gf/v2/net/ghttp.internalMiddlewareServerTracing | GLOBAL MIDDLEWARE
-----------|--------|------------|-----------------------------------------------------------------|----------------------------------
-  :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec           |
-----------|--------|------------|-----------------------------------------------------------------|----------------------------------
-  :8000   | GET    | /hello     | demo/internal/controller.(*cHello).Hello                        | ghttp.MiddlewareHandlerResponse
-----------|--------|------------|-----------------------------------------------------------------|----------------------------------
-  :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI             | HOOK_BEFORE_SERVE
-----------|--------|------------|-----------------------------------------------------------------|----------------------------------
+  ADDRESS | METHOD |   ROUTE    |                        HANDLER                        |           MIDDLEWARE
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+  :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec |
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+  :8000   | GET    | /hello     | demo/internal/controller/hello.(*ControllerV1).Hello  | ghttp.MiddlewareHandlerResponse
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+  :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI   | HOOK_BEFORE_SERVE
+----------|--------|------------|-------------------------------------------------------|----------------------------------
 ```
 
-默认情况下项目会设置Web服务端口为 `8000`、开启 `OpenAPI` 接口文档、展示 `Swagger` 接口文档页面，这些关键信息都会展示到终端。默认情况下，会打印所有的路由信息到终端，该项目模板只会添加一个仅供演示的路由： `/hello`。
+默认情况下，项目会监听 `8000` 端口、自动开启 `OpenAPI` 接口规范文档（`/api.json`）与 `Swagger UI` 页面（`/swagger/`），并在启动时将所有已注册的路由表打印到终端。模板中内置了一个示例路由：`GET /hello`。
 
-默认路由： [http://127.0.0.1:8000/hello](http://127.0.0.1:8000/hello)
+访问默认示例接口：[http://127.0.0.1:8000/hello](http://127.0.0.1:8000/hello)
 
 ![](https://goframe.org/markdown/b5926140d8b840d44e15996bd019677a.png)
 
-`Swagger` 接口文档页面：
+访问 `Swagger UI` 接口文档页面：[http://127.0.0.1:8000/swagger/](http://127.0.0.1:8000/swagger/)
 
 ![](https://goframe.org/markdown/e59aa12576f6d575b2abf0fb8ebbf19d.png)
 
 ## 升级框架版本
 
-随时可以在项目根目录下（目录下有 `go.mod`），执行以下命令更新使用最新的框架版本：
+随时可以在项目根目录下（包含 `go.mod` 的目录），执行以下命令一键升级项目所依赖的 `GoFrame` 框架与 `gf` 工具至最新版本：
 
 ```bash
 gf up -a
@@ -1269,9 +1874,204 @@ gf up -a
 
 ## 学习小结
 
-通过本章节的学习，我们知道如何下载和安装脚手架的`cli`工具，并通过该工具创建一个脚手架项目模板。
+通过本章节的学习，我们了解了如何安装和验证 `GoFrame CLI` 工具，以及如何通过 `gf init` 快速创建并运行标准化的脚手架项目。
 
-在下一章节，我们简单介绍一下这个脚手架项目模板的项目启动流程。
+在下一章节 [项目启动](https://goframe.org/quick/scaffold-boost) 中，我们将结合脚手架源码详细介绍项目的启动与路由注册流程；如果您计划构建多服务工程，也可以直接查看 [大仓模式脚手架](https://goframe.org/quick/scaffold-mono)。
+
+================================================================================
+TITLE: 大仓模式脚手架 (Mono-Repo)
+URL: https://goframe.org/quick/scaffold-mono
+MARKDOWN: https://goframe.org/quick/scaffold-mono.md
+CATEGORY: 项目脚手架
+PUBLISHED: 2026-12-18
+UPDATED: 2026-12-18
+KEYWORDS: GoFrame, Mono-Repo, 大仓模式, 项目脚手架, template-mono, template-mono-app, gf init, 微服务, 多服务开发, api-template, svc-template, job-template, hack/config.yaml, manifest, Kustomize, Docker, Makefile
+================================================================================
+
+## 概述
+
+前面章节介绍的脚手架默认基于**单仓模式（Single-Repo，`template-single`）**，适合独立的单体应用或服务。当业务逐渐演进为多个协作紧密的 `HTTP API`、后端微服务与定时任务时，采用**大仓模式（Mono-Repo）**可以让所有服务共享同一个 `Go Module` 与依赖版本，复用根目录公共工具包，同时借助 Go 语言的 `internal` 可见性机制严格隔离各服务内部实现。
+
+`GoFrame CLI` 在二进制中直接内置了 `template-mono`（大仓工程模板）与 `template-mono-app`（大仓子应用模板）两套脚手架，无需联网即可快速初始化。关于大仓模式的架构治理原则与团队协作规范，可结合阅读 [微服务大仓管理模式](https://goframe.org/docs/design/project-mono-repo)。
+
+## 初始化大仓项目 (`gf init -m`)
+
+执行以下命令创建一个名为 `my-mono` 的大仓工程：
+
+```bash
+gf init my-mono -m
+```
+
+常用的组合参数包括：
+
+```bash
+# 创建大仓并自动将 GoFrame 依赖升级到最新版本
+gf init my-mono -m -u
+
+# 创建大仓并自定义 go.mod 中的模块路径
+gf init my-mono -m -g "github.com/myorg/my-mono"
+```
+
+也可以直接运行 `gf init`（不带参数）进入交互式引导界面，依次选择 `[1] Built-in template` -> `[2] Mono-repo project`，按提示填写项目名、模块路径及是否更新依赖。
+
+### 大仓目录结构
+
+执行完成后，生成的 `template-mono` 工程结构如下：
+
+```text
+my-mono/
+├── Makefile                    # 根目录统一入口，引入 hack/hack-cli.mk
+├── README.MD
+├── go.mod                      # 全仓唯一的 Go Module 与依赖版本声明
+├── go.sum
+├── hack/
+│   ├── hack-cli.mk             # gf CLI 自动检测与升级目标
+│   └── hack.mk                 # 全仓复用的 build / dao / ctrl / service / pb / image / deploy 规则
+├── utility/                    # 跨服务共享的公共工具包
+└── app/
+    ├── api-template/           # 对外 HTTP API 服务模板（默认 :8000）
+    │   ├── Makefile
+    │   ├── main.go
+    │   ├── api/hello/v1/
+    │   ├── hack/config.yaml
+    │   ├── internal/{cmd,consts,controller,dao,model,service}/
+    │   ├── manifest/{config,deploy,docker,i18n}/
+    │   └── resource/{public,template}/
+    ├── svc-template/           # 后端内部服务模板（默认 :8199，预置 protobuf 与 sql）
+    │   ├── Makefile
+    │   ├── main.go
+    │   ├── api/echo/v1/
+    │   ├── hack/config.yaml
+    │   ├── internal/{cmd,consts,controller,dao,model,service}/
+    │   ├── manifest/{config,deploy,docker,i18n,protobuf,sql}/
+    │   └── resource/
+    └── job-template/           # 后台定时/常驻任务模板
+        ├── Makefile
+        ├── main.go
+        ├── hack/config.yaml
+        ├── internal/{cmd,consts,dao,model,service}/
+        └── manifest/{config,deploy,docker}/
+```
+
+## 内置模块与子服务模板说明
+
+| 目录 | 定位与职责 | 默认能力 |
+| --- | --- | --- |
+| `app/api-template` | 对外 `HTTP API` / 网关服务模板 | 通过 `g.Server()` 监听 `:8000`，注册 `GET /hello` 规范路由，开启 `/api.json` 与 `/swagger` 接口文档，包含 `resource/` 静态与模板资源目录 |
+| `app/svc-template` | 后端内部业务服务 / 微服务底座 | 通过 `g.Server()` 监听 `:8199`，提供 `GET /echo/say` 示例接口，预置 `manifest/protobuf/` 与 `manifest/sql/user.sql`，可直接结合 `gf gen pb` 与 `contrib/rpc/grpcx` 演进为 `gRPC` 微服务 |
+| `app/job-template` | 后台定时调度与常驻任务服务 | 无对外 `api/` 目录；使用 `gcron.Add` 注册定时任务，并通过 `gproc.AddSigHandlerShutdown` 与 `g.Listen()` 监听优雅停机信号 |
+| `utility/` | 全仓公共基础工具库 | 存放多个子服务复用的通用工具或公共封装，要求严格保持接口向后兼容 |
+| `hack/` | 全仓共享工程化脚本 | 提供 `make build`、`make dao`、`make ctrl`、`make service`、`make enums`、`make pb`、`make pbentity`、`make image`、`make deploy` 等标准化规则 |
+
+:::tip 裁剪示例模板
+`api-template`、`svc-template` 和 `job-template` 是官方提供的三类典型参考模板。熟悉各自结构后，可以直接按业务重命名，或者在创建自己的子服务后删除不再需要的示例目录。
+:::
+
+## 在大仓中新增子应用 (`gf init -a`)
+
+当需要在已有大仓中新增一个子服务（例如 `app/my-svc`）时，在大仓根目录下执行：
+
+```bash
+cd my-mono
+gf init app/my-svc -a
+```
+
+或者先进入 `app/` 目录后再执行：
+
+```bash
+cd my-mono/app
+gf init my-svc -a
+```
+
+`-a`（`--monoApp`）选项会使用内置的 `template-mono-app` 模板完成以下自动化处理：
+
+1. **共享大仓 `go.mod`**：不在子应用目录生成独立的 `go.mod`，所有子服务共用大仓根目录的依赖声明与版本锁定。
+2. **自动推导并重写导入路径**：自动读取大仓根目录 `go.mod` 的模块名，通过相对路径推导出子应用的完整包路径（如 `my-mono/app/my-svc`），并替换子应用内所有 `.go` 文件的 `import` 路径（例如 `my-mono/app/my-svc/internal/cmd`）。
+3. **生成完整的独立工程结构**：自动包含子服务专属的 `main.go`、`api/`、`internal/`、`hack/config.yaml`、`manifest/config/config.yaml`、`manifest/docker/`、`manifest/deploy/kustomize/`、`manifest/protobuf/`、`resource/`、`utility/` 以及 `Makefile`。
+
+:::info 新增子应用后的建议调整
+1. 修改 `app/my-svc/manifest/config/config.yaml` 中的 `server.address`（如改为 `:8001`），避免本地同时启动多个服务时与默认的 `:8000` 端口冲突。
+2. 修改 `app/my-svc/Makefile` 中的 `DEPLOY_NAME` 与 `DOCKER_NAME` 为实际服务名称（如 `my-svc`）；如果希望统一复用大仓根目录的构建规则，可将 `Makefile` 中的 `include ./hack/...` 改为 `include ../../hack/hack-cli.mk` 与 `include ../../hack/hack.mk` 并清理子目录内冗余的 `hack/*.mk`。
+:::
+
+## 子服务独立运行、配置与构建工作流
+
+大仓模式下，**代码仓库与依赖管理在根目录统一维护，而运行、配置、代码生成与容器化部署则在各自子服务目录下独立进行**。
+
+### 1. 独立启动任意子服务
+
+进入目标子服务目录执行 `gf run main.go`（或 `go run main.go`）：
+
+```bash
+# 启动 HTTP API 示例服务（http://127.0.0.1:8000/hello）
+cd my-mono/app/api-template && gf run main.go
+
+# 启动后端服务示例（http://127.0.0.1:8199/echo/say?content=hi）
+cd my-mono/app/svc-template && gf run main.go
+
+# 启动后台定时任务示例
+cd my-mono/app/job-template && gf run main.go
+```
+
+### 2. 独立管理 `hack/config.yaml` 与 `manifest/`
+
+每个子服务都维护自己独立的开发配置与交付清单，互不干扰：
+
+- **`app/<service>/hack/config.yaml`**：仅供本地开发和 CI 阶段 `gf CLI` 使用，配置当前子服务专属的数据库代码生成连接（`gfcli.gen.dao`）以及 Docker 镜像构建参数与镜像仓库前缀（`gfcli.docker`）：
+
+  ```yaml
+  gfcli:
+    gen:
+      dao:
+        - link: "mysql:root:12345678@tcp(127.0.0.1:3306)/my_svc_db"
+          descriptionTag: true
+
+    docker:
+      build: "-a amd64 -s linux -p temp -ew"
+      tagPrefixes:
+        - my.image.pub/my-mono
+  ```
+
+- **`app/<service>/manifest/config/config.yaml`**：管理当前子服务运行时的监听地址、日志级别、数据库连接等配置。
+- **`app/<service>/manifest/docker/` 与 `manifest/deploy/kustomize/`**：分别维护当前子服务的 `Dockerfile`、`docker.sh` 以及 `Kubernetes` `Kustomize`（`base/` 与 `overlays/develop/`）部署编排清单。
+
+### 3. 子服务目录内执行代码生成与交付
+
+所有 `make` 与 `gf gen` 命令均应在**目标子服务目录**下执行，以确保配置和产物精准落到对应服务中：
+
+```bash
+cd my-mono/app/my-svc
+
+# 代码生成
+make dao        # 等价于 gf gen dao（读取当前子服务的 hack/config.yaml）
+make ctrl       # 等价于 gf gen ctrl（解析当前子服务的 api/）
+make service    # 等价于 gf gen service（解析当前子服务的 internal/logic/）
+make pb         # 等价于 gf gen pb（编译当前子服务的 manifest/protobuf/）
+
+# 编译与容器化部署
+make build              # 编译当前子服务二进制
+make image TAG=v1.0.0   # 构建当前子服务 Docker 镜像
+make image.push         # 构建并推送镜像至配置的镜像仓库
+make deploy TAG=develop # 基于 Kustomize 部署至当前 Kubernetes 集群
+```
+
+### 4. 服务间协作与依赖升级
+
+- **严格通过 `api/` 暴露契约**：大仓内其他服务可以直接 `import` 目标服务的 `api/` 包（例如 `my-mono/app/svc-template/api/echo/v1`）复用请求/响应结构定义，而目标服务的 `internal/` 业务逻辑在 Go 编译期即对外不可见。
+- **扩展为 `gRPC` 微服务**：若 `app/my-svc` 需要提供 `gRPC` 接口，将 `.proto` 文件放入 `app/my-svc/manifest/protobuf/`，在子服务目录运行 `make pb` 生成契约代码，并结合 `github.com/gogf/gf/contrib/rpc/grpcx/v2` 注册启动 `gRPC` 服务即可。
+- **全仓统一升级框架版本**：在大仓根目录执行一次升级命令即可让所有子服务同步升级到最新 `GoFrame` 版本：
+
+  ```bash
+  cd my-mono
+  gf up -a
+  ```
+
+## 下一步学习
+
+- 深入了解大仓协作规范与治理策略：[微服务大仓管理模式](https://goframe.org/docs/design/project-mono-repo)
+- 查看 `gf init` 全部参数（含远程模板与交互模式）：[项目创建-init](https://goframe.org/docs/cli/init)
+- 构建基于 `grpcx` 的微服务：[微服务开发](https://goframe.org/docs/micro-service)
+- 学习标准分层接口开发流程：[接口开发](https://goframe.org/quick/scaffold-api)
 
 ================================================================================
 TITLE: Step1 - 设计数据表
@@ -1279,46 +2079,46 @@ URL: https://goframe.org/quick/scaffold-api-sql
 MARKDOWN: https://goframe.org/quick/scaffold-api-sql.md
 CATEGORY: 项目脚手架 / 接口开发
 PUBLISHED: 2024-11-15
-UPDATED: 2024-12-10
-KEYWORDS: GoFrame, 数据表设计, MySQL数据库, Docker, SQL语句, InnoDB, 自动增量, varchar, 数据库连接, 用户状态
+UPDATED: 2026-12-18
+KEYWORDS: GoFrame, GoFrame框架, 数据表设计, MySQL, MySQL 8.4, Docker, SQL语句, InnoDB, utf8mb4, AUTO_INCREMENT, varchar, 数据库连接, 用户表, CRUD, 项目脚手架
 ================================================================================
 
 ## 设计数据表
 
-我们先定义一个数据表，以下是本章节示例会用到的数据表`SQL`文件：
+我们先定义一个数据表，以下是本章节示例会用到的数据表 `SQL` 语句：
 
 ```sql
 CREATE TABLE `user` (
-  `id` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT 'user id',
+  `id` int unsigned NOT NULL AUTO_INCREMENT COMMENT 'user id',
   `name` varchar(45) DEFAULT NULL COMMENT 'user name',
   `status` tinyint DEFAULT NULL COMMENT 'user status',
   `age` tinyint unsigned DEFAULT NULL COMMENT 'user age',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```
 
 ## 应用数据表
 
-我们需要把这个数据表应用到`mysql`数据库中，便于后续的使用。如果你本地没有`mysql`数据库服务，那么这里使用`docker`运行一个吧：
+我们需要把这个数据表应用到 `MySQL` 数据库中，便于后续使用。如果本地还没有 `MySQL` 数据库服务，可以使用官方的 `mysql:8.4`（或 `mysql:8.0`）`Docker` 镜像快速启动一个本地实例（同时原生支持 `amd64` 与 `Apple Silicon` `arm64` 架构）：
 
 ```bash
 docker run -d --name mysql \
- -p 3306:3306 \
- -e MYSQL_DATABASE=test \
- -e MYSQL_ROOT_PASSWORD=12345678 \
- loads/mysql:5.7
+  -p 3306:3306 \
+  -e MYSQL_DATABASE=test \
+  -e MYSQL_ROOT_PASSWORD=12345678 \
+  mysql:8.4
 ```
 
-启动后，连接数据库，将数据表创建`sql`语句应用进去：
+容器启动完成后，连接数据库并将上述建表 `SQL` 语句应用进去：
+
 ```text
 $ mysql -h 127.0.0.1 -P 3306 -u root -p
-mysql: [Warning] Using a password on the command line interface can be insecure.
-Enter password: 
+Enter password:
 Welcome to the MySQL monitor.  Commands end with ; or \g.
-Your MySQL connection id is 57
-Server version: 9.0.1 Homebrew
+Your MySQL connection id is 12
+Server version: 8.4.4 MySQL Community Server - GPL
 
-Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
 
 Oracle is a registered trademark of Oracle Corporation and/or its
 affiliates. Other names may be trademarks of their respective
@@ -1329,22 +2129,22 @@ Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 mysql> use test;
 Database changed
 mysql> CREATE TABLE `user` (
-    ->   `id` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT 'user id',
+    ->   `id` int unsigned NOT NULL AUTO_INCREMENT COMMENT 'user id',
     ->   `name` varchar(45) DEFAULT NULL COMMENT 'user name',
     ->   `status` tinyint DEFAULT NULL COMMENT 'user status',
     ->   `age` tinyint unsigned DEFAULT NULL COMMENT 'user age',
     ->   PRIMARY KEY (`id`)
-    -> ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-Query OK, 0 rows affected, 2 warnings (0.02 sec)
+    -> ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+Query OK, 0 rows affected (0.02 sec)
 
-mysql> 
+mysql>
 ```
 
 ## 学习小结
 
-在接口开发之前先设计数据库表是比较好的开发习惯。这里我们使用的是`mysql`数据库，是需要先搭建/运行数据库服务。
+在接口开发之前先设计数据库表是比较好的开发习惯。本示例使用 `MySQL` 数据库，需要先搭建或运行本地数据库服务并创建目标数据表。
 
-在设计完成数据库表后，我们下一步可以使用脚手架工具自动去生成对应的数据库操作相关文件。
+在完成数据表设计与创建后，下一步我们将使用脚手架工具自动生成对应的数据库操作代码文件。
 
 ================================================================================
 TITLE: 接口开发🌟
@@ -1364,13 +2164,13 @@ KEYWORDS: 接口开发, Golang, CRUD接口, GoFrame, GoFrame框架, API开发, �
 
 ## 目录导航
 
-- [Step1 - 设计数据表](https://goframe.org/quick/scaffold-api-sql.md)：设计和应用MySQL数据表。我们通过定义用户信息的数据表结构并结合Docker运行MySQL进行数据表的实践操作，包括创建表结构和应用SQL语句，帮助您快速掌握数据库操作技能。
-- [Step2 - 生成/dao/do/entity](https://goframe.org/quick/scaffold-api-gen-dao.md)：使用GoFrame框架中的脚手架工具进行数据访问对象的自动生成，确保CLI工具配置正确，然后通过命令执行代码生成，创建数据库表后生成相应的dao、do和entity文件，以简化数据表的CRUD操作。展示了具体的文件结构和使用方式，以及不同…
+- [Step1 - 设计数据表](https://goframe.org/quick/scaffold-api-sql.md)：介绍在 GoFrame 脚手架接口开发前设计并初始化 MySQL 数据表的完整步骤，涵盖兼容 MySQL 8.0+ / 8.4 的无告警建表 SQL（使用 int unsigned 与 utf8mb4 字符集）、通过官方 mysql:8.…
+- [Step2 - 生成/dao/do/entity](https://goframe.org/quick/scaffold-api-gen-dao.md)：介绍如何通过 GoFrame 脚手架的 hack/config.yaml 配置与 make dao / gf gen dao 命令自动生成数据表对应的 dao、do 与 entity 代码文件。文档展示最新单仓模板的 CLI 配置以及…
 - [Step3 - 编写api接口定义](https://goframe.org/quick/scaffold-api-definition.md)：在项目的api目录下定义CRUD接口，采用RESTful风格的接口设计，使用HTTP Method来规范接口请求。接口定义中使用g.Meta管理元数据信息，包括路由地址、请求方式和接口描述。请求参数和返回数据结构体定义了详细的参数校验规则…
 - [Step4 - 生成controller代码](https://goframe.org/quick/scaffold-api-controller.md)：根据API定义生成控制器代码，包括API接口文件、路由对象管理及路由实现代码等内容，利用GoFrame框架的命令工具快速生成相关代码模板，确保接口的完整实现，并展示如何通过一个个文件实现具体业务逻辑。
-- [Step5 - 完成接口逻辑实现](https://goframe.org/quick/scaffold-api-implements.md)：使用GoFrame框架完成接口逻辑实现。通过项目脚手架，预先生成了与项目业务逻辑无关的代码，集中在业务逻辑实现。介绍了CRUD操作的具体实现过程，包括创建、更新、删除和查询接口的实现方法。详细阐述了数据操作过程中对参数的校验、表单数据的插…
-- [Step6 - 配置与路由](https://goframe.org/quick/scaffold-api-config-and-route.md)：引入mysql数据库驱动、添加数据库配置和路由注册步骤。详细说明了脚手架项目模板中的配置，包括工具配置和业务配置，以及如何进行配置文件的修改。
-- [Step7 - 启动与测试](https://goframe.org/quick/scaffold-api-run-and-test.md)：通过命令行启动服务，并使用swagger生成接口文档。支持创建用户、查询用户信息、修改用户数据以及删除用户的RESTful API接口。同时支持使用curl命令进行接口测试，提供详细的校验规则和错误码以确保数据的准确性和可靠性。
+- [Step5 - 完成接口逻辑实现](https://goframe.org/quick/scaffold-api-implements.md)：介绍如何使用 GoFrame 框架的 DAO 与 ORM 组件快速完成 CRUD 接口的业务逻辑实现。通过脚手架预先生成的接口与控制器骨架，开发者只需聚焦核心逻辑，涵盖创建、删除、更新、单条查询与列表查询接口的实现细节，以及基于请求结构体…
+- [Step6 - 配置与路由](https://goframe.org/quick/scaffold-api-config-and-route.md)：介绍在 GoFrame 脚手架项目中引入 MySQL 数据库驱动、区分 hack/config.yaml 工具配置与 manifest/config/config.yaml 业务配置，以及通过 internal/cmd/cmd.go 完成…
+- [Step7 - 启动与测试](https://goframe.org/quick/scaffold-api-run-and-test.md)：通过命令行启动 GoFrame HTTP 服务并查看自动生成的 OpenAPI 与 Swagger UI 接口文档，随后使用规范的 curl 命令（携带 Content-Type: application/json 请求头）逐一测试用户创…
 
 ================================================================================
 TITLE: Step2 - 生成/dao/do/entity
@@ -1378,32 +2178,30 @@ URL: https://goframe.org/quick/scaffold-api-gen-dao
 MARKDOWN: https://goframe.org/quick/scaffold-api-gen-dao.md
 CATEGORY: 项目脚手架 / 接口开发
 PUBLISHED: 2024-11-15
-UPDATED: 2025-03-17
-KEYWORDS: GoFrame, CLI工具, 数据访问对象, 自动化生成, 数据模型, 数据库配置, Make命令, 数据转换, 代码生成, ORM组件
+UPDATED: 2026-12-18
+KEYWORDS: GoFrame, GoFrame框架, CLI工具, gf gen dao, make dao, hack/config.yaml, DAO, DO, Entity, 数据访问对象, 数据转换模型, 数据模型, 代码生成, ORM组件, CRUD
 ================================================================================
 
 ## 检查工具配置
-在使用脚手架工具之前，请检查本地的`cli`工具配置是否正确。默认的配置如下：
-```yaml title="hack/config.yaml"
 
+在使用脚手架工具生成代码之前，请先检查本地的 `CLI` 工具配置文件 `hack/config.yaml` 是否正确。最新单仓项目模板中的默认配置如下：
+
+```yaml title="hack/config.yaml"
 # CLI tool, only in development environment.
 # https://goframe.org/docs/cli
 gfcli:
   gen:
     dao:
-    - link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
-      descriptionTag: true
-
-  docker:
-    build: "-a amd64 -s linux -p temp -ew"
-    tagPrefixes:
-    - my.image.pub/my-app
+      - link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+        descriptionTag: true
 ```
-- 其中的`dao`部分配置即本次将要执行的命令的配置，其中的`link`为需要连接的数据库配置。`descriptionTag`表示为生成的`entity`代码文件增加字段描述到`description`标签中，如果数据表的`entity`对象被用到了接口`api`定义中，该标签则可作为参数描述。我们需要将此`link`配置改为我们的数据库连接地址。关于`link`配置项的详细介绍请参考章节 [ORM使用配置-配置文件](https://goframe.org/docs/core/gdb-config-file)。
-- 其中`docker`配置项是模板默认提供的配置，用于镜像编译。这里不做详解，感兴趣可以参考开发手册中开发工具相关章节。
+
+- `gfcli.gen.dao` 部分即本次将要执行的 `dao` 代码生成配置，其中 `link` 为需要连接的数据库连接地址；`descriptionTag` 表示在生成的 `entity` 结构体中自动将字段注释写入 `description` 标签（当 `entity` 结构体复用到接口 `api` 定义中时，该标签可直接作为接口文档参数描述）。请将 `link` 修改为您实际的数据库连接地址，关于 `link` 格式的详细介绍请参考：[ORM使用配置-配置文件](https://goframe.org/docs/core/gdb-config-file)。
+- 如果后续还需要配置交叉编译（`build`）或镜像构建（`docker`）等其他开发工具选项，也可以按需补充到 `hack/config.yaml` 中，具体可参考：[开发工具](https://goframe.org/docs/cli)。
 
 ## 执行代码生成
-将数据表创建好后，我们在项目根目录下执行`make dao`自动生成对应的`dao/do/entity`文件。
+
+将数据表创建好后，在项目根目录下执行 `make dao` 即可自动生成对应的 `dao`、`do`、`entity` 文件：
 
 ```text
 $ make dao
@@ -1415,65 +2213,64 @@ done!
 ```
 
 :::tip
-`make`命令是在`*nix`系统下默认提供的指令，包括`Linux/MacOS`系统。如果是其他系统，例如`Windows`，默认不支持`make`命令，可以使用`gf gen dao`命令来替换。
+`make` 命令在 `*nix` 系统（包括 `Linux` / `macOS`）下默认可用。如果您使用的是 `Windows` 等默认未安装 `make` 的系统，可以直接执行 `gf gen dao` 命令替代。
 :::
 
 ![goframe dao、do、entity](https://goframe.org/assets/images/QQ_1731806701346-b70b959cf011d7121091eea7a931fa63.png)
 
-每张表将会生成三类`Go`文件：
-- `dao`：通过对象方式访问底层数据源，底层基于`ORM`组件实现。
-- `do`：数据转换模型，用于业务模型到数据模型的转换，由工具维护，用户不能修改。工具每次生成代码文件将会覆盖该目录。
-- `entity`：数据模型，由工具维护，用户不能修改。工具每次生成代码文件将会覆盖该目录。
+每张数据表将会生成三类 `Go` 代码文件：
 
-更详细的介绍请参考章节 [数据规范-gen dao](https://goframe.org/docs/cli/gen-dao)
+- `dao`：数据访问对象，通过对象方式访问底层数据源，底层基于 `ORM` 组件实现。
+- `do`：数据转换模型，用于业务数据到数据表字段的转换（如写入、更新、查询条件），由工具自动维护，请勿手动修改；每次重新生成都会覆盖该目录。
+- `entity`：数据表实体模型，与数据表字段一一对应，由工具自动维护，请勿手动修改；每次重新生成都会覆盖该目录。
+
+更详细的配置与原理介绍请参考章节：[数据规范-gen dao](https://goframe.org/docs/cli/gen-dao)。
 
 :::info
-由脚手架工具生成的代码中，都会带有顶部文件注释。如果文件注释中带有`Code generated and maintained by GoFrame CLI tool. DO NOT EDIT.`的注释描述，那么表示该文件是由脚手架工具维护，每一次代码生成都会覆盖它。
+由脚手架工具生成的代码顶部均带有文件注释。如果注释中包含 `Code generated and maintained by GoFrame CLI tool. DO NOT EDIT.`，表示该文件完全由工具维护，每次执行代码生成都会被覆盖。
 :::
 
-### dao
-生成的`dao`文件有两个：
-- `internal/dao/internal/user.go`用于封装对数据表`user`的访问。该文件自动生成了一些数据结构和方法，简化对数据表的`CRUD`操作。该文件每次生成都会覆盖，由开发工具自动维护，开发者无需关心。
-- `internal/dao/user.go`其实是对`internal/dao/internal/user.go`的进一步封装，用于供其他模块直接调用访问。该文件开发者可以随意修改，或者扩展`dao`的能力。
+### `dao`
 
-由于生成的`internal/dao/internal/user.go`文件完全由开发工具维护，那么我们只需关心`internal/dao/user.go`这个生成的源码文件，后续如果有需要可以在这个文件上做功能扩展。
+生成的 `dao` 文件有两个：
 
-示例源码：https://github.com/gogf/quick-demo/blob/main/internal/dao/user.go
+- `internal/dao/internal/user.go`：封装对数据表 `user` 的底层访问结构与常用方法，简化 `CRUD` 操作。该文件由开发工具自动维护并在每次生成时覆盖，开发者无需修改。
+- `internal/dao/user.go`：对 `internal/dao/internal/user.go` 的进一步封装，供外部业务模块直接调用。该文件仅在不存在时生成一次，开发者可以自由修改或在其中扩展自定义数据库查询方法。
+
+由于 `internal/dao/internal/user.go` 完全由工具维护，日常开发只需关注 `internal/dao/user.go`，有需要时可在此扩展自定义方法。
+
+示例源码：[https://github.com/gogf/quick-demo/blob/main/internal/dao/user.go](https://github.com/gogf/quick-demo/blob/main/internal/dao/user.go)
 
 ```go title="internal/dao/user.go"
 // =================================================================================
-// This is auto-generated by GoFrame CLI tool only once. Fill this file as you wish.
+// This file is auto-generated by the GoFrame CLI tool. You may modify it as needed.
 // =================================================================================
 
 package dao
 
 import (
-    "demo/internal/dao/internal"
+	"demo/internal/dao/internal"
 )
 
-// internalUserDao is internal type for wrapping internal DAO implements.
-type internalUserDao = *internal.UserDao
-
-// userDao is the data access object for table user.
-// You can define custom methods on it to extend its functionality as you wish.
+// userDao is the data access object for the table user.
+// You can define custom methods on it to extend its functionality as needed.
 type userDao struct {
-    internalUserDao
+	*internal.UserDao
 }
 
 var (
-    // User is globally public accessible object for table user operations.
-    User = userDao{
-        internal.NewUserDao(),
-    }
+	// User is a globally accessible object for table user operations.
+	User = userDao{
+		internal.NewUserDao(),
+	}
 )
 
-// Fill with you ideas below.
-
+// Add your custom methods and functionality below.
 ```
 
-### do
+### `do`
 
-示例源码：https://github.com/gogf/quick-demo/blob/main/internal/model/do/user.go
+示例源码：[https://github.com/gogf/quick-demo/blob/main/internal/model/do/user.go](https://github.com/gogf/quick-demo/blob/main/internal/model/do/user.go)
 
 ```go title="internal/model/do/user.go"
 // =================================================================================
@@ -1483,23 +2280,24 @@ var (
 package do
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/frame/g"
 )
 
 // User is the golang structure of table user for DAO operations like Where/Data.
 type User struct {
-    g.Meta `orm:"table:user, do:true"`
-    Id     interface{} // user id
-    Name   interface{} // user name
-    Status interface{} // user status
-    Age    interface{} // user age
+	g.Meta `orm:"table:user, do:true"`
+	Id     any // user id
+	Name   any // user name
+	Status any // user status
+	Age    any // user age
 }
 ```
-关于`do`数据转换模型的使用，我们将在后续代码逻辑中做展示。
 
-### entity
+关于 `do` 数据转换模型的具体使用方式，我们将在后续的业务逻辑实现中进行演示。
 
-示例源码：https://github.com/gogf/quick-demo/blob/main/internal/model/entity/user.go
+### `entity`
+
+示例源码：[https://github.com/gogf/quick-demo/blob/main/internal/model/entity/user.go](https://github.com/gogf/quick-demo/blob/main/internal/model/entity/user.go)
 
 ```go title="internal/model/entity/user.go"
 // =================================================================================
@@ -1510,20 +2308,20 @@ package entity
 
 // User is the golang structure for table user.
 type User struct {
-    Id     uint   `json:"id"     orm:"id"     description:"user id"`     // user id
-    Name   string `json:"name"   orm:"name"   description:"user name"`   // user name
-    Status int    `json:"status" orm:"status" description:"user status"` // user status
-    Age    uint   `json:"age"    orm:"age"    description:"user age"`    // user age
+	Id     uint   `json:"id"     orm:"id"     description:"user id"`     // user id
+	Name   string `json:"name"   orm:"name"   description:"user name"`   // user name
+	Status int    `json:"status" orm:"status" description:"user status"` // user status
+	Age    uint   `json:"age"    orm:"age"    description:"user age"`    // user age
 }
 ```
 
-可以看到该`entity`数据结构定义与数据表字段一一对应。
+可以看到，该 `entity` 数据结构定义与数据库 `user` 表的各个字段一一对应。
 
 ## 学习小结
 
-可以感受到，使用`GoFrame`框架便捷的脚手架工具，我们从一些重复性的代码劳动中解放了出来，极大地提高了生产效率。针对数据库的操作将会变得非常简单。
+通过 `GoFrame` 脚手架的代码生成工具，我们从重复性的样板代码编写中解放出来，大幅提升了开发效率，后续对数据库表的操作也会变得简洁清晰。
 
-在下一步，我们将设计`CRUD`接口，一起看看在`GoFrame`框架中是如何快速定义接口的吧。
+在下一步中，我们将设计 `CRUD` 接口，一起了解如何在 `GoFrame` 框架中规范地定义 `API`。
 
 ================================================================================
 TITLE: Step3 - 编写api接口定义
@@ -1799,84 +2597,90 @@ URL: https://goframe.org/quick/scaffold-api-implements
 MARKDOWN: https://goframe.org/quick/scaffold-api-implements.md
 CATEGORY: 项目脚手架 / 接口开发
 PUBLISHED: 2024-11-15
-UPDATED: 2024-12-09
-KEYWORDS: GoFrame, CRUD逻辑, 接口创建, 参数校验, 更新接口, 删除接口, 查询接口, 数据表操作, 脚手架工具, 业务逻辑实现
+UPDATED: 2026-12-18
+KEYWORDS: GoFrame, GoFrame框架, CRUD逻辑, 接口实现, Controller, DAO, DO模型, 参数校验, InsertAndGetId, WherePri, Scan, 更新接口, 删除接口, 查询接口, ORM组件
 ================================================================================
 
-可以看到，通过项目脚手架工具，很多与项目业务逻辑无关的代码都已经预先生成好，我们只需要关注业务逻辑实现即可。我们接下来看看如何实现`CRUD`具体逻辑吧。
+可以看到，通过项目脚手架工具，很多与项目业务逻辑无关的代码都已经预先生成好，我们只需要关注业务逻辑实现即可。接下来我们看看如何实现 `CRUD` 具体逻辑。
 
 ## 创建接口
 
 ### 创建逻辑实现
+
 ```go title="internal/controller/user/user_v1_create.go"
 package user
 
 import (
-    "context"
+	"context"
 
-    "demo/api/user/v1"
-    "demo/internal/dao"
-    "demo/internal/model/do"
+	"demo/api/user/v1"
+	"demo/internal/dao"
+	"demo/internal/model/do"
 )
 
 func (c *ControllerV1) Create(ctx context.Context, req *v1.CreateReq) (res *v1.CreateRes, err error) {
-    insertId, err := dao.User.Ctx(ctx).Data(do.User{
-        Name:   req.Name,
-        Status: v1.StatusOK,
-        Age:    req.Age,
-    }).InsertAndGetId()
-    if err != nil {
-        return nil, err
-    }
-    res = &v1.CreateRes{
-        Id: insertId,
-    }
-    return
+	insertId, err := dao.User.Ctx(ctx).Data(do.User{
+		Name:   req.Name,
+		Status: v1.StatusOK,
+		Age:    req.Age,
+	}).InsertAndGetId()
+	if err != nil {
+		return nil, err
+	}
+	res = &v1.CreateRes{
+		Id: insertId,
+	}
+	return
 }
 ```
-在`Create`实现方法中：
-- 我们通过`dao.User`通过`dao`组件操作`user`表。
-- 每个`dao`操作都需要传递`ctx`参数，因此我们通过`Ctx(ctx)`方法创建一个`gdb.Model`对象，该对象是框架的模型对象，用于操作特定的数据表。
-- 通过`Data`传递需要写入数据表的数据，我们这里使用`do`转换模型对象输入我们的数据。`do`转换模型会自动过滤`nil`数据，并在底层自动转换为对应的数据表字段类型。在绝大部分时候，我们都使用`do`转换模型来给数据库操作对象传递写入/更新参数、查询条件等数据。
-- 通过`InsertAndGetId`方法将`Data`的参数写入数据库，并返回新创建的记录主键`id`。
+
+在 `Create` 实现方法中：
+
+- 我们通过 `dao.User` 操作 `user` 数据表。
+- 每个 `dao` 操作都需要传递 `ctx` 参数，因此通过 `Ctx(ctx)` 方法创建一个 `gdb.Model` 对象，该对象是框架的模型对象，用于操作特定的数据表。
+- 通过 `Data` 传递需要写入数据表的数据，这里使用 `do` 转换模型对象传入字段值。`do` 转换模型会自动过滤 `nil` 值字段，并在底层自动转换为对应的数据表字段类型。在绝大多数场景下，我们都使用 `do` 转换模型向数据库操作对象传递写入/更新参数和查询条件。
+- 通过 `InsertAndGetId` 方法将 `Data` 中的数据写入数据库，并返回新创建记录的主键 `id`。
 
 ### 参数校验实现
 
-等等，大家可能会问，为什么这里没有校验逻辑呢？因为校验逻辑都已经配置到请求参数对象`CreateReq`上了。还记得前面介绍的`v`标签吗？我们再来看看这个请求参数对象：
+等等，大家可能会问，为什么这里没有参数校验逻辑呢？因为校验规则都已经声明在请求参数对象 `CreateReq` 上了。还记得前面介绍的 `v` 标签吗？我们再回顾一下这个请求参数对象：
+
 ```go title="api/user/v1/user.go"
 type CreateReq struct {
-    g.Meta `path:"/user" method:"put" tags:"User" summary:"Create user"`
-    Name   string `v:"required|length:3,10" dc:"user name"`
-    Age    uint   `v:"required|between:18,200" dc:"user age"`
+	g.Meta `path:"/user" method:"post" tags:"User" summary:"Create user"`
+	Name   string `v:"required|length:3,10" dc:"user name"`
+	Age    uint   `v:"required|between:18,200" dc:"user age"`
 }
 type CreateRes struct {
-    Id int64 `json:"id" dc:"user id"`
+	Id int64 `json:"id" dc:"user id"`
 }
 ```
-这里的`required/length/between`校验规则在调用路由函数`Create`之前就已经由`GoFrame`框架的`Server`自动执行了。
-如果请求参数校验失败，会立即返回错误，不会进入到路由函数。`GoFrame`框架的这种机制极大地简便了开发流程，
-开发者在这个路由函数中，仅需要关注业务逻辑实现即可。
+
+这里的 `required`、`length`、`between` 校验规则在调用路由函数 `Create` 之前就已经由 `GoFrame` 框架的 `Server` 自动执行了。如果请求参数校验失败，框架会立即返回校验错误，不会进入路由处理函数。`GoFrame` 的这一机制极大简化了开发流程，开发者在路由函数中只需专注业务逻辑实现即可。
+
 :::info
-当然，如果有一些额外的、定制化的业务逻辑校验，是需要在路由函数中自行实现的哟。
+当然，如果存在额外的、定制化的业务规则校验（如检查用户名是否已存在），仍需在业务逻辑函数中自行实现。
 :::
+
 ## 删除接口
 
 ```go title="internal/controller/user/user_v1_delete.go"
 package user
 
 import (
-    "context"
+	"context"
 
-    "demo/api/user/v1"
-    "demo/internal/dao"
+	"demo/api/user/v1"
+	"demo/internal/dao"
 )
 
 func (c *ControllerV1) Delete(ctx context.Context, req *v1.DeleteReq) (res *v1.DeleteRes, err error) {
-    _, err = dao.User.Ctx(ctx).WherePri(req.Id).Delete()
-    return
+	_, err = dao.User.Ctx(ctx).WherePri(req.Id).Delete()
+	return
 }
 ```
-删除逻辑比较简单，我们这里用到一个`WherePri`方法，该方法会将给定的参数`req.Id`作为主键进行`Where`条件限制。
+
+删除逻辑非常简洁，这里使用 `WherePri` 方法，该方法会自动将给定的 `req.Id` 作为表的主键字段生成 `Where` 条件。
 
 ## 更新接口
 
@@ -1884,23 +2688,24 @@ func (c *ControllerV1) Delete(ctx context.Context, req *v1.DeleteReq) (res *v1.D
 package user
 
 import (
-    "context"
+	"context"
 
-    "demo/api/user/v1"
-    "demo/internal/dao"
-    "demo/internal/model/do"
+	"demo/api/user/v1"
+	"demo/internal/dao"
+	"demo/internal/model/do"
 )
 
 func (c *ControllerV1) Update(ctx context.Context, req *v1.UpdateReq) (res *v1.UpdateRes, err error) {
-    _, err = dao.User.Ctx(ctx).Data(do.User{
-        Name:   req.Name,
-        Status: req.Status,
-        Age:    req.Age,
-    }).WherePri(req.Id).Update()
-    return
+	_, err = dao.User.Ctx(ctx).Data(do.User{
+		Name:   req.Name,
+		Status: req.Status,
+		Age:    req.Age,
+	}).WherePri(req.Id).Update()
+	return
 }
 ```
-更新接口也比较简单，除了已经介绍过的`WherePri`方法，在更新数据时也需要通过`Data`方法传递更新的数据。
+
+更新接口同样简洁，除了已经介绍过的 `WherePri` 方法外，通过 `Data` 传入 `do.User` 对象即可按非 `nil` 字段完成局部更新。
 
 ## 查询接口（单个）
 
@@ -1908,19 +2713,20 @@ func (c *ControllerV1) Update(ctx context.Context, req *v1.UpdateReq) (res *v1.U
 package user
 
 import (
-    "context"
+	"context"
 
-    "demo/api/user/v1"
-    "demo/internal/dao"
+	"demo/api/user/v1"
+	"demo/internal/dao"
 )
 
 func (c *ControllerV1) GetOne(ctx context.Context, req *v1.GetOneReq) (res *v1.GetOneRes, err error) {
-    res = &v1.GetOneRes{}
-    err = dao.User.Ctx(ctx).WherePri(req.Id).Scan(&res.User)
-    return
+	res = &v1.GetOneRes{}
+	err = dao.User.Ctx(ctx).WherePri(req.Id).Scan(&res.User)
+	return
 }
 ```
-数据查询接口中，我们使用了`Scan`方法，该方法可以将查询到的单条数据表记录智能地映射到结构体对象上。大家需要注意这里的`&res.User`中的`User`属性对象其实是没有初始化的，其值为`nil`。如果查询到了数据，`Scan`方法会对其做初始化并赋值，如果查询不到数据，那么`Scan`方法什么都不会做，其值还是`nil`。
+
+单条数据查询接口中使用了 `Scan` 方法，它可以将查询到的单条数据表记录智能映射到结构体对象上。需要注意这里的 `&res.User` 中的 `User` 指针字段初始值为 `nil`：如果查询到了数据，`Scan` 方法会自动为其初始化并赋值；如果未查询到数据，则 `Scan` 不会做任何初始化，其值仍保持为 `nil`。
 
 ## 查询接口（列表）
 
@@ -1928,33 +2734,34 @@ func (c *ControllerV1) GetOne(ctx context.Context, req *v1.GetOneReq) (res *v1.G
 package user
 
 import (
-    "context"
+	"context"
 
-    "demo/api/user/v1"
-    "demo/internal/dao"
-    "demo/internal/model/do"
+	"demo/api/user/v1"
+	"demo/internal/dao"
+	"demo/internal/model/do"
 )
 
 func (c *ControllerV1) GetList(ctx context.Context, req *v1.GetListReq) (res *v1.GetListRes, err error) {
-    res = &v1.GetListRes{}
-    err = dao.User.Ctx(ctx).Where(do.User{
-        Age:    req.Age,
-        Status: req.Status,
-    }).Scan(&res.List)
-    return
+	res = &v1.GetListRes{}
+	err = dao.User.Ctx(ctx).Where(do.User{
+		Age:    req.Age,
+		Status: req.Status,
+	}).Scan(&res.List)
+	return
 }
 ```
-查询列表数据我们同样使用到了`Scan`方法，这个方法是非常强大的。同查询单条数据的逻辑一样，它仅会在查询的数据时才会初始化这里的`&res.List`。
+
+列表查询同样使用 `Scan` 方法。与单条查询一致，只有当查询到匹配记录时，它才会初始化 `&res.List` 并填充数据。
 
 ## 学习小结
 
-本章节的示例源码：https://github.com/gogf/quick-demo/tree/main/internal/controller/user
+本章节的示例源码：[https://github.com/gogf/quick-demo/tree/main/internal/controller/user](https://github.com/gogf/quick-demo/tree/main/internal/controller/user)
 
-可以看到，使用`GoFrame`数据库`ORM`组件可以非常快速、高效地完成接口开发工作。整个`CRUD`接口开发下来，开发者需要实现的业务逻辑仅需要几行代码😼。
+可以看到，使用 `GoFrame` 数据库 `ORM` 组件可以非常快速、高效地完成接口开发工作。整套 `CRUD` 接口实现下来，每个方法仅需短短几行代码😼。
 
-开发效率的提升，除了归功于脚手架工具自动生成的`dao`和`controller`代码之外，强大的数据库`ORM`组件也是功不可没。可以看到，我们在对数据库表进行操作时，代码量非常简洁优雅，但在数据库`ORM`组件的内部设计中，涉及很多精细的设计、严格的代码测试、年复一年的功能迭代的沉淀结果。
+开发效率的提升不仅归功于脚手架工具自动生成的 `dao` 和 `controller` 代码，更得益于 `GoFrame` 强大的数据库 `ORM` 组件——看似简洁优雅的链式调用背后，凝聚了精细的架构设计、严格的单元测试以及持续多年的功能迭代。
 
-接口逻辑开发完了，在下一步，我们需要做一些数据库配置和路由注册的操作，同样也是非常简便，一起看看吧。
+接口逻辑开发完成后，下一步我们将进行数据库驱动引入、配置文件调整和路由注册，同样非常简单，一起看看吧。
 
 ================================================================================
 TITLE: Step6 - 配置与路由
@@ -1962,57 +2769,60 @@ URL: https://goframe.org/quick/scaffold-api-config-and-route
 MARKDOWN: https://goframe.org/quick/scaffold-api-config-and-route.md
 CATEGORY: 项目脚手架 / 接口开发
 PUBLISHED: 2024-11-16
-UPDATED: 2024-12-09
-KEYWORDS: GoFrame, GoFrame框架, 数据库驱动, mysql, 路由, 配置, API, 服务器配置, 日志模块, 业务模块
+UPDATED: 2026-12-18
+KEYWORDS: GoFrame, GoFrame框架, 数据库驱动, MySQL驱动, main.go, 路由注册, group.Bind, manifest/config/config.yaml, hack/config.yaml, 资源打包, gf pack, 服务器配置, 日志配置, ORM配置, CRUD
 ================================================================================
 
 ## 引入数据库驱动
 
-`GoFrame`的数据库组件使用了接口化设计，接口与实现是分离的，这样能提供更好的抽象和扩展性。我们这里使用了`mysql`数据库，那么需要引入具体的`mysql`驱动实现。我们在`main.go`中加上`_ "github.com/gogf/gf/contrib/drivers/mysql/v2"`即可。
+`GoFrame` 的数据库组件采用接口化设计，接口与底层驱动实现完全分离，以提供更好的抽象与扩展能力。本示例使用 `MySQL` 数据库，因此需要在 `main.go` 中匿名引入 `MySQL` 驱动包 `_ "github.com/gogf/gf/contrib/drivers/mysql/v2"`：
 
-示例源码：https://github.com/gogf/quick-demo/blob/main/main.go
+示例源码：[https://github.com/gogf/quick-demo/blob/main/main.go](https://github.com/gogf/quick-demo/blob/main/main.go)
 
 ```go title="main.go"
 package main
 
 import (
-    _ "demo/internal/packed"
+	_ "github.com/gogf/gf/contrib/drivers/mysql/v2"
 
-    _ "github.com/gogf/gf/contrib/drivers/mysql/v2"
+	"github.com/gogf/gf/v2/os/gctx"
 
-    "github.com/gogf/gf/v2/os/gctx"
-
-    "demo/internal/cmd"
+	"demo/internal/cmd"
 )
 
 func main() {
-    cmd.Main.Run(gctx.GetInitCtx())
+	cmd.Main.Run(gctx.GetInitCtx())
 }
 ```
-数据库的驱动，项目只需要引入这一次即可，后续都不需要做调整。
-更多关于数据库驱动的支持以及详细介绍，请参考章节 [数据库ORM](https://goframe.org/docs/core/gdb)。
 
-如果在没有引入数据库驱动的情况下执行数据库操作，数据库ORM组件会报如下的错误提示：
+添加导入后，可在项目根目录下执行 `go mod tidy` 拉取驱动依赖。数据库驱动在整个项目中只需引入一次，后续无需重复调整。更多支持的数据库驱动及说明请参考章节：[数据库ORM](https://goframe.org/docs/core/gdb)。
+
+如果在未引入数据库驱动的情况下执行数据库操作，`ORM` 组件会返回如下错误提示：
+
 ```text
 cannot find database driver for specified database type "mysql", did you misspell type name "mysql" or forget importing the database driver? possible reference: https://github.com/gogf/gf/tree/master/contrib/drivers
 ```
 
-:::tip
-在脚手架项目模板`main.go`的`import`中有一段`_ "demo/internal/packed"`，表示`GoFrame`框架的资源管理，这是一个高级特性。该特性可以将任何资源打包进二进制文件，这样我们在发布的时候，仅需要发布一个二进制文件即可。我们这里没有用到该特性，因此大家了解即可，感兴趣可以后续查阅开发手册相关章节。
+:::tip 关于 `internal/packed` 资源打包目录
+新版 `GoFrame` 项目脚手架默认不再生成 `internal/packed` 目录，也不会在 `main.go` 中默认导入 `_ "demo/internal/packed"`（如果直接复制旧文档中的该行导入，会导致编译报错找不到包）。
+
+如果您后续需要使用 `GoFrame` 的资源管理特性——通过 `gf pack` 或 `gf build` 资源打包选项将静态文件、模板或配置文件编译打包到二进制文件（生成 `internal/packed/` 目录下的 `Go` 文件）——再在 `main.go` 中按需加入 `_ "demo/internal/packed"` 即可。详情可参考 [资源管理](https://goframe.org/docs/core/gres) 与 [资源打包-pack](https://goframe.org/docs/cli/pack)。
 :::
 
 ## 添加数据库配置
 
-在脚手架项目模板中主要有两个配置文件。
+在脚手架项目模板中主要有两个配置文件：
 
 ### 工具配置 `hack/config.yaml`
-在前面的章节我们已经有过介绍。这个配置文件主要是本地开发时候使用，当`cli`脚手架工具执行时会自动读取其中的配置内容。
 
-示例源码：https://github.com/gogf/quick-demo/blob/main/hack/config.yaml
+在前文已有介绍，该配置文件主要用于本地开发阶段，执行 `gf` CLI 工具命令（如 `gf gen dao`）时会自动读取其中的配置内容。
+
+示例源码：[https://github.com/gogf/quick-demo/blob/main/hack/config.yaml](https://github.com/gogf/quick-demo/blob/main/hack/config.yaml)
 
 ### 业务配置 `manifest/config/config.yaml`
-主要维护业务项目的组件配置信息、业务模块配置，完全由开发者自行维护。在程序启动时会读取该配置文件。该业务
-默认的脚手架项目模板提供的业务配置如下：
+
+主要维护业务运行时的组件配置与业务模块配置，完全由开发者自行管理，在程序启动时自动加载。默认的脚手架项目模板提供的业务配置如下：
+
 ```yaml title="manifest/config/config.yaml"
 # https://goframe.org/docs/web/server-config-file-template
 server:
@@ -2031,40 +2841,73 @@ database:
     link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
 ```
 
-默认提供了`3`项组件的配置，分别为：
-- `server`：`Web Server`的配置。这里默认配置的监听地址为`:8000`，并启用了接口文档特性。
-- `logger`：默认日志组件的配置。这里的日志级别是所有日志都会打印，并且都会输出到标准输出。
-- `database`：数据库组件的配置。这只是一个模板，需要我们根据实际情况修改链接地址。
+默认提供了 `3` 项核心组件配置：
 
-每一项组件配置的注释上提供了官网文档的配置参考链接。我们这里需要修改数据库配置中的链接信息，为我们真实可用的链接信息。关于数据库的配置详细介绍，感兴趣请参考章节：[ORM使用配置-配置文件](https://goframe.org/docs/core/gdb-config-file)
+- `server`：`Web Server` 配置，默认监听 `:8000` 端口并启用了 `OpenAPI` 与 `Swagger UI` 接口文档特性。
+- `logger`：默认日志组件配置，当前级别为输出所有级别日志并打印到标准输出。
+- `database`：数据库组件配置模板，需要根据实际情况修改为可用的数据库连接信息。
 
-示例源码：https://github.com/gogf/quick-demo/blob/main/manifest/config/config.yaml
+每项配置上方的注释均附带了官方文档链接。请将 `database.default.link` 修改为您本地真实的数据库连接地址，更多配置说明请参考章节：[ORM使用配置-配置文件](https://goframe.org/docs/core/gdb-config-file)（在大仓模式下，每个子应用同样独立维护各自的 `hack/config.yaml` 与 `manifest/config/config.yaml`，详见 [大仓模式脚手架](https://goframe.org/quick/scaffold-mono)）。
+
+示例源码：[https://github.com/gogf/quick-demo/blob/main/manifest/config/config.yaml](https://github.com/gogf/quick-demo/blob/main/manifest/config/config.yaml)
 
 ## 添加路由注册
 
-添加我们新填写的`api`到路由非常简单，如下：
+将我们新实现的 `user` 控制器注册到路由非常简单，在 `internal/cmd/cmd.go` 中引入 `demo/internal/controller/user` 包，并在分组路由的 `group.Bind` 方法中添加 `user.NewV1()` 即可：
 
-![goframe路由注册](https://goframe.org/assets/images/QQ_1731680426319-9a62c618b048b96f0bb8976f999b334b.png)
+```go title="internal/cmd/cmd.go"
+package cmd
 
-在分组路由的`group.Bind`方法中，通过`user.NewV1()`添加我们的路由对象即可。
+import (
+	"context"
 
-示例源码：https://github.com/gogf/quick-demo/blob/main/internal/cmd/cmd.go
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/os/gcmd"
 
-到目前为止，我们的接口已经完全开发完了，下一步，我们将启动服务，并做一些接口测试，查看效果。
+	"demo/internal/controller/hello"
+	"demo/internal/controller/user"
+)
+
+var (
+	Main = gcmd.Command{
+		Name:  "main",
+		Usage: "main",
+		Brief: "start http server",
+		Func: func(ctx context.Context, parser *gcmd.Parser) (err error) {
+			s := g.Server()
+			s.Group("/", func(group *ghttp.RouterGroup) {
+				group.Middleware(ghttp.MiddlewareHandlerResponse)
+				group.Bind(
+					hello.NewV1(),
+					user.NewV1(),
+				)
+			})
+			s.Run()
+			return nil
+		},
+	}
+)
+```
+
+示例源码：[https://github.com/gogf/quick-demo/blob/main/internal/cmd/cmd.go](https://github.com/gogf/quick-demo/blob/main/internal/cmd/cmd.go)
+
+到目前为止，我们的接口已经全部开发完成，下一步我们将启动服务并进行接口测试，查看实际运行效果。
 
 ## 学习小结
 
-当我们在使用数据库功能的时候，需要引入特定的数据库驱动。在`GoFrame`官方仓库中，通过社区组件的形式提供了常用数据库的驱动实现。我们的程序主要使用的是业务配置，并且需要将其中的数据库连接地址修改为我们搭建的数据库地址。
+使用数据库功能时，需要引入对应的数据库驱动。`GoFrame` 官方仓库通过社区组件提供了主流数据库的驱动实现；程序运行时主要读取 `manifest/config/config.yaml` 业务配置，只需将其中的数据库连接地址调整为实际环境即可。
 
-路由注册就太简单了，添加一个`controller`对象到分组路由注册中`group.Bind`即可。
+路由注册同样简洁，只需将控制器对象通过 `group.Bind` 注册到分组路由中。
 
-目前为止，我们已经将`CRUD`接口开发完成啦👏👏。可以看到，我们做的事情主要是这几项：
+至此，我们已经完成了整套 `CRUD` 接口的开发 👏👏，核心工作仅包括以下几步：
+
 - 数据库表设计
-- `api`接口定义
-- 接口的业务逻辑实现
-- 简单的配置和路由注册
+- `api` 接口定义
+- 控制器业务逻辑实现
+- 驱动引入、业务配置与路由注册
 
-下一步，我们启动程序看看效果吧。
+下一步，让我们启动服务测试接口效果吧。
 
 ================================================================================
 TITLE: Step7 - 启动与测试
@@ -2072,88 +2915,91 @@ URL: https://goframe.org/quick/scaffold-api-run-and-test
 MARKDOWN: https://goframe.org/quick/scaffold-api-run-and-test.md
 CATEGORY: 项目脚手架 / 接口开发
 PUBLISHED: 2024-11-16
-UPDATED: 2024-12-09
-KEYWORDS: GoFrame, 启动服务, 接口文档, 接口测试, RESTful API, CRUD, 接口校验, 数据查询, 数据修改, 数据删除
+UPDATED: 2026-12-18
+KEYWORDS: GoFrame, GoFrame框架, 启动服务, 接口文档, Swagger UI, OpenAPI, 接口测试, curl, Content-Type, RESTful API, CRUD, 参数校验, 错误码, AutoDecodingBodyDisabled, HTTP Server
 ================================================================================
 
 ## 启动服务
 
-我们可以使用命令行或者`IDE`自带的启动工具来启动服务，为了简化示例，我们这里直接在命令行中使用`go run main.go`来启动我们的服务：
+我们可以使用命令行或 `IDE` 自带的启动工具来启动服务。为了简化示例，这里直接在命令行中执行 `go run main.go`（或 `gf run main.go`）启动服务：
 
 ```text
 $ go run main.go
-2024-11-16 16:40:07.394 [INFO] pid[39511]: http server started listening on [:8000]
-2024-11-16 16:40:07.394 [INFO] {18594fad2e66081870e88c6e1440060b} swagger ui is serving at address: http://127.0.0.1:8000/swagger/
-2024-11-16 16:40:07.394 [INFO] {18594fad2e66081870e88c6e1440060b} openapi specification is serving at address: http://127.0.0.1:8000/api.json
+2026-04-15 10:40:07.394 [INFO] pid[39511]: http server started listening on [:8000]
+2026-04-15 10:40:07.394 [INFO] {18594fad2e66081870e88c6e1440060b} swagger ui is serving at address: http://127.0.0.1:8000/swagger/
+2026-04-15 10:40:07.394 [INFO] {18594fad2e66081870e88c6e1440060b} openapi specification is serving at address: http://127.0.0.1:8000/api.json
 
-  ADDRESS | METHOD |   ROUTE    |                        HANDLER                        |           MIDDLEWARE             
+  ADDRESS | METHOD |   ROUTE    |                        HANDLER                        |           MIDDLEWARE
 ----------|--------|------------|-------------------------------------------------------|----------------------------------
-  :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec |                                  
+  :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec |
 ----------|--------|------------|-------------------------------------------------------|----------------------------------
-  :8000   | GET    | /hello     | demo/internal/controller/hello.(*ControllerV1).Hello  | ghttp.MiddlewareHandlerResponse  
+  :8000   | GET    | /hello     | demo/internal/controller/hello.(*ControllerV1).Hello  | ghttp.MiddlewareHandlerResponse
 ----------|--------|------------|-------------------------------------------------------|----------------------------------
-  :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI   | HOOK_BEFORE_SERVE                
+  :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI   | HOOK_BEFORE_SERVE
 ----------|--------|------------|-------------------------------------------------------|----------------------------------
-  :8000   | GET    | /user      | demo/internal/controller/user.(*ControllerV1).GetList | ghttp.MiddlewareHandlerResponse  
+  :8000   | GET    | /user      | demo/internal/controller/user.(*ControllerV1).GetList | ghttp.MiddlewareHandlerResponse
 ----------|--------|------------|-------------------------------------------------------|----------------------------------
-  :8000   | POST   | /user      | demo/internal/controller/user.(*ControllerV1).Create  | ghttp.MiddlewareHandlerResponse  
+  :8000   | POST   | /user      | demo/internal/controller/user.(*ControllerV1).Create  | ghttp.MiddlewareHandlerResponse
 ----------|--------|------------|-------------------------------------------------------|----------------------------------
-  :8000   | DELETE | /user/{id} | demo/internal/controller/user.(*ControllerV1).Delete  | ghttp.MiddlewareHandlerResponse  
+  :8000   | DELETE | /user/{id} | demo/internal/controller/user.(*ControllerV1).Delete  | ghttp.MiddlewareHandlerResponse
 ----------|--------|------------|-------------------------------------------------------|----------------------------------
-  :8000   | GET    | /user/{id} | demo/internal/controller/user.(*ControllerV1).GetOne  | ghttp.MiddlewareHandlerResponse  
+  :8000   | GET    | /user/{id} | demo/internal/controller/user.(*ControllerV1).GetOne  | ghttp.MiddlewareHandlerResponse
 ----------|--------|------------|-------------------------------------------------------|----------------------------------
-  :8000   | PUT    | /user/{id} | demo/internal/controller/user.(*ControllerV1).Update  | ghttp.MiddlewareHandlerResponse  
+  :8000   | PUT    | /user/{id} | demo/internal/controller/user.(*ControllerV1).Update  | ghttp.MiddlewareHandlerResponse
 ----------|--------|------------|-------------------------------------------------------|----------------------------------
 ```
 
-可以看到，我们开发的`CRUD`接口已经成功注册到`Web Server`上，并正确显示到了终端。同时，我们启用了接口文档特性，我们看看自动生成的接口文档。
+可以看到，我们开发的 `CRUD` 接口已经全部成功注册到 `Web Server` 上，并清晰地展示在终端路由表中。同时接口文档特性已默认启用，下面我们查看自动生成的接口文档。
 
 ## 接口文档
 
-根据终端打印的地址，我们访问：http://127.0.0.1:8000/swagger/
+根据终端打印的地址，在浏览器中访问：[http://127.0.0.1:8000/swagger/](http://127.0.0.1:8000/swagger/)
 
 ![goframe api swagger](https://goframe.org/assets/images/QQ_1731747246720-f2489dd99ba279ed07a0796d1630a45a.png)
 
 :::tip
-自动化的接口文档生成也是`GoFrame`框架提供的非常强大的特性之一，我们这里不做详细的介绍，感兴趣的朋友可以参考章节：[接口文档](https://goframe.org/docs/web/api-document)
+自动化的接口文档生成是 `GoFrame` 框架非常实用的核心特性之一，这里不做展开介绍，感兴趣的朋友可以参考章节：[接口文档](https://goframe.org/docs/web/api-document)。
 :::
 
 ## 接口测试
 
-为了简化测试操作，我们使用`curl`命令来做测试，并使用`json`格式提交和接受返回参数。
+为了便于演示，我们使用 `curl` 命令逐一测试接口，并以 `JSON` 格式提交请求体与接收响应数据。
 
 :::tip
-以下执行命令中前面的`$`符号，表示终端命令行工具的提示符号，并不是我们输入命令的一部分，不同的终端命令行提示符号不同。
+- 以下执行命令中前面的 `$` 符号表示终端命令行提示符，并不是需要输入的命令内容，不同终端的提示符可能有所不同。
+- 发送 `JSON` 请求体时，建议始终显式携带 `-H "Content-Type: application/json"` 请求头。虽然 `GoFrame` 默认会自动探测并解析常见的 `JSON`/`XML` 请求体，但自 `v2.10.6` 起服务端新增了 `AutoDecodingBodyDisabled` 配置项以支持严格按 `Content-Type` 解析；显式声明请求头既符合 `HTTP` 规范，也能兼容所有服务端配置。
 :::
 
 ### 创建接口
 
-创建请求需要使用`POST`方式提交。
+创建请求需要使用 `POST` 方式提交。
 
 ```bash
-$ curl -X POST 'http://127.0.0.1:8000/user' -d '{"name":"john","age":20}'
+$ curl -X POST 'http://127.0.0.1:8000/user' -H 'Content-Type: application/json' -d '{"name":"john","age":20}'
 {"code":0,"message":"","data":{"id":1}}
 
-$ curl -X POST 'http://127.0.0.1:8000/user' -d '{"name":"alice","age":18}'
+$ curl -X POST 'http://127.0.0.1:8000/user' -H 'Content-Type: application/json' -d '{"name":"alice","age":18}'
 {"code":0,"message":"","data":{"id":2}}
 ```
-这里返回的`code`为`0`表示执行成功。
 
-我们构造不符合校验规则的请求，看看效果：
+这里返回的 `code` 为 `0` 表示执行成功。
+
+接下来我们构造不符合校验规则的请求，看看参数校验的效果：
 
 ```bash
-$ curl -X POST 'http://127.0.0.1:8000/user' -d '{"name":"smith","age":16}'
+$ curl -X POST 'http://127.0.0.1:8000/user' -H 'Content-Type: application/json' -d '{"name":"smith","age":16}'
 {"code":51,"message":"The Age value `16` must be between 18 and 200","data":null}
 
-$ curl -X POST 'http://127.0.0.1:8000/user' -d '{"name":"sm","age":18}'
+$ curl -X POST 'http://127.0.0.1:8000/user' -H 'Content-Type: application/json' -d '{"name":"sm","age":18}'
 {"code":51,"message":"The Name value `sm` length must be between 3 and 10","data":null}
 ```
 
-可以看到，校验规则起了作用，返回了具体的校验错误信息，错误码`code`为`51`，这个是框架内置的错误码，表示校验错误，开发者也可以自定义错误码。更多的错误码介绍请查看开发手册相关章节。
+可以看到，校验规则自动生效并返回了清晰的校验错误信息；其中错误码 `code` 为 `51`，是框架内置的参数校验错误码，开发者也可以根据需要自定义业务错误码。更多关于错误码的介绍请查看开发手册相关章节。
 
 ### 查询接口
 
 #### 查询单条数据
+
 ```bash
 $ curl -X GET 'http://127.0.0.1:8000/user/1'
 {"code":0,"message":"","data":{"id":1,"name":"john","status":0,"age":20}}
@@ -2174,14 +3020,14 @@ $ curl -X GET 'http://127.0.0.1:8000/user?age=18'
 
 ### 修改接口
 
-创建请求需要使用`PUT`方式提交。
+修改请求需要使用 `PUT` 方式提交。
 
 ```bash
-$ curl -X PUT 'http://127.0.0.1:8000/user/1' -d '{"age":26}'
+$ curl -X PUT 'http://127.0.0.1:8000/user/1' -H 'Content-Type: application/json' -d '{"age":26}'
 {"code":0,"message":"","data":null}
 ```
 
-执行成功后，我们再查询对应的数据，看看是否已经修改成功：
+执行成功后，再次查询对应记录，确认数据已经修改成功：
 
 ```bash
 $ curl -X GET 'http://127.0.0.1:8000/user/1'
@@ -2190,27 +3036,27 @@ $ curl -X GET 'http://127.0.0.1:8000/user/1'
 
 ### 删除接口
 
-创建请求需要使用`DELETE`方式提交。
+删除请求需要使用 `DELETE` 方式提交。
 
 ```bash
 $ curl -X DELETE 'http://127.0.0.1:8000/user/1'
 {"code":0,"message":"","data":null}
 ```
 
-执行成功后，我们再查询所有的数据列表，看看是否已经被删除：
+执行成功后，再次查询用户列表，确认目标记录已经被删除：
 
 ```bash
 $ curl -X GET 'http://127.0.0.1:8000/user'
 {"code":0,"message":"","data":{"list":[{"id":2,"name":"alice","status":0,"age":18}]}}
 ```
 
-可以看到，数据已经被成功删除了。
+可以看到，数据已经被成功删除。
 
 ## 学习小结
 
-可以看到，通过`GoFrame`框架的脚手架工具生成的项目模板，我们可以很高效、快速地完成接口开发工作，并且能自动生成接口文档，方便前后端协作。
+通过 `GoFrame` 脚手架生成的项目模板，我们可以高效、规范地完成 `RESTful` 接口开发，同时自动生成 `OpenAPI` / `Swagger UI` 文档，极大方便前后端协作与联调。
 
-到此为止，一个使用`GoFrame`框架的`CRUD`接口项目便快速完成了。但`GoFrame`框架的优秀之处，还远不止于此，她的更多特性，等待着您的进一步探索。
+到此为止，一个完整的 `GoFrame` `CRUD` 接口项目已经开发并验证完成。而 `GoFrame` 的更多工程化特性，正等待您的进一步探索。
 
 ================================================================================
 TITLE: 项目启动
@@ -2218,118 +3064,239 @@ URL: https://goframe.org/quick/scaffold-boost
 MARKDOWN: https://goframe.org/quick/scaffold-boost.md
 CATEGORY: 项目脚手架
 PUBLISHED: 2024-11-04
-UPDATED: 2026-02-09
-KEYWORDS: GoFrame框架, 项目启动, 程序启动, main.go, 引导启动, 路由注册, HTTP Server, 分组路由, 路由对象, 阻塞运行
+UPDATED: 2026-12-18
+KEYWORDS: GoFrame, GoFrame框架, 项目启动, 程序入口, main.go, internal/cmd, 引导启动, 路由注册, HTTP Server, 分组路由, 规范路由, 路由对象, ControllerV1, OpenAPI, Swagger UI, 阻塞运行
 ================================================================================
 
-当您开始第一个项目的时候，可能对工程下面有这么多目录感觉困惑，没关系，您可以通过这个章节 [工程目录设计🔥](https://goframe.org/docs/design/project-structure) 先了解一下各个目录的作用。接下来我们会介绍一下项目是如何启动的，一个程序的启动串联了哪些目录，让大家对程序整体启动的经脉有所了解。
+当您开始第一个项目时，可能对工程下面有这么多目录感到困惑，没关系，您可以先通过 [工程目录设计🔥](https://goframe.org/docs/design/project-structure) 了解各个目录的作用。接下来我们以默认的单仓模板（`template-single`）为例，结合源码介绍项目是如何启动的，以及程序启动过程串联了哪些目录，帮助大家快速理清项目的整体脉络（如果您计划构建多服务大仓，可进一步阅读 [大仓模式脚手架](https://goframe.org/quick/scaffold-mono)）。
 
-## main.go
+## `main.go`
 
-所有的程序入口都是由 `main.go` 进入，该文件主要是调用 `internal/cmd` 包的对应命令引导程序启动。在项目模板中，默认会执行 `internal/cmd` 包的 `Main` 对象 `Run` 命令引导程序启动。
+所有程序的入口都是由 `main.go` 进入，该文件主要负责调用 `internal/cmd` 包中定义的命令来引导程序启动。在项目模板中，默认会执行 `internal/cmd` 包下 `Main` 对象的 `Run` 方法引导程序启动。
 
-项目的所有的核心业务逻辑都是放到了`internal`目录下，该目录是`Golang`的特性，用于对外隐藏可见性。`internal`目录下面的代码内容将无法被外部通过`import`的方式引用，提高项目的安全性和简洁性。
+项目的核心业务逻辑均放在 `internal` 目录下。该目录是 `Golang` 的原生语言特性，用于对外隐藏包可见性：`internal` 目录下的代码无法被外部模块通过 `import` 引用，从而提高项目的安全性与模块边界清晰度。
 
 :::tip
-框架的核心组件均需要传递 `context` 上下文参数，这里使用 `gctx.GetInitCtx` 表示承接父进程的链路跟踪信息，如果没有父进程那么会创建一个带链路跟踪特性的 `context` 上下文对象给下游链路。
+框架的核心组件均需要传递 `context` 上下文参数。这里使用 `gctx.GetInitCtx()` 表示承接父进程的链路跟踪信息；如果没有父进程，则会自动创建一个带链路跟踪特性的初始化 `context` 上下文对象传递给下游调用链。
 :::
 
-![main.go](https://goframe.org/assets/images/QQ_1731652866651-7a2f5087db01d571657a9d33d2cded6b.png)
+```go title="main.go"
+package main
+
+import (
+	"github.com/gogf/gf/v2/os/gctx"
+
+	"demo/internal/cmd"
+)
+
+func main() {
+	cmd.Main.Run(gctx.GetInitCtx())
+}
+```
 
 ## 引导启动
 
-`Main` 对象的 `Run` 命令的主要作用是做引导启动，将一些动态初始化的逻辑放到 `Main` 的 `Run` 方法中。在项目模板中，默认创建一个 `HTTP Server`，然后通过分组路由的方式注册路由，并启动 `HTTP Server`。随后 `HTTP Server` 将会阻塞运行，它同时也会异步监听系统信号，直至收到退出信号后，它会优雅关闭连接随后退出进程。
+`Main` 对象的 `Run` 方法负责执行引导启动逻辑，可将各类动态初始化操作集中放在 `Main` 的 `Func` 回调中。在项目模板中，默认会创建一个 `HTTP Server`，通过分组路由的方式注册路由对象，随后启动 `HTTP Server`。启动后 `HTTP Server` 将进入阻塞运行状态，并异步监听系统信号；当收到退出信号时，服务会优雅关闭现有连接后再退出进程。
 
 :::tip
-框架的命令行管理默认采用了结构化的对象管理方式，详细介绍感兴趣请参考章节：[命令管理](https://goframe.org/docs/core/gcmd)
+框架的命令行管理默认采用结构化的对象管理方式，详细介绍可参考章节：[命令管理](https://goframe.org/docs/core/gcmd)。
 :::
 
-![main command](https://goframe.org/assets/images/QQ_1731653678736-039876bb04a0ab2b525b6bcfbd536896.png)
+```go title="internal/cmd/cmd.go"
+package cmd
+
+import (
+	"context"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/os/gcmd"
+
+	"demo/internal/controller/hello"
+)
+
+var (
+	Main = gcmd.Command{
+		Name:  "main",
+		Usage: "main",
+		Brief: "start http server",
+		Func: func(ctx context.Context, parser *gcmd.Parser) (err error) {
+			s := g.Server()
+			s.Group("/", func(group *ghttp.RouterGroup) {
+				group.Middleware(ghttp.MiddlewareHandlerResponse)
+				group.Bind(
+					hello.NewV1(),
+				)
+			})
+			s.Run()
+			return nil
+		},
+	}
+)
+```
 
 ## 路由注册
 
-在项目模板中使用了 `Group` 方法创建了分组路由，框架的 `HTTP Server` **支持多种路由注册方式**，而分组路由也是最常见的路由注册方式。
+在项目模板中使用了 `Group` 方法创建分组路由。框架的 `HTTP Server` **支持多种路由注册方式**，其中分组路由是最常用、结构最清晰的注册方式：
 
 ```go
 s := g.Server()
 s.Group("/", func(group *ghttp.RouterGroup) {
-    group.Middleware(ghttp.MiddlewareHandlerResponse)
-    group.Bind(
-        hello.NewV1(),
-    )
+	group.Middleware(ghttp.MiddlewareHandlerResponse)
+	group.Bind(
+		hello.NewV1(),
+	)
 })
 ```
 
-- 在分组路由的闭包方法内部，通过 `Middleware` 方法注册了一个中间件，该中间件是 `HTTP Server` 组件用于规范化路由的数据返回。
-- 随后通过 `Bind` 方法的规范化路由方式绑定一个 `hello.NewV1()` 返回的路由对象，该路由对象下的所有公开方法均会被自动注册到路由。我们的项目脚手架支持接口的版本管理，默认情况下我们的路由对象都是`v1`版本，并且通过`NewV1`的方式创建。
-  
+- 在分组路由的闭包方法内部，通过 `Middleware` 方法注册了框架内置中间件 `ghttp.MiddlewareHandlerResponse`，用于统一规范路由的响应数据格式与错误处理。
+- 随后通过 `Bind` 方法绑定 `hello.NewV1()` 返回的路由对象，该对象下所有符合规范的公开方法都会被自动注册为路由。项目脚手架默认支持接口版本管理，路由对象默认按 `v1` 版本组织，并通过 `NewV1()` 工厂函数创建。
+
 :::tip
-详细的HTTP Server路由介绍请参考章节： [路由管理🔥](https://goframe.org/docs/web/router)
+详细的 `HTTP Server` 路由介绍请参考章节：[路由管理🔥](https://goframe.org/docs/web/router)。
 :::
 
 ## 路由对象
 
 ### 对象创建
-路由对象由`hello.NewV1()`方法返回，其定义如下：
 
-![alt text](https://goframe.org/assets/images/QQ_1731655173428-2886901f3a087735f674c068b0db4a1b.png)
+路由对象由 `hello.NewV1()` 方法返回，其定义位于 `internal/controller/hello/hello_new.go`：
 
-可以看到`NewV1`方法其实返回的是一个接口，而不是具体的对象。该接口的定义如下：
+```go title="internal/controller/hello/hello_new.go"
+// =================================================================================
+// Code generated and maintained by GoFrame CLI tool. DO NOT EDIT.
+// =================================================================================
 
-![alt text](https://goframe.org/assets/images/QQ_1731655571221-c2f9d404770e21eea958013453bf1316.png)
+package hello
 
-为什么这里不直接返回`ControllerV1`对象，而是返回`hello.IHelloV1`接口呢？
+import (
+	"demo/api/hello"
+)
 
-试想一下，假如咱们定义了很多`api`接口，但是具体实现的`controller`只实现了其中一部分，而在运行时才能发现有缺失。那么我们如何能提前发现这个问题呢？对的，就是依赖这个接口实现。假如`controller`只实现了部分接口，那么在编译阶段就会展示错误，并且现代的编辑器中也会提前发现告警。
+type ControllerV1 struct{}
+
+func NewV1() hello.IHelloV1 {
+	return &ControllerV1{}
+}
+```
+
+可以看到 `NewV1` 方法返回的是接口类型 `hello.IHelloV1`，而不是具体的 `*ControllerV1` 结构体。该接口定义位于 `api/hello/hello.go`：
+
+```go title="api/hello/hello.go"
+// =================================================================================
+// Code generated and maintained by GoFrame CLI tool. DO NOT EDIT.
+// =================================================================================
+
+package hello
+
+import (
+	"context"
+
+	"demo/api/hello/v1"
+)
+
+type IHelloV1 interface {
+	Hello(ctx context.Context, req *v1.HelloReq) (res *v1.HelloRes, err error)
+}
+```
+
+为什么这里不直接返回 `*ControllerV1` 对象，而是返回 `hello.IHelloV1` 接口呢？
+
+试想一下，如果我们在 `api` 目录下定义了很多接口，但具体实现的 `controller` 漏掉了其中某几个方法的实现，如果没有接口约束，往往要等到运行时才会暴露缺失问题。通过让 `NewV1()` 返回 `hello.IHelloV1` 接口，一旦 `controller` 未完整实现所有接口，在**编译阶段**就会立即报错，同时现代 `IDE` 也会提前给出清晰提示。
 
 :::tip
-- 首先，并不是必需这么做，脚手架模板提供的是比较严谨的代码编写方式。
-
-- 其次，这里的绝大部分代码，是通过`cli`工具的`gf gen ctrl`命令自动解析`api`目录的接口定义自动生成的。
+- 首先，这并非强制要求，而是脚手架模板推荐的一种更严谨、可维护的工程编码方式。
+- 其次，上述接口契约与控制器骨架代码（`api/hello/hello.go`、`hello_new.go` 等）都是通过 `CLI` 工具的 `gf gen ctrl` 命令解析 `api` 目录自动生成的，无需手动维护。
 :::
 
 ### 函数定义
-对应的路由函数定义如下：
 
-![alt text](https://goframe.org/assets/images/QQ_1731655216354-f7727e56a70b50375d3385d4047e46ce.png)
+对应的路由处理方法定义位于 `internal/controller/hello/hello_v1_hello.go`：
 
-`Hello` 方法对应的路由信息是定义到 `HelloReq` 输入参数对象中的，该对象的数据结构定义如下：
+```go title="internal/controller/hello/hello_v1_hello.go"
+package hello
 
-![alt text](https://goframe.org/assets/images/QQ_1731655423345-31aa4c6047a8078ac46144f3afd36fb0.png)
+import (
+	"context"
+
+	"github.com/gogf/gf/v2/frame/g"
+
+	"demo/api/hello/v1"
+)
+
+func (c *ControllerV1) Hello(ctx context.Context, req *v1.HelloReq) (res *v1.HelloRes, err error) {
+	g.RequestFromCtx(ctx).Response.Writeln("Hello World!")
+	return
+}
+```
+
+`Hello` 方法对应的路由路径、请求方式与接口元信息都定义在输入参数对象 `HelloReq` 中，其定义位于 `api/hello/v1/hello.go`：
+
+```go title="api/hello/v1/hello.go"
+package v1
+
+import (
+	"github.com/gogf/gf/v2/frame/g"
+)
+
+type HelloReq struct {
+	g.Meta `path:"/hello" tags:"Hello" method:"get" summary:"You first hello api"`
+}
+type HelloRes struct {
+	g.Meta `mime:"text/html" example:"string"`
+}
+```
 
 :::tip
-这种通过统一的中间件返回统一的数据结构，统一路由对象的方法管理路由的方式，叫做**规范路由**。
-更详细的介绍请参考章节：[路由注册-规范路由](https://goframe.org/docs/web/router-registering-strict-router) 。
+这种通过统一中间件规范响应结构、通过 `Req/Res` 结构体声明接口契约与路由元信息的开发方式，在 `GoFrame` 中称为**规范路由**。
+更详细的介绍请参考章节：[路由注册-规范路由](https://goframe.org/docs/web/router-registering-strict-router)。
 :::
 
 ## 运行服务
 
 ### 阻塞运行
 
-通过 `HTTP Server` 的 `Run` 方法启动 `HTTP Server`，随后 `HTTP Server` 将会阻塞运行接收客户端请求，并监听进程信号，用于 `HTTP Server` 重启/关闭。
+通过 `HTTP Server` 的 `Run` 方法启动服务后，`HTTP Server` 会阻塞运行接收客户端请求，并持续监听系统进程信号，用于实现服务的平滑重启与优雅关闭。
 
-运行后，终端输出如下：
+执行 `gf run main.go`（或 `go run main.go`）启动服务后，终端输出如下：
 
-![alt text](https://goframe.org/assets/images/QQ_1731657619286-249ff67bb281ec599a3b42ffe6678df7.png)
+```text
+$ gf run main.go
+build: main.go
+go build -o ./main  main.go
+./main
+build running pid: 27058
+2026-04-15 10:30:00.884 [INFO] pid[27058]: http server started listening on [:8000]
+2026-04-15 10:30:00.884 [INFO] {a01c3191691508185404e6627370bd00} swagger ui is serving at address: http://127.0.0.1:8000/swagger/
+2026-04-15 10:30:00.884 [INFO] {a01c3191691508185404e6627370bd00} openapi specification is serving at address: http://127.0.0.1:8000/api.json
 
-可以看到，我们启用了`API`接口文档以及`Swagger UI`。
+  ADDRESS | METHOD |   ROUTE    |                        HANDLER                        |           MIDDLEWARE
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+  :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec |
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+  :8000   | GET    | /hello     | demo/internal/controller/hello.(*ControllerV1).Hello  | ghttp.MiddlewareHandlerResponse
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+  :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI   | HOOK_BEFORE_SERVE
+----------|--------|------------|-------------------------------------------------------|----------------------------------
+```
+
+可以看到，服务默认启用了 `OpenAPI` 接口规范文档（`/api.json`）以及 `Swagger UI`（`/swagger/`）。
 
 ### 查看效果
 
-我们访问 http://127.0.0.1:8000/hello 查看接口效果：
+在浏览器中访问 [http://127.0.0.1:8000/hello](http://127.0.0.1:8000/hello) 查看接口返回效果：
 
 ![demo hello world](https://goframe.org/assets/images/QQ_1731657717720-15765c9e41d8b5341b12c1a4e2712140.png)
 
-我们访问 http://127.0.0.1:8000/swagger 查看`Swagger UI`：
+访问 [http://127.0.0.1:8000/swagger/](http://127.0.0.1:8000/swagger/) 查看自动生成的 `Swagger UI`：
 
 ![demo swagger ui](https://goframe.org/assets/images/QQ_1731657799765-cc1bb004c10359cf16bdb5898621f8f4.png)
 
 ## 学习小结
 
-通过本章节的学习，我们了解了脚手架项目模板程序的执行流程。
-这里其实有比较多的细节没有详细讲解，感兴趣可以了解下对应栏目下的关联文档资料。
+通过本章节的学习，我们结合最新脚手架源码了解了项目模板的启动流程、规范路由注册与控制器契约绑定机制。这里还有许多进阶特性未展开讲解，感兴趣可以继续阅读各专题的详细文档。
 
-在下一章节，我们将尝试着通过脚手架项目模板编写简单的`CRUD`接口，实现对数据库表的增删查改。
+在下一章节中，我们将基于这套脚手架项目模板从零开始编写一套完整的 `CRUD` 接口，实现对数据库表的增删查改。
 
 ================================================================================
 TITLE: What's Next
@@ -2401,7 +3368,8 @@ URL: https://goframe.org/preface
 MARKDOWN: https://goframe.org/preface.md
 CATEGORY: 快速开始 / preface
 PUBLISHED: 2025-05-06
-UPDATED: 2026-01-30
+UPDATED: 2026-12-18
+KEYWORDS: GoFrame, GoFrame入门, 写在最前, Go语言学习, 快速开始, 项目脚手架, AI Vibe Coding, GoFrame Skills, gf agents, llms.txt, DeepWiki, WEB服务开发, 微服务开发, 数据库ORM, 社区案例, 贡献指南
 ================================================================================
 
 朋友，你来晚了，不过没关系，我们的故事从现在开始，我们准备了一些使用指南，助你快速了解 `GoFrame`。
@@ -2414,10 +3382,10 @@ UPDATED: 2026-01-30
 
 这里我们推荐一些学习资料，开发前可以参考[准备开发环境](https://goframe.org/docs/install-go)：
 
-- [Go 官网](https://go.dev/)([国内镜像](https://golang.google.cn/))
-  - [《Go 之旅》](https://tour.go-zh.org/)— 交互式教程，快速上手
+- [Go 官网](https://go.dev/)（[国内镜像](https://golang.google.cn/)）
+  - [《Go 之旅》](https://tour.go-zh.org/) — 交互式教程，快速上手
 - 书籍推荐
-  - [《Go 语言圣经》](http://books.studygolang.com/gopl-zh/)— 必读
+  - [《Go 语言圣经》](http://books.studygolang.com/gopl-zh/) — 必读
   - [《Go 语言设计与实现》](https://draven.co/golang/)
   - [《Go 语言高性能编程》](https://geektutu.com/post/high-performance-go.html)
   - [《Go 语言高级编程》](https://chai2010.cn/advanced-go-programming-book/)
@@ -2439,9 +3407,9 @@ UPDATED: 2026-01-30
 
 ### 入门
 
-大家学习编程都是从 `Hello World` 开始的，`GoFrame` 也不例外，我们先从[Hello World](https://goframe.org/quick/install)开始。
+大家学习编程都是从 `Hello World` 开始的，`GoFrame` 也不例外，我们先从 [Hello World](https://goframe.org/quick/install) 开始。
 
-接下来通过一个[web 服务](https://goframe.org/quick/hello-world)的例子，进一步了解 `GoFrame` 的使用。
+接下来通过一个 [web 服务](https://goframe.org/quick/hello-world) 的例子，进一步了解 `GoFrame` 的使用。
 
 ### 模块使用
 
@@ -2454,6 +3422,14 @@ UPDATED: 2026-01-30
 ### 工具
 
 为了提高开发效率，我们也开发了一个[脚手架工具](https://goframe.org/quick/scaffold)，可以帮助你快速生成项目模板。
+
+### AI 辅助开发
+
+如果你日常使用 `Claude Code`、`Cursor`、`Codex`、`GitHub Copilot`、`Gemini CLI`、`Windsurf`、`Antigravity` 等 `AI` 编码工具开发 `GoFrame` 项目，推荐先浏览官方的 [AI Vibe Coding](https://goframe.org/ai/vibe-coding) 栏目：
+
+- **[GoFrame Skills](https://goframe.org/ai/goframe-skills)**：官方 `goframe-v2` 技能集（`npx skills add github.com/gogf/skills`），让 `AI` 编辑器深度理解 `GoFrame` 开发规范与最佳实践；
+- **[本地 Agent 配置 (`gf agents`)](https://goframe.org/ai/local-agents)**：`gf CLI` 内置命令，将项目的 `AGENTS.md` 与 `.agents/` 规范源通过相对软链统一接入 67 款本地 `AI` 编程工具；
+- **[AI 文档索引与 LLMs 支持 (`llms.txt`)](https://goframe.org/ai/llms-txt)**：提供 `/llms.txt`、9 个领域 `Topic Bundles` 与单页 `.md` 原文端点，便于 `AI` 编辑器与自定义 `Agent` / `RAG` 高精度查证官方文档。
 
 ### 进阶
 
@@ -2470,9 +3446,11 @@ UPDATED: 2026-01-30
 
 在使用的过程中遇到问题，可以通过以下方式获取帮助：
 
-1. 问问AI
-   1. [腾讯元器](https://yuanqi.tencent.com/webim/#/chat/jfHhOV?appid=1961322209885207296)
-   2. [codewiki.google](https://codewiki.google/github.com/gogf/gf)
+1. 问问 AI
+   1. [DeepWiki](https://deepwiki.com/gogf/gf)（基于 `GoFrame` 源码索引的 `AI` 问答与架构解析）
+   2. [腾讯元器](https://yuanqi.tencent.com/webim/#/chat/jfHhOV?appid=1961322209885207296)
+   3. [codewiki.google](https://codewiki.google/github.com/gogf/gf)
+   4. 在本地 `AI` 编辑器中直接引入官方 [llms.txt](https://goframe.org/llms.txt) 或配置 [GoFrame Skills](https://goframe.org/ai/goframe-skills)
 2. 查看文档，在文档右上方进行搜索，每页文档的底部有留言板。
 3. [社区交流](https://goframe.org/share/group)
 4. [查看源码](https://github.com/gogf/gf)
@@ -2481,7 +3459,7 @@ UPDATED: 2026-01-30
 
 ### 功能建议和 bug 提交
 
-在使用过程中遇到问题或是有更好的建议欢迎[提交](https://github.com/gogf/gf/issues)。
+在使用过程中遇到问题或是有更好的建议，欢迎[提交](https://github.com/gogf/gf/issues)。
 
 ### 共同开发
 

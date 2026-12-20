@@ -16,4 +16,4 @@ keywords: ["功能调试", "调试工具", "代码调试", "错误排查", "GoFr
 
 ## 目录导航
 
-- [调试功能-gdebug](https://goframe.org/docs/components/debug-gdebug.md)：GoFrame框架通过gdebug组件提供了丰富的调试功能，适用于开发环境中堆栈和调用链的分析。虽然调试方法与性能效率相关性不强，但可以帮助开发者更好地了解代码执行路径和调用信息。
+- [调试功能-gdebug](https://goframe.org/docs/components/debug-gdebug.md)：GoFrame框架通过debug/gdebug组件提供丰富的运行时调试能力，涵盖调用方包名、函数名与文件路径行号获取、支持自定义路径过滤的调用栈采集与打印、当前协程ID解析、函数路径与名称反射获取以及当前运行二进制版本指纹计算，适用于开发…

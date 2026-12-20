@@ -18,9 +18,10 @@ keywords: ["路由管理", "中间件", "拦截器", "GoFrame框架", "Web开发
 
 ## 目录导航
 
-- [中间件/拦截器-基本介绍](https://goframe.org/docs/web/router-middleware-intro.md)：GoFrame框架中中间件和拦截器的基本使用。GoFrame通过优雅的中间件请求控制方式和经典的中间件洋葱模型，为WebServer提供灵活强大的插件机制。讨论了中间件定义、类型、注册方式及执行优先级，以提供全面的请求流程控制方案。
-- [中间件/拦截器-使用示例](https://goframe.org/docs/web/router-middleware-example.md)：使用GoFrame框架开发的文档展示中间件与拦截器功能。通过示例实现跨域请求、中间件鉴权、错误和日志处理等功能，进行路由管理和服务方法绑定，提供灵活的Web请求管理。
-- [中间件/拦截器-常见问题](https://goframe.org/docs/web/router-middleware-faq.md)：在使用GoFrame框架创建网站中，通过中间件修改请求参数和请求Body的常见问题及解决方案。特别关注自定义参数覆盖的机制以及修改请求Body时的注意事项，确保在中间件中正确处理HTTP请求的信息。
+- [中间件/拦截器-基本介绍](https://goframe.org/docs/web/router-middleware-intro.md)：系统介绍 GoFrame 框架 net/ghttp 中间件与拦截器的核心原理与使用方法，涵盖洋葱执行模型、前置与后置中间件定义、Server 与 Domain 全局中间件注册（BindMiddleware、BindMiddlewareDe…
+- [中间件/拦截器-使用示例](https://goframe.org/docs/web/router-middleware-example.md)：通过完整可运行的 GoFrame v2 示例代码，演示 HTTP 服务中中间件与拦截器的常见实战用法，涵盖允许跨域请求及内置 ghttp.MiddlewareCORS 的使用、分组中间件鉴权与鉴权例外、基于后置中间件的统一错误处理以及基于…
+- [中间件/拦截器-常见问题](https://goframe.org/docs/web/router-middleware-faq.md)：总结在 GoFrame 框架中间件中修改请求参数与请求 Body 的常见问题及最佳实践，涵盖自定义参数覆盖（SetParam）、按来源修改参数（SetQuery、SetForm）、修改 RawQuery 与 Body 后调用…
+- [中间件/拦截器-内置中间件](https://goframe.org/docs/web/router-middleware-builtin.md)：全面介绍GoFrame框架net/ghttp包提供的全部内置服务端中间件，系统涵盖5个导出内置中间件（MiddlewareHandlerResponse、MiddlewareCORS、MiddlewareGzip、MiddlewareJs…
 
 ## 延伸阅读
 

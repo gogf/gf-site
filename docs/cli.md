@@ -7,34 +7,34 @@ version: "2.10.x(Latest)"
 section: "开发工具"
 category: "开发工具"
 published: "2024-10-21"
-updated: "2026-02-11"
-description: "GoFrame框架提供的功能强大的gf命令行开发辅助工具，是框架生态的重要组成部分。工具旨在简化工程开发流程、提高开发效率，并且支持框架工程设计规范准确落地。工具提供包括项目初始化、代码生成、自动编译、跨平台构建、框架升级等丰富功能。所有命令同时支持命令行参数和配置文件两种参数配置方式，提高易用性。工具版本与框架最新版本保持同步，需要Golang开发环境支持，遇到问题时可开启调试模式获取详细执行日志。"
-keywords: ["GoFrame", "GoFrame框架", "gf命令行工具", "开发工具", "CLI工具", "框架设计规范", "命令行参数", "配置文件", "调试模式", "代码生成"]
+updated: "2026-12-18"
+description: "GoFrame 框架提供了功能强大的 gf 命令行开发辅助工具，是框架工程生态的重要组成部分。工具涵盖项目初始化、代码生成、自动编译、交叉编译、资源打包、Docker 镜像构建、模板解析、离线文档服务、AI 编码助手链接、Golang 环境变量查看、框架一键升级与兼容修复等 14 个核心子命令，全面支持命令行参数与 hack/config.yaml 配置文件两种配置方式及调试模式，助力团队规范高效地推进工程开发。"
+keywords: ["GoFrame", "GoFrame框架", "gf命令行工具", "开发工具", "CLI工具", "框架设计规范", "命令行参数", "配置文件", "调试模式", "代码生成", "交叉编译", "自动编译", "模板解析", "离线文档", "编码助手", "环境变量"]
 ---
 
 # 开发工具
 
-`GoFrame` 框架提供了功能强大的 `gf` 命令行开发辅助工具，是框架发展的一个重要组成部分，工具地址：
+`GoFrame` 框架提供了功能强大的 `gf` 命令行开发辅助工具，是框架发展的一个重要组成部分，工具源码地址：
 
 - [https://github.com/gogf/gf/tree/master/cmd/gf](https://github.com/gogf/gf/tree/master/cmd/gf)
 
-工具安装请参考仓库页面。工具安装成功后，可以通过 `gf` 或者 `gf -h` 查看所有支持的命令。复杂的命令可以通过 `gf COMMAND -h` 查看更详细的使用帮助信息，例如： `gf gen -h`。
+工具安装请参考 [工具安装-install](https://goframe.org/docs/cli/install) 或源码仓库页面。安装成功后，可以通过 `gf` 或者 `gf -h` 查看所有支持的命令；具体子命令可通过 `gf COMMAND -h` 查看更详细的使用帮助信息，例如：`gf gen -h`。
 
 ## 工具职责
 
-1. 简化工程开发，提高开发效率
-2. 支持框架工程设计规范准确落地
+1. 简化工程开发，提高开发效率；
+2. 支持框架工程设计规范准确落地。
 
 ## 注意事项
 
-1. 部分命令需要您先安装好 `Golang` 基础的开发环境，环境安装具体请参考 [环境安装](https://goframe.org/docs/install-go/index) 章节。
-2. 最新的 `CLI` 工具版本会随着最新的框架版本走。
+1. 部分命令需要您先安装好 `Golang` 基础开发环境，环境安装具体请参考 [环境安装](https://goframe.org/docs/install-go/index) 章节。
+2. 最新的 `CLI` 工具版本会随最新框架版本同步发布。
 
 ## 配置支持
 
 **工具的所有命令均同时支持命令行及配置文件配置参数，以提高易用性。当给定命令行参数时优先读取命令行参数，如果命令行参数不存在时，自动读取配置文件中对应的参数名称。**
 
-配置文件路径优先查找当前目录下的 `hack` 目录（ `hack/config.yaml`），其次按照框架默认的配置路径检索配置文件。框架默认的配置文件检索路径请参考章节： [配置管理-文件配置](https://goframe.org/docs/core/gcfg-file)
+配置文件路径优先查找当前目录下的 `hack` 目录（`hack/config.yaml`），其次按照框架默认的配置路径检索配置文件。框架默认的配置文件检索路径请参考章节：[配置管理-文件配置](https://goframe.org/docs/core/gcfg-file)。
 
 配置文件的格式示例：
 
@@ -57,61 +57,89 @@ gfcli:
     - sgccr.ccs.tencentyun.com/xxx
 ```
 
-注意以上配置示例仅供参考，具体配置项请参考具体命令帮助。
+注意以上配置示例仅供参考，具体配置项请参考对应命令的文档与帮助说明。
 
 ## 工具调试
 
-当在工具的使用中遇到问题时，可以尝试打开工具的调试模式获得更详细的工具执行日志信息，打开工具调试模式可以通过 `debug` 命令行选项开启，例如：
+当在工具的使用中遇到问题时，可以尝试打开工具的调试模式以获取更详细的执行日志信息。通过 `-d`/`--debug` 命令行选项即可开启调试模式，例如：
 
 ```bash
 gf build main.go --debug
 ```
 
-由于 `gf` 工具也是使用 `GoFrame` 框架开发，因此调试信息的开启也是同框架方式一致，更详细的介绍请参考框架介绍文档： [调试模式](https://goframe.org/docs/core/debugging)
+由于 `gf` 工具本身也是基于 `GoFrame` 框架开发，调试信息的开启方式与框架保持一致，更详细的介绍请参考文档：[调试模式](https://goframe.org/docs/core/debugging)。
 
 ## 命令总览
 
-当前帮助文档以 `gf cli v2.0.0` 版本为例进行简单的介绍，详细的介绍信息请查看命令行帮助信息。本章内容信息可能会有滞后，最新的具体详细介绍请查看工具帮助信息。
+当前帮助文档以 `gf cli v2.10.6` 版本为例进行介绍，最新详细选项请以本地执行的命令行帮助信息为准。
 
 ```text
-$ gf
+$ gf -h
 USAGE
-   gf COMMAND [OPTION]
+    gf COMMAND [OPTION]
 
 COMMAND
-   env        show current Golang environment variables
-   run        running go codes with hot-compiled-like feature
-   gen        automatically generate go files for dao/dto/entity/pb/pbentity...
-   init       create and initialize an empty GoFrame project
-   pack       packing any file/directory to a resource file, or a go file
-   build      cross-building go project for lots of platforms
-   docker     build docker image for current GoFrame project
-   install    install gf binary to system (might need root/admin permission)
-   version    show version information of current binary
+    up         upgrade GoFrame version/tool to latest one in current project
+    env        show current Golang environment variables
+    fix        auto fixing codes after upgrading to new GoFrame version
+    run        running go codes with hot-compiled-like feature
+    gen        automatically generate go files for dao/do/entity/pb/pbentity
+    tpl        template parsing and building commands
+    init       create and initialize an empty GoFrame project
+    pack       packing any file/directory to a resource file, or a go file
+    build      cross-building go project for lots of platforms
+    docker     build docker image for current GoFrame project
+    install    install gf binary to system (might need root/admin permission)
+    version    show version information of current binary
+    doc        download https://pages.goframe.org/ to run locally
+    agents     link local AI coding-agent paths to .agents and AGENTS.md
 
 OPTION
-   -y, --yes        all yes for all command without prompt ask
-   -v, --version    show version information of current binary
-   -d, --debug      show internal detailed debugging information
-   -h, --help       more information about this command
+    -y, --yes        all yes for all command without prompt ask
+    -v, --version    show version information of current binary
+    -d, --debug      show internal detailed debugging information
+    -h, --help       more information about this command
 
 ADDITIONAL
     Use "gf COMMAND -h" for details about a command.
 ```
 
+### 命令导航
+
+| 命令 | 文档章节 | 功能简介 |
+| --- | --- | --- |
+| `gf install` | [工具安装-install](https://goframe.org/docs/cli/install) | 将 `gf` 二进制安装到系统路径（可能需要管理员权限） |
+| `gf version` | [版本查看-version](https://goframe.org/docs/cli/version) | 查看当前 `gf` 工具版本及运行环境详情 |
+| `gf up` | [框架升级-up](https://goframe.org/docs/cli/up) | 一键升级当前项目中的 `GoFrame` 框架依赖及 `CLI` 工具 |
+| `gf init` | [项目创建-init](https://goframe.org/docs/cli/init) | 创建并初始化空的 `GoFrame` 单仓库/大仓项目脚手架 |
+| `gf build` | [交叉编译-build](https://goframe.org/docs/cli/build) | 多平台、多架构交叉编译项目并注入内置构建变量 |
+| `gf gen` | [代码生成-gen](https://goframe.org/docs/cli/gen) | 自动生成 `dao`/`do`/`entity`/`ctrl`/`service`/`pb`/`pbentity`/`enums` 等代码 |
+| `gf run` | [自动编译-run](https://goframe.org/docs/cli/run) | 监听 `.go` 文件变更自动编译并重启程序（类热编译体验） |
+| `gf pack` | [资源打包-pack](https://goframe.org/docs/cli/pack) | 将任意文件或目录打包为二进制资源文件或 `Go` 源码文件 |
+| `gf docker` | [镜像编译-docker](https://goframe.org/docs/cli/docker) | 为当前 `GoFrame` 项目构建并推送 `Docker` 镜像 |
+| `gf fix` | [兼容修复-fix](https://goframe.org/docs/cli/fix) | 升级到新版本 `GoFrame` 后自动修复代码不兼容变更 |
+| `gf -h` | [工具帮助-help](https://goframe.org/docs/cli/help) | 查看 `gf` 命令行工具及各子命令的详细帮助信息 |
+| `gf tpl` | [模板解析-tpl](https://goframe.org/docs/cli/tpl) | 基于 `gview` 模板引擎解析与构建单文件或目录模板 |
+| `gf doc` | [文档下载-doc](https://goframe.org/docs/cli/doc) | 下载官方静态文档并在本地启动离线 `HTTP` 文档服务 |
+| `gf agents` | [编码助手-agents](https://goframe.org/docs/cli/agents) | 将本地 `AI` 编码助手配置路径软链至 `.agents` 与 `AGENTS.md` |
+| `gf env` | [环境变量-env](https://goframe.org/docs/cli/env) | 以表格形式展示当前 `Golang` 环境变量信息 |
+
 ## 相关文档
 
 ## 目录导航
 
-- [工具安装-install](https://goframe.org/docs/cli/install.md)：GoFrame框架命令行工具gf的安装指南，提供多种安装方式包括预编译二进制文件下载和通过go install命令安装。支持MacOS、Linux和Windows等多种操作系统，对于Mac/Linux系统提供一键快捷下载命令。instal…
-- [版本查看-version](https://goframe.org/docs/cli/version.md)：GoFrame命令行工具的版本信息查看命令，通过gf -v或gf version查看gf工具的详细版本信息。命令会显示多项关键信息：CLI工具本身的编译版本、当前项目go.mod中使用的GoFrame框架版本、Go编译器版本、Git提交版…
-- [框架升级-up](https://goframe.org/docs/cli/up.md)：GoFrame框架提供的一键升级命令工具，从v2.3版本开始提供。通过gf up命令可以将项目中的GoFrame主框架和社区组件同时升级至最新版本，并且能够智能识别和自动修复版本升级过程中的不兼容代码变更。支持多种升级选项：单独升级框架版…
-- [项目创建-init](https://goframe.org/docs/cli/init.md)：GoFrame框架提供的项目初始化命令工具，通过gf init命令快速创建标准化的GoFrame项目脚手架。从v2版本开始，项目模板已内置于工具二进制文件中，创建速度极快。支持创建SingleRepo单仓项目、MonoRepo大仓项目和M…
-- [交叉编译-build](https://goframe.org/docs/cli/build.md)：GoFrame提供的gf build命令是go build的强大封装工具，支持多平台多架构的交叉编译。该命令可自动嵌入编译变量（Go版本、GoFrame版本、Git Commit、编译时间等），支持配置文件和命令行参数，支持资源文件打包，…
-- **[代码生成-gen(🔥重点🔥)](https://goframe.org/docs/cli/gen.md)** (7 篇)：GoFrame框架CLI工具的核心代码生成功能模块，从v2版本开始提供的自动化代码生成能力，包含dao/do/entity数据模型生成、protobuf协议编译、接口控制器生成、业务服务接口生成、枚举值维护等多种代码生成命令。该工具旨在规…
-- [自动编译-run](https://goframe.org/docs/cli/run.md)：GoFrame框架提供的自动编译运行命令工具，通过gf run命令实现类似热编译的开发体验。需要注意Golang本身不支持真正的热编译，gf run实际是通过监控项目go文件变化来自动触发重新编译和运行，从而避免手动停止、编译、启动的重复…
-- [资源打包-pack](https://goframe.org/docs/cli/pack.md)：GoFrame框架提供的资源打包命令工具，通过gf pack命令将项目中的任意文件或目录（如静态资源、模板文件、配置文件等）打包成二进制资源文件或Go代码文件。打包后的资源文件可以嵌入到可执行文件中，实现单一可执行文件部署，无需另外携带资…
-- [镜像编译-docker](https://goframe.org/docs/cli/docker.md)：GoFrame提供的gf docker命令用于将Go项目编译并打包成Docker镜像。该命令支持自动执行二进制编译、镜像构建和推送等操作，支持通过命令行参数或配置文件管理构建选项。从v2.5版本起，推荐使用Makefile脚本组合gf…
-- [兼容修复-fix](https://goframe.org/docs/cli/fix.md)：GoFrame提供的gf fix命令用于自动修复GoFrame版本升级过程中的代码兼容性问题。该命令从v2.3版本开始提供，可自动检测项目中使用的GoFrame版本，并应用相应的兼容性修复规则，支持重复执行且无副作用。在框架难以保证完全向…
+- [工具安装-install](https://goframe.org/docs/cli/install.md)：GoFrame 框架命令行工具 gf 的安装指南，介绍预编译二进制文件下载安装与通过 go install 从源码编译安装两种方式，涵盖 macOS、Linux 与 Windows 平台。详细说明 install 命令将二进制安装到系统环…
+- [版本查看-version](https://goframe.org/docs/cli/version.md)：GoFrame 框架命令行工具的版本信息查看命令使用指南，通过 gf -v 或 gf version 快速查看当前本地运行环境、项目依赖与 gf 二进制工具自身的详细版本信息。输出结果包含环境详情（当前 Go 编译器版本以及自动解析 go…
+- [框架升级-up](https://goframe.org/docs/cli/up.md)：GoFrame CLI 工具提供的 gf up 命令从 v2.3 版本开始支持一键升级当前项目中的 GoFrame 主框架及社区组件依赖至最新版本，并可选同步升级 gf CLI 工具及自动执行代码兼容修复。支持通过…
+- [项目创建-init](https://goframe.org/docs/cli/init.md)：GoFrame 框架提供的项目初始化命令工具，通过 gf init 快速创建标准化的 GoFrame 项目脚手架。从 v2 版本开始，内置模板已打包至二进制文件中，支持 SingleRepo 单仓、MonoRepo 大仓及…
+- [交叉编译-build](https://goframe.org/docs/cli/build.md)：GoFrame CLI 工具提供的 gf build 命令是 go build 的强大封装，专为多平台多架构交叉编译而设计。该命令支持在编译时自动嵌入 Go 版本、GoFrame 版本、Git Commit、编译时间以及编译版本号…
+- **[代码生成-gen(🔥重点🔥)](https://goframe.org/docs/cli/gen.md)** (7 篇)：GoFrame框架CLI工具的核心代码生成功能模块，从v2版本开始提供自动化代码生成能力，涵盖dao/do/entity数据模型生成、protobuf协议编译、pbentity实体生成、接口控制器与SDK生成、业务服务接口生成以及枚举值维…
+- [自动编译-run](https://goframe.org/docs/cli/run.md)：GoFrame CLI 工具提供的 gf run 命令用于以类热编译方式自动编译并运行 Go 程序。该命令默认递归监听当前工作目录中的 .go 文件变更（写入、创建、删除、重命名），自动防抖后重新编译并重启进程，退出时自动清理临时二进制文…
+- [资源打包-pack](https://goframe.org/docs/cli/pack.md)：GoFrame 框架提供的资源打包命令工具，通过 gf pack 将项目中的任意文件或目录（如静态资源、模板文件、配置文件等）打包为二进制资源文件或 Go 源码文件，便于随可执行文件一同发布。文档详细说明参数与选项含义、DST 为 .go…
+- [镜像编译-docker](https://goframe.org/docs/cli/docker.md)：GoFrame CLI 工具提供的 gf docker 命令用于将 GoFrame 项目打包为 Docker 镜像并支持自动推送至单个或多个镜像仓库。自 v2.5 版本起默认不执行二进制编译（仅在显式配置 -b/--build 且入口文件…
+- [兼容修复-fix](https://goframe.org/docs/cli/fix.md)：GoFrame CLI 工具提供的 gf fix 命令用于自动修复 GoFrame 版本升级过程中的代码兼容性问题。该命令从 v2.3 版本开始提供，默认自动读取项目 go.mod 检测当前 GoFrame 版本（也可通过…
 - [文档下载-doc](https://goframe.org/docs/cli/doc.md)：GoFrame命令行工具的文档下载命令，通过gf doc将pages.goframe.org官方文档下载到本地并启动本地HTTP服务离线阅读。支持中文、英文、中英双语，支持最新版本与历史版本快照，支持lite按语言下载与full完整下载两…
-- [工具帮助-help](https://goframe.org/docs/cli/help.md)：GoFrame命令行工具的帮助命令使用指南，通过gf -h查看gf工具的所有命令列表和基本使用说明，通过gf [COMMAND] -h查看特定命令的详细帮助信息和参数说明。帮助命令是快速掌握工具使用方法的最佳途径，对于初学者或遇到使用问题…
+- [工具帮助-help](https://goframe.org/docs/cli/help.md)：GoFrame 框架命令行工具 gf 的帮助命令与全局选项完整使用指南，详细介绍通过 gf -h 查看工具顶层帮助输出的方法。文档覆盖 gf cli v2.10.6 全部 14 个顶层子命令以及跳过确认提示、查看版本、开启详细调试日志、查…
+- [模板解析-tpl](https://goframe.org/docs/cli/tpl.md)：GoFrame CLI 工具提供的 gf tpl 命令基于框架内置的 gview 模板引擎，支持对单个模板文件或整个模板目录进行多格式变量解析与产物生成。通过 gf tpl parse 子命令，开发者可加载 JSON、XML、YAML、T…
+- [编码助手-agents](https://goframe.org/docs/cli/agents.md)：GoFrame CLI 工具自 v2.10.4 版本起提供 gf agents 命令，用于将 Claude Code、Cursor、Codex、Gemini CLI、Antigravity、Windsurf、Trae、Qwen Code、…
+- [环境变量-env](https://goframe.org/docs/cli/env.md)：GoFrame CLI 工具提供的 gf env 命令封装了原生 go env 命令，并基于 tablewriter 将当前 Golang 环境变量格式化为对齐清晰的 ASCII 表格输出。自 GoFrame v2.10.0（#4635）…
