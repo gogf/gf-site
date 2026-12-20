@@ -7,77 +7,79 @@ version: "2.10.x(Latest)"
 section: "Web Server"
 category: "Web Server / Request Input"
 published: "2024-11-24"
-updated: "2024-11-27"
-description: "In the GoFrame framework, request input processing is implemented through the ghttp.Request object. The parameter retrieval methods are rich, including common methods like Get, GetQuery, GetForm, and others, supporting various submission types and automatic conversion of parameter types. The documentation also discusses the issue of case sensitivity in parameter names and its impact on API object parameter acceptance, providing complete usage examples to help developers better understand and apply them."
-keywords: ["GoFrame", "GoFrame framework", "ghttp.Request", "parameter retrieval", "route parameters", "GET request", "POST request", "request methods", "frontend development", "backend integration"]
+updated: "2026-12-18"
+description: "This document introduces HTTP request input processing in GoFrame through the ghttp.Request object, covering common parameter retrieval methods including Get, GetQuery, GetForm, GetRequest, GetBody, and GetJson, submission types, automatic type conversion via generic variables, parameter priority overriding rules, and how case sensitivity affects API struct binding with complete examples."
+keywords: ["GoFrame", "GoFrame framework", "ghttp.Request", "request input", "parameter retrieval", "GetRequest", "GetQuery", "GetForm", "GetJson", "route parameters", "Query parameters", "Form parameters", "Body parameters", "parameter priority", "case sensitivity", "type conversion"]
 ---
 
 # Request 🔥
 
-Request input relies on the `ghttp.Request` object, which inherits from the underlying `http.Request` object. The `ghttp.Request` contains a corresponding response output object `Response` for the current request, used for data return processing.
+Request input relies on the `ghttp.Request` object, which embeds the underlying `http.Request` object. `ghttp.Request` also contains a corresponding `Response` object for writing response data for the current request.
 
 Related methods: [https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#Request](https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#Request)
 
 ## Brief Introduction
 
-As you can see, the **parameter retrieval methods** of the `Request` object are quite abundant, with common methods as follows:
+The `Request` object provides a rich set of **parameter retrieval methods**, with the most common ones listed below:
 
 | Common Methods | Description |
 | --- | --- |
 | `Get` | A common method for simplified parameter retrieval, alias for `GetRequest`. |
-| `GetQuery` | Retrieves parameters passed via `GET` method, including `Query String` and `Body` parameter parsing. |
-| `GetForm` | Retrieves parameters passed via form method. The `Content-Type` for form submissions is often `application/x-www-form-urlencoded`, `application/form-data`, `multipart/form-data`, `multipart/mixed`, etc. |
-| `GetRequest` | Retrieves all parameters submitted by the client, covering parameters based on priority without distinguishing submission methods. |
-| `Get*Struct` | Binds all request parameters of a specified submission type to a specified `struct` object. Note that the given parameter is a pointer to an object. In most scenarios, the `Parse` method is often used to convert request data into a request object, as detailed in subsequent chapters. |
-| `GetBody/GetBodyString` | Retrieves the raw data submitted by the client; this data is the raw data written into the `body` by the client, regardless of `HTTP Method`, for instance, when the client submits `JSON/XML` data format, this method can be used to get the original submitted data. |
-| `GetJson` | Automatically parses the original request information into a `gjson.Json` object pointer and returns it. The `gjson.Json` object is specifically introduced in the chapter [General Codec](https://goframe.org/docs/components/encoding-gjson). |
-| `Exit*` | Used for request flow control exit, as detailed in the subsequent explanations in this chapter. |
+| `GetQuery` | Retrieves `Query String` parameters. When the `HTTP Method` is `GET`, `GetQuery` / `GetQueryMap` also actively triggers `Body` parameter parsing (with priority `Query > Body` for same-name parameters). |
+| `GetForm` | Retrieves parameters passed via form submission. The `Content-Type` for form submissions is typically `application/x-www-form-urlencoded`, `application/form-data`, `multipart/form-data`, `multipart/mixed`, etc. |
+| `GetRequest` | Retrieves all parameters submitted by the client, overriding same-name parameters according to priority regardless of submission method. |
+| `Get*Struct` | Binds all request parameters of a specified submission type to a given `struct` object pointer. In most scenarios, `Parse` or standard routing is used to bind request data into request structs, as detailed in subsequent chapters. |
+| `GetBody/GetBodyString` | Retrieves the raw bytes/string written into the request `body` by the client regardless of `HTTP Method` (for example, when reading raw `JSON/XML` payloads). |
+| `GetJson` | Automatically parses the raw request body into a `gjson.Json` object and returns it with signature `GetJson() (*gjson.Json, error)`. For details on `gjson.Json`, see [General Codec](https://goframe.org/docs/components/encoding-gjson). |
+| `Exit*` | Used for request flow exit control, as detailed in subsequent chapters. |
 
 ## Submission Method
 
-In the `GoFrame` framework, parameter retrieval is not distinguished by `HTTP Method` but by parameter submission type. For example, when form parameters are submitted via `HTTP Method: POST, INPUT, DELETE`, the parameters are retrieved on the server side not through `GetPost`/`GetInput`/`GetDelete`, but uniformly through `GetForm` method for form parameters, which applies similarly to other `HTTP Methods`.
+In the `GoFrame` framework, parameter retrieval is not distinguished by `HTTP Method` but by parameter submission type. For example, when form parameters are submitted via `HTTP Method: POST, PUT, DELETE`, the server does not retrieve them through `GetPost`/`GetPut`/`GetDelete`, but uniformly through the `GetForm` method. The same applies to other `HTTP Methods`.
 
-Under the `GoFrame` framework, there are several submission types:
+Under `GoFrame`, there are five parameter submission types:
 
 | Submission Type | Description |
 | --- | --- |
 | `Router` | **Route Parameters**. Derived from route rule matching. |
-| `Query` | **`Query` Parameters.** Parsing `Query String` parameters in `URL`, such as `id=1&name=john` in `http://127.0.0.1/index?id=1&name=john`. |
-| `Form` | **Form Parameters.** The most common submission method, with the submitted `Content-Type` often being: `application/x-www-form-urlencoded`, `multipart/form-data`, `multipart/mixed`. |
-| `Body` | **Content Parameters.** Parameters obtained and parsed from `Body`, `JSON`/`XML` requests often use this method for submission. |
-| `Custom` | **Custom Parameters**, usually managed in server-side middleware or service functions via `SetParam/GetParam` methods. |
+| `Query` | **`Query` Parameters**. Parsed from `Query String` in the `URL`, such as `id=1&name=john` in `http://127.0.0.1/index?id=1&name=john`. |
+| `Form` | **Form Parameters**. The most common submission type, typically using `Content-Type` such as `application/x-www-form-urlencoded`, `multipart/form-data`, or `multipart/mixed`. |
+| `Body` | **Content Parameters**. Parameters parsed from the request `Body`, commonly used by `JSON`/`XML` requests. |
+| `Custom` | **Custom Parameters**, typically managed in server middleware or handlers via `SetParam/GetParam`. |
 
 ## Parameter Type
 
-The parameter retrieval methods can **automatically convert types** of data with specified keys, for example: `http://127.0.0.1:8199/?amount=19.66`, retrieving with `Get(xxx).String()` will return the string type `19.66`, while `Get(xxx).Float32()`/`Get(xxx).Float64()` will respectively return the `float32` and `float64` numeric type `19.66`. However, `Get(xxx).Int()`/`Get(xxx).Uint()` will return `19` (if the parameter is a string of float type, it will be converted to integer by **rounding down**).
+The parameter retrieval methods support **automatic type conversion** for retrieved values. For example, given `http://127.0.0.1:8199/?amount=19.66`, `Get(xxx).String()` returns the string `"19.66"`, and `Get(xxx).Float32()`/`Get(xxx).Float64()` return `float32` and `float64` values of `19.66`. Meanwhile, `Get(xxx).Int()`/`Get(xxx).Uint()` return `19` (a floating-point string is converted to an integer by **truncating / rounding down**).
+
 :::tip
-Smart of you to notice that all retrieved parameters are **generic variables**, and based on these generic variables, you can call corresponding methods to convert them into respective data types according to your needs.
+As you may have noticed, all retrieved parameters are returned as **generic variables** (`*gvar.Var`), on which you can call conversion methods to obtain the desired data type.
 :::
+
 Usage example:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := g.Server()
-    s.BindHandler("/", func(r *ghttp.Request) {
-        r.Response.Writeln(r.Get("amount").String())
-        r.Response.Writeln(r.Get("amount").Int())
-        r.Response.Writeln(r.Get("amount").Float32())
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.BindHandler("/", func(r *ghttp.Request) {
+		r.Response.Writeln(r.Get("amount").String())
+		r.Response.Writeln(r.Get("amount").Int())
+		r.Response.Writeln(r.Get("amount").Float32())
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-After execution, visiting the address [http://127.0.0.1:8199/?amount=19.66](http://127.0.0.1:8199/?amount=19.66) outputs:
+After running the server, visiting [http://127.0.0.1:8199/?amount=19.66](http://127.0.0.1:8199/?amount=19.66) outputs:
 
-```html
+```text
 19.66
 19
 19.66
@@ -85,11 +87,11 @@ After execution, visiting the address [http://127.0.0.1:8199/?amount=19.66](http
 
 ## Parameter Priority
 
-Let's consider a scenario, what happens when parameters with the same name exist in different submission methods? In the `GoFrame` framework, according to different retrieval methods, it acquires them based on different priorities, the parameter submitted by the method with higher priority will override the same-named parameters from other methods. The priority rules are as follows:
+What happens when parameters with the same name appear in different submission types? In `GoFrame`, different retrieval methods follow specific priority orders, where higher-priority sources override lower-priority ones:
 
-1. `Get` and `GetRequest` methods: `Router < Query < Body < Form < Custom`, meaning custom parameters have the highest priority, followed by `Form` parameters, then `Body` parameters, and so on. For example, if both `Query` and `Form` submit parameters with the same name, `id`, with values `1` and `2` respectively, `Get("id")`/`GetForm("id")` will return `2`, while `GetQuery("id")` will return `1`.
-2. `GetQuery` method: `Query > Body`, meaning `query string` parameters override same-named parameters in `Body`. For instance, `Query` and `Body` both submit a parameter named `id` with values `1` and `2`, respectively, `Get("id")` will return `2`, and `GetQuery("id")` will return `1`.
-3. `GetForm` method: Since this method is only for retrieving `Form` parameters, there isn’t much priority difference.
+1. `Get` and `GetRequest` methods: `Router < Query < Body < Form < Custom`. Custom parameters have the highest priority, followed by `Form`, then `Body`, and so on. For example, if both `Query` and `Form` submit a parameter named `id` with values `1` and `2` respectively, `Get("id")`/`GetForm("id")` returns `2`, while `GetQuery("id")` returns `1`.
+2. `GetQuery` / `GetQueryMap` methods: `Query > Body`, meaning `Query String` parameters override same-name parameters in `Body`. Note that `GetQuery` and `GetQueryMap` actively trigger `parseBody()` **only when `r.Method == "GET"`** (non-`GET` requests such as `POST` do not actively trigger `parseBody()`). For example, in a `GET` request where `Query` and `Body` both supply `id` with values `1` and `2` respectively, `Get("id")` returns `2` while `GetQuery("id")` returns `1`.
+3. `GetForm` method: Since this method only retrieves `Form` parameters, there is no cross-source priority difference.
 
 Usage example:
 
@@ -97,24 +99,24 @@ Usage example:
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := g.Server()
-    s.BindHandler("/input", func(r *ghttp.Request) {
-        r.Response.Writeln(r.Get("amount"))
-    })
-    s.BindHandler("/query", func(r *ghttp.Request) {
-        r.Response.Writeln(r.GetQuery("amount"))
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.BindHandler("/input", func(r *ghttp.Request) {
+		r.Response.Writeln(r.Get("amount"))
+	})
+	s.BindHandler("/query", func(r *ghttp.Request) {
+		r.Response.Writeln(r.GetQuery("amount"))
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-After execution, we test using the `curl` tool:
+After running the server, test with `curl`:
 
 ```bash
 $ curl -d "amount=1" -X POST "http://127.0.0.1:8199/input?amount=100"
@@ -123,11 +125,11 @@ $ curl -d "amount=1" -X POST "http://127.0.0.1:8199/query?amount=100"
 100
 ```
 
-As observed, when accessing the `/input` route, the method used the `Get` method to retrieve the `amount` parameter, according to the same-name priority rule, returning `1`, the parameter passed in the `body`. When accessing through the `/query` route, the method internally used the `GetQuery` method to get the `amount` parameter, thus it retrieved the `query string` parameter's `amount` value, returning `100`.
+When accessing `/input`, the handler calls `Get("amount")`, which follows the priority rule and returns `1` from the form (`Body`). When accessing `/query`, the handler calls `GetQuery("amount")`, retrieving `100` from the `Query String`.
 
 ## Case Sensitivity
 
-It is important to note that **parameter names are case-sensitive**, for instance, parameters `name` and `Name` submitted by the client are two different parameters. Since the server-side retrieves parameters by string name by default, case sensitivity doesn't pose much issue, but it might need some attention if the server-side is receiving an API object. Let's look at an example.
+Note that **parameter names are case-sensitive**—for example, `name` and `Name` submitted by the client are two distinct parameters. When retrieving parameters directly by string key, case sensitivity rarely causes surprises, but when binding parameters into an `API` struct object, you should pay special attention. Consider the following example.
 
 Server-side:
 
@@ -135,39 +137,39 @@ Server-side:
 package main
 
 import (
-    "context"
+	"context"
 
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 type Controller struct{}
 
 type PathReq struct {
-    g.Meta `path:"/api/v1/*path" method:"post"`
-    Path   string
+	g.Meta `path:"/api/v1/*path" method:"post"`
+	Path   string
 }
 
 type PathRes struct {
-    Path string
+	Path string
 }
 
 func (c *Controller) Path(ctx context.Context, req *PathReq) (res *PathRes, err error) {
-    return &PathRes{Path: req.Path}, nil
+	return &PathRes{Path: req.Path}, nil
 }
 
 func main() {
-    s := g.Server()
-    s.SetPort(8199)
-    s.Use(ghttp.MiddlewareHandlerResponse)
-    s.Group("/", func(group *ghttp.RouterGroup) {
-        group.Bind(&Controller{})
-    })
-    s.Run()
+	s := g.Server()
+	s.SetPort(8199)
+	s.Use(ghttp.MiddlewareHandlerResponse)
+	s.Group("/", func(group *ghttp.RouterGroup) {
+		group.Bind(&Controller{})
+	})
+	s.Run()
 }
 ```
 
-The original intention of the server-side API design is to define a route parameter `path` and receive it through the `Path` attribute of the `API` object.
+The intended API design defines a route parameter `path` and binds it to the `Path` field of the `API` struct.
 
 Client-side:
 
@@ -175,52 +177,52 @@ Client-side:
 package main
 
 import (
-    "fmt"
+	"fmt"
 
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gctx"
 )
 
 func main() {
-    var (
-        ctx    = gctx.New()
-        client = g.Client()
-    )
-    client.SetPrefix("http://127.0.0.1:8199")
-    for i := 0; i < 10; i++ {
-        fmt.Println(client.PostContent(ctx, "/api/v1/user/info", `{"Path":"user/profile"}`))
-    }
+	var (
+		ctx    = gctx.New()
+		client = g.Client()
+	)
+	client.SetPrefix("http://127.0.0.1:8199")
+	for i := 0; i < 10; i++ {
+		fmt.Println(client.PostContent(ctx, "/api/v1/user/info", `{"Path":"user/profile"}`))
+	}
 }
 ```
 
-Based on our understanding, after submission by the client, the server should receive the route parameter `path` as `user/info`. However, due to a program `BUG`, strangely, the client also submitted a `JSON` in the `Body`, with parameter name `Path` and parameter value `user/profile`. Now, which value will the server's `API` object attribute `Path` hold?
+Intuitively, we might expect the server to receive the route parameter `path` as `user/info`. However, due to a client `BUG`, the request `Body` also sends a `JSON` field named `Path` with the value `user/profile`. Which value will `req.Path` hold on the server?
 
-Running the client repeatedly, the output results are all:
+Running the client repeatedly produces the following output every time:
 
-```html
-{"code":0,"message":"","data":{"Path":"user/profile"}}
-{"code":0,"message":"","data":{"Path":"user/profile"}}
-{"code":0,"message":"","data":{"Path":"user/profile"}}
-{"code":0,"message":"","data":{"Path":"user/profile"}}
-{"code":0,"message":"","data":{"Path":"user/profile"}}
-{"code":0,"message":"","data":{"Path":"user/profile"}}
-{"code":0,"message":"","data":{"Path":"user/profile"}}
-{"code":0,"message":"","data":{"Path":"user/profile"}}
-{"code":0,"message":"","data":{"Path":"user/profile"}}
-{"code":0,"message":"","data":{"Path":"user/profile"}}
+```json
+{"code":0,"message":"OK","data":{"Path":"user/profile"}}
+{"code":0,"message":"OK","data":{"Path":"user/profile"}}
+{"code":0,"message":"OK","data":{"Path":"user/profile"}}
+{"code":0,"message":"OK","data":{"Path":"user/profile"}}
+{"code":0,"message":"OK","data":{"Path":"user/profile"}}
+{"code":0,"message":"OK","data":{"Path":"user/profile"}}
+{"code":0,"message":"OK","data":{"Path":"user/profile"}}
+{"code":0,"message":"OK","data":{"Path":"user/profile"}}
+{"code":0,"message":"OK","data":{"Path":"user/profile"}}
+{"code":0,"message":"OK","data":{"Path":"user/profile"}}
 ```
 
-This means the parameters are all values submitted in `Body`, not the values from the route parameters. In fact, **due to the case-sensitive nature of parameters**, the server received two parameters at this time, one is the route parameter `path`, the other is the `Path` submitted in `Body JSON`. When converting to an `API` parameter object, the server uses the value from `Body JSON` since the attribute `Path` matches the `Path` in `Body JSON` more closely.
+Every response uses the value from `Body` rather than the route parameter. Because **parameter names are case-sensitive**, the server receives two separate parameters: the route parameter `path` and the `Body JSON` parameter `Path`. During struct conversion, `Path` in `Body JSON` is an exact-case match for the struct field `Path`, so it takes precedence over `path`.
 
 ## Documentation
 
 ## Directory Index
 
-- [Request - Parameters](https://goframe.org/docs/web/request-parameters.md): In applications built with the GoFrame framework, complex parameter transmission is achieved through Query or Form…
-- [Request - Parameter Binding](https://goframe.org/docs/web/request-struct-converting.md): This document details how to handle request parameter binding in the GoFrame framework. By binding request parameters…
-- [Request - Validation](https://goframe.org/docs/web/request-validation.md): In the GoFrame framework, request input validation is implemented for struct attributes through the v tag. In the…
-- [Request - JSON/XML](https://goframe.org/docs/web/request-json-xml-parameter.md): GoFrame framework's native support for JSON and XML data formats, detailing how to handle client-submitted data formats…
-- [Request - Default Value](https://goframe.org/docs/web/request-default-value.md): Functionality in GoFrame framework to bind default values to request input object attributes using struct tags. It…
-- [Request - Custom Parameters](https://goframe.org/docs/web/request-custom-parameters.md): Set and retrieve custom request parameters in the GoFrame framework. Custom variables have the highest priority and can…
-- [Request - Context](https://goframe.org/docs/web/request-context.md): Using the Context object in the GoFrame framework to handle context variable sharing in the request process. By…
-- [Request - File Uploading](https://goframe.org/docs/web/request-file-uploading.md): The basic steps and methods for implementing file uploads in the GoFrame framework. With the information provided in…
+- [Request - Parameters](https://goframe.org/docs/web/request-parameters.md): Learn how ghttp.Request parses complex Query and Form parameters in GoFrame, including repeated query parameter…
+- [Request - Parameter Binding](https://goframe.org/docs/web/request-struct-converting.md): This document details how to bind HTTP request parameters to structs and struct slices in GoFrame, covering default and…
+- [Request - Validation](https://goframe.org/docs/web/request-validation.md): This document explains how to implement automatic HTTP request parameter validation in GoFrame using the v struct tag…
+- [Request - JSON/XML](https://goframe.org/docs/web/request-json-xml-parameter.md): Learn how GoFrame natively parses, binds, and validates client-submitted JSON and XML request bodies, including the v2.…
+- [Request - Default Value](https://goframe.org/docs/web/request-default-value.md): Learn how to bind default values to request input struct fields using the d or default struct tag in GoFrame. Includes…
+- [Request - Custom Parameters](https://goframe.org/docs/web/request-custom-parameters.md): Learn how to set and retrieve custom request parameters on ghttp.Request in GoFrame, including exact signatures and…
+- [Request - Context](https://goframe.org/docs/web/request-context.md): Learn how to use the Context object on ghttp.Request in GoFrame, covering Context, GetCtx, SetCtx, GetCtxVar, SetCtxVar…
+- [Request - File Uploading](https://goframe.org/docs/web/request-file-uploading.md): This document provides a server-side guide to handling multipart file uploads in GoFrame, covering r.GetUploadFile and…

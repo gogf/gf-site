@@ -7,53 +7,67 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Template Engine"
 published: "2024-11-24"
-updated: "2024-11-27"
-description: "GoFrame framework's template engine offers simple, easy-to-use, and powerful features, supporting multiple template directory searches, layout template design, and automatic updates of template files, among others. Through the gview module, general view management is implemented, supporting singleton pattern for template objects and the use of view object managers, facilitating configuration of template directories and rendering of template variables and functions."
-keywords: ["GoFrame", "GoFrame Framework", "Template Engine", "gview", "Template Management", "Cache Mechanism", "Auto-detect Updates", "Template Directory", "Template Variables", "Template Functions"]
+updated: "2026-12-18"
+description: "Comprehensive overview of the GoFrame gview template engine and general view management. Covers singleton retrieval via gview.Instance and g.View, creating standalone instances with gview.New, parsing templates via Parse, ParseDefault, ParseContent, ParseWithOptions, and package-level gview.ParseContent, default multi-directory search rules including template and resource/template subdirectories and gres integration, configuring GF_GVIEW_PATH and GF_GVIEW_ERRORPRINT, and automatic cache refresh."
+keywords: ["GoFrame", "GoFrame Framework", "Template Engine", "gview", "gview.Instance", "gview.New", "Parse", "ParseDefault", "ParseContent", "ParseWithOptions", "SetPath", "AddPath", "SetDelimiters", "GF_GVIEW_PATH", "GF_GVIEW_ERRORPRINT", "Template Directory", "Cache Mechanism", "Auto-detect Updates"]
 ---
 
 # Template Engine
 
 ## Features of the Template Engine
 
-1. Simple, easy to use, powerful;
-2. Supports multiple template directory searches;
+1. Simple, easy to use, and powerful;
+2. Supports multi-directory template searching and native `gres` resource manager integration;
 3. Supports `layout` template design;
-4. Supports singleton mode for template view objects;
-5. Natively integrated with the configuration management module, easy to use;
-6. Utilizes a two-level cache design at the core, offering high performance;
-7. Adds new template tags and numerous built-in template variables and functions;
-8. Supports automatic cache update mechanism upon template file modification, which is more developer-friendly;
-9. `define`/`template` tags support cross-template invocation (including template files under the same template path with subdirectories);
-10. `include` tag supports importing template files from any path;
+4. Supports singleton management for template view objects;
+5. Natively integrated with the configuration management module;
+6. Uses a two-level caching design underneath for high performance;
+7. Provides extended template tags along with rich built-in variables and functions;
+8. Automatically watches and refreshes template cache upon file modification for a smooth development experience;
+9. `define` / `template` tags support cross-template invocation across files and subdirectories within the same template folder;
+10. `include` tag supports including template files from arbitrary paths.
 
 ## General View Management
 
-General view management involves using the native template engine `gview` module to implement template management, including template reading and display, template variable rendering, etc. You can use the method `gview.Instance` to obtain a view singleton object and retrieve it according to the singleton object name. You can also obtain the default singleton `gview` object through the object manager `g.View()`.
+General view management uses the native `gview` template engine to load, parse, and render templates. You can retrieve a named view singleton via `gview.Instance(name ...string)` or obtain the configured singleton via the global object manager `g.View(name ...string)`.
 
-**Interface Documentation**:
+**API Documentation**:
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/os/gview](https://pkg.go.dev/github.com/gogf/gf/v2/os/gview)
 
-Brief Explanation:
+**Core Methods Overview**:
 
-1. `gview.Get` is used to obtain the corresponding singleton template engine object based on a given template directory path;
-2. `gview.New` can also create a template engine object based on the given template directory path but without singleton management;
-3. `SetPath/AddPath` is used to set/add the template directory path of the current template engine object, where `SetPath` will overwrite all template directory settings, and `AddPath` is recommended;
-4. `Assign/Assigns` is used to set template variables, and all templates parsed by the template engine can use these template variables;
-5. `BindFunc` is used to bind template functions; for detailed usage, refer to subsequent examples;
-6. `Parse/ParseContent` is used to parse template files/content, allowing for temporary template variables and template functions to be given during parsing;
-7. `SetDelimiters` is used to set the template parsing delimiters of the template engine object, defaulting to `{{ }}` (conflicts with the `vuejs` front-end framework);
+1. `gview.Instance(name ...string) *View` / `g.View(name ...string) *gview.View`: Returns the singleton template engine object for the given instance name (defaults to `"default"`);
+2. `gview.New(path ...string) *View`: Creates a new standalone template engine object (not managed as a singleton), optionally specifying an initial template directory `path`;
+3. `SetPath` / `AddPath`: Sets or appends template search directories on the view object. `SetPath` replaces all existing search paths, while `AddPath` appends a path and is recommended for multi-directory setups;
+4. `Assign` / `Assigns`: Binds global template variables available to all templates parsed by this view object;
+5. `BindFunc` / `BindFuncMap`: Registers custom global template functions on this view object; see [Template Funcs - Custom](https://goframe.org/docs/core/gview-funcs-custom) for details;
+6. Template parsing methods (these accept optional per-call template variables `params ...Params` only — custom template functions must be registered beforehand with `BindFunc` / `BindFuncMap`):
+   - `Parse(ctx context.Context, file string, params ...Params) (string, error)`: Parses the specified template file;
+   - `ParseDefault(ctx context.Context, params ...Params) (string, error)`: Parses the configured default template file (`DefaultFile`, defaulting to `index.html`);
+   - `ParseContent(ctx context.Context, content string, params ...Params) (string, error)`: Parses a raw template content string directly (also available as package-level function `gview.ParseContent(ctx, content, params...)` using the default view object);
+   - `ParseWithOptions(ctx context.Context, opts Options) (string, error)`: Fine-grained template parsing configured via `gview.Options` (note: the older `Option` alias and `ParseOption` method are marked `Deprecated` — use `Options` and `ParseWithOptions` instead):
+
+```go
+type Options struct {
+    File    string // Template file path (absolute or relative to search paths).
+    Content string // Template content; if non-empty, `File` is ignored.
+    Orphan  bool   // If true, parses only the single `File` without recursively parsing sibling files in its folder.
+    Params  Params // Template variables map for this parse call.
+}
+```
+
+7. `SetDelimiters(left, right string)`: Configures custom template delimiters, defaulting to `{{` and `}}` (useful to avoid conflicts with frontend frameworks like `Vue`).
 
 :::warning
-Note: Starting with `goframe v1.16`, all template parsing methods have an additional first input parameter which is the `Context`.
+Note: In `GoFrame v2`, all template parsing methods take `context.Context` as their first parameter.
 :::
 
 ### Example 1: Parsing a Template File
 
 `index.tpl`
 
-```
+```html
 id:{{.id}}, name:{{.name}}
 ```
 
@@ -70,7 +84,7 @@ import (
 func main() {
     s := g.Server()
     s.BindHandler("/template", func(r *ghttp.Request) {
-        r.Response.WriteTpl("index.tpl", g.Map{
+        _ = r.Response.WriteTpl("index.tpl", g.Map{
             "id":   123,
             "name": "john",
         })
@@ -80,7 +94,7 @@ func main() {
 }
 ```
 
-After execution, visiting [http://127.0.0.1:8199/template](http://127.0.0.1:8199/template) will show the parsed content as: `id:123, name:john`
+After running, visiting [http://127.0.0.1:8199/template](http://127.0.0.1:8199/template) displays: `id:123, name:john`.
 
 ### Example 2: Parsing Template Content
 
@@ -94,11 +108,11 @@ import (
 
 func main() {
     s := g.Server()
-    s.BindHandler("/template", func(r *ghttp.Request){
+    s.BindHandler("/template", func(r *ghttp.Request) {
         tplContent := `id:{{.id}}, name:{{.name}}`
-        r.Response.WriteTplContent(tplContent, g.Map{
-            "id"   : 123,
-            "name" : "john",
+        _ = r.Response.WriteTplContent(tplContent, g.Map{
+            "id":   123,
+            "name": "john",
         })
     })
     s.SetPort(8199)
@@ -106,11 +120,36 @@ func main() {
 }
 ```
 
-After execution, visiting [http://127.0.0.1:8199/template](http://127.0.0.1:8199/template) will show the parsed content as: `id:123, name:john`
+After running, visiting [http://127.0.0.1:8199/template](http://127.0.0.1:8199/template) displays: `id:123, name:john`.
+
+You can also parse a template string directly without a `WebServer` by calling the package-level `gview.ParseContent` function:
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+
+    "github.com/gogf/gf/v2/os/gview"
+)
+
+func main() {
+    content := `id:{{.id}}, name:{{.name}}`
+    result, err := gview.ParseContent(context.Background(), content, gview.Params{
+        "id":   123,
+        "name": "john",
+    })
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(result)
+}
+```
 
 ### Example 3: Custom Template Delimiters
 
-In projects, we often encounter a conflict between `Golang` default template variable delimiters and `Vue` variable delimiters (both use `{{ }}`). We can use the `SetDelimiters` method to customize the global `Golang` template variable delimiters:
+In projects using `Vue` or similar frontend frameworks, `Go`'s default `{{ }}` delimiters can conflict with frontend templates. Use `SetDelimiters` to customize the template delimiters:
 
 ```go
 // main.go
@@ -119,6 +158,7 @@ package main
 import (
     "context"
     "fmt"
+
     "github.com/gogf/gf/v2/frame/g"
 )
 
@@ -128,7 +168,7 @@ func main() {
     b, err := v.Parse(
         context.TODO(),
         "gview_delimiters.tpl",
-        map[string]interface{}{
+        g.Map{
             "k": "v",
         })
     fmt.Println(err)
@@ -138,75 +178,96 @@ func main() {
 
 ```html
 <!-- gview_delimiters.tpl -->
-test.tpl content, vars: ${.}
+test.tpl content, k: ${.k}
 ```
 
-After execution, the resulting output is:
+After running, the output is:
 
-```html
+```text
 <nil>
-test.tpl content, vars: map[k:v]
+test.tpl content, k: v
 ```
 
-## Directory Configuration Method
+## Directory Configuration
 
-The `GoFrame` framework's template engine supports a highly flexible multi-directory auto-search function. The `SetPath` can modify the template directory to a single directory address. Additionally, the `AddPath` method can add multiple search directories, and the template engine will prioritize the added directories according to the order they were added, performing automatic retrieval. It searches until it finds a matching file path. If no template file is found in all search directories, it returns failure.
+The `GoFrame` template engine provides flexible multi-directory template file lookup. `SetPath` replaces the search paths with a single directory, while `AddPath` appends additional search directories. The engine searches directories in the order they were added and returns the first match; if no match is found in any search directory, an error is returned.
 
-**Default Directory Configuration**:
+**Default Directory Search Rules**:
 
-When initializing the `gview` view object, the following template file search directories are automatically added by default:
+1. **`gres` Resource Manager First**: When packed resources are present (`!gres.IsEmpty()`), `gview` checks the resource manager first across configured search paths and built-in try folders (`template/`, `resource/template/`, etc.).
+2. **Local Filesystem Search**: When initialized without an explicit `path` or `gf.gview.path` / `GF_GVIEW_PATH`, `gview` automatically registers the following root search directories and checks the directory itself, `template/`, and `resource/template` under each root:
+   - **Current working directory**: e.g., if the working directory is `/home/www`, it searches `/home/www`, `/home/www/template`, and `/home/www/resource/template`;
+   - **Executable binary directory**: e.g., if the binary is located in `/tmp`, it searches `/tmp`, `/tmp/template`, and `/tmp/resource/template`;
+   - **`main` source package directory** (effective in source development environments only): e.g., if the `main` package resides in `/home/john/workspace/gf-app`, it searches `/home/john/workspace/gf-app`, `/home/john/workspace/gf-app/template`, and `/home/john/workspace/gf-app/resource/template`.
 
-1. **The current working directory and its `template` subdirectory**: For example, if the current working directory is `/home/www`, `/home/www` and `/home/www/template` will be added;
-2. **The directory where the current executable is located and its `template` subdirectory**: For example, if the binary file is located in `/tmp`, `/tmp` and `/tmp/template` will be added;
-3. **The directory where the `main` source code package is located and its `template` subdirectory** (effective only in the source code development environment): For example, if the `main` package is located in `/home/john/workspace/gf-app`, `/home/john/workspace/gf-app` and `/home/john/workspace/gf-app/template` will be added;
+## Modifying the Template Directory and Error Logging
 
-## Modifying the Template Directory
+### Modifying the Template Directory
 
-The view object's template file search directory can be modified in the following ways. The view object will only perform configuration file retrieval in the specified directory:
+You can override the view object's template search directory in the following ways so it searches only the specified directory:
 
-1. (Recommended) Retrieve the global View object in singleton mode and modify it via the `SetPath` method;
-2. Modify command line start parameters - `gf.gview.path`;
-3. Modify specified environment variables - `GF_GVIEW_PATH`;
+1. (Recommended) Retrieve the singleton `View` object and call `SetPath`;
+2. Set the command-line flag `gf.gview.path`;
+3. Set the environment variable `GF_GVIEW_PATH`.
 
-For example, if our executable file is `main`, the template engine's template directory can be modified in the following ways on Linux:
+For an executable named `main` on `Linux` / `macOS`:
 
-1. (Recommended) Through singleton mode
+1. (Recommended) Via the singleton object in code:
 
 ```go
-g.View().SetPath("/opt/template")
+_ = g.View().SetPath("/opt/template")
 ```
 
-2. Via command line parameters
+2. Via command-line argument:
 
-```shell
-./main --gf.gview.path=/opt/template/
+```bash
+./main --gf.gview.path=/opt/template
 ```
 
-3. Via environment variables
-   - Modify the environment variable at startup:
+3. Via environment variable:
+   - Pass an inline environment variable for the command (separate the assignment and command with a space, without a semicolon `;`):
 
-     ```shell
-     GF_GVIEW_PATH=/opt/config/; ./main
+     ```bash
+     GF_GVIEW_PATH=/opt/template ./main
      ```
 
-   - Use the `genv` module to modify the environment variable:
+   - Or export the variable before launching:
+
+     ```bash
+     export GF_GVIEW_PATH=/opt/template
+     ./main
+     ```
+
+   - Or set it programmatically via `genv` before view initialization:
 
      ```go
-     genv.Set("GF_GVIEW_PATH", "/opt/template")
+     _ = genv.Set("GF_GVIEW_PATH", "/opt/template")
      ```
+
+### Controlling Error Log Output
+
+By default, when a template directory does not exist or a template file cannot be found, `gview` logs the detailed search paths via `glog.Error` in addition to returning an `error`. You can disable this error logging via the command-line flag `gf.gview.errorprint` or the environment variable `GF_GVIEW_ERRORPRINT` (defaults to `true`):
+
+```bash
+# Disable via command-line flag
+./main --gf.gview.errorprint=false
+
+# Disable via environment variable
+GF_GVIEW_ERRORPRINT=false ./main
+```
 
 ## Automatic Update Detection
 
-The template engine uses a carefully designed **cache mechanism**. When a template file is first read, it is cached in memory, and future reads will directly access the cache to improve execution efficiency. Additionally, the template engine provides an **automatic update detection mechanism** for template files. When a template file is modified externally, the template engine can promptly detect it and refresh the cache content of the template file.
+The template engine uses a two-level **caching mechanism**. Once a template file is read, it is cached in memory so subsequent renders avoid disk reads and achieve high throughput. For files on the local filesystem, the engine also provides **automatic update detection** (powered by `gfsnotify`): whenever a template file changes externally, the cache is automatically cleared and refreshed.
 
 ## Documentation
 
 ## Directory Index
 
-- **[Template Engine - Funcs](https://goframe.org/docs/core/gview-funcs.md)** (3 docs): Use the template engine and template functions in the GoFrame framework to implement dynamic templates and view…
-- [Template Engine - Configuration](https://goframe.org/docs/core/gview-config.md): The view component of the GoFrame framework is one of its cores, supporting convenient configuration management. This…
-- [Template Engine - Tags](https://goframe.org/docs/core/gview-tags.md): The basic usage of template engines and template tags in the GoFrame framework, including how to customize template…
-- [Template Engine - Variables](https://goframe.org/docs/core/gview-variable.md): How to use custom objects as template variables in the template engine, and access object properties and call methods…
-- [Template Engine - Layout](https://goframe.org/docs/core/gview-layout.md): The layout template layout method of the gview template engine in the GoFrame framework. gview supports two layout…
+- **[Template Engine - Funcs](https://goframe.org/docs/core/gview-funcs.md)** (3 docs): Introduces the template function system of the GoFrame framework's gview template engine as a documentation navigation…
+- [Template Engine - Configuration](https://goframe.org/docs/core/gview-config.md): A detailed guide to configuring the GoFrame gview template engine, covering the Config struct and DefaultConfig…
+- [Template Engine - Tags](https://goframe.org/docs/core/gview-tags.md): A complete guide to template tags and syntax in GoFrame gview, including customizing delimiters via View.SetDelimiters,…
+- [Template Engine - Variables](https://goframe.org/docs/core/gview-variable.md): Detailed guide on built-in template variables and custom struct variable objects in the GoFrame gview template engine.…
+- [Template Engine - Layout](https://goframe.org/docs/core/gview-layout.md): A comprehensive introduction to the two layout approaches in the GoFrame framework's gview template engine. The first…
 - [Template Engine - XSS](https://goframe.org/docs/core/gview-xss.md): XSS handling when using the GoFrame framework's template engine. By default, output variables are not HTML encoded,…
-- [Template Engine - Others](https://goframe.org/docs/core/gview-more.md): Using different features of the template engine in the GoFrame framework, including support for I18N features and…
+- [Template Engine - Others](https://goframe.org/docs/core/gview-more.md): Advanced usage of the GoFrame gview template engine for internationalization and WebServer integration. Covers I18N…

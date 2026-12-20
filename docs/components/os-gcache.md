@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "Components"
 category: "Components / OS & System"
 published: "2024-11-24"
-updated: "2024-11-25"
-description: "Implement cache management through the gcache module in the GoFrame framework. Learn how to use this module in your web development projects to improve performance and efficiency, and gain in-depth guidance on caching strategies, configuration, and best practices."
-keywords: ["GoFrame", "GoFrame Framework", "gcache", "Cache Management", "Web Development", "Backend Framework", "Open Source", "High Performance", "Go Language", "Component"]
+updated: "2026-12-18"
+description: "Cache management implemented by the gcache module in the GoFrame framework. gcache provides a concurrency-safe in-memory cache with support for expiration, LRU eviction, and extensible adapters to improve web application performance and efficiency in high-concurrency scenarios. Refer to the Caching section for in-depth guidance on caching strategies, configuration, and best practices."
+keywords: ["GoFrame", "GoFrame framework", "gcache", "cache management", "web development", "backend framework", "open source", "high performance", "Go", "component"]
 ---
 
 # Caching

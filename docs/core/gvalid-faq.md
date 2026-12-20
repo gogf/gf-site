@@ -7,16 +7,16 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Data Validation"
 published: "2024-11-24"
-updated: "2024-11-25"
-description: "The impact of Struct's default values on the required rule and its solutions when using the GoFrame framework for data validation, including using pointer types to bypass default value impacts, combined validation rules, and the Assoc joint validation method to ensure validation accuracy."
-keywords: ["GoFrame", "GoFrame Framework", "Data Validation", "Struct Default Value", "Required Rule", "Pointer Type", "Combined Validation Rules", "Assoc Joint Validation", "API Input/Output", "Server"]
+updated: "2026-12-18"
+description: "Solutions for how Struct default values affect the required rule during data validation in the GoFrame framework. Covers three approaches: using pointer types to bypass default values, using combined validation rules to compensate for default values, and using the Assoc joint validation method—especially useful for structured Server API input/output scenarios."
+keywords: ["GoFrame", "GoFrame Framework", "Data Validation", "Struct Default Value", "required Rule", "Pointer Type", "Combined Validation Rules", "Assoc Joint Validation", "API Input/Output", "Server"]
 ---
 
 # Data Validation - FAQ
 
 ## Impact of `Struct` Default Values on the `required` Rule
 
-The properties of a `Struct` have `default values`, which in some cases can cause the `required` rule to become ineffective. For example:
+Fields of a `Struct` have `default values`, which in some cases can prevent the `required` rule from taking effect. For example:
 
 ```go
 type User struct {
@@ -25,10 +25,10 @@ type User struct {
 }
 ```
 
-In this structure validation, the `required` check for the `Age` property will fail because `Age` will have a default value of `0` even if no input is provided.
+In this struct validation, the `required` check on the `Age` field will not take effect, because `Age` has a default value of `0` even if no input is provided.
 
 There are **three** solutions:
 
-1. Change the attribute to a pointer type, such as `*int`, `*float64`, `*g.Var`, etc., taking advantage of the pointer type's default value of `nil` to bypass this issue.
-2. Use a combined validation rule to compensate for the impact of default values on the `required` rule. For example, modifying the validation rule of the `Age` attribute in the example above to `required|min:1` will achieve the desired business validation effect.
-3. Use the `Assoc` joint validation method in `Struct` validation to set joint validation parameters. When validating parameters of the `Struct` type, the parameter values will be validated according to the parameters given in the `Assoc` method. If using the framework's `Server`, with structured `API` input/output (`XxxReq/XxxRes`), the `Server` will automatically call `Assoc` for validation, so developers need not worry about the impact of default values. Documentation link: [Struct Validation - Assoc](https://goframe.org/docs/core/gvalid-parameter-type-struct-assoc)
+1. Change the field to a pointer type, such as `*int`, `*float64`, `*g.Var`, etc., leveraging the fact that a pointer's default value is `nil` to bypass this issue.
+2. Use combined validation rules to compensate for the impact of default values on the `required` rule. For example, changing the validation rule of the `Age` field above to `required|min:1` achieves the expected business validation behavior.
+3. Use the `Assoc` joint validation method in `Struct` validation to specify associated validation parameters. When validating `Struct` parameters, the values provided in `Assoc` are used as the basis for validation. If you use the framework's `Server` with structured `API` input/output (`XxxReq/XxxRes`), `Server` automatically invokes `Assoc` during validation, so developers do not need to worry about the impact of default values. Documentation link: [Struct Validation - Assoc](https://goframe.org/docs/core/gvalid-parameter-type-struct-assoc)

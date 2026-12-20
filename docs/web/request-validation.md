@@ -7,161 +7,169 @@ version: "2.10.x(Latest)"
 section: "Web Server"
 category: "Web Server / Request Input"
 published: "2024-11-24"
-updated: "2024-11-25"
-description: "In the GoFrame framework, request input validation is implemented for struct attributes through the v tag. In the example, we explain how to use the gvalid module for validation, how to set and parse the registered request data structure, and how to handle validation errors. We also demonstrate how to test API responses and error messages using curl. Additionally, we provide usage suggestions for different versions to improve user experience and code usability."
-keywords: ["GoFrame", "Request Validation", "GoFrame Framework", "gvalid", "Struct Validation", "Route Registration", "Request Parameters", "Error Handling", "Register Request", "Data Validation"]
+updated: "2026-12-18"
+description: "This document explains how to implement automatic HTTP request parameter validation in GoFrame using the v struct tag and the gvalid module, covering the default Bail fast-fail behavior inside r.Parse, explicit parameter mapping with the p tag, structured error handling via gvalid.Error type assertion and gerror.Current, and complete curl test examples."
+keywords: ["GoFrame", "GoFrame framework", "Request Validation", "gvalid", "Struct Validation", "v tag", "p tag", "Bail mode", "gvalid.Error", "gerror.Current", "r.Parse", "Route Registration", "Request Parameters", "Error Handling", "Data Validation"]
 ---
 
 # Request - Validation
 
-The `Request` object offers excellent request validation capabilities by binding the `v` tag to struct attributes. Since the underlying validation functionality is achieved through the `gvalid` module, for more detailed validation rules and introduction, please refer to the [Struct Validation - Example](https://goframe.org/docs/core/gvalid-parameter-type-struct-example) section.
-:::warning
-The way of transforming request parameters to structs in the example code below applies to framework `v1`. From version `v2`, it is recommended to implement automated parameter struct transformation and validation through standard routes: [Standard Router](https://goframe.org/docs/web/router-registering-strict-router)
-:::
-## Example 1, Basic Usage
+The `Request` object provides convenient request validation capabilities by binding the `v` tag to struct properties. Since the underlying validation is powered by the `gvalid` module, please refer to [Struct Validation - Example](https://goframe.org/docs/core/gvalid-parameter-type-struct-example) for detailed validation rules and options.
 
-We will adjust the previous example to add the `v` validation tag.
+:::warning
+Using `r.Parse` in the examples below applies to plain callback handlers. Starting from `GoFrame v2`, it is recommended to use standard routes for automatic struct binding and validation: [Standard Router](https://goframe.org/docs/web/router-registering-strict-router).
+:::
+
+## Example 1: Basic Usage
+
+Let's adjust the previous example by adding `v` validation tags.
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
-// RegisterReq Register request data structure
+// RegisterReq defines the registration request parameters.
 type RegisterReq struct {
-    Name  string `p:"username"  v:"required|length:4,30#Please enter an account|Account length should be between {min} and {max} characters"`
-    Pass  string `p:"password1" v:"required|length:6,30#Please enter the password|Password length is insufficient"`
-    Pass2 string `p:"password2" v:"required|length:6,30|same:password1#Please confirm the password|Password length is insufficient|Passwords do not match"`
+	Name  string `p:"username"  v:"required|length:4,30#Please enter an account|Account length should be between {min} and {max} characters"`
+	Pass  string `p:"password1" v:"required|length:6,30#Please enter the password|Password length is insufficient"`
+	Pass2 string `p:"password2" v:"required|length:6,30|same:password1#Please confirm the password|Password length is insufficient|Passwords do not match"`
 }
 
-// RegisterRes Register response data structure
+// RegisterRes defines the registration response structure.
 type RegisterRes struct {
-    Code  int         `json:"code"`
-    Error string      `json:"error"`
-    Data  interface{} `json:"data"`
+	Code  int         `json:"code"`
+	Error string      `json:"error"`
+	Data  interface{} `json:"data"`
 }
 
 func main() {
-    s := g.Server()
-    s.Group("/", func(group *ghttp.RouterGroup) {
-        group.ALL("/register", func(r *ghttp.Request) {
-            var req *RegisterReq
-            if err := r.Parse(&req); err != nil {
-                r.Response.WriteJsonExit(RegisterRes{
-                    Code:  1,
-                    Error: err.Error(),
-                })
-            }
-            // ...
-            r.Response.WriteJsonExit(RegisterRes{
-                Data: req,
-            })
-        })
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.Group("/", func(group *ghttp.RouterGroup) {
+		group.ALL("/register", func(r *ghttp.Request) {
+			var req *RegisterReq
+			if err := r.Parse(&req); err != nil {
+				r.Response.WriteJsonExit(RegisterRes{
+					Code:  1,
+					Error: err.Error(),
+				})
+			}
+			// ...
+			r.Response.WriteJsonExit(RegisterRes{
+				Data: req,
+			})
+		})
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-In this example, we define two structs: `RegisterReq` for receiving parameters and `RegisterRes` for returning data. Since the API returns a `JSON` data structure, you can see that only the returned struct has the `json` tag, while the receiving struct only has the `p` tag. This is because `RegisterReq` is only used for receiving parameters and does not need to set the returned `json` tag.
-:::tip
-The `p` tag is optional; by default, property name matching and conversion are performed under the **ignore special characters and case-insensitive** rules, meeting most business scenarios' needs by default.
-:::
-For demonstration purposes, the `RegisterReq` object is returned in the normal return result `Data` property. Since this object does not have a bound `json` tag, the returned `JSON` fields will match its property names.
+In this example, we define two structs: `RegisterReq` for receiving parameters and `RegisterRes` for returning data. Since the API returns a `JSON` response, only the response struct uses `json` tags, while the request struct uses `p` and `v` tags. Because `RegisterReq` is only used for receiving parameters, it does not need response `json` tags.
 
-After executing, we use the `curl` tool to test:
+:::tip
+The `p` tag is optional and explicitly specifies the incoming parameter name (for example, `p:"username"` maps the `username` parameter to the `Name` field). Without a `p` tag, matching falls back to the default **ignore special characters + case-insensitive** rule against field names, which satisfies most business scenarios.
+:::
+
+For demonstration purposes, `RegisterReq` is returned directly in the `Data` field on success. Because it has no `json` tags, the returned `JSON` keys match its struct field names.
+
+After starting the server, test it with `curl`:
 
 ```bash
-$ curl "http://127.0.0.1:8199/register?name=john&password1=123456&password2=123456"
+$ curl "http://127.0.0.1:8199/register?username=john&password1=123456&password2=123456"
 {"code":0,"error":"","data":{"Name":"john","Pass":"123456","Pass2":"123456"}}
 
-$ curl "http://127.0.0.1:8199/register?name=john&password1=123456&password2=12345"
+$ curl "http://127.0.0.1:8199/register?username=john&password1=123456&password2=12345"
 {"code":1,"error":"Password length is insufficient","data":null}
 
 $ curl "http://127.0.0.1:8199/register"
 {"code":1,"error":"Please enter an account","data":null}
 ```
 
-### Example 2, Validation Error Handling
-:::tip
-In the latest version, only the first error is returned.
+## Example 2: Validation Error Handling
+
+:::note
+Under the hood, `r.Parse` (as well as automatic validation in standard routing) enables `gvalid`'s `Bail()` fast-fail mode by default, so validation stops immediately upon encountering the **first** failed rule and returns only that error rather than all validation errors at once. If your business logic needs to collect all validation errors across every field, bind the struct first with `r.GetStruct(&req)` and then manually invoke `g.Validator().Data(req).Run(r.Context())` without `Bail()`.
 :::
-As shown in the above example, when a request validation error occurs, all validation failure errors are returned, which may not be very user-friendly. When an error occurs, we can convert the validation error into a `gvalid.Error` API object and then control the error return flexibly.
+
+When `r.Parse` returns an error, if you need to distinguish validation errors from other parsing or runtime errors (for instance, returning a different error code or inspecting the failing field/rule via `FirstItem()`, `FirstRule()`, or `FirstError()`), you can type-assert the error to the `gvalid.Error` interface:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
-    "github.com/gogf/gf/v2/util/gvalid"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/util/gvalid"
 )
 
 type RegisterReq struct {
-    Name  string `p:"username"  v:"required|length:4,30#Please enter an account|Account length should be between {min} and {max} characters"`
-    Pass  string `p:"password1" v:"required|length:6,30#Please enter the password|Password length is insufficient"`
-    Pass2 string `p:"password2" v:"required|length:6,30|same:password1#Please confirm the password|Password length is insufficient|Passwords do not match"`
+	Name  string `p:"username"  v:"required|length:4,30#Please enter an account|Account length should be between {min} and {max} characters"`
+	Pass  string `p:"password1" v:"required|length:6,30#Please enter the password|Password length is insufficient"`
+	Pass2 string `p:"password2" v:"required|length:6,30|same:password1#Please confirm the password|Password length is insufficient|Passwords do not match"`
 }
 
 type RegisterRes struct {
-    Code  int         `json:"code"`
-    Error string      `json:"error"`
-    Data  interface{} `json:"data"`
+	Code  int         `json:"code"`
+	Error string      `json:"error"`
+	Data  interface{} `json:"data"`
 }
 
 func main() {
-    s := g.Server()
-    s.Group("/", func(group *ghttp.RouterGroup) {
-        group.ALL("/register", func(r *ghttp.Request) {
-            var req *RegisterReq
-            if err := r.Parse(&req); err != nil {
-                // Validation error.
-                if v, ok := err.(gvalid.Error); ok {
-                    r.Response.WriteJsonExit(RegisterRes{
-                        Code:  1,
-                        Error: v.FirstError().Error(),
-                    })
-                }
-                // Other error.
-                r.Response.WriteJsonExit(RegisterRes{
-                    Code:  1,
-                    Error: err.Error(),
-                })
-            }
-            // ...
-            r.Response.WriteJsonExit(RegisterRes{
-                Data: req,
-            })
-        })
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.Group("/", func(group *ghttp.RouterGroup) {
+		group.ALL("/register", func(r *ghttp.Request) {
+			var req *RegisterReq
+			if err := r.Parse(&req); err != nil {
+				// Validation error.
+				if v, ok := err.(gvalid.Error); ok {
+					r.Response.WriteJsonExit(RegisterRes{
+						Code:  1,
+						Error: v.FirstError().Error(),
+					})
+				}
+				// Other error.
+				r.Response.WriteJsonExit(RegisterRes{
+					Code:  1,
+					Error: err.Error(),
+				})
+			}
+			// ...
+			r.Response.WriteJsonExit(RegisterRes{
+				Data: req,
+			})
+		})
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-As shown, when an error occurs, we can use the `err.(gvalid.Error)` assertion method to determine whether the error is a validation error. If so, the first validation error is returned instead of all. For more detailed error control methods, please refer to the [Data Validation - Result](https://goframe.org/docs/core/gvalid-result-handling) section.
+As shown above, when an error occurs, you can assert `err.(gvalid.Error)` to check whether it is a validation error and use methods such as `v.FirstError()`, `v.FirstItem()`, and `v.FirstRule()` to inspect validation details. For more details on error handling, please refer to [Data Validation - Result](https://goframe.org/docs/core/gvalid-result-handling).
+
 :::tip
-Moreover, we can use `gerror.Current` to obtain the first error message instead of using the assertion judgment. For example:
+Because `gvalid.Error` implements `Current() error` (an alias for `FirstError()`), if you do not need a type assertion you can also use `gerror.Current(err)` from `github.com/gogf/gf/v2/errors/gerror` to retrieve the first error message directly. For example:
 
 ```go
 var req *RegisterReq
 if err := r.Parse(&req); err != nil {
-    r.Response.WriteJsonExit(RegisterRes{
-        Code:  1,
-        Error: gerror.Current(err).Error(),
-    })
+	r.Response.WriteJsonExit(RegisterRes{
+		Code:  1,
+		Error: gerror.Current(err).Error(),
+	})
 }
 ```
 :::
-After executing, we test using the `curl` tool:
+
+After running the server, test with `curl`:
 
 ```bash
 $ curl "http://127.0.0.1:8199/register"
 {"code":1,"error":"Please enter an account","data":null}
 
-$ curl "http://127.0.0.1:8199/register?name=john&password1=123456&password2=1234567"
+$ curl "http://127.0.0.1:8199/register?username=john&password1=123456&password2=1234567"
 {"code":1,"error":"Passwords do not match","data":null}
 ```

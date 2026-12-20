@@ -7,61 +7,63 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Database ORM / ORM高级特性"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Through the advanced ORM features of the GoFrame framework, automatic field mapping and recognition can be achieved. When parameters of Map or Struct types are used, table field names are automatically matched, significantly reducing the workload for developers in manually matching data fields and business attributes. In addition, by designing interfaces and caching field information in memory, data operation efficiency is improved. This article also demonstrates how to effectively query user and doctor information through practical examples."
-keywords: ["ORM Advanced Features", "Field Mapping", "Automatic Table Recognition", "GoFrame Framework", "Interface Design", "Field Cache Management", "Protobuf Interface", "User Information Query", "Field Matching Rules", "SQL Query Optimization"]
+updated: "2026-12-18"
+description: "A detailed guide to automatic field mapping and table metadata management in GoFrame ORM. Explains case- and symbol-insensitive matching when passing maps or structs to Fields, Data, and Scan; covers DB.TableFields, refreshing field caches with ClearTableFields/ClearTableFieldsAll, manual metadata registration with Core.SetTableFields, and a complete Protobuf query example."
+keywords: ["GoFrame", "GoFrame Framework", "ORM", "gdb", "ORM Senior Features", "Field Mapping", "Automatic Table Recognition", "TableFields", "SetTableFields", "ClearTableFields", "ClearTableFieldsAll", "TableField", "Fields", "Scan", "Field Cache", "Protobuf", "SQL Optimization"]
 ---
 
 # ORM Senior - Field Mapping
 
 ## Introduction
 
-When writing or updating data using methods like `Fields/Data/Scan`, if the given parameter is of `map/struct` type, the key names/property names of the parameter will automatically be case-insensitively and character-independently mapped to the fields of the data table.
+When querying, inserting, or updating data using methods such as `Fields`, `Data`, or `Scan` with a `map` or `struct` argument, `gdb` automatically maps keys or struct attribute names to database table columns **case-insensitively and ignoring separator characters** (if a struct field defines an `orm` tag, the tag name takes precedence).
+
 :::tip
-This is why the `SHOW FULL COLUMNS FROM 'xxx'` statement appears when performing database operations with database components. This statement is executed only once per table and the results are then cached in memory.
+This is why you see a metadata query such as ``SHOW FULL COLUMNS FROM `xxx` `` (or the equivalent catalog query for other dialects) the first time your process accesses a table. That query executes only once per table and the result is cached permanently in memory.
 :::
+
 Examples of matching rules:
 
-```html
-Map Key     Field Name   Match
-nickname    nickname     match
-NICKNAME    nickname     match
-Nick-Name   nickname     match
-nick_name   nickname     match
-nick name   nickname     match
-NickName    nickname     match
-Nick-name   nickname     match
-nick_name   nickname     match
-nick name   nickname     match
-```
+| Map Key / Struct Field | Table Column | Match |
+| --- | --- | --- |
+| `nickname` | `nickname` | Yes |
+| `NICKNAME` | `nickname` | Yes |
+| `Nick-Name` | `nickname` | Yes |
+| `nick_name` | `nickname` | Yes |
+| `nick name` | `nickname` | Yes |
+| `NickName` | `nickname` | Yes |
+| `Nick-name` | `nickname` | Yes |
 
 ## Important Notes
 
 ### Interface Design
 
-This feature depends on the `TableFields` interface defined in `DB`. If this interface is not implemented, the upper-level business needs to maintain the mapping relationship between property/key names and table fields, which incurs a considerable overhead unrelated to business logic. The goal of the framework is to let developers focus as much as possible on the business, hence adopting automation in places where framework components can be automated. The `driver` implementations integrated with the framework currently all support this interface.
+Automatic field mapping relies on the `TableFields` method on the `DB` interface. Without it, application code would have to maintain manual column-to-attribute mappings everywhere. To keep developers focused on business logic, every official driver implements `TableFields`:
 
 ```go
-// TableFields retrieves and returns the fields' information of specified table of current
-// schema.
+// TableFields returns detailed information about all fields in the specified table.
+// The returned map keys are field names and values contain field metadata.
+// As a map is unsorted, the TableField struct has an "Index" field marking its sequence
+// in the fields.
 //
-// The parameter `link` is optional, if given nil it automatically retrieves a raw sql connection
-// as its link to proceed necessary sql query.
-//
-// Note that it returns a map containing the field name and its corresponding fields.
-// As a map is unsorted, the TableField struct has an "Index" field marks its sequence in
-// the fields.
-//
-// It's using cache feature to enhance the performance, which is never expired until the
-// process restarts.
-func (db DB) TableFields(ctx context.Context, table string, schema ...string) (fields map[string]*TableField, err error)
+// It uses internal memory cache to enhance performance, which never expires until manually
+// cleared or the process restarts.
+TableFields(ctx context.Context, table string, schema ...string) (fields map[string]*TableField, err error)
 ```
 
-### Field Cache
+### Field Cache & Manual Registration
 
-The field information of each data table is queried and cached in memory during the first operation on the table. If you need to manually refresh the field cache, you can do so with the following methods:
+Each table's column metadata is queried automatically on first access and cached in `Core.innerMemCache`. When table schemas change at runtime, or when you want to pre-register table metadata manually (for example, in offline `ToSQL` testing or with custom/distributed databases), use the following methods on `*gdb.Core`:
 
 ```go
+// SetTableFields manually registers table fields metadata into internal memory cache.
+func (c *Core) SetTableFields(
+	ctx context.Context,
+	table string,
+	fields map[string]*TableField,
+	schema ...string,
+) error
+
 // ClearTableFields removes certain cached table fields of current configuration group.
 func (c *Core) ClearTableFields(ctx context.Context, table string, schema ...string) (err error)
 
@@ -69,32 +71,43 @@ func (c *Core) ClearTableFields(ctx context.Context, table string, schema ...str
 func (c *Core) ClearTableFieldsAll(ctx context.Context) (err error)
 ```
 
-The introductions of the methods are as in the comments. As can be seen, these two methods are mounted on the `Core` object, and the underlying `Core` object is already exposed through the `DB` interface, thus we can obtain the `Core` object like this:
+Access `*gdb.Core` from any `DB` instance via `g.DB().GetCore()`:
 
 ```go
-g.DB().GetCore()
+var (
+	ctx  = gctx.New()
+	core = g.DB().GetCore()
+)
+
+// 1. Clear cached field metadata for a single table (e.g. after DDL changes)
+err := core.ClearTableFields(ctx, "user")
+
+// 2. Clear cached field metadata for all tables in the current config group
+err = core.ClearTableFieldsAll(ctx)
+
+// 3. Manually pre-register table field metadata (skips runtime catalog query)
+err = core.SetTableFields(ctx, "user", map[string]*gdb.TableField{
+	"id":   {Index: 0, Name: "id", Type: "int(10) unsigned", Key: "PRI"},
+	"name": {Index: 1, Name: "name", Type: "varchar(64)"},
+})
 ```
+
+For full coverage of `Core.SetTableFields` and automated generation via `gf gen dao -genTable`, see [ORM Senior - Table Fields Registration](https://goframe.org/docs/core/gdb-senior-table-fields).
 
 ## Usage Example
 
-Let's look at an example where we implement an interface for querying basic user information, with the user being a doctor.
+Consider an endpoint that fetches profile information for a doctor:
 
-1. We have two tables, a `user` table with about `30` fields, and a `doctor_user` table with over `80` fields.
-
-2. `user` is the basic user table containing the most basic user information, while `doctor_user` is a business extension table based on the `user` table for a specific user role, forming a one-to-one relationship with the `user` table.
-
-3. We have a `GRPC` interface with the following definition (for demonstration purposes, some simplifications are made here):
+1. The database has two tables: `user` (basic user profile with ~`30` columns) and `doctor_user` (doctor-specific profile with `80+` columns), linked one-to-one via `doctor_user.user_id = user.id`.
+2. The `gRPC / Protobuf` response types are defined as follows (simplified for clarity):
 
 1) `GetDoctorInfoRes`
 
 ```go
-// Query interface return data structure
+// Query response data structure
 type GetDoctorInfoRes struct {
-    UserInfo             *UserInfo   `protobuf:"bytes,1,opt,name=UserInfo,proto3" json:"UserInfo,omitempty"`
-    DoctorInfo           *DoctorInfo `protobuf:"bytes,2,opt,name=DoctorInfo,proto3" json:"DoctorInfo,omitempty"`
-    XXX_NoUnkeyedLiteral struct{}    `json:"-"`
-    XXX_unrecognized     []byte      `json:"-"`
-    XXX_sizecache        int32       `json:"-"`
+	UserInfo   *UserInfo   `protobuf:"bytes,1,opt,name=UserInfo,proto3" json:"UserInfo,omitempty"`
+	DoctorInfo *DoctorInfo `protobuf:"bytes,2,opt,name=DoctorInfo,proto3" json:"DoctorInfo,omitempty"`
 }
 ```
 
@@ -103,68 +116,65 @@ type GetDoctorInfoRes struct {
 ```go
 // Basic user information
 type UserInfo struct {
-    Id                   uint32   `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-    Avatar               string   `protobuf:"bytes,2,opt,name=avatar,proto3" json:"avatar,omitempty"`
-    Name                 string   `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-    Sex                  int32    `protobuf:"varint,4,opt,name=sex,proto3" json:"sex,omitempty"`
-    XXX_NoUnkeyedLiteral struct{} `json:"-"`
-    XXX_unrecognized     []byte   `json:"-"`
-    XXX_sizecache        int32    `json:"-"`
+	Id     uint32 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Avatar string `protobuf:"bytes,2,opt,name=avatar,proto3" json:"avatar,omitempty"`
+	Name   string `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Sex    int32  `protobuf:"varint,4,opt,name=sex,proto3" json:"sex,omitempty"`
 }
 ```
 
 3) `DoctorInfo`
 
 ```go
-// Doctor information
+// Doctor profile information
 type DoctorInfo struct {
-    Id                   uint32   `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-    Name                 string   `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-    Hospital             string   `protobuf:"bytes,4,opt,name=hospital,proto3" json:"hospital,omitempty"`
-    Section              string   `protobuf:"bytes,6,opt,name=section,proto3" json:"section,omitempty"`
-    Title                string   `protobuf:"bytes,8,opt,name=title,proto3" json:"title,omitempty"`
-    XXX_NoUnkeyedLiteral struct{} `json:"-"`
-    XXX_unrecognized     []byte   `json:"-"`
-    XXX_sizecache        int32    `json:"-"`
+	Id       uint32 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name     string `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Hospital string `protobuf:"bytes,4,opt,name=hospital,proto3" json:"hospital,omitempty"`
+	Section  string `protobuf:"bytes,6,opt,name=section,proto3" json:"section,omitempty"`
+	Title    string `protobuf:"bytes,8,opt,name=title,proto3" json:"title,omitempty"`
 }
 ```
 
-4. Query interface implementation code
+3. Endpoint implementation
 
 ```go
-// Query doctor information
+// GetDoctorInfo retrieves both doctor and base user information
 func (s *Service) GetDoctorInfo(ctx context.Context, req *pb.GetDoctorInfoReq) (res *pb.GetDoctorInfoRes, err error) {
-    // Protobuf return data structure
-    res = &pb.GetDoctorInfoRes{}
-    // Query doctor information
-    // SELECT `id`,`avatar`,`name`,`sex` FROM `user` WHERE `user_id`=xxx
-    err = dao.PrimaryDoctorUser.
-        Ctx(ctx).
-        Fields(res.DoctorInfo).
-        Where(dao.PrimaryDoctorUser.Columns.UserId, req.Id).
-        Scan(&res.DoctorInfo)
-    if err != nil {
-        return
-    }
-    // Query basic user information
-    // SELECT `id`,`name`,`hospital`,`section`,`title` FROM `doctor_user` WHERE `id`=xxx
-    err = dao.PrimaryUser.
-        Ctx(ctx).
-        Fields(res.DoctorInfo).
-        Where(dao.PrimaryUser.Columns.Id, req.Id).
-        Scan(&res.UserInfo)
-    return res, err
+	// Protobuf response object
+	res = &pb.GetDoctorInfoRes{}
+
+	// 1. Query doctor extension info (Scan automatically filters columns by DoctorInfo fields)
+	// SELECT `id`,`name`,`hospital`,`section`,`title` FROM `doctor_user` WHERE `user_id`=xxx LIMIT 1
+	err = dao.PrimaryDoctorUser.
+		Ctx(ctx).
+		Where(dao.PrimaryDoctorUser.Columns().UserId, req.Id).
+		Scan(&res.DoctorInfo)
+	if err != nil {
+		return nil, err
+	}
+
+	// 2. Query basic user info (Scan automatically filters columns by UserInfo fields)
+	// SELECT `id`,`avatar`,`name`,`sex` FROM `user` WHERE `id`=xxx LIMIT 1
+	err = dao.PrimaryUser.
+		Ctx(ctx).
+		Where(dao.PrimaryUser.Columns().Id, req.Id).
+		Scan(&res.UserInfo)
+	if err != nil {
+		return nil, err
+	}
+	return res, nil
 }
 ```
 
-When we call `GetDoctorInfo` to execute the query, two `SQL` queries will be sent to the database, for instance:
+Calling `GetDoctorInfo` (for example with `req.Id = 1`) sends two minimal `SQL` queries selecting only the needed columns:
 
+```sql
+SELECT `id`,`name`,`hospital`,`section`,`title` FROM `doctor_user` WHERE `user_id`=1 LIMIT 1
+SELECT `id`,`avatar`,`name`,`sex` FROM `user` WHERE `id`=1 LIMIT 1
 ```
-SELECT `id`,`avatar`,`name`,`sex` FROM `user` WHERE `user_id`=1
-SELECT `id`,`name`,`hospital`,`section`,`title` FROM `doctor_user` WHERE `id`=1
-```
 
-As can be seen:
+Key takeaways:
 
-- When using the `Fields` method, the parameter type is a `struct` or `*struct`, and the `ORM` will automatically map the property names of the `struct` to the field names of the data table. When the mapping is successful, only specific field data is queried, and non-existent property fields will be automatically filtered.
-- When using the `Scan` method (also applicable with `Struct`/`Structs`), the parameter type is a `*struct` or `**struct`, and the query results will automatically map to the properties of the `struct`. When the mapping is successful, conversion and assignment are automatically done; otherwise, no processing is done on the attributes of the parameters.
+- When calling `Scan` (accepting `*struct`, `**struct`, `*[]struct`, or `*[]*struct`) without explicit `Fields`/`FieldsEx`, `gdb` automatically selects only table columns that match the target struct's attributes and converts and assigns the query results into the struct (leaving unmatched attributes at their zero values).
+- When using `One` or `All` instead of `Scan`, you can explicitly pass a struct value or pointer to `Fields(pb.DoctorInfo{})` to get the same automatic column filtering, with non-existent table columns filtered out automatically.

@@ -7,22 +7,26 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Database ORM / ORM接口开发"
 published: "2024-11-24"
-updated: "2024-11-25"
-description: "When developing ORM interfaces using the GoFrame framework, custom callback handling is used to log or authenticate SQL statements. By implementing and overriding interface methods like DoQuery, DoExec, etc., developers can inject custom logic into the default implementation. The example demonstrates how to customize a MySQL driver to log executed SQL statements and configure gdb to use that driver."
-keywords: ["GoFrame", "ORM Interface", "SQL Statements", "Custom Callback", "Logging", "Authentication Operations", "Database Driver", "MySQL Driver", "gdb Interface", "Framework Override"]
+updated: "2026-12-18"
+description: "When developing custom ORM interfaces in GoFrame, you can embed an official driver such as mysql.Driver and override DoCommit, DoFilter, DoQuery, or DoExec for SQL auditing, logging, and authorization checks. This guide provides a safe DoCommit example and details critical caveats such as nil in.Link during transaction lifecycle calls and read-only slave nodes."
+keywords: ["GoFrame", "GoFrame Framework", "ORM Interface", "gdb Interface", "Custom Callback", "DoCommit", "DoFilter", "DoQuery", "DoExec", "SQL Auditing", "Logging", "Authorization", "Database Driver", "mysql.Driver", "DoCommitInput", "Master-Slave"]
 ---
 
 # ORM Interface - Callback
 
 ## Introduction
 
-Custom callback handling is the most common implementation in interface development, where it involves **replacing and modifying** some methods in the interface to inject custom logic into the default implementation of the driver. By referring to the interface relationship diagram ([ORM - Interface](https://goframe.org/docs/core/gdb-interface)), we understand that all `SQL` statement executions will pass through the `DoQuery`, `DoExec`, or `DoFilter` interfaces. Depending on the requirements, you can **implement and override** the relevant interface methods in the custom driver to achieve the desired functionality.
+Custom callback handling is the most common form of `ORM` interface extension. By embedding an existing driver (such as `mysql.Driver`) and **overriding and extending** specific low-level methods, you can inject custom behavior without touching business logic. As shown in the interface relationship diagram ([ORM - Interface](https://goframe.org/docs/core/gdb-interface)), all `SQL` statements and transaction operations flow through `DoFilter`, `DoQuery`, `DoExec`, and the unified low-level commit entry point `DoCommit`, allowing you to intercept at the most appropriate layer.
 
-A common use case is to perform **log recording or unified security checks** on `SQL` at the `ORM` lower layer.
+Typical use cases include:
+
+- `SQL` auditing and slow-query recording or alerting;
+- Unified authorization, multi-tenant guards, or dangerous `SQL` interception;
+- Custom tracing attributes, metrics reporting, or dialect-specific adaptations.
 
 ## Example Usage
 
-Let's look at an example of custom callback handling. Suppose we need to log all executed `SQL` statements into a `monitor` table for `SQL` auditing purposes. The easiest way to achieve this is by creating a custom `Driver` and then overriding the underlying interface methods of `ORM`. To simplify the example, the following code demonstrates a custom `MySQL` driver, which inherits from the `mysql` module's `Driver` under `drivers`.
+The following example embeds the official `mysql.Driver` and overrides `DoCommit` to record executed `SQL` statements, latency, timestamp, and error details into a `monitor` table for auditing:
 
 ```go
 package driver
@@ -35,67 +39,109 @@ import (
     "github.com/gogf/gf/v2/os/gtime"
 )
 
-// MyDriver is a custom database driver, which is used for testing only.
-// For simplifying the unit testing case purpose, MyDriver struct inherits the mysql driver
-// gdb.Driver and overwrites its functions DoQuery and DoExec.
-// So if there's any sql execution, it goes through MyDriver.DoQuery/MyDriver.DoExec firstly
-// and then gdb.Driver.DoQuery/gdb.Driver.DoExec.
-// You can call it sql "HOOK" or "HiJack" as your will.
+// MyDriver is an example custom database driver.
+// It embeds the official *mysql.Driver and overrides DoCommit so that all
+// low-level SQL executions pass through MyDriver.DoCommit before delegating
+// to d.Driver.DoCommit.
 type MyDriver struct {
     *mysql.Driver
 }
 
 var (
-    // customDriverName is my driver name, which is used for registering.
+    // customDriverName is the custom driver name used for registration.
     customDriverName = "MyDriver"
 )
 
 func init() {
-    // It here registers my custom driver in package initialization function "init".
-    // You can later use this type in the database configuration.
+    // Register the custom driver during package initialization so it can be referenced in config.
     if err := gdb.Register(customDriverName, &MyDriver{}); err != nil {
         panic(err)
     }
 }
 
-// New creates and returns a database object for mysql.
-// It implements the interface of gdb.Driver for extra database driver installation.
+// New creates and returns a custom MySQL database object implementing gdb.Driver.
 func (d *MyDriver) New(core *gdb.Core, node *gdb.ConfigNode) (gdb.DB, error) {
     return &MyDriver{
-        &mysql.Driver{
+        Driver: &mysql.Driver{
             Core: core,
         },
     }, nil
 }
 
-// DoCommit commits current sql and arguments to underlying sql driver.
+// DoCommit is the unified low-level entry point for SQL execution and transaction lifecycle calls.
 func (d *MyDriver) DoCommit(ctx context.Context, in gdb.DoCommitInput) (out gdb.DoCommitOutput, err error) {
     tsMilliStart := gtime.TimestampMilli()
-    out, err = d.Core.DoCommit(ctx, in)
+    // Call d.Driver.DoCommit instead of d.Core.DoCommit so embedded driver logic is not bypassed.
+    out, err = d.Driver.DoCommit(ctx, in)
     tsMilliFinished := gtime.TimestampMilli()
-    _, _ = in.Link.ExecContext(ctx,
-        "INSERT INTO `monitor`(`sql`,`cost`,`time`,`error`) VALUES(?,?,?,?)",
-        gdb.FormatSqlWithArgs(in.Sql, in.Args),
-        tsMilliFinished-tsMilliStart,
-        gtime.Now(),
-        err,
-    )
+
+    // Filter operation types to audit.
+    // Note: For transaction Begin (SqlTypeBegin), Commit (SqlTypeTXCommit), and Rollback (SqlTypeTXRollback),
+    // in.Link is nil (only in.Db or in.Tx is set); never dereference in.Link unconditionally.
+    switch in.Type {
+    case gdb.SqlTypeExecContext,
+        gdb.SqlTypeQueryContext,
+        gdb.SqlTypeStmtExecContext,
+        gdb.SqlTypeStmtQueryContext,
+        gdb.SqlTypeStmtQueryRowContext:
+        // Obtain the underlying standard *sql.DB master connection via d.Master():
+        // 1. In master-slave setups, read queries have in.Link pointing to a read-only slave node;
+        // 2. Calling *sql.DB.ExecContext directly bypasses gdb.DoCommit, avoiding infinite recursion and deadlocks;
+        // 3. Keeps audit logs independent of business transaction rollbacks.
+        master, masterErr := d.Master()
+        if masterErr == nil && master != nil {
+            errMsg := ""
+            if err != nil {
+                errMsg = err.Error()
+            }
+            _, _ = master.ExecContext(
+                ctx,
+                "INSERT INTO `monitor`(`sql`,`cost`,`time`,`error`) VALUES(?,?,?,?)",
+                gdb.FormatSqlWithArgs(in.Sql, in.Args),
+                tsMilliFinished-tsMilliStart,
+                gtime.Now().String(),
+                errMsg,
+            )
+        }
+    }
     return
 }
 ```
 
-We see that a custom driver is registered with a unique name in the package initialization function `init` using `gdb.Register("MyDriver", &MyDriver{})`. We can also override the existing framework `mysql` driver with our own driver using `gdb.Register("mysql", &MyDriver{})`.
+In the example above, `gdb.Register("MyDriver", &MyDriver{})` registers a custom driver name inside `init`. If you want to transparently replace the default `MySQL` driver across your application, register it with `gdb.Register("mysql", &MyDriver{})`.
+
 :::tip
-The driver name `mysql` is the default name for the framework's `DriverMysql`.
+The driver name `mysql` corresponds to `mysql.Driver` in the official driver package `github.com/gogf/gf/contrib/drivers/mysql/v2`.
 :::
-Since we are using a new driver name `MyDriver`, it is necessary to specify this driver name in the `type` field in the `gdb` configuration. Below is an example configuration:
+
+Because this example registers a new driver name `MyDriver`, specify `MyDriver` as the driver type prefix in your database configuration:
 
 ```yaml
 database:
   default:
-  - link: "MyDriver:root:12345678@tcp(127.0.0.1:3306)/user"
+    - link: "MyDriver:root:12345678@tcp(127.0.0.1:3306)/user"
 ```
+
+## `DoCommitInput` and `SqlType` Reference
+
+When overriding `DoCommit`, be aware of which fields in `DoCommitInput` are populated for each `gdb.SqlType` to prevent nil-pointer panics:
+
+| `gdb.SqlType` Constant | Description | Populated Underlying Field(s) | Can `in.Link` Be `nil`? |
+| --- | --- | --- | --- |
+| `SqlTypeBegin` | Transaction begin (`BEGIN`) | `in.Db` (`*sql.DB`) | **Yes (`nil`)** |
+| `SqlTypeTXCommit` | Transaction commit (`COMMIT`) | `in.Tx` (`*sql.Tx`) | **Yes (`nil`)** |
+| `SqlTypeTXRollback` | Transaction rollback (`ROLLBACK`) | `in.Tx` (`*sql.Tx`) | **Yes (`nil`)** |
+| `SqlTypeExecContext` | Write execution (`INSERT`/`UPDATE`/`DELETE`, etc.) | `in.Link` | No |
+| `SqlTypeQueryContext` | Query execution (`SELECT`, etc.) | `in.Link` | No |
+| `SqlTypePrepareContext` | Prepared statement creation | `in.Link` | No |
+| `SqlTypeStmtExecContext` | Prepared statement execution | `in.Stmt`, `in.Link` | No |
+| `SqlTypeStmtQueryContext` | Prepared statement multi-row query | `in.Stmt`, `in.Link` | No |
+| `SqlTypeStmtQueryRowContext` | Prepared statement single-row query | `in.Stmt`, `in.Link` | No |
 
 ## Notes
 
-In the implementation of interface methods, use the `Link` input object parameter to operate on the database. Using the `g.DB` method to get a database object for operations may lead to deadlock issues.
+1. **Never Dereference `in.Link` Unconditionally**: During `SqlTypeBegin`, `SqlTypeTXCommit`, and `SqlTypeTXRollback`, `in.Link` is `nil`. Always check `in.Type` or `in.Link != nil` before accessing `in.Link`.
+2. **Respect Master-Slave Read/Write Roles**: In master-slave mode, `in.Link` for read queries (`SqlTypeQueryContext`) points to a read-only slave node (`in.Link.IsOnMaster() == false`), so running `INSERT` through `in.Link.ExecContext` will fail. Use `d.Master()` (raw `*sql.DB`) or a dedicated audit database configuration group for writing audit records.
+3. **Avoid Infinite Recursion and Deadlocks**: Inside low-level methods (`DoCommit`, `DoQuery`, `DoExec`, `DoFilter`), do not invoke high-level `ORM` methods on the same driver (such as `g.DB().Exec(...)` or `d.Exec(...)`), as they re-enter `DoCommit` and cause infinite recursion or pool deadlocks. Use `in.Link` (after verifying non-`nil` and role) or the raw `*sql.DB` returned by `d.Master()`.
+4. **Delegate to the Embedded Driver**: When embedding a concrete driver such as `*mysql.Driver`, call `d.Driver.DoCommit(ctx, in)` rather than `d.Core.DoCommit(ctx, in)` so that driver-specific `DoCommit` implementations (for example in `oracle`, `dm`, or `clickhouse`) are not bypassed.
+5. **Convert `error` Arguments to `string`**: Standard `database/sql` `ExecContext` does not accept raw `error` values as query arguments; convert non-`nil` errors via `err.Error()` before passing them.

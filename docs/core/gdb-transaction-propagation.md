@@ -7,52 +7,137 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Database ORM / ORM事务处理"
 published: "2025-03-17"
-updated: "2025-03-17"
-description: "GoFrame ORM transaction propagation provides a flexible transaction management mechanism, supporting various transaction propagation behaviors to meet transaction processing requirements in complex business scenarios."
-keywords: ["GoFrame", "ORM", "Transaction", "Transaction Propagation", "Nested Transaction", "Distributed Transaction"]
+updated: "2026-12-18"
+description: "A comprehensive guide to GoFrame ORM transaction propagation, covering all 7 propagation behaviors (defaulting to PropagationNested), a quick comparison table, full API signatures for TxOptions, DefaultTxOptions, TransactionWithOptions, WithTX, WithoutTX, and TXFromCtx, plus runnable examples and SQL flows for each mode."
+keywords: ["GoFrame", "GoFrame Framework", "ORM", "Transaction", "Transaction Propagation", "Propagation", "PropagationNested", "PropagationRequired", "PropagationSupports", "PropagationRequiresNew", "PropagationNotSupported", "PropagationMandatory", "PropagationNever", "TxOptions", "DefaultTxOptions", "TransactionWithOptions", "WithTX", "WithoutTX", "TXFromCtx"]
 ---
 
 # ORM Transactions - Propagation
 
-Transaction Propagation is an advanced transaction management mechanism provided by the `GoFrame ORM` framework, used to control the behavior of nested transactions. In complex business scenarios, one transaction method may call other transaction methods, requiring clear definition of transaction propagation behavior to ensure data consistency and integrity.
+Transaction Propagation is an advanced transaction management mechanism in `GoFrame ORM` that controls transaction boundaries and nesting behavior when transactional methods call one another. In complex business workflows, clearly defining propagation semantics ensures both data consistency and proper error isolation.
 
 ## Basic Introduction
 
-Transaction propagation defines how a transaction method should behave when called by another transaction method. `GoFrame ORM` supports multiple transaction propagation behaviors, allowing developers to choose the appropriate propagation type based on business requirements.
+Transaction propagation defines how a transactional method behaves depending on whether a transaction already exists in the current call context. `GoFrame ORM` supports 7 propagation behaviors:
 
-`GoFrame ORM` supports the following transaction propagation types:
-
-- `PropagationNested` (default): If a transaction exists, creates a nested transaction (using savepoints); if no transaction exists, creates a new transaction.
-- `PropagationRequired`: If a transaction exists, joins that transaction; if no transaction exists, creates a new transaction.
-- `PropagationSupports`: If a transaction exists, joins that transaction; if no transaction exists, executes without a transaction.
-- `PropagationRequiresNew`: Creates a new transaction; if a transaction exists, suspends the current transaction.
-- `PropagationNotSupported`: Executes without a transaction; if a transaction exists, suspends the current transaction.
-- `PropagationMandatory`: If a transaction exists, joins that transaction; if no transaction exists, throws an exception.
-- `PropagationNever`: Executes without a transaction; if a transaction exists, throws an exception.
+| Propagation Type | Constant Value | Behavior When a Transaction Exists | Behavior When No Transaction Exists |
+|------------------|----------------|------------------------------------|-------------------------------------|
+| `PropagationNested` (Default) | `"NESTED"` | Starts a nested transaction within the current transaction (using `SAVEPOINT`) | Starts a new transaction |
+| `PropagationRequired` | `"REQUIRED"` | Joins and reuses the existing transaction (no savepoint created) | Starts a new transaction |
+| `PropagationSupports` | `"SUPPORTS"` | Joins the existing transaction | Executes non-transactionally |
+| `PropagationRequiresNew` | `"REQUIRES_NEW"` | Suspends the current transaction context (`WithoutTX`) and starts a new independent transaction | Starts a new transaction |
+| `PropagationNotSupported` | `"NOT_SUPPORTED"` | Suspends the current transaction context (`WithoutTX`) and executes non-transactionally | Executes non-transactionally |
+| `PropagationMandatory` | `"MANDATORY"` | Joins the existing transaction | Returns an error (`gcode.CodeInvalidOperation`) |
+| `PropagationNever` | `"NEVER"` | Returns an error (`gcode.CodeInvalidOperation`) | Executes non-transactionally |
 
 :::info
-Note: To ensure compatibility with older versions of transaction processing, the default transaction propagation type in `GoFrame ORM` is `PropagationNested`, not `PropagationRequired`.
+Note: To preserve backward compatibility with previous nested transaction behavior, the default transaction propagation type in `GoFrame ORM` is `PropagationNested` (not `PropagationRequired`). When calling `TransactionWithOptions` with an empty `TxOptions.Propagation` (`""`), GoFrame also defaults it to `DefaultTxOptions().Propagation` (`PropagationNested`).
+:::
+
+## Core Types and Function Signatures
+
+All propagation types, option helpers, transaction entry points, and context helpers are defined in package `database/gdb`:
+
+```go
+// Propagation defines transaction propagation behavior.
+type Propagation string
+
+const (
+	// PropagationNested starts a nested transaction if already in a transaction,
+	// or behaves like PropagationRequired if not in a transaction.
+	// It is the default behavior.
+	PropagationNested Propagation = "NESTED"
+
+	// PropagationRequired starts a new transaction if not in a transaction,
+	// or uses the existing transaction if already in a transaction.
+	PropagationRequired Propagation = "REQUIRED"
+
+	// PropagationSupports executes within the existing transaction if present,
+	// otherwise executes without a transaction.
+	PropagationSupports Propagation = "SUPPORTS"
+
+	// PropagationRequiresNew starts a new transaction, and suspends the current transaction if one exists.
+	PropagationRequiresNew Propagation = "REQUIRES_NEW"
+
+	// PropagationNotSupported executes non-transactionally, suspending any existing transaction.
+	PropagationNotSupported Propagation = "NOT_SUPPORTED"
+
+	// PropagationMandatory executes in a transaction, failing if no existing transaction exists.
+	PropagationMandatory Propagation = "MANDATORY"
+
+	// PropagationNever executes non-transactionally, failing if in an existing transaction.
+	PropagationNever Propagation = "NEVER"
+)
+
+// TxOptions defines options for transaction control.
+type TxOptions struct {
+	// Propagation specifies the propagation behavior.
+	// If empty, the propagation of DefaultTxOptions (PropagationNested) is used.
+	Propagation Propagation
+	// Isolation is the transaction isolation level.
+	// If zero, the driver or database's default level is used.
+	Isolation sql.IsolationLevel
+	// ReadOnly marks the transaction as read-only.
+	ReadOnly bool
+}
+
+// DefaultTxOptions returns the default transaction options (Propagation: PropagationNested).
+func DefaultTxOptions() TxOptions
+```
+
+Option-aware transaction methods (available on `DB`, `TX`, and `*Model`):
+
+```go
+// DB interface method
+TransactionWithOptions(ctx context.Context, opts TxOptions, f func(ctx context.Context, tx TX) error) error
+
+// TX interface method (delegates internally to tx.db.TransactionWithOptions)
+TransactionWithOptions(ctx context.Context, opts TxOptions, f func(ctx context.Context, tx TX) error) error
+
+// Model chaining method
+// Note: if m is already bound via tx.Model(...) or m.TX(tx) (m.tx != nil), it directly calls m.tx.Transaction(ctx, f).
+func (m *Model) TransactionWithOptions(ctx context.Context, opts TxOptions, f func(ctx context.Context, tx TX) error) (err error)
+```
+
+Context transaction helper functions:
+
+```go
+// WithTX injects the given transaction object and its logger transaction ID into ctx and returns a new context.
+func WithTX(ctx context.Context, tx TX) context.Context
+
+// WithoutTX removes the transaction object and transaction ID for the specified database group from ctx.
+func WithoutTX(ctx context.Context, group string) context.Context
+
+// TXFromCtx retrieves the active transaction object for the specified database group from ctx;
+// returns nil if absent, closed, or without an underlying *sql.Tx.
+func TXFromCtx(ctx context.Context, group string) TX
+```
+
+:::note
+Interactions with `TxOptions` and Query Caching:
+1. `TxOptions.Isolation` and `TxOptions.ReadOnly` only take effect when a **new database transaction is created** (when no outer transaction exists, or under `PropagationRequiresNew`). When joining an existing transaction or creating a savepoint, the outer transaction's isolation level and read-only mode remain in effect.
+2. Whenever a query runs inside an active transaction (`m.tx != nil` or `gdb.TXFromCtx(ctx, group) != nil`), `Model.Cache` / `Model.PageCache` query caching is automatically disabled to preserve transactional read consistency and avoid caching rolled-back data. Conversely, under `PropagationNotSupported` or `PropagationNever`, `WithoutTX` clears the transaction from `ctx`, so operations execute non-transactionally.
 :::
 
 ## Advantages
 
-1. **Flexible Transaction Management**: Choose different transaction propagation behaviors based on business requirements for more granular transaction control.
-2. **Improved Code Reusability**: Service layer methods can define transaction behavior independently, without concern for whether the calling environment already has a transaction.
-3. **Reduced Transaction Conflicts**: Through appropriate propagation behavior, reduce locking and conflicts caused by long transactions.
-4. **Enhanced Error Isolation**: Using independent transactions (such as `PropagationRequiresNew`) can isolate error impacts and avoid entire transaction rollbacks.
-5. **Simplified Complex Business Logic**: In complex business processes, different steps can use different transaction propagation strategies, making code clearer.
+1. **Flexible Transaction Management**: Choose the exact propagation behavior needed for each business boundary.
+2. **Improved Code Reusability**: Service methods declare their own transactional requirements independently of how callers invoke them.
+3. **Reduced Lock Contention**: Avoid unnecessarily long transactions by splitting independent or non-transactional work.
+4. **Enhanced Error Isolation**: Independent transactions (`PropagationRequiresNew`) or nested savepoints (`PropagationNested`) contain local failures without forcing a full rollback.
+5. **Cleaner Complex Business Logic**: Different steps in an orchestrated workflow can combine distinct propagation policies cleanly.
 
 ## Application Scenarios
 
-1. **Service Composition**: When one service method calls multiple other service methods, you can choose to share the same transaction or use independent transactions based on business requirements.
-2. **Logging**: Business operations need to record logs, but log write failures should not affect the main business logic; `PropagationRequiresNew` can be used.
-3. **Batch Processing**: In batch processing, you might want each item to use an independent transaction so that the failure of one item does not affect others.
-4. **Transaction Compensation**: In distributed systems, different propagation behaviors can be used to implement transaction compensation mechanisms.
-5. **Nested Business Logic**: Some steps in complex business logic may need to be treated as independent transaction units, using `PropagationNested`.
+1. **Service Composition**: Decide whether composed service methods share a transaction, isolate via savepoints, or commit independently.
+2. **Audit and Activity Logging**: Persist audit records even if the main business transaction rolls back by using `PropagationRequiresNew`.
+3. **Batch Processing**: Process items in independent transactions via `PropagationRequiresNew` so one failure does not roll back other items.
+4. **Partial Rollback in Nested Flows**: Allow non-critical sub-steps to fail and recover gracefully without aborting the outer transaction via the default `PropagationNested`.
+5. **Contract Enforcement**: Guard internal helpers that must run within an existing transaction using `PropagationMandatory`, or forbid transactional execution for slow/external operations using `PropagationNever`.
 
 ## Usage Examples
 
-Before starting the examples, let's create a table for testing:
+Before running the examples, create the test table:
 
 ```sql
 CREATE TABLE IF NOT EXISTS `user` (
@@ -62,12 +147,12 @@ CREATE TABLE IF NOT EXISTS `user` (
 ```
 
 :::tip
-If you want to run the following examples step by step, you need to clear the `user` table data before running each new example.
+If you run the following examples one by one, clear the `user` table before running each new example.
 :::
 
-### PropagationNested (Nested Transaction, Default)
+### `PropagationNested` (Nested Transaction, Default)
 
-If a transaction exists, creates a nested transaction (using savepoints); if no transaction exists, creates a new transaction.
+If a transaction exists, creates a nested transaction using a database `SAVEPOINT`; otherwise creates a new transaction. Leaving `TxOptions.Propagation` empty resolves to the exact same `PropagationNested` behavior.
 
 ```go
 package main
@@ -100,7 +185,7 @@ func main() {
 			return err
 		}
 
-		// Nested transaction - using PropagationNested to create a nested transaction (using savepoint)
+		// Nested transaction - defaults to PropagationNested (using a savepoint)
 		err = tx.Transaction(ctx, func(ctx context.Context, tx2 gdb.TX) error {
 			// Insert data in the nested transaction
 			_, err = tx2.Insert("user", g.Map{
@@ -115,7 +200,7 @@ func main() {
 			return fmt.Errorf("nested transaction deliberately failed")
 		})
 
-		// Nested transaction failed, but outer transaction can continue
+		// Nested transaction rolled back to its savepoint; outer transaction handles the error and continues
 		fmt.Println("Nested transaction error:", err)
 
 		// Continue inserting data in the outer transaction
@@ -123,8 +208,8 @@ func main() {
 			"id":       3,
 			"username": "outer_after_nested",
 		})
-		// Outer transaction commits normally
-		return nil
+		// Outer transaction commits if this insert succeeds
+		return err
 	})
 
 	if err != nil {
@@ -139,35 +224,35 @@ func main() {
 		return
 	}
 
-	// Data only contains records with id 1 and 3, not 2
+	// Only records with id 1 and 3 exist; id 2 was rolled back
 	fmt.Println("Query results:", result)
 }
 ```
 
-The SQL statements executed by the above code are similar to:
+The executed `SQL` statements are similar to:
 
 ```sql
 -- Start outer transaction
 BEGIN;
 -- Insert outer data
-INSERT INTO user(id,username) VALUES(1,'outer_user');
+INSERT INTO `user`(`id`,`username`) VALUES(1,'outer_user');
 
--- Create savepoint
-SAVEPOINT sp1;
+-- Create savepoint (automatically named transaction0 by default)
+SAVEPOINT `transaction0`;
 -- Insert nested transaction data
-INSERT INTO user(id,username) VALUES(2,'nested_user');
--- Nested transaction fails, roll back to savepoint
-ROLLBACK TO SAVEPOINT sp1;
+INSERT INTO `user`(`id`,`username`) VALUES(2,'nested_user');
+-- Nested transaction fails; roll back to savepoint
+ROLLBACK TO SAVEPOINT `transaction0`;
 
 -- Continue outer transaction
-INSERT INTO user(id,username) VALUES(3,'outer_after_nested');
+INSERT INTO `user`(`id`,`username`) VALUES(3,'outer_after_nested');
 -- Commit outer transaction
 COMMIT;
 ```
 
-### PropagationRequired (Ensure Transaction)
+### `PropagationRequired` (Require Transaction)
 
-The main difference between `PropagationRequired` and `PropagationNested` is that `PropagationRequired` joins the existing transaction when a transaction exists, and creates a new transaction when no transaction exists, **without creating a nested transaction**.
+The key difference between `PropagationRequired` and `PropagationNested` is that `PropagationRequired` joins an existing transaction directly without creating a nested savepoint, and creates a new transaction only when none exists.
 
 ```go
 package main
@@ -192,7 +277,7 @@ func main() {
 	// Execute transaction
 	err := db.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
 		// Insert data in the outer transaction
-		// Using tx object or db object to operate on data tables within the transaction closure is equivalent
+		// Using tx or db.Model(...).Ctx(ctx) inside the closure is equivalent
 		_, err := tx.Insert("user", g.Map{
 			"id":       1,
 			"username": "outer_user",
@@ -201,12 +286,11 @@ func main() {
 			return err
 		}
 
-		// Nested transaction - default using PropagationRequired
+		// Inner call - explicitly specify PropagationRequired to join the existing transaction
 		err = tx.TransactionWithOptions(ctx, gdb.TxOptions{
 			Propagation: gdb.PropagationRequired,
 		}, func(ctx context.Context, tx2 gdb.TX) error {
-			// Insert data in the nested transaction (using the same transaction)
-			// Using tx2 object or db object to operate on data tables within the transaction closure is equivalent
+			// Insert data using the same transaction (no SAVEPOINT overhead)
 			_, err = tx2.Insert("user", g.Map{
 				"id":       2,
 				"username": "inner_user",
@@ -232,22 +316,22 @@ func main() {
 }
 ```
 
-The SQL statements executed by the above code are similar to:
+The executed `SQL` statements are similar to:
 
 ```sql
 -- Start outer transaction
 BEGIN;
 -- Insert outer data
-INSERT INTO user(id,username) VALUES(1,'outer_user');
--- Insert inner data (using the same transaction)
-INSERT INTO user(id,username) VALUES(2,'inner_user');
+INSERT INTO `user`(`id`,`username`) VALUES(1,'outer_user');
+-- Insert inner data (reuses the same transaction without SAVEPOINT)
+INSERT INTO `user`(`id`,`username`) VALUES(2,'inner_user');
 -- Commit transaction
 COMMIT;
 ```
 
-### PropagationRequiresNew (Create New Transaction)
+### `PropagationRequiresNew` (Create New Transaction)
 
-Creates a new transaction; if a transaction exists, suspends the current transaction.
+Starts a brand-new independent transaction. If an outer transaction exists, its context is suspended via `WithoutTX`, so commits and rollbacks in the inner transaction are completely independent of the outer transaction.
 
 ```go
 package main
@@ -280,7 +364,7 @@ func main() {
 			return err
 		}
 
-		// Nested transaction - using PropagationRequiresNew to create a new transaction
+		// Use PropagationRequiresNew to create a new independent transaction
 		err = tx.TransactionWithOptions(ctx, gdb.TxOptions{
 			Propagation: gdb.PropagationRequiresNew,
 		}, func(ctx context.Context, tx2 gdb.TX) error {
@@ -289,11 +373,14 @@ func main() {
 				"id":       2,
 				"username": "new_tx_user",
 			})
-			// Simulate an error, causing the inner transaction to roll back
+			if err != nil {
+				return err
+			}
+			// Simulate an error, causing the inner independent transaction to roll back
 			return fmt.Errorf("inner transaction deliberately failed")
 		})
 
-		// Inner transaction failure does not affect the outer transaction
+		// Inner independent transaction failure does not affect the outer transaction
 		fmt.Println("Inner transaction error:", err)
 
 		// Continue inserting data in the outer transaction
@@ -302,7 +389,7 @@ func main() {
 			"username": "outer_after_error",
 		})
 		// Outer transaction commits normally
-		return nil
+		return err
 	})
 
 	if err != nil {
@@ -321,30 +408,30 @@ func main() {
 }
 ```
 
-The SQL statements executed by the above code are similar to:
+The executed `SQL` statements are similar to:
 
 ```sql
 -- Start outer transaction
 BEGIN;
 -- Insert outer data
-INSERT INTO user(id,username) VALUES(1,'outer_user');
+INSERT INTO `user`(`id`,`username`) VALUES(1,'outer_user');
 
--- Start a new independent transaction
+-- Start a new independent transaction (new connection)
 BEGIN;
 -- Insert inner data (using new transaction)
-INSERT INTO user(id,username) VALUES(2,'new_tx_user');
--- Inner transaction rolls back
+INSERT INTO `user`(`id`,`username`) VALUES(2,'new_tx_user');
+-- Inner independent transaction rolls back
 ROLLBACK;
 
 -- Continue outer transaction
-INSERT INTO user(id,username) VALUES(3,'outer_after_error');
+INSERT INTO `user`(`id`,`username`) VALUES(3,'outer_after_error');
 -- Commit outer transaction
 COMMIT;
 ```
 
-### PropagationSupports (Support Current Transaction)
+### `PropagationSupports` (Support Current Transaction)
 
-If a transaction exists, joins that transaction; if no transaction exists, executes without a transaction.
+Joins the existing transaction if one is active; otherwise executes non-transactionally.
 
 ```go
 package main
@@ -366,7 +453,7 @@ func main() {
 	)
 	db.SetDebug(true)
 
-	// Scenario 1: When an external transaction exists, join the external transaction
+	// Scenario 1: Join the outer transaction when one exists
 	err := db.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
 		// Insert data in the outer transaction
 		_, err := tx.Insert("user", g.Map{
@@ -377,11 +464,11 @@ func main() {
 			return err
 		}
 
-		// Nested transaction - using PropagationSupports
+		// Use PropagationSupports to join the current transaction
 		err = tx.TransactionWithOptions(ctx, gdb.TxOptions{
 			Propagation: gdb.PropagationSupports,
 		}, func(ctx context.Context, tx2 gdb.TX) error {
-			// Insert data in a way that supports the current transaction (using outer transaction)
+			// Insert data within the outer transaction
 			_, err = tx2.Insert("user", g.Map{
 				"id":       2,
 				"username": "supports_user",
@@ -405,18 +492,18 @@ func main() {
 
 	fmt.Println("Scenario 1 query results:", result)
 
-	// Clear data table
+	// Clear table
 	_, err = db.Exec(ctx, `TRUNCATE TABLE user`)
 	if err != nil {
 		fmt.Println("Execution failed:", err)
 		return
 	}
 
-	// Scenario 2: When no external transaction exists, execute without a transaction
+	// Scenario 2: Execute without a transaction when no outer transaction exists
 	err = db.TransactionWithOptions(ctx, gdb.TxOptions{
 		Propagation: gdb.PropagationSupports,
 	}, func(ctx context.Context, tx gdb.TX) error {
-		// Insert data without a transaction
+		// Insert data non-transactionally
 		_, err = tx.Insert("user", g.Map{
 			"id":       3,
 			"username": "non_tx_user",
@@ -439,133 +526,27 @@ func main() {
 }
 ```
 
-The SQL statements executed by the above code are similar to:
+The executed `SQL` statements are similar to:
 
 ```sql
--- Scenario 1: With external transaction
+-- Scenario 1: With an outer transaction
 -- Start outer transaction
 BEGIN;
 -- Insert outer data
-INSERT INTO user(id,username) VALUES(1,'outer_user');
+INSERT INTO `user`(`id`,`username`) VALUES(1,'outer_user');
 -- Insert inner data (using outer transaction)
-INSERT INTO user(id,username) VALUES(2,'supports_user');
+INSERT INTO `user`(`id`,`username`) VALUES(2,'supports_user');
 -- Commit transaction
 COMMIT;
 
--- Scenario 2: Without external transaction
+-- Scenario 2: Without an outer transaction
 -- Insert data directly without a transaction
-INSERT INTO user(id,username) VALUES(3,'non_tx_user');
+INSERT INTO `user`(`id`,`username`) VALUES(3,'non_tx_user');
 ```
 
-### PropagationMandatory (Force Transaction Use)
+### `PropagationMandatory` (Require Existing Transaction)
 
-If a transaction exists, joins that transaction; if no transaction exists, throws an exception.
-
-```go
-package main
-
-import (
-    _ "github.com/gogf/gf/contrib/drivers/mysql/v2"
-
-    "context"
-    "fmt"
-
-    "github.com/gogf/gf/v2/database/gdb"
-    "github.com/gogf/gf/v2/frame/g"
-)
-
-func main() {
-    var (
-        ctx = context.Background()
-        db  = g.DB()
-    )
-    db.SetDebug(true)
-
-    // Scenario 1: When an external transaction exists, join the external transaction
-    err := db.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
-        // Insert data in the outer transaction
-        _, err := tx.Insert("user", g.Map{
-            "id":       1,
-            "username": "outer_user",
-        })
-        if err != nil {
-            return err
-        }
-
-        // Nested transaction - using PropagationMandatory
-        err = tx.TransactionWithOptions(ctx, gdb.TxOptions{
-            Propagation: gdb.PropagationMandatory,
-        }, func(ctx context.Context, tx2 gdb.TX) error {
-            // Insert data in a way that mandates using the current transaction (using outer transaction)
-            _, err = tx2.Insert("user", g.Map{
-                "id":       2,
-                "username": "mandatory_user",
-            })
-            return err
-        })
-
-        return err
-    })
-
-    if err != nil {
-        fmt.Println("Scenario 1 execution failed:", err)
-        return
-    }
-
-    // Query results
-    result, err := db.Model("user").All()
-    if err != nil {
-        fmt.Println("Query failed:", err)
-        return
-    }
-
-    fmt.Println("Scenario 1 query results:", result)
-
-    // Clear data table
-    _, err = db.Exec(ctx, `TRUNCATE TABLE user`)
-    if err != nil {
-        fmt.Println("Execution failed:", err)
-        return
-    }
-
-    // Scenario 2: When no external transaction exists, an exception will be thrown
-    fmt.Println("Scenario 2: Using PropagationMandatory without an external transaction")
-    err = db.TransactionWithOptions(ctx, gdb.TxOptions{
-        Propagation: gdb.PropagationMandatory,
-    }, func(ctx context.Context, tx gdb.TX) error {
-        // This code will not execute because an exception will be thrown when there is no external transaction
-        _, err = tx.Insert("user", g.Map{
-            "id":       3,
-            "username": "will_not_insert",
-        })
-        return err
-    })
-
-    // Should have an error because there is no external transaction
-    fmt.Println("Scenario 2 error:", err)
-}
-```
-
-The SQL statements executed by the above code are similar to:
-
-```sql
--- Scenario 1: With external transaction
--- Start outer transaction
-BEGIN;
--- Insert outer data
-INSERT INTO user(id,username) VALUES(1,'outer_user');
--- Insert inner data (using outer transaction)
-INSERT INTO user(id,username) VALUES(2,'mandatory_user');
--- Commit transaction
-COMMIT;
-
--- Scenario 2: Without external transaction
--- Throw exception: "mandatory transaction is required, but none exists"
-```
-
-### PropagationNever (Disallow Execution in Transaction)
-
-Executes without a transaction; if a transaction exists, throws an exception.
+Joins the existing transaction if one is active; otherwise returns a `gcode.CodeInvalidOperation` error with message: `"transaction propagation MANDATORY requires an existing transaction"`.
 
 ```go
 package main
@@ -587,8 +568,7 @@ func main() {
 	)
 	db.SetDebug(true)
 
-	// Scenario 1: When an external transaction exists, an exception will be thrown
-	fmt.Println("Scenario 1: Using PropagationNever with an external transaction")
+	// Scenario 1: Join the outer transaction when one exists
 	err := db.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
 		// Insert data in the outer transaction
 		_, err := tx.Insert("user", g.Map{
@@ -599,11 +579,118 @@ func main() {
 			return err
 		}
 
-		// Nested transaction - using PropagationNever
+		// Use PropagationMandatory to require an active outer transaction
+		err = tx.TransactionWithOptions(ctx, gdb.TxOptions{
+			Propagation: gdb.PropagationMandatory,
+		}, func(ctx context.Context, tx2 gdb.TX) error {
+			// Insert data within the outer transaction
+			_, err = tx2.Insert("user", g.Map{
+				"id":       2,
+				"username": "mandatory_user",
+			})
+			return err
+		})
+
+		return err
+	})
+
+	if err != nil {
+		fmt.Println("Scenario 1 execution failed:", err)
+		return
+	}
+
+	// Query results
+	result, err := db.Model("user").All()
+	if err != nil {
+		fmt.Println("Query failed:", err)
+		return
+	}
+
+	fmt.Println("Scenario 1 query results:", result)
+
+	// Clear table
+	_, err = db.Exec(ctx, `TRUNCATE TABLE user`)
+	if err != nil {
+		fmt.Println("Execution failed:", err)
+		return
+	}
+
+	// Scenario 2: Return an error immediately when no outer transaction exists
+	fmt.Println("Scenario 2: Using PropagationMandatory without an outer transaction")
+	err = db.TransactionWithOptions(ctx, gdb.TxOptions{
+		Propagation: gdb.PropagationMandatory,
+	}, func(ctx context.Context, tx gdb.TX) error {
+		// Not executed because no outer transaction exists
+		_, err = tx.Insert("user", g.Map{
+			"id":       3,
+			"username": "will_not_insert",
+		})
+		return err
+	})
+
+	// Output: transaction propagation MANDATORY requires an existing transaction
+	fmt.Println("Scenario 2 error:", err)
+}
+```
+
+The executed `SQL` statements and outcome are similar to:
+
+```sql
+-- Scenario 1: With an outer transaction
+-- Start outer transaction
+BEGIN;
+-- Insert outer data
+INSERT INTO `user`(`id`,`username`) VALUES(1,'outer_user');
+-- Insert inner data (using outer transaction)
+INSERT INTO `user`(`id`,`username`) VALUES(2,'mandatory_user');
+-- Commit transaction
+COMMIT;
+
+-- Scenario 2: Without an outer transaction
+-- Returns error: "transaction propagation MANDATORY requires an existing transaction"
+```
+
+### `PropagationNever` (Forbid Active Transaction)
+
+Executes non-transactionally; if an existing transaction is active, returns a `gcode.CodeInvalidOperation` error with message: `"transaction propagation NEVER cannot run within an existing transaction"`.
+
+```go
+package main
+
+import (
+	_ "github.com/gogf/gf/contrib/drivers/mysql/v2"
+
+	"context"
+	"fmt"
+
+	"github.com/gogf/gf/v2/database/gdb"
+	"github.com/gogf/gf/v2/frame/g"
+)
+
+func main() {
+	var (
+		ctx = context.Background()
+		db  = g.DB()
+	)
+	db.SetDebug(true)
+
+	// Scenario 1: Return an error immediately when an outer transaction exists
+	fmt.Println("Scenario 1: Using PropagationNever with an outer transaction")
+	err := db.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
+		// Insert data in the outer transaction
+		_, err := tx.Insert("user", g.Map{
+			"id":       1,
+			"username": "outer_user",
+		})
+		if err != nil {
+			return err
+		}
+
+		// Use PropagationNever to forbid running within a transaction
 		err = tx.TransactionWithOptions(ctx, gdb.TxOptions{
 			Propagation: gdb.PropagationNever,
 		}, func(ctx context.Context, tx2 gdb.TX) error {
-			// This code will not execute because an exception will be thrown when using PropagationNever in an external transaction
+			// Not executed because an outer transaction exists
 			_, err := tx2.Insert("user", g.Map{
 				"id":       2,
 				"username": "will_not_insert",
@@ -611,10 +698,10 @@ func main() {
 			return err
 		})
 
-		// Should have an error
+		// Output: transaction propagation NEVER cannot run within an existing transaction
 		fmt.Println("Nested transaction error:", err)
 
-		// Continue outer transaction
+		// Outer transaction ignores the error and commits
 		return nil
 	})
 	if err != nil {
@@ -628,21 +715,21 @@ func main() {
 		fmt.Println("Query failed:", err)
 		return
 	}
-	// Should only have record with id=1
+	// Only record with id=1 exists
 	fmt.Println("Scenario 1 query results:", result)
 
-	// Clear data table
+	// Clear table
 	_, err = db.Exec(ctx, `TRUNCATE TABLE user`)
 	if err != nil {
 		fmt.Println("Execution failed:", err)
 		return
 	}
 
-	// Scenario 2: When no external transaction exists, execute without a transaction
+	// Scenario 2: Execute without a transaction when no outer transaction exists
 	err = db.TransactionWithOptions(ctx, gdb.TxOptions{
 		Propagation: gdb.PropagationNever,
 	}, func(ctx context.Context, tx gdb.TX) error {
-		// Insert data without a transaction
+		// Insert data non-transactionally
 		_, err = tx.Insert("user", g.Map{
 			"id":       3,
 			"username": "non_tx_user",
@@ -660,31 +747,31 @@ func main() {
 		fmt.Println("Query failed:", err)
 		return
 	}
-	// Should have record with id=3
+	// Only record with id=3 exists
 	fmt.Println("Scenario 2 query results:", result)
 }
 ```
 
-The SQL statements executed by the above code are similar to:
+The executed `SQL` statements and outcome are similar to:
 
 ```sql
--- Scenario 1: With external transaction
+-- Scenario 1: With an outer transaction
 -- Start outer transaction
 BEGIN;
 -- Insert outer data
-INSERT INTO user(id,username) VALUES(1,'outer_user');
--- Throw exception: "transaction is existing, but never transaction is required"
+INSERT INTO `user`(`id`,`username`) VALUES(1,'outer_user');
+-- Returns error: "transaction propagation NEVER cannot run within an existing transaction"
 -- Commit outer transaction
 COMMIT;
 
--- Scenario 2: Without external transaction
+-- Scenario 2: Without an outer transaction
 -- Insert data directly without a transaction
-INSERT INTO user(id,username) VALUES(3,'non_tx_user');
+INSERT INTO `user`(`id`,`username`) VALUES(3,'non_tx_user');
 ```
 
-### PropagationNotSupported (Execute Without Transaction)
+### `PropagationNotSupported` (Execute Without Transaction)
 
-Executes without a transaction; if a transaction exists, suspends the current transaction.
+Executes non-transactionally; if a transaction currently exists, suspends it via `WithoutTX` so inner operations execute and commit outside the outer transaction.
 
 ```go
 package main
@@ -708,7 +795,7 @@ func main() {
 
 	// Execute transaction
 	err := db.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
-		// Insert data in transaction
+		// Insert data inside the transaction
 		_, err := tx.Insert("user", g.Map{
 			"id":       1,
 			"username": "tx_user",
@@ -717,11 +804,11 @@ func main() {
 			return err
 		}
 
-		// Use PropagationNotSupported to suspend current transaction
+		// Use PropagationNotSupported to suspend the current transaction
 		err = tx.TransactionWithOptions(ctx, gdb.TxOptions{
 			Propagation: gdb.PropagationNotSupported,
 		}, func(ctx context.Context, tx2 gdb.TX) error {
-			// Write data without a transaction
+			// Write data non-transactionally (committed immediately)
 			_, err = tx2.Insert("user", g.Map{
 				"id":       2,
 				"username": "non_tx_user",
@@ -745,21 +832,21 @@ func main() {
 		return
 	}
 
-	// Should only see record with id=2, because record with id=1 was canceled when the transaction rolled back
+	// Only id=2 remains because id=1 was rolled back with the outer transaction
 	fmt.Println("Query results:", result)
 }
 ```
 
-The SQL statements executed by the above code are similar to:
+The executed `SQL` statements are similar to:
 
 ```sql
 -- Start transaction
 BEGIN;
--- Insert transaction data
-INSERT INTO user(id,username) VALUES(1,'tx_user');
+-- Insert transactional data
+INSERT INTO `user`(`id`,`username`) VALUES(1,'tx_user');
 
--- Execute without transaction (commit directly)
-INSERT INTO user(id,username) VALUES(2,'non_tx_user');
+-- Execute non-transactionally (commits immediately outside the transaction)
+INSERT INTO `user`(`id`,`username`) VALUES(2,'non_tx_user');
 
 -- Outer transaction rolls back
 ROLLBACK;
@@ -767,13 +854,12 @@ ROLLBACK;
 
 ## Conclusion
 
-The transaction propagation feature of `GoFrame ORM` provides developers with a flexible transaction management mechanism that can meet transaction processing requirements in complex business scenarios. By choosing appropriate transaction propagation behaviors, more granular transaction control can be achieved, improving system reliability and performance.
+Transaction propagation in `GoFrame ORM` provides a flexible mechanism for managing complex transactional boundaries across service calls, improving both system reliability and maintainability.
 
-In practical applications, it is recommended to choose appropriate propagation behaviors based on business characteristics:
+In practice, choose the propagation mode that fits your business semantics:
 
-1. For most scenarios, the default `PropagationRequired` is sufficient.
-2. When independent transactions are needed to isolate error impacts, `PropagationRequiresNew` can be used.
-3. For scenarios requiring savepoint functionality, `PropagationNested` can be used.
-4. When certain operations do not need transaction protection, `PropagationNotSupported` can be used.
-
-By properly using the transaction propagation mechanism, more robust and maintainable applications can be built.
+1. **Default `PropagationNested`** (the default of `DefaultTxOptions()`, and also used whenever `TxOptions.Propagation` is empty): Automatically uses savepoints for partial rollback inside existing transactions—ideal when nested rollback isolation is desired.
+2. **Explicit `PropagationRequired`**: Recommended when you do not need savepoint-level partial rollback and want to reuse the outer transaction directly without `SAVEPOINT` overhead.
+3. **`PropagationRequiresNew`**: Use when independent commit/rollback isolation is required (such as audit logging or per-item batch tasks).
+4. **`PropagationNotSupported`**: Use when an operation should run outside any active transaction.
+5. **`PropagationSupports` / `PropagationMandatory` / `PropagationNever`**: Use to adapt flexibly to caller transaction state or strictly enforce transactional contracts.

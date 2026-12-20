@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Data Validation"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Using the GoFrame framework for data validation, especially focusing on the use of optional validation rules. When the validation rules do not include 'required', optional validation rules do not enforce validation on empty strings or nil values. The document provides multiple practical code examples to demonstrate the process and considerations for implementing optional data validation with the GoFrame framework in Go language, suitable for developers to apply in projects."
-keywords: ["GoFrame", "GoFrame Framework", "Data Validation", "Optional Validation", "Validation Rules", "Example", "Validation Component", "Parameter Validation", "Programming", "GoFrame Framework"]
+updated: "2026-12-18"
+description: "Comprehensive guide to optional validation rules in the GoFrame gvalid component. When validation rules do not contain required*, nil and empty string values are ignored while zero values like 0 and false are still validated. Covers four practical examples (empty string, nil pointer, zero integer, and map parameters) and clarifies the distinction from skipping recursive validation with nv or NoValidation()."
+keywords: ["GoFrame", "GoFrame Framework", "Data Validation", "gvalid", "Optional Validation", "Validation Rules", "required rule", "Empty String", "Nil Pointer", "Zero Value Validation", "Struct Validation", "Map Validation", "Skip Validation", "nv tag", "Parameter Validation", "Code Examples"]
 ---
 
 # Data Validation - Optional Rule
@@ -112,15 +112,12 @@ func main() {
     )
     err := g.Validator().Data(obj).Run(ctx)
     fmt.Println(err)
-
-    // Output:
-    // <nil>
 }
 ```
 
 After execution, the terminal outputs:
 
-```
+```text
 project id must between 1, 10000
 ```
 
@@ -159,10 +156,15 @@ Note that the `passport` key does not have the `required` rule, so even if the g
 
 After execution, the terminal outputs:
 
-```
+```text
 {
     "password": {
-        "same": "The password value `123456` must be the same as field password2",
+        "same": "The password value `123456` must be the same as field password2 value `1234567`",
     },
 }
 ```
+
+:::tip Optional Validation vs. Skip Validation
+- **Optional validation** applies when a field should be skipped only when empty (`nil` or empty string) and validated when non-empty;
+- If you want to completely bypass recursive validation of a nested `struct`, `slice`, `array`, or `map` field (even when non-empty), use the `nv` tag or the `NoValidation()` interface; see [Data Validation - Skip Validation](https://goframe.org/docs/core/gvalid-skip-validation).
+:::

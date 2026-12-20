@@ -7,74 +7,72 @@ version: "2.10.x(Latest)"
 section: "Components"
 category: "Components / Data Structures / 树形类型-gtree"
 published: "2024-11-24"
-updated: "2026-01-26"
-description: "A variety of operations for tree structures in the GoFrame framework, including NewBTree, Clone, Set, Get, etc. Detailed examples demonstrate how to use these methods for node addition, search, deletion, and more, while supporting concurrency-safe settings. Users can quickly master the techniques for using tree structures through this documentation."
-keywords: ["GoFrame", "tree structure", "BTree", "node management", "concurrency safety", "key-value operations", "height calculation", "search", "tree iteration", "data manipulation"]
+updated: "2026-12-18"
+description: "Comprehensive method reference for GoFrame's gtree package, covering BTree, RedBlackTree, AVLTree, and v2.10+ generic trees RedBlackKVTree, AVLKVTree, and BKVTree with NilChecker/SetNilChecker. Includes common key-value operations, v2.10.3 atomic PopLeft/PopRight on red-black trees, RedBlack/AVL-specific Floor/Ceiling/Flip/SetComparator/UnmarshalJSON/UnmarshalValue, and v2.10.5 deadlock/stop fixes in Iterator*From."
+keywords: ["GoFrame", "GoFrame Framework", "gtree", "tree structure", "BTree", "RedBlackTree", "AVLTree", "RedBlackKVTree", "AVLKVTree", "BKVTree", "NilChecker", "SetNilChecker", "PopLeft", "PopRight", "Floor", "Ceiling", "Flip", "SetComparator"]
 ---
 
 # Tree - Methods
 
 :::tip
-The following is a list of commonly used methods; documentation updates may lag behind new features in the code. For more methods and examples, please refer to the code documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/container/gtree](https://pkg.go.dev/github.com/gogf/gf/v2/container/gtree)
+Common methods shared across all tree containers (`BTree`, `RedBlackTree`, `AVLTree`) are illustrated below using `BTree`, followed by **Red-Black / AVL Tree-specific methods** (including `PopLeft` / `PopRight` added in `v2.10.3`) and **`v2.10+` generic tree constructors, node types, and `NilChecker` APIs**. For the complete API reference, see: [https://pkg.go.dev/github.com/gogf/gf/v2/container/gtree](https://pkg.go.dev/github.com/gogf/gf/v2/container/gtree)
 :::
+
 ## `NewBTree`
 
-- Description: `NewBTree` creates a `BTree` using `m` (maximum number of child nodes) and a custom comparator. The `safe` parameter specifies whether to use a concurrency-safe `tree`, with a default value of `false`.
-
-- Note: The `m` parameter must be greater than or equal to `3`, otherwise it will `panic`.
+- Description: `NewBTree` creates a `BTree` using `m` (maximum number of children / order) and a custom comparator. The optional `safe` parameter enables concurrency safety (`false` by default).
+- Note: `m` must be `>= 3`, otherwise it panics.
 - Format:
 
 ```go
-NewBTree(m int, comparator func(v1, v2 interface{}) int, safe ...bool) *BTree
+NewBTree(m int, comparator func(v1, v2 any) int, safe ...bool) *BTree
 ```
 
 - Example:
 
 ```go
 func ExampleNewBTree() {
-      bTree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          bTree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
-      fmt.Println(bTree.Map())
+	bTree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		bTree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
+	fmt.Println(bTree.Map())
 
-      // Output:
-      // map[key0:val0 key1:val1 key2:val2 key3:val3 key4:val4 key5:val5]
+	// Output:
+	// map[key0:val0 key1:val1 key2:val2 key3:val3 key4:val4 key5:val5]
 }
 ```
 
 ## `NewBTreeFrom`
 
-- Description: `NewBTreeFrom` creates a `BTree` using `m` (maximum number of child nodes), a custom comparator, and data of type `map[interface{}]interface{}`. The `safe` parameter specifies whether to use a concurrency-safe `tree`, with a default value of `false`.
-
-- Note: The `m` parameter must be greater than or equal to `3`, otherwise it will `panic`.
+- Description: `NewBTreeFrom` creates a `BTree` using order `m`, a custom comparator, and initial key-value pairs `data` of type `map[any]any`. The optional `safe` parameter controls concurrency safety (`false` by default).
+- Note: `m` must be `>= 3`, otherwise it panics.
 - Format:
 
 ```go
-NewBTreeFrom(m int, comparator func(v1, v2 interface{}) int, data map[interface{}]interface{}, safe ...bool) *BTree
+NewBTreeFrom(m int, comparator func(v1, v2 any) int, data map[any]any, safe ...bool) *BTree
 ```
 
 - Example:
 
 ```go
 func ExampleNewBTreeFrom() {
-      bTree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          bTree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	bTree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		bTree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      otherBTree := gtree.NewBTreeFrom(3, gutil.ComparatorString, bTree.Map())
-      fmt.Println(otherBTree.Map())
+	otherBTree := gtree.NewBTreeFrom(3, gutil.ComparatorString, bTree.Map())
+	fmt.Println(otherBTree.Map())
 
-      // Output:
-      // map[key0:val0 key1:val1 key2:val2 key3:val3 key4:val4 key5:val5]
+	// Output:
+	// map[key0:val0 key1:val1 key2:val2 key3:val3 key4:val4 key5:val5]
 }
 ```
 
 ## `Clone`
 
-- Description: `Clone` returns a new `BTree`, which is a copy of the current `tree`.
-
+- Description: `Clone` returns a new tree containing a copy of all key-value pairs in the current tree (preserving the comparator and concurrency-safety setting; note that cloning a generic tree does not copy any custom `NilChecker`).
 - Format:
 
 ```go
@@ -85,509 +83,490 @@ Clone() *BTree
 
 ```go
 func ExampleBTree_Clone() {
-      b := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          b.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	b := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		b.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      tree := b.Clone()
+	tree := b.Clone()
 
-      fmt.Println(tree.Map())
-      fmt.Println(tree.Size())
+	fmt.Println(tree.Map())
+	fmt.Println(tree.Size())
 
-      // Output:
-      // map[key0:val0 key1:val1 key2:val2 key3:val3 key4:val4 key5:val5]
-      // 6
+	// Output:
+	// map[key0:val0 key1:val1 key2:val2 key3:val3 key4:val4 key5:val5]
+	// 6
 }
 ```
 
 ## `Set`
 
-- Description: `Set` sets the `key/value` for the `tree`.
-
+- Description: `Set` inserts or updates `key/value` in the tree (if `value` is `nil` or deemed empty by `NilChecker`, the write is silently ignored).
 - Format:
 
 ```go
-Set(key interface{}, value interface{})
+Set(key any, value any)
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_Set() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.Map())
-      fmt.Println(tree.Size())
+	fmt.Println(tree.Map())
+	fmt.Println(tree.Size())
 
-      // Output:
-      // map[key0:val0 key1:val1 key2:val2 key3:val3 key4:val4 key5:val5]
-      // 6
+	// Output:
+	// map[key0:val0 key1:val1 key2:val2 key3:val3 key4:val4 key5:val5]
+	// 6
 }
 ```
 
 ## `Sets`
 
-- Description: `Sets` sets `key/value` for the `tree` in batches.
-
+- Description: `Sets` batch-inserts `key/value` pairs into the tree.
 - Format:
 
 ```go
-Sets(data map[interface{}]interface{})
+Sets(data map[any]any)
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_Sets() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
 
-      tree.Sets(map[interface{}]interface{}{
-          "key1": "val1",
-          "key2": "val2",
-      })
+	tree.Sets(map[any]any{
+		"key1": "val1",
+		"key2": "val2",
+	})
 
-      fmt.Println(tree.Map())
-      fmt.Println(tree.Size())
+	fmt.Println(tree.Map())
+	fmt.Println(tree.Size())
 
-      // Output:
-      // map[key1:val1 key2:val2]
-      // 2
+	// Output:
+	// map[key1:val1 key2:val2]
+	// 2
 }
 ```
 
 ## `Get`
 
-- Description: `Get` returns the value `value` corresponding to the parameter `key`. If `key` does not exist, it returns `Nil`.
-
+- Description: `Get` returns the `value` associated with `key`, or `nil` (the zero value of `V` for generic trees) if `key` is not found. To distinguish a missing key from a zero value, use `Search` or `Contains`.
 - Format:
 
 ```go
-Get(key interface{}) (value interface{})
+Get(key any) (value any)
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_Get() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.Get("key1"))
-      fmt.Println(tree.Get("key10"))
+	fmt.Println(tree.Get("key1"))
+	fmt.Println(tree.Get("key10"))
 
-      // Output:
-      // val1
-      // <nil>
+	// Output:
+	// val1
+	// <nil>
 }
 ```
 
 ## `GetOrSet`
 
-- Description: `GetOrSet` returns `value` if `key` exists; if `key` does not exist, it sets the key-value with `key` and `value`, then returns the value.
-
+- Description: `GetOrSet` returns the existing `value` for `key`, or inserts `key/value` and returns `value` if `key` does not exist.
 - Format:
 
 ```go
-GetOrSet(key interface{}, value interface{}) interface{}
+GetOrSet(key any, value any) any
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_GetOrSet() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.GetOrSet("key1", "newVal1"))
-      fmt.Println(tree.GetOrSet("key6", "val6"))
+	fmt.Println(tree.GetOrSet("key1", "newVal1"))
+	fmt.Println(tree.GetOrSet("key6", "val6"))
 
-      // Output:
-      // val1
-      // val6
+	// Output:
+	// val1
+	// val6
 }
 ```
 
 ## `GetOrSetFunc`
 
-- Description: `GetOrSetFunc` returns `value` if `key` exists; if `key` does not exist, it sets the key-value with `key` and the return value of `func f`, then returns the value.
-
+- Description: `GetOrSetFunc` returns the existing `value` for `key`, or invokes callback `f` outside the write lock, stores its return value under `key`, and returns it.
 - Format:
 
 ```go
-GetOrSetFunc(key interface{}, f func() interface{}) interface{}
+GetOrSetFunc(key any, f func() any) any
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_GetOrSetFunc() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.GetOrSetFunc("key1", func() interface{} {
-          return "newVal1"
-      }))
-      fmt.Println(tree.GetOrSetFunc("key6", func() interface{} {
-          return "val6"
-      }))
+	fmt.Println(tree.GetOrSetFunc("key1", func() any {
+		return "newVal1"
+	}))
+	fmt.Println(tree.GetOrSetFunc("key6", func() any {
+		return "val6"
+	}))
 
-      // Output:
-      // val1
-      // val6
+	// Output:
+	// val1
+	// val6
 }
 ```
 
 ## `GetOrSetFuncLock`
 
-- Description: `GetOrSetFunc` returns `value` if `key` exists; if `key` does not exist, it sets the key-value with `key` and the return value of `func f`, then returns the value.
-
-- Note: The difference between `GetOrSetFuncLock` and `GetOrSetFunc` is that it executes the function `f` in a write lock.
+- Description: `GetOrSetFuncLock` returns the existing `value` for `key`, or computes and stores the return value of callback `f` if `key` does not exist, then returns it.
+- Note: Unlike `GetOrSetFunc`, `GetOrSetFuncLock` executes `f` while holding the write lock to avoid redundant concurrent computation (do not call methods on the same tree inside `f` to avoid deadlocks).
 - Format:
 
 ```go
-GetOrSetFuncLock(key interface{}, f func() interface{}) interface{}
+GetOrSetFuncLock(key any, f func() any) any
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_GetOrSetFuncLock() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.GetOrSetFuncLock("key1", func() interface{} {
-          return "newVal1"
-      }))
-      fmt.Println(tree.GetOrSetFuncLock("key6", func() interface{} {
-          return "val6"
-      }))
+	fmt.Println(tree.GetOrSetFuncLock("key1", func() any {
+		return "newVal1"
+	}))
+	fmt.Println(tree.GetOrSetFuncLock("key6", func() any {
+		return "val6"
+	}))
 
-      // Output:
-      // val1
-      // val6
+	// Output:
+	// val1
+	// val6
 }
 ```
 
-## GetVar
+## `GetVar`
 
-- Description: `GetVar` searches and returns the key value corresponding to the key name `key`, the type is `*gvar.Var`.
-
-- Note: The returned `gvar.Var` is not concurrent safe.
+- Description: `GetVar` looks up `key` and wraps the associated value in `*gvar.Var`.
+- Note: The returned `*gvar.Var` is not concurrent-safe.
 - Format:
 
 ```go
-GetVar(key interface{}) *gvar.Var
+GetVar(key any) *gvar.Var
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_GetVar() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.GetVar("key1").String())
+	fmt.Println(tree.GetVar("key1").String())
 
-      // Output:
-      // val1
+	// Output:
+	// val1
 }
 ```
 
 ## `GetVarOrSet`
 
-- Description: `GetVarOrSet` returns the result of `GetOrSet`, the type is `*gvar.Var`.
-
-- Note: The returned `gvar.Var` is not concurrent safe.
+- Description: `GetVarOrSet` returns the result of `GetOrSet` wrapped in `*gvar.Var`.
+- Note: The returned `*gvar.Var` is not concurrent-safe.
 - Format:
 
 ```go
-GetVarOrSet(key interface{}, value interface{}) *gvar.Var
+GetVarOrSet(key any, value any) *gvar.Var
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_GetVarOrSet() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.GetVarOrSet("key1", "newVal1"))
-      fmt.Println(tree.GetVarOrSet("key6", "val6"))
+	fmt.Println(tree.GetVarOrSet("key1", "newVal1"))
+	fmt.Println(tree.GetVarOrSet("key6", "val6"))
 
-      // Output:
-      // val1
-      // val6
+	// Output:
+	// val1
+	// val6
 }
 ```
 
-## GetVarOrSetFunc
+## `GetVarOrSetFunc`
 
-- Description: `GetVarOrSetFunc` returns the result of `GetOrSetFunc`, the type is `*gvar.Var`.
-- Note: The returned `gvar.Var` is not concurrent safe.
+- Description: `GetVarOrSetFunc` returns the result of `GetOrSetFunc` wrapped in `*gvar.Var`.
+- Note: The returned `*gvar.Var` is not concurrent-safe.
 - Format:
 
 ```go
-GetVarOrSetFunc(key interface{}, f func() interface{}) *gvar.Var
+GetVarOrSetFunc(key any, f func() any) *gvar.Var
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_GetVarOrSetFunc() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.GetVarOrSetFunc("key1", func() interface{} {
-          return "newVal1"
-      }))
-      fmt.Println(tree.GetVarOrSetFunc("key6", func() interface{} {
-          return "val6"
-      }))
+	fmt.Println(tree.GetVarOrSetFunc("key1", func() any {
+		return "newVal1"
+	}))
+	fmt.Println(tree.GetVarOrSetFunc("key6", func() any {
+		return "val6"
+	}))
 
-      // Output:
-      // val1
-      // val6
+	// Output:
+	// val1
+	// val6
 }
 ```
 
 ## `GetVarOrSetFuncLock`
 
-- Description: `GetVarOrSetFuncLock` returns the result of `GetOrSetFuncLock`, the type is `*gvar.Var`.
-
-- Note: The returned `gvar.Var` is not concurrent safe.
+- Description: `GetVarOrSetFuncLock` returns the result of `GetOrSetFuncLock` wrapped in `*gvar.Var`.
+- Note: The returned `*gvar.Var` is not concurrent-safe.
 - Format:
 
 ```go
-GetVarOrSetFuncLock(key interface{}, f func() interface{}) *gvar.Var
+GetVarOrSetFuncLock(key any, f func() any) *gvar.Var
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_GetVarOrSetFuncLock() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.GetVarOrSetFuncLock("key1", func() interface{} {
-          return "newVal1"
-      }))
-      fmt.Println(tree.GetVarOrSetFuncLock("key6", func() interface{} {
-          return "val6"
-      }))
+	fmt.Println(tree.GetVarOrSetFuncLock("key1", func() any {
+		return "newVal1"
+	}))
+	fmt.Println(tree.GetVarOrSetFuncLock("key6", func() any {
+		return "val6"
+	}))
 
-      // Output:
-      // val1
-      // val6
+	// Output:
+	// val1
+	// val6
 }
 ```
 
 ## `SetIfNotExist`
 
-- Description: If `key` does not exist, `SetIfNotExist` sets the key-value pair `key/value` for the map and returns `true`. If `key` exists, it returns `false`, and `value` will be ignored.
-
+- Description: If `key` does not exist, `SetIfNotExist` inserts `key/value` and returns `true`; otherwise returns `false` and ignores the write.
 - Format:
 
 ```go
-SetIfNotExist(key interface{}, value interface{}) bool
+SetIfNotExist(key any, value any) bool
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_SetIfNotExist() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.SetIfNotExist("key1", "newVal1"))
-      fmt.Println(tree.SetIfNotExist("key6", "val6"))
+	fmt.Println(tree.SetIfNotExist("key1", "newVal1"))
+	fmt.Println(tree.SetIfNotExist("key6", "val6"))
 
-      // Output:
-      // false
-      // true
+	// Output:
+	// false
+	// true
 }
 ```
 
 ## `SetIfNotExistFunc`
 
-- Description: If `key` does not exist, `SetIfNotExistFunc` sets the value to the return value of the function `f` and returns `true`. If `key` exists, it returns `false`, and `value` will be ignored.
-
+- Description: If `key` does not exist, `SetIfNotExistFunc` stores the return value of callback `f` under `key` and returns `true`; otherwise returns `false` and ignores the write.
 - Format:
 
 ```go
-SetIfNotExistFunc(key interface{}, f func() interface{}) bool
+SetIfNotExistFunc(key any, f func() any) bool
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_SetIfNotExistFunc() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.SetIfNotExistFunc("key1", func() interface{} {
-          return "newVal1"
-      }))
-      fmt.Println(tree.SetIfNotExistFunc("key6", func() interface{} {
-          return "val6"
-      }))
+	fmt.Println(tree.SetIfNotExistFunc("key1", func() any {
+		return "newVal1"
+	}))
+	fmt.Println(tree.SetIfNotExistFunc("key6", func() any {
+		return "val6"
+	}))
 
-      // Output:
-      // false
-      // true
+	// Output:
+	// false
+	// true
 }
 ```
 
 ## `SetIfNotExistFuncLock`
 
-- Description: If `key` does not exist, `SetIfNotExistFunc` sets the value to the return value of `func c`, then returns `true`. If `key` exists, it returns `false`, and `value` will be ignored.
-
-- The difference between `SetIfNotExistFuncLock` and `SetIfNotExistFunc` is that it executes the function `f` within `mutex.Lock`.
+- Description: If `key` does not exist, `SetIfNotExistFuncLock` stores the return value of callback `f` under `key` and returns `true`; otherwise returns `false` and ignores the write.
+- Note: Unlike `SetIfNotExistFunc`, `SetIfNotExistFuncLock` executes callback `f` while holding the write lock.
 - Format:
 
 ```go
-SetIfNotExistFuncLock(key interface{}, f func() interface{}) bool
+SetIfNotExistFuncLock(key any, f func() any) bool
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_SetIfNotExistFuncLock() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.SetIfNotExistFuncLock("key1", func() interface{} {
-          return "newVal1"
-      }))
-      fmt.Println(tree.SetIfNotExistFuncLock("key6", func() interface{} {
-          return "val6"
-      }))
+	fmt.Println(tree.SetIfNotExistFuncLock("key1", func() any {
+		return "newVal1"
+	}))
+	fmt.Println(tree.SetIfNotExistFuncLock("key6", func() any {
+		return "val6"
+	}))
 
-      // Output:
-      // false
-      // true
+	// Output:
+	// false
+	// true
 }
 ```
 
 ## `Contains`
 
-- Description: `Contains` checks if `key` exists in the `tree`. If `key` exists, it returns `true`; otherwise, it returns `false`.
-
+- Description: `Contains` checks whether `key` exists in the tree. Returns `true` if present, `false` otherwise.
 - Format:
 
 ```go
-Contains(key interface{}) bool
+Contains(key any) bool
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_Contains() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.Contains("key1"))
-      fmt.Println(tree.Contains("key6"))
+	fmt.Println(tree.Contains("key1"))
+	fmt.Println(tree.Contains("key6"))
 
-      // Output:
-      // true
-      // false
+	// Output:
+	// true
+	// false
 }
 ```
 
 ## `Remove`
 
-- Description: Delete the `value` from `tree` according to the given `key` and return this deleted `value`.
-
+- Description: Remove the node for `key` from the tree and return its associated `value` (or `nil` / zero value if not found).
 - Format:
 
 ```go
-Remove(key interface{}) (value interface{})
+Remove(key any) (value any)
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_Remove() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.Remove("key1"))
-      fmt.Println(tree.Remove("key6"))
-      fmt.Println(tree.Map())
+	fmt.Println(tree.Remove("key1"))
+	fmt.Println(tree.Remove("key6"))
+	fmt.Println(tree.Map())
 
-      // Output:
-      // val1
-      // <nil>
-      // map[key0:val0 key2:val2 key3:val3 key4:val4 key5:val5]
+	// Output:
+	// val1
+	// <nil>
+	// map[key0:val0 key2:val2 key3:val3 key4:val4 key5:val5]
 }
 ```
 
 ## `Removes`
 
-- Description: `Removes` deletes `value` of `tree` in batches according to the given `key`.
-
+- Description: `Removes` batch-deletes nodes matching the given `keys` slice from the tree.
 - Format:
 
 ```go
-Removes(keys []interface{})
+Removes(keys []any)
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_Removes() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      removeKeys := make([]interface{}, 2)
-      removeKeys = append(removeKeys, "key1")
-      removeKeys = append(removeKeys, "key6")
+	removeKeys := []any{"key1", "key6"}
+	tree.Removes(removeKeys)
 
-      tree.Removes(removeKeys)
+	fmt.Println(tree.Map())
 
-      fmt.Println(tree.Map())
-
-      // Output:
-      // map[key0:val0 key2:val2 key3:val3 key4:val4 key5:val5]
+	// Output:
+	// map[key0:val0 key2:val2 key3:val3 key4:val4 key5:val5]
 }
 ```
 
-## IsEmpty
+## `IsEmpty`
 
-- Description: `IsEmpty` checks if `tree` is empty. If `tree` is empty, it returns `true`; otherwise, it returns `false`.
-
+- Description: `IsEmpty` checks whether the tree is empty. Returns `true` if empty, `false` otherwise.
 - Format:
 
 ```go
@@ -598,26 +577,25 @@ IsEmpty() bool
 
 ```go
 func ExampleBTree_IsEmpty() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
 
-      fmt.Println(tree.IsEmpty())
+	fmt.Println(tree.IsEmpty())
 
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.IsEmpty())
+	fmt.Println(tree.IsEmpty())
 
-      // Output:
-      // true
-      // false
+	// Output:
+	// true
+	// false
 }
 ```
 
 ## `Size`
 
-- Description: `Size` returns the size of the `tree`.
-
+- Description: `Size` returns the number of nodes in the tree.
 - Format:
 
 ```go
@@ -628,130 +606,125 @@ Size() int
 
 ```go
 func ExampleBTree_Size() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
 
-      fmt.Println(tree.Size())
+	fmt.Println(tree.Size())
 
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.Size())
+	fmt.Println(tree.Size())
 
-      // Output:
-      // 0
-      // 6
+	// Output:
+	// 0
+	// 6
 }
 ```
 
 ## `Keys`
 
-- Description: `Keys` returns all `key`s in ascending order.
-
+- Description: `Keys` returns all keys in ascending order as defined by the comparator.
 - Format:
 
 ```go
-Keys() []interface{}
+Keys() []any
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_Keys() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 6; i > 0; i-- {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 6; i > 0; i-- {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.Keys())
+	fmt.Println(tree.Keys())
 
-      // Output:
-      // [key1 key2 key3 key4 key5 key6]
+	// Output:
+	// [key1 key2 key3 key4 key5 key6]
 }
 ```
 
 ## `Values`
 
-- Description: `Values` returns all `value`s in ascending order of `key`.
-
+- Description: `Values` returns all values ordered by their keys in ascending order.
 - Format:
 
 ```go
-Values() []interface{}
+Values() []any
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_Values() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 6; i > 0; i-- {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 6; i > 0; i-- {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.Values())
+	fmt.Println(tree.Values())
 
-      // Output:
-      // [val1 val2 val3 val4 val5 val6]
+	// Output:
+	// [val1 val2 val3 val4 val5 val6]
 }
 ```
 
 ## `Map`
 
-- Description: `Map` returns all `key/value` pairs in the form of a `map`.
-
+- Description: `Map` returns all key-value pairs in the tree as a Go `map`.
 - Format:
 
 ```go
-Map() map[interface{}]interface{}
+Map() map[any]any
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_Map() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.Map())
+	fmt.Println(tree.Map())
 
-      // Output:
-      // map[key0:val0 key1:val1 key2:val2 key3:val3 key4:val4 key5:val5]
+	// Output:
+	// map[key0:val0 key1:val1 key2:val2 key3:val3 key4:val4 key5:val5]
 }
 ```
 
 ## `MapStrAny`
 
-- Description: `MapStrAny` returns all `key/value` pairs in the form of `map[string]interface{}`.
-
+- Description: `MapStrAny` returns all key-value pairs as `map[string]any` (converting keys to `string`).
 - Format:
 
 ```go
-MapStrAny() map[string]interface{}
+MapStrAny() map[string]any
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_MapStrAny() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set(1000+i, "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorInt)
+	for i := 0; i < 6; i++ {
+		tree.Set(1000+i, "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.MapStrAny())
+	fmt.Println(tree.MapStrAny())
 
-      // Output:
-      // map[1000:val0 1001:val1 1002:val2 1003:val3 1004:val4 1005:val5]
+	// Output:
+	// map[1000:val0 1001:val1 1002:val2 1003:val3 1004:val4 1005:val5]
 }
 ```
 
 ## `Clear`
 
-- Description: `Clear` deletes all data in the `tree`.
-
+- Description: `Clear` removes all nodes from the tree.
 - Format:
 
 ```go
@@ -762,62 +735,60 @@ Clear()
 
 ```go
 func ExampleBTree_Clear() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set(1000+i, "val"+gconv.String(i))
-      }
-      fmt.Println(tree.Size())
+	tree := gtree.NewBTree(3, gutil.ComparatorInt)
+	for i := 0; i < 6; i++ {
+		tree.Set(1000+i, "val"+gconv.String(i))
+	}
+	fmt.Println(tree.Size())
 
-      tree.Clear()
-      fmt.Println(tree.Size())
+	tree.Clear()
+	fmt.Println(tree.Size())
 
-      // Output:
-      // 6
-      // 0
+	// Output:
+	// 6
+	// 0
 }
 ```
 
 ## `Replace`
 
-- Description: `Replace` replaces the `key/value` in the `tree` with data of type `map[interface{}]interface{}`.
-
+- Description: `Replace` clears the tree and populates it with the key-value pairs in `data`.
 - Format:
 
 ```go
-Replace(data map[interface{}]interface{})
+Replace(data map[any]any)
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_Replace() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.Map())
+	fmt.Println(tree.Map())
 
-      data := map[interface{}]interface{}{
-          "newKey0": "newVal0",
-          "newKey1": "newVal1",
-          "newKey2": "newVal2",
-      }
+	data := map[any]any{
+		"newKey0": "newVal0",
+		"newKey1": "newVal1",
+		"newKey2": "newVal2",
+	}
 
-      tree.Replace(data)
+	tree.Replace(data)
 
-      fmt.Println(tree.Map())
+	fmt.Println(tree.Map())
 
-      // Output:
-      // map[key0:val0 key1:val1 key2:val2 key3:val3 key4:val4 key5:val5]
-      // map[newKey0:newVal0 newKey1:newVal1 newKey2:newVal2]
+	// Output:
+	// map[key0:val0 key1:val1 key2:val2 key3:val3 key4:val4 key5:val5]
+	// map[newKey0:newVal0 newKey1:newVal1 newKey2:newVal2]
 }
 ```
 
 ## `Height`
 
-- Description: `Height` returns the height of the `tree`.
-
+- Description: `Height` returns the height of `BTree` / `BKVTree` (available on B-Trees only).
 - Format:
 
 ```go
@@ -828,21 +799,20 @@ Height() int
 
 ```go
 func ExampleBTree_Height() {
-      tree := gtree.NewBTree(3, gutil.ComparatorInt)
-      for i := 0; i < 100; i++ {
-          tree.Set(i, i)
-      }
-      fmt.Println(tree.Height())
+	tree := gtree.NewBTree(3, gutil.ComparatorInt)
+	for i := 0; i < 100; i++ {
+		tree.Set(i, i)
+	}
+	fmt.Println(tree.Height())
 
-      // Output:
-      // 6
+	// Output:
+	// 6
 }
 ```
 
 ## `Left`
 
-- Description: `Left` returns the leftmost (smallest) `node` of type `*BTreeEntry`, or `nil` if the `tree` is empty.
-
+- Description: `Left` returns the leftmost (minimum-key) node (`*BTreeEntry` for `BTree`, `*RedBlackTreeNode` for `RedBlackTree`, `*AVLTreeNode` for `AVLTree`), or `nil` if the tree is empty (read-only peek; does not remove the node).
 - Format:
 
 ```go
@@ -853,25 +823,24 @@ Left() *BTreeEntry
 
 ```go
 func ExampleBTree_Left() {
-      tree := gtree.NewBTree(3, gutil.ComparatorInt)
-      for i := 1; i < 100; i++ {
-          tree.Set(i, i)
-      }
-      fmt.Println(tree.Left().Key, tree.Left().Value)
+	tree := gtree.NewBTree(3, gutil.ComparatorInt)
+	for i := 1; i < 100; i++ {
+		tree.Set(i, i)
+	}
+	fmt.Println(tree.Left().Key, tree.Left().Value)
 
-      emptyTree := gtree.NewBTree(3, gutil.ComparatorInt)
-      fmt.Println(emptyTree.Left())
+	emptyTree := gtree.NewBTree(3, gutil.ComparatorInt)
+	fmt.Println(emptyTree.Left())
 
-      // Output:
-      // 1 1
-      // <nil>
+	// Output:
+	// 1 1
+	// <nil>
 }
 ```
 
 ## `Right`
 
-- Description: `Right` returns the rightmost (largest) `node` of type `*BTreeEntry`, or `nil` if the `tree` is empty.
-
+- Description: `Right` returns the rightmost (maximum-key) node (`*BTreeEntry` for `BTree`, `*RedBlackTreeNode` for `RedBlackTree`, `*AVLTreeNode` for `AVLTree`), or `nil` if the tree is empty (read-only peek; does not remove the node).
 - Format:
 
 ```go
@@ -882,25 +851,24 @@ Right() *BTreeEntry
 
 ```go
 func ExampleBTree_Right() {
-      tree := gtree.NewBTree(3, gutil.ComparatorInt)
-      for i := 1; i < 100; i++ {
-          tree.Set(i, i)
-      }
-      fmt.Println(tree.Right().Key, tree.Right().Value)
+	tree := gtree.NewBTree(3, gutil.ComparatorInt)
+	for i := 1; i < 100; i++ {
+		tree.Set(i, i)
+	}
+	fmt.Println(tree.Right().Key, tree.Right().Value)
 
-      emptyTree := gtree.NewBTree(3, gutil.ComparatorInt)
-      fmt.Println(emptyTree.Left())
+	emptyTree := gtree.NewBTree(3, gutil.ComparatorInt)
+	fmt.Println(emptyTree.Right())
 
-      // Output:
-      // 99 99
-      // <nil>
+	// Output:
+	// 99 99
+	// <nil>
 }
 ```
 
 ## `String`
 
-- Description: `String` returns a display (for debugging) of the `node` in the `tree`.
-
+- Description: `String` returns a formatted string representation of the tree structure (useful for debugging).
 - Format:
 
 ```go
@@ -911,55 +879,53 @@ String() string
 
 ```go
 func ExampleBTree_String() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.String())
+	fmt.Println(tree.String())
 
-      // Output:
-      // key0
-      // key1
-      //     key2
-      // key3
-      //     key4
-      //     key5
+	// Output:
+	// key0
+	// key1
+	//     key2
+	// key3
+	//     key4
+	//     key5
 }
 ```
 
 ## `Search`
 
-- Description: `Search` searches the `tree` using the parameter `key`. If the `key` is found, it returns its corresponding key-value and returns the parameter `found` as `true`, otherwise `false`.
-
+- Description: `Search` looks up `key` in the tree. If found, returns its value and `found = true`; otherwise returns the zero value and `false`.
 - Format:
 
 ```go
-Search(key interface{}) (value interface{}, found bool)
+Search(key any) (value any, found bool)
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_Search() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      fmt.Println(tree.Search("key0"))
-      fmt.Println(tree.Search("key6"))
+	fmt.Println(tree.Search("key0"))
+	fmt.Println(tree.Search("key6"))
 
-      // Output:
-      // val0 true
-      // <nil> false
+	// Output:
+	// val0 true
+	// <nil> false
 }
 ```
 
 ## `Print`
 
-- Description: `Print` prints the `tree` to standard output.
-
+- Description: `Print` writes the formatted tree structure to standard output.
 - Format:
 
 ```go
@@ -970,280 +936,277 @@ Print()
 
 ```go
 func ExampleBTree_Print() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      tree.Print()
+	tree.Print()
 
-      // Output:
-      // key0
-      // key1
-      //     key2
-      // key3
-      //     key4
-      //     key5
+	// Output:
+	// key0
+	// key1
+	//     key2
+	// key3
+	//     key4
+	//     key5
 }
 ```
 
 ## `Iterator`
 
-- Description: `Iterator` is equivalent to `IteratorAsc`.
-
+- Description: `Iterator` is an alias for `IteratorAsc`, iterating read-only in ascending key order. Returning `true` continues iteration; returning `false` stops immediately.
 - Format:
 
 ```go
-Iterator(f func(key, value interface{}) bool)
+Iterator(f func(key, value any) bool)
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_Iterator() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 10; i++ {
-          tree.Set(i, 10-i)
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorInt)
+	for i := 0; i < 10; i++ {
+		tree.Set(i, 10-i)
+	}
 
-      var totalKey, totalValue int
-      tree.Iterator(func(key, value interface{}) bool {
-          totalKey += key.(int)
-          totalValue += value.(int)
+	var totalKey, totalValue int
+	tree.Iterator(func(key, value any) bool {
+		totalKey += key.(int)
+		totalValue += value.(int)
 
-          return totalValue < 20
-      })
+		return totalValue < 20
+	})
 
-      fmt.Println("totalKey:", totalKey)
-      fmt.Println("totalValue:", totalValue)
+	fmt.Println("totalKey:", totalKey)
+	fmt.Println("totalValue:", totalValue)
 
-      // Output:
-      // totalKey: 3
-      // totalValue: 27
+	// Output:
+	// totalKey: 3
+	// totalValue: 27
 }
 ```
 
 ## `IteratorFrom`
 
-- Description: `IteratorFrom` is equivalent to `IteratorAscFrom`.
-
+- Description: `IteratorFrom` is an alias for `IteratorAscFrom`.
 - Format:
 
 ```go
-IteratorFrom(key interface{}, match bool, f func(key, value interface{}) bool)
+IteratorFrom(key any, match bool, f func(key, value any) bool)
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_IteratorFrom() {
-      m := make(map[interface{}]interface{})
-      for i := 1; i <= 5; i++ {
-          m[i] = i * 10
-      }
-      tree := gtree.NewBTreeFrom(3, gutil.ComparatorInt, m)
+	m := make(map[any]any)
+	for i := 1; i <= 5; i++ {
+		m[i] = i * 10
+	}
+	tree := gtree.NewBTreeFrom(3, gutil.ComparatorInt, m)
 
-      tree.IteratorFrom(1, true, func(key, value interface{}) bool {
-          fmt.Println("key:", key, ", value:", value)
-          return true
-      })
+	tree.IteratorFrom(1, true, func(key, value any) bool {
+		fmt.Println("key:", key, ", value:", value)
+		return true
+	})
 
-      // Output:
-      // key: 1 , value: 10
-      // key: 2 , value: 20
-      // key: 3 , value: 30
-      // key: 4 , value: 40
-      // key: 5 , value: 50
+	// Output:
+	// key: 1 , value: 10
+	// key: 2 , value: 20
+	// key: 3 , value: 30
+	// key: 4 , value: 40
+	// key: 5 , value: 50
 }
 ```
 
 ## `IteratorAsc`
 
-- Description: `IteratorAsc` iterates over the `tree` in ascending order using a custom callback function `f` in read-only mode. If `f` returns `true`, it continues iterating; if it returns `false`, it stops.
-
+- Description: `IteratorAsc` iterates over the tree read-only in ascending key order using callback `f`. Returning `true` continues iteration; returning `false` stops immediately.
 - Format:
 
 ```go
-IteratorAsc(f func(key, value interface{}) bool)
+IteratorAsc(f func(key, value any) bool)
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_IteratorAsc() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 10; i++ {
-          tree.Set(i, 10-i)
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorInt)
+	for i := 0; i < 10; i++ {
+		tree.Set(i, 10-i)
+	}
 
-      tree.IteratorAsc(func(key, value interface{}) bool {
-          fmt.Println("key:", key, ", value:", value)
-          return true
-      })
+	tree.IteratorAsc(func(key, value any) bool {
+		fmt.Println("key:", key, ", value:", value)
+		return true
+	})
 
-      // Output:
-      // key: 0 , value: 10
-      // key: 1 , value: 9
-      // key: 2 , value: 8
-      // key: 3 , value: 7
-      // key: 4 , value: 6
-      // key: 5 , value: 5
-      // key: 6 , value: 4
-      // key: 7 , value: 3
-      // key: 8 , value: 2
-      // key: 9 , value: 1
+	// Output:
+	// key: 0 , value: 10
+	// key: 1 , value: 9
+	// key: 2 , value: 8
+	// key: 3 , value: 7
+	// key: 4 , value: 6
+	// key: 5 , value: 5
+	// key: 6 , value: 4
+	// key: 7 , value: 3
+	// key: 8 , value: 2
+	// key: 9 , value: 1
 }
 ```
 
 ## `IteratorAscFrom`
 
-- Description: `IteratorAscFrom` iterates over the `tree` in ascending order using a custom callback function `f` in read-only mode. The parameter `key` specifies from which `key` to start iterating. When `match` is `true`, iteration starts from the complete match of `key`; otherwise, iteration uses index searching. If `f` returns `true`, it continues iterating; if it returns `false`, it stops.
-
+- Description: `IteratorAscFrom` iterates over the tree read-only in ascending order starting from `key`.
+  - When `match` is `true`, iteration starts only if `key` matches an existing key exactly. When `match` is `false`, `key` is treated as an `int` slice index into the sorted `Keys()` slice.
+  - Returning `true` from `f` continues iteration; returning `false` stops immediately.
 - Format:
 
 ```go
-IteratorAscFrom(key interface{}, match bool, f func(key, value interface{}) bool)
+IteratorAscFrom(key any, match bool, f func(key, value any) bool)
 ```
+
+:::note Version Fix (`v2.10.5+`)
+As of `v2.10.5` (`#4966`), `IteratorFrom`, `IteratorAscFrom`, and `IteratorDescFrom` across all three tree types (`RedBlack*`, `AVL*`, `B*`) read values using the unlocked internal `doGet` and properly honor `false` returns from `f`, fixing both concurrent-safe lock-reentry deadlocks and ignored early-stop signals.
+:::
 
 - Example:
 
 ```go
 func ExampleBTree_IteratorAscFrom_Normal() {
-      m := make(map[interface{}]interface{})
-      for i := 1; i <= 5; i++ {
-          m[i] = i * 10
-      }
-      tree := gtree.NewBTreeFrom(3, gutil.ComparatorInt, m)
+	m := make(map[any]any)
+	for i := 1; i <= 5; i++ {
+		m[i] = i * 10
+	}
+	tree := gtree.NewBTreeFrom(3, gutil.ComparatorInt, m, true)
 
-      tree.IteratorAscFrom(1, true, func(key, value interface{}) bool {
-          fmt.Println("key:", key, ", value:", value)
-          return true
-      })
+	// Start at key=2 and stop immediately after visiting key=4
+	tree.IteratorAscFrom(2, true, func(key, value any) bool {
+		fmt.Println("key:", key, ", value:", value)
+		return key.(int) < 4
+	})
 
-      // Output:
-      // key: 1 , value: 10
-      // key: 2 , value: 20
-      // key: 3 , value: 30
-      // key: 4 , value: 40
-      // key: 5 , value: 50
+	// Output:
+	// key: 2 , value: 20
+	// key: 3 , value: 30
+	// key: 4 , value: 40
 }
 ```
 
 ```go
 func ExampleBTree_IteratorAscFrom_NoExistKey() {
-      m := make(map[interface{}]interface{})
-      for i := 1; i <= 5; i++ {
-          m[i] = i * 10
-      }
-      tree := gtree.NewBTreeFrom(3, gutil.ComparatorInt, m)
+	m := make(map[any]any)
+	for i := 1; i <= 5; i++ {
+		m[i] = i * 10
+	}
+	tree := gtree.NewBTreeFrom(3, gutil.ComparatorInt, m)
 
-      tree.IteratorAscFrom(0, true, func(key, value interface{}) bool {
-          fmt.Println("key:", key, ", value:", value)
-          return true
-      })
+	tree.IteratorAscFrom(0, true, func(key, value any) bool {
+		fmt.Println("key:", key, ", value:", value)
+		return true
+	})
 
-      // Output:
+	// Output:
 }
 ```
 
 ```go
 func ExampleBTree_IteratorAscFrom_NoExistKeyAndMatchFalse() {
-      m := make(map[interface{}]interface{})
-      for i := 1; i <= 5; i++ {
-          m[i] = i * 10
-      }
-      tree := gtree.NewBTreeFrom(3, gutil.ComparatorInt, m)
+	m := make(map[any]any)
+	for i := 1; i <= 5; i++ {
+		m[i] = i * 10
+	}
+	tree := gtree.NewBTreeFrom(3, gutil.ComparatorInt, m)
 
-      tree.IteratorAscFrom(0, false, func(key, value interface{}) bool {
-          fmt.Println("key:", key, ", value:", value)
-          return true
-      })
+	// With match=false, start at index 0 of the ascending keys slice
+	tree.IteratorAscFrom(0, false, func(key, value any) bool {
+		fmt.Println("key:", key, ", value:", value)
+		return true
+	})
 
-      // Output:
-      // key: 1 , value: 10
-      // key: 2 , value: 20
-      // key: 3 , value: 30
-      // key: 4 , value: 40
-      // key: 5 , value: 50
+	// Output:
+	// key: 1 , value: 10
+	// key: 2 , value: 20
+	// key: 3 , value: 30
+	// key: 4 , value: 40
+	// key: 5 , value: 50
 }
 ```
 
 ## `IteratorDesc`
 
-- Description: `IteratorDesc` iterates over the `tree` in descending order using a custom callback function `f` in read-only mode. If `f` returns `true`, it continues iterating; if it returns `false`, it stops.
-
+- Description: `IteratorDesc` iterates over the tree read-only in descending key order using callback `f`. Returning `true` continues iteration; returning `false` stops immediately.
 - Format:
 
 ```go
-IteratorDesc(f func(key, value interface{}) bool)
+IteratorDesc(f func(key, value any) bool)
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_IteratorDesc() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 10; i++ {
-          tree.Set(i, 10-i)
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorInt)
+	for i := 0; i < 10; i++ {
+		tree.Set(i, 10-i)
+	}
 
-      tree.IteratorDesc(func(key, value interface{}) bool {
-          fmt.Println("key:", key, ", value:", value)
-          return true
-      })
+	tree.IteratorDesc(func(key, value any) bool {
+		fmt.Println("key:", key, ", value:", value)
+		return true
+	})
 
-      // Output:
-      // key: 9 , value: 1
-      // key: 8 , value: 2
-      // key: 7 , value: 3
-      // key: 6 , value: 4
-      // key: 5 , value: 5
-      // key: 4 , value: 6
-      // key: 3 , value: 7
-      // key: 2 , value: 8
-      // key: 1 , value: 9
-      // key: 0 , value: 10
+	// Output:
+	// key: 9 , value: 1
+	// key: 8 , value: 2
+	// key: 7 , value: 3
+	// key: 6 , value: 4
+	// key: 5 , value: 5
+	// key: 4 , value: 6
+	// key: 3 , value: 7
+	// key: 2 , value: 8
+	// key: 1 , value: 9
+	// key: 0 , value: 10
 }
 ```
 
 ## `IteratorDescFrom`
 
-- Description: `IteratorDescFrom` iterates over the `tree` in descending order using a custom callback function `f` in read-only mode. The parameter `key` specifies from which `key` to start iterating. When `match` is `true`, iteration starts from the complete match of `key`; otherwise, iteration uses index searching. If `f` returns `true`, it continues iterating; if it returns `false`, it stops.
-
+- Description: `IteratorDescFrom` iterates over the tree read-only in descending order starting from `key`. The semantics of `key` and `match` match `IteratorAscFrom`; returning `false` from `f` stops iteration immediately (deadlock and early-stop fixes landed in `v2.10.5+`).
 - Format:
 
 ```go
-IteratorDescFrom(key interface{}, match bool, f func(key, value interface{}) bool)
+IteratorDescFrom(key any, match bool, f func(key, value any) bool)
 ```
 
 - Example:
 
 ```go
 func ExampleBTree_IteratorDescFrom() {
-      m := make(map[interface{}]interface{})
-      for i := 1; i <= 5; i++ {
-          m[i] = i * 10
-      }
-      tree := gtree.NewBTreeFrom(3, gutil.ComparatorInt, m)
+	m := make(map[any]any)
+	for i := 1; i <= 5; i++ {
+		m[i] = i * 10
+	}
+	tree := gtree.NewBTreeFrom(3, gutil.ComparatorInt, m, true)
 
-      tree.IteratorDescFrom(5, true, func(key, value interface{}) bool {
-          fmt.Println("key:", key, ", value:", value)
-          return true
-      })
+	tree.IteratorDescFrom(5, true, func(key, value any) bool {
+		fmt.Println("key:", key, ", value:", value)
+		return key.(int) > 3
+	})
 
-      // Output:
-      // key: 5 , value: 50
-      // key: 4 , value: 40
-      // key: 3 , value: 30
-      // key: 2 , value: 20
-      // key: 1 , value: 10
+	// Output:
+	// key: 5 , value: 50
+	// key: 4 , value: 40
+	// key: 3 , value: 30
 }
 ```
 
-## `MarshalJson`
+## `MarshalJSON`
 
-- Description: `MarshalJSON` implements the `json.Marshal` interface.
-
+- Description: `MarshalJSON` implements the standard library `json.Marshaler` interface so the tree serializes directly as a JSON object via `json.Marshal`.
 - Format:
 
 ```go
@@ -1254,17 +1217,332 @@ MarshalJSON() ([]byte, error)
 
 ```go
 func ExampleBTree_MarshalJSON() {
-      tree := gtree.NewBTree(3, gutil.ComparatorString)
-      for i := 0; i < 6; i++ {
-          tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
-      }
+	tree := gtree.NewBTree(3, gutil.ComparatorString)
+	for i := 0; i < 6; i++ {
+		tree.Set("key"+gconv.String(i), "val"+gconv.String(i))
+	}
 
-      bytes, err := json.Marshal(tree)
-      if err == nil {
-          fmt.Println(gconv.String(bytes))
-      }
+	bytes, err := json.Marshal(tree)
+	if err == nil {
+		fmt.Println(gconv.String(bytes))
+	}
 
-      // Output:
-      // {"key0":"val0","key1":"val1","key2":"val2","key3":"val3","key4":"val4","key5":"val5"}
+	// Output:
+	// {"key0":"val0","key1":"val1","key2":"val2","key3":"val3","key4":"val4","key5":"val5"}
 }
 ```
+
+---
+
+## Red-Black Tree & AVL Tree Specific Methods
+
+In addition to the common methods above, `RedBlackTree`/`RedBlackKVTree` and `AVLTree`/`AVLKVTree` provide the following specialized methods:
+
+### `PopLeft` (`RedBlackTree` / `RedBlackKVTree`, `v2.10.3+`)
+
+- Description: **Atomically** removes and returns the minimum-key node under a write lock (`nil` if empty) in `O(log N)` time. Eliminates the concurrency race window between calling `Left()` and `Remove()`.
+- Format:
+
+```go
+// RedBlackKVTree[K comparable, V any]
+PopLeft() *RedBlackKVTreeNode[K, V]
+
+// RedBlackTree
+PopLeft() *RedBlackTreeNode
+```
+
+- Example:
+
+```go
+func ExampleRedBlackKVTree_PopLeft() {
+	tree := gtree.NewRedBlackKVTree[int, string](gutil.ComparatorT[int], true)
+	tree.Set(3, "c")
+	tree.Set(1, "a")
+	tree.Set(2, "b")
+
+	node := tree.PopLeft()
+	fmt.Println(node.Key, node.Value)
+	fmt.Println(tree.Keys())
+
+	// Output:
+	// 1 a
+	// [2 3]
+}
+```
+
+### `PopRight` (`RedBlackTree` / `RedBlackKVTree`, `v2.10.3+`)
+
+- Description: **Atomically** removes and returns the maximum-key node under a write lock (`nil` if empty) in `O(log N)` time.
+- Format:
+
+```go
+// RedBlackKVTree[K comparable, V any]
+PopRight() *RedBlackKVTreeNode[K, V]
+
+// RedBlackTree
+PopRight() *RedBlackTreeNode
+```
+
+- Example:
+
+```go
+func ExampleRedBlackKVTree_PopRight() {
+	tree := gtree.NewRedBlackKVTree[int, string](gutil.ComparatorT[int], true)
+	tree.Set(3, "c")
+	tree.Set(1, "a")
+	tree.Set(2, "b")
+
+	node := tree.PopRight()
+	fmt.Println(node.Key, node.Value)
+	fmt.Println(tree.Keys())
+
+	// Output:
+	// 3 c
+	// [1 2]
+}
+```
+
+### `Floor` (`RedBlackTree` / `RedBlackKVTree` / `AVLTree` / `AVLKVTree`)
+
+- Description: Find the largest node whose key is **less than or equal to** `key`. Returns `(node, true)` if found, or `(nil, false)` if the tree is empty or all keys are greater than `key`.
+- Format:
+
+```go
+// RedBlackKVTree[K comparable, V any]
+Floor(key K) (floor *RedBlackKVTreeNode[K, V], found bool)
+
+// AVLKVTree[K comparable, V any]
+Floor(key K) (floor *AVLKVTreeNode[K, V], found bool)
+```
+
+- Example:
+
+```go
+func ExampleRedBlackKVTree_Floor() {
+	tree := gtree.NewRedBlackKVTree[int, int](gutil.ComparatorT[int])
+	for _, k := range []int{10, 20, 30} {
+		tree.Set(k, k*10)
+	}
+	if node, found := tree.Floor(25); found {
+		fmt.Println("Floor 25:", node.Key, node.Value)
+	}
+	if _, found := tree.Floor(5); !found {
+		fmt.Println("Floor 5: not found")
+	}
+
+	// Output:
+	// Floor 25: 20 200
+	// Floor 5: not found
+}
+```
+
+### `Ceiling` (`RedBlackTree` / `RedBlackKVTree` / `AVLTree` / `AVLKVTree`)
+
+- Description: Find the smallest node whose key is **greater than or equal to** `key`. Returns `(node, true)` if found, or `(nil, false)` if the tree is empty or all keys are smaller than `key`.
+- Format:
+
+```go
+// RedBlackKVTree[K comparable, V any]
+Ceiling(key K) (ceiling *RedBlackKVTreeNode[K, V], found bool)
+
+// AVLKVTree[K comparable, V any]
+Ceiling(key K) (ceiling *AVLKVTreeNode[K, V], found bool)
+```
+
+- Example:
+
+```go
+func ExampleRedBlackKVTree_Ceiling() {
+	tree := gtree.NewRedBlackKVTree[int, int](gutil.ComparatorT[int])
+	for _, k := range []int{10, 20, 30} {
+		tree.Set(k, k*10)
+	}
+	if node, found := tree.Ceiling(25); found {
+		fmt.Println("Ceiling 25:", node.Key, node.Value)
+	}
+	if _, found := tree.Ceiling(35); !found {
+		fmt.Println("Ceiling 35: not found")
+	}
+
+	// Output:
+	// Ceiling 25: 30 300
+	// Ceiling 35: not found
+}
+```
+
+### `Flip` (`RedBlackTree` / `RedBlackKVTree` / `AVLTree` / `AVLKVTree`)
+
+- Description: Swap all keys and values in the tree (`key -> value` becomes `value -> key`). An optional `comparator` can be passed for the new keys; on generic trees, keys and values must be convertible to each other's types (typically identical types).
+- Format:
+
+```go
+// RedBlackKVTree[K comparable, V any] / AVLKVTree[K comparable, V any]
+Flip(comparator ...func(v1, v2 K) int)
+
+// RedBlackTree / AVLTree
+Flip(comparator ...func(v1, v2 any) int)
+```
+
+- Example:
+
+```go
+func ExampleRedBlackKVTree_Flip() {
+	tree := gtree.NewRedBlackKVTree[int, int](gutil.ComparatorT[int])
+	for i := 1; i <= 3; i++ {
+		tree.Set(i, i*10)
+	}
+	tree.Flip()
+	fmt.Println(tree.Map())
+
+	// Output:
+	// map[10:1 20:2 30:3]
+}
+```
+
+### `SetComparator` (`RedBlackTree` / `RedBlackKVTree`)
+
+- Description: Set or update the comparator of a red-black tree. Initializes the underlying tree if needed and re-indexes any existing entries (available on red-black trees only).
+- Format:
+
+```go
+// RedBlackKVTree[K comparable, V any]
+SetComparator(comparator func(a, b K) int)
+
+// RedBlackTree
+SetComparator(comparator func(a, b any) int)
+```
+
+- Example:
+
+```go
+func ExampleRedBlackTree_SetComparator() {
+	var tree gtree.RedBlackTree
+	tree.SetComparator(gutil.ComparatorString)
+	tree.Set("k2", "v2")
+	tree.Set("k1", "v1")
+	fmt.Println(tree.Keys())
+
+	// Output:
+	// [k1 k2]
+}
+```
+
+### `UnmarshalJSON` (`RedBlackTree` / `RedBlackKVTree`)
+
+- Description: Implement the standard library `json.Unmarshaler` interface to unmarshal JSON objects into a red-black tree. If no comparator has been set yet, defaults to `gutil.ComparatorTStr`.
+- Format:
+
+```go
+UnmarshalJSON(b []byte) (err error)
+```
+
+- Example:
+
+```go
+func ExampleRedBlackKVTree_UnmarshalJSON() {
+	tree := gtree.NewRedBlackKVTree[string, string](gutil.ComparatorT[string])
+	_ = json.Unmarshal([]byte(`{"k1":"v1","k2":"v2"}`), tree)
+	fmt.Println(tree.Map())
+
+	// Output:
+	// map[k1:v1 k2:v2]
+}
+```
+
+### `UnmarshalValue` (`RedBlackTree` / `RedBlackKVTree`)
+
+- Description: Implement the `gconv` unmarshaling interface to populate a red-black tree from a struct, map, or JSON payload (defaults to `gutil.ComparatorTStr` if uninitialized).
+- Format:
+
+```go
+UnmarshalValue(value any) (err error)
+```
+
+- Example:
+
+```go
+func ExampleRedBlackTree_UnmarshalValue() {
+	tree := gtree.NewRedBlackTree(gutil.ComparatorString)
+	type User struct {
+		Uid  int
+		Name string
+	}
+	if err := gconv.Scan(User{Uid: 1, Name: "john"}, tree); err == nil {
+		fmt.Println(tree.Map())
+	}
+
+	// Output:
+	// map[Name:john Uid:1]
+}
+```
+
+---
+
+## Generic Tree Constructors, Node Types & `NilChecker` (`v2.10+`)
+
+### Generic Tree & Node Types
+
+```go
+// Red-Black Tree
+type RedBlackKVTree[K comparable, V any] struct { ... }
+type RedBlackKVTreeNode[K comparable, V any] struct {
+	Key   K
+	Value V
+}
+
+// AVL Tree
+type AVLKVTree[K comparable, V any] struct { ... }
+type AVLKVTreeNode[K comparable, V any] struct {
+	Key   K
+	Value V
+}
+
+// B-Tree
+type BKVTree[K comparable, V any] struct { ... }
+type BKVTreeEntry[K comparable, V any] struct {
+	Key   K
+	Value V
+}
+```
+
+### Generic Constructors & In-Place Initializers
+
+```go
+// 1. RedBlackKVTree constructors & initializers
+func NewRedBlackKVTree[K comparable, V any](comparator func(v1, v2 K) int, safe ...bool) *RedBlackKVTree[K, V]
+func NewRedBlackKVTreeFrom[K comparable, V any](comparator func(v1, v2 K) int, data map[K]V, safe ...bool) *RedBlackKVTree[K, V]
+func NewRedBlackKVTreeWithChecker[K comparable, V any](comparator func(v1, v2 K) int, checker NilChecker[V], safe ...bool) *RedBlackKVTree[K, V]
+func NewRedBlackKVTreeWithCheckerFrom[K comparable, V any](comparator func(v1, v2 K) int, data map[K]V, checker NilChecker[V], safe ...bool) *RedBlackKVTree[K, V]
+func RedBlackKVTreeInit[K comparable, V any](tree *RedBlackKVTree[K, V], comparator func(v1, v2 K) int, safe ...bool)
+func RedBlackKVTreeInitFrom[K comparable, V any](tree *RedBlackKVTree[K, V], comparator func(v1, v2 K) int, data map[K]V, safe ...bool)
+
+// 2. AVLKVTree constructors
+func NewAVLKVTree[K comparable, V any](comparator func(v1, v2 K) int, safe ...bool) *AVLKVTree[K, V]
+func NewAVLKVTreeFrom[K comparable, V any](comparator func(v1, v2 K) int, data map[K]V, safe ...bool) *AVLKVTree[K, V]
+func NewAVLKVTreeWithChecker[K comparable, V any](comparator func(v1, v2 K) int, checker NilChecker[V], safe ...bool) *AVLKVTree[K, V]
+func NewAVLKVTreeWithCheckerFrom[K comparable, V any](comparator func(v1, v2 K) int, data map[K]V, checker NilChecker[V], safe ...bool) *AVLKVTree[K, V]
+
+// 3. BKVTree constructors (order m must be >= 3)
+func NewBKVTree[K comparable, V any](m int, comparator func(v1, v2 K) int, safe ...bool) *BKVTree[K, V]
+func NewBKVTreeFrom[K comparable, V any](m int, comparator func(v1, v2 K) int, data map[K]V, safe ...bool) *BKVTree[K, V]
+func NewBKVTreeWithChecker[K comparable, V any](m int, comparator func(v1, v2 K) int, checker NilChecker[V], safe ...bool) *BKVTree[K, V]
+func NewBKVTreeWithCheckerFrom[K comparable, V any](m int, comparator func(v1, v2 K) int, data map[K]V, checker NilChecker[V], safe ...bool) *BKVTree[K, V]
+```
+
+### `NilChecker` and `SetNilChecker`
+
+- Type definition and method signatures:
+
+```go
+type NilChecker[V any] func(V) bool
+
+// Available on RedBlackKVTree, AVLKVTree, and BKVTree:
+func (tree *RedBlackKVTree[K, V]) SetNilChecker(nilChecker NilChecker[V])
+func (tree *AVLKVTree[K, V]) SetNilChecker(nilChecker NilChecker[V])
+func (tree *BKVTree[K, V]) SetNilChecker(nilChecker NilChecker[V])
+```
+
+- Description:
+  - When no `NilChecker` is configured (or after resetting with `SetNilChecker(nil)`), generic trees fall back to `empty.IsNil` to automatically catch `typed nil` values. Supplying a typed `NilChecker` eliminates reflection overhead and supports domain-level invalid-value filtering.
+  - Across all `gtree` generic trees, every write entry point (`New*WithCheckerFrom`, `Set`, `Sets`, `Replace`, `GetOrSet*`, `SetIfNotExist*`) delegates to internal `doSet` and triggers `NilChecker`; values judged empty are silently ignored.
+  - For complete trigger boundaries and cross-container comparisons, see [Generic Containers - NilChecker & typed nil](https://goframe.org/docs/components/container-generic-nil-checker).

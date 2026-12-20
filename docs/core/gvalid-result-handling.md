@@ -7,89 +7,89 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Data Validation"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Using the GoFrame framework for data validation, this document describes the implementation and usage of the gvalid.Error interface. It details methods for obtaining validation error messages, including the impact of sequential and non-sequential validation. Additionally, examples show how to retrieve the first error message from validation errors, providing practical guidance for developers."
-keywords: ["GoFrame framework", "Data Validation", "Validation Results", "Error Interface", "gvalid.Error", "GoFrame v2", "Validation Methods", "Error Messages", "gerror.Current", "Sequential Validation"]
+updated: "2026-12-18"
+description: "A detailed guide to validation result handling in GoFrame gvalid, covering every method of the gvalid.Error interface (Code, Current, Error, FirstItem, FirstRule, FirstError, Items, Map, Maps, String, Strings). Clarifies Code() behavior between normal validation failures (gcode.CodeValidationFailed) and internal validator errors (gcode.CodeInternalError), and demonstrates retrieving the first validation error with gerror.Current."
+keywords: ["GoFrame", "GoFrame framework", "gvalid", "data validation", "validation result", "Error interface", "gvalid.Error", "CodeValidationFailed", "CodeInternalError", "FirstError", "FirstItem", "FirstRule", "gerror.Current", "sequential validation", "error messages"]
 ---
 
 # Data Validation - Result
 
 ## Introduction
 
-The validation result is an `error` object, internally implemented using the `gvalid.Error` object. When data rule validation succeeds, the validation method returns `nil`. When data rule validation fails, the returned object is a structured hierarchical `map` containing multiple fields and their rules along with the corresponding error messages, allowing the receiver to accurately pinpoint the error rules. The related data structure and methods are as follows: [https://pkg.go.dev/github.com/gogf/gf/v2/util/gvalid](https://pkg.go.dev/github.com/gogf/gf/v2/util/gvalid)
+The validation result is an `error` object implemented by the `gvalid.Error` interface. When validation succeeds, `Run` returns `nil`; when validation fails, the returned object wraps a structured hierarchical `map` recording the failed fields, rule names, and corresponding errors so callers can pinpoint each failure accurately. The interface is defined as follows: [https://pkg.go.dev/github.com/gogf/gf/v2/util/gvalid](https://pkg.go.dev/github.com/gogf/gf/v2/util/gvalid)
 
 ```go
 type Error interface {
-    Code() gcode.Code
-    Current() error
-    Error() string
-    FirstItem() (key string, messages map[string]error)
-    FirstRule() (rule string, err error)
-    FirstError() (err error)
-    Items() (items []map[string]map[string]error)
-    Map() map[string]error
-    Maps() map[string]map[string]error
-    String() string
-    Strings() (errs []string)
+	Code() gcode.Code
+	Current() error
+	Error() string
+	FirstItem() (key string, messages map[string]error)
+	FirstRule() (rule string, err error)
+	FirstError() (err error)
+	Items() (items []map[string]map[string]error)
+	Map() map[string]error
+	Maps() map[string]map[string]error
+	String() string
+	Strings() (errs []string)
 }
 ```
 
-This data structure can be understood in conjunction with subsequent examples. We can obtain the raw error message data structure `map` through the `Maps()` method. However, in most cases, specific error messages can be conveniently obtained through other methods of the `Error` interface.
-:::tip
-In most cases, we are not concerned with the specific failed validation rules and can use the `Error/String` method to directly return all error messages. The order of results when obtaining error messages may vary depending on whether the validation rule is sequential.
-:::
-**Brief Description:**
+You can retrieve the raw structured error map via `Maps()`, or use the convenience methods on `Error` to extract specific messages directly.
 
-The value of the validation result can be obtained through multiple validation result methods. To provide developers with a comprehensive understanding, the following details are provided:
+:::tip
+In most cases where you do not need individual rule details, call `Error()` / `String()` to get all messages, or `FirstError()` / `Current()` to get the first error. Note that result ordering depends on whether sequential validation is used.
+:::
+
+**Method Reference:**
 
 | Method | Description |
 | --- | --- |
-| `Code` | Common method. Implements the `gerror` `Code` interface, in which this method consistently returns the error code `gcode.CodeValidationFailed` within the validation component. |
-| `Error` | Common method. Implements the standard library `error.Error` interface to obtain a string composed of all validation errors. Its internal logic is the same as the `String` method. |
-| `Current` | Common method. Implements the `gerror` `Current` interface for obtaining the first error object among validation errors. |
-| `Items` | In sequential validation, returns an array of validation errors in the order of validation rules; this order is only valid in sequential validation. Otherwise, the result is random. |
-| `Map` | Returns the erroneous sub-rule and corresponding error message `map` obtained from `FirstItem`. |
-| `Maps` | Returns all error keys and corresponding error rules and error messages ( `map[string]map[string]error` ). |
-| `String` | Returns all error messages as a single string, with multiple rule error messages connected by `;`. Its sequence is only valid when using sequential validation rules; otherwise, the result is random. |
-| `Strings` | Returns all error messages formed into a `[]string` type. Its sequence is only valid when using sequential validation rules; otherwise, the result is random. |
-| `FirstItem` | When there are multiple key/attribute validation errors, it retrieves the first erroneous key name, along with its corresponding error rule and message. Its sequence is only valid when using sequential validation rules; otherwise, the result is random. |
-| `FirstRule` | Returns the first erroneous rule and corresponding error message from `FirstItem`. Its sequence is only valid when using sequential validation rules; otherwise, the result is random. |
-| `FirstString` | Returns the first rule error message from `FirstRule`. Its sequence is only valid when using sequential validation rules; otherwise, the result is random. |
+| `Code` | Common method implementing the `gerror` `Code` interface. Returns `gcode.CodeValidationFailed` for normal data validation failures; returns `gcode.CodeInternalError` when the validator encounters internal errors such as invalid rule names (`InvalidRules`), missing or invalid input data (`InvalidParams`), or struct reflection failures (`InvalidObject`) (returns `gcode.CodeNil` if the underlying error pointer is `nil`). |
+| `Error` | Common method implementing the standard `error.Error` interface, returning all validation errors concatenated into a single string (same logic as `String`). |
+| `Current` | Common method implementing the `gerror` `Current` interface; an alias of `FirstError` that returns the first validation error object. |
+| `Items` | Returns a slice of validation error maps ordered by validation rules when sequential validation is used; otherwise the order is non-deterministic. |
+| `Map` | Returns the failed sub-rule to error `map` from `FirstItem`. |
+| `Maps` | Returns all failed field keys, failed rules, and error objects (`map[string]map[string]error`). |
+| `String` | Returns all error messages joined into a single string separated by `; `. Deterministic only with sequential validation; otherwise non-deterministic. |
+| `Strings` | Returns all error messages as a `[]string` slice. Deterministic only with sequential validation; otherwise non-deterministic. |
+| `FirstItem` | When multiple fields/attributes fail validation, returns the first failed field name and its rule-to-error map. Deterministic only with sequential validation; otherwise non-deterministic. |
+| `FirstRule` | Returns the first failed rule name and corresponding `error` from `FirstItem`. Deterministic only with sequential validation; otherwise non-deterministic. |
+| `FirstError` | Returns the first rule `error` object from `FirstRule` (`Current()` is an alias of this method). Deterministic only with sequential validation; otherwise non-deterministic. |
 
 ## Support for `gerror.Current`
 
-We can see that `gvalid.Error` implements the `Current() error` interface, allowing the first error message to be retrieved via the `gerror.Current` method, which is quite convenient for returning error messages when interface validation fails. Let's look at an example:
+Because `gvalid.Error` implements `Current() error` (which delegates directly to `FirstError()`), you can call `gerror.Current(err)` to obtain the first validation error cleanly—especially convenient when returning a single user-facing validation error from an API handler. Example:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/errors/gerror"
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/os/gctx"
-    "github.com/gogf/gf/v2/util/gvalid"
+	"github.com/gogf/gf/v2/errors/gerror"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/util/gvalid"
 )
 
 func main() {
-    type User struct {
-        Name string `v:"required#Please enter user name"`
-        Type int    `v:"required|min:1#|Please select user type"`
-    }
-    var (
-        err  error
-        ctx  = gctx.New()
-        user = User{}
-    )
-    if err = g.Validator().Data(user).Run(ctx); err != nil {
-        g.Dump(err.(gvalid.Error).Maps())
-        g.Dump(gerror.Current(err))
-    }
+	type User struct {
+		Name string `v:"required#Please enter user name"`
+		Type int    `v:"required|min:1#|Please select user type"`
+	}
+	var (
+		err  error
+		ctx  = gctx.New()
+		user = User{}
+	)
+	if err = g.Validator().Data(user).Run(ctx); err != nil {
+		g.Dump(err.(gvalid.Error).Maps())
+		g.Dump(gerror.Current(err))
+	}
 }
 ```
 
-Here, `gerror.Current(err)` is used to obtain the first validation error message. After execution, the terminal outputs:
+Here `gerror.Current(err)` retrieves the first validation error message. After execution, the terminal outputs:
 
-```
+```text
 {
     "Name": {
         "required": "Please enter user name",
@@ -100,6 +100,7 @@ Here, `gerror.Current(err)` is used to obtain the first validation error message
 }
 "Please enter user name"
 ```
+
 :::warning
-It is important to note that during data validation, **sequential validation** and **non-sequential validation** exist, which will affect the result of obtaining the first error message. For details about sequential and non-sequential validation, refer to subsequent chapters.
+Keep in mind that **sequential validation** vs. **non-sequential validation** affects which error is returned first. For details on sequential and non-sequential validation, refer to subsequent chapters.
 :::

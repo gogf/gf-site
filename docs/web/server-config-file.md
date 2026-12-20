@@ -7,38 +7,44 @@ version: "2.10.x(Latest)"
 section: "Web Server"
 category: "Web Server / Server Configuration"
 published: "2024-11-24"
-updated: "2024-11-25"
-description: "Utilize the Server object of the GoFrame framework for service configuration, supporting configuration through a configuration file, including address, log settings, and upload limits, etc. It provides detailed explanations on how to obtain configurations for singleton objects, default values, and methods for multi-configuration management, helping users optimize service configuration strategies."
-keywords: ["Service Configuration", "Configuration File", "GoFrame", "Server Object", "Singleton", "http server", "Upload Limit", "Log Configuration", "Configuration File Example", "ServerConfig"]
+updated: "2026-12-18"
+description: "A complete guide to configuring GoFrame HTTP Server via configuration files. Covers both server and httpserver configuration node names, default and multi-instance singleton loading, random free port behavior, header/body/multipart form memory limits, autoDecodingBodyDisabled request body sniffing control added in v2.10.6, and built-in Server logger configuration."
+keywords: ["Service Configuration", "Configuration File", "GoFrame", "GoFrame Framework", "Server Object", "Singleton", "http server", "httpserver", "Upload Limit", "ClientMaxBodySize", "FormParsingMemory", "AutoDecodingBodyDisabled", "Log Configuration", "Configuration File Example", "ServerConfig"]
 ---
 
 # Configuration - File
 
-`Server` objects support convenient configuration through configuration files. Please refer to the API documentation for supported configuration options and explanations; the documentation provides detailed information, and the following sections will not introduce configuration options.
+`Server` objects support convenient configuration through configuration files. For the full list of supported options and default values, see the API documentation and [Configuration - File Template](https://goframe.org/docs/web/server-config-file-template).
 
-When using `g.Server(singleton name)` to obtain a `Server` singleton object, it will automatically obtain the corresponding `Server` configuration through the default configuration management object. By default, it reads the `server.singleton name` configuration item, and if that does not exist, it will read the `server` configuration item.
+When you obtain a `Server` singleton via `g.Server(name)`, GoFrame automatically loads the matching configuration from the default config manager. It looks up `server.<name>` first and falls back to `server` if the named sub-node does not exist.
 
-For supported configuration file options, refer to the `Server` configuration management object properties: [https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#ServerConfig](https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#ServerConfig)
+:::tip
+Starting from `GoFrame v2`, in addition to the standard `server` top-level configuration node, **`httpserver`** is also supported as an alternative configuration node name (matched automatically via `httpserver.<name>` or `httpserver` when the `server` node is absent).
+:::
 
-## Example 1, Default Configuration Items
+For all supported properties, see `ServerConfig`: [https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#ServerConfig](https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#ServerConfig)
+
+## Example 1: Default Configuration
 
 ```yaml
 server:
-    address:    ":80"
+    address:    ":8000"
     serverRoot: "/var/www/Server"
 ```
 
-Later, you can use `g.Server()` to automatically obtain and set this configuration when acquiring the default singleton object.
-:::warning
-If `address` is not configured, the `http server` will start using all `ip` addresses of the local network card plus a **random free port** (default configuration `:0`). If you want to specify an `ip` but start the `http server` with a random free port, you can configure `address` in the format of `ip:0`, for example: `192.168.1.1:0, 10.0.1.1:0`.
-:::
-## Example 2, Multiple Configuration Items
+Calling `g.Server()` automatically loads and applies this configuration to the default singleton server.
 
-Example for multiple `Server` configurations:
+:::warning
+If `address` is not configured, the `http server` binds to all local network interfaces on a **random free port** (default `:0`). To bind a specific IP with a random free port, configure `address` as `ip:0`, for example `192.168.1.1:0, 10.0.1.1:0`.
+:::
+
+## Example 2: Multiple Server Configurations
+
+Configuration example for multiple `Server` instances:
 
 ```yaml
 server:
-    address:    ":80"
+    address:    ":8000"
     serverRoot: "/var/www/Server"
     server1:
         address:    ":8080"
@@ -48,22 +54,22 @@ server:
         serverRoot: "/var/www/Server2"
 ```
 
-We can obtain the corresponding `Server` singleton object through the singleton object name:
+Retrieve each configured `Server` singleton by name:
 
 ```go
-// Corresponding to server.server1 configuration item
+// Uses server.server1
 s1 := g.Server("server1")
-// Corresponding to server.server2 configuration item
+// Uses server.server2
 s2 := g.Server("server2")
-// Corresponding to default configuration item server
+// Falls back to default server node
 s3 := g.Server("none")
-// Corresponding to default configuration item server
+// Uses default server node
 s4 := g.Server()
 ```
 
-## Example 3, More Complete Example
+## Example 3: Full Configuration Example
 
-For example, for the example in the previous section, the corresponding configuration file is as follows:
+A more complete configuration file example:
 
 ```yaml
 server:
@@ -80,7 +86,7 @@ server:
     dumpRouterMap:    false
 ```
 
-Similarly, the names of configuration property items are not case-sensitive, and it also supports using `-`/`_` symbols to connect words. That means the following configuration file has the same effect as the above one:
+Configuration property names are case-insensitive and support `-` or `_` word separators. Thus, the following configuration has the exact same effect as the one above:
 
 ```yaml
 server:
@@ -96,29 +102,48 @@ server:
     session_MaxAge:   "24h"
     DumpRouterMap:    false
 ```
+
 :::tip
-We recommend using camelCase format for configuration item names in configuration files.
+We recommend using `camelCase` consistently for configuration keys in configuration files.
 :::
-## Upload Limit
 
-`Server` has size limits for data submitted by clients, controlled by two main configuration parameters:
+## Upload and Form Memory Limits
 
-- `MaxHeaderBytes`: Request header size limit, the request header includes `Cookie` data submitted by the client, default is `10KB`.
-- `ClientMaxBodySize`: Body size limit submitted by the client, also affecting file upload size, default is `8MB`.
+`Server` enforces size and memory limits on client requests through three main configuration parameters (all accept integer byte counts or human-readable size strings such as `"20KB"`, `"200MB"`, or `"10MB"`):
 
-Due to security considerations, the default upload limits are not very high, especially the size limit of `ClientMaxBodySize`. In scenarios where file uploads are needed, you may consider adjusting, and it can be configured through a configuration file, for example:
+- `maxHeaderBytes` (`MaxHeaderBytes`): Maximum request header size, including client `Cookie` headers. Default is `10KB` (`10240` bytes).
+- `clientMaxBodySize` (`ClientMaxBodySize`): Maximum client request body size, which also limits file upload size. Default is `8MB` (`8388608` bytes).
+- `formParsingMemory` (`FormParsingMemory`): Maximum in-memory buffer size used when parsing `multipart/form-data` requests. Default is `1MB` (`1048576` bytes); data exceeding this threshold is spilled to temporary files on disk.
+
+For security, default limits are conservative—especially `clientMaxBodySize`. Increase them when handling large file uploads:
 
 ```yaml
 server:
     maxHeaderBytes:    "20KB"
     clientMaxBodySize: "200MB"
+    formParsingMemory: "10MB"
 ```
 
-This way, the request header size limit is modified to `20KB`, and the file upload size limit is `200MB`. If you do not want to impose any limit on the upload size, set `clientMaxBodySize` to `0`.
+This raises the request header limit to `20KB`, the body/file upload limit to `200MB`, and the multipart form parsing memory buffer to `10MB`. To remove the body size limit altogether, set `clientMaxBodySize` to `0`.
+
+## Automatic Request Body Decoding Control (Added in `v2.10.6`)
+
+Starting in `GoFrame v2.10.6`, `ServerConfig` adds `autoDecodingBodyDisabled` (default `false`) to control whether the server automatically sniffs and decodes `JSON` or `XML` request bodies when the `Content-Type` header does **not** explicitly declare JSON or XML:
+
+- **Default (`autoDecodingBodyDisabled: false`)**: Even if the client omits `Content-Type` or sends a non-JSON/XML media type (such as `text/plain`), if the request body looks like a JSON object, a JSON array (when the strict-route request struct declares a slice field tagged with `body:"*"`), or XML, `ghttp` still attempts to auto-decode it (falling back to standard URL query/form parameter parsing on failure), preserving backward compatibility.
+- **Strict mode (`autoDecodingBodyDisabled: true`)**: Disables implicit body sniffing so JSON/XML decoding only runs when `Content-Type` explicitly declares JSON (`application/json`, `*+json`) or XML (`application/xml`, `text/xml`, `*+xml`). Recommended when enforcing strict protocol handling or preventing plain text/form bodies that resemble JSON/XML from being misparsed.
+
+Configuration example:
+
+```yaml
+server:
+    address:                  ":8000"
+    autoDecodingBodyDisabled: true
+```
 
 ## Log Configuration
 
-Starting from version `v2`, `Server` added support for `Logger` configuration item in configuration files, mainly to unify log component configuration and solve log rolling split issues. Configuration example:
+Starting from `v2`, `Server` supports a nested `logger` section in the configuration file to unify log component configuration and log rotation. Example:
 
 ```yaml
 server:
@@ -134,4 +159,4 @@ server:
         rotateCheckInterval:  "24h"
 ```
 
-For detailed information on the `logger` item, please refer to the section [Logging - Configuration](https://goframe.org/docs/core/glog-config).
+For all supported `logger` options, see [Logging - Configuration](https://goframe.org/docs/core/glog-config).

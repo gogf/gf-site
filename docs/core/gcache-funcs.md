@@ -7,623 +7,815 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Caching"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Methods for using cache management in the GoFrame framework, including basic set and get operations, adapter setup methods, and cache update strategies. Users can learn how to efficiently manage and operate cache data in the GoFrame framework through example code."
-keywords: ["GoFrame", "cache management", "data storage", "methods introduction", "efficient caching", "Go language", "interface implementation", "cache adapter", "data processing", "cache updating"]
+updated: "2026-12-18"
+description: "Complete reference of exported types, constants, constructors, adapters, and methods in GoFrame v2.10.6 gcache package, covering Func, DurationNoExpire, New/NewWithAdapter, memory and Redis adapters, SetIfNotExistFunc/Lock, GetOrSetFunc/Lock mutex semantics, Close behavior, and all Must* methods."
+keywords: ["GoFrame", "GoFrame Framework", "cache management", "gcache", "methods reference", "Func", "DurationNoExpire", "NewWithAdapter", "NewAdapterMemory", "NewAdapterMemoryLru", "NewAdapterRedis", "SetIfNotExistFunc", "SetIfNotExistFuncLock", "GetOrSetFuncLock", "MustGet", "cache adapter"]
 ---
 
 # Caching - Methods
 
 :::tip
-The following is a list of commonly used methods. The documentation may lag behind new features in the code. For more methods and examples, please refer to the code documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/os/gcache](https://pkg.go.dev/github.com/gogf/gf/v2/os/gcache)
-:::
-## `Set`
+This reference covers exported types, constants, and commonly used methods of `gcache` in `GoFrame v2.10.6`. For the full and latest API documentation, see: [https://pkg.go.dev/github.com/gogf/gf/v2/os/gcache](https://pkg.go.dev/github.com/gogf/gf/v2/os/gcache).
 
-- Description: Use `key-value` pairs to set cache, and key-values can be of any type.
+Except for `SetAdapter`, `GetAdapter`, `Clear`, and `Close` (which are methods on `*gcache.Cache` only), all other data operations also have matching package-level functions (such as `gcache.Set`, `gcache.Get`, and `gcache.MustGet`) that operate on the lazily initialized global default cache instance.
+:::
+
+## Types and Constants
+
+### `Func`
+
+- Description: Callback function type used to compute and return a cache value on a miss in `SetIfNotExistFunc`, `SetIfNotExistFuncLock`, `GetOrSetFunc`, `GetOrSetFuncLock`, and their `Must*` variants. Nothing is written to the cache when `value == nil` or `err != nil`.
+- Definition:
+
+```go
+type Func = func(ctx context.Context) (value any, err error)
+```
+
+### `DurationNoExpire`
+
+- Description: Duration constant representing a cache entry that never expires, equivalent to `time.Duration(0)`.
+- Definition:
+
+```go
+const DurationNoExpire = time.Duration(0)
+```
+
+## Constructors and Adapters
+
+### `New`
+
+- Description: Creates and returns a new `*Cache` object backed by the default in-memory adapter `AdapterMemory`. The optional `lruCap` parameter enables in-memory `LRU` capacity eviction (using `NewAdapterMemoryLru(lruCap[0])` when provided, or `NewAdapterMemory()` otherwise). Note that the `LRU` feature is only available for the in-memory adapter.
 - Signature:
 
 ```go
-Set(ctx context.Context, key interface{}, value interface{}, duration time.Duration) error
+func New(lruCap ...int) *Cache
 ```
 
-- Example: Set the `slice` to cache with the key name `k1`.
+- Example:
 
 ```go
-func ExampleCache_Set() {
-      c := gcache.New()
-      c.Set(ctx, "k1", g.Slice{1, 2, 3, 4, 5, 6, 7, 8, 9}, 0)
-      fmt.Println(c.Get(ctx, "k1"))
+func ExampleNew() {
+    ctx := gctx.New()
+    // Create an in-memory cache; pass a capacity (e.g., gcache.New(100)) to enable LRU eviction
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      // Output:
-      // [1,2,3,4,5,6,7,8,9] <nil>
+    _ = c.Set(ctx, "k1", "v1", gcache.DurationNoExpire)
+    fmt.Println(c.MustGet(ctx, "k1"))
+
+    // Output:
+    // v1
 }
 ```
 
-## `SetAdapter`
+### `NewWithAdapter`
 
-- Description: `SetAdapter` changes the underlying adapter of this cache object. Note that this setup function is not concurrency safe.
+- Description: Creates and returns a `*Cache` object directly with the specified `Adapter` implementation. Prefer this constructor when initializing a cache with a custom adapter or `Redis` adapter so you avoid creating an unused default `AdapterMemory` and its 1-second background timer via `gcache.New()` + `SetAdapter`.
 - Signature:
 
 ```go
-SetAdapter(adapter Adapter)
+func NewWithAdapter(adapter Adapter) *Cache
 ```
 
-- Example: You can implement any cache adapter according to your needs by implementing the interface method.
+- Example:
+
+```go
+func ExampleNewWithAdapter() {
+    ctx := gctx.New()
+    c := gcache.NewWithAdapter(gcache.NewAdapterMemoryLru(100))
+    defer c.Close(ctx)
+
+    _ = c.Set(ctx, "k1", "v1", gcache.DurationNoExpire)
+    fmt.Println(c.MustGet(ctx, "k1"))
+
+    // Output:
+    // v1
+}
+```
+
+### `NewAdapterMemory`
+
+- Description: Creates and returns an unbounded in-memory cache adapter `*AdapterMemory`.
+- Signature:
+
+```go
+func NewAdapterMemory() *AdapterMemory
+```
+
+### `NewAdapterMemoryLru`
+
+- Description: Creates and returns an in-memory cache adapter `*AdapterMemory` with `LRU` eviction capped at `cap` items.
+- Signature:
+
+```go
+func NewAdapterMemoryLru(cap int) *AdapterMemory
+```
+
+### `NewAdapterRedis`
+
+- Description: Creates and returns a `Redis` cache adapter `*AdapterRedis` backed by the given `*gredis.Redis` client. For full usage and production caveats, see [Caching - Redis](https://goframe.org/docs/core/gcache-redis).
+- Signature:
+
+```go
+func NewAdapterRedis(redis *gredis.Redis) *AdapterRedis
+```
+
+### `SetAdapter`
+
+- Description: Replaces the underlying adapter of this `*Cache` object. Note that `SetAdapter` is **not concurrent-safe** and must not be called concurrently from multiple goroutines. When creating a new `Cache` with a specific adapter, prefer `NewWithAdapter`.
+- Signature:
+
+```go
+func (c *Cache) SetAdapter(adapter Adapter)
+```
+
+- Example:
 
 ```go
 func ExampleCache_SetAdapter() {
-      c := gcache.New()
-      adapter := gcache.New()
-      c.SetAdapter(adapter)
-      c.Set(ctx, "k1", g.Slice{1, 2, 3, 4, 5, 6, 7, 8, 9}, 0)
-      fmt.Println(c.Get(ctx, "k1"))
+    ctx := gctx.New()
+    c := gcache.New()
+    // Replace with another adapter (typically Redis or a custom Adapter implementation)
+    adapter := gcache.NewAdapterMemory()
+    c.SetAdapter(adapter)
+    defer c.Close(ctx)
 
-      // Output:
-      // [1,2,3,4,5,6,7,8,9] <nil>
+    _ = c.Set(ctx, "k1", g.Slice{1, 2, 3}, 0)
+    fmt.Println(c.Get(ctx, "k1"))
+
+    // Output:
+    // [1,2,3] <nil>
 }
 ```
 
-## `SetIfNotExist`
+### `GetAdapter`
 
-- Description: Sets the corresponding key value `value` and returns `true` when the specified `key` does not exist. Otherwise, it does nothing and returns `false`.
+- Description: Returns the underlying `Adapter` currently configured on this `*Cache` object.
 - Signature:
 
 ```go
-SetIfNotExist(ctx context.Context, key interface{}, value interface{}, duration time.Duration) (ok bool, err error)
+func (c *Cache) GetAdapter() Adapter
 ```
 
-- Example: Directly `judging and writing` through `SetIfNotExist`, and set the expiration time.
+- Example:
 
 ```go
-func ExampleCache_SetIfNotExist() {
-      c := gcache.New()
-      // Write when the key name does not exist, and set the expiration time to 1000 milliseconds
-      k1, err := c.SetIfNotExist(ctx, "k1", "v1", 1000*time.Millisecond)
-      fmt.Println(k1, err)
+func ExampleCache_GetAdapter() {
+    ctx := gctx.New()
+    c := gcache.NewWithAdapter(gcache.NewAdapterMemory())
+    defer c.Close(ctx)
 
-      // Returns false when the key name already exists
-      k2, err := c.SetIfNotExist(ctx, "k1", "v2", 1000*time.Millisecond)
-      fmt.Println(k2, err)
+    _ = c.Set(ctx, "k1", "v1", 0)
+    adapter := c.GetAdapter().(*gcache.AdapterMemory)
+    fmt.Println(adapter.Get(ctx, "k1"))
 
-      // Print the current list of key values
-      keys1, _ := c.Keys(ctx)
-      fmt.Println(keys1)
-
-      // It does not expire if `duration` == 0. It deletes the `key` if `duration` < 0 or given `value` is nil.
-      c.SetIfNotExist(ctx, "k1", 0, -10000)
-
-      // Wait 1 second for K1: V1 to expire automatically
-      time.Sleep(1200 * time.Millisecond)
-
-      // Print the current key-value pair again and find that K1: V1 has expired
-      keys2, _ := c.Keys(ctx)
-      fmt.Println(keys2)
-
-      // Output:
-      // true <nil>
-      // false <nil>
-      // [k1]
-      // [<nil>]
+    // Output:
+    // v1 <nil>
 }
 ```
 
-## `SetMap`
+## Write and Update Methods
 
-- Description: Set key-value pairs in batches, the input parameter type is `map[interface{}]interface{}`.
+### `Set`
+
+- Description: Stores a `key`-`value` pair in the cache with expiration `duration`. Both `key` and `value` have type `any`. `duration == 0` (`gcache.DurationNoExpire`) means no expiration; per the adapter contract, `duration < 0` or `value == nil` immediately expires or deletes the key.
 - Signature:
 
 ```go
-SetMap(ctx context.Context, data map[interface{}]interface{}, duration time.Duration) error
+func (c *Cache) Set(ctx context.Context, key any, value any, duration time.Duration) error
+```
+
+- Example: Store a slice under key `k1`.
+
+```go
+func ExampleCache_Set() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
+
+    _ = c.Set(ctx, "k1", g.Slice{1, 2, 3, 4, 5, 6, 7, 8, 9}, 0)
+    fmt.Println(c.Get(ctx, "k1"))
+
+    // Output:
+    // [1,2,3,4,5,6,7,8,9] <nil>
+}
+```
+
+### `SetMap`
+
+- Description: Batch-sets multiple `key`-`value` pairs from `map[any]any`, all expiring after `duration`.
+- Signature:
+
+```go
+func (c *Cache) SetMap(ctx context.Context, data map[any]any, duration time.Duration) error
 ```
 
 - Example:
 
 ```go
 func ExampleCache_SetMap() {
-       c := gcache.New()
-      // map[interface{}]interface{}
-      data := g.MapAnyAny{
-          "k1": "v1",
-          "k2": "v2",
-          "k3": "v3",
-      }
-      c.SetMap(ctx, data, 1000*time.Millisecond)
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      // Gets the specified key value
-      v1, _ := c.Get(ctx, "k1")
-      v2, _ := c.Get(ctx, "k2")
-      v3, _ := c.Get(ctx, "k3")
+    data := g.MapAnyAny{
+        "k1": "v1",
+        "k2": "v2",
+        "k3": "v3",
+    }
+    _ = c.SetMap(ctx, data, 1000*time.Millisecond)
 
-      fmt.Println(v1, v2, v3)
+    v1, _ := c.Get(ctx, "k1")
+    v2, _ := c.Get(ctx, "k2")
+    v3, _ := c.Get(ctx, "k3")
+    fmt.Println(v1, v2, v3)
 
-      // Output:
-      // v1 v2 v3
+    // Output:
+    // v1 v2 v3
 }
 ```
 
-## `Size`
+### `SetIfNotExist`
 
-- Description: `Size` returns the `number of items` in the cache.
+- Description: Sets `value` for `key` with expiration `duration` and returns `true` if `key` does not exist in the cache; otherwise does nothing and returns `false` (it does not overwrite or delete an existing key).
 - Signature:
 
 ```go
-Size(ctx context.Context) (size int, err error)
+func (c *Cache) SetIfNotExist(ctx context.Context, key any, value any, duration time.Duration) (ok bool, err error)
+```
+
+- Example: Conditionally write with TTL and observe automatic expiration.
+
+```go
+func ExampleCache_SetIfNotExist() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
+
+    // Write when the key does not exist, with a 1000ms expiration
+    ok1, err := c.SetIfNotExist(ctx, "k1", "v1", 1000*time.Millisecond)
+    fmt.Println(ok1, err)
+
+    // Returns false without modifying anything when the key already exists
+    ok2, err := c.SetIfNotExist(ctx, "k1", "v2", 1000*time.Millisecond)
+    fmt.Println(ok2, err)
+
+    // Print the current list of keys
+    keys1, _ := c.Keys(ctx)
+    fmt.Println(keys1)
+
+    // Wait slightly over 1 second for k1 to expire automatically
+    time.Sleep(1200 * time.Millisecond)
+
+    // Print the list of keys again; k1 has expired, returning an empty slice
+    keys2, _ := c.Keys(ctx)
+    fmt.Println(keys2)
+
+    // Output:
+    // true <nil>
+    // false <nil>
+    // [k1]
+    // []
+}
+```
+
+### `SetIfNotExistFunc`
+
+- Description: When `key` does not exist in the cache, executes loader function `f`, stores its result, and returns `true`; otherwise does nothing and returns `false`. Function `f` executes **outside** the cache write lock.
+- Signature:
+
+```go
+func (c *Cache) SetIfNotExistFunc(ctx context.Context, key any, f Func, duration time.Duration) (ok bool, err error)
 ```
 
 - Example:
 
 ```go
-func ExampleCache_Size() {
-      c := gcache.New()
+func ExampleCache_SetIfNotExistFunc() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      // Add 10 elements without expiration
-      for i := 0; i < 10; i++ {
-          c.Set(ctx, i, i, 0)
-      }
+    ok1, err := c.SetIfNotExistFunc(ctx, "k1", func(ctx context.Context) (value any, err error) {
+        return "v1", nil
+    }, 0)
+    fmt.Println(ok1, err)
 
-      // Size returns the number of items in the cache.
-      n, _ := c.Size(ctx)
-      fmt.Println(n)
+    ok2, err := c.SetIfNotExistFunc(ctx, "k1", func(ctx context.Context) (value any, err error) {
+        return "v2", nil
+    }, 0)
+    fmt.Println(ok2, err)
 
-      // Output:
-      // 10
+    fmt.Println(c.MustGet(ctx, "k1"))
+
+    // Output:
+    // true <nil>
+    // false <nil>
+    // v1
 }
 ```
 
-## `Update`
+### `SetIfNotExistFuncLock`
 
-- Description: `Update` updates the value corresponding to the `key` without changing its `expiration time`, and returns the old value. If `key` does not exist in the cache, the returned `exist` value is `false`.
+- Description: Similar to `SetIfNotExistFunc`, executes loader function `f` and caches its result when `key` does not exist. In the in-memory adapter (`AdapterMemory`), `SetIfNotExistFuncLock` differs by executing `f` **inside the write mutex lock**, ensuring `f` runs at most once under concurrency for a missing key (if `f` returns `nil` or an `error`, nothing is stored). Note that `AdapterRedis` does not provide a distributed lock.
 - Signature:
 
 ```go
-Update(ctx context.Context, key interface{}, value interface{}) (oldValue *gvar.Var, exist bool, err error)
+func (c *Cache) SetIfNotExistFuncLock(ctx context.Context, key any, f Func, duration time.Duration) (ok bool, err error)
 ```
 
-- Example: Add multiple caches through `SetMap` and modify `value` through `Update` with the specified `key`.
+- Example:
+
+```go
+func ExampleCache_SetIfNotExistFuncLock() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
+
+    ok1, err := c.SetIfNotExistFuncLock(ctx, "k1", func(ctx context.Context) (value any, err error) {
+        return "v1", nil
+    }, 0)
+    fmt.Println(ok1, err)
+
+    ok2, err := c.SetIfNotExistFuncLock(ctx, "k1", func(ctx context.Context) (value any, err error) {
+        return "v2", nil
+    }, 0)
+    fmt.Println(ok2, err)
+
+    fmt.Println(c.MustGet(ctx, "k1"))
+
+    // Output:
+    // true <nil>
+    // false <nil>
+    // v1
+}
+```
+
+### `Update`
+
+- Description: Updates the value of an existing `key` **without changing its expiration**, returning the previous value (`oldValue`) and whether the key existed (`exist`). If `key` does not exist, it does nothing and returns `exist == false`.
+- Signature:
+
+```go
+func (c *Cache) Update(ctx context.Context, key any, value any) (oldValue *gvar.Var, exist bool, err error)
+```
+
+- Example: Add multiple entries via `SetMap` and update a specific key with `Update`.
 
 ```go
 func ExampleCache_Update() {
-      c := gcache.New()
-      c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2", "k3": "v3"}, 0)
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      k1, _ := c.Get(ctx, "k1")
-      fmt.Println(k1)
-      k2, _ := c.Get(ctx, "k2")
-      fmt.Println(k2)
-      k3, _ := c.Get(ctx, "k3")
-      fmt.Println(k3)
+    _ = c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2", "k3": "v3"}, 0)
 
-      re, exist, _ := c.Update(ctx, "k1", "v11")
-      fmt.Println(re, exist)
+    oldVal1, exist1, _ := c.Update(ctx, "k1", "v11")
+    fmt.Println(oldVal1.Val(), exist1)
 
-      re1, exist1, _ := c.Update(ctx, "k4", "v44")
-      fmt.Println(re1, exist1)
+    oldVal2, exist2, _ := c.Update(ctx, "k4", "v44")
+    fmt.Println(oldVal2.Val(), exist2)
 
-      kup1, _ := c.Get(ctx, "k1")
-      fmt.Println(kup1)
-      kup2, _ := c.Get(ctx, "k2")
-      fmt.Println(kup2)
-      kup3, _ := c.Get(ctx, "k3")
-      fmt.Println(kup3)
+    fmt.Println(c.MustGet(ctx, "k1"))
+    fmt.Println(c.MustGet(ctx, "k2"))
+    fmt.Println(c.MustGet(ctx, "k3"))
 
-      // Output:
-      // v1
-      // v2
-      // v3
-      // v1 true
-      //  false
-      // v11
-      // v2
-      // v3
+    // Output:
+    // v1 true
+    // <nil> false
+    // v11
+    // v2
+    // v3
 }
 ```
 
-## `UpdateExpire`
+### `UpdateExpire`
 
-- Description: `UpdateExpire` updates the expiration time of the `key` and returns the old expiration time value. If `key` does not exist in the cache, it returns `-1`.
+- Description: Updates the expiration of an existing `key` and returns the previous remaining expiration (`oldDuration`). If `key` does not exist, it does nothing and returns `-1`; if `duration < 0`, the key is immediately expired/deleted.
 - Signature:
 
 ```go
-UpdateExpire(ctx context.Context, key interface{}, duration time.Duration) (oldDuration time.Duration, err error)
+func (c *Cache) UpdateExpire(ctx context.Context, key any, duration time.Duration) (oldDuration time.Duration, err error)
 ```
 
-- Example: Update the expiration time of `key` through `UpdateExpire` and print to check.
+- Example: Update the expiration of `key` and inspect the new remaining duration.
 
 ```go
 func ExampleCache_UpdateExpire() {
-      c := gcache.New()
-      c.Set(ctx, "k1", "v1", 1000*time.Millisecond)
-      expire, _ := c.GetExpire(ctx, "k1")
-      fmt.Println(expire)
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.UpdateExpire(ctx, "k1", 500*time.Millisecond)
+    _ = c.Set(ctx, "k1", "v1", 1000*time.Millisecond)
+    expire1, _ := c.GetExpire(ctx, "k1")
+    fmt.Println(expire1)
 
-      expire1, _ := c.GetExpire(ctx, "k1")
-      fmt.Println(expire1)
+    _, _ = c.UpdateExpire(ctx, "k1", 500*time.Millisecond)
 
-      // Output:
-      // 1s
-      // 500ms
+    expire2, _ := c.GetExpire(ctx, "k1")
+    fmt.Println(expire2)
+
+    // May Output:
+    // 1s
+    // 500ms
 }
 ```
 
-## `Values`
+## Query and Inspection Methods
 
-- Description: Get all values in the cache via `Values`, returned in slice form.
+### `Get`
+
+- Description: Retrieves and returns the cached value associated with `key`. Returns `nil` (or a `*gvar.Var` with `IsNil() == true`) if `key` does not exist, its stored value is `nil`, or it has expired (note that non-`nil` zero values such as `0` or `""` do **not** return `nil`). Use `Contains` if you only need to check key existence.
 - Signature:
 
 ```go
-Values(ctx context.Context) (values []interface{}, err error)
-```
-
-- Example:
-
-```go
-func ExampleCache_Values() {
-      c := gcache.New()
-
-      c.Set(ctx, "k1", g.Map{"k1": "v1", "k2": "v2"}, 0)
-
-      // Values returns all values in the cache as slice.
-      data, _ := c.Values(ctx)
-      fmt.Println(data)
-
-      // May Output:
-      // [map[k1:v1 k2:v2]]
-}
-```
-
-## `Close`
-
-- Description: Close the cache and let `GC` reclaim resources, by default `no need to close`.
-- Signature:
-
-```go
-Close(ctx context.Context) error
-```
-
-- Example: Close the cache by `Close`.
-
-```go
-func ExampleCache_Close() {
-       c := gcache.New()
-
-      c.Set(ctx, "k1", "v", 0)
-      data, _ := c.Get(ctx, "k1")
-      fmt.Println(data)
-
-      // Close closes the cache if necessary.
-      c.Close(ctx)
-
-      data1, _ := c.Get(ctx, "k1")
-
-      fmt.Println(data1)
-
-       // Output:
-      // v
-      // v
-}
-```
-
-## `Contains`
-
-- Description: `Contains` returns `true` if the specified `key` exists in the cache, otherwise it returns `false`.
-- Signature:
-
-```go
-Contains(ctx context.Context, key interface{}) (bool, error)
-```
-
-- Example:
-
-```go
-func ExampleCache_Contains() {
-       c := gcache.New()
-
-      // Set Cache
-      c.Set(ctx, "k", "v", 0)
-
-      data, _ := c.Contains(ctx, "k")
-      fmt.Println(data)
-
-      // return false
-      data1, _ := c.Contains(ctx, "k1")
-      fmt.Println(data1)
-
-       // Output:
-      // true
-      // false
-}
-```
-
-## `Data`
-
-- Description: Data is returned as a `map` type with a copy of all `key-value pairs` ('key':'value') in the cache.
-- Signature:
-
-```go
-Data(ctx context.Context) (data map[interface{}]interface{}, err error)
-```
-
-- Example: Get all cached data and return it as `map[interface{}]interface{}`
-
-```go
-func ExampleCache_Data() {
-        c := gcache.New()
-
-      c.Set(ctx, "k5", "v5", 0)
-
-      data, _ := c.Data(ctx)
-      fmt.Println(data)
-
-       // Output:
-      // map[k1:v1]
-}
-```
-
-## `Get`
-
-- Description: `Get` retrieves and returns the associated value for a given `key`. If it doesn't exist, the value is zero or has expired; it returns `nil`.
-- Signature:
-
-```go
-Get(ctx context.Context, key interface{}) (*gvar.Var, error)
+func (c *Cache) Get(ctx context.Context, key any) (*gvar.Var, error)
 ```
 
 - Example:
 
 ```go
 func ExampleCache_Get() {
-         c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      // Set Cache Object
-      c.Set(ctx, "k1", "v1", 0)
+    _ = c.Set(ctx, "k1", "v1", 0)
+    _ = c.Set(ctx, "kZero", 0, 0)
 
-      data, _ := c.Get(ctx, "k1")
-      fmt.Println(data)
-       // Output:
-      // v1
+    v1, _ := c.Get(ctx, "k1")
+    vZero, _ := c.Get(ctx, "kZero")
+    vMiss, _ := c.Get(ctx, "kNotExist")
+    fmt.Println(v1, vZero.Int(), vMiss.Val())
+
+    // Output:
+    // v1 0 <nil>
 }
 ```
 
-## `GetExpire`
+### `GetOrSet`
 
-- Description: `GetExpire` retrieves and returns the expiration time of `key` in the cache. Note that if `key` never expires, it returns `0`. If `key` does not exist in the cache, it returns `-1`.
+- Description: Retrieves and returns the value of `key`; if `key` does not exist, sets the `key`-`value` pair with expiration `duration` and returns `value`. If `key` already exists, returns the existing value without overwriting it.
 - Signature:
 
 ```go
-GetExpire(ctx context.Context, key interface{}) (time.Duration, error)
+func (c *Cache) GetOrSet(ctx context.Context, key any, value any, duration time.Duration) (result *gvar.Var, err error)
+```
+
+- Example:
+
+```go
+func ExampleCache_GetOrSet() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
+
+    data1, _ := c.GetOrSet(ctx, "k", "v", 10*time.Second)
+    fmt.Println(data1)
+
+    // Key already exists: returns the existing value without overwriting
+    data2, _ := c.GetOrSet(ctx, "k", "v2", 10*time.Second)
+    fmt.Println(data2)
+
+    // Output:
+    // v
+    // v
+}
+```
+
+### `GetOrSetFunc`
+
+- Description: Retrieves and returns the value of `key`; if `key` does not exist, invokes loader function `f`, caches its non-`nil` result (when `err == nil`), and returns it. If `key` already exists, returns the cached value directly without calling `f` or overwriting. `GetOrSetFunc` executes `f` **outside** the cache lock, allowing nested calls, though high concurrency on a miss may invoke `f` multiple times.
+- Signature:
+
+```go
+func (c *Cache) GetOrSetFunc(ctx context.Context, key any, f Func, duration time.Duration) (result *gvar.Var, err error)
+```
+
+- Example: `k1` caches the loader result, while `k2` is not cached because `f` returns `nil`.
+
+```go
+func ExampleCache_GetOrSetFunc() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
+
+    _, _ = c.GetOrSetFunc(ctx, "k1", func(ctx context.Context) (value any, err error) {
+        return "v1", nil
+    }, 10*time.Second)
+    v1, _ := c.Get(ctx, "k1")
+    fmt.Println(v1)
+
+    // Nothing is written when the loader returns nil
+    _, _ = c.GetOrSetFunc(ctx, "k2", func(ctx context.Context) (value any, err error) {
+        return nil, nil
+    }, 10*time.Second)
+    v2, _ := c.Get(ctx, "k2")
+    fmt.Println(v2.Val())
+
+    // Output:
+    // v1
+    // <nil>
+}
+```
+
+### `GetOrSetFuncLock`
+
+- Description: Similar to `GetOrSetFunc`, invokes loader `f` on a cache miss to compute and store a non-`nil` value, and returns the existing value without overwriting when `key` already exists. The key difference in `AdapterMemory` is that `GetOrSetFuncLock` executes `f` **inside the write mutex lock**, guaranteeing that concurrent callers for the same missing key execute `f` only once (whereas `GetOrSetFunc` runs `f` outside the lock). Note that `AdapterRedis` does not acquire a distributed lock and behaves identically to `GetOrSetFunc`.
+- Signature:
+
+```go
+func (c *Cache) GetOrSetFuncLock(ctx context.Context, key any, f Func, duration time.Duration) (result *gvar.Var, err error)
+```
+
+- Example: On a miss, `f` runs inside the write lock; once cached, subsequent calls return the existing value without running `f`.
+
+```go
+func ExampleCache_GetOrSetFuncLock() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
+
+    // Cache miss: executes loader inside the write mutex lock and stores result
+    v1, _ := c.GetOrSetFuncLock(ctx, "k1", func(ctx context.Context) (value any, err error) {
+        return "v1", nil
+    }, 0)
+    fmt.Println(v1)
+
+    // Cache hit: returns existing value directly without running loader
+    v2, _ := c.GetOrSetFuncLock(ctx, "k1", func(ctx context.Context) (value any, err error) {
+        return "update v1", nil
+    }, 0)
+    fmt.Println(v2)
+
+    // Output:
+    // v1
+    // v1
+}
+```
+
+### `Contains`
+
+- Description: Checks whether `key` exists in the cache, returning `true` if present and not expired, or `false` otherwise.
+- Signature:
+
+```go
+func (c *Cache) Contains(ctx context.Context, key any) (bool, error)
+```
+
+- Example:
+
+```go
+func ExampleCache_Contains() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
+
+    _ = c.Set(ctx, "k", "v", 0)
+
+    exist1, _ := c.Contains(ctx, "k")
+    fmt.Println(exist1)
+
+    exist2, _ := c.Contains(ctx, "k1")
+    fmt.Println(exist2)
+
+    // Output:
+    // true
+    // false
+}
+```
+
+### `GetExpire`
+
+- Description: Retrieves and returns the remaining expiration duration of `key`. Returns `-1` if `key` does not exist; per the `Adapter` contract, returns `0` if `key` does not expire (note: `AdapterRedis` returns `0` for non-expiring keys, while `AdapterMemory` internally uses a far-future timestamp for non-expiring entries).
+- Signature:
+
+```go
+func (c *Cache) GetExpire(ctx context.Context, key any) (time.Duration, error)
 ```
 
 - Example:
 
 ```go
 func ExampleCache_GetExpire() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      // Set cache without expiration
-      c.Set(ctx, "k", "v", 10000*time.Millisecond)
+    // Set cache with a 10-second expiration
+    _ = c.Set(ctx, "k", "v", 10*time.Second)
 
-      expire, _ := c.GetExpire(ctx, "k")
-      fmt.Println(expire)
+    expire, _ := c.GetExpire(ctx, "k")
+    fmt.Println(expire)
 
-       // Output:
-      // 10s
+    // May Output:
+    // 10s
 }
 ```
 
-## `GetOrSet`
+### `Size`
 
-- Description: Retrieve and return the value of `key`, or set the `key-value` pair directly if `key` does not exist in the cache.
+- Description: Returns the number of non-expired items in the cache. Note that in `AdapterRedis`, `Size` calls `DBSIZE` and returns the key count of the entire Redis DB.
 - Signature:
 
 ```go
-GetOrSet(ctx context.Context, key interface{}, value interface{}, duration time.Duration) (result *gvar.Var, err error)
+func (c *Cache) Size(ctx context.Context) (size int, err error)
 ```
 
-- Example: Use `GetOrSet` to determine if `key` does not exist, then set it directly, and set the `duration` time.
+- Example:
 
 ```go
-func ExampleCache_GetOrSet() {
-      c := gcache.New()
+func ExampleCache_Size() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      data, _ := c.GetOrSet(ctx, "k", "v", 10000*time.Millisecond)
-      fmt.Println(data)
+    // Add 10 non-expiring elements
+    for i := 0; i < 10; i++ {
+        _ = c.Set(ctx, i, i, 0)
+    }
 
-      data1, _ := c.Get(ctx, "k")
-      fmt.Println(data1)
+    n, _ := c.Size(ctx)
+    fmt.Println(n)
 
-      // Output:
-      // v
-      // v
+    // Output:
+    // 10
 }
 ```
 
-## `GetOrSetFunc`
+### `Data`
 
-- Description: Retrieve and return the value of `key`; if the value corresponding to `key` does not exist, set `key` with the result of the function `func`. If `key` exists in the cache, return its result.
+- Description: Returns a copy of all non-expired key-value pairs in the cache as `map[any]any`. Note that in `AdapterRedis`, this method calls `KEYS *` and `MGET` under the hood and should be avoided in production.
 - Signature:
 
 ```go
-GetOrSetFunc(ctx context.Context, key interface{}, f func(ctx context.Context) (interface{}, error), duration time.Duration) (result *gvar.Var, err error)
+func (c *Cache) Data(ctx context.Context) (data map[any]any, err error)
 ```
 
-- Example: The setting of `k1` returns the execution result of `func`, `k2` returns `nil` and does not perform any operation.
+- Example:
 
 ```go
-func ExampleCache_GetOrSetFunc() {
-      c := gcache.New()
+func ExampleCache_Data() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.GetOrSetFunc(ctx, "k1", func(ctx context.Context) (value interface{}, err error) {
-          return "v1", nil
-      }, 10000*time.Millisecond)
-      v, _ := c.Get(ctx, "k1")
-      fmt.Println(v)
+    _ = c.SetMap(ctx, g.MapAnyAny{"k1": "v1"}, 0)
 
-      c.GetOrSetFunc(ctx, "k2", func(ctx context.Context) (value interface{}, err error) {
-          return nil, nil
-      }, 10000*time.Millisecond)
-      v1, _ := c.Get(ctx, "k2")
-      fmt.Println(v1)
+    data, _ := c.Data(ctx)
+    fmt.Println(data)
 
-      // Output:
-      // v1
+    // Output:
+    // map[k1:v1]
 }
 ```
 
-## `GetOrSetFuncLock`
+### `Keys`
 
-- Description: It is consistent with `GetOrSetFunc`, but cannot repeat or `overwrite registration` of the cache.
+- Description: Returns all non-expired keys in the cache as a `[]any` slice. Note that in `AdapterRedis`, this method calls `KEYS *` and should be avoided in production.
 - Signature:
 
 ```go
-GetOrSetFuncLock(ctx context.Context, key interface{}, f func(ctx context.Context) (interface{}, error), duration time.Duration) (result *gvar.Var, err error)
-```
-
-- Example: The first time setting returns the execution result of `func`, the operation for the second time setting is invalid.
-
-```go
-func ExampleCache_GetOrSetFuncLock() {
-      c := gcache.New()
-
-      c.GetOrSetFuncLock(ctx, "k1", func(ctx context.Context) (value interface{}, err error) {
-          return "v1", nil
-      }, 0)
-      v, _ := c.Get(ctx, "k1")
-      fmt.Println(v)
-
-      c.GetOrSetFuncLock(ctx, "k1", func(ctx context.Context) (value interface{}, err error) {
-          return "update v1", nil
-      }, 0)
-      v, _ = c.Get(ctx, "k1")
-      fmt.Println(v)
-
-      c.Remove(ctx, g.Slice{"k1"}...)
-
-      // Output:
-      // v1
-      // v1
-}
-```
-
-## `Keys`
-
-- Description: All `keys` in the cache are returned in the form of `slice`.
-- Signature:
-
-```go
-Keys(ctx context.Context) (keys []interface{}, err error)
+func (c *Cache) Keys(ctx context.Context) (keys []any, err error)
 ```
 
 - Example:
 
 ```go
 func ExampleCache_Keys() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.SetMap(ctx, g.MapAnyAny{"k1": "v1"}, 0)
+    _ = c.SetMap(ctx, g.MapAnyAny{"k1": "v1"}, 0)
 
-      // Print the current list of key values
-      keys1, _ := c.Keys(ctx)
-      fmt.Println(keys1)
+    keys, _ := c.Keys(ctx)
+    fmt.Println(keys)
 
-      // Output:
-      // [k1]
+    // Output:
+    // [k1]
 }
 ```
 
-## `KeyStrings`
+### `KeyStrings`
 
-- Description: `KeyStrings` returns all the keys in the cache as a string `slice`.
+- Description: Returns all non-expired keys in the cache as a `[]string` slice.
 - Signature:
 
 ```go
-func (c *Cache) KeyStrings(ctx context.Context) ([]string, error) {
-      keys, err := c.Keys(ctx)
-      if err != nil {
-          return nil, err
-      }
-      return gconv.Strings(keys), nil
-}
+func (c *Cache) KeyStrings(ctx context.Context) ([]string, error)
 ```
 
 - Example:
 
 ```go
 func ExampleCache_KeyStrings() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2"}, 0)
+    _ = c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2"}, 0)
 
-      // KeyStrings returns all keys in the cache as string slice.
-      keys,_ := c.KeyStrings(ctx)
-      fmt.Println(keys)
+    keys, _ := c.KeyStrings(ctx)
+    fmt.Println(keys)
 
-      // May Output:
-      // [k1 k2]
+    // May Output:
+    // [k1 k2]
 }
 ```
 
-## `Remove`
+### `Values`
 
-- Description: Remove `one or more keys` from the cache, and return the value of the last deleted key.
+- Description: Returns all non-expired values in the cache as a `[]any` slice. Note that in `AdapterRedis`, this method calls `KEYS *` and `MGET` and should be avoided in production.
 - Signature:
 
 ```go
-Remove(ctx context.Context, keys ...interface{}) (lastValue *gvar.Var, err error)
+func (c *Cache) Values(ctx context.Context) (values []any, err error)
+```
+
+- Example:
+
+```go
+func ExampleCache_Values() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
+
+    _ = c.Set(ctx, "k1", g.Map{"k1": "v1", "k2": "v2"}, 0)
+
+    values, _ := c.Values(ctx)
+    fmt.Println(values)
+
+    // May Output:
+    // [map[k1:v1 k2:v2]]
+}
+```
+
+## Deletion and Lifecycle Methods
+
+### `Remove`
+
+- Description: Deletes one or more keys from the cache and returns the value of the last deleted item (`*gvar.Var`).
+- Signature:
+
+```go
+func (c *Cache) Remove(ctx context.Context, keys ...any) (lastValue *gvar.Var, err error)
 ```
 
 - Example:
 
 ```go
 func ExampleCache_Remove() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2"}, 0)
+    _ = c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2"}, 0)
 
-      c.Remove(ctx, "k1")
+    removed, _ := c.Remove(ctx, "k1")
+    fmt.Println(removed)
 
-      data, _ := c.Data(ctx)
-      fmt.Println(data)
+    data, _ := c.Data(ctx)
+    fmt.Println(data)
 
-      // Output:
-      // map[k2:v2]
+    // Output:
+    // v1
+    // map[k2:v2]
 }
 ```
 
-## `Removes`
+### `Removes`
 
-- Description: Remove multiple keys from the cache.
+- Description: Deletes multiple keys given as a `[]any` slice from the cache.
 - Signature:
 
 ```go
-func (c *Cache) Removes(ctx context.Context, keys []interface{}) error {
-      _, err := c.Remove(ctx, keys...)
-      return err
-}
+func (c *Cache) Removes(ctx context.Context, keys []any) error
 ```
 
 - Example:
 
 ```go
 func ExampleCache_Removes() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2", "k3": "v3", "k4": "v4"}, 0)
+    _ = c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2", "k3": "v3", "k4": "v4"}, 0)
 
-      c.Removes(ctx, g.Slice{"k1", "k2", "k3"})
+    _ = c.Removes(ctx, g.Slice{"k1", "k2", "k3"})
 
-      data, _ := c.Data(ctx)
-      fmt.Println(data)
+    data, _ := c.Data(ctx)
+    fmt.Println(data)
 
-      // Output:
-      // map[k4:v4]
+    // Output:
+    // map[k4:v4]
 }
 ```
 
-## `Clear`
+### `Clear`
 
-- Description: Clear `all cache`.
+- Description: Clears all data from the cache. Use with caution—in `AdapterRedis`, this runs `FLUSHDB` and wipes the entire Redis DB.
 - Signature:
 
 ```go
@@ -634,412 +826,369 @@ func (c *Cache) Clear(ctx context.Context) error
 
 ```go
 func ExampleCache_Clear() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2", "k3": "v3", "k4": "v4"}, 0)
+    _ = c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2", "k3": "v3", "k4": "v4"}, 0)
 
-      c.Clear(ctx)
+    _ = c.Clear(ctx)
 
-      data, _ := c.Data(ctx)
-      fmt.Println(data)
+    data, _ := c.Data(ctx)
+    fmt.Println(data)
 
-      // Output:
-      // map[]
+    // Output:
+    // map[]
 }
 ```
 
-## `MustGet`
+### `Close`
 
-- Description: `MustGet` retrieves and returns the associated value for a given `key`. If it doesn't exist, the value is zero or has expired, it returns `nil`. If `err` is not nil, it will `panic(err)`.
+- Description: Closes the cache to release background resources. For the default `AdapterMemory`, `Close` only marks the cache as closed and stops its background expiration-cleanup timer (`gtimer`) so an unreferenced cache object can be garbage-collected—it does **not** clear data already stored in memory. For `AdapterRedis`, `Close` is a no-op and does not close the underlying `*gredis.Redis` client.
 - Signature:
 
 ```go
-func (c *Cache) MustGet(ctx context.Context, key interface{}) *gvar.Var {
-      v, err := c.Get(ctx, key)
-      if err != nil {
-          panic(err)
-      }
-      return v
+func (c *Cache) Close(ctx context.Context) error
+```
+
+- Example: Calling `Close` stops the background timer without wiping existing in-memory entries.
+
+```go
+func ExampleCache_Close() {
+    ctx := gctx.New()
+    c := gcache.New()
+
+    _ = c.Set(ctx, "k1", "v", 0)
+    data1, _ := c.Get(ctx, "k1")
+    fmt.Println(data1)
+
+    // Stop the background expiration cleanup timer (existing in-memory data is not cleared)
+    _ = c.Close(ctx)
+
+    data2, _ := c.Get(ctx, "k1")
+    fmt.Println(data2)
+
+    // Output:
+    // v
+    // v
 }
+```
+
+## `Must*` Shortcut Methods
+
+The following `Must*` methods behave identically to their counterparts above, except they call `panic(err)` instead of returning an `error`.
+
+### `MustGet`
+
+- Description: Acts like `Get`, retrieving and returning the associated value for `key` (returns `nil` if `key` does not exist, its value is `nil`, or it has expired; storing zero values like `0` does not return `nil`), and panics if any error occurs.
+- Signature:
+
+```go
+func (c *Cache) MustGet(ctx context.Context, key any) *gvar.Var
 ```
 
 - Example:
 
 ```go
 func ExampleCache_MustGet() {
-       c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-       c.Set(ctx, "k1", "v1", 0)
-       k2 := c.MustGet(ctx, "k2")
+    _ = c.Set(ctx, "k1", "v1", 0)
+    _ = c.Set(ctx, "kZero", 0, 0)
 
-       k1 := c.MustGet(ctx, "k1")
-      fmt.Println(k1)
+    fmt.Println(c.MustGet(ctx, "k1"))
+    fmt.Println(c.MustGet(ctx, "kZero").Int())
+    fmt.Println(c.MustGet(ctx, "k2").Val())
 
-      fmt.Println(k2)
-
-       // Output:
-      // v1
-      //
+    // Output:
+    // v1
+    // 0
+    // <nil>
 }
 ```
 
-## `MustGetOrSet`
+### `MustGetOrSet`
 
-- Description: Retrieve and return the value of `key`, or set the `key-value` pair directly if `key` does not exist in the cache. If `err` is not nil, it will `panic(err)`.
+- Description: Acts like `GetOrSet`, but panics if any error occurs.
 - Signature:
 
 ```go
-func (c *Cache) MustGetOrSet(ctx context.Context, key interface{}, value interface{}, duration time.Duration) *gvar.Var {
-      v, err := c.GetOrSet(ctx, key, value, duration)
-      if err != nil {
-          panic(err)
-      }
-      return v
-}
+func (c *Cache) MustGetOrSet(ctx context.Context, key any, value any, duration time.Duration) *gvar.Var
 ```
 
 - Example:
 
 ```go
 func ExampleCache_MustGetOrSet() {
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      // Create a cache object,
-      // Of course, you can also easily use the gcache package method directly
-      c := gcache.New()
+    k1 := c.MustGetOrSet(ctx, "k1", "v1", 0)
+    fmt.Println(k1)
 
-      // MustGetOrSet acts like GetOrSet, but it panics if any error occurs.
-      k1 := c.MustGetOrSet(ctx, "k1", "v1", 0)
-      fmt.Println(k1)
+    k2 := c.MustGetOrSet(ctx, "k1", "v2", 0)
+    fmt.Println(k2)
 
-      k2 := c.MustGetOrSet(ctx, "k1", "v2", 0)
-      fmt.Println(k2)
-
-      // Output:
-      // v1
-      // v1
-
+    // Output:
+    // v1
+    // v1
 }
 ```
 
-## `MustGetOrSetFunc`
+### `MustGetOrSetFunc`
 
-- Description: Retrieve and return the value of `key`; if the value corresponding to `key` does not exist, set `key` with the result of the function `func`. If `key` exists in the cache, return its result. If `err` is not nil, it will `panic(err)`.
+- Description: Acts like `GetOrSetFunc` (executes loader `f` outside the cache lock), but panics if any error occurs.
 - Signature:
 
 ```go
-func (c *Cache) MustGetOrSetFunc(ctx context.Context, key interface{}, f func(ctx context.Context) (interface{}, error), duration time.Duration) *gvar.Var {
-      v, err := c.GetOrSetFunc(ctx, key, f, duration)
-      if err != nil {
-          panic(err)
-      }
-      return v
-}
+func (c *Cache) MustGetOrSetFunc(ctx context.Context, key any, f Func, duration time.Duration) *gvar.Var
 ```
 
 - Example:
 
 ```go
 func ExampleCache_MustGetOrSetFunc() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.MustGetOrSetFunc(ctx, 1, func(ctx context.Context) (interface{}, error) {
-          return 111, nil
-      }, 10000*time.Millisecond)
-      v := c.MustGet(ctx, 1)
-      fmt.Println(v)
+    c.MustGetOrSetFunc(ctx, 1, func(ctx context.Context) (any, error) {
+        return 111, nil
+    }, 10*time.Second)
+    fmt.Println(c.MustGet(ctx, 1))
 
-      c.MustGetOrSetFunc(ctx, 2, func(ctx context.Context) (interface{}, error) {
-          return nil, nil
-      }, 10000*time.Millisecond)
-      v1 := c.MustGet(ctx, 2)
-      fmt.Println(v1)
+    c.MustGetOrSetFunc(ctx, 2, func(ctx context.Context) (any, error) {
+        return nil, nil
+    }, 10*time.Second)
+    fmt.Println(c.MustGet(ctx, 2).Val())
 
-      // Output:
-      // 111
-      //
+    // Output:
+    // 111
+    // <nil>
 }
 ```
 
-## `MustGetOrSetFuncLock`
+### `MustGetOrSetFuncLock`
 
-- Description: It is consistent with `MustGetOrSetFunc`, but cannot repeat or `overwrite registration` of the cache. If `err` is not nil, it will `panic(err)`.
+- Description: Acts like `GetOrSetFuncLock`, panicking if any error occurs. Unlike `MustGetOrSetFunc`, under `AdapterMemory` it executes loader `f` **inside the write mutex lock** so concurrent misses for the same key run `f` only once (neither method overwrites an already-existing key).
 - Signature:
 
 ```go
-func (c *Cache) MustGetOrSetFuncLock(ctx context.Context, key interface{}, f func(ctx context.Context) (interface{}, error), duration time.Duration) *gvar.Var {
-      v, err := c.GetOrSetFuncLock(ctx, key, f, duration)
-      if err != nil {
-          panic(err)
-      }
-      return v
-}
+func (c *Cache) MustGetOrSetFuncLock(ctx context.Context, key any, f Func, duration time.Duration) *gvar.Var
 ```
 
 - Example:
 
 ```go
 func ExampleCache_MustGetOrSetFuncLock() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.MustGetOrSetFuncLock(ctx, "k1", func(ctx context.Context) (interface{}, error) {
-          return "v1", nil
-      }, 0)
-      v := c.MustGet(ctx, "k1")
-      fmt.Println(v)
+    c.MustGetOrSetFuncLock(ctx, "k1", func(ctx context.Context) (any, error) {
+        return "v1", nil
+    }, 0)
+    fmt.Println(c.MustGet(ctx, "k1"))
 
-      // Modification failed
-      c.MustGetOrSetFuncLock(ctx, "k1", func(ctx context.Context) (interface{}, error) {
-          return "update v1", nil
-      }, 0)
-      v = c.MustGet(ctx, "k1")
-      fmt.Println(v)
+    // Key already exists: returns existing value directly without invoking loader
+    c.MustGetOrSetFuncLock(ctx, "k1", func(ctx context.Context) (any, error) {
+        return "update v1", nil
+    }, 0)
+    fmt.Println(c.MustGet(ctx, "k1"))
 
-      // Output:
-      // v1
-      // v1
+    // Output:
+    // v1
+    // v1
 }
 ```
 
-## `MustContains`
+### `MustContains`
 
-- Description: `Contains` returns `true` if the specified `key` exists in the cache, otherwise it returns `false`. If `err` is not nil, it will `panic(err)`.
+- Description: Acts like `Contains`, but panics if any error occurs.
 - Signature:
 
 ```go
-func (c *Cache) MustContains(ctx context.Context, key interface{}) bool {
-      v, err := c.Contains(ctx, key)
-      if err != nil {
-          panic(err)
-      }
-      return v
-}
+func (c *Cache) MustContains(ctx context.Context, key any) bool
 ```
 
 - Example:
 
 ```go
 func ExampleCache_MustContains() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      // Set Cache
-      c.Set(ctx, "k", "v", 0)
+    _ = c.Set(ctx, "k", "v", 0)
 
-      // Contains returns true if `key` exists in the cache, or else returns false.
-      // return true
-      data := c.MustContains(ctx, "k")
-      fmt.Println(data)
+    fmt.Println(c.MustContains(ctx, "k"))
+    fmt.Println(c.MustContains(ctx, "k1"))
 
-      // return false
-      data1 := c.MustContains(ctx, "k1")
-      fmt.Println(data1)
-
-      // Output:
-      // true
-      // false
-
+    // Output:
+    // true
+    // false
 }
 ```
 
-## `MustGetExpire`
+### `MustGetExpire`
 
-- Description:  `MustGetExpire` retrieves and returns the expiration time of `key` in the cache. Note that if `key` never expires, it returns `0`. If `key` does not exist in the cache, it returns `-1`, if `err` is not nil, it will `panic(err)`.
+- Description: Acts like `GetExpire`, retrieving and returning the remaining expiration duration of `key`, and panics if any error occurs.
 - Signature:
 
 ```go
-func (c *Cache) MustGetExpire(ctx context.Context, key interface{}) time.Duration {
-      v, err := c.GetExpire(ctx, key)
-      if err != nil {
-          panic(err)
-      }
-      return v
-}
+func (c *Cache) MustGetExpire(ctx context.Context, key any) time.Duration
 ```
 
 - Example:
 
 ```go
 func ExampleCache_MustGetExpire() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      // Set cache without expiration
-      c.Set(ctx, "k", "v", 10000*time.Millisecond)
+    // Set cache with a 10-second expiration
+    _ = c.Set(ctx, "k", "v", 10*time.Second)
 
-      // MustGetExpire acts like GetExpire, but it panics if any error occurs.
-      expire := c.MustGetExpire(ctx, "k")
-      fmt.Println(expire)
+    expire := c.MustGetExpire(ctx, "k")
+    fmt.Println(expire)
 
-      // May Output:
-      // 10s
+    // May Output:
+    // 10s
 }
 ```
 
-## `MustSize`
+### `MustSize`
 
-- Description:  `MustSize` returns the number of items in the cache. If `err` is not nil, it will `panic(err)`.
+- Description: Acts like `Size`, returning the number of non-expired items in the cache, and panics if any error occurs.
 - Signature:
 
 ```go
-func (c *Cache) MustSize(ctx context.Context) int {
-      v, err := c.Size(ctx)
-      if err != nil {
-          panic(err)
-      }
-      return v
-}
+func (c *Cache) MustSize(ctx context.Context) int
 ```
 
 - Example:
 
 ```go
 func ExampleCache_MustSize() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      // Add 10 elements without expiration
-      for i := 0; i < 10; i++ {
-          c.Set(ctx, i, i, 0)
-      }
+    for i := 0; i < 10; i++ {
+        _ = c.Set(ctx, i, i, 0)
+    }
 
-      // Size returns the number of items in the cache.
-      n := c.MustSize(ctx)
-      fmt.Println(n)
+    fmt.Println(c.MustSize(ctx))
 
-      // Output:
-      // 10
+    // Output:
+    // 10
 }
 ```
 
-## `MustData`
+### `MustData`
 
-- Description: Data is returned as a `map` type with a copy of all `key-value pairs` ('key':'value') in the cache. If `err` is not nil, it will `panic(err)`.
+- Description: Acts like `Data`, returning a copy of all non-expired key-value pairs as `map[any]any`, and panics if any error occurs.
 - Signature:
 
 ```go
-func (c *Cache) MustData(ctx context.Context) map[interface{}]interface{} {
-      v, err := c.Data(ctx)
-      if err != nil {
-          panic(err)
-      }
-      return v
-}
+func (c *Cache) MustData(ctx context.Context) map[any]any
 ```
 
 - Example:
 
 ```go
 func ExampleCache_MustData() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.SetMap(ctx, g.MapAnyAny{"k1": "v1"}, 0)
+    _ = c.SetMap(ctx, g.MapAnyAny{"k1": "v1"}, 0)
 
-      data := c.MustData(ctx)
-      fmt.Println(data)
+    fmt.Println(c.MustData(ctx))
 
-      // Set Cache
-      c.Set(ctx, "k5", "v5", 0)
-      data1, _ := c.Get(ctx, "k1")
-      fmt.Println(data1)
-
-      // Output:
-      // map[k1:v1]
-      // v1
+    // Output:
+    // map[k1:v1]
 }
 ```
 
-## `MustKeys`
+### `MustKeys`
 
-- Description: `MustKeys` returns all keys in the cache in the form of `(slice)`, if `err` is not nil, it will `panic(err)`.
+- Description: Acts like `Keys`, returning all non-expired keys as `[]any`, and panics if any error occurs.
 - Signature:
 
 ```go
-func (c *Cache) MustKeys(ctx context.Context) []interface{} {
-      v, err := c.Keys(ctx)
-      if err != nil {
-          panic(err)
-      }
-      return v
-}
+func (c *Cache) MustKeys(ctx context.Context) []any
 ```
 
 - Example:
 
 ```go
 func ExampleCache_MustKeys() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2"}, 0)
+    _ = c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2"}, 0)
 
-      // MustKeys acts like Keys, but it panics if any error occurs.
-      keys1 := c.MustKeys(ctx)
-      fmt.Println(keys1)
+    fmt.Println(c.MustKeys(ctx))
 
-      // May Output:
-      // [k1 k2]
-
+    // May Output:
+    // [k1 k2]
 }
 ```
 
-## `MustKeyStrings`
+### `MustKeyStrings`
 
-- Description: `MustKeyStrings` returns all the keys in the cache as a string `(slice)`. If `err` is not nil, it will `panic(err)`.
+- Description: Acts like `KeyStrings`, returning all non-expired keys as `[]string`, and panics if any error occurs.
 - Signature:
 
 ```go
-func (c *Cache) MustKeyStrings(ctx context.Context) []string {
-      v, err := c.KeyStrings(ctx)
-      if err != nil {
-          panic(err)
-      }
-      return v
-}
+func (c *Cache) MustKeyStrings(ctx context.Context) []string
 ```
 
 - Example:
 
 ```go
 func ExampleCache_MustKeyStrings() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2"}, 0)
+    _ = c.SetMap(ctx, g.MapAnyAny{"k1": "v1", "k2": "v2"}, 0)
 
-      // MustKeyStrings returns all keys in the cache as string slice.
-      // MustKeyStrings acts like KeyStrings, but it panics if any error occurs.
-      keys := c.MustKeyStrings(ctx)
-      fmt.Println(keys)
+    fmt.Println(c.MustKeyStrings(ctx))
 
-      // May Output:
-      // [k1 k2]
+    // May Output:
+    // [k1 k2]
 }
 ```
 
-## `MustValues`
+### `MustValues`
 
-- Description: `MustValues` returns all values in the cache in the form of `(slice)`. If `err` is not nil, it will `panic(err)`.
+- Description: Acts like `Values`, returning all non-expired values as `[]any`, and panics if any error occurs.
 - Signature:
 
 ```go
-func (c *Cache) MustValues(ctx context.Context) []interface{} {
-      v, err := c.Values(ctx)
-      if err != nil {
-          panic(err)
-      }
-      return v
-}
+func (c *Cache) MustValues(ctx context.Context) []any
 ```
 
 - Example:
 
 ```go
 func ExampleCache_MustValues() {
-      c := gcache.New()
+    ctx := gctx.New()
+    c := gcache.New()
+    defer c.Close(ctx)
 
-      // Write value
-      c.Set(ctx, "k1", "v1", 0)
+    _ = c.Set(ctx, "k1", "v1", 0)
 
-      // Values returns all values in the cache as slice.
-      data := c.MustValues(ctx)
-      fmt.Println(data)
+    fmt.Println(c.MustValues(ctx))
 
-      // Output:
-      // [v1]
+    // Output:
+    // [v1]
 }
 ```

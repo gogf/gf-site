@@ -7,10 +7,24 @@ version: "2.10.x(Latest)"
 section: "Examples"
 category: "Examples / grpc"
 published: "2025-01-23"
-updated: "2025-01-23"
+updated: "2026-12-18"
+description: "Github Source//github.com/gogf/examples/tree/main/grpc"
 ---
 
-# gRPC
+# `gRPC` Examples
+
+Github Source: https://github.com/gogf/examples/tree/main/grpc
+
+## Overview
+
+This category contains example code related to `gRPC` in the `GoFrame` framework.
+
+## Notes
+
+1. The example code is primarily intended for demonstration purposes.
+2. Adjust the implementation according to your actual requirements when using in production.
+
+## Examples
 
 ## Directory Index
 

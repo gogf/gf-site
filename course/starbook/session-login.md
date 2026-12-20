@@ -7,124 +7,126 @@ version: "2.10.x(Latest)"
 section: "Tutorials"
 category: "Tutorials / starbook / 第三章-会话管理"
 published: "2024-11-24"
-updated: "2025-01-02"
-description: "The login function generates a Token upon successful verification by receiving the username and password. Using the GoFrame framework, it adheres to the development principle of Three Boards, including Api generation Controller, and writing core Logic logic. The JwtKey is used to generate the signature, and the Token is valid for six hours. The core logic is invoked in the Controller to implement the login function, and the interface is tested to ensure functionality."
-keywords: ["GoFrame", "login endpoint", "user authentication", "generate Token", "password encryption", "user requests", "error handling", "JwtKey", "interface testing", "logic writing"]
+updated: "2026-12-18"
+description: "Complete guide to implementing the StarBook login endpoint with GoFrame: validating username and password, querying the user via dao and comparing hashed passwords, signing a 6-hour HS256 JWT token using golang-jwt/jwt/v5 with jwtClaims and consts.JwtKey, invoking Logic from the Controller, and verifying the response with curl."
+keywords: ["GoFrame", "GoFrame Framework", "Login API", "User Authentication", "JWT", "golang-jwt", "Generate Token", "jwtClaims", "Password Encryption", "User Request", "gerror", "Error Handling", "JwtKey", "Constants", "API Testing", "Logic Layer"]
 ---
 
 # 3.2 Login
 
-Upon receiving the username and password at the login endpoint, it compares them with the information in the database. If correct, it generates and returns a `Token`, otherwise, it prompts "Username or password error."
+After receiving a username and password, the login endpoint compares them against the stored database record. If valid, it generates and returns a `Token`; otherwise, it returns an error message indicating an invalid username or password.
 
-Similarly, it follows the development principle of Three Boards: writing `Api` to generate `Controller`, writing core logic `Logic`, and having the `Controller` call `Logic`.
-## Add Api
+We follow the same three-step workflow: define `Api` to generate `Controller`, implement the core `Logic`, and invoke `Logic` from `Controller`.
+
+## Add API
 ---
 *api/users/v1/users.go*
 ```go
 ...
-  
-type LoginReq struct {  
-    g.Meta   `path:"users/login" method:"post" sm:"Login" tags:"User"`  
-    Username string `json:"username" v:"required|length:3,12"`  
-    Password string `json:"password" v:"required|length:6,16"`  
-}  
-  
-type LoginRes struct {  
-    Token string `json:"token" dc:"Add Authorization: token in the header for authentication-required interfaces"`
+
+type LoginReq struct {
+	g.Meta   `path:"users/login" method:"post" sm:"Login" tags:"User"`
+	Username string `json:"username" v:"required|length:3,12"`
+	Password string `json:"password" v:"required|length:6,16"`
+}
+
+type LoginRes struct {
+	Token string `json:"token" dc:"Add Authorization: token to the header for authenticated endpoints"`
 }
 ```
 
-> Don't forget to execute `gf gen ctrl`! You need to execute it every time you change the `Api`, not repeated in the text below.
+> Don't forget to run `gf gen ctrl`! You need to run it whenever you modify `Api` definitions; we will not repeat this reminder in subsequent sections.
 
 ## Write Logic
 ---
-The difficulty of the login logic lies in generating the `Token`. Prepare a random string `JwtKey` as the signature, and define it in the `utility` directory.
+The key part of the login logic is generating the `Token`. First define a secret key constant `JwtKey` for signing:
 
-*utility/jwt.go*
+*internal/consts/consts.go*
 ```go
-package utility  
-  
-var JwtKey = []byte("db03d23b03ec405793b38f10592a2f34")
+package consts
+
+const (
+	JwtKey = "db03d23b03ec405793b38f10592a2f34"
+)
 ```
 
-Write the core logic. First, perform a `Where` query based on the username. After data retrieval, encrypt the password again. If it matches the encrypted text in the database, it's a legitimate user and a `Token` is generated and returned.
+Next, write the core logic: query the user by username with `Where`, hash the submitted password, compare it with the stored hash, and generate and return a signed `Token` if they match.
 
-*internal/logic/users/account.go*
+*internal/logic/users/users_account.go*
 ```go
-package users  
-  
-import (  
-    "context"  
-    "errors"
-    "time"  
-    
-    "github.com/golang-jwt/jwt/v5"
-    
-    "star/internal/dao"    
-    "star/internal/model/entity"    
-    "star/utility"
+package users
+
+import (
+	"context"
+	"time"
+
+	"github.com/gogf/gf/v2/errors/gerror"
+	"github.com/golang-jwt/jwt/v5"
+
+	"star/internal/consts"
+	"star/internal/dao"
+	"star/internal/model/entity"
 )
-  
-type userClaims struct {  
-    Id       uint  
-    Username string  
-    jwt.RegisteredClaims  
-}  
-  
-func (u *Users) Login(ctx context.Context, username, password string) (tokenString string, err error) {  
-    var user entity.Users  
-    err = dao.Users.Ctx(ctx).Where("username", username).Scan(&user)  
-    if err != nil {  
-       return "", errors.New("Username or password error")  
-    }  
-  
-    if user.Id == 0 {  
-       return "", errors.New("User does not exist")  
-    }  
-  
-    // Encrypt the password and compare it with the password in the database  
-    if user.Password != encryptPassword(password) {  
-       return "", errors.New("Username or password error")  
-    }  
-  
-    // Generate token  
-	uc := &userClaims{  
-       Id:       user.Id,  
-       Username: user.Username,  
-       RegisteredClaims: jwt.RegisteredClaims{  
-          ExpiresAt: jwt.NewNumericDate(time.Now().Add(6 * time.Hour)),  
-       },  
-    }  
-    token := jwt.NewWithClaims(jwt.SigningMethodHS256, uc)  
-    return token.SignedString(utility.JwtKey)  
+
+type jwtClaims struct {
+	Id       uint
+	Username string
+	jwt.RegisteredClaims
+}
+
+func (u *Users) Login(ctx context.Context, username, password string) (tokenString string, err error) {
+	var user entity.Users
+	err = dao.Users.Ctx(ctx).Where("username", username).Scan(&user)
+	if err != nil {
+		return "", gerror.New("invalid username or password")
+	}
+
+	if user.Id == 0 {
+		return "", gerror.New("user does not exist")
+	}
+
+	// Hash the submitted password and compare with the stored hash
+	if user.Password != u.encryptPassword(password) {
+		return "", gerror.New("invalid username or password")
+	}
+
+	// Generate token
+	uc := &jwtClaims{
+		Id:       user.Id,
+		Username: user.Username,
+		RegisteredClaims: jwt.RegisteredClaims{
+			ExpiresAt: jwt.NewNumericDate(time.Now().Add(6 * time.Hour)),
+		},
+	}
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, uc)
+	return token.SignedString([]byte(consts.JwtKey))
 }
 ```
 
-As seen in the above code, we need to declare a struct `UserClaims` to store the signature information. It saves the `Id` and `Username` and sets the token validity to 6 hours. The final declared object needs to call the `SignedString` method and pass in `JwtKey` to generate a signature.
+As shown above, we declare a struct `jwtClaims` to carry the token payload, storing `Id` and `Username` with a 6-hour expiration time. Finally, `SignedString` is called with `[]byte(consts.JwtKey)` to produce the signed token string.
 
-## Controller calls Logic
+## Controller Calls Logic
 ---
 *internal/controller/users/users_v1_login.go*
 ```go
-package users  
-  
-import (  
-    "context"  
-    
-    "star/internal/logic/users"  
-    "star/api/users/v1"
-)  
-  
-func (c *ControllerV1) Login(ctx context.Context, req *v1.LoginReq) (res *v1.LoginRes, err error) {  
-    token, err := c.users.Login(ctx, req.Username, req.Password)  
-    if err != nil {  
-       return  
-    }  
-    return &v1.LoginRes{Token: token}, nil  
+package users
+
+import (
+	"context"
+
+	"star/api/users/v1"
+)
+
+func (c *ControllerV1) Login(ctx context.Context, req *v1.LoginReq) (res *v1.LoginRes, err error) {
+	token, err := c.users.Login(ctx, req.Username, req.Password)
+	if err != nil {
+		return nil, err
+	}
+	return &v1.LoginRes{Token: token}, nil
 }
 ```
 
-## Interface Testing
+## API Testing
 ---
 ```bash
 $ curl -X POST http://127.0.0.1:8000/v1/users/login -H "Content-Type: application/json" -d "{\"username\":\"oldme\", \"password\":\"123456\"}"

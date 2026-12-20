@@ -7,56 +7,55 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Database ORM / ORM链式操作 / ORM链式操作-数据查询"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Common operation examples for ORM queries using the GoFrame framework, including IN, LIKE, MIN/MAX/AVG/SUM operations. It also introduces the use of chaining query methods like WhereIn, WhereNotIn, WhereBetween, etc., and helps understand different query strategies and parameter filtering through examples."
-keywords: ["GoFrame", "ORM Query", "Database Operations", "Chaining Queries", "Common Conditions", "Statistical Methods", "Field Uniqueness", "Query Examples", "GoFrame Framework", "Parameter Filtering"]
+updated: "2026-12-18"
+description: "Common chaining query examples in GoFrame ORM covering IN, LIKE, BETWEEN, NULL, and DISTINCT filters, shortcut aggregate methods Min/Max/Avg/Sum/Count/CountColumn, and select-column aggregate builders FieldCount, FieldSum, FieldMin, FieldMax, and FieldAvg with optional aliases."
+keywords: ["GoFrame", "GoFrame Framework", "ORM Query", "gdb", "Chaining Queries", "WhereIn", "WhereLike", "WhereBetween", "WhereNull", "Distinct", "CountColumn", "FieldCount", "FieldSum", "FieldMin", "FieldMax", "FieldAvg", "Aggregate Queries", "Database Operations"]
 ---
 
 # Model Query - Operators
 
 ## `in` Query
 
-Use string or `slice` parameter types. When using the `slice` parameter type, only one `?` placeholder is needed.
+Supports string or `slice` parameters. When passing a `slice`, only a single `?` placeholder is required:
 
 ```go
-// SELECT * FROM user WHERE uid IN(100,10000,90000)
+// SELECT * FROM `user` WHERE uid IN(100,10000,90000)
 g.Model("user").Where("uid IN(?,?,?)", 100, 10000, 90000).All()
 g.Model("user").Where("uid", g.Slice{100, 10000, 90000}).All()
 
-// SELECT * FROM user WHERE gender=1 AND uid IN(100,10000,90000)
+// SELECT * FROM `user` WHERE gender=1 AND uid IN(100,10000,90000)
 g.Model("user").Where("gender=? AND uid IN(?)", 1, g.Slice{100, 10000, 90000}).All()
 
-// SELECT COUNT(*) FROM user WHERE age in(18,50)
+// SELECT COUNT(1) FROM `user` WHERE age IN(18,50)
 g.Model("user").Where("age IN(?,?)", 18, 50).Count()
 g.Model("user").Where("age", g.Slice{18, 50}).Count()
 ```
 
-Use any `map` parameter type.
+Using any `map` parameter type:
 
 ```go
-// SELECT * FROM user WHERE gender=1 AND uid IN(100,10000,90000)
+// SELECT * FROM `user` WHERE `gender`=1 AND `uid` IN(100,10000,90000)
 g.Model("user").Where(g.Map{
-    "gender" : 1,
-    "uid"    : g.Slice{100,10000,90000},
+    "gender": 1,
+    "uid":    g.Slice{100, 10000, 90000},
 }).All()
 ```
 
-Use `struct` parameter type, note that the order of query conditions depends on the order of struct attribute definitions.
+Using a `struct` parameter type; note that condition order follows the struct field declaration order:
 
 ```go
 type User struct {
-    Id     []int  `orm:"uid"`
-    Gender int    `orm:"gender"`
+    Id     []int `orm:"uid"`
+    Gender int   `orm:"gender"`
 }
-// SELECT * FROM `user` WHERE uid IN(100,10000,90000) AND gender=1
+// SELECT * FROM `user` WHERE `uid` IN(100,10000,90000) AND `gender`=1
 g.Model("user").Where(User{
     Gender: 1,
     Id:     []int{100, 10000, 90000},
 }).All()
-
 ```
 
-For usability, if the passed `slice` parameter is empty or `nil`, the query will not throw an error but convert to a `false` condition statement.
+For safety and usability, passing an empty `slice` does not raise an error; it emits a false condition `0=1`. Passing `nil` emits `IS NULL`:
 
 ```go
 // SELECT * FROM `user` WHERE 0=1
@@ -65,29 +64,29 @@ g.Model("user").Where("uid", g.Slice{}).All()
 g.Model("user").Where("uid", nil).All()
 ```
 
-The `ORM` also provides common condition methods `WhereIn/WhereNotIn/WhereOrIn/WhereOrNotIn` for common `In` query condition filtering. Method definitions are as follows:
+The `ORM` also provides `WhereIn`, `WhereNotIn`, `WhereOrIn`, and `WhereOrNotIn` for convenient `IN` filtering:
 
 ```go
-func (m *Model) WhereIn(column string, in interface{}) *Model
-func (m *Model) WhereNotIn(column string, in interface{}) *Model
-func (m *Model) WhereOrIn(column string, in interface{}) *Model
-func (m *Model) WhereOrNotIn(column string, in interface{}) *Model
+func (m *Model) WhereIn(column string, in any) *Model
+func (m *Model) WhereNotIn(column string, in any) *Model
+func (m *Model) WhereOrIn(column string, in any) *Model
+func (m *Model) WhereOrNotIn(column string, in any) *Model
 ```
 
 Examples:
 
 ```go
 // SELECT * FROM `user` WHERE (`gender`=1) AND (`type` IN(1,2,3))
-g.Model("user").Where("gender", 1).WhereIn("type", g.Slice{1,2,3}).All()
+g.Model("user").Where("gender", 1).WhereIn("type", g.Slice{1, 2, 3}).All()
 
 // SELECT * FROM `user` WHERE (`gender`=1) AND (`type` NOT IN(1,2,3))
-g.Model("user").Where("gender", 1).WhereNotIn("type", g.Slice{1,2,3}).All()
+g.Model("user").Where("gender", 1).WhereNotIn("type", g.Slice{1, 2, 3}).All()
 
 // SELECT * FROM `user` WHERE (`gender`=1) OR (`type` IN(1,2,3))
-g.Model("user").Where("gender", 1).WhereOrIn("type", g.Slice{1,2,3}).All()
+g.Model("user").Where("gender", 1).WhereOrIn("type", g.Slice{1, 2, 3}).All()
 
 // SELECT * FROM `user` WHERE (`gender`=1) OR (`type` NOT IN(1,2,3))
-g.Model("user").Where("gender", 1).WhereOrNotIn("type", g.Slice{1,2,3}).All()
+g.Model("user").Where("gender", 1).WhereOrNotIn("type", g.Slice{1, 2, 3}).All()
 ```
 
 ## `like` Query
@@ -97,16 +96,15 @@ g.Model("user").Where("gender", 1).WhereOrNotIn("type", g.Slice{1,2,3}).All()
 g.Model("user").Where("name like ?", "%john%").All()
 // SELECT * FROM `user` WHERE birthday like '1990-%'
 g.Model("user").Where("birthday like ?", "1990-%").All()
-
 ```
 
-Starting from `goframe v1.16`, `goframe`'s `ORM` also provides common condition methods `WhereLike/WhereNotLike/WhereOrLike/WhereOrNotLike` for common `Like` query condition filtering. Method definitions are as follows:
+The `ORM` provides `WhereLike`, `WhereNotLike`, `WhereOrLike`, and `WhereOrNotLike` for convenient `LIKE` filtering:
 
 ```go
-func (m *Model) WhereLike(column string, like interface{}) *Model
-func (m *Model) WhereNotLike(column string, like interface{}) *Model
-func (m *Model) WhereOrLike(column string, like interface{}) *Model
-func (m *Model) WhereOrNotLike(column string, like interface{}) *Model
+func (m *Model) WhereLike(column string, like string) *Model
+func (m *Model) WhereNotLike(column string, like any) *Model
+func (m *Model) WhereOrLike(column string, like any) *Model
+func (m *Model) WhereOrNotLike(column string, like any) *Model
 ```
 
 Examples:
@@ -125,9 +123,9 @@ g.Model("user").Where("gender", 1).WhereOrLike("name", "john%").All()
 g.Model("user").Where("gender", 1).WhereOrNotLike("name", "john%").All()
 ```
 
-## `min/max/avg/sum`
+## `min/max/avg/sum` Aggregate Queries
 
-We directly apply the statistical method on the `Fields` method, for example:
+### 1. Using Aggregate Expressions in `Fields`
 
 ```go
 // SELECT MIN(score) FROM `user` WHERE `uid`=1 LIMIT 1
@@ -139,11 +137,13 @@ g.Model("user").Fields("MAX(score)").Where("uid", 1).Value()
 // SELECT AVG(score) FROM `user` WHERE `uid`=1 LIMIT 1
 g.Model("user").Fields("AVG(score)").Where("uid", 1).Value()
 
-// SELECT SUM(score) FROM `user` WHERE `uid`=1  LIMIT 1
+// SELECT SUM(score) FROM `user` WHERE `uid`=1 LIMIT 1
 g.Model("user").Fields("SUM(score)").Where("uid", 1).Value()
 ```
 
-Starting from `goframe v1.16`, `goframe`'s `ORM` also provides common statistical methods `Min/Max/Avg/Sum` for common field statistical queries. Method definitions are as follows:
+### 2. Shortcut Aggregate Methods `Min` / `Max` / `Avg` / `Sum`
+
+The `ORM` provides shortcut aggregate methods that execute immediately and return a `float64` result:
 
 ```go
 func (m *Model) Min(column string) (float64, error)
@@ -152,7 +152,7 @@ func (m *Model) Avg(column string) (float64, error)
 func (m *Model) Sum(column string) (float64, error)
 ```
 
-The above examples using shortcut statistical methods:
+Examples:
 
 ```go
 // SELECT MIN(`score`) FROM `user` WHERE `uid`=1 LIMIT 1
@@ -168,6 +168,32 @@ g.Model("user").Where("uid", 1).Avg("score")
 g.Model("user").Where("uid", 1).Sum("score")
 ```
 
+### 3. Aggregate Field Builders `FieldSum` / `FieldMin` / `FieldMax` / `FieldAvg`
+
+When you need to combine regular columns with multiple aggregate columns in a single query (for example with `Group` and `All` / `Scan`), use the `Field*` chaining helpers. Each appends the formatted aggregate expression to the `SELECT` list and accepts an optional column alias `as`:
+
+```go
+func (m *Model) FieldSum(column string, as ...string) *Model
+func (m *Model) FieldMin(column string, as ...string) *Model
+func (m *Model) FieldMax(column string, as ...string) *Model
+func (m *Model) FieldAvg(column string, as ...string) *Model
+```
+
+Example:
+
+```go
+// SELECT `class`,SUM(`score`) AS `total_score`,MIN(`score`) AS `min_score`,MAX(`score`) AS `max_score`,AVG(`score`) AS `avg_score`
+// FROM `student` GROUP BY `class`
+g.Model("student").
+    Fields("class").
+    FieldSum("score", "total_score").
+    FieldMin("score", "min_score").
+    FieldMax("score", "max_score").
+    FieldAvg("score", "avg_score").
+    Group("class").
+    All()
+```
+
 ## `count` Query
 
 ```go
@@ -175,19 +201,23 @@ g.Model("user").Where("uid", 1).Sum("score")
 g.Model("user").Where("birthday", "1990-10-01").Count()
 // SELECT COUNT(uid) FROM `user` WHERE `birthday`='1990-10-01'
 g.Model("user").Fields("uid").Where("birthday", "1990-10-01").Count()
-
 ```
 
-Starting from `goframe v1.16`, `goframe`'s `ORM` also provides a common method `CountColumn` for `Count` by field. Method definition is as follows:
+The `ORM` also provides `CountColumn` to count a specific column directly, and `FieldCount` to append a `COUNT(column)` expression (with optional alias) to the `SELECT` fields:
 
 ```go
 func (m *Model) CountColumn(column string) (int, error)
+func (m *Model) FieldCount(column string, as ...string) *Model
 ```
 
-Example:
+Examples:
 
 ```go
+// Execute count immediately: SELECT COUNT(`uid`) FROM `user` WHERE `birthday`='1990-10-01'
 g.Model("user").Where("birthday", "1990-10-01").CountColumn("uid")
+
+// Append an aliased COUNT column in a grouped query: SELECT `status`,COUNT(`id`) AS `total` FROM `order` GROUP BY `status`
+g.Model("order").Fields("status").FieldCount("id", "total").Group("status").All()
 ```
 
 ## `distinct` Query
@@ -197,16 +227,15 @@ g.Model("user").Where("birthday", "1990-10-01").CountColumn("uid")
 g.Model("user").Fields("DISTINCT uid,name").All()
 // SELECT COUNT(DISTINCT uid,name) FROM `user`
 g.Model("user").Fields("DISTINCT uid,name").Count()
-
 ```
 
-Starting from `goframe v1.16`, `goframe`'s `ORM` also provides a method `Distinct` for field uniqueness filtering. Method definition is as follows:
+The `ORM` also provides `Distinct` to add `DISTINCT` filtering:
 
 ```go
 func (m *Model) Distinct() *Model
 ```
 
-Example:
+Examples:
 
 ```go
 // SELECT COUNT(DISTINCT `name`) FROM `user`
@@ -224,16 +253,15 @@ g.Model("user").Fields("group, age").Distinct().All()
 ```go
 // SELECT * FROM `user` WHERE age between 18 and 20
 g.Model("user").Where("age between ? and ?", 18, 20).All()
-
 ```
 
-Starting from `goframe v1.16`, `goframe`'s `ORM` also provides common condition methods `WhereBetween/WhereNotBetween/WhereOrBetween/WhereOrNotBetween` for common `Between` query condition filtering. Method definitions are as follows:
+The `ORM` provides `WhereBetween`, `WhereNotBetween`, `WhereOrBetween`, and `WhereOrNotBetween` for convenient `BETWEEN` filtering:
 
 ```go
-func (m *Model) WhereBetween(column string, min, max interface{}) *Model
-func (m *Model) WhereNotBetween(column string, min, max interface{}) *Model
-func (m *Model) WhereOrBetween(column string, min, max interface{}) *Model
-func (m *Model) WhereOrNotBetween(column string, min, max interface{}) *Model
+func (m *Model) WhereBetween(column string, min, max any) *Model
+func (m *Model) WhereNotBetween(column string, min, max any) *Model
+func (m *Model) WhereOrBetween(column string, min, max any) *Model
+func (m *Model) WhereOrNotBetween(column string, min, max any) *Model
 ```
 
 Examples:
@@ -254,7 +282,7 @@ g.Model("user").Where("gender", 0).WhereOrNotBetween("age", 16, 20).All()
 
 ## `null` Query
 
-The `ORM` provides common condition methods `WhereNull/WhereNotNull/WhereOrNull/WhereOrNotNull` for common `Null` query condition filtering. Method definitions are as follows:
+The `ORM` provides `WhereNull`, `WhereNotNull`, `WhereOrNull`, and `WhereOrNotNull` for convenient `NULL` filtering:
 
 ```go
 func (m *Model) WhereNull(columns ...string) *Model
@@ -279,7 +307,7 @@ g.Model("user").Where("created_at>?", gtime.New("2021-05-01")).WhereOrNull("invi
 g.Model("user").Where("created_at>?", gtime.New("2021-05-01")).WhereOrNotNull("inviter").All()
 ```
 
-Additionally, these methods support multiple field inputs, for example:
+Additionally, these methods accept multiple column names:
 
 ```go
 // SELECT * FROM `user` WHERE (`created_at`>'2021-05-01 00:00:00') AND (`inviter` IS NULL) AND (`creator` IS NULL)

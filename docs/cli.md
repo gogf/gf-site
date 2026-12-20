@@ -7,34 +7,34 @@ version: "2.10.x(Latest)"
 section: "Development Tools"
 category: "Development Tools"
 published: "2024-11-24"
-updated: "2025-01-23"
-description: "Detailed information about the gf command line development tool provided by the GoFrame framework, covering tool responsibilities, considerations, configuration support, tool debugging, and a command overview, among other aspects. The gf tool aims to simplify project development and increase efficiency, and supports parameter configuration through command line and configuration file methods to enhance tool usability."
-keywords: ["GoFrame", "GoFrame Framework", "gf Command Line Tool", "Development Tools", "CLI Tools", "Framework Design Specifications", "Command Line Parameters", "Configuration Files", "Debug Mode", "Code Generation"]
+updated: "2026-12-18"
+description: "Overview of the powerful gf command-line development tool provided by the GoFrame framework. Covering 14 core subcommands—project scaffolding, code generation, auto compiling, cross-compiling, resource packing, Docker image building, template parsing, offline documentation serving, AI coding-agent linking, Golang environment inspection, framework upgrades, and compatibility fixing—gf supports both CLI flags and hack/config.yaml configuration along with debug mode to streamline engineering workflows."
+keywords: ["GoFrame", "GoFrame framework", "gf command line tool", "development tools", "CLI tool", "framework design conventions", "command line options", "configuration file", "debug mode", "code generation", "cross-compiling", "auto compiling", "template parsing", "offline docs", "coding agents", "environment variables"]
 ---
 
 # CLI Tool
 
-The `GoFrame` framework provides a powerful `gf` command line development assistance tool, which is an important part of the framework's development. Tool link:
+The `GoFrame` framework provides a powerful `gf` command-line development tool that is an essential part of the framework ecosystem. Source repository:
 
 - [https://github.com/gogf/gf/tree/master/cmd/gf](https://github.com/gogf/gf/tree/master/cmd/gf)
 
-Please refer to the repository page for tool installation. Once the tool is successfully installed, you can view all supported commands with `gf` or `gf -h`. For complex commands, you can view more detailed usage information with `gf COMMAND -h`, for example: `gf gen -h`.
+Please refer to [Installation](https://goframe.org/docs/cli/install) or the repository page for installation instructions. Once installed, you can view all supported commands using `gf` or `gf -h`, and inspect detailed help for any subcommand via `gf COMMAND -h` (for example, `gf gen -h`).
 
 ## Tool Responsibilities
 
-1. Simplify project development and improve development efficiency.
-2. Support the accurate implementation of framework project design specifications.
+1. Simplify project engineering and improve development efficiency.
+2. Support the consistent adoption of framework project design conventions.
 
 ## Considerations
 
-1. Some commands require you to have a basic development environment for `Golang` installed. Please refer to the chapter [Installation](https://goframe.org/docs/install-go/index) for details on environment installation.
-2. The latest version of the `CLI` tool will follow the latest version of the framework.
+1. Some commands require a working `Golang` development environment. Refer to [Installation](https://goframe.org/docs/install-go/index) for environment setup details.
+2. The latest `CLI` tool releases stay synchronized with the latest framework versions.
 
 ## Configuration Support
 
-**All commands of the tool support configuration parameters through both command line and configuration file simultaneously to improve usability. Command line parameters take precedence; if they are not provided, the tool automatically reads the corresponding parameter names from the configuration file.**
+**All commands support configuring parameters via both command-line flags and configuration files for convenience. Command-line flags take precedence; when an option is omitted on the command line, the tool automatically reads the corresponding value from the configuration file.**
 
-The configuration file path prioritizes the `hack` directory in the current directory (`hack/config.yaml`), and then the framework's default configuration path. For the framework's default configuration file retrieval path, please refer to the chapter: [Configuration - File](https://goframe.org/docs/core/gcfg-file).
+The tool searches the `hack` directory under the current working directory first (`hack/config.yaml`), and then falls back to the framework's default configuration search paths. For details on default configuration file lookup, refer to [Configuration - File](https://goframe.org/docs/core/gcfg-file).
 
 Example configuration file format:
 
@@ -57,61 +57,89 @@ gfcli:
     - sgccr.ccs.tencentyun.com/xxx
 ```
 
-Note that the above configuration example is for reference only. Please refer to specific command help for specific configuration items.
+Note that the configuration above is only an example; refer to each subcommand's documentation and help output for exact configuration keys.
 
 ## Tool Debugging
 
-When encountering issues during the tool's usage, you can try enabling the tool's debug mode to obtain more detailed execution log information. The debug mode can be enabled with the `debug` command line option, for example:
+When troubleshooting issues with the CLI, enable debug mode via the `-d`/`--debug` option to output detailed execution logs, for example:
 
 ```bash
 gf build main.go --debug
 ```
 
-Since the `gf` tool is also developed using the `GoFrame` framework, the enabling of debug information is consistent with the framework method. For a more detailed introduction, please refer to the framework introduction document: [Debug Mode](https://goframe.org/docs/core/debugging)
+Because `gf` itself is built with `GoFrame`, debug mode behaves identically to the framework. For further details, refer to [Debug Mode](https://goframe.org/docs/core/debugging).
 
 ## Command Overview
 
-This help document uses `gf cli v2.0.0` as an example for a brief introduction. For detailed introduction information, please refer to the command line help. The information in this chapter may be delayed, so please refer to the tool help for the latest specific introductions.
+This overview is based on `gf cli v2.10.6`. For the latest options and details, always check the local command-line help output.
 
 ```text
-$ gf
+$ gf -h
 USAGE
-   gf COMMAND [OPTION]
+    gf COMMAND [OPTION]
 
 COMMAND
-   env        show current Golang environment variables
-   run        running go codes with hot-compiled-like feature
-   gen        automatically generate go files for dao/dto/entity/pb/pbentity...
-   init       create and initialize an empty GoFrame project
-   pack       packing any file/directory to a resource file, or a go file
-   build      cross-building go project for lots of platforms
-   docker     build docker image for current GoFrame project
-   install    install gf binary to system (might need root/admin permission)
-   version    show version information of current binary
+    up         upgrade GoFrame version/tool to latest one in current project
+    env        show current Golang environment variables
+    fix        auto fixing codes after upgrading to new GoFrame version
+    run        running go codes with hot-compiled-like feature
+    gen        automatically generate go files for dao/do/entity/pb/pbentity
+    tpl        template parsing and building commands
+    init       create and initialize an empty GoFrame project
+    pack       packing any file/directory to a resource file, or a go file
+    build      cross-building go project for lots of platforms
+    docker     build docker image for current GoFrame project
+    install    install gf binary to system (might need root/admin permission)
+    version    show version information of current binary
+    doc        download https://pages.goframe.org/ to run locally
+    agents     link local AI coding-agent paths to .agents and AGENTS.md
 
 OPTION
-   -y, --yes        all yes for all command without prompt ask
-   -v, --version    show version information of current binary
-   -d, --debug      show internal detailed debugging information
-   -h, --help       more information about this command
+    -y, --yes        all yes for all command without prompt ask
+    -v, --version    show version information of current binary
+    -d, --debug      show internal detailed debugging information
+    -h, --help       more information about this command
 
 ADDITIONAL
     Use "gf COMMAND -h" for details about a command.
 ```
 
+### Command Reference
+
+| Command | Guide | Summary |
+| --- | --- | --- |
+| `gf install` | [Installation](https://goframe.org/docs/cli/install) | Install the `gf` binary to system paths (may require root/admin permission) |
+| `gf version` | [Version Check](https://goframe.org/docs/cli/version) | Display version and environment details of the current `gf` binary |
+| `gf up` | [Version Upgrade](https://goframe.org/docs/cli/up) | Upgrade `GoFrame` dependencies and the `CLI` tool in the current project |
+| `gf init` | [Project Scaffold](https://goframe.org/docs/cli/init) | Create and initialize an empty single-repo or monorepo `GoFrame` project |
+| `gf build` | [Cross-Compiling](https://goframe.org/docs/cli/build) | Cross-compile projects across platforms/architectures with built-in variables |
+| `gf gen` | [Code Generating](https://goframe.org/docs/cli/gen) | Generate `dao`/`do`/`entity`/`ctrl`/`service`/`pb`/`pbentity`/`enums` code |
+| `gf run` | [Auto Compiling](https://goframe.org/docs/cli/run) | Watch `.go` file changes to automatically rebuild and restart your app |
+| `gf pack` | [Resource Packing](https://goframe.org/docs/cli/pack) | Pack files or directories into binary resource files or `Go` source files |
+| `gf docker` | [Image Building](https://goframe.org/docs/cli/docker) | Build and push `Docker` images for the current `GoFrame` project |
+| `gf fix` | [Compatibility Fix](https://goframe.org/docs/cli/fix) | Automatically fix incompatible code changes after upgrading `GoFrame` |
+| `gf -h` | [Help Info](https://goframe.org/docs/cli/help) | View detailed help information for `gf` and its subcommands |
+| `gf tpl` | [Template Parsing](https://goframe.org/docs/cli/tpl) | Parse and render template files or folders via the `gview` template engine |
+| `gf doc` | [Docs Download](https://goframe.org/docs/cli/doc) | Download and serve the official `GoFrame` documentation locally over `HTTP` |
+| `gf agents` | [Coding Agents](https://goframe.org/docs/cli/agents) | Symlink local `AI` coding-agent paths to `.agents` and `AGENTS.md` |
+| `gf env` | [Environment Variables](https://goframe.org/docs/cli/env) | Display current `Golang` environment variables in a formatted table |
+
 ## Documentation
 
 ## Directory Index
 
-- [Installation](https://goframe.org/docs/cli/install.md): Install GoFrame tools on different operating systems, including installation methods for MacOS and Windows. Provides…
-- [Version Check](https://goframe.org/docs/cli/version.md): Use GoFrame command line tool to check version information, including usage of gf -v and gf version. The content covers…
-- [Version Upgrade](https://goframe.org/docs/cli/up.md): Use the GoFrame framework's gf up command for version upgrades. The gf up command can update both the main framework…
-- [Project Scaffold](https://goframe.org/docs/cli/init.md): Use the gf init command provided by the GoFrame framework to create a project. Starting from version v2, project…
-- [Cross-Compiling](https://goframe.org/docs/cli/build.md): Cross-compilation using the GoFrame framework. With the gf build command, you can quickly generate an executable file…
-- **[Code Generating](https://goframe.org/docs/cli/gen.md)** (7 docs): Starting from version v2, the CLI tool is integrated with the latest version of the GoFrame framework, providing…
-- [Auto Compiling](https://goframe.org/docs/cli/run.md): When building a project with the GoFrame framework, learn how to achieve automatic compilation through the gf run…
-- [Resource Packing](https://goframe.org/docs/cli/pack.md): This document introduces how to use the gf pack command in the GoFrame framework to package any file into a resource…
-- [Image Building](https://goframe.org/docs/cli/docker.md): Use the gf docker command of the GoFrame framework to compile and generate Docker images. After version 2.5, it is…
-- [Compatibility Fix](https://goframe.org/docs/cli/fix.md): The compatibility fix command gf fix provided by the GoFrame framework helps solve backward compatibility issues during…
+- [Installation](https://goframe.org/docs/cli/install.md): Installation guide for the GoFrame gf CLI tool across macOS, Linux, and Windows, covering both precompiled binary…
+- [Version Check](https://goframe.org/docs/cli/version.md): Check detailed environment and binary version information with gf -v or gf version in the GoFrame CLI tool. Displays…
+- [Version Upgrade](https://goframe.org/docs/cli/up.md): Available since GoFrame v2.3, the gf up CLI command upgrades the GoFrame main framework and community contrib…
+- [Project Scaffold](https://goframe.org/docs/cli/init.md): Guide to the gf init CLI command in GoFrame for scaffolding standardized GoFrame projects. Starting from v2, built-in…
+- [Cross-Compiling](https://goframe.org/docs/cli/build.md): The gf build command in the GoFrame CLI is a powerful wrapper around go build designed for multi-platform,…
+- **[Code Generating](https://goframe.org/docs/cli/gen.md)** (7 docs): Core code generation module of the GoFrame CLI tool starting from v2, offering automated code generation for…
+- [Auto Compiling](https://goframe.org/docs/cli/run.md): The gf run command provided by the GoFrame CLI offers a hot-compiled-like experience for running Go applications. It…
+- [Resource Packing](https://goframe.org/docs/cli/pack.md): Guide to the gf pack CLI command in GoFrame for packing any files or directories (such as static assets, templates, and…
+- [Image Building](https://goframe.org/docs/cli/docker.md): The gf docker command in the GoFrame CLI packages a GoFrame project into a Docker image and optionally pushes it to one…
+- [Compatibility Fix](https://goframe.org/docs/cli/fix.md): The gf fix command provided by the GoFrame CLI automatically fixes backward-compatibility breaking changes when…
 - [Docs Download](https://goframe.org/docs/cli/doc.md): Download the official GoFrame documentation from pages.goframe.org with gf doc and serve it locally for offline reading…
-- [Help Info](https://goframe.org/docs/cli/help.md): Use the help command of the CLI tool of the GoFrame framework to get help information by entering gf -h or gf [COMMAND]…
+- [Help Info](https://goframe.org/docs/cli/help.md): Guide to using the help command and global options in the GoFrame gf CLI tool. Includes the complete gf -h output for…
+- [Template Parsing](https://goframe.org/docs/cli/tpl.md): The gf tpl command provided by the GoFrame CLI is powered by the built-in gview template engine, enabling multi-format…
+- [Coding Agents](https://goframe.org/docs/cli/agents.md): Introduced in GoFrame v2.10.4, the gf agents CLI command links tool-specific configuration paths for 67 registered…
+- [Environment Variables](https://goframe.org/docs/cli/env.md): The gf env command in the GoFrame CLI wraps the native go env command and formats current Golang environment variables…

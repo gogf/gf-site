@@ -7,14 +7,14 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Error Handling"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Covers benchmark performance testing for error handling using the GoFrame framework, providing performance comparison results of commonly used methods. These performance tests allow developers to better understand and optimize error handling efficiency in Go programming, thereby enhancing the overall performance of applications. Data is sourced from the open-source GoFrame project on GitHub, listing detailed performance results of different error handling methods under various configurations for developers' reference."
-keywords: ["GoFrame", "GoFrame framework", "error handling", "performance testing", "benchmark testing", "performance optimization", "Go language", "programming framework", "code efficiency", "Go development"]
+updated: "2026-12-18"
+description: "Provides benchmark performance test results for various error handling methods in the GoFrame framework's gerror component, including New, Newf, Wrap, Wrapf, NewSkip, and NewCode. Detailed benchmark data shows execution time, memory allocation, and iteration counts per operation to help developers understand performance overhead and guide optimization."
+keywords: ["GoFrame", "GoFrame Framework", "Error Handling", "Performance Testing", "Benchmark", "Performance Optimization", "Go Language", "Programming Framework", "Code Efficiency", "Go Development"]
 ---
 
 # Error Handling - Performance
 
-Benchmark performance tests of commonly used methods: [https://github.com/gogf/gf/blob/master/errors/gerror/gerror\_z\_bench\_test.go](https://github.com/gogf/gf/blob/master/errors/gerror/gerror_z_bench_test.go)
+Benchmark performance tests for commonly used methods: [https://github.com/gogf/gf/blob/master/errors/gerror/gerror_z_bench_test.go](https://github.com/gogf/gf/blob/master/errors/gerror/gerror_z_bench_test.go)
 
 ```bash
 $ go test *.go -bench=".*" -benchmem

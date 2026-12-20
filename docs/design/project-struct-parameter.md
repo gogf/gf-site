@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "Framework Design"
 category: "Framework Design / 工程开发设计"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "How to improve code design through structured programming in the GoFrame framework, detailed analysis of unstructured problems encountered in the controller and service layers, and provides the advantages and examples of using structs to manage parameters. By structurally managing interface input and output, it simplifies parameter reception, validation, and conversion processes, boosts productivity, reduces maintenance costs, and facilitates easier interface documentation generation and standardized error handling mechanisms."
-keywords: ["GoFrame framework", "structured programming", "parameter management", "code design", "interface optimization", "automated documentation generation", "code maintenance", "parameter validation", "productivity improvement", "error mechanism"]
+updated: "2026-12-18"
+description: "Explains how structured programming improves code quality in GoFrame by contrasting unstructured controller and service pain points with clean GoFrame v2 struct-based request/response and Input/Output examples, whole-body JSON array binding via body:\"*\" (v2.10+), and CLI automation with gf gen ctrl and gf gen service."
+keywords: ["GoFrame", "GoFrame Framework", "Structured Programming", "Parameter Management", "Code Design", "Interface Optimization", "Automated Documentation", "Code Maintenance", "Parameter Validation", "Productivity", "Error Handling", "gen ctrl", "gen service", "body Tag", "OpenAPIv3"]
 ---
 
 # Structured Programming
@@ -51,13 +51,80 @@ We recommend using structured definitions to manage input/output when necessary,
 
 **Example of Structuring:**
 
-Structure Definition:
+Structure Definition (`api/content/v1/content.go`):
 
-![](https://goframe.org/markdown/686ee75e775a1076387154615c40e868.png)
+```go
+package v1
 
-Method Usage:
+import (
+	"github.com/gogf/gf/v2/frame/g"
+)
 
-![](https://goframe.org/markdown/6f0cd9333bb1c514a1047c0e17024997.png)
+type ContentUpdateReq struct {
+	g.Meta     `path:"/content/update/{id}" method:"post" tags:"Content" summary:"Update content"`
+	Id         uint     `json:"id"      v:"min:1#Please select content to update" dc:"Content ID"`
+	Type       string   `json:"type"    v:"required#Content type is required"     dc:"Content type"`
+	CategoryId uint     `json:"cate"    v:"required#Please select a category"     dc:"Category ID"`
+	Title      string   `json:"title"   v:"required#Please enter a title"         dc:"Title"`
+	Content    string   `json:"content" v:"required#Please enter content"         dc:"Content body"`
+	Brief      string   `json:"brief"   dc:"Summary"`
+	Thumb      string   `json:"thumb"   dc:"Thumbnail URL"`
+	Tags       []string `json:"tags"    dc:"Tag list stored as JSON"`
+	Referer    string   `json:"referer" dc:"Content source, e.g. github/gitee"`
+}
+
+type ContentUpdateRes struct{}
+```
+
+Method Usage (`internal/controller/content/content_v1_update.go`):
+
+```go
+package content
+
+import (
+	"context"
+
+	v1 "your-project/api/content/v1"
+	"your-project/internal/model"
+	"your-project/internal/service"
+)
+
+func (c *ControllerV1) Update(ctx context.Context, req *v1.ContentUpdateReq) (res *v1.ContentUpdateRes, err error) {
+	err = service.Content().Update(ctx, model.ContentUpdateInput{
+		Id: req.Id,
+		ContentCreateUpdateBase: model.ContentCreateUpdateBase{
+			Type:       req.Type,
+			CategoryId: req.CategoryId,
+			Title:      req.Title,
+			Content:    req.Content,
+			Brief:      req.Brief,
+			Thumb:      req.Thumb,
+			Tags:       req.Tags,
+			Referer:    req.Referer,
+		},
+	})
+	return
+}
+```
+
+:::tip Whole-Body JSON Array Binding (`v2.10+`)
+When an `HTTP` endpoint expects a top-level `JSON` array as the entire request body (for example, `[{"title":"a"},{"title":"b"}]`), `GoFrame v2.10+` lets you keep structured request definitions by tagging a slice field with `body:"*"` (`gtag.Body`) to receive the whole request body, while ordinary fields in the same struct continue binding path or query parameters as usual:
+
+```go
+type ContentBatchCreateItem struct {
+	Title   string `json:"title"   v:"required#Please enter a title" dc:"Title"`
+	Content string `json:"content" v:"required#Please enter content" dc:"Content body"`
+}
+
+type ContentBatchCreateReq struct {
+	g.Meta     `path:"/content/batch/{categoryId}" method:"post" mime:"application/json" tags:"Content" summary:"Batch create content"`
+	CategoryId uint                     `json:"categoryId" v:"min:1" dc:"Category ID"`
+	Items      []ContentBatchCreateItem `json:"items"      body:"*"  v:"required" dc:"Content item list"`
+}
+```
+
+Note: At most one field per request struct may carry `body:"*"`, its type must be a slice (or pointer to a slice), and it cannot be combined with an `in` tag on the same field.
+:::
 
 ### 2. Structured Improvements for `service`
 
@@ -69,8 +136,51 @@ Method Usage:
 
 **Example of Structuring:**
 
-![](https://goframe.org/markdown/37a0eecf7f1c45bf99bdd98ec205eea0.png)
+Define the business input struct in `internal/model/network.go`:
 
-## III. Precautions
+```go
+package model
 
-- When using structured management for input/output parameters in the `service` layer methods, any parameter within the struct will be considered optional. It's necessary to reasonably assess feasibility based on business scenarios.
+// NetworkUnbindRouteInput defines the business input parameters for unbinding a route.
+type NetworkUnbindRouteInput struct {
+	AppId        int64  // Application key required for network operations
+	Vip          string // Custom virtual IP address, e.g. 192.168.1.1
+	UniqVpcId    string // Unique VPC ID
+	UniqSubnetId string // Unique subnet ID
+	InstanceId   string // Unique business instance ID
+	VPort        int    // Virtual port to be released
+}
+```
+
+Implement the business logic using the structured input in `internal/logic/network/network.go`:
+
+```go
+package network
+
+import (
+	"context"
+
+	"your-project/internal/model"
+)
+
+type sNetwork struct{}
+
+func (s *sNetwork) UnbindRoute(ctx context.Context, in model.NetworkUnbindRouteInput) error {
+	vpcId, subnetId, err := s.resolveVpcAndSubnet(ctx, in.AppId, in.UniqVpcId, in.UniqSubnetId)
+	if err != nil {
+		return err
+	}
+	return s.deleteRoute(ctx, vpcId, subnetId, in.InstanceId, in.Vip, in.VPort)
+}
+```
+
+## III. CLI Toolchain Automation Support
+
+Beyond runtime parameter binding and validation, `GoFrame v2` backs structured programming with end-to-end `CLI` code generation:
+
+- **Controller & SDK Generation (`gf gen ctrl`)**: Once structured `XxxReq`/`XxxRes` definitions are written under `api/<module>/<version>/`, running `gf gen ctrl` automatically generates the `api` interface contracts (`I<Module><Version>`), `internal/controller` skeletons, and—when `-k` (`--sdkPath`) is configured—a type-safe `HTTP` client `SDK`, keeping server handlers and clients in lockstep. See [Controller Generating](https://goframe.org/docs/cli/gen-ctrl).
+- **Service Interface Generation (`gf gen service`)**: Once business methods with structured `Input`/`Output` structs are written on `sXxx` types under `internal/logic`, running `gf gen service` parses `internal/logic` and automatically generates the `internal/service` interface definitions and registration helpers, enforcing clean interface-based decoupling across modules. See [Service Generating](https://goframe.org/docs/cli/gen-service).
+
+## IV. Precautions
+
+- When using structured management for input/output parameters in `service` / `logic` layer methods, every field in a struct is optional at compile time. Evaluate suitability according to your business scenario and explicitly validate critical required fields at method entry when needed.

@@ -7,16 +7,17 @@ version: "2.10.x(Latest)"
 section: "Development Tools"
 category: "Development Tools"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Use the gf docker command of the GoFrame framework to compile and generate Docker images. After version 2.5, it is recommended to use gf build, gf gen enums, gf docker commands together through Makefile scripts for more flexibility and easier maintenance. Detailed examples and configuration file management suggestions are provided in the text."
-keywords: ["GoFrame Framework", "Docker Image Compilation", "gf docker", "Makefile Build", "Binary Build", "gf build", "gf gen enums", "Command Combination", "Automatic Push", "Configuration File Management"]
+updated: "2026-12-18"
+description: "The gf docker command in the GoFrame CLI packages a GoFrame project into a Docker image and optionally pushes it to one or more registries. Starting from v2.5, binary compilation is disabled by default (gf build runs only when -b/--build is explicitly specified and MAIN is non-empty); it uses manifest/docker/Dockerfile by default, automatically executes manifest/docker/docker.sh before docker build when present, and supports configuration via CLI flags or the gfcli.docker node in hack/config.yaml."
+keywords: ["GoFrame", "GoFrame framework", "Docker image building", "gf docker", "Makefile build", "binary build", "gf build", "Dockerfile", "docker.sh", "multi-registry push", "tagPrefixes", "tagName", "auto push", "hack/config.yaml", "gfcli.docker"]
 ---
 
 # Image Building
 
 :::tip
-Starting from version `v2.5`, considering the decoupling of various tool commands, the `gf docker` tool command no longer performs binary compilation by default. Instead, it is recommended to use the `Makefile` build script to organize the use of `gf build, gf gen enums, gf docker` and other commands in combination (the corresponding `make build, make enums, make docker` commands are provided in the project). Combined usage is more flexible and easier to maintain.
+Starting from `v2.5`, to keep CLI commands decoupled, `gf docker` **no longer compiles the binary by default** (`-b`/`--build` defaults to an empty string). It is recommended to use `Makefile` targets to compose `gf build`, `gf gen enums`, and `gf docker` (standard project templates provide `make build`, `make enums`, and `make docker`), which is cleaner and easier to maintain.
 :::
+
 ## Usage
 
 ```text
@@ -25,12 +26,13 @@ USAGE
     gf docker [MAIN] [OPTION]
 
 ARGUMENT
-    MAIN    main file path for "gf build", it's "main.go" by default. empty string for no binary build
+    MAIN    main file path for "gf build", it's "main.go" in default. empty string for no binary build
 
 OPTION
-    -f, --file           file path of the Dockerfile. it's "manifest/docker/Dockerfile" by default
+    -f, --file           file path of the Dockerfile. it's "manifest/docker/Dockerfile" in default
     -s, --shell          path of the shell file which is executed before docker build
-    -b, --build          binary build options before docker image build, it's "-a amd64 -s linux" by default
+    -b, --build          binary build options before docker image build, it's "-a amd64 -s linux" in default
+    -t, --tag            full tag for this docker, pattern like "xxx.xxx.xxx/image:tag"
     -tn, --tagName       tag name for this docker, pattern like "image:tag". this option is required with TagPrefixes
     -tp, --tagPrefixes   tag prefixes for this docker, which are used for docker push. this option is required with
                          TagName
@@ -46,75 +48,113 @@ EXAMPLE
     gf docker main.go -t hub.docker.com/john/image:tag
     gf docker main.go -t hub.docker.com/john/image:tag
     gf docker main.go -p -t hub.docker.com/john/image:tag
+    gf docker main.go -p -tp ["hub.docker.com/john","hub.docker.com/smith"] -tn image:tag
 
 DESCRIPTION
-    The "docker" command builds the GF project to a docker image.
-    It runs "gf build" firstly to compile the project to a binary file.
+    The "docker" command builds the GF project to a docker images.
+    It runs "gf build" firstly to compile the project to binary file.
     It then runs "docker build" command automatically to generate the docker image.
-    You should have Docker installed, and there must be a Dockerfile in the root of the project.
+    You should have docker installed, and there must be a Dockerfile in the root of the project.
 ```
 
-Automatically compile and generate `docker` image. The optional `MAIN` argument is the compile file path, defaulting to `main.go`. The optional `OPTIONS` are the same as the `docker build` command parameters and options.
+### Execution Flow and Prerequisites
 
-## Usage Example
+`gf docker` executes the following steps in order:
+
+1. **Optional binary compilation**: Only when `MAIN` is non-empty (default `main.go`) **and** `-b`/`--build` is explicitly provided does it run `gf build <MAIN> <build> --exitWhenError`. If `-b`/`--build` is omitted, binary compilation is skipped.
+2. **Optional pre-build shell script**: Checks whether the file specified by `-s`/`--shell` (default `manifest/docker/docker.sh`) exists. If present, its contents are executed before `docker build` (`.sh` files are automatically skipped on `Windows`).
+3. **Docker image build**: Runs `docker build` using the `Dockerfile` specified by `-f`/`--file` (default `manifest/docker/Dockerfile`) with `.` as the build context. When multiple `tagPrefixes` are combined with `tagName`, the first tag is built with `docker build` and each additional tag is created with `docker tag`.
+4. **Optional image push**: When `-p`/`--push` is enabled and tags are non-empty, runs `docker push` for every generated tag.
+
+Prerequisites:
+
+- `docker` is installed and accessible in `PATH`;
+- The `Dockerfile` specified by `-f`/`--file` exists (defaults to `manifest/docker/Dockerfile`, not the project root).
+
+### Parameter Description
+
+| Parameter | Short | Default | Description |
+| --- | --- | --- | --- |
+| `MAIN` | - | `main.go` | Entry `Go` file path passed to `gf build`; only takes effect when `-b`/`--build` is also set. |
+| `file` | `-f` | `manifest/docker/Dockerfile` | Path to the `Dockerfile`. |
+| `shell` | `-s` | `manifest/docker/docker.sh` | Shell script path executed automatically before `docker build`. Skipped if the file does not exist; `.sh` scripts are skipped on `Windows`. |
+| `build` | `-b` | Empty string `""` | Build options passed to `gf build` prior to building the Docker image. Empty by default, meaning **no binary compilation is performed by default**; when explicitly set (for example, `"-a amd64 -s linux -p ./temp"`), `gf build` is executed with `--exitWhenError` appended automatically. |
+| `tag` | `-t` | Empty | Full image tag for a single target, e.g. `hub.docker.com/john/image:tag`. |
+| `tagName` | `-tn` | Empty | Image name and tag suffix, e.g. `image:tag`. **Must be used together with `tagPrefixes`** (`required-with:TagPrefixes` validation rule); passing `-tn` alone fails validation. |
+| `tagPrefixes` | `-tp` | Empty | List of registry prefixes for building and pushing to multiple registries. **Must be used together with `tagName`** (`required-with:TagName` validation rule). |
+| `push` | `-p` | `false` | Automatically run `docker push` for all tagged images after building. |
+| `extra` | `-e` | Empty | Extra flags passed directly to `docker build` (e.g. `"--platform linux/amd64 --no-cache"`). |
+
+:::note
+The brief text for `-b` and the `DESCRIPTION` section in `gf docker -h` still contain legacy wording from earlier versions. Actual runtime behavior follows the parameter table and execution flow above: `-b` defaults to empty (no automatic `gf build`), `-f` defaults to `manifest/docker/Dockerfile`, and `-s` defaults to `manifest/docker/docker.sh`.
+:::
+
+## Usage Examples
+
+### Building and Pushing a Single Image Tag
+
+For a single image tag, use `-t`/`--tag` (do not pass `-tn` by itself):
+
+```bash
+# Build and push directly from manifest/docker/Dockerfile (without running gf build)
+gf docker -p -t loads/gf-demos:test
+
+# Cross-compile the Linux binary via gf build first, then build and push the image
+gf docker main.go -b "-a amd64 -s linux -p ./bin" -p -t loads/gf-demos:test
+```
+
+Sample output:
 
 ```text
-$ gf docker main.go -p -tn loads/gf-demos:test
-2020-12-31 00:47:28.207 start building...
-2020-12-31 00:47:28.207 go build -o ./bin/linux_amd64/main main.go
-2020-12-31 00:47:35.894 done!
+$ gf docker main.go -b "-a amd64 -s linux -p ./bin" -p -t loads/gf-demos:test
+2026-01-15 10:47:28.207 start building...
+2026-01-15 10:47:28.207 go build -o ./bin/linux_amd64/main main.go
+2026-01-15 10:47:35.894 done!
 Sending build context to Docker daemon  37.63MB
-Step 1/10 : FROM loads/alpine:3.8
+Step 1/8 : FROM loads/alpine:3.8
  ---> f9fb622e6db2
-Step 2/10 : LABEL maintainer="john@goframe.org"
- ---> Using cache
- ---> da238418d031
-Step 3/10 : ENV WORKDIR /var/www/gf-demos
+Step 2/8 : ENV WORKDIR /app
  ---> Using cache
  ---> 3e7129c087c9
-Step 4/10 : ADD ./bin/linux_amd64/main   $WORKDIR/main
+Step 3/8 : ADD ./bin/linux_amd64/main $WORKDIR/main
  ---> 3661a9dea494
-Step 5/10 : RUN chmod +x $WORKDIR/main
+Step 4/8 : RUN chmod +x $WORKDIR/main
  ---> Running in 1d49d5d91080
 Removing intermediate container 1d49d5d91080
  ---> a03ee04e3380
-Step 6/10 : ADD public   $WORKDIR/public
- ---> 63dd06d0e1a3
-Step 7/10 : ADD config   $WORKDIR/config
- ---> fa7a57eba577
-Step 8/10 : ADD template $WORKDIR/template
- ---> 7075609b0447
-Step 9/10 : WORKDIR $WORKDIR
- ---> Running in a34ef38e1031
-Removing intermediate container a34ef38e1031
- ---> 580077998eaf
-Step 10/10 : CMD ./main
- ---> Running in ed286b518ad9
-Removing intermediate container ed286b518ad9
- ---> fbbc05842901
+...
 Successfully built fbbc05842901
 Successfully tagged loads/gf-demos:test
 The push refers to repository [docker.io/loads/gf-demos]
 b4025b95a79f: Preparing
-9e0369a57507: Preparing
-46c68dcc8e12: Preparing
-59adbc083ee5: Preparing
-10e0b999ba57: Preparing
-8e850d7b086e: Waiting
-d5e057db20a2: Waiting
-92e898fd7f84: Waiting
-d9ff549177a9: Waiting
 ...
+```
+
+### Pushing to Multiple Registries
+
+Combine `-tp`/`--tagPrefixes` and `-tn`/`--tagName` to tag and push to multiple registries in one command:
+
+```bash
+gf docker -p -tp '["hub.docker.com/john","ccr.ccs.tencentyun.com/john"]' -tn my-app:v1.0.0
 ```
 
 ## Configuration File Example
 
-In most scenarios, we recommend using a configuration file to manage the tool's configuration, maintained in the `hack/config.yaml` file. For example, a configuration example for the `docker` command:
+It is recommended to maintain Docker build settings under the `gfcli.docker` node in `hack/config.yaml`:
 
 ```yaml
 gfcli:
   docker:
-    build: "-a amd64 -s linux -p temp -ew"
+    build: "-a amd64 -s linux -p temp"
+    file: "manifest/docker/Dockerfile"
+    shell: "manifest/docker/docker.sh"
     tagPrefixes:
-    - ccr.ccs.tencentyun.com/cdb.khaos.eros
+      - ccr.ccs.tencentyun.com/my-namespace
+      - hkccr.ccs.tencentyun.com/my-namespace
+```
+
+With `tagPrefixes` configured in `hack/config.yaml`, routine releases only need `-tn` and `-p`:
+
+```bash
+gf docker -p -tn my-app:v1.0.0
 ```

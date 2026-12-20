@@ -7,121 +7,295 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Database ORM / ORM使用配置"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Configure the gdb database module in the GoFrame framework. It mainly covers data structure design, features, and specific configuration methods. By configuring ConfigNode and ConfigGroup, developers can flexibly manage multi-node database clusters to achieve efficient load balancing and read-write separation. Additionally, examples of default group and custom global configuration are provided."
-keywords: ["GoFrame", "ORM Usage Configuration", "Database Node Management", "Connection Property Configuration", "Database Cluster", "Relational Database", "Read-Write Separation", "Load Balancing", "Configuration Management Features", "GoFrame Framework"]
+updated: "2026-12-18"
+description: "A complete reference to programmatic database configuration in GoFrame gdb, detailing all 28 exported fields of ConfigNode and Role constants, package-level configuration functions (SetConfig, SetConfigGroup, AddConfigNode, SetDefaultConfigGroup, GetConfigGroup, GetAllConfig, GetDefaultGroup, IsConfigured), and dynamic DB connection pool methods."
+keywords: ["GoFrame", "GoFrame Framework", "ORM Configuration", "ConfigNode", "ConfigGroup", "gdb.SetConfig", "gdb.SetConfigGroup", "gdb.GetConfigGroup", "gdb.GetAllConfig", "gdb.Role", "SetMaxIdleConnTime", "SetMaxConnLifeTime", "Database Cluster", "Read-Write Splitting", "Load Balancing", "Connection Pool"]
 ---
 
 # ORM Configuration - Methods
 
 :::tip
-Below is an introduction to the configuration of database underlying management. If you are interested in the underlying configuration management of databases, you can continue reading the following sections.
+This chapter describes programmatic configuration management in the `gdb` package. For typical application projects, file-based configuration is generally preferred (see [ORM Configuration - File](https://goframe.org/docs/core/gdb-config-file)). Read on if you need to register or inspect database configurations directly in Go code.
 :::
-## Data Structure
 
-The internal configuration management data structure of the `gdb` database management module is as follows:
+## Data Structures
 
-`ConfigNode` is used to store database node information; `ConfigGroup` manages configuration groups consisting of multiple database nodes (typically, a group corresponds to a business database cluster); `Config` manages multiple `ConfigGroup` configuration groups.
+The internal configuration data structures of `gdb` are defined as follows:
+
+`ConfigNode` stores connection and behavior settings for a single database node; `ConfigGroup` represents a slice of nodes belonging to one named group (typically one business database cluster); `Config` maps group names to their `ConfigGroup` definitions.
 
 **Configuration Management Features:**
 
-1. Supports management of multi-node database clusters;
-2. Each node can individually configure connection properties;
-3. Uses a singleton pattern to manage database instance objects;
-4. Supports database cluster group management and access to instantiated database operation objects according to group names;
-5. Supports management of various relational databases, configurable through the `ConfigNode.Type` attribute;
-6. Supports `Master-Slave` read-write separation, configurable through the `ConfigNode.Role` attribute;
-7. Supports client load balancing management, configurable through the `ConfigNode.Weight` attribute, where a higher value indicates a higher priority;
+1. Supports multi-node database cluster management;
+2. Allows per-node connection, timeout, and connection-pool settings;
+3. Supports singleton management for instantiated database objects;
+4. Organizes clusters by group name for clean retrieval;
+5. Supports all 12 official database drivers via `ConfigNode.Type` or `ConfigNode.Link` (see [ORM - Drivers & Features](https://goframe.org/docs/core/gdb-drivers));
+6. Supports `Master-Slave` read-write splitting via `ConfigNode.Role` (`RoleMaster` / `RoleSlave`);
+7. Supports client-side weighted load balancing via `ConfigNode.Weight` (higher value means higher priority).
 
 ```go
-type Config      map[string]ConfigGroup // Database configuration object
-type ConfigGroup []ConfigNode           // Database group configuration
-// Database configuration item (one configuration item corresponds to multiple configuration items)
-type ConfigNode  struct {
-    Host             string        // Address
-    Port             string        // Port
-    User             string        // User
-    Pass             string        // Password
-    Name             string        // Database name
-    Type             string        // Database type: mysql, sqlite, mssql, pgsql, oracle
-    Link             string        // (Optional) Custom link information. When set, the above link fields (Host,Port,User,Pass,Name) will be invalid (this field is an extension feature)
-    Extra            string        // (Optional) Additional feature configuration for different databases, defined by the underlying database driver
-    Role             string        // (Optional, default is master) Database role, used for master-slave operation separation, at least one master is required, parameter value: master, slave
-    Debug            bool          // (Optional) Enable debug mode
-    Charset          string        // (Optional, default is utf8) Encoding, default is utf8
-    Prefix           string        // (Optional) Table name prefix
-    Weight           int           // (Optional) Weight for load balancing calculation. When there is only one node in the cluster, the weight is meaningless
-    MaxIdleConnCount int           // (Optional) Maximum number of idle connections in the connection pool
-    MaxOpenConnCount int           // (Optional) Maximum number of open connections in the connection pool
-    MaxConnLifetime  time.Duration // (Optional, in seconds) Time duration for which a connection object can be reused
+// Global database configuration map
+type Config map[string]ConfigGroup
+
+// Database group configuration (slice of nodes)
+type ConfigGroup []ConfigNode
+
+// Database node role type and constants
+type Role string
+
+const (
+    RoleMaster Role = "master"
+    RoleSlave  Role = "slave"
+)
+
+const (
+    DefaultGroupName = "default" // Default group name
+)
+
+// Configuration for a single database node
+type ConfigNode struct {
+    Host                 string        `json:"host"`                 // Server host (IP or domain name)
+    Port                 string        `json:"port"`                 // Server port
+    User                 string        `json:"user"`                 // Username
+    Pass                 string        `json:"pass"`                 // Password
+    Name                 string        `json:"name"`                 // Default database name
+    Type                 string        `json:"type"`                 // Database type: mysql, mariadb, tidb, oceanbase, pgsql, gaussdb, mssql, oracle, dm, sqlite, clickhouse (use sqlite for sqlitecgo too)
+    Link                 string        `json:"link"`                 // (Optional) Unified connection string; parsed fields override Host/Port/User/Pass/Name/Type
+    Extra                string        `json:"extra"`                // (Optional) Additional driver-specific parameters
+    Role                 Role          `json:"role"`                 // (Optional, default: RoleMaster) Master-slave role: RoleMaster("master") or RoleSlave("slave")
+    Debug                bool          `json:"debug"`                // (Optional) Enable debug SQL logging
+    Prefix               string        `json:"prefix"`               // (Optional) Table name prefix
+    DryRun               bool          `json:"dryRun"`               // (Optional) Simulation mode (SELECT executes; INSERT/UPDATE/DELETE are skipped)
+    Weight               int           `json:"weight"`               // (Optional) Weight for load balancing in multi-node clusters
+    Charset              string        `json:"charset"`              // (Optional, default: "utf8") Character set
+    Protocol             string        `json:"protocol"`             // (Optional, default: "tcp") Network protocol (see net.Dial: tcp/udp/unix/file)
+    Timezone             string        `json:"timezone"`             // (Optional) Timezone setting, e.g., "Local", "UTC", "Asia/Shanghai"
+    Namespace            string        `json:"namespace"`            // (Optional) Schema namespace (e.g., in PostgreSQL/GaussDB: Name is catalog/dbname, Namespace is search_path)
+    MaxIdleConnCount     int           `json:"maxIdle"`              // (Optional, default: 10) Maximum idle connections in pool
+    MaxOpenConnCount     int           `json:"maxOpen"`              // (Optional, default: 0, unlimited) Maximum open connections in pool
+    MaxConnLifeTime      time.Duration `json:"maxLifeTime"`          // (Optional, default: 30*time.Second) Maximum connection reuse lifetime; pass time.Duration in Go code (e.g., 30 * time.Second)
+    MaxIdleConnTime      time.Duration `json:"maxIdleTime"`          // (Optional, added in v2.10, default: 0, unlimited) Maximum idle time before closing; calls sql.DB.SetConnMaxIdleTime only when > 0
+    QueryTimeout         time.Duration `json:"queryTimeout"`         // (Optional, default: 0, unlimited) Timeout for DQL operations
+    ExecTimeout          time.Duration `json:"execTimeout"`          // (Optional, default: 0, unlimited) Timeout for DML operations
+    TranTimeout          time.Duration `json:"tranTimeout"`          // (Optional, default: 0, unlimited) Timeout for transaction blocks
+    PrepareTimeout       time.Duration `json:"prepareTimeout"`       // (Optional, default: 0, unlimited) Timeout for prepared statements
+    CreatedAt            string        `json:"createdAt"`            // (Optional) Column name for automatic creation timestamp
+    UpdatedAt            string        `json:"updatedAt"`            // (Optional) Column name for automatic update timestamp
+    DeletedAt            string        `json:"deletedAt"`            // (Optional) Column name for soft-delete timestamp
+    TimeMaintainDisabled bool          `json:"timeMaintainDisabled"` // (Optional) Completely disable automatic timestamp maintenance
 }
 ```
 
-It is worth mentioning that the greatest **feature** of `gdb` configuration management is that (within the same process), all database cluster information is uniformly maintained by the same configuration management module, and **different businesses use different group names** for database cluster configuration and retrieval.
+:::warning
+Pay close attention to field spelling and types: the connection lifetime field is **`MaxConnLifeTime`** (with a capital `T`) of type `time.Duration` (so in Go code specify e.g. `30 * time.Second`, not bare integer seconds), and `Role` has type `gdb.Role` (use `gdb.RoleMaster` / `gdb.RoleSlave`).
+:::
 
-## Configuration Method
+Notably, `gdb` maintains all database cluster configurations centrally within the process, using **distinct group names** to register and retrieve clusters for different business domains.
 
-This is a native call to the `gdb` module to configure database management. Developers who want to control their database configuration management independently can refer to the following methods. If not needed, this section can be ignored.
+## Package-Level Configuration Functions
 
-API Documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb](https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb)
-
-```go
-// Add a database node to a specified group
-func AddConfigNode(group string, node ConfigNode)
-// Add a configuration group to database configuration management (overwrites if the same name exists)
-func AddConfigGroup(group string, nodes ConfigGroup)
-
-// Add a database node to the default group (default is 'default', can be changed)
-func AddDefaultConfigNode(node ConfigNode)
-// Add a configuration group to the database configuration management (default group is 'default', can be changed)
-func AddDefaultConfigGroup(nodes ConfigGroup)
-
-// Set the default group name, which will be automatically read when obtaining the default database object
-func SetDefaultGroup(groupName string)
-
-// Set the database configuration to defined configuration information, overriding the original configuration
-func SetConfig(c Config)
-```
-
-The default group means that if you do not specify a configuration group name when obtaining a database object, the `gdb` will default to reading the configuration group. For example, `gdb.NewByGroup()` can be used to obtain a database object of the default group. As a simple approach, we can use the `SetConfig` configuration management method of the `gdb` package to perform custom global database configuration, for example:
+Below are the package-level configuration registration and query functions exported by `gdb`. API docs: [https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb](https://pkg.go.dev/github.com/gogf/gf/v2/database/gdb)
 
 ```go
-gdb.SetConfig(gdb.Config {
-    "default" : gdb.ConfigGroup {
-        gdb.ConfigNode {
-            Host     : "192.168.1.100",
-            Port     : "3306",
-            User     : "root",
-            Pass     : "123456",
-            Name     : "test",
-            Type     : "mysql",
-            Role     : "master",
-            Weight   : 100,
-        },
-        gdb.ConfigNode {
-            Host     : "192.168.1.101",
-            Port     : "3306",
-            User     : "root",
-            Pass     : "123456",
-            Name     : "test",
-            Type     : "mysql",
-            Role     : "slave",
-            Weight   : 100,
-        },
-    },
-    "user-center" : gdb.ConfigGroup {
-        gdb.ConfigNode {
-            Host     : "192.168.1.110",
-            Port     : "3306",
-            User     : "root",
-            Pass     : "123456",
-            Name     : "test",
-            Type     : "mysql",
-            Role     : "master",
-            Weight   : 100,
-        },
-    },
-})
+// Sets the global database configuration, overwriting existing settings and clearing cached instances
+func SetConfig(config Config) error
+
+// Sets the node list for a named group (overwriting any existing group) and clears cached instances
+func SetConfigGroup(group string, nodes ConfigGroup) error
+
+// Appends a single node configuration to the specified group
+func AddConfigNode(group string, node ConfigNode) error
+
+// Appends a single node configuration to the default group ("default")
+func AddDefaultConfigNode(node ConfigNode) error
+
+// Sets the node list for the default group ("default")
+func SetDefaultConfigGroup(nodes ConfigGroup) error
+
+// [Deprecated] Use SetDefaultConfigGroup instead
+func AddDefaultConfigGroup(nodes ConfigGroup) error
+
+// Retrieves the node list for the specified group; returns an error if the group does not exist
+func GetConfigGroup(group string) (ConfigGroup, error)
+
+// [Deprecated] Use GetConfigGroup instead
+func GetConfig(group string) ConfigGroup
+
+// Retrieves all registered database configurations (available since v2.10.0)
+func GetAllConfig() Config
+
+// Sets the default group name used when no group name is specified
+func SetDefaultGroup(name string)
+
+// Returns the current default group name
+func GetDefaultGroup() string
+
+// Reports whether any database configuration has been registered
+func IsConfigured() bool
 ```
 
-Subsequently, we can use `gdb.NewByGroup("database group name")` to obtain a database operation object. This object is used for a series of subsequent database methods/chain operations.
+### Usage Example
+
+The default group is used whenever a database object is requested without an explicit group name (such as `gdb.NewByGroup()` or `gdb.Instance()`). The example below registers global configuration with `gdb.SetConfig` and opens a group handle:
+
+```go
+package main
+
+import (
+    "fmt"
+    "time"
+
+    _ "github.com/gogf/gf/contrib/drivers/mysql/v2"
+
+    "github.com/gogf/gf/v2/database/gdb"
+)
+
+func main() {
+    err := gdb.SetConfig(gdb.Config{
+        "default": gdb.ConfigGroup{
+            gdb.ConfigNode{
+                Host:            "192.168.1.100",
+                Port:            "3306",
+                User:            "root",
+                Pass:            "123456",
+                Name:            "test",
+                Type:            "mysql",
+                Role:            gdb.RoleMaster,
+                Weight:          100,
+                Charset:         "utf8mb4",
+                Timezone:        "Local",
+                MaxConnLifeTime: 30 * time.Second,
+                MaxIdleConnTime: 10 * time.Second,
+            },
+            gdb.ConfigNode{
+                Host:   "192.168.1.101",
+                Port:   "3306",
+                User:   "root",
+                Pass:   "123456",
+                Name:   "test",
+                Type:   "mysql",
+                Role:   gdb.RoleSlave,
+                Weight: 100,
+            },
+        },
+        "user-center": gdb.ConfigGroup{
+            gdb.ConfigNode{
+                Host:   "192.168.1.110",
+                Port:   "3306",
+                User:   "root",
+                Pass:   "123456",
+                Name:   "test",
+                Type:   "mysql",
+                Role:   gdb.RoleMaster,
+                Weight: 100,
+            },
+        },
+    })
+    if err != nil {
+        panic(err)
+    }
+
+    if gdb.IsConfigured() {
+        fmt.Println("default group:", gdb.GetDefaultGroup())
+    }
+
+    // Create a DB instance for the "user-center" group
+    db, err := gdb.NewByGroup("user-center")
+    if err != nil {
+        panic(err)
+    }
+    _ = db
+}
+```
+
+## Runtime `DB` Configuration Methods
+
+In addition to static configuration via config files or `ConfigNode`, the `gdb.DB` interface exposes instance methods for configuring connection pool settings and reading the active node configuration:
+
+```go
+// Returns the active ConfigNode used by this DB instance
+GetConfig() *ConfigNode
+
+// Sets the maximum number of idle connections in the pool (default: 10)
+SetMaxIdleConnCount(n int)
+
+// Sets the maximum number of open connections in the pool (default: 0, unlimited)
+SetMaxOpenConnCount(n int)
+
+// Sets the maximum reuse lifetime of a connection (default: 30*time.Second)
+SetMaxConnLifeTime(d time.Duration)
+
+// Sets the maximum idle time before a connection is closed (default: 0; calls sql.DB.SetConnMaxIdleTime only when > 0)
+SetMaxIdleConnTime(d time.Duration)
+```
+
+Example:
+
+```go
+db := g.DB()
+db.SetMaxIdleConnCount(16)
+db.SetMaxOpenConnCount(100)
+db.SetMaxConnLifeTime(time.Minute)
+db.SetMaxIdleConnTime(30 * time.Second)
+
+cfg := db.GetConfig()
+fmt.Println("current db type:", cfg.Type, "name:", cfg.Name)
+```
+
+:::tip
+These `SetMax*` methods update `Core`'s dynamic pool configuration and are applied when the underlying `*sql.DB` pool is initialized; call them during application startup before issuing queries.
+:::
+
+## Retrieving All Configurations
+
+Starting from `v2.10.0`, `gdb` provides `GetAllConfig` to retrieve all registered database configurations, making validation, export, and runtime diagnostics convenient.
+
+### Function Signature
+
+```go
+func GetAllConfig() Config
+```
+
+It returns a `Config` (`map[string]ConfigGroup`) containing all registered database groups. To fetch a single group, use `GetConfigGroup(group string) (ConfigGroup, error)`.
+
+### Usage Example
+
+```go
+package main
+
+import (
+    "fmt"
+
+    "github.com/gogf/gf/v2/database/gdb"
+)
+
+func main() {
+    // Retrieve all database configurations
+    allConfig := gdb.GetAllConfig()
+
+    // Iterate over every configuration group
+    for groupName, configGroup := range allConfig {
+        fmt.Printf("Database Group: %s\n", groupName)
+
+        // Iterate over every node in the group
+        for i, node := range configGroup {
+            fmt.Printf("  Node %d:\n", i+1)
+            fmt.Printf("    Host: %s\n", node.Host)
+            fmt.Printf("    Port: %s\n", node.Port)
+            fmt.Printf("    Name: %s\n", node.Name)
+            fmt.Printf("    Type: %s\n", node.Type)
+            fmt.Printf("    Role: %s\n", node.Role)
+        }
+    }
+}
+```
+
+### Use Cases
+
+`GetAllConfig` is primarily useful for:
+
+1. **Configuration Validation**: Verifying all registered database settings at application startup.
+2. **Configuration Export**: Exporting active database configurations to files or external stores.
+3. **Monitoring and Diagnostics**: Inspecting active configurations at runtime during troubleshooting.
+4. **Admin Dashboards**: Rendering read-only or inspection views of database configuration groups.

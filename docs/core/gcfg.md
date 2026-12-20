@@ -7,16 +7,16 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Configuration"
 published: "2024-11-24"
-updated: "2024-11-27"
-description: "The configuration management component gcfg of the GoFrame framework, which supports concurrent safe operations, provides a file system interface implementation, supports various configuration file formats such as yaml, toml, json, etc., and allows reading environment variables or command line arguments when configuration items are missing, with features such as automatic detection of configuration file hot updates and singleton management."
-keywords: ["GoFrame", "GoFrame Framework", "gcfg", "Configuration Management", "File System Interface", "Configuration File Format", "Environment Variables", "Command Line Arguments", "Hot Update Feature", "Singleton Management Model"]
+updated: "2026-12-18"
+description: "An overview of GoFrame concurrency-safe configuration component gcfg with interface-oriented architecture, built-in file and content adapters, toml/yaml/yml/json/ini/xml/properties support, 12-Factor GetEffective priority override, generic Loader[T] binding and hot reload, WatcherAdapter callbacks, and five official config center adapters (Apollo, Consul, Kubernetes ConfigMap, Nacos, Polaris)."
+keywords: ["GoFrame", "GoFrame framework", "gcfg", "configuration management", "file system interface", "configuration file format", "yml", "GetEffective", "Loader", "WatcherAdapter", "environment variables", "command line arguments", "config center", "Apollo", "Consul", "kubecm", "Nacos", "Polaris", "hot reload", "singleton pattern"]
 ---
 
 # Configuration
 
 ## Introduction
 
-`GoFrame`'s configuration management is implemented by the `gcfg` component, and all methods of the `gcfg` component are concurrent safe. The `gcfg` component adopts an interface-based design and provides a file system-based interface implementation by default.
+`GoFrame`'s configuration management is implemented by the `gcfg` component, whose methods are all concurrency-safe. `gcfg` adopts an interface-oriented design: it provides `AdapterFile` (local file system) by default alongside `AdapterContent` (in-memory string content), and seamlessly supports switching to remote configuration centers.
 
 **Usage:**
 
@@ -30,29 +30,45 @@ import "github.com/gogf/gf/v2/os/gcfg"
 
 ## Features
 
-The `gcfg` component has the following notable features:
+The `gcfg` component offers the following key features:
 
-- Interface-based design, providing high flexibility and extensibility, with a default file system interface implementation
-- Supports various common configuration file formats: `yaml/toml/json/xml/ini/properties`
-- Supports reading specified environment variables or command line arguments when configuration items do not exist
-- Supports retrieval and reading of configuration files from the resource management component
-- Supports automatic detection of hot update features for configuration files
-- Supports hierarchical access to configuration items
-- Supports a singleton management model
+- **Interface-oriented design**: Built around `Adapter` and `WatcherAdapter` for high flexibility and extensibility, with built-in file-system and in-memory content implementations
+- **Multi-format support**: Natively supports common configuration file formats: `toml/yaml/yml/json/ini/xml/properties`
+- **Multi-source retrieval & standard override priority**: Supports falling back to environment variables or command-line flags when config keys are absent (`GetWithEnv` / `GetWithCmd`), and starting from `v2.10.1` provides 12-Factor-compliant `GetEffective` / `MustGetEffective` following the standard override priority **Command-line arguments > Environment variables > Configuration file > Default value** (see [Configuration - Methods](https://goframe.org/docs/core/gcfg-funcs))
+- **Generic configuration loader `Loader[T]`** (introduced in `v2.10.0`): Provides `Spring Boot` `@ConfigurationProperties`-style strongly-typed struct binding, custom converters, error handling, and live hot reloading (see [Configuration - Loader](https://goframe.org/docs/core/gcfg-loader))
+- **Change watcher callbacks `WatcherAdapter`** (introduced in `v2.10.0`): Registers concurrency-safe observer callbacks to react in real time to file edits, in-memory updates, or remote config center pushes with typed change metadata (see [Configuration - Watcher Callback](https://goframe.org/docs/core/gcfg-watcher))
+- **Resource manager integration**: Searches and loads bundled configuration files from the `gres` resource manager with top file priority
+- **Automatic hot reload**: Automatically watches local configuration files, refreshes in-memory caches, and recovers watchers after parse errors or atomic file replacements (`v2.10.4`)
+- **Hierarchical access & singleton management**: Supports `.`-delimited hierarchical access to nested keys and slice elements, along with convenient `g.Cfg()` / `gcfg.Instance()` singletons
+
+## Official Config Center Adapters
+
+Beyond the built-in local adapters, GoFrame's official `contrib/config` repository provides five remote configuration center and container orchestration adapters, all implementing both `gcfg.Adapter` and `gcfg.WatcherAdapter`:
+
+| Adapter | Go Module Path | Target Platform |
+| --- | --- | --- |
+| `apollo` | `github.com/gogf/gf/contrib/config/apollo/v2` | Apollo Config Center (supports multi-namespace merging & watching) |
+| `consul` | `github.com/gogf/gf/contrib/config/consul/v2` | HashiCorp Consul KV Store |
+| `kubecm` | `github.com/gogf/gf/contrib/config/kubecm/v2` | Kubernetes `ConfigMap` (in-cluster & out-of-cluster) |
+| `nacos` | `github.com/gogf/gf/contrib/config/nacos/v2` | Alibaba Nacos Config Center |
+| `polaris` | `github.com/gogf/gf/contrib/config/polaris/v2` | Tencent Polaris Config Center |
+
+- For installation, top-level `boot` initialization, configuration fields, and hot-reload examples across all five adapters, see [Configuration - Config Center Adapters](https://goframe.org/docs/core/gcfg-interface-adapter-contrib).
+- For interface extension details, see [Configuration - Interface](https://goframe.org/docs/core/gcfg-interface); for an end-to-end microservice walkthrough, see [Service Configuration](https://goframe.org/docs/micro-service/config-service).
 
 ## Precautions
 
-The framework's configuration component supports a variety of common data formats, but the subsequent example code will be demonstrated using the `yaml` data format. In use, feel free to use the data format of your choice **without being restricted to the `yaml` data format used in the official examples**. For example, if the business project template provides a `config.yaml` configuration file template (because the default template can only provide one), you can also directly modify it to `config.toml` or `config.ini` and other supported data formats, **the configuration component can also automatically recognize and read based on the file name suffix**.
+Although the configuration component supports multiple common data formats, most subsequent examples use `yaml` for illustration. Feel free to use whichever supported format you prefer **without being limited to `yaml`**. For instance, while the standard project template provides `config.yaml` (since a template can only include one default format), you may rename and rewrite it as `config.toml`, `config.yml`, or `config.ini`—**`gcfg` automatically detects and parses the format from the file extension**.
 
-## Documentation
+## Related Documentation
 
 ## Directory Index
 
-- [Configuration - Object](https://goframe.org/docs/core/gcfg-cfg.md): Use the GoFrame framework for configuration management, acquiring configuration objects through the singleton pattern.…
-- [Configuration - File](https://goframe.org/docs/core/gcfg-file.md): The gcfg component in the GoFrame framework supports multiple configuration file formats such as JSON, XML, YAML, etc.,…
-- [Configuration - Methods](https://goframe.org/docs/core/gcfg-funcs.md): Common methods in configuration management using the GoFrame framework, including how to obtain configuration data from…
-- **[Configuration - Interface](https://goframe.org/docs/core/gcfg-interface.md)** (3 docs): The interface design and high scalability of the gcfg component in the GoFrame framework. Through interface design,…
-- [Configuration - YAML](https://goframe.org/docs/core/gcfg-yaml.md): Configuration management using YAML format in the GoFrame framework. YAML is a data serialization format that is easy…
+- [Configuration - Object](https://goframe.org/docs/core/gcfg-cfg.md): Guide to acquiring and using configuration management objects in GoFrame via g.Cfg() and gcfg.Instance() singletons,…
+- [Configuration - File](https://goframe.org/docs/core/gcfg-file.md): A comprehensive guide to GoFrame gcfg default file-system adapter AdapterFile supporting TOML, YAML (YML), JSON, INI,…
+- [Configuration - Methods](https://goframe.org/docs/core/gcfg-funcs.md): Comprehensive reference of GoFrame gcfg package constructors and common methods, including New, NewWithAdapter,…
+- **[Configuration - Interface](https://goframe.org/docs/core/gcfg-interface.md)** (4 docs): A detailed overview of the interface-oriented architecture of GoFrame gcfg, covering the core Adapter interface (Availa…
+- [Configuration - YAML](https://goframe.org/docs/core/gcfg-yaml.md): A practical guide to YAML (.yaml / .yml) configuration syntax in the GoFrame framework, parsed via encoding/gyaml.…
 - [Configuration - TOML](https://goframe.org/docs/core/gcfg-toml.md): The use of TOML format in the GoFrame framework, including its comparison with other file formats, basic syntax,…
-- [Configuration - Watcher Callback](https://goframe.org/docs/core/gcfg-watcher.md): WatcherAdapter is an interface in the gcfg package for implementing configuration file change monitoring functionality.…
-- [Configuration - Loader](https://goframe.org/docs/core/gcfg-loader.md): The Loader configuration loader of the GoFrame framework provides functionality similar to Spring Boot's @Configuration…
+- [Configuration - Watcher Callback](https://goframe.org/docs/core/gcfg-watcher.md): Comprehensive guide to GoFrame gcfg configuration watcher callbacks, covering the complete WatcherAdapter interface (in…
+- [Configuration - Loader](https://goframe.org/docs/core/gcfg-loader.md): A detailed guide to GoFrame gcfg generic configuration loader Loader[T] introduced in v2.10.0, providing Spring Boot @C…

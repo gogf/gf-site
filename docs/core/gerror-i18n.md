@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Error Handling"
 published: "2026-01-27"
-updated: "2026-01-27"
-description: "The internationalization support feature for error handling provided by the GoFrame framework. Implements multi-language translation of error messages through the ITextArgs interface. Details how to use this interface to obtain error message templates and parameters, and implement internationalization of error information to meet the needs of multi-language application scenarios."
-keywords: ["GoFrame", "Error Handling", "Internationalization", "i18n", "ITextArgs", "Multi-language", "Error Translation", "gerror", "Error Messages", "Localization"]
+updated: "2026-12-18"
+description: "Detailed guide to error internationalization support in the GoFrame gerror component (v2.9.8+). Explains how the ITextArgs interface separates error message templates from formatting arguments, clarifies the exact differences between Text(), Args(), TextWithArgs(), and Error(), and provides complete examples for gi18n multi-language translation, structured logging, and error aggregation."
+keywords: ["GoFrame", "GoFrame Framework", "Error Handling", "Internationalization", "i18n", "ITextArgs", "Multi-language", "Error Translation", "gerror", "gi18n", "Error Messages", "Localization", "Text", "Args", "TextWithArgs", "Structured Logging"]
 ---
 
 # Error Handling - i18n Support
@@ -17,22 +17,22 @@ keywords: ["GoFrame", "Error Handling", "Internationalization", "i18n", "ITextAr
 ## Basic Introduction
 
 :::tip Version Support
-This feature is supported starting from version `v2.10.0`.
+This feature is supported starting from version `v2.9.8`.
 :::
 
-When developing multi-language applications, internationalization of error messages is a common requirement. The `gerror` component of the `GoFrame` framework, starting from version `v2.10.0`, provides the `ITextArgs` interface to support internationalization scenarios for error information.
+When developing multi-language applications, internationalization of error messages is a common requirement. Starting from version `v2.9.8`, the `gerror` component of the `GoFrame` framework provides the `ITextArgs` interface to support error message internationalization scenarios.
 
-This interface allows error objects to separately expose **error message templates** and **formatting parameters**, enabling developers to:
+This interface allows error objects to separately expose **error message templates** and **formatting arguments**, enabling developers to:
 1. Obtain the original error message template (unformatted)
-2. Obtain formatting parameters in the template
+2. Obtain the formatting arguments for the template
 3. Translate templates according to different language environments
-4. Reformat translated messages using parameters
+4. Reformat translated messages using the arguments
 
-This design prevents error messages from being formatted at creation time, ensuring flexibility in internationalization scenarios.
+This design avoids eagerly formatting error messages at creation time, preserving flexibility in internationalization scenarios.
 
 ## Interface Definition
 
-### ITextArgs Interface
+### `ITextArgs` Interface
 
 ```go
 // ITextArgs is the interface for Text and Args features.
@@ -46,17 +46,23 @@ type ITextArgs interface {
 
 ### Core Methods
 
-The `gerror.Error` object implements the `ITextArgs` interface and provides the following methods:
+`*gerror.Error` implements the `ITextArgs` interface and provides the following methods:
 
 | Method | Return Type | Description |
 | --- | --- | --- |
-| `Text()` | `string` | Returns the formatting template string of the error message (without parameter substitution). For example: `"user %s not found with id: %d"` |
-| `Args()` | `[]any` | Returns the parameter list used for formatting. For example: `["john", 123]` |
-| `TextWithArgs()` | `string` | Returns the complete formatted error message, equivalent to the `Error()` method. For example: `"user john not found with id: 123"` |
+| `Text()` | `string` | Returns the formatting template string of the current error level (without parameter substitution). For example: `"user %s not found with id: %d"` |
+| `Args()` | `[]any` | Returns the argument slice used for formatting the current error level. For example: `["john", 123]` |
+| `TextWithArgs()` | `string` | Helper method on `*gerror.Error` (not part of the `ITextArgs` interface) that formats only the current level's `Text` with `Args` (returns `Text` directly if `Args` is empty). For example: `"user john not found with id: 123"` |
+
+:::note Difference Between `TextWithArgs()` and `Error()`
+Per `errors/gerror/gerror_error.go`, `TextWithArgs()` is **not equivalent to `Error()`**:
+- `TextWithArgs()` only formats the current level's `text` and `args`. When `text` is empty, it does **not** fall back to `code.Message()`, nor does it append wrapped inner errors (`": " + err.error.Error()`).
+- `Error()` first calls `TextWithArgs()`; if the result is empty and an error code is set, it falls back to `code.Message()`; if an inner error is wrapped, it appends `": "` followed by the inner error's `Error()` string.
+:::
 
 ## Use Cases
 
-### 1. Internationalization (i18n)
+### 1. Internationalization (`i18n`)
 
 In multi-language applications, you can obtain error message templates, translate them in different language environments, and then format them:
 
@@ -73,10 +79,10 @@ import (
 )
 
 func main() {
-	// Create an error with parameters
+	// Create an error with arguments
 	err := gerror.Newf("user %s not found with id: %d", "john", 123)
 
-	// Get error message template and parameters
+	// Get error message template and arguments
 	var e gerror.ITextArgs
 	if errors.As(err, &e) {
 		var (
@@ -88,7 +94,7 @@ func main() {
 			})
 		)
 
-		// In internationalization scenarios, you can translate the template first, then format it
+		// In i18n scenarios, translate the template first, then format it
 		translated := i18n.Tf(ctx, format, args...)
 		fmt.Println(translated)
 	}
@@ -97,7 +103,7 @@ func main() {
 
 ### 2. Structured Error Handling
 
-In logging systems or monitoring systems, you can separately record error templates and parameters for subsequent analysis:
+In logging or monitoring systems, you can record error templates and arguments separately for subsequent analysis:
 
 ```go
 package main
@@ -129,26 +135,29 @@ func main() {
 
 ### 3. Error Analysis and Aggregation
 
-In error collection systems, you can aggregate statistics by error template rather than by complete error message:
+In error collection systems, you can aggregate metrics by error template rather than by complete formatted message:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/errors/gerror"
+	"errors"
+
+	"github.com/gogf/gf/v2/errors/gerror"
 )
 
-// Error statistics tracker
+// ErrorStats tracks error counts by template.
 type ErrorStats struct {
-    counts map[string]int
+	counts map[string]int
 }
 
 func (s *ErrorStats) Record(err error) {
-    if e, ok := err.(gerror.ITextArgs); ok {
-        // Count by template, not by complete message
-        template := e.Text()
-        s.counts[template]++
-    }
+	var e gerror.ITextArgs
+	if errors.As(err, &e) {
+		// Count by template instead of the complete message
+		template := e.Text()
+		s.counts[template]++
+	}
 }
 ```
 
@@ -167,14 +176,14 @@ import (
 )
 
 func main() {
-	// Create an error with parameters
+	// Create an error with arguments
 	err := gerror.Newf("user %s not found with id: %d", "john", 123)
 
 	// Get complete error message
 	fmt.Println("Error:", err.Error())
 	// Output: Error: user john not found with id: 123
 
-	// Get error message template and parameters
+	// Get error message template and arguments
 	var e gerror.ITextArgs
 	if errors.As(err, &e) {
 		fmt.Println("Template:", e.Text())
@@ -223,7 +232,7 @@ var translations = map[string]map[string]string{
 	},
 }
 
-// Translation function
+// translate looks up the translated template for the target language.
 func translate(template string, lang string) string {
 	if langMap, ok := translations[lang]; ok {
 		if trans, ok := langMap[template]; ok {
@@ -234,19 +243,22 @@ func translate(template string, lang string) string {
 	return template
 }
 
-// TranslateError translates an error to the specified language
+// TranslateError translates an error to the specified language.
 func TranslateError(err error, lang string) string {
 	var e gerror.ITextArgs
 	if errors.As(err, &e) {
-		// Get template and parameters
+		// Get template and arguments
 		template := e.Text()
 		args := e.Args()
 
 		// Translate template
 		translatedTemplate := translate(template, lang)
 
-		// Format translated template with parameters
-		return fmt.Sprintf(translatedTemplate, args...)
+		// Format translated template with arguments
+		if len(args) > 0 {
+			return fmt.Sprintf(translatedTemplate, args...)
+		}
+		return translatedTemplate
 	}
 	// If ITextArgs interface is not supported, return error message directly
 	return err.Error()
@@ -292,9 +304,9 @@ Original Error: operation timeout after 30 seconds
   ja: 30 秒後に操作がタイムアウトしました
 ```
 
-### Combining with gi18n Component
+### Combining with `gi18n` Component
 
-In actual projects, you can use it in combination with `GoFrame`'s `gi18n` internationalization component:
+In real projects, you can combine it with `GoFrame`'s `gi18n` internationalization component:
 
 ```go
 package main
@@ -309,16 +321,16 @@ import (
 	"github.com/gogf/gf/v2/os/gctx"
 )
 
-// TranslateErrorWithI18n translates error using gi18n
+// TranslateErrorWithI18n translates an error using gi18n.
 func TranslateErrorWithI18n(ctx context.Context, err error) string {
 	var e gerror.ITextArgs
 	if errors.As(err, &e) {
-		// Get template and parameters
+		// Get template and arguments
 		var (
 			format = e.Text()
 			args   = e.Args()
 		)
-		// Format translated template with parameters
+		// Format translated template with arguments
 		return gi18n.Tf(ctx, format, args...)
 	}
 	return err.Error()

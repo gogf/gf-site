@@ -7,35 +7,59 @@ version: "2.10.x(Latest)"
 section: "Web Server"
 category: "Web Server / Advanced Features"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "This document introduces how to enable the monitoring metrics feature of the HTTP Server in the GoFrame framework, providing a detailed list of metrics and attributes to help users monitor and optimize HTTP server performance. By enabling the metric feature, you can track key performance indicators such as request execution time, total requests, and byte size transmitted."
-keywords: ["GoFrame", "GoFrame Framework", "HTTP Server", "Monitoring Metrics", "Performance Optimization", "Request Execution Time", "Total Requests", "Active Requests", "Byte Size", "Server Port"]
+updated: "2026-12-18"
+description: "A complete reference to GoFrame HTTP Server built-in monitoring metrics, covering how gmetric enables collection, all 6 server metrics (including UpDownCounter and Histogram default millisecond buckets), all 8 attribute labels with accurate types (such as integer error.code and http.route fallback), and the exact per-metric attribute subsets."
+keywords: ["GoFrame", "GoFrame Framework", "HTTP Server", "ghttp", "gmetric", "Monitoring Metrics", "UpDownCounter", "Histogram", "Counter", "Metric Attributes", "Labels", "Performance Optimization", "Request Duration", "Active Requests", "Byte Size", "OpenTelemetry", "Prometheus"]
 ---
 
 # HTTPServer - Metrics
 
-The `HTTP Server` supports monitoring metrics capabilities. By default, these are disabled to avoid affecting performance. They are only enabled globally when the `metric` feature is turned on, which will activate the calculation and generation of monitoring metrics.
+The `HTTP Server` natively supports monitoring metrics. By default, metrics collection is disabled to avoid any runtime overhead; `ghttp.Server` automatically collects and reports the metrics below only when metrics are globally enabled via `gmetric` (i.e., `gmetric.IsEnabled()` returns `true`, such as after registering an `OpenTelemetry` / `Prometheus` provider).
+
+For details on enabling and exporting metrics globally, refer to [Service Monitoring & Alerting](https://goframe.org/docs/obs/metrics) and [Metric Export & Reporting](https://goframe.org/docs/obs/metrics-export).
 
 ## Metric List
 
 | **Metric Name** | **Metric Type** | **Metric Unit** | **Metric Description** |
 | --- | --- | --- | --- |
-| `http.server.request.duration` | `Histogram` | `ms` | Categorizes the time cost of request execution on the `Server` side. |
-| `http.server.request.duration_total` | `Counter` | `ms` | Total execution time cost for each request. |
-| `http.server.request.total` | `Counter` |  | Total number of requests completed, excluding those currently being executed. |
-| `http.server.request.active` | `Gauge` |  | Number of requests currently being processed. |
-| `http.server.request.body_size` | `Counter` | `bytes` | Total byte size of requests. |
-| `http.server.response.body_size` | `Counter` | `bytes` | Total byte size of responses. |
+| `http.server.request.duration` | `Histogram` | `ms` | Measures the duration of inbound `Server` requests across latency buckets. |
+| `http.server.request.duration_total` | `Counter` | `ms` | Cumulative execution duration of all completed requests. |
+| `http.server.request.total` | `Counter` | - | Total number of completed requests, excluding currently active requests. |
+| `http.server.request.active` | `UpDownCounter` | - | Number of active requests currently being processed (incremented on entry, decremented on completion). |
+| `http.server.request.body_size` | `Counter` | `bytes` | Cumulative byte size of incoming request bodies (`r.ContentLength`). |
+| `http.server.response.body_size` | `Counter` | `bytes` | Cumulative byte size of outgoing response bodies (`r.Response.BytesWritten()`). |
+
+:::note
+The default millisecond buckets (`Buckets`) configured for `http.server.request.duration` (`Histogram`) are:
+
+`[1, 5, 10, 25, 50, 75, 100, 250, 500, 750, 1000, 2500, 5000, 7500, 10000, 30000, 60000]`
+:::
 
 ## Attribute List
 
-| **Label Name** | **Label Description** | **Label Example** |
+| **Label Name** | **Value Type** | **Label Description** | **Label Example** |
+| --- | --- | --- | --- |
+| `server.address` | `string` | The host address receiving the request, extracted from `Request.Host` (split on `:`). May be a domain name or an IP address. | `goframe.org`<br />`10.0.1.132` |
+| `server.port` | `string` | The server port receiving the request. Preferentially extracted from `http.LocalAddrContextKey` (the local listener address), falling back to `Request.Host`; when a server listens on multiple ports, the port serving the connection is recorded. | `8000` |
+| `http.route` | `string` | The matched routing rule (`Router.Uri`). When a request does not match any dynamic route (e.g., static files or `404` paths), it automatically falls back to `r.URL.Path`. | `/api/v1/user/:id` |
+| `url.schema` | `string` | The request URL scheme (from `r.GetSchema()`). | `http`, `https` |
+| `network.protocol.version` | `string` | The request protocol version (extracted from `r.Proto` by splitting on `/`). | `1.0`, `1.1`, `2.0` |
+| `http.request.method` | `string` | The HTTP request method (`r.Method`). | `GET`, `POST`, `DELETE` |
+| `error.code` | `int` | The custom business error code returned by the request as an **integer** (obtained via `gerror.Code(err).Code()`); recorded as `0` when no error occurred. | `-1`, `0`, `51` |
+| `http.response.status_code` | `int` | The returned `HTTP` response status code (`r.Response.Status`). | `200`, `404`, `500` |
+
+## Attribute Scope per Metric
+
+To control time-series cardinality and reflect the request lifecycle stage at which each metric is recorded, different metrics bind different subsets of attributes (labels):
+
+| **Metrics** | **Recording Stage** | **Bound Attributes (Labels)** |
 | --- | --- | --- |
-| `server.address` | The address receiving the request. Derived from `Request.Host`, it may be a domain name or an IP address. | `goframe.org`<br />`10.0.1.132` |
-| `server.port` | The server port receiving the request. A service may have multiple port addresses; the current connection's port is recorded. | `8000` |
-| `http.route` | The routing rule of the request. | `/api/v1/user/:id` |
-| `url.schema` | The protocol name of the request. | `http`; `https` |
-| `network.protocol.version` | The version of the request protocol. | `1.0`; `1.1` |
-| `http.request.method` | The method name of the request. | `GET`; `POST`; `DELETE` |
-| `error.code` | The custom business error code returned by the request, as a string for compatibility. | `-1`; `0`; `51` |
-| `http.response.status_code` | The `HTTP` status code of the response. | `200` |
+| `http.server.request.duration` | Request completion | **Only 2 attributes**: `server.address`, `server.port` |
+| `http.server.request.active`<br />`http.server.request.body_size` | Request entry (`active` is decremented on completion) | **First 6 request attributes**: `server.address`, `server.port`, `http.route`, `url.schema`, `http.request.method`, `network.protocol.version` (excludes `error.code` and `http.response.status_code`) |
+| `http.server.request.total`<br />`http.server.request.duration_total`<br />`http.server.response.body_size` | Request completion | **All 8 attributes**: the 6 request attributes above + `error.code` + `http.response.status_code` |
+
+:::tip
+- Because `http.server.request.duration` is a multi-bucket `Histogram`, attaching high-cardinality dimensions such as `http.route` or `http.response.status_code` can cause time-series explosion. It therefore binds only `server.address` and `server.port`. To compute per-route or per-status average latency, combine `http.server.request.duration_total` and `http.server.request.total`.
+- When a request matches no dynamic route, `http.route` falls back to the raw `r.URL.Path`. For public-facing servers exposed to random `404` scans, monitor or normalize high-cardinality paths at your gateway, middleware, or metrics collector layer.
+- To protect exposed metrics endpoints (such as `/metrics`), see [BasicAuth Authentication](https://goframe.org/docs/web/senior-basic-auth). To package reusable metrics routes and collectors across projects, see [Server Plugin Development](https://goframe.org/docs/web/senior-plugin).
+:::

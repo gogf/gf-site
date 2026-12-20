@@ -7,28 +7,28 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Logging"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "When using the GoFrame framework for logging, print the stack information of the error variable instead of the stack when the log method is called. Provides specific Go code examples to help developers record and debug error logs more accurately."
-keywords: ["GoFrame", "GoFrame Framework", "Log Component", "FAQ", "error variable", "Error Stack", "Log Method", "Print Error", "g.Log", "GoFrame Log"]
+updated: "2026-12-18"
+description: "Frequently asked questions when using the GoFrame logging component. Explains how to print the stack trace of an error variable by contrasting Error and Printf: Error logs only the error string and the stack trace at the log call site, whereas Printf(ctx, \"%+v\", err) prints the complete stack trace carried by the error object itself for more accurate debugging and troubleshooting."
+keywords: ["GoFrame", "GoFrame Framework", "Logging Component", "FAQ", "error Variable", "Error Stack", "Log Method", "Print Error", "g.Log", "GoFrame Logging"]
 ---
 
 # Logging - FAQ
 
-## How to print the stack of an `error` variable rather than the stack at the time the log method is called
+## How to Print an `error` Variable's Own Stack Trace Instead of the Log Method Call Stack
 
-Using the following method will only print the string description of the `error`, and the stack is just the stack at the time the log method `Error` is called:
+The following method only prints the string message of the `error`, and the stack trace printed is only the call stack where the `Error` log method was called:
 
 ```go
 g.Log().Error(ctx, err)
 ```
 
-If you want to print the stack of the `error` variable, and not the stack when the `Error` method is called, you can do it as follows:
+If you want to print the stack trace of the `error` variable itself without printing the stack trace where `Error` was called, use the following approach:
 
 ```go
 g.Log().Printf(ctx, "%+v", err)
 ```
 
-Reference links:
+References:
 
 - [https://github.com/gogf/gf/issues/1640](https://github.com/gogf/gf/issues/1640)
 - [Error Handling - Other Features](https://goframe.org/docs/core/gerror-other)

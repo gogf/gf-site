@@ -7,71 +7,96 @@ version: "2.10.x(Latest)"
 section: "Development Tools"
 category: "Development Tools / 代码生成-gen"
 published: "2024-11-24"
-updated: "2024-12-10"
-description: "Generate API interface controllers and SDK code using GoFrame to help developers reduce repetitive code work, standardize API and controller code structure, and improve collaborative development efficiency. Additionally, it offers the functionality to generate HTTP SDK code for easy internal and external service calls. Code generation can be performed using command-line mode and automatic generation mode, and detailed command parameter instructions and usage examples are provided."
-keywords: ["GoFrame", "API interface", "HTTP development", "GRPC", "controller generation", "SDK automation", "code specification", "collaborative development", "code generation", "project management"]
+updated: "2026-12-18"
+description: "Generate API interface contracts, HTTP controllers, and HTTP SDK code from API definitions using GoFrame CLI's gf gen ctrl command. Supports both standard three-level and recursive multi-level module directories, requires *Req structs to embed g.Meta, supports gfcli.gen.ctrl in hack/config.yaml, and includes *Req comment syncing, .if.go protection for manually maintained interface files, safe clear of unimplemented stubs only, and custom parameterized NewV1 constructor detection."
+keywords: ["GoFrame", "GoFrame Framework", "gf gen ctrl", "API Interface", "HTTP Development", "Controller Generation", "HTTP SDK", "g.Meta", "Multi-level Modules", "File Watch", "hack/config.yaml", "Code Standards", "Code Generation", "Team Collaboration", "Safe Clear", "Custom NewV1 Constructor"]
 ---
 
 # Controller Generating
 
 :::tip
-This feature is available from version `v2.5`. Currently, this command only supports `HTTP` interface development; for `GRPC` parts, please refer to the `gen pb` command. In the future, `HTTP` and `GRPC` may be unified to use this command to generate controller and `SDK` source code.
+This feature is available starting from version `v2.5`. Currently, this command only supports `HTTP` interface development; for `gRPC`, please refer to [Protobuf Compilation](https://goframe.org/docs/cli/gen-pb). In the future, `HTTP` and `gRPC` may be unified to use this command to generate controller and `SDK` source code.
 :::
 ## Introduction
 
 ### Pain Points Solved
 
-When developing a project, it often starts with designing the `API` interface based on business requirements and scenarios, using `proto` or `golang struct` to design the `API` input and output. Then, a corresponding controller implementation is created, and an `SDK` (under the condition of the Golang language) may also be provided for internal/external service calls. The following pain points may arise during development:
+When developing a project, it often starts with designing the `API` interface based on business requirements and scenarios, using `proto` or `golang struct` to design the `API` input and output. Then, a corresponding controller implementation is created, and an `SDK` (in Go) may also be provided for internal/external service calls. The following pain points frequently arise during development:
 
-- **Repetitive code work is cumbersome**. After creating input and output definition files in the `API`, corresponding files need to be created in the controller directory, along with controller initialization code. The operation of repeatedly copying input and output structure names from the `API` code is cumbersome.
-- **No reliable normative constraints between the API and controller**. Apart from certain naming constraints for the `API`, there are no constraints for controller creation and method naming. The high flexibility makes it difficult to enforce consistency between API structure names and controller method names, leading to potential maintenance costs as interfaces increase.
-- **High probability of code file conflicts in team development collaboration**. When multiple people execute changes to a file, the probability of file conflicts increases, leading to unnecessary energy expenditure in resolving these conflicts.
-- **Lack of automated API HTTP SDK generation tool**. After developing the `API`, immediately providing it for internal or external calls often requires manually maintaining the `SDK` code, which can be time-consuming and costly.
+- **Repetitive boilerplate work is cumbersome**. After creating input and output definition files in `api`, corresponding files must be created in the controller directory along with controller initialization code, repeatedly copying input/output struct names.
+- **Lack of reliable conventions between API and controller**. Apart from naming conventions on the `API` side, controller creation and method naming have few constraints, making it difficult to keep API structs aligned with controller methods as the number of endpoints grows.
+- **High probability of file merge conflicts in team collaboration**. When multiple developers modify the same controller file concurrently, version-control conflicts occur frequently and waste engineering time.
+- **Lack of an automated HTTP SDK generator**. After defining an `API`, sharing it for internal or external calls requires manually maintaining client `SDK` code, which is costly and error-prone.
 
 ### Command Features
 
-- Standardizes API definition and controller file naming, as well as controller implementation method naming.
-- Establishes the association between API definitions and controller code, facilitating quick location of API implementations.
-- Automatically generates controller interface, controller initialization files and code, and interface initialization code based on API definitions.
-- Automatically generates easy-to-use HTTP SDK code according to API definitions. This feature is configurable and turned off by default.
-- Supports `File Watch` automation mode: automatically incrementally updates corresponding controller and `SDK` code when an API structure definition file changes.
+- Standardizes `API` definitions, controller file naming, and controller method naming.
+- Establishes a clear correspondence between `API` definitions and controller implementations for fast navigation.
+- Automatically generates controller interfaces, controller initialization files, and method stubs, and syncs `*Req` struct doc comments onto generated controller and `HTTP SDK` methods (`v2.9+`).
+- Supports recursive parsing of multi-level sub-module directories (such as `api/<parent>/<child>/v1/*.go`).
+- Optionally generates easy-to-use `HTTP SDK` code from `API` definitions (disabled by default).
+- Supports `File Watch` automation mode: incrementally updates controller and `SDK` code whenever an `API` definition file changes.
 
 ## Pre-conditions
 
 ### Important Norms 🔥
 
-One of the purposes of this command is to standardize `api` code writing, which requires some important norms to be understood (otherwise the code cannot be generated):
+One of the goals of this command is to standardize `api` code organization. The following rules **must** be followed (otherwise code will not be generated):
 
-- `api` layer's API definition file path needs to satisfy `/api/module/version/definition_file.go`, for example: `/api/user/v1/user.go`, `/api/user/v1/user_delete.go`, etc.
-  - **Module** refers to the division of `API` modules, which can be split according to different **business attributes** for easier aggregation and maintenance. Modules can also be considered as specific business resources.
-  - **Version** is usually defined as `v1`/`v2`, etc., for compatibility version control of `API`. Different versions are marked by different version numbers when compatibility updates occur. The first version is managed with `v1` by default.
-  - **Definition file** refers to the `API` input and output definition files, where each `API` is usually maintained independently in a separate `go` file. Of course, it also supports putting multiple `APIs` in one `go` file for unified maintenance.
-- Structure names in `api` definition should conform to the naming convention of `Operation+Req` and `Operation+Res`, e.g., `GetOneReq/GetOneRes`, `GetListReq/GetListRes`, `DeleteReq/DeleteRes`, etc.
-  - The operation refers to the current `API` module's operation name, typically corresponding to `CRUD` as: `Create`, `Read`, `Update`, `Delete`.
+- `api` definition files typically follow the path structure `api/<module>/<version>/<definition_file>.go`, such as `api/user/v1/user.go` or `api/user/v1/user_delete.go`. In full-scan mode (`gf gen ctrl`), **multi-level sub-module directories** are also recursively supported—for example, `api/<parent>/<child>/v1/user.go` generates controllers under `internal/controller/<parent>/<child>/`.
+  - **Module**: Business division of the `API`, split by **business domain** or resource for clean aggregation and maintenance.
+  - **Version**: Usually `v1`/`v2`, etc., for API compatibility versioning. Use `v1` for the initial version.
+  - **Definition file**: Input/output definition `.go` file; typically one `.go` file per API endpoint, though multiple APIs in a single `.go` file are also supported.
+- Struct names in `api` definitions must follow `<Operation>Req` and `<Operation>Res`, such as `GetOneReq/GetOneRes`, `GetListReq/GetListRes`, or `DeleteReq/DeleteRes`.
+  - **Operation**: The action name within the module, commonly corresponding to `CRUD`: `Create`, `Read`, `Update`, `Delete`.
+- **Every `*Req` struct MUST embed `g.Meta`** (hard requirement). During `AST` parsing, `gen ctrl` checks whether the `*Req` struct body contains `g.Meta`; any `*Req` struct without `g.Meta` is ignored and no interface or controller code is generated for it.
 
-Below is a `Hello` interface example in the project template:
+:::warning
+When using single-file watch mode (`-w`/`--watchFile`), the watched file must still follow the standard three-level directory layout `api/<module>/<version>/*.go`. If your project uses multi-level sub-module directories (e.g., `api/admin/user/v1/*.go`), run `gf gen ctrl` (or `make ctrl`) directly instead.
+:::
+
+Example of a compliant `API` definition:
+
+```go title="api/user/v1/user.go"
+package v1
+
+import "github.com/gogf/gf/v2/frame/g"
+
+// GetOneReq retrieves details of a single user.
+type GetOneReq struct {
+	g.Meta `path:"/user/{id}" tags:"User" method:"get" summary:"Get single user details"`
+	Id     uint64 `in:"path" v:"required#User ID is required"`
+}
+
+type GetOneRes struct {
+	Id       uint64 `json:"id"`
+	Nickname string `json:"nickname"`
+}
+```
+
+Below is the `Hello` interface example from the project template:
 
 ![](https://goframe.org/markdown/71be1e0ac8d8eaa7794a476086c110c2.png)
 
 ### Suggested Naming
 
-We provide some suggested naming conventions for common API definitions for your reference:
+Below are recommended naming conventions for common API operations:
 
 | Operation Name | Suggested Naming | Notes |
 | --- | --- | --- |
-| **Query List** | `GetListReq/Res` | Usually to fetch paginated query data records from the database |
-| **Query Details** | `GetOneReq/Res` | Usually requires passing the primary key condition to query record details from the database |
-| **Create Resource** | `CreateReq/Res` | Typically used to insert one or more data records into a table |
-| **Modify Resource** | `UpdateReq/Res` | Typically used to modify one or more data records in a table according to certain conditions |
-| **Delete Resource** | `DeleteReq/Res` | Typically used to delete one or more data records in a table according to certain conditions |
+| **Query List** | `GetListReq/Res` | Typically fetches paginated records from the database |
+| **Query Details** | `GetOneReq/Res` | Typically takes a primary key to retrieve a single record |
+| **Create Resource** | `CreateReq/Res` | Typically inserts one or more records into a table |
+| **Modify Resource** | `UpdateReq/Res` | Typically updates one or more records based on conditions |
+| **Delete Resource** | `DeleteReq/Res` | Typically deletes one or more records based on conditions |
 
 ## Command Usage
 
-This command analyzes the code within the specified `api` API definition directory and automatically generates the corresponding controller/`SDK Go` code files.
+This command analyzes the specified `api` definition directory and automatically generates the corresponding controller and `SDK` Go files.
 
 ### Manual Mode
 
-To manually execute the command line, run `gf gen ctrl` in the project's root directory. It will completely scan the `api` API definition directory and generate corresponding code.
+To run manually, execute `gf gen ctrl` in the project root directory to scan the `api` directory and generate code:
 
 ```text
 $ gf gen ctrl -h
@@ -79,8 +104,8 @@ USAGE
     gf gen ctrl [OPTION]
 
 OPTION
-    -s, --srcFolder       source folder path to be parsed. default: api
-    -d, --dstFolder       destination folder path storing automatically generated go files. default: internal/controller
+    -s, --srcFolder       source folder path to be parsed. default: api (default: "api")
+    -d, --dstFolder       destination folder path storing automatically generated go files. default: internal/controller (default: "internal/controller")
     -w, --watchFile       used in file watcher, it re-generates go files only if given file is under srcFolder
     -k, --sdkPath         also generate SDK go files for api definitions to specified directory
     -v, --sdkStdVersion   use standard version prefix for generated sdk request path
@@ -91,43 +116,67 @@ OPTION
 
 EXAMPLE
     gf gen ctrl
-
 ```
 :::tip
-If using the project's recommended framework scaffolding and `make` tool is installed, `make ctrl` shortcut can also be used.
+If you are using the framework's recommended project scaffold and have the `make` tool installed, you can also use the `make ctrl` shortcut command.
 :::
-Parameter explanation:
 
-| Name | Required | Default Value | Meaning |
+Parameter Description:
+
+| Name | Required | Default Value | Description |
 | --- | --- | --- | --- |
-| `srcFolder` | No | `api` | Points to the directory address of `api` API definition files |
-| `dstFolder` | No | `internal/controller` | Points to the directory where the generated controller files are stored |
-| `watchFile` | No |  | Used in IDE file monitoring, for automatic generation when files change |
-| `sdkPath` | No |  | If `HTTP SDK` needs to be generated, this parameter specifies the directory path for storing generated SDK code |
-| `sdkStdVersion` | No | `false` | Whether the generated `HTTP SDK` uses standard version management. It will automatically add a version routing prefix according to the `API` version. For example, `v1` version API will have a `/api/v1` request routing prefix added automatically. |
-| `sdkNoV1` | No | `false` | In the generated `HTTP SDK`, whether the interface module name should not have the `V1` suffix when the interface is version `v1`. |
-| `clear` | No | `false` | Whether to delete generated controller interface files in `internal/controller` when corresponding `api` layer definitions don't exist. |
-| `merge` | No | `false` | Controls whether to generate `ctrl` controller code files according to API layer files rather than splitting API interfaces into different implementation files by default. |
+| `srcFolder` | No | `api` | Path to the `api` definition directory |
+| `dstFolder` | No | `internal/controller` | Output directory for generated controller files |
+| `watchFile` | No | - | Used by IDE file watchers to incrementally regenerate when a single `api` file changes (requires standard three-level path `api/<module>/<version>/*.go`) |
+| `sdkPath` | No | - | Output directory for generated `HTTP SDK` code when SDK generation is desired |
+| `sdkStdVersion` | No | `false` | Enables standard version routing prefixes in generated `HTTP SDK` requests (e.g., `v1` APIs automatically receive the `/api/v1` route prefix) |
+| `sdkNoV1` | No | `false` | Omits the `V1` suffix from interface module names in generated `HTTP SDK` code when the version is `v1` |
+| `clear` | No | `false` | Automatically deletes **unimplemented** controller files in `dstFolder` whose `api` definitions no longer exist (safety check: only deletes single-line stubs still containing `CodeNotImplemented`, never implemented business code) |
+| `merge` | No | `false` | **Generates controller files grouped by each `api` source file name instead of splitting every `api` endpoint into a separate controller file** |
+
+### Configuration File Support
+
+Options can be managed via `gfcli.gen.ctrl` in `hack/config.yaml`:
+
+```yaml title="hack/config.yaml"
+gfcli:
+  gen:
+    ctrl:
+      srcFolder:     "api"
+      dstFolder:     "internal/controller"
+      sdkPath:       "api/sdk"
+      sdkStdVersion: false
+      sdkNoV1:       false
+      clear:         false
+      merge:         false
+```
 
 ### Automatic Mode (Recommended)
 
-If using `GolandIDE`, the provided configuration file, [watchers.xml](gen-ctrl-watchers.xml), can be used for automatically generating interface files when code file modifications are detected. The usage is shown in the image below:
+If you use `GoLand IDE`, you can import the provided configuration file [watchers.xml](gen-ctrl-watchers.xml) to automatically regenerate interface and controller files whenever API definitions change:
 
 ![](https://goframe.org/markdown/7d15b228b1ee57f8f34254a0413f4fc0.png)
 
+## Advanced Features & Safety Guarantees
+
+- **Automatic `*Req` Comment Syncing (`v2.9+`)**: Go doc comments placed directly above `*Req` structs (with any leading `*Req` struct name stripped automatically) are synced onto both generated controller methods and `HTTP SDK` methods.
+- **Protection for Manually Maintained Interface Files**: By default, module interface definitions are written to `api/<module>/<module>.go`. If a file with that name already exists and lacks the auto-generated `DO NOT EDIT` header (indicating manual maintenance), `gen ctrl` writes the generated interfaces to `api/<module>/<module>.if.go` instead of overwriting your file.
+- **Safe `clear` (`-c`) Cleanup**: When `-c`/`--clear` is enabled, orphaned controller files whose `api` definitions were removed are deleted **only** if their method body is a single line containing `CodeNotImplemented`. Any controller file containing real business logic is never deleted.
+- **Parameterized Custom Constructor Detection (`v2.10.6+`)**: When updating `<module>_new.go`, `gen ctrl` inspects existing files via `AST` and checks the controller struct (e.g., `ControllerV1`) and constructor function (e.g., `NewV1`) independently. Even if you customize the constructor to accept dependency parameters (such as `func NewV1(svc service.IUser) user.IUserV1`), subsequent `gf gen ctrl` runs will recognize it and will not append a duplicate parameterless `NewV1()`.
+
 ## Usage Example
 
-### Automatically generated API definition files
+### Automatically Generated API Interface Files
 
 ![](https://goframe.org/markdown/636aedc34da9bad1f84545dcfbeb38e6.png)
 
-### Automatically generated controller code files
+### Automatically Generated Controller Files
 
 ![](https://goframe.org/markdown/cff8e2509fc89f6f4c4c0c82bb753334.png)
 
 ![](https://goframe.org/markdown/e2219959e53c38a80d37254cd3e9e9de.png)
 
-### Automatically generated `HTTP SDK` code files
+### Automatically Generated `HTTP SDK` Files
 
 ![](https://goframe.org/markdown/f2f5c6793e4aef5ea3c2004ce67edf7b.png)
 
@@ -135,28 +184,27 @@ If using `GolandIDE`, the provided configuration file, [watchers.xml](gen-ctrl-w
 
 ## FAQ
 
-### Why does each `api` interface generate a `controller` file instead of merging into one `controller` file?
+### Why does each `api` endpoint generate a separate `controller` file instead of merging into one file?
 
 ![](https://goframe.org/en/assets/images/image2023-6-15_16-29-12-7c6b22a6514d8d9e6f12a8fd8581f868.png)
 
-For small or personal simple projects, or projects with only a few interfaces in an `api` module, this management style might not be an issue, and code files can be maintained according to personal preference. Here, we describe the scenario for more complex business projects or enterprise-level projects where an `api` module has many interfaces.
+For small or personal projects with only a few endpoints in an `api` module, file layout makes little difference and can follow personal preference. For larger business or enterprise projects where an `api` module has many endpoints, splitting files provides clear advantages:
 
-- First, when developing `api` interfaces, locating `api` interface implementation is clearer and not about searching through a thousand lines of code in a file.
-- Moreover, in a collaborative project, if multiple people modify the same `controller` file, file conflicts easily arise in version management. Maintaining one `api` interface with a corresponding `controller` implementation file can minimize file conflict probabilities during collaboration, as most developers prefer not to waste valuable time resolving file conflicts again and again.
-- Finally, the `controller` layer code has its own responsibilities:
-  - Validate input parameters: Client-submitted parameters are not trusted and usually require data validation in most scenarios.
-  - Implement the interface logic: Either directly implement the interface logic in the `controller` or call one or more `service` interfaces or third-party service interfaces to implement the logic. Avoid implementing `api` interface logic in `service` layers as `api` interfaces are tied to specific business scenarios and are not reusable. 💀 **A common mistake is directly passing the request through the `controller` to the `service` interface, making the `controller` seemingly redundant and the `service` layer's implementation more cumbersome and non-reusable.** 💀
-  - Generate return data: Organize internal result data and generate the returning data API definition.
+- First, locating an endpoint's implementation is straightforward instead of scrolling through a file thousands of lines long.
+- Second, in multi-developer teams, editing a single shared `controller` file causes frequent merge conflicts. Mapping one `api` endpoint to one `controller` file drastically reduces conflicts during collaboration.
+- Finally, the `controller` layer has substantial responsibilities of its own:
+  - Input validation: Client input is untrusted and generally requires validation.
+  - Endpoint orchestration: Implementing endpoint-specific logic directly or composing one or more `service` interfaces and external calls. Avoid pushing endpoint-specific logic down into `service` interfaces, as API contracts are bound to specific use cases and are not reusable. 💀 **A common mistake is having `controller` blindly pass requests through to `service`, making `controller` hollow while bloating `service` with non-reusable logic.** 💀
+  - Response assembly: Transforming internal data into the API response structure.
+- Because these responsibilities make controller implementations non-trivial, keeping them separated lowers cognitive load and improves maintainability.
 
-- These responsibilities imply that `controller` code is also relatively complex. Maintaining them separately can alleviate developer mental burden and facilitate clear maintenance of `api` interface logic.
+**Suggestion**:
 
-**Some Suggestions**:
+If an `api` module grows too many endpoint files, split it into sub-modules to decouple responsibilities and maintain both `api` definitions and `controller` implementations in clean multi-level directories.
 
-If there are too many interface files in an `api` module, consider further splitting complex `api` modules into sub-modules. This can decouple complex `api` modules, and maintaining `api` API definitions and `controller` interface implementation files through multiple directories will make the structure clearer and facilitate better collaboration and version management.
+_If you still prefer organizing endpoints per API source file, consider using the `merge` option._
 
-After reviewing the design, if you still prefer managing all interfaces using a single source file, consider the `merge` parameter. 
-
-### Why is there an empty `go` file in the corresponding `controller` module generated from the `api` module?
+### Why is there an empty `.go` file in each generated `controller` module?
 
 **For Example**:
 
@@ -164,6 +212,6 @@ After reviewing the design, if you still prefer managing all interfaces using a 
 
 **Explanation**:
 
-Each `api` module generates an empty `go` file under the module's `controller`. This file is generated only once, allowing users to fill in necessary pre-defined code content, such as internal variable definitions, constants, data structures, or package initialization `init` method definitions, etc., within that module `controller`. _We advocate for good code management practices, suggesting module **pre-defined content** should be consolidated in the module-named `go` file (`module.go`) rather than scattered across different `go` files, to better maintain the code._
+Each `api` module generates an empty `<module>.go` file in its `controller` directory once only. Developers can place shared module-level definitions there—such as package variables, constants, helper types, or `init()` functions. _Keeping shared module **pre-definitions** consolidated in `<module>.go` instead of scattering them across endpoint files improves maintainability._
 
-If there is currently no need for custom code content in the `controller`, just leave the file empty for future extensions.
+If no custom module-level code is needed yet, simply leave the file empty for future extension.

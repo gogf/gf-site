@@ -7,61 +7,61 @@ version: "2.10.x(Latest)"
 section: "Development Tools"
 category: "Development Tools / 代码生成-gen"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Encapsulate and manage business logic in the GoFrame framework by generating module API definitions and registration code to simplify the implementation process of separating business logic from interfaces. Improve module transparency through structured coding of logic and interfaces while avoiding circular dependencies. Provides both manual and automated implementation modes suitable for different development environments."
-keywords: ["GoFrame", "Golang", "Business Logic", "Module Management", "API Definition", "Code Generation", "Circular Dependencies", "Service Registration", "Compiler", "Microservices"]
+updated: "2026-12-18"
+description: "Use GoFrame CLI's gf gen service command to parse business logic packages under internal/logic via AST and automatically generate internal/service interface definitions, logic.go registration code, and the anonymous import in main.go. Supports configuration under gfcli.gen.service in hack/config.yaml, embedded struct method inheritance via the gen:\"extend\" tag or type definitions, and coexistence of auto-generated and manually maintained service files based on the DO NOT EDIT header."
+keywords: ["GoFrame", "GoFrame Framework", "gf gen service", "Golang", "Business Logic", "logic Layer", "service Interface", "Module Management", "Interface Definition", "Code Generation", "gen extend", "Embedded Struct", "Auto Registration", "main.go", "Circular Dependencies", "hack/config.yaml"]
 ---
 
 # Service Generating
 
 :::warning
-This feature is an **experimental feature**. It is recommended for developers to focus on module division under `logic`, streamline inter-module relationship, avoid circular dependencies, and fully utilize the circular dependency detection feature of the `Golang` compiler to write higher quality project code.
+This feature is an **experimental feature**. It is recommended for developers to focus on module division under `logic`, streamline inter-module relationships, avoid circular dependencies, and fully utilize the circular dependency detection feature of the `Golang` compiler to write higher-quality project code.
 :::
 :::tip
-This feature is available from version `v2.1`.
+This feature is available starting from version `v2.1`.
 :::
 
 ## Introduction
 
 ### Design Background
 
-In business project practices, business logic encapsulation is often the most complex part. Meanwhile, dependencies between business modules are very complex and boundaries are vague, making it difficult to use the `Golang` package management form. Effectively managing the encapsulation part of business logic in a project is a challenge that every project developed with `Golang` is bound to encounter.
+In business project practice, business logic encapsulation is often the most complex part. Meanwhile, dependencies between business modules can be intricate with blurred boundaries, making it difficult to manage them purely via `Golang` packages. Effectively organizing business logic is a challenge every `Golang` project encounters.
 
-In a standard software design process, dependencies between modules first clarify API definitions, and then the implementation is done through code during the software development process. However, in most high-paced internet engineering, there isn't a rigorous software design process, and the quality level of developers varies. Most developers first focus on how to implement the functional logic corresponding to the requirements scenario to maximize development efficiency.
+In a standard software design workflow, module dependencies start with clear interface definitions before writing concrete implementations. However, in fast-paced internet engineering, teams often focus first on implementing business requirements quickly to maximize delivery efficiency.
 
 ### Design Objectives
 
-1. Provide a code management method that can directly generate module API definitions and module registration code through specific module implementation.
-2. Simplify the implementation of separating business logic and interfaces, reduce the repetitive operation of module methods and API definitions, and enhance module transparency and ease of invocation between modules.
+1. Provide a code management workflow that directly generates module interface definitions and registration code from concrete module implementations.
+2. Simplify separating business logic from interfaces, reduce repetitive editing of module methods and interface definitions, and improve module transparency and ease of invocation.
 
 ### Design Implementation
 
-1. Add a `logic` category directory, migrate all business logic code to the `logic` category directory, and manage business modules in the form of package management.
-2. Dependencies between business modules are decoupled through interfaces, and the original `service` category is adjusted to an interface directory. Each business module will maintain its own, being more flexible.
-3. Based on certain coding specifications, `service` API definition code can be generated from the `logic` business logic code. It also allows for manual maintenance of this part of the `service` interface.
+1. Add a `logic` directory where all business logic code lives, organized by Go packages per business module.
+2. Decouple dependencies between business modules through interfaces, turning `service` into an interface package so each business module remains independent and flexible.
+3. Follow simple naming conventions to generate `service` interface definitions automatically from `logic` code, while still allowing manual maintenance of `service` interfaces where desired.
 
 ## Things to Note
 :::warning
-Again, implementing `service` interfaces through `logic` is **not a standardized code management practice** but provides another **optional**, convenient code management method. This management method has both advantages and disadvantages. The advantage is that it is more convenient for business module interface auto-generation in microservice scenarios; the disadvantage is that it cannot recognize syntax inheritance relationships, cannot generate parent nested type methods, and disregards the `Golang` compile-time detection of circular dependencies.
+As a reminder, generating `service` interfaces from `logic` implementations is **not the only or strictly standardized practice**, but an **optional**, convenient workflow. Its advantage is effortless synchronization of module interfaces in complex business or microservice projects; its trade-off is that decoupling modules via `service` interfaces and `init()` registration bypasses `Golang`'s compile-time package circular-dependency checks (so teams should still plan clear module boundaries). To inherit methods from embedded structs, annotate the anonymous embedded field with `` `gen:"extend"` `` (see FAQ below).
 :::
-**The framework's project management also supports the standard interface code management approach**, i.e., defining `service` interfaces first, then coding `logic` for concrete implementation. Note that the `service` source code must not contain top comment information used by the tool (the tool uses this comment to determine if the file can be overwritten 😈). Many colleagues kept the comment at the top when copying and pasting files, rendering manual interface file maintenance invalid. See screenshot annotation:
+**The framework's engineering structure also fully supports the standard interface-first workflow**—defining `service` interfaces manually before coding `logic` implementations. Simply ensure manually maintained `service` files do **not** keep the auto-generated `DO NOT EDIT` header comment (the tool checks that header automatically to decide whether a file can be overwritten, so there is no separate `overwrite` flag 😈). Copying a generated file while keeping that header will cause the tool to overwrite your manual edits:
 
 ![](https://goframe.org/markdown/f4b70fc856dfcb17c4680839e32bb78b.png)
 
 ## Command Usage
 
-This command analyzes the code under the given `logic` business logic module directory to automatically generate `service` directory interface code.
+This command analyzes Go files under the configured `logic` directory and automatically generates `service` interface files and the `logic.go` registration file.
 :::info
 Please note:
 
-1. Since this command generates `service` interfaces based on business modules, it only parses `go` code files in secondary directories and does not recursively analyze code files indefinitely. Taking `logic` directory as an example, this command only parses `logic/xxx/*.go` files. Thus, the `logic` layer code structure needs to meet specific specifications.
-2. Struct names defined in different business modules may overlap when generating `service` interface names, so it is necessary to ensure that names do not conflict when designing business modules.
+1. Because this command generates `service` interfaces per business module, it only parses `.go` files one directory level deep rather than recursing infinitely. For example, under `logic`, it parses `logic/xxx/*.go` files. Ensure your `logic` directory follows this layout.
+2. Struct names matching `stPattern` in different business modules could collide when generating `service` interface names, so avoid duplicate struct names across modules.
 :::
-For a sample project using this command, please refer to: [https://github.com/gogf/gf-demo-user](https://github.com/gogf/gf-demo-user)
+For a sample project using this command, refer to: [https://github.com/gogf/gf-demo-user](https://github.com/gogf/gf-demo-user)
 
 ### Manual Mode
 
-If executing the command manually, simply execute `gf gen service` in the project root directory.
+To run manually, execute `gf gen service` in the project root directory.
 
 ```text
 $ gf gen service -h
@@ -69,8 +69,8 @@ USAGE
     gf gen service [OPTION]
 
 OPTION
-    -s, --srcFolder         source folder path to be parsed. default: internal/logic
-    -d, --dstFolder         destination folder path storing automatically generated go files. default: internal/service
+    -s, --srcFolder         source folder path to be parsed. default: internal/logic (default: "internal/logic")
+    -d, --dstFolder         destination folder path storing automatically generated go files. default: internal/service (default: "internal/service")
     -f, --dstFileNameCase   destination file name storing automatically generated go files, cases are as follows:
                             | Case            | Example            |
                             |---------------- |--------------------|
@@ -81,11 +81,11 @@ OPTION
                             | SnakeScreaming  | ANY_KIND_OF_STRING |
                             | SnakeFirstUpper | rgb_code_md5       |
                             | Kebab           | any-kind-of-string |
-                            | KebabScreaming  | ANY-KIND-OF-STRING |
+                            | KebabScreaming  | ANY-KIND-OF-STRING | (default: "Snake")
     -w, --watchFile         used in file watcher, it re-generates all service go files only if given file is under
                             srcFolder
-    -a, --stPattern         regular expression matching struct name for generating service. default: ^s([A-Z]\w+)$
-    -p, --packages          produce go files only for given source packages
+    -a, --stPattern         regular expression matching struct name for generating service. default: ^s([A-Z]\w+)$ (default: "^s([A-Z]\\w+)$")
+    -p, --packages          produce go files only for given source packages(source folders)
     -i, --importPrefix      custom import prefix to calculate import path for generated importing go file of logic
     -l, --clear             delete all generated go files that are not used any further
     -h, --help              more information about this command
@@ -95,38 +95,52 @@ EXAMPLE
     gf gen service -f Snake
 ```
 :::tip
-If using the framework's recommended project scaffold and the `make` tool is installed on the system, the `make service` shortcut command can also be used.
+If you are using the framework's recommended project scaffold and have the `make` tool installed, you can also use the `make service` shortcut command.
 :::
+
 Parameter Description:
 
-| Name | Required | Default | Meaning |
+| Name | Required | Default | Description |
 | --- | --- | --- | --- |
-| `srcFolder` | Yes | `internal/logic` | Points to the logic code directory address |
-| `dstFolder` | Yes | `internal/service` | Points to the directory where the generated interface files are stored |
-| `dstFileNameCase` | No | `Snake` | The format of the generated filename |
-| `stPattern` | No | `s([A-A]\w+)` | Use regular expression to specify the business module struct definition format for easy parsing of business API definition names. Under the default regex, all structs starting with lowercase `s` followed by uppercase letters will be treated as business module interface names. For example:
+| `srcFolder` | No | `internal/logic` | Directory path containing `logic` source packages |
+| `dstFolder` | No | `internal/service` | Output directory for generated `service` interface files |
+| `dstFileNameCase` | No | `Snake` | Filename casing style for generated `service` files |
+| `stPattern` | No | `^s([A-Z]\w+)$` | Regular expression matching business struct names in `logic` and capturing the `service` interface name. By default, structs starting with lowercase `s` followed by an uppercase letter are matched (e.g., `sUser` -> `IUser`/`User`, `sMetaData` -> `IMetaData`/`MetaData`) |
+| `watchFile` | No | - | Used by IDE file watchers to pass the modified file path; regenerates the corresponding package only when the file resides under `srcFolder` |
+| `packages` | No | - | Generates interface files only for the specified source package folder names (string array; pass as a `JSON` string array via CLI flags) |
+| `importPrefix` | No | Auto-detected via `go.mod` | Custom import path prefix used when generating sub-package imports in `logic.go` |
+| `clear` | No | `false` | Automatically deletes generated interface files whose corresponding `logic` packages no longer exist (only deletes auto-maintained files containing the `DO NOT EDIT` header) |
 
-| Logic Struct Name | Service Interface Name |
-| --- | --- |
-| `sUser` | `User` |
-| `sMetaData` | `MetaData` | |
-| `watchFile` |  |  | Used in code file watching, represents the current changing code file path |
-| `packages` |  |  | Only generate interface files for specified package names, given as a string array, JSON string when passed through command line, automatically converted by the command line component |
-| `importPrefix` |  |  | Specifies the reference package name prefix in the generated business reference file |
-| `overwrite` |  | `true` | Whether to overwrite existing files when generating code files |
-| `clear` |  | `false` | Automatically deletes interface files that do not exist in `logic` (only deletes automatically maintained files) |
+### Configuration File Support
+
+Options can be managed via `gfcli.gen.service` in `hack/config.yaml`:
+
+```yaml title="hack/config.yaml"
+gfcli:
+  gen:
+    service:
+      srcFolder:       "internal/logic"
+      dstFolder:       "internal/service"
+      dstFileNameCase: "Snake"
+      stPattern:       '^s([A-Z]\w+)$'
+      packages:
+        - user
+        - order
+      importPrefix:    ""
+      clear:           false
+```
 
 ### Automatic Mode
 
-#### `Goland/Idea`
+#### `GoLand/IDEA`
 
-If you are using `GolandIDE`, you can use the configuration file we provide: [watchers.xml](gen-service-watchers.xml) to automatically monitor code file modifications and automatically generate interface files. Usage is shown in the picture below:
+If you use `GoLand IDE`, you can import the provided configuration file [watchers.xml](gen-service-watchers.xml) to automatically regenerate interface files when logic files change:
 
 ![](https://goframe.org/markdown/447830160c7c3f14c1ce09b34906047f.png)
 
 #### `Visual Studio Code`
 
-If you are using `Visual Studio Code`, you can install the plugin [RunOnSave](https://marketplace.visualstudio.com/items?itemName=emeraldwalk.RunOnSave) and then configure the plugin:
+If you use `Visual Studio Code`, install the [RunOnSave](https://marketplace.visualstudio.com/items?itemName=emeraldwalk.RunOnSave) extension and add the following configuration:
 
 ```json
 "emeraldwalk.runonsave": {
@@ -142,9 +156,9 @@ If you are using `Visual Studio Code`, you can install the plugin [RunOnSave](ht
 
 ## Specific Usage: Step by Step
 
-### Step1: Include the Configuration We Provide
+### Step1: Import the Provided Watcher Configuration
 
-We recommend using the configuration file: [watchers.xml](gen-service-watchers.xml) when using `Goland IDE`.
+When using `GoLand IDE`, we recommend importing [watchers.xml](gen-service-watchers.xml).
 
 ### Step2: Write Your Business Logic Code
 
@@ -152,46 +166,76 @@ We recommend using the configuration file: [watchers.xml](gen-service-watchers.x
 
 ### Step3: Generate Interface and Service Registration Files
 
-If you have done the configuration in `Step1`, you can ignore this step. Because when you write code, `service` will generate the API definition file at the same time.
+If you configured `Step1`, this happens automatically whenever you save changes in `logic`.
 
-Otherwise, every time you finish developing/updating the `logic` business module, you need to manually execute the `gf gen service` command.
+Otherwise, run `gf gen service` (or `make service`) manually after adding or updating business logic modules.
 
 ![](https://goframe.org/markdown/8f5ee2dc2c553ee9dd169930ff50003d.png)
 
-### Step4: Pay Attention to the Service Implementation Injection Part (Only Once)
+### Step4: Register the Service Implementation (Only Once)
 
-Only after the interface files are generated can you add the specific implementation injection of the interface in each business module. This method is added once per business module.
+Once the interface file is generated, register the concrete implementation inside each business module's `init()` function (only needed once per module).
 
 ![](https://goframe.org/markdown/aebae0b3b3055119b3818da0515e0c28.png)
 
-### Step5: Reference Interface Implementation Registration in the Startup File (Only Once)
+### Step5: Verify the Startup Registration Import (Usually Automatic)
 
-It can be noticed that besides generating interface files, this command also generates an interface implementation registration file. This file is used to register the specific implementation of the interface during program startup.
+In addition to `service` interface files, `gf gen service` generates `internal/logic/logic.go` to register all module implementations at application startup.
 
 ![](https://goframe.org/markdown/ceddac49d9a4585f334902157d542e0d.png)
 
-The introduction of this file needs to be at the top of the `main` package import, and note the order of `import`, placing it at the top with a blank line behind. If the `packed` package is also imported, place it after the `packed` package. Like this:
+When running `gf gen service`, the tool **automatically inspects `main.go` in the project root**: if `_ "<module>/internal/logic"` is not yet imported, it automatically inserts the anonymous import into the `import (...)` block (after existing anonymous imports such as `packed`) and runs `gofmt`.
+
+If your entry file is in a custom location or does not use a grouped `import (...)` block, verify manually that `_ "<module>/internal/logic"` is placed at the top of `main.go`'s imports (after `packed` if present), followed by a blank line:
 
 ![](https://goframe.org/markdown/864c4ad138cca78ac03d7e2d3fbf7a02.png)
 
 ### Step6: Start & Enjoy
 
-Simply start `main.go`.
+Run `main.go` and you're ready to go.
 
 ## Common Issues FAQ
 
-### When a structure in `logic` has nested types, methods for the nested types cannot be automatically generated
+### How to inherit methods from embedded structs or type definitions in `logic`
 
-In such cases, it is recommended to manually maintain the `service` API definitions and not use the automatic generation tool. The manually maintained API definition files will not be overwritten by the tool, and both manual and automatic methods can be used together.
+`gf gen service` supports two ways to automatically inherit exported methods from embedded or base structs into generated `service` interfaces:
+
+1. **Anonymous embedded struct field with the `` `gen:"extend"` `` tag** (supports value embedding, pointer embedding, cross-package type aliases, and multi-level embedding; if the child struct overrides a method of the same name, the child's signature takes precedence):
+
+```go
+package user
+
+import "context"
+
+type sVipUser struct {
+	sUser `gen:"extend"`
+}
+
+type sSuperVipUser struct {
+	*sVipUser `gen:"extend"`
+}
+
+func (s *sVipUser) GetVipLevel(ctx context.Context) (vipLevel int, err error) {
+	return 1, nil
+}
+```
+
+:::info
+If you do NOT want methods of an embedded struct exposed on the generated `service` interface, simply omit the `` `gen:"extend"` `` tag.
+:::
+
+2. **Type definitions (`type sChild sBase` or `type sChild pkg.Base`)**: Defining a new service type directly from an existing struct (in the same or another package) also inherits the underlying struct's exported methods automatically.
+
+For more specialized abstraction patterns, you can remove the `DO NOT EDIT` header comment from a `service` file to maintain that interface manually—manually maintained and auto-generated service files coexist cleanly in the same project.
 
 ### Quickly Locate Specific Implementations of Interfaces
 
-**After adopting interface-based decoupling for project business modules, the experience is fantastic! But if I want to quickly find the specific implementations of specified interfaces during development and debugging, it's a bit challenging. Any guiding thoughts?**
+**After adopting interface-based decoupling for business modules, development feels great—but how can I jump quickly from a `service` interface method to its concrete implementation in `logic`?**
 
-\> Here, I recommend using `Goland IDE`, which has an excellent interface implementation locating feature, as shown in the figure. After finding the API definition, click the small icon on the left to quickly locate the specific implementations. If Goland doesn't show the small icon, try upgrading to the latest version of `Goland`.
+> We recommend using `GoLand IDE`'s interface implementation navigation feature, as shown below. Click the gutter icon next to an interface method to jump straight to its implementation. If the icon does not appear, try upgrading `GoLand` to the latest version.
 
 ![](https://goframe.org/markdown/bbcc72eb46954b60c49be42a8ecebe35.png)
 
-Alternatively, if there is no small icon on the left, you can right-click to select `Go To → Implementation(s)`.
+Alternatively, right-click the method name and select `Go To → Implementation(s)`:
 
 ![](https://goframe.org/markdown/4168ae8d0afee067e885e603eda37ccf.png)

@@ -7,172 +7,147 @@ version: "2.10.x(Latest)"
 section: "Tutorials"
 category: "Tutorials / starbook / 第四章-单词管理"
 published: "2024-11-24"
-updated: "2025-01-02"
-description: "Retrieve a paginated list of words using the GET method with fuzzy search functionality. Define a structure to store word fields, including ID, word, definition, and proficiency level. Write Logic in the GoFrame framework for querying and paginating data operations. Invoke Logic through the Controller to achieve data retrieval and return, supporting comprehensive interface testing."
-keywords: ["GoFrame", "Word Query", "API Pagination", "Fuzzy Search", "Data Structure", "Word List", "Interface Testing", "GoFrame Framework", "API Request", "Data Processing"]
+updated: "2026-12-18"
+description: "Implements a paginated word listing GET endpoint with fuzzy search in GoFrame: defines the List struct reusing the package-local ProficiencyLevel enum and adds d:\"1\" and d:\"10\" default tags to ListReq; builds the query chain in Logic with WhereLike, OrderDesc, Page, and ScanAndCount; and wires up the Controller and curl verification."
+keywords: ["GoFrame", "GoFrame Framework", "Word Query", "API Pagination", "Fuzzy Search", "WhereLike", "ScanAndCount", "Default Value Tag", "ProficiencyLevel", "Data Structure", "Word List", "ListInput", "Controller", "API Testing", "API Request", "Data Processing"]
 ---
 
 # 4.5 Word Pagination
 
-Retrieve a paginated list of words using the `GET` method, providing some input parameters:
+The paginated word listing endpoint uses the `GET` method and accepts the following query parameters:
 
-| Field Name | Type       | json          | valid           | Description    |
-| ---- | -------- | ------------- | --------------- | --------- |
-| Word | `string` | `json:"word"` | `length:1,100`  | Fuzzy search word   |
-| Page | `int`    | `json:"page"` | `min:1`         | Page number, default 1    |
-| Size | `int`    | `json:"size"` | `between:1,100` | Number per page, default 10 |
+| Field  | Type     | json          | default  | valid           | Description                 |
+| ------ | -------- | ------------- | -------- | --------------- | --------------------------- |
+| `Word` | `string` | `json:"word"` | -        | `length:1,100`  | Fuzzy search keyword        |
+| `Page` | `int`    | `json:"page"` | `d:"1"`  | `min:1`         | Page number, defaults to `1` |
+| `Size` | `int`    | `json:"size"` | `d:"10"` | `between:1,100` | Items per page, defaults to `10` |
 
-## Add Api
+## Add API
 ---
-First, define a structure to store the fields of a word.
-
-*api/words/v1/words_struct.go*
-```go
-package v1  
-  
-import "github.com/gogf/gf/v2/os/gtime"  
-  
-type List struct {  
-    Id               uint        `json:"id"`  
-    Word             string      `json:"word"`  
-    Definition       string      `json:"definition"`  
-    ProficiencyLevel uint        `json:"proficiencyLevel"`
-}
-```
-
-In `ListRes`, return a slice of `List`, representing the word list, and `Total` indicates the total number of all words for pagination operations at the frontend.
+In `api/words/v1/words.go`, define a `List` struct to hold the summary fields of a word (reusing the `ProficiencyLevel` enum type defined in the same `v1` package). Add `d:"1"` and `d:"10"` tags (shorthand for `default`) to `ListReq` to supply pagination defaults. In `ListRes`, return a `List` slice for the current page's words and `Total` for the total record count so the frontend can render pagination controls.
 
 *api/words/v1/words.go*
 ```go
 ...
 
-type ListReq struct {  
-    g.Meta `path:"words" method:"get" sm:"List" tags:"Word"`  
-    Word   string `json:"word" v:"length:1,100" dc:"Fuzzy search word"`  
-    Page   int    `json:"page" v:"min:1" dc:"Page number, default 1"`  
-    Size   int    `json:"size" v:"between:1,100" dc:"Number per page, default 10"`  
-}  
-  
-type ListRes struct {  
-    List  []List `json:"list"`  
-    Total uint   `json:"total"`  
+type List struct {
+	Id               uint             `json:"id"`
+	Word             string           `json:"word"`
+	Definition       string           `json:"definition"`
+	ProficiencyLevel ProficiencyLevel `json:"proficiencyLevel"`
+}
+
+type ListReq struct {
+	g.Meta `path:"words" method:"get" sm:"List" tags:"Word"`
+	Word   string `json:"word" v:"length:1,100" dc:"Fuzzy search word"`
+	Page   int    `json:"page" d:"1" v:"min:1" dc:"Page number, default 1"`
+	Size   int    `json:"size" d:"10" v:"between:1,100" dc:"Items per page, default 10"`
+}
+
+type ListRes struct {
+	List  []List `json:"list"`
+	Total uint   `json:"total"`
 }
 ```
 
 ## Write Logic
 ---
-First, define a `Query` structure to be used as input for the query list, strictly implementing redefined data structures at each layer.
-
-*internal/model/words.go*
-```go
-...
-
-type WordQuery struct {  
-    Uid  uint  
-    Word string  
-    Page int  
-    Size int  
-}
-```
-
 *internal/logic/words/words.go*
 ```go
 ...
 
-func (w *Words) List(ctx context.Context, query *model.WordQuery) (list []entity.Words, total uint, err error) {  
-    if query == nil {  
-       query = &model.WordQuery{}  
-    }  
-    // Handling initial values for queries  
-    if query.Page == 0 {  
-       query.Page = 1  
-    }  
-    if query.Size == 0 {  
-       query.Size = 15  
-    }  
-  
-    // Compose the query chain  
-    db := dao.Words.Ctx(ctx)  
-    if query.Uid > 0 {  
-       db = db.Where("uid", query.Uid)  
-    }  
-  
-    // Fuzzy search  
-    if len(query.Word) != 0 {  
-       db = db.WhereLike("word", fmt.Sprintf("%%%s%%", query.Word))  
-    }  
-    db = db.Order("created_at desc, id desc").Page(query.Page, query.Size)  
-  
-    data, totalInt, err := db.AllAndCount(true)  
-    if err != nil {  
-       return  
-    }  
-  
-    list = []entity.Words{}  
-    _ = data.Structs(&list)  
-    total = uint(totalInt)  
-  
-    return  
+type ListInput struct {
+	Uid  uint
+	Word string
+	Page int
+	Size int
+}
+
+func (w *Words) List(ctx context.Context, in ListInput) (list []entity.Words, total int, err error) {
+	// Defensive defaults for pagination parameters
+	if in.Page == 0 {
+		in.Page = 1
+	}
+	if in.Size == 0 {
+		in.Size = 10
+	}
+
+	var (
+		cls = dao.Words.Columns()
+		orm = dao.Words.Ctx(ctx)
+	)
+	// Build the query chain
+	if in.Uid > 0 {
+		orm = orm.Where(cls.Uid, in.Uid)
+	}
+
+	// Fuzzy search
+	if len(in.Word) != 0 {
+		orm = orm.WhereLike(cls.Word, "%"+in.Word+"%")
+	}
+	orm = orm.OrderDesc(cls.CreatedAt).OrderDesc(cls.Id).Page(in.Page, in.Size)
+	if err = orm.ScanAndCount(&list, &total, true); err != nil {
+		return
+	}
+	return
 }
 ```
 
-The above code uses `db.WhereLike("word", fmt.Sprintf("%%%s%%", query.Word))`, which means fuzzy search. It generates a `word LIKE '%{word}%'` clause.
+The code above uses `orm.WhereLike(cls.Word, "%"+in.Word+"%")` to perform fuzzy matching, generating a `LIKE` filter clause such as `` `word` LIKE '%...%' ``.
 
-`AllAndCount` is used to query the data record list and total number simultaneously, commonly used in pagination scenarios to simplify pagination query logic.
+`ScanAndCount` queries the current page of records—scanning them directly into the destination struct slice (`&list`)—and counts the total number of matching rows (`&total`) in one step, greatly simplifying pagination queries. Compared with `AllAndCount` (which returns a raw `gdb.Result`), `ScanAndCount` saves the extra manual `Structs` conversion step.
 
 ## Controller Calls Logic
 ---
 *internal/controller/words/words_v1_list.go*
 ```go
-package words  
-  
-import (  
-    "context"  
-  
-    "star/api/words/v1"
-    "star/internal/model"
-)  
-  
-func (c *ControllerV1) List(ctx context.Context, req *v1.ListReq) (res *v1.ListRes, err error) {  
-    uid, err := c.users.GetUid(ctx)  
-    if err != nil {  
-       return nil, err  
-    }  
-  
-    query := &model.WordQuery{  
-       Uid:  uid,  
-       Word: req.Word,  
-       Page: req.Page,  
-       Size: req.Size,  
-    }  
-    wordList, total, err := c.words.List(ctx, query)  
-    if err != nil {  
-       return nil, err  
-    }  
-  
-    var list []v1.List  
-    for _, v := range wordList {  
-       list = append(list, v1.List{  
-          Id:               v.Id,  
-          Word:             v.Word,  
-          Definition:       v.Definition,  
-          ProficiencyLevel: model.ProficiencyLevel(v.ProficiencyLevel),  
-       })  
-    }  
-  
-    return &v1.ListRes{  
-       List:  list,  
-       Total: total,  
-    }, nil  
+package words
+
+import (
+	"context"
+
+	"star/api/words/v1"
+	"star/internal/logic/words"
+)
+
+func (c *ControllerV1) List(ctx context.Context, req *v1.ListReq) (res *v1.ListRes, err error) {
+	uid, err := c.users.GetUid(ctx)
+	if err != nil {
+		return nil, err
+	}
+	wordList, total, err := c.words.List(ctx, words.ListInput{
+		Uid:  uid,
+		Word: req.Word,
+		Page: req.Page,
+		Size: req.Size,
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	var list []v1.List
+	for _, v := range wordList {
+		list = append(list, v1.List{
+			Id:               v.Id,
+			Word:             v.Word,
+			Definition:       v.Definition,
+			ProficiencyLevel: v1.ProficiencyLevel(v.ProficiencyLevel),
+		})
+	}
+
+	return &v1.ListRes{
+		List:  list,
+		Total: uint(total),
+	}, nil
 }
 ```
 
-## Interface Testing
+## API Testing
 ---
 ```bash
 $ curl -X GET http://127.0.0.1:8000/v1/words \
      -H "Authorization: eyJhbGci...5U" \
-     -H "Content-Type: application/json" \
+     -H "Content-Type: application/json"
 
 {
     "code": 0,

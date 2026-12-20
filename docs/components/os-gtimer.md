@@ -7,22 +7,22 @@ version: "2.10.x(Latest)"
 section: "Components"
 category: "Components / OS & System / 定时器-gtimer"
 published: "2024-11-24"
-updated: "2024-11-27"
-description: "gtimer is a concurrent safe and high-performance timer suitable for scenarios with a large number of scheduled tasks and delayed tasks. It supports timeout control and frequency control. gtimer provides various task management methods, including adding singleton and run-once tasks, and allows customization of timer parameters."
-keywords: ["Timer", "Concurrent Safe", "High Performance", "GoFrame", "Task Scheduling", "Delayed Tasks", "Timeout Control", "Frequency Control", "Task Management", "Singleton Mode"]
+updated: "2026-12-18"
+description: "Comprehensive overview of gtimer, the concurrency-safe high-performance timer in the GoFrame framework backed by a priority queue. Covers TimerOptions and DefaultOptions, standard and delayed job registration, SetTimeout and SetInterval, in-job Exit, status constants, and *Entry control methods for large-scale scheduling, timeouts, and rate control."
+keywords: ["Timer", "Concurrent Safe", "High Performance", "GoFrame", "GoFrame Framework", "gtimer", "Task Scheduling", "Delayed Tasks", "Timeout Control", "Frequency Control", "Task Management", "Singleton Mode", "SetTimeout", "SetInterval", "TimerOptions", "PriorityQueue", "Entry"]
 ---
 
 # Timer
 
 ## Introduction
 
-`gtimer` is a concurrent safe and high-performance timer, similar to `Java`'s `Timer`. `gtimer` uses a **Priority Queue** to implement its core functionality.
+`gtimer` is a concurrency-safe, high-performance timer similar to `Java`'s `Timer`. Under the hood, `gtimer` is implemented using a **Priority Queue** (`PriorityQueue`).
 
 **Use Cases**:
 
-Any scenario involving scheduled tasks, scenarios with a large number of scheduled/delayed tasks, business scenarios that require timeout control/frequency control, or scenarios where the accuracy of the scheduled time is not strictly critical.
+Any scheduled task scenario, large-scale periodic or delayed tasks, business scenarios requiring timeout control or frequency control, and scenarios where strict wall-clock timing precision is not critical.
 
-**How to Use:**
+**Usage:**
 
 ```go
 import "github.com/gogf/gf/v2/os/gtimer"
@@ -32,48 +32,106 @@ import "github.com/gogf/gf/v2/os/gtimer"
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/os/gtimer](https://pkg.go.dev/github.com/gogf/gf/v2/os/gtimer)
 
-**Brief Explanation:**
+## Method Overview
 
-1. The `New` method is used to create a custom task timer object and can accept `TimerOptions` parameters upon creation, including:
-    - `Interval` to specify the minimum `tick` time interval for the timer.
-    - `Quick` to specify whether the timer should execute once upon start (default is `false`).
-2. The `Add` method is used to add scheduled tasks, where:
-    - The `interval` parameter specifies the execution time interval of the method.
-    - The `job` parameter is the task method that needs to be executed.
-3. The `AddEntry` method adds scheduled tasks, supporting more parameter controls.
-4. The `AddSingleton` method is used to add **singleton** scheduled tasks, meaning **only one task can be running at the same time**.
-5. The `AddOnce` method is used to add a task that runs only once and is automatically destroyed after running once.
-6. The `AddTimes` method is used to add a task that runs a specified number of times and is automatically destroyed after running `times` times.
-7. The `Search` method is used to search for scheduled tasks by name (returns the `*Entry` object pointer of the task).
-8. The `Start` method is used to start the timer (the timer is automatically started when created using `New`).
-9. The `Stop` method is used to stop the timer.
-10. The `Close` method is used to close the timer.
+`gtimer` provides both package-level functions (operating on a global default timer) and isolated custom `*Timer` instances created via `gtimer.New(...)`. Unlike `gcron`, jobs in `gtimer` do not have names; each registration method returns an `*Entry` pointer directly for per-job control.
+
+### Creation and Options
+
+1. `New(options ...TimerOptions) *Timer`: Creates a custom timer instance (automatically started upon creation), optionally accepting `TimerOptions`:
+   - `Interval time.Duration`: The underlying minimum `tick` interval of the timer. If omitted or `0`, the default interval (`100ms` by default) is used.
+   - `Quick bool`: Enables quick mode (defaults to `false`). When `true`, newly added jobs run on the next tick without waiting for the first `interval` to elapse.
+2. `DefaultOptions() TimerOptions`: Returns the default `TimerOptions` struct (with `Interval` set to the current default tick interval).
+
+### Job Registration and Shorthand Helpers
+
+The following registration methods are available both as package-level functions (targeting the default timer) and as `*Timer` methods. The callback signature is `JobFunc` (`func(ctx context.Context)`):
+
+1. `Add(ctx, interval, job) *Entry`: Adds an unlimited repeating job running every `interval`.
+2. `AddEntry(ctx, interval, job, isSingleton, times, status) *Entry`: Low-level registration method offering full control over singleton mode (`isSingleton`), execution count limit (`times`, where `<= 0` means unlimited), and initial job `status`.
+3. `AddSingleton(ctx, interval, job) *Entry`: Adds a **singleton** job so that **at most one instance of the job runs at any time**.
+4. `AddOnce(ctx, interval, job) *Entry`: Adds a one-time job that automatically closes and destroys itself after running once.
+5. `AddTimes(ctx, interval, times, job) *Entry`: Adds a job limited to `times` executions that automatically closes and destroys itself afterward.
+
+`gtimer` also provides `JavaScript`-style package-level shorthand helpers (with no return value):
+
+6. `SetTimeout(ctx, delay, job)`: Runs the job once after `delay` (equivalent to `AddOnce`).
+7. `SetInterval(ctx, interval, job)`: Runs the job repeatedly every `interval` (equivalent to `Add`).
+
+### Delayed Registration
+
+The delayed registration methods (available both at the package level and on `*Timer`) wait for `delay` before registering the job into the timer:
+
+1. `DelayAdd(ctx, delay, interval, job)`: Registers a repeating job after `delay`.
+2. `DelayAddEntry(ctx, delay, interval, job, isSingleton, times, status)`: Registers a job with full parameters after `delay`.
+3. `DelayAddSingleton(ctx, delay, interval, job)`: Registers a singleton job after `delay`.
+4. `DelayAddOnce(ctx, delay, interval, job)`: Registers a one-time job after `delay`.
+5. `DelayAddTimes(ctx, delay, interval, times, job)`: Registers a limited-times job after `delay`.
+
+### Timer Lifecycle Control and Job Exit
+
+1. `(*Timer).Start()`: Starts or resumes a custom timer (timers created by `New` start automatically).
+2. `(*Timer).Stop()`: Pauses a custom timer (halts tick processing while retaining queued jobs).
+3. `(*Timer).Close()`: Closes a custom timer and exits its background loop goroutine.
+4. `Exit()`: Package-level helper called inside a job callback to immediately terminate and close the current job (removing it from the timer queue). Implemented internally via `panic`-`recover`.
+
+### Status Constants
+
+`gtimer` defines the following timer/job status constants:
+
+| Status Constant | Value | Description |
+| --- | --- | --- |
+| `StatusReady` | `0` | Ready state, waiting for the next trigger |
+| `StatusRunning` | `1` | Currently running |
+| `StatusStopped` | `2` | Paused / stopped |
+| `StatusClosed` | `-1` | Closed, pending removal from the queue |
+
+### `*Entry` Job Control Methods
+
+The `*Entry` pointer returned by `Add*` methods provides full per-job control:
+
+| Method | Description |
+| --- | --- |
+| `Run()` | Runs the job asynchronously immediately (respecting `times` limits) |
+| `Start()` | Starts the job (sets status to `StatusReady`) |
+| `Stop()` | Pauses the job (sets status to `StatusStopped`) |
+| `Close()` | Closes the job (sets status to `StatusClosed` for queue removal) |
+| `Reset()` | Resets the job's tick countdown for its next scheduled run |
+| `Status() int` | Returns the current status of the job |
+| `SetStatus(status int) int` | Sets a custom status and returns the previous status |
+| `IsSingleton() bool` | Reports whether the job is in singleton mode |
+| `SetSingleton(enabled bool)` | Dynamically enables or disables singleton mode |
+| `SetTimes(times int)` | Dynamically sets the maximum execution count |
+| `Job() JobFunc` | Returns the job callback function |
+| `Ctx() context.Context` | Returns the context passed when the job was registered |
 
 ## Default Timer
 
-In most scenarios, the default timer can be used. When using the default timer of `gtimer`, the default detection interval is `100ms`, so the theoretical time interval error range is `0~100ms`. You can modify the parameters of the default timer using the following two methods:
+In most scenarios, the default timer can be used directly. Its default tick detection interval is `100ms`, giving a theoretical interval tolerance of `0~100ms`. You can customize the default timer tick interval in either of two ways:
 
-1. Use startup parameters
-   - `gf.gtimer.interval=50`: Change the default time scale to `50ms`
-2. Use environment variables
+1. Command-line startup parameter
+   - `gf.gtimer.interval=50`: Changes the default tick interval to `50ms`
+2. Environment variable
    - `GF_GTIMER_INTERVAL=50`
-:::warning
-It should be noted that the shorter the default detection interval of the timer, the greater the CPU usage.
-:::
-## Precautions🔥
 
-1. Since modern computers use software-implemented timers, **all timers have inaccuracies**. They will not be completely precise and may delay or even execute ahead of time, but they will not fail to execute. This is particularly noticeable in systems with large time intervals or high concurrency/high load. See the reference link: [https://github.com/golang/go/issues/14410](https://github.com/golang/go/issues/14410)
-2. Since inaccuracies are inevitable, any timer implementation (not just framework timers, but also standard library timers) **will not use system time**. Instead, it uses a fixed `tick` interval. Do not use system time to judge intervals in the logic of timer tasks, as this judgment is meaningless.
-3. Assuming no inaccuracies, the time interval does not consider the execution time of the task. For example, if a job takes `3` minutes to complete and is scheduled to run every `5` minutes, there will be only `2` minutes of idle time between each task.
-4. It should be noted that **the execution time of singleton mode** scheduled tasks will affect the **start time** of the task's next execution. For example, if a task runs every `1` second and takes `1` second to execute, then after starting at **second 1**, the next task will start executing at **second 3** since a running check in between found the current task still running and thus exited waiting for the next execution check.
+:::warning
+Keep in mind that a shorter default tick detection interval results in higher CPU usage.
+:::
+
+## Notes 🔥
+
+1. Because modern computers implement timers in software, **all timers have inherent inaccuracy**. They are not completely exact and may trigger slightly late or even slightly early, though they will not be skipped. This is especially noticeable with large intervals or under high concurrency and heavy system load. Reference: [https://github.com/golang/go/issues/14410](https://github.com/golang/go/issues/14410)
+2. Because inaccuracy is unavoidable, timer implementations (both in GoFrame and in the Go standard library) **do not rely on wall-clock system time**, instead advancing on a fixed `tick` interval. Do not measure intervals using wall-clock system time inside timer callbacks for business logic comparisons.
+3. Ignoring timer jitter, the scheduled interval does not include the job's execution time. For example, if a job takes `3` minutes to finish and is scheduled every `5` minutes, there will only be `2` minutes of idle time between runs.
+4. For **singleton mode** jobs, execution duration affects the **start time** of the next execution. For example, if a job runs every `1` second and takes `1` second to complete, starting at **second 1** causes the next run to begin at **second 3**, because the check at second 2 sees the previous run still active and skips until the following check.
 
 ## Difference Between Timer and `gcron`
 
-Please refer to the section [Cron Job](https://goframe.org/docs/components/os-gcron-differ-with-gtimer)
+Please refer to the section [Cron Job and Timer Comparison](https://goframe.org/docs/components/os-gcron-differ-with-gtimer)
 
 ## Documentation
 
 ## Directory Index
 
-- [Timer - Usage](https://goframe.org/docs/components/os-gtimer-example.md): Using the timer component in the GoFrame framework, including basic usage, singleton tasks, delayed tasks, and…
+- [Timer - Usage](https://goframe.org/docs/components/os-gtimer-example.md): Practical usage examples for the GoFrame gtimer component, covering limited-times jobs, singleton tasks, DelayAdd…
 - [Timer - Performance](https://goframe.org/docs/components/os-gtimer-benchmark.md): Detailed information on timer performance testing using the GoFrame framework in a Linux environment. By comparing…

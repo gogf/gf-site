@@ -7,108 +7,152 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Database ORM / ORM使用配置"
 published: "2024-11-24"
-updated: "2024-11-25"
-description: "Manage database configurations using GoFrame framework's configuration component, including the recommended yaml format configuration file. Easily obtain singleton objects for database operations through the g object. Supports configurations in multiple data formats and simplified connection methods, enabling cluster mode and log output functionality."
-keywords: ["GoFrame", "GoFrame Framework", "Database Configuration", "Configuration File", "ORM", "Database Management", "yaml Configuration", "Data Format", "Cluster Mode", "Log Configuration"]
+updated: "2026-12-18"
+description: "A complete guide to managing GoFrame ORM database configurations with config.yaml and other formats, covering link syntax for all 12 official drivers (including OceanBase, GaussDB, and pure-Go/CGO SQLite), exact ConfigNode defaults (including maxIdleTime default 0 and SetMaxIdleConnTime), link parsing rules, master-slave clusters, and SQL logging."
+keywords: ["GoFrame", "GoFrame Framework", "Database Configuration", "Configuration File", "ORM", "gdb", "config.yaml", "link Configuration", "extra Parameters", "Connection Pool", "maxIdleTime", "MaxIdleConnTime", "maxLifeTime", "Database Drivers", "Cluster Mode", "Log Configuration"]
 ---
 
 # ORM Configuration - File
 
-We recommend using the configuration component to manage database configurations and the `g.DB("database group name")` method in the g object management module to obtain database operation objects. The database object will automatically read the corresponding configuration items from the configuration component and automatically initialize the singleton object for that database operation. The database configuration management functionality is implemented using a configuration management component (the configuration component adopts an interface design and uses a file system implementation by default), and also supports various data formats like `toml/yaml/json/xml/ini/properties`. The default and recommended configuration file data format is `yaml`.
+We recommend managing database configurations with the framework's configuration component and obtaining database objects via `g.DB("group_name")`. The `g` object manager automatically reads the matching configuration group and initializes a singleton `gdb.DB` instance. Because it is built on the unified configuration component (interface-driven and backed by the filesystem by default), it supports `toml`, `yaml`, `json`, `xml`, `ini`, and `properties`, with `yaml` being the default and recommended format.
 
 ## Simple Configuration
+
 :::tip
-From version `v2.2.0`, when using `link` for database configuration, the database component unifies the configuration formats for different database types to simplify configuration management.
+Starting from `v2.2.0`, `link` unifies the connection string syntax across all supported database types to simplify configuration management.
 :::
-The simplified configuration is specified through the `link` configuration item, with the format as follows:
+
+Simplified configuration uses the `link` field with the following syntax:
 
 ```text
 type:username:password@protocol(address)[/dbname][?param1=value1&...&paramN=valueN]
 ```
 
-That is:
+Namely:
 
 ```text
-Type:Account:Password@Protocol(Address)/DatabaseName?FeatureConfiguration
+Type:Username:Password@Protocol(Address)/DatabaseName?DriverOptions
 ```
 
 Where:
 
-- **DatabaseName** and **FeatureConfiguration** are optional parameters; other parameters are required.
-- **Protocol** optional configurations are: `tcp/udp/unix/file`, commonly `tcp`.
-- **FeatureConfiguration** is defined by the third-party driver implemented by the database type, check the third-party driver's official website for specifics. For example, for the `mysql` driver, the third-party driver used is: [https://github.com/go-sql-driver/mysql](https://github.com/go-sql-driver/mysql) supporting features like `multiStatements` and `loc`.
+- **DatabaseName** and **DriverOptions** are optional; the other parts are required.
+- **Protocol** supports `tcp`, `udp`, `unix`, and `file` (most commonly `tcp`).
+- **DriverOptions** are defined by the underlying third-party database driver. For example, `mysql` uses [https://github.com/go-sql-driver/mysql](https://github.com/go-sql-driver/mysql), which supports parameters such as `multiStatements`, `loc`, and `parseTime`.
 
 Example:
 
 ```yaml
 database:
   default:
-    link:  "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+    link: "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
   user:
-    link:  "sqlite::@file(/var/data/db.sqlite3)"
+    link: "sqlite::@file(/var/data/db.sqlite3)"
   local:
-    link:  "mysql:username:password@unix(/tmp/mysql.sock)/dbname"
+    link: "mysql:username:password@unix(/tmp/mysql.sock)/dbname"
 ```
 
-`link` examples for different data types are as follows:
+### `link` Examples by Database Driver
 
-| Type | link Example | extra parameters |
+| Config `type` | `link` Example | Underlying Driver / `extra` Reference |
 | --- | --- | --- |
-| `mysql` | ```mysql:root:12345678@tcp(127.0.0.1:3306)/test?loc=Local&parseTime=true``` | [mysql](https://github.com/go-sql-driver/mysql) |
-| `mariadb` | ```mariadb:root:12345678@tcp(127.0.0.1:3306)/test?loc=Local&parseTime=true``` | [mysql](https://github.com/go-sql-driver/mysql) |
-| `tidb` | ```tidb:root:12345678@tcp(127.0.0.1:3306)/test?loc=Local&parseTime=true``` | [mysql](https://github.com/go-sql-driver/mysql) |
-| `pgsql` | ```pgsql:root:12345678@tcp(127.0.0.1:5432)/test``` | [pq](https://github.com/lib/pq) |
-| `mssql` | ```mssql:root:12345678@tcp(127.0.0.1:1433)/test?encrypt=disable``` | [go-mssqldb](https://github.com/microsoft/go-mssqldb) |
-| `sqlite` | ```sqlite::@file(/var/data/db.sqlite3)``` | pure go:[go-sqlite](https://github.com/glebarez/go-sqlite) <br /> 32bit-cgo:[go-sqlite3](https://github.com/mattn/go-sqlite3) |
-| `oracle` | ```oracle:root:12345678@tcp(127.0.0.1:5432)/test``` | [go-ora](https://github.com/sijms/go-ora) |
-| `clickhouse` | ```clickhouse:root:12345678@tcp(127.0.0.1:9000)/test``` | [clickhouse-go](https://github.com/ClickHouse/clickhouse-go) |
-| `dm` | ```dm:root:12345678@tcp(127.0.0.1:5236)/test``` | [dm](https://gitee.com/chunanyong/dm) |
+| `mysql` | `mysql:root:12345678@tcp(127.0.0.1:3306)/test?loc=Local&parseTime=true` | [go-sql-driver/mysql](https://github.com/go-sql-driver/mysql) |
+| `mariadb` | `mariadb:root:12345678@tcp(127.0.0.1:3306)/test?loc=Local&parseTime=true` | [go-sql-driver/mysql](https://github.com/go-sql-driver/mysql) |
+| `tidb` | `tidb:root:12345678@tcp(127.0.0.1:4000)/test?loc=Local&parseTime=true` | [go-sql-driver/mysql](https://github.com/go-sql-driver/mysql) |
+| `oceanbase` | `oceanbase:root:12345678@tcp(127.0.0.1:2881)/test?loc=Local&parseTime=true` | [go-sql-driver/mysql](https://github.com/go-sql-driver/mysql) (`contrib/drivers/oceanbase/v2`) |
+| `pgsql` | `pgsql:root:12345678@tcp(127.0.0.1:5432)/test` | [lib/pq](https://github.com/lib/pq) |
+| `gaussdb` | `gaussdb:root:12345678@tcp(127.0.0.1:5432)/test` (`v2.10.0+`) | [openGauss-connector-go-pq](https://gitee.com/opengauss/openGauss-connector-go-pq) |
+| `mssql` | `mssql:root:12345678@tcp(127.0.0.1:1433)/test?encrypt=disable` | [microsoft/go-mssqldb](https://github.com/microsoft/go-mssqldb) |
+| `oracle` | `oracle:root:12345678@tcp(127.0.0.1:1521)/test` | [sijms/go-ora/v2](https://github.com/sijms/go-ora) |
+| `clickhouse` | `clickhouse:root:12345678@tcp(127.0.0.1:9000)/test` | [ClickHouse/clickhouse-go/v2](https://github.com/ClickHouse/clickhouse-go) |
+| `dm` | `dm:root:12345678@tcp(127.0.0.1:5236)/test` | [chunanyong/dm](https://gitee.com/chunanyong/dm) |
+| `sqlite` | `sqlite::@file(/var/data/db.sqlite3)` | Pure Go (`contrib/drivers/sqlite/v2`): [glebarez/go-sqlite](https://github.com/glebarez/go-sqlite) + `modernc.org/sqlite` (supports `loong64`; converts `extra` to `_pragma=k(v)`)<br />CGO (`contrib/drivers/sqlitecgo/v2`): [mattn/go-sqlite3](https://github.com/mattn/go-sqlite3) (requires `CGO_ENABLED=1`, e.g., 32-bit Windows; converts `extra` to `_k=v`) |
+
+:::warning
+**Important Note on Dual `SQLite` Driver Packages**: `GoFrame` splits `SQLite` into two independent modules: pure Go (`contrib/drivers/sqlite/v2`) and CGO (`contrib/drivers/sqlitecgo/v2`). **Both register under the driver type name `sqlite`**. Regardless of which module you import, you must set `type` (or the `link` prefix) to **`sqlite`**—never `sqlitecgo`—and do not blank-import both packages in the same binary.
+:::
 
 :::tip
-For more database types supported by the framework, please refer to: [https://github.com/gogf/gf/tree/master/contrib/drivers](https://github.com/gogf/gf/tree/master/contrib/drivers)
+For installation paths, type mappings, and dialect features across all 12 official drivers, see [ORM - Drivers & Features](https://goframe.org/docs/core/gdb-drivers). Driver source repository: [https://github.com/gogf/gf/tree/master/contrib/drivers](https://github.com/gogf/gf/tree/master/contrib/drivers).
 :::
+
+### `link` Parsing & Compatibility Behavior
+
+1. **Query parameters in `link` override `extra`**: When `link` contains a `?param1=value1&...` query string, `gdb` overwrites the separate `extra` field with that query string during parsing. If `link` has no `?` query string, the standalone `extra` field is preserved.
+2. **Backward compatibility for `type` + `link`**: If both `type` and a `link` without a `<type>:` prefix are specified (for example `type: "tidb"` with `link: "user:pass@tcp(127.0.0.1:4000)/test"`), `gdb` automatically prepends `<type>:` before parsing.
+3. **Query-to-`ConfigNode` mapping & MySQL `time_zone` isolation**: Query parameters in `link`/`extra` are mapped onto matching `ConfigNode` fields (such as `charset`, `timezone`, `debug`) via `gconv.Struct`, except MySQL's session variable `time_zone` (case-insensitive), which is explicitly skipped so it does not overwrite `ConfigNode.Timezone` (`loc`). See [ORM - Timezone](https://goframe.org/docs/core/gdb-timezone).
+
 ## Complete Configuration
 
-The data format of the complete `config.yaml` database configuration item is as follows:
+The full `config.yaml` structure for database configuration is shown below:
 
 ```yaml
 database:
-  default:                      # Group Name, customizable, default is default
-    host: "127.0.0.1"           # Address
-    port: "3306"                # Port
+  default:                      # Group name, customizable, defaults to default
+    host: "127.0.0.1"           # Server host
+    port: "3306"                # Server port
     user: "root"                # Username
     pass: "your_password"       # Password
-    name: "your_database"       # Database Name
-    type: "mysql"               # Database Type (e.g., mariadb/tidb/mysql/pgsql/mssql/sqlite/oracle/clickhouse/dm)
-    link: ""                    # (Optional) Custom database link information, if this field is set, the above link fields (Host, Port, User, Pass, Name, Type) will be invalid
-    extra: ""                   # (Optional) Additional feature configurations for different databases, defined by the underlying database driver, please see the specific database driver overview for what configurations are available
-    role: "master"              # (Optional) Database master-slave role (master/slave), default is master. If not using application master-slave mechanism please do not configure or leave empty.
+    name: "your_database"       # Database name
+    type: "mysql"               # Database type (mysql/mariadb/tidb/oceanbase/pgsql/gaussdb/mssql/oracle/dm/sqlite/clickhouse; use sqlite for sqlitecgo too)
+    link: ""                    # (Optional) Unified connection string. When set, its parsed values override host/port/user/pass/name/type
+    extra: ""                   # (Optional) Extra driver-specific options; overridden if link includes ? query parameters
+    role: "master"              # (Optional) Master-slave role (master/slave), defaults to master. Leave empty if not using app-level read-write splitting
     debug: false                # (Optional) Enable debug mode
     prefix: "gf_"               # (Optional) Table name prefix
-    dryRun: false               # (Optional) ORM Dry Run (read-only, no writing)
-    charset: "utf8"             # (Optional) Database encoding (e.g., utf8mb4/utf8/gbk/gb2312), usually set to utf8mb4. Default is utf8.
-    protocol: "tcp"             # (Optional) Database connection protocol, default is TCP
-    weight: 100                 # (Optional) Load balancing weight, used for load balancing control, not using application layer load balancing mechanism please leave empty
-    timezone: "Local"           # (Optional) Time zone configuration, e.g., Local
-    namespace: ""               # (Optional) To support the catalog & schema distinction problem of some database services, the original schema represents the database name, while the NameSpace represents the schema of some database services
-    maxIdle: 10                 # (Optional) Maximum number of idle connections in the connection pool (default 10)
-    maxOpen: 100                # (Optional) Maximum number of open connections in the connection pool (default unlimited)
-    maxLifetime: "30s"          # (Optional) Duration of reuse for connection objects (default 30 seconds)
-    queryTimeout: "0"           # (Optional) Query statement timeout duration (default unlimited, also affected by ctx timeout). The value is in time.Parse supported formats, such as 30s, 1m.
-    execTimeout: "0"            # (Optional) Write statement timeout duration (default unlimited, also affected by ctx timeout). The value is in time.Parse supported formats, such as 30s, 1m.
-    tranTimeout: "0"            # (Optional) Transaction processing timeout duration (default unlimited, also affected by ctx timeout). The value is in time.Parse supported formats, such as 30s, 1m.
-    prepareTimeout: "0"         # (Optional) Prepared SQL statement execution timeout duration (default unlimited, also affected by ctx timeout). The value is in time.Parse supported formats, such as 30s, 1m.
-    createdAt: "created_at"     # (Optional) Field name for automatic creation time
-    updatedAt: "updated_at"     # (Optional) Field name for automatic update time
-    deletedAt: "deleted_at"     # (Optional) Field name for soft delete time
-    timeMaintainDisabled: false # (Optional) Whether to completely disable the time update feature, when true CreatedAt/UpdatedAt/DeletedAt will all be invalid
+    dryRun: false               # (Optional) ORM dry-run mode (SELECT executes, INSERT/UPDATE/DELETE are skipped)
+    charset: "utf8"             # (Optional) Database charset (e.g., utf8mb4/utf8/gbk/gb2312). utf8mb4 is recommended for MySQL; defaults to utf8
+    protocol: "tcp"             # (Optional) Network protocol, defaults to tcp
+    weight: 100                 # (Optional) Load balancing weight for multi-node clusters; ignored in single-node setups
+    timezone: "Local"           # (Optional) Timezone setting, e.g., Local, UTC, Asia/Shanghai
+    namespace: ""               # (Optional) Schema namespace for databases distinguishing Catalog & Schema (e.g., PostgreSQL/GaussDB: name=dbname, namespace=search_path)
+    maxIdle: 10                 # (Optional) Max idle connections in the pool (default: 10)
+    maxOpen: 100                # (Optional) Max open connections in the pool (default: 0, unlimited)
+    maxLifeTime: "30s"          # (Optional; also accepts maxLifetime) Max connection reuse lifetime (default: 30s)
+    maxIdleTime: "0"            # (Optional, added in v2.10; also accepts maxIdleConnTime) Max idle time before closing a pooled connection (default: 0, no idle timeout; takes effect only when > 0). Configurable via config file or DB.SetMaxIdleConnTime
+    queryTimeout: "0"           # (Optional) DQL query timeout (default: 0, unlimited; also bounded by ctx). Parsed by gtime.ParseDuration (compatible with time.ParseDuration), e.g., "30s", "1m"
+    execTimeout: "0"            # (Optional) DML write timeout (default: 0, unlimited; also bounded by ctx). Parsed by gtime.ParseDuration (compatible with time.ParseDuration), e.g., "30s", "1m"
+    tranTimeout: "0"            # (Optional) Transaction timeout (default: 0, unlimited; also bounded by ctx). Parsed by gtime.ParseDuration (compatible with time.ParseDuration), e.g., "30s", "1m"
+    prepareTimeout: "0"         # (Optional) Prepared statement timeout (default: 0, unlimited; also bounded by ctx). Parsed by gtime.ParseDuration (compatible with time.ParseDuration), e.g., "30s", "1m"
+    createdAt: "created_at"     # (Optional) Automatic creation timestamp column name
+    updatedAt: "updated_at"     # (Optional) Automatic update timestamp column name
+    deletedAt: "deleted_at"     # (Optional) Soft-delete timestamp column name
+    timeMaintainDisabled: false # (Optional) Completely disable automatic timestamp maintenance; when true, createdAt/updatedAt/deletedAt are all ignored
 ```
+
 :::note
-When using this configuration method, **to ensure database security, the underlying by default does not support multi-line `SQL` statement execution**. For more configuration control, refer to the recommended simplified `link` configuration, and understand the function of each connection parameter in the simplified configuration, as well as the official additional configuration parameters for the corresponding driver.
+For database security, underlying drivers disable multi-statement `SQL` execution by default. For granular driver options, use `link` / `extra` according to the target driver's documentation. Regarding connection pool lifetimes: `maxLifeTime` defaults to `30s`, whereas `maxIdleTime` defaults to `0` (`*sql.DB.SetConnMaxIdleTime` is only called when `maxIdleTime > 0`) and corresponds to `DB.SetMaxIdleConnTime(d time.Duration)` in Go code.
 :::
+
+Configuration example:
+
+```yaml
+database:
+  default:
+    link:        "mysql:root:12345678@tcp(127.0.0.1:3306)/test"
+    extra:       "charset=utf8mb4&parseTime=True&loc=Local"
+    maxIdle:     10
+    maxOpen:     100
+    maxLifeTime: "30s"
+    maxIdleTime: "10s"
+  mysql:
+    type:        "mysql"
+    host:        "127.0.0.1"
+    port:        "3306"
+    user:        "root"
+    pass:        "12345678"
+    name:        "test"
+    charset:     "utf8mb4"
+    timezone:    "Local"
+    maxIdle:     10
+    maxOpen:     100
+    maxLifeTime: "30s"
+    extra:       "parseTime=True"
+```
+
 ## Cluster Mode
 
-`gdb` supports cluster mode configuration; each configuration item group in database configurations can be multiple nodes, supporting load balancing weight strategies, for example:
+`gdb` supports multi-node clusters where each configuration group can declare multiple master/slave nodes with load balancing weights:
 
 ```yaml
 database:
@@ -127,25 +171,25 @@ database:
     role: "slave"
 ```
 
-The database configuration example above includes two database groups `default` and `user`, where the `default` group contains one master and one slave, and the `user` group contains one master and two slaves. In the code, you can use `g.DB()` and `g.DB("user")` to get the corresponding database connection object.
+In this example, `default` has one master and one slave, while `user` has one master and two slaves. Use `g.DB()` and `g.DB("user")` in code to retrieve the corresponding database objects.
 
 ## Log Configuration
 
-`gdb` supports log output, using the `glog.Logger` object internally for log management, and it can be configured through configuration files. By default, `gdb` disables the `DEBUG` log output; to enable `DEBUG` messages, set the database's `debug` parameter to `true`. Below is a configuration file example:
+`gdb` uses `glog.Logger` internally for SQL logging and supports configuring its logger directly in `config.yaml`. By default, `DEBUG` SQL logging is disabled; set `debug: true` on the database group to enable it:
 
 ```yaml
 database:
   logger:
-    path:    "/var/log/gf-app/sql"
-    level:   "all"
-    stdout:  true
+    path:   "/var/log/gf-app/sql"
+    level:  "all"
+    stdout: true
   default:
-    link:    "mysql:root:12345678@tcp(127.0.0.1:3306)/user_center"
-    debug:   true
+    link:   "mysql:root:12345678@tcp(127.0.0.1:3306)/user_center"
+    debug:  true
 ```
 
-Where `database.logger` is the log configuration for `gdb`, which is a special configuration item. When this configuration does not exist, the default configuration of the logging component will be used.
-For more details, refer to the [Logging - Configuration](https://goframe.org/docs/core/glog-config) section.
+`database.logger` is a special configuration section for `gdb`'s logger. When omitted, the default logging configuration is used. See [Logging - Configuration](https://goframe.org/docs/core/glog-config) for details.
+
 :::warning
-Please note: since the `ORM` uses a secure preprocessing execution method at the lower layer, the submitted `SQL` and parameters are actually separate. Therefore, the complete `SQL` recorded in logs is for reference and convenient manual reading only and is not the actual `SQL` submitted to the lower layer.
+Because `ORM` executes statements securely via prepared statements with parameters bound separately, the interpolated `SQL` string printed in debug logs is formatted for human readability only and is not the raw string sent to the database server.
 :::

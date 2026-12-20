@@ -7,14 +7,14 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Type Conversion"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "A detailed introduction and analysis of the basic type conversion usage in the GoFrame framework through performance benchmark tests. By performing performance tests on multiple different data type conversions, it demonstrates their efficiency under different conditions, providing developers with optimization references and guidance when using the GoFrame framework."
+updated: "2026-12-18"
+description: "Presents benchmark test results for the GoFrame framework's gconv type conversion component. Covers performance across various basic type conversion operations including String, Int series, Uint series, Float series, Time, Bytes, and slice types, showing iterations, time per operation, memory allocated per operation, and allocation counts to provide performance references and optimization guidance."
 keywords: ["GoFrame", "Type Conversion", "Performance Testing", "Benchmark", "gconv", "GoFrame Framework", "Basic Type Conversion", "Go Language", "Optimization", "Performance"]
 ---
 
 # Type Conversion - Performance
 
-Basic Type Conversion Performance Benchmark:
+Basic type conversion performance benchmark:
 
 ```
 john@john-B85M:~/Workspace/Go/GOPATH/src/github.com/gogf/gf/v2/util/gconv$ go test *.go -bench=".*" -benchmem

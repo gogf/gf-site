@@ -7,167 +7,341 @@ version: "2.10.x(Latest)"
 section: "Framework Design"
 category: "Framework Design"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Transmitting and managing shared variables in context flow using Context from the GoFrame framework. In Go network applications, especially in HTTP/RPC services, Context is a key tool for transmitting asynchronous IO control and context variables. Through the sharing of structured objects, this article demonstrates how to achieve variable transmission during the request process, ensuring consistency and flexibility of variables in the request chain."
-keywords: ["GoFrame", "GoFrame Framework", "Context", "Context Variables", "Shared Variables", "Asynchronous IO", "HTTP Requests", "Session Management", "User Information", "Middleware"]
+updated: "2026-12-18"
+description: "Learn how to propagate and manage request-scoped shared variables using Go standard context.Context in GoFrame v2 projects. Covers using gctx.StrKey to avoid staticcheck SA1029 warnings, structuring keys and models in internal/consts and internal/model, encapsulating logic with internal/logic/bizctx and gf gen service, middleware injection, nil-pointer protection, and concurrency safety when spawning goroutines with g.Go."
+keywords: ["GoFrame", "GoFrame Framework", "Context", "Context Variables", "Shared Variables", "gctx.StrKey", "SA1029", "internal/logic/bizctx", "gf gen service", "HTTP Request", "gRPC Interceptor", "Middleware", "Nil Safety", "Concurrency Safety", "KVMap", "g.Go"]
 ---
 
 # Context Shared Variables
 
-`Context` refers to the standard library `context.Context`, which is an interface object commonly used for **asynchronous IO control** and **transmission of context flow variables**. This article aims to demonstrate how to use `Context` to transmit inter-process shared variables.
+`Context` refers to the Go standard library `context.Context`, an interface commonly used for **asynchronous IO cancellation/deadlines**, **distributed tracing propagation**, and **request-scoped shared variable passing**. This guide demonstrates how to safely and cleanly pass shared variables across execution layers following `GoFrame v2` engineering conventions.
 
-In the execution flow of `Go`, especially in `HTTP/RPC` execution flows, there is no "global variable" method to obtain request parameters; instead, context `Context` variables are passed to subsequent process methods, and `Context` variables contain all the shared variables needed. Moreover, the shared variables in this `Context` should be agreed upon in advance and are often stored in the form of object pointers.
+In Go request lifecycles—especially `HTTP` and `gRPC` services—there is no thread-local storage (`ThreadLocal`) or global request accessor. Instead, `context.Context` is explicitly passed as the first parameter throughout the call chain. Request-scoped shared state is typically consolidated into an agreed-upon struct pointer attached to `context.Context` for downstream layers to read and update.
 
-Sharing variables through `Context` is very simple. Here, we demonstrate how to transmit and use general shared variables in a practical project through an example in a project.
+## 1. Key and Structure Definition
 
-## 1. Structure Definition
+Under the standard `GoFrame v2` project layout, context keys are placed in `internal/consts`, and shared context data structures are defined in `internal/model`.
 
-Context objects often store some variables that need to be shared, and these variables are usually stored in structured objects for easy maintenance. For example, we define shared variables in the `model` in a context:
+### 1. Define Context Keys with `gctx.StrKey`
 
-```go
+Avoid passing raw built-in `string` constants to `context.WithValue`: doing so risks key collisions across packages and triggers the `staticcheck` `SA1029` warning (`should not use basic type string as key in context.WithValue`).
+
+The `os/gctx` package provides the dedicated `gctx.StrKey` type (or you can define a custom named key type). Define the key in `internal/consts/consts.go`:
+
+```go title="internal/consts/consts.go"
+package consts
+
+import "github.com/gogf/gf/v2/os/gctx"
+
 const (
-    // Key name to store context variables, shared by front and back systems
-    ContextKey = "ContextKey"
+	// ContextKey is the context storage key for shared request variables.
+	// Using gctx.StrKey avoids built-in string key collisions and staticcheck SA1029 warnings.
+	ContextKey gctx.StrKey = "ContextKey"
+)
+```
+
+### 2. Define the Shared Context Struct
+
+Define a structured context model in `internal/model/context.go` for clarity and maintainability:
+
+```go title="internal/model/context.go"
+package model
+
+import (
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
-// Request context structure
+// Context holds request-scoped shared variables.
 type Context struct {
-    Session *ghttp.Session // Current Session management object
-    User    *ContextUser   // Context user information
-    Data    g.Map          // Custom KV variables set according to business module needs, not fixed
+	Session *ghttp.Session // Current request Session manager
+	User    *ContextUser   // Authenticated user info (nil if not logged in)
+	Data    g.Map          // Custom KV map for business extensions (see concurrency notes below)
 }
 
-// User information in the request context
+// ContextUser holds basic authenticated user details in the request context.
 type ContextUser struct {
-    Id       uint   // User ID
-    Passport string // User account
-    Nickname string // User name
-    Avatar   string // User avatar
+	Id       uint   // User ID
+	Passport string // User account
+	Nickname string // User nickname
+	Avatar   string // User avatar URL
 }
 ```
 
-Where:
+Field notes:
 
-1. `model.ContextKey` constant represents the key name stored in the `context.Context` variable, used to store/retrieve business custom shared variables from the transmitted `context.Context` variable.
-2. `Session` in `model.Context` structure represents the `Session` object of the current request. In the `GoFrame` framework, each `HTTP` request object has an empty `Session` object, which adopts lazy initialization design and is initialized only when real read and write operations are performed.
-3. `User` in `model.Context` structure represents the basic information of the currently logged-in user, with data available only after user login; otherwise, it is `nil`.
-4. `Data` attribute in `model.Context` structure is used to store custom `KV` variables, so developers generally do not need to add custom key-value pairs to `context.Context`, but directly use this `Data` attribute of the `model.Context` object. See details in later sections.
+1. `consts.ContextKey`: Named key (`gctx.StrKey`) used to store and retrieve the shared context struct from `context.Context` without colliding with other packages.
+2. `model.Context.Session`: The `Session` object for the current `HTTP` request. In `GoFrame`, each request has a lazily initialized `Session` that only touches its backing storage on actual read/write operations.
+3. `model.Context.User`: Basic identity information for the authenticated user (`nil` when unauthenticated).
+4. `model.Context.Data`: Extension map for ad-hoc request key-value pairs, avoiding repeated `context.WithValue` nesting.
 
-## 2. Logical Encapsulation
+## 2. Business Logic Encapsulation (`internal/logic/bizctx` + `gf gen service`)
 
-The context object is also related to business logic, so we need to encapsulate the context variables with a `service` object for easy use by other modules.
+In `GoFrame v2`, business logic lives under `internal/logic`, while `gf gen service` automatically generates decoupled interface definitions under `internal/service`.
 
-```go
-// Context management service
-var Context = new(contextService)
+### 1. Implement `bizctx` under `internal/logic/bizctx`
 
-type contextService struct{}
+Implement context initialization, retrieval, and mutation in `internal/logic/bizctx/bizctx.go`. **Every helper method must guard against `nil`** so callers running outside the `HTTP` middleware chain (such as unit tests, cron jobs, or CLI commands) never panic with a nil pointer dereference:
 
-// Initialize context object pointer into context object for subsequent request flow modifications.
-func (s *contextService) Init(r *ghttp.Request, customCtx *model.Context) {
-    r.SetCtxVar(model.ContextKey, customCtx)
+```go title="internal/logic/bizctx/bizctx.go"
+package bizctx
+
+import (
+	"context"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+
+	"myproject/internal/consts"
+	"myproject/internal/model"
+	"myproject/internal/service"
+)
+
+type sBizCtx struct{}
+
+func init() {
+	service.RegisterBizCtx(New())
 }
 
-// Get context variables, return nil if not set
-func (s *contextService) Get(ctx context.Context) *model.Context {
-    value := ctx.Value(model.ContextKey)
-    if value == nil {
-        return nil
-    }
-    if localCtx, ok := value.(*model.Context); ok {
-        return localCtx
-    }
-    return nil
+func New() *sBizCtx {
+	return &sBizCtx{}
 }
 
-// Set context information into context request, note it's complete overwrite
-func (s *contextService) SetUser(ctx context.Context, ctxUser *model.ContextUser) {
-    s.Get(ctx).User = ctxUser
+// Init injects the custom context struct pointer into the HTTP request context.
+func (s *sBizCtx) Init(r *ghttp.Request, customCtx *model.Context) {
+	r.SetCtxVar(consts.ContextKey, customCtx)
+}
+
+// Get retrieves the custom context struct from ctx, returning nil if absent.
+func (s *sBizCtx) Get(ctx context.Context) *model.Context {
+	if ctx == nil {
+		return nil
+	}
+	value := ctx.Value(consts.ContextKey)
+	if value == nil {
+		return nil
+	}
+	if localCtx, ok := value.(*model.Context); ok {
+		return localCtx
+	}
+	return nil
+}
+
+// SetUser updates the authenticated user in context (nil-safe).
+func (s *sBizCtx) SetUser(ctx context.Context, ctxUser *model.ContextUser) {
+	customCtx := s.Get(ctx)
+	if customCtx == nil {
+		return
+	}
+	customCtx.User = ctxUser
+}
+
+// SetData merges custom key-value pairs into context Data (nil-safe).
+func (s *sBizCtx) SetData(ctx context.Context, data g.Map) {
+	customCtx := s.Get(ctx)
+	if customCtx == nil {
+		return
+	}
+	if customCtx.Data == nil {
+		customCtx.Data = make(g.Map)
+	}
+	for k, v := range data {
+		customCtx.Data[k] = v
+	}
+}
+
+// GetData retrieves a custom key from context Data (nil-safe).
+func (s *sBizCtx) GetData(ctx context.Context, key string) any {
+	customCtx := s.Get(ctx)
+	if customCtx == nil || customCtx.Data == nil {
+		return nil
+	}
+	return customCtx.Data[key]
 }
 ```
+
+### 2. Generate the `service` Interface via `gf gen service`
+
+Running `gf gen service` (or `make service`) generates `internal/service/bizctx.go` and updates `internal/logic/logic.go` (simply anonymously import `_ "myproject/internal/logic"` in `main.go` to activate registration):
+
+```go title="internal/service/bizctx.go"
+package service
+
+import (
+	"context"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+
+	"myproject/internal/model"
+)
+
+type IBizCtx interface {
+	Init(r *ghttp.Request, customCtx *model.Context)
+	Get(ctx context.Context) *model.Context
+	SetUser(ctx context.Context, ctxUser *model.ContextUser)
+	SetData(ctx context.Context, data g.Map)
+	GetData(ctx context.Context, key string) any
+}
+
+var localBizCtx IBizCtx
+
+func BizCtx() IBizCtx {
+	if localBizCtx == nil {
+		panic("implement not found for interface IBizCtx, forgot register?")
+	}
+	return localBizCtx
+}
+
+func RegisterBizCtx(i IBizCtx) {
+	localBizCtx = i
+}
+```
+
+For full details on interface generation between `logic` and `service`, see [Module Specification - gen service](https://goframe.org/docs/cli/gen-service).
 
 ## 3. Context Variable Injection
 
-Context variables must be injected into the request flow at the very beginning of the request to be available for other method calls. In `HTTP` requests, we can achieve this with `GoFrame` middleware. For `GRPC` requests, interceptors can be used. We can define this in the `middleware` management object in the `service` layer as follows:
+The shared context struct must be injected at the very beginning of the request pipeline. In `HTTP` services this is done via a leading middleware; in `gRPC` services this is done inside a server interceptor using `context.WithValue(ctx, consts.ContextKey, customCtx)`.
 
-```go
-// Custom context object
-func (s *middlewareService) Ctx(r *ghttp.Request) {
-    // Initialize, must be executed first
-    customCtx := &model.Context{
-        Session: r.Session,
-        Data:    make(g.Map),
-    }
-    service.Context.Init(r, customCtx)
-    if userEntity := Session.GetUser(r.Context()); userEntity != nil {
-        customCtx.User = &model.ContextUser{
-            Id:       userEntity.Id,
-            Passport: userEntity.Passport,
-            Nickname: userEntity.Nickname,
-            Avatar:   userEntity.Avatar,
-        }
-    }
-    // Pass the custom context object to template variables for use
-    r.Assigns(g.Map{
-        "Context": customCtx,
-    })
-    // Execute the next request logic
-    r.Middleware.Next()
+Below is an `HTTP` middleware example (`internal/logic/middleware/middleware.go`):
+
+```go title="internal/logic/middleware/middleware.go"
+package middleware
+
+import (
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+
+	"myproject/internal/model"
+	"myproject/internal/service"
+)
+
+type sMiddleware struct{}
+
+// Ctx initializes the custom context struct and must run first in the middleware chain.
+func (s *sMiddleware) Ctx(r *ghttp.Request) {
+	customCtx := &model.Context{
+		Session: r.Session,
+		Data:    make(g.Map),
+	}
+	service.BizCtx().Init(r, customCtx)
+	if userEntity := service.Session().GetUser(r.Context()); userEntity != nil {
+		customCtx.User = &model.ContextUser{
+			Id:       userEntity.Id,
+			Passport: userEntity.Passport,
+			Nickname: userEntity.Nickname,
+			Avatar:   userEntity.Avatar,
+		}
+	}
+	// Expose custom context to server-side templates if template rendering is used
+	r.Assigns(g.Map{
+		"Context": customCtx,
+	})
+	// Continue to subsequent middleware and handlers
+	r.Middleware.Next()
 }
 ```
 
-This middleware initializes a user-executed flow shared object, and the object stored in the `context.Context` variable is a pointer type `*model.Context`. By fetching this pointer anywhere, you can both access and modify the data within.
-
-If there is stored user login information in `Session`, the required shared user basic information will also be written into `*model.Context`.
+Because the value stored in `r.Context()` is a pointer (`*model.Context`), any downstream component that retrieves it can read and mutate its fields consistently throughout the request. If user info already exists in `Session`, it is populated into `customCtx.User` upfront.
 
 ## 4. Context Variable Usage
 
-### Method Definition
+### 1. Business Method Signature Conventions
 
-By convention, the first input parameter of a method is often reserved for `context.Context` type parameters to accept context variables, especially in the `service` layer methods. For example:
+Following `GoFrame v2` engineering conventions, every business method in `internal/logic` and `internal/service` accepts `ctx context.Context` as its first argument and returns `error` as its final return value (omittable only if guaranteed infallible). Internal business input/output structs live in `internal/model` using the `XxxInput` / `XxxOutput` naming convention:
 
 ```go
-// Execute user login
-func (s *userService) Login(ctx context.Context, loginReq *define.UserServiceLoginReq) error {
-    ...
+// Perform user login
+func (s *sUser) Login(ctx context.Context, in model.UserLoginInput) (err error) {
+	// ...
+	return nil
 }
 
 // Query content list
-func (s *contentService) GetList(ctx context.Context, r *define.ContentServiceGetListReq) (*define.ContentServiceGetListRes, error) {
-    ...
+func (s *sContent) GetList(ctx context.Context, in model.ContentGetListInput) (out *model.ContentGetListOutput, err error) {
+	// ...
+	return out, nil
 }
 
-// Create reply content
-func (s *replyService) Create(ctx context.Context, r *define.ReplyServiceCreateReq) error {
-    ...
+// Create a reply
+func (s *sReply) Create(ctx context.Context, in model.ReplyCreateInput) (err error) {
+	// ...
+	return nil
 }
 ```
 
-Moreover, by convention, the last return parameter of a method is often of `error` type. If you are sure that there will never be an `error` inside this method, you can ignore it.
+For more on model layering and naming conventions, see [Data Model and Business Model](https://goframe.org/docs/design/project-models).
 
-### `Context` Object Retrieval
+### 2. Safe Retrieval and Custom Key-Value Operations
 
-Using the following method encapsulated in `service`, you can pass the `context.Context` variable. In the `GoFrame` framework's `HTTP` request, you can get the `context.Context` variable through the `r.Context()` method, and in `GRPC` requests, the first parameter of the methods generated in the compiled `pb` files is fixed as `context.Context`.
-
-```go
-service.Context.Get(ctx)
-```
-
-### Custom Key-Value
-
-Set/Get custom key-value pairs via:
+Retrieve `ctx` via `r.Context()` in `HTTP` handlers or directly from the first parameter in `gRPC` handlers. Always check for `nil` or go through `service.BizCtx()` helper methods:
 
 ```go
-// Set custom key-value pair
-service.Context.Get(ctx).Data[key] = value
+// Safely read authenticated user info from context
+if customCtx := service.BizCtx().Get(ctx); customCtx != nil && customCtx.User != nil {
+	userId := customCtx.User.Id
+	// Process business logic with userId...
+	_ = userId
+}
 
-...
-
-// Get custom key-value pair
-service.Context.Get(ctx).Data[key]
+// Safely set and get custom key-value pairs (nil-safe internally)
+service.BizCtx().SetData(ctx, g.Map{
+	"tenantId": "t-1001",
+})
+tenantId := service.BizCtx().GetData(ctx, "tenantId")
 ```
 
-## 5. Precautions
+## 5. Nil-Pointer Protection and Concurrency Safety
 
-1. Only pass required link parameter data in context variables, don't put everything in them. Especially for some method argument passing data, not everything should be put into them; instead, explicit parameter transmission should be used.
-2. Context variables should only be used for temporary runtime use and not for long-term persistent storage. For example, serializing `ctx` and storing it in a database, then deserializing it for use in the next request is incorrect.
+:::warning
+In production services, neglecting **nil checks** and **concurrent map access** are the two most common causes of runtime crashes when using shared `Context` variables.
+:::
+
+### 1. Nil-Pointer Risk Outside HTTP Middleware
+
+In unit tests, scheduled tasks (`gcron`), CLI commands (`gcmd`), or message queue consumers, requests never pass through the HTTP `Ctx` middleware, so `service.BizCtx().Get(ctx)` returns `nil`.
+
+Never chain unguarded accesses such as `service.BizCtx().Get(ctx).User` or `service.BizCtx().Get(ctx).Data["k"] = v`, which immediately panic with `nil pointer dereference`. Always guard against `nil` inside `bizctx` helpers or at call sites, or explicitly inject a `*model.Context` at non-HTTP entry points when needed.
+
+### 2. Concurrency Safety with `g.Go` Sub-Goroutines
+
+`g.Map` is an alias for Go's built-in `map[string]any`, which is **not concurrent-safe**. If a single request spawns goroutines via `g.Go(ctx, ...)` or `go func()` that concurrently read and write `customCtx.Data` (or mutate `customCtx.User`), Go's runtime aborts the entire process with `fatal error: concurrent map read and map write`—a fatal runtime error that cannot be caught by `recover`.
+
+Whenever concurrent goroutines within a request need to share mutable context data, use one of the following safe patterns:
+
+- **Option 1 (Recommended)**: Replace `Data g.Map` with the concurrent-safe generic container `*gmap.KVMap[string, any]` and initialize it with `safe = true` in the middleware:
+
+```go title="internal/model/context.go"
+package model
+
+import (
+	"github.com/gogf/gf/v2/container/gmap"
+	"github.com/gogf/gf/v2/net/ghttp"
+)
+
+type Context struct {
+	Session *ghttp.Session
+	User    *ContextUser
+	Data    *gmap.KVMap[string, any] // Concurrent-safe generic map
+}
+```
+
+```go
+// Initialize with safe=true inside middleware
+customCtx := &model.Context{
+	Session: r.Session,
+	Data:    gmap.NewKVMap[string, any](true),
+}
+```
+
+- **Option 2**: Embed a `sync.RWMutex` inside `model.Context` and funnel all reads and writes to `User` and `Data` through locked `bizctx` methods rather than exposing raw map mutations.
+
+:::tip
+If you spawn background work via `g.Go` inside an HTTP handler that must continue running after the HTTP response finishes, derive the context with `r.GetNeverDoneCtx()` (backed by `gctx.NeverDone`) so request completion does not cancel the background goroutine prematurely.
+:::
+
+## 6. Additional Precautions
+
+1. **Pass only request-scoped cross-cutting metadata**: Never stuff regular business method arguments into `Context`. Explicit function parameters keep signatures clear, self-documenting, and easy to test.
+2. **Runtime-only, never persist**: `Context` variables exist strictly for the lifetime of a single request or task execution. Never serialize a `Context` into a database or cache to deserialize and reuse in a future request.

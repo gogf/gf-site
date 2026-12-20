@@ -7,8 +7,8 @@ version: "2.10.x(Latest)"
 section: "Community"
 category: "Community / 社区投稿"
 published: "2025-03-11"
-updated: "2025-03-12"
-description: "This article discusses the history of error codes, their use cases and best practices, along with practical guidance using the gerror component of the GoFrame framework"
+updated: "2026-12-18"
+description: "This article explores the evolution, use cases, and best practices of error codes, along with practical guidance using GoFrame's gerror component."
 keywords: ["goframe", "error code", "gerror", "error handling", "go", "best practices"]
 ---
 
@@ -16,35 +16,35 @@ keywords: ["goframe", "error code", "gerror", "error handling", "go", "best prac
 
 ## Evolution of Error Codes
 
-The concept of error codes dates back to the early days of computer systems. At the operating system level, error codes typically exist as integers, such as return values and `errno` in `Unix` systems.
+The concept of error codes dates back to the early days of computing systems. At the operating system level, error codes typically exist as integers, such as return values and `errno` in `Unix` systems.
 
 ### From Operating System to Application Layer
 
-In `Unix/Linux` systems, error codes exist in the form of `errno`, where each error code corresponds to a specific error condition, such as `ENOENT` (file does not exist) and `EPERM` (permission denied). This error code mechanism laid the foundation for later application development.
+In `Unix/Linux` systems, error codes exist in the form of `errno`, where each code corresponds to a specific error condition, such as `ENOENT` (file does not exist) and `EPERM` (permission denied). This error code mechanism laid the foundation for later application development.
 
 ### HTTP Status Codes
 
-With the development of the `Web`, the `HTTP` protocol introduced a status code mechanism, such as `200 OK`, `404 Not Found`, `500 Internal Server Error`, etc. These status codes have become the standard for error handling in `Web` applications.
+With the rise of the `Web`, the `HTTP` protocol introduced status codes such as `200 OK`, `404 Not Found`, and `500 Internal Server Error`. These status codes became the standard for error handling in `Web` applications.
 
 ### Microservice Error Codes
 
-In microservice architecture, error codes have become more complex and structured. Modern systems typically adopt a multi-level error code structure, including service identifiers, module identifiers, and specific error codes.
+In microservice architectures, error codes have become more complex and structured. Modern systems typically adopt multi-level error code structures containing service identifiers, module identifiers, and specific error codes.
 
 ## Why Use Error Codes
 
-In modern software development, error codes have become an indispensable component. There are several important reasons for using error codes:
+In modern software development, error codes have become an indispensable component. There are several key reasons to use error codes:
 
 ### 1. Standardized Error Handling
 
 - **Systematic Error Identification**: Error codes allow systems to quickly identify and classify errors without parsing error message text.
-  
+
     ```go
-    // Using error codes for condition checking
+    // Use error codes for conditional checks
     if err := doSomething(); err != nil {
         if code := gerror.Code(err); code == CodeUserNotFound {
-            // Handle case where user is not found
+            // Handle user not found
         } else if code == CodePermissionDenied {
-            // Handle case where permission is denied
+            // Handle permission denied
         }
     }
     ```
@@ -57,7 +57,7 @@ In modern software development, error codes have become an indispensable compone
       r.Middleware.Next()
       if err := r.GetError(); err != nil {
           code := gerror.Code(err)
-          // Handle different categories based on error code
+          // Categorize and handle based on error code
           switch code {
           case CodeUnauthorized:
               r.Response.WriteStatus(http.StatusUnauthorized)
@@ -66,7 +66,7 @@ In modern software development, error codes have become an indispensable compone
           default:
               r.Response.WriteStatus(http.StatusInternalServerError)
           }
-          // Log error
+          // Log the error
           g.Log().Error(r.Context(), err)
       }
   }
@@ -77,20 +77,20 @@ In modern software development, error codes have become an indispensable compone
 - **Language Independence**: Error codes can be mapped to error messages in different languages, enabling internationalization.
 
   ```go
-  // Implementation using gi18n middleware
+  // Middleware implementation using gi18n
   func ErrorI18nMiddleware(r *ghttp.Request) {
       r.Middleware.Next()
       // Get error
       if err := r.GetError(); err != nil {
           // Get error code
           code := gerror.Code(err)
-          // Get request language
+          // Get requested language
           lang := r.GetHeader("Accept-Language")
           if lang == "" {
               lang = "en-US" // Default language
           }
           ctx := gi18n.WithLanguage(r.Context(), lang)
-          // Get localized error message using gi18n
+          // Retrieve localized error message using gi18n
           message := gi18n.Translate(ctx, code)
           // Return standard response
           r.Response.WriteJson(ghttp.DefaultHandlerResponse{
@@ -103,7 +103,7 @@ In modern software development, error codes have become an indispensable compone
 
 ### 3. Interface Contract
 
-- **Frontend-Backend Consistency**: Error codes serve as a standard protocol for frontend-backend interaction, ensuring interface consistency. The frontend can make different UI interactions based on the error codes returned by the backend. For example, in the following case, the frontend will guide the user to the login process based on the user not logged in error code.
+- **Frontend-Backend Consistency**: Error codes serve as a standard protocol for frontend-backend interaction, ensuring interface consistency. The frontend can trigger different UI behaviors based on the error codes returned by the backend. For example, in the snippet below, the frontend redirects the user to the login flow upon receiving the "user not logged in" error code.
   ```json
   // API response format
   {
@@ -112,32 +112,31 @@ In modern software development, error codes have become an indispensable compone
       "data": null
   }
   ```
-  
 
-- **Version Compatibility**: Error codes help maintain API version compatibility even when error messages change.
+- **Version Compatibility**: Error codes help maintain `API` version compatibility even when error message wording changes.
 
 ### 4. Security Considerations
 
-- **Sensitive Information Hiding**: Error codes help hide sensitive information, preventing exposure of internal implementation details to users, such as database SQL execution error messages.
+- **Sensitive Information Hiding**: Error codes help hide sensitive details and prevent exposing internal implementation details—such as raw database SQL execution errors—to end users.
 
-- **Information Leakage Prevention**: Directly returning exception stack information might leak system structure details like system architecture, file paths, and code line numbers, which can be avoided by using error codes.
+- **Preventing Information Leakage**: Returning raw stack traces directly can leak system internals such as architecture, file paths, and source line numbers; using error codes prevents this.
 
-## Integer vs String Error Codes
+## Integer vs. String Error Codes
 
-There are two common types of error codes: **Integer** and **String**. In Go development, choosing between integer or string error codes depends on specific scenarios and requirements. Here are some guidelines and best practices.
+There are two common types of error codes: **Integer** and **String**. In `Go` development, choosing between integer and string error codes depends on specific scenarios and requirements. Below are guiding principles and best practices.
 
 ### 1. Integer Error Codes
 
-Integer error codes are the most common choice, particularly in traditional communication services where they help reduce network bandwidth usage. They have the following characteristics:
+Integer error codes are the most common choice. In traditional communication systems, integer error codes were favored primarily to reduce network bandwidth overhead. They offer the following characteristics:
 
-- **Performance Advantage**: Integer comparisons are faster than string comparisons, improving performance in scenarios with frequent error code checks
-- **Storage Efficiency**: Integers use less memory, more suitable for scenarios requiring storage of many error codes
-- **Compatibility**: Integer error codes are easier to integrate and interoperate with other systems
-- **Sortability**: Integer error codes can be easily sorted and range-checked
+- **Performance Advantage**: Integer comparisons are faster than string comparisons, improving performance in scenarios with frequent error code checks.
+- **Storage Efficiency**: Integers occupy less memory, making them better suited for storing large numbers of error codes.
+- **Compatibility**: Integer error codes are easier to integrate and interoperate with external systems.
+- **Sortability**: Integer error codes can be easily sorted and checked by range.
 
 ```go
 // Integer error code example
-// Using gcode for effective integer-string conversion mapping maintenance
+// Using gcode efficiently maintains mappings between integer codes and string descriptions
 var (
     CodeSuccess       = gcode.New(0, "success", nil)
     CodeUserNotLogin  = gcode.New(10001, "user not login", nil)
@@ -153,21 +152,21 @@ func HandleError(err error) {
 
 **Suitable Scenarios**:
 - High-performance systems
-- Scenarios requiring integration with other systems
-- Scenarios requiring storage of many error codes
+- Scenarios requiring integration with external systems
+- Scenarios requiring storage of a large number of error codes
 
 ### 2. String Error Codes
 
-String error codes have their advantages in certain specific scenarios:
+String error codes also have distinct advantages in certain scenarios:
 
-- **Readability**: String error codes are more descriptive, making it easier for developers to understand and debug
-- **Flexibility**: Can contain more information, such as module names and error types
-- **Extensibility**: No need to predefine all error codes, suitable for rapid iteration
+- **Readability**: String error codes are more descriptive, making them easier for developers to understand and debug.
+- **Flexibility**: They can carry richer semantic information such as module names and error categories.
+- **Extensibility**: No need to pre-allocate numeric ranges for every error code, making them well suited for rapid iteration.
 
 ```go
 // String error code example
-// Ignore integer error code parameter when using gcode
-// Use string description field as error code, with optional detailed description field
+// Ignore the integer code parameter when using gcode
+// Use the string message field as the error code, with optional detail metadata
 var (
     ErrInvalidEmail = gcode.New(0, "user.invalid_email", nil)
     ErrUserBlocked  = gcode.New(0, "user.blocked", nil)
@@ -183,41 +182,41 @@ func ValidateUser(user User) error {
 
 **Suitable Scenarios**:
 - Scenarios requiring high readability and descriptiveness
-- Rapid prototype development
-- Scenarios requiring flexible error code expansion
+- Rapid prototyping and iteration
+- Scenarios needing flexible error code expansion
 
 ### 3. Selection Guidelines
 
-When choosing error code types, consider the following decision tree:
+When choosing an error code type, you can follow this decision tree:
 
-1. Need to integrate with other systems?
+1. Do you need to integrate with other systems?
    - Yes → Prefer integer error codes
-   - No → Proceed to next step
-2. Have high performance requirements?
+   - No → Proceed to the next step
+2. Do you have high-performance requirements?
    - Yes → Prefer integer error codes
-   - No → Proceed to next step
-3. Need rapid iteration and flexible expansion?
+   - No → Proceed to the next step
+3. Do you need rapid iteration and flexible expansion?
    - Yes → Prefer string error codes
-   - No → Proceed to next step
-4. Need better readability?
+   - No → Proceed to the next step
+4. Do you prioritize better readability?
    - Yes → Prefer string error codes
    - No → Choose integer error codes
 
 ### 4. Best Practices
 
-- **Consistency**: Maintain consistency in error code types within the same project
-- **Documentation**: Provide comprehensive documentation regardless of the type chosen
-- **Conversion Mechanism**: Provide type conversion methods when both types need to be supported
-- **Performance Testing**: Conduct benchmark tests to validate choices in performance-sensitive scenarios
+- **Consistency**: Keep error code types consistent within the same project.
+- **Documentation**: Maintain thorough documentation regardless of which type you choose.
+- **Conversion Mechanism**: Provide conversion utilities when both types need to be supported.
+- **Performance Testing**: Run benchmarks in performance-sensitive scenarios to validate your choice.
 
 ## Comparison of Go Error Handling Patterns
 
-### 1. Predefined Error Management
+### 1. Predefined Error Variables (Sentinel Errors)
 
-A pattern that uses predefined error variables to represent specific error conditions. This pattern is simple and clear, suitable for simple errors in basic libraries.
+A pattern that uses predefined error variables to represent specific error conditions. This pattern is simple and explicit, making it well suited for simple errors in foundational libraries.
 
 ```go
-// Define sentinel error
+// Define a sentinel error
 var ErrNotFound = errors.New("not found")
 
 // Usage example
@@ -231,21 +230,21 @@ func FindUser(id int) (*User, error) {
 ```
 
 **Advantages**:
-- Simple to use
-- Direct error checking (`err == ErrNotFound`)
+- Simple and easy to use
+- Straightforward error checking (`err == ErrNotFound`)
 
 **Disadvantages**:
-- Lacks context information
-- Difficult to extend and combine
+- Lacks contextual information
+- Difficult to extend and compose
 
-**Suitable Scenarios**: Basic libraries, simple error scenarios
+**Suitable Scenarios**: Foundational libraries, simple error cases
 
 ### 2. Custom Error Types
 
-Carrying richer error information by defining specific error types. This pattern is suitable for complex business errors that need to convey additional context.
+Carrying richer error information by defining concrete error types. This pattern fits complex business errors that need to pass additional context.
 
 ```go
-// Define error type
+// Define a custom error type
 type NotFoundError struct {
     Resource string
     ID       int
@@ -266,18 +265,18 @@ func FindOrder(id int) (*Order, error) {
 ```
 
 **Advantages**:
-- Carries rich context information
-- Supports type assertion and error classification
+- Carries rich contextual information
+- Supports type assertions and error classification
 
 **Disadvantages**:
-- Type assertion and type checking are cumbersome
-- Requires defining many types
+- Type assertions and type checks can be verbose
+- Requires defining many error types
 
-**Suitable Scenarios**: Complex business errors, scenarios requiring context transmission
+**Suitable Scenarios**: Complex business errors and scenarios requiring structured context propagation
 
 ### 3. `pkg/errors` Wrapping
 
-Implementing error wrapping and stack tracing through the third-party library `pkg/errors`, suitable for scenarios requiring error tracking.
+Implementing error wrapping and stack tracing via the third-party `pkg/errors` library, suitable for scenarios that need error traceability.
 
 ```go
 // Error wrapping example
@@ -293,24 +292,24 @@ func ProcessOrder(orderID int) error {
 func main() {
     err := ProcessOrder(123)
     if err != nil {
-        fmt.Printf("%+v\n", err)  // Print complete stack information
+        fmt.Printf("%+v\n", err) // Print full stack trace
     }
 }
 ```
 
 **Advantages**:
-- Preserves complete error stack
-- Supports error chain tracking
+- Preserves full error stack traces
+- Supports chained error tracing
 
 **Disadvantages**:
-- Requires third-party library dependency
-- Adds additional memory overhead
+- Introduces a third-party dependency
+- Adds extra memory overhead
 
-**Suitable Scenarios**: Scenarios requiring error tracking and debugging
+**Suitable Scenarios**: Scenarios requiring error tracing and debugging
 
 ### 4. `gerror` Error Code System
 
-The `gerror` error code system is a structured error handling mechanism provided by the `GoFrame` framework, offering flexible and rich error handling capabilities suitable for enterprise application development.
+The `gerror` error code system is the structured error-handling mechanism provided by the `GoFrame` framework. It offers flexible and rich error-handling capabilities designed for enterprise application development.
 
 ```go
 // Error code definition
@@ -330,36 +329,36 @@ func GetOrder(orderID int) (*Order, error) {
 // Error handling
 func HandleError(err error) {
     if code := gerror.Code(err); code == CodeOrderNotFound {
-        // Handle case where order doesn't exist
+        // Handle order not found
     }
 }
 ```
 
 **Advantages**:
 - Structured error handling
-- Supports error code classification and management
-- Preserves complete error stack
-- Supports error chain tracking
+- Supports error code categorization and management
+- Preserves full error stack traces
+- Supports chained error tracing
 
 **Disadvantages**:
 - Requires framework integration
-- Adds additional memory overhead
+- Adds extra memory overhead
 
-**Suitable Scenarios**: Scenarios requiring error tracking and debugging, enterprise application development, unified error management
+**Suitable Scenarios**: Error tracing and debugging, enterprise application development, and unified error management
 
-## Error Code Engineering Management
+## Engineering Management of Error Codes
 
-Taking the project structure recommended by the `GoFrame` framework as an example:
-- Error codes specific to business modules should be maintained independently within their respective modules. For example:
-    - **User**-related error codes are maintained in `logic/user/user_errcode.go`
-    - **Order**-related error codes are maintained in `logic/order/order_errcode.go`
-- **Common** error codes are maintained in `logic/errcode/errcode.go` for reuse across business modules
+Taking the official project structure recommended by `GoFrame` as an example:
+- Error codes specific to a business module should be maintained within that business module itself. For example:
+    - **User**-related error codes are maintained in `logic/user/user_errcode.go`.
+    - **Order**-related error codes are maintained in `logic/order/order_errcode.go`.
+- **Common** error codes are maintained in `logic/errcode/errcode.go` so they can be reused across business modules.
 
 ### 1. Monolithic Project
 
 ```text
 project
-├── api             # Interface definitions
+├── api             # API definitions
 ├── internal        # Internal implementation
 │   ├── logic       # Business logic
 │   │   ├── errcode # Common error code definitions
@@ -380,52 +379,53 @@ monorepo
 │   ├── utils   # Common utility functions
 ...
 ```
-Note that in `GoFrame`'s monorepo design, the `utility` directory does not strictly differentiate between business and non-business code.
-We recommend an evolutionary approach to project architecture design, where business project maintainers can make their own distinctions as needed.
 
-## Error Code Best Practices
+Note that in `GoFrame`'s monorepo layout, the `utility` directory does not enforce a strict separation between business and non-business code.
+We recommend an evolutionary architecture approach, allowing project maintainers to organize and separate packages as needed.
 
-Designing a good error code system is crucial for project maintainability and extensibility. Here are some practical best practices.
+## Best Practices for Error Codes
+
+Designing a solid error code system is vital for project maintainability and extensibility. Below are practical best practices.
 
 ### 1. Error Code Design Principles
 
-- **Uniqueness**: Each error code should be unique to avoid conflicts and confusion.
-  
-- **Readability**: Error codes should have semantic meaning for easy developer understanding and memorization.
-  
-- **Layered Structure**: Adopt a layered structure for error code design, such as "service-module-error" format. For example:
+- **Uniqueness**: Every error code should be unique to prevent conflicts and ambiguity.
+
+- **Readability**: Error codes should carry clear semantics so developers can easily understand and remember them.
+
+- **Layered Structure**: Use a hierarchical error code format such as "service-module-error". For example:
   ```go
   Error code format: AABBBCCC
-  AA: Service identifier, e.g., 10 for user service
-  BBB: Module identifier, e.g., 001 for authentication module
+  AA: Service identifier, e.g., 10 for the user service
+  BBB: Module identifier, e.g., 001 for the authentication module
   CCC: Specific error code, e.g., 001 for user not logged in
-  Example: 10001001 represents user not logged in error in the authentication module of the user service
+  Example: 10001001 represents a "user not logged in" error in the authentication module of the user service
   ```
 
-- **Extensibility**: The error code system should support future expansion, reserving sufficient space for future use.
+- **Extensibility**: The error code hierarchy should leave ample room for future expansion.
 
-### 2. Error Code Classification and Definition
+### 2. Error Code Categorization and Definition
 
-In `GoFrame` projects, we can categorize error codes into different levels, maintained through different classification code files.
-We only need to define and maintain error codes, **it's not recommended to define specific error objects** for the following reasons:
-- Error codes have a one-to-many relationship with error objects, different error objects can carry different error messages, for example: ```gerror.NewCodef(1001, `user "%s" not found`, userName)```.
-- Error objects should be created dynamically at runtime, containing complete error stack traces for current error locations, facilitating code chain tracking and debugging.
-- Error codes are suitable for natural transmission between different services and levels, while error objects are only applicable within processes.
-- Of course, for error objects generated by basic libraries without error codes, using error object checks still makes sense, for example: `errors.Is(err, sql.ErrNoRows)`. Developers should choose solutions based on their scenarios.
+In `GoFrame` projects, error codes can be organized into layers and maintained across categorized source files.
+We only need to define and maintain error codes—**defining concrete global error objects is not recommended** for the following reasons:
+- Error codes have a one-to-many relationship with error objects; different error objects can carry different formatted messages, for example: ```gerror.NewCodef(1001, `user "%s" not found`, userName)```.
+- Error objects should be created dynamically at runtime so they capture the complete call stack at the exact error site, facilitating chained tracing and debugging.
+- Error codes propagate naturally across service boundaries and architectural layers, whereas error objects only exist within a single process.
+- Of course, for error objects returned by lower-level libraries without error codes, checking sentinel error objects still makes sense—for example, `errors.Is(err, sql.ErrNoRows)`. Developers should choose the right approach for each case.
 
-Below are examples of error code file organization and error code definitions.
-We use `gcode` to create error codes and maintain mappings between integer values and string descriptions.
+Below is an example of how to organize error code files and define error codes using `gcode` to maintain mappings between integer codes and string descriptions:
+
 ```go
 // internal/logic/errors/errors_code.go
 
-// System level error codes
+// System-level error codes
 var (
     CodeSuccess       = gcode.New(0, "success", nil)          // Success
-    CodeUnknownError  = gcode.New(1, "unkhown", nil)          // Unknown error
-    CodeNotAuthorized = gcode.New(401, "not authorized", nil) // Not authorized
-    CodeForbidden     = gcode.New(403, "forbidden", nil)      // Access forbidden
+    CodeUnknownError  = gcode.New(1, "unknown", nil)          // Unknown error
+    CodeNotAuthorized = gcode.New(401, "not authorized", nil) // Unauthorized
+    CodeForbidden     = gcode.New(403, "forbidden", nil)      // Forbidden
     CodeNotFound      = gcode.New(404, "not found", nil)      // Resource not found
-    CodeServerError   = gcode.New(500, "internal error", nil) // Server error
+    CodeServerError   = gcode.New(500, "internal error", nil) // Internal server error
     // ...
 )
 ```
@@ -464,9 +464,9 @@ Creating and handling errors in business logic:
 ```go
 // internal/logic/user/user.go
 
-// Login user login
+// Login handles user login
 func (l *User) Login(ctx context.Context, username, password string) (string, error) {
-    // Check if user exists
+    // Check if the user exists
     user, err := l.GetUserByUsername(ctx, username)
     if err != nil {
         return "", err
@@ -487,21 +487,21 @@ func (l *User) Login(ctx context.Context, username, password string) (string, er
 }
 ```
 
-### 4. Unified Error Handling at `API` Layer
+### 4. Unified Error Handling at the `API` Layer
 
-Implementing interface handling in controllers and directly returning errors:
+Implement API handlers in the controller and return errors directly:
 
 ```go
 // api/user/v1/user.go
 
-// LoginReq login request
+// LoginReq defines the login request
 type LoginReq struct {
-    g.Meta `path:"/user/login" method:"post" tags:"user" summary:"User Login"`
+    g.Meta `path:"/user/login" method:"post" tags:"user" summary:"User login"`
     Username string `v:"required#Username cannot be empty"`
     Password string `v:"required#Password cannot be empty"`
 }
 
-// LoginRes login response
+// LoginRes defines the login response
 type LoginRes struct {
     Token string `json:"token"`
 }
@@ -510,7 +510,7 @@ type LoginRes struct {
 ```go
 // internal/controller/user/user.go
 
-// Login user login interface
+// Login handles the user login endpoint
 func (c *Controller) Login(ctx context.Context, req *v1.LoginReq) (*v1.LoginRes, error) {
     token, err := c.user.Login(ctx, req.Username, req.Password)
     if err != nil {
@@ -520,11 +520,12 @@ func (c *Controller) Login(ctx context.Context, req *v1.LoginReq) (*v1.LoginRes,
 }
 ```
 
-Intercepting errors in middleware and implementing unified error wrapping and response:
+Intercept errors in middleware to wrap and return a uniform response:
+
 ```go
 // internal/logic/middleware/middleware_response.go
 
-// Unified interception handling in middleware
+// Unified response and error interception in middleware
 func (l *Logic) Response(r *ghttp.Request) {
     r.Middleware.Next()
     var (
@@ -545,7 +546,7 @@ func (l *Logic) Response(r *ghttp.Request) {
 
 ### 1. Cross-Service Error Propagation
 
-Error codes need to traverse service boundaries in microservice architecture:
+In microservice architectures, error codes must traverse service boundaries:
 
 ```go
 // Error code propagation example
@@ -561,7 +562,7 @@ func WrapRpcError(code int, service string) error {
     })
 }
 
-// Gateway layer error handling
+// Gateway-layer error handling
 func HandleUpstreamError(err error) {
     if gerror.HasCode(err, CodeServiceUnavailable) {
         // Trigger circuit breaker
@@ -572,10 +573,10 @@ func HandleUpstreamError(err error) {
 
 ### 2. Error Codes and Retry Strategies
 
-Designing intelligent retry strategies based on error codes:
+Design intelligent retry policies based on error code ranges:
 
 | Error Code Range | Retry Strategy | Wait Time |
-|-----------------|----------------|------------|
+| ---------------- | -------------- | --------- |
 | `500-599` | Exponential backoff retry `3` times | `100ms, 1s, 10s` |
 | `400-499` | No retry | - |
 | `100-199` | Immediate retry up to `5` times | `50ms` |

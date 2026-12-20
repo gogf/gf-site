@@ -7,136 +7,160 @@ version: "2.10.x(Latest)"
 section: "Deployment"
 category: "Deployment"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Standalone deployment of applications developed using the GoFrame framework, suitable for *nix series servers like Linux and MacOS. The article provides detailed explanations on setting up and managing background daemon processes on Ubuntu systems using tools like nohup, tmux, supervisor, systemctl, and screen. Additionally, it includes guidance on using the NSSM tool on Windows systems."
-keywords: ["GoFrame", "GoFrame framework", "standalone deployment", "server deployment", "nix server", "Ubuntu deployment", "background daemon process", "process management", "Linux", "Windows"]
+updated: "2026-12-18"
+description: "Comprehensive guide to standalone deployment of GoFrame applications on *nix (Linux, macOS, *BSD) and Windows servers. Covers background daemon management with nohup, tmux, supervisor, systemctl (systemd), screen, and Windows NSSM, non-privileged user security best practices, and specifying production config files via --gf.gcfg.file or GF_GCFG_FILE."
+keywords: ["GoFrame", "GoFrame framework", "standalone deployment", "server deployment", "Linux deployment", "Ubuntu deployment", "background daemon", "process management", "supervisor", "systemctl", "systemd", "nohup", "tmux", "screen", "NSSM", "GF_GCFG_FILE", "gf.gcfg.file"]
 ---
 
 # Deployment - Standalone
 
-Applications developed using `GoFrame` can be independently deployed on servers to run as background daemon processes. This mode is commonly used in simple API service projects.
+Once compiled into a single binary, a `GoFrame` application can be deployed directly onto a server and managed as a background daemon process. This deployment pattern is simple and lightweight, making it well suited for small-to-medium `API` services, internal utilities, or single-host setups.
 
-We recommend using the `*nix` server series (including: `Linux`, `MacOS`, `*BSD`). Below, we use the `Ubuntu` system as an example to introduce how to deploy projects developed using the `GoFrame` framework.
+We recommend `*nix` operating systems (`Linux`, `macOS`, `*BSD`). The examples below use `Ubuntu` to illustrate common standalone deployment tools.
 
-## \*nix
+:::tip Specifying Production Configuration Files
+In standalone deployments, you typically separate development and production configs (for example `config.prod.yaml`). `GoFrame`'s default file configuration component (`gcfg`) lets you specify the configuration file name and directory via **command-line flags** or **environment variables** (CLI flags take precedence over environment variables; see [File Configuration](https://goframe.org/docs/core/gcfg-file)):
 
-### 1\. `nohup`
+- **CLI flags**: `--gf.gcfg.file=config.prod.yaml`, `--gf.gcfg.path=/etc/gf-app/config`
+- **Environment variables**: `GF_GCFG_FILE=config.prod.yaml`, `GF_GCFG_PATH=/etc/gf-app/config`
+:::
 
-We can use the simple `nohup` command to run the application as a background daemon process so that even if a remote SSH connection is disconnected, the program's execution will not be affected. The `nohup` command tool is often pre-installed in popular Linux distributions. The command is as follows:
+## `*nix`
+
+### 1. `nohup`
+
+You can run the binary in the background with `nohup` so it continues running after the remote `SSH` session disconnects. `nohup` is pre-installed on virtually all `Linux` distributions:
 
 ```bash
-nohup ./gf-app &
+nohup ./gf-app --gf.gcfg.file=config.prod.yaml > /var/log/gf-app.log 2>&1 &
 ```
 
-### 2\. `tmux`
+> `nohup` is only suitable for temporary testing or minimal setups because it does not automatically restart crashed processes. Use `systemctl` or `supervisor` in production.
 
-`tmux` is a terminal multiplexer tool under `Linux` that can open different terminal windows to run applications as background daemon processes. Even if the remote `SSH` connection is disconnected, the program's execution will not be affected. Install it directly on the `ubuntu` system using `sudo apt-get install tmux`. Use the following steps to run the application in the background.
+### 2. `tmux`
 
-1. `tmux new -s gf-app`;
-2. Execute `./gf-app` in the new terminal window;
-3. Use the shortcut `ctrl` + `B & D` to exit the current terminal window;
-4. Use `tmux attach -t gf-app` to enter the previous terminal window;
+`tmux` is a terminal multiplexer for `Linux` that keeps persistent terminal sessions alive even if your `SSH` connection drops. On `Ubuntu`, install it via `sudo apt-get install -y tmux`.
 
-### 3\. `supervisor`
+Steps:
 
-`supervisor` is a universal process control program developed in `Python`, capable of transforming a normal command-line process into a background `daemon` and monitoring the process status, automatically restarting it if it exits abnormally. Official website: [http://supervisord.org/](http://supervisord.org/) Common configuration is as follows:
+1. Create a new session: `tmux new -s gf-app`;
+2. Start your application inside the session: `./gf-app --gf.gcfg.file=config.prod.yaml`;
+3. Press `Ctrl + B`, release, then press `D` to detach the session into the background;
+4. Reattach later with `tmux attach -t gf-app`.
+
+### 3. `supervisor`
+
+`supervisor` is a `Python`-based process control system that runs standard CLI applications as background daemons, monitors their status, and automatically restarts them on unexpected exits. Official website: [http://supervisord.org/](http://supervisord.org/).
+
+Reference configuration `/etc/supervisor/conf.d/gf-app.conf`:
 
 ```ini
 [program:gf-app]
-user           = root
-directory      = /var/www
-command        = /var/www/main
-stdout_logfile = /var/log/gf-app-stdout.log
-stderr_logfile = /var/log/gf-app-stderr.log
+user           = www-data
+directory      = /var/www/gf-app
+command        = /var/www/gf-app/main --gf.gcfg.file=config.prod.yaml
+environment    = GF_GCFG_PATH="/var/www/gf-app/manifest/config"
+stdout_logfile = /var/log/gf-app/stdout.log
+stderr_logfile = /var/log/gf-app/stderr.log
 autostart      = true
 autorestart    = true
 ```
 
-The steps are as follows:
+:::warning Avoid Running Application Services as `root`
+In production, do **not** run your application under `user = root`. Follow the principle of least privilege by running the service under a dedicated non-privileged user (such as `www-data` or a dedicated `gfapp` account) granted read/execute access to the application directory (e.g., `/var/www/gf-app`) and write access to the log directory (e.g., `/var/log/gf-app`).
+:::
 
-1. Use `sudo service supervisor start` to start the `supervisor` service;
-2. Create an application configuration file `/etc/supervisor/conf.d/gf-app.conf`, with the content as above;
-3. Use `sudo supervisorctl` to enter the `supervisor` management terminal;
-4. Use `reload` to reread the configuration file and restart all processes managed by `supervisor`;
-5. You can also use `update` to reload the configuration (default without restarting) and then use `start gf-app` to start the specified application;
-6. Then use the `status` command to view the status of the processes managed by `supervisor`;
+Steps:
 
-Sharing pitfalls:
+1. Start the `supervisor` service with `sudo service supervisor start`;
+2. Create `/etc/supervisor/conf.d/gf-app.conf` using the example above;
+3. Open the management console via `sudo supervisorctl`;
+4. Run `reload` to re-read all configuration files and restart all processes managed by `supervisor`;
+5. To apply changes without restarting unrelated processes, run `reread` followed by `update`, and then `start gf-app`;
+6. Check running status with `status`.
 
-1. After changing the `conf` configuration file, execute `reload` in `supervisorctl` to update and use the latest configuration.
-2. The `directory` configuration usually cannot be omitted, specifying the current working directory path, and must be configured before `command`.
-3. The `command` needs to use an absolute path; otherwise, it will not find the executable file.
+Common pitfalls and tips:
 
-### 4\. `systemctl`
+1. After modifying `.conf` files, run `reread` + `update` (or `reload`) in `supervisorctl` for changes to take effect;
+2. `directory` should generally not be omitted—it sets the working directory so relative resource and config paths resolve properly, and should appear before `command`;
+3. Use an absolute path in `command` so the executable is always found. You can also pass the config filename via environment variables such as `environment = GF_GCFG_FILE="config.prod.yaml"`.
 
-`Systemd` is a `Linux` system tool used to start daemon processes, and it has become the standard configuration for most distributions.
+### 4. `systemctl` (Recommended)
 
-`systemctl` is the main command of `Systemd` used to manage the system. You can refer to [Ruan Yifeng's interpretation of Systemd](http://www.ruanyifeng.com/blog/2016/03/systemd-tutorial-commands.html), particularly sections four and five.
+`Systemd` is the standard service manager on modern `Linux` distributions, with `systemctl` as its primary control CLI (the same mechanism used to manage `MySQL`, `Nginx`, and system daemons). It is the preferred choice for standalone production deployments.
 
-In fact, most of our services are managed with `systemctl`, such as `MySQL, Nginx`, etc.
-
-Common configuration is as follows:
+Reference unit file `/etc/systemd/system/gfapp.service`:
 
 ```ini
 [Unit]
 # Unit description
-Description=GF APP
-# Execute this program after what service starts
-After=mysql.service
+Description=GoFrame App Service
+# Wait for network readiness (add mysql.service if depending on a local database)
+After=network-online.target
+Wants=network-online.target
 
 [Service]
 Type=simple
-# Directory of program execution
-WorkingDirectory=/data/server/gfapp/
-# Startup script command
-ExecStart=/data/server/gfapp/gfapp
-# Restart conditions
+# Run as a non-privileged user
+User=www-data
+Group=www-data
+# Application working directory
+WorkingDirectory=/data/server/gfapp
+# Specify production config via environment variable (or use EnvironmentFile=/etc/gfapp/env)
+Environment="GF_GCFG_FILE=config.prod.yaml"
+# Startup command (--gf.gcfg.file CLI flag is also supported and overrides the env var)
+ExecStart=/data/server/gfapp/gfapp --gf.gcfg.file=config.prod.yaml
+# Always restart on failure
 Restart=always
-# Seconds to restart
+# Delay in seconds before restarting
 RestartSec=5
 
 [Install]
 WantedBy=multi-user.target
 ```
 
-Usage:
+Steps:
 
-1. Create an application configuration file `/etc/systemd/system/gfapp.service`, with the content as above;
-2. Use `systemctl daemon-reload` to reload services;
-3. Execute `systemctl start gfapp` to start the service;
-4. Finally, execute `systemctl status gfapp` to view the service running status information;
-5. Execute `systemctl enable gfapp` to add the service to the boot startup items;
-6. Note: The executed `gfapp` uses the file name as the service name;
-7. Common commands are: `start(start), stop(stop), restart(restart), status(view running status), enable(add to boot startup), disable(remove program from boot startup)`
+1. Create `/etc/systemd/system/gfapp.service` with the content above;
+2. Run `sudo systemctl daemon-reload` to reload unit files;
+3. Run `sudo systemctl start gfapp` to start the service;
+4. Run `sudo systemctl status gfapp` to inspect service status (stream live logs with `sudo journalctl -u gfapp -f`);
+5. Run `sudo systemctl enable gfapp` to enable startup on boot;
+6. Note: the service name `gfapp` corresponds to the unit filename `gfapp.service`;
+7. Common commands: `start`, `stop`, `restart`, `status`, `enable`, and `disable`.
 
-### 5\. `screen`
+### 5. `screen`
 
-`Screen` is a free software developed under the `GNU` project for command-line terminal switching. Users can connect to multiple local or remote command-line sessions simultaneously and switch between them freely. `GNU Screen` can be considered a command-line interface version of a window manager. It provides a unified interface and corresponding functionality for managing multiple sessions.
+`GNU Screen` is a classic terminal multiplexer that allows maintaining multiple persistent shell sessions and switching between them freely.
 
 Installation:
 
-`sudo apt install -y screen` ( `debian` series)
+```bash
+# Debian / Ubuntu
+sudo apt install -y screen
 
-`sudo yum install -y screen`  ( `centos`)
+# CentOS / RHEL
+sudo yum install -y screen
+```
 
-**Common parameters:**
+**Common options:**
 
-1. `screen -S yourname` -> Create a session called yourname
-2. `screen -ls` -> List all current sessions
-3. `screen -r yourname` -> Return to yourname session
-4. `screen -d yourname` -> Remotely detach a session
-5. `screen -d -r yourname` -> End the current session and return to yourname session
+1. `screen -S yourname`: Create a new session named `yourname`;
+2. `screen -ls`: List all active sessions;
+3. `screen -r yourname`: Reattach to session `yourname`;
+4. `screen -d yourname`: Detach a session remotely;
+5. `screen -d -r yourname`: Detach elsewhere and reattach to `yourname`.
 
 **Usage:**
 
-1. Use the command `screen -S gfapp` to create a session;
-2. Execute `./gf-app` in the new terminal window;
-3. Execute `ctrl-a, ctrl-d` to temporarily leave the current session;
-4. Execute `screen -r gfapp` to return to the command window; if not successful, the window might be occupied (`Attached`), try `screen -Dr gfapp`;
-5. Execute `screen -X -S gfapp quit` to end the program;
+1. Run `screen -S gfapp` to create a session;
+2. Start the app inside the session: `./gf-app --gf.gcfg.file=config.prod.yaml`;
+3. Press `Ctrl + A` followed by `D` to detach temporarily;
+4. Run `screen -r gfapp` to reattach (if already `Attached`, use `screen -Dr gfapp`);
+5. Run `screen -X -S gfapp quit` to terminate the session and stop the program.
 
-## windows
+## `Windows`
 
 ### 1. `NSSM`
 
-[Small and Practical NSSM Packaging Windows Service Tool Introduction - Zhihu (zhihu.com)](https://zhuanlan.zhihu.com/p/455904037)
+On `Windows Server`, `NSSM` (Non-Sucking Service Manager) is recommended for wrapping compiled `gf-app.exe` binaries as native `Windows` services with working directory setup, startup arguments (such as `--gf.gcfg.file=config.prod.yaml`), environment variables, and automatic restart on failure. Reference guide: [NSSM Windows Service Wrapper Guide (Zhihu)](https://zhuanlan.zhihu.com/p/455904037).

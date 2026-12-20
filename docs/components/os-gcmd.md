@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "Components"
 category: "Components / OS & System"
 published: "2024-11-24"
-updated: "2024-11-25"
-description: "Use the command management component gcmd in the GoFrame framework for command line operations, including how to create and manage commands, execute commands, and configure command parameters. It is one of the core components of GoFrame, suitable for various development scenarios, improving development efficiency."
-keywords: ["GoFrame", "GoFrame Framework", "Command Management", "gcmd", "Core Component", "Command Line Tool", "Development Framework", "Command Execution", "Code Management", "Software Development"]
+updated: "2026-12-18"
+description: "Guide to using GoFrame gcmd, a core command-line management component that provides powerful CLI capabilities. gcmd supports command creation, management, execution, and parameter configuration, including command objects, structured arguments, terminal interaction, and tracing. Suitable for various CLI application scenarios to improve development efficiency and user experience. Refer to the Command section for core concepts, basic methods, and best practices."
+keywords: ["GoFrame", "GoFrame framework", "command management", "gcmd", "core component", "command-line tool", "development framework", "command execution", "code management", "software development"]
 ---
 
 # Command

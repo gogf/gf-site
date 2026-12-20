@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "Framework Design"
 category: "Framework Design / 工程开发设计"
 published: "2024-11-24"
-updated: "2024-12-09"
-description: "The method of project directory design in the GoFrame framework, based on the three-layer architecture model and improved with modern engineering practices to provide a universal and flexible directory structure design for complex business projects. Directory components include modules such as api, internal, dao, and logic, supporting various business scenarios while encouraging developers to flexibly add or remove directories for specific application implementations."
-keywords: ["GoFrame", "project structure design", "code layering", "framework design", "business logic", "directory structure", "project development", "three-layer architecture", "data access", "modularization"]
+updated: "2026-12-18"
+description: "Comprehensive guide to project directory design in the GoFrame framework, refined from the three-tier architecture with modern engineering practices. Covers the complete responsibilities of api, controller, logic and service interface-decoupling layers, dao, model, packed, manifest, utility, and Makefile to support flexible business projects of any scale."
+keywords: ["GoFrame", "GoFrame Framework", "Project Structure", "Code Layering", "Framework Design", "Business Logic", "Directory Structure", "Project Development", "Three-Layer Architecture", "Data Access", "Modularization", "logic", "service", "packed", "Makefile"]
 ---
 
 # Project Structure🔥
@@ -33,40 +33,51 @@ The basic directory structure of `GoFrame` business projects is as follows (taki
 │   ├── dao
 │   ├── logic
 │   ├── model
-│   |   ├── do
+│   │   ├── do
 │   │   └── entity
+│   ├── packed
 │   └── service
 ├── manifest
+│   ├── config
+│   ├── deploy
+│   ├── docker
+│   ├── i18n
+│   └── protobuf
 ├── resource
 ├── utility
 ├── go.mod
-└── main.go
+├── main.go
+└── Makefile
 ```
 :::info
-**🔥 Important Tip 🔥**: The framework's project directory adopts a **generalized design** to meet the needs of projects with varying levels of complexity, but you can **increase or decrease the default directories as needed** in actual projects. For example, in scenarios lacking `i18n/template/protobuf` requirements, you can **directly delete the corresponding directories**. Similarly, for very simple business projects (such as validation/demonstration projects) that do not require strict use of `dao/logic/model` directories and features, you can **directly delete the corresponding directories** and implement business logic directly in the `controller`. **Everything can be flexibly chosen and assembled by the developer!**
+**🔥 Important Tip 🔥**: The framework's project directory adopts a **generalized design** to meet the needs of projects with varying levels of complexity, and you can **add or remove default directories as needed** in actual projects. For example, in scenarios without `i18n`, templates, or `protobuf` requirements, you can **directly delete the corresponding directories**; for very simple projects (such as prototypes or demos) that do not require strict layering, you can omit `dao/logic/service/model` and implement logic directly in `controller`. Directories such as `internal/logic` and `internal/packed` can be created on demand when using `gf gen service`, `gf pack`, or `gf gen enums`. **Everything can be flexibly chosen and assembled by the developer!**
 :::
 | Directory/File Name | Explanation | Description |
 | --------------------- | ----------- | ------------- |
-| `api` | External Interface | The input/output data structure definition for providing external services. Considering version management needs, it often exists as `api/xxx/v1...`. |
-| `hack` | Tool Script | Contains project development tools, scripts, etc. For example, configuration for `CLI` tools, and various `shell/bat` script files. |
-| `internal` | Internal Logic | The directory for storing business logic. Hidden visibility to the outside through `Golang internal` feature. |
-| `  - cmd` | Entry Command | Directory for command-line management. Can manage multiple command lines. |
-| `  - consts` | Constant Definitions | Defines all constants for the project. |
-| `  - controller` | Interface Handling | Entrance/interface layer for receiving and parsing user input parameters. |
-| `  - dao` | Data Access | Data Access Object, an abstract object for interacting with the underlying database containing only the basic `CRUD` methods. |
-| `  - logic` | Business Encapsulation | Management of business logic encapsulation, specific business logic implementation, and encapsulation, often the most complex part of the project. |
-| `  - model` | Structure Model | Data structure management module, managing data entity objects and input/output data structure definitions. |
-| `    - do` | Domain Object | Used for converting business models and instance models in `dao` data operations, maintained by tools, and cannot be modified by users. |
-| `    - entity` | Data Model | Data model is a one-to-one relationship between the model and data collection, maintained by tools, and cannot be modified by users. |
-| `  - service` | Business Interface | Interface definition layer for decoupling business modules. Specific interface implementations are injected in `logic`. |
-| `manifest` | Delivery Manifest | Contains files for program compilation, deployment, operation, and configuration. Common contents are: |
-| `  - config` | Configuration Management | Directory for storing configuration files. |
-| `  - docker` | Image Files | Files related to `Docker` images, script files, etc. |
-| `  - deploy` | Deployment Files | Files related to deployment. By default, provides a `Yaml` template for `Kubernetes` cluster deployment, managed through `kustomize`. |
-| `  - protobuf` | Protocol Files | `protobuf` protocol definition files used during `GRPC` protocol, compiled protocol files are generated in `api` directory. |
-| `resource` | Static Resources | Static resource files. These files can be injected into release files in the form of resource packing/image compilation. |
-| `go.mod` | Dependency Management | Dependency description file using `Go Module` package management. |
-| `main.go` | Entry File | Program entry file. |
+| `api` | External Interface | Input/output data structure definitions for external services. For version management, they are typically organized as `api/xxx/v1...`. |
+| `hack` | Tool Scripts | Project development tools and scripts, such as the `CLI` configuration file `hack/config.yaml` and Makefile helpers (`hack.mk`, `hack-cli.mk`). |
+| `internal` | Internal Logic | Directory for internal business logic, hidden from external packages via Go's `internal` package visibility rule. |
+| `  - cmd` | Entry Commands | Command-line management directory supporting one or more CLI entry commands. |
+| `  - consts` | Constant Definitions | Defines all project-wide constants. |
+| `  - controller` | Interface Handling | Entry/interface layer responsible for receiving, parsing, and validating external requests. |
+| `  - dao` | Data Access | Data Access Objects providing an abstraction layer over the underlying database with only basic `CRUD` operations. |
+| `  - logic` | Business Encapsulation | Concrete business logic implementation organized by domain packages (e.g., `logic/user`, `logic/order`), parsed by `gf gen service` to generate interfaces in `service`. |
+| `  - model` | Structure Models | Data structure management module containing data entity models and internal input/output models. |
+| `    - do` | Domain Object | Used to convert between business models and table fields in `dao` operations; maintained by CLI tools and must not be edited manually. |
+| `    - entity` | Data Model | One-to-one mapping with database tables/collections; maintained by CLI tools and must not be edited manually. |
+| `  - packed` | Packed Resources | Stores Go files packed from static resources via `gf pack`, as well as the default enum registration file generated by `gf gen enums` (`internal/packed/packed_enums.go`). |
+| `  - service` | Business Interface | Interface definition layer for decoupling business modules, auto-generated from `internal/logic` via `gf gen service` with implementations injected by `logic`; simpler projects may also implement business logic here directly. |
+| `manifest` | Delivery Manifest | Contains files for compilation, deployment, runtime configuration, localization, and protocol definitions: |
+| `  - config` | Configuration Management | Directory for runtime configuration files. |
+| `  - deploy` | Deployment Files | Deployment manifests. Provides default `Kubernetes` `YAML` templates managed via `kustomize`. |
+| `  - docker` | Image Files | `Docker` image build files (such as `Dockerfile`) and helper scripts. |
+| `  - i18n` | Internationalization | Multi-language localization resource files automatically loaded by the `gi18n` component. |
+| `  - protobuf` | Protocol Files | `protobuf` definition files for `gRPC` services, compiled into Go files under the `api` directory. |
+| `resource` | Static Resources | Static assets (such as web static files and templates) that can be packed into binaries or baked into container images. |
+| `utility` | Utility Package | General-purpose helper functions and shared utility packages with no business logic, reusable across project layers. |
+| `go.mod` | Dependency Management | `Go Module` dependency manifest file. |
+| `main.go` | Entry File | Application entry point. |
+| `Makefile` | Build Script | Wraps common `make` project commands by including `hack/hack-cli.mk` and `hack/hack.mk`, supporting `build`, `dao`, `ctrl`, `service`, `enums`, `deploy`, and more. |
 
 ### External Interface
 
@@ -82,29 +93,53 @@ The `api` package is used for defining data structure inputs and outputs agreed 
 
 The `controller` receives the input from the `api`, can directly implement business logic within `controller`, or call one or more `service` packages to implement business logic and encapsulate the execution results into an agreed `api` output data structure.
 
-### Business Implementation
+### Business Implementation - `logic` + `service`
 
 Business implementation includes two parts: business interface (`service`) + business encapsulation (`logic`).
 
-The responsibility of business implementation is similar to the `BLL` business logic layer in three-layer architecture design, responsible for implementing and encapsulating specific business logic.
+The responsibility of business implementation is similar to the `BLL` business logic layer in three-layer architecture design, responsible for implementing and encapsulating specific business logic. To prevent tight coupling and circular dependencies across business modules in medium-to-large projects, `GoFrame` recommends separating the interface layer (`service`) from concrete implementations (`logic`):
+
+```text
+internal
+├── logic           # Business encapsulation (concrete implementations)
+│   ├── logic.go    # Auto-generated by gf gen service to import all logic subpackages
+│   ├── user        # User module implementation
+│   └── order       # Order module implementation
+└── service         # Business interfaces (interface definitions and accessors)
+    ├── user.go     # Auto-generated by gf gen service
+    └── order.go    # Auto-generated by gf gen service
+```
+
 :::info
-In the following chapters, we will uniformly refer to business implementation as `service`, and note that it actually includes two parts.
+In the following sections, we may collectively refer to the business implementation layer as `service`—keep in mind that it encompasses both `service` and `logic`. For smaller projects without circular dependency concerns, you may also omit `internal/logic` and organize business modules directly under `internal/service`.
 :::
+
 #### Business Interface - `service`
 
-The `service` package is used to decouple business module calls. Business modules often do not directly call the corresponding business module resources to implement business logic but do so by calling `service` interfaces. The `service` layer contains only interface definitions, with specific interface implementations injected into the business modules.
+The `service` package is used to decouple calls between business modules. Business modules do not import each other's implementation packages directly; instead, they interact through `service` interfaces (`service.User()`, `service.RegisterUser(...)`). Rather than maintaining these files manually, run `gf gen service` to automatically parse `internal/logic` and generate the interface code into `internal/service`. For details, see [Service Generating](https://goframe.org/docs/cli/gen-service).
 
 #### Business Encapsulation - `logic`
 
-The `logic` package is responsible for implementing and encapsulating specific business logic. Codes from various levels of the project do not directly call the business modules of the `logic` layer but do so through the `service` interface layer.
+The `logic` package implements and encapsulates concrete business logic organized into domain subpackages (such as `logic/user` and `logic/order`). Each subpackage registers its implementation with `service` in `init()`, and `main.go` triggers registration via a blank import (`_ "your-project/internal/logic"`). Other layers do not call `logic` subpackages directly; they invoke them through `service`.
 
-### Structure Model
+### Packed Resources - `packed`
+
+The `internal/packed` directory holds Go files automatically generated by GoFrame CLI tools for embedded resources and metadata, primarily for two use cases:
+
+- Packing static asset directories (such as `resource` or `manifest/config`) into Go source files via `gf pack` so they can be compiled into the binary and loaded at runtime by the `gres` resource manager. See [Resource Packing](https://goframe.org/docs/cli/pack).
+- Storing the default enum metadata registration file generated by `gf gen enums` (`internal/packed/packed_enums.go`) for `OpenAPIv3` documentation and runtime enum discovery. See [Enums Maintenance](https://goframe.org/docs/cli/gen-enums).
+
+### Structure Model - `model`
 
 The `model` package serves a role similar to the `Model` definition layer in the three-layer architecture. It only contains the global, common data structure definitions for reference by all business modules in the project.
 
 #### Data Model - `entity`
 
 Defined data structures bound to the data collection, often corresponding one-to-one with data tables.
+
+#### Domain Object - `do`
+
+Data structures whose fields correspond one-to-one with database table columns, primarily used as input/condition objects when `logic`/`service` invokes `dao` data access operations.
 
 #### Business Model - `model`
 

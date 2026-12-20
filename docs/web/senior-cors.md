@@ -7,97 +7,146 @@ version: "2.10.x(Latest)"
 section: "Web Server"
 category: "Web Server / Advanced Features"
 published: "2024-11-24"
-updated: "2024-11-25"
-description: "Handling CORS cross-domain requests using the GoFrame framework, setting cross-domain rules with routing management and middleware, allowing WebSocket cross-domain access. Provides CORS object and its configuration parameters, including default and restricted Origin settings. Additionally, it demonstrates basic usage methods, authorizing cross-domain Origin, and custom detection methods to achieve more flexible cross-domain request management."
-keywords: ["CORS", "Cross-Domain Requests", "GoFrame", "Middleware", "AJAX", "Origin", "CORSOptions", "Cross-Domain Access", "GoFrame Framework", "WebSocket"]
+updated: "2026-12-18"
+description: "A complete guide to handling CORS cross-origin requests in the GoFrame framework. Covers the built-in ghttp.MiddlewareCORS middleware, Response CORS and DefaultCORSOptions methods, automatic Referer scheme+host fallback when the Origin header is absent, restricting trusted domains via AllowDomain, automatic OPTIONS preflight handling, and compilable examples for domain allowlists and 403 early rejection."
+keywords: ["GoFrame", "GoFrame Framework", "CORS", "Cross-Origin Requests", "MiddlewareCORS", "CORSOptions", "CORSDefault", "DefaultCORSOptions", "CORSAllowedOrigin", "AllowDomain", "OPTIONS Preflight", "Origin", "Referer", "Middleware", "WebSocket CORS", "ghttp"]
 ---
 
 # CORS
 
-Allowing cross-domain access to APIs often requires using it in conjunction with [Middleware - Intro](https://goframe.org/docs/web/router-middleware-intro) to uniformly set which API under certain routing rules can be accessed cross-domain. This method is also used to allow cross-domain access for `WebSocket` requests.
+## Introduction
 
-Related methods: [https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#Response](https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#Response)
+Allowing cross-origin access to APIs is typically combined with [Middleware - Intro](https://goframe.org/docs/web/router-middleware-intro) to uniformly configure cross-origin policies for routes under specific rules. The same approach also applies to allowing cross-origin `WebSocket` connections.
+
+`net/ghttp` provides both a complete set of `CORS` methods on `Response` and a ready-to-use built-in middleware `ghttp.MiddlewareCORS`.
+
+Related methods: [https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp](https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp)
 
 ```go
+// Built-in default CORS middleware (calls r.Response.CORSDefault() and proceeds to the next middleware)
+func MiddlewareCORS(r *Request)
+
+// CORS control methods on Response
 func (r *Response) CORS(options CORSOptions)
 func (r *Response) CORSAllowedOrigin(options CORSOptions) bool
 func (r *Response) CORSDefault()
 func (r *Response) DefaultCORSOptions() CORSOptions
 ```
 
-### `CORS` Object
+## `CORS` Object
 
-`CORS` is the standard for HTTP cross-domain requests by the `W3` internet standard organization. In the `ghttp` module, we can manage the corresponding cross-domain request options through the `CORSOptions` object. Defined as follows:
+`CORS` (Cross-Origin Resource Sharing) is the `W3C` standard for cross-origin HTTP requests. In the `ghttp` module, cross-origin options are configured via the `CORSOptions` struct:
 
 ```go
 // See https://www.w3.org/TR/cors/ .
-// Server allows cross-domain request options
+// CORSOptions is the options for CORS feature.
 type CORSOptions struct {
-    AllowDomain      []string // Used for allowing requests from custom domains
-    AllowOrigin      string   // Access-Control-Allow-Origin
-    AllowCredentials string   // Access-Control-Allow-Credentials
-    ExposeHeaders    string   // Access-Control-Expose-Headers
-    MaxAge           int      // Access-Control-Max-Age
-    AllowMethods     string   // Access-Control-Allow-Methods
-    AllowHeaders     string   // Access-Control-Allow-Headers
+	AllowDomain      []string // Used for allowing requests from custom domains
+	AllowOrigin      string   // Access-Control-Allow-Origin
+	AllowCredentials string   // Access-Control-Allow-Credentials
+	ExposeHeaders    string   // Access-Control-Expose-Headers
+	MaxAge           int      // Access-Control-Max-Age
+	AllowMethods     string   // Access-Control-Allow-Methods
+	AllowHeaders     string   // Access-Control-Allow-Headers
 }
 ```
 
-For specific parameter introductions, please refer to the W3 organization [official manual](https://www.w3.org/TR/cors/).
+Field reference:
 
-### `CORS` Configuration
+| Field | Header / Role | Description |
+| --- | --- | --- |
+| `AllowDomain` | Custom domain allowlist | List of trusted domains allowed for cross-origin requests; matches both root domains and subdomains (via `gstr.IsSubDomain`) |
+| `AllowOrigin` | `Access-Control-Allow-Origin` | Origin allowed to access the resource |
+| `AllowCredentials` | `Access-Control-Allow-Credentials` | Whether credentials (such as `Cookie` or `Authorization`) are allowed |
+| `ExposeHeaders` | `Access-Control-Expose-Headers` | Extra response headers exposed to browser scripts |
+| `MaxAge` | `Access-Control-Max-Age` | Cache duration (in seconds) for `OPTIONS` preflight responses |
+| `AllowMethods` | `Access-Control-Allow-Methods` | Allowed HTTP methods |
+| `AllowHeaders` | `Access-Control-Allow-Headers` | Allowed request headers |
 
-#### Default `CORSOptions`
+For specification details, please refer to the `W3C` [CORS specification](https://www.w3.org/TR/cors/).
 
-For ease of cross-domain settings, the `ghttp` module also provides default cross-domain request options, available through the `DefaultCORSOptions` method. In most cases, we can directly use `CORSDefault()` to allow cross-domain access for APIs that need to allow cross-domain requests (generally using middleware).
+## `CORS` Configuration
 
-#### Restricting `Origin` Sources
+### Built-in `ghttp.MiddlewareCORS` Middleware
 
-Most of the time, we need to limit the request source to our trusted domain list. We can use the `AllowDomain` configuration, as follows:
+When default CORS behavior (allowing any cross-origin request) is sufficient, you do not need to write your own middleware—simply register the built-in `ghttp.MiddlewareCORS`:
 
 ```go
-// Allow cross-domain request middleware
-func Middleware(r *ghttp.Request) {
-    corsOptions := r.Response.DefaultCORSOptions()
-    corsOptions.AllowDomain = []string{"goframe.org", "johng.cn"}
-    r.Response.CORS(corsOptions)
-    r.Middleware.Next()
+group.Middleware(ghttp.MiddlewareCORS)
+```
+
+Under the hood, `ghttp.MiddlewareCORS` is implemented as:
+
+```go
+func MiddlewareCORS(r *Request) {
+	r.Response.CORSDefault()
+	r.Middleware.Next()
 }
 ```
 
-### `OPTIONS` Request
+### Default `CORSOptions`
 
-Some clients and certain browsers will send an `OPTIONS` preflight request before sending an `AJAX` request to check whether subsequent requests are allowed. The `GoFrame` framework's `Server` fully complies with the `W3C` specifications for the `OPTIONS` request method. Therefore, as long as the server is set up with `CORS` middleware, `OPTIONS` requests will also be automatically supported.
+For convenience, `ghttp` provides `DefaultCORSOptions()` to generate default cross-origin options, and `CORSDefault()` simply calls `r.CORS(r.DefaultCORSOptions())`.
 
-### Example 1, Basic Usage
+`DefaultCORSOptions()` configures the following defaults:
 
-Let's look at a simple API example:
+- `AllowOrigin`: initialized to `"*"`;
+  - If the request carries an `Origin` header, `AllowOrigin` is set to that `Origin` value;
+  - If the request does not carry an `Origin` header but includes a `Referer` header, `DefaultCORSOptions()` automatically parses the `Referer` URL and uses its `scheme://host` as `AllowOrigin` (falling back to the raw `Referer` string if URL parsing fails);
+- `AllowMethods`: `"GET,PUT,POST,DELETE,PATCH,HEAD,CONNECT,OPTIONS,TRACE"`;
+- `AllowCredentials`: `"true"`;
+- `AllowHeaders`: defaults to `Origin,Content-Type,Accept,User-Agent,Cookie,Authorization,X-Auth-Token,X-Requested-With`, and automatically appends any custom headers requested via `Access-Control-Request-Headers`;
+- `MaxAge`: `3628800`.
+
+### Restricting `Origin` Sources
+
+In most production scenarios, you should restrict cross-origin requests to a trusted list of domains by configuring `AllowDomain` on top of `DefaultCORSOptions()`:
+
+```go
+// Custom middleware allowing cross-origin requests from specific domains
+func MiddlewareCORS(r *ghttp.Request) {
+	corsOptions := r.Response.DefaultCORSOptions()
+	corsOptions.AllowDomain = []string{"goframe.org", "johng.cn"}
+	r.Response.CORS(corsOptions)
+	r.Middleware.Next()
+}
+```
+
+## `OPTIONS` Preflight Request
+
+Browsers and certain HTTP clients send an `OPTIONS` preflight request before sending non-simple `AJAX` requests to verify whether the actual request is permitted. `GoFrame`'s `Server` strictly follows the `W3C` specification for `OPTIONS`: when `r.Response.CORS(...)` or `r.Response.CORSDefault()` (including `ghttp.MiddlewareCORS`) handles an `OPTIONS` request, it automatically writes the `CORS` response headers and a `200 OK` status (if no status has been set yet) and calls `r.Request.ExitAll()` to terminate early without executing downstream business handlers.
+
+## Usage Examples
+
+### Example 1: Basic Usage
+
+Let's start with a simple endpoint without CORS enabled:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func Order(r *ghttp.Request) {
-    r.Response.Write("GET")
+	r.Response.Write("GET")
 }
 
 func main() {
-    s := g.Server()
-    s.Group("/api.v1", func(group *ghttp.RouterGroup) {
-        group.GET("/order", Order)
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.Group("/api.v1", func(group *ghttp.RouterGroup) {
+		group.GET("/order", Order)
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-The API address is [http://localhost/api.v1/order](http://localhost/api.v1/order), and of course, this API does not allow cross-domain access. We open a different domain, for example, the Baidu homepage (which uses `jQuery`, convenient for debugging), then press `F12` to open the developer panel and execute the following `AJAX` request under `console`:
+The API URL is [http://localhost:8199/api.v1/order](http://localhost:8199/api.v1/order), which does not allow cross-origin access by default. Open a page on a different origin (for example, a site that loads `jQuery` for quick debugging), press `F12` to open DevTools, and run the following `AJAX` request in the `Console`:
 
-```
+```javascript
 $.get("http://localhost:8199/api.v1/order", function(result){
     console.log(result)
 });
@@ -107,114 +156,117 @@ The result is as follows:
 
 ![](https://goframe.org/markdown/06b316cb2a487071cf4be67a3481dac3.png)
 
-It returned an error indicating that cross-domain requests are not allowed. Next, we modify the server-side API test code as follows:
+The browser rejects the request with a CORS error. Now update the server code to register the built-in `ghttp.MiddlewareCORS` middleware directly:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
-func MiddlewareCORS(r *ghttp.Request) {
-    r.Response.CORSDefault()
-    r.Middleware.Next()
-}
-
 func Order(r *ghttp.Request) {
-    r.Response.Write("GET")
+	r.Response.Write("GET")
 }
 
 func main() {
-    s := g.Server()
-    s.Group("/api.v1", func(group *ghttp.RouterGroup) {
-        group.Middleware(MiddlewareCORS)
-        group.GET("/order", Order)
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.Group("/api.v1", func(group *ghttp.RouterGroup) {
+		group.Middleware(ghttp.MiddlewareCORS)
+		group.GET("/order", Order)
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-We added the pre-middleware `MiddlewareCORS` for the route `/api.v1`, which will be called before all services are executed. By calling the `CORSDefault` method, we use the default cross-domain settings to allow cross-domain requests. The bound event routing rule uses a fuzzy matching rule, indicating that all API addresses starting with `/api.v1` allow cross-domain requests.
+Here, `group.Middleware(ghttp.MiddlewareCORS)` attaches the built-in default CORS middleware to the `/api.v1` route group, invoking `r.Response.CORSDefault()` before every handler in the group so all endpoints under `/api.v1` allow cross-origin access.
 
-Returning to the Baidu homepage, executing the `AJAX` request again, this time it succeeds:
+Return to the browser console and execute the `AJAX` request again—it now succeeds:
 
 ![](https://goframe.org/markdown/46045bd28217115525ef3db08eec309b.png)
 
-Of course, we can also set more cross-domain request settings using the `CORSOptions` object and `CORS` method.
+For finer-grained control over cross-origin policies, configure a `CORSOptions` struct and pass it to `r.Response.CORS(corsOptions)`.
 
-### Example 2, Authorizing Cross-Domain `Origin`
+### Example 2: Authorizing Specific Cross-Origin Domains
 
-In most scenarios, we need to customize and authorize cross-domain `Origin`. We can improve the example above as follows. In this example, we only allow cross-domain requests from `goframe.org` and `baidu.com`.
+In most applications, you only want to allow cross-origin requests from trusted domains. The following example restricts cross-origin access to `goframe.org` and `baidu.com` (and their subdomains):
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func MiddlewareCORS(r *ghttp.Request) {
-    corsOptions := r.Response.DefaultCORSOptions()
-    corsOptions.AllowDomain = []string{"goframe.org", "baidu.com"}
-    r.Response.CORS(corsOptions)
-    r.Middleware.Next()
+	corsOptions := r.Response.DefaultCORSOptions()
+	corsOptions.AllowDomain = []string{"goframe.org", "baidu.com"}
+	r.Response.CORS(corsOptions)
+	r.Middleware.Next()
 }
 
 func Order(r *ghttp.Request) {
-    r.Response.Write("GET")
+	r.Response.Write("GET")
 }
 
 func main() {
-    s := g.Server()
-    s.Group("/api.v1", func(group *ghttp.RouterGroup) {
-        group.Middleware(MiddlewareCORS)
-        group.GET("/order", Order)
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.Group("/api.v1", func(group *ghttp.RouterGroup) {
+		group.Middleware(MiddlewareCORS)
+		group.GET("/order", Order)
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-### Example 3, Custom Detection and Authorization
+### Example 3: Custom Origin Verification and Early Rejection
 
-I wonder if you noticed a detail in the above examples: even if the current API does not allow cross-domain access, once the API is called, the complete logic of the API will still be executed, and a full request process will have occurred on the server. To address this issue, we can customize the authorization `Origin` and use the `CORSAllowedOrigin` method in middleware to determine whether the current request `Origin` is allowed by the server to execute. Only then will the subsequent process be executed; otherwise, execution will be terminated.
+Notice an important detail in Example 2: when the request's `Origin` is not in `AllowDomain`, `r.Response.CORS(corsOptions)` omits the `Access-Control-Allow-Origin` response header (causing the browser to block the response), yet the server still calls `r.Middleware.Next()` and executes the full endpoint business logic.
 
-In the following example, only cross-domain requests from the `goframe.org` domain are allowed, while requests from other domains will fail and return `403`:
+To reject unauthorized cross-origin requests on the server side before executing any business logic, check `r.Response.CORSAllowedOrigin(corsOptions)` in your middleware first: proceed only if it returns `true`, and otherwise return `403 Forbidden` immediately.
+
+:::note
+`CORSAllowedOrigin` returns `true` when `corsOptions.AllowDomain` is `nil` or when the request does not include an `Origin` header (such as same-origin or non-browser server-to-server requests).
+:::
+
+In the following example, only cross-origin requests from `goframe.org` (and its subdomains) are permitted; cross-origin requests from any other domain are rejected immediately with `403`:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"net/http"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func MiddlewareCORS(r *ghttp.Request) {
-    corsOptions := r.Response.DefaultCORSOptions()
-    corsOptions.AllowDomain = []string{"goframe.org"}
-    if !r.Response.CORSAllowedOrigin(corsOptions) {
-        r.Response.WriteStatus(http.StatusForbidden)
-        return
-    }
-    r.Response.CORS(corsOptions)
-    r.Middleware.Next()
+	corsOptions := r.Response.DefaultCORSOptions()
+	corsOptions.AllowDomain = []string{"goframe.org"}
+	if !r.Response.CORSAllowedOrigin(corsOptions) {
+		r.Response.WriteStatus(http.StatusForbidden)
+		return
+	}
+	r.Response.CORS(corsOptions)
+	r.Middleware.Next()
 }
 
 func Order(r *ghttp.Request) {
-    r.Response.Write("GET")
+	r.Response.Write("GET")
 }
 
 func main() {
-    s := g.Server()
-    s.Group("/api.v1", func(group *ghttp.RouterGroup) {
-        group.Middleware(MiddlewareCORS)
-        group.GET("/order", Order)
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.Group("/api.v1", func(group *ghttp.RouterGroup) {
+		group.Middleware(MiddlewareCORS)
+		group.GET("/order", Order)
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```

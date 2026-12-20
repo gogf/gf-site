@@ -7,105 +7,116 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Template Engine / 模板引擎-模板函数"
 published: "2024-11-24"
-updated: "2024-11-25"
-description: "Introduction to the built-in functions used in templates within the GoFrame framework. These functions can be used for mathematical calculations, HTML and URL escaping, string processing, date formatting, and data format conversion, including functions like plus, minus, times, divide, enhancing development efficiency."
-keywords: ["GoFrame", "template functions", "built-in functions", "plus function", "minus function", "times function", "divide function", "string operations", "date formatting", "URL escaping"]
+updated: "2026-12-18"
+description: "Comprehensive reference for all built-in template functions registered in the GoFrame gview template engine. Covers variadic arithmetic functions (plus, minus, times, divide including pipeline argument order and zero-division behavior), HTML and URL encoding/decoding (text, htmlencode, htmldecode, urlencode, urldecode), date formatting (date), string manipulation (compare, replace, substr, strlimit, concat, hidestr, highlight, toupper, tolower, nl2br), template inclusion (include), develop-mode debugging (dump), map conversions (map, maps), and serialization (json, xml with optional root tag, ini, yaml, yamli, toml)."
+keywords: ["GoFrame", "GoFrame Framework", "Template Engine", "gview", "Template Functions", "Built-in Functions", "plus", "minus", "times", "divide", "urlencode", "urldecode", "htmlencode", "include", "dump", "xml", "json", "yaml", "toml", "String Operations", "Date Formatting"]
 ---
 
 # Template Funcs - Built-In
 
 ## `plus/minus/times/divide`
 
-| Function | Description | Format | Example | Remarks |
-| --- | --- | --- | --- | --- |
-| `plus` | **Add** | `{{.value1 \| plus .value2}}` | `{{2 \| plus 3}} => 5` | `3+2` |
-| `minus` | **Subtract** | `{{.value1 \| minus .value2}}` | `{{2 \| minus 3}} => 1` | `3-2` |
-| `times` | **Multiply** | `{{.value1 \| times .value2}}` | `{{2 \| times 3}} => 6` | `3*2` |
-| `divide` | **Divide** | `{{.value1 \| divide .value2}}` | `{{2 \| divide 3}} => 1.5` | `3/2` |
+All four built-in arithmetic functions support **variadic multiple arguments** (evaluated sequentially from left to right as `float64` values and returned as a string):
+
+| Function | Description | Direct Call Format (Recommended) | Direct Call Example | Pipeline Example | Remarks |
+| --- | --- | --- | --- | --- | --- |
+| `plus` | **Add** | `{{plus .v1 .v2 ...}}` | `{{plus 1 2 3}} => 6` | `{{2 \| plus 3}} => 5` | `3 + 2` |
+| `minus` | **Subtract** | `{{minus .v1 .v2 ...}}` | `{{minus 10 3 2}} => 5` | `{{2 \| minus 3}} => 1` | `3 - 2` |
+| `times` | **Multiply** | `{{times .v1 .v2 ...}}` | `{{times 2 3 4}} => 24` | `{{2 \| times 3}} => 6` | `3 * 2` |
+| `divide` | **Divide** | `{{divide .v1 .v2 ...}}` | `{{divide 24 2 3}} => 4` | `{{2 \| divide 3}} => 1.5` | `3 / 2` |
+
+:::warning Pipeline Argument Order and Division by Zero
+1. **Pipeline argument order**: In `Go` template syntax, the pipe operator `|` passes the left-hand value as the **last argument** to the function on the right. Therefore, for non-commutative operations like `minus` and `divide`, `{{2 | minus 3}}` is equivalent to `{{minus 3 2}}` (`3 - 2 = 1`), and `{{2 | divide 3}}` is equivalent to `{{divide 3 2}}` (`3 / 2 = 1.5`). To avoid confusion, direct function calls (`{{minus .value1 .value2}}` / `{{divide .value1 .value2}}`) are generally recommended.
+2. **Division by zero**: If any divisor in `divide` evaluates to `0`, the function does not panic or return an error — it directly returns `"0"`.
+:::
 
 ## `text`
 
-```
+```text
 {{.value | text}}
 ```
 
-Removes HTML tags from the `value` variable and displays only the text content (and removes `script` tags). Example:
+Strips `HTML` tags from `value` and outputs plain text only (also removing `script` tags). Example:
 
-```
-{{"<div>Test</div>"|text}}
+```text
+{{"<div>Test</div>" | text}}
 // Output: Test
 ```
 
 ## `htmlencode/encode/html`
 
-```
+```text
 {{.value | htmlencode}}
 {{.value | encode}}
 {{.value | html}}
 ```
 
-Escapes the `value` variable with HTML encoding. Example:
+Applies `HTML` entity encoding to `value`. Example:
 
-```
-{{"<div>Test</div>"|html}}
+```text
+{{"<div>Test</div>" | html}}
 // Output: &lt;div&gt;Test&lt;/div&gt;
 ```
 
 ## `htmldecode/decode`
 
-```
+```text
 {{.value | htmldecode}}
 {{.value | decode}}
 ```
 
-Decodes the HTML encoded `value` variable. Example:
+Decodes `HTML` entities in `value`. Example:
 
-```
+```text
 {{"&lt;div&gt;Test&lt;/div&gt;" | htmldecode}}
 // Output: <div>Test</div>
 ```
 
 ## `urlencode/url`
 
-```
+```text
+{{.url | urlencode}}
 {{.url | url}}
 ```
 
-Escapes the `url` variable in `URL` encoding. Example:
+Applies `URL` encoding to `url`. Example:
 
-```
+```text
+{{"https://goframe.org" | urlencode}}
 {{"https://goframe.org" | url}}
-// Output: https%3A%2F%2Fgoframe.org
+// Output:
+// https%3A%2F%2Fgoframe.org
+// https%3A%2F%2Fgoframe.org
 ```
 
 ## `urldecode`
 
-```
+```text
 {{.url | urldecode}}
 ```
 
-Decodes the `URL` encoded `url` variable. Example:
+Decodes a `URL`-encoded string. Example:
 
-```
-{{"https%3A%2F%2Fgoframe.org"|urldecode}}
+```text
+{{"https%3A%2F%2Fgoframe.org" | urldecode}}
 // Output: https://goframe.org
 ```
 
 ## `date`
 
-```
+```text
 {{.timestamp | date .format}}
 {{date .format .timestamp}}
 {{date .format}}
 ```
 
-Formats the `timestamp` variable into a date and time, similar to PHP's `date` method. The `format` parameter supports [PHP date](http://php.net/manual/en/function.date.php) format. Additionally, refer to [Time](https://goframe.org/docs/components/os-gtime).
+Formats `timestamp` into a date/time string similar to `PHP`'s `date` function. The `format` parameter supports [PHP date](http://php.net/manual/en/function.date.php) format specifiers; see also [Time](https://goframe.org/docs/components/os-gtime).
 
-When `timestamp` is `null` (or `0`), the current time is used as the timestamp parameter.
+When `timestamp` is omitted (or `0`), the current timestamp is used.
 
 Example:
 
-```
+```text
 {{1540822968 | date "Y-m-d"}}
 {{"1540822968" | date "Y-m-d H:i:s"}}
 {{date "Y-m-d H:i:s"}}
@@ -117,16 +128,20 @@ Example:
 
 ## `compare`
 
-```
+```text
 {{compare .str1 .str2}}
 {{.str2 | compare .str1}}
 ```
 
-Compares the strings `str1` and `str2`. Return values: \- 0 : `str1` == `str2` \- 1 : `str1` \> `str2` \- -1 : `str1` < `str2`
+Converts `str1` and `str2` to strings and compares them lexicographically. Return values:
+
+- `0`: `str1 == str2`
+- `1`: `str1 > str2`
+- `-1`: `str1 < str2`
 
 Example:
 
-```
+```text
 {{compare "A" "B"}}
 {{compare "1" "2"}}
 {{compare 2 1}}
@@ -140,31 +155,31 @@ Example:
 
 ## `replace`
 
-```
+```text
 {{.str | replace .search .replace}}
 {{replace .search .replace .str}}
 ```
 
-Replaces `search` with `replace` in `str`. Example:
+Replaces all occurrences of `search` with `replace` in `str`. Example:
 
-```
-{{"I'm中国人" | replace "I'm" "我是"}}
+```text
+{{"I'm Chinese" | replace "I'm" "I am"}}
 // Output:
-// 我是中国人
+// I am Chinese
 ```
 
 ## `substr`
 
-```
+```text
 {{.str | substr .start .length}}
 {{substr .start .length .str}}
 ```
 
-Extracts a substring from `str` starting at index `start` (index starts from 0) for `length` characters, supporting Chinese characters, similar to PHP's `substr` function. Example:
+Extracts a substring of `length` runes from `str` starting at `start` (0-based index), supporting multi-byte Unicode characters (similar to `PHP`'s `substr`). Example:
 
-```
+```text
 {{"我是中国人" | substr 2 -1}}
-{{"我是中国人" | substr 2  2}}
+{{"我是中国人" | substr 2 2}}
 // Output:
 // 中国人
 // 中国
@@ -172,43 +187,43 @@ Extracts a substring from `str` starting at index `start` (index starts from 0) 
 
 ## `strlimit`
 
-```
+```text
 {{.str | strlimit .length .suffix}}
 ```
 
-Limits the `str` string to `length` characters, supporting Chinese characters, and appends the `suffix` string if it exceeds the length. Example:
+Truncates `str` to `length` runes (supporting multi-byte Unicode characters) and appends `suffix` if truncated. Example:
 
-```
-{{"我是中国人" | strlimit 2  "..."}}
+```text
+{{"我是中国人" | strlimit 2 "..."}}
 // Output:
 // 我是...
 ```
 
 ## `concat`
 
-```
-{{concat .str1 .str2 .str3...}}
+```text
+{{concat .str1 .str2 .str3 ...}}
 ```
 
-Concatenates strings. Example:
+Concatenates multiple values as strings. Example:
 
-```
-{{concat "我" "是" "中" "国" "人"}}
+```text
+{{concat "Go" "Frame" " " "v2"}}
 // Output:
-// 我是中国人
+// GoFrame v2
 ```
 
 ## `hidestr`
 
-```
+```text
 {{.str | hidestr .percent .hide}}
 ```
 
-Hides characters in `str` according to a `percent` percentage, hiding towards the center of the string using the `hide` variable, commonly used for names, phone numbers, email addresses, and ID numbers. It supports Chinese characters and email formats. Example:
+Masks characters in `str` by replacing `percent` percent of characters from the center outward with `hide` (useful for masking names, phone numbers, email addresses, and ID numbers). Supports Unicode characters and email addresses. Example:
 
-```
-{{"热爱GF热爱生活" | hidestr 20  "*"}}
-{{"热爱GF热爱生活" | hidestr 50  "*"}}
+```text
+{{"热爱GF热爱生活" | hidestr 20 "*"}}
+{{"热爱GF热爱生活" | hidestr 50 "*"}}
 // Output:
 // 热爱GF*爱生活
 // 热爱****生活
@@ -216,28 +231,28 @@ Hides characters in `str` according to a `percent` percentage, hiding towards th
 
 ## `highlight`
 
-```
+```text
 {{.str | highlight .key .color}}
 ```
 
-Highlights the keyword `key` in `str` with the specified color `color`. Example:
+Highlights keyword `key` in `str` using the specified CSS color `color`. Example:
 
-```
-{{"热爱GF热爱生活" | highlight "GF" "red"}}
+```text
+{{"Love GF, love life" | highlight "GF" "red"}}
 // Output:
-// 热爱<span style="color:red;">GF</span>热爱生活
+// Love <span style="color:red;">GF</span>, love life
 ```
 
 ## `toupper/tolower`
 
-```
+```text
 {{.str | toupper}}
 {{.str | tolower}}
 ```
 
-Converts the case of `str`. Example:
+Converts `str` to uppercase or lowercase. Example:
 
-```
+```text
 {{"gf" | toupper}}
 {{"GF" | tolower}}
 // Output:
@@ -247,65 +262,101 @@ Converts the case of `str`. Example:
 
 ## `nl2br`
 
-```
+```text
 {{.str | nl2br}}
 ```
 
-Replaces `\n/\r` in `str` with HTML `<br />` tags. Example:
+Replaces `\n` / `\r` line breaks in `str` with `HTML` `<br />` tags. Example:
 
-```
+```text
 {{"Go\nFrame" | nl2br}}
 // Output:
 // Go<br />Frame
 ```
 
+## `include`
+
+```text
+{{include "file.html" .}}
+{{include "file.html"}}
+```
+
+`include` is also registered in `gview`'s default `FuncMap` as a built-in function. It parses and includes another template file from any search path, optionally passing a template data map (commonly `.` to pass through the current template context). It returns `html/template.HTML`, so its output is not HTML-escaped even when `AutoEncode` is enabled. For more details, see [Template Engine - Tags](https://goframe.org/docs/core/gview-tags).
+
 ## `dump`
 
-```
+```text
 {{dump .var}}
+{{dump .var1 .var2}}
 ```
 
-Formats and prints the variable, similar to the `g.Dump` function, often used for development and debugging. Example:
+Formats and dumps one or more template variables (wrapped inside an `HTML` comment ``), similar to `g.Dump`, commonly used for development debugging.
 
+:::warning Develop Mode Only
+For security, `dump` prints variable details **only when the process is running in develop mode** (`gmode.IsDevelop() == true`). In non-develop modes (e.g., when `gmode.SetProduct()` or production mode environment variables are active), `dump` outputs:
+
+```html
+<!--
+dump feature is disabled as process is not running in develop mode
+-->
 ```
-gview.Assign("var", g.Map{
-    "name" : "john",
-})
+:::
+
+Example:
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+
+    "github.com/gogf/gf/v2/frame/g"
+)
+
+func main() {
+    view := g.View()
+    view.Assign("var", g.Map{
+        "name": "john",
+    })
+    res, _ := view.ParseContent(context.Background(), `{{dump .var}}`)
+    fmt.Println(res)
+}
 ```
 
-```
-{{dump .var}}
-// Output:
-// <!--
-// {
-//     name: "john"
-// }
-// -->
+In develop mode, the output looks like:
+
+```html
+<!--
+{
+    "name": "john",
+}
+-->
 ```
 
 ## `map`
 
-```
+```text
 {{map .var}}
 ```
 
-Converts a template variable to `map[string]interface{}` type, commonly used for `range...end` iteration.
+Converts a template variable to `map[string]any`, commonly used for `range...end` iteration.
 
 ## `maps`
 
-```
+```text
 {{maps .var}}
 ```
 
-Converts a template variable to `[]map[string]interface{}` type, commonly used for `range...end` iteration.
+Converts a template variable to `[]map[string]any`, commonly used for `range...end` iteration.
 
 ## `json/xml/ini/yaml/yamli/toml`
 
 | Function | Description | Format |
 | --- | --- | --- |
 | `json` | Converts a template variable to a `JSON` formatted string. | `{{json .var}}` |
-| `xml` | Converts a template variable to an `XML` formatted string. | `{{xml .var}}` |
+| `xml` | Converts a template variable to an `XML` formatted string, with an optional `rootTag` parameter. | `{{xml .var}}` or `{{xml .var "rootTag"}}` |
 | `ini` | Converts a template variable to an `INI` formatted string. | `{{ini .var}}` |
 | `yaml` | Converts a template variable to a `YAML` formatted string. | `{{yaml .var}}` |
-| `yamli` | Converts a template variable to a `YAML` formatted string with custom indentation. | `{{yamli .var .indent}}` |
+| `yamli` | Converts a template variable to a `YAML` formatted string with custom indentation string `indent`. | `{{yamli .var .indent}}` |
 | `toml` | Converts a template variable to a `TOML` formatted string. | `{{toml .var}}` |

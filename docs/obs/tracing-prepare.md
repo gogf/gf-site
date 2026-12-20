@@ -7,31 +7,28 @@ version: "2.10.x(Latest)"
 section: "Observability"
 category: "Observability / 服务链路跟踪"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Implement tracing with Jaeger in the GoFrame framework. We will demonstrate how to introduce distributed tracing in a system through a combination of Jaeger and OpenTelemetry, including a quick deployment method for Jaeger and the location of example code in the GoFrame framework, as well as encapsulated registration modules."
-keywords: ["GoFrame", "GoFrame framework", "OpenTelemetry", "Jaeger", "Distributed Tracing", "Tracing", "docker", "OTLP HTTP", "OTLP GRPC", "Example Code"]
+updated: "2026-12-18"
+description: "Prepare a local distributed tracing environment with Jaeger and OpenTelemetry for GoFrame v2.10.6. Covers running the Jaeger all-in-one Docker container with native OTLP gRPC (4317) and OTLP HTTP (4318) ports, locating the official example repository, and initializing tracing cleanly via the otlphttp and otlpgrpc wrapper modules."
+keywords: ["GoFrame", "GoFrame framework", "OpenTelemetry", "Jaeger", "Distributed Tracing", "Tracing", "Docker", "OTLP", "OTLP HTTP", "OTLP GRPC", "otlphttp", "otlpgrpc", "4317", "4318", "Example Code"]
 ---
 
 # Tracing - Preparation
 
-After gaining a preliminary understanding of the concept of `OpenTelemetry`, we will use `Jaeger` as an example to demonstrate how to implement tracing in a program.
+After gaining a preliminary understanding of `OpenTelemetry` concepts, let's use `Jaeger` as our backend to demonstrate how to implement distributed tracing in `GoFrame`.
 
 ## Jaeger
 
-[Jaeger](https://www.jaegertracing.io/) \\ˈyā-gər\ is Uber's open-source distributed tracing system and one of the systems that support `OpenTelemetry`. It is also a `CNCF` project. In this article, we will use `Jaeger` to demonstrate how to introduce distributed tracing into a system. Below is the architecture diagram for `Opentracing+Jaeger`, which also applies to using `OpenTelemetry`.
+[Jaeger](https://www.jaegertracing.io/) (`/ˈyā-gər/`) is an open-source distributed tracing system originally created by `Uber` and now a graduated `CNCF` project with native `OpenTelemetry` and `OTLP` support. Throughout this guide we use `Jaeger` to visualize distributed traces. Below is the classic `OpenTracing + Jaeger` architecture diagram, which applies equally when working with `OpenTelemetry`:
 
-## ![](https://goframe.org/markdown/cd8d6734e501e9ac4917920666cb0867.png)
+![](https://goframe.org/markdown/cd8d6734e501e9ac4917920666cb0867.png)
 
-## Preparation
+## Starting a Local Jaeger Instance
 
-`Jaeger` offers an `all-in-one` image, which allows us to quickly start testing:
+`Jaeger` provides an `all-in-one` container image with native `OTLP gRPC` (port `4317`) and `OTLP HTTP` (port `4318`) ingestion enabled by default, making local testing effortless:
 
 ```bash
 docker run --rm --name jaeger \
   -e COLLECTOR_ZIPKIN_HOST_PORT=:9411 \
-  -p 6831:6831/udp \
-  -p 6832:6832/udp \
-  -p 5778:5778 \
   -p 16686:16686 \
   -p 4317:4317 \
   -p 4318:4318 \
@@ -39,27 +36,110 @@ docker run --rm --name jaeger \
   -p 14268:14268 \
   -p 14269:14269 \
   -p 9411:9411 \
-  jaegertracing/all-in-one:1.55
+  jaegertracing/all-in-one:1.64.0
 ```
 
-If pulling the `docker` image is too slow, you can try modifying the image address of the `docker` pull site, such as: [http://mirrors.ustc.edu.cn/help/dockerhub.html?highlight=docker](http://mirrors.ustc.edu.cn/help/dockerhub.html?highlight=docker)
+Key ports:
+- `16686`: `Jaeger UI` web console
+- `4317`: `OTLP gRPC` trace receiver port (for `otlpgrpc`)
+- `4318`: `OTLP HTTP` trace receiver port (for `otlphttp`, default path `/v1/traces`)
 
-After the image starts, you can open the `Jaeger UI` via [http://localhost:16686](http://localhost:16686/).
+Reference documentation:
+- `Jaeger all-in-one` V1 docs: [https://www.jaegertracing.io/docs/1.64/getting-started/](https://www.jaegertracing.io/docs/1.64/getting-started/)
+- `Jaeger all-in-one` V2 docs: [https://www.jaegertracing.io/docs/2.1/getting-started/](https://www.jaegertracing.io/docs/2.1/getting-started/)
+
+If pulling the `Docker` image is slow in your network environment, consider configuring a nearby Docker registry mirror.
+
+Once the container is running, open `Jaeger UI` at [http://localhost:16686](http://localhost:16686/):
 
 ![](https://goframe.org/markdown/870c4c69cfd848787f88b074f0879519.png)
 
-## Sample Code Address
+## Example Code Repository
 
-Our sample code is in the `gf` main repository, located at: [https://github.com/gogf/gf/tree/master/example/trace](https://github.com/gogf/gf/tree/master/example/trace)
+Complete distributed tracing examples are maintained in the official `GoFrame` examples repository: [https://github.com/gogf/examples/tree/main/observability/trace](https://github.com/gogf/examples/tree/main/observability/trace)
 
-## Encapsulated Jaeger Registration (to be removed in version 2.6.0)
+:::tip
+The legacy standalone `Jaeger` exporter module was removed in `GoFrame v2.8.0` following `OpenTelemetry`'s deprecation of the Jaeger exporter. Modern `Jaeger` containers natively expose `OTLP` receiver ports (`4317` for gRPC and `4318` for HTTP), so simply use the official `otlphttp` or `otlpgrpc` wrapper modules below to export spans to `Jaeger`, `OpenTelemetry Collector`, or managed cloud APM backends.
+:::
 
-For developers' convenience, we have encapsulated the initialization logic for `jaeger` through a community module, code address: [https://github.com/gogf/gf/tree/master/contrib/trace/jaeger](https://github.com/gogf/gf/tree/master/contrib/trace/jaeger)
+## OTLP HTTP Wrapper Module
 
-## OTLP HTTP Encapsulation
+For quick integration, `GoFrame` provides an official `OTLP HTTP` initialization module at: [https://github.com/gogf/gf/tree/master/contrib/trace/otlphttp](https://github.com/gogf/gf/tree/master/contrib/trace/otlphttp)
 
-For developers' convenience, we have encapsulated the initialization logic for `otelhttp` through a community module, code address: [https://github.com/gogf/gf/tree/master/contrib/trace/otlphttp](https://github.com/gogf/gf/tree/master/contrib/trace/otlphttp)
+Install the module:
 
-## OTLP GRPC Encapsulation
+```bash
+go get -u github.com/gogf/gf/contrib/trace/otlphttp/v2
+```
 
-For developers' convenience, we have encapsulated the initialization logic for `otelgrpc` through a community module, code address: [https://github.com/gogf/gf/tree/master/contrib/trace/otlpgrpc](https://github.com/gogf/gf/tree/master/contrib/trace/otlpgrpc)
+Standard initialization targeting the local `Jaeger` container above (port `4318`, path `/v1/traces`):
+
+```go
+package main
+
+import (
+	"github.com/gogf/gf/contrib/trace/otlphttp/v2"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+	const (
+		serviceName = "demo-http-service"
+		endpoint    = "127.0.0.1:4318"
+		path        = "/v1/traces"
+	)
+
+	ctx := gctx.New()
+	shutdown, err := otlphttp.Init(serviceName, endpoint, path)
+	if err != nil {
+		g.Log().Fatal(ctx, err)
+	}
+	defer shutdown(ctx)
+
+	// Start business logic...
+}
+```
+
+## OTLP GRPC Wrapper Module
+
+Similarly, `GoFrame` provides an official `OTLP gRPC` initialization module at: [https://github.com/gogf/gf/tree/master/contrib/trace/otlpgrpc](https://github.com/gogf/gf/tree/master/contrib/trace/otlpgrpc)
+
+Install the module:
+
+```bash
+go get -u github.com/gogf/gf/contrib/trace/otlpgrpc/v2
+```
+
+Standard initialization targeting the local `Jaeger` container above (port `4317`, pass `""` when no authentication token is required):
+
+```go
+package main
+
+import (
+	"github.com/gogf/gf/contrib/trace/otlpgrpc/v2"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+	const (
+		serviceName = "demo-grpc-service"
+		endpoint    = "127.0.0.1:4317"
+		traceToken  = ""
+	)
+
+	ctx := gctx.New()
+	shutdown, err := otlpgrpc.Init(serviceName, endpoint, traceToken)
+	if err != nil {
+		g.Log().Fatal(ctx, err)
+	}
+	defer shutdown(ctx)
+
+	// Start business logic...
+}
+```
+
+:::note
+For full parameter details, default behaviors (`gzip` compression, `AlwaysSample`, `BatchSpanProcessor`, and `1s` graceful shutdown timeout), production `TLS` / ratio-based sampling customization, `OpenTelemetry Collector` setup, and global `gtrace` startup flags, see [Tracing - OTLP Reporting and Custom Configuration](https://goframe.org/docs/obs/tracing-otlp).
+:::

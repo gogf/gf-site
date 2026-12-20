@@ -7,14 +7,14 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Data Validation / 数据校验-参数类型"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "How to perform single data validation in the GoFrame framework. It discusses the usage of the Data method to specify the data to be validated and the Rule method to specify validation rules. Examples demonstrate different validation scenarios such as validating data length, data type, and size, and regex validation, including how to apply multiple custom error messages."
-keywords: ["GoFrame", "GoFrame Framework", "Data Validation", "Single Data Validation", "Validation Rules", "Error Messages", "Data Length", "Validation Types", "Regex Validation", "Custom Tips"]
+updated: "2026-12-18"
+description: "Detailed guide to single-value data validation in the GoFrame gvalid component, using the Data method to specify the value to validate and the Rules method to specify validation rules. Includes practical examples covering data length validation (length rule), data type and range validation (integer and between rules with custom error messages via string or map), and regex format validation (regex rule)."
+keywords: ["GoFrame", "GoFrame Framework", "Data Validation", "Single Data Validation", "Validation Rules", "Error Messages", "Data Length", "Validation Types", "Regex Validation", "Custom Messages"]
 ---
 
 # Data Type - Value
 
-We can treat a given variable as a complete parameter for validation, i.e., single data validation. If a variable is a complex type like `Struct/Map`, and we need to validate its internal attributes/key-value pairs, this scenario will be introduced in later chapters. Single data validation must specify the data to be validated through the `Data` method and the validation rules through the `Rule` method. Single data validation is relatively straightforward. Let's look at some examples.
+We can treat a given variable as a single standalone parameter for validation, known as single-value validation. Scenarios where a variable is a complex `Struct/Map` type and we need to validate its internal fields or key-value pairs are covered in subsequent chapters. Single-value validation requires specifying the data to be validated via the `Data` method and the validation rules via the `Rules` method. Single-value validation is straightforward; let's look at a few examples.
 
 ## Validate Data Length With Default Error Messages
 
@@ -42,9 +42,9 @@ func main() {
 }
 ```
 
-After execution, the terminal output:
+After execution, the terminal outputs:
 
-```
+```text
 The value `12345` length must be between 6 and 16
 ```
 
@@ -62,7 +62,7 @@ func main() {
     var (
         ctx      = gctx.New()
         rule     = "integer|between:6,16"
-        messages = "Please enter an integer|The parameter size is incorrect, my friend"
+        messages = "Please enter an integer|The parameter value is out of range, buddy"
         value    = 5.66
     )
 
@@ -72,16 +72,16 @@ func main() {
 }
 ```
 
-After execution, the terminal output:
+After execution, the terminal outputs:
 
-```
+```text
 {
     "integer": "Please enter an integer",
-    "between": "The parameter size is incorrect, my friend",
+    "between": "The parameter value is out of range, buddy",
 }
 ```
 
-As you can see, multiple rules and multiple custom error messages are separated using the `|` character in English. Note that the order of custom error messages corresponds one-to-one with the order of multiple rules. The `messages` parameter supports not only `string` types but also `map[string]string` types, as shown in the following example:
+As shown above, multiple rules and multiple custom error messages are separated by the pipe character `|`. Note that the order of custom error messages corresponds one-to-one with the order of the rules. In addition to `string`, the `messages` parameter also supports `map[string]string`, as shown in the following example:
 
 ```go
 package main
@@ -107,9 +107,9 @@ func main() {
 }
 ```
 
-After execution, the terminal output:
+After execution, the terminal outputs:
 
-```
+```text
 {
     "url": "Please enter a valid URL address",
 }
@@ -142,8 +142,8 @@ func main() {
 }
 ```
 
-After execution, the terminal output:
+After execution, the terminal outputs:
 
-```
+```text
 The value `abcde6` must be in regex of: \d{6,}|\D{6,}
 ```

@@ -7,29 +7,29 @@ version: "2.10.x(Latest)"
 section: "Quick Start"
 category: "Quick Start"
 published: "2024-11-24"
-updated: "2024-11-26"
-description: "Resolving the hardcoding problem of parameter names through data structuring, this introduces how to define request objects to receive client parameters, achieving parameter mapping and validation through the GoFrame framework to improve code maintainability. Additionally, the example program demonstrates methods to avoid redundant validation logic and explores more concise solutions."
-keywords: ["GoFrame", "GoFrame Framework", "Request Data Structure", "Structured Request", "Parameter Mapping", "Data Validation", "Web Server", "Request Object", "Hardcoding Parameter Names", "API Optimization"]
+updated: "2026-12-18"
+description: "Resolve the issue of hardcoded parameter names by introducing structured request objects. Learn how to define request structs to receive client parameters and leverage the GoFrame framework for automatic parameter mapping and validation to improve code maintainability, while examining how to eliminate repetitive parsing and validation boilerplate."
+keywords: ["GoFrame", "GoFrame framework", "request data structure", "structured request", "parameter mapping", "data validation", "Web Server", "request object", "hardcoded parameter names", "API optimization"]
 ---
 
 # Parameters Structure
 
-In this chapter, we'll improve upon our previous example by introducing structured data handling to eliminate hardcoded parameter names.
+In this example, we solve the problem of **hardcoded parameter names** from the previous chapter by using structured request objects.
 
-## Request Structure
+## Request Object
 
-Let's define a structure to handle client parameters:
-```go 
+Let's define a request struct to receive client-submitted parameters:
+```go
 type HelloReq struct {
-    Name string // User's name
-    Age  int    // User's age
+    Name string // Name
+    Age  int    // Age
 }
 ```
-This approach allows us to document our parameters and specify their types explicitly, eliminating the need for hardcoded parameter names.
+Great! Now we can document each parameter with comments, define explicit parameter types, and eliminate hardcoded parameter names.
 
-## Implementation
+## Example Code
 
-Here's our updated web server implementation:
+Let's update our previous `Web Server` program as follows:
 ```go title="main.go"
 package main
 
@@ -39,8 +39,8 @@ import (
 )
 
 type HelloReq struct {
-    Name string // User's name
-    Age  int    // User's age
+    Name string // Name
+    Age  int    // Age
 }
 
 func main() {
@@ -69,26 +69,27 @@ func main() {
     s.Run()
 }
 ```
+In this example:
+- We use the `r.Parse` method to map request parameters onto the request struct, allowing us to access parameters through strongly typed struct fields. `r.Parse` automatically parses client-submitted parameters and assigns them to the target object using built-in name-mapping rules, which are covered in detail in the type conversion component of the development manual.
+- At the same time, we added validation logic to ensure that `Name` is not empty and `Age` has a valid positive value.
 
-Key improvements in this version:
-- We use `r.Parse` to automatically map request parameters to our struct. This method handles the parameter parsing and assignment based on predefined mapping rules (which we'll cover in detail in the type conversion documentation).
-- We've added input validation to ensure both `Name` and `Age` parameters contain valid values.
+## Execution Result
 
-## Testing the API
-
-When we visit http://127.0.0.1:8000/?name=john&age=18, we get the expected response:
+After starting the server, visiting http://127.0.0.1:8000/?name=john&age=18 produces the expected output:
 
 ![img.png](https://goframe.org/en/assets/images/img-0c2fc34c17e9ca5ab24ca490b332cc85.png)
 
-Let's test the validation by making a request without parameters to http://127.0.0.1:8000/:
+When we send an invalid request without parameters to http://127.0.0.1:8000/, the parameters are validated as expected and the page displays the validation error:
 
 ![img_2.png](https://goframe.org/en/assets/images/img_2-d1bceea3752c3a5f31dab695c6bc36ec.png)
 
-## Room for Improvement
+## Learning Summary
 
-While we've made progress by using structured data, there are still several areas we can enhance:
-- The `r.Parse` operation is boilerplate code that should be separated from our business logic
-- Having to call `r.Parse` in every API handler becomes repetitive
-- The manual validation using multiple `if` statements can become unwieldy as the number of parameters grows
+In this chapter, we learned how to avoid hardcoded parameter names by using a structured request object, which also makes it easy to maintain parameter names, descriptions, and type definitions. At the same time, we added essential validation logic to ensure parameter integrity.
 
-Can we make this code more elegant and maintainable? Absolutely! In the next chapter, we'll explore a more streamlined approach to handle these concerns.
+However, there is still room for improvement in this example:
+- `r.Parse` is non-business boilerplate that ideally should be separated from business logic.
+- When a project has many API endpoints, repeating `r.Parse` in every handler becomes redundant.
+- For data validation, writing large numbers of manual `if` checks becomes cumbersome as the number of endpoint parameters grows.
+
+Is there a better way to simplify and solve these problems? The answer is yes—we will address them in the next chapter.

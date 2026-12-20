@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Data Validation"
 published: "2024-11-24"
-updated: "2024-11-25"
-description: "Data validation rules and their applications in the GoFrame framework. The GoFrame framework comes with multiple commonly used validation rules, assisting developers in parameter validation and struct validation when processing data. The article provides a detailed explanation of how to use various validation rules in different scenarios, including required parameters, date formats, numeric ranges, enumeration validation, etc., offering developers a flexible validation mechanism."
-keywords: ["GoFrame", "data validation", "validation rules", "GoFrame framework", "validation logic", "format", "parameter validation", "built-in rules", "joint validation", "intelligent matching"]
+updated: "2026-12-18"
+description: "Comprehensive reference for all 67 built-in validation rules in the GoFrame gvalid component, covering modifier rules (ci, bail, foreach) and functional rules (required* series, date/time, container and string length, numeric ranges, enums, network addresses, character classes, field comparisons, and regex) with runnable examples and verified outputs."
+keywords: ["GoFrame", "GoFrame framework", "data validation", "validation rules", "built-in rules", "parameter validation", "struct validation", "joint validation", "modifier rules", "functional rules", "date validation", "length validation", "enums validation", "character validation", "regex validation", "gvalid"]
 ---
 
 # Data Validation - Rules
@@ -373,7 +373,7 @@ Functional rules implement specific validation logic, with the framework providi
 ### `date`
 
 - Format: `date`
-- Description: Parameter is in common date format, supporting separators `-` or `/` or `.`, and also supports 8-digit date without separators, formats like: `2006-01-02`, `2006/01/02`, `2006.01.02`, `20060102`
+- Description: Common date format supporting `-`, `/`, and `.` separators as well as 8-digit dates without separators, such as `2006-01-02`, `2006/01/02`, `2006.01.02`, and `20060102`. Underlying validation uses `gtime.StrToTimeFormat` to strictly validate both format separators and calendar date validity (for example, `2026-13-33` or non-leap-year `2026-02-29` fail validation). Also natively supports `time.Time`, `*time.Time`, `gtime.Time`, and `*gtime.Time` time objects (non-zero time passes; zero time with `IsZero() == true` fails).
 - Example:
 
     ```go
@@ -410,7 +410,7 @@ Functional rules implement specific validation logic, with the framework providi
 ### `datetime`
 
 - Format: `datetime`
-- Description: Parameter is in common date-time format; only `-` is supported as a separator between dates, formats like: `2006-01-02 12:00:00`
+- Description: Common datetime format using `-` as the date separator (`Y-m-d H:i:s`, e.g., `2006-01-02 12:00:00`), strictly validating both format and calendar date/time validity via `gtime.StrToTimeFormat`. Also natively supports `time.Time`, `*time.Time`, `gtime.Time`, and `*gtime.Time` time objects (non-zero time passes).
 - Example:
 
     ```go
@@ -445,7 +445,7 @@ Functional rules implement specific validation logic, with the framework providi
 ### `date-format`
 
 - Format: `date-format:format`
-- Description: Checks whether the date is in the specified date/time format, with the `format` parameter in `gtime` date format (can include date and time), format description refer to section: [Time](https://goframe.org/docs/components/os-gtime)
+- Description: Checks whether the value matches the specified `gtime` date/time format (can include date and time). Underlying validation uses `gtime.StrToTimeFormat` to strictly check format placeholders and calendar date validity; see [Time](https://goframe.org/docs/components/os-gtime) for format specifiers. Also natively supports `time.Time`, `*time.Time`, `gtime.Time`, and `*gtime.Time` time objects (non-zero time passes). In custom error or `i18n` messages, use the `{pattern}` placeholder to reference the format argument (the legacy `{format}` placeholder is no longer used).
 - Example: `date-format:Y-m-d H:i:s`
 
     ```go
@@ -631,9 +631,10 @@ Functional rules implement specific validation logic, with the framework providi
 ### `enums`
 
 - Format: `enums`
-- Description: Validates whether the submitted parameter is within the enum values of the field type. This rule needs to be used in conjunction with the `gf gen enums` command, for more details refer to: [Enums Maintenance](https://goframe.org/docs/cli/gen-enums)
+- Description: Validates whether the submitted value is within the enum values of its field type. The enum type must be a **package-level named type** (having a non-empty `PkgPath()`), and you must run `gf gen enums` to generate enum metadata registered with `gtag`; see [Enums Maintenance](https://goframe.org/docs/cli/gen-enums). In addition to value fields (`Status`), pointer fields (`*Status`) and slice fields (`[]Status`, combined with `foreach|enums` to validate each element) are also supported.
 
     ```go
+    // In real projects, Status must be a package-level named type with enum metadata generated via `gf gen enums`.
     func ExampleRule_Enums() {
         type Status string
         const (
@@ -641,9 +642,10 @@ Functional rules implement specific validation logic, with the framework providi
             StatusOffline Status = "Offline"
         )
         type BizReq struct {
-            Id     int    `v:"required"`
-            Name   string `v:"required"`
-            Status Status `v:"enums"`
+            Id     int      `v:"required"`
+            Name   string   `v:"required"`
+            Status Status   `v:"enums"`
+            List   []Status `v:"foreach|enums"`
         }
 
         var (
@@ -652,6 +654,7 @@ Functional rules implement specific validation logic, with the framework providi
                 Id:     1,
                 Name:   "john",
                 Status: Status("Pending"),
+                List:   []Status{StatusRunning, StatusOffline},
             }
         )
         if err := g.Validator().Data(req).Run(ctx); err != nil {
@@ -699,7 +702,7 @@ Functional rules implement specific validation logic, with the framework providi
 ### `phone`
 
 - Format: `phone`
-- Description: Mobile phone number format for China.
+- Description: Mobile phone number format for China mainland, supporting major carriers, `16x`/`19x`, and virtual operator prefixes (`170`, `171`, `173`).
 
     ```go
     func Example_Rule_Phone() {
@@ -714,8 +717,8 @@ Functional rules implement specific validation logic, with the framework providi
             ctx = context.Background()
             req = BizReq{
                 PhoneNumber1: "13578912345",
-                PhoneNumber2: "11578912345", // error 11x not exist
-                PhoneNumber3: "11178912345", // error 171 not exit
+                PhoneNumber2: "17178912345",
+                PhoneNumber3: "11578912345", // error 11x not exist
                 PhoneNumber4: "1357891234",  // error len must be 11
             }
         )
@@ -724,16 +727,15 @@ Functional rules implement specific validation logic, with the framework providi
         }
 
         // Output:
-        // The PhoneNumber2 value `11578912345` is not a valid phone number
-        // The PhoneNumber3 value `11178912345` is not a valid phone number
+        // The PhoneNumber3 value `11578912345` is not a valid phone number
         // The PhoneNumber4 value `1357891234` is not a valid phone number
     }
     ```
 
 ### `phone-loose`
 
-- Format: `phone`
-- Description: Loose phone number verification, as long as it starts with `13, 14, 15, 16, 17, 18, 19` and is an 11-digit number, verification will pass. This can be used in less strict business scenarios.
+- Format: `phone-loose`
+- Description: Loose phone number verification: any 11-digit number starting with `13`, `14`, `15`, `16`, `17`, `18`, or `19` passes validation. Useful for less strict business scenarios.
 
     ```go
     func Example_Rule_PhoneLoose() {
@@ -758,8 +760,8 @@ Functional rules implement specific validation logic, with the framework providi
         }
 
         // Output:
-        // The PhoneNumber2 value `11578912345` is invalid
-        // The PhoneNumber4 value `1357891234` is invalid
+        // The PhoneNumber2 value `11578912345` is not a valid phone number
+        // The PhoneNumber4 value `1357891234` is not a valid phone number
     }
     ```
 
@@ -886,16 +888,16 @@ Functional rules implement specific validation logic, with the framework providi
         }
 
         // Output:
-        // The Password2 value `gofra` is not a valid password format
-        // The Password3 value `Goframe` is not a valid password format
-        // The Password4 value `goframe123` is not a valid password format
+        // The Password2 value `gofra` is not a valid password2 format
+        // The Password3 value `Goframe` is not a valid password2 format
+        // The Password4 value `goframe123` is not a valid password2 format
     }
     ```
 
 ### `password3`
 
 - Format: `password3`
-- Description: Strong strength password (**on the basis of general password rule, it must contain uppercase and lowercase letters, numbers, and special characters**).
+- Description: Strong password (**on the basis of the general password rule, it must contain uppercase and lowercase letters, numbers, and special characters**).
 
     ```go
     func Example_Rule_Password3() {
@@ -918,8 +920,8 @@ Functional rules implement specific validation logic, with the framework providi
         }
 
         // Output:
-        // The Password2 value `gofra` is not a valid password format
-        // The Password3 value `Goframe123` is not a valid password format
+        // The Password2 value `gofra` is not a valid password3 format
+        // The Password3 value `Goframe123` is not a valid password3 format
     }
     ```
 
@@ -956,8 +958,8 @@ Functional rules implement specific validation logic, with the framework providi
 
 ### `resident-id`
 
-- Format: resident-id
-- Description: Resident ID card number.
+- Format: `resident-id`
+- Description: 18-digit China mainland resident ID card number validation (strictly verifies length of 18, region/birth date format, and the 18th check-digit algorithm; legacy 15-digit IDs are not supported).
 
     ```go
     func Example_Rule_ResidentId() {
@@ -1188,8 +1190,8 @@ Functional rules implement specific validation logic, with the framework providi
 ### `domain`
 
 - Format: `domain`
-- Description: Domain
-- Example: Domain rule. `xxx.yyy` (must start with a letter).
+- Description: Domain format validation (regex `^([0-9a-zA-Z][0-9a-zA-Z\-]{0,62}\.)+([a-zA-Z]{0,62})$`). Domain labels may start with a letter or digit (e.g., `163.com` is valid), while the top-level domain suffix must consist of letters only (so `1a.2b` fails because the suffix `2b` contains a digit).
+- Example:
 
     ```go
     func Example_Rule_Domain() {
@@ -1198,15 +1200,17 @@ Functional rules implement specific validation logic, with the framework providi
             Domain2 string `v:"domain"`
             Domain3 string `v:"domain"`
             Domain4 string `v:"domain"`
+            Domain5 string `v:"domain"`
         }
 
         var (
             ctx = context.Background()
             req = BizReq{
                 Domain1: "goframe.org",
-                Domain2: "a.b",
-                Domain3: "goframe#org",
-                Domain4: "1a.2b",
+                Domain2: "163.com",
+                Domain3: "a.b",
+                Domain4: "goframe#org",
+                Domain5: "1a.2b",
             }
         )
         if err := g.Validator().Data(req).Run(ctx); err != nil {
@@ -1214,56 +1218,63 @@ Functional rules implement specific validation logic, with the framework providi
         }
 
         // Output:
-        // The Domain3 value `goframe#org` is not a valid domain format
-        // The Domain4 value `1a.2b` is not a valid domain format
+        // The Domain4 value `goframe#org` is not a valid domain format
+        // The Domain5 value `1a.2b` is not a valid domain format
     }
     ```
 
 ### `size`
 
 - Format: `size:size`
-- Description: The parameter **length** is `size` (length parameter is integer), note that `Unicode` is used for length calculation at the underlying layer, thus a Chinese character takes up `1` length unit.
+- Description: The parameter **length** must equal `size` (integer). Length is measured as follows:
+  - For `Slice`, `Array` (except `[]byte`/`[N]uint8`), and `Map` types (including pointers to them), length is the **number of container elements** (`Len()`), consistent with `required`;
+  - For strings, `[]byte`/`[N]uint8`, and other scalar types, length is the number of `Unicode` characters (runes) in its string form, so one Chinese character and one letter each have length `1`.
 
     ```go
     func Example_Rule_Size() {
         type BizReq struct {
-            Size1 string `v:"size:10"`
-            Size2 string `v:"size:5"`
+            Size1 string   `v:"size:10"`
+            Size2 string   `v:"size:5"`
+            Tags  []string `v:"size:3"`
         }
 
         var (
             ctx = context.Background()
             req = BizReq{
-                Size1: "goframe欢迎你",
+                Size1: "goframe欢迎你", // 7 ASCII letters + 3 Chinese characters = 10 runes
                 Size2: "goframe",
+                Tags:  []string{"go", "gf"},
             }
         )
         if err := g.Validator().Data(req).Run(ctx); err != nil {
-            fmt.Print(err)
+            fmt.Print(gstr.Join(err.Strings(), "\n"))
         }
 
         // Output:
         // The Size2 value `goframe` length must be 5
+        // The Tags value `["go","gf"]` length must be 3
     }
     ```
 
 ### `length`
 
 - Format: `length:min,max`
-- Description: The parameter **length** is between `min` and `max` (length parameter is integer), note that `Unicode` is used for length calculation at the underlying layer, thus a Chinese character takes up `1` length unit.
+- Description: The parameter **length** must be between `min` and `max` (integers). For `Slice`, `Array` (except `[]byte`/`[N]uint8`), and `Map` types (including pointers), length is the **number of container elements**; for strings, `[]byte`/`[N]uint8`, and other types, length is the `Unicode` rune count (one Chinese character counts as `1`).
 
     ```go
     func Example_Rule_Length() {
         type BizReq struct {
             Length1 string `v:"length:5,10"`
             Length2 string `v:"length:10,15"`
+            Ids     []int  `v:"length:1,3"`
         }
 
         var (
             ctx = context.Background()
             req = BizReq{
-                Length1: "goframe欢迎你",
+                Length1: "goframe欢迎你", // 10 Unicode runes
                 Length2: "goframe",
+                Ids:     []int{1, 2, 3},
             }
         )
         if err := g.Validator().Data(req).Run(ctx); err != nil {
@@ -1278,20 +1289,22 @@ Functional rules implement specific validation logic, with the framework providi
 ### `min-length`
 
 - Format: `min-length:min`
-- Description: The parameter **length** minimum is `min` (length parameter is integer), note that `Unicode` is used for length calculation at the underlying layer, thus a Chinese character takes up `1` length unit.
+- Description: The parameter **length** must be at least `min` (integer). For `Slice`, `Array` (except `[]byte`/`[N]uint8`), and `Map` types (including pointers), length is the **number of container elements**; for strings, `[]byte`/`[N]uint8`, and other types, length is the `Unicode` rune count (one Chinese character counts as `1`).
 
     ```go
     func Example_Rule_MinLength() {
         type BizReq struct {
-            MinLength1 string `v:"min-length:10"`
-            MinLength2 string `v:"min-length:8"`
+            MinLength1 string   `v:"min-length:10"`
+            MinLength2 string   `v:"min-length:8"`
+            Tags       []string `v:"min-length:2"`
         }
 
         var (
             ctx = context.Background()
             req = BizReq{
-                MinLength1: "goframe欢迎你",
+                MinLength1: "goframe欢迎你", // 10 Unicode runes
                 MinLength2: "goframe",
+                Tags:       []string{"go", "gf"},
             }
         )
         if err := g.Validator().Data(req).Run(ctx); err != nil {
@@ -1306,20 +1319,22 @@ Functional rules implement specific validation logic, with the framework providi
 ### `max-length`
 
 - Format: `max-length:max`
-- Description: The parameter **length** maximum is `max` (length parameter is integer), note that `Unicode` is used for length calculation at the underlying layer, thus a Chinese character takes up `1` length unit.
+- Description: The parameter **length** must be at most `max` (integer). For `Slice`, `Array` (except `[]byte`/`[N]uint8`), and `Map` types (including pointers), length is the **number of container elements**; for strings, `[]byte`/`[N]uint8`, and other types, length is the `Unicode` rune count (one Chinese character counts as `1`).
 
     ```go
     func Example_Rule_MaxLength() {
         type BizReq struct {
-            MaxLength1 string `v:"max-length:10"`
-            MaxLength2 string `v:"max-length:5"`
+            MaxLength1 string         `v:"max-length:10"`
+            MaxLength2 string         `v:"max-length:5"`
+            Meta       map[string]int `v:"max-length:3"`
         }
 
         var (
             ctx = context.Background()
             req = BizReq{
-                MaxLength1: "goframe欢迎你",
+                MaxLength1: "goframe欢迎你", // 10 Unicode runes
                 MaxLength2: "goframe",
+                Meta:       map[string]int{"a": 1, "b": 2},
             }
         )
         if err := g.Validator().Data(req).Run(ctx); err != nil {
@@ -1445,8 +1460,8 @@ Functional rules implement specific validation logic, with the framework providi
         var (
             ctx = context.Background()
             req = BizReq{
-                JSON1: "{\"name\":\"goframe\",\"author\":\"郭强\"}",
-                JSON2: "{\"name\":\"goframe\",\"author\":\"郭强\",\"test\"}",
+                JSON1: "{\"name\":\"goframe\",\"author\":\"Guo Qiang\"}",
+                JSON2: "{\"name\":\"goframe\",\"author\":\"Guo Qiang\",\"test\"}",
             }
         )
         if err := g.Validator().Data(req).Run(ctx); err != nil {
@@ -1454,7 +1469,7 @@ Functional rules implement specific validation logic, with the framework providi
         }
 
         // Output:
-        // The JSON2 value `{"name":"goframe","author":"郭强","test"}` is not a valid JSON string
+        // The JSON2 value `{"name":"goframe","author":"Guo Qiang","test"}` is not a valid JSON string
     }
     ```
 
@@ -1515,7 +1530,7 @@ Functional rules implement specific validation logic, with the framework providi
         }
 
         // Output:
-        // The Str value `goframe` is invalid
+        // The Str value `goframe` is not of valid float type
     }
     ```
 
@@ -1582,7 +1597,7 @@ Functional rules implement specific validation logic, with the framework providi
         }
 
         // Output:
-        // The Password value `goframe.org` must be the same as field Password2
+        // The Password value `goframe.org` must be the same as field Password2 value `goframe.net`
     }
     ```
 
@@ -1590,7 +1605,7 @@ Functional rules implement specific validation logic, with the framework providi
 
 - Format: `different:field`
 - Description: Parameter value cannot be the same as the field parameter value.
-- Example: Backup email `OtherMailAddr` and email address `MailAddr` must be different.
+- Example: Backup email `ConfirmMailAddr` and email address `MailAddr` must be different.
 
     ```go
     func Example_Rule_Different() {
@@ -1612,7 +1627,7 @@ Functional rules implement specific validation logic, with the framework providi
         }
 
         // Output:
-        // The ConfirmMailAddr value `gf@goframe.org` must be different from field MailAddr
+        // The ConfirmMailAddr value `gf@goframe.org` must be different from field MailAddr value `gf@goframe.org`
     }
     ```
 
@@ -1679,7 +1694,7 @@ Functional rules implement specific validation logic, with the framework providi
 ### `gt`
 
 - Format: `gt:field`
-- Description: Parameter value must be greater than the value corresponding to the given field.
+- Description: Parameter value must be greater than the value corresponding to the given field (compared as `float64` numbers, supporting both integer and float values).
 - Version: Framework version `>=v2.2.0`
 
     ```go
@@ -1709,7 +1724,7 @@ Functional rules implement specific validation logic, with the framework providi
 ### `gte`
 
 - Format: `gte:field`
-- Description: Parameter value must be greater than or equal to the value corresponding to the given field.
+- Description: Parameter value must be greater than or equal to the value corresponding to the given field (compared as `float64` numbers, supporting both integer and float values).
 - Version: Framework version `>=v2.2.0`
 
     ```go
@@ -1739,7 +1754,7 @@ Functional rules implement specific validation logic, with the framework providi
 ### `lt`
 
 - Format: `lt:field`
-- Description: Parameter value must be less than the value corresponding to the given field.
+- Description: Parameter value must be less than the value corresponding to the given field (compared as `float64` numbers, supporting both integer and float values).
 - Version: Framework version `>=v2.2.0`
 
     ```go
@@ -1769,7 +1784,7 @@ Functional rules implement specific validation logic, with the framework providi
 ### `lte`
 
 - Format: `lte:field`
-- Description: Parameter value must be less than or equal to the value corresponding to the given field.
+- Description: Parameter value must be less than or equal to the value corresponding to the given field (compared as `float64` numbers, supporting both integer and float values).
 - Version: Framework version `>=v2.2.0`
 
     ```go
@@ -1853,6 +1868,180 @@ Functional rules implement specific validation logic, with the framework providi
 
         // Output:
         // The InvalidIndex value `1` must not be in range: -1,0,1
+    }
+    ```
+
+### `alpha`
+
+- Format: `alpha`
+- Description: Parameter value must contain only alphabetic characters (`a-z`, `A-Z`).
+- Version: Framework version `>=v2.9.8`
+- Example:
+
+    ```go
+    func Example_Rule_Alpha() {
+        type BizReq struct {
+            Alpha1 string `v:"alpha"`
+            Alpha2 string `v:"alpha"`
+        }
+        var (
+            ctx = context.Background()
+            req = BizReq{
+                Alpha1: "abcABC",
+                Alpha2: "abc123",
+            }
+        )
+        if err := g.Validator().Data(req).Run(ctx); err != nil {
+            fmt.Println(err)
+        }
+
+        // Output:
+        // The Alpha2 value `abc123` must contain only alphabetic characters
+    }
+    ```
+
+### `alpha-dash`
+
+- Format: `alpha-dash`
+- Description: Parameter value must contain only alpha-numeric characters, hyphens, and underscores (`a-z`, `A-Z`, `0-9`, `_`, `-`).
+- Version: Framework version `>=v2.9.8`
+- Example:
+
+    ```go
+    func Example_Rule_AlphaDash() {
+        type BizReq struct {
+            Value1 string `v:"alpha-dash"`
+            Value2 string `v:"alpha-dash"`
+        }
+        var (
+            ctx = context.Background()
+            req = BizReq{
+                Value1: "abc-123_DEF",
+                Value2: "abc@123",
+            }
+        )
+        if err := g.Validator().Data(req).Run(ctx); err != nil {
+            fmt.Println(err)
+        }
+
+        // Output:
+        // The Value2 value `abc@123` must contain only alpha-numeric characters, hyphens, and underscores
+    }
+    ```
+
+### `alpha-num`
+
+- Format: `alpha-num`
+- Description: Parameter value must contain only alpha-numeric characters (`a-z`, `A-Z`, `0-9`).
+- Version: Framework version `>=v2.9.8`
+- Example:
+
+    ```go
+    func Example_Rule_AlphaNum() {
+        type BizReq struct {
+            Value1 string `v:"alpha-num"`
+            Value2 string `v:"alpha-num"`
+        }
+        var (
+            ctx = context.Background()
+            req = BizReq{
+                Value1: "abc123",
+                Value2: "abc-123",
+            }
+        )
+        if err := g.Validator().Data(req).Run(ctx); err != nil {
+            fmt.Println(err)
+        }
+
+        // Output:
+        // The Value2 value `abc-123` must contain only alpha-numeric characters
+    }
+    ```
+
+### `lowercase`
+
+- Format: `lowercase`
+- Description: Parameter value must contain only lowercase alphabetic characters (`a-z`).
+- Version: Framework version `>=v2.9.8`
+- Example:
+
+    ```go
+    func Example_Rule_Lowercase() {
+        type BizReq struct {
+            Value1 string `v:"lowercase"`
+            Value2 string `v:"lowercase"`
+        }
+        var (
+            ctx = context.Background()
+            req = BizReq{
+                Value1: "abc",
+                Value2: "Abc",
+            }
+        )
+        if err := g.Validator().Data(req).Run(ctx); err != nil {
+            fmt.Println(err)
+        }
+
+        // Output:
+        // The Value2 value `Abc` must be lowercase
+    }
+    ```
+
+### `uppercase`
+
+- Format: `uppercase`
+- Description: Parameter value must contain only uppercase alphabetic characters (`A-Z`).
+- Version: Framework version `>=v2.9.8`
+- Example:
+
+    ```go
+    func Example_Rule_Uppercase() {
+        type BizReq struct {
+            Value1 string `v:"uppercase"`
+            Value2 string `v:"uppercase"`
+        }
+        var (
+            ctx = context.Background()
+            req = BizReq{
+                Value1: "ABC",
+                Value2: "Abc",
+            }
+        )
+        if err := g.Validator().Data(req).Run(ctx); err != nil {
+            fmt.Println(err)
+        }
+
+        // Output:
+        // The Value2 value `Abc` must be uppercase
+    }
+    ```
+
+### `numeric`
+
+- Format: `numeric`
+- Description: Parameter value must be a numeric string containing only digits (`0-9`).
+- Version: Framework version `>=v2.9.8`
+- Example:
+
+    ```go
+    func Example_Rule_Numeric() {
+        type BizReq struct {
+            Value1 string `v:"numeric"`
+            Value2 string `v:"numeric"`
+        }
+        var (
+            ctx = context.Background()
+            req = BizReq{
+                Value1: "123456",
+                Value2: "12.34",
+            }
+        )
+        if err := g.Validator().Data(req).Run(ctx); err != nil {
+            fmt.Println(err)
+        }
+
+        // Output:
+        // The Value2 value `12.34` must be numeric
     }
     ```
 

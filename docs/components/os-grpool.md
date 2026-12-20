@@ -7,40 +7,40 @@ version: "2.10.x(Latest)"
 section: "Components"
 category: "Components / OS & System"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "A lightweight coroutine management tool in Go, grpool, discussing its performance advantages and resource reuse under high concurrency. Through pooling technology, it manages a large number of goroutines to reduce memory usage and optimize global scheduling, suitable for scenarios requiring asynchronous tasks and high memory usage."
-keywords: ["GoFrame", "GoFrame Framework", "goroutine", "coroutine pool", "high concurrency", "grpool", "task queue", "resource management", "asynchronous execution", "memory optimization"]
+updated: "2026-12-18"
+description: "Detailed guide to GoFrame's os/grpool lightweight goroutine pool package for reusing goroutines, reducing memory footprint under high concurrency, and protecting global scheduling. Covers Pool, Job, and Worker concepts, Add and AddWithRecover panic recovery, v2.10.3 dynamic capacity scaling (NewWithOption/PoolOption/LimitChangerFunc/SetCap), pool pause/resume and job queue clearing (Pause/IsPaused/Resume/ClearJobs), and compilable examples."
+keywords: ["GoFrame", "GoFrame Framework", "grpool", "os/grpool", "goroutine", "goroutine pool", "high concurrency", "NewWithOption", "PoolOption", "SetCap", "LimitChanger", "ClearJobs", "Pause", "Resume", "IsPaused", "AddWithRecover", "RecoverFunc", "memory optimization"]
 ---
 
 # Goroutine
 
-## Introduction
+## Basic Introduction
 
-While `goroutine` in Go is relatively lightweight compared to system threads (with an initial stack size of only `2KB` and supports dynamic expansion), threads started using languages such as `Java` or `C++` are generally kernel-mode threads occupying about `4MB` of memory. Assuming our server CPU has `4GB` of memory, it's clear that the total number of concurrent kernel-mode threads is limited to about `1024`. In contrast, the number of goroutines in Go can reach `4*1024*1024/2=2 million`. This illustrates why Go naturally supports high concurrency.
+Compared to OS kernel threads, Go's `goroutine` is extremely lightweight (starting with a `2KB` stack that grows dynamically), whereas kernel threads in languages like `Java` or `C++` typically occupy several `MB` of memory each. On a `4GB` server, kernel thread concurrency is typically bounded to the thousands, whereas Go can theoretically sustain millions of goroutines—the foundation of Go's high-concurrency model.
 
 ## Pain Points
 
-### Resource Consumption of Coroutine Execution
+### High Overhead of Frequent Goroutine Creation & Destruction
 
-However, under high concurrency, the frequent creation and destruction of `goroutine` can be a performance bottleneck and create pressure on `GC`. Reusing `goroutine` to reduce the overhead of creation/destruction is the purpose of `grpool`, which pools `goroutine`. For example, for `1 million` tasks, creating and destroying `1 million` `goroutine` is required, but with `grpool`, only a few ten thousand `goroutine` might be needed to execute all tasks effectively.
+Under heavy concurrency, repeatedly creating and destroying huge numbers of goroutines still imposes notable runtime and `GC` overhead. `grpool` pools and reuses goroutines to reduce allocation and teardown pressure. For example, executing `1 million` tasks with raw `go` spawns and destroys `1 million` goroutines, whereas `grpool` can reuse a much smaller worker pool to finish all tasks.
 
-Tests show that goroutine pooling offers little improvement in execution efficiency for business logic (reducing execution time/CPU usage). It might even be slower than native goroutine execution because the scheduling of pooled goroutines is not as efficient as the underlying Go scheduler. However, due to the reuse design, memory usage decreases significantly with pooling.
+Benchmarks show that goroutine pooling rarely makes raw execution latency faster than native goroutines (since pool scheduling runs atop the Go runtime scheduler), but through worker reuse it **significantly reduces peak memory consumption** under massive task bursts.
 
-### Large Number of Coroutines Affect Global Scheduling
+### Goroutine Explosions Affecting Global Scheduling
 
-Some business modules need to dynamically create coroutines to execute tasks, such as asynchronous collection tasks and metric calculation tasks. These tasks are not the core logic of the service but can lead to an explosion in coroutines in extreme cases, affecting the global scheduling of the Go engine and causing significant service execution delays.
+Non-core asynchronous modules (such as periodic data collectors or metric calculators) often launch goroutines dynamically. If network latency slows down earlier jobs while new batches keep arriving, an unbounded flood of goroutines can degrade the Go runtime's global **goroutine scheduling** and delay core request latency.
 
-For example, an asynchronous collection task might execute every `5` seconds, creating `100` coroutines each time to collect data from different targets. If network delays occur, tasks from previous executions might not finish before new coroutines are created, potentially causing an explosion in coroutines and affecting global service execution. In such scenarios, pooling techniques can be used to execute tasks quantitatively. After a certain number of tasks accumulate, subsequent tasks should block. For example, if the maximum number of tasks in a pool is set to `10,000`, execution blocks when this limit is exceeded, but it does not delay global service execution.
+For instance, an asynchronous collector running every `5` seconds and spawning `100` goroutines each cycle can quickly snowball when downstream endpoints stall. Using `grpool` with a bounded worker limit keeps concurrency controlled—excess tasks wait cleanly in the pool's queue rather than overwhelming global scheduling.
 
-## Concept Introduction
+## Core Concepts
 
 ### `Pool`
 
-Goroutine pool used to manage several reusable `goroutine` resources.
+A goroutine pool that manages reusable worker goroutines alongside a pending job queue.
 
 ### `Job`
 
-Tasks waiting for execution added to the pool's task queue. A `Job` is a method of type `Func` and can only be obtained and executed by one `Worker`. `Func` is defined as:
+A unit of work pushed to the pool's queue waiting for execution, represented as type `Func`. Each `Job` is picked up and executed by exactly one `Worker`:
 
 ```go
 type Func func(ctx context.Context)
@@ -48,7 +48,7 @@ type Func func(ctx context.Context)
 
 ### `Worker`
 
-A `goroutine` in the pool involved in task execution. A `Worker` can execute several `Job`s until there are no more `Job`s waiting in the queue.
+A goroutine in the pool that pulls and executes `Job`s continuously until the queue is empty or the pool scales down, pauses, or closes.
 
 ## Usage Introduction
 
@@ -58,200 +58,160 @@ A `goroutine` in the pool involved in task execution. A `Worker` can execute sev
 import "github.com/gogf/gf/v2/os/grpool"
 ```
 
-**Scenarios:**
+**Scenarios:** Managing large volumes of asynchronous jobs, reusing goroutines to cut memory usage, bounding concurrent workers, and supporting runtime capacity scaling or pause/resume control.
 
-Managing a large number of asynchronous tasks, reusing asynchronous coroutines, and reducing memory usage.
+**API Documentation:**
 
-**Interface Documentation:**
+[https://pkg.go.dev/github.com/gogf/gf/v2/os/grpool](https://pkg.go.dev/github.com/gogf/gf/v2/os/grpool)
 
 ```go
+// Core callback types and option struct
+type Func func(ctx context.Context)
+type LimitChangerFunc func(ctx context.Context, value *atomic.Int64) (changed bool)
+type RecoverFunc func(ctx context.Context, exception error)
+
+type PoolOption struct {
+	Limit        int              // Max worker goroutine limit (<= 0 means unlimited)
+	LimitChanger LimitChangerFunc // Optional callback to dynamically adjust the limit; nil to disable
+}
+
+// Package-level shortcuts (operating on the default unlimited pool)
 func Add(ctx context.Context, f Func) error
 func AddWithRecover(ctx context.Context, userFunc Func, recoverFunc RecoverFunc) error
-func Jobs() int
 func Size() int
+func Jobs() int
+func Pause() bool
+func IsPaused() bool
+func Resume() bool
+
+// Pool constructors & methods
 func New(limit ...int) *Pool
-    func (p *Pool) Add(ctx context.Context, f Func) error
-    func (p *Pool) AddWithRecover(ctx context.Context, userFunc Func, recoverFunc RecoverFunc) error
-    func (p *Pool) Cap() int
-    func (p *Pool) Close()
-    func (p *Pool) IsClosed() bool
-    func (p *Pool) Jobs() int
-    func (p *Pool) Size() int
+func NewWithOption(option ...PoolOption) *Pool
+func (p *Pool) Add(ctx context.Context, f Func) error
+func (p *Pool) AddWithRecover(ctx context.Context, userFunc Func, recoverFunc RecoverFunc) error
+func (p *Pool) Cap() int
+func (p *Pool) SetCap(cap int) int
+func (p *Pool) Size() int
+func (p *Pool) Jobs() int
+func (p *Pool) ClearJobs() (count int)
+func (p *Pool) Pause() bool
+func (p *Pool) IsPaused() bool
+func (p *Pool) Resume() bool
+func (p *Pool) IsClosed() bool
+func (p *Pool) Close()
 ```
 
-Create a `goroutine pool` object using `grpool.New`. The parameter `limit` is optional and used to limit the number of worker `goroutine` in the pool, with no limit by default. Tasks can be continuously added to the pool without restriction, but the number of worker `goroutine` can be limited. Use `Size()` to check the current number of worker `goroutine` and `Jobs()` to check the current number of pending tasks in the pool.
+Create a custom goroutine pool using `grpool.New(limit ...int)` or `grpool.NewWithOption(option ...PoolOption)`. The optional `limit` bounds the maximum number of active worker goroutines (omitted or `<= 0` means unlimited, in which case `Cap()` returns `-1`). Jobs can be enqueued without limit while worker concurrency stays bounded. Call `Size()` for active workers, `Jobs()` for pending queued jobs, and `Cap()` for the current worker limit.
 
-For convenience, the `grpool` package provides a default `goroutine` pool, which does not limit the number of `goroutine`, and tasks can be added directly to the default pool via `grpool.Add`, with task parameters required to be functions/methods of type `func()`.
+For convenience, `grpool` also provides a default unlimited pool accessible via package-level helpers (`grpool.Add`, `grpool.AddWithRecover`, `grpool.Pause`, `grpool.Resume`, etc.). Every task must be of type `grpool.Func` (i.e., `func(ctx context.Context)`).
 
-The most common question about this module is how to pass parameters to tasks within `grpool` from the outside. Please see example 2 for details.
+## Dynamic Capacity & Pool State Control
+
+Since `GoFrame v2.10.3`, `grpool` supports runtime capacity resizing, pool pause/resume, and clearing pending queued jobs. Internally, a lightweight supervisor timer (jittered between `500ms` and `1500ms`) coordinates worker scaling.
+
+### Dynamic Capacity Adjustment: `SetCap` & `NewWithOption`
+
+1. **`(*Pool).SetCap(cap int) int`**:
+   - Changes the pool's maximum worker limit at runtime and returns the previous capacity (`-1` means unlimited; passing `<= 0` sets unlimited `-1`).
+   - **Scaling up**: When capacity increases and jobs are waiting in the queue, the internal `supervisor` detects the change on its next tick and spawns additional workers up to the new limit.
+   - **Scaling down**: When capacity decreases, running workers finish their current job and exit gracefully whenever `Size() > limit`—no running jobs are aborted or lost.
+2. **`NewWithOption(option ...PoolOption)` & `LimitChangerFunc`**:
+   - Creates a pool whose capacity can be adjusted automatically via `PoolOption{Limit, LimitChanger}`.
+   - On each supervisor tick, `LimitChanger(ctx, &limit)` is invoked; update `*atomic.Int64` and return `true` whenever the limit changes (values `<= 0` other than `-1` are normalized to `-1`). Ideal for reacting dynamically to config updates, CPU/memory pressure, or downstream backpressure.
+
+### Pause, Resume & Queue Clearing: `Pause`, `IsPaused`, `Resume`, `ClearJobs`
+
+| Method | Description |
+| --- | --- |
+| `Pause() bool` / `(*Pool).Pause() bool` | Pauses job dispatching; returns `false` if the pool is closed, `true` otherwise. In-flight jobs finish normally while queued jobs wait until `Resume()` is called. New jobs may still be added via `Add` while paused |
+| `IsPaused() bool` / `(*Pool).IsPaused() bool` | Reports whether the pool is currently paused |
+| `Resume() bool` / `(*Pool).Resume() bool` | Resumes job dispatching and restarts the supervisor timer (queued jobs resume on the next `supervisor` tick or upon a new `Add` call); returns `false` if the pool is closed, `true` otherwise |
+| `(*Pool).ClearJobs() int` | Clears all pending jobs waiting in the queue and returns how many were removed (does not interrupt jobs already executing) |
 
 ## Usage Examples
 
-### Using the Default `goroutine` Pool, Restrict `100` `goroutine` to Execute `1000` Tasks
+### Example 1: Limiting `100` Goroutines to Execute `1000` Tasks
 
 ```go
 package main
 
 import (
-     "context"
-     "fmt"
-     "github.com/gogf/gf/v2/os/gctx"
-     "github.com/gogf/gf/v2/os/grpool"
-     "github.com/gogf/gf/v2/os/gtimer"
-     "time"
+	"context"
+	"fmt"
+	"time"
+
+	"github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/os/grpool"
+	"github.com/gogf/gf/v2/os/gtimer"
 )
 
 var (
-    ctx = gctx.New()
+	ctx = gctx.New()
 )
 
 func job(ctx context.Context) {
-     time.Sleep(1 * time.Second)
+	time.Sleep(time.Second)
 }
 
 func main() {
-     pool := grpool.New(100)
-     for i := 0; i < 1000; i++ {
-         pool.Add(ctx, job)
-     }
-     fmt.Println("worker:", pool.Size())
-     fmt.Println(" jobs:", pool.Jobs())
-     gtimer.SetInterval(ctx, time.Second, func(ctx context.Context) {
-         fmt.Println("worker:", pool.Size())
-         fmt.Println(" jobs:", pool.Jobs())
-         fmt.Println()
-     })
+	pool := grpool.New(100)
+	for i := 0; i < 1000; i++ {
+		_ = pool.Add(ctx, job)
+	}
+	fmt.Println("worker:", pool.Size())
+	fmt.Println(" jobs:", pool.Jobs())
+	gtimer.SetInterval(ctx, time.Second, func(ctx context.Context) {
+		fmt.Println("worker:", pool.Size())
+		fmt.Println(" jobs:", pool.Jobs())
+		fmt.Println()
+	})
 
-     select {}
+	select {}
 }
 ```
 
-The task function in this program performs `sleep 1 second`, which clearly demonstrates the function of limiting goroutine count. A `gtime.SetInterval` timer is used to print out the number of work `goroutine` and pending tasks every second.
+Each task sleeps for `1` second to clearly illustrate worker concurrency limiting, while `gtimer.SetInterval` prints the active worker count and pending queued job count every second.
 
-### Asynchronous Parameter Passing: A Common Mistake for Beginners
+### Example 2: Passing Loop Parameters Asynchronously
 
-> This example is not valid in go versions ≥ 1.22, as the loop variable trap no longer exists post go 1.22.
+:::note
+Starting with `Go 1.22`, the classic `for`-loop variable capture trap was fixed at the language level (each iteration creates a fresh variable). The pattern below remains useful when targeting older Go versions or illustrating closure capture semantics.
+:::
 
 ```go
 package main
 
 import (
-     "context"
-     "fmt"
-     "github.com/gogf/gf/v2/os/gctx"
-     "github.com/gogf/gf/v2/os/grpool"
-     "sync"
+	"context"
+	"fmt"
+	"sync"
+
+	"github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/os/grpool"
 )
 
 var (
-    ctx = gctx.New()
+	ctx = gctx.New()
 )
 
 func main() {
-     wg := sync.WaitGroup{}
-     for i := 0; i < 10; i++ {
-        wg.Add(1)
-        grpool.Add(ctx, func(ctx context.Context) {
-               fmt.Println(i)
-               wg.Done()
-        })
-     }
-     wg.Wait()
+	wg := sync.WaitGroup{}
+	for i := 0; i < 10; i++ {
+		wg.Add(1)
+		v := i // Explicit per-iteration copy for compatibility across all Go versions
+		_ = grpool.Add(ctx, func(ctx context.Context) {
+			defer wg.Done()
+			fmt.Println(v)
+		})
+	}
+	wg.Wait()
 }
 ```
 
-The goal of this code is to sequentially print numbers from 0-9, but the output is:
+Sample output (asynchronous execution order is non-deterministic):
 
-```10
-10
-10
-10
-10
-10
-10
-10
-10
-10
-```
-
-Why does this happen? This behavior occurs both when using the `go` keyword and `grpool` for execution. The reason is that when the function is registered for asynchronous execution, it hasn't started executing (at registration time, only the memory address of the variable `i` is saved in the goroutine's stack). When it does start executing, it reads the variable `i`'s value, which by then has incremented to `10`. Knowing the reason, the solution is simple: pass the value of `i` at the time of registering for asynchronous execution; alternatively, assign the current value of `i` to a temporary variable and use this in the function instead of directly using `i`.
-
-Revised example code:
-
-**1)** Using the `go` keyword
-
-```go
-package main
-
-import (
-    "fmt"
-    "sync"
-)
-
-func main() {
-    wg := sync.WaitGroup{}
-    for i := 0; i < 10; i++ {
-        wg.Add(1)
-        go func(v int){
-            fmt.Println(v)
-            wg.Done()
-        }(i)
-    }
-    wg.Wait()
-}
-
-```
-
-The output is:
-
-```0
+```text
 9
-3
-4
-5
-6
-7
-8
-1
-2
-```
-
-Note, asynchronous execution doesn't guarantee the order of execution matches the function registration order; similarly in the following examples.
-
-**2)** Using a temporary variable
-
-```go
-package main
-
-import (
-     "context"
-     "fmt"
-     "github.com/gogf/gf/v2/os/gctx"
-     "github.com/gogf/gf/v2/os/grpool"
-     "sync"
-)
-
-var (
-   ctx = gctx.New()
-)
-
-func main() {
-     wg := sync.WaitGroup{}
-     for i := 0; i < 10; i++ {
-        wg.Add(1)
-        v := i
-        grpool.Add(ctx, func(ctx context.Context) {
-               fmt.Println(v)
-               wg.Done()
-        })
-     }
-     wg.Wait()
-}
-```
-
-The output is:
-
-```9
 0
 1
 2
@@ -263,123 +223,238 @@ The output is:
 8
 ```
 
-Here, when registering a task with `grpool`, the registration method is `func(ctx context.Context)`, so it cannot directly register the value of `i` during task registration (avoid passing business parameters via `ctx` if possible). Therefore, use a temporary variable to pass the current value of `i`.
+Because `grpool.Add` accepts `func(ctx context.Context)`, avoid stuffing ordinary business arguments into `ctx`; capture local variables cleanly in the closure instead.
 
-### Automatically Catch `goroutine` Errors: `AddWithRecover`
+### Example 3: Catching Goroutine Panics with `AddWithRecover`
 
-`AddWithRecover` pushes a new task into the pool with the specified recovery function. If there is a `panic` during the execution of `userFunc`, the optional `Recovery Func` is called. If no `Recovery Func` is provided or it's set to nil, then `panic` from `userFunc` is ignored. The task is executed asynchronously.
-
-```go
-package main
-
-import (
-    "context"
-    "fmt"
-    "github.com/gogf/gf/v2/container/garray"
-    "github.com/gogf/gf/v2/os/gctx"
-    "github.com/gogf/gf/v2/os/grpool"
-    "time"
-)
-
-var (
-    ctx = gctx.New()
-)
-func main() {
-    array := garray.NewArray(true)
-    grpool.AddWithRecover(ctx, func(ctx context.Context) {
-        array.Append(1)
-        array.Append(2)
-        panic(1)
-    }, func(err error) {
-        array.Append(1)
-    })
-    grpool.AddWithRecover(ctx, func(ctx context.Context) {
-        panic(1)
-        array.Append(1)
-    })
-    time.Sleep(500 * time.Millisecond)
-    fmt.Print(array.Len())
-}
-```
-
-### Performance Test: `grpool` vs Native `goroutine`
-
-**1)** `grpool`
+`AddWithRecover` enqueues a job paired with a recovery callback `recoverFunc` (`func(ctx context.Context, exception error)`). If `userFunc` panics, a non-`nil` `recoverFunc` is invoked with the recovered error; passing `nil` explicitly suppresses the panic so the process stays alive.
 
 ```go
 package main
 
 import (
-     "context"
-     "fmt"
-     "github.com/gogf/gf/v2/os/gctx"
-     "github.com/gogf/gf/v2/os/grpool"
-     "github.com/gogf/gf/v2/os/gtime"
-     "sync"
-     "time"
-)
+	"context"
+	"fmt"
+	"time"
 
-var (
-   ctx = gctx.New()
+	"github.com/gogf/gf/v2/container/garray"
+	"github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/os/grpool"
 )
 
 func main() {
-     start := gtime.TimestampMilli()
-     wg := sync.WaitGroup{}
-     for i := 0; i < 10000000; i++ {
-        wg.Add(1)
-        grpool.Add(ctx, func(ctx context.Context) {
-               time.Sleep(time.Millisecond)
-               wg.Done()
-        })
-     }
-     wg.Wait()
-     fmt.Println(grpool.Size())
-     fmt.Println("time spent:", gtime.TimestampMilli() - start)
+	var (
+		ctx   = gctx.New()
+		array = garray.NewArray(true) // Pass true for a concurrency-safe array
+	)
+	_ = grpool.AddWithRecover(ctx, func(ctx context.Context) {
+		array.Append(1)
+		array.Append(2)
+		panic("task 1 panic")
+	}, func(ctx context.Context, err error) {
+		fmt.Println("recovered:", err)
+		array.Append(3)
+	})
+
+	// recoverFunc is not variadic; pass nil explicitly to ignore panics
+	_ = grpool.AddWithRecover(ctx, func(ctx context.Context) {
+		panic("task 2 panic ignored")
+	}, nil)
+
+	time.Sleep(500 * time.Millisecond)
+	fmt.Println("array len:", array.Len())
 }
 ```
 
-**2)** `goroutine`
+Sample output:
+
+```text
+recovered: task 1 panic
+array len: 3
+```
+
+### Example 4: Dynamic Capacity Adjustment (`SetCap` & `NewWithOption`)
 
 ```go
 package main
 
 import (
-     "fmt"
-     "github.com/gogf/gf/v2/os/gtime"
-     "sync"
-     "time"
+	"context"
+	"fmt"
+	"sync/atomic"
+	"time"
+
+	"github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/os/grpool"
 )
 
 func main() {
-     start := gtime.TimestampMilli()
-     wg := sync.WaitGroup{}
-     for i := 0; i < 10000000; i++ {
-        wg.Add(1)
-        go func() {
-               time.Sleep(time.Millisecond)
-               wg.Done()
-        }()
-     }
-     wg.Wait()
-     fmt.Println("time spent:", gtime.TimestampMilli() - start)
+	var (
+		ctx         = gctx.New()
+		targetLimit atomic.Int64
+	)
+	targetLimit.Store(5)
+
+	// 1. Dynamically adjust pool capacity via NewWithOption + LimitChanger
+	pool := grpool.NewWithOption(grpool.PoolOption{
+		Limit: 5,
+		LimitChanger: func(ctx context.Context, value *atomic.Int64) (changed bool) {
+			v := targetLimit.Load()
+			return value.Swap(v) != v
+		},
+	})
+	defer pool.Close()
+
+	for i := 0; i < 30; i++ {
+		_ = pool.Add(ctx, func(ctx context.Context) {
+			time.Sleep(time.Second)
+		})
+	}
+	fmt.Println("initial cap:", pool.Cap(), "size:", pool.Size(), "jobs:", pool.Jobs())
+
+	// 2. Scale up to 10 workers via LimitChanger
+	targetLimit.Store(10)
+	time.Sleep(1600 * time.Millisecond)
+	fmt.Println("after LimitChanger cap:", pool.Cap(), "size:", pool.Size(), "jobs:", pool.Jobs())
+
+	// 3. Or update capacity directly with SetCap and inspect the previous cap
+	oldCap := pool.SetCap(2)
+	fmt.Println("SetCap old:", oldCap, "new:", pool.Cap())
 }
 ```
 
-**3)** Comparison of Results
+### Example 5: Pause, Resume & Clearing Queued Jobs (`Pause` / `Resume` / `ClearJobs`)
 
-The test results are the averages of three runs for both programs.
+```go
+package main
 
-```shell
+import (
+	"context"
+	"fmt"
+	"sync"
+
+	"github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/os/grpool"
+)
+
+func main() {
+	var (
+		ctx  = gctx.New()
+		pool = grpool.New(2)
+		wg   sync.WaitGroup
+	)
+	defer pool.Close()
+
+	// Pause first: newly added jobs stay queued until Resume() is called
+	pool.Pause()
+	fmt.Println("paused:", pool.IsPaused())
+
+	for i := 0; i < 5; i++ {
+		n := i
+		wg.Add(1)
+		_ = pool.Add(ctx, func(ctx context.Context) {
+			defer wg.Done()
+			fmt.Println("running job:", n)
+		})
+	}
+	fmt.Println("queued jobs while paused:", pool.Jobs())
+
+	// Resume processing and wait for all 5 queued jobs to complete
+	pool.Resume()
+	fmt.Println("paused after resume:", pool.IsPaused())
+	wg.Wait()
+
+	// Demonstrate ClearJobs to drain waiting tasks from the queue
+	pool.Pause()
+	for i := 0; i < 10; i++ {
+		_ = pool.Add(ctx, func(ctx context.Context) {})
+	}
+	cleared := pool.ClearJobs()
+	fmt.Println("cleared jobs:", cleared, "remaining jobs:", pool.Jobs())
+}
+```
+
+### Example 6: Performance Comparison (`grpool` vs Native `goroutine`)
+
+**1) `grpool`**
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"sync"
+	"time"
+
+	"github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/os/grpool"
+	"github.com/gogf/gf/v2/os/gtime"
+)
+
+func main() {
+	var (
+		ctx   = gctx.New()
+		start = gtime.TimestampMilli()
+		wg    sync.WaitGroup
+	)
+	for i := 0; i < 10000000; i++ {
+		wg.Add(1)
+		_ = grpool.Add(ctx, func(ctx context.Context) {
+			defer wg.Done()
+			time.Sleep(time.Millisecond)
+		})
+	}
+	wg.Wait()
+	fmt.Println("pool size:", grpool.Size())
+	fmt.Println("time spent:", gtime.TimestampMilli()-start)
+}
+```
+
+**2) Native `goroutine`**
+
+```go
+package main
+
+import (
+	"fmt"
+	"sync"
+	"time"
+
+	"github.com/gogf/gf/v2/os/gtime"
+)
+
+func main() {
+	var (
+		start = gtime.TimestampMilli()
+		wg    sync.WaitGroup
+	)
+	for i := 0; i < 10000000; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			time.Sleep(time.Millisecond)
+		}()
+	}
+	wg.Wait()
+	fmt.Println("time spent:", gtime.TimestampMilli()-start)
+}
+```
+
+**3) Reference Results**
+
+Averages across `3` runs for each program:
+
+```text
 grpool:
     goroutine count: 847313
-    memory spent: ~2.1 G
-    time spent: 37792 ms
+    memory   spent:  ~2.1 GB
+    time     spent:  37792 ms
 
 goroutine:
     goroutine count: 1000W
-    memory spent: ~4.8 GB
-    time spent: 27085 ms
+    memory   spent:  ~4.8 GB
+    time     spent:  27085 ms
 ```
 
-It's clear that after pooling, the number of goroutines and memory usage for executing the same number of tasks have reduced significantly. CPU time consumption is also reasonably acceptable.
+Pooling dramatically reduces the total number of created goroutines and cuts memory usage by more than half for the same workload, with modest execution time overhead.

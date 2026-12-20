@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "Web Server"
 category: "Web Server"
 published: "2024-11-24"
-updated: "2024-11-25"
-description: "GoFrame framework provides a powerful WebServer, implemented by the ghttp module, covering features such as routing, session management, and caching. It supports multiple port listening, domain binding, multi-instance operation, offering easy configuration management and server graceful restart capabilities, providing modularity and flexibility support for developers and reliable HTTP and HTTPS services for users."
-keywords: ["GoFrame", "GoFrame Framework", "WebServer", "ghttp", "Router", "Multiple Port Listening", "Multi-instance Support", "Domain Binding", "Routing Features", "HTTPS Support"]
+updated: "2026-12-18"
+description: "A getting started guide to GoFrame Web service development powered by the ghttp module. Covers Hello World setup, default random free port behavior, static file serving, multi-port listening, multi-instance servers in a single process, multi-domain binding, hybrid route patterns, configuration management, graceful restart, and HTTPS support."
+keywords: ["GoFrame", "GoFrame Framework", "WebServer", "ghttp", "Router", "SetPort", "Random Free Port", "Static File Service", "Multiple Port Listening", "Multi-instance Support", "Domain Binding", "Routing Features", "Configuration Management", "Graceful Restart", "HTTPS Support"]
 ---
 
 # Getting Started
@@ -17,6 +17,7 @@ keywords: ["GoFrame", "GoFrame Framework", "WebServer", "ghttp", "Router", "Mult
 :::tip
 `GoFrame` is a modular framework with well-developed infrastructure, where the `WebServer` module is one of the core modules. We choose `Web` service development as the entry point to the framework to make it easier for everyone to learn and understand.
 :::
+
 The `GoFrame` framework provides a very powerful `WebServer`, implemented by the `ghttp` module. It includes a rich and comprehensive set of components such as `Router`, `Cookie`, `Session`, route registration, configuration management, template engine, cache control, etc., supporting features like hot restart, hot update, multi-domain, multi-port, multi-instance, `HTTPS`, `Rewrite`, `PProf`, and more.
 
 API Documentation:
@@ -31,78 +32,87 @@ As usual, let's start with a `Hello World`:
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := g.Server()
-    s.BindHandler("/", func(r *ghttp.Request) {
-        r.Response.Write("Hello World!")
-    })
-    s.Run()
+	s := g.Server()
+	s.BindHandler("/", func(r *ghttp.Request) {
+		r.Response.Write("Hello World!")
+	})
+	s.SetPort(8000)
+	s.Run()
 }
 ```
 
-This is the simplest service. By default, it does not support static file processing, and only has one function: accessing [http://127.0.0.1/](http://127.0.0.1/) will return `Hello World!`.
+This is the simplest service. By default, it does not support static file processing and has only one endpoint: visiting [http://127.0.0.1:8000/](http://127.0.0.1:8000/) returns `Hello World!`.
 
-At any time, you can get a default `Server` object through the `g.Server()` method, which is designed using the `singleton pattern`, meaning that calling this method multiple times returns the same `Server` object. By executing the `Run()` method, the `Server` starts listening. Without any additional settings, it listens on port `80` by default.
+At any time, you can obtain a default `Server` object through the `g.Server()` method, which uses the `singleton pattern`—calling it multiple times returns the same `Server` instance. Then call `s.SetPort(8000)` to bind the listening port and `Run()` to start the `Server`.
 
-The route registration will be introduced in subsequent chapters. Let's see how to create a `Server` that supports static files.
+:::note
+In `GoFrame v2`, if no listening address is specified via `SetPort` / `SetAddr` or a configuration file, `NewConfig()` sets `Address` to `":0"` (`ghttp.FreePortAddress`) by default, meaning the server binds to a **random free port** (the actual port is printed in startup logs and can be retrieved via `s.GetListenedPort()`).
+
+It falls back to port `:80` only when `Address` is explicitly set to an empty string `""` (and `HTTPS` is not enabled). Therefore, in both local development and production, it is recommended to specify a port explicitly or configure `server.address` in your configuration file.
+:::
+
+Route registration will be introduced in subsequent chapters. Next, let's see how to create a `Server` that serves static files.
 
 ## Static Service
 
-Create and run a `WebServer` that supports static files:
+Create and run a `WebServer` that serves static files:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/frame/g"
 )
 
 func main() {
-    s := g.Server()
-    s.SetIndexFolder(true)
-    s.SetServerRoot("/home/www/")
-    s.Run()
+	s := g.Server()
+	s.SetIndexFolder(true)
+	s.SetServerRoot("/home/www/")
+	s.SetPort(8000)
+	s.Run()
 }
 ```
 
-After creating the `Server` object, we can use the `Set*` methods to set the `Server`'s properties. In this example, two property setting methods are involved:
+After creating the `Server` object, we can use `Set*` methods to configure its properties. This example uses three common methods:
 
-1. `SetIndexFolder` is used to set whether to allow listing the files in the `Server`'s root directory (default is `false`).
-2. `SetServerRoot` is used to set the `Server`'s root directory (similar to the `root` configuration in `nginx`, default is empty).
+1. `SetIndexFolder` controls whether directory file listings are allowed for the `Server` root directory (default is `false`).
+2. `SetServerRoot` sets the `Server` static root directory (similar to `root` in `nginx`, empty by default; setting it automatically enables static file serving).
+3. `SetPort` sets the listening port (port `8000` in this example, accessible via [http://127.0.0.1:8000/](http://127.0.0.1:8000/)).
 
-`Server` does not have any root directory settings by default. Only after setting the root directory does it support accessing static files under the corresponding root directory.
+`Server` has no root directory configured by default. Static file access is enabled only after setting a root directory (or adding static search paths).
 
 ## Multiple Port Listening
 
-`Server` supports multiple port listening at the same time, you just need to set multiple port numbers in the `SetPort` parameter (of course, for the `HTTPS` service, we can also use the `SetHTTPSPort` to set and support listening on multiple port numbers. The introduction to the `HTTPS` service can be found in the corresponding subsequent chapters).
+`Server` supports listening on multiple ports simultaneously by passing multiple port numbers to `SetPort` (for `HTTPS`, you can similarly use `SetHTTPSPort` to bind multiple ports; see the subsequent `HTTPS` chapter for details).
 
-Let's see an example:
+Let's look at an example:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := g.Server()
-    s.BindHandler("/", func(r *ghttp.Request){
-        r.Response.Writeln("go frame!")
-    })
-    s.SetPort(8100, 8200, 8300)
-    s.Run()
+	s := g.Server()
+	s.BindHandler("/", func(r *ghttp.Request) {
+		r.Response.Writeln("go frame!")
+	})
+	s.SetPort(8100, 8200, 8300)
+	s.Run()
 }
 ```
 
-After executing the above example, visiting the following URLs will yield the expected same result:
+After running this example, visiting any of the following URLs produces the same response:
 
-```
+```text
 http://127.0.0.1:8100/
 http://127.0.0.1:8200/
 http://127.0.0.1:8300/
@@ -110,118 +120,119 @@ http://127.0.0.1:8300/
 
 ## Multi-instance Support
 
-`Server` supports running multiple instances in the same process. Let's see an example:
+`Server` supports running multiple instances in the same process. Let's look at an example:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/frame/g"
 )
 
 func main() {
-    s1 := g.Server("s1")
-    s1.SetPort(8080)
-    s1.SetIndexFolder(true)
-    s1.SetServerRoot("/home/www/static1")
-    s1.Start()
+	s1 := g.Server("s1")
+	s1.SetPort(8080)
+	s1.SetIndexFolder(true)
+	s1.SetServerRoot("/home/www/static1")
+	s1.Start()
 
-    s2 := g.Server("s2")
-    s2.SetPort(8088)
-    s2.SetIndexFolder(true)
-    s2.SetServerRoot("/home/www/static2")
-    s2.Start()
+	s2 := g.Server("s2")
+	s2.SetPort(8088)
+	s2.SetIndexFolder(true)
+	s2.SetServerRoot("/home/www/static2")
+	s2.Start()
 
-    g.Wait()
+	g.Wait()
 }
 ```
 
-It can be seen that in the statements supporting multiple `Server`s, different singleton name parameters are passed to the `g.Server` method. This parameter is used to identify different `Server` instances, so it needs to be unique. If you need to obtain the same `Server` instance, just pass the same name. For example, in multiple `goroutines` or different modules, you can get the same `Server` instance through `g.Server`.
+Here, different singleton names are passed to `g.Server` to identify distinct `Server` instances, so each name should be unique. Passing the same name returns the same `Server` instance across different `goroutines` or modules.
 
 ## Domain Binding
 
-`Server` supports multi-domain binding, and different domains can bind to different services.
+`Server` supports multi-domain binding, allowing different domains to bind to different services.
 
-Let's see a simple example:
+Let's look at a simple example:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func Hello1(r *ghttp.Request) {
-    r.Response.Write("127.0.0.1: Hello1!")
+	r.Response.Write("127.0.0.1: Hello1!")
 }
 
 func Hello2(r *ghttp.Request) {
-    r.Response.Write("localhost: Hello2!")
+	r.Response.Write("localhost: Hello2!")
 }
 
 func main() {
-    s := g.Server()
-    s.Domain("127.0.0.1").BindHandler("/", Hello1)
-    s.Domain("localhost").BindHandler("/", Hello2)
-    s.Run()
+	s := g.Server()
+	s.Domain("127.0.0.1").BindHandler("/", Hello1)
+	s.Domain("localhost").BindHandler("/", Hello2)
+	s.SetPort(8000)
+	s.Run()
 }
 ```
 
-Accessing [http://127.0.0.1/](http://127.0.0.1/) and [http://localhost/](http://localhost/) will display different outputs.
+Visiting [http://127.0.0.1:8000/](http://127.0.0.1:8000/) and [http://localhost:8000/](http://localhost:8000/) will display different outputs.
 
-Additionally, the `Domain` method supports multiple domain parameters, separated by a comma, such as:
+Additionally, the `Domain` method accepts multiple domain names separated by commas `,`, for example:
 
-```
+```go
 s.Domain("localhost1,localhost2,localhost3").BindHandler("/", Hello2)
 ```
 
-This statement registers the `Hello2` method to the specified 3 domains (`localhost1~3`), not visible to other domains.
+This registers `Hello2` to the specified 3 domains (`localhost1~3`), leaving it invisible to other domains.
 
-Note that: the parameters of the `Domain` method must be **precise** domain names and do **not support wildcard forms**, such as `*.goframe.org` or `.goframe.org`, which are not supported. `api.goframe.org` or `goframe.org` are considered correct domain parameters.
+Note that the parameters of `Domain` must be **exact** domain names and do **not support wildcards**—for example, `*.goframe.org` and `.goframe.org` are not supported, whereas `api.goframe.org` and `goframe.org` are valid domain parameters.
 
 ## Routing Features
 
-`Server` provides very excellent routing features. Let's first see a simple example:
+`Server` provides powerful routing capabilities. Let's look at a simple example:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/net/ghttp"
-    "github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := g.Server()
-    s.BindHandler("/{class}-{course}/:name/*act", func(r *ghttp.Request) {
-        r.Response.Writef(
-            "%v %v %v %v",
-            r.Get("class"),
-            r.Get("course"),
-            r.Get("name"),
-            r.Get("act"),
-        )
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.BindHandler("/{class}-{course}/:name/*act", func(r *ghttp.Request) {
+		r.Response.Writef(
+			"%v %v %v %v",
+			r.Get("class"),
+			r.Get("course"),
+			r.Get("name"),
+			r.Get("act"),
+		)
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-This is an example of a mixed routing rule, used to display a specific class, subject, student, and corresponding action. After running, we can see the test result by visiting this address: [http://127.0.0.1:8199/class3-math/john/score](http://127.0.0.1:8199/class3-math/john/score). On the page, you can see that the routing rules are parsed one by one, and the business layer can process the corresponding business logic according to the parsed parameters. For specific route registration management, please see the subsequent [Router - Route Patterns](https://goframe.org/docs/web/router-pattern) chapter.
+This example demonstrates a hybrid routing rule representing a class, course, student, and action. After starting the server, visit [http://127.0.0.1:8199/class3-math/john/score](http://127.0.0.1:8199/class3-math/john/score) to see each route parameter parsed and displayed. For detailed route registration rules, see [Router - Route Patterns](https://goframe.org/docs/web/router-pattern).
 
 ## Configuration Management
 
-The core components of `GoFrame` implement convenient configuration management features, allowing component functionality configuration through configuration file modifications. In most scenarios, we recommend using configuration files to manage component configurations. For `Server` configurations, see the [Configuration](https://goframe.org/docs/web/server-config) chapter.
+`GoFrame`'s core components provide convenient configuration management, allowing you to configure behavior simply by editing configuration files. In most scenarios, managing component settings via configuration files is recommended; see [Configuration](https://goframe.org/docs/web/server-config) for `Server` configuration details.
 
 ## Graceful Restart
 
-`Server` has built-in support for graceful restart features. Detailed introduction can be found in the [Graceful Restart](https://goframe.org/docs/web/senior-hot-reload) chapter.
+`Server` provides built-in graceful restart support. See [Graceful Restart](https://goframe.org/docs/web/senior-hot-reload) for details.
 
 ## HTTPS Support
 
-`Server` supports `HTTPS` services and also supports providing `HTTP&HTTPS` services in a single process. Detailed `HTTPS` introduction can be found in the [HTTPS & TLS](https://goframe.org/docs/web/senior-https) chapter.
+`Server` supports `HTTPS` and can serve both `HTTP` and `HTTPS` within a single process. See [HTTPS & TLS](https://goframe.org/docs/web/senior-https) for details.
 
 ## More Features
 
-For more features and capabilities, please continue reading the subsequent chapters.
+Please continue reading the following chapters for more features and capabilities.

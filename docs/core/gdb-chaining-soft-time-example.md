@@ -7,17 +7,19 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Database ORM / ORM链式操作 / ORM链式操作-时间维护"
 published: "2024-11-24"
-updated: "2024-11-25"
-description: "This article introduces the basic methods for managing database time fields using the GoFrame framework, including the mechanisms for writing and updating fields like created_at, updated_at, and deleted_at, and the impact of soft delete features on query and update operations. It also demonstrates methods for join queries and ignoring time features with Unscoped. Through these examples, you can effectively manage soft deletion and timestamps, ensuring the accuracy of database records."
-keywords: ["GoFrame", "Time Maintenance", "Soft Delete", "created_at", "updated_at", "deleted_at", "Database Operations", "Join Query", "Unscoped", "Time Fields"]
+updated: "2026-12-18"
+description: "Detailed guide to basic usage of datetime time fields in GoFrame ORM chaining operations, covering automatic created_at and updated_at population, deleted_at soft deletion, multi-table join soft-delete filtering, and disabling soft time or performing physical hard deletion with Unscoped."
+keywords: ["GoFrame", "GoFrame Framework", "ORM", "gdb", "Time Maintenance", "Soft Delete", "Hard Delete", "created_at", "updated_at", "deleted_at", "Insert", "InsertIgnore", "Save", "Update", "Delete", "Join Query", "Unscoped", "datetime"]
 ---
 
 # Time Fields - Intro
 
-In the following examples, it is assumed that the sample data tables include the fields `created_at`, `updated_at`, and `deleted_at`, and that the field type is `datetime`.
+In the following examples, we assume the sample data tables all contain the three fields `created_at`, `updated_at`, and `deleted_at` with field type `datetime`.
 
 ## Example SQL
-This is the `MySQL` table structure used in the subsequent example code.
+
+Here is the `MySQL` table schema used in the subsequent examples.
+
 ```sql
 CREATE TABLE `user` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
@@ -30,89 +32,108 @@ CREATE TABLE `user` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 CREATE TABLE IF NOT EXISTS `user_detail` (
-    `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
-    `address` varchar(45) NOT NULL,
-    PRIMARY KEY (`id`)
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `address` varchar(45) NOT NULL,
+  `created_at` datetime DEFAULT NULL,
+  `updated_at` datetime DEFAULT NULL,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
 
 :::tip
-- If you choose to use the time field type, you need to set the field to allow `NULL`, so that soft delete can take effect.
-- If you try to test and view the `SQL` statements executed by `ORM` operations, it is recommended to enable `debug` mode (related document: [ORM Senior - Debug Mode](https://goframe.org/docs/core/gdb-senior-debugging)), and `SQL` statements will be automatically printed to the log output.
+- If you use a time column type (such as `datetime`, `timestamp`, `date`, or `time`), the `deleted_at` column must allow `NULL` so that soft-delete filtering (`IS NULL`) works properly.
+- To inspect the actual `SQL` statements executed by `ORM` operations, enable `debug` mode (see [ORM Senior - Debug Mode](https://goframe.org/docs/core/gdb-senior-debugging)), and the executed `SQL` statements will be printed to the log automatically.
 :::
 
-## `created_at` Writing Time
+## `created_at` Creation Time
 
-This time is automatically written when executing the `Insert/InsertIgnore/BatchInsert/BatchInsertIgnore` methods, and subsequent update/delete operations will not change the content of the `created_at` field.
+The `created_at` field is automatically populated when executing `Insert`/`InsertAndGetId`/`InsertIgnore`/`Save` (including batch inserts using a slice in `Data` with optional `Batch`). Subsequent `Update`/`Delete` operations do not modify `created_at`.
+
 :::warning
-It should be noted that the `Replace` method will also update this field, as this operation is equivalent to deleting the existing old data and writing a new record.
+Note that the `Replace` method also updates `created_at`, because `REPLACE INTO` deletes any existing conflicting row and inserts a new record.
 :::
+
 ```go
-// INSERT INTO `user`(`name`,`created_at`,`updated_at`) VALUES('john', `2020-06-06 21:00:00`, `2020-06-06 21:00:00`)
+// INSERT INTO `user`(`name`,`created_at`,`updated_at`) VALUES('john','2020-06-06 21:00:00','2020-06-06 21:00:00')
 g.Model("user").Data(g.Map{"name": "john"}).Insert()
 
-// INSERT IGNORE INTO `user`(`id`,`name`,`created_at`,`updated_at`) VALUES(10000,'john', `2020-06-06 21:00:00`, `2020-06-06 21:00:00`)
+// INSERT IGNORE INTO `user`(`id`,`name`,`created_at`,`updated_at`) VALUES(10000,'john','2020-06-06 21:00:00','2020-06-06 21:00:00')
 g.Model("user").Data(g.Map{"id": 10000, "name": "john"}).InsertIgnore()
 
-// REPLACE INTO `user`(`id`,`name`,`created_at`,`updated_at`) VALUES(10000,'john', `2020-06-06 21:00:00`, `2020-06-06 21:00:00`)
+// REPLACE INTO `user`(`id`,`name`,`created_at`,`updated_at`) VALUES(10000,'john','2020-06-06 21:00:00','2020-06-06 21:00:00')
 g.Model("user").Data(g.Map{"id": 10000, "name": "john"}).Replace()
 
-// INSERT INTO `user`(`id`,`name`,`created_at`,`updated_at`) VALUES(10001,'john', `2020-06-06 21:00:00`, `2020-06-06 21:00:00`) ON DUPLICATE KEY UPDATE `id`=VALUES(`id`),`name`=VALUES(`name`),`updated_at`=VALUES(`updated_at`)
+// INSERT INTO `user`(`id`,`name`,`created_at`,`updated_at`) VALUES(10001,'john','2020-06-06 21:00:00','2020-06-06 21:00:00') ON DUPLICATE KEY UPDATE `id`=VALUES(`id`),`name`=VALUES(`name`),`updated_at`=VALUES(`updated_at`)
 g.Model("user").Data(g.Map{"id": 10001, "name": "john"}).Save()
 ```
 
-## `deleted_at` Data Soft Delete
+## `deleted_at` Soft Delete
 
-When soft delete exists (i.e., when the `deleted_at` field exists), all query statements will automatically add the `deleted_at` condition.
+When a soft-delete column (`deleted_at`) exists in the table, calling `Delete` automatically updates `deleted_at` instead of physically deleting rows, and all query and update statements automatically include the `deleted_at` filter condition.
 
 ```go
-// UPDATE `user` SET `deleted_at`='2020-06-06 21:00:00' WHERE id=10 AND `deleted_at` IS NULL
+// UPDATE `user` SET `deleted_at`='2020-06-06 21:00:00' WHERE (`id`=10) AND `deleted_at` IS NULL
 g.Model("user").Where("id", 10).Delete()
 ```
 
-Some changes occur during the query, for example:
+Queries automatically include the soft-delete filter condition, for example:
 
 ```go
-// SELECT * FROM `user` WHERE id>1 AND `deleted_at` IS NULL
+// SELECT * FROM `user` WHERE (id>1) AND `deleted_at` IS NULL
 g.Model("user").Where("id>?", 1).All()
 ```
 
-As you can see, when the `deleted_at` field exists in the data table, all query operations involving that table will automatically add the condition `deleted_at IS NULL`.
+As shown above, when `deleted_at` exists in the table, all query operations involving that table automatically append `` `deleted_at` IS NULL ``.
 
-## `updated_at` Updating Time
+## `updated_at` Update Time
 
-This time is automatically written when executing the `Save/Update` methods.
+The `updated_at` field is automatically populated or updated when executing `Update`/`UpdateAndGetAffected`/`Save`.
+
 :::warning
-It should be noted that the `Replace` method will also update this field, as this operation is equivalent to deleting the existing old data and writing a new record.
+Note that `Replace` also updates this field because it deletes any existing conflicting row and writes a new record. In addition, if `deleted_at` is also present in the table, `Update` statements automatically include the `deleted_at` condition as well.
 :::
+
 ```go
-// UPDATE `user` SET `name`='john guo',`updated_at`='2020-06-06 21:00:00' WHERE name='john' AND `deleted_at` IS NULL
-g.Model("user").Data(g.Map{"name" : "john guo"}).Where("name", "john").Update()
+// UPDATE `user` SET `name`='john guo',`updated_at`='2020-06-06 21:00:00' WHERE (`name`='john') AND `deleted_at` IS NULL
+g.Model("user").Data(g.Map{"name": "john guo"}).Where("name", "john").Update()
 
 // UPDATE `user` SET `status`=1,`updated_at`='2020-06-06 21:00:00' WHERE `deleted_at` IS NULL ORDER BY `id` ASC LIMIT 10
 g.Model("user").Data("status", 1).OrderAsc("id").Limit(10).Update()
 
-// INSERT INTO `user`(`id`,`name`,`update_at`) VALUES(1,'john guo','2020-12-29 20:16:14') ON DUPLICATE KEY UPDATE `id`=VALUES(`id`),`name`=VALUES(`name`),`update_at`=VALUES(`update_at`)
+// INSERT INTO `user`(`id`,`name`,`created_at`,`updated_at`) VALUES(1,'john guo','2020-12-29 20:16:14','2020-12-29 20:16:14') ON DUPLICATE KEY UPDATE `id`=VALUES(`id`),`name`=VALUES(`name`),`updated_at`=VALUES(`updated_at`)
 g.Model("user").Data(g.Map{"id": 1, "name": "john guo"}).Save()
 ```
 
+:::info
+When executing `Save`, the `INSERT INTO` clause populates both `created_at` and `updated_at`; however, in the `ON DUPLICATE KEY UPDATE` clause, ORM automatically skips `created_at` and only updates `updated_at` and the other columns, ensuring the original creation timestamp of an existing record is preserved.
+:::
+
 ## Scenarios of Join Query
 
-If several tables involved in the join query have enabled the soft delete feature, the following situation will occur, that is, the conditional statement will include the soft delete time checks of all related tables.
+When multiple tables involved in a join query all have soft delete enabled (for instance, both `user` and `user_detail` have a `deleted_at` column in this example), the `WHERE` clause automatically includes soft-delete conditions for all related tables:
 
 ```go
-// SELECT * FROM `user` AS `u` LEFT JOIN `user_detail` AS `ud` ON (ud.id=u.id) WHERE (`u`.`id`=10) AND `u`.`deleted_at` IS NULL LIMIT 1
+// SELECT * FROM `user` AS `u` LEFT JOIN `user_detail` AS `ud` ON (ud.id=u.id) WHERE (`u`.`id`=10) AND `u`.`deleted_at` IS NULL AND `ud`.`deleted_at` IS NULL LIMIT 1
 g.Model("user", "u").LeftJoin("user_detail", "ud", "ud.id=u.id").Where("u.id", 10).One()
 ```
 
+If only some of the joined tables contain a `deleted_at` column, ORM appends the soft-delete condition only for those tables.
+
 ## `Unscoped` Ignoring Time Features
 
-`Unscoped` is used to ignore automatic time update features in chained operations. For example, in the above example, after adding the `Unscoped` method:
+`Unscoped` disables automatic time maintenance and soft-delete behavior for the current chained operation (applying to select, insert, update, and delete). For example, you can query soft-deleted records or perform a **physical hard delete**:
 
 ```go
-// SELECT * FROM `user` WHERE id>1
+// Ignore soft-delete filtering and query all records
+// SELECT * FROM `user` WHERE (id>1)
 g.Model("user").Unscoped().Where("id>?", 1).All()
 
-// SELECT * FROM `user` AS `u` LEFT JOIN `user_detail` AS `ud` ON (ud.id=u.id) WHERE u.id=10 LIMIT 1
+// Ignore soft-delete filtering for all tables in a join query
+// SELECT * FROM `user` AS `u` LEFT JOIN `user_detail` AS `ud` ON (ud.id=u.id) WHERE (`u`.`id`=10) LIMIT 1
 g.Model("user", "u").LeftJoin("user_detail", "ud", "ud.id=u.id").Where("u.id", 10).Unscoped().One()
+
+// Disable soft delete and execute a physical hard delete
+// DELETE FROM `user` WHERE (`id`=10)
+g.Model("user").Unscoped().Where("id", 10).Delete()
 ```
