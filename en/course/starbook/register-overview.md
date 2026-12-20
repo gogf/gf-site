@@ -7,89 +7,104 @@ version: "2.10.x(Latest)"
 section: "Tutorials"
 category: "Tutorials / starbook / 第二章-用户注册"
 published: "2024-11-24"
-updated: "2024-12-17"
-description: "The development of the user registration feature for the Star English Book project, which details the code layering design and ORM feature application of the GoFrame framework, provides installation and usage instructions for the MySQL driver, explains the process of database interaction through simple examples, enhances code readability and maintainability, and explains the actual connection process with the MySQL database to prevent SQL injection risks."
-keywords: ["Star English Book", "user registration", "GoFrame", "code layering", "MVC concept", "ORM", "database driver", "MySQL driver", "Go language", "software development"]
+updated: "2026-12-18"
+description: "Preface to the user registration feature of the StarBook project. Explains GoFrame's layered architecture and built-in ORM (gdb), provides installation and import instructions for MySQL as well as all official drivers including MariaDB, TiDB, GaussDB, and OceanBase (with the MariaDB standalone driver migration note), and verifies database connectivity using config.yaml and PingMaster."
+keywords: ["StarBook", "User Registration", "GoFrame", "GoFrame Framework", "Code Layering", "MVC", "ORM", "gdb", "Database Driver", "MySQL Driver", "MariaDB Driver", "TiDB Driver", "GaussDB Driver", "OceanBase Driver", "SQL Injection", "Go Language"]
 ---
 
 # 2.1 Preface
 
-This chapter will formally develop the **Star English Book** project, where we will develop the first interface: user registration, to provide user registration functionality.
+This chapter formally begins developing the **StarBook** project. We will build the first endpoint—user registration—to provide account registration functionality.
 
 ## Code Layering
 ---
-The `GoFrame` framework has an excellent code layering design, with a clear and well-structured software architecture. During development, you can follow the "three-step" rule: first, define interface information at the `Api` layer, then the `Controller` layer receives HTTP interface requests, and finally, the `Logic` layer completes the specific logic and database interaction. This is actually a variant of the `MVC` concept.
+The `GoFrame` framework features a clean and well-structured layered architecture. During development, you can follow the "three-step" workflow: first define the API contract in the `Api` layer, then receive `HTTP` requests in the `Controller` layer, and finally invoke the `Logic` layer to execute business logic and database operations. This is a practical variation of the `MVC` pattern.
 
 ![Flow](https://goframe.org/en/assets/images/%E6%B5%81%E7%A8%8B-5f11def3786f29636eb20bd7b940db13.png)
 
 ## ORM
 ---
-`ORM` stands for `Object-Relational Mapping`, and its core function is to map data tables to objects, typically structs in the Go language.
+`ORM` stands for `Object-Relational Mapping`. Its core function is to map database tables to objects, typically Go structs.
 
-After mapping, we can handle data tables by manipulating objects, avoiding the need to write `SQL` statements directly. This not only improves code readability and maintainability but also prevents common `SQL` injection issues from a security standpoint.
+With this mapping, we can manipulate database tables through objects instead of writing raw `SQL` queries directly. This improves code readability and maintainability while also preventing common `SQL` injection vulnerabilities.
 
-`GoFrame` provides built-in `ORM` functionality through the [gdb](https://goframe.org/en/docs/core/gdb) component, offering convenient and common `SQL` operations.
+`GoFrame` provides built-in `ORM` functionality through the [gdb](https://goframe.org/en/docs/core/gdb) component, offering convenient and expressive `SQL` operations.
 
-Here's an example:
+For example:
+
 ```go
 ctx := gctx.New()
-Users.Ctx(ctx).Where("username", "admin").One()
+dao.Users.Ctx(ctx).Where("username", "admin").One()
 ```
 
-This is a simple query operation, and `ORM` will automatically generate `SQL` statements based on it.
+This simple query operation causes the `ORM` to automatically generate the corresponding `SQL` statement:
+
 ```sql
-SELECT * FROM users WHERE username = 'admin';
+SELECT * FROM users WHERE username = 'admin' LIMIT 1;
 ```
 
-`ORM` only provides the data table mapping function, and actual interaction with the database still requires using a database driver.
+However, `ORM` only provides the table-mapping abstraction; actual communication with a database also requires a database driver.
 
 ## Database Driver
 ---
-`GoFrame` is a component-based framework, and for better extensibility, the database driver has been decoupled, allowing users to choose different database drivers according to their needs to support different databases.
+`GoFrame` is a modular framework. For better extensibility, database drivers are decoupled into independent driver packages so developers can install and import only the drivers required for their target databases.
 
 ### Installing Drivers
 Install the `MySQL` driver:
+
 ```bash
 $ go get -u github.com/gogf/gf/contrib/drivers/mysql/v2
 ```
 
-Other database drivers:
-```text
+Other official database drivers (under `contrib/drivers/` in `GoFrame v2.10.6`):
+
+```bash
 go get -u github.com/gogf/gf/contrib/drivers/clickhouse/v2
 go get -u github.com/gogf/gf/contrib/drivers/dm/v2
+go get -u github.com/gogf/gf/contrib/drivers/gaussdb/v2
+go get -u github.com/gogf/gf/contrib/drivers/mariadb/v2
 go get -u github.com/gogf/gf/contrib/drivers/mssql/v2
+go get -u github.com/gogf/gf/contrib/drivers/oceanbase/v2
 go get -u github.com/gogf/gf/contrib/drivers/oracle/v2
 go get -u github.com/gogf/gf/contrib/drivers/pgsql/v2
 go get -u github.com/gogf/gf/contrib/drivers/sqlite/v2
 go get -u github.com/gogf/gf/contrib/drivers/sqlitecgo/v2
+go get -u github.com/gogf/gf/contrib/drivers/tidb/v2
 ```
 
+:::note About MariaDB and Dedicated Official Drivers
+`GoFrame` provides dedicated official driver packages for `MariaDB` (`contrib/drivers/mariadb/v2`), `TiDB` (`contrib/drivers/tidb/v2`), `GaussDB` (`contrib/drivers/gaussdb/v2`), and `OceanBase` (`contrib/drivers/oceanbase/v2`). Notably, reusing the `mysql` driver (`contrib/drivers/mysql`) for `MariaDB` has been marked as `Deprecated`; if your project uses `MariaDB`, install and import `github.com/gogf/gf/contrib/drivers/mariadb/v2` directly instead.
+:::
+
 ### Importing Drivers
-Globally import the driver:
+Import the driver globally in `main.go`:
 
 *main.go*
 ```go
 package main
 
 import (
-    _ "github.com/gogf/gf/contrib/drivers/mysql/v2"
-    ...
+	_ "github.com/gogf/gf/contrib/drivers/mysql/v2"
+
+	"github.com/gogf/gf/v2/os/gctx"
+
+	"star/internal/cmd"
 )
 
 func main() {
-    cmd.Main.Run(gctx.GetInitCtx())
+	cmd.Main.Run(gctx.GetInitCtx())
 }
 ```
 
 ### Checking the Driver
-After completing the above, we need to check if the database driver is successfully installed. Add the database configuration in the configuration file, and if there is any content, clear all of it to maintain consistency with the following:
+Next, verify that the database driver is installed and working properly. Add the database configuration in `config.yaml` (clear any existing content first so it matches the following):
 
 *manifest/config/config.yaml*
 ```yaml
 server:
     address: ":8000"         # Server listening port
-    openapiPath: "/api.json" # OpenAPI interface document address
-    swaggerPath: "/swagger"  # Built-in SwaggerUI display address
+    openapiPath: "/api.json" # OpenAPI specification endpoint
+    swaggerPath: "/swagger"  # Built-in Swagger UI endpoint
 
 database:
   default:
@@ -97,38 +112,48 @@ database:
     debug:  true
 ```
 
-Modify the main function to check if the database is connected properly before the program runs.
+Modify `main.go` to check whether the database connection succeeds before starting the server:
 
 *main.go*
 ```go
 package main
 
-···
+import (
+	"errors"
+
+	_ "github.com/gogf/gf/contrib/drivers/mysql/v2"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gctx"
+
+	"star/internal/cmd"
+)
 
 func main() {
-    var err error
+	var err error
 
-    // Check if the database is connected
-    err = connDb()
-    if err != nil {
-        panic(err)
-    }
+	// Check if the database is reachable
+	err = connDb()
+	if err != nil {
+		panic(err)
+	}
 
-    cmd.Main.Run(gctx.GetInitCtx())
+	cmd.Main.Run(gctx.GetInitCtx())
 }
 
-// connDb checks if the database connection is normal
+// connDb checks whether the database connection is healthy
 func connDb() error {
-    err := g.DB().PingMaster()
-    if err != nil {
-        return errors.New("Failed to connect to the database")
-    }
-    return nil
+	err := g.DB().PingMaster()
+	if err != nil {
+		return errors.New("failed to connect to the database")
+	}
+	return nil
 }
 ```
 
-Run the project, if no error is reported, the database driver is successfully installed.
-```base
+Run the project. If no error occurs, the database driver is installed and connected successfully:
+
+```bash
 $ gf run main.go
 build: .\main.go
 go build -o .\main.exe  .\main.go
@@ -146,4 +171,4 @@ build running pid: 24612
 ----------|--------|------------|-------------------------------------------------------|--------------------
 ```
 
-`gf run main.go` is a command provided by `GF CLI` to run the program. When a developer modifies a `go` file in the project, the command stops the original program, automatically compiles, and runs the current program. It can be used as a replacement for `go run main.go`.
+`gf run main.go` is a hot-reload execution command provided by `GF CLI`. Whenever you modify any `.go` file in the project, it automatically stops the running process, rebuilds, and restarts the application, serving as a convenient replacement for `go run main.go`.

@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "版本发布记录"
 category: "版本发布记录"
 published: "2024-11-04"
-updated: "2025-12-09"
-description: "GoFrame框架的版本发布说明，包括使用GNU风格的版本命名规则，如何保证版本间的兼容性，以及推荐的版本升级方式。此外，文中还介绍了master和develop分支的使用注意事项及操作方法，以确保开发者能够高效地管理和升级框架版本。"
-keywords: ["GoFrame", "GoFrame框架", "版本命名规则", "版本升级", "兼容性保证", "GNU风格", "主版本号", "子版本号", "修正版本号", "go modules"]
+updated: "2026-12-18"
+description: "GoFrame 框架的版本发布说明，详细介绍基于 GNU 风格的版本命名规则、主版本号与子版本号及修正版本号的定义、各版本间的向后兼容性保证，以及推荐的 go modules 与 gf CLI 版本升级方式，同时说明 master 分支贡献规范与指定 git revision 安装特定版本的方法，帮助开发者高效管理和升级框架版本。"
+keywords: ["GoFrame", "GoFrame框架", "版本发布说明", "版本命名规则", "版本升级", "兼容性保证", "GNU风格", "主版本号", "子版本号", "修正版本号", "go modules", "go.mod", "gf up", "master分支", "git revision", "版本管理"]
 ---
 
 # 版本发布说明
@@ -26,7 +26,7 @@ keywords: ["GoFrame", "GoFrame框架", "版本命名规则", "版本升级", "�
 
 如：
 
-`v0.0.1`, `v1.1.0`, `1.7.1`
+`v0.0.1`, `v1.1.0`, `v2.10.6`
 
 版本号说明：
 
@@ -48,36 +48,26 @@ keywords: ["GoFrame", "GoFrame框架", "版本命名规则", "版本升级", "�
 
 `Golang` 项目开发不推荐直接使用 `vendor` 的方式，不推荐直接使用框架 `master` 分支的方式。推荐使用 `go modules` 的包管理方式，即使用 `go.mod` 来管理引用包的版本号。
 
-每一次计划版本升级之前，在仓库查看最新的版本号： [https://github.com/gogf/gf/releases](https://github.com/gogf/gf/releases) ，选择一个需要升级的版本号，修改 `go.mod` 保存后，`Goland IDE`将会自动下载对应版本号的框架。
+每一次计划版本升级之前，在仓库查看最新的版本号：[https://github.com/gogf/gf/releases](https://github.com/gogf/gf/releases)，选择一个需要升级的版本号，修改 `go.mod` 保存后，`GoLand IDE`（或执行 `go mod tidy`）将会自动下载对应版本号的框架。
 
-如果是升级到最新的框架版本，也可以通过`cli`工具在项目根目录下执行 `gf up -a` 进行完整的升级。
+如果是升级到最新的框架版本，也可以通过 `CLI` 工具在项目根目录下执行 `gf up -a` 进行完整的升级。
 
 ## 使用特定版本
 
 ### `master` 分支
 
-`master` 分支是公测分支，所有的待发布代码先合并到 `master` 分支，进过一定时间的测试之后会打上 `tag` 正式发布。一些 `issue` 在修复完毕之后，开发者急于使用最新版本可以尝试使用 `master` 分支，更新方式如下：
+`master` 分支是主开发与公测分支，所有待发布代码（包括贡献者提交的 `PR`）均直接合并到 `master` 分支，经过一定时间的测试之后会打上 `tag` 正式发布。一些 `issue` 在修复完毕之后，开发者如果急于验证最新改动，可以临时尝试使用 `master` 分支（注意：`master` 分支不建议直接用于生产环境），更新方式如下：
 
 ```bash
-go get -u github.com/gogf/gf@master
+go get -u github.com/gogf/gf/v2@master
 ```
 
-也可以更新到特定的 `git reversion`：
+也可以更新到特定的 `git revision`（提交哈希）：
 
 ```bash
-go get -u github.com/gogf/gf@4d3273379022a9518c1dc20ebada612cddeed764
+go get -u github.com/gogf/gf/v2@6841434f6dd39f59ed2d513eb303bcfb12132ae1
 ```
 
-### `develop` 分支
-
-`develop` 分支是开发分支，所有的开发特性 `feature` 分支会统一合并到 `develop` 分支上进行联调测试，没有问题之后再合并到 `master` 分支。注意， `develop` 分支不能用于生产环境。贡献者提交的 `PR` 也统一合并到 `develop` 分支。更新方式如下：
-
-```bash
-go get -u github.com/gogf/gf@develop
-```
-
-也可以更新到特定的 `git reversion`：
-
-```bash
-go get -u github.com/gogf/gf@0e58b6e95ba211fcde27954a68cbf4acadbb6bc9
-```
+:::note
+`GoFrame` 早期曾维护独立的 `develop` 分支，该分支现已停用。当前仓库统一基于 `master` 分支进行日常开发与版本集成，贡献者提交的 `PR` 请直接以 `master` 分支为目标分支（详见仓库根目录的 `CONTRIBUTING.md`）。
+:::

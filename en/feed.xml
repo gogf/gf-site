@@ -3,218 +3,441 @@
   <id>https://goframe.org/en/</id>
   <title>GoFrame Documentation</title>
   <subtitle>GoFrame is a modular, high-performance, enterprise-grade Go application framework offering comprehensive engineering conventions, core components (ORM, Web Server, Microservices, OpenTelemetry Observability, CLI codegen), and standalone utility libraries.</subtitle>
-  <updated>2026-12-07T00:00:00+08:00</updated>
+  <updated>2026-12-18T00:00:00+08:00</updated>
   <link rel="self" type="application/atom+xml" href="https://goframe.org/en/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://goframe.org/en/"/>
   <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
   <entry>
-    <id>https://goframe.org/en/release/v2.10.0</id>
-    <title>v2.10.0 2026-01-28</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/release/v2.10.0"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/release/v2.10.0.md"/>
-    <published>2026-01-27T00:00:00+08:00</published>
-    <updated>2026-12-07T00:00:00+08:00</updated>
+    <id>https://goframe.org/en/course/starbook/about-mvc</id>
+    <title>1.2 MVC</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/starbook/about-mvc"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/starbook/about-mvc.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">GoFrame v2.10 release notes, including comprehensive support for generic containers, automatic configuration binding and watching, database connection pool optimization, RSA encryption and SHA256 support, type conversion enhancements, development tool improvements, and numerous bug fixes and performance optimizations.</summary>
-    <category term="Release Notes"/>
+    <summary type="text">Learn about the MVC (Model-View-Controller) software design architecture: the Model handles application data, business logic, and database interactions; the View handles data presentation and user interaction; and the Controller processes user input and requests as an intermediary between Model and View. In frontend-backend separation, backend development focuses on the Controller and Model layers.</summary>
+    <category term="Tutorials"/>
+    <category term="MVC"/>
+    <category term="Model"/>
+    <category term="View"/>
+    <category term="Controller"/>
     <category term="GoFrame"/>
-    <category term="v2.10"/>
-    <category term="Version Release"/>
-    <category term="Generic Containers"/>
-    <category term="Config Loader"/>
   </entry>
   <entry>
-    <id>https://goframe.org/en/release/v2.10.1</id>
-    <title>v2.10.1 2026-05-14</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/release/v2.10.1"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/release/v2.10.1.md"/>
-    <published>2026-11-20T00:00:00+08:00</published>
-    <updated>2026-12-07T00:00:00+08:00</updated>
+    <id>https://goframe.org/en/course/proxima-book/about-prepare</id>
+    <title>1.3 Environment Setup</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/proxima-book/about-prepare"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/proxima-book/about-prepare.md"/>
+    <published>2024-12-17T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">GoFrame v2.10.1 release notes, adding automatic i18n file decoding and loading, config GetEffective and SHA512, fixing etcd registry, ORM and PgSQL driver issues, and greatly expanding test coverage for MySQL, MariaDB, PgSQL and GaussDB drivers.</summary>
-    <category term="Release Notes"/>
+    <summary type="text">A comprehensive guide to setting up the development environment for the Proxima Notebook microservices tutorial with GoFrame v2.10.6, covering the Go &gt;= 1.25.0 and GoFrame CLI version baseline, gRPC and Protocol Buffers compiler and Go plugin installation, gRPC testing tools, etcd service registry deployment via Docker Compose, and creating isolated user and word databases for microservices.</summary>
+    <category term="Tutorials"/>
     <category term="GoFrame"/>
-    <category term="v2.10.1"/>
-    <category term="Version Release"/>
-    <category term="i18n"/>
-    <category term="GetEffective"/>
+    <category term="GoFrame Framework"/>
+    <category term="Proxima-Book"/>
+    <category term="microservices environment setup"/>
+    <category term="Go 1.25.0"/>
   </entry>
   <entry>
-    <id>https://goframe.org/en/release/v2.10.2</id>
-    <title>v2.10.2 2026-05-14</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/release/v2.10.2"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/release/v2.10.2.md"/>
-    <published>2026-11-20T00:00:00+08:00</published>
-    <updated>2026-12-07T00:00:00+08:00</updated>
+    <id>https://goframe.org/en/course/starbook/about-convention</id>
+    <title>1.3 Writing Conventions</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/starbook/about-convention"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/starbook/about-convention.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">GoFrame v2.10.2 release notes, including a CLI version update and a cmd/gf code structure refactor for better readability and maintainability.</summary>
-    <category term="Release Notes"/>
+    <summary type="text">This book uses the command line in several places, with the dollar sign ($) serving as the prompt, and uses ellipses (...) to omit unnecessary sections of code blocks to keep examples clean and readable.</summary>
+    <category term="Tutorials"/>
+    <category term="Command Line"/>
     <category term="GoFrame"/>
-    <category term="v2.10.2"/>
-    <category term="Version Release"/>
-    <category term="CLI"/>
-    <category term="Code Structure"/>
+    <category term="GoFrame Framework"/>
+    <category term="Code Omission"/>
+    <category term="Output Command"/>
   </entry>
   <entry>
-    <id>https://goframe.org/en/release/v2.10.3</id>
-    <title>v2.10.3 2026-08-26</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/release/v2.10.3"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/release/v2.10.3.md"/>
-    <published>2026-11-20T00:00:00+08:00</published>
-    <updated>2026-12-07T00:00:00+08:00</updated>
+    <id>https://goframe.org/en/course/starbook/about-environment</id>
+    <title>1.4 Environment Preparation</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/starbook/about-environment"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/starbook/about-environment.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">GoFrame v2.10.3 release notes, covering DM DAO generation, MSSQL UUID, dynamic goroutine pool resizing, red-black tree node popping, loong64 support, and bug fixes across net/ghttp, gclient, net/goai, gvalid, gconv, gcfg, glog, ghash, gmap, gdb, and Nacos.</summary>
-    <category term="Release Notes"/>
+    <summary type="text">Detailed guide to environment preparation for the StarBook project using GoFrame v2.10.6, which requires Go 1.25.0 or higher. Covers officially supported databases including MySQL, MariaDB, TiDB, GaussDB, and OceanBase, API testing tools, GF CLI installation and upgrades, interactive wizard and remote template initialization with gf init, project directory structure, and how this tutorial simplifies the service interface injection layer.</summary>
+    <category term="Tutorials"/>
     <category term="GoFrame"/>
-    <category term="v2.10.3"/>
-    <category term="Version Release"/>
-    <category term="DM Database"/>
-    <category term="MSSQL UUID"/>
+    <category term="GoFrame Framework"/>
+    <category term="Go 1.25"/>
+    <category term="Go Language"/>
+    <category term="MySQL"/>
   </entry>
   <entry>
-    <id>https://goframe.org/en/release/v2.10.4</id>
-    <title>v2.10.4 2026-10-28</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/release/v2.10.4"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/release/v2.10.4.md"/>
-    <published>2026-11-20T00:00:00+08:00</published>
-    <updated>2026-12-07T00:00:00+08:00</updated>
+    <id>https://goframe.org/en/course/starbook/register-overview</id>
+    <title>2.1 Preface</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/starbook/register-overview"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/starbook/register-overview.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">GoFrame v2.10.4 release notes, featuring JSON array request bodies and HTTP header constants, extensive fixes across Dameng, GaussDB, Oracle, MSSQL, PgSQL, SQLite and ClickHouse drivers, plus bug fixes and performance improvements in ORM, HTTP server, config, cache and process modules.</summary>
-    <category term="Release Notes"/>
+    <summary type="text">Preface to the user registration feature of the StarBook project. Explains GoFrame&apos;s layered architecture and built-in ORM (gdb), provides installation and import instructions for MySQL as well as all official drivers including MariaDB, TiDB, GaussDB, and OceanBase (with the MariaDB standalone driver migration note), and verifies database connectivity using config.yaml and PingMaster.</summary>
+    <category term="Tutorials"/>
+    <category term="StarBook"/>
+    <category term="User Registration"/>
     <category term="GoFrame"/>
-    <category term="v2.10.4"/>
-    <category term="Version Release"/>
-    <category term="JSON Array Body"/>
-    <category term="HTTP Header Constants"/>
+    <category term="GoFrame Framework"/>
+    <category term="Code Layering"/>
   </entry>
   <entry>
-    <id>https://goframe.org/en/release/v2.10.5</id>
-    <title>v2.10.5 2026-11-20</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/release/v2.10.5"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/release/v2.10.5.md"/>
-    <published>2026-11-20T00:00:00+08:00</published>
-    <updated>2026-12-07T00:00:00+08:00</updated>
+    <id>https://goframe.org/en/course/proxima-book/user-overview</id>
+    <title>2.1 Prerequisites</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/proxima-book/user-overview"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/proxima-book/user-overview.md"/>
+    <published>2024-12-17T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">GoFrame v2.10.5 release notes, upgrading OpenTelemetry to v1.45.0 and Go to 1.25, adding a slog forwarding handler, and fixing issues in net/ghttp, database/gdb, util/gconv, os/glog, text/gstr, os/gtime, os/gcache, os/gsession and container/gtree, plus ORM batch scans and gconv performance improvements.</summary>
-    <category term="Release Notes"/>
+    <summary type="text">This section covers the prerequisites for the user service, including initializing the service with GoFrame CLI, configuring the database, and generating DAO and pbentity data models.</summary>
+    <category term="Tutorials"/>
     <category term="GoFrame"/>
-    <category term="v2.10.5"/>
-    <category term="Version Release"/>
-    <category term="OpenTelemetry"/>
-    <category term="slog"/>
+    <category term="microservice setup"/>
+    <category term="user service initialization"/>
+    <category term="database configuration"/>
+    <category term="project structure"/>
   </entry>
   <entry>
-    <id>https://goframe.org/en/release/v2.10.6</id>
-    <title>v2.10.6 2026-11-27</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/release/v2.10.6"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/release/v2.10.6.md"/>
-    <published>2026-12-01T00:00:00+08:00</published>
-    <updated>2026-12-07T00:00:00+08:00</updated>
+    <id>https://goframe.org/en/course/proxima-book/user-logic</id>
+    <title>2.2 Business Logic</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/proxima-book/user-logic"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/proxima-book/user-logic.md"/>
+    <published>2024-12-17T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">GoFrame v2.10.6 release notes, adding the AutoDecodingBodyDisabled option for ghttp.Server and a server-side timeout for unary grpcx requests, hardening zip extraction against path traversal and anchoring static file and path searches to their roots, fixing gdb partition queries, gtime DST offsets and timestamp overflow, gcron infinite loops, and more, plus a large batch of unit tests and modernization refactors.</summary>
-    <category term="Release Notes"/>
+    <summary type="text">Detailed guide to implementing the business logic layer for the Proxima Notebook user microservice in GoFrame v2.10.6, covering Register, Login, and Info functions under app/user/internal/logic/account using the gtime package and generated entity.Users model with clean compilation, plus guidance on integrating the dao layer in production.</summary>
+    <category term="Tutorials"/>
     <category term="GoFrame"/>
-    <category term="v2.10.6"/>
-    <category term="Version Release"/>
-    <category term="ghttp"/>
-    <category term="gdb"/>
+    <category term="GoFrame Framework"/>
+    <category term="Proxima-Book"/>
+    <category term="user service"/>
+    <category term="business logic"/>
   </entry>
   <entry>
-    <id>https://goframe.org/en/release/v2.10.7</id>
-    <title>v2.10.7 2026-12-07</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/release/v2.10.7"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/release/v2.10.7.md"/>
-    <published>2026-12-07T00:00:00+08:00</published>
-    <updated>2026-12-07T00:00:00+08:00</updated>
+    <id>https://goframe.org/en/course/starbook/register-model</id>
+    <title>2.2 Data Model</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/starbook/register-model"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/starbook/register-model.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">GoFrame v2.10.7 release notes, rewriting gf doc as an interactive download wizard and adding an http.router attribute to the request duration metric, fixing ghttp response header leakage and X-Url-Path spoofing, gclient certificate verification, concurrent empty session reads in gsession, gdb instance cache and slice conversion, gstr number formatting, plus several performance improvements and refactors.</summary>
-    <category term="Release Notes"/>
-    <category term="GoFrame"/>
-    <category term="v2.10.7"/>
-    <category term="Version Release"/>
-    <category term="cmd/gf"/>
-    <category term="gf doc"/>
+    <summary type="text">Create a data table named users in the database to store user information, including fields such as username and password with an auto-increment primary key. Modify the configuration file and run the GF-CLI command to generate data models and data access objects across the model and dao layers for GoFrame ORM operations.</summary>
+    <category term="Tutorials"/>
+    <category term="GoFrame framework"/>
+    <category term="data table"/>
+    <category term="database"/>
+    <category term="data model"/>
+    <category term="GF-CLI"/>
   </entry>
   <entry>
-    <id>https://goframe.org/en/docs/cli/doc</id>
-    <title>Docs Download</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/cli/doc"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/cli/doc.md"/>
-    <published>2026-12-01T00:00:00+08:00</published>
-    <updated>2026-12-02T00:00:00+08:00</updated>
+    <id>https://goframe.org/en/course/proxima-book/user-protocol</id>
+    <title>2.3 Protocol Files</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/proxima-book/user-protocol"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/proxima-book/user-protocol.md"/>
+    <published>2024-12-17T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Download the official GoFrame documentation from pages.goframe.org with gf doc and serve it locally for offline reading. Supports Chinese, English and bilingual docs, the latest and archived versions, a per-language lite archive and a full archive. The command runs an interactive wizard for version and download source selection, probes GitHub and built-in mirrors for connectivity, reuses downloaded copies and can download a corrupted archive again.</summary>
-    <category term="Development Tools"/>
+    <summary type="text">Introduces Protocol Buffers protocol file definitions in the user service, including protocol design for user registration, login, and query interfaces, along with gRPC service definition best practices.</summary>
+    <category term="Tutorials"/>
     <category term="GoFrame"/>
-    <category term="gf command line"/>
-    <category term="documentation download"/>
-    <category term="gf doc"/>
-    <category term="offline docs"/>
+    <category term="Protocol Buffers"/>
+    <category term="gRPC"/>
+    <category term="API definition"/>
+    <category term="microservices communication"/>
   </entry>
   <entry>
-    <id>https://goframe.org/en/articles/goframe-geo-ai-agent-guide</id>
-    <title>GoFrame Official Website Now Supports GEO: Faster, Cleaner, and More Accurate Documentation for AI Agents</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/articles/goframe-geo-ai-agent-guide"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/articles/goframe-geo-ai-agent-guide.md"/>
-    <published>2026-11-30T00:00:00+08:00</published>
-    <updated>2026-11-30T00:00:00+08:00</updated>
+    <id>https://goframe.org/en/course/starbook/register-general</id>
+    <title>2.3 Registration API</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/starbook/register-general"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/starbook/register-general.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Feeding raw web pages to AI tools to look up GoFrame docs often brings noisy HTML, missing diagrams, or outdated APIs. goframe.org now fully supports GEO via llms.txt and clean .md mirrors so AI reads faster and more accurately with zero workflow changes.</summary>
+    <summary type="text">Step-by-step guide to building the user registration API with the GoFrame framework: defining Api request and response structs, generating controllers with gf gen ctrl, implementing the Logic layer, invoking Logic from the Controller, registering grouped routes in cmd, and running and testing the endpoint with curl and SQL.</summary>
+    <category term="Tutorials"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="User Registration API"/>
+    <category term="Data Model"/>
+    <category term="API Development"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/course/starbook/register-optimization</id>
+    <title>2.4 Business Optimization</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/starbook/register-optimization"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/starbook/register-optimization.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Covers four key optimizations for the StarBook user registration workflow: enabling gvalid validation via the v struct tag on request business fields with i18n customization (including alpha, alpha-dash, alpha-num, lowercase, numeric, and uppercase rules), preventing duplicate usernames with code checks and unique database indexes, hashing passwords with gmd5, and refactoring Logic parameters into RegisterInput.</summary>
+    <category term="Tutorials"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Registration Optimization"/>
+    <category term="Parameter Validation"/>
+    <category term="gvalid"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/course/starbook/register-api-doc</id>
+    <title>2.5 API Documentation</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/starbook/register-api-doc"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/starbook/register-api-doc.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Explains how to automatically generate API documentation for frontend teams using GoFrame&apos;s built-in OpenAPIv3 and Swagger UI support. Demonstrates adding path, method, sm, tags, and dc tags to Api request structs to publish /swagger and /api.json, and summarizes common OpenAPIv3 tags including the body:&quot;*&quot; tag added in GoFrame v2.10.4 for top-level JSON array request bodies.</summary>
+    <category term="Tutorials"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="API Documentation"/>
+    <category term="Auto Generation"/>
+    <category term="API Tools"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/course/proxima-book/user-etcd-register</id>
+    <title>2.6 Service Registration</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/proxima-book/user-etcd-register"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/proxima-book/user-etcd-register.md"/>
+    <published>2024-12-17T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">A guide on registering the user microservice with the etcd service registry, including configuration file setup, registration logic implementation, and verifying service discovery.</summary>
+    <category term="Tutorials"/>
+    <category term="GoFrame"/>
+    <category term="etcd"/>
+    <category term="service registration"/>
+    <category term="service discovery"/>
+    <category term="microservices registry"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/course/proxima-book/word-prepare</id>
+    <title>3.1 Prerequisites</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/proxima-book/word-prepare"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/proxima-book/word-prepare.md"/>
+    <published>2024-12-17T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">A detailed guide to prerequisites for the Proxima Notebook Word microservice in GoFrame v2.10.6, covering sub-service initialization with gf init app/word -a, creating the words table in the word database, configuring gfcli.gen.dao and gfcli.gen.pbentity inside app/word/hack/config.yaml, and generating DAO and Protobuf entity model files.</summary>
+    <category term="Tutorials"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Proxima-Book"/>
+    <category term="word service"/>
+    <category term="prerequisites"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/course/starbook/session-login</id>
+    <title>3.2 Login</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/starbook/session-login"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/starbook/session-login.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Complete guide to implementing the StarBook login endpoint with GoFrame: validating username and password, querying the user via dao and comparing hashed passwords, signing a 6-hour HS256 JWT token using golang-jwt/jwt/v5 with jwtClaims and consts.JwtKey, invoking Logic from the Controller, and verifying the response with curl.</summary>
+    <category term="Tutorials"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Login API"/>
+    <category term="User Authentication"/>
+    <category term="JWT"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/course/starbook/session-get-user-info</id>
+    <title>3.3 Get User Information</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/starbook/session-get-user-info"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/starbook/session-get-user-info.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Explains how to implement an authenticated user info endpoint in GoFrame: building a pre-request Auth middleware to validate JWT tokens from HTTP headers, defining an Account Info API with *gtime.Time fields, parsing claims in Logic using g.RequestFromCtx and consts.JwtKey, and binding the middleware to a protected route group.</summary>
+    <category term="Tutorials"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="User Information API"/>
+    <category term="Middleware"/>
+    <category term="Auth Middleware"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/course/proxima-book/word-run</id>
+    <title>3.5 Service Startup</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/proxima-book/word-run"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/proxima-book/word-run.md"/>
+    <published>2024-12-17T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">A comprehensive guide to starting and running the Proxima Notebook Word microservice with GoFrame v2.10.6, covering gRPC controller and validation interceptor registration in app/word/internal/cmd/cmd.go, importing the MySQL driver in app/word/main.go, configuring app/word/manifest/config/config.yaml, launching via gf run, and verifying gRPC endpoint responses.</summary>
+    <category term="Tutorials"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Proxima-Book"/>
+    <category term="word service"/>
+    <category term="service startup"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/course/starbook/word-overview</id>
+    <title>4.1 Preface</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/starbook/word-overview"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/starbook/word-overview.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Learn the core programmer skill of CRUD operations—Create, Read, Update, and Delete—to implement word management, along with an introduction to RESTful web service design principles using URIs and HTTP methods such as GET, POST, PUT, PATCH, and DELETE.</summary>
+    <category term="Tutorials"/>
+    <category term="GoFrame"/>
+    <category term="CRUD Operations"/>
+    <category term="Word Management"/>
+    <category term="RESTful Architecture"/>
+    <category term="Web Services"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/course/starbook/word-model</id>
+    <title>4.2 Data Model</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/starbook/word-model"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/starbook/word-model.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Create a new database table named words to store word information with a composite unique index on (uid, word) to prevent duplicate entries by the same user, and generate the corresponding GoFrame model and DAO files using gf gen dao.</summary>
+    <category term="Tutorials"/>
+    <category term="Create Data Table"/>
+    <category term="Word Management"/>
+    <category term="GoFrame Framework"/>
+    <category term="Generate Data Model"/>
+    <category term="Word Definition"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/course/starbook/word-create</id>
+    <title>4.3 Add Word</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/starbook/word-create"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/starbook/word-create.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Implement a RESTful word creation POST API using GoFrame: define the ProficiencyLevel custom enum and CreateReq in the API layer, enforce per-user uniqueness in the Logic layer, compose users and words logic cleanly in the Controller, register routes under the Auth middleware, and test the endpoint.</summary>
+    <category term="Tutorials"/>
+    <category term="GoFrame"/>
+    <category term="RESTful"/>
+    <category term="API"/>
+    <category term="Word Creation"/>
+    <category term="ProficiencyLevel"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/course/proxima-book/gateway-run</id>
+    <title>4.3 Service Startup</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/proxima-book/gateway-run"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/proxima-book/gateway-run.md"/>
+    <published>2024-12-17T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Detailed instructions on configuring and starting the Proxima Notebook API Gateway service with GoFrame v2.10.6, covering config.yaml and etcd.yaml setup, binding HTTP routes and response middleware in cmd.go, registering etcd discovery in main.go, launching with gf run, verifying registered keys for gateway, user, and word services via etcdctl, and introducing GoFrame v2.10.6 grpcx server-side unary timeout configuration.</summary>
+    <category term="Tutorials"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Proxima-Book"/>
+    <category term="API gateway"/>
+    <category term="service startup"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/course/starbook/word-update</id>
+    <title>4.4 Edit Word</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/starbook/word-update"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/starbook/word-update.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Implement a RESTful PUT API to update word information in GoFrame, including definition, example sentence, Chinese translation, pronunciation, and proficiency level, with uniqueness checks using WhereNot and Uid authorization filtering.</summary>
+    <category term="Tutorials"/>
+    <category term="GoFrame"/>
+    <category term="Word Update"/>
+    <category term="REST API"/>
+    <category term="PUT Request"/>
+    <category term="Word Definition"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/course/starbook/word-list</id>
+    <title>4.5 Word Pagination</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/starbook/word-list"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/starbook/word-list.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Implements a paginated word listing GET endpoint with fuzzy search in GoFrame: defines the List struct reusing the package-local ProficiencyLevel enum and adds d:&quot;1&quot; and d:&quot;10&quot; default tags to ListReq; builds the query chain in Logic with WhereLike, OrderDesc, Page, and ScanAndCount; and wires up the Controller and curl verification.</summary>
+    <category term="Tutorials"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Word Query"/>
+    <category term="API Pagination"/>
+    <category term="Fuzzy Search"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/course/starbook/learn-word-set-level</id>
+    <title>5.3 Set Proficiency Level</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/starbook/learn-word-set-level"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/starbook/learn-word-set-level.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Implements the word proficiency level update endpoint in GoFrame using the PATCH method and hierarchical words/{id}/level route style. Validates the level with between:1,5 in the Api layer, enforces the 1-5 boundary in Logic before calling ORM Update, binds the Controller, and verifies the endpoint with curl.</summary>
+    <category term="Tutorials"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="ProficiencyLevel"/>
+    <category term="PATCH Method"/>
+    <category term="RESTful"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/articles/rbac-permission-authentication-in-go</id>
+    <title>Adding Complete Permission Authentication to Go Applications</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/articles/rbac-permission-authentication-in-go"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/articles/rbac-permission-authentication-in-go.md"/>
+    <published>2025-03-17T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Use Go middleware and metadata to implement unified API authorization, and design and build a complete RBAC permission authentication system covering both metadata-based unified middleware and database-driven dynamic permission management.</summary>
     <category term="Community"/>
+    <category term="permission authentication"/>
+    <category term="RBAC"/>
     <category term="GoFrame"/>
-    <category term="GEO"/>
-    <category term="Generative Engine Optimization"/>
-    <category term="AI Agent"/>
+    <category term="middleware"/>
+    <category term="metadata"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/components/crypto-gaes</id>
+    <title>AES</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/components/crypto-gaes"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/components/crypto-gaes.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Use the gaes component in the GoFrame framework for AES symmetric encryption and decryption. Built on Go standard library crypto/aes and crypto/cipher, gaes supports AES-128/192/256 key lengths, CBC mode with PKCS#7 padding, CFB mode with ZeroPadding, standalone PKCS#5/PKCS#7/Zero padding utilities, and production best practices for random IVs and Base64 encoding.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="AES Algorithm"/>
+    <category term="Symmetric Encryption"/>
+    <category term="Encryption and Decryption"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/ai/llms-txt</id>
+    <title>AI Docs Index &amp; LLMs Support (llms.txt)</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/ai/llms-txt"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/ai/llms-txt.md"/>
+    <published>2026-12-18T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The GoFrame documentation website ships a complete AI-native, machine-readable documentation layer with bilingual llms.txt indexes, clean per-page Markdown via .md suffixes, 9 domain-scoped Topic Bundles, a structured search-index.json, and Atom/JSON feeds. This guide explains every endpoint and how to integrate them into Cursor, Claude Projects, and custom Agent or RAG pipelines.</summary>
+    <category term="AI Assisted Development"/>
+    <category term="GoFrame"/>
     <category term="llms.txt"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/articles/goframe-hailaz-golang-tools-pr700</id>
-    <title>From a GoFrame Performance Question to an Official Go Toolchain Merge: Congratulations to Core Member hailaz on a Go Toolchain PR</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/articles/goframe-hailaz-golang-tools-pr700"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/articles/goframe-hailaz-golang-tools-pr700.md"/>
-    <published>2026-11-27T00:00:00+08:00</published>
-    <updated>2026-11-27T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">On November 26, 2026, GoFrame core member hailaz had golang/tools#700 merged into the official Go toolchain. This article follows a community performance report to the go env subprocess that slowed code generation, and to the fix that now benefits Go developers everywhere.</summary>
-    <category term="Community"/>
-    <category term="GoFrame"/>
-    <category term="hailaz"/>
-    <category term="golang/tools"/>
-    <category term="goimports"/>
-    <category term="imports.Process"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/release/golang/go1.27</id>
-    <title>Go 1.27 (2026-08-19)</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/release/golang/go1.27"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/release/golang/go1.27.md"/>
-    <published>2026-11-20T00:00:00+08:00</published>
-    <updated>2026-11-20T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Go 1.27 arrives six months after Go 1.26. Most changes are in the toolchain, the runtime, and the implementations of the libraries. Go 1.27 continues to honor the Go 1 compatibility promise. We expect almost all Go programs to continue to compile and run as before.</summary>
-    <category term="Release Notes"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/release/golang</id>
-    <title>Go Release Notes</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/release/golang"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/release/golang.md"/>
-    <published>2025-12-09T00:00:00+08:00</published>
-    <updated>2026-11-20T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">This page records the release notes and new features of major Go versions.</summary>
-    <category term="Release Notes"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/supportus/donate</id>
-    <title>Warm Coffee☕️</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/supportus/donate"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/supportus/donate.md"/>
-    <published>2024-11-04T00:00:00+08:00</published>
-    <updated>2026-07-13T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">We currently accept donation by Wechat/ Alipay/ Gitee, please note your github/ gitee account in your payment bill.</summary>
-    <category term="Community"/>
+    <category term="AI documentation index"/>
+    <category term="LLMs"/>
+    <category term="Topic Bundles"/>
   </entry>
   <entry>
     <id>https://goframe.org/en/ai/vibe-coding</id>
@@ -222,703 +445,526 @@
     <link rel="alternate" type="text/html" href="https://goframe.org/en/ai/vibe-coding"/>
     <link rel="alternate" type="text/markdown" href="https://goframe.org/en/ai/vibe-coding.md"/>
     <published>2026-02-28T00:00:00+08:00</published>
-    <updated>2026-02-28T00:00:00+08:00</updated>
+    <updated>2026-12-18T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">The future of software development lies in deep integration with AI. The GoFrame framework will continue to strengthen its AI compatibility, helping AI generate higher-quality project code and resolve engineering challenges. This section provides ongoing updates on AI tool tips and introductions, covering AI editor configuration, code generation best practices, and development efficiency improvements — empowering developers to thrive in the AI era and make AI a true productivity partner for GoFrame projects.</summary>
+    <summary type="text">The future of software development is deeply integrated with AI. GoFrame delivers a complete AI-assisted development toolchain combining GoFrame Skills (the goframe-v2 skill set), the gf agents CLI command for symlinking AGENTS.md and .agents/ across 67 local AI coding tools, and AI-native website documentation endpoints (llms.txt, 9 Topic Bundles, per-page .md sources, and search-index.json).</summary>
     <category term="AI Assisted Development"/>
     <category term="AI"/>
     <category term="GoFrame"/>
+    <category term="AI Vibe Coding"/>
     <category term="AI programming"/>
-    <category term="AI tools"/>
-    <category term="code generation"/>
+    <category term="GoFrame Skills"/>
   </entry>
   <entry>
-    <id>https://goframe.org/en/ai/goframe-skills</id>
-    <title>GoFrame Skills</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/ai/goframe-skills"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/ai/goframe-skills.md"/>
-    <published>2026-02-28T00:00:00+08:00</published>
-    <updated>2026-02-28T00:00:00+08:00</updated>
+    <id>https://goframe.org/en/quick/scaffold-api</id>
+    <title>API Development Tutorial🌟</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/quick/scaffold-api"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/quick/scaffold-api.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">GoFrame Skills is a curated AI skill set tailored specifically for the GoFrame framework, enabling AI editors to deeply understand GoFrame conventions and best practices so they can generate high-quality, production-ready code. This guide covers how to install and update GoFrame Skills, which mainstream AI editors are supported, and common usage scenarios such as code generation, code optimization, and problem-solving — helping developers significantly boost their GoFrame project development efficiency.</summary>
-    <category term="AI Assisted Development"/>
+    <summary type="text">Learn how to build CRUD APIs using the scaffolding tools provided by the GoFrame framework, covering essential steps, practical techniques, and complete example source code to help beginners quickly get started with API development.</summary>
+    <category term="Project Scaffold"/>
+    <category term="API development"/>
+    <category term="Golang"/>
+    <category term="CRUD API"/>
     <category term="GoFrame"/>
-    <category term="Skills"/>
-    <category term="AI programming"/>
-    <category term="AI editor"/>
-    <category term="code generation"/>
+    <category term="GoFrame framework"/>
   </entry>
   <entry>
-    <id>https://goframe.org/en/examples/config/apollo</id>
-    <title>Apollo</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/config/apollo"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/config/apollo.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
+    <id>https://goframe.org/en/docs/components/net-goai</id>
+    <title>API Document</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/components/net-goai"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/components/net-goai.md"/>
+    <published>2026-12-18T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates seamless integration of Apollo configuration center with GoFrame applications for centralized configuration management. This example showcases Apollo client initialization and setup, configuration adapter implementation, dynamic configuration loading and parsing, real-time configuration updates, error handling and logging mechanisms, and configuration value retrieval. Features include centralized configuration management through Apollo, support for multiple environments and namespaces, automatic configuration refresh capabilities, type-safe configuration access using GoFrame&apos;s config component, and production-ready error handling. Ideal for building microservices that require centralized configuration management, dynamic configuration updates without service restart, and configuration versioning and rollback capabilities.</summary>
-    <category term="Examples"/>
-    <category term="config"/>
-    <category term="apollo"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/observability/metric/basic</id>
-    <title>Basic</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/observability/metric/basic"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/observability/metric/basic.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates comprehensive basic metric types and their usage in GoFrame with OpenTelemetry and Prometheus integration. This example showcases counter metrics for tracking event occurrences, histogram metrics for measuring distributions, gauge metrics for current values, and UpDownCounter for bidirectional counting. Features include metric creation and registration, attribute configuration and labeling, metric value recording and observation, integration with Prometheus exporter, OpenTelemetry metric pipeline setup, and production-ready instrumentation patterns. Ideal for learning fundamental metric types, implementing application observability, monitoring service performance, building custom metrics dashboards, and establishing baseline monitoring for GoFrame applications.</summary>
-    <category term="Examples"/>
-    <category term="metrics"/>
-    <category term="basic"/>
-    <category term="prometheus"/>
-    <category term="opentelemetry"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/httpserver/basic-auth</id>
-    <title>Basic Authentication</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/httpserver/basic-auth"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/httpserver/basic-auth.md"/>
-    <published>2025-06-05T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates HTTP Basic Authentication implementation in GoFrame for simple credential-based access control. This example showcases Basic Authentication middleware setup and configuration, username and password validation against configured credentials, Base64 credential encoding and decoding, WWW-Authenticate header handling for browser prompts, protected route implementation, custom authentication failure responses, and integration with GoFrame&apos;s middleware system. Features include simple authentication without external dependencies, browser-compatible authentication dialogs, credential validation patterns, secure credential storage recommendations, custom realm configuration, and production-ready error handling. Ideal for internal tools and admin panels, simple API protection, development and testing environments, legacy system integration, and applications requiring lightweight authentication without complex infrastructure.</summary>
-    <category term="Examples"/>
-    <category term="http"/>
-    <category term="server"/>
-    <category term="basic auth"/>
-    <category term="authentication"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/grpc/basic</id>
-    <title>Basic Usage</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/grpc/basic"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/grpc/basic.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates fundamental gRPC implementation in GoFrame applications covering protocol buffer definitions, service creation, and client-server communication. This example showcases how to create gRPC servers and clients using GoFrame, define and compile protocol buffers for service contracts, implement service handlers with business logic, make synchronous and asynchronous RPC calls, handle errors and status codes, and integrate with GoFrame&apos;s configuration and logging systems. Features include complete server and client setup, protocol buffer integration, service interface implementation, request-response patterns, error handling best practices, and production-ready code structure. Ideal for developers new to gRPC, building microservices with GoFrame, learning protocol buffer usage, and implementing inter-service communication patterns.</summary>
-    <category term="Examples"/>
-    <category term="grpc"/>
-    <category term="basic"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/observability/metric/callback</id>
-    <title>Callback</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/observability/metric/callback"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/observability/metric/callback.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates callback-based metric collection in GoFrame using OpenTelemetry and Prometheus for asynchronous metric updates. This example showcases callback function registration for metrics, automatic metric value updates through callbacks, asynchronous metric observation, observable counter and gauge patterns, system resource metrics collection, and scheduled metric updates. Features include non-blocking metric collection, periodic callback execution, system metrics integration (CPU, memory, goroutines), lazy metric evaluation, automatic value refresh, and production-ready patterns. Ideal for collecting system metrics, monitoring resource usage, implementing asynchronous metric updates, reducing metric collection overhead, observing expensive-to-compute values, and building efficient monitoring systems with minimal performance impact.</summary>
-    <category term="Examples"/>
-    <category term="metrics"/>
-    <category term="callback"/>
-    <category term="prometheus"/>
-    <category term="opentelemetry"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/config/consul</id>
-    <title>Consul</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/config/consul"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/config/consul.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates comprehensive integration of HashiCorp Consul configuration center with GoFrame applications for distributed configuration management. This example showcases Consul client setup and initialization, configuration adapter implementation for GoFrame&apos;s config component, dynamic configuration loading and parsing, real-time configuration watch and updates, error handling and logging mechanisms, and secure configuration value retrieval. Features include distributed configuration management through Consul KV store, support for multiple data centers and namespaces, automatic configuration synchronization, health checks and service discovery integration, type-safe configuration access, and production-ready error handling. Perfect for building cloud-native microservices requiring distributed configuration management, service mesh integration, and consistent configuration across multiple instances.</summary>
-    <category term="Examples"/>
-    <category term="config"/>
-    <category term="consul"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/registry/consul</id>
-    <title>Consul</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/registry/consul"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/registry/consul.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates comprehensive HashiCorp Consul service registry integration with GoFrame for enterprise-grade service discovery and health monitoring. This example showcases service registration with Consul agent including health check configuration, service discovery with filtering and tag-based queries, built-in health monitoring and automatic unhealthy service removal, service metadata and versioning support, multi-datacenter service discovery, and integration with GoFrame&apos;s server and client components. Features include enterprise service registry, automatic health check execution, DNS and HTTP service discovery interfaces, load balancer integration, service mesh compatibility, and production-ready patterns. Ideal for building microservices requiring robust service discovery, implementing enterprise service mesh, ensuring service health monitoring, and enabling dynamic service registration across multiple datacenters.</summary>
-    <category term="Examples"/>
-    <category term="registry"/>
-    <category term="consul"/>
-    <category term="service discovery"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/grpc/ctx</id>
-    <title>Context Usage</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/grpc/ctx"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/grpc/ctx.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates advanced context and metadata management in gRPC services using GoFrame for request tracking and data propagation. This example showcases how to pass metadata through gRPC context for cross-cutting concerns, handle context values and deadlines for request cancellation, manage request context across service boundaries, process and extract context metadata, implement distributed tracing integration, and propagate authentication tokens and correlation IDs. Features include metadata injection and extraction, context timeout and cancellation handling, custom metadata keys and values, interceptor-based metadata processing, distributed tracing support, and request correlation patterns. Perfect for implementing observability in microservices, tracking requests across distributed systems, implementing authentication and authorization, managing request timeouts and cancellation, and building production-ready gRPC services with proper context management.</summary>
-    <category term="Examples"/>
-    <category term="grpc"/>
-    <category term="context"/>
-    <category term="metadata"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/practices/injection</id>
-    <title>Dependency Injection</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/practices/injection"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/practices/injection.md"/>
-    <published>2025-02-20T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates dependency injection patterns using GoFrame with do package for testable and maintainable architecture. Features DI container setup, interface-based dependency management, automatic resolution, singleton and transient lifetimes, and mock testing integration. Ideal for building testable microservices with clean architecture principles.</summary>
-    <category term="Examples"/>
-    <category term="dependency injection"/>
-    <category term="di"/>
-    <category term="testing"/>
-    <category term="goframe"/>
-    <category term="do package"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/observability/metric/dynamic_attributes</id>
-    <title>Dynamic Attributes</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/observability/metric/dynamic_attributes"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/observability/metric/dynamic_attributes.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates dynamic metric attribute management in GoFrame using OpenTelemetry and Prometheus for runtime attribute updates. This example showcases runtime attribute modification, context-based attribute injection, request-scoped metric labeling, dynamic attribute value resolution, per-request metric customization, and flexible labeling patterns. Features include updating attributes during metric recording, extracting attributes from request context, injecting user/tenant/session IDs, dynamic label value computation, attribute value caching, and production-ready patterns. Ideal for implementing per-request metric labeling, tracking user-specific metrics, supporting multi-tenancy, enriching metrics with runtime context, analyzing behavior by dynamic dimensions, and building flexible monitoring systems that adapt to application state.</summary>
-    <category term="Examples"/>
-    <category term="metrics"/>
-    <category term="dynamic attributes"/>
-    <category term="prometheus"/>
-    <category term="opentelemetry"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/database/encoded-pass</id>
-    <title>Encoded Password Database Connection</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/database/encoded-pass"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/database/encoded-pass.md"/>
-    <published>2025-06-05T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates implementation of a custom database driver in GoFrame that handles encrypted database passwords for enhanced security. This example showcases how to create a custom MySQL driver with AES encryption and Base64 encoding, automatic password decryption during connection establishment, secure credential storage in configuration files, transparent database connection handling, and seamless integration with GoFrame&apos;s database component. Features include encrypted password storage, custom driver registration, automatic decryption middleware, production-ready security patterns, and zero-impact on existing database operations. Perfect for applications requiring enhanced database security, compliance with security policies, protection of sensitive credentials in version control, and secure configuration management without code changes.</summary>
-    <category term="Examples"/>
-    <category term="database"/>
-    <category term="security"/>
-    <category term="encoded password"/>
-    <category term="encryption"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/registry/etcd</id>
-    <title>Etcd</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/registry/etcd"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/registry/etcd.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates comprehensive Etcd service registry integration with GoFrame for distributed service discovery and registration. This example showcases service registration with Etcd using automatic heartbeat mechanism, service discovery and watching for real-time updates, TTL-based service health management, service metadata and endpoint configuration, automatic service deregistration on shutdown, and integration with GoFrame&apos;s server and client components. Features include distributed service registry, real-time service updates via watch mechanism, health check integration, load balancer integration, automatic failover support, and production-ready patterns. Ideal for building cloud-native microservices requiring dynamic service discovery, implementing service mesh architectures, ensuring high availability through automatic service registration, and enabling zero-downtime deployments with service discovery.</summary>
-    <category term="Examples"/>
-    <category term="registry"/>
-    <category term="etcd"/>
-    <category term="service discovery"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/registry/file</id>
-    <title>File</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/registry/file"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/registry/file.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates file-based service registry implementation in GoFrame for simple service discovery without external dependencies. This example showcases service registration using file system storage, service discovery by reading configuration files, simple service endpoint management, configuration file watching for dynamic updates, no external service dependency requirement, and integration with GoFrame&apos;s server and client components. Features include lightweight service registry, file-based configuration, automatic file watching, development and testing friendly setup, zero infrastructure requirement, and simple deployment patterns. Ideal for development environments and proof-of-concepts, small-scale deployments without complex infrastructure, testing service discovery patterns, and applications requiring simple service registration without external dependencies.</summary>
-    <category term="Examples"/>
-    <category term="registry"/>
-    <category term="file"/>
-    <category term="service discovery"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/httpserver/upload-file</id>
-    <title>File Upload Example</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/httpserver/upload-file"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/httpserver/upload-file.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates file upload handling in GoFrame HTTP servers for multipart form data processing. This example showcases single and multiple file upload support, multipart form data parsing and processing, file size validation and limits, file type validation with MIME type checking, secure file storage with unique naming, and integration with GoFrame&apos;s request handling. Features include automatic file parsing, configurable upload limits, file metadata extraction, progress tracking support, error handling for invalid uploads, and production-ready patterns. Ideal for building file upload APIs and forms, implementing image and document upload features, handling bulk file uploads, ensuring secure file processing, and creating content management systems.</summary>
-    <category term="Examples"/>
-    <category term="http"/>
-    <category term="server"/>
-    <category term="file"/>
-    <category term="upload"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/observability/metric/global_attributes</id>
-    <title>Global Attributes</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/observability/metric/global_attributes"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/observability/metric/global_attributes.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates global metric attributes management in GoFrame using OpenTelemetry and Prometheus for consistent metric labeling. This example showcases global attribute configuration and management, automatic attribute application across all metrics, service-level metadata (service.name, service.version), environment identification attributes, consistent metric labeling, and attribute inheritance patterns. Features include centralized attribute management, automatic attribute propagation, semantic convention support, multi-tenancy labeling, deployment environment tags, and production-ready patterns. Ideal for implementing consistent metric labeling, managing service metadata, enabling metric aggregation across services, supporting multi-environment deployments, facilitating metric filtering and grouping, and establishing enterprise monitoring standards.</summary>
-    <category term="Examples"/>
-    <category term="metrics"/>
-    <category term="global attributes"/>
-    <category term="prometheus"/>
-    <category term="opentelemetry"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/release/golang/go1.26</id>
-    <title>Go 1.26 (2026-02-10)</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/release/golang/go1.26"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/release/golang/go1.26.md"/>
-    <published>2026-02-11T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Go 1.26 brings significant improvements to the toolchain, runtime, and standard library, while maintaining Go 1 compatibility. We expect almost all Go programs to continue to compile and run as before.</summary>
-    <category term="Release Notes"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/httpserver/mcp-http</id>
-    <title>GoFrame MCP HTTP Example</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/httpserver/mcp-http"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/httpserver/mcp-http.md"/>
-    <published>2025-12-19T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates Model Context Protocol (MCP) server implementation using GoFrame with HTTP streaming for AI model integration. This example showcases MCP server setup using HTTP transport, streaming response handling for real-time model outputs, protocol message encoding and decoding, context management and propagation, integration with AI models and services, and error handling for MCP operations. Features include HTTP-based MCP transport, streaming API support, efficient message serialization, context sharing between requests, extensible protocol handlers, and production-ready patterns. Ideal for building AI agent backends, integrating language models with applications, implementing streaming AI responses, and creating MCP-compliant services for model context sharing.</summary>
-    <category term="Examples"/>
-    <category term="mcp"/>
-    <category term="http"/>
-    <category term="streaming"/>
-    <category term="goframe"/>
-    <category term="model context protocol"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/httpserver/mcp-sse</id>
-    <title>GoFrame MCP SSE Example</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/httpserver/mcp-sse"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/httpserver/mcp-sse.md"/>
-    <published>2025-12-19T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates Model Context Protocol (MCP) server implementation using GoFrame with Server-Sent Events (SSE) for real-time AI model communication. This example showcases MCP server setup using SSE transport for server-to-client streaming, real-time event streaming for model outputs, persistent connections for continuous communication, event formatting and client reconnection handling, integration with AI models and agents, and efficient resource management. Features include SSE-based MCP transport, unidirectional streaming from server to client, automatic reconnection support, event-driven architecture, lightweight protocol implementation, and production-ready patterns. Ideal for building real-time AI agent interfaces, implementing streaming model responses without WebSocket complexity, creating chat and assistant applications, and enabling server-push notifications for model updates.</summary>
-    <category term="Examples"/>
-    <category term="mcp"/>
-    <category term="server-sent events"/>
-    <category term="sse"/>
-    <category term="goframe"/>
-    <category term="model context protocol"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/practices/user-grpc-service</id>
-    <title>gRPC Service</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/practices/user-grpc-service"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/practices/user-grpc-service.md"/>
-    <published>2026-02-11T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates a gRPC-based user management microservice with CRUD operations. Features Protocol Buffers definitions, MySQL integration, DAO pattern data access, and service layer business logic. Ideal for learning GoFrame gRPC microservices and microservice architecture.</summary>
-    <category term="Examples"/>
-    <category term="grpc"/>
-    <category term="user"/>
-    <category term="service"/>
-    <category term="crud"/>
-    <category term="mysql"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/observability/trace/grpc-with-db</id>
-    <title>gRPC with Database</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/observability/trace/grpc-with-db"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/observability/trace/grpc-with-db.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates comprehensive distributed tracing in gRPC services with database operations using GoFrame and OpenTelemetry. This example showcases end-to-end trace instrumentation from gRPC calls through database queries, automatic gRPC method and database operation tracing, trace context propagation in RPC communication, span relationships between service calls and database operations, service discovery integration with tracing, and performance monitoring for distributed systems. Features include full-stack gRPC trace visibility, automatic database query instrumentation, service mesh observability, distributed transaction tracking, cross-service trace correlation, and production-ready patterns. Ideal for monitoring microservices architecture performance, debugging distributed gRPC systems, optimizing database query performance, ensuring observability in service mesh environments, and building enterprise monitoring solutions.</summary>
-    <category term="Examples"/>
-    <category term="trace"/>
-    <category term="grpc"/>
-    <category term="database"/>
-    <category term="opentelemetry"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/observability/metric/http_client</id>
-    <title>HTTP Client</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/observability/metric/http_client"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/observability/metric/http_client.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates comprehensive HTTP client metrics collection in GoFrame using OpenTelemetry and Prometheus for monitoring outbound HTTP requests. This example showcases automatic HTTP client instrumentation, request duration histograms, request count metrics by status code and method, error rate tracking, connection pool metrics, and retry attempt monitoring. Features include automatic metric collection without code changes, detailed request/response attributes, integration with GoFrame&apos;s HTTP client, customizable metric labels, Prometheus exporter configuration, and production-ready observability patterns. Ideal for monitoring external API calls, tracking HTTP client performance, debugging connectivity issues, analyzing request patterns, and ensuring reliability of outbound HTTP communications in microservices architectures.</summary>
-    <category term="Examples"/>
-    <category term="metrics"/>
-    <category term="http client"/>
-    <category term="prometheus"/>
-    <category term="opentelemetry"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/observability/metric/http_server</id>
-    <title>HTTP Server</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/observability/metric/http_server"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/observability/metric/http_server.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates comprehensive HTTP server metrics collection in GoFrame using OpenTelemetry and Prometheus for monitoring inbound HTTP requests. This example showcases automatic HTTP server instrumentation, request latency histograms, throughput metrics by endpoint and method, HTTP status code distribution, concurrent request tracking, and error rate monitoring. Features include automatic metric collection through middleware, detailed request attributes (path, method, status), integration with GoFrame&apos;s HTTP server, customizable metric buckets, Prometheus endpoint exposure, and production-ready monitoring patterns. Ideal for monitoring API performance, tracking service health, analyzing traffic patterns, identifying performance bottlenecks, implementing SLA monitoring, and ensuring high availability of HTTP services in production environments.</summary>
-    <category term="Examples"/>
-    <category term="metrics"/>
-    <category term="http server"/>
-    <category term="prometheus"/>
-    <category term="opentelemetry"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/balancer/http</id>
-    <title>HTTP Service</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/balancer/http"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/balancer/http.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates HTTP service load balancing implementation using GoFrame with etcd-based service registration and discovery. This example showcases client-side load balancing with round-robin strategy, automatic service discovery, and distributed request routing across multiple HTTP server instances. Features include service registration using etcd, dynamic service discovery, configurable load balancing strategies, and seamless integration with GoFrame&apos;s HTTP server and client components for building scalable microservices architectures.</summary>
-    <category term="Examples"/>
-    <category term="load balancer"/>
-    <category term="http"/>
-    <category term="service discovery"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/observability/trace/http</id>
-    <title>HTTP Service</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/observability/trace/http"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/observability/trace/http.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates comprehensive distributed tracing implementation in HTTP services using GoFrame with OpenTelemetry integration. This example showcases HTTP request and response tracing with automatic instrumentation, trace context propagation across service boundaries, span creation and attribute management, trace data export to OpenTelemetry collectors, integration with GoFrame&apos;s HTTP server middleware, and visualization of distributed traces. Features include automatic HTTP trace instrumentation, context propagation headers, custom span attributes, parent-child span relationships, trace sampling configuration, and production-ready observability patterns. Ideal for implementing distributed tracing in microservices, monitoring HTTP service performance, debugging request flows, ensuring observability in cloud-native applications, and building production monitoring systems.</summary>
-    <category term="Examples"/>
-    <category term="trace"/>
-    <category term="http"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/observability/trace/http-with-db</id>
-    <title>HTTP with Database</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/observability/trace/http-with-db"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/observability/trace/http-with-db.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates comprehensive distributed tracing in HTTP services with database operations using GoFrame and OpenTelemetry. This example showcases end-to-end trace instrumentation from HTTP requests through database queries, automatic database operation tracing including MySQL and Redis operations, trace context propagation through the entire request lifecycle, span relationships between HTTP handlers and database calls, performance monitoring for database queries, and integration with GoFrame&apos;s ORM and cache components. Features include full-stack trace visibility, automatic database query instrumentation, slow query detection, connection pool monitoring, cache operation tracing, and production-ready observability. Ideal for monitoring full-stack application performance, debugging database-related issues, optimizing query performance, ensuring end-to-end observability in data-driven applications, and building comprehensive monitoring solutions.</summary>
-    <category term="Examples"/>
-    <category term="trace"/>
-    <category term="http"/>
-    <category term="database"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/observability/trace/inprocess-grpc</id>
-    <title>In-Process Service (gRPC Exporter)</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/observability/trace/inprocess-grpc"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/observability/trace/inprocess-grpc.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates distributed tracing implementation in single-process applications using GoFrame with high-performance gRPC-based OpenTelemetry exporter. This example showcases in-process function call tracing with gRPC OTLP exporter configuration, span creation and management for internal operations, trace context propagation within a single process, efficient gRPC-based trace data export to OpenTelemetry collectors, parent-child span relationships for nested function calls, and high-throughput trace data transmission. Features include high-performance gRPC exporter setup, automatic span instrumentation, streaming trace export, efficient binary serialization, production-grade performance, and enterprise-ready patterns. Ideal for high-volume trace data generation, performance-critical applications, production monitoring systems, applications requiring efficient trace export, and building scalable observability solutions.</summary>
-    <category term="Examples"/>
-    <category term="trace"/>
-    <category term="inprocess"/>
-    <category term="grpc"/>
-    <category term="goframe"/>
-    <category term="otlp-grpc"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/observability/trace/inprocess</id>
-    <title>In-Process Service (HTTP Exporter)</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/observability/trace/inprocess"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/observability/trace/inprocess.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates distributed tracing implementation in single-process applications using GoFrame with HTTP-based OpenTelemetry exporter for simplified observability. This example showcases in-process function call tracing with HTTP OTLP exporter configuration, span creation and management for internal operations, trace context propagation within a single process, HTTP-based trace data export to OpenTelemetry collectors, parent-child span relationships for nested function calls, and simplified deployment without gRPC dependencies. Features include lightweight HTTP exporter setup, automatic span instrumentation, in-memory trace context, firewall-friendly HTTP export, development-friendly configuration, and production-ready patterns. Ideal for monolithic application observability, development and testing environments, simplified trace data export, applications with HTTP-only infrastructure, and learning distributed tracing concepts.</summary>
-    <category term="Examples"/>
-    <category term="trace"/>
-    <category term="inprocess"/>
-    <category term="goframe"/>
-    <category term="otlp-http"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/httpserver/jwt</id>
-    <title>JWT Authentication</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/httpserver/jwt"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/httpserver/jwt.md"/>
-    <published>2025-01-24T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates comprehensive JWT (JSON Web Token) authentication implementation in GoFrame HTTP servers for secure API access control. This example showcases JWT token generation with custom claims and expiration, token validation and verification middleware, secure token signing using HS256/RS256 algorithms, refresh token mechanism for extended sessions, protected route implementation with authentication middleware, error handling for invalid or expired tokens, and integration with GoFrame&apos;s middleware system. Features include user login and token issuance, stateless authentication, token refresh patterns, role-based access control (RBAC) integration, secure token storage recommendations, and production-ready security practices. Ideal for building REST APIs with authentication, implementing microservices security, mobile app backends requiring stateless auth, and applications needing scalable authentication without server-side sessions.</summary>
-    <category term="Examples"/>
-    <category term="http"/>
-    <category term="server"/>
-    <category term="jwt"/>
-    <category term="authentication"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/config/kubecm</id>
-    <title>Kubernetes ConfigMap</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/config/kubecm"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/config/kubecm.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates comprehensive integration of Kubernetes ConfigMap with GoFrame applications for cloud-native configuration management. This example showcases both in-pod and out-of-pod configuration setups, Kubernetes client initialization and authentication, ConfigMap access and dynamic loading, real-time configuration watching and updates, namespace and resource management, error handling and logging, and secure configuration value retrieval. Features include native Kubernetes ConfigMap integration, support for multiple deployment scenarios (in-cluster and external), automatic configuration refresh when ConfigMap changes, seamless integration with GoFrame&apos;s config component, RBAC-compliant access patterns, and production-ready error handling. Perfect for building cloud-native applications deployed on Kubernetes requiring native configuration management, GitOps workflows, and configuration-as-code practices.</summary>
-    <category term="Examples"/>
-    <category term="config"/>
-    <category term="kubernetes"/>
-    <category term="configmap"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/grpc/balancer</id>
-    <title>Load Balancing</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/grpc/balancer"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/grpc/balancer.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates comprehensive gRPC load balancing implementation in GoFrame for building resilient distributed systems. This example showcases how to configure gRPC load balancers with multiple strategies, implement client-side load balancing for optimal performance, integrate with service discovery mechanisms like etcd, handle automatic failover and service health checks, distribute requests across multiple server instances, and manage connection pooling. Features include multiple load balancing algorithms (round-robin, weighted, least-connection), automatic service instance discovery, health-based routing, connection state management, retry policies, and production-ready error handling. Perfect for building highly available microservices, implementing fault-tolerant distributed systems, scaling gRPC services horizontally, and ensuring optimal resource utilization across service instances.</summary>
-    <category term="Examples"/>
-    <category term="grpc"/>
-    <category term="load balancing"/>
-    <category term="service discovery"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/observability/metric/meter_attributes</id>
-    <title>Meter Attributes</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/observability/metric/meter_attributes"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/observability/metric/meter_attributes.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates meter-level attribute management in GoFrame using OpenTelemetry and Prometheus for scoped metric labeling. This example showcases meter-specific attribute configuration, attribute scoping within meters, isolated metric labeling, meter-level metadata management, attribute inheritance from meters to metrics, and fine-grained attribute control. Features include creating meters with custom attributes, scoping attributes to specific metric groups, isolated attribute namespaces, automatic attribute application to meter metrics, meter-based multi-tenancy, and production-ready patterns. Ideal for organizing metrics by module or component, implementing scoped metric labeling, managing multiple metric namespaces, isolating attributes between metric groups, building modular monitoring systems, and establishing hierarchical metric organization for complex applications.</summary>
-    <category term="Examples"/>
-    <category term="metrics"/>
-    <category term="meter attributes"/>
-    <category term="prometheus"/>
-    <category term="opentelemetry"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/nosql/mongodb</id>
-    <title>MongoDB</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/nosql/mongodb"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/nosql/mongodb.md"/>
-    <published>2025-01-24T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates comprehensive MongoDB integration with GoFrame for document-based data storage and retrieval. This example showcases MongoDB connection setup and configuration with official Go driver, CRUD operations (Create, Read, Update, Delete) for documents, advanced querying with filters and projections, aggregation pipeline usage for data analysis, index creation and management for performance, transaction support for data consistency, and connection pooling configuration. Features include automatic connection management, error handling patterns, integration with GoFrame&apos;s ORM concepts where applicable, document marshaling/unmarshaling, pagination support, and production-ready database operations. Ideal for building applications requiring flexible schema design, document-oriented data models, complex aggregations, horizontal scalability, and NoSQL database integration in microservices architectures.</summary>
-    <category term="Examples"/>
-    <category term="nosql"/>
-    <category term="mongodb"/>
-    <category term="database"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/observability/trace/processes</id>
-    <title>Multi-Process Example</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/observability/trace/processes"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/observability/trace/processes.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates comprehensive distributed tracing across multiple processes using GoFrame&apos;s process management approaches including gcmd and gproc. This example showcases inter-process trace context propagation, process spawning and lifecycle management with tracing, distributed span relationships across process boundaries, trace correlation in multi-process architectures, different process communication patterns with tracing support, and integration with GoFrame&apos;s command and process components. Features include multi-process trace visibility, automatic context propagation between processes, parent-child process span relationships, process isolation with trace continuity, production-ready multi-process patterns, and enterprise architecture support. Ideal for building multi-process applications with observability, implementing distributed task processing, monitoring daemon and worker processes, ensuring trace continuity in complex process topologies, and creating scalable multi-process systems with comprehensive tracing.</summary>
-    <category term="Examples"/>
-    <category term="trace"/>
-    <category term="processes"/>
-    <category term="gcmd"/>
-    <category term="gproc"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/docs/practices/mvc-demo-chat</id>
-    <title>MVC Demo Chat</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/practices/mvc-demo-chat"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/practices/mvc-demo-chat.md"/>
-    <published>2026-02-11T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Real-time chat application built with GoFrame v2.10.0 MVC pattern, featuring WebSocket communication, session management, HTML template rendering, unique nickname validation, and message throttling.</summary>
-    <category term="Examples"/>
-    <category term="GoFrame"/>
-    <category term="MVC Pattern"/>
-    <category term="WebSocket"/>
-    <category term="Real-time Chat"/>
-    <category term="Session Management"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/config/nacos</id>
-    <title>Nacos</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/config/nacos"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/config/nacos.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates seamless integration of Alibaba Nacos configuration center with GoFrame applications for dynamic configuration management. This example showcases Nacos client initialization and configuration, configuration adapter implementation for GoFrame, dynamic configuration loading and hot-reloading, real-time configuration listening and updates, namespace and group management, error handling and logging, and secure configuration value retrieval. Features include centralized configuration management through Nacos, support for multiple environments and namespaces, automatic configuration refresh without service restart, configuration versioning and rollback, type-safe configuration access, and production-ready monitoring. Ideal for building cloud-native microservices in Alibaba Cloud or on-premises environments requiring dynamic configuration, service discovery, and configuration sharing across distributed systems.</summary>
-    <category term="Examples"/>
-    <category term="config"/>
-    <category term="nacos"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/registry/nacos</id>
-    <title>Nacos</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/registry/nacos"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/registry/nacos.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates comprehensive Alibaba Nacos service registry integration with GoFrame for dynamic service management and configuration. This example showcases service registration with Nacos using namespace and group isolation, service discovery with instance filtering and selection strategies, built-in health monitoring and heartbeat mechanism, service metadata and weight-based load balancing, integration with Nacos configuration center, and seamless GoFrame component integration. Features include centralized service registry, real-time service status updates, health check automation, weighted load balancing support, namespace-based service isolation, and production-ready patterns. Ideal for building cloud-native microservices on Alibaba Cloud, implementing dynamic service discovery with configuration management, ensuring service health and availability, and enabling enterprise-grade service governance.</summary>
-    <category term="Examples"/>
-    <category term="registry"/>
-    <category term="nacos"/>
-    <category term="service discovery"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/examples/nosql</id>
-    <title>NoSQL</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/nosql"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/nosql.md"/>
-    <published>2025-01-24T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Comprehensive NoSQL database integration examples in GoFrame, demonstrating how to use various non-relational database solutions. Includes Redis caching and data storage, MongoDB document database, and other mainstream NoSQL solutions. Showcases Redis key-value operations, distributed locks, pub/sub patterns, caching strategies, MongoDB CRUD operations, aggregation queries, index management, transaction handling, and more. Features connection pool management, data serialization, error handling, performance optimization, and production-ready patterns. Ideal for high-performance caching applications, real-time data processing, flexible data model storage, large-scale data applications, and scenarios requiring NoSQL database capabilities.</summary>
-    <category term="Examples"/>
-    <category term="nosql"/>
-    <category term="mongodb"/>
-    <category term="redis"/>
-    <category term="database"/>
-    <category term="goframe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/share/group</id>
-    <title>Online Chat Group</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/share/group"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/share/group.md"/>
-    <published>2024-11-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Join the technical exchange group of the GoFrame framework, participate in the GoFrame practical group and WeChat group, and get the latest updates and technical exchanges on the framework&apos;s development. We offer multiple QQ groups and WeChat groups for enthusiasts to share experiences and exchange development insights, while continuously following the latest news about GoFrame.</summary>
-    <category term="Community"/>
+    <summary type="text">Complete introduction and standalone usage guide for GoFrame net/goai OpenAPIv3 generator, detailing goai.New(), every field of goai.Config (including CommonRequest, CommonResponse, IgnorePkgPath), and a complete programmatic example using oai.Add(goai.AddInput) without ghttp.Server.</summary>
+    <category term="Components"/>
     <category term="GoFrame"/>
     <category term="GoFrame Framework"/>
-    <category term="Technical Exchange Group"/>
-    <category term="QQ Group"/>
-    <category term="WeChat Group"/>
+    <category term="goai"/>
+    <category term="OpenAPIv3"/>
+    <category term="OpenAPI"/>
   </entry>
   <entry>
-    <id>https://goframe.org/en/examples/observability/trace/otlp</id>
-    <title>OpenTelemetry Example</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/observability/trace/otlp"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/observability/trace/otlp.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
+    <id>https://goframe.org/en/docs/web/api-document-swagger-ui</id>
+    <title>API Document - Custom UI</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/web/api-document-swagger-ui"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/web/api-document-swagger-ui.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates comprehensive OpenTelemetry trace data export methods in GoFrame using OTLP protocol with both gRPC and HTTP exporters. This example showcases OTLP (OpenTelemetry Protocol) configuration for trace export, gRPC and HTTP exporter setup and comparison, trace data serialization and transmission, connection management and retry logic, batch processing and performance optimization, and integration with OpenTelemetry collectors. Features include flexible exporter configuration, efficient trace data transmission, automatic batching and compression, error handling and retry mechanisms, production-ready export patterns, and protocol selection guidance. Ideal for implementing production trace export, choosing appropriate export protocols, optimizing trace data transmission, ensuring reliable trace delivery, and building enterprise observability infrastructure with OpenTelemetry standard compliance.</summary>
-    <category term="Examples"/>
-    <category term="trace"/>
-    <category term="otlp"/>
-    <category term="grpc"/>
-    <category term="http"/>
-    <category term="goframe"/>
+    <summary type="text">A complete guide to customizing the OpenAPI documentation UI in GoFrame, replacing the built-in Redoc v2.5.3 template with SwaggerUI, openapi-ui, or self-hosted internal assets without external CDN dependencies. Covers both SetSwaggerUITemplate and the server.swaggerUITemplate config option, internal HookBeforeServe behavior, and ready-to-use templates.</summary>
+    <category term="Web Server"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="SwaggerUI"/>
+    <category term="API Documentation"/>
+    <category term="OpenAPI"/>
   </entry>
   <entry>
-    <id>https://goframe.org/en/examples/observability/trace/provider</id>
-    <title>OpenTelemetry Provider Examples</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/observability/trace/provider"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/observability/trace/provider.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
+    <id>https://goframe.org/en/docs/web/api-document-extendable-response</id>
+    <title>API Document - Extending Response</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/web/api-document-extendable-response"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/web/api-document-extendable-response.md"/>
+    <published>2025-03-17T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates comprehensive OpenTelemetry trace provider configurations in GoFrame including gRPC and HTTP exporters with different setup patterns. This example showcases trace provider initialization and configuration, resource attribute management for service identification, sampling strategy configuration and selection, gRPC-based and HTTP-based exporter setup and comparison, span processor configuration for batch and simple processing, and provider lifecycle management. Features include flexible provider configuration patterns, resource semantic conventions, multiple sampling strategies (always, never, parent-based, ratio-based), exporter protocol selection guidance, production-ready provider setup, and enterprise deployment patterns. Ideal for understanding OpenTelemetry provider architecture, configuring production trace pipelines, selecting appropriate exporters and samplers, optimizing trace collection performance, and building scalable observability infrastructure with proper provider configuration.</summary>
-    <category term="Examples"/>
-    <category term="trace"/>
-    <category term="provider"/>
-    <category term="grpc"/>
-    <category term="http"/>
-    <category term="goframe"/>
+    <summary type="text">A comprehensive guide to extending OpenAPIv3 response documentation in GoFrame using the goai IEnhanceResponseStatus interface, covering custom HTTP status codes, per-status response schemas, inline and external resEg example files, the mandatory value-receiver requirement, and all conditions for overriding CommonResponse.</summary>
+    <category term="Web Server"/>
+    <category term="OpenAPIv3"/>
+    <category term="Swagger"/>
+    <category term="Response"/>
+    <category term="Status Code"/>
+    <category term="API Documentation"/>
   </entry>
   <entry>
-    <id>https://goframe.org/en/examples/config/polaris</id>
-    <title>Polaris</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/config/polaris"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/config/polaris.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
+    <id>https://goframe.org/en/docs/web/api-document-openapiv3</id>
+    <title>API Document - OpenAPIv3</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/web/api-document-openapiv3"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/web/api-document-openapiv3.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates seamless integration of Tencent Cloud Polaris configuration center with GoFrame applications for service mesh configuration management. This example showcases Polaris client setup and initialization, configuration adapter implementation for GoFrame&apos;s config component, dynamic configuration loading and hot-reloading, real-time configuration watch and synchronization, namespace and file group management, error handling and logging mechanisms, and secure configuration value retrieval. Features include centralized configuration management through Polaris, support for multiple namespaces and configuration groups, automatic configuration refresh capabilities, integration with Polaris service mesh for unified service governance, type-safe configuration access, and production-ready monitoring. Ideal for building cloud-native microservices on Tencent Cloud or using Polaris mesh requiring dynamic configuration, service discovery, traffic management, and unified configuration governance.</summary>
-    <category term="Examples"/>
-    <category term="config"/>
-    <category term="polaris"/>
-    <category term="goframe"/>
+    <summary type="text">A complete guide to automatic OpenAPIv3 API documentation generation with GoFrame&apos;s goai component. Covers g.Meta metadata and protocol tags, response tags, x- extension tags, whole-body body:&quot;*&quot; request bodies, deepObject query serialization for objects, automatic Go type mappings including uuid.UUID, type enums, validation rule conversion, goai.Config options, and custom api.json authentication.</summary>
+    <category term="Web Server"/>
+    <category term="OpenAPIv3"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="goai"/>
+    <category term="API Documentation"/>
   </entry>
   <entry>
-    <id>https://goframe.org/en/examples/registry/polaris</id>
-    <title>Polaris</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/registry/polaris"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/registry/polaris.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
+    <id>https://goframe.org/en/quick/api-doc</id>
+    <title>API Documentation</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/quick/api-doc"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/quick/api-doc.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates comprehensive Tencent Cloud Polaris service registry integration with GoFrame for service mesh and traffic management. This example showcases service registration with Polaris using advanced configuration options, service discovery with circuit breaker and rate limiting integration, health check configuration and automatic instance isolation, service routing and traffic management, integration with Polaris mesh for unified governance, and seamless GoFrame component integration. Features include service mesh registry, traffic control policies, circuit breaker patterns, health-based routing, canary deployment support, and production-ready patterns. Ideal for building cloud-native microservices on Tencent Cloud, implementing service mesh architectures, ensuring high availability through traffic management, and enabling advanced service governance with unified control plane.</summary>
-    <category term="Examples"/>
-    <category term="registry"/>
-    <category term="polaris"/>
-    <category term="service discovery"/>
-    <category term="goframe"/>
+    <summary type="text">Generate standards-compliant API documentation effortlessly with the GoFrame framework. This guide explains how to enrich API structs with g.Meta tags to automatically generate OpenAPIv3 specs and Swagger UI, and shows how to configure CommonResponse and CommonResponseDataField so generated docs accurately include your unified response wrapper.</summary>
+    <category term="Quick Start"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="API Documentation Generation"/>
+    <category term="OpenAPIv3"/>
+    <category term="Swagger UI"/>
   </entry>
   <entry>
-    <id>https://goframe.org/en/examples/balancer/polaris</id>
-    <title>Polaris Integration</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/balancer/polaris"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/balancer/polaris.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
+    <id>https://goframe.org/en/docs/other/system-signals</id>
+    <title>Appendix: System Signals List</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/other/system-signals"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/other/system-signals.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates HTTP service load balancing implementation using GoFrame integrated with Polaris service mesh platform. This example showcases service registration and discovery using Polaris, client-side load balancing with round-robin strategy, local cache configuration for improved performance, and centralized logging. Features include Polaris-based service registry, configurable TTL (Time To Live) for service heartbeat, automatic service discovery, dynamic request routing, and seamless integration with GoFrame&apos;s HTTP server and client components for building cloud-native microservices architectures with advanced traffic management capabilities.</summary>
-    <category term="Examples"/>
-    <category term="load balancer"/>
-    <category term="polaris"/>
-    <category term="service discovery"/>
-    <category term="goframe"/>
+    <summary type="text">Quick reference for common Linux and Windows system signals, numeric values, default actions, and meanings, plus details on GoFrame os/gproc and ghttp.Server default shutdown signal handling (SIGINT, SIGQUIT, SIGKILL, SIGTERM, SIGABRT) and Unix graceful reload via SIGUSR1 for reliable service lifecycle management.</summary>
+    <category term="References"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="system signals"/>
+    <category term="Linux signals"/>
+    <category term="Windows signals"/>
   </entry>
   <entry>
-    <id>https://goframe.org/en/examples/observability/metric/prometheus</id>
-    <title>Prometheus Integration</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/examples/observability/metric/prometheus"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/examples/observability/metric/prometheus.md"/>
-    <published>2025-01-23T00:00:00+08:00</published>
-    <updated>2026-02-11T00:00:00+08:00</updated>
+    <id>https://goframe.org/en/docs/components/container-garray</id>
+    <title>Array</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/components/container-garray"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/components/container-garray.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Demonstrates direct Prometheus metrics integration in GoFrame without OpenTelemetry for lightweight monitoring solutions. This example showcases native Prometheus client library usage, direct metric registration with Prometheus registry, counter, gauge, histogram, and summary metric types, custom metric collectors, HTTP handler for /metrics endpoint exposure, and label management. Features include zero OpenTelemetry dependency, simple metric creation and registration, native Prometheus metric types, flexible metric labeling, built-in HTTP metrics endpoint, and production-ready patterns. Ideal for lightweight monitoring needs, legacy Prometheus setups, simplified metric collection, applications requiring only Prometheus integration, minimal dependency footprint, and environments where OpenTelemetry is not needed or desired.</summary>
-    <category term="Examples"/>
-    <category term="metrics"/>
-    <category term="prometheus"/>
-    <category term="direct integration"/>
-    <category term="goframe"/>
+    <summary type="text">Comprehensive overview of the garray array container package in the GoFrame framework. garray provides normal arrays and sorted arrays with an optional concurrency-safety switch, uniqueness enforcement, and rich slice operations. Alongside traditional Array, IntArray, StrArray, and Sorted*Array types, v2.10+ introduces generic TArray[T comparable] and SortedTArray[T comparable] containers working with gutil.ComparatorT and gutil.ComparatorTStr for compile-time type safety.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="garray"/>
+    <category term="array container"/>
+    <category term="concurrent safe"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/components/container-garray-funcs</id>
+    <title>Array - Methods</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/components/container-garray-funcs"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/components/container-garray-funcs.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Comprehensive method reference for GoFrame&apos;s garray package, covering common array operations (illustrated with StrArray), v2.10+ generic array constructors (TArray[T comparable] and SortedTArray[T comparable]), and sorted-array-specific methods (Add, SetUnique, SetComparator, SetSorter). Includes verified signatures and runnable examples for Append, InsertBefore/InsertAfter, Filter/FilterNil/FilterEmpty, RemoveValues, Range (including negative and omitted end), SubSlice, Sort, DeepCopy, and more.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="garray"/>
+    <category term="array manipulation"/>
+    <category term="method reference"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/components/container-garray-example</id>
+    <title>Array - Usage</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/components/container-garray-example"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/components/container-garray-example.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Detailed guide to using garray containers in GoFrame, covering v2.10+ generic arrays TArray[T comparable] and SortedTArray[T comparable] as well as traditional array types. Demonstrates generic constructors (NewTArrayFrom*, NewTArraySize, NewSortedTArrayFrom*, NewSortedTArraySize), the comparable type constraint, gutil.ComparatorT/ComparatorTStr comparators, and common operations including search, traversal, pop, random access, filtering, reversal, merging, and JSON serialization.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="array"/>
+    <category term="Go language"/>
+    <category term="concurrency-safe"/>
+    <category term="sorted array"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/cli/run</id>
+    <title>Auto Compiling</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/cli/run"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/cli/run.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The gf run command provided by the GoFrame CLI offers a hot-compiled-like experience for running Go applications. It watches .go file changes (write, create, remove, rename) in the working directory with debouncing, automatically rebuilds and restarts the process, and cleans up the temporary binary on exit. Developers can configure path, extra build flags, process args, watched directory paths (watchPaths), and ignored directory glob patterns (ignorePatterns) via CLI flags or the gfcli.run node in hack/config.yaml.</summary>
+    <category term="Development Tools"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="gf run"/>
+    <category term="auto compile"/>
+    <category term="hot reload"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error</id>
+    <title>Avoid Object Initialization and sql.ErrNoRows Judgment in Queries</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Best practices for executing SQL queries in GoFrame ORM: avoid pre-initializing the returned struct object, pass the address of a nil pointer (&amp;out) to Scan, and detect empty results uniformly via out == nil to eliminate unnecessary allocations and sql.ErrNoRows error-handling complexity.</summary>
+    <category term="Core Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="ORM"/>
+    <category term="gdb"/>
+    <category term="SQL Queries"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/components/encoding-gbase64</id>
+    <title>BASE64</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/components/encoding-gbase64"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/components/encoding-gbase64.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Complete guide to the encoding/gbase64 package in GoFrame wrapping Go&apos;s base64.StdEncoding with 13 public functions for byte slice, string, and file BASE64 encoding and decoding, including Must* helpers. Covers all API signatures, standard alphabet and error handling guidelines, and runnable examples.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="gbase64"/>
+    <category term="BASE64"/>
+    <category term="BASE64 encoding"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/web/senior-basic-auth</id>
+    <title>BasicAuth Authentication</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/web/senior-basic-auth"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/web/senior-basic-auth.md"/>
+    <published>2026-12-18T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">A complete guide to HTTP Basic Authentication using GoFrame&apos;s built-in ghttp.Request.BasicAuth(user, pass, tips...) method. Covers Authorization header parsing and 401/403 response rules, complete usage examples in group middleware, HookBeforeServe (protecting OpenAPI/Swagger or PProf), and single handlers, testing via curl and GoFrame HTTPClient, plus security best practices with HTTPS/TLS and multi-user constant-time verification.</summary>
+    <category term="Web Server"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="ghttp"/>
+    <category term="BasicAuth"/>
+    <category term="HTTP Basic Authentication"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/components/encoding-gbinary</id>
+    <title>Binary</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/components/encoding-gbinary"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/components/encoding-gbinary.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Complete guide to the encoding/gbinary package in GoFrame for converting between Go basic data types and byte slices as well as bit-level integer encoding. Covers default Little-Endian APIs (Encode, EncodeByLength, Decode, Encode*/DecodeTo*), explicit Little-Endian (Le*) and Big-Endian (Be*) families, LeFillUpSize/BeFillUpSize byte padding, Bit manipulation APIs, and runnable examples.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="gbinary"/>
+    <category term="binary encoding"/>
+    <category term="binary decoding"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/articles/go-ecommerce-database-sharding-millions</id>
+    <title>Breaking Performance Bottlenecks: Practical Database Sharding for Tens of Millions of Records in a Go E-commerce System</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/articles/go-ecommerce-database-sharding-millions"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/articles/go-ecommerce-database-sharding-millions.md"/>
+    <published>2025-03-18T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Using a real-world e-commerce system as a case study with Go and MySQL, this article details the design philosophy and practical implementation of database and table sharding to help developers tackle large-scale data challenges with ease.</summary>
+    <category term="Community"/>
+    <category term="GoFrame"/>
+    <category term="Database Sharding"/>
+    <category term="Database Partitioning"/>
+    <category term="Horizontal Scaling"/>
+    <category term="MySQL Sharding"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/components/os-gbuild</id>
+    <title>Build Information</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/components/os-gbuild"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/components/os-gbuild.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Complete guide to GoFrame&apos;s os/gbuild build information component, detailing all BuildInfo struct fields (GoFrame, Golang, Git, Time, Version, Data), built-in key constants (BuiltGit, BuiltTime, BuiltVersion), core API functions (Info, Get, Data), and end-to-end examples of injecting and reading build metadata and custom varMap values using gf build and hack/config.yaml.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="gbuild"/>
+    <category term="Build Information"/>
+    <category term="gf build"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/core/gcache</id>
+    <title>Caching</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/core/gcache"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/core/gcache.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Overview of the gcache module in GoFrame, providing unified cache management with a lazily initialized high-speed in-memory adapter via sync.OnceValue and extensible adapters such as Redis. Explains *gvar.Var generic return values for safe type conversion, DurationNoExpire constant, and key type matching rules.</summary>
+    <category term="Core Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="gcache"/>
+    <category term="cache management"/>
+    <category term="in-memory cache"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/components/os-gcache</id>
+    <title>Caching</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/components/os-gcache"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/components/os-gcache.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Cache management implemented by the gcache module in the GoFrame framework. gcache provides a concurrency-safe in-memory cache with support for expiration, LRU eviction, and extensible adapters to improve web application performance and efficiency in high-concurrency scenarios. Refer to the Caching section for in-depth guidance on caching strategies, configuration, and best practices.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="gcache"/>
+    <category term="cache management"/>
+    <category term="web development"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/core/gcache-memory</id>
+    <title>Caching - In-Memory</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/core/gcache-memory"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/core/gcache-memory.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Comprehensive guide to GoFrame gcache default high-speed in-memory adapter AdapterMemory, covering basic read/write usage, TTL expiration and asynchronous cleanup, GetOrSetFunc and GetOrSetFuncLock concurrency control, and synchronous LRU eviction where missed lookups do not evict live entries.</summary>
+    <category term="Core Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Cache Management"/>
+    <category term="In-Memory Cache"/>
+    <category term="AdapterMemory"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/core/gcache-interface</id>
+    <title>Caching - Interface</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/core/gcache-interface"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/core/gcache-interface.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Detailed guide to the interface-oriented design of GoFrame gcache component, listing the complete Adapter interface method signatures and Func type definition. Explains why NewWithAdapter is preferred over New plus SetAdapter to avoid unused memory adapter timers, along with SetAdapter and GetAdapter usage.</summary>
+    <category term="Core Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="cache management"/>
+    <category term="interface design"/>
+    <category term="Adapter interface"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/core/gcache-funcs</id>
+    <title>Caching - Methods</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/core/gcache-funcs"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/core/gcache-funcs.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Complete reference of exported types, constants, constructors, adapters, and methods in GoFrame v2.10.6 gcache package, covering Func, DurationNoExpire, New/NewWithAdapter, memory and Redis adapters, SetIfNotExistFunc/Lock, GetOrSetFunc/Lock mutex semantics, Close behavior, and all Must* methods.</summary>
+    <category term="Core Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="cache management"/>
+    <category term="gcache"/>
+    <category term="methods reference"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/core/gcache-redis</id>
+    <title>Caching - Redis</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/core/gcache-redis"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/core/gcache-redis.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Detailed guide to GoFrame gcache Redis adapter AdapterRedis, showing how to initialize Redis caches cleanly with gcache.NewWithAdapter and gcache.NewAdapterRedis to avoid unused memory timers, alongside production caveats for Clear/Size, KEYS * in Data/Keys/Values, and lack of distributed locking in GetOrSetFuncLock.</summary>
+    <category term="Core Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Cache Management"/>
+    <category term="Redis Cache"/>
+    <category term="gcache"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/course/starbook/appendix</id>
+    <title>Chapter 6 - Postscript</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/course/starbook/appendix"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/course/starbook/appendix.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">This chapter provides further learning directions and optimization suggestions for the Star English Book project, including post-middleware and custom error messages, moving Jwtkey into config.yaml, implementing JWT whitelist/blacklist mechanisms, and validating word data before writing to the database.</summary>
+    <category term="Tutorials"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="Golang"/>
+    <category term="middleware"/>
+    <category term="JWT mechanism"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/components/encoding-gcharset</id>
+    <title>Charset Conversion</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/components/encoding-gcharset"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/components/encoding-gcharset.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Complete guide to the encoding/gcharset package in GoFrame, built on golang.org/x/text/encoding/ianaindex for converting between Chinese (GBK/GB18030/GB2312/Big5), Japanese, Korean, Unicode, and other international character encodings. Covers Supported, Convert, ToUTF8, and UTF8To, parameter ordering, GB2312 alias behavior, and runnable examples.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="gcharset"/>
+    <category term="charset conversion"/>
+    <category term="character encoding conversion"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/cli</id>
+    <title>CLI Tool</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/cli"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/cli.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Overview of the powerful gf command-line development tool provided by the GoFrame framework. Covering 14 core subcommands—project scaffolding, code generation, auto compiling, cross-compiling, resource packing, Docker image building, template parsing, offline documentation serving, AI coding-agent linking, Golang environment inspection, framework upgrades, and compatibility fixing—gf supports both CLI flags and hack/config.yaml configuration along with debug mode to streamline engineering workflows.</summary>
+    <category term="Development Tools"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="gf command line tool"/>
+    <category term="development tools"/>
+    <category term="CLI tool"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/cli/gen</id>
+    <title>Code Generating</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/cli/gen"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/cli/gen.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Core code generation module of the GoFrame CLI tool starting from v2, offering automated code generation for dao/do/entity ORM models, protobuf compilation, pbentity message files, HTTP controllers and SDKs, service interfaces, and enum maintenance. Designed to standardize project code structure, simplify development complexity, and let developers focus on business logic, it is especially beneficial for enterprise-level and team projects.</summary>
+    <category term="Development Tools"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="gf gen"/>
+    <category term="Code Generation"/>
+    <category term="CLI Tool"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/components/encoding</id>
+    <title>Codec</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/components/encoding"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/components/encoding.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Comprehensive overview of all 13 subpackages under GoFrame&apos;s encoding module, covering structured format codecs (JSON, XML, YAML, TOML, INI, Properties), transport and web escaping codecs (Binary, BASE64, URL, HTML), classic non-cryptographic Hash functions, Charset conversion, and Zlib/GZip/Zip compression utilities to help developers choose the right package.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="encoding"/>
+    <category term="decoding"/>
+    <category term="codec"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/cli/agents</id>
+    <title>Coding Agents</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/cli/agents"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/cli/agents.md"/>
+    <published>2026-12-18T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Introduced in GoFrame v2.10.4, the gf agents CLI command links tool-specific configuration paths for 67 registered local AI coding agents—including Claude Code, Cursor, Codex, Gemini CLI, Antigravity, Windsurf, Trae, Qwen Code, Kimi Code CLI, Cline, and Roo Code—to the project canonical sources .agents/ and AGENTS.md via relative symlinks. This guide covers root discovery, TTY interactive and one-shot modes, all CLI flags, aliases, and safety guards.</summary>
+    <category term="Development Tools"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="gf agents"/>
+    <category term="AI coding agents"/>
+    <category term="AI Agent"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/core/gcmd</id>
+    <title>Command</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/core/gcmd"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/core/gcmd.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Introduces the gcmd command-line management component of the GoFrame framework, providing structured parameter management, multi-level commands, automatic type conversion, parameter validation, tracing, reading parameters from configuration components, and automatic help generation.</summary>
+    <category term="Core Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="gcmd"/>
+    <category term="Command Line Management"/>
+    <category term="Command Line Arguments"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/components/os-gcmd</id>
+    <title>Command</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/components/os-gcmd"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/components/os-gcmd.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Guide to using GoFrame gcmd, a core command-line management component that provides powerful CLI capabilities. gcmd supports command creation, management, execution, and parameter configuration, including command objects, structured arguments, terminal interaction, and tracing. Suitable for various CLI application scenarios to improve development efficiency and user experience. Refer to the Command section for core concepts, basic methods, and best practices.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="command management"/>
+    <category term="gcmd"/>
+    <category term="core component"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/docs/core/gcmd-parser</id>
+    <title>Command - Args Parsing</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/core/gcmd-parser"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/core/gcmd-parser.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Detailed guide to the Parser in GoFrame gcmd component, covering Parse, ParseArgs, ParserFromCtx, and MarshalJSON methods, along with ParserOption case-sensitivity and strict mode settings, default parsing fallback when supportedOptions is nil, combined valueless short options parsing, and runnable Go examples.</summary>
+    <category term="Core Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Command Line Parsing"/>
+    <category term="gcmd"/>
+    <category term="Parser"/>
   </entry>
 </feed>

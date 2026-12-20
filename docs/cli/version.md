@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "开发工具"
 category: "开发工具"
 published: "2024-10-21"
-updated: "2026-02-11"
-description: "GoFrame命令行工具的版本信息查看命令，通过gf -v或gf version查看gf工具的详细版本信息。命令会显示多项关键信息：CLI工具本身的编译版本、当前项目go.mod中使用的GoFrame框架版本、Go编译器版本、Git提交版本和构建时间等。特别需要注意区分项目中引用的GoFrame版本与CLI工具编译时的GF版本，这两者可能不同。该命令对于排查版本兼容性问题和确认工具安装状态非常有用。"
-keywords: ["GoFrame", "GoFrame框架", "gf命令行", "版本查看", "gf version", "CLI工具", "Golang版本", "技术文档", "代码编译", "环境配置"]
+updated: "2026-12-18"
+description: "GoFrame 框架命令行工具的版本信息查看命令使用指南，通过 gf -v 或 gf version 快速查看当前本地运行环境、项目依赖与 gf 二进制工具自身的详细版本信息。输出结果包含环境详情（当前 Go 编译器版本以及自动解析 go.mod 列出的 GoFrame 主框架与全部 contrib 社区组件版本 GF Version(go.mod)）、工具编译详情（安装路径、Built Go Version、Built GF Version、Git Commit 与 Built Time）及其他信息，帮助开发者准确区分项目依赖版本与命令行工具编译版本，快速排查版本兼容问题。"
+keywords: ["GoFrame", "GoFrame框架", "gf命令行", "版本查看", "gf version", "gf -v", "CLI工具", "Env Detail", "CLI Detail", "GF Version(go.mod)", "Built GF Version", "Built Go Version", "go.mod", "contrib", "Golang版本", "环境配置"]
 ---
 
 # 版本查看-version
@@ -19,7 +19,7 @@ keywords: ["GoFrame", "GoFrame框架", "gf命令行", "版本查看", "gf versio
 - `gf -v`
 - `gf version`
 
-用以查看当前 `gf` 命令行工具编译时的版本信息。
+用以查看当前运行环境、项目 `GoFrame` 依赖版本以及 `gf` 命令行工具自身的编译版本信息。
 
 ## 使用示例
 
@@ -61,9 +61,12 @@ CLI Built Detail:
 
 ## 注意事项
 
-在打印的版本信息中会自动检测当前项目使用的 `GoFrame` 版本（自动解析 `go.mod`），并以 `GoFrame Version` 的信息打印出来。
+在 `>= v2.5.7` 的版本输出中，信息按以下三个分组展示：
 
-在 `CLI Built Detail` 信息中展示的是当前二进制编译时使用的各种 `Golang` 版本以及 `GoFrame` 版本信息，编译时的 `Git` 提交版本、当前二进制文件的编译时间。
+- **`Env Detail`（当前环境与项目依赖）**：展示本地 `Go` 版本（`Go Version`），并通过 `go list -m all` 自动解析当前项目 `go.mod` 中引用的 `GoFrame` 版本，在 `GF Version(go.mod)` 下逐行打印主框架（`github.com/gogf/gf/v2`）以及所有 `contrib` 社区组件及其版本号；如果当前目录不在 `Go` 模块项目中，则会提示 `cannot find go.mod`。
+- **`CLI Detail`（当前 `gf` 工具编译详情）**：展示当前 `gf` 二进制的安装路径（`Installed At`）、编译时使用的 `Go` 版本（`Built Go Version`）与 `GoFrame` 版本（`Built GF Version`），以及通过 `gf build` 构建发行包时注入的 `Git` 提交记录（`Git Commit`）与编译时间（`Built Time`）。（若通过 `go install` 本地直接编译安装且未注入构建元数据，则仅显示 `Installed At`、`Built Go Version` 与 `Built GF Version`。）
+- **`Others Detail`（其他信息）**：展示官方文档地址（`Docs`）与当前 `RFC3339` 格式时间（`Now`）。
+
 :::warning
-大家请勿将 `GoFrame Version` 和 `CLI Built Detail` 中的 `GF Version` 混淆。
+请勿将 `Env Detail` 中的 `GF Version(go.mod)`（当前项目实际使用的 `GoFrame` 主库及 `contrib` 组件版本）与 `CLI Detail` 中的 `Built GF Version`（当前 `gf` 二进制工具编译时所用的 `GoFrame` 版本）混淆。在 `< v2.5.6` 的旧版输出中，这两项分别对应 `GoFrame Version` 与 `CLI Built Detail` 中的 `GF Version`。
 :::

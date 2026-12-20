@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Command Line"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Basic concepts of command line arguments and options in the GoFrame framework, discussing the definition and distinction of parameters and options and how they are represented in the command line. It explains in detail the parsing rules of options and parameters, including the use of the equal sign to connect options and data. Also provides implementation details and usage examples of the gcmd component in GoFrame to help users better manage command line inputs."
-keywords: ["GoFrame", "GoFrame Framework", "Command Line Arguments", "Option Management", "Arguments and Options", "Command Line Parsing", "gcmd Component", "Command Line Optimization", "Option Positioning", "gf Command"]
+updated: "2026-12-18"
+description: "Systematic introduction to command-line Arguments and Options in GoFrame gcmd component, explaining argument ordering, option naming and shorthand aliases, space and equal-sign syntax, default parsing rules, and placement constraints for valueless options alongside Orphan declarations."
+keywords: ["GoFrame", "GoFrame Framework", "Command Management", "gcmd Component", "Command Line Arguments", "Command Line Options", "Argument", "Option", "Valueless Options", "Option Positioning", "Equal Sign Syntax", "Default Parsing Rules", "Orphan Option", "Command Line Parsing", "gf Command", "CLI Development"]
 ---
 
 # Command - Concepts
@@ -18,17 +18,17 @@ keywords: ["GoFrame", "GoFrame Framework", "Command Line Arguments", "Option Man
 
 ### Argument
 
-Data passed sequentially in the program command line without name identifiers is called an Argument. The input of arguments is sequential.
+Data passed sequentially on the command line without a name identifier is called an `Argument`. Arguments are order-sensitive.
 
 ### Option
 
-Additional input that controls the program logic and has a name identifier is called Options. Option names are prefixed with `-` or `--`. Options are unordered and can be placed in any position in the command line. Options may or may not have associated data. In other similar third-party functional components, options work similarly to Flags.
+Additional input that controls program logic and has a name identifier is called an `Option`. Option names are prefixed with `-` or `--`. Options are unordered and can be placed flexibly on the command line. An option may carry an associated value or be valueless. In other third-party CLI libraries, options are commonly referred to as **Flags**.
 
-Additionally, following the traditional command line management practice, options can have shorthand aliases to simplify command line argument input. Shorthand aliases are often set as a single letter.
+Following traditional command-line conventions, options can also define shorthand aliases (`Short`)—typically a single letter—to simplify input.
 
-## Option Positioning and `=` Sign
+## Option Positioning and the `=` Sign
 
-The `gcmd` component supports options being placed anywhere in the command line, meaning the following command line option inputs are essentially the same:
+The `gcmd` component allows flexible placement of options on the command line. The following commands produce the same parsed result:
 
 ```bash
 gf build main.go -a amd64 -o linux -n app -yes
@@ -36,13 +36,23 @@ gf -a amd64 -o linux build main.go -yes -n app
 gf -yes -n app build -o linux -a amd64 main.go
 ```
 
-In these examples,
+In these commands:
 
-- `gf` / `build` / `main.go` are arguments with indices `0`, `1`, `2` respectively; since arguments are ordered, changing the order in the command line does not change the order of these three.
-- `a` / `o` / `n` are options with data. Since the order is irrelevant, data is retrieved by option name, hence they can be placed freely.
-- `yes` is an option without data and can also be placed freely.
+- `gf`, `build`, and `main.go` are positional arguments at indices `0`, `1`, and `2`. Because arguments are ordered, their relative sequence must stay unchanged regardless of where options are placed.
+- `a`, `o`, and `n` are options with values; since they are looked up by name, they are order-independent and can be placed freely.
+- `yes` is a valueless option. In all three examples above, `-yes` appears either at the end of the command or directly before another option starting with `-` (`-n`), so it is correctly parsed as a valueless option.
 
-Options and their data can be connected with a space or an `=` sign, like:
+:::warning
+Under the **default parsing algorithm**, the parser has no prior schema indicating which options take no value. If a valueless option without `=` is placed immediately before a positional argument (for example, `gf -yes build main.go`), the following token `build` (which does not start with `-`) will be consumed as the value of `yes` (`yes="build"`) rather than as a positional argument.
+
+A valueless option will avoid consuming a subsequent positional argument only in these four cases:
+1. It is immediately followed by another option starting with `-` (e.g., `-yes -n app`).
+2. It is placed at the very end of the command line (e.g., `gf build main.go -yes`).
+3. It explicitly uses `=` with an empty value (e.g., `gf -yes= build main.go`).
+4. It is explicitly declared as valueless via `Parser` (`supportedOptions[name] = false`) or `Command` / structured input (`Orphan: true` or tag `orphan:"true"`).
+:::
+
+Options and their values can be separated by either a space or an `=` sign, for example:
 
 ```bash
 gf build main.go -a=amd64 -o=linux -n=app -yes
@@ -50,26 +60,34 @@ gf build main.go -a=amd64 -o=linux -n=app -yes
 
 ## Default Parsing Rules
 
-The `gcmd` module provides several package methods to obtain default command line parsing rules. By default, it will automatically recognize arguments and options.
+Package-level functions in `gcmd` (as well as `Parse(nil)` / `ParseArgs(args, nil)`) rely on the default parsing algorithm (`ParseUsingDefaultAlgorithm`), which automatically recognizes arguments and options without predefined option metadata using the following rules:
 
-### Situations with the `=` Sign in the Command Line
+- `-key=value` or `--key=value`: Parsed as option `key` with value `value` (`-key=` yields `""`).
+- `-key` or `--key` (without `=`):
+  - If followed by another token that does **not** start with `-`, that next token is consumed as the value of `key`.
+  - If at the end of the command line or followed by a token starting with `-`, parsed as a valueless option with value `""`.
+- Any other token not starting with `-`: Appended sequentially to positional arguments (`Argument`).
+
+### Using the `=` Sign
 
 ```bash
 gf build main.go -a=amd64 -o=linux -n=app -yes
 ```
 
-By default,
+Under the default rules:
 
-- `gf` / `build` / `main.go` are arguments, with indices `0`, `1`, `2`.
-- `a` / `o` / `n` / `yes` will be parsed as options, with `yes` being an option without data.
+- `gf`, `build`, and `main.go` are arguments at indices `0`, `1`, and `2`.
+- `a`, `o`, `n`, and `yes` are parsed as options with values `"amd64"`, `"linux"`, `"app"`, and `""` (`yes` is a valueless option).
 
-### Not Using `=` Sign to Connect Option Parameters
+### Without Using the `=` Sign
 
 ```bash
 gf build main.go -a amd64 -o linux -n app -yes
 ```
 
-By default,
+Under the default rules:
 
-- `gf` / `build` / `main.go` are arguments, with indices `0`, `1`, `2`.
-- `a` / `o` / `n` / `yes` will be parsed as options, with `yes` being an option without data.
+- `gf`, `build`, and `main.go` are arguments at indices `0`, `1`, and `2`.
+- `a`, `o`, `n`, and `yes` are parsed as options; because `-yes` is at the end of the command line, it takes no following argument and is parsed as a valueless option (`""`).
+
+If you need to freely place a valueless option without `=` directly before positional arguments (such as `gf -yes build main.go`), declare it explicitly with `Parser` ([Command - Args Parsing](https://goframe.org/en/docs/core/gcmd-parser)) or mark it with `Orphan: true` in `Command` / structured parameters ([Command - Object](https://goframe.org/en/docs/core/gcmd-command), [Command - Structure](https://goframe.org/en/docs/core/gcmd-struct)).

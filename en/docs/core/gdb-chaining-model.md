@@ -7,8 +7,8 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Database ORM / ORM链式操作"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Using the ORM tool in the GoFrame framework for chaining operations, focusing on model creation, the use of Model objects, and ways to ensure chaining safety. By using the Model and Raw methods, model objects can be created on default and switched database configurations. It also explores the implementation of chaining safety, including default non-chaining safety, Clone method cloning, Safe method setting for chaining safety, and more operational techniques."
+updated: "2026-12-18"
+description: "Covers chaining operations with the GoFrame ORM tool, focusing on model creation, using Model objects, and approaches to achieving chaining safety. Demonstrates creating Model objects via Model and Raw methods on default and switched database configurations, and explains default non-chaining-safe behavior, cloning with Clone, and enabling chaining safety with Safe."
 keywords: ["GoFrame", "GoFrame Framework", "Chaining Operations", "Model Creation", "Model Object", "g.Model", "Raw Method", "Chaining Safety", "Clone Method", "Safe Method"]
 ---
 
@@ -18,7 +18,7 @@ keywords: ["GoFrame", "GoFrame Framework", "Chaining Operations", "Model Creatio
 
 ### `Model`
 
-The `Model` method is used to create a `Model` object based on a data table. Commonly, you can also use the `Model` method in the `g` object management module to create a `Model` object on the default database configuration.
+The `Model` method is used to create a `Model` object based on a database table. Commonly, you can also use the `Model` method in the `g` object management module to create a `Model` object using the default database configuration.
 
 Usage example:
 
@@ -28,7 +28,7 @@ g.Model("user")
 g.DB().Model("user")
 ```
 
-Additionally, in certain scenarios, you can switch the database object of the current model through the `DB` method, for example:
+Additionally, in certain scenarios, you can switch the database object of the current model using the `DB` method, for example:
 
 ```go
 m := g.Model("user")
@@ -38,12 +38,12 @@ m  = m.DB(g.DB("order"))
 This is equivalent to the following operation:
 
 ```go
-m := g.DB("user").Model("user")
+m := g.DB("order").Model("user")
 ```
 
 ### `Raw`
 
-The `Raw` method is used to create a `Model` object based on a raw `SQL` statement. You can also use the `ModelRaw` method in the `g` object management module to create a `Model` object on the default database configuration given an `SQL` statement.
+The `Raw` method is used to create a `Model` object based on a raw `SQL` statement. You can also use the `ModelRaw` method in the `g` object management module to create a `Model` object on the default database configuration with a given `SQL` statement.
 
 ```go
 s := "SELECT * FROM `user`"
@@ -59,20 +59,20 @@ m, _ := g.ModelRaw(s, g.Slice{1,2,3}).WhereLT("age", 18).Limit(10).OrderAsc("id"
 
 ## Chaining Safety
 
-`Chaining Safety` is simply the distinction between two ways of model operations: one modifies the current `model` object (unsafe, default), and one does not (safe) but requires using assignment operations for model property modification/condition stacking, that's all.
+`Chaining Safety` simply refers to the distinction between two styles of model operations: one modifies the current `model` object in place (unsafe, default), while the other does not (safe) and requires assignment operations when modifying model attributes or stacking query conditions—that's all.
 
-### Default Situation
+### Default Behavior
 
-By default, `gdb` is `non-chaining safe`, meaning each method of the chaining operation will modify the `Model` properties of the current operation. Hence, the `Model` object **cannot be reused**. For instance, when there are separate query conditions, we can use the `Model` object as follows:
+By default, `gdb` is `non-chaining-safe`, meaning each method in a chain modifies the attributes of the current `Model` object. Therefore, the `Model` object **cannot be reused**. For example, when applying multiple separate query conditions, you can use the `Model` object as follows:
 
 ```go
 user := g.Model("user")
 user.Where("status", g.Slice{1,2,3})
 if vip {
-    // Automatically stack query conditions, modifying the current model
+    // Query conditions stack automatically, modifying the current model object
     user.Where("money>=?", 1000000)
 } else {
-    // Automatically stack query conditions, modifying the current model
+    // Query conditions stack automatically, modifying the current model object
     user.Where("money<?",  1000000)
 }
 //  vip: SELECT * FROM user WHERE status IN(1,2,3) AND money >= 1000000
@@ -83,15 +83,17 @@ r, err := user.All()
 n, err := user.Count()
 ```
 
-As observed, if chaining operations are executed separately, each operation in the chain will modify the existing `Model` object, and the query conditions will automatically stack, so the `user` object cannot be reused; otherwise, conditions will keep stacking. Also, in this usage mode, whenever we need to operate on the `user` table, we must use syntax like `g.DB().Table("user")` to create a new `user` model object, which can be quite cumbersome.
+As shown above, when chaining operations are executed separately, each operation modifies the existing `Model` object and query conditions stack automatically, so the `user` object cannot be reused—otherwise conditions will keep accumulating. In addition, with this usage pattern, every time we need to operate on the `user` table, we have to create a new `user` model object using syntax like `g.DB().Model("user")`, which can be somewhat cumbersome.
 
-By default, considering performance and GC optimization, model objects are `non-chaining safe` to prevent creating too many temporary model objects. ![(Smile)](https://goframe.org/markdown/1f7ee2ac67fc5de100b8fc690d7438ea.svg)
+By default, for performance and GC optimization reasons, model objects are `non-chaining-safe` to avoid creating too many temporary model objects. ![(Smile)](https://goframe.org/markdown/1f7ee2ac67fc5de100b8fc690d7438ea.svg)
+
 :::tip
-However, it should be noted that if you are using `dao` generated by the cli tool `gen dao`, like `user := dao.User.Ctx(ctx)`, the obtained `user` `Model` object is chaining safe by default (automatically called `.Safe()`).
+However, note that if you use a `dao` generated by the CLI tool `gen dao`, such as `user := dao.User.Ctx(ctx)`, the obtained `user` `Model` object is chaining-safe by default (`.Safe()` has already been called automatically).
 :::
+
 ### `Clone` Method
 
-Additionally, you can manually invoke the `Clone` method to clone the current model, creating a new model to achieve chaining safety. Since it is a new model object, there is no concern about modifying the existing model object, for example:
+Additionally, you can manually call the `Clone` method to clone the current model and create a new one for chaining safety. Because it is a new model object, there is no risk of modifying the existing model object. For example:
 
 ```go
 // Define a user model singleton
@@ -117,7 +119,7 @@ n, err := m.Count()
 
 ### `Safe` Method
 
-Of course, you can set the current model to be `chaining safe` through the `Safe` method, and each subsequent chaining operation will return a new `Model` object that can be reused. However, it is important to note that modifications to model properties or stacking of operation conditions need to be achieved through variable assignments (`m = m.xxx`) to overwrite the original model object, for example:
+Of course, you can also mark the current model as `chaining-safe` via the `Safe` method, so that every subsequent chaining operation returns a new `Model` object and the original `Model` object can be reused. However, note that modifying model attributes or stacking query conditions requires overwriting the model variable through assignment (`m = m.xxx`). For example:
 
 ```go
 // Define a user model singleton
@@ -127,10 +129,10 @@ user := g.Model("user").Safe()
 ```go
 m := user.Where("status", g.Slice{1,2,3})
 if vip {
-    // Query conditions stacked through assignment
+    // Query conditions stacked via assignment
     m = m.Where("money>=?", 1000000)
 } else {
-    // Query conditions stacked through assignment
+    // Query conditions stacked via assignment
     m = m.Where("money<?",  1000000)
 }
 //  vip: SELECT * FROM user WHERE status IN(1,2,3) AND money >= 1000000
@@ -141,7 +143,8 @@ r, err := m.All()
 n, err := m.Count()
 ```
 
-As seen, the user model singleton object `user` in the example can be reused without worrying about being "polluted". Under this chaining safety approach, we can create a user singleton object `user` and reuse it in various subsequent queries. However, when there are multiple query conditions, condition stacking needs to be achieved through model assignment operations (`m = m.xxx`).
+As shown above, the user model singleton `user` in the example can be reused without worrying about "pollution". With this chaining-safe approach, we can create a `user` singleton object and reuse it across various subsequent queries. When there are multiple query conditions, however, condition stacking must be performed via model assignment (`m = m.xxx`).
+
 :::tip
-After using the `Safe` method, each chaining operation will create a new temporary model object (using `Clone` internally to achieve model cloning), thereby achieving chaining safety. This usage is quite common in model operations.
+Once marked with the `Safe` method, every chaining operation creates a new temporary model object (internally cloning the model via `Clone`) to achieve chaining safety. This pattern is very common in model operations.
 :::

@@ -7,19 +7,66 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Database ORM / ORM高级特性"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Use GoFrame framework's `DB.Stats` method to obtain the connection pool status of ORM objects. Through example code, developers can understand how to configure database connections and obtain detailed connection pool status information via GoFrame. Additionally, the specific fields of the connection pool status output and their meanings are introduced."
-keywords: ["GoFrame", "GoFrame Framework", "ORM", "Connection Pool", "DB Stats", "Database Connection", "gdb", "mysql", "GoFrame database", "GoFrame gdb"]
+updated: "2026-12-18"
+description: "A detailed guide to inspecting ORM database connection pool statistics in GoFrame via DB.Stats, covering the DB.Stats and StatsItem interface definitions (Node and Stats methods), key sql.DBStats monitoring metrics, ConfigNode connection pool fields (including MaxIdleConnTime added in v2.10), and a complete example of collecting and dumping pool statistics."
+keywords: ["GoFrame", "GoFrame Framework", "ORM", "gdb", "Connection Pool", "Connection Pool Stats", "DB.Stats", "StatsItem", "sql.DBStats", "ConfigNode", "MaxIdleConnTime", "MaxConnLifeTime", "MaxIdleConnCount", "MaxOpenConnCount", "SetMaxIdleConnTime", "Database Monitoring"]
 ---
 
 # ORM Senior - Connection Pool
 
-We can obtain the connection pool status of an `orm` object using the `DB.Stats` method. Let's look at an example:
+## Method & Interface Definition
+
+You can retrieve the node configuration and live connection pool statistics for all **established** database nodes under an `ORM` instance via `DB.Stats`. The method and interface are defined as follows:
+
+```go
+// Stats returns statistics about the database connection pool.
+// It includes information like the number of active and idle connections.
+Stats(ctx context.Context) []StatsItem
+
+// StatsItem defines the stats information for a configuration node.
+type StatsItem interface {
+    // Node returns the configuration node info.
+    Node() ConfigNode
+
+    // Stats returns the connection stat for current node.
+    Stats() sql.DBStats
+}
+```
+
+Specifically:
+- `item.Node()` returns the `gdb.ConfigNode` associated with the pool (including host, role, timeouts, and pool settings such as `MaxIdleConnCount`, `MaxOpenConnCount`, `MaxConnLifeTime`, and `MaxIdleConnTime`).
+- `item.Stats()` returns the standard library `database/sql` `sql.DBStats` struct, whose key monitoring metrics are:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `MaxOpenConnections` | `int` | Maximum number of open connections allowed in the pool (`0` means unlimited). |
+| `OpenConnections` | `int` | Total number of currently established connections (`InUse + Idle`). |
+| `InUse` | `int` | Number of connections currently in use. |
+| `Idle` | `int` | Number of idle connections in the pool. |
+| `WaitCount` | `int64` | Total number of connections waited for when the pool reached its open limit. |
+| `WaitDuration` | `time.Duration` | Total cumulative time blocked waiting for a new connection. |
+| `MaxIdleClosed` | `int64` | Total number of connections closed due to exceeding `MaxIdleConnCount`. |
+| `MaxIdleTimeClosed` | `int64` | Total number of connections closed due to exceeding `MaxIdleConnTime` (`SetConnMaxIdleTime`). |
+| `MaxLifetimeClosed` | `int64` | Total number of connections closed due to exceeding `MaxConnLifeTime` (`SetConnMaxLifetime`). |
+
+:::note
+Underlying connection pools in `gdb` are **lazily initialized** when a node first executes a query or when `PingMaster()` / `PingSlave()` is called. Calling `db.Stats(ctx)` before any connection has been established returns an empty slice.
+:::
+
+:::tip
+Connection pool limits can be configured via configuration files (`maxIdle`, `maxOpen`, `maxLifeTime`, `maxIdleTime`) or programmatically before connection creation via `SetMaxIdleConnCount`, `SetMaxOpenConnCount`, `SetMaxConnLifeTime`, and `SetMaxIdleConnTime` on `gdb.DB`. See [ORM - Configuration File](https://goframe.org/en/docs/core/gdb-config-file) for details.
+:::
+
+## Usage Example
+
+The following example initializes a database connection, dumps full node and pool details via `db.Stats(ctx)`, and demonstrates iterating over `StatsItem` programmatically for metrics collection:
 
 ```go
 package main
 
 import (
+    "fmt"
+
     _ "github.com/gogf/gf/contrib/drivers/mysql/v2"
 
     "github.com/gogf/gf/v2/database/gdb"
@@ -41,12 +88,23 @@ func main() {
     }
     stats := db.Stats(ctx)
     g.Dump(stats)
+
+    // You can also iterate over StatsItem for monitoring systems such as Prometheus
+    for _, item := range stats {
+        node := item.Node()
+        pool := item.Stats()
+        fmt.Printf(
+            "node=%s:%s/%s open=%d inUse=%d idle=%d waitCount=%d\n",
+            node.Host, node.Port, node.Name,
+            pool.OpenConnections, pool.InUse, pool.Idle, pool.WaitCount,
+        )
+    }
 }
 ```
 
-After execution, the terminal output is as follows, showing each database node and its corresponding connection pool status information.
+After execution, `g.Dump(stats)` produces the following terminal output showing each established database node configuration and its corresponding connection pool statistics:
 
-```html
+```text
 [
     {
         node:  {
@@ -56,7 +114,7 @@ After execution, the terminal output is as follows, showing each database node a
             Pass:                 "12345678",
             Name:                 "test",
             Type:                 "mysql",
-            Link:                 "",
+            Link:                 "mysql:root:12345678@tcp(127.0.0.1:3306)/test",
             Extra:                "",
             Role:                 "",
             Debug:                false,
@@ -70,6 +128,7 @@ After execution, the terminal output is as follows, showing each database node a
             MaxIdleConnCount:     0,
             MaxOpenConnCount:     0,
             MaxConnLifeTime:      0,
+            MaxIdleConnTime:      0,
             QueryTimeout:         0,
             ExecTimeout:          0,
             TranTimeout:          0,

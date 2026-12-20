@@ -7,34 +7,43 @@ version: "2.10.x(Latest)"
 section: "Components"
 category: "Components / Data Structures / 并发安全环-gring"
 published: "2024-11-24"
-updated: "2026-01-27"
-description: "Common methods of gring concurrency-safe ring in GoFrame framework, including complete API descriptions for both traditional and generic approaches."
-keywords: ["Concurrency-Safe Ring", "gring", "Methods", "API Documentation", "Generic", "TRing", "Ring Buffer", "GoFrame"]
+updated: "2026-12-18"
+description: "Complete API reference for GoFrame's container/gring package covering TRing[T] and the deprecated Ring type. Clearly marks the Deprecated status of the gring package and Ring/New, clarifies that Move and Unlink operate modulo r.Cap(), and documents the early nil-slot termination behavior of iterator and slice methods."
+keywords: ["Concurrency-Safe Ring", "GoFrame", "GoFrame Framework", "gring", "Methods", "API Documentation", "Generic", "TRing", "NewTRing", "Ring", "Deprecated", "Move", "Unlink", "SliceNext", "RLockIteratorNext"]
 ---
 
 # Concurrency-Safe Ring-Methods
 
-The following list includes common methods. Documentation updates may lag behind code features. For more methods and examples, please refer to the code documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/container/gring](https://pkg.go.dev/github.com/gogf/gf/v2/container/gring)
+:::warning Deprecation Notice
+In the `GoFrame` source code (`container/gring/gring.go`), **the entire `container/gring` package**, as well as the traditional `gring.Ring` struct and `gring.New` constructor, are explicitly marked as **Deprecated** and will no longer be maintained. Do not adopt `gring` in new projects—use Go's standard library `container/ring` (with explicit locking if needed) or another maintained container instead. This reference is kept for maintaining existing code.
+:::
+
+The method list below is verified against `GoFrame v2.10.6` source code. For more details, see the Go package documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/container/gring](https://pkg.go.dev/github.com/gogf/gf/v2/container/gring).
 
 ## Constructor Methods
 
-### `New`
+### `New` (`Deprecated`)
 
-- Description: `New` creates and returns a ring structure with `cap` elements. Optional parameter `safe` specifies whether to use this structure in concurrency-safe mode, defaults to `false`.
-- Format:
+:::warning
+Both `gring.New` and the returned `gring.Ring` struct are explicitly marked as **Deprecated** in `container/gring/gring.go` (in addition to the whole-package deprecation of `gring`). Existing code that needs to remove type assertions can temporarily transition to `NewTRing[T]`.
+:::
+
+- **Description**: `New` creates and returns a traditional ring structure `*Ring` of `cap` slots (internally delegating to `NewTRing[any]`). The optional parameter `safe` specifies whether to enable concurrency safety, defaulting to `false`.
+- **Signature**:
 
 ```go
-New(cap int, safe ...bool) *Ring
+// Deprecated.
+func New(cap int, safe ...bool) *Ring
 ```
 
-- Example:
+- **Example**:
 
 ```go
 func ExampleNew() {
-    // Non concurrent safety
+    // Non-concurrent-safe (Deprecated)
     gring.New(10)
 
-    // Concurrent safety
+    // Concurrent-safe (Deprecated)
     gring.New(10, true)
 
     // Output:
@@ -44,34 +53,37 @@ func ExampleNew() {
 ### `NewTRing`
 
 :::tip
-Version requirement: `v2.10.0`
+Version requirement: `v2.10.0` (Note: the `container/gring` package as a whole is marked `Deprecated`.)
 :::
 
-- Description: `NewTRing` creates and returns a generic ring structure. Optional parameter `safe` specifies whether to use this structure in concurrency-safe mode, defaults to `false`.
-- Format:
+- **Description**: `NewTRing` creates and returns a generic ring structure `*TRing[T]` of `cap` slots. The optional parameter `safe` specifies whether to enable concurrency safety, defaulting to `false`.
+- **Signature**:
 
 ```go
-NewTRing[T any](cap int, safe ...bool) *TRing[T]
+func NewTRing[T any](cap int, safe ...bool) *TRing[T]
 ```
 
-- Example:
+- **Example**:
 
 ```go
 func ExampleNewTRing() {
-    // Create a non-concurrent-safe ring with type int
+    // Create a non-concurrent-safe ring of int
     r1 := gring.NewTRing[int](10)
-    
-    // Create a concurrent-safe ring with type string
+
+    // Create a concurrent-safe ring of string
     r2 := gring.NewTRing[string](10, true)
-    
-    // Create a ring with custom type
+
+    // Create a ring with a custom struct pointer type
     type User struct {
         ID   int
         Name string
     }
     r3 := gring.NewTRing[*User](10)
 
+    fmt.Println(r1.Cap(), r2.Cap(), r3.Cap())
+
     // Output:
+    // 10 10 10
 }
 ```
 
@@ -79,18 +91,18 @@ func ExampleNewTRing() {
 
 ### `Val`
 
-- Description: `Val` returns the value of the item at the current position.
-- Format:
+- **Description**: `Val` returns the value of the slot at the current position. If the current slot is unassigned, traditional `Ring` (Deprecated) returns `nil` and generic `TRing[T]` returns the zero value of `T`.
+- **Signature**:
 
 ```go
-// Traditional approach
-Val() interface{}
+// Traditional (Ring is Deprecated)
+func (r *Ring) Val() any
 
-// Generic approach (v2.10.0+)
-Val() T
+// Generic (v2.10.0+)
+func (r *TRing[T]) Val() T
 ```
 
-- Example:
+- **Example**:
 
 ```go
 func ExampleRing_Val() {
@@ -119,14 +131,15 @@ func ExampleTRing_Val() {
 
 ### `Len`
 
-- Description: `Len` returns the size of the ring (number of used elements).
-- Format:
+- **Description**: `Len` returns the number of **used (non-nil) elements** in the ring (`<= r.Cap()`). Note that this differs from Go's standard library `container/ring.Ring.Len()`, which returns the total node count (corresponding to `gring`'s `Cap()`).
+- **Signature**:
 
 ```go
-Len() int
+func (r *Ring) Len() int
+func (r *TRing[T]) Len() int
 ```
 
-- Example:
+- **Example**:
 
 ```go
 func ExampleRing_Len() {
@@ -150,14 +163,15 @@ func ExampleRing_Len() {
 
 ### `Cap`
 
-- Description: `Cap` returns the capacity of the ring (maximum number of elements).
-- Format:
+- **Description**: `Cap` returns the **total capacity** of the ring (the total number of underlying slots, including both assigned and unassigned slots).
+- **Signature**:
 
 ```go
-Cap() int
+func (r *Ring) Cap() int
+func (r *TRing[T]) Cap() int
 ```
 
-- Example:
+- **Example**:
 
 ```go
 func ExampleRing_Cap() {
@@ -183,18 +197,18 @@ func ExampleRing_Cap() {
 
 ### `Set`
 
-- Description: `Set` sets a value to the item at the current position.
-- Format:
+- **Description**: `Set` writes `value` into the current slot without advancing the cursor and returns `r` for chaining. If the slot was previously unassigned, `Len()` increases by `1`.
+- **Signature**:
 
 ```go
-// Traditional approach
-Set(value interface{}) *Ring
+// Traditional (Ring is Deprecated)
+func (r *Ring) Set(value any) *Ring
 
-// Generic approach (v2.10.0+)
-Set(value T) *TRing[T]
+// Generic (v2.10.0+)
+func (r *TRing[T]) Set(value T) *TRing[T]
 ```
 
-- Example:
+- **Example**:
 
 ```go
 func ExampleRing_Set() {
@@ -227,18 +241,18 @@ func ExampleTRing_Set() {
 
 ### `Put`
 
-- Description: `Put` sets `value` to the current ring item and moves the position to the next item.
-- Format:
+- **Description**: `Put` writes `value` into the current slot and automatically advances the cursor to the next slot (equivalent to `Set(value)` followed by `Next()`), returning `r`.
+- **Signature**:
 
 ```go
-// Traditional approach
-Put(value interface{}) *Ring
+// Traditional (Ring is Deprecated)
+func (r *Ring) Put(value any) *Ring
 
-// Generic approach (v2.10.0+)
-Put(value T) *TRing[T]
+// Generic (v2.10.0+)
+func (r *TRing[T]) Put(value T) *TRing[T]
 ```
 
-- Example:
+- **Example**:
 
 ```go
 func ExampleRing_Put() {
@@ -269,18 +283,23 @@ func ExampleTRing_Put() {
 
 ### `Move`
 
-- Description: `Move` moves backward (`n < 0`) or forward (`n >= 0`) by `n % r.Len()` elements in the ring and returns that ring element. `r` must not be empty.
-- Format:
+- **Description**: `Move` moves backward (`n < 0`) or forward (`n >= 0`) by **`n % r.Cap()`** slots in the underlying ring and returns `r`. `r` must not be empty.
+
+:::note Modulus Clarification
+The GoDoc comment in `gring` copied the standard library `container/ring` phrasing `n % r.Len()`, where standard `ring.Ring.Len()` is the **total slot count**—which in `gring` corresponds to **`r.Cap()`**, NOT `gring`'s `r.Len()` (used non-nil element count). When the ring is not yet full (`r.Len() < r.Cap()`), `Move(n)` steps modulo `r.Cap()` and can land on unassigned empty slots.
+:::
+
+- **Signature**:
 
 ```go
-// Traditional approach
-Move(n int) *Ring
+// Traditional (Ring is Deprecated)
+func (r *Ring) Move(n int) *Ring
 
-// Generic approach (v2.10.0+)
-Move(n int) *TRing[T]
+// Generic (v2.10.0+)
+func (r *TRing[T]) Move(n int) *TRing[T]
 ```
 
-- Example:
+- **Example**:
 
 ```go
 func ExampleRing_Move() {
@@ -304,18 +323,18 @@ func ExampleRing_Move() {
 
 ### `Prev`
 
-- Description: `Prev` returns the previous ring element. `r` must not be empty.
-- Format:
+- **Description**: `Prev` moves the cursor to the previous slot and returns `r`. `r` must not be empty.
+- **Signature**:
 
 ```go
-// Traditional approach
-Prev() *Ring
+// Traditional (Ring is Deprecated)
+func (r *Ring) Prev() *Ring
 
-// Generic approach (v2.10.0+)
-Prev() *TRing[T]
+// Generic (v2.10.0+)
+func (r *TRing[T]) Prev() *TRing[T]
 ```
 
-- Example:
+- **Example**:
 
 ```go
 func ExampleRing_Prev() {
@@ -335,18 +354,18 @@ func ExampleRing_Prev() {
 
 ### `Next`
 
-- Description: `Next` returns the next ring element. `r` must not be empty.
-- Format:
+- **Description**: `Next` moves the cursor to the next slot and returns `r`. `r` must not be empty.
+- **Signature**:
 
 ```go
-// Traditional approach
-Next() *Ring
+// Traditional (Ring is Deprecated)
+func (r *Ring) Next() *Ring
 
-// Generic approach (v2.10.0+)
-Next() *TRing[T]
+// Generic (v2.10.0+)
+func (r *TRing[T]) Next() *TRing[T]
 ```
 
-- Example:
+- **Example**:
 
 ```go
 func ExampleRing_Next() {
@@ -368,20 +387,20 @@ func ExampleRing_Next() {
 
 ### `Link`
 
-- Description: `Link` connects ring `r` with ring `s` such that `r.Next()` becomes `s` and returns the original value of `r.Next()`. `r` must not be empty.
-  - If `r` and `s` point to the same ring, linking them removes the elements between `r` and `s` from the ring. The removed elements form a sub-ring, and the result is a reference to that sub-ring (if no elements were removed, the result is still the original value of `r.Next()`, not `nil`).
-  - If `r` and `s` point to different rings, linking them creates a single ring with the elements of `s` inserted after `r`. The result points to the element after the last element of `s` that was inserted.
-- Format:
+- **Description**: `Link` invokes the underlying standard library `r.ring.Link(s.ring)` to connect ring `r` with ring `s`, marks both rings dirty so `Len`/`Cap` are recalculated on next query, and returns **`r` itself** (for chaining). Neither `r` nor `s` may be empty.
+  - If `r` and `s` point to different rings, all elements of `s` are inserted after `r` into a single combined ring (with total capacity equal to the sum of both).
+  - If `r` and `s` point to different nodes of the same ring, the elements between `r` and `s` are removed from the ring (note that `gring.Link` discards the sub-ring returned by `r.ring.Link` and returns `r`).
+- **Signature**:
 
 ```go
-// Traditional approach
-Link(s *Ring) *Ring
+// Traditional (Ring is Deprecated)
+func (r *Ring) Link(s *Ring) *Ring
 
-// Generic approach (v2.10.0+)
-Link(s *TRing[T]) *TRing[T]
+// Generic (v2.10.0+)
+func (r *TRing[T]) Link(s *TRing[T]) *TRing[T]
 ```
 
-- Example:
+- **Example**:
 
 ```go
 func ExampleRing_Link() {
@@ -409,18 +428,23 @@ func ExampleRing_Link() {
 
 ### `Unlink`
 
-- Description: `Unlink` removes `n % r.Len()` elements from ring `r`, starting from `r.Next()`. If `n % r.Len() == 0`, `r` remains unchanged. The result is the removed sub-ring. `r` must not be empty.
-- Format:
+- **Description**: `Unlink` removes **`n % r.Cap()`** slots from ring `r` starting at `r.Next()` and returns the removed nodes wrapped as a new sub-ring. If `n % r.Cap() == 0`, `r` remains unchanged. `r` must not be empty and `n` should be greater than `0`.
+
+:::note Modulus Clarification
+Just like `Move`, `Unlink(n)` delegates to the standard library `r.ring.Unlink(n)`, so the number of removed slots is computed modulo **total capacity `r.Cap()`**, NOT the used element count `r.Len()`. When the ring is not full (`r.Len() < r.Cap()`), unlinked slots may include unassigned empty slots.
+:::
+
+- **Signature**:
 
 ```go
-// Traditional approach
-Unlink(n int) *Ring
+// Traditional (Ring is Deprecated)
+func (r *Ring) Unlink(n int) *Ring
 
-// Generic approach (v2.10.0+)
-Unlink(n int) *TRing[T]
+// Generic (v2.10.0+)
+func (r *TRing[T]) Unlink(n int) *TRing[T]
 ```
 
-- Example:
+- **Example**:
 
 ```go
 func ExampleRing_Unlink() {
@@ -449,18 +473,23 @@ func ExampleRing_Unlink() {
 
 ### `RLockIteratorNext`
 
-- Description: `RLockIteratorNext` iterates forward and locks for reading with `RWMutex.RLock` using the given callback function `f`. If `f` returns `true`, iteration continues; otherwise it stops when `f` returns `false`.
-- Format:
+- **Description**: `RLockIteratorNext` iterates forward (`Next` direction) from the current position under `RWMutex.RLock`, invoking callback `f` for each element. Iteration continues while `f` returns `true` and stops when `f` returns `false`.
+
+:::warning Early Termination on Empty (`nil`) Slots
+Per `container/gring/gring_t.go`, this method first checks the current slot (invoking `f` if assigned, or skipping if empty) and then walks via `Next()`: **as soon as an unassigned (`nil`) slot is encountered, the loop immediately `break`s and stops iteration**. When the ring is not yet full and the cursor sits on an empty slot (e.g., right after calling `Put`), calling `RLockIteratorNext` directly will invoke `f` zero times; move the cursor to a valid starting node first (such as `r.Move(-r.Len())`).
+:::
+
+- **Signature**:
 
 ```go
-// Traditional approach
-RLockIteratorNext(f func(value interface{}) bool)
+// Traditional (Ring is Deprecated)
+func (r *Ring) RLockIteratorNext(f func(value any) bool)
 
-// Generic approach (v2.10.0+)
-RLockIteratorNext(f func(value T) bool)
+// Generic (v2.10.0+)
+func (r *TRing[T]) RLockIteratorNext(f func(value T) bool)
 ```
 
-- Example:
+- **Example**:
 
 ```go
 func ExampleRing_RLockIteratorNext() {
@@ -469,7 +498,7 @@ func ExampleRing_RLockIteratorNext() {
         r.Set(i).Next()
     }
 
-    r.RLockIteratorNext(func(value interface{}) bool {
+    r.RLockIteratorNext(func(value any) bool {
         if value.(int) < 5 {
             fmt.Println("IteratorNext Success, Value:", value)
             return true
@@ -512,18 +541,23 @@ func ExampleTRing_RLockIteratorNext() {
 
 ### `RLockIteratorPrev`
 
-- Description: `RLockIteratorPrev` iterates backward and locks for reading with `RWMutex.RLock` using the given callback function `f`. If `f` returns `true`, iteration continues; otherwise it stops when `f` returns `false`.
-- Format:
+- **Description**: `RLockIteratorPrev` iterates backward (`Prev` direction) from the current position under `RWMutex.RLock`, invoking callback `f` for each element. Iteration continues while `f` returns `true` and stops when `f` returns `false`.
+
+:::warning Early Termination on Empty (`nil`) Slots
+Like `RLockIteratorNext`, walking via `Prev()` **immediately `break`s and stops iteration as soon as an unassigned (`nil`) slot is encountered**. Make sure the cursor is positioned appropriately before iterating a partially filled ring (for example, calling `r.Prev()` after `Put` moves directly to the most recently written element).
+:::
+
+- **Signature**:
 
 ```go
-// Traditional approach
-RLockIteratorPrev(f func(value interface{}) bool)
+// Traditional (Ring is Deprecated)
+func (r *Ring) RLockIteratorPrev(f func(value any) bool)
 
-// Generic approach (v2.10.0+)
-RLockIteratorPrev(f func(value T) bool)
+// Generic (v2.10.0+)
+func (r *TRing[T]) RLockIteratorPrev(f func(value T) bool)
 ```
 
-- Example:
+- **Example**:
 
 ```go
 func ExampleRing_RLockIteratorPrev() {
@@ -535,7 +569,7 @@ func ExampleRing_RLockIteratorPrev() {
     // move r to pos 9
     r.Prev()
 
-    r.RLockIteratorPrev(func(value interface{}) bool {
+    r.RLockIteratorPrev(func(value any) bool {
         if value.(int) >= 5 {
             fmt.Println("IteratorPrev Success, Value:", value)
             return true
@@ -556,18 +590,23 @@ func ExampleRing_RLockIteratorPrev() {
 
 ### `SliceNext`
 
-- Description: `SliceNext` returns a copy of all item values as a slice starting from the current position moving forward.
-- Format:
+- **Description**: `SliceNext` copies contiguous assigned element values forward (`Next` direction) starting from the current position and returns them as a slice.
+
+:::warning Early Termination on Empty (`nil`) Slots
+Like `RLockIteratorNext`, `SliceNext` skips the current slot if it is empty, and while walking forward via `Next()` **immediately `break`s and returns collected items as soon as an unassigned (`nil`) slot is encountered**. If the ring is not yet full (e.g., capacity `10` with `5` `Put` calls, leaving the cursor on the 6th empty slot with the 7th slot also empty), calling `r.SliceNext()` directly returns an empty slice `[]`. Call `r.Move(-r.Len())` to reposition to the first written element before slicing.
+:::
+
+- **Signature**:
 
 ```go
-// Traditional approach
-SliceNext() []interface{}
+// Traditional (Ring is Deprecated)
+func (r *Ring) SliceNext() []any
 
-// Generic approach (v2.10.0+)
-SliceNext() []T
+// Generic (v2.10.0+)
+func (r *TRing[T]) SliceNext() []T
 ```
 
-- Example:
+- **Example**:
 
 ```go
 func ExampleRing_SliceNext() {
@@ -582,37 +621,43 @@ func ExampleRing_SliceNext() {
     // [0 1 2 3 4 5 6 7 8 9]
 }
 
-// Generic approach
+// Generic approach (including partially filled ring)
 func ExampleTRing_SliceNext() {
     r := gring.NewTRing[string](5)
-    words := []string{"Go", "Frame", "is", "awesome", "!"}
-    
+    words := []string{"Go", "Frame", "is"}
+
     for _, word := range words {
         r.Put(word)
     }
-    
-    r.Move(-5)
+
+    // Move back by r.Len() on a partially filled ring so SliceNext starts at the first element
+    r.Move(-r.Len())
     fmt.Println(r.SliceNext())
 
     // Output:
-    // [Go Frame is awesome !]
+    // [Go Frame is]
 }
 ```
 
 ### `SlicePrev`
 
-- Description: `SlicePrev` returns a copy of all item values as a slice starting from the current position moving backward.
-- Format:
+- **Description**: `SlicePrev` copies contiguous assigned element values backward (`Prev` direction) starting from the current position and returns them as a slice.
+
+:::warning Early Termination on Empty (`nil`) Slots
+Like `RLockIteratorPrev`, `SlicePrev` skips the current slot if it is empty, and while walking backward via `Prev()` **immediately `break`s and returns collected items as soon as an unassigned (`nil`) slot is encountered**.
+:::
+
+- **Signature**:
 
 ```go
-// Traditional approach
-SlicePrev() []interface{}
+// Traditional (Ring is Deprecated)
+func (r *Ring) SlicePrev() []any
 
-// Generic approach (v2.10.0+)
-SlicePrev() []T
+// Generic (v2.10.0+)
+func (r *TRing[T]) SlicePrev() []T
 ```
 
-- Example:
+- **Example**:
 
 ```go
 func ExampleRing_SlicePrev() {

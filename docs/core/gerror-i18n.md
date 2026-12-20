@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "核心组件"
 category: "核心组件 / 错误处理"
 published: "2026-01-27"
-updated: "2026-02-11"
-description: "详细介绍`GoFrame`框架`gerror`组件的国际化支持功能（`v2.10.0+`），通过`ITextArgs`接口分离错误消息模板和参数，实现错误信息的多语言翻译。讲解`Text()`、`Args()`方法的使用，并提供国际化处理、结构化日志记录、错误聚合等实际应用场景示例。"
-keywords: ["GoFrame", "错误处理", "国际化", "i18n", "ITextArgs", "多语言", "错误翻译", "gerror", "错误消息", "本地化"]
+updated: "2026-12-18"
+description: "详细介绍 `GoFrame` 框架 `gerror` 组件自 `v2.9.8` 版本起提供的国际化支持能力，通过 `ITextArgs` 接口将错误消息模板与格式化参数解耦，方便在不同语言环境下先翻译模板再执行格式化。深入辨析 `Text()`、`Args()`、`TextWithArgs()` 与 `Error()` 方法之间的精确差异，并提供结合 `gi18n` 组件实现多语言错误翻译、结构化日志记录与按模板聚合错误统计的完整实战代码示例。"
+keywords: ["GoFrame", "GoFrame框架", "错误处理", "国际化", "i18n", "ITextArgs", "多语言", "错误翻译", "gerror", "gi18n", "错误消息", "本地化", "Text", "Args", "TextWithArgs", "结构化日志"]
 ---
 
 # 错误处理-国际化支持
@@ -17,10 +17,10 @@ keywords: ["GoFrame", "错误处理", "国际化", "i18n", "ITextArgs", "多语�
 ## 基本介绍
 
 :::tip 版本支持
-该特性从`v2.10.0`版本开始支持。
+该特性从 `v2.9.8` 版本开始支持。
 :::
 
-在开发多语言应用时，错误消息的国际化是一个常见需求。`GoFrame`框架的`gerror`组件从`v2.10.0`版本开始，提供了`ITextArgs`接口来支持错误信息的国际化场景。
+在开发多语言应用时，错误消息的国际化是一个常见需求。`GoFrame` 框架的 `gerror` 组件从 `v2.9.8` 版本开始，提供了 `ITextArgs` 接口来支持错误信息的国际化场景。
 
 该接口允许错误对象分别暴露**错误消息模板**和**格式化参数**，使得开发者可以：
 1. 获取原始的错误消息模板（未格式化）
@@ -32,7 +32,7 @@ keywords: ["GoFrame", "错误处理", "国际化", "i18n", "ITextArgs", "多语�
 
 ## 接口定义
 
-### ITextArgs 接口
+### `ITextArgs` 接口
 
 ```go
 // ITextArgs is the interface for Text and Args features.
@@ -46,17 +46,23 @@ type ITextArgs interface {
 
 ### 核心方法
 
-`gerror.Error` 对象实现了 `ITextArgs` 接口，提供以下方法：
+`*gerror.Error` 对象实现了 `ITextArgs` 接口，并提供以下方法：
 
 | 方法 | 返回类型 | 说明 |
 | --- | --- | --- |
-| `Text()` | `string` | 返回错误消息的格式化模板字符串（未进行参数替换）。例如：`"user %s not found with id: %d"` |
-| `Args()` | `[]any` | 返回用于格式化的参数列表。例如：`["john", 123]` |
-| `TextWithArgs()` | `string` | 返回完整的格式化后的错误消息，等同于 `Error()` 方法。例如：`"user john not found with id: 123"` |
+| `Text()` | `string` | 返回当前层级错误消息的格式化模板字符串（未进行参数替换）。例如：`"user %s not found with id: %d"` |
+| `Args()` | `[]any` | 返回当前层级用于格式化的参数列表。例如：`["john", 123]` |
+| `TextWithArgs()` | `string` | `*gerror.Error` 的辅助方法（不属于 `ITextArgs` 接口），仅使用 `Args` 格式化当前层级的 `Text`（若无参数则直接返回 `Text`）。例如：`"user john not found with id: 123"` |
+
+:::note `TextWithArgs()` 与 `Error()` 的区别
+对照 `errors/gerror/gerror_error.go` 源码，`TextWithArgs()` **并不等同于 `Error()`**：
+- `TextWithArgs()` 仅格式化当前层级的 `text` 与 `args`，当 `text` 为空时**不会**回退到 `code.Message()`，也**不会**拼接下层被 `Wrap` 包裹的错误文本。
+- `Error()` 会先调用 `TextWithArgs()`；若结果为空且设置了错误码则回退为 `code.Message()`；若包裹了下层错误则会继续以 `": "` 拼接下层错误的 `Error()` 结果。
+:::
 
 ## 使用场景
 
-### 1. 国际化（i18n）
+### 1. 国际化（`i18n`）
 
 在多语言应用中，可以获取错误消息模板，在不同语言环境下翻译后再进行格式化：
 
@@ -135,20 +141,23 @@ func main() {
 package main
 
 import (
-    "github.com/gogf/gf/v2/errors/gerror"
+	"errors"
+
+	"github.com/gogf/gf/v2/errors/gerror"
 )
 
-// 错误统计器
+// ErrorStats 错误统计器
 type ErrorStats struct {
-    counts map[string]int
+	counts map[string]int
 }
 
 func (s *ErrorStats) Record(err error) {
-    if e, ok := err.(gerror.ITextArgs); ok {
-        // 按模板统计，而不是按完整消息
-        template := e.Text()
-        s.counts[template]++
-    }
+	var e gerror.ITextArgs
+	if errors.As(err, &e) {
+		// 按模板统计，而不是按完整消息
+		template := e.Text()
+		s.counts[template]++
+	}
 }
 ```
 
@@ -188,7 +197,7 @@ func main() {
 
 ### 国际化翻译示例
 
-以下示例展示了如何结合`ITextArgs`接口实现错误消息的多语言翻译：
+以下示例展示了如何结合 `ITextArgs` 接口实现错误消息的多语言翻译：
 
 ```go
 package main
@@ -246,7 +255,10 @@ func TranslateError(err error, lang string) string {
 		translatedTemplate := translate(template, lang)
 
 		// 使用参数格式化翻译后的模板
-		return fmt.Sprintf(translatedTemplate, args...)
+		if len(args) > 0 {
+			return fmt.Sprintf(translatedTemplate, args...)
+		}
+		return translatedTemplate
 	}
 	// 如果不支持 ITextArgs 接口，直接返回错误消息
 	return err.Error()
@@ -292,7 +304,7 @@ func main() {
   ja: 30 秒後に操作がタイムアウトしました
 ```
 
-### 与 gi18n 组件结合
+### 与 `gi18n` 组件结合
 
 在实际项目中，可以结合 `GoFrame` 的 `gi18n` 国际化组件使用：
 

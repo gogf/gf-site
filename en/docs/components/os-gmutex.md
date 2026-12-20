@@ -7,16 +7,21 @@ version: "2.10.x(Latest)"
 section: "Components"
 category: "Components / OS & System"
 published: "2024-11-24"
-updated: "2025-02-27"
-description: "The gmutex mutex in the GoFrame framework supports concurrent read/write control, similar to the standard library's sync.RWMutex. It features Try* methods and *Func methods for non-blocking lock mechanisms and specific scope lock control. Example code demonstrates its convenient usage and benchmark comparisons with standard library locks, showing its performance advantages. Suitable for concurrent programming scenarios needing efficient lock mechanisms."
-keywords: ["GoFrame Framework", "gmutex mutex", "mutex tutorial", "concurrent read/write control", "lock mechanism optimization", "TryLock method", "Func method example", "benchmark", "concurrency safety", "Go programming"]
+updated: "2026-12-18"
+description: "Detailed guide to GoFrame's os/gmutex package refactored since v2.5.2 to embed standard library sync.Mutex (gmutex.Mutex for exclusive locking) and sync.RWMutex (gmutex.RWMutex for concurrent reads and exclusive writes). Covers *Func scoped closure lock methods, deprecation of gmutex.New(), standard-library parity performance notes, and compilable examples."
+keywords: ["GoFrame", "GoFrame Framework", "gmutex", "os/gmutex", "mutex", "RWMutex", "gmutex.Mutex", "gmutex.RWMutex", "sync.Mutex", "sync.RWMutex", "LockFunc", "RLockFunc", "TryLockFunc", "TryRLockFunc", "concurrency safety", "Deprecated"]
 ---
 
 # Mutex
 
-`gmutex.Mutex` mutex objects support read/write control, with functionality similar to the standard library's `sync.RWMutex`, allowing concurrent reads but not concurrent writes.
+## Basic Introduction
 
-> For design details of the mutex, it's recommended to read the lightweight high-definition version of the implementation source code: [https://github.com/gogf/gf/blob/master/os/gmutex/gmutex.go](https://github.com/gogf/gf/blob/master/os/gmutex/gmutex.go)
+Since `GoFrame v2.5.2`, the `gmutex` package (`github.com/gogf/gf/v2/os/gmutex`) has been refactored to directly embed Go's standard library `sync.Mutex` and `sync.RWMutex`, inheriting their full semantics and performance while adding convenient scoped closure lock helpers (`*Func` methods):
+
+- **`gmutex.Mutex`**: Embeds `sync.Mutex` for **exclusive locking** (no read/write separation; no `RLock`/`RUnlock`). Inherits `Lock`, `Unlock`, `TryLock`, and adds `LockFunc` and `TryLockFunc`.
+- **`gmutex.RWMutex`**: Embeds `sync.RWMutex` for **read-write locking** (concurrent reads, exclusive writes). Inherits `Lock`, `Unlock`, `TryLock`, `RLock`, `RUnlock`, `TryRLock`, `RLocker`, and adds `LockFunc`, `RLockFunc`, `TryLockFunc`, and `TryRLockFunc`.
+
+> The implementation is lightweight and straightforward—see the source code directly at [os/gmutex](https://github.com/gogf/gf/tree/master/os/gmutex).
 
 **Usage:**
 
@@ -24,138 +29,200 @@ keywords: ["GoFrame Framework", "gmutex mutex", "mutex tutorial", "concurrent re
 import "github.com/gogf/gf/v2/os/gmutex"
 ```
 
-**Interface Documentation:**
+**API Documentation:**
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/os/gmutex](https://pkg.go.dev/github.com/gogf/gf/v2/os/gmutex)
 
+## Types & Methods
+
 ```go
-type Mutex
-    func (m *Mutex) LockFunc(f func())
-    func (m *Mutex) TryLockFunc(f func()) (result bool)
-type RWMutex
-    func New() *RWMutex
-    func (m *RWMutex) LockFunc(f func())
-    func (m *RWMutex) RLockFunc(f func())
-    func (m *RWMutex) TryLockFunc(f func()) (result bool)
-    func (m *RWMutex) TryRLockFunc(f func()) (result bool)
+// Deprecated: use Mutex or RWMutex instead.
+func New() *RWMutex
+
+type Mutex struct {
+	sync.Mutex
+}
+func (m *Mutex) LockFunc(f func())
+func (m *Mutex) TryLockFunc(f func()) (result bool)
+
+type RWMutex struct {
+	sync.RWMutex
+}
+func (m *RWMutex) LockFunc(f func())
+func (m *RWMutex) RLockFunc(f func())
+func (m *RWMutex) TryLockFunc(f func()) (result bool)
+func (m *RWMutex) TryRLockFunc(f func()) (result bool)
 ```
 
-1. The standout feature of this mutex module is the support for `Try*` methods and `*Func` methods.
-2. `Try*` methods are used to attempt to acquire a specific type of lock. If the lock is acquired successfully, it immediately returns `true`; otherwise, it returns `false` without blocking, which is very practical for business logic requiring non-blocking lock mechanisms.
-3. `*Func` methods use closure anonymous functions for concurrent safety lock control in specific scopes, which is particularly convenient for concurrent safety control of specific code blocks. As it uses `defer` internally to release locks, even if exceptions or errors occur within the function, it will not affect the safety control of the locking mechanism.
+:::warning Deprecation Notice
+`gmutex.New()` (which returns `*RWMutex`) is marked **`Deprecated`**. Just like `sync.Mutex` and `sync.RWMutex`, the zero values of `gmutex.Mutex` and `gmutex.RWMutex` are ready to use directly. Instantiate `var mu gmutex.Mutex` / `gmutex.Mutex{}` for exclusive locks or `var mu gmutex.RWMutex` / `gmutex.RWMutex{}` for read-write locks.
+:::
 
-### Benchmark
+Key features:
 
-Benchmark comparison results of `gmutex.Mutex` with the standard library's `sync.Mutex` and `sync.RWMutex`: [gmutex\_bench\_test.go](https://github.com/gogf/gf/blob/master/os/gmutex/gmutex_bench_test.go)
+1. **Non-blocking Lock Attempts (`Try*`)**: Inherits standard `TryLock` / `TryRLock` and adds `TryLockFunc` / `TryRLockFunc`. If acquired, it executes the callback (for `*Func`) and returns `true`; otherwise it returns `false` immediately without blocking.
+2. **Scoped Closure Locks (`*Func`)**: Confines locking and unlocking to a closure body using `defer` internally, ensuring locks are safely released even if a `panic` occurs inside the callback.
 
-```
-goos: linux
-goarch: amd64
-pkg: github.com/gogf/gf/v2/os/gmutex
-Benchmark_Mutex_LockUnlock-4           50000000            31.5 ns/op
-Benchmark_RWMutex_LockUnlock-4         30000000            54.1 ns/op
-Benchmark_RWMutex_RLockRUnlock-4       50000000            27.9 ns/op
-Benchmark_GMutex_LockUnlock-4          50000000            27.2 ns/op
-Benchmark_GMutex_TryLock-4             100000000           16.7 ns/op
-Benchmark_GMutex_RLockRUnlock-4        50000000            38.0 ns/op
-Benchmark_GMutex_TryRLock-4            100000000           16.8 ns/op
+## Performance Notes
+
+Because `gmutex.Mutex` and `gmutex.RWMutex` have directly embedded Go's standard library `sync.Mutex` and `sync.RWMutex` since `v2.5.2` (replacing the older channel-based implementation), their lock/unlock performance matches the Go standard library without extra scheduling overhead.
+
+Benchmark source: [gmutex_z_bench_test.go](https://github.com/gogf/gf/blob/master/os/gmutex/gmutex_z_bench_test.go)
+
+```bash
+go test -bench=. -run=^$ ./os/gmutex
 ```
 
-### Example 1, Basic Usage
+## Usage Examples
+
+### Example 1: Read-Write Lock with `gmutex.RWMutex`
 
 ```go
 package main
 
 import (
-    "time"
+	"sync"
+	"time"
 
-    "github.com/gogf/gf/v2/os/gctx"
-    "github.com/gogf/gf/v2/os/glog"
-    "github.com/gogf/gf/v2/os/gmutex"
+	"github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/os/glog"
+	"github.com/gogf/gf/v2/os/gmutex"
 )
 
 func main() {
-    ctx := gctx.New()
-    mu := gmutex.New()
-    for i := 0; i < 10; i++ {
-        go func(n int) {
-            mu.Lock()
-            defer mu.Unlock()
-            glog.Print(ctx, "Lock:", n)
-            time.Sleep(time.Second)
-        }(i)
-    }
-    for i := 0; i < 10; i++ {
-        go func(n int) {
-            mu.RLock()
-            defer mu.RUnlock()
-            glog.Print(ctx, "RLock:", n)
-            time.Sleep(time.Second)
-        }(i)
-    }
-    time.Sleep(15 * time.Second)
+	var (
+		ctx = gctx.New()
+		mu  gmutex.RWMutex
+		wg  sync.WaitGroup
+	)
+	for i := 0; i < 5; i++ {
+		wg.Add(1)
+		go func(n int) {
+			defer wg.Done()
+			mu.Lock()
+			defer mu.Unlock()
+			glog.Print(ctx, "Lock:", n)
+			time.Sleep(time.Second)
+		}(i)
+	}
+	for i := 0; i < 5; i++ {
+		wg.Add(1)
+		go func(n int) {
+			defer wg.Done()
+			mu.RLock()
+			defer mu.RUnlock()
+			glog.Print(ctx, "RLock:", n)
+			time.Sleep(time.Second)
+		}(i)
+	}
+	wg.Wait()
 }
 ```
 
-After execution, the terminal output:
+Sample output:
 
-```html
-2019-07-13 16:19:55.417 Lock: 0
-2019-07-13 16:19:56.421 Lock: 1
-2019-07-13 16:19:57.424 RLock: 0
-2019-07-13 16:19:57.424 RLock: 4
-2019-07-13 16:19:57.425 RLock: 8
-2019-07-13 16:19:57.425 RLock: 2
-2019-07-13 16:19:57.425 RLock: 7
-2019-07-13 16:19:57.425 RLock: 5
-2019-07-13 16:19:57.425 RLock: 9
-2019-07-13 16:19:57.425 RLock: 1
-2019-07-13 16:19:57.425 RLock: 6
-2019-07-13 16:19:57.425 RLock: 3
-2019-07-13 16:19:58.429 Lock: 3
-2019-07-13 16:19:59.433 Lock: 4
-2019-07-13 16:20:00.438 Lock: 5
-2019-07-13 16:20:01.443 Lock: 6
-2019-07-13 16:20:02.448 Lock: 7
-2019-07-13 16:20:03.452 Lock: 8
-2019-07-13 16:20:04.456 Lock: 9
-2019-07-13 16:20:05.461 Lock: 2
+```text
+2026-12-18 15:30:01.102 Lock: 0
+2026-12-18 15:30:02.104 Lock: 1
+2026-12-18 15:30:03.106 RLock: 0
+2026-12-18 15:30:03.106 RLock: 2
+2026-12-18 15:30:03.106 RLock: 4
+2026-12-18 15:30:03.106 RLock: 1
+2026-12-18 15:30:03.106 RLock: 3
+2026-12-18 15:30:04.108 Lock: 2
+2026-12-18 15:30:05.110 Lock: 3
+2026-12-18 15:30:06.112 Lock: 4
 ```
 
-The purpose of using `glog` for printing is to conveniently observe the print output time. You can see that in the third second, the read lock seized the opportunity. Since `gmutex.Mutex` objects support concurrent reads but not concurrent writes, the read lock quickly executed after seizing; meanwhile, the write lock continues executing with one log per second.
+Timestamps printed by `glog` clearly show that when read locks acquire access, multiple readers run concurrently because `gmutex.RWMutex` permits concurrent reads while serializing exclusive writes to one per second.
 
-### Example 2, `*Func` Usage
+### Example 2: `gmutex.Mutex` with `*Func` Scoped Lock
 
 ```go
 package main
 
 import (
-    "time"
+	"sync"
+	"time"
 
-    "github.com/gogf/gf/v2/os/glog"
-
-    "github.com/gogf/gf/v2/os/gmutex"
+	"github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/v2/os/glog"
+	"github.com/gogf/gf/v2/os/gmutex"
 )
 
 func main() {
-    mu := gmutex.New()
-    go mu.LockFunc(func() {
-        glog.Println("lock func1")
-        time.Sleep(1 * time.Second)
-    })
-    time.Sleep(time.Millisecond)
-    go mu.LockFunc(func() {
-        glog.Println("lock func2")
-    })
-    time.Sleep(2 * time.Second)
+	var (
+		ctx = gctx.New()
+		mu  gmutex.Mutex
+		wg  sync.WaitGroup
+	)
+	wg.Add(2)
+	go func() {
+		defer wg.Done()
+		mu.LockFunc(func() {
+			glog.Print(ctx, "lock func1")
+			time.Sleep(time.Second)
+		})
+	}()
+	time.Sleep(10 * time.Millisecond)
+	go func() {
+		defer wg.Done()
+		mu.LockFunc(func() {
+			glog.Print(ctx, "lock func2")
+		})
+	}()
+	wg.Wait()
 }
 ```
 
-After execution, the terminal output:
+Sample output:
 
-```html
-2019-07-13 16:28:10.381 lock func1
-2019-07-13 16:28:11.385 lock func2
+```text
+2026-12-18 15:31:10.381 lock func1
+2026-12-18 15:31:11.383 lock func2
 ```
 
-As you can see, using `*Func` methods for lock control in specific scopes is very convenient.
+### Example 3: Non-Blocking `TryLockFunc`
+
+```go
+package main
+
+import (
+	"fmt"
+	"sync"
+	"time"
+
+	"github.com/gogf/gf/v2/os/gmutex"
+)
+
+func main() {
+	var (
+		mu gmutex.Mutex
+		wg sync.WaitGroup
+	)
+	wg.Add(2)
+	go func() {
+		defer wg.Done()
+		mu.LockFunc(func() {
+			fmt.Println("goroutine 1 acquired lock")
+			time.Sleep(200 * time.Millisecond)
+		})
+	}()
+	time.Sleep(20 * time.Millisecond)
+	go func() {
+		defer wg.Done()
+		ok := mu.TryLockFunc(func() {
+			fmt.Println("goroutine 2 acquired lock")
+		})
+		fmt.Println("goroutine 2 TryLockFunc:", ok)
+	}()
+	wg.Wait()
+}
+```
+
+Output:
+
+```text
+goroutine 1 acquired lock
+goroutine 2 TryLockFunc: false
+```

@@ -7,60 +7,245 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Database ORM / ORM链式操作"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "How to implement pessimistic and optimistic locks through chaining operations in the GoFrame framework. Pessimistic locks are used to lock data during each access to prevent conflicts, commonly in high concurrency scenarios; while optimistic locks use a versioning mechanism to check data updates, suitable for scenarios with more reads and fewer writes. This document provides a detailed analysis of applicable scenarios, implementation methods, and the advantages and disadvantages of locking mechanisms to help developers optimize database performance."
-keywords: ["Pessimistic Lock", "Optimistic Lock", "GoFrame", "GoFrame Framework", "Chaining Operations", "SQL", "Shared Lock", "FOR UPDATE", "LOCK IN SHARE MODE", "Transaction"]
+updated: "2026-12-18"
+description: "Comprehensive guide to implementing pessimistic and optimistic locking with GoFrame ORM chaining operations. Covers dialect-adaptive LockShared, exclusive LockUpdate, high-concurrency LockUpdateSkipLocked, the generic Lock method with all 22 predefined lock clause constants, and optimistic version-based locking."
+keywords: ["GoFrame", "GoFrame Framework", "ORM", "ORM Chaining Operations", "Pessimistic Lock", "Optimistic Lock", "Lock", "LockUpdate", "LockUpdateSkipLocked", "LockShared", "FOR UPDATE", "SKIP LOCKED", "NOWAIT", "FOR SHARE", "LOCK IN SHARE MODE", "Database Locking", "Transaction Concurrency"]
 ---
 
 # ORM Model - Lock
 
-`Pessimistic Lock`, as the name suggests, is very pessimistic, assuming that others will modify the data each time it is accessed, so it locks the data each time. This results in a block if someone else wants to access the data until they get the lock. Many traditional relational databases use this locking mechanism, such as row locks, table locks, read locks, and write locks, all of which lock before performing operations.
+A `Pessimistic Lock` assumes that concurrent transactions are likely to modify the data being accessed, so it acquires a lock when reading and blocks conflicting transactions until the lock is released. Relational databases support various pessimistic locking mechanisms, including row locks, table locks, shared (read) locks, and exclusive (write) locks.
 
-`Optimistic Lock`, as the name suggests, is very optimistic, assuming that others will not modify the data each time it is accessed, so it does not lock. However, it checks if others have updated the data during this period when updating, which can be implemented using mechanisms like versioning. Optimistic locks are suitable for applications with more reads, which can improve throughput.
+An `Optimistic Lock` assumes that concurrent modifications are rare, so it does not lock on read. Instead, it verifies during update (typically via a `version` column) whether another transaction modified the row in the meantime. Optimistic locking is ideal for read-heavy workloads to maximize throughput.
 
-### Using Pessimistic Locks
+## Pessimistic Locks
 
-Related methods:
+`gdb` provides 4 chaining methods for adding pessimistic lock clauses to `SQL` queries:
 
 ```go
+func (m *Model) Lock(lockClause string) *Model
 func (m *Model) LockUpdate() *Model
+func (m *Model) LockUpdateSkipLocked() *Model
 func (m *Model) LockShared() *Model
 ```
 
-The `gdb` module's chaining operations provide two methods to help you implement "pessimistic locks" in `SQL` statements. You can use the `LockShared` method in queries to carry a "shared lock" when executing statements. A shared lock prevents the selected rows from being modified until the transaction is committed:
+### `LockShared` (Shared Lock)
+
+`LockShared` places a shared lock on selected rows, preventing other transactions from modifying or deleting them until the current transaction finishes:
 
 ```go
-g.Model("users").Ctx(ctx).Where("votes>?", 100).LockShared().All();
+g.Model("users").Ctx(ctx).Where("votes > ?", 100).LockShared().All()
 ```
 
-The above query is equivalent to the following SQL statement:
+`LockShared` automatically adapts to the database dialect via `DB.GetLockSharedClause()`:
 
-```sql
-SELECT * FROM `users` WHERE `votes` > 100 LOCK IN SHARE MODE
-```
+- **`MySQL` / `MariaDB` / `TiDB` (default)**: emits `LOCK IN SHARE MODE`
+  ```sql
+  SELECT * FROM `users` WHERE `votes` > 100 LOCK IN SHARE MODE
+  ```
+- **`PostgreSQL` / `GaussDB`**: emits `FOR SHARE`
+  ```sql
+  SELECT * FROM "users" WHERE "votes" > 100 FOR SHARE
+  ```
 
-You can also use the `LockUpdate` method. This method is used to create a `FOR UPDATE` lock, preventing selected rows from being modified or deleted by other shared locks:
+:::tip
+If you are using `MySQL 8.0+` and prefer the newer `FOR SHARE` syntax explicitly, you can call `Lock(gdb.LockForShare)`.
+:::
+
+### `LockUpdate` (Exclusive Lock)
+
+`LockUpdate` emits a `FOR UPDATE` exclusive lock (equivalent to `Lock(gdb.LockForUpdate)`), preventing selected rows from being modified, deleted, or locking-read by other transactions:
 
 ```go
-g.Model("users").Ctx(ctx).Where("votes>?", 100).LockUpdate().All();
+g.Model("users").Ctx(ctx).Where("votes > ?", 100).LockUpdate().All()
 ```
 
-The above query is equivalent to the following SQL statement:
+Generated `SQL`:
 
 ```sql
 SELECT * FROM `users` WHERE `votes` > 100 FOR UPDATE
 ```
 
-Both `FOR UPDATE` and `LOCK IN SHARE MODE` are used to ensure that the selected records cannot be updated by other transactions (locked). The difference is that `LOCK IN SHARE MODE` will not block other transactions from reading the value of the locked row, while `FOR UPDATE` will block other locking reads of the locked row (non-locking reads can still read these records; both `LOCK IN SHARE MODE` and `FOR UPDATE` are locking reads).
+### `LockUpdateSkipLocked` (Skip Locked Rows)
 
-This might be a bit abstract, so let's take a counter example: read a value in one statement, then update it in another. Using `LOCK IN SHARE MODE` allows two transactions to read the same initial value, so after executing the two transactions, the final value of the counter is `+1`; however, if using `FOR UPDATE`, it will lock the second transaction's read of the record value until the first transaction is completed, making the counter's final result `+2`.
+:::tip
+Minimum version: `v2.10.0`
+:::
 
-### Using Optimistic Locks
+`LockUpdateSkipLocked` emits `FOR UPDATE SKIP LOCKED` (equivalent to `Lock(gdb.LockForUpdateSkipLocked)`), skipping rows that are already locked by other transactions instead of blocking. This dramatically improves concurrency in high-contention workloads.
 
-Optimistic locks are mostly implemented based on a data version (`Version`) recording mechanism. What is a data version? It adds a version identifier to the data, usually by adding a "version" field to the database table in the version-based database table solution.
+**Basic Usage:**
 
-When reading data, the version number is also read, and when updating, the version number is incremented. At this time, the submitted data's version information is compared with the current version of the corresponding record in the database table. If the submitted data version number is greater than the current version number in the database table, the update is allowed; otherwise, it is considered outdated data.
+```go
+g.Model("tasks").Ctx(ctx).Where("status", "pending").Limit(10).LockUpdateSkipLocked().All()
+```
 
-### Summary of Locking Mechanisms
+Generated `SQL`:
 
-Each type of lock has its advantages and disadvantages. One cannot claim one is better than the other. Optimistic locks are suitable for scenarios with fewer writes, i.e., when conflicts rarely occur, thus eliminating the overhead of locks and increasing the system's overall throughput. However, if conflicts occur frequently, the upper-level application will keep retrying, which reduces performance, so using pessimistic locks is more appropriate in such cases.
+```sql
+SELECT * FROM `tasks` WHERE `status` = 'pending' LIMIT 10 FOR UPDATE SKIP LOCKED
+```
+
+**Use Cases:**
+
+`SKIP LOCKED` is particularly well suited for task queues and work-item distribution. When multiple workers claim pending jobs concurrently:
+
+- With `LockUpdate()`: workers serialize and wait for locks to be released, limiting throughput.
+- With `LockUpdateSkipLocked()`: each worker skips rows already claimed by other workers and immediately locks the next available tasks in parallel.
+
+**Example: Task Queue Worker**
+
+```go
+package main
+
+import (
+    "context"
+
+    "github.com/gogf/gf/v2/database/gdb"
+    "github.com/gogf/gf/v2/frame/g"
+    "github.com/gogf/gf/v2/os/gctx"
+)
+
+func main() {
+    ctx := gctx.New()
+
+    // Start a transaction
+    err := g.DB().Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
+        // Fetch unlocked pending tasks
+        records, err := tx.Model("tasks").
+            Where("status", "pending").
+            Limit(10).
+            LockUpdateSkipLocked(). // Skip tasks already locked by other transactions
+            All()
+        if err != nil {
+            return err
+        }
+
+        // Process tasks
+        for _, record := range records {
+            // Mark task as processing
+            _, err = tx.Model("tasks").
+                Data(g.Map{"status": "processing"}).
+                Where("id", record["id"]).
+                Update()
+            if err != nil {
+                return err
+            }
+        }
+
+        return nil
+    })
+    if err != nil {
+        g.Log().Error(ctx, err)
+    }
+}
+```
+
+**Database Support:**
+
+`FOR UPDATE SKIP LOCKED` is supported by:
+
+- `PostgreSQL 9.5+`
+- `Oracle`
+- `MySQL 8.0+`
+- `MariaDB 10.6+`
+
+:::warning
+Verify that your database version supports `SKIP LOCKED` before using `LockUpdateSkipLocked()`; otherwise the database will return a `SQL` execution error.
+:::
+
+### `Lock` Custom Lock Clause & Predefined Constants
+
+When you need database-specific locking clauses (such as `NOWAIT`, `WAIT n`, `PostgreSQL`'s `FOR NO KEY UPDATE`/`FOR KEY SHARE`, or `SQL Server`'s `WITH (UPDLOCK)`), use the generic `Model.Lock(lockClause string) *Model` method with either one of `gdb`'s predefined constants or a custom SQL lock clause string.
+
+**Examples:**
+
+```go
+// Using predefined constants (recommended for type safety and IDE autocomplete)
+g.Model("users").Ctx(ctx).Lock(gdb.LockForUpdateNowait).Where("id", 1).One()
+g.Model("users").Ctx(ctx).Lock(gdb.LockForShareSkipLocked).Where("status", "active").All()
+g.Model("users").Ctx(ctx).Lock(gdb.LockForNoKeyUpdate).Where("id", 1).One()   // PostgreSQL
+g.Model("users").Ctx(ctx).Lock(gdb.LockForUpdateWait10).Where("id", 1).One() // Oracle
+g.Model("users").Ctx(ctx).Lock(gdb.LockWithUpdLock).Where("id", 1).One()     // SQL Server
+
+// Passing custom lock clauses
+g.Model("users").Ctx(ctx).Lock("FOR UPDATE OF name, email").Where("id", 1).One() // Oracle column-specific lock
+g.Model("users").Ctx(ctx).Lock("FOR UPDATE WAIT 15").Where("id", 1).One()        // Oracle custom wait timeout
+```
+
+**All 22 Predefined Lock Clause Constants in `gdb`:**
+
+| Category | Constant | SQL Clause | Database Support / Notes |
+| --- | --- | --- | --- |
+| Common | `gdb.LockForUpdate` | `FOR UPDATE` | Exclusive lock supported by most relational databases |
+| Common | `gdb.LockForUpdateSkipLocked` | `FOR UPDATE SKIP LOCKED` | `MySQL 8.0+`, `PostgreSQL 9.5+`, `Oracle`, `MariaDB 10.6+` |
+| `MySQL` | `gdb.LockInShareMode` | `LOCK IN SHARE MODE` | `MySQL` legacy shared lock syntax |
+| `MySQL` / `PostgreSQL` | `gdb.LockForShare` | `FOR SHARE` | Shared lock on `MySQL 8.0+`, `PostgreSQL`, `GaussDB` |
+| `MySQL` / `Oracle` | `gdb.LockForUpdateNowait` | `FOR UPDATE NOWAIT` | Exclusive lock failing immediately if row is locked (`MySQL 8.0+`, `PostgreSQL`, `Oracle`) |
+| `PostgreSQL` | `gdb.LockForNoKeyUpdate` | `FOR NO KEY UPDATE` | Weaker exclusive lock that does not block `FOR KEY SHARE` |
+| `PostgreSQL` | `gdb.LockForKeyShare` | `FOR KEY SHARE` | Weakest shared lock, locking only key values |
+| `PostgreSQL` | `gdb.LockForShareNowait` | `FOR SHARE NOWAIT` | Shared lock with `NOWAIT` |
+| `PostgreSQL` | `gdb.LockForShareSkipLocked` | `FOR SHARE SKIP LOCKED` | Shared lock with `SKIP LOCKED` |
+| `PostgreSQL` | `gdb.LockForNoKeyUpdateNowait` | `FOR NO KEY UPDATE NOWAIT` | `FOR NO KEY UPDATE` with `NOWAIT` |
+| `PostgreSQL` | `gdb.LockForNoKeyUpdateSkipLocked` | `FOR NO KEY UPDATE SKIP LOCKED` | `FOR NO KEY UPDATE` with `SKIP LOCKED` |
+| `PostgreSQL` | `gdb.LockForKeyShareNowait` | `FOR KEY SHARE NOWAIT` | `FOR KEY SHARE` with `NOWAIT` |
+| `PostgreSQL` | `gdb.LockForKeyShareSkipLocked` | `FOR KEY SHARE SKIP LOCKED` | `FOR KEY SHARE` with `SKIP LOCKED` |
+| `Oracle` | `gdb.LockForUpdateWait5` | `FOR UPDATE WAIT 5` | Exclusive lock waiting up to `5` seconds |
+| `Oracle` | `gdb.LockForUpdateWait10` | `FOR UPDATE WAIT 10` | Exclusive lock waiting up to `10` seconds |
+| `Oracle` | `gdb.LockForUpdateWait30` | `FOR UPDATE WAIT 30` | Exclusive lock waiting up to `30` seconds |
+| `SQL Server` | `gdb.LockWithUpdLock` | `WITH (UPDLOCK)` | Update lock table hint |
+| `SQL Server` | `gdb.LockWithHoldLock` | `WITH (HOLDLOCK)` | Holds shared lock until transaction ends |
+| `SQL Server` | `gdb.LockWithXLock` | `WITH (XLOCK)` | Exclusive lock hint |
+| `SQL Server` | `gdb.LockWithTabLock` | `WITH (TABLOCK)` | Table lock hint |
+| `SQL Server` | `gdb.LockWithNoLock` | `WITH (NOLOCK)` | No-lock hint (allows dirty reads) |
+| `SQL Server` | `gdb.LockWithUpdLockHoldLock` | `WITH (UPDLOCK, HOLDLOCK)` | Combined update and hold lock hint |
+
+:::note
+`SQLite` only supports database-level locking and does not support row-level lock clauses.
+:::
+
+### Lock Mechanism Comparison
+
+Both `FOR UPDATE` and shared locks (`LOCK IN SHARE MODE` / `FOR SHARE`) prevent selected rows from being modified by concurrent transactions. The key difference is that a shared lock allows other transactions to acquire shared locks and read the same rows, whereas `FOR UPDATE` blocks other locking reads on those rows (ordinary non-locking snapshot reads can still read them).
+
+Consider a counter update where a transaction reads a value and then increments it in a subsequent `UPDATE`: with a shared lock, two concurrent transactions can read the same initial value (and may even deadlock when upgrading to write locks), resulting in a lost update; with `FOR UPDATE`, the second transaction's locking read waits until the first transaction commits, ensuring the counter accurately increments by `+2`.
+
+## Optimistic Locks
+
+Optimistic locking is typically implemented with a numeric `version` column on the table:
+
+1. Read the record together with its current `version`.
+2. When updating, increment `version` by `1` while matching the original `version` in the `WHERE` clause.
+3. Check the affected row count (e.g., via `UpdateAndGetAffected`): `1` indicates the update succeeded, while `0` indicates another transaction concurrently modified the row so your application can retry or report a conflict.
+
+```go
+// Read the record and its current version
+record, err := g.Model("account").Ctx(ctx).Where("id", accountId).One()
+if err != nil {
+    return err
+}
+oldVersion := record["version"].Int()
+
+// Update only if the version still matches, and increment it
+affected, err := g.Model("account").Ctx(ctx).
+    Data(g.Map{
+        "balance": newBalance,
+        "version": oldVersion + 1,
+    }).
+    Where("id", accountId).
+    Where("version", oldVersion).
+    UpdateAndGetAffected()
+if err != nil {
+    return err
+}
+if affected == 0 {
+    // Version mismatch due to concurrent update; retry or return an error as needed
+}
+```
+
+## Summary
+
+Neither locking strategy is universally superior; choose based on contention characteristics:
+
+- **Optimistic locking** fits read-heavy workloads with rare write conflicts, avoiding lock overhead and waiting to maximize overall throughput.
+- **Pessimistic locking** fits write-heavy or high-contention scenarios requiring strict serialization (such as inventory deduction, balance updates, or task queue claiming), avoiding repeated optimistic retry loops.

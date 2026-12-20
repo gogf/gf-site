@@ -7,14 +7,14 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Data Validation / 数据校验-参数类型 / 数据校验-Struct校验"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "In the GoFrame framework, using the Struct validation feature for data validation can help developers perform input verification and parameter type checks. By using Struct validation, you can ensure data correctness more efficiently and improve server-side reliability."
-keywords: ["data validation", "Struct validation", "GoFrame", "GoFrame framework", "parameter type", "data verification", "input validation", "server development", "backend architecture", "parameter checking"]
+updated: "2026-12-18"
+description: "Overview of Struct data validation in the GoFrame gvalid component. Serves as a documentation hub guiding developers through basic Struct validation usage and advanced features, enabling efficient input validation and parameter type checking to ensure data correctness and improve server-side reliability and security."
+keywords: ["Data Validation", "Struct Validation", "GoFrame", "GoFrame Framework", "Parameter Type", "Data Verification", "Input Validation", "Server Development", "Backend Architecture", "Parameter Checking"]
 ---
 
 # Data Type - Struct
 
 ## Directory Index
 
-- [Struct Validation - Example](https://goframe.org/en/docs/core/gvalid-parameter-type-struct-example.md): Conducting validation for Struct type data using the GoFrame framework, including detailed explanations of validation…
-- [Struct Validation - Assoc](https://goframe.org/en/docs/core/gvalid-parameter-type-struct-assoc.md): To avoid issues caused by default values in structs, the GoFrame framework introduces the Assoc method, which allows…
+- [Struct Validation - Example](https://goframe.org/en/docs/core/gvalid-parameter-type-struct-example.md): Comprehensive guide to validating Go structs with the GoFrame gvalid component. Explains the [FieldAlias@]ValidationRul…
+- [Struct Validation - Assoc](https://goframe.org/en/docs/core/gvalid-parameter-type-struct-assoc.md): Detailed guide to using the Assoc method (v2.0+) in the GoFrame gvalid component to avoid validation pitfalls caused by…

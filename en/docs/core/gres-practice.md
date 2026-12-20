@@ -7,30 +7,30 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Resource Management"
 published: "2024-11-24"
-updated: "2024-11-25"
-description: "Best practices for resource management in the GoFrame framework. By using the engineering directory structure and CLI tools provided by GoFrame, developers can effectively manage static resources without affecting the development process. During the release phase, the resource components package static files into the binary executable file, achieving efficient resource release and management."
-keywords: ["Resource Management", "GoFrame", "Framework Engineering", "Static Files", "Development Phase", "CLI Tool", "Cross Compilation", "Binary File", "Configuration Management", "Development Efficiency"]
+updated: "2026-12-18"
+description: "Best practices for resource management in the GoFrame framework. Explains how to keep static asset development unaffected during development using the standard GoFrame project structure (internal/packed), and how to configure packSrc and optional packDst (defaulting to internal/packed/build_pack_data.go) in hack/config.yaml so gf build automatically packs resources into the binary and cleans up temporary files afterward."
+keywords: ["Resource Management", "GoFrame", "GoFrame Framework", "Project Structure", "Static Files", "Development Phase", "CLI Tool", "Cross Compilation", "gf build", "packSrc", "packDst", "internal/packed", "hack/config.yaml", "Binary File", "Configuration Management", "Development Efficiency"]
 ---
 
 # Resource - Best Practices
 
-One of the goals of resource management design is not to affect the development and management of static files during the development phase, only to execute packaging at release time. Once packaging is complete, temporary files are cleaned up, so it only affects the generated binary executable file, making it imperceptible and convenient for developers to use.
+One of the design goals of resource management is to avoid affecting static file development during the development phase, executing packing only at release time and automatically cleaning up temporary files afterward. It only affects the generated binary executable, making it transparent and convenient for developers.
 
 ## Prepare the Project
 
-It is recommended to use the engineering directory structure officially provided by `GoFrame` and to use the `CLI` tool to create your project, as the entire framework engineering concept and some examples are based on a standardized engineering directory structure. This is more conducive to learning and using the entire development framework, improving development efficiency. In particular, there is a `packed` directory in the project directory to store the packaged content related to the resource management component. By default, it contains a blank `go` file that does nothing.
+It is recommended to use the official `GoFrame` standard project directory structure and scaffold your project with the `CLI` tool, since the framework's engineering conventions and examples are built around this layout, making it easier to learn and improving development efficiency. In particular, the project includes an `internal/packed` directory dedicated to storing packed resource code; by default, it contains an empty placeholder `go` file that does nothing and is already imported at the top of `main.go`.
 
 ![](https://goframe.org/markdown/f684a4fd1a310e760d058df443cf2108.png)
 
 ## Development Phase
 
-During the development phase, generally, developers do not need to care about resource management; they should code as usual, and static files should be placed in the `resource` directory as suggested. In the development phase, static file access will be directly through the file system.
+During the development phase, developers generally do not need to think about resource management — simply develop as usual and place static assets under the `resource` directory as recommended. Static files are read directly from the local filesystem during development.
 
 ## Prepare for Release
 
-After development is complete, if you wish to package static files, template files, and configuration files into the binary executable file for release alongside it, the resource component will now begin to showcase its capability. You need to configure cross-compilation settings, specifically refer to the command line section [Cross-Compiling](https://goframe.org/en/docs/cli/build). We need to use the CLI tool to execute executable file compilation, managing your compile configuration through a configuration file (placed in the hack/config.yaml file). A reference compile configuration is as follows:
+Once development is complete and you want to embed static assets, template files, or configuration files into the binary executable for single-binary deployment, the resource management component steps in. Configure cross-compilation settings as described in [Cross-Compiling](https://goframe.org/en/docs/cli/build). Use the `CLI` tool to build the executable and manage your build configuration in `hack/config.yaml`. A reference configuration looks like this:
 
-```
+```yaml
 gfcli:
   build:
     name:      "my-app"
@@ -39,23 +39,24 @@ gfcli:
     mod:       "none"
     cgo:       0
     packSrc:   "manifest/config,manifest/i18n,resource/public,resource/template"
+    packDst:   "internal/packed/build_pack_data.go"
     version:   ""
     output:    "./bin"
     extra:     ""
 ```
 
-Please note the `pack` configuration, indicating the directories to be automatically packaged into the binary executable file during compilation. Then, execute the compile command in the root directory of the project:
+Please note the `packSrc` configuration option, which specifies the source directories to be automatically packed into the binary executable during compilation (multiple paths separated by `,`). An optional `packDst` option is also supported to specify the temporary generated `Go` file path; its default value is `"internal/packed/build_pack_data.go"`, which can usually be left at the default. Next, run the build command in the project root directory:
 
-```
+```bash
 gf build
 ```
 
-This command automatically packages the directories specified in the configuration file into temporary packaged `go` files during compilation, then cleans up the temporary packaged `go` files after compilation is complete.
+During compilation, this command automatically invokes `gf pack` to package the directories listed in `packSrc` into a temporary `Go` file at `packDst`, compiles the binary, and automatically removes the temporary file afterward (if it did not previously exist).
 
 :::tip
-In most scenarios, configuration files may not need to be packaged into the binary executable file. Choose according to your business scenario.
+In most production scenarios, configuration files may not need to be embedded into the binary executable. Choose what to pack according to your business requirements.
 :::
 
 ## Release and Run
 
-Release and execute the binary as needed.
+Deploy and run the compiled binary executable directly.

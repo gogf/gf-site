@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Data Validation / 数据校验-参数类型 / 数据校验-Map校验"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "In the GoFrame framework, Map validation is demonstrated with both default and custom error messages. Example code shows how to validate parameters and output corresponding error messages on validation failures, helping developers better implement data validation and error handling mechanisms."
-keywords: ["GoFrame", "GoFrame Framework", "Parameter Validation", "Map Validation", "Custom Error Messages", "Default Error Messages", "Framework Usage", "Validation Rules", "Code Example", "Data Validation"]
+updated: "2026-12-18"
+description: "A detailed guide to validating Map data with the GoFrame gvalid component. Includes two practical examples covering default error messages and custom error messages via chained Rules and Messages methods, applying required, length, and same rules on fields like passport and password and inspecting error output formats."
+keywords: ["GoFrame", "GoFrame Framework", "Data Validation", "gvalid", "Parameter Validation", "Map Validation", "Custom Error Messages", "Default Error Messages", "Validation Rules", "Rules", "Messages", "Maps", "Chained Operations", "same rule", "length rule", "Code Example"]
 ---
 
 # Map Validation - Example
@@ -54,7 +54,7 @@ After execution, the terminal outputs:
         "length":   "The passport value `` length must be between 6 and 16",
     },
     "password": {
-        "same": "The password value `123456` must be the same as field password2",
+        "same": "The password value `123456` must be the same as field password2 value `1234567`",
     },
 }
 ```
@@ -83,10 +83,10 @@ func main() {
             "password2": "required|length:6,16",
         }
         messages = map[string]interface{}{
-            "passport": "账号不能为空|账号长度应当在{min}到{max}之间",
+            "passport": "Account cannot be empty|Account length must be between {min} and {max}",
             "password": map[string]string{
-                "required": "密码不能为空",
-                "same":     "两次密码输入不相等",
+                "required": "Password cannot be empty",
+                "same":     "The two passwords do not match",
             },
         }
     )
@@ -98,16 +98,16 @@ func main() {
 }
 ```
 
-This example also demonstrates two data types for passing custom error messages through `messages`, either `string` or `map[string]string`. For `map[string]string`, you need to specify corresponding error messages for each field and rule, forming a two-dimensional associative array. After executing this example, the terminal outputs:
+This example also demonstrates two data types for passing custom error messages through `messages`, either `string` or `map[string]string`. For `map[string]string`, you need to specify corresponding error messages for each field and rule, forming a two-dimensional associative map. After executing this example, the terminal outputs:
 
 ```javascript
 {
     "passport": {
-            "length": "账号长度应当在6到16之间",
-            "required": "账号不能为空"
+        "length":   "Account length must be between 6 and 16",
+        "required": "Account cannot be empty",
     },
     "password": {
-            "same": "两次密码输入不相等"
-    }
+        "same": "The two passwords do not match",
+    },
 }
 ```

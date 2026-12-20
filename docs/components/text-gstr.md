@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "组件列表"
 category: "组件列表 / 文本处理"
 published: "2024-10-21"
-updated: "2024-11-11"
-description: "gstr提供了强大便捷的文本处理组件，包含字符串判断、大小写转换、字符串比较、切分组合、命名转换等多种功能，相较于Golang标准库更加全面丰富。"
-keywords: ["GoFrame", "字符串处理", "文本处理组件", "字符串判断", "大小写转换", "字符串比较", "切分组合", "命名转换", "GoFrame框架", "字符串转换"]
+updated: "2026-12-18"
+description: "GoFrame框架text/gstr字符串处理组件完整方法参考，提供比Go标准库更丰富的字符串操作函数，涵盖常量NotFoundIndex、判断与长度、大小写与命名风格转换（CaseConvert/CaseTypeMatch）、切分组合与解构（List2/List3）、位置查找、正则外查找替换（ReplaceFunc/ReplaceIFunc）、子串截取、版本校验与比较（IsGNUVersion）及相似度计算。"
+keywords: ["GoFrame", "GoFrame框架", "gstr", "字符串处理", "文本处理组件", "字符串判断", "大小写转换", "字符串比较", "切分组合", "命名转换", "CaseConvert", "List2", "ReplaceFunc", "IsGNUVersion", "NotFoundIndex", "位置查找", "子串截取"]
 ---
 
 # 字符串处理-gstr
@@ -25,9 +25,25 @@ import "github.com/gogf/gf/v2/text/gstr"
 **接口文档**：
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/text/gstr](https://pkg.go.dev/github.com/gogf/gf/v2/text/gstr)
+
 :::tip
-以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： [https://pkg.go.dev/github.com/gogf/gf/v2/text/gstr](https://pkg.go.dev/github.com/gogf/gf/v2/text/gstr)
+以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档：[https://pkg.go.dev/github.com/gogf/gf/v2/text/gstr](https://pkg.go.dev/github.com/gogf/gf/v2/text/gstr)
 :::
+
+## 常量定义
+
+### `NotFoundIndex`
+
+- 说明：`NotFoundIndex` 表示字符串查找或数组搜索未命中时返回的索引常量，值为 `-1`（适用于 `Pos`、`PosRune`、`PosI`、`PosIRune`、`PosR`、`PosRRune`、`PosRI`、`PosRIRune`、`SearchArray` 等函数）。
+
+- 定义：
+
+```go
+const (
+	NotFoundIndex = -1
+)
+```
+
 ## 字符串判断
 
 ### `IsNumeric`
@@ -544,6 +560,102 @@ func ExampleFields() {
 }
 ```
 
+### `List2`
+
+- 说明：`List2` 使用分隔符 `delimiter` 拆分字符串 `str`，并将结果解构为两段返回 `(part1, part2)`。若拆分后的片段不足 2 段，缺失部分返回空字符串 `""`；若超过 2 段，剩余片段会以 `delimiter` 重新拼接后作为 `part2` 返回。
+
+- 格式：
+
+```go
+List2(str, delimiter string) (part1, part2 string)
+```
+
+- 示例：
+
+```go
+func ExampleList2() {
+	fmt.Println(gstr.List2("1:2", ":"))
+	fmt.Println(gstr.List2("1:2:3", ":"))
+	fmt.Println(gstr.List2("1", ":"))
+
+	// Output:
+	// 1 2
+	// 1 2:3
+	// 1 
+}
+```
+
+### `ListAndTrim2`
+
+- 说明：`ListAndTrim2` 类似 `List2`，但内部使用 `SplitAndTrim` 进行拆分（自动去除每段首尾空白并忽略空片段），再解构为两段返回 `(part1, part2)`。
+
+- 格式：
+
+```go
+ListAndTrim2(str, delimiter string) (part1, part2 string)
+```
+
+- 示例：
+
+```go
+func ExampleListAndTrim2() {
+	fmt.Println(gstr.ListAndTrim2("1::2", ":"))
+	fmt.Println(gstr.ListAndTrim2("1::2::3", ":"))
+
+	// Output:
+	// 1 2
+	// 1 2:3
+}
+```
+
+### `List3`
+
+- 说明：`List3` 使用分隔符 `delimiter` 拆分字符串 `str`，并将结果解构为三段返回 `(part1, part2, part3)`。若拆分后的片段不足 3 段，缺失部分返回空字符串 `""`；若超过 3 段，剩余片段会以 `delimiter` 重新拼接后作为 `part3` 返回。
+
+- 格式：
+
+```go
+List3(str, delimiter string) (part1, part2, part3 string)
+```
+
+- 示例：
+
+```go
+func ExampleList3() {
+	fmt.Println(gstr.List3("1:2:3", ":"))
+	fmt.Println(gstr.List3("1:2:3:4", ":"))
+	fmt.Println(gstr.List3("1:2", ":"))
+
+	// Output:
+	// 1 2 3
+	// 1 2 3:4
+	// 1 2 
+}
+```
+
+### `ListAndTrim3`
+
+- 说明：`ListAndTrim3` 类似 `List3`，但内部使用 `SplitAndTrim` 进行拆分（自动去除每段首尾空白并忽略空片段），再解构为三段返回 `(part1, part2, part3)`。
+
+- 格式：
+
+```go
+ListAndTrim3(str, delimiter string) (part1, part2, part3 string)
+```
+
+- 示例：
+
+```go
+func ExampleListAndTrim3() {
+	fmt.Println(gstr.ListAndTrim3("1::2:3", ":"))
+	fmt.Println(gstr.ListAndTrim3("1::2:", ":"))
+
+	// Output:
+	// 1 2 3
+	// 1 2 
+}
+```
+
 ## 转义处理
 
 ### `AddSlashes`
@@ -667,7 +779,7 @@ func ExampleCount() {
 
 ### `CountI`
 
-- 说明：`Count` 计算 `substr` 在 `s` 中出现的次数，不区分大小写。  如果在 `s` 中没有找到 `substr`，则返回 `0`。
+- 说明：`CountI` 计算 `substr` 在 `s` 中出现的次数，不区分大小写。如果在 `s` 中没有找到 `substr`，则返回 `0`。
 
 - 格式：
 
@@ -749,7 +861,7 @@ func ExampleCountChars() {
 
 ### `SearchArray`
 
-- 说明：`SearchArray` 在 `[]string 'a'` 中区分大小写地搜索字符串 `'s'`，返回其在 `'a'` 中的索引。 如果在 `'a'` 中没有找到 `'s'`，则返回 `-1`。
+- 说明：`SearchArray` 在字符串切片 `a` 中区分大小写地搜索字符串 `s`，返回其在 `a` 中的索引。如果在 `a` 中没有找到 `s`，则返回 `-1`（`gstr.NotFoundIndex`）。
 
 - 格式：
 
@@ -775,7 +887,7 @@ func ExampleSearchArray() {
 
 ### `InArray`
 
-- 说明：`InArray校验` `[]string 'a'` 中是否有字符串 `' s '`。
+- 说明：`InArray` 校验字符串切片 `a` 中是否包含字符串 `s`（区分大小写）。
 
 - 格式：
 
@@ -801,7 +913,7 @@ func ExampleInArray() {
 
 ### `PrefixArray`
 
-- 说明： `PrefixArray` 位 `[]string array` 的每一个字符串添加 `'prefix'` 的前缀。
+- 说明：`PrefixArray` 为字符串切片 `array` 中的每个元素原地添加前缀 `prefix`。
 
 - 格式：
 
@@ -827,6 +939,81 @@ func ExamplePrefixArray() {
 ```
 
 ## 命名转换
+
+### `CaseType` 常量
+
+`gstr` 定义了命名风格类型 `CaseType` 及 8 个内置常量，配合 `CaseTypeMatch` 与 `CaseConvert` 进行动态命名风格转换：
+
+```go
+type CaseType string
+
+const (
+	Camel           CaseType = "Camel"           // 大驼峰（如 AnyKindOfString）
+	CamelLower      CaseType = "CamelLower"      // 小驼峰（如 anyKindOfString）
+	Snake           CaseType = "Snake"           // 蛇形命名（如 any_kind_of_string）
+	SnakeFirstUpper CaseType = "SnakeFirstUpper" // 大写首字母缩写蛇形（如 RGBCodeMd5 -> rgb_code_md5）
+	SnakeScreaming  CaseType = "SnakeScreaming"  // 全大写蛇形命名（如 ANY_KIND_OF_STRING）
+	Kebab           CaseType = "Kebab"           // 短横线命名（如 any-kind-of-string）
+	KebabScreaming  CaseType = "KebabScreaming"  // 全大写短横线命名（如 ANY-KIND-OF-STRING）
+	Lower           CaseType = "Lower"           // 全小写（调用 ToLower）
+)
+```
+
+### `CaseTypeMatch`
+
+- 说明：`CaseTypeMatch` 以不区分大小写的方式（内部调用 `Equal`）将配置字符串 `caseStr` 匹配为对应的标准 `CaseType` 常量；若未匹配到任何内置常量，则返回 `CaseType(caseStr)`。
+
+- 格式：
+
+```go
+CaseTypeMatch(caseStr string) CaseType
+```
+
+- 示例：
+
+```go
+func ExampleCaseTypeMatch() {
+	fmt.Println(gstr.CaseTypeMatch("camel"))
+	fmt.Println(gstr.CaseTypeMatch("camelLower"))
+	fmt.Println(gstr.CaseTypeMatch("snakeScreaming"))
+	fmt.Println(gstr.CaseTypeMatch("kebab"))
+
+	// Output:
+	// Camel
+	// CamelLower
+	// SnakeScreaming
+	// Kebab
+}
+```
+
+### `CaseConvert`
+
+- 说明：`CaseConvert` 是命名转换的通用入口，按指定的 `caseType`（可配合 `CaseTypeMatch` 从配置解析）将字符串 `s` 转换为目标命名风格；当 `s` 或 `caseType` 为空、或 `caseType` 不属于内置常量时，原样返回 `s`。
+
+- 格式：
+
+```go
+CaseConvert(s string, caseType CaseType) string
+```
+
+- 示例：
+
+```go
+func ExampleCaseConvert() {
+	fmt.Println(gstr.CaseConvert("any_kind_of_string", gstr.Camel))
+	fmt.Println(gstr.CaseConvert("any_kind_of_string", gstr.CamelLower))
+	fmt.Println(gstr.CaseConvert("any_kind_of_string", gstr.SnakeScreaming))
+	fmt.Println(gstr.CaseConvert("any_kind_of_string", gstr.Kebab))
+	fmt.Println(gstr.CaseConvert("RGBCodeMd5", gstr.SnakeFirstUpper))
+
+	// Output:
+	// AnyKindOfString
+	// anyKindOfString
+	// ANY_KIND_OF_STRING
+	// any-kind-of-string
+	// rgb_code_md5
+}
+```
 
 ### `CaseCamel`
 
@@ -1136,7 +1323,7 @@ func ExampleContainsI() {
 
 ### `ContainsAny`
 
-- 说明：`ContainsAny` 校验 `s` 中是否包含 `chars`。
+- 说明：`ContainsAny` 校验 `s` 中是否包含 `chars` 中的**任意一个 Unicode 字符**（区分大小写，底层调用 `strings.ContainsAny`，而非子串匹配）。
 
 - 格式：
 
@@ -1148,26 +1335,14 @@ ContainsAny(s, chars string) bool
 
 ```go
 func ExampleContainsAny() {
-      {
-          var (
-              s      = `goframe`
-              chars  = "g"
-              result = gstr.ContainsAny(s, chars)
-          )
-          fmt.Println(result)
-      }
-      {
-          var (
-              s      = `goframe`
-              chars  = "G"
-              result = gstr.ContainsAny(s, chars)
-          )
-          fmt.Println(result)
-      }
+	fmt.Println(gstr.ContainsAny("goframe", "xyzf")) // 包含字符 'f'，返回 true
+	fmt.Println(gstr.ContainsAny("goframe", "g"))    // 包含字符 'g'，返回 true
+	fmt.Println(gstr.ContainsAny("goframe", "G"))    // 区分大小写，不包含 'G'，返回 false
 
-      // Output:
-      // true
-      // false
+	// Output:
+	// true
+	// true
+	// false
 }
 ```
 
@@ -1278,9 +1453,9 @@ func ExampleReverse() {
 
 - 说明：`NumberFormat` 以千位分组来格式化数字。
 
-  - 参数 `decimal` 设置小数点的个数。
+  - 参数 `decimals` 设置保留的小数位数。
   - 参数 `decPoint` 设置小数点的分隔符。
-  - 参数 `thousand` 设置千位分隔符。
+  - 参数 `thousandsSep` 设置千位分隔符。
 - 格式：
 
 ```go
@@ -1359,7 +1534,7 @@ func ExampleHideStr() {
 
 ### `Nl2Br`
 
-- 说明：`Nl2Br` 在字符串中的所有换行符之前插入 `HTML` 换行符 `(' br ' |<br />): \n\r， \r\n， \r， \n`。
+- 说明：`Nl2Br` 将字符串中的所有换行符（`\r\n`、`\n\r`、`\r`、`\n`）替换为 `HTML` 换行标签（默认替换为 `<br>`，当可选参数 `isXhtml` 为 `true` 时替换为 `<br />`）。
 
 - 格式：
 
@@ -1558,7 +1733,7 @@ func ExamplePos() {
 
 ### `PosRune`
 
-- 说明： `PosRune` 的作用于函数 `Pos` 相似，但支持 `haystack` 和 `needle` 为 `unicode` 字符串。
+- 说明：`PosRune` 的作用与函数 `Pos` 相似，但支持 `haystack` 和 `needle` 为 `unicode` 字符串。
 
 - 格式：
 
@@ -1614,9 +1789,9 @@ func ExamplePosI() {
 }
 ```
 
-### `PosRuneI`
+### `PosIRune`
 
-- 说明： `PosRuneI` 的作用于函数 `PosI` 相似，但支持 `haystack` 和 `needle` 为 `unicode` 字符串。
+- 说明：`PosIRune` 的作用与函数 `PosI` 相似，但支持 `haystack` 和 `needle` 为 `unicode` 字符串。
 
 - 格式：
 
@@ -1682,9 +1857,9 @@ func ExamplePosR() {
 }
 ```
 
-### `PosRuneR`
+### `PosRRune`
 
-- 说明： `PosRuneR` 的作用于函数 `PosR` 相似，但支持 `haystack` 和 `needle` 为 `unicode` 字符串。
+- 说明：`PosRRune` 的作用与函数 `PosR` 相似，但支持 `haystack` 和 `needle` 为 `unicode` 字符串。
 
 - 格式：
 
@@ -1742,7 +1917,7 @@ func ExamplePosRI() {
 
 ### `PosRIRune`
 
-- 说明：`PosRIRune`的作用于函数`PosRI`相似，但支持 `haystack` 和 `needle` 为 `unicode` 字符串。
+- 说明：`PosRIRune` 的作用与函数 `PosRI` 相似，但支持 `haystack` 和 `needle` 为 `unicode` 字符串。
 
 - 格式：
 
@@ -1959,6 +2134,60 @@ func ExampleReplaceIByMap() {
 }
 ```
 
+### `ReplaceFunc`
+
+- 说明：`ReplaceFunc` 在字符串 `origin` 中区分大小写地查找所有不重叠的子串 `search`，并将每次匹配到的子串传给回调函数 `f`，以其返回值替换该匹配子串，最终返回新字符串。若 `search` 为空或长度大于 `origin`，直接返回原字符串 `origin`。
+
+- 格式：
+
+```go
+ReplaceFunc(origin string, search string, f func(string) string) string
+```
+
+- 示例：
+
+```go
+func ExampleReplaceFunc() {
+	var (
+		origin = "gf is best, gf is nice"
+		result = gstr.ReplaceFunc(origin, "gf", func(s string) string {
+			return "GoFrame"
+		})
+	)
+	fmt.Println(result)
+
+	// Output:
+	// GoFrame is best, GoFrame is nice
+}
+```
+
+### `ReplaceIFunc`
+
+- 说明：`ReplaceIFunc` 与 `ReplaceFunc` 功能相同，但在查找 `search` 时**不区分大小写**，并将 `origin` 中实际匹配到的原始子串传入回调函数 `f` 进行替换。
+
+- 格式：
+
+```go
+ReplaceIFunc(origin string, search string, f func(string) string) string
+```
+
+- 示例：
+
+```go
+func ExampleReplaceIFunc() {
+	var (
+		origin = "GF is best, gf is nice, Gf is excellent"
+		result = gstr.ReplaceIFunc(origin, "gf", func(s string) string {
+			return "GoFrame"
+		})
+	)
+	fmt.Println(result)
+
+	// Output:
+	// GoFrame is best, GoFrame is nice, GoFrame is excellent
+}
+```
+
 ## 子串截取
 
 ### `Str`
@@ -2121,7 +2350,7 @@ func ExampleSubStrRune() {
 
 ### `StrLimit`
 
-- 说明： `StrLimit` 取 `str` 字符串开始，长度为 `length` 的字符串，加上 `suffix...` 后返回新的字符串。
+- 说明：`StrLimit` 按字节长度截断字符串：若 `len(str) <= length` 则原样返回 `str`；否则取前 `length` 个字节并拼接后缀 `suffix`（可选，默认值为 `"..."`）。
 
 - 格式：
 
@@ -2148,7 +2377,7 @@ func ExampleStrLimit() {
 
 ### `StrLimitRune`
 
-- 说明： `StrLimitRune` 取 `unicode` 字符串 `str` 开始，长度为 `length` 的字符串，加上 `suffix...` 后返回新的字符串。
+- 说明：`StrLimitRune` 按 `Unicode` 字符（`rune`）数量截断字符串：若字符数不超过 `length` 则原样返回 `str`；否则取前 `length` 个字符并拼接后缀 `suffix`（可选，默认值为 `"..."`）。
 
 - 格式：
 
@@ -2518,6 +2747,33 @@ func ExampleHasSuffix() {
 
 ## 版本比较
 
+### `IsGNUVersion`
+
+- 说明：`IsGNUVersion` 校验字符串 `version` 是否为合法的标准 `GNU` 版本号格式（可选 `v`/`V` 前缀，由 1 到 3 段以 `.` 分隔的非负数字组成，例如 `v1.0`、`1.0.0`、`v2.10.6`）。
+
+- 格式：
+
+```go
+IsGNUVersion(version string) bool
+```
+
+- 示例：
+
+```go
+func ExampleIsGNUVersion() {
+	fmt.Println(gstr.IsGNUVersion("v1.0.0"))
+	fmt.Println(gstr.IsGNUVersion("2.10"))
+	fmt.Println(gstr.IsGNUVersion("v1.1.0.0"))
+	fmt.Println(gstr.IsGNUVersion("v1.1.-1"))
+
+	// Output:
+	// true
+	// true
+	// false
+	// false
+}
+```
+
 ### `CompareVersion`
 
 - 说明：`CompareVersion` 将 `a` 和 `b` 作为标准 `GNU` 版本进行比较。
@@ -2604,7 +2860,7 @@ func ExampleLevenshtein() {
 
 ### `SimilarText`
 
-- 说明： `SimilarText` 计算两个字符串之间的相似度。
+- 说明：`SimilarText` 计算两个字符串的相似度，返回两个字符串中匹配字符的数量。参数 `percent` 为**输出型指针参数**（不需要时可传 `nil`），传入非空指针后函数会将计算得到的相似百分比（`0`～`100`）写入 `*percent`。
 
 - 格式：
 
@@ -2616,16 +2872,16 @@ SimilarText(first, second string, percent *float64) int
 
 ```go
 func ExampleSimilarText() {
-      var (
-          first   = `AaBbCcDd`
-          second  = `ad`
-          percent = 0.80
-          result  = gstr.SimilarText(first, second, &percent)
-      )
-      fmt.Println(result)
+	var (
+		first   = `AaBbCcDd`
+		second  = `ad`
+		percent float64
+		result  = gstr.SimilarText(first, second, &percent)
+	)
+	fmt.Println(result, percent)
 
-      // Output:
-      // 2
+	// Output:
+	// 2 40
 }
 ```
 

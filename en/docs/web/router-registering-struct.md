@@ -7,137 +7,199 @@ version: "2.10.x(Latest)"
 section: "Web Server"
 category: "Web Server / Routing / 路由管理-路由注册"
 published: "2024-11-24"
-updated: "2024-11-25"
-description: "Object registering executes route registration through an instantiated object. Each request is handled by the object, remaining in memory without being released. This document introduces methods related to object registering in the GoFrame framework, such as BindObject, BindObjectMethod, and BindObjectRest, and explains how objects are registered following RESTful design. Additionally, it discusses built-in route variables, naming conventions, and Init and Shut constructor and destructor methods."
-keywords: ["route registering", "object registering", "GoFrame", "GoFrame framework", "bind method", "RESTful", "route variables", "naming conventions", "constructor method", "destructor method"]
+updated: "2026-12-18"
+description: "Object registration binds routes through an instantiated controller object that stays resident in memory across requests. Based on GoFrame v2 source code, this guide covers the exact signatures and usage of BindObject, BindObjectMethod, and BindObjectRest, explains dual support for standard and strict-route methods with registration validation errors, and details built-in route variables, URI naming conventions, RESTful mapping, and Init/Shut lifecycle callbacks."
+keywords: ["route registering", "object registering", "GoFrame", "GoFrame framework", "ghttp", "BindObject", "BindObjectMethod", "BindObjectRest", "RESTful", "route variables", "naming conventions", "SetNameToUriType", "UriTypeDefault", "constructor method", "destructor method", "Init", "Shut", "strict routing"]
 ---
 
 # Registration - Object
 
-**Object Registering** uses an instantiated object to execute route registration, with every request handled by this object (same object), which **remains in memory without being released**.
+## Introduction
+
+**Object Registering** uses an instantiated object to execute route registration. Every subsequent request is handled by this same object, which **remains in memory without being released**.
 
 **Related Methods**:
 
 ```go
-func (s *Server) BindObject(pattern string, object interface{}, methods ...string) error
-func (s *Server) BindObjectMethod(pattern string, object interface{}, method string) error
-func (s *Server) BindObjectRest(pattern string, object interface{}) error
+func (s *Server) BindObject(pattern string, object any, method ...string)
+func (s *Server) BindObjectMethod(pattern string, object any, method string)
+func (s *Server) BindObjectRest(pattern string, object any)
 ```
 
-**Preliminary Convention**: The methods that need to be registered for routes must be **public methods** and the **method definition** must be:
+:::tip
+`*ghttp.Domain` also provides `BindObject`, `BindObjectMethod`, and `BindObjectRest` for domain-scoped route isolation; see [Registration - Domain Routing](https://goframe.org/en/docs/web/router-registering-domain). In production applications, group routing combined with strict-route controllers is generally recommended; see [Registration - Group Routing](https://goframe.org/en/docs/web/router-registering-group) and [Standard Router](https://goframe.org/en/docs/web/router-registering-strict-router).
+:::
+
+**Preliminary Convention**: Methods to be registered as routes must be **exported (public) methods** (starting with an uppercase letter) and match one of the following two **method signatures**:
+
+1. **Standard handler method**:
 
 ```go
 func(r *ghttp.Request)
 ```
 
-Otherwise, registration cannot be completed, and there will be an error prompt during route registration, such as:
+2. **Strict-route method** (supported in GoFrame v2):
 
+```go
+func(ctx context.Context, req *BizReq) (res *BizRes, err error)
 ```
-panic: API conversion: interface {} is xxx, not func(*ghttp.Request)
+
+> The special lifecycle callback methods `Init` and `Shut` must always use the fixed signature `func(r *ghttp.Request)`.
+
+If an exported business method does not match either signature above, the framework logs a clear fatal error via `s.Logger().Fatalf` during route registration and exits, for example:
+
+```text
+invalid handler: main.(*Controller).InvalidMethod defined as "func()", but "func(*ghttp.Request)" or "func(context.Context, *BizReq)(*BizRes, error)" is required
 ```
 
 ## Object Registering - `BindObject`
 
-We can complete object registration using the `BindObject` method.
+We can register an object using the `BindObject` method.
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 type Controller struct{}
 
 func (c *Controller) Index(r *ghttp.Request) {
-    r.Response.Write("index")
+	r.Response.Write("index")
 }
 
 func (c *Controller) Show(r *ghttp.Request) {
-    r.Response.Write("show")
+	r.Response.Write("show")
 }
 
 func main() {
-    s := g.Server()
-    c := new(Controller)
-    s.BindObject("/object", c)
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	c := new(Controller)
+	s.BindObject("/object", c)
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-As shown, an object is generated during route registration (the object is generated when the `Server` is started), and no matter how many requests come in afterward, the `Server` will delegate the request to the corresponding method of the object for processing. After executing this example, the output route table in the terminal is as follows:
+As shown, an object instance is created at route registration time (before the `Server` starts), and regardless of how many requests arrive afterward, the `Server` dispatches them to the corresponding methods on that instance. After running this example, the terminal outputs the following route table:
 
 ```text
-SERVER | DOMAIN  | ADDRESS | METHOD |     ROUTE     |         HANDLER          | MIDDLEWARE
-|---------|---------|---------|--------|---------------|--------------------------|------------|
+  SERVER  | DOMAIN  | ADDRESS | METHOD |     ROUTE     |         HANDLER          | MIDDLEWARE
+----------|---------|---------|--------|---------------|--------------------------|------------
   default | default | :8199   | ALL    | /object       | main.(*Controller).Index |
-|---------|---------|---------|--------|---------------|--------------------------|------------|
+----------|---------|---------|--------|---------------|--------------------------|------------
   default | default | :8199   | ALL    | /object/index | main.(*Controller).Index |
-|---------|---------|---------|--------|---------------|--------------------------|------------|
+----------|---------|---------|--------|---------------|--------------------------|------------
   default | default | :8199   | ALL    | /object/show  | main.(*Controller).Show  |
-|---------|---------|---------|--------|---------------|--------------------------|------------|
+----------|---------|---------|--------|---------------|--------------------------|------------
 ```
 
-You can then view the effect via [http://127.0.0.1:8199/object/show](http://127.0.0.1:8199/object/show).
-:::tip
-The `Index` method in the controller is a special method; for example, when the registered route rule is `/user`, an HTTP request to `/user` will automatically map to the controller's `Index` method. That is, accessing `/user` and `/user/index` will have the same execution effect.
-:::
-### Built-In Route Variables
+You can then visit [http://127.0.0.1:8199/object/show](http://127.0.0.1:8199/object/show) to see the result.
 
-When using the `BindObject` method for object registration, two built-in variables can be used in the route rule: `{.struct}` and `{.method}`. The former represents the current **object name**, and the latter the current registered **method name**. Let's take a look at an example:
+:::tip
+The `Index` method on a controller is special: when the registered route pattern is `/object`, an HTTP request to `/object` automatically maps to the controller's `Index` method, meaning `/object` and `/object/index` invoke the same handler.
+
+Note: This extra route without the `/index` suffix is not generated when the route pattern contains built-in variables (such as `{.struct}` or `{.method}`), or when `Index` is defined as a two-parameter strict-route method.
+:::
+
+### Registering Strict-Route Object Methods
+
+`BindObject`, `BindObjectMethod`, and `BindObjectRest` all support controller objects containing strict-route methods `func(context.Context, *BizReq) (*BizRes, error)`. When `path`, `method`, or `domain` is specified via `g.Meta` on the request struct, the framework automatically registers the route according to `g.Meta`:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"context"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+)
+
+type HelloReq struct {
+	g.Meta `path:"/hello" method:"get"`
+	Name   string `v:"required"`
+}
+
+type HelloRes struct {
+	Reply string `json:"reply"`
+}
+
+type Controller struct{}
+
+func (c *Controller) Hello(ctx context.Context, req *HelloReq) (res *HelloRes, err error) {
+	return &HelloRes{Reply: "Hello " + req.Name}, nil
+}
+
+func main() {
+	s := g.Server()
+	s.Use(ghttp.MiddlewareHandlerResponse)
+	s.BindObject("/", new(Controller))
+	s.SetPort(8199)
+	s.Run()
+}
+```
+
+### Built-In Route Variables
+
+When using `BindObject` for object registration, two built-in variables can be used in the route pattern: `{.struct}` and `{.method}`. The former represents the current **object (struct) name**, and the latter represents the currently registered **method name**. Let's look at an example:
+
+```go
+package main
+
+import (
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 type Order struct{}
 
 func (o *Order) List(r *ghttp.Request) {
-    r.Response.Write("list")
+	r.Response.Write("list")
 }
 
 func main() {
-    s := g.Server()
-    o := new(Order)
-    s.BindObject("/{.struct}-{.method}", o)
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	o := new(Order)
+	s.BindObject("/{.struct}-{.method}", o)
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
 After execution, the terminal outputs the route table as follows:
 
 ```text
-SERVER | DOMAIN  | ADDRESS | METHOD |    ROUTE    |      HANDLER       | MIDDLEWARE
-|---------|---------|---------|--------|-------------|--------------------|------------|
+  SERVER  | DOMAIN  | ADDRESS | METHOD |    ROUTE    |      HANDLER       | MIDDLEWARE
+----------|---------|---------|--------|-------------|--------------------|------------
   default | default | :8199   | ALL    | /order-list | main.(*Order).List |
-|---------|---------|---------|--------|-------------|--------------------|------------|
+----------|---------|---------|--------|-------------|--------------------|------------
 ```
 
-We can try accessing [http://127.0.0.1:8199/order-list](http://127.0.0.1:8199/order-list), and the page will output `list`. If you don’t use built-in variables in the route rule, then by default, the method will be appended to the end of the specified route rule.
+Visiting [http://127.0.0.1:8199/order-list](http://127.0.0.1:8199/order-list) outputs `list`. If you do not use built-in variables in the route pattern, the method name is appended to the end of the specified pattern by default.
 
 ### Naming Conventions
 
-When registering routes through objects, route rules can be automatically generated according to the object and method names. The default route rule is that when a method name contains multiple `words` (words are distinguished by capitalized characters), the route controller automatically uses the hyphen `-` to connect them, so the method name needs to have a `-` when accessing.
+When registering routes through objects, route paths can be automatically generated from the object and method names. By default, when a method name contains multiple **words** (split by uppercase letters), the router automatically joins them with hyphens `-`, so the route path uses `-` between words.
 
-For example, if the method name is `UserName`, the generated route will be `user-name`; if the method name is `ShowListItems`, the generated route will be `show-list-items`, and so on.
+For example, if the method name is `UserName`, the generated route segment is `user-name`; if the method name is `ShowListItems`, the generated segment is `show-list-items`, and so on.
 
-Additionally, we can use the `.Server.SetNameToUriType` method to set how route names are generated from object method names. Currently, there are `4` types supported, corresponding to `4` constant definitions:
+Additionally, we can use `Server.SetNameToUriType` to configure how object and method names are converted into URI paths. There are `4` supported modes corresponding to `4` constants:
 
+```go
+const (
+	UriTypeDefault  = 0 // (default) all lowercase, words joined by '-'
+	UriTypeFullName = 1 // no conversion, build URI using the original name
+	UriTypeAllLower = 2 // lowercase only, no separator between words
+	UriTypeCamel    = 3 // camelCase naming
+)
 ```
-UriTypeDefault  = 0 // (default) all lowercase, words connected by '-'
-UriTypeFullName = 1 // no processing, use the original name to build the URI
-UriTypeAllLower = 2 // lowercase only, no connecting symbols between words
-UriTypeCamel    = 3 // camel case naming
-```
 
-Note: Set this parameter before registering routes through the object, as it will not be effective after the registration. The default rule will be used.
+:::note
+Call `SetNameToUriType` before registering object routes; calling it after routes have already been registered does not retroactively affect them, and the default rule will have been used.
+:::
 
 Let's look at an example:
 
@@ -145,53 +207,53 @@ Let's look at an example:
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 type User struct{}
 
 func (u *User) ShowList(r *ghttp.Request) {
-    r.Response.Write("list")
+	r.Response.Write("list")
 }
 
 func main() {
-    u := new(User)
-    s1 := g.Server("UriTypeDefault")
-    s2 := g.Server("UriTypeFullName")
-    s3 := g.Server("UriTypeAllLower")
-    s4 := g.Server("UriTypeCamel")
+	u := new(User)
+	s1 := g.Server("UriTypeDefault")
+	s2 := g.Server("UriTypeFullName")
+	s3 := g.Server("UriTypeAllLower")
+	s4 := g.Server("UriTypeCamel")
 
-    s1.SetNameToUriType(ghttp.UriTypeDefault)
-    s2.SetNameToUriType(ghttp.UriTypeFullName)
-    s3.SetNameToUriType(ghttp.UriTypeAllLower)
-    s4.SetNameToUriType(ghttp.UriTypeCamel)
+	s1.SetNameToUriType(ghttp.UriTypeDefault)
+	s2.SetNameToUriType(ghttp.UriTypeFullName)
+	s3.SetNameToUriType(ghttp.UriTypeAllLower)
+	s4.SetNameToUriType(ghttp.UriTypeCamel)
 
-    s1.BindObject("/{.struct}/{.method}", u)
-    s2.BindObject("/{.struct}/{.method}", u)
-    s3.BindObject("/{.struct}/{.method}", u)
-    s4.BindObject("/{.struct}/{.method}", u)
+	s1.BindObject("/{.struct}/{.method}", u)
+	s2.BindObject("/{.struct}/{.method}", u)
+	s3.BindObject("/{.struct}/{.method}", u)
+	s4.BindObject("/{.struct}/{.method}", u)
 
-    s1.SetPort(8100)
-    s2.SetPort(8200)
-    s3.SetPort(8300)
-    s4.SetPort(8400)
+	s1.SetPort(8100)
+	s2.SetPort(8200)
+	s3.SetPort(8300)
+	s4.SetPort(8400)
 
-    s1.Start()
-    s2.Start()
-    s3.Start()
-    s4.Start()
+	s1.Start()
+	s2.Start()
+	s3.Start()
+	s4.Start()
 
-    g.Wait()
+	g.Wait()
 }
 ```
 
-To demonstrate the effect contrast, this example uses a `multi-Server` run method, configuring and running different name conversion methods with different `Servers`, allowing us to conveniently access different `Servers` (bound to different ports) in the same program to see different results.
+To compare all four modes side by side, this example uses a `multi-Server` setup where each `Server` runs on a different port with a different naming mode.
 
-After execution, the terminal outputs the route table as follows:
+After execution, the terminal outputs the route tables as follows:
 
 ```text
-      SERVER    | DOMAIN  | ADDRESS | METHOD |      ROUTE      |        HANDLER        | MIDDLEWARE
+      SERVER     | DOMAIN  | ADDRESS | METHOD |      ROUTE      |        HANDLER        | MIDDLEWARE
 -----------------|---------|---------|--------|-----------------|-----------------------|-------------
   UriTypeDefault | default | :8100   | ALL    | /user/show-list | main.(*User).ShowList |
 -----------------|---------|---------|--------|-----------------|-----------------------|-------------
@@ -212,18 +274,18 @@ After execution, the terminal outputs the route table as follows:
 ---------------|---------|---------|--------|----------------|-----------------------|-------------
 ```
 
-You can visit the following `URLs` to get the desired results:
+You can visit the following `URLs` to verify each naming convention:
 
-```
+```text
 http://127.0.0.1:8100/user/show-list
 http://127.0.0.1:8200/User/ShowList
 http://127.0.0.1:8300/user/showlist
 http://127.0.0.1:8400/user/showList
 ```
 
-### Object Method Registration
+### Selective Object Method Registration
 
-If there are several public methods in the controller, but you only want to register a few of them and not make others public, what should you do? We can replace the implementation by passing the **third optional parameter** to `BindObject`, which supports passing **multiple** method names separated by a comma `,` ( **method names are case-sensitive**).
+If a controller defines several exported methods but you only want to expose a subset of them, pass the **optional third parameter** to `BindObject`. It accepts **multiple** comma-separated method names (`,`), and **method names are case-sensitive**.
 
 Example usage:
 
@@ -231,149 +293,153 @@ Example usage:
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 type Controller struct{}
 
 func (c *Controller) Index(r *ghttp.Request) {
-    r.Response.Write("index")
+	r.Response.Write("index")
 }
 
 func (c *Controller) Show(r *ghttp.Request) {
-    r.Response.Write("show")
+	r.Response.Write("show")
 }
 
 func main() {
-    s := g.Server()
-    c := new(Controller)
-    s.BindObject("/object", c, "Show")
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	c := new(Controller)
+	s.BindObject("/object", c, "Show")
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
 After execution, the terminal outputs the route table as:
 
 ```text
-SERVER | DOMAIN  | ADDRESS | METHOD |    ROUTE     |         HANDLER         | MIDDLEWARE
-|---------|---------|---------|--------|--------------|-------------------------|------------|
+  SERVER  | DOMAIN  | ADDRESS | METHOD |    ROUTE     |         HANDLER         | MIDDLEWARE
+----------|---------|---------|--------|--------------|-------------------------|------------
   default | default | :8199   | ALL    | /object/show | main.(*Controller).Show |
-|---------|---------|---------|--------|--------------|-------------------------|------------|
+----------|---------|---------|--------|--------------|-------------------------|------------
 ```
 
 ## Binding Route Methods - `BindObjectMethod`
 
-We can bind specified routes to specific methods ( **method names are case-sensitive** ) using the `BindObjectMethod`.
+We can bind a specific route pattern directly to a single method on an object (**method names are case-sensitive**) using `BindObjectMethod`.
+
 :::tip
-The difference between `BindObjectMethod` and `BindObject` is that `BindObjectMethod` binds a specific method of the object to the specified route rule, with the third `method` parameter able to specify only one method name. In contrast, when registering with `BindObject`, all routes are generated according to rules based on object method names, and the third `methods` parameter can specify multiple method names for registration.
+The difference between `BindObjectMethod` and `BindObject` is that `BindObjectMethod` binds a specific method of the object directly to the given route pattern without automatically appending the method name, and its third `method` parameter accepts only one method name. In contrast, `BindObject` generates routes from object method names according to the naming rules, and its optional third `method` parameter can specify multiple comma-separated method names.
 :::
-Here's an example:
+
+Here is an example:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 type Controller struct{}
 
 func (c *Controller) Index(r *ghttp.Request) {
-    r.Response.Write("index")
+	r.Response.Write("index")
 }
 
 func (c *Controller) Show(r *ghttp.Request) {
-    r.Response.Write("show")
+	r.Response.Write("show")
 }
 
 func main() {
-    s := g.Server()
-    c := new(Controller)
-    s.BindObjectMethod("/show", c, "Show")
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	c := new(Controller)
+	s.BindObjectMethod("/show", c, "Show")
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
 After execution, the terminal outputs the route table as follows:
 
 ```text
-SERVER | DOMAIN  | ADDRESS | METHOD | ROUTE |         HANDLER         | MIDDLEWARE
-|---------|---------|---------|--------|-------|-------------------------|------------|
+  SERVER  | DOMAIN  | ADDRESS | METHOD | ROUTE |         HANDLER         | MIDDLEWARE
+----------|---------|---------|--------|-------|-------------------------|------------
   default | default | :8199   | ALL    | /show | main.(*Controller).Show |
-|---------|---------|---------|--------|-------|-------------------------|------------|
+----------|---------|---------|--------|-------|-------------------------|------------
 ```
 
 ## `RESTful` Object Registering - `BindObjectRest`
 
-Controllers designed with the `RESTful` approach are typically used for `API` services. **In this mode, the `HTTP` Method maps to the corresponding method name in the controller**, for instance, the `POST` method will map to the `Post` method in the controller (public method, starting with an uppercase letter), and the `DELETE` method will map to the `Delete` method in the controller, and so on. Other methods not named using `HTTP Method` conventions, even if defined as public methods, will not be automatically registered and will be invisible to the application. Of course, if the controller does not define a method corresponding to the `HTTP Method`, the request under that `Method` will return `HTTP Status 404`.
+Controllers designed with the `RESTful` approach are typically used for `API` services. **In this mode, the `HTTP` Method maps to the corresponding method name in the controller**. For example, `POST` maps to the controller's `Post` method (an exported method starting with an uppercase letter), `DELETE` maps to `Delete`, and so on. Other methods not named after an `HTTP Method`, even if exported, are not automatically registered and remain inaccessible. If the controller does not define a method matching the incoming `HTTP Method`, the server returns `HTTP Status 404`.
+
 :::warning
-`GoFrame's` `RESTful` object registration method is a strict `REST` route registration method. We can consider the controller's object as the resource in `REST`, and the `HTTP Method` methods as the resource operation methods in the `REST` specification. If you are not very familiar with the `REST` specification or do not want a very strict `RESTful` routing design, please ignore this section.
+`GoFrame`'s `RESTful` object registration is a strict `REST` routing convention: the controller object represents a `REST` resource, and its `HTTP Method`-named methods represent operations on that resource. If you are unfamiliar with strict `REST` design or prefer more flexible routing, you can skip this section.
 :::
-We can complete the `REST` object registration using the `BindObjectRest` method, as shown in the example:
+
+We can complete `REST` object registration using `BindObjectRest`, as shown below:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 type Controller struct{}
 
-// RESTFul - GET
+// RESTful - GET
 func (c *Controller) Get(r *ghttp.Request) {
-    r.Response.Write("GET")
+	r.Response.Write("GET")
 }
 
-// RESTFul - POST
+// RESTful - POST
 func (c *Controller) Post(r *ghttp.Request) {
-    r.Response.Write("POST")
+	r.Response.Write("POST")
 }
 
-// RESTFul - DELETE
+// RESTful - DELETE
 func (c *Controller) Delete(r *ghttp.Request) {
-    r.Response.Write("DELETE")
+	r.Response.Write("DELETE")
 }
 
-// This method cannot be mapped and will not be accessible
+// This method does not match any HTTP method name and will not be registered
 func (c *Controller) Hello(r *ghttp.Request) {
-    r.Response.Write("Hello")
+	r.Response.Write("Hello")
 }
 
 func main() {
-    s := g.Server()
-    c := new(Controller)
-    s.BindObjectRest("/object", c)
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	c := new(Controller)
+	s.BindObjectRest("/object", c)
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
 Upon execution, the terminal outputs the route table as follows:
 
 ```text
-SERVER | DOMAIN  | ADDRESS | METHOD |  ROUTE  |          HANDLER          | MIDDLEWARE
-|---------|---------|---------|--------|---------|---------------------------|------------|
+  SERVER  | DOMAIN  | ADDRESS | METHOD |  ROUTE  |          HANDLER          | MIDDLEWARE
+----------|---------|---------|--------|---------|---------------------------|------------
   default | default | :8199   | DELETE | /object | main.(*Controller).Delete |
-|---------|---------|---------|--------|---------|---------------------------|------------|
+----------|---------|---------|--------|---------|---------------------------|------------
   default | default | :8199   | GET    | /object | main.(*Controller).Get    |
-|---------|---------|---------|--------|---------|---------------------------|------------|
+----------|---------|---------|--------|---------|---------------------------|------------
   default | default | :8199   | POST   | /object | main.(*Controller).Post   |
-|---------|---------|---------|--------|---------|---------------------------|------------|
+----------|---------|---------|--------|---------|---------------------------|------------
 ```
 
 ## Constructor Method `Init` and Destructor Method `Shut`
 
-The `Init` and `Shut` methods in objects are special methods that are automatically invoked by the `Server` during the `HTTP` request process (similar to constructor and destructor functions).
+The `Init` and `Shut` methods on a controller object are special lifecycle callbacks automatically invoked by the `Server` during each `HTTP` request (similar to constructor and destructor hooks). They are never registered as externally accessible routes, and both must have the signature `func(r *ghttp.Request)`.
 
 1. `Init` Callback Method
 
-A method for initialization when the object receives a request, which is called back before the service API is invoked.
+An initialization method called before the target handler method runs when a request arrives.
 
 Method definition:
 
@@ -386,7 +452,7 @@ func (c *Controller) Init(r *ghttp.Request) {
 
 2. `Shut` Callback Method
 
-Automatically called by the `Server` when the request ends, which can be used for the object to perform some cleanup operations.
+Automatically called by the `Server` after the request handler finishes, useful for cleanup logic.
 
 Method definition:
 
@@ -403,45 +469,46 @@ Let's look at an example:
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 type Controller struct{}
 
 func (c *Controller) Init(r *ghttp.Request) {
-    r.Response.Writeln("Init")
+	r.Response.Writeln("Init")
 }
 
 func (c *Controller) Shut(r *ghttp.Request) {
-    r.Response.Writeln("Shut")
+	r.Response.Writeln("Shut")
 }
 
 func (c *Controller) Hello(r *ghttp.Request) {
-    r.Response.Writeln("Hello")
+	r.Response.Writeln("Hello")
 }
 
 func main() {
-    s := g.Server()
-    c := new(Controller)
-    s.BindObject("/object", c)
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	c := new(Controller)
+	s.BindObject("/object", c)
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-After execution, the terminal route table output is as follows:
+After execution, the terminal outputs the route table as follows:
 
 ```text
-SERVER | DOMAIN  | ADDRESS | METHOD |     ROUTE     |         HANDLER          | MIDDLEWARE
-|---------|---------|---------|--------|---------------|--------------------------|------------|
+  SERVER  | DOMAIN  | ADDRESS | METHOD |     ROUTE     |         HANDLER          | MIDDLEWARE
+----------|---------|---------|--------|---------------|--------------------------|------------
   default | default | :8199   | ALL    | /object/hello | main.(*Controller).Hello |
-|---------|---------|---------|--------|---------------|--------------------------|------------|
+----------|---------|---------|--------|---------------|--------------------------|------------
 ```
 
-As shown, `Init` and `Shut` are not automatically registered as route methods, and when accessing [http://127.0.0.1:8199/object/hello](http://127.0.0.1:8199/object/hello), the output result will be:
+As shown, `Init` and `Shut` are not registered as route endpoints, and accessing [http://127.0.0.1:8199/object/hello](http://127.0.0.1:8199/object/hello) produces:
 
-```Init
+```text
+Init
 Hello
 Shut
 ```

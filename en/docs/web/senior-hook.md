@@ -7,102 +7,109 @@ version: "2.10.x(Latest)"
 section: "Web Server"
 category: "Web Server / Advanced Features"
 published: "2024-11-24"
-updated: "2024-11-25"
-description: "The HOOK event callback function provided by the ghttp.Server in the GoFrame framework, similar to middleware, allows custom event listening and handling. Event callbacks can be registered in a specific order to determine the callback invocation priority. This document provides a detailed explanation of the usage, application in API authentication control, cross-origin request handling, and showcases with example code the execution method and priority mechanism of event callbacks."
-keywords: ["GoFrame", "GoFrame Framework", "HOOK Event", "Event Callback", "ghttp.Server", "Middleware", "Routing Priority", "Permission Control", "Cross-Origin Requests", "API Authentication"]
+updated: "2026-12-18"
+description: "A complete guide to HOOK event callbacks on ghttp.Server, Domain, and RouterGroup in GoFrame v2. Covers the HookName type and accurate method signatures, all four request lifecycle hook events, routing priority and ExitHook/ExitAll flow control, API authentication and static file detection, differences between Middleware and HOOK, plus runnable GoFrame v2.10.6 code examples."
+keywords: ["GoFrame", "GoFrame Framework", "HOOK Event", "Event Callback", "HookName", "BindHookHandler", "BindHookHandlerByMap", "RouterGroup.Hook", "HookBeforeServe", "HookAfterServe", "HookBeforeOutput", "HookAfterOutput", "ExitHook", "ExitAll", "ghttp.Server", "Routing Priority"]
 ---
 
 # HOOK Callbacks
 
+## Introduction
+
 ![](https://goframe.org/markdown/25a101c86afb67b0c4f69162657c7853.png)
 
-`ghttp.Server` provides an event callback registration function, similar to the `middleware` function in other frameworks, but event callbacks are simpler.
+`ghttp.Server` provides an event callback (`HOOK`) mechanism similar to `middleware` in other frameworks, but simpler and operating at the `Server` level (including static file requests).
 
-`ghttp.Server` supports custom event listening and handling, binding and registering based on the `pattern` method (the `pattern` format is consistent with route registration). **It supports multiple methods to listen to the same event**, and `ghttp.Server` will call the callback methods according to the `routing priority` and `callback registration order`. The earlier the HOOK callback function is registered for the same event, the higher its priority. The related methods are as follows:
+`ghttp.Server` allows registering custom handlers for lifecycle events using route `pattern` rules (matching standard route registration syntax). **Multiple handlers can listen to the same event**; `ghttp.Server` invokes them according to **route matching priority** and **registration order**—for the same route pattern and event, hooks registered earlier execute first.
 
-```go
-func (s *Server) BindHookHandler(pattern string, hook string, handler HandlerFunc) error
-func (s *Server) BindHookHandlerByMap(pattern string, hookmap map[string]HandlerFunc) error
-```
+### Registration Methods
 
-Of course, domain objects also support event callback registration:
+`Server`-level hook registration methods:
 
 ```go
-func (d *Domain) BindHookHandler(pattern string, hook string, handler HandlerFunc) error
-func (d *Domain) BindHookHandlerByMap(pattern string, hookmap map[string]HandlerFunc) error
+func (s *Server) BindHookHandler(pattern string, hook HookName, handler HandlerFunc)
+func (s *Server) BindHookHandlerByMap(pattern string, hookMap map[HookName]HandlerFunc)
 ```
 
-Supported `Hook` event list:
+`Domain`-level hook registration methods:
 
-1. `ghttp.HookBeforeServe`
+```go
+func (d *Domain) BindHookHandler(pattern string, hook HookName, handler HandlerFunc)
+func (d *Domain) BindHookHandlerByMap(pattern string, hookMap map[HookName]HandlerFunc)
+```
 
-This event occurs before entering/initializing the service object and is most commonly used, especially for handling permission control and cross-origin requests.
+`RouterGroup`-level hook registration method:
 
-2. `ghttp.HookAfterServe`
+```go
+func (g *RouterGroup) Hook(pattern string, hook HookName, handler HandlerFunc) *RouterGroup
+```
 
-After completing the service execution process.
+:::note
+In GoFrame v2, the `hook` parameter uses the strongly typed `ghttp.HookName` (underlying type `string`), `BindHookHandlerByMap` accepts `map[ghttp.HookName]ghttp.HandlerFunc`, and neither `BindHookHandler` nor `BindHookHandlerByMap` returns an `error`.
+:::
 
-3. `ghttp.HookBeforeOutput`
+### Supported `Hook` Events
 
-Before outputting content to the client.
+| Event Constant (`ghttp.HookName`) | Value | Trigger Timing & Typical Use Cases |
+| --- | --- | --- |
+| `ghttp.HookBeforeServe` | `"HOOK_BEFORE_SERVE"` | Before entering the matched route handler or static file server; most commonly used for authentication, permission control, parameter preprocessing, and CORS |
+| `ghttp.HookAfterServe` | `"HOOK_AFTER_SERVE"` | After completing the route handler or static file serving |
+| `ghttp.HookBeforeOutput` | `"HOOK_BEFORE_OUTPUT"` | Before flushing the response buffer to the client; useful for modifying response content or headers |
+| `ghttp.HookAfterOutput` | `"HOOK_AFTER_OUTPUT"` | After sending the response to the client; useful for audit logging or metrics reporting |
 
-4. `ghttp.HookAfterOutput`
-
-After outputting content to the client.
-
-Please refer to the example for specific invocation timing.
+Refer to the diagram at the top of this page for the exact execution flow.
 
 ## Callback Priority
 
-Since event binding is also based on routing rules, its priority is the same as described in the [Router - Route Patterns](https://goframe.org/en/docs/web/router-pattern) chapter.
+Because hook binding uses the same route patterns, its matching priority follows the exact same rules described in [Router - Route Patterns](https://goframe.org/en/docs/web/router-pattern).
 
-However, the mechanism for event invocation differs from that of route registration invocation. **It allows multiple event callback methods under the same routing rule**, and events under this route will be `invoked in order of priority`. If the routing rules have the same priority, they will be invoked in the order of event registration.
+However, invocation differs from normal route handlers: **multiple event callbacks can be bound to the same route pattern**, and matched hooks execute **from highest route priority to lowest**; when route priorities are equal, callbacks execute in **registration order**.
 
-### About Global Callback
+### About Global Callbacks
 
-We often use a binding like `/*` for `HOOK` routes to achieve global callback handling, which is feasible. However, `HOOK` executions have the lowest priority; the more specific the route registration, the higher the priority, and the more vague the route, the lower the priority. `/*` belongs to the most vague route.
+Binding a wildcard pattern such as `/*` enables global hook handling. Keep in mind that more specific route patterns have higher priority while broader patterns have lower priority, so `/*` has the lowest priority.
 
-To reduce coupling between different modules, routes are often not registered in the same place. For instance, a `HOOK` registered for a user module (`/user/*`) will be invoked first before the global `HOOK`. Relying solely on registration order to control priority becomes difficult to manage when there are many modules and routes.
+To keep modules decoupled, routes are rarely registered in a single place. For example, a module-specific hook on `/user/*` runs before a global hook on `/*`; relying solely on registration order would quickly become hard to maintain in large applications.
 
 ### Business Function Invocation Order
 
-It is recommended that multiple processing functions (such as: A, B, C) for the same business (same business module) be placed in the same `HOOK` callback function for handling. Manage the invocation order of business processing functions (function invocation order: A-B-C) within the registered callback function.
-
-Although registering multiple identical `HOOK` callback functions can also fulfill the requirement without any functional issues, from a design perspective, cohesion is reduced, making it inconvenient to manage business functions.
+For multiple processing steps within the same business module (e.g., `A`, `B`, `C`), it is recommended to orchestrate them sequentially (`A -> B -> C`) inside a single `HOOK` callback rather than registering several separate hooks on the same event. While registering multiple hooks works functionally, grouping related steps improves cohesion and maintainability.
 
 ## `ExitHook` Method
 
-When the route matches multiple `HOOK` methods, by default, `HOOK` methods are executed according to the priority of route matching. When calling the `Request.ExitHook` method within a `HOOK` method, subsequent `HOOK` methods will not be executed, which acts similar to `HOOK` function overriding.
+When multiple `HOOK` handlers match a request, they run sequentially by priority and registration order. Calling `r.ExitHook()` inside a hook stops any remaining hooks for the current event from executing (while allowing the matched route handler itself to continue), acting like a hook override.
 
 ## API Authentication Control
 
-A common application of event callback registration is to control authentication/permissions for the called API. This requires binding the `ghttp.HookBeforeServe` event, where all matched API requests are processed before service execution (e.g., binding `/*` event callback route). If authentication fails, call `r.ExitAll()` to exit subsequent service execution (including subsequent event callback execution).
+A common use case for hooks is API authentication and authorization via `ghttp.HookBeforeServe` (e.g., bound to `/*` or a specific prefix). When authentication fails, call `r.ExitAll()` to terminate all subsequent processing (both remaining hooks and the target route handler).
 
-Furthermore, executing `r.Redirect*` in the event callback function for permission verification without calling `r.ExitAll()` to exit the business execution often results in `http multiple response writeheader calls` error messages. This is because the `r.Redirect*` method writes the `Location` header in the header, and subsequent business service APIs often write the `Content-Type`/`Content-Length` headers, causing a conflict.
+Similarly, if a hook calls `r.Redirect*` without calling `r.ExitAll()`, the downstream handler may still run and write `Content-Type` or another status code, triggering `http: superfluous response.WriteHeader call` warnings because `Location` and the redirect status were already written.
 
 ## Middleware vs. Event Callback
 
-Middleware (`Middleware`) and Event Callback (`HOOK`) are two major process control features in the `GoFrame` framework. Both can be used to control request processes and support binding specific routing rules. However, they are quite different.
+Middleware (`Middleware`) and Event Callbacks (`HOOK`) are GoFrame's two primary request flow control mechanisms. Both can be attached to specific route rules, with clear distinctions:
 
-1. Firstly, Middleware focuses on application-level process control, while Event Callback focuses on service-level process control; Middleware's scope is limited to applications, while Event Callback is more powerful, at the `Server` level, and can handle static file request callbacks.
-2. Secondly, middleware design adopts an “onion” design model; Event Callback adopts a hook trigger design for specific events.
-3. Lastly, middleware is relatively more flexible and is often recommended for process control; Event Callback is simpler but less flexible.
+1. **Scope**: Middleware operates at the application/route level (only matched business routes), whereas `HOOK` operates at the `Server` level and also intercepts static file requests.
+2. **Execution Model**: Middleware follows an "onion" model via `r.Middleware.Next()`, letting a single function wrap pre- and post-processing; `HOOK` triggers discrete callbacks at fixed lifecycle points.
+3. **Flexibility**: Middleware is more flexible and is generally recommended for business logic; `HOOK` is simpler and ideal for server-wide interception or static asset hooks.
 
 ### `Request.URL` vs. `Request.Router`
 
-`Request.Router` is the matched route object containing route registration information, which is typically not used by developers. `Request.URL` is the underlying URL object from the standard library `http.Request`, containing the request URL address information, especially `Request.URL.Path` representing the requested URI address.
+`Request.Router` holds the matched route registration metadata and is rarely needed in typical handlers. `Request.URL` is the underlying URL object inherited from standard library `http.Request`, where `Request.URL.Path` contains the requested URI path.
 
-Therefore, if used in a service callback function, `Request.Router` has a value because it will call the service callback method only when the route is matched. However, in an event callback function, this object may be `nil` (indicating no matched service callback function route). Especially when using event callback for request API authentication, use the `Request.URL` object to obtain the request URL information instead of `Request.Router`.
+Inside a business route handler, `Request.Router` is always non-nil because the handler only runs after a route matches. Inside a `HOOK` callback, however, `Request.Router` may be `nil` (for unmatched routes or static file requests). Therefore, when performing authentication or path checks in a `HOOK`, **always inspect `r.URL.Path` instead of relying on `r.Router`**.
 
 ## Static File Events
+
 :::tip
-If you are only providing API API services (including front static file service proxies like `nginx`), which do not involve static file services, you can ignore this section.
+If your server only serves API endpoints (with static files fronted by a reverse proxy such as `nginx`), you may skip this section.
 :::
-Note that event callbacks can also match static file accesses that meet routing rules ([Static File Service](https://goframe.org/en/docs/web/senior-static-server) feature is disabled by default in the `gf` framework, and we can manually enable it using `WebServer` related configuration. See [Configuration](https://goframe.org/en/docs/web/server-config) for details).
 
-For example, if we register a `/*` global match event callback route, static file accesses like `/static/js/index.js` or `/upload/images/thumb.jpg` will also be matched and processed in the registered event callback function.
+Event callbacks also match static file requests conforming to the hook route pattern ([Static File Service](https://goframe.org/en/docs/web/senior-static-server) is disabled by default in `GoFrame` and can be enabled via server configuration; see [Configuration](https://goframe.org/en/docs/web/server-config)).
 
-We can use `Request.IsFileRequest()` in the event callback function to determine whether the request is a static file request. If the business logic does not require static file event callbacks, ignore it in the event callback function to selectively process it.
+For instance, a global `/*` hook will also be triggered for requests like `/static/js/index.js` or `/upload/images/thumb.jpg`.
+
+Use `r.IsFileRequest()` inside the hook callback to check whether the request targets a static file, and return early if your hook logic should skip static assets.
 
 ## Event Callback Examples
 
@@ -112,132 +119,135 @@ We can use `Request.IsFileRequest()` in the event callback function to determine
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
-    "github.com/gogf/gf/v2/os/glog"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/os/glog"
 )
 
 func main() {
-    // Basic event callback usage
-    p := "/:name/info/{uid}"
-    s := g.Server()
-    s.BindHookHandlerByMap(p, map[string]ghttp.HandlerFunc{
-        ghttp.HookBeforeServe:  func(r *ghttp.Request) { glog.Println(ghttp.HookBeforeServe) },
-        ghttp.HookAfterServe:   func(r *ghttp.Request) { glog.Println(ghttp.HookAfterServe) },
-        ghttp.HookBeforeOutput: func(r *ghttp.Request) { glog.Println(ghttp.HookBeforeOutput) },
-        ghttp.HookAfterOutput:  func(r *ghttp.Request) { glog.Println(ghttp.HookAfterOutput) },
-    })
-    s.BindHandler(p, func(r *ghttp.Request) {
-        r.Response.Write("User:", r.Get("name"), ", uid:", r.Get("uid"))
-    })
-    s.SetPort(8199)
-    s.Run()
+	// Basic event callback usage
+	p := "/:name/info/{uid}"
+	s := g.Server()
+	s.BindHookHandlerByMap(p, map[ghttp.HookName]ghttp.HandlerFunc{
+		ghttp.HookBeforeServe:  func(r *ghttp.Request) { glog.Print(r.Context(), ghttp.HookBeforeServe) },
+		ghttp.HookAfterServe:   func(r *ghttp.Request) { glog.Print(r.Context(), ghttp.HookAfterServe) },
+		ghttp.HookBeforeOutput: func(r *ghttp.Request) { glog.Print(r.Context(), ghttp.HookBeforeOutput) },
+		ghttp.HookAfterOutput:  func(r *ghttp.Request) { glog.Print(r.Context(), ghttp.HookAfterOutput) },
+	})
+	s.BindHandler(p, func(r *ghttp.Request) {
+		r.Response.Write("User:", r.Get("name"), ", uid:", r.Get("uid"))
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-When accessing [http://127.0.0.1:8199/john/info/10000](http://127.0.0.1:8199/john/info/10000), the terminal running the WebServer process will print out the corresponding event names according to the execution sequence of the events.
+When visiting [http://127.0.0.1:8199/john/info/10000](http://127.0.0.1:8199/john/info/10000), the terminal running the server prints the four event names in lifecycle order (`HOOK_BEFORE_SERVE` -> `HOOK_AFTER_SERVE` -> `HOOK_BEFORE_OUTPUT` -> `HOOK_AFTER_OUTPUT`).
 
-### Example 2: Registering the Same Event
+### Example 2: Multiple Callbacks on the Same Event
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
-// Priority HOOK
+// First-invoked HOOK
 func beforeServeHook1(r *ghttp.Request) {
-    r.SetParam("name", "GoFrame")
-    r.Response.Writeln("set name")
+	r.SetParam("name", "GoFrame")
+	r.Response.Writeln("set name")
 }
 
-// Subsequent HOOK
+// Second-invoked HOOK
 func beforeServeHook2(r *ghttp.Request) {
-    r.SetParam("site", "https://goframe.org")
-    r.Response.Writeln("set site")
+	r.SetParam("site", "https://goframe.org")
+	r.Response.Writeln("set site")
 }
 
-// Allow registering multiple callback functions for the same route and event, invoked in the order of registration priority.
-// To easily compare priority in the route table, here the HOOK callback functions are separately defined as two functions.
+// Multiple callbacks can be registered on the same route and event; they execute in registration order.
 func main() {
-    s := g.Server()
-    s.BindHandler("/", func(r *ghttp.Request) {
-        r.Response.Writeln(r.Get("name"))
-        r.Response.Writeln(r.Get("site"))
-    })
-    s.BindHookHandler("/", ghttp.HookBeforeServe, beforeServeHook1)
-    s.BindHookHandler("/", ghttp.HookBeforeServe, beforeServeHook2)
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.BindHandler("/", func(r *ghttp.Request) {
+		r.Response.Writeln(r.Get("name"))
+		r.Response.Writeln(r.Get("site"))
+	})
+	s.BindHookHandler("/", ghttp.HookBeforeServe, beforeServeHook1)
+	s.BindHookHandler("/", ghttp.HookBeforeServe, beforeServeHook2)
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-After execution, the terminal outputs routing table information as follows:
+On startup, the terminal dumps the following route table:
 
 ```text
-SERVER | ADDRESS | DOMAIN  | METHOD | P | ROUTE |        HANDLER        |    MIDDLEWARE
-|---------|---------|---------|--------|---|-------|-----------------------|-------------------|
-  default |  :8199  | default | ALL    | 1 | /     | main.main.func1       |
-|---------|---------|---------|--------|---|-------|-----------------------|-------------------|
-  default |  :8199  | default | ALL    | 2 | /     | main.beforeServeHook1 | HOOK_BEFORE_SERVE
-|---------|---------|---------|--------|---|-------|-----------------------|-------------------|
-  default |  :8199  | default | ALL    | 1 | /     | main.beforeServeHook2 | HOOK_BEFORE_SERVE
-|---------|---------|---------|--------|---|-------|-----------------------|-------------------|
+----------|--------|-------|-----------------------|--------------------
+| ADDRESS | METHOD | ROUTE |        HANDLER        |    MIDDLEWARE     |
+----------|--------|-------|-----------------------|--------------------
+| :8199   | ALL    | /     | main.main.func1       |                   |
+----------|--------|-------|-----------------------|--------------------
+| :8199   | ALL    | /     | main.beforeServeHook2 | HOOK_BEFORE_SERVE |
+----------|--------|-------|-----------------------|--------------------
 ```
 
-After manually accessing [http://127.0.0.1:8199/](http://127.0.0.1:8199/), the page output is:
+:::note
+In GoFrame v2, when only the default `Server` and default `Domain` are used, the route dump displays 5 columns (`ADDRESS`, `METHOD`, `ROUTE`, `HANDLER`, `MIDDLEWARE`). Furthermore, `GetRoutes()` deduplicates displayed rows by `Method|Route|Domain|Type`, so multiple hooks on the same route appear as a single row in the startup dump, while **at runtime every registered hook executes in registration order**.
+:::
 
-```
+Visiting [http://127.0.0.1:8199/](http://127.0.0.1:8199/) outputs:
+
+```text
 set name
 set site
 GoFrame
 https://goframe.org
 ```
 
-### Example 3: Changing Business Logic
+### Example 3: Modifying Request Parameters and Output
 
 ```go
 package main
 
 import (
-    "fmt"
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"fmt"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := g.Server()
-    // Multi-event callback example, event 1
-    pattern1 := "/:name/info"
-    s.BindHookHandlerByMap(pattern1, map[string]ghttp.HandlerFunc{
-        ghttp.HookBeforeServe: func(r *ghttp.Request) {
-            r.SetParam("uid", 1000)
-        },
-    })
-    s.BindHandler(pattern1, func(r *ghttp.Request) {
-        r.Response.Write("User:", r.Get("name"), ", uid:", r.Get("uid"))
-    })
+	s := g.Server()
+	// Multi-event callback example, hook 1
+	pattern1 := "/:name/info"
+	s.BindHookHandlerByMap(pattern1, map[ghttp.HookName]ghttp.HandlerFunc{
+		ghttp.HookBeforeServe: func(r *ghttp.Request) {
+			r.SetParam("uid", 1000)
+		},
+	})
+	s.BindHandler(pattern1, func(r *ghttp.Request) {
+		r.Response.Write("User:", r.Get("name"), ", uid:", r.Get("uid"))
+	})
 
-    // Multi-event callback example, event 2
-    pattern2 := "/{object}/list/{page}.java"
-    s.BindHookHandlerByMap(pattern2, map[string]ghttp.HandlerFunc{
-        ghttp.HookBeforeOutput: func(r *ghttp.Request) {
-            r.Response.SetBuffer([]byte(
-                fmt.Sprintf("Changed output content through event, object:%s, page:%s", r.Get("object"), r.GetRouterString("page"))),
-            )
-        },
-    })
-    s.BindHandler(pattern2, func(r *ghttp.Request) {
-        r.Response.Write(r.Router.Uri)
-    })
-    s.SetPort(8199)
-    s.Run()
+	// Multi-event callback example, hook 2
+	pattern2 := "/{object}/list/{page}.java"
+	s.BindHookHandlerByMap(pattern2, map[ghttp.HookName]ghttp.HandlerFunc{
+		ghttp.HookBeforeOutput: func(r *ghttp.Request) {
+			r.Response.SetBuffer([]byte(
+				fmt.Sprintf("Modified output via hook, object:%s, page:%s", r.Get("object"), r.GetRouter("page").String()),
+			))
+		},
+	})
+	s.BindHandler(pattern2, func(r *ghttp.Request) {
+		r.Response.Write(r.Router.Uri)
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-Event 1 sets the GET parameter when accessing the route `/:\name/info`; Event 2 changes the output result when the access path matches the route `/{object}/list/{page}.java`. After execution, access the following URLs to see the effect:
+Hook 1 injects a custom `uid` parameter when accessing `/:name/info`; Hook 2 overwrites the response buffer when the path matches `/{object}/list/{page}.java`. Run the server and visit the following URLs:
 
 - [http://127.0.0.1:8199/user/info](http://127.0.0.1:8199/user/info)
 - [http://127.0.0.1:8199/user/list/1.java](http://127.0.0.1:8199/user/list/1.java)
@@ -249,116 +259,116 @@ Event 1 sets the GET parameter when accessing the route `/:\name/info`; Event 2 
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := g.Server()
-    s.BindHandler("/priority/show", func(r *ghttp.Request) {
-        r.Response.Writeln("priority service")
-    })
+	s := g.Server()
+	s.BindHandler("/priority/show", func(r *ghttp.Request) {
+		r.Response.Writeln("priority service")
+	})
 
-    s.BindHookHandlerByMap("/priority/:name", map[string]ghttp.HandlerFunc{
-        ghttp.HookBeforeServe: func(r *ghttp.Request) {
-            r.Response.Writeln("/priority/:name")
-        },
-    })
-    s.BindHookHandlerByMap("/priority/*any", map[string]ghttp.HandlerFunc{
-        ghttp.HookBeforeServe: func(r *ghttp.Request) {
-            r.Response.Writeln("/priority/*any")
-        },
-    })
-    s.BindHookHandlerByMap("/priority/show", map[string]ghttp.HandlerFunc{
-        ghttp.HookBeforeServe: func(r *ghttp.Request) {
-            r.Response.Writeln("/priority/show")
-        },
-    })
-    s.SetPort(8199)
-    s.Run()
+	s.BindHookHandlerByMap("/priority/:name", map[ghttp.HookName]ghttp.HandlerFunc{
+		ghttp.HookBeforeServe: func(r *ghttp.Request) {
+			r.Response.Writeln("/priority/:name")
+		},
+	})
+	s.BindHookHandlerByMap("/priority/*any", map[ghttp.HookName]ghttp.HandlerFunc{
+		ghttp.HookBeforeServe: func(r *ghttp.Request) {
+			r.Response.Writeln("/priority/*any")
+		},
+	})
+	s.BindHookHandlerByMap("/priority/show", map[ghttp.HookName]ghttp.HandlerFunc{
+		ghttp.HookBeforeServe: func(r *ghttp.Request) {
+			r.Response.Writeln("/priority/show")
+		},
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-In this example, we registered event callbacks for 3 route rules, all of which can match the route registered address `/priority/show`, allowing us to access this address to see the order of route execution.
+Here, three hooks all match `/priority/show`, demonstrating execution order by route pattern specificity.
 
-After execution, when we access [http://127.0.0.1:8199/priority/show](http://127.0.0.1:8199/priority/show), the page outputs the following information:
+Visiting [http://127.0.0.1:8199/priority/show](http://127.0.0.1:8199/priority/show) outputs:
 
-```
+```text
 /priority/show
 /priority/:name
 /priority/*any
 priority service
 ```
 
-### Example 5: Allowing Cross-Origin Requests
+### Example 5: Allowing Cross-Origin Requests via `RouterGroup.Hook`
 
-In the chapters [Middleware - Intro](https://goframe.org/en/docs/web/router-middleware-intro) and [CORS](https://goframe.org/en/docs/web/senior-cors), examples of cross-origin handling have also been introduced. In most cases, we use middleware to achieve cross-origin request handling.
+In [Middleware - Intro](https://goframe.org/en/docs/web/router-middleware-intro) and [CORS](https://goframe.org/en/docs/web/senior-cors), we demonstrated handling CORS with the built-in `ghttp.MiddlewareCORS` middleware (recommended).
 
-Both `HOOK` and middleware can implement cross-origin request handling. Here, we'll use HOOK to achieve simple cross-origin processing. First, let's look at a simple API example:
+`HOOK` can also enable CORS via `RouterGroup.Hook`. Start with a basic endpoint without CORS:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func Order(r *ghttp.Request) {
-    r.Response.Write("GET")
+	r.Response.Write("GET")
 }
 
 func main() {
-    s := g.Server()
-    s.Group("/api.v1", func(group *ghttp.RouterGroup) {
-        group.GET("/order", Order)
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.Group("/api.v1", func(group *ghttp.RouterGroup) {
+		group.GET("/order", Order)
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-The API address is [http://localhost:8199/api.v1/order](http://localhost:8199/api.v1/order), and this API is not allowed for cross-origin. Open a different domain name, such as the Baidu homepage (conveniently using `jQuery` for debugging), and press `F12` to open the developer panel, and execute the following `AJAX` request in `console`:
+The endpoint URL is [http://localhost:8199/api.v1/order](http://localhost:8199/api.v1/order), which rejects cross-origin requests by default. Executing an `AJAX` request from another origin in browser DevTools `Console`:
 
-```
+```javascript
 $.get("http://localhost:8199/api.v1/order", function(result){
     console.log(result)
 });
 ```
 
-The result is:
+Produces a CORS error:
 
 ![](https://goframe.org/markdown/a6db04d4319bfebb80ff75d5d0f64e6a.png)
 
-A cross-origin error is returned. Next, let's modify the test code as follows:
+Now register a `ghttp.HookBeforeServe` callback on the route group using `group.Hook`:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func Order(r *ghttp.Request) {
-    r.Response.Write("GET")
+	r.Response.Write("GET")
 }
 
 func main() {
-    s := g.Server()
-    s.Group("/api.v1", func(group *ghttp.RouterGroup) {
-        group.Hook("/*any", ghttp.HookBeforeServe, func(r *ghttp.Request) {
-            r.Response.CORSDefault()
-        })
-        group.GET("/order", Order)
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.Group("/api.v1", func(group *ghttp.RouterGroup) {
+		group.Hook("/*any", ghttp.HookBeforeServe, func(r *ghttp.Request) {
+			r.Response.CORSDefault()
+		})
+		group.GET("/order", Order)
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-We added a bound event `ghttp.HookBeforeServe` for the route `/api.v1/*any`. This event will be called before all service executions. In this event's callback method, we allow cross-origin requests by calling the `CORSDefault` method with default cross-origin settings. The bound event route rule uses a vague match rule, indicating that all API addresses starting with `/api.v1` allow cross-origin requests.
+This binds `ghttp.HookBeforeServe` to `/api.v1/*any`, calling `r.Response.CORSDefault()` before any handler under `/api.v1` executes.
 
-Return to the Baidu homepage and execute the `AJAX` request again; this time, it is successful:
+Run the `AJAX` request in the browser console again—it succeeds:
 
 ![](https://goframe.org/markdown/60e832386a9f7ae79a1022d33cb58db6.png)

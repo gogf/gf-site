@@ -18,8 +18,8 @@ keywords: ["分库分表", "水平分库", "水平分表", "分片", "sharding",
 
 ## 目录导航
 
-- [ORM分库分表-分表特性](https://goframe.org/docs/core/gdb-sharding-table.md)：GoFrame ORM分表特性提供了简单高效的表分片功能，支持自定义分表规则，轻松应对大数据量场景。
-- [ORM分库分表-分库特性](https://goframe.org/docs/core/gdb-sharding-schema.md)：GoFrame ORM分库特性提供了灵活高效的库分片功能，支持自定义分库规则，轻松实现数据库水平扩展。
+- [ORM分库分表-分表特性](https://goframe.org/docs/core/gdb-sharding-table.md)：GoFrame ORM 分表特性（Table Sharding）提供了简单高效的水平表分片能力，内置基于哈希取模的 DefaultShardingRule，支持通过 ShardingRule 接口实现按时间或业务维度自定义分表，并支持结合…
+- [ORM分库分表-分库特性](https://goframe.org/docs/core/gdb-sharding-schema.md)：GoFrame ORM 分库特性（Schema Sharding）支持在同一数据库配置分组内按分片值动态路由到不同逻辑数据库（Schema），内置基于哈希取模的 DefaultShardingRule，并支持自定义…
 
 ## 延伸阅读
 

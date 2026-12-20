@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "框架设计"
 category: "框架设计 / 工程开发设计"
 published: "2024-10-21"
-updated: "2025-04-01"
-description: "GoFrame框架对微服务-单仓管理模式的支持，详细描述如何在这种模式下进行代码开发和服务协作。讨论了单仓管理的优缺点，以及如何通过划分仓库职责、管理代码可见性、统一镜像仓库等方法优化微服务协作。同时，提供了相关的框架指令，帮助开发者更高效地管理和部署微服务项目。"
-keywords: ["GoFrame", "微服务", "单仓管理", "代码开发", "权限管理", "服务协作", "大仓管理", "代码仓库", "容器化支持", "框架指令"]
+updated: "2026-12-18"
+description: "全面介绍GoFrame框架对微服务单仓管理（mono-repo）模式的支持，涵盖大仓与子服务的gf init脚手架初始化命令、go.work多模块协作、仓库职责划分、代码可见性管理、接口兼容性规范、Docker镜像构建与Kustomize部署，以及内置的Makefile工程开发指令。"
+keywords: ["GoFrame", "GoFrame框架", "微服务", "单仓管理", "大仓管理", "mono-repo", "代码开发", "权限管理", "服务协作", "代码仓库", "容器化支持", "kustomize", "go.work", "gf init", "Makefile"]
 ---
 
 # 微服务大仓管理模式
@@ -22,7 +22,20 @@ keywords: ["GoFrame", "微服务", "单仓管理", "代码开发", "权限管理
 微服务-单仓管理( `mono-repo`)的基本概念以及各自的优缺点： 
 [单体仓库与多仓库都有哪些优势劣势，微服务选择哪种方案比较好？](https://johng.cn/management/monorepo-vs-multirepo)
 
-代码仓库的管理约束并不属于框架职责的一部分， `GoFrame` 框架的脚手架本身也支持两种仓库项目初始化的命令 \- 单仓库( `mono-repo`)、多仓库( `monolith/multi-repo`)，以满足不同团队的需求。具体选择哪种代码仓库管理模式由开发团队根据自身需求、场景、习惯来自行选择。
+代码仓库的管理约束并不属于框架职责的一部分，`GoFrame` 框架的脚手架本身也支持两种仓库项目初始化的命令——单仓库（`mono-repo`）、独立/多仓库（`monolith/multi-repo`），以满足不同团队的需求。具体选择哪种代码仓库管理模式由开发团队根据自身需求、场景、习惯来自行选择。
+
+通过 `gf init` 可以快速初始化大仓及新增子服务（更多参数详见 [项目创建-init](https://goframe.org/docs/cli/init)）：
+
+```bash
+# 1. 初始化微服务大仓项目（使用内置 template-mono 模板）
+gf init my-mono-repo -m
+
+# 2. 进入大仓的 app 目录，按需新增子服务（使用内置 template-mono-app 模板）
+cd my-mono-repo/app
+gf init user-svc -a
+```
+
+大仓默认在仓库根目录维护统一的 `go.mod`（共享依赖版本），通过 `-a` 初始化的子服务会自动计算基于父模块的导入路径（如 `my-mono-repo/app/user-svc`）。如果团队在大仓内需要让部分子服务或公共组件维护各自独立的 `go.mod`，可在仓库根目录配合 Go 原生工作区 `go.work`（例如通过 `go work init` 与 `go work use ./app/svc-a ./app/svc-b`）统一管理多模块本地解析、IDE 跳转与联合构建，无需频繁发布中间版本即可实现跨服务开发调试。
 :::tip
 为简化和清晰微服务-单仓管理( `mono-repo`)的描述，后续我们统一以 **大仓管理** 来指代微服务-单仓管理( `mono-repo`)模式。
 :::
@@ -107,42 +120,70 @@ keywords: ["GoFrame", "微服务", "单仓管理", "代码开发", "权限管理
 
 框架提供了常用的指令来实现 `Kubernetes` 集群的容器化部署，以及一体化编译部署的开发指令。
 
-- `make deploy TAG=xxx`
+- `make deploy _ENV=develop`
 
-部署当前服务到本地 `kubeconfig` 已连接的 `kubernetes` 集群中，其中的 `TAG` 用于指定 `deploy` 目录下的 `overlays` 目录。管理部署 `yaml` 文件使用的是行业内常用的 `kustomize` 工具，具体介绍文档请参考： [https://kubernetes.io/zh-cn/docs/tasks/manage-kubernetes-objects/kustomization/](https://kubernetes.io/zh-cn/docs/tasks/manage-kubernetes-objects/kustomization/)
+部署当前服务到本地 `kubeconfig` 已连接的 `Kubernetes` 集群中。其中 `_ENV` 用于指定 `manifest/deploy/kustomize/overlays/${_ENV}` 下的目标环境子目录（例如 `develop`、`staging`、`production`）。管理部署 `yaml` 文件使用的是行业内常用的 `kustomize` 工具，具体介绍文档请参考：[https://kubernetes.io/zh-cn/docs/tasks/manage-kubernetes-objects/kustomization/](https://kubernetes.io/zh-cn/docs/tasks/manage-kubernetes-objects/kustomization/)
 
 ![](https://goframe.org/markdown/353b86069be6e3cb8834aab4aad32e84.png)
 
-- `make image.push deploy TAG=xxx`
+- `make image.push deploy TAG=xxx _ENV=develop`
 
-该命令是开发调试指令，用于一条指令 编译二进制文件、编译并推送 `Docker` 镜像、部署 `Kubernetes` 应用并重启应用。
+该命令是开发调试指令，用于一条指令完成编译二进制文件、编译并推送 `Docker` 镜像（通过 `TAG` 指定镜像标签）、部署 `Kubernetes` 应用（通过 `_ENV` 指定 `overlays` 环境目录）并重启应用。
+
+:::tip
+请留意脚手架 `hack/hack.mk` 中的变量约定：`TAG` 用于指定 `make image` / `make image.push` 构建的镜像标签，而 `make deploy` 读取的是 `_ENV` 变量来定位 `manifest/deploy/kustomize/overlays/${_ENV}` 目录。
+:::
 
 ### 4、大仓下的框架其他指令
 
-框架针对于项目工程管理提供了丰富的工具指令支持，这些指令往往需要再特定的服务目录下执行，例如 `./app/服务名称`
+框架针对于项目工程管理提供了丰富的工具指令支持，这些指令均内置在 `hack/hack-cli.mk` 与 `hack/hack.mk` 中，往往需要在特定的服务目录下执行（例如 `./app/服务名称`）：
 
-#### 1） `make cli`
+#### 1）`make cli`
 
-用于升级本地的框架 `CLI` 到最新稳定版本。
+用于安装或升级本地的框架 `CLI` 到最新稳定版本。
 
-#### 2） `make up`
+#### 2）`make up`
 
-用于升级本地的框架到最新社区稳定版本。
+执行 `gf up -a`，用于升级本地的框架及 `CLI` 工具到最新社区稳定版本。
 
-更多介绍请参考文档： [框架升级-up](https://goframe.org/docs/cli/up)
+更多介绍请参考文档：[框架升级-up](https://goframe.org/docs/cli/up)
 
-#### 3） `make dao`
+#### 3）`make ctrl`
 
-用于生成 `DAO/Entity/DO` 代码文件。
+执行 `gf gen ctrl`，用于解析 `api` 目录下的接口定义并自动生成 `controller` 控制器骨架、路由接口约束与客户端 `SDK` 代码。
 
-更多介绍请参考文档： [数据规范-gen dao](https://goframe.org/docs/cli/gen-dao)
+更多介绍请参考文档：[接口规范-gen ctrl](https://goframe.org/docs/cli/gen-ctrl)
 
-#### 4） `make enums`
+#### 4）`make dao`
 
-用于解析指定代码目录（默认为 `api` 目录）并自动生成 `enums` 加载代码。
+执行 `gf gen dao`，用于生成 `DAO/DO/Entity` 代码文件。
 
-更多介绍请参考文档： [枚举维护-gen enums](https://goframe.org/docs/cli/gen-enums)
+更多介绍请参考文档：[数据规范-gen dao](https://goframe.org/docs/cli/gen-dao)
 
-#### 5）更多指令
+#### 5）`make service`
 
-更多的指令支持请参考框架官网工具介绍章节： [开发工具](https://goframe.org/docs/cli)
+执行 `gf gen service`，用于解析 `internal/logic` 目录并自动生成 `internal/service` 业务接口层代码。
+
+更多介绍请参考文档：[模块规范-gen service](https://goframe.org/docs/cli/gen-service)
+
+#### 6）`make enums`
+
+执行 `gf gen enums`，用于解析指定代码目录（默认为 `api` 目录）并自动生成 `enums` 枚举加载代码。
+
+更多介绍请参考文档：[枚举维护-gen enums](https://goframe.org/docs/cli/gen-enums)
+
+#### 7）`make pb`
+
+执行 `gf gen pb`，用于解析 `manifest/protobuf` 目录下的 `.proto` 协议文件并编译生成 `Go` / `gRPC` 接口代码到 `api` 目录。
+
+更多介绍请参考文档：[协议编译-gen pb](https://goframe.org/docs/cli/gen-pb)
+
+#### 8）`make pbentity`
+
+执行 `gf gen pbentity`，用于根据数据库表结构自动生成对应的 `protobuf` 实体协议文件。
+
+更多介绍请参考文档：[数据表PB-gen pbentity](https://goframe.org/docs/cli/gen-pbentity)
+
+#### 9）更多指令
+
+更多的指令支持请参考框架官网工具介绍章节：[开发工具](https://goframe.org/docs/cli)

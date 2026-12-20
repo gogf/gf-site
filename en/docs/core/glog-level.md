@@ -7,74 +7,87 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Logging"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Using the log component in the GoFrame framework to manage and set log levels, including specific usage examples of SetLevel, SetLevelStr, and SetLevelPrint methods. We also discuss how to filter and display log content through different log level names for flexible log management."
-keywords: ["GoFrame", "Log Component", "Log Level", "GoFrame Framework", "SetLevel", "SetLevelStr", "SetLevelPrint", "Level Name", "glog", "Log Output"]
+updated: "2026-12-18"
+description: "A comprehensive guide to log level management in the GoFrame glog component, covering all log level constants (including LEVEL_NONE, LEVEL_CRIT, LEVEL_PANI, and LEVEL_FATA) and bitwise level filtering. Documents SetLevel, GetLevel, SetLevelStr, SetLevelPrint, and level prefix methods SetLevelPrefix, SetLevelPrefixes, and GetLevelPrefix with complete examples."
+keywords: ["GoFrame", "GoFrame framework", "logging component", "log level", "glog", "SetLevel", "GetLevel", "SetLevelStr", "SetLevelPrint", "SetLevelPrefix", "SetLevelPrefixes", "GetLevelPrefix", "LEVEL_ALL", "LEVEL_PROD", "LEVEL_NONE", "level prefix"]
 ---
 
 # Logging - Log Level
 
 ## Log Level
 
-Log levels are used to manage the output of logs, allowing us to enable or disable specific log content by setting particular levels. The log level can be set using two methods:
+Log levels control which log entries are emitted, allowing you to enable or disable specific log levels as needed. `Logger` provides the following methods to configure and query log levels:
 
 ```go
 func (l *Logger) SetLevel(level int)
+func (l *Logger) GetLevel() int
 func (l *Logger) SetLevelStr(levelStr string) error
 func (l *Logger) SetLevelPrint(enabled bool)
 ```
 
-### `SetLevel` Method
+Package-level functions (`glog.SetLevel`, `glog.GetLevel`, and `glog.SetLevelStr`) are also available for the default logger.
 
-The `SetLevel` method allows you to set the log level, and the `glog` module supports the following log level constants:
+### `SetLevel` and `GetLevel` Methods
 
-```html
-LEVEL_ALL
-LEVEL_DEV
-LEVEL_PROD
-LEVEL_DEBU
-LEVEL_INFO
-LEVEL_NOTI
-LEVEL_WARN
-LEVEL_ERRO
+Use `SetLevel` to configure the log level bitmask and `GetLevel` to retrieve the current level bitmask. The `glog` package defines the following log level constants:
+
+```go
+const (
+	LEVEL_ALL  = LEVEL_DEBU | LEVEL_INFO | LEVEL_NOTI | LEVEL_WARN | LEVEL_ERRO | LEVEL_CRIT
+	LEVEL_DEV  = LEVEL_ALL
+	LEVEL_PROD = LEVEL_WARN | LEVEL_ERRO | LEVEL_CRIT
+	LEVEL_NONE = 0
+	LEVEL_DEBU = 1 << iota // 16
+	LEVEL_INFO             // 32
+	LEVEL_NOTI             // 64
+	LEVEL_WARN             // 128
+	LEVEL_ERRO             // 256
+	LEVEL_CRIT             // 512
+	LEVEL_PANI             // 1024
+	LEVEL_FATA             // 2048
+)
 ```
 
-You can combine these levels using `bitwise operations`, for example, `LEVEL_ALL` is equivalent to `LEVEL_DEBU | LEVEL_INFO | LEVEL_NOTI | LEVEL_WARN | LEVEL_ERRO | LEVEL_CRIT`. You can also filter out `LEVEL_DEBU/LEVEL_INFO/LEVEL_NOTI` log content with `LEVEL_ALL & ^LEVEL_DEBU & ^LEVEL_INFO & ^LEVEL_NOTI`.
+You can combine these constants using **bitwise operations**. For example, `LEVEL_ALL` is equivalent to `LEVEL_DEBU | LEVEL_INFO | LEVEL_NOTI | LEVEL_WARN | LEVEL_ERRO | LEVEL_CRIT`, and `LEVEL_ALL & ^LEVEL_DEBU & ^LEVEL_INFO & ^LEVEL_NOTI` filters out `LEVEL_DEBU`, `LEVEL_INFO`, and `LEVEL_NOTI` logs. `LEVEL_NONE` (`0`) indicates no level prefix (used internally by `Print` / `Printf`).
+
 :::warning
-There are other levels in the log module, such as `CRIT/PANI/FATA`, but these levels represent very serious errors and cannot be masked by the developer in the log level. For example, during serious errors, `PANI/FATA` error levels will trigger additional system actions: `panic`/`exit`.
+`LEVEL_CRIT`, `LEVEL_PANI`, and `LEVEL_FATA` represent severe errors and cannot be masked via `SetLevel`—`SetLevel` automatically ORs them in (`level | LEVEL_CRIT | LEVEL_PANI | LEVEL_FATA`). Additionally, `PANI` and `FATA` trigger extra system actions after logging: `panic` and `os.Exit(1)` respectively.
 :::
-Example of use:
+
+Example:
 
 ```go
 package main
 
 import (
-    "context"
+	"context"
+	"fmt"
 
-    "github.com/gogf/gf/v2/os/glog"
+	"github.com/gogf/gf/v2/os/glog"
 )
 
 func main() {
-    ctx := context.TODO()
-    l := glog.New()
-    l.Info(ctx, "info1")
-    l.SetLevel(glog.LEVEL_ALL ^ glog.LEVEL_INFO)
-    l.Info(ctx, "info2")
+	ctx := context.TODO()
+	l := glog.New()
+	l.Info(ctx, "info1")
+	l.SetLevel(glog.LEVEL_ALL ^ glog.LEVEL_INFO)
+	l.Info(ctx, "info2")
+	fmt.Println("INFO enabled:", l.GetLevel()&glog.LEVEL_INFO != 0)
 }
-
 ```
 
-After execution, the output result is:
+After execution, the output is:
 
-```html
-2021-12-31 11:16:57.272 [INFO] info1
+```text
+2026-01-05T11:16:57.272+08:00 [INFO] info1
+INFO enabled: false
 ```
 
 ### `SetLevelStr` Method
 
-In most scenarios, you can set the log level using strings with the `SetLevelStr` method. The `level` configuration item in the configuration file is also set using strings. The supported log level strings, which are case-insensitive, are as follows:
+In most scenarios, you can set the log level by string using `SetLevelStr`. The `level` option in configuration files also uses these case-insensitive level strings:
 
-```html
+```go
 "ALL":      LEVEL_DEBU | LEVEL_INFO | LEVEL_NOTI | LEVEL_WARN | LEVEL_ERRO | LEVEL_CRIT,
 "DEV":      LEVEL_DEBU | LEVEL_INFO | LEVEL_NOTI | LEVEL_WARN | LEVEL_ERRO | LEVEL_CRIT,
 "DEVELOP":  LEVEL_DEBU | LEVEL_INFO | LEVEL_NOTI | LEVEL_WARN | LEVEL_ERRO | LEVEL_CRIT,
@@ -93,72 +106,76 @@ In most scenarios, you can set the log level using strings with the `SetLevelStr
 "CRITICAL": LEVEL_CRIT,
 ```
 
-You can see that the log levels set by the level names are filtered according to their severity: `DEBU < INFO < NOTI < WARN < ERRO < CRIT`. It also supports common deployment mode configuration names such as `ALL`, `DEV`, `PROD`.
+As shown above, string-based level settings filter logs by severity: `DEBU < INFO < NOTI < WARN < ERRO < CRIT`, and also support common environment presets such as `ALL`, `DEV`, and `PROD`.
 
-Example of use:
+:::tip
+If your project also bridges Go's standard library `log/slog` via `glog.NewSlogHandler`, refer to [Logging - Slog Integration](https://goframe.org/en/docs/core/glog-slog) for the exact `slog.Level` to `glog` level mapping rules.
+:::
+
+Example:
 
 ```go
 package main
 
 import (
-    "context"
+	"context"
 
-    "github.com/gogf/gf/v2/os/glog"
+	"github.com/gogf/gf/v2/os/glog"
 )
 
 func main() {
-    ctx := context.TODO()
-    l := glog.New()
-    l.Info(ctx, "info1")
-    l.SetLevelStr("notice")
-    l.Info(ctx, "info2")
+	ctx := context.TODO()
+	l := glog.New()
+	l.Info(ctx, "info1")
+	if err := l.SetLevelStr("notice"); err != nil {
+		panic(err)
+	}
+	l.Info(ctx, "info2")
 }
-
 ```
 
-After execution, the output result is:
+After execution, the output is:
 
-```html
-2021-12-31 11:20:15.019 [INFO] info1
+```text
+2026-01-05T11:20:15.019+08:00 [INFO] info1
 ```
 
 ### `SetLevelPrint` Method
 
-This method controls whether the default log output prints the log level indicator. By default, it prints the log level indicator.
+Controls whether the default log output includes the log level tag (enabled by default).
 
-Example of use:
+Example:
 
 ```go
 package main
 
 import (
-    "context"
+	"context"
 
-    "github.com/gogf/gf/v2/os/glog"
+	"github.com/gogf/gf/v2/os/glog"
 )
 
 func main() {
-    ctx := context.TODO()
-    l := glog.New()
-    l.Info(ctx, "info1")
-    l.SetLevelPrint(false)
-    l.Info(ctx, "info2")
+	ctx := context.TODO()
+	l := glog.New()
+	l.Info(ctx, "info1")
+	l.SetLevelPrint(false)
+	l.Info(ctx, "info2")
 }
-
 ```
 
-After execution, the output result is:
+After execution, the output is:
 
-```html
-2023-03-14 10:28:18.598 [INFO] info1
-2023-03-14 10:28:18.631 info1
+```text
+2026-01-05T10:28:18.598+08:00 [INFO] info1
+2026-01-05T10:28:18.631+08:00 info2
 ```
 
 ## Level Name
 
-In logs, you will see content with various log levels printed in front, each with different level names. The default log level names are:
+Logs display a level label before the message body. The default level prefixes are:
 
-```html
+```go
 LEVEL_DEBU: "DEBU",
 LEVEL_INFO: "INFO",
 LEVEL_NOTI: "NOTI",
@@ -169,35 +186,38 @@ LEVEL_PANI: "PANI",
 LEVEL_FATA: "FATA",
 ```
 
-To maintain a unified log format and ensure an elegant layout, the names of log levels use the first four characters of the English words. If you have special requirements to change the log level names, you can set them using the following methods:
+For clean, aligned formatting, the default level names use the first four letters of each English level name. If you need to customize or query level prefixes, use the following methods (package-level `glog.SetLevelPrefix`, `glog.SetLevelPrefixes`, and `glog.GetLevelPrefix` are also provided):
 
 ```go
 func (l *Logger) SetLevelPrefix(level int, prefix string)
 func (l *Logger) SetLevelPrefixes(prefixes map[int]string)
+func (l *Logger) GetLevelPrefix(level int) string
 ```
 
-Example of use:
+Example:
 
 ```go
 package main
 
 import (
-    "context"
+	"context"
+	"fmt"
 
-    "github.com/gogf/gf/v2/os/glog"
+	"github.com/gogf/gf/v2/os/glog"
 )
 
 func main() {
-    ctx := context.TODO()
-    l := glog.New()
-    l.SetLevelPrefix(glog.LEVEL_DEBU, "debug")
-    l.Debug(ctx, "test")
+	ctx := context.TODO()
+	l := glog.New()
+	l.SetLevelPrefix(glog.LEVEL_DEBU, "debug")
+	fmt.Println("DEBU prefix:", l.GetLevelPrefix(glog.LEVEL_DEBU))
+	l.Debug(ctx, "test")
 }
-
 ```
 
 After execution, the console output is:
 
-```html
-2021-12-31 11:21:45.754 [debug] test
+```text
+DEBU prefix: debug
+2026-01-05T11:21:45.754+08:00 [debug] test
 ```

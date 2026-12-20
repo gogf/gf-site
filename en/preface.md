@@ -7,25 +7,14 @@ version: "2.10.x(Latest)"
 section: "Quick Start"
 category: "Quick Start / preface"
 published: "2025-05-06"
-updated: "2025-05-06"
-description: "Friend, you're a bit late, but that's okay. Our story begins now, and we've prepared some guides to help you quickly understand GoFrame."
+updated: "2026-12-18"
+description: "Official onboarding guide and learning roadmap for GoFrame. Covers recommended Go language learning resources, framework comparisons, Hello World quick start, standalone modules, project scaffolding, the AI Vibe Coding ecosystem (GoFrame Skills, gf agents, and llms.txt), and AI-powered Q&A channels including DeepWiki and community support."
+keywords: ["GoFrame", "GoFrame Preface", "Getting Started", "Go Learning Resources", "Quick Start", "Project Scaffold", "AI Vibe Coding", "GoFrame Skills", "gf agents", "llms.txt", "DeepWiki", "Web Service Development", "Microservices", "Database ORM", "Community Cases", "Contribution Guide"]
 ---
 
 # Preface
 
 Friend, you're a bit late, but that's okay. Our story begins now, and we've prepared some guides to help you quickly understand `GoFrame`.
-
-- [First Encounter](#first-encounter)
-  - [Language Basics](#language-basics)
-  - [Technology Selection](#technology-selection)
-- [Getting Started](#getting-started)
-  - [Introduction](#introduction)
-  - [Module Usage](#module-usage)
-  - [Tools](#tools)
-  - [Advanced](#advanced)
-- [Participate in Improvement](#participate-in-improvement)
-  - [Feature Suggestions and Bug Reports](#feature-suggestions-and-bug-reports)
-  - [Joint Development](#joint-development)
 
 ## First Encounter
 
@@ -35,7 +24,7 @@ For `Go` language beginners, we strongly recommend learning the basics of the `G
 
 Here we recommend some learning resources. Before development, you can refer to [Prepare Development Environment](https://goframe.org/en/docs/install-go):
 
-- [Go Official Website](https://go.dev/)([China Mirror](https://golang.google.cn/))
+- [Go Official Website](https://go.dev/) ([China Mirror](https://golang.google.cn/))
   - [A Tour of Go](https://tour.go-zh.org/) — Interactive tutorial, quick to get started
 - Book Recommendations
   - [The Go Programming Language](http://books.studygolang.com/gopl-zh/) — Must-read
@@ -76,6 +65,14 @@ The `Go` language compiles on demand, so modules that are not used will not be c
 
 To improve development efficiency, we've also developed a [scaffold tool](https://goframe.org/en/quick/scaffold) that can help you quickly generate project templates.
 
+### AI-Assisted Development
+
+If you build `GoFrame` projects with `AI` coding assistants such as `Claude Code`, `Cursor`, `Codex`, `GitHub Copilot`, `Gemini CLI`, `Windsurf`, or `Antigravity`, check out our [AI Vibe Coding](https://goframe.org/en/ai/vibe-coding) section:
+
+- **[GoFrame Skills](https://goframe.org/en/ai/goframe-skills)**: Official `goframe-v2` skill set (`npx skills add github.com/gogf/skills`) so your `AI` editor deeply understands `GoFrame` conventions and best practices;
+- **[Local Agent Setup (`gf agents`)](https://goframe.org/en/ai/local-agents)**: Built-in `gf CLI` command that maps your project's canonical `AGENTS.md` and `.agents/` directory to 67 local `AI` coding tools via relative symlinks;
+- **[AI Docs Index & LLMs Support (`llms.txt`)](https://goframe.org/en/ai/llms-txt)**: Machine-readable `/en/llms.txt`, 9 domain-scoped `Topic Bundles`, and per-page `.md` endpoints for `AI` editors and custom `Agent` / `RAG` workflows.
+
 ### Advanced
 
 After getting started, selectively read the following documents based on your development needs:
@@ -85,7 +82,20 @@ After getting started, selectively read the following documents based on your de
 - [Database ORM](https://goframe.org/en/docs/core/gdb)
 - [Feature Examples](https://goframe.org/en/examples/grpc)
 
-At the same time, the community has contributed some [Community Tutorials](https://goframe.org/en/course) for complete projects, and we've collected some [Community Cases](https://goframe.org/showcase).
+At the same time, the community has contributed some [Community Tutorials](https://goframe.org/en/course) for complete projects, and we've collected some [Community Cases](https://goframe.org/en/showcase).
+
+## Getting Help
+
+If you run into questions while using `GoFrame`, you can get help through the following channels:
+
+1. Ask AI
+   1. [DeepWiki](https://deepwiki.com/gogf/gf) (`AI` Q&A and architecture explorer backed by the `GoFrame` source repository)
+   2. [Tencent Yuanqi](https://yuanqi.tencent.com/webim/#/chat/jfHhOV?appid=1961322209885207296)
+   3. [codewiki.google](https://codewiki.google/github.com/gogf/gf)
+   4. Point your local `AI` editor to [en/llms.txt](https://goframe.org/en/llms.txt) or install [GoFrame Skills](https://goframe.org/en/ai/goframe-skills)
+2. Search the documentation using the search bar in the top-right corner, or leave a comment at the bottom of any page.
+3. [Community Discussion](https://goframe.org/en/share/group)
+4. [Browse Source Code](https://github.com/gogf/gf)
 
 ## Participate in Improvement
 

@@ -7,20 +7,20 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Resource Management"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "An example of resource management using the GoFrame framework, demonstrating its application in the static service of a WebServer, configuration management, and template engine. By importing resource files, convenient resource management is achieved without extra code setup."
+updated: "2026-12-18"
+description: "Demonstrates practical usage of the GoFrame framework's resource management component through a complete example integrating static file serving, configuration management, and the template engine in WebServer. Shows how resource files—including config.toml, static asset index.html, and template index.tpl—are organized and packed, and how a simple package import enables automatic loading without extra code configuration."
 keywords: ["GoFrame", "GoFrame Framework", "Resource Management", "WebServer", "Static Service", "Configuration Management", "Template Engine", "Resource Files", "Example", "Programming"]
 ---
 
 # Resource - Examples
 
-Let's look at a usage example, which demonstrates the use of resource management in the static service, configuration management, and template engine of a `WebServer`.
+Let's look at a usage example that demonstrates resource management integrated with `WebServer` static file serving, configuration management, and the template engine.
 
 ### Resource Files
 
-Source code of resource files: [https://github.com/gogf/gf/tree/master/os/gres/testdata/example/files](https://github.com/gogf/gf/tree/master/os/gres/testdata/example/files)
+Resource files source: [https://github.com/gogf/gf/tree/master/os/gres/testdata/example/files](https://github.com/gogf/gf/tree/master/os/gres/testdata/example/files)
 
-Resource file packaging: [https://github.com/gogf/gf/tree/master/os/gres/testdata/example/boot](https://github.com/gogf/gf/tree/master/os/gres/testdata/example/boot)
+Packed resource files: [https://github.com/gogf/gf/tree/master/os/gres/testdata/example/boot](https://github.com/gogf/gf/tree/master/os/gres/testdata/example/boot)
 
 List of resource files:
 
@@ -64,7 +64,7 @@ This file is used for static resource requests.
     Hello ${.name}!
 ```
 
-This file is used for template file parsing and display.
+This file is used for template parsing and rendering.
 
 ### Creating the Application
 
@@ -91,7 +91,7 @@ func main() {
 }
 ```
 
-As you can see, besides an additional package import `_ "github.com/gogf/gf/v2/os/gres/testdata/example/boot"`, the entire code has no other settings. This is the convenience of resource management in the `GoFrame` framework, as resource management does not require any special configuration during the development phase. By packaging the resource files before the application is deployed and adding the resource files via `import`, resource management is achieved.
+As you can see, aside from adding the package import `_ "github.com/gogf/gf/v2/os/gres/testdata/example/boot"`, no other configuration is required in the code. This is what makes resource management in the `GoFrame` framework so convenient: no special setup is needed during development—simply pack the resource files before deploying the application and include them via `import`.
 
 After running, the terminal outputs:
 
@@ -104,9 +104,9 @@ After running, the terminal outputs:
 |---------|---------|---------|--------|-----------|-------------------|------------|
 ```
 
-You can see that the configuration file has been automatically read and applied to the `WebServer`.
+As shown above, the configuration file is automatically loaded and applied to the `WebServer`.
 
-Let's use the `curl` command to test accessing static files and the template engine.
+Let's use the `curl` command to test accessing the static file and the template engine.
 
 ```bash
 $ curl http://127.0.0.1:8888/
@@ -116,4 +116,4 @@ $ curl http://127.0.0.1:8888/template
 Hello GoFrame!
 ```
 
-You can see that the `index.html` static file and the `index.tpl` template file were both accessed successfully.
+As you can see, both the `index.html` static file and the `index.tpl` template file are accessed successfully.

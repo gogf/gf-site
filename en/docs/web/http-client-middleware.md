@@ -7,39 +7,45 @@ version: "2.10.x(Latest)"
 section: "Web Server"
 category: "Web Server / HTTPClient"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "The HTTPClient interceptor/middleware feature in the GoFrame framework can be used for global request interception and parameter validation. Through middleware, developers can insert custom logic in the pre and post phases of requests, modify submitted parameters or returned parameters, implement signature parameter injection, and more, ensuring the security of API parameters."
-keywords: ["GoFrame", "GoFrame Framework", "HTTPClient", "Interceptor", "Middleware", "Client Request", "Parameter Validation", "Signature Generation", "API Security", "Request Interception"]
+updated: "2026-12-18"
+description: "A detailed guide to GoFrame HTTPClient (gclient) interceptors and middleware. Covers the HandlerFunc signature, Use registration and Next chain execution model, pre-middleware request rewriting and post-middleware response inspection/modification with SetBodyContent, plus a complete compilable server-and-client example demonstrating transparent API signature injection."
+keywords: ["GoFrame", "GoFrame Framework", "HTTPClient", "gclient", "Interceptor", "Middleware", "HandlerFunc", "Use", "Next", "SetBodyContent", "Client Request", "Parameter Validation", "Signature Generation", "API Security", "Request Interception"]
 ---
 
 # HTTPClient - Middleware
 
 ## Introduction
 
-`HTTPClient` supports a powerful interceptor/middleware feature, which makes global request interception and injection for the client possible, such as modifying/injecting submitted parameters, modifying/injecting returned parameters, client-based parameter validation, etc. Middleware injection is implemented through the following method:
+`HTTPClient` provides a powerful interceptor/middleware mechanism that makes global request interception and enrichment straightforward—such as modifying or injecting request parameters, rewriting response payloads, adding authentication signatures, client-side validation, or centralized request logging. The middleware handler type and registration method are defined as follows:
 
 ```go
+type HandlerFunc = func(c *Client, r *http.Request) (*Response, error)
+
 func (c *Client) Use(handlers ...HandlerFunc) *Client
 ```
 
-In middleware, execute the next step of the process through the `Next` method, which is defined as follows:
+Inside a middleware handler, call `Next` to proceed to the next middleware or execute the underlying HTTP request:
 
 ```go
 func (c *Client) Next(req *http.Request) (*Response, error)
 ```
 
+:::tip
+Clients created via `g.Client()`, `gclient.New()`, `gclient.NewWithTimeout()`, or `gclient.NewWithHttpClient()` automatically register built-in observability middleware (OpenTelemetry tracing and metrics) and service discovery middleware (see [HTTPClient - Service Discovery & Load Balancing](https://goframe.org/en/docs/web/http-client-discovery)). Custom middlewares added via `Use` are appended after the built-in ones and execute in an onion model (first registered runs its pre-logic first and its post-logic last). Custom-middleware `gclient.Client` instances can also be injected into the client SDK; see [HTTPClient - Client SDK](https://goframe.org/en/docs/web/http-client-sdk).
+:::
+
 ## Types of Middleware
 
-The middleware feature in `HTTPClient` is similar to the middleware feature in `HTTPServer`, and is also divided into pre-middleware and post-middleware.
+Just like `HTTPServer` middleware, `HTTPClient` middleware is categorized into pre-middleware and post-middleware (a single handler can also perform both pre- and post-processing around `c.Next(r)`).
 
 ### Pre-middleware
 
-Processing logic is before the `Next` method, formatted as follows:
+Processing logic runs before `Next`, commonly used to inject headers, rewrite request bodies, or attach request signatures:
 
 ```go
 c := g.Client()
 c.Use(func(c *gclient.Client, r *http.Request) (resp *gclient.Response, err error) {
-    // Custom processing logic
+    // Custom pre-processing logic
     resp, err = c.Next(r)
     return resp, err
 })
@@ -47,27 +53,35 @@ c.Use(func(c *gclient.Client, r *http.Request) (resp *gclient.Response, err erro
 
 ### Post-middleware
 
-Processing logic is after the `Next` method, formatted as follows:
+Processing logic runs after `Next`, commonly used to inspect status codes, log responses, or transform response bodies. If your post-middleware reads the response body, call `resp.SetBodyContent` to write the modified (or original) bytes back to `resp` so downstream callers can still read the body:
 
 ```go
 c := g.Client()
 c.Use(func(c *gclient.Client, r *http.Request) (resp *gclient.Response, err error) {
     resp, err = c.Next(r)
-    // Custom processing logic
+    if err != nil || resp == nil {
+        return resp, err
+    }
+    // Read and optionally modify the response body, then write it back via SetBodyContent
+    bodyBytes := resp.ReadAll()
+    // ... inspect, decrypt, or transform bodyBytes as needed ...
+    resp.SetBodyContent(bodyBytes)
     return resp, err
 })
 ```
 
 ## Usage Example
 
-Let's use a code example to better illustrate usage. This example adds an interceptor to the client, injecting custom additional parameters into the submitted JSON data. These additional parameters implement signature generation for the submitted parameters, essentially achieving a simple API parameter security validation.
+Below is a complete, runnable example demonstrating how to attach a pre-middleware interceptor that inspects outgoing `JSON` payloads and automatically injects `appid`, `nonce`, `timestamp`, and a sorted-parameter `signature` field for API request signing.
 
 ### Server
 
-The server logic is straightforward, it parses the client's submitted `JSON` parameters as a `map` and then constructs a `JSON` string to return to the client.
+The server parses the submitted `JSON` payload into a `map` and returns it as `JSON` to the client.
+
 :::note
-Often, the server also needs to perform signature validation through middleware, but here I've taken a shortcut and directly returned the data submitted by the client. Please understand the documentation maintainer😸.
+In production, the server should also verify the signature in its own middleware. Here we echo back the received parameters directly to keep the focus on the client interceptor.
 :::
+
 ```go
 package main
 
@@ -90,21 +104,21 @@ func main() {
 
 ### Client
 
-The client logic implements basic client parameter submission, interceptor injection, signature-related parameter injection, and signature parameter generation.
+The client registers a pre-middleware via `c.Use`, uses the standard `io` and `encoding/json` packages to read and rewrite the request body with signature fields, and forwards the request with `c.Next(r)`.
 
 ```go
 package main
 
 import (
     "bytes"
+    "encoding/json"
     "fmt"
-    "io/ioutil"
+    "io"
     "net/http"
 
     "github.com/gogf/gf/v2/container/garray"
     "github.com/gogf/gf/v2/crypto/gmd5"
     "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/internal/json"
     "github.com/gogf/gf/v2/net/gclient"
     "github.com/gogf/gf/v2/os/gctx"
     "github.com/gogf/gf/v2/os/gtime"
@@ -120,8 +134,10 @@ const (
 
 // Inject unified API signature parameters
 func injectSignature(jsonContent []byte) []byte {
-    var m map[string]interface{}
-    _ = json.Unmarshal(jsonContent, &m)
+    var m map[string]any
+    if err := json.Unmarshal(jsonContent, &m); err != nil {
+        return jsonContent
+    }
     if len(m) > 0 {
         m["appid"] = appId
         m["nonce"] = guid.S()
@@ -136,7 +152,9 @@ func injectSignature(jsonContent []byte) []byte {
             return true
         })
         m["signature"] = gmd5.MustEncryptString(gmd5.MustEncryptString(sigContent) + appSecret)
-        jsonContent, _ = json.Marshal(m)
+        if encoded, err := json.Marshal(m); err == nil {
+            jsonContent = encoded
+        }
     }
     return jsonContent
 }
@@ -144,12 +162,17 @@ func injectSignature(jsonContent []byte) []byte {
 func main() {
     c := g.Client()
     c.Use(func(c *gclient.Client, r *http.Request) (resp *gclient.Response, err error) {
-        bodyBytes, _ := ioutil.ReadAll(r.Body)
-        if len(bodyBytes) > 0 {
-            // Inject signature-related parameters, modify the original submission parameters of the Request
-            bodyBytes = injectSignature(bodyBytes)
-            r.Body = ioutil.NopCloser(bytes.NewBuffer(bodyBytes))
-            r.ContentLength = int64(len(bodyBytes))
+        if r.Body != nil {
+            bodyBytes, err := io.ReadAll(r.Body)
+            if err != nil {
+                return nil, err
+            }
+            if len(bodyBytes) > 0 {
+                // Inject signature parameters and replace the original request body
+                bodyBytes = injectSignature(bodyBytes)
+                r.Body = io.NopCloser(bytes.NewBuffer(bodyBytes))
+                r.ContentLength = int64(len(bodyBytes))
+            }
         }
         return c.Next(r)
     })
@@ -163,7 +186,7 @@ func main() {
 
 ### Run Test
 
-First, run the server:
+First, start the server:
 
 ```bash
 $ go run server.go
@@ -181,7 +204,6 @@ Then, run the client:
 ```bash
 $ go run client.go
 {"appid":"123","name":"goframe","nonce":"12vd8tx23l6cbfz9k59xehk1002pixfo","signature":"578a90b67bdc63d551d6a18635307ba2","site":"https://goframe.org","timestamp":1621301076}
-$
 ```
 
-You can see that the server received parameters with several additional items, including `appid/nonce/timestamp/signature`, which are often parameters required by the signature verification algorithm.
+As shown above, the server automatically receives the additional `appid`, `nonce`, `timestamp`, and `signature` fields without cluttering the caller's request code.

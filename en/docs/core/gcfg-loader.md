@@ -7,23 +7,24 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Configuration"
 published: "2026-01-27"
-updated: "2026-01-27"
-description: "The Loader configuration loader of the GoFrame framework provides functionality similar to Spring Boot's @ConfigurationProperties, supporting automatic configuration binding, configuration watching, and updates. Uses Go generics to implement type-safe configuration management, supporting custom converters and callback handling, making it a powerful tool for managing application configurations."
-keywords: ["GoFrame", "Configuration Management", "Loader", "Config Loader", "Auto Binding", "Config Watching", "Type Safety", "Generic Config", "Spring Boot", "ConfigurationProperties"]
+updated: "2026-12-18"
+description: "A detailed guide to GoFrame gcfg generic configuration loader Loader[T] introduced in v2.10.0, providing Spring Boot @ConfigurationProperties-like strongly-typed struct binding, automatic hot-reload watching, chainable callbacks, custom converters, and error handling. Covers complete API method signatures, default values with SetReuseTargetStruct, and integration with local files and remote config center adapters."
+keywords: ["GoFrame", "GoFrame framework", "configuration management", "gcfg", "Loader", "config loader", "auto binding", "config watching", "type safety", "generic config", "hot reload", "WatcherAdapter", "SetReuseTargetStruct", "OnChange", "SetConverter", "MustLoadAndWatch", "Spring Boot", "ConfigurationProperties"]
 ---
 
 # Configuration - Loader
 
-`Loader` is a universal configuration manager provided by the `gcfg` component, available starting from version `v2.10.0`. It provides configuration loading, monitoring, updating, and management functionality similar to Spring Boot's `@ConfigurationProperties`.
+`Loader` is a universal configuration manager provided by the `gcfg` component, available starting from version `v2.10.0`. It provides configuration loading, monitoring, updating, and management functionality similar to `Spring Boot`'s `@ConfigurationProperties`.
 
 ## Features
 
-- **Generic Support**: Uses Go generics to provide type-safe configuration binding
-- **Configuration Loading**: Loads data from configuration sources and automatically binds to structs
-- **Configuration Monitoring**: Automatically monitors configuration changes and updates in real-time
+- **Generic Support**: Uses `Go` generics to provide type-safe configuration binding
+- **Configuration Loading**: Loads data from configuration sources and automatically binds it to structs
+- **Configuration Monitoring**: Automatically monitors configuration changes and updates in real time (built on the `WatcherAdapter` interface)
 - **Custom Converters**: Supports custom data conversion functions
 - **Callback Handling**: Supports callback functions for configuration changes
 - **Error Handling**: Provides flexible error handling mechanisms
+- **Method Chaining**: `OnChange`, `SetConverter`, `SetWatchErrorHandler`, and `SetReuseTargetStruct` all return `*Loader[T]` for fluent chaining
 
 ## Basic Usage
 
@@ -33,44 +34,45 @@ keywords: ["GoFrame", "Configuration Management", "Loader", "Config Loader", "Au
 package main
 
 import (
-    "fmt"
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/os/gcfg"
-    "github.com/gogf/gf/v2/os/gctx"
+	"fmt"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gcfg"
+	"github.com/gogf/gf/v2/os/gctx"
 )
 
 type AppConfig struct {
-    Name     string       `json:"name"`
-    Version  string       `json:"version"`
-    Server   ServerConfig `json:"server"`
-    Database DBConfig     `json:"database"`
+	Name     string       `json:"name"`
+	Version  string       `json:"version"`
+	Server   ServerConfig `json:"server"`
+	Database DBConfig     `json:"database"`
 }
 
 type ServerConfig struct {
-    Host string `json:"host"`
-    Port int    `json:"port"`
+	Host string `json:"host"`
+	Port int    `json:"port"`
 }
 
 type DBConfig struct {
-    Host     string `json:"host"`
-    Port     int    `json:"port"`
-    Username string `json:"username"`
-    Password string `json:"password"`
+	Host     string `json:"host"`
+	Port     int    `json:"port"`
+	Username string `json:"username"`
+	Password string `json:"password"`
 }
 
 func main() {
-    ctx := gctx.New()
-    
-    // Create Loader instance using global configuration
-    loader := gcfg.NewLoader[AppConfig](g.Cfg(), "")
-    
-    // Load and watch configuration
-    loader.MustLoadAndWatch(ctx, "app-config-watcher")
-    
-    // Get configuration
-    config := loader.Get()
-    fmt.Printf("Application Name: %s\n", config.Name)
-    fmt.Printf("Server Address: %s:%d\n", config.Server.Host, config.Server.Port)
+	ctx := gctx.New()
+
+	// Create Loader instance using global configuration
+	loader := gcfg.NewLoader[AppConfig](g.Cfg(), "")
+
+	// Load and watch configuration
+	loader.MustLoadAndWatch(ctx, "app-config-watcher")
+
+	// Get configuration
+	config := loader.Get()
+	fmt.Printf("Application Name: %s\n", config.Name)
+	fmt.Printf("Server Address: %s:%d\n", config.Server.Host, config.Server.Port)
 }
 ```
 
@@ -80,42 +82,47 @@ func main() {
 package main
 
 import (
-    "fmt"
-    "github.com/gogf/gf/v2/os/gcfg"
-    "github.com/gogf/gf/v2/os/gctx"
+	"fmt"
+
+	"github.com/gogf/gf/v2/os/gcfg"
+	"github.com/gogf/gf/v2/os/gctx"
 )
 
 type AppConfig struct {
-    Name     string       `json:"name"`
-    Version  string       `json:"version"`
-    Server   ServerConfig `json:"server"`
+	Name    string       `json:"name"`
+	Version string       `json:"version"`
+	Server  ServerConfig `json:"server"`
 }
 
 type ServerConfig struct {
-    Host string `json:"host"`
-    Port int    `json:"port"`
+	Host string `json:"host"`
+	Port int    `json:"port"`
 }
 
 func main() {
-    ctx := gctx.New()
-    
-    // Create independent configuration file adapter
-    adapter, err := gcfg.NewAdapterFile("config.yaml")
-    if err != nil {
-        panic(err)
-    }
-    
-    // Use adapter to create Loader
-    loader := gcfg.NewLoaderWithAdapter[AppConfig](adapter, "")
-    
-    // Load and watch configuration
-    loader.MustLoadAndWatch(ctx, "app-watcher")
-    
-    // Get configuration
-    config := loader.Get()
-    fmt.Printf("Application: %s v%s\n", config.Name, config.Version)
+	ctx := gctx.New()
+
+	// Create independent configuration file adapter
+	adapter, err := gcfg.NewAdapterFile("config.yaml")
+	if err != nil {
+		panic(err)
+	}
+
+	// Use adapter to create Loader
+	loader := gcfg.NewLoaderWithAdapter[AppConfig](adapter, "")
+
+	// Load and watch configuration
+	loader.MustLoadAndWatch(ctx, "app-watcher")
+
+	// Get configuration
+	config := loader.Get()
+	fmt.Printf("Application: %s v%s\n", config.Name, config.Version)
 }
 ```
+
+:::tip Working with Remote Config Centers
+When using an official remote config center adapter (`apollo`, `consul`, `kubecm`, `nacos`, `polaris`), make sure to explicitly set `Watch: true` during adapter initialization; otherwise remote updates will not trigger `Loader` hot reloads. See [Configuration - Config Center Adapters](https://goframe.org/en/docs/core/gcfg-interface-adapter-contrib) for details.
+:::
 
 ## Configuration File Example
 
@@ -138,10 +145,10 @@ database:
 
 ### Monitoring Specific Configuration Keys
 
-If you only want to monitor a specific part of the configuration file, you can specify the `propertyKey` parameter:
+If you only want to monitor a specific section of the configuration file, specify the `propertyKey` parameter:
 
 ```go
-// Only monitor and load server configuration section
+// Only monitor and load the server configuration section
 loader := gcfg.NewLoader[ServerConfig](g.Cfg(), "server")
 loader.MustLoadAndWatch(ctx, "server-watcher")
 
@@ -162,97 +169,101 @@ database:
 
 ### Configuration Change Callback
 
-When the configuration file changes, you can execute custom logic through a callback function:
+When configuration is loaded or updated, you can execute custom logic through a callback function (`OnChange` returns `*Loader[T]` for method chaining):
 
 ```go
-loader := gcfg.NewLoader[AppConfig](g.Cfg(), "")
+loader := gcfg.NewLoader[AppConfig](g.Cfg(), "").
+	OnChange(func(updated AppConfig) error {
+		fmt.Printf("Configuration updated, new application name: %s\n", updated.Name)
 
-// Set configuration change callback
-loader.OnChange(func(updated AppConfig) error {
-    fmt.Printf("Configuration updated, new application name: %s\n", updated.Name)
-    
-    // Additional logic can be executed here, such as:
-    // - Reconnect to database
-    // - Update cache
-    // - Notify other services
-    
-    return nil
-})
+		// Additional logic can be executed here, such as:
+		// - Reconnect to database
+		// - Update cache
+		// - Notify other services
+
+		return nil
+	})
 
 // Load and watch
 loader.MustLoadAndWatch(ctx, "my-watcher")
 ```
 
+:::note Invocation Timing
+`OnChange` is invoked after every successful `Load`, including both the initial `Load` / `MustLoad` / `MustLoadAndWatch` call and subsequent reloads triggered by watchers.
+:::
+
 ### Custom Converter
 
-If you need to perform custom processing on configuration data, you can set a converter:
+If you need to perform custom processing on configuration data, configure a custom converter via `SetConverter` (requires importing `github.com/gogf/gf/v2/util/gconv`):
 
 ```go
-loader := gcfg.NewLoader[AppConfig](g.Cfg(), "")
+loader := gcfg.NewLoader[AppConfig](g.Cfg(), "").
+	SetConverter(func(data any, target *AppConfig) error {
+		// Custom conversion logic
+		// For example: decrypt encrypted configuration items, format special fields, etc.
 
-// Set custom converter
-loader.SetConverter(func(data any, target *AppConfig) error {
-    // Custom conversion logic
-    // For example: decrypt encrypted configuration items, format special fields, etc.
-    
-    // Use default conversion
-    if err := gconv.Scan(data, target); err != nil {
-        return err
-    }
-    
-    // Additional processing
-    if target.Server.Port == 0 {
-        target.Server.Port = 8080 // Set default port
-    }
-    
-    return nil
-})
+		// Use default conversion
+		if err := gconv.Scan(data, target); err != nil {
+			return err
+		}
+
+		// Additional processing
+		if target.Server.Port == 0 {
+			target.Server.Port = 8080 // Set default port
+		}
+
+		return nil
+	})
 
 loader.MustLoadAndWatch(ctx, "custom-converter-watcher")
 ```
 
 ### Error Handling
 
-During monitoring, if configuration loading fails, you can handle it through an error handler:
+During monitoring, if configuration reloading fails, you can handle errors via `SetWatchErrorHandler`:
 
 ```go
-loader := gcfg.NewLoader[AppConfig](g.Cfg(), "")
-
-// Set error handler
-loader.SetWatchErrorHandler(func(ctx context.Context, err error) {
-    g.Log().Errorf(ctx, "Configuration loading failed: %v", err)
-    // Can send alert notifications, etc.
-})
+loader := gcfg.NewLoader[AppConfig](g.Cfg(), "").
+	SetWatchErrorHandler(func(ctx context.Context, err error) {
+		g.Log().Errorf(ctx, "Configuration loading failed: %v", err)
+		// Can send alert notifications, etc.
+	})
 
 loader.MustLoadAndWatch(ctx, "error-handler-watcher")
 ```
 
 ### Using Default Values
 
-You can provide a struct with default values when creating a `Loader`:
+You can pass a struct pre-populated with default values when creating a `Loader`, together with `SetReuseTargetStruct(true)`:
 
 ```go
 // Create configuration struct with default values
 defaultConfig := &AppConfig{
-    Name:    "DefaultApp",
-    Version: "0.0.1",
-    Server: ServerConfig{
-        Host: "0.0.0.0",
-        Port: 8080,
-    },
+	Name:    "DefaultApp",
+	Version: "0.0.1",
+	Server: ServerConfig{
+		Host: "0.0.0.0",
+		Port: 8080,
+	},
 }
 
 // Create Loader with default configuration
-loader := gcfg.NewLoader(g.Cfg(), "", defaultConfig)
+// SetReuseTargetStruct(true): overlays loaded values onto defaultConfig instead of creating a fresh zero-valued struct
+// Note: avoid empty YAML nodes (e.g., "appConfig:\n  server:" with no fields), which can zero out default values
+loader := gcfg.NewLoader(g.Cfg(), "appConfig", defaultConfig).SetReuseTargetStruct(true)
 loader.MustLoad(ctx)
 
-// If some fields are missing in the configuration file, default values will be used
+// Fields omitted from the configuration file retain their default values
 config := loader.Get()
 ```
 
+:::note About `SetReuseTargetStruct` Default Value
+Ever since `Loader` was introduced in `v2.10.0`, `SetReuseTargetStruct` has defaulted to `false` (to prevent data races with previously returned pointers from `GetPointer()`, each `Load` allocates a fresh zero-valued struct and replaces the internal pointer). Therefore, when passing a `targetStruct` containing default values, you must explicitly call `SetReuseTargetStruct(true)` for the defaults to take effect. When struct reuse is enabled, prefer reading snapshots via `Get()` rather than holding pointers from `GetPointer()` across concurrent reloads.
+:::
+
 ## API Reference
 
-### NewLoader
+### `NewLoader`
 
 Creates a new `Loader` instance.
 
@@ -263,9 +274,9 @@ func NewLoader[T any](config *Config, propertyKey string, targetStruct ...*T) *L
 **Parameters:**
 - `config`: Configuration instance
 - `propertyKey`: Configuration key to monitor (use `""` or `"."` to monitor all configurations)
-- `targetStruct`: Optional target struct pointer (for setting default values)
+- `targetStruct`: Optional target struct pointer (for setting default values; use together with `SetReuseTargetStruct(true)`)
 
-### NewLoaderWithAdapter
+### `NewLoaderWithAdapter`
 
 Creates a `Loader` instance using an adapter.
 
@@ -273,15 +284,15 @@ Creates a `Loader` instance using an adapter.
 func NewLoaderWithAdapter[T any](adapter Adapter, propertyKey string, targetStruct ...*T) *Loader[T]
 ```
 
-### Load
+### `Load`
 
-Loads data from the configuration source and binds it to a struct.
+Loads data from the configuration source and binds it to the struct.
 
 ```go
 func (l *Loader[T]) Load(ctx context.Context) error
 ```
 
-### MustLoad
+### `MustLoad`
 
 Similar to `Load`, but panics on error.
 
@@ -289,15 +300,15 @@ Similar to `Load`, but panics on error.
 func (l *Loader[T]) MustLoad(ctx context.Context)
 ```
 
-### Watch
+### `Watch`
 
-Starts monitoring configuration changes and automatically updates the struct.
+Starts monitoring configuration changes and automatically updates the struct. Requires the underlying adapter to implement `WatcherAdapter` and `name` to be non-empty.
 
 ```go
 func (l *Loader[T]) Watch(ctx context.Context, name string) error
 ```
 
-### MustWatch
+### `MustWatch`
 
 Similar to `Watch`, but panics on error.
 
@@ -305,7 +316,7 @@ Similar to `Watch`, but panics on error.
 func (l *Loader[T]) MustWatch(ctx context.Context, name string)
 ```
 
-### MustLoadAndWatch
+### `MustLoadAndWatch`
 
 Convenience method that executes both `MustLoad` and `MustWatch`.
 
@@ -313,65 +324,65 @@ Convenience method that executes both `MustLoad` and `MustWatch`.
 func (l *Loader[T]) MustLoadAndWatch(ctx context.Context, name string)
 ```
 
-### Get
+### `Get`
 
-Returns the current configuration struct (value copy).
+Returns the current configuration struct (concurrency-safe value copy).
 
 ```go
 func (l *Loader[T]) Get() T
 ```
 
-### GetPointer
+### `GetPointer`
 
-Returns a pointer to the current configuration struct.
+Returns a pointer to the current configuration struct (safe for read-only access; do not mutate the pointed struct).
 
 ```go
 func (l *Loader[T]) GetPointer() *T
 ```
 
-### OnChange
+### `OnChange`
 
-Sets a callback function for configuration changes.
-
-```go
-func (l *Loader[T]) OnChange(fn func(updated T) error)
-```
-
-### SetConverter
-
-Sets a custom conversion function.
+Sets a callback function invoked on configuration loads and changes. Returns `*Loader[T]` for method chaining.
 
 ```go
-func (l *Loader[T]) SetConverter(converter func(data any, target *T) error)
+func (l *Loader[T]) OnChange(fn func(updated T) error) *Loader[T]
 ```
 
-### SetWatchErrorHandler
+### `SetConverter`
 
-Sets an error handler for the monitoring process.
+Sets a custom conversion function. Returns `*Loader[T]` for method chaining.
 
 ```go
-func (l *Loader[T]) SetWatchErrorHandler(errorFunc func(ctx context.Context, err error))
+func (l *Loader[T]) SetConverter(converter func(data any, target *T) error) *Loader[T]
 ```
 
-### SetReuseTargetStruct
+### `SetWatchErrorHandler`
 
-Sets whether to reuse the target struct (default is true).
+Sets an error handler for failed reloads during watching. Returns `*Loader[T]` for method chaining.
 
 ```go
-func (l *Loader[T]) SetReuseTargetStruct(reuse bool)
+func (l *Loader[T]) SetWatchErrorHandler(errorFunc func(ctx context.Context, err error)) *Loader[T]
 ```
 
-### StopWatch
+### `SetReuseTargetStruct`
 
-Stops monitoring configuration changes.
+Sets whether to reuse the same target struct across reloads (defaults to `false`, creating a fresh struct each load to avoid data races). Returns `*Loader[T]` for method chaining.
+
+```go
+func (l *Loader[T]) SetReuseTargetStruct(reuse bool) *Loader[T]
+```
+
+### `StopWatch`
+
+Stops monitoring configuration changes and removes the registered watcher.
 
 ```go
 func (l *Loader[T]) StopWatch(ctx context.Context) (bool, error)
 ```
 
-### IsWatching
+### `IsWatching`
 
-Returns whether configuration changes are being monitored.
+Returns whether configuration changes are currently being monitored.
 
 ```go
 func (l *Loader[T]) IsWatching() bool
@@ -385,85 +396,80 @@ Here is a complete application example demonstrating how to use `Loader` to mana
 package main
 
 import (
-    "context"
-    "fmt"
-    "time"
-    
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/os/gcfg"
-    "github.com/gogf/gf/v2/os/gctx"
+	"context"
+	"fmt"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gcfg"
+	"github.com/gogf/gf/v2/os/gctx"
 )
 
 // AppConfig application configuration
 type AppConfig struct {
-    App      AppInfo      `json:"app"`
-    Server   ServerConfig `json:"server"`
-    Database DBConfig     `json:"database"`
-    Redis    RedisConfig  `json:"redis"`
+	App      AppInfo      `json:"app"`
+	Server   ServerConfig `json:"server"`
+	Database DBConfig     `json:"database"`
+	Redis    RedisConfig  `json:"redis"`
 }
 
 type AppInfo struct {
-    Name    string `json:"name"`
-    Version string `json:"version"`
-    Debug   bool   `json:"debug"`
+	Name    string `json:"name"`
+	Version string `json:"version"`
+	Debug   bool   `json:"debug"`
 }
 
 type ServerConfig struct {
-    Host string `json:"host"`
-    Port int    `json:"port"`
+	Host string `json:"host"`
+	Port int    `json:"port"`
 }
 
 type DBConfig struct {
-    Host     string `json:"host"`
-    Port     int    `json:"port"`
-    Database string `json:"database"`
-    Username string `json:"username"`
-    Password string `json:"password"`
+	Host     string `json:"host"`
+	Port     int    `json:"port"`
+	Database string `json:"database"`
+	Username string `json:"username"`
+	Password string `json:"password"`
 }
 
 type RedisConfig struct {
-    Host     string `json:"host"`
-    Port     int    `json:"port"`
-    Database int    `json:"database"`
+	Host     string `json:"host"`
+	Port     int    `json:"port"`
+	Database int    `json:"database"`
 }
 
 func main() {
-    ctx := gctx.New()
-    
-    // Create Loader
-    loader := gcfg.NewLoader[AppConfig](g.Cfg(), "")
-    
-    // Set configuration change callback
-    loader.OnChange(func(updated AppConfig) error {
-        g.Log().Infof(ctx, "Configuration updated: %s v%s", updated.App.Name, updated.App.Version)
-        return nil
-    })
-    
-    // Set error handler
-    loader.SetWatchErrorHandler(func(ctx context.Context, err error) {
-        g.Log().Errorf(ctx, "Configuration loading failed: %v", err)
-    })
-    
-    // Load and watch configuration
-    loader.MustLoadAndWatch(ctx, "app-config")
-    
-    // Get and use configuration
-    config := loader.Get()
-    
-    fmt.Printf("Application Info:\n")
-    fmt.Printf("  Name: %s\n", config.App.Name)
-    fmt.Printf("  Version: %s\n", config.App.Version)
-    fmt.Printf("  Debug Mode: %v\n", config.App.Debug)
-    
-    fmt.Printf("\nServer Configuration:\n")
-    fmt.Printf("  Address: %s:%d\n", config.Server.Host, config.Server.Port)
-    
-    fmt.Printf("\nDatabase Configuration:\n")
-    fmt.Printf("  Address: %s:%d\n", config.Database.Host, config.Database.Port)
-    fmt.Printf("  Database: %s\n", config.Database.Database)
-    
-    // Keep program running to monitor configuration changes
-    select {}
+	ctx := gctx.New()
+
+	// Create Loader with chained callback and error handler
+	loader := gcfg.NewLoader[AppConfig](g.Cfg(), "").
+		OnChange(func(updated AppConfig) error {
+			g.Log().Infof(ctx, "Configuration updated: %s v%s", updated.App.Name, updated.App.Version)
+			return nil
+		}).
+		SetWatchErrorHandler(func(ctx context.Context, err error) {
+			g.Log().Errorf(ctx, "Configuration loading failed: %v", err)
+		})
+
+	// Load and watch configuration
+	loader.MustLoadAndWatch(ctx, "app-config")
+
+	// Get and use configuration
+	config := loader.Get()
+
+	fmt.Printf("Application Info:\n")
+	fmt.Printf("  Name: %s\n", config.App.Name)
+	fmt.Printf("  Version: %s\n", config.App.Version)
+	fmt.Printf("  Debug Mode: %v\n", config.App.Debug)
+
+	fmt.Printf("\nServer Configuration:\n")
+	fmt.Printf("  Address: %s:%d\n", config.Server.Host, config.Server.Port)
+
+	fmt.Printf("\nDatabase Configuration:\n")
+	fmt.Printf("  Address: %s:%d\n", config.Database.Host, config.Database.Port)
+	fmt.Printf("  Database: %s\n", config.Database.Database)
+
+	// Keep program running to monitor configuration changes
+	select {}
 }
 ```
 
@@ -495,13 +501,15 @@ redis:
 ## Usage Recommendations
 
 1. **Type Safety**: Using `Loader` provides compile-time type checking, avoiding runtime type conversion errors.
-
 2. **Configuration Monitoring**: Using configuration monitoring in production environments enables hot configuration updates without restarting the application.
-
 3. **Error Handling**: Always set an error handler to ensure timely detection and handling of configuration loading failures.
+4. **Configuration Separation**: For complex applications, it is recommended to separate configuration for different modules under different keys and load them independently with `propertyKey`.
+5. **Default Values**: When providing default values for critical configuration items, explicitly call `SetReuseTargetStruct(true)` and prefer reading snapshots via `Get()`.
+6. **Callback Functions**: Execute necessary resource update operations in configuration change callbacks, such as rebuilding connection pools or clearing caches.
 
-4. **Configuration Separation**: For complex applications, it's recommended to separate configuration for different modules under different keys, using the `propertyKey` parameter to load separately.
+## Related Documentation
 
-5. **Default Values**: Set reasonable default values for critical configuration items to improve application robustness.
-
-6. **Callback Functions**: Execute necessary resource update operations in configuration change callbacks, such as rebuilding connection pools, clearing caches, etc.
+- [Configuration - Watcher Callback](https://goframe.org/en/docs/core/gcfg-watcher)
+- [Configuration - File](https://goframe.org/en/docs/core/gcfg-file)
+- [Configuration - Interface](https://goframe.org/en/docs/core/gcfg-interface)
+- [Configuration - Config Center Adapters](https://goframe.org/en/docs/core/gcfg-interface-adapter-contrib)

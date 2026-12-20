@@ -7,24 +7,29 @@ version: "2.10.x(Latest)"
 section: "核心组件"
 category: "核心组件 / 资源管理"
 published: "2024-10-21"
-updated: "2026-02-11"
-description: "详细介绍如何使用`GoFrame`框架的`gf`命令行工具进行资源文件打包。通过`gf pack`命令可将项目的`config`、`public`、`template`等目录打包成`Go`文件，生成的文件会通过`gres.Add`方法将压缩后的`BASE64`字符串资源添加到默认资源管理器。详细讲解在`boot`包中引入`packed`资源包的正确顺序，以及在`main`包中引入`boot`包的方式。提供了`gres.Dump()`方法来打印资源文件列表以便验证打包结果。"
-keywords: ["GoFrame", "GoFrame框架", "gf命令行工具", "资源打包", "gres模块", "Go文件生成", "项目目录结构", "资源管理", "命令行工具", "Goland IDE"]
+updated: "2026-12-18"
+description: "详细介绍如何使用 GoFrame 框架的 gf 命令行工具进行资源文件打包。通过 gf pack 命令可将项目的配置、静态文件、模板等目录打包到 GoFrame v2 标准工程的 internal/packed 目录中生成 Go 源码文件，生成文件在 init 函数中通过 gres.Add 将压缩后的 BASE64 字符串加载到默认资源管理器。同时说明如何在 main.go 顶部优先引入 internal/packed 包，以及使用 gres.Dump 打印资源文件列表进行验证。"
+keywords: ["GoFrame", "GoFrame框架", "gf命令行工具", "gf pack", "资源打包", "gres模块", "Go文件生成", "internal/packed", "项目目录结构", "资源管理", "命令行工具", "gres.Add", "gres.Dump", "keepPath", "GoLand"]
 ---
 
 # 资源管理-工具打包
 
-我们可以通过`gf`命令行工具的`pack`命令实现对任意文件/目录的打包，关于`gf`命令行工具的安装和使用具体请查看[资源打包-pack](https://goframe.org/docs/cli/pack)章节。由于通过命令行工具进行打包比较简便，因此也是推荐的打包方式。
+我们可以通过 `gf` 命令行工具的 `pack` 命令实现对任意文件/目录的打包，关于 `gf` 命令行工具的安装和详细参数请查看 [资源打包-pack](https://goframe.org/docs/cli/pack) 章节。由于通过命令行工具进行打包非常简便，因此也是推荐的打包方式。
 
-## `gf pack`生成`Go`文件
+## `gf pack` 生成 `Go` 文件
 
-比较推荐的方式是将`Go`文件直接生成到`boot`启动目录，并设置生成`Go`文件的包名为`boot`，这样该资源文件将会被自动引入到项目中。我们将项目的`config`、`public`、`template`三个目录的文件打包到`Go`文件，打包命令为：
+在 `GoFrame v2` 标准工程目录结构中，推荐将打包生成的 `Go` 文件统一存放到 `internal/packed` 目录，并设置包名为 `packed`。例如，将项目的 `manifest/config`、`resource/public`、`resource/template` 目录打包到 `internal/packed/data.go` 文件中，打包命令为：
 
+```bash
+gf pack manifest/config,resource/public,resource/template internal/packed/data.go -n packed --keepPath
 ```
-gf pack config,public,template packed/data.go -n packed
-```
 
-生成的`Go`文件内容类似于：
+:::tip
+1. 当目标文件路径扩展名为 `.go` 时，即使省略 `-n` 参数，`gf pack` 也会自动使用目标文件所在父目录名（即 `packed`）作为 `package` 名称。
+2. 附加 `--keepPath`（或 `-k`）选项会保留源目录的相对路径层级（如 `manifest/config/config.yaml`、`resource/public/...`）；如不加该选项，则以源目录最后一级名称作为根路径（如 `config/...`、`public/...`、`template/...`）。
+:::
+
+生成的 `Go` 文件内容类似于：
 
 ```go
 package packed
@@ -33,73 +38,56 @@ import "github.com/gogf/gf/v2/os/gres"
 
 func init() {
     if err := gres.Add("H4sIAAAAAAAC/5y8c5Bl0Zbuu9O2bVaq0rZZ6Urbtm3bNnfatipto9"); err != nil {
-        panic(err)
+        panic("add binary content to resource manager failed: " + err.Error())
     }
 }
 ```
 
-可以看到，生成的`Go`文件中通过`gres.Add`方法将资源文件的二进制内容添加到默认的资源管理器中，该方法的参数是压缩过后的`BASE64`字符串，将会在程序启动的时候做解压并在内存中生成一个文件树对象，便于在运行时快速操作文件。
+可以看到，生成的 `Go` 文件在 `init()` 函数中通过 `gres.Add` 方法将资源文件的二进制内容添加到默认的资源管理器中。该方法的参数是经过压缩编码的 `BASE64` 字符串，将会在程序启动时自动解压并在内存中构建文件树对象，便于在运行时高效访问文件。
 
-## 使用打包的`Go`文件
+## 使用打包的 `Go` 文件
 
-### 在`boot`包中优先引入`packed`资源包
-
-在项目的`boot`程序启动设置包中自动引入`packed`资源包，并且应当作为第一个引入的包，以便于其他引入的包在初始化时（`init`方法中）便能使用到资源内容，例如像这样（`module`名称为`my-app`）：
+在 `GoFrame v2` 标准工程中（例如通过 `gf init` 创建的项目），统一使用 `internal/packed` 目录存放打包资源文件，并在入口文件 `main.go` 中将其作为**第一个引入的包**（假设 `go.mod` 中的 `module` 名称为 `my-app`）：
 
 ```go
-import (
-    _ "my-app/packed"
+package main
 
-    // 其他包
+import (
+    _ "my-app/internal/packed"
+
+    "github.com/gogf/gf/v2/os/gctx"
+
+    "my-app/internal/cmd"
 )
+
+func main() {
+    cmd.Main.Run(gctx.GetInitCtx())
+}
 ```
 
-这里建议引入`packed`包和其他包之间加入一个空行以作区分，特别是`Goland` IDE的`import`插件不会将引入包进行自动排序。
+将 `_ "my-app/internal/packed"` 置于 `import` 列表首位，可以确保在后续其他包执行 `init()` 初始化逻辑之前，打包资源已经加载到 `gres` 默认资源管理器中。建议在 `_ "my-app/internal/packed"` 与其他 `import` 之间保留一个空行，避免 `GoLand` 等 IDE 的自动排序功能将其移动顺序。
 
-### 在`main`包中优先引入`boot`包
+引入后，便可在项目的任何位置使用 `gres` 模块访问打包的资源文件（`WebServer`、配置管理、模板引擎及国际化等核心组件也会自动对接 `gres`）。
 
-由于项目的`main`入口程序文件会引入`boot`包，并且应当作为第一个引入的包：
-
-```go
-import (
-    _ "my-app/boot"
-
-    // 其他包
-)
-```
-
-这里建议引入`boot`包和其他包之间加入一个空行以作区分，特别是`Goland` IDE的`import`插件不会将引入包进行自动排序。
-
-随后可以在项目的任何地方使用`gres`模块来访问打包的资源文件。
-
-> 如果使用`GoFrame`推荐的项目目录结构（新建项目），在目录结构中会存在`boot`目录（对应包名也是`boot`），用于程序启动设置。因此如果将`Go`文件生成到`boot`目录下，那么将会被自动编译进可执行文件中。
+:::note
+如果使用 `GoFrame v2` 推荐的标准工程目录结构，项目中默认已包含 `internal/packed` 目录（内含占位 `packed.go` 文件），且 `main.go` 顶部默认已引入 `_ "my-app/internal/packed"`。在使用 `gf build` 并配置 `packSrc` 时，工具也会自动将资源临时打包至 `internal/packed/build_pack_data.go`，编译完成后自动删除，详见 [资源管理-最佳实践](https://goframe.org/docs/core/gres-practice)。
+:::
 
 ## 打印资源管理文件列表
 
-可以通过`gres.Dump()`方法打印出当前资源管理器中所有的文件列表，输出内容类似于：
+可以通过 `gres.Dump()` 方法打印出当前默认资源管理器中所有的文件列表，输出内容类似于：
 
-```
-2019-09-15T13:36:28+00:00   0.00B config
-2019-07-27T07:26:12+00:00   1.34K config/config.toml
-2019-09-15T13:36:28+00:00   0.00B public
-2019-06-25T17:03:56+00:00   0.00B public/resource
-2018-12-04T12:50:16+00:00   0.00B public/resource/css
-2018-12-17T12:54:26+00:00   0.00B public/resource/css/document
-2018-12-17T12:54:26+00:00   4.20K public/resource/css/document/style.css
-2018-08-24T01:46:58+00:00  32.00B public/resource/css/index.css
-2019-05-23T03:51:24+00:00   0.00B public/resource/image
-2018-08-20T05:02:08+00:00  24.01K public/resource/image/cover.png
-2019-05-23T03:51:24+00:00   4.19K public/resource/image/favicon.ico
-2018-08-23T01:44:50+00:00   4.19K public/resource/image/gf.ico
-2018-12-04T13:04:34+00:00   0.00B public/resource/js
-2019-06-27T11:06:12+00:00   0.00B public/resource/js/document
-2019-06-27T11:06:12+00:00  11.67K public/resource/js/document/index.js
-2019-09-15T13:36:28+00:00   0.00B template
-2019-02-02T09:08:56+00:00   0.00B template/document
-2018-12-04T12:49:08+00:00   0.00B template/document/include
-2018-12-04T12:49:08+00:00 329.00B template/document/include/404.html
-2019-03-06T01:52:56+00:00   3.42K template/document/index.html
-...
+```text
+2025-01-15T13:36:28+00:00   0.00B manifest/config
+2025-01-15T07:26:12+00:00   1.34K manifest/config/config.yaml
+2025-01-15T13:36:28+00:00   0.00B resource/public
+2025-01-15T12:50:16+00:00   0.00B resource/public/css
+2025-01-15T12:54:26+00:00   4.20K resource/public/css/style.css
+2025-01-15T03:51:24+00:00   0.00B resource/public/image
+2025-01-15T05:02:08+00:00  24.01K resource/public/image/logo.png
+2025-01-15T13:36:28+00:00   0.00B resource/template
+2025-01-15T01:52:56+00:00   3.42K resource/template/index.html
+TOTAL FILES: 9
 ```
 
-需要注意的是，在使用资源管理器中的资源文件时，需要严格按照其路径进行检索获取。
+需要注意的是，在使用资源管理器中的资源文件时，需要严格按照 `gres.Dump()` 打印出的内部路径（统一以 `/` 作为路径分隔符）进行检索获取。

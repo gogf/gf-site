@@ -7,27 +7,101 @@ version: "2.10.x(Latest)"
 section: "微服务开发"
 category: "微服务开发"
 published: "2024-10-21"
-updated: "2026-02-11"
-description: "深入讲解GoFrame框架中客户端负载均衡组件gsel的使用方法和策略配置。详细介绍框架内置的四种负载均衡策略：LeastConnection（最小连接数）、Random（随机访问）、RoundRobin（轮询访问）和Weight（权重访问），阐述各策略的适用场景和特点。通过HTTP和gRPC两种协议的完整代码示例，演示如何在客户端配置和使用负载均衡策略，包括全局策略设置和请求级别策略选择。展示负载均衡在多服务端实例场景下的实际运行效果和请求分发机制，帮助开发者实现高可用、高性能的微服务架构。"
-keywords: ["负载均衡", "GoFrame", "gsel组件", "LeastConnection", "Random", "RoundRobin", "Weight", "HTTP服务", "gRPC服务", "自定义策略", "客户端负载均衡"]
+updated: "2026-12-18"
+description: "深入讲解 GoFrame 框架中客户端负载均衡组件 gsel 的使用方法与策略配置。完整对照四大内置策略（默认 RoundRobin 轮询、Random 随机、LeastConnection 最小连接数、Weight 权重）对应的 net/gsel 构建器函数与 grpcx.Balancer 选项。详细介绍 HTTP 客户端全局策略 gsel.SetBuilder 与实例级策略 client.SetBuilder 的配置方式，演示如何通过服务元数据 gsvc.MDWeight 为节点设置权重，并提供 HTTP 与 gRPC 多实例实战示例，帮助开发者构建高可用微服务架构。"
+keywords: ["GoFrame", "GoFrame框架", "负载均衡", "gsel组件", "RoundRobin", "Random", "LeastConnection", "Weight", "gsvc.MDWeight", "SetBuilder", "grpcx.Balancer", "HTTP服务", "gRPC服务", "自定义策略", "客户端负载均衡", "微服务架构"]
 ---
 
 # 服务负载均衡
 
 ## 基本介绍
 
-负载均衡组件应用于客户端，用于将请求合理分配到多个服务实例上。 `GoFrame` 框架提供了解耦化设计、灵活性高、扩展性强的负载均衡组件，由 `gsel` 组件负责管理。该组件定义了负载均衡的标准接口，并提供了多种内置的负载均衡策略实现。开发者也可以根据接口定义实现自定义的负载均衡策略。
+负载均衡组件应用于客户端，用于将请求合理分配到多个服务实例上。`GoFrame` 框架提供了解耦化设计、灵活性高、扩展性强的客户端负载均衡组件，由 `gsel` 组件负责管理。该组件定义了负载均衡的标准接口（`gsel.Builder`、`gsel.Selector`），内置多种常用策略实现，并与 [服务注册发现](https://goframe.org/docs/micro-service/registry-discovery)（`gsvc`）无缝协作。开发者也可以根据接口定义实现自定义负载均衡策略。
 
 ## 策略列表
 
-`gsel` 组件提供了多种常用的负载均衡策略，开发者可以根据实际场景选择使用：
+`gsel` 组件内置了 4 种常用负载均衡策略，默认全局策略为 `RoundRobin`（`gsel.NewBuilderRoundRobin()`）：
 
-| 策略名称 | 策略描述 |
-| --- | --- |
-| `LeastConnection` | 最小连接数策略，选择当前连接数最少的服务实例。 |
-| `Random` | 随机访问策略，从可用服务列表中随机选择一个实例。 |
-| `RoundRobin` | 轮询访问策略，按顺序循环选择服务实例。 |
-| `Weight` | 权重访问策略，根据服务权重分配请求。服务注册时需要设置 `Weight` 参数。 |
+| 策略名称 | `net/gsel` 构建器（`HTTP` / 全局） | `grpcx.Balancer` 选项（`gRPC`） | 策略名（`Name()`） | 策略描述 |
+| --- | --- | --- | --- | --- |
+| `RoundRobin`（默认） | `gsel.NewBuilderRoundRobin()` | `grpcx.Balancer.WithRoundRobin()` | `BalancerRoundRobin` | 轮询访问策略，按顺序循环选择服务实例。 |
+| `Random` | `gsel.NewBuilderRandom()` | `grpcx.Balancer.WithRandom()` | `BalancerRandom` | 随机访问策略，从可用服务列表中随机选择一个实例。 |
+| `LeastConnection` | `gsel.NewBuilderLeastConnection()` | `grpcx.Balancer.WithLeastConnection()` | `BalancerLeastConnection` | 最小连接数策略，选择当前活跃连接数最少的服务实例。 |
+| `Weight` | `gsel.NewBuilderWeight()` | `grpcx.Balancer.WithWeight()` | `BalancerWeight` | 权重访问策略，按服务元数据 `gsvc.MDWeight`（`"weight"`）的整数权重比例分配请求。 |
+
+:::tip 自定义负载均衡策略
+如需实现自定义策略，可实现 `gsel.Builder` 与 `gsel.Selector` 接口：
+- **HTTP 客户端**：通过 `gsel.SetBuilder(myBuilder)`（全局）或 `client.SetBuilder(myBuilder)`（实例级）启用；
+- **gRPC 客户端**：先调用 `grpcx.Balancer.Register(myBuilder)` 注册，再在建连时传入 `grpcx.Balancer.WithName(myBuilder.Name())`。
+:::
+
+## 权重策略配置（`Weight`）
+
+当客户端使用 `Weight` 权重策略（`gsel.NewBuilderWeight()` 或 `grpcx.Balancer.WithWeight()`）时，底层权重选择器会读取每个服务节点元数据中的 `gsvc.MDWeight`（键名为 `"weight"`）整数值，并按各节点的权重值比例进行随机加权路由。
+
+:::warning 必须为所有节点设置大于 `0` 的权重
+如果服务端注册时未设置 `gsvc.MDWeight`（或其值 `<= 0`），节点权重会被解析为 `0`，该节点不会被加入加权候选列表；若所有服务实例均未设置正整数权重，选择器将无法选出任何节点。
+:::
+
+### 在 `gRPC` 服务端设置节点权重
+
+`grpcx.GrpcServer` 提供了 `Service(services ...gsvc.Service)` 方法，可在启动前自定义服务元数据（包括 `gsvc.MDWeight`）：
+
+```go
+package main
+
+import (
+	"github.com/gogf/gf/contrib/registry/etcd/v2"
+	"github.com/gogf/gf/contrib/rpc/grpcx/v2"
+	"github.com/gogf/gf/v2/net/gsvc"
+
+	"main/controller" // 示例模块路径
+)
+
+func main() {
+	grpcx.Resolver.Register(etcd.New("127.0.0.1:2379"))
+
+	s := grpcx.Server.New()
+	// 为当前实例绑定服务元数据并设置权重（例如实例 A 设为 10，实例 B 设为 30）
+	s.Service(&gsvc.LocalService{
+		Name: "demo",
+		Metadata: gsvc.Metadata{
+			gsvc.MDWeight: 10,
+		},
+	})
+	controller.Register(s)
+	s.Run()
+}
+```
+
+客户端建连时传入 `grpcx.Balancer.WithWeight()` 即可启用权重负载均衡：
+
+```go
+conn := grpcx.Client.MustNewGrpcClientConn("demo", grpcx.Balancer.WithWeight())
+```
+
+### 通过 `gsvc.Register` 自定义权重元数据（如 `HTTP` 服务）
+
+如果使用 `gsvc.Register` 手动注册服务实例（例如需要为 `HTTP` 服务节点配置不同权重），可在 `gsvc.LocalService.Metadata` 中写入 `gsvc.MDWeight`（更多元数据常量参见 [服务注册发现-组件配置](https://goframe.org/docs/micro-service/registry-discovery-components)）：
+
+```go
+service := &gsvc.LocalService{
+	Name:      "hello.svc",
+	Endpoints: gsvc.NewEndpoints("10.0.1.20:8000"),
+	Metadata: gsvc.Metadata{
+		gsvc.MDProtocol: "http",
+		gsvc.MDInsecure: true,
+		gsvc.MDWeight:   10,
+	},
+}
+registered, err := gsvc.Register(ctx, service)
+if err != nil {
+	g.Log().Fatal(ctx, err)
+}
+defer func() {
+	_ = gsvc.Deregister(ctx, registered)
+}()
+```
 
 ## 使用示例
 
@@ -39,53 +113,65 @@ keywords: ["负载均衡", "GoFrame", "gsel组件", "LeastConnection", "Random",
 package main
 
 import (
-    "github.com/gogf/gf/contrib/registry/etcd/v2"
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/ghttp"
-    "github.com/gogf/gf/v2/net/gsvc"
+	"github.com/gogf/gf/contrib/registry/etcd/v2"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/net/gsvc"
 )
 
 func main() {
-    gsvc.SetRegistry(etcd.New(`127.0.0.1:2379`))
+	gsvc.SetRegistry(etcd.New(`127.0.0.1:2379`))
 
-    s := g.Server(`hello.svc`)
-    s.BindHandler("/", func(r *ghttp.Request) {
-        g.Log().Info(r.Context(), `request received`)
-        r.Response.Write(`Hello world`)
-    })
-    s.Run()
+	s := g.Server(`hello.svc`)
+	s.BindHandler("/", func(r *ghttp.Request) {
+		g.Log().Info(r.Context(), `request received`)
+		r.Response.Write(`Hello world`)
+	})
+	s.Run()
 }
 ```
 
 `client.go`
 
-这里使用 `gsel.SetBuilder(gsel.NewBuilderRoundRobin())` 设置全局的负载均衡策略为轮询访问策略。客户端的所有请求将按顺序分配到不同的服务实例。
+在 `HTTP` 客户端中，支持**全局默认策略**与**客户端实例级策略**两种设置方式：
+
+- **全局设置**：调用 `gsel.SetBuilder(...)`（例如 `gsel.SetBuilder(gsel.NewBuilderRoundRobin())`），之后新建的 `g.Client()`（以及未显式指定策略的 `grpcx` 客户端）都会默认使用该策略；
+- **客户端实例级设置**：调用 `client.SetBuilder(builder gsel.Builder)`，仅为当前 `gclient.Client` 实例指定独立的负载均衡策略。
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/contrib/registry/etcd/v2"
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/net/gsel"
-    "github.com/gogf/gf/v2/net/gsvc"
-    "github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/contrib/registry/etcd/v2"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/gsel"
+	"github.com/gogf/gf/v2/net/gsvc"
+	"github.com/gogf/gf/v2/os/gctx"
 )
 
 func main() {
-    gsvc.SetRegistry(etcd.New(`127.0.0.1:2379`))
-    gsel.SetBuilder(gsel.NewBuilderRoundRobin())
+	gsvc.SetRegistry(etcd.New(`127.0.0.1:2379`))
 
-    client := g.Client()
+	// 方式一：设置全局默认负载均衡策略（不调用时默认即为 RoundRobin）
+	gsel.SetBuilder(gsel.NewBuilderRoundRobin())
+
+	client := g.Client()
 	client.SetDiscovery(gsvc.GetRegistry())
 
-    for i := 0; i < 10; i++ {
-        ctx := gctx.New()
-        res := client.GetContent(ctx, `http://hello.svc/`)
-        g.Log().Info(ctx, res)
-    }
+	// 方式二（可选）：针对当前 client 实例单独覆盖负载均衡策略
+	// client.SetBuilder(gsel.NewBuilderRandom())
+
+	for i := 0; i < 10; i++ {
+		ctx := gctx.New()
+		res := client.GetContent(ctx, `http://hello.svc/`)
+		g.Log().Info(ctx, res)
+	}
 }
 ```
+
+:::note
+`gclient` 在首次请求某个服务前缀时会使用当前客户端的 `builder` 创建并缓存对应的 `Selector`；因此在调用 `client.SetBuilder(...)` 时，请确保在向该服务发起首次请求之前完成设置。
+:::
 
 分别启动两个服务端，并执行客户端。
 
@@ -151,7 +237,9 @@ $ go run client.go
 2023-03-15 21:24:18.361 [INFO] {e8aec849859a4c17dade5d6247101836} Hello world
 ```
 
-### `GRPC`
+### `gRPC`
+
+完整可运行示例代码请参考：[https://github.com/gogf/examples/tree/main/grpc/balancer](https://github.com/gogf/examples/tree/main/grpc/balancer)
 
 `server.go`
 
@@ -159,14 +247,15 @@ $ go run client.go
 package main
 
 import (
-    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
-    "github.com/gogf/gf/example/rpc/grpcx/balancer/controller"
+	"github.com/gogf/gf/contrib/rpc/grpcx/v2"
+
+	"main/controller" // 示例模块路径，参考 https://github.com/gogf/examples/tree/main/grpc/balancer
 )
 
 func main() {
-    s := grpcx.Server.New()
-    controller.Register(s)
-    s.Run()
+	s := grpcx.Server.New()
+	controller.Register(s)
+	s.Run()
 }
 ```
 
@@ -176,33 +265,36 @@ func main() {
 package main
 
 import (
-    "context"
+	"context"
 
-    "github.com/gogf/gf/contrib/rpc/grpcx/v2"
-    "github.com/gogf/gf/example/rpc/grpcx/balancer/protobuf"
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/os/gctx"
+	"github.com/gogf/gf/contrib/rpc/grpcx/v2"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gctx"
+
+	"main/protobuf" // 示例模块路径，参考 https://github.com/gogf/examples/tree/main/grpc/balancer
 )
 
 func main() {
-    var (
-        ctx    context.Context
-        conn   = grpcx.Client.MustNewGrpcClientConn("demo", grpcx.Balancer.WithRandom())
-        client = protobuf.NewGreeterClient(conn)
-    )
-    for i := 0; i < 10; i++ {
-        ctx = gctx.New()
-        res, err := client.SayHello(ctx, &protobuf.HelloRequest{Name: "World"})
-        if err != nil {
-            g.Log().Error(ctx, err)
-            return
-        }
-        g.Log().Debug(ctx, "Response:", res.Message)
-    }
+	var (
+		ctx    context.Context
+		conn   = grpcx.Client.MustNewGrpcClientConn("demo", grpcx.Balancer.WithRandom())
+		client = protobuf.NewGreeterClient(conn)
+	)
+	defer conn.Close()
+
+	for i := 0; i < 10; i++ {
+		ctx = gctx.New()
+		res, err := client.SayHello(ctx, &protobuf.HelloRequest{Name: "World"})
+		if err != nil {
+			g.Log().Error(ctx, err)
+			return
+		}
+		g.Log().Debug(ctx, "Response:", res.Message)
+	}
 }
 ```
 
-其中的 `grpcx.Balancer.WithRandom()` 表示使用随机请求策略，每次请求将随机选择一个可用的服务实例。启动两个 `server.go` 服务端，然后运行 `client.go` 客户端，查看服务端的请求日志：
+其中的 `grpcx.Balancer.WithRandom()` 表示为当前连接启用随机请求策略（如果不显式传入 `grpcx.Balancer.With*` 选项，则默认使用全局 `gsel.GetBuilder()` 对应的策略，默认为 `RoundRobin`）。启动两个 `server.go` 服务端，然后运行 `client.go` 客户端，查看服务端的请求日志：
 
 `server1` 终端输出：
 
@@ -248,3 +340,9 @@ $ go run client.go
 2023-03-15 19:50:57.286 [DEBU] {f8d09b2f6d954c17ccf33505dff1a4ea} Response: Hello World
 2023-03-15 19:50:57.287 [DEBU] {f0fab02f6d954c17cdf33505438b2c80} Response: Hello World
 ```
+
+## 相关文档
+
+- [服务注册发现](https://goframe.org/docs/micro-service/registry-discovery)
+- [服务注册发现-组件配置](https://goframe.org/docs/micro-service/registry-discovery-components)
+- [拦截器组件](https://goframe.org/docs/micro-service/interceptor)

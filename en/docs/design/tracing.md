@@ -7,51 +7,76 @@ version: "2.10.x(Latest)"
 section: "Framework Design"
 category: "Framework Design"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Link tracing is one of the key observability metrics, and the GoFrame framework excels in supporting the OpenTelemetry standard. This article explores the challenges of link tracing in project practices and how to achieve full link tracing using the GoFrame framework, ensuring standard implementation and log support. The framework's unified components and standard detection tools help enhance the stability of business projects."
-keywords: ["GoFrame", "Full Link Tracing", "OpenTelemetry", "Observability", "OTEL", "Golang", "Link Transmission", "Log Support", "Framework", "Third-party Components"]
+updated: "2026-12-18"
+description: "Explore the end-to-end distributed tracing architecture in GoFrame, including native OpenTelemetry (OTEL) standard support, consistent ctx propagation across all core components, automatic TraceID correlation in glog, implicit HTTP and gRPC cross-service trace propagation, and production integration guides using net/gtrace, otlpgrpc, otlphttp, and grpcx."
+keywords: ["GoFrame", "Distributed Tracing", "OpenTelemetry", "OTEL", "Observability", "gtrace", "gctx", "glog", "otlpgrpc", "otlphttp", "grpcx", "HTTP Trace Propagation", "gRPC Trace Propagation", "TraceID", "Span", "Context Propagation"]
 ---
 
 # OpenTelemetry Tracing
 
-Observability is important, and there is a relatively good `OpenTelemetry` standard available. Various third-party components and vendors following this standard library will make exposing and integrating observability data much simpler. Today, we will talk about link tracing, a crucial metric of observability.
+Observability is essential for modern distributed systems. The industry-standard `OpenTelemetry` (`OTEL`) specification enables components and observability vendors to expose and collect telemetry data in a unified way. This article focuses on distributed tracing—a core pillar of observability—and how it is designed in `GoFrame`.
+
 :::tip
-The `GoFrame` framework is highly forward-looking. It began to continuously focus on the `OpenTelemetry` standard during its draft phase and started supporting it when the `OTEL` standard released an `alpha` version. Currently, the `Golang` implementation of `OTEL` is stable. `GoFrame` is among the best frameworks supporting the `OTEL` standard and its implementation, implicitly providing link tracing features. Observability is also a key focus of the framework's future developments.
+`GoFrame` adopted `OpenTelemetry` early in its draft phase and began supporting it as soon as the `OTEL` `alpha` releases appeared. With `OTEL`'s Go implementation now mature and stable, `GoFrame` offers one of the most complete native `OTEL` integrations in the Go ecosystem, providing built-in tracing capabilities out of the box.
 :::
+
 ## I. Pain Points in Project Practices
 
-In project practices, implementing link tracing often encounters the following common pain points.
+Implementing distributed tracing in real-world Go projects often runs into several recurring pain points:
 
-### 1. Components do not strictly follow the standard
+### 1. Components Not Strictly Following the Standard
 
-Even though there is an `OTEL` standard, third-party components may not adhere to it strictly. For instance, the logging and `ORM` components might not strictly enforce the passing of `ctx` context variables.
+Even with `OTEL` available, many third-party libraries do not adhere to it strictly. Logging, `ORM`, or caching libraries often omit `ctx` (`context.Context`) parameters from their APIs, making automatic span correlation difficult.
 
-### 2. Unorganized Third-party Components
+### 2. Fragmented Third-Party Components
 
-Numerous third-party components are pieced together in business projects, some of which do not support link tracing, let alone the `OTEL` standard. For example, common components such as command management, configuration management, cache management, data validation, scheduling tasks, etc., do not provide the `ctx` context variable transmission. Link information is lost when components used do not support link transmission.
+When a business application stitches together disparate third-party packages, several of them—such as CLI runners, configuration loaders, caches, validators, or cron schedulers—may lack `ctx` propagation altogether. Trace context is dropped as soon as execution passes through any non-compliant component.
 
-### 3. Business Logic Easily Loses Links
+### 3. Business Logic Accidentally Dropping Trace Context
 
-In business projects, link tracing lacks detection mechanisms, which means it can easily be lost unintentionally during operation, such as by creating a new `ctx` or passing a `nil` `ctx`. When strategic design encounters difficulty in tactical execution, locating issues becomes a significant challenge, especially in `toB` businesses with time-sensitive support tickets.
+During day-to-day feature development, it is easy for business logic to break trace continuity by creating a fresh `context.Background()` mid-request or passing a `nil` context. When an incident hits production (especially under strict enterprise SLA timelines), disconnected traces make root-cause diagnosis painful.
 
-## II. Full Link Tracing in Framework
+## II. Full-Link Tracing Design in GoFrame
 
 ### 1. Unified Framework
 
-As `GoFrame` is a fully-engineered foundational framework providing the general core components needed for projects, it facilitates the unified realization of link tracing standards across foundational components effortlessly.
+Because `GoFrame` is an engineered, full-featured foundational framework that provides the core components needed by production applications, it can implement the `OpenTelemetry` standard consistently across every foundational component without gaps caused by mismatched third-party libraries.
 
-### 2. Standard Implementation
+### 2. Standard Implementation Across Components
 
-Support for the `ctx` context variable is increased across the framework's core components, rigorously following the `OTEL` standard to ensure smooth standard implementation.
+Core `GoFrame` components (`glog`, `gdb`, `gredis`, `gcache`, `gcfg`, `ghttp`, `gclient`, `gvalid`, `gcmd`, `gcron`, etc.) uniformly accept `ctx context.Context` and follow `OTEL` conventions internally to create spans and attach structured attributes, ensuring seamless end-to-end trace propagation.
 
-### 3. Log Support
+### 3. Built-In Log Correlation
 
-In engineering practices, logging is a critical component for link tracing. In most business scenarios, tracing and logging contents are required to diagnose and locate specific problems. The logging components of the `GoFrame` framework also support and strictly follow the `OTEL` standard. Hence, using the framework's logging components will automatically log link-related information.
+In production troubleshooting, correlating traces with logs is essential. `GoFrame`'s logging component (`glog`) natively implements `OTEL` integration: whenever you log with a request context (e.g., `g.Log().Info(ctx, ...)`), the current `TraceID` and related trace metadata are automatically included without manual string formatting.
 
-### 4. Standard Detection Tool
+### 4. Trace Continuity Guarantees (Engineering Conventions & Defaults)
 
-The framework provides engineering standards detection functionality via development tools, automatically identifying link loss issues in business projects, further promoting the `OTEL` standard's implementation and ensuring project quality.
+To minimize accidental context loss across projects, `GoFrame` combines compile-time API constraints with sane defaults:
 
-### 5. Support for Link Transmission
+- **Compile-time API discipline**: Framework component methods consistently require `ctx context.Context` as their first parameter, so missing context arguments are caught immediately by the Go compiler.
+- **Out-of-the-box default trace provider**: During initialization, `net/gtrace` sets up an in-process default `TracerProvider` and W3C `TraceContext` + `Baggage` `TextMapPropagator`. Even before configuring an external `OTLP` backend, `TraceID` generation, log correlation, and cross-service propagation work automatically.
+- **Business-code practices and CI linting**: Note that the `gf` CLI does not ship a dedicated static trace-loss checker subcommand. In business code, teams should consistently forward upstream `ctx` (and use `g.Go(ctx, ...)` or `r.GetNeverDoneCtx()` for async goroutines), and can optionally enable standard Go static analyzers such as `golangci-lint` (`contextcheck`) in CI pipelines to detect accidental `context.Background()` disconnections.
 
-Link transmission also requires unified components. The most common protocols currently are `HTTP/GRPC`. Thus, the framework also provides `HTTP Client/Server` and `GRPC Client/Server` components to ensure link transmission. To enhance usability and ease of integration, complex underlying function details are abstracted, and this link transmission is **implicitly implemented** at the underlying level, making it completely transparent to the user.
+### 5. Implicit Cross-Service Trace Propagation
+
+Cross-service tracing relies on unified transport components. For the two most common protocols—`HTTP` and `gRPC`—`GoFrame` provides `HTTP Client/Server` (`gclient` / `ghttp`) and `gRPC Client/Server` (`contrib/rpc/grpcx`) with built-in trace propagation. To maximize ease of integration and hide header injection/extraction boilerplate, propagation is **implicitly implemented** under the hood and completely transparent to application code.
+
+## III. Integration Guide and Related Components
+
+The following core package and `contrib/` modules power distributed tracing in `GoFrame v2.10`:
+
+| Package / Module | Purpose |
+| --- | --- |
+| `github.com/gogf/gf/v2/net/gtrace` | Core `OpenTelemetry` wrapper providing the default `TracerProvider`, W3C `TraceContext` / `Baggage` propagation, `gtrace.NewSpan`, `gtrace.GetTraceID`, and related helpers |
+| `github.com/gogf/gf/contrib/trace/otlpgrpc/v2` | `OTLP/gRPC` exporter initializer (`otlpgrpc.Init`) for shipping spans to Jaeger, Grafana Tempo, OpenTelemetry Collector, and other OTLP backends |
+| `github.com/gogf/gf/contrib/trace/otlphttp/v2` | `OTLP/HTTP` exporter initializer (`otlphttp.Init`) for exporting spans over HTTP |
+| `github.com/gogf/gf/contrib/rpc/grpcx/v2` | `gRPC` microservice wrapper with built-in client and server OpenTelemetry tracing interceptors |
+
+For step-by-step setup instructions and complete examples, continue with:
+
+- [Service Observability](https://goframe.org/en/docs/obs)
+- [Service Tracing](https://goframe.org/en/docs/obs/tracing)
+- [Tracing - OTLP Export and Custom Configuration](https://goframe.org/en/docs/obs/tracing-otlp)
+- [Tracing - HTTP Examples](https://goframe.org/en/docs/obs/tracing-http-example)
+- [Tracing - gRPC Example](https://goframe.org/en/docs/obs/tracing-grpc-example)

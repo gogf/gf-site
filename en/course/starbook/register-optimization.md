@@ -7,42 +7,44 @@ version: "2.10.x(Latest)"
 section: "Tutorials"
 category: "Tutorials / starbook / 第二章-用户注册"
 published: "2024-11-24"
-updated: "2025-01-02"
-description: "Problems and optimization solutions in the registration process, including interface parameter validation, prohibiting duplicate usernames, password encryption methods, and function parameter optimization. Use the GoFrame framework for parameter validation, including basic username and password verification, and implement multilingual support with i18n. By setting unique database indexes, ensure user uniqueness and use MD5 encryption to protect password security, enhancing system security and usability."
-keywords: ["registration process optimization", "interface parameter validation", "username validation", "password encryption", "GoFrame framework", "i18n multilingual", "data uniqueness", "structure optimization", "validation rules", "password security"]
+updated: "2026-12-18"
+description: "Covers four key optimizations for the StarBook user registration workflow: enabling gvalid validation via the v struct tag on request business fields with i18n customization (including alpha, alpha-dash, alpha-num, lowercase, numeric, and uppercase rules), preventing duplicate usernames with code checks and unique database indexes, hashing passwords with gmd5, and refactoring Logic parameters into RegisterInput."
+keywords: ["GoFrame", "GoFrame Framework", "Registration Optimization", "Parameter Validation", "gvalid", "Username Validation", "Password Encryption", "gmd5", "i18n Localization", "validation.toml", "alpha-dash", "Unique Index", "Struct Refactoring", "Validation Rules", "Password Security", "RegisterInput"]
 ---
 
 # 2.4 Business Optimization
 
-There are several significant issues that need to be optimized in the current registration process:
-- Interface parameters are not validated, meaning entries with empty or random values can be successfully stored. Therefore, username, password, and email should be required, with a certain level of security verification. For example, passwords should be between `6-12` characters, and emails should follow the `xx@xx.xx` format;
-- Prohibiting the registration of identical users;
-- Passwords should not be stored in plain text but should be encrypted before storage;
-- The `logic/Register` function has too many parameters, which is neither elegant nor maintainable. User information should be defined in a structure and used as a function parameter.
+There are several important issues to optimize in the current registration workflow:
+- Request parameters are not validated, so empty or arbitrary values can still be inserted into the database. Username, password, and email should all be required with sensible validation rules—for example, password length between `6` and `16` characters, and email matching `xx@xx.xx`.
+- Duplicate usernames should be prohibited.
+- Passwords must never be stored in plain text and should be hashed before saving.
+- `logic/Register` accepts too many individual parameters, which hurts readability and maintainability; user fields should be grouped into an input struct instead.
+
 ## Parameter Validation
 ---
-`GoFrame` has built-in powerful interface parameter validation features, which can be enabled by adding `v` to the `g.Meta` tag.
+`GoFrame` provides built-in parameter validation powered by the `gvalid` component. Simply add the `v` (or full `valid`) struct tag to the **business fields of the request struct** to enable automatic validation. Note that the `v` tag belongs on concrete parameter fields such as `Username`, `Password`, and `Email`, whereas the embedded `g.Meta` field declares endpoint metadata such as `path` and `method`.
 
 *api/users/v1/users.go*
 ```go
-package v1  
-  
-import "github.com/gogf/gf/v2/frame/g"  
-  
-type RegisterReq struct {  
-    g.Meta   `path:"users/register" method:"post"`  
-    Username string `json:"username" v:"required|length:3,12"`  
-    Password string `json:"password" v:"required|length:6,16"`  
-    Email    string `json:"email" v:"required|email"`  
-}  
-  
-type RegisterRes struct {  
+package v1
+
+import "github.com/gogf/gf/v2/frame/g"
+
+type RegisterReq struct {
+	g.Meta   `path:"users/register" method:"post"`
+	Username string `json:"username" v:"required|length:3,12"`
+	Password string `json:"password" v:"required|length:6,16"`
+	Email    string `json:"email" v:"required|email"`
+}
+
+type RegisterRes struct {
 }
 ```
 
-Multiple validation rules are separated by `|`, `required` indicates the field is mandatory, `length` indicates the length is between `3-12`, and `email` indicates only valid email addresses are accepted. Available validation rules can be found in the [Developer's Manual](https://goframe.org/en/docs/core/gvalid-rules).
+Multiple validation rules are separated by `|`: `required` marks the field as mandatory, `length:3,12` restricts the length to `3–12` characters, and `email` accepts only valid email addresses. All built-in validation rules are documented in the [Developer's Manual](https://goframe.org/en/docs/core/gvalid-rules).
 
-Testing with an empty username request:
+Test with an empty username request:
+
 ```bash
 $ curl -X POST http://127.0.0.1:8000/v1/users/register -H "Content-Type: application/json" -d "{\"password\":\"123456\", \"email\":\"tyyn1022@gmail.com\"}"
 
@@ -53,93 +55,119 @@ $ curl -X POST http://127.0.0.1:8000/v1/users/register -H "Content-Type: applica
 }
 ```
 
-`The Username field is required` indicates that the username cannot be empty.
+`The Username field is required` tells us that the username cannot be empty.
 
-If you are not satisfied with the English prompt, you can use the i18n component provided by the framework to change it to a Chinese prompt.
+If you want to customize or localize these validation messages, you can configure them using the framework's `i18n` component.
 
 ### Parameter Validation i18n
-Download the file from [Github](https://github.com/gogf/gf/blob/master/util/gvalid/testdata/i18n/cn/validation.toml) and store it in the `manifest/i18n` directory, or simply copy it from below.
+Refer to the [GitHub source example](https://github.com/gogf/gf/blob/master/util/gvalid/testdata/i18n/en/validation.toml) and place your language file under `manifest/i18n/<lang>/validation.toml` (for example, `manifest/i18n/en/validation.toml`, or `manifest/i18n/zh-CN/validation.toml` for Chinese). The template below includes the built-in rules available in `GoFrame v2.10.x`, such as `alpha`, `alpha-dash`, `alpha-num`, `lowercase`, `numeric`, and `uppercase`:
 
-*manifest/i18n/zh-CN/validation.toml*
+*manifest/i18n/en/validation.toml*
 ```toml
 "gf.gvalid.rule.required"             = "{field} field cannot be empty"
 "gf.gvalid.rule.required-if"          = "{field} field cannot be empty"
+"gf.gvalid.rule.required-if-all"      = "{field} field cannot be empty"
 "gf.gvalid.rule.required-unless"      = "{field} field cannot be empty"
 "gf.gvalid.rule.required-with"        = "{field} field cannot be empty"
 "gf.gvalid.rule.required-with-all"    = "{field} field cannot be empty"
 "gf.gvalid.rule.required-without"     = "{field} field cannot be empty"
 "gf.gvalid.rule.required-without-all" = "{field} field cannot be empty"
-"gf.gvalid.rule.date"                 = "{field} field value `{value}` does not match date format Y-m-d, e.g.: 2001-02-03"
-"gf.gvalid.rule.datetime"             = "{field} field value `{value}` does not match datetime format Y-m-d H:i:s, e.g.: 2001-02-03 12:00:00"
-"gf.gvalid.rule.date-format"          = "{field} field value `{value}` does not match the specified format {format}"
-"gf.gvalid.rule.email"                = "{field} field value `{value}` is not a valid email address format"
-"gf.gvalid.rule.phone"                = "{field} field value `{value}` is not a valid phone number format"
-"gf.gvalid.rule.phone-loose"          = "{field} field value `{value}` is not a valid phone number format"
-"gf.gvalid.rule.telephone"            = "{field} field value `{value}` is not a valid telephone number format"
-"gf.gvalid.rule.passport"             = "{field} field value `{value}` is not a valid account format, must start with a letter and can only contain letters, numbers, and underscores, with a length of 6~18"
-"gf.gvalid.rule.password"             = "{field} field value `{value}` is not a valid password format, must be any visible character of length 6-18"
-"gf.gvalid.rule.password2"            = "{field} field value `{value}` is not a valid password format, must be any visible character of length 6-18, containing uppercase and lowercase letters and numbers"
-"gf.gvalid.rule.password3"            = "{field} field value `{value}` is not a valid password format, must be any visible character of length 6-18, containing uppercase and lowercase letters, numbers, and special characters"
-"gf.gvalid.rule.postcode"             = "{field} field value `{value}` is not a valid postal code"
-"gf.gvalid.rule.resident-id"          = "{field} field value `{value}` is not a valid resident ID number format"
-"gf.gvalid.rule.bank-card"            = "{field} field value `{value}` is not a valid bank card number format"
-"gf.gvalid.rule.qq"                   = "{field} field value `{value}` is not a valid QQ number format"
-"gf.gvalid.rule.ip"                   = "{field} field value `{value}` is not a valid IP address format"
-"gf.gvalid.rule.ipv4"                 = "{field} field value `{value}` is not a valid IPv4 address format"
-"gf.gvalid.rule.ipv6"                 = "{field} field value `{value}` is not a valid IPv6 address format"
-"gf.gvalid.rule.mac"                  = "{field} field value `{value}` is not a valid MAC address format"
-"gf.gvalid.rule.url"                  = "{field} field value `{value}` is not a valid URL format"
-"gf.gvalid.rule.domain"               = "{field} field value `{value}` is not a valid domain format"
-"gf.gvalid.rule.length"               = "{field} field value `{value}` length should be between {min} and {max} characters"
-"gf.gvalid.rule.min-length"           = "{field} field value `{value}` minimum length should be {min}"
-"gf.gvalid.rule.max-length"           = "{field} field value `{value}` maximum length should be {max}"
-"gf.gvalid.rule.size"                 = "{field} field value `{value}` length must be {size}"
-"gf.gvalid.rule.between"              = "{field} field value `{value}` size should be between {min} and {max}"
-"gf.gvalid.rule.min"                  = "{field} field value `{value}` minimum value should be {min}"
-"gf.gvalid.rule.max"                  = "{field} field value `{value}` maximum value should be {max}"
-"gf.gvalid.rule.json"                 = "{field} field value `{value}` should be in JSON format"
-"gf.gvalid.rule.xml"                  = "{field} field value `{value}` should be in XML format"
-"gf.gvalid.rule.array"                = "{field} field value `{value}` should be an array"
-"gf.gvalid.rule.integer"              = "{field} field value `{value}` should be an integer"
-"gf.gvalid.rule.float"                = "{field} field value `{value}` should be a float"
-"gf.gvalid.rule.boolean"              = "{field} field value `{value}` should be a boolean"
-"gf.gvalid.rule.same"                 = "{field} field value `{value}` must be the same as {field}"
-"gf.gvalid.rule.different"            = "{field} field value `{value}` cannot be the same as {field}"
-"gf.gvalid.rule.in"                   = "{field} field value `{value}` should be within the range: {pattern}"
-"gf.gvalid.rule.not-in"               = "{field} field value `{value}` should not be within the range: {pattern}"
-"gf.gvalid.rule.regex"                = "{field} field value `{value}` does not match the rule: {pattern}"
-"gf.gvalid.rule.__default__"          = "{field} field value `{value}` is not valid"
+"gf.gvalid.rule.alpha"                = "{field} value `{value}` must contain only alphabetic characters"
+"gf.gvalid.rule.alpha-dash"           = "{field} value `{value}` must contain only alpha-numeric characters, hyphens, and underscores"
+"gf.gvalid.rule.alpha-num"            = "{field} value `{value}` must contain only alpha-numeric characters"
+"gf.gvalid.rule.lowercase"            = "{field} value `{value}` must contain only lowercase alphabetic characters"
+"gf.gvalid.rule.numeric"              = "{field} value `{value}` must be numeric"
+"gf.gvalid.rule.uppercase"            = "{field} value `{value}` must contain only uppercase alphabetic characters"
+"gf.gvalid.rule.date"                 = "{field} value `{value}` does not match date format Y-m-d, e.g.: 2001-02-03"
+"gf.gvalid.rule.datetime"             = "{field} value `{value}` does not match datetime format Y-m-d H:i:s, e.g.: 2001-02-03 12:00:00"
+"gf.gvalid.rule.date-format"          = "{field} value `{value}` does not match the format: {pattern}"
+"gf.gvalid.rule.email"                = "{field} value `{value}` is not a valid email address"
+"gf.gvalid.rule.phone"                = "{field} value `{value}` is not a valid phone number"
+"gf.gvalid.rule.phone-loose"          = "{field} value `{value}` is not a valid phone number"
+"gf.gvalid.rule.telephone"            = "{field} value `{value}` is not a valid telephone number"
+"gf.gvalid.rule.passport"             = "{field} value `{value}` is not a valid passport format (must start with a letter, contain only letters, digits, and underscores, length 6-18)"
+"gf.gvalid.rule.password"             = "{field} value `{value}` is not a valid password format (6-18 visible characters)"
+"gf.gvalid.rule.password2"            = "{field} value `{value}` is not a valid password format (6-18 visible characters containing uppercase, lowercase, and digits)"
+"gf.gvalid.rule.password3"            = "{field} value `{value}` is not a valid password format (6-18 visible characters containing uppercase, lowercase, digits, and special characters)"
+"gf.gvalid.rule.postcode"             = "{field} value `{value}` is not a valid postal code"
+"gf.gvalid.rule.resident-id"          = "{field} value `{value}` is not a valid resident ID number"
+"gf.gvalid.rule.bank-card"            = "{field} value `{value}` is not a valid bank card number"
+"gf.gvalid.rule.qq"                   = "{field} value `{value}` is not a valid QQ number"
+"gf.gvalid.rule.ip"                   = "{field} value `{value}` is not a valid IP address"
+"gf.gvalid.rule.ipv4"                 = "{field} value `{value}` is not a valid IPv4 address"
+"gf.gvalid.rule.ipv6"                 = "{field} value `{value}` is not a valid IPv6 address"
+"gf.gvalid.rule.mac"                  = "{field} value `{value}` is not a valid MAC address"
+"gf.gvalid.rule.url"                  = "{field} value `{value}` is not a valid URL"
+"gf.gvalid.rule.domain"               = "{field} value `{value}` is not a valid domain"
+"gf.gvalid.rule.length"               = "{field} value `{value}` length must be between {min} and {max} characters"
+"gf.gvalid.rule.min-length"           = "{field} value `{value}` minimum length must be {min}"
+"gf.gvalid.rule.max-length"           = "{field} value `{value}` maximum length must be {max}"
+"gf.gvalid.rule.size"                 = "{field} value `{value}` length must be {size}"
+"gf.gvalid.rule.between"              = "{field} value `{value}` must be between {min} and {max}"
+"gf.gvalid.rule.min"                  = "{field} value `{value}` minimum value must be {min}"
+"gf.gvalid.rule.max"                  = "{field} value `{value}` maximum value must be {max}"
+"gf.gvalid.rule.json"                 = "{field} value `{value}` must be valid JSON"
+"gf.gvalid.rule.xml"                  = "{field} value `{value}` must be valid XML"
+"gf.gvalid.rule.array"                = "{field} value `{value}` must be an array"
+"gf.gvalid.rule.integer"              = "{field} value `{value}` must be an integer"
+"gf.gvalid.rule.float"                = "{field} value `{value}` must be a float"
+"gf.gvalid.rule.boolean"              = "{field} value `{value}` must be a boolean"
+"gf.gvalid.rule.same"                 = "{field} value `{value}` must be the same as field {field1} value `{value1}`"
+"gf.gvalid.rule.different"            = "{field} value `{value}` must be different from field {field1} value `{value1}`"
+"gf.gvalid.rule.in"                   = "{field} value `{value}` must be within range: {pattern}"
+"gf.gvalid.rule.not-in"               = "{field} value `{value}` must not be within range: {pattern}"
+"gf.gvalid.rule.enums"                = "{field} value `{value}` must be one of the enum values: {enums}"
+"gf.gvalid.rule.regex"                = "{field} value `{value}` does not match regex: {pattern}"
+"gf.gvalid.rule.not-regex"            = "{field} value `{value}` must not match regex: {pattern}"
+"gf.gvalid.rule.__default__"          = "{field} value `{value}` is invalid"
 "CustomMessage"                       = "Custom Error"
 "project id must between {min}, {max}"  = "Project ID must be greater than or equal to {min} and less than or equal to {max}"
 ```
 
-Modify the main function to enable `i18n`:
+Update `main.go` to set the global `i18n` language (change `"en"` to `"zh-CN"` or any other locale directory you configure under `manifest/i18n/`):
 
 *main.go*
 ```go
-package main  
-  
-···
+package main
 
-func main() {  
-    var err error  
-  
-    // Globally set i18n  
-    g.I18n().SetLanguage("zh-CN")  
-  
-    // Check if the database can be connected  
-    err = connDb()  
-    if err != nil {  
-       panic(err)  
-    }  
-  
-    cmd.Main.Run(gctx.GetInitCtx())  
-}  
+import (
+	"errors"
 
-···
+	_ "github.com/gogf/gf/contrib/drivers/mysql/v2"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/os/gctx"
+
+	"star/internal/cmd"
+)
+
+func main() {
+	var err error
+
+	// Configure global i18n language
+	g.I18n().SetLanguage("en")
+
+	// Check if the database is reachable
+	err = connDb()
+	if err != nil {
+		panic(err)
+	}
+
+	cmd.Main.Run(gctx.GetInitCtx())
+}
+
+// connDb checks whether the database connection is healthy
+func connDb() error {
+	err := g.DB().PingMaster()
+	if err != nil {
+		return errors.New("failed to connect to the database")
+	}
+	return nil
+}
 ```
 
-Make another request:
+Send the request again:
+
 ```bash
 $ curl -X POST http://127.0.0.1:8000/v1/users/register -H "Content-Type: application/json" -d "{\"password\":\"123456\", \"email\":\"tyyn1022@gmail.com\"}"
 
@@ -150,112 +178,132 @@ $ curl -X POST http://127.0.0.1:8000/v1/users/register -H "Content-Type: applica
 }
 ```
 
-You can see that the `message` has been changed to a Chinese prompt.
+As you can see, `message` now uses the custom localized prompt from `validation.toml`.
 
 ## Prevent Duplicate Usernames
 ---
-Usernames are an important basis for login. If there are two users with the same name in the system, it will cause major logical confusion. Therefore, we need to check if the user exists before data is stored. If it exists, return an error message indicating that the user already exists.
+Usernames are a primary credential for login. Allowing two accounts with the same username would cause serious logical errors. Therefore, we must check whether the username already exists before inserting into the database, and return an error if it does.
 
-*internal/logic/users/register.go*
+*internal/logic/users/users_register.go*
 ```go
-package users  
-  
-...
-  
-func (u *Users) Register(ctx context.Context, username, password, email string) error {  
-    if err := u.checkUser(ctx, username); err != nil {  
-       return err  
-    }  
-  
-    _, err := dao.Users.Ctx(ctx).Data(do.Users{  
-       Username: username,  
-       Password: password,  
-       Email:    email,  
-    }).Insert()  
-    if err != nil {  
-       return err  
-    }  
-    return nil  
-}  
-  
-func (u *Users) checkUser(ctx context.Context, username string) error {  
-    count, err := dao.Users.Ctx(ctx).Where("username", username).Count()  
-    if err != nil {  
-       return err  
-    }  
-    if count > 0 {  
-       return gerror.New("User already exists")  
-    }  
-    return nil  
+package users
+
+import (
+	"context"
+
+	"github.com/gogf/gf/v2/errors/gerror"
+
+	"star/internal/dao"
+	"star/internal/model/do"
+)
+
+func (u *Users) Register(ctx context.Context, username, password, email string) error {
+	if err := u.checkUser(ctx, username); err != nil {
+		return err
+	}
+
+	_, err := dao.Users.Ctx(ctx).Data(do.Users{
+		Username: username,
+		Password: password,
+		Email:    email,
+	}).Insert()
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *Users) checkUser(ctx context.Context, username string) error {
+	count, err := dao.Users.Ctx(ctx).Where("username", username).Count()
+	if err != nil {
+		return err
+	}
+	if count > 0 {
+		return gerror.New("user already exists")
+	}
+	return nil
 }
 ```
 
-Test the request result:
+Test the endpoint:
+
 ```bash
 $ curl -X POST http://127.0.0.1:8000/v1/users/register -H "Content-Type: application/json" -d "{\"username\":\"oldme\", \"password\":\"123456\", \"email\":\"tyyn1022@gmail.com\"}"
 
 {
     "code":50,
-    "message":"User already exists",
+    "message":"user already exists",
     "data":null
 }
 ```
 
-Code detection alone is not sufficient for security. We can add a unique index in the data table to enforce user uniqueness.
+Application-level checks alone are not sufficient under concurrency; add a unique index on the database table to enforce username uniqueness:
+
 ```sql
 ALTER TABLE users ADD UNIQUE (username);
 ```
 
 ## Password Encryption
 ---
-Saving passwords in plain text is very insecure. A common practice is to perform a `hash` calculation before saving to the database, such as `md5` or `SHA-1`.
+Storing passwords in plain text is very insecure. A common practice is to hash the password before saving it to the database (for example, using `md5` or `SHA-1`).
 
-Add a new function `encryptPassword` to implement password encryption functionality.
+Add an `encryptPassword` method to the `Users` struct to handle password hashing:
 
-*internal/logic/users/utility.go*
+*internal/logic/users/users.go*
 ```go
-package users  
-  
-import "github.com/gogf/gf/v2/crypto/gmd5"  
-  
-func encryptPassword(password string) string {  
-    return gmd5.MustEncryptString(password)  
+package users
+
+import "github.com/gogf/gf/v2/crypto/gmd5"
+
+type Users struct {
+}
+
+func New() *Users {
+	return &Users{}
+}
+
+func (u *Users) encryptPassword(password string) string {
+	return gmd5.MustEncryptString(password)
 }
 ```
 
-The `gmd5` component helps us quickly implement `md5` encryption functionality. Write registration logic code and introduce password encryption.
+The `gmd5` component makes `md5` hashing straightforward. Update the registration logic to call `u.encryptPassword`:
 
-*internal/logic/users/register.go*
+*internal/logic/users/users_register.go*
 ```go
-package users  
-  
+package users
+
 ...
-  
-func (u *Users) Register(ctx context.Context, username, password, email string) error {  
-    ...
-  
-    _, err := dao.Users.Ctx(ctx).Data(do.Users{  
-       Username: username,  
-       Password: encryptPassword(password),  
-       Email:    email,  
-    }).Insert()  
-    if err != nil {  
-       return err  
-    }  
-    return nil  
-}  
+
+func (u *Users) Register(ctx context.Context, username, password, email string) error {
+	if err := u.checkUser(ctx, username); err != nil {
+		return err
+	}
+
+	_, err := dao.Users.Ctx(ctx).Data(do.Users{
+		Username: username,
+		Password: u.encryptPassword(password),
+		Email:    email,
+	}).Insert()
+	if err != nil {
+		return err
+	}
+	return nil
+}
 
 ...
 ```
 
-Delete the original user:
+Delete the previously inserted test user:
+
 ```sql
 DELETE FROM users WHERE id = 1;
 ```
 
-Request the interface again to see if the password is successfully encrypted:
+Call the registration endpoint again to verify that the password is stored hashed:
+
 ```bash
-curl -X POST http://127.0.0.1:8000/v1/users/register -H "Content-Type: application/json" -d "{\"username\":\"oldme\", \"password\":\"123456\", \"email\":\"tyyn1022@gmail.com\"}"
+$ curl -X POST http://127.0.0.1:8000/v1/users/register -H "Content-Type: application/json" -d "{\"username\":\"oldme\", \"password\":\"123456\", \"email\":\"tyyn1022@gmail.com\"}"
 ```
 
 Result:
@@ -266,64 +314,74 @@ Result:
 
 ## Register Function Optimization
 ---
-Customize a data model in the `model` layer for use as input parameters in the `Logic` layer.
+Define a `RegisterInput` struct inside the `users` logic package as the input parameter for the `Logic` layer, and refactor `Register` accordingly:
 
-*internal/model/users.go*
+*internal/logic/users/users_register.go*
 ```go
-package model  
-  
-type RegisterInput struct {  
-    Username string  
-    Password string  
-    Email    string  
-}
-```
+package users
 
-*internal/logic/users/register.go*
-```go
-package users  
-  
 import (
-    "star/internal/model"
-    ...
+	"context"
+
+	"github.com/gogf/gf/v2/errors/gerror"
+
+	"star/internal/dao"
+	"star/internal/model/do"
 )
 
-func (u *Users) Register(ctx context.Context, in *model.RegisterInput) error {  
-    if err := u.checkUser(ctx, in.Username); err != nil {  
-       return err  
-    }  
-  
-    _, err := dao.Users.Ctx(ctx).Data(do.Users{  
-       Username: in.Username,  
-       Password: encryptPassword(in.Password),  
-       Email:    in.Email,  
-    }).Insert()  
-    if err != nil {  
-       return err  
-    }  
-    return nil  
+type RegisterInput struct {
+	Username string
+	Password string
+	Email    string
 }
 
-...
+func (u *Users) Register(ctx context.Context, in RegisterInput) error {
+	if err := u.checkUser(ctx, in.Username); err != nil {
+		return err
+	}
+
+	_, err := dao.Users.Ctx(ctx).Data(do.Users{
+		Username: in.Username,
+		Password: u.encryptPassword(in.Password),
+		Email:    in.Email,
+	}).Insert()
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *Users) checkUser(ctx context.Context, username string) error {
+	count, err := dao.Users.Ctx(ctx).Where("username", username).Count()
+	if err != nil {
+		return err
+	}
+	if count > 0 {
+		return gerror.New("user already exists")
+	}
+	return nil
+}
 ```
 
-Change the `Controller` layer to pass in `RegisterInput`.
+Update the `Controller` layer to pass `users.RegisterInput`:
 
 *internal/controller/users/users_v1_register.go*
 ```go
-package users  
+package users
 
 import (
-    "star/internal/model"
-    ...
+	"context"
+
+	"star/api/users/v1"
+	"star/internal/logic/users"
 )
-  
-func (c *ControllerV1) Register(ctx context.Context, req *v1.RegisterReq) (res *v1.RegisterRes, err error) {  
-    err = c.users.Register(ctx, &model.RegisterInput{  
-       Username: req.Username,  
-       Password: req.Password,  
-       Email:    req.Email,  
-    })  
-    return nil, err  
+
+func (c *ControllerV1) Register(ctx context.Context, req *v1.RegisterReq) (res *v1.RegisterRes, err error) {
+	err = c.users.Register(ctx, users.RegisterInput{
+		Username: req.Username,
+		Password: req.Password,
+		Email:    req.Email,
+	})
+	return nil, err
 }
 ```

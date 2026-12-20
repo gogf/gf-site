@@ -7,16 +7,18 @@ version: "2.10.x(Latest)"
 section: "Components"
 category: "Components / Utilities"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Use the gmeta package in the GoFrame framework to add metadata tags to user-defined structs and dynamically retrieve these tags at runtime using specific methods, including how to use the Data method and Get method to obtain metadata tag information of a specified object."
-keywords: ["GoFrame", "GoFrame framework", "gmeta", "metadata", "tag", "dynamic retrieval", "struct", "API documentation", "data method", "retrieve method"]
+updated: "2026-12-18"
+description: "Detailed guide to the util/gmeta metadata package in GoFrame, explaining how to embed gmeta.Meta (aliased as g.Meta) into custom structs to attach metadata tags and retrieve them dynamically at runtime. Covers type Meta struct{}, exact signatures and return-value edge cases for gmeta.Data(object any) map[string]string and gmeta.Get(object any, key string) *gvar.Var, non-intrusive JSON/Map serialization, and compilable examples."
+keywords: ["GoFrame", "GoFrame Framework", "gmeta", "gmeta.Meta", "g.Meta", "metadata", "struct metadata", "struct tag", "dynamic retrieval", "gmeta.Data", "gmeta.Get", "gvar.Var", "gtag placeholder", "ORM metadata", "utilities"]
 ---
 
 # Metadata
 
-## Introduction
+## Basic Introduction
 
-Mainly used for embedding into user-defined structs, and through the form of tags to attach custom tag content (metadata) to the struct of the `gmeta` package, and dynamically retrieve these custom tag contents at runtime through specific methods.
+The `gmeta` package (`github.com/gogf/gf/v2/util/gmeta`) allows embedding an empty struct `gmeta.Meta` (commonly via its alias `g.Meta`) into user-defined structs so you can attach custom metadata through Go struct tags and dynamically retrieve that metadata at runtime via `Data` or `Get`.
+
+Across the `GoFrame` ecosystem, `gmeta` is widely used for standardized HTTP route request definitions (such as `path`, `method`, `tags`, and `summary`) as well as `ORM` and custom domain metadata. Because `Meta` is an empty struct, embedding it does not pollute `json.Marshal` or `gconv.Map` output.
 
 **Usage:**
 
@@ -28,72 +30,86 @@ import "github.com/gogf/gf/v2/util/gmeta"
 
 [https://pkg.go.dev/github.com/gogf/gf/v2/util/gmeta](https://pkg.go.dev/github.com/gogf/gf/v2/util/gmeta)
 
-**Method List:**
+**Types & Methods:**
 
 ```go
-func Data(object interface{}) map[string]interface{}
-func Get(object interface{}, key string) *gvar.Var
+type Meta struct{}
+
+func Data(object any) map[string]string
+func Get(object any, key string) *gvar.Var
 ```
 
-## Usage Example
+:::tip
+In most cases, struct definitions use the `g.Meta` alias for `gmeta.Meta` (defined in `github.com/gogf/gf/v2/frame/g`). Under the hood, `gmeta` parses tags via `gstructs.ParseTag`, which automatically supports `{key}` placeholder expansion from [Tag Management-gtag](https://goframe.org/en/docs/components/util-gtag).
+:::
+
+## Return Values & Edge Cases
+
+1. **`Data(object any) map[string]string`**:
+   - Accepts a struct value or pointer (resolved internally by `gstructs.StructType`).
+   - Returns `nil` if `object` is not a struct (or cannot be resolved to a struct type).
+   - Returns an empty `map[string]string{}` (non-`nil`) if the struct does not embed `gmeta.Meta` (i.e., no field named `Meta` of type `gmeta.Meta`).
+2. **`Get(object any, key string) *gvar.Var`**:
+   - Returns the metadata value for `key` wrapped in `*gvar.Var` for convenient type conversion.
+   - Returns `nil` if `key` does not exist (or if `object` is not a struct / does not embed `Meta`).
+
+## Usage Examples
 
 ### `Data` Method
 
-The `Data` method is used to obtain the metadata tags of a specified `struct` object and return them as a `map`.
+The `Data` method retrieves all metadata tags of a specified `struct` object and returns them as `map[string]string`.
 
 ```go
 package main
 
 import (
-    "fmt"
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/util/gmeta"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/util/gmeta"
 )
 
 func main() {
-    type User struct {
-        g.Meta `orm:"user" db:"mysql"`
-        Id         int
-        Name       string
-    }
-    g.Dump(gmeta.Data(User{}))
+	type User struct {
+		g.Meta `orm:"user" db:"mysql"`
+		Id     int
+		Name   string
+	}
+	g.Dump(gmeta.Data(User{}))
 }
 ```
 
-:::tip
-Most of the time, in struct definitions, we use the alias `g.Meta` for `gmeta.Meta`.
-:::
-
 After execution, the terminal outputs:
 
-```json
+```text
 {
-    "db": "mysql",
-    "orm": "user"
+    "db":  "mysql",
+    "orm": "user",
 }
 ```
 
 ### `Get` Method
 
-The `Get` method is used to retrieve metadata tag information of a specified name from a specified `struct` object.
+The `Get` method retrieves the metadata tag with a specified name from a `struct` object and returns `*gvar.Var`, or `nil` when the key does not exist.
 
 ```go
 package main
 
 import (
-    "fmt"
-    "github.com/gogf/gf/v2/util/gmeta"
+	"fmt"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/util/gmeta"
 )
 
 func main() {
-    type User struct {
-        g.Meta `orm:"user" db:"mysql"`
-        Id         int
-        Name       string
-    }
-    user := User{}
-    fmt.Println(gmeta.Get(user, "orm").String())
-    fmt.Println(gmeta.Get(user, "db").String())
+	type User struct {
+		g.Meta `orm:"user" db:"mysql"`
+		Id     int
+		Name   string
+	}
+	user := User{}
+	fmt.Println(gmeta.Get(user, "orm").String())
+	fmt.Println(gmeta.Get(user, "db").String())
+	fmt.Println(gmeta.Get(user, "none") == nil)
 }
 ```
 
@@ -102,4 +118,5 @@ After execution, the terminal outputs:
 ```text
 user
 mysql
+true
 ```

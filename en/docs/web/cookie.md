@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "Web Server"
 category: "Web Server"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Use Cookie for session management in the GoFrame framework. Developers can easily get, set, and delete cookies through the ghttp.Request object. It also discusses obtaining and setting SessionId, handling cookie expiration, and simple methods to inherit and use session objects in controllers. These features provide powerful tools for web developers to manage user sessions, ensuring the flexibility and adaptability of web applications."
-keywords: ["Cookie", "GoFrame", "GoFrame Framework", "ghttp", "SessionId", "API Documentation", "SetCookie", "HTTP Server", "Session", "Web Development"]
+updated: "2026-12-18"
+description: "A complete guide to HTTP Cookie management using ghttp.Cookie in GoFrame. Covers accurate API signatures and examples for Get, Set, SetCookie, SetHttpCookie, Remove, and SessionId helpers, explains CookieOptions (SameSite, Secure, HttpOnly) and global ServerConfig Cookie settings, and demonstrates how to configure browser-session cookies."
+keywords: ["Cookie", "GoFrame", "GoFrame Framework", "ghttp", "SessionId", "gfsessionid", "CookieOptions", "SameSite", "Secure", "HttpOnly", "SetCookie", "SetHttpCookie", "HTTP Server", "ServerConfig", "Session Management", "Web Development"]
 ---
 
 # Cookie
@@ -18,85 +18,170 @@ keywords: ["Cookie", "GoFrame", "GoFrame Framework", "ghttp", "SessionId", "API 
 
 API Documentation: [https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#Cookie](https://pkg.go.dev/github.com/gogf/gf/v2/net/ghttp#Cookie)
 
-Common Methods:
+Common methods and struct definitions:
 
 ```go
 type Cookie
     func GetCookie(r *Request) *Cookie
     func (c *Cookie) Contains(key string) bool
     func (c *Cookie) Flush()
-    func (c *Cookie) Get(key string, def ...string) string
+    func (c *Cookie) Get(key string, def ...string) *gvar.Var
     func (c *Cookie) GetSessionId() string
     func (c *Cookie) Map() map[string]string
     func (c *Cookie) Remove(key string)
     func (c *Cookie) RemoveCookie(key, domain, path string)
     func (c *Cookie) Set(key, value string)
-    func (c *Cookie) SetCookie(key, value, domain, path string, maxAge time.Duration, httpOnly ...bool)
+    func (c *Cookie) SetCookie(key, value, domain, path string, maxAge time.Duration, options ...CookieOptions)
     func (c *Cookie) SetHttpCookie(httpCookie *http.Cookie)
     func (c *Cookie) SetSessionId(id string)
+
+// CookieOptions provides security config for cookies
+type CookieOptions struct {
+    SameSite http.SameSite // Cookie SameSite property
+    Secure   bool          // Cookie Secure property
+    HttpOnly bool          // Cookie HttpOnly property
+}
 ```
 
-The `Cookie` object corresponding to the current request can be obtained at any time through the `*ghttp.Request` object since both `Cookie` and `Session` are related to the request session and are therefore member objects of `ghttp.Request`, accessible to the public. The `Cookie` object does not need to be manually closed; the `HTTP Server` will automatically close it after the request cycle ends.
+You can obtain the `Cookie` object for the current request at any time through `*ghttp.Request`. Because both `Cookie` and `Session` are bound to the request lifecycle, they are exposed directly as public fields on `ghttp.Request` (`r.Cookie` / `r.Session`). In `GoFrame v2` strict routing controllers, you can also obtain it via `g.RequestFromCtx(ctx).Cookie`. You do not need to manually close the `Cookie` object—the `HTTP Server` automatically flushes (`Flush`) any written cookies into the response headers once request handling finishes.
 
-Additionally, `Cookie` encapsulates two methods related to `SessionId`:
+Key notes:
 
-1. `Cookie.GetSessionId()` is used to obtain the `SessionId` submitted by the current request. Each request's `SessionId` is unique and accompanies the entire request cycle. The value may be empty.
-2. `Cookie.SetSessionId(id string)` is used to custom-set the `SessionId` into the `Cookie`, which is then returned to the client (often the browser) for storage. Subsequently, the client can carry the `SessionId` in `Cookie` with each request.
+- `Cookie.Get(key string, def ...string) *gvar.Var` returns a `*gvar.Var` generic wrapper, making type conversion convenient via `.String()`, `.Int()`, `.Bool()`, etc. If the key does not exist and no default `def` is provided, it returns `nil` (calling `.String()` or similar conversion methods on a `nil` `*gvar.Var` safely returns the zero value of that type).
+- `Cookie.Set(key, value string)` applies the server's default domain (`cookieDomain`), path (`cookiePath`), expiration (`cookieMaxAge`, default `365d`), and security options (`cookieSameSite`, `cookieSecure`, `cookieHttpOnly`).
 
-When setting the `Cookie` variable, an expiration time can be given, which is an optional parameter. The default `Cookie` expiration time is one year.
+In addition, `Cookie` provides two convenience methods for `SessionId`:
+
+1. `Cookie.GetSessionId()` retrieves the `SessionId` sent in the current request's cookies. Each session has a unique `SessionId`, or an empty string if the client did not send one.
+2. `Cookie.SetSessionId(id string)` writes a custom `SessionId` into the response `Cookie` for the client (typically a browser) to store. Its TTL uses `ServerConfig.SessionCookieMaxAge` (default `24h`), and it inherits the server's global `Cookie` domain, path, and security options.
 
 :::tip
-The default storage name for `SessionId` in `Cookie` is `gfsession`.
+The default cookie name for storing `SessionId` is `gfsessionid` (customizable via `ServerConfig.SessionIdName` or `s.SetSessionIdName(...)`).
 :::
 
-## Usage Example
+## Basic Usage Example
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/frame/g"
-    "github.com/gogf/gf/v2/os/gtime"
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/os/gtime"
 )
 
 func main() {
-    s := g.Server()
-    s.BindHandler("/cookie", func(r *ghttp.Request) {
-        datetime := r.Cookie.Get("datetime")
-        r.Cookie.Set("datetime", gtime.Datetime())
-        r.Response.Write("datetime:", datetime)
-    })
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.BindHandler("/cookie", func(r *ghttp.Request) {
+		datetime := r.Cookie.Get("datetime")
+		r.Cookie.Set("datetime", gtime.Datetime())
+		r.Response.Write("datetime:", datetime)
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-Execute the outer `main.go`, and try refreshing the page [http://127.0.0.1:8199/cookie](http://127.0.0.1:8199/cookie), the displayed time keeps changing.
+Run the program and refresh [http://127.0.0.1:8199/cookie](http://127.0.0.1:8199/cookie) multiple times to see the previously saved timestamp update on each request.
 
-For controller objects, many session-related object pointers inherited from the base class controller can be regarded as aliases and used directly, all pointing to the same object:
+In `GoFrame v2` strict routing (`func(ctx context.Context, req *Req) (res *Res, err error)`), retrieve `*ghttp.Request` via `g.RequestFromCtx(ctx)` to read or write cookies:
 
 ```go
-type Controller struct {
-    Request  *ghttp.Request  // Request data object
-    Response *ghttp.Response // Response data object (r.Response)
-    Server   *ghttp.Server   // WebServer object (r.Server)
-    Cookie   *ghttp.Cookie   // COOKIE operation object (r.Cookie)
-    Session  *ghttp.Session  // SESSION operation object
-    View     *View           // View object
+r := g.RequestFromCtx(ctx)
+token := r.Cookie.Get("token").String()
+r.Cookie.Set("token", "example-token")
+```
+
+## `Cookie` Security Options and Global Configuration
+
+### Setting Security Attributes on a Single Cookie
+
+Pass the optional `options ...CookieOptions` argument to `SetCookie` to control `SameSite`, `Secure`, and `HttpOnly` per cookie:
+
+```go
+package main
+
+import (
+	"net/http"
+	"time"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+)
+
+func main() {
+	s := g.Server()
+	s.BindHandler("/set", func(r *ghttp.Request) {
+		r.Cookie.SetCookie(
+			"token",
+			"abcdef123456",
+			"",
+			"/",
+			24*time.Hour,
+			ghttp.CookieOptions{
+				SameSite: http.SameSiteLaxMode,
+				Secure:   true,
+				HttpOnly: true,
+			},
+		)
+		r.Response.Write("ok")
+	})
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-Since `Cookie` is already a very familiar component to web developers, and the related `API` is very simple, further elaboration is not needed here.
+If you need fine-grained control over all standard library `*http.Cookie` fields (such as `RawExpires`, `MaxAge`, or `Partitioned`), call `r.Cookie.SetHttpCookie(&http.Cookie{...})` directly. For more details on cross-site `SameSite` behavior, see [SameSite Configuration](https://goframe.org/en/docs/web/senior-same-site).
+
+### Global `ServerConfig` Cookie Settings
+
+To apply consistent defaults across all cookies written with `r.Cookie.Set(...)` and `r.Cookie.SetSessionId(...)`, configure the global `Cookie` fields in your server configuration file or via `SetConfigWithMap`:
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `cookieMaxAge` | `time.Duration` | `365d` | Default `Cookie` expiration duration |
+| `cookiePath` | `string` | `"/"` | Default `Cookie` valid path (also applies to the `SessionId` cookie) |
+| `cookieDomain` | `string` | `""` | Default `Cookie` valid domain; defaults to the current request domain when empty (also applies to the `SessionId` cookie) |
+| `cookieSameSite` | `string` | `""` | Global `SameSite` policy: `"lax"`, `"none"`, or `"strict"` (lowercase); empty uses default mode (also applies to the `SessionId` cookie) |
+| `cookieSecure` | `bool` | `false` | Whether cookies are only sent over `HTTPS` connections (also applies to the `SessionId` cookie) |
+| `cookieHttpOnly` | `bool` | `false` | Whether to prevent client-side `JavaScript` access to cookies (also applies to the `SessionId` cookie) |
+
+YAML configuration example:
+
+```yaml
+server:
+  address:        ":8199"
+  cookieMaxAge:   "7d"
+  cookiePath:     "/"
+  cookieDomain:   ""
+  cookieSameSite: "lax"
+  cookieSecure:   true
+  cookieHttpOnly: true
+```
+
+Go code example (`cookieSameSite`, `cookieSecure`, and `cookieHttpOnly` do not have dedicated `Set*` methods and must be set through `SetConfig`, `SetConfigWithMap`, or a configuration file):
+
+```go
+s := g.Server()
+_ = s.SetConfigWithMap(g.Map{
+	"cookieSameSite": "lax",
+	"cookieSecure":   true,
+	"cookieHttpOnly": true,
+})
+```
+
+For full server configuration details, see [Configuration](https://goframe.org/en/docs/web/server-config).
 
 ## `Cookie` Session Expiry
 
-The default validity period for `Cookie` is 1 year. If we want the Cookie to expire with the user's browsing session, like this:
+By default, a `Cookie` expires after `1` year (`365d`). If you want a cookie to expire automatically when the user's browser session ends, like this:
 
 ![](https://goframe.org/markdown/6aca8ffefa9db267e2a4ecf1423ba6be.png)
 
-Then we only need to set the `Cookie` key-value pair via `SetCookie` and set the `maxAge` parameter to `0`. Like this:
+Simply write it with `SetCookie` and pass `0` for `maxAge`:
 
-```
+```go
 r.Cookie.SetCookie("MyCookieKey", "MyCookieValue", "", "/", 0)
 ```
+
+Similarly, to make the `SessionId` cookie expire with the browser session, set `sessionCookieMaxAge` to `"0"` in configuration (or call `s.SetSessionCookieMaxAge(0)`).

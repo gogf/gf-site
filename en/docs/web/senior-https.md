@@ -7,46 +7,66 @@ version: "2.10.x(Latest)"
 section: "Web Server"
 category: "Web Server / Advanced Features"
 published: "2024-11-24"
-updated: "2024-11-24"
-description: "Build an HTTPS service using the GoFrame framework, including preparation, example code, and how to obtain a free SSL certificate via Let's Encrypt. Additionally, it discusses methods to support both HTTP and HTTPS access protocols under the same WebServer, ensuring your application is more secure."
-keywords: ["GoFrame", "HTTPS", "TLS", "WebServer", "Certbot", "Let’s Encrypt", "SSL证书", "ghttp", "自动续期", "证书生成"]
+updated: "2026-12-18"
+description: "A complete guide to building and configuring HTTPS and TLS services in GoFrame. Covers exact signatures and YAML options for EnableHTTPS, SetTLSConfig, SetHTTPSAddr, SetHTTPSPort, and GetListenedHTTPSPort, generating self-signed OpenSSL certificates, serving HTTP and HTTPS from a single server, loading certificates embedded via gres, dynamic certificate hot reloading with GetCertificate (v2.10.3+), and obtaining free certificates from Let's Encrypt."
+keywords: ["GoFrame", "GoFrame Framework", "HTTPS", "TLS", "EnableHTTPS", "SetTLSConfig", "SetHTTPSAddr", "SetHTTPSPort", "GetListenedHTTPSPort", "GetCertificate", "Dynamic Certificate Reload", "gres Resource Packing", "Certbot", "Let's Encrypt", "SSL Certificate", "ghttp"]
 ---
 
 # HTTPS & TLS
 
-## HTTPS Service
+## Core Methods & Configuration
 
-Establishing an `HTTPS` service is very simple, using the `EnableHTTPS(certFile, keyFile string) error` method provided by the framework's WebServer. Obviously, this method requires two parameters, namely, two certificate files used for `HTTPS` asymmetric encryption and the corresponding key file.
+Enabling `HTTPS` and customizing `TLS` in `GoFrame` is straightforward. `ghttp.Server` provides the following core methods (none of them return an `error`; if a certificate or key file passed to `EnableHTTPS` cannot be found, the server logs a fatal error and exits):
+
+```go
+func (s *Server) EnableHTTPS(certFile, keyFile string, tlsConfig ...*tls.Config)
+func (s *Server) SetTLSConfig(tlsConfig *tls.Config)
+func (s *Server) SetHTTPSAddr(address string)
+func (s *Server) SetHTTPSPort(port ...int)
+func (s *Server) GetListenedHTTPSPort() int
+```
+
+Method and configuration reference:
+
+| Method | `config.yaml` Key | Description |
+| --- | --- | --- |
+| `EnableHTTPS(certFile, keyFile, tlsConfig...)` | `httpsCertPath` / `httpsKeyPath` | Configures certificate and private key paths and enables `HTTPS`; accepts an optional 3rd `*tls.Config` parameter and supports certificates packed into `gres` |
+| `SetTLSConfig(tlsConfig)` | — (Go code only) | Directly supplies a custom `*tls.Config` and enables `HTTPS`, supporting dynamic certificate loading/reloading via `GetCertificate` without static certificate files |
+| `SetHTTPSAddr(address)` | `httpsAddr` | Sets the `HTTPS` listening address (e.g., `":443"`, `"0.0.0.0:8443"`); multiple addresses are separated by `,` |
+| `SetHTTPSPort(port...)` | `httpsAddr` | Sets one or more `HTTPS` listening ports; pass `0` to bind a random free port |
+| `GetListenedHTTPSPort()` | — | Returns the actual listened `HTTPS` port (especially useful with random port `SetHTTPSPort(0)`) |
+
+## Basic HTTPS Service
 
 ### Preparation
 
-For local demonstrations, we can use the `openssl` command to generate a local certificate and the corresponding key file for testing. The command is as follows:
+For local testing, you can generate a self-signed certificate and private key using `openssl`:
 
-1. Use the common `RSA` algorithm to generate a key file
+1. Generate an `RSA` private key:
 
-```shell
-openssl genrsa -out server.key 2048
-```
+    ```shell
+    openssl genrsa -out server.key 2048
+    ```
 
-Additionally, we can use the `ECDSA` algorithm to generate the key file:
+    (Optional) Or generate an `ECDSA` private key:
 
-```shell
-openssl ecparam -genkey -name secp384r1 -out server.key
-```
+    ```shell
+    openssl ecparam -genkey -name secp384r1 -out server.key
+    ```
 
-2. Generate a certificate file based on the key file
+2. Generate a self-signed certificate from the key:
 
-```shell
-openssl req -new -x509 -key server.key -out server.crt -days 365
-```
+    ```shell
+    openssl req -new -x509 -key server.key -out server.crt -days 365
+    ```
 
-3. (Optional) Generate a public key file based on the key, which is used for client-server communication
+3. (Optional) Extract the public key file from the private key:
 
-```shell
-openssl rsa -in server.key -out server.key.public
-```
+    ```shell
+    openssl rsa -in server.key -out server.key.public
+    ```
 
-The `openssl` supports many algorithms and command parameters. If you want to learn more, please use the `man openssl` command to view. In this example, the local environment (`Ubuntu`) uses the command to generate the related key, public key, and certificate files as follows:
+`openssl` supports many algorithms and flags; consult `man openssl` for full details. Below is a sample terminal session on `Ubuntu`:
 
 ```bash
 $ openssl genrsa -out server.key 2048
@@ -61,7 +81,7 @@ You are about to be asked to enter information that will be incorporated
 into your certificate request.
 What you are about to enter is what is called a Distinguished Name or a DN.
 There are quite a few fields but you can leave some blank
-For some fields, there will be a default value,
+For some fields there will be a default value,
 If you enter '.', the field will be left blank.
 -----
 Country Name (2 letter code) [AU]:CH
@@ -84,118 +104,194 @@ drwxr-xr-x 90 john john 4096 Apr 23 20:55 ../
 -rw-rw-r--  1 john john 1675 Apr 23 21:26 server.key.public
 ```
 
-When generating the certificate, the command prompts you to enter some information, which you can leave blank by pressing enter. We randomly filled in some information here.
+During certificate creation, you can press Enter to leave prompts blank or fill in values as needed.
 
 ### Example Code
 
-Based on the generated key and certificate files, we demonstrate how to use `ghttp.Server` to implement an HTTPS service. The example code is as follows:
+Start a standalone `HTTPS` server using the generated certificate and key files:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := ghttp.GetServer()
-    s.BindHandler("/", func(r *ghttp.Request){
-        r.Response.Writeln("Hello world from HTTPS!")
-    })
-    s.EnableHTTPS("/home/john/https/server.crt", "/home/john/https/server.key")
-    s.SetPort(8199)
-    s.Run()
+	s := g.Server()
+	s.BindHandler("/", func(r *ghttp.Request) {
+		r.Response.Writeln("Hello world from HTTPS!")
+	})
+	s.EnableHTTPS("server.crt", "server.key")
+	s.SetPort(8199)
+	s.Run()
 }
 ```
 
-As you can see, we directly pass the addresses of the previously generated certificate and key files to `EnableHTTPS`, and set the HTTPS service port using `s.SetPort(8199)`. Of course, we can also use `s.SetHTTPSPort(8199)` to achieve this. In a single service, there is no difference between the two, but when `WebServer` needs to support both `HTTP` and `HTTPS` services simultaneously, their roles are different. We will introduce this feature later. Afterward, we visit the page [https://127.0.0.1:8199/](https://127.0.0.1:8199/) to see the effect:
+When only `HTTPS` is enabled and neither `SetHTTPSPort` nor `SetHTTPSAddr` is called, `Server` automatically uses the port configured by `SetPort(8199)` (or `SetAddr`) for `HTTPS` (defaulting to `:443` if neither is set). When serving both `HTTP` and `HTTPS` simultaneously, configure their ports separately via `SetPort`/`SetAddr` and `SetHTTPSPort`/`SetHTTPSAddr`.
+
+Visit [https://127.0.0.1:8199/](https://127.0.0.1:8199/) in your browser:
 
 ![](https://goframe.org/markdown/5dc4bd89fa1808fd5bd803fbb51d8436.png)
 
-You can see the browser gives a prompt, mainly because the certificate we generated is private, not provided by a third-party trusted company. Browsers usually come with some third-party trusted HTTPS certificate authorities. HTTPS certificates provided by these authorities are considered authoritative and trustworthy by the browser, which is why this prompt does not appear. Generally, this kind of third-party trusted authority certificate cost ranges from a few thousand to tens of thousands of RMB per year. Interested friends can learn more through search engines.
+Because the locally generated certificate is self-signed rather than issued by a browser-trusted Certificate Authority (CA), the browser displays a security warning.
 
 ![](https://goframe.org/markdown/cf2c20d3a4af3e5f3efe850b5fa89bc1.png)
 
-Here, we directly click `Advanced`, then click `Proceed to 127.0.0.1 (unsafe)`, and finally, you can see the expected result output on the page:
+Click `Advanced` -> `Proceed to 127.0.0.1 (unsafe)` to view the response:
 
 ![](https://goframe.org/markdown/725593f084b193851698d89a35a2bc40.png)
 
-## Support for `HTTPS` and `HTTP`
+## Serving Both `HTTPS` and `HTTP` on One Server
 
-We often encounter situations where we need to provide the same service through both HTTP and HTTPS, that is, the only difference is the port and access protocol, while everything else is the same. If we run it using the traditional method of multiple `WebServers`, it will be cumbersome. To easily solve the developer's troubles, `ghttp` provides a very convenient feature: supports "the same" `WebServer` to simultaneously support both `HTTPS` and `HTTP` access protocols. Let's take a look at an example:
+In many deployments, a single service needs to accept both `HTTP` and `HTTPS` traffic with identical routing logic. `ghttp.Server` natively supports listening on both protocols within a **single `Server` instance**:
 
 ```go
 package main
 
 import (
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := ghttp.GetServer()
-    s.BindHandler("/", func(r *ghttp.Request){
-        r.Response.Writeln("You can see this content through both HTTP and HTTPS!")
-    })
-    s.EnableHTTPS("/home/john/https/server.crt", "/home/john/https/server.key")
-    s.SetHTTPSPort(443)
-    s.SetPort(80)
-    s.Run()
+	s := g.Server()
+	s.BindHandler("/", func(r *ghttp.Request) {
+		r.Response.Writeln("You can see this content through both HTTP and HTTPS!")
+	})
+	s.EnableHTTPS("server.crt", "server.key")
+	s.SetHTTPSPort(443)
+	s.SetPort(80)
+	s.Run()
 }
 ```
 
-After execution, accessing these two addresses locally [http://127.0.0.1/](http://127.0.0.1/) and [https://127.0.0.1/](https://127.0.0.1/) will show the same content (it should be noted that due to some systems' permission restrictions, WebServer binding `80` and `443` ports require `root/administrator` permissions. If an error is reported when starting, you can change the port number and re-execute it).
+After starting the server, both [http://127.0.0.1/](http://127.0.0.1/) and [https://127.0.0.1/](https://127.0.0.1/) serve the same content (binding privileged ports `80` and `443` requires `root`/administrator privileges on most systems; use ports like `8080` and `8443` for unprivileged local testing).
 
-In this example, we used two methods to enable HTTPS features:
+When using ephemeral ports (`s.SetPort(0)` and `s.SetHTTPSPort(0)`) or inspecting runtime ports, call `s.GetListenedPort()` for the `HTTP` port and `s.GetListenedHTTPSPort()` for the `HTTPS` port.
+
+## Advanced Usage
+
+### Packing Certificates into `gres` Resource Manager
+
+`EnableHTTPS` resolves certificate and key paths in the following order:
+
+1. Direct filesystem path (`gfile.RealPath`)
+2. Relative to the current working directory (`gfile.Pwd()`)
+3. Relative to the `main` package directory (`gfile.MainPkgPath()`)
+4. **`gres` built-in resource manager** (`gres.Contains(certFile)`)
+
+If you bundle your certificate directory (for example `resource/certs`) into the binary with `gf pack` and import the generated `packed` package, simply pass the packed resource paths to `EnableHTTPS`. GoFrame automatically loads them from memory via `tls.X509KeyPair(gres.GetContent(certFile), gres.GetContent(keyFile))`, enabling single-binary deployment.
+
+### Custom `TLSConfig` & Dynamic Certificate Loading / Hot Reload
+
+When you need to enforce a minimum TLS version, enable mutual TLS (mTLS), serve SNI multi-domain certificates, or **dynamically load/hot-reload certificates without restarting the process** (e.g., via `ACME` or file watchers), call `s.SetTLSConfig(...)` directly or pass the optional 3rd `tlsConfig` argument to `s.EnableHTTPS(certFile, keyFile, tlsConfig)`.
+
+:::tip
+Starting with `GoFrame v2.10.3` (#4789), when a custom `*tls.Config` provides a `GetCertificate` callback, `CreateListenerTLS` skips loading static `certFile`/`keyFile` pairs. You can enable `HTTPS` purely with `s.SetTLSConfig(&tls.Config{GetCertificate: ...})` without needing static certificate file paths.
+:::
+
+The example below uses `SetTLSConfig` with `GetCertificate` to support zero-downtime certificate reloading while enforcing `TLS 1.2` or higher:
 
 ```go
-func (s *Server) EnableHTTPS(certFile, keyFile string) error
-func (s *Server) SetHTTPSPort(port ...int) error
+package main
+
+import (
+	"crypto/tls"
+	"sync"
+
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
+)
+
+type CertHolder struct {
+	mu   sync.RWMutex
+	cert *tls.Certificate
+}
+
+func (h *CertHolder) Load(certFile, keyFile string) error {
+	cert, err := tls.LoadX509KeyPair(certFile, keyFile)
+	if err != nil {
+		return err
+	}
+	h.mu.Lock()
+	h.cert = &cert
+	h.mu.Unlock()
+	return nil
+}
+
+func (h *CertHolder) GetCertificate(_ *tls.ClientHelloInfo) (*tls.Certificate, error) {
+	h.mu.RLock()
+	defer h.mu.RUnlock()
+	return h.cert, nil
+}
+
+func main() {
+	holder := &CertHolder{}
+	if err := holder.Load("server.crt", "server.key"); err != nil {
+		panic(err)
+	}
+	// Call holder.Load(...) again from a cron job or file watcher to hot-reload certificates seamlessly
+
+	s := g.Server()
+	s.BindHandler("/", func(r *ghttp.Request) {
+		r.Response.Writeln("Dynamic TLS certificate enabled!")
+	})
+	s.SetTLSConfig(&tls.Config{
+		MinVersion:     tls.VersionTLS12,
+		GetCertificate: holder.GetCertificate,
+	})
+	s.SetHTTPSAddr(":8443")
+	s.Run()
+}
 ```
 
-One is to add certificate and key files, and the other is to set the listening port for the HTTPS protocol. Once these two properties are set, the WebServer will enable the HTTPS feature. Moreover, the example also sets the listening port for HTTP services through the `SetPort` method, so the WebServer will simultaneously listen to the specified HTTPS and HTTP service ports.
+### Enabling HTTPS via Configuration File
 
-## Using `Let’s Encrypt` Free Certificates
+You can also configure static certificate paths and HTTPS listening addresses in `config.yaml`:
 
-There are many `SSL free certificate` authorities, such as:
+```yaml
+server:
+  address:       ":80"
+  httpsAddr:     ":443"
+  httpsCertPath: "/etc/letsencrypt/live/goframe.org/fullchain.pem"
+  httpsKeyPath:  "/etc/letsencrypt/live/goframe.org/privkey.pem"
+```
 
-1. `Tencent Cloud DV SSL Certificate`: [https://cloud.tencent.com/product/ssl](https://cloud.tencent.com/product/ssl)
-2. `Let’s Encrypt`: [https://letsencrypt.org/](https://letsencrypt.org/)
-3. `CloudFlare SSL`: [https://www.cloudflare.com/](https://www.cloudflare.com/)
-4. `StartSSL`: [https://www.startcomca.com/](https://www.startcomca.com/)
-5. `Wosign沃通SSL`: [https://www.wosign.com/](https://www.wosign.com/)
-6. `loovit.net AlphaSSL`: [https://www.lowendtalk.com/entry/register?Target=discussion%2Fcomment%2F2306096](https://www.lowendtalk.com/entry/register?Target=discussion%2Fcomment%2F2306096)
+## Using `Let's Encrypt` Free Certificates
 
-The following example uses `Let's Encrypt` to introduce how to apply, use, and renew a free certificate.
+Popular free trusted `SSL/TLS` certificate authorities and providers include:
 
-`Let’s Encrypt` official website: [https://letsencrypt.org/](https://letsencrypt.org/)
+1. `Let's Encrypt`: [https://letsencrypt.org/](https://letsencrypt.org/)
+2. `ZeroSSL`: [https://zerossl.com/](https://zerossl.com/)
+3. `Cloudflare SSL`: [https://www.cloudflare.com/](https://www.cloudflare.com/)
+4. Free `DV SSL` certificates offered by major cloud providers (e.g., Tencent Cloud, Alibaba Cloud)
 
-The following is an example of how to apply for a `Let's Encrypt` free certificate and use it with the `GoFrame` framework under the `Ubuntu` system.
+The sections below walk through obtaining, using, and renewing a free `Let's Encrypt` certificate on `Ubuntu` with `Certbot`.
 
 ### Install `Certbot`
 
 `Certbot` official website: [https://certbot.eff.org/](https://certbot.eff.org/)
 
-To apply for a `Let’s Encrypt` free certificate, you need to use the `certbot` tool:
+On `Ubuntu` / `Debian`, install directly via `apt` (see the official documentation for `snap` or other OS instructions):
 
-```
-sudo apt-get update
-sudo apt-get install software-properties-common
-sudo add-apt-repository ppa:certbot/certbot
+```bash
 sudo apt-get update
 sudo apt-get install certbot
 ```
 
 ### Apply for a Certificate
 
-Use the following command:
+Run the following command (`--standalone` temporarily binds port `80` for `http-01` domain validation):
 
-```
-certbot certonly --standalone -d domain_name --staple-ocsp -m email_address --agree-tos
+```bash
+certbot certonly --standalone -d your.domain.com --staple-ocsp -m you@example.com --agree-tos
 ```
 
-For example:
+Example output:
 
-```
+```text
 root@ip-172-31-41-204:~# certbot certonly --standalone -d goframe.org --staple-ocsp -m john@goframe.org --agree-tos
 Saving debug log to /var/log/letsencrypt/letsencrypt.log
 Plugins selected: Authenticator standalone, Installer None
@@ -211,19 +307,11 @@ IMPORTANT NOTES:
    /etc/letsencrypt/live/goframe.org/fullchain.pem
    Your key file has been saved at:
    /etc/letsencrypt/live/goframe.org/privkey.pem
-   Your cert will expire on 2019-01-25. To obtain a new or tweaked
-   version of this certificate in the future, simply run certbot
-   again. To non-interactively renew *all* of your certificates, run
-   "certbot renew"
- - If you like Certbot, please consider supporting our work by:
-
-   Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
-   Donating to EFF:                    https://eff.org/donate-le
 ```
 
-By default, the certificate will be installed in `/etc/letsencrypt/`, with the certificate and private key files respectively being:
+By default, the full certificate chain and private key are saved under `/etc/letsencrypt/live/<domain>/`:
 
-```
+```text
 /etc/letsencrypt/live/goframe.org/fullchain.pem
 /etc/letsencrypt/live/goframe.org/privkey.pem
 ```
@@ -234,45 +322,42 @@ By default, the certificate will be installed in `/etc/letsencrypt/`, with the c
 package main
 
 import (
-    "github.com/gogf/gf/v2/net/ghttp"
+	"github.com/gogf/gf/v2/frame/g"
+	"github.com/gogf/gf/v2/net/ghttp"
 )
 
 func main() {
-    s := ghttp.GetServer()
-    s.BindHandler("/", func(r *ghttp.Request){
-        r.Response.Writeln("Hello world from HTTPS!")
-    })
-    s.EnableHTTPS("/etc/letsencrypt/live/goframe.org/fullchain.pem", "/etc/letsencrypt/live/goframe.org/privkey.pem")
-    s.Run()
+	s := g.Server()
+	s.BindHandler("/", func(r *ghttp.Request) {
+		r.Response.Writeln("Hello world from HTTPS!")
+	})
+	s.EnableHTTPS(
+		"/etc/letsencrypt/live/goframe.org/fullchain.pem",
+		"/etc/letsencrypt/live/goframe.org/privkey.pem",
+	)
+	s.Run()
 }
 ```
 
 ### Certificate Renewal
 
-The certificate is valid for `3 months` by default, and it needs to be renewed manually after expiration, using the following command:
+`Let's Encrypt` certificates are valid for `90` days and can be renewed via:
 
-```
+```bash
 certbot renew
 ```
 
-Example 1, we can use the `crontab` scheduled task to achieve automatic renewal:
+Example 1: Use `crontab` to attempt daily renewal and trigger a graceful reload on a `GoFrame` server with [Graceful Restart](https://goframe.org/en/docs/web/senior-hot-reload) enabled via `SIGUSR1`:
 
-```
-# Try to renew once a day, restart the WebServer running on `GoFrame` framework successfully
+```cron
+# Attempt renewal daily and gracefully reload the GoFrame WebServer upon renewal
 0 3 * * * certbot renew --quiet --renew-hook "kill -SIGUSR1 $(pidof process_name)"
 ```
 
-Example 2, if we manage the certificate through `nginx`, we can set up a scheduled task like this:
+Example 2: If TLS is terminated by a front-end `nginx` proxy, schedule automatic renewal with a fallback start command:
 
-```
-# Try to renew once a day, certificate renewal requires closing the WebServer listening on port 80
-0 3 * * * service nginx stop && certbot renew --quiet --renew-hook "service nginx start"
-```
-
-To prevent potential failures of the `certbot renew` command leading to `nginx` not restarting, to ensure stability, you can do this:
-
-```
-# Try to renew once a day, certificate renewal requires closing the WebServer listening on port 80
+```cron
+# Attempt renewal daily, temporarily stopping nginx to free port 80
 0 3 * * * service nginx stop && certbot renew --quiet --renew-hook "service nginx start"
 5 3 * * * service nginx start
 ```
