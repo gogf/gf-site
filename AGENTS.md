@@ -62,8 +62,7 @@
   - `.agents/instructions/doc-format.instructions.md`：官网 Markdown 文档格式规范
   - `.agents/instructions/go.instructions.md`：Go 官方版本发布说明编写规范
 - `.agents/skills/`：可复用的标准 Agent Skills：
-  - `gf-release`：对比 GoFrame 源码版本差异，生成版本发布文档与组件文档更新任务清单
-  - `gf-release-docs-update`：按任务清单与源码变更批量更新 `docs/docs/` 组件使用文档
+  - `gf-release`：对比 GoFrame 源码版本差异，先输出版本变更摘要并生成进度清单，随后直接完成 `docs/release/` 发布说明与 `docs/docs/` 组件使用文档同步更新
   - `gf-i18n-sync`：基于 `make check` 补齐缺失英文文档并清理英文侧孤儿文件
   - `gf-i18n-update`：将指定日期或提交之后修改的中文文档增量同步至英文文档
 
