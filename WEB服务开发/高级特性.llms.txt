@@ -1,0 +1,47 @@
+# GoFrame — 高级特性
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：高级特性
+- 栏目主页：https://goframe.org/WEB服务开发/高级特性
+- 栏目导读 (Markdown)：https://goframe.org/WEB服务开发/高级特性.md
+- 文档版本：2.6.x
+- 收录文档：11 篇（总计约 17,099 tokens，最近更新：2024-11-25）
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [静态文件服务](https://goframe.org/WEB服务开发/高级特性/静态文件服务.md)（更新：2024-10-31，约 1,267 tokens）
+  - 摘要：静态文件服务配置
+  - 核心章节：静态文件服务配置 | 示例1， 基本使用 | 示例2，静态目录映射 | 示例3，静态目录映射，优先级控制 | 示例4， URI 重写 | 示例5，跨域
+- [服务日志管理](https://goframe.org/WEB服务开发/高级特性/服务日志管理.md)（更新：2024-10-31，约 1,184 tokens）
+  - 摘要：GoFrame 框架提供了完善的 Server 日志管理功能，包括 access log 以及 error log，推荐使用配置文件的方式统一配置管理。
+  - 核心章节：日志配置 | 日志格式 | 自定义日志处理 | Server 日志与业务日志
+- [HTTPS & TLS](https://goframe.org/WEB服务开发/高级特性/HTTPS & TLS.md)（更新：2024-10-31，约 2,375 tokens）
+  - 摘要：HTTPS服务
+  - 核心章节：HTTPS服务 | HTTPS 与 HTTP 支持 | 使用 Let’s Encrypt 免费证书
+- [平滑重启特性](https://goframe.org/WEB服务开发/高级特性/平滑重启特性.md)（更新：2024-10-31，约 2,062 tokens）
+  - 摘要：平滑重启( 热重启)是指 WebServer 在重启的时候不会中断已有请求的执行。该特性在不同的项目版本发布的时候特别有用，例如，当需要先后发布两个版本： A、 B，那么在 A 执行的过程当中，我们可以将 B 的程序发布 直接覆盖 A 的程序，并使用平滑重启特性(使用 Web 或者 命令行)无缝地将请求过渡到新版本的服务中。
+  - 核心章节：Web管理 | 命令行管理 | 其他管理方式
+- [CORS跨域处理](https://goframe.org/WEB服务开发/高级特性/CORS跨域处理.md)（更新：2024-10-31，约 1,541 tokens）
+  - 摘要：允许接口跨域往往是需要结合 中间件/拦截器 一起使用，来统一设置某些路由规则下的接口可以跨域访问。
+  - 核心章节：CORS 对象 | CORS 配置 | OPTIONS 请求 | 示例1，基本使用 | 示例2，授权跨域 Origin | 示例3，自定义检测授权
+- [CSRF防御设置](https://goframe.org/WEB服务开发/高级特性/CSRF防御设置.md)（更新：2024-10-31，约 732 tokens）
+  - 摘要：跨站请求伪造（英语： Cross-Site Request Forgery），也被称为one-click attack或者session riding，通常缩写为CSRF 或者XSRF， 是一种挟制用户在当前已登录的Web应用程序上执行非本意的操作的攻击方法。跟跨网站脚本（ XSS）相比， XSS 利用的是用户对指定网站的信任， CSRF 利用的是网站对用…
+  - 核心章节：如何防御 | 使用方式 | 代码示例 | 通过请求体验效果
+- [HOOK事件回调](https://goframe.org/WEB服务开发/高级特性/HOOK事件回调.md)（更新：2024-11-25，约 3,335 tokens）
+  - 摘要：ghttp.Server 提供了事件回调注册功能，类似于其他框架的 中间件 功能，相比较于 中间件，事件回调的特性更加简单。
+  - 核心章节：回调优先级 | ExitHook 方法 | 接口鉴权控制 | 中间件与事件回调 | 静态文件事件 | 事件回调示例
+- [WebSocket服务](https://goframe.org/WEB服务开发/高级特性/WebSocket服务.md)（更新：2024-10-31，约 1,794 tokens）
+  - 摘要：使用 goframe 框架进行 websocket 开发相当简单。我们以下通过实现一个简单的 echo服务器 来演示 goframe 框架的 websocket 的使用（客户端使用HTML5实现）。
+  - 核心章节：HTML5客户端 | WebSocket服务端 | HTTPS的WebSocket | 示例结果展示 | Websocket安全校验 | WebSocket Client 客户端
+- [自定义状态码处理](https://goframe.org/WEB服务开发/高级特性/自定义状态码处理.md)（更新：2024-10-31，约 738 tokens）
+  - 摘要：我们可以对WebServer指定的状态码进行自定义处理，例如针对常见的 404/403/500 等错误，我们可以展示自定义的错误信息、页面内容，或者跳转到一个特定的页面。
+  - 核心章节：基本使用 | 批量设置 | 注意事项
+- [PProf服务性能分析](https://goframe.org/WEB服务开发/高级特性/PProf服务性能分析.md)（更新：2024-10-31，约 1,877 tokens）
+  - 摘要：GoFrame 框架的 Web Server 提供了非常强大和简便的服务性能分析功能，内部完美集成了 pprof 性能分析工具，可以在任何时候通过 EnablePProf 方法启用性能分析特性，并可自定义性能分析工具页面路由地址，不传递路由地址时，默认URI地址为 /debug/pprof。
+  - 核心章节：PProf 启用 | PProf 指标 | PProf 页面 | 性能采集分析
+- [SameSite 设置](https://goframe.org/WEB服务开发/高级特性/SameSite 设置.md)（更新：2024-10-31，约 194 tokens）
+  - 摘要：SameSite 介绍
+  - 核心章节：SameSite 介绍 | 如何设置？

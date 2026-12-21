@@ -1,0 +1,209 @@
+# GoFrame — 数据库ORM
+
+> 驱动引入
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：核心组件 / 数据库ORM
+- 栏目主页：https://goframe.org/核心组件/数据库ORM
+- 栏目导读 (Markdown)：https://goframe.org/核心组件/数据库ORM.md
+- 文档版本：2.6.x
+- 收录文档：57 篇（总计约 48,281 tokens，最近更新：2025-12-01）
+- 上级栏目索引：[核心组件](https://goframe.org/核心组件.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [ORM链式操作](https://goframe.org/核心组件/数据库ORM/ORM链式操作.llms.txt)（26 篇，约 26,552 tokens）：基本介绍
+- [ORM事务处理](https://goframe.org/核心组件/数据库ORM/ORM事务处理.llms.txt)（3 篇，约 3,850 tokens）：基本介绍
+- [ORM接口开发](https://goframe.org/核心组件/数据库ORM/ORM接口开发.llms.txt)（2 篇，约 1,342 tokens）：gdb 模块使用了非常灵活且扩展性强的接口设计，接口设计允许开发者可以非常方便地自定义实现和替换接口定义中的任何方法。
+- [ORM最佳实践](https://goframe.org/核心组件/数据库ORM/ORM最佳实践.llms.txt)（3 篇，约 1,663 tokens）：基本介绍
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [ORM方法操作(原生)](https://goframe.org/核心组件/数据库ORM/ORM方法操作-原生.md)（更新：2024-10-31，约 1,075 tokens）
+  - 摘要：方法操作
+  - 核心章节：方法操作 | 操作示例
+- [ORM使用配置](https://goframe.org/核心组件/数据库ORM/ORM使用配置.md)（更新：2024-10-31，约 3,131 tokens）
+  - 摘要：配置文件
+  - 核心章节：配置文件 | 原生配置(高阶，可选) | 常见问题
+- [ORM时区处理](https://goframe.org/核心组件/数据库ORM/ORM时区处理.md)（更新：2024-10-31，约 936 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍 | 转换示例 | 改进建议
+- [ORM模型生成](https://goframe.org/核心组件/数据库ORM/ORM模型生成.md)（更新：2024-10-31，约 47 tokens）
+  - 摘要：模型自动生成
+  - 核心章节：模型自动生成
+- [ORM上下文变量](https://goframe.org/核心组件/数据库ORM/ORM上下文变量.md)（更新：2024-10-31，约 503 tokens）
+  - 摘要：ORM 支持传递自定义的 context 上下文变量，用于异步 IO 控制、上下文信息传递（特别是链路跟踪信息的传递）、以及嵌套事务支持。
+  - 核心章节：请求超时控制 | 链路跟踪信息 | 模型上下文操作 | 嵌套事务支持
+- [ORM常见问题](https://goframe.org/核心组件/数据库ORM/ORM常见问题.md)（更新：2024-10-31，约 428 tokens）
+  - 摘要：driver: bad connection
+  - 核心章节：driver: bad connection | update/insert 操作不生效 | cannot find database driver for specified database type "xxx"， did you misspell type name "xxx" or forget importing the database driver? | 数据库打开 DEBUG 日志后，查询的 SQL 语句中发现出现 WHERE 0=1 的语句 | MYSQL中的表情,用SQL查询后,乱码问题
+
+### ORM高级特性
+
+- [ORM高级特性-RawSQL](https://goframe.org/核心组件/数据库ORM/ORM高级特性/ORM高级特性-RawSQL.md)（更新：2024-10-31，约 530 tokens）
+  - 摘要：由于 ORM 的安全性保障，所有输入的参数在底层都将使用预处理模式执行，防止常见的 SQL 注入风险。在某一些场景中，我们期望在生成执行的SQL语句中嵌入自定义的SQL语句，那么我们可以使用 ORM 的 RawSQL 特性，通过 gdb.Raw 类型来实现。我们来看几个示例。
+  - 核心章节：在 Insert 中使用 RawSQL | 在 Update 中使用 RawSQL | 在 Select 中使用 RawSQL
+- [ORM高级特性-SQL捕获](https://goframe.org/核心组件/数据库ORM/ORM高级特性/ORM高级特性-SQL捕获.md)（更新：2024-10-31，约 1,042 tokens）
+  - 摘要：需要注意，框架SQL捕获的原理是，任何SQL操作生成的 SQL语句模板 加上 SQL执行参数，在被提交给底层数据库引擎前会被框架拦截，并通过框架组件自动格式化生成可供人工阅读的字符串， 仅供参考和调试，并不是完整提交给底层数据库引擎的SQL语句。捕获的SQL语句和ORM组件开启调试模式后输出的SQL语句是相同的，它们都由相同组件生成。
+  - 核心章节：CatchSQL | ToSQL
+- [ORM高级特性-调试模式](https://goframe.org/核心组件/数据库ORM/ORM高级特性/ORM高级特性-调试模式.md)（更新：2024-10-31，约 342 tokens）
+  - 摘要：为便于开发阶段调试， GoFrame ORM 支持调试模式，可以通过 Debug 配置文件配置项或者 SetDebug 配置方式开启调试模式， 随后任何的数据库 SQL 操作语句都将会由内置的日志对象，以 DEBUG 级别输出到终端或者日志文件中。以下是一个开启了调试模式的配置示例：
+- [ORM高级特性-日志输出](https://goframe.org/核心组件/数据库ORM/ORM高级特性/ORM高级特性-日志输出.md)（更新：2024-10-31，约 700 tokens）
+  - 摘要：ORM 日志的输出，是在提交底层数据库 driver 之前， ORM 将链式操作或者 SQL 构成的模板与执行参数进行格式化打印展示，供人工阅读调试。由于底层 driver 可能会对提交参数进行二次的转换，所以这里的日志输出仅供参考，并不完全是底层真正执行的 SQL 语句。
+- [ORM高级特性-字段映射](https://goframe.org/核心组件/数据库ORM/ORM高级特性/ORM高级特性-字段映射.md)（更新：2024-10-31，约 1,481 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍 | 重要说明 | 使用示例
+- [ORM高级特性-空跑特性](https://goframe.org/核心组件/数据库ORM/ORM高级特性/ORM高级特性-空跑特性.md)（更新：2024-10-31，约 174 tokens）
+  - 摘要：ORM 空跑可以通过 DryRun 配置项来启用，默认关闭。当 ORM 的空跑特性开启时，读取操作将会提交，而写入、更新、删除操作将会被忽略。该特性往往结合调试模式和日志输出一起使用，用于校验当前的程序（特别是脚本）执行的 SQL 是否符合预期。以下是一个开启了空跑特性的配置示例：
+- [ORM高级特性-类型识别](https://goframe.org/核心组件/数据库ORM/ORM高级特性/ORM高级特性-类型识别.md)（更新：2024-10-31，约 285 tokens）
+  - 摘要：使用 GoFrame ORM 查询数据时，由于字段值是一个泛型对象，返回的数据类型将会被自动识别映射到 Go 变量类型，作为泛型的具体值。
+- [ORM高级特性-类型转换](https://goframe.org/核心组件/数据库ORM/ORM高级特性/ORM高级特性-类型转换.md)（更新：2024-10-31，约 266 tokens）
+  - 摘要：gdb 的数据记录结果（ Value）支持非常灵活的类型转换，并内置支持常用的数十种数据类型的转换。
+- [ORM高级特性-内嵌结构支持](https://goframe.org/核心组件/数据库ORM/ORM高级特性/ORM高级特性-内嵌结构支持.md)（更新：2024-10-31，约 121 tokens）
+  - 摘要：GoFrame ORM 组件针对于 struct 内嵌结构提供了良好的支持，包括参数传递、结果处理。例如：
+- [ORM高级特性-自定义类型转换](https://goframe.org/核心组件/数据库ORM/ORM高级特性/ORM高级特性-自定义类型转换.md)（更新：2024-10-31，约 73 tokens）
+  - 摘要：当我们需要将查询的结果转换到自定义的类型中，无论是作为直接转换的类型还是作为 struct 的属性，都可以通过实现特定的接口来实现。详细介绍请参考 类型转换-UnmarshalValue 章节。
+
+### ORM结果处理
+
+- [ORM结果处理-结果类型](https://goframe.org/核心组件/数据库ORM/ORM结果处理/ORM结果处理-结果类型.md)（更新：2024-10-31，约 1,267 tokens）
+  - 摘要：一、数据结构
+  - 核心章节：一、数据结构 | 二、 Record 数据记录 | 三、 Result 数据集合
+- [ORM结果处理-为空判断](https://goframe.org/核心组件/数据库ORM/ORM结果处理/ORM结果处理-为空判断.md)（更新：2024-10-31，约 922 tokens）
+  - 摘要：使用 GoFrame ORM 对返回结果为空判断非常简便，大部分场景下直接判断返回的数据是否为 nil 或者长度为 0，或者使用 IsEmpty/IsNil 方法。
+  - 核心章节：一、数据集合（多条） | 二、数据记录（单条） | 三、数据字段值 | 四、字段值数组 | 五、 Struct 对象（🔥注意🔥） | 六、 Struct 数组
+- [ORM结果处理-空数组结构返回](https://goframe.org/核心组件/数据库ORM/ORM结果处理/ORM结果处理-空数组结构返回.md)（更新：2024-10-31，约 510 tokens）
+  - 摘要：痛点描述
+  - 核心章节：痛点描述 | 改进方案
+
+### ORM链式操作 / ORM链式操作-模型关联
+
+- [模型关联-动态关联-ScanList](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-模型关联/模型关联-动态关联-ScanList.md)（更新：2024-10-31，约 2,067 tokens）
+  - 摘要：gf 的 ORM 没有采用其他 ORM 常见的 BelongsTo, HasOne, HasMany, ManyToMany 这样的模型关联设计，这样的关联关系维护较繁琐，例如外键约束、额外的标签备注等，对开发者有一定的心智负担。因此 gf 框架不倾向于通过向模型结构体中注入过多复杂的标签内容、关联属性或方法，并一如既往地尝试着简化设计，目标是使得模型关联…
+  - 核心章节：数据结构 | 数据模型 | 数据写入 | 数据查询
+- [模型关联-静态关联-With特性](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-模型关联/模型关联-静态关联-With特性.md)（更新：2024-11-04，约 4,404 tokens）
+  - 摘要：一、设计背景
+  - 核心章节：一、设计背景 | 二、举个例子 | 三、详细说明 | 四、使用限制 | 五、递归关联 | 六、模型示例 等
+
+### ORM链式操作 / ORM链式操作-数据查询
+
+- [ORM查询-Where/WhereOr/WhereNot](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-数据查询/ORM查询-WhereWhereOrWhereNot.md)（更新：2024-10-31，约 2,041 tokens）
+  - 摘要：ORM 组件提供了一些常用的条件查询方法，并且条件方法支持多种数据类型输入。
+  - 核心章节：Where/WhereOr 查询条件 | Wheref 格式化条件字符串 | WherePri 支持主键的查询条件 | WhereBuilder 复杂条件组合 | 注意事项：空数组条件引发的 0=1 条件
+- [ORM查询-All/One/Array/Value/Count](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-数据查询/ORM查询-AllOneArrayValueCount.md)（更新：2024-10-31，约 356 tokens）
+  - 摘要：这5个方法是数据查询比较常用的方法，方法列表：
+  - 核心章节：这5个方法是数据查询比较常用的方法，方法列表：
+- [ORM查询-AllAndCount](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-数据查询/ORM查询-AllAndCount.md)（更新：2024-10-31，约 364 tokens）
+  - 摘要：该方法从 v2.5.0 版本开始提供，用于同时查询数据记录列表及总数量，一般用于分页查询场景中，简化分页查询逻辑。
+- [ORM查询-Scan](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-数据查询/ORM查询-Scan.md)（更新：2024-10-31，约 320 tokens）
+  - 摘要：Scan 方法支持将查询结果转换为结构体或者结构体数组， Scan 方法将会根据给定的参数类型自动识别执行的转换类型。
+  - 核心章节：struct 对象 | struct 数组
+- [ORM查询-ScanAndCount](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-数据查询/ORM查询-ScanAndCount.md)（更新：2024-10-31，约 411 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍 | 使用示例 | 注意事项
+- [ORM查询-LeftJoin/RightJoin/InnerJoin](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-数据查询/ORM查询-LeftJoinRightJoinInnerJoin.md)（更新：2024-10-31，约 1,220 tokens）
+  - 摘要：LeftJoin/RightJoin/InnerJoin
+  - 核心章节：LeftJoin/RightJoin/InnerJoin | 自定义数据表别名 | LeftJoinOnFields/RightJoinOnFields/InnerJoinOnFields | 结合 dao 使用示例
+- [ORM查询-Group/Order/Having](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-数据查询/ORM查询-GroupOrderHaving.md)（更新：2024-10-31，约 351 tokens）
+  - 摘要：Group/Order 分组与排序
+  - 核心章节：Group/Order 分组与排序 | Having 条件过滤
+- [ORM查询-Union/UnionAll](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-数据查询/ORM查询-UnionUnionAll.md)（更新：2024-10-31，约 611 tokens）
+  - 摘要：GoFrame ORM 组件支持 Union/UnionAll 操作， Union/UnionAll 操作符用于连接两个以上的 SELECT 语句的结果组合到一个结果集合中，关于 Union/UnionAll 组合查询的相关介绍可以参考MySQL的官方文档介绍 https://dev.mysql.com/doc/refman/8.0/en/union.ht…
+  - 核心章节：方法定义 | Union | UnionAll
+- [ORM查询-子查询特性](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-数据查询/ORM查询-子查询特性.md)（更新：2024-10-31，约 313 tokens）
+  - 摘要：ORM 组件目前支持常见的三种语法的子查询： Where 子查询、 Having 子查询及 From 子查询。
+  - 核心章节：Where 子查询 | Having 子查询 | From 子查询
+- [ORM查询-常用操作示例](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-数据查询/ORM查询-常用操作示例.md)（更新：2024-10-31，约 2,278 tokens）
+  - 摘要：in 查询
+  - 核心章节：in 查询 | like 查询 | min/max/avg/sum | count 查询 | distinct 查询 | between 查询 等
+
+### ORM链式操作
+
+- [ORM链式操作-模型创建](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-模型创建.md)（更新：2024-10-31，约 1,260 tokens）
+  - 摘要：模型创建
+  - 核心章节：模型创建 | 链式安全
+- [ORM链式操作-写入保存](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-写入保存.md)（更新：2024-11-04，约 1,409 tokens）
+  - 摘要：常用方法
+  - 核心章节：常用方法 | 使用示例 | RawSQL 语句嵌入
+- [ORM链式操作-更新删除](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-更新删除.md)（更新：2024-10-31，约 1,125 tokens）
+  - 摘要：为安全性保证、防止误操作， Update 及 Delete 方法必须带有 Where 条件才能提交执行，否则将会错误返回，错误信息如： there should be WHERE condition statement for XXX operation。 goframe 是一款用于企业生产级别的框架，各个模块设计严谨，工程实践的细节处理得比较好。
+  - 核心章节：Update 更新方法 | Counter 更新特性 | Increment/Decrement 自增/减 | RawSQL 语句嵌入 | Delete 删除方法 | 软删除特性
+- [ORM链式操作-对象输入](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-对象输入.md)（更新：2024-10-31，约 320 tokens）
+  - 摘要：Data/Where/WherePri/And/Or 方法支持任意的 string/map/slice/struct/struct 数据类型参数，该特性为 gdb 提供了很高的灵活性。当使用 struct/ struct 对象作为输入参数时，将会被自动解析为 map 类型，只有 struct 的 公开属性 能够被转换，并且支持 orm/ gconv/…
+- [ORM链式操作-字段过滤](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-字段过滤.md)（更新：2024-10-31，约 1,827 tokens）
+  - 摘要：Fields/FieldsEx 字段过滤
+  - 核心章节：Fields/FieldsEx 字段过滤 | OmitEmpty 空值过滤 | OmitNil 空值过滤 | Filter 字段过滤(已内置)
+- [ORM链式操作-字段获取](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-字段获取.md)（更新：2024-10-31，约 225 tokens）
+  - 摘要：FieldsStr/FieldsExStr 字段获取
+  - 核心章节：FieldsStr/FieldsExStr 字段获取
+- [ORM链式操作-事务处理](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-事务处理.md)（更新：2024-10-31，约 648 tokens）
+  - 摘要：Model 对象也可以通过 TX 事务接口创建，通过事务对象创建的 Model 对象与通过 DB 数据库对象创建的 Model 对象功能是一样的，只不过前者的所有操作都是基于事务，而当事务提交或者回滚后，对应的 Model 对象不能被继续使用，否则会返回错误。因为该 TX 接口不能被继续使用，一个事务对象仅对应于一个事务流程， Commit/…
+  - 核心章节：示例1，通过 Transaction | 示例2，通过 TX 链式操作
+- [ORM链式操作-查询缓存](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-查询缓存.md)（更新：2024-10-31，约 1,388 tokens）
+  - 摘要：查询缓存
+  - 核心章节：查询缓存 | 缓存管理 | 使用示例
+- [ORM链式操作-时间维护](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-时间维护.md)（更新：2024-10-31，约 1,202 tokens）
+  - 摘要：需要注意，该特性仅对链式操作有效。
+  - 核心章节：特性的启用 | created_at 写入时间 | updated_at 更新时间 | deleted_at 数据软删除
+- [ORM链式操作-主从切换](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-主从切换.md)（更新：2024-10-31，约 448 tokens）
+  - 摘要：从之前的介绍我们知道 gdb 支持基于应用层的主从配置以及读写分离，并且所有的特性仅需要通过简单的配置即可实现， gdb 内部将会对SQL请求自动地进行主从切换。以下是一个简单的主从配置，包含一主一从：
+- [ORM链式操作-数据库切换](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-数据库切换.md)（更新：2024-10-31，约 423 tokens）
+  - 摘要：我们知道数据库的配置中有支持对默认数据库的配置，因此 DB 对象及 Model 对象在初始化的时候已经绑定到了特定的数据库上。运行时切换数据库有几种方案（假如我们的数据库有 user 用户数据库和 order 订单数据库）：
+- [ORM链式操作-悲观锁 & 乐观锁](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-悲观锁 & 乐观锁.md)（更新：2024-10-31，约 765 tokens）
+  - 摘要：悲观锁（Pessimistic Lock），顾名思义，就是很悲观，每次去拿数据的时候都认为别人会修改，所以每次在拿数据的时候都会上锁，这样别人想拿这个数据就会阻塞直到它拿到锁。传统的关系型数据库里边就用到了很多这种锁机制，比如行锁、表锁、读锁、写锁等，都是在做操作之前先上锁。
+  - 核心章节：悲观锁使用 | 乐观锁使用 | 锁机制总结
+- [ORM链式操作(🔥重点🔥)](https://goframe.org/核心组件/数据库ORM/ORM链式操作.md)（更新：2024-10-31，约 310 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍 | 部分不支持的操作
+- [ORM链式操作-Hook特性](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-Hook特性.md)（更新：2024-12-09，约 374 tokens）
+  - 摘要：Hook 特性允许我们对特性的 Model 绑定 CRUD 钩子处理。
+  - 核心章节：相关定义 | 使用示例
+- [ORM链式操作-Handler特性](https://goframe.org/核心组件/数据库ORM/ORM链式操作/ORM链式操作-Handler特性.md)（更新：2024-10-31，约 402 tokens）
+  - 摘要：Handler 特性允许您轻松地复用常见的逻辑。
+  - 核心章节：示例1，查询 | 示例2，分页
+
+### ORM事务处理
+
+- [ORM事务处理-常规操作](https://goframe.org/核心组件/数据库ORM/ORM事务处理/ORM事务处理-常规操作.md)（更新：2024-10-31，约 480 tokens）
+  - 摘要：常规的事务操作方法为 Begin/Commit/Rollback，每一个方法指定特定的事务操作。开启事务操作可以通过执行 db.Begin 方法，该方法返回事务的操作接口，类型为 gdb.Tx，通过该对象执行后续的数据库操作，并可通过 tx.Commit 提交修改，或者通过 tx.Rollback 回滚修改。
+  - 核心章节：一、开启事务操作 | 二、事务回滚操作 | 三、事务提交操作 | 四、事务链式操作
+- [ORM事务处理-闭包操作](https://goframe.org/核心组件/数据库ORM/ORM事务处理/ORM事务处理-闭包操作.md)（更新：2024-10-31，约 560 tokens）
+  - 摘要：一、痛点描述
+  - 核心章节：一、痛点描述 | 二、闭包操作
+- [ORM事务处理-嵌套事务](https://goframe.org/核心组件/数据库ORM/ORM事务处理/ORM事务处理-嵌套事务.md)（更新：2024-10-31，约 2,810 tokens）
+  - 摘要：从 GoFrame ORM 支持数据库嵌套事务，嵌套事务在业务项目中用得比较多，特别是业务模块之间的相互调用，保证各个业务模块的数据库操作都处于一个事务中，其原理是通过传递的 context 上下文来隐式传递和关联同一个事务对象。需要注意的是，数据库服务往往并不支持嵌套事务，而是依靠 ORM 组件层通过 Transaction Save Point 特性实…
+  - 核心章节：一、示例SQL | 二、常规操作（不推荐） | 三、闭包操作(推荐) | 四、 SavePoint/RollbackTo | 五、嵌套事务在工程中的参考示例
+- [ORM事务处理](https://goframe.org/核心组件/数据库ORM/ORM事务处理.md)（更新：2024-10-31，约 199 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍
+
+### ORM接口开发
+
+- [ORM接口开发-回调处理](https://goframe.org/核心组件/数据库ORM/ORM接口开发/ORM接口开发-回调处理.md)（更新：2025-12-01，约 847 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍 | 使用示例 | 注意事项
+- [ORM接口开发-驱动开发](https://goframe.org/核心组件/数据库ORM/ORM接口开发/ORM接口开发-驱动开发.md)（更新：2024-10-31，约 495 tokens）
+  - 摘要：框架数据库组件的驱动意义在于，数据库上层业务使用的各种方法操作不用变化，只需要修改配置中的数据库类型即可切换支持到新的数据库。
+  - 核心章节：驱动注册 | 驱动实现 | 注意事项
+- [ORM接口开发](https://goframe.org/核心组件/数据库ORM/ORM接口开发.md)（更新：2024-10-31，约 480 tokens）
+  - 摘要：gdb 模块使用了非常灵活且扩展性强的接口设计，接口设计允许开发者可以非常方便地自定义实现和替换接口定义中的任何方法。
+  - 核心章节：DB 接口 | DB 接口关系 | Driver 接口
+
+### ORM最佳实践
+
+- [利用指针属性和do对象实现灵活的修改接口](https://goframe.org/核心组件/数据库ORM/ORM最佳实践/利用指针属性和do对象实现灵活的修改接口.md)（更新：2024-12-24，约 646 tokens）
+  - 摘要：大家都知道框架自带的开发工具可以生成 do 对象代码，该 do 对象主要用于查询、修改、写入等操作时对操作字段的自动 nil 过滤。
+  - 核心章节：数据结构 | 请求API定义 | 业务逻辑实现
+- [复杂类型尽量使用json存储，便于Scan到对象时自动化转换，避免自定义解析](https://goframe.org/核心组件/数据库ORM/ORM最佳实践/复杂类型尽量使用json存储，便于Scan到对象时自动化转换，避免自定义解析.md)（更新：2024-10-31，约 701 tokens）
+  - 摘要：举一个🌰。假如我们需要实现产品售卖规格列表，其中包含可选择的分片数量、分片容量以及副本数量，如下图（非现网代码，仅供示例学习）：
+- [查询时避免返回对象初始化及sql.ErrNoRows判断](https://goframe.org/核心组件/数据库ORM/ORM最佳实践/查询时避免返回对象初始化及sql.ErrNoRows判断.md)（更新：2024-10-31，约 316 tokens）
+  - 摘要：查询时避免返回对象初始化及 sql.ErrNoRows 判断
+  - 核心章节：查询时避免返回对象初始化及 sql.ErrNoRows 判断
+- [ORM最佳实践](https://goframe.org/核心组件/数据库ORM/ORM最佳实践.md)（更新：2024-10-31，约 52 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍
