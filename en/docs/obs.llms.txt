@@ -1,0 +1,109 @@
+# GoFrame — Service Observability
+
+> Introduces the service observability capabilities of the GoFrame framework, including distributed tracing (OpenTelemetry/Jaeger), monitoring and alerting (Prometheus/Grafana), and log collection. With the unified interfaces and tools provided by the framework…
+
+## Section Metadata
+
+- Section Path: Documentation / Service Observability
+- Section Page: https://goframe.org/en/docs/obs
+- Section Overview (Markdown): https://goframe.org/en/docs/obs.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 19 docs (~41,153 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Documentation](https://goframe.org/en/docs.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Service Tracing](https://goframe.org/en/docs/obs/tracing.llms.txt) (9 docs, ~20,749 tokens): Introduces the service tracing capabilities of the GoFrame framework, which implements standardized Distributed Tracing. Covers preparation…
+- [Service Metrics](https://goframe.org/en/docs/obs/metrics.llms.txt) (8 docs, ~19,561 tokens): Introduces the service monitoring and alerting capabilities of the GoFrame framework, available starting from v2.7. Developers can quickly…
+
+## Documents
+
+### Service Tracing
+
+- [Service Tracing](https://goframe.org/en/docs/obs/tracing.md) (updated: 2026-12-18, ~390 tokens)
+  - Summary: Introduces the service tracing capabilities of the GoFrame framework, which implements standardized Distributed Tracing. Covers preparation, basic examples, background concepts,…
+  - Sections: Directory Index
+  - Keywords: Service Tracing, Distributed Tracing, GoFrame, GoFrame Framework, Tracing Implementation, Standardized Tracing, Distributed Systems, Tracing Features
+- [Tracing - GRPC Example](https://goframe.org/en/docs/obs/tracing-grpc-example.md) (updated: 2026-12-18, ~2,964 tokens)
+  - Summary: Build a distributed-traced gRPC microservice using grpcx, etcd service discovery, MySQL ORM, and Redis caching in GoFrame v2.10.6. Includes the required server config.yaml,…
+  - Sections: Directory Structure | Protobuf | GRPC Server | GRPC Client | Viewing Results
+  - Keywords: GoFrame, GoFrame Framework, gRPC, grpcx, Tracing, Microservices, Client, Server
+- [Tracing - Intro](https://goframe.org/en/docs/obs/tracing-intro.md) (updated: 2026-12-18, ~2,606 tokens)
+  - Summary: Understand the background and core concepts of OpenTelemetry distributed tracing, including TracerProvider, Tracer, Span, Attributes, Events, SpanContext, Baggage, and Propagator.…
+  - Sections: OpenTelemetry | Key Concepts | Supported Components | Reference Materials
+  - Keywords: OpenTelemetry, Distributed Tracing, OpenTracing, OpenCensus, TracerProvider, Tracer, Span, Attributes
+- [Tracing - Preparation](https://goframe.org/en/docs/obs/tracing-prepare.md) (updated: 2026-12-18, ~1,172 tokens)
+  - Summary: Prepare a local distributed tracing environment with Jaeger and OpenTelemetry for GoFrame v2.10.6. Covers running the Jaeger all-in-one Docker container with native OTLP gRPC (431…
+  - Sections: Jaeger | Starting a Local Jaeger Instance | Example Code Repository | OTLP HTTP Wrapper Module | OTLP GRPC Wrapper Module
+  - Keywords: GoFrame, GoFrame framework, OpenTelemetry, Jaeger, Distributed Tracing, Tracing, Docker, OTLP
+- [Tracing - Basic Example](https://goframe.org/en/docs/obs/tracing-example.md) (updated: 2026-12-18, ~1,377 tokens)
+  - Summary: Learn how to implement in-process method call tracing in GoFrame v2.10.6 using the OpenTelemetry OTLP HTTP exporter. Demonstrates initializing otlphttp.Init against local Jaeger (…
+  - Sections: Single Process Example | Root Span | Span Creation Between Methods | Viewing Results
+  - Keywords: GoFrame, GoFrame Framework, Tracing, Single Process, Root Span, Jaeger UI, Span Creation, Method Call
+- [Tracing - OTLP Reporting and Custom Configuration](https://goframe.org/en/docs/obs/tracing-otlp.md) (updated: 2026-12-18, ~4,056 tokens)
+  - Summary: A complete guide to OpenTelemetry OTLP distributed tracing reporting and advanced customization in GoFrame v2.10.6. Explains the official otlpgrpc.Init and otlphttp.Init wrapper…
+  - Sections: Introduction | Official OTLP Wrapper Modules: otlpgrpc and otlphttp | Connecting to Local / Self-Hosted Jaeger and OpenTelemetry Collector | Production Custom sdk/trace.TracerProvider | Global gtrace Startup Flags and Environment Variables | Exported gtrace Utility APIs
+  - Keywords: GoFrame, GoFrame framework, distributed tracing, OpenTelemetry, OTLP, otlpgrpc, otlphttp, Jaeger
+
+### Service Tracing / 链路跟踪-最佳实践
+
+- [TraceID Injection and Retrieval](https://goframe.org/en/docs/obs/tracing-practice-inject-traceid.md) (updated: 2026-12-18, ~3,713 tokens)
+  - Summary: A comprehensive guide to injecting and retrieving TraceID and SpanID in GoFrame v2.10.6. Covers automatic TraceID propagation in gclient and ghttp, initializing traced contexts…
+  - Sections: 1. Introduction | 2. Injection of TraceID | 3. Retrieval of TraceID and SpanID | 4. Usage Examples | 5. FAQ
+  - Keywords: Tracing, TraceID, SpanID, GoFrame, GoFrame Framework, OpenTelemetry, Context, gctx.New
+
+### Service Metrics
+
+- [Metrics - Intro](https://goframe.org/en/docs/obs/metrics-intro.md) (updated: 2026-12-18, ~1,788 tokens)
+  - Summary: Introduction to monitoring and alerting fundamentals in the GoFrame framework. Covers OpenTelemetry Metrics specifications and core components (Meter Provider, Meter, Instrument,…
+  - Sections: OpenTelemetry | Framework Monitoring Components | Reference Materials
+  - Keywords: GoFrame, GoFrame Framework, Monitoring Alerts, OpenTelemetry, Metric Types, Plugin Interface, Metrics Standard, Abstract Decoupling Design
+- [Service Metrics](https://goframe.org/en/docs/obs/metrics.md) (updated: 2026-12-18, ~453 tokens)
+  - Summary: Introduces the service monitoring and alerting capabilities of the GoFrame framework, available starting from v2.7. Developers can quickly implement monitoring metrics and metric…
+  - Sections: Directory Index
+  - Keywords: Service Monitoring, Alerts, Monitoring and Alerting, Metrics Exposure, GoFrame, GoFrame Framework, Monitoring Metrics, Developers
+- [Metrics - Usage](https://goframe.org/en/docs/obs/metrics-example.md) (updated: 2026-12-18, ~3,724 tokens)
+  - Summary: Guide to developing monitoring metrics with gmetric in GoFrame v2.10.6. Covers global provider management and utility functions (GetGlobalProvider, SetGlobalProvider, IsEnabled,…
+  - Sections: Introduction | Creation of Metric Management Components | Creation of Monitoring Metric Objects | Initialization of Monitoring Metric Implementation | Usage of Monitoring Metric Objects | Data Reading of Monitoring Metrics
+  - Keywords: GoFrame, GoFrame Framework, Monitoring Metrics, otelmetric, OpenTelemetry, gmetric, Provider, NewProvider
+- [Metrics - Synchronous Metrics](https://goframe.org/en/docs/obs/metrics-sync.md) (updated: 2026-12-18, ~1,645 tokens)
+  - Summary: Guide to using synchronous monitoring metrics in GoFrame v2.10.6 with gmetric. Covers Counter, UpDownCounter (Inc, Dec, Add), and Histogram (Record, Buckets) interface definitions…
+  - Sections: Introduction | Counter & UpDownCounter | Histogram | Prometheus Exporter
+  - Keywords: GoFrame, GoFrame Framework, Monitoring Alerts, Synchronous Metrics, Counter, UpDownCounter, Histogram, UpDownCounterPerformer
+- [Metrics - Asynchronous Metrics](https://goframe.org/en/docs/obs/metrics-async.md) (updated: 2026-12-18, ~1,738 tokens)
+  - Summary: Guide to using asynchronous monitoring metrics in GoFrame v2.10.6 with gmetric. Covers ObservableCounter, ObservableUpDownCounter, and ObservableGauge, clarifies that Observe…
+  - Sections: Introduction | Meter Callback | Metric Callback | Prometheus Exporter
+  - Keywords: GoFrame, GoFrame Framework, Asynchronous Metrics, Monitoring Alerts, ObservableCounter, ObservableUpDownCounter, ObservableGauge, RegisterCallback
+- [Metrics - Attributes](https://goframe.org/en/docs/obs/metrics-attributes.md) (updated: 2026-12-18, ~3,559 tokens)
+  - Summary: Guide to using metric attributes (labels) in GoFrame v2.10.6 with gmetric. Explains constant attributes, variable (dynamic) attributes, and global attributes (including exact…
+  - Sections: Constant Attributes | Variable Attributes | Global Attributes | Attribute Helper APIs
+  - Keywords: GoFrame, GoFrame Framework, Monitoring Alerts, Metric Attributes, Constant Attributes, Variable Attributes, Global Attributes, SetGlobalAttributes
+- [Metrics - Built-in Metrics](https://goframe.org/en/docs/obs/metrics-builtin.md) (updated: 2026-12-18, ~2,362 tokens)
+  - Summary: Guide to enabling and using built-in Go runtime metrics in GoFrame v2.10.6 via otelmetric.WithBuiltInMetrics(). Covers the 8 default OpenTelemetry v1.45.0 / runtime v0.70.0 Go…
+  - Sections: Introduction | Default Built-in Metrics (OpenTelemetry Go Semantic Conventions) | Legacy Built-in Metrics Compatibility (Deprecated)
+  - Keywords: GoFrame, GoFrame Framework, Built-in Metrics, Monitoring Alerts, Go Runtime Metrics, WithBuiltInMetrics, OpenTelemetry, Prometheus
+- [Metrics - Component Metrics](https://goframe.org/en/docs/obs/metrics-components.md) (updated: 2026-12-18, ~517 tokens)
+  - Summary: Overview of GoFrame v2.10.6 framework components with built-in monitoring metrics, including HTTP Client (github.com/gogf/gf/v2/net/gclient.Client) and HTTP Server (github.com/gog…
+  - Sections: Supported Framework Component Metrics | Injecting Global Attributes for Built-in Component Metrics
+  - Keywords: GoFrame, GoFrame Framework, Monitoring Alerts, Component Metrics, HTTP Client, HTTP Server, gclient, ghttp
+- [Metrics - Export and Reporting](https://goframe.org/en/docs/obs/metrics-export.md) (updated: 2026-12-18, ~4,228 tokens)
+  - Summary: A comprehensive guide to configuring the otelmetric Provider and exporting metrics in production with GoFrame v2.10.6. Covers all 5 otelmetric options (WithReader, WithView,…
+  - Sections: Introduction | Complete otelmetric Provider Configuration | Two Production Ways to Expose Prometheus Pull Metrics | OTLP Push Reporting (OpenTelemetry v1.45.0) | Global Registration and Graceful Shutdown
+  - Keywords: GoFrame, GoFrame framework, service metrics, otelmetric, OpenTelemetry, Prometheus, PrometheusHandler, StartPrometheusMetricsServer
+
+### Service Tracing / Tracing - HTTP Example
+
+- [Tracing HTTP - Baggage](https://goframe.org/en/docs/obs/tracing-http-example-baggage.md) (updated: 2026-12-18, ~1,945 tokens)
+  - Summary: Learn how to propagate custom OpenTelemetry Baggage data across HTTP services in GoFrame v2.10.6. Includes compilable client and server examples initialized with otlphttp.Init…
+  - Sections: Baggage Cross-Service Data Propagation | Client | Server | Viewing the Results
+  - Keywords: GoFrame, GoFrame framework, tracing, HTTP example, Baggage, gclient, ghttp, client
+- [Tracing HTTP - Data Ops](https://goframe.org/en/docs/obs/tracing-http-example-with-database.md) (updated: 2026-12-18, ~2,753 tokens)
+  - Summary: Implement end-to-end distributed tracing across HTTP, MySQL ORM, Redis caching, and Logging in GoFrame v2.10.6. Provides runnable client and server code with required MySQL/Redis…
+  - Sections: HTTP+DB+Redis+Logging | Client | Server | Viewing Results
+  - Keywords: GoFrame, GoFrame Framework, Tracing, HTTP Example, Database Operations, Cache Management, ORM, gdb
+- [Tracing - HTTP Example](https://goframe.org/en/docs/obs/tracing-http-example.md) (updated: 2024-11-24, ~163 tokens)
+  - Summary: Trace the link when using the GoFrame framework. Through two examples, demonstrating the context data transfer between services and the full link tracing of HTTP, database, Redis,…
+  - Sections: Directory Index
+  - Keywords: GoFrame, GoFrame Framework, Tracing, HTTP Example, Baggage, Context Data Transfer, HTTP+DB+Redis+Logging, Service Link

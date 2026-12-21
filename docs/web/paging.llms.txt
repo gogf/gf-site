@@ -1,0 +1,34 @@
+# GoFrame — 分页管理
+
+> 详细介绍GoFrame框架中的分页管理功能，主要通过util/gpage模块与ghttp.Request.GetPage方法实现，支持动态分页、静态分页、Ajax分页、自定义URL模板以及灵活的分页样式定制，适用于传统服务端页面渲染与MVC开发场景。同时明确提示自v2.10.0起gpage组件与Request.GetPage方法已标记为Deprecated并计划在v3.0版本移除，推荐新项目优先使用gdb ORM分页或结构化API分页方案。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / WEB服务开发 / 分页管理
+- 栏目主页：https://goframe.org/docs/web/paging
+- 栏目导读 (Markdown)：https://goframe.org/docs/web/paging.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：5 篇（总计约 2,949 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[WEB服务开发](https://goframe.org/docs/web.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [分页管理-动态分页](https://goframe.org/docs/web/paging-dynamic.md)（更新：2026-12-18，约 409 tokens）
+  - 摘要：详细介绍如何在GoFrame框架中使用util/gpage组件实现动态分页功能，通过GET请求的QueryString查询字符串传递分页参数，默认参数名称为page，并结合完整可编译代码示例演示四种预定义分页样式的集成与页面渲染流程。同时明确提示自v2.10.0起gpage与Request.GetPage已被标记为废弃并计划在v3.0版本移除，推荐新项目改…
+  - 关键词：动态分页, GoFrame, GoFrame框架, 分页管理, gpage, util/gpage, Request.GetPage, GET参数
+- [分页管理-静态分页](https://goframe.org/docs/web/paging-static.md)（更新：2026-12-18，约 742 tokens）
+  - 摘要：介绍在GoFrame框架中实现静态分页管理的方法。静态分页通过路由传参的方式传递页码，与Server路由定义具有较高的耦合性，本文通过完整示例说明如何结合模糊匹配路由、命名匹配路由以及字段匹配路由实现分页功能，并提示自v2.10.0起gpage与Request.GetPage已标记为废弃并计划在v3.0移除。
+  - 核心章节：示例1，使用模糊匹配路由 | 示例2，使用字段匹配路由
+  - 关键词：GoFrame, GoFrame框架, 静态分页, 分页管理, gpage, util/gpage, Request.GetPage, 路由传参
+- [分页管理-Ajax分页](https://goframe.org/docs/web/paging-ajax.md)（更新：2026-12-18，约 589 tokens）
+  - 摘要：详细介绍在GoFrame框架中使用util/gpage组件实现Ajax异步分页的技术细节。区别于传统整页刷新分页方式，Ajax分页通过设置AjaxActionName属性调用前端JavaScript分页处理函数，结合浏览器原生fetch接口异步获取并局部渲染目标分页内容，带来更流畅的交互体验。同时明确提示自v2.10.0起gpage与Request.Get…
+  - 关键词：Ajax分页, 分页管理, JavaScript分页, fetch, GoFrame, GoFrame框架, gpage, util/gpage
+- [分页管理-URL模板](https://goframe.org/docs/web/paging-template.md)（更新：2026-12-18，约 418 tokens）
+  - 摘要：详细介绍如何在GoFrame框架中使用util/gpage组件的自定义URL模板功能，通过配置分页对象的UrlTemplate属性并利用内置页码占位变量自动替换为实际页码，从而灵活生成符合业务路由规则的分页链接并完成模板页面渲染。同时明确提示自v2.10.0起gpage与Request.GetPage已标记为废弃并计划在v3.0版本移除，推荐新项目改用OR…
+  - 关键词：GoFrame, GoFrame框架, gpage, util/gpage, 分页管理, URL模板, UrlTemplate, 自定义URL
+- [分页管理-自定义分页](https://goframe.org/docs/web/paging-customization.md)（更新：2026-12-18，约 791 tokens）
+  - 摘要：详细介绍如何在GoFrame框架中基于util/gpage组件实现自定义分页样式与分页标签名称。由于gpage.Page分页对象的所有属性与方法均为公开设计，开发者既可以通过字符串或正则替换方式重写预定义分页输出标签，也可以直接组合公开方法实现个性化分页栏展示。同时明确提示自v2.10.0起gpage与Request.GetPage已标记为废弃并计划在v3…
+  - 核心章节：自定义标签替换 | 定义分页标签名称
+  - 关键词：自定义分页, 分页管理, GoFrame, GoFrame框架, gpage, util/gpage, Request.GetPage, 标签替换

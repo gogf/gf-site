@@ -1,0 +1,70 @@
+# GoFrame — 配置管理
+
+> 详细介绍 `GoFrame` 框架并发安全的配置管理组件 `gcfg`，采用接口化设计，默认内置文件与内存内容适配器，支持 `toml/yaml/yml/json/ini/xml/properties` 格式、12-Factor 标准覆盖优先级 `GetEffective`、泛型配置加载器 `Loader[T]`、配置变更监听回调 `WatcherAdapter`，以及 `Apollo`、`Consul`、`Kubernetes ConfigMap`、`Nacos`、`Polaris` 五大官方配置中心适配器。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 核心组件 / 配置管理
+- 栏目主页：https://goframe.org/docs/core/gcfg
+- 栏目导读 (Markdown)：https://goframe.org/docs/core/gcfg.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：11 篇（总计约 24,821 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[核心组件](https://goframe.org/docs/core.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [配置管理-接口化设计](https://goframe.org/docs/core/gcfg-interface.llms.txt)（3 篇，约 5,430 tokens）：详细介绍 `GoFrame` 框架 `gcfg` 组件的接口化设计架构，包括核心配置读取接口 `Adapter`（`Available`、`Get`、`Data`）与配置变更监听扩展接口 `WatcherAdapter`（`AddWatcher`、`RemoveWatcher`…
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [配置管理-常用方法](https://goframe.org/docs/core/gcfg-funcs.md)（更新：2026-12-18，约 3,679 tokens）
+  - 摘要：全面介绍 GoFrame 框架 gcfg 配置管理组件的包级构造函数与常用读取方法，涵盖 New、NewWithAdapter、Instance、Available、Get/MustGet、v2.10.1 新增遵循 12-Factor 标准覆盖优先级的 GetEffective/MustGetEffective、以配置文件优先的…
+  - 核心章节：对象创建与单例获取 | Available | GetEffective 与 MustGetEffective（v2.10.1+） | GetWithEnv | MustGetWithEnv | GetWithCmd 等
+  - 关键词：GoFrame, GoFrame框架, 配置管理, gcfg, GetEffective, MustGetEffective, GetWithEnv, MustGetWithEnv
+- [配置管理-配置对象](https://goframe.org/docs/core/gcfg-cfg.md)（更新：2026-12-18，约 944 tokens）
+  - 摘要：详细介绍 GoFrame 框架中配置管理对象的获取和使用方法，包括通过 g.Cfg() 和 gcfg.Instance() 以单例模式获取全局或命名配置对象、通过英文点号层级访问配置项、按扩展名自动检索与缓存热刷新特性，以及多配置文件场景下自定义单例名称的精确文件匹配与不存在时的错误处理行为。
+  - 核心章节：使用 g.Cfg | 使用 gcfg.Instance | 自动检索特性
+  - 关键词：GoFrame, GoFrame框架, 配置管理, gcfg, 全局配置, 单例模式, g.Cfg, gcfg.Instance
+- [配置管理-文件配置](https://goframe.org/docs/core/gcfg-file.md)（更新：2026-12-18，约 3,141 tokens）
+  - 摘要：详细介绍 `GoFrame` 框架 `gcfg` 组件默认的文件系统适配器 `AdapterFile`，支持 `TOML`、`YAML`（`YML`）、`JSON`、`INI`、`XML`、`PROPERTIES` 等多种格式。系统讲解默认配置文件与环境变量/命令行参数覆盖规范、`gres` 资源管理器与本地目录的完整检索优先级、常用公开方法（`SetVi…
+  - 核心章节：配置文件 | 配置目录 | 内容配置 | 常用公开方法 | 层级访问 | 注意事项 等
+  - 关键词：GoFrame, GoFrame框架, gcfg, 配置管理, 文件配置, AdapterFile, 自动检测更新, 目录配置
+- [配置管理-YAML格式](https://goframe.org/docs/core/gcfg-yaml.md)（更新：2026-12-18，约 1,354 tokens）
+  - 摘要：详细介绍在 `GoFrame` 框架中使用 `YAML`（`.yaml` / `.yml`）格式进行配置管理的语法规范与示例，底层由 `encoding/gyaml` 解析。系统讲解对象、数组、复合结构、纯量类型、单双引号转义规则、多行字符串折叠与换行保留，以及锚点与别名引用等常用语法。
+  - 核心章节：一、简介 | 二、对象 | 三、数组 | 四、复合结构 | 五、纯量 | 六、字符串 等
+  - 关键词：GoFrame, GoFrame框架, 配置管理, gcfg, YAML格式, yml, gyaml, 数据串行化
+- [配置管理-TOML格式](https://goframe.org/docs/core/gcfg-toml.md)（更新：2024-11-11，约 1,555 tokens）
+  - 摘要：TOML格式在GoFrame框架中的使用，包括其与其他文件格式的比较、基础语法、数值与BOOL值处理、日期时间、数组、表格、表格数组等内容，帮助用户更好地理解和应用TOML配置管理。
+  - 核心章节：基本介绍 | 与其他格式比较 | 基础语法 | 注释 | 字符串 | 数值与BOOL值 等
+  - 关键词：GoFrame, TOML配置, 配置管理, TOML语法, 键值对, 表格数组, 数据序列化, YAML比较
+- [配置管理-配置监听回调](https://goframe.org/docs/core/gcfg-watcher.md)（更新：2026-12-18，约 3,911 tokens）
+  - 摘要：详细介绍 GoFrame 框架 gcfg 组件的配置监听回调机制，涵盖 WatcherAdapter 完整接口定义（含 WatcherFunc 与 IsWatching）、WatcherRegistry 辅助管理器、本地与全部五个远程配置中心适配器的支持情况与 Watch 开关前提、OperationType 与 ContextKey 全部常量，以及…
+  - 核心章节：基本介绍 | 接口定义与核心类型 | 适配器适配情况 | 上下文键与操作类型常量 | 使用方法 | 观察者上下文信息详解 等
+  - 关键词：GoFrame, GoFrame框架, 配置管理, gcfg, WatcherAdapter, WatcherFunc, WatcherRegistry, IsWatching
+- [配置管理-Loader加载器](https://goframe.org/docs/core/gcfg-loader.md)（更新：2026-12-18，约 3,011 tokens）
+  - 摘要：详细介绍 `GoFrame` 框架 `gcfg` 组件自 `v2.10.0` 引入的泛型配置加载器 `Loader[T]`，提供类似 `Spring Boot` `@ConfigurationProperties` 的强类型配置绑定、自动热更新监控、链式回调配置与错误处理机制。完整列出全部 API 方法签名、默认值与 `SetReuseTargetStru…
+  - 核心章节：功能特性 | 基本使用 | 配置文件示例 | 高级特性 | API 参考 | 完整示例 等
+  - 关键词：GoFrame, GoFrame框架, 配置管理, gcfg, Loader, 配置加载器, 自动绑定, 配置监听
+
+### 配置管理-接口化设计
+
+- [配置管理-AdapterFile](https://goframe.org/docs/core/gcfg-interface-adapter-file.md)（更新：2026-02-11，约 442 tokens）
+  - 摘要：全面讲解`GoFrame`框架`gcfg`组件中`AdapterFile`的使用，作为框架默认的配置管理实现方式，基于文件进行配置加载和读取。介绍两种使用方式：通过`g.Cfg()`单例对象便捷使用，或通过`gcfg.NewWithAdapter`方法创建自定义配置管理对象。提供完整代码示例展示YAML配置文件的加载和读取，包括服务器和数据库配置。
+  - 核心章节：AdapterFile | 通过 g.Cfg 单例对象使用 | 通过 gcfg.NewWithAdapter 使用
+  - 关键词：GoFrame, GoFrame框架, 配置管理, AdapterFile, g.Cfg对象, 基于文件的配置, gcfg.NewWithAdapter, 配置组件
+- [配置管理-AdapterContent](https://goframe.org/docs/core/gcfg-interface-adapter-content.md)（更新：2026-12-18，约 987 tokens）
+  - 摘要：详细介绍 `GoFrame` 框架 `gcfg` 组件中基于内存配置内容的 `AdapterContent` 实现，支持 `YAML`、`JSON`、`TOML`、`XML`、`INI`、`PROPERTIES` 等多种数据格式，无需依赖外部配置文件。讲解通过 `gcfg.NewAdapterContent` 与 `gcfg.NewWithAdapter`…
+  - 核心章节：AdapterContent | 基本使用示例 | 动态更新配置与监听回调（SetContent） | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 配置管理, gcfg, AdapterContent, NewAdapterContent, SetContent, NewWithAdapter
+- [配置管理-配置中心适配器](https://goframe.org/docs/core/gcfg-interface-adapter-contrib.md)（更新：2026-12-18，约 4,001 tokens）
+  - 摘要：全面汇总 `GoFrame` 官方社区配置管理仓库提供的全部五个主流远程配置中心与容器编排适配器，覆盖 `apollo`、`consul`、`kubecm`、`nacos` 与 `polaris`。详细说明各适配器模块安装路径、独立启动包置顶初始化规范、结构体必填与可选配置项、多命名空间合并监听与容器内外连接模式，以及显式开启监听开关并结合监听回调接口、泛…
+  - 核心章节：基本介绍 | 统一安装与 boot 置顶初始化规范 | 适配器配置详解 | 动态监听、热更新与 AdapterCtx 上下文元数据 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 配置管理, gcfg, 配置中心, Adapter, WatcherAdapter, Apollo
+- [配置管理-接口化设计](https://goframe.org/docs/core/gcfg-interface.md)（更新：2026-12-18，约 1,796 tokens）
+  - 摘要：详细介绍 `GoFrame` 框架 `gcfg` 组件的接口化设计架构，包括核心配置读取接口 `Adapter`（`Available`、`Get`、`Data`）与配置变更监听扩展接口 `WatcherAdapter`（`AddWatcher`、`RemoveWatcher`、`GetWatcherNames`、`IsWatching`）。汇总内置适配器…
+  - 核心章节：接口定义 | 官方适配器一览 | 设置接口实现 | 获取接口实现 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 配置管理, gcfg, 接口化设计, Adapter, WatcherAdapter, SetAdapter

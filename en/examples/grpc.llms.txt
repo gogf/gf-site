@@ -1,0 +1,51 @@
+# GoFrame — gRPC
+
+> Github Source//github.com/gogf/examples/tree/main/grpc
+
+## Section Metadata
+
+- Section Path: Examples / gRPC
+- Section Page: https://goframe.org/en/examples/grpc
+- Section Overview (Markdown): https://goframe.org/en/examples/grpc.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 5 docs (~2,515 tokens, last updated: 2026-02-11)
+- Parent Section Index: [Examples](https://goframe.org/en/examples.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+### basic
+
+- [Basic Usage](https://goframe.org/en/examples/grpc/basic.md) (updated: 2026-02-11, ~485 tokens)
+  - Summary: Demonstrates fundamental gRPC implementation in GoFrame applications covering protocol buffer definitions, service creation, and client-server communication. This example…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites | Usage ...
+  - Keywords: grpc, basic, goframe
+
+### ctx
+
+- [Context Usage](https://goframe.org/en/examples/grpc/ctx.md) (updated: 2026-02-11, ~481 tokens)
+  - Summary: Demonstrates advanced context and metadata management in gRPC services using GoFrame for request tracking and data propagation. This example showcases how to pass metadata through…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites
+  - Keywords: grpc, context, metadata, goframe
+
+### rawgrpc
+
+- [Raw gRPC Example](https://goframe.org/en/examples/grpc/rawgrpc.md) (updated: 2026-02-11, ~486 tokens)
+  - Summary: Demonstrates raw gRPC implementation in GoFrame without framework abstractions for maximum control and flexibility. This example showcases how to create gRPC servers and clients…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites
+  - Keywords: grpc, raw, implementation, goframe
+
+### balancer
+
+- [Load Balancing](https://goframe.org/en/examples/grpc/balancer.md) (updated: 2026-02-11, ~535 tokens)
+  - Summary: Demonstrates comprehensive gRPC load balancing implementation in GoFrame for building resilient distributed systems. This example showcases how to configure gRPC load balancers…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites | Usage
+  - Keywords: grpc, load balancing, service discovery, goframe
+
+### resolver
+
+- [Service Resolver](https://goframe.org/en/examples/grpc/resolver.md) (updated: 2026-02-11, ~528 tokens)
+  - Summary: Demonstrates gRPC service resolver implementation with etcd integration in GoFrame for dynamic service discovery and resolution. This example showcases how to configure service…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites | Usage ...
+  - Keywords: grpc, resolver, etcd, goframe

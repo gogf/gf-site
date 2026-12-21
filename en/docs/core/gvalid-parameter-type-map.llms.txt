@@ -1,0 +1,24 @@
+# GoFrame — Data Type - Map
+
+> Overview of Map data validation in the GoFrame gvalid component. Serves as a documentation hub guiding developers through basic Map validation usage and validation ordering, helping ensure the validity and integrity of Map input data while improving…
+
+## Section Metadata
+
+- Section Path: Documentation / Core Components / Data Validation / Data Validation - Data Type / Data Type - Map
+- Section Page: https://goframe.org/en/docs/core/gvalid-parameter-type-map
+- Docs Version: 2.10.x(Latest)
+- Documents: 2 docs (~1,081 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Data Validation - Data Type](https://goframe.org/en/docs/core/gvalid-parameter-type.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Map Validation - Example](https://goframe.org/en/docs/core/gvalid-parameter-type-map-example.md) (updated: 2026-12-18, ~514 tokens)
+  - Summary: A detailed guide to validating Map data with the GoFrame gvalid component. Includes two practical examples covering default error messages and custom error messages via chained…
+  - Sections: Default Error Messages | Custom Error Messages
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, gvalid, Parameter Validation, Map Validation, Custom Error Messages, Default Error Messages
+- [Map Validation - Sequence](https://goframe.org/en/docs/core/gvalid-parameter-type-map-sequence.md) (updated: 2026-12-18, ~567 tokens)
+  - Summary: Learn how to enforce deterministic validation order for Map validation in the GoFrame gvalid component. Because Go maps are unordered, changing the rules parameter to a []string…
+  - Sections: Introduction | Sequential Validation
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, gvalid, Map Validation, Validation Order, Sequential Validation, Parameter Validation

@@ -1,0 +1,851 @@
+# GoFrame — Core Components
+
+> Overview of the GoFrame framework core components, covering Object Management (frame/g), Debug Mode, Configuration (gcfg), Logging (glog), Error Handling (gerror/gcode), Command Management (gcmd), Data Validation (gvalid), Type Conversion (gconv), Template…
+
+## Section Metadata
+
+- Section Path: Documentation / Core Components
+- Section Page: https://goframe.org/en/docs/core
+- Section Overview (Markdown): https://goframe.org/en/docs/core.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 184 docs (~329,912 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Documentation](https://goframe.org/en/docs.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Command](https://goframe.org/en/docs/core/gcmd.llms.txt) (7 docs, ~11,284 tokens): Introduces the gcmd command-line management component of the GoFrame framework, providing structured parameter management, multi-level…
+- [Configuration](https://goframe.org/en/docs/core/gcfg.llms.txt) (11 docs, ~26,462 tokens): An overview of GoFrame concurrency-safe configuration component gcfg with interface-oriented architecture, built-in file and content…
+- [Logging](https://goframe.org/en/docs/core/glog.llms.txt) (16 docs, ~23,000 tokens): An overview of the high-performance glog logging module in the GoFrame framework, covering basic usage, the ILogger interface, default…
+- [Error Handling](https://goframe.org/en/docs/core/gerror.llms.txt) (14 docs, ~18,463 tokens): The GoFrame framework provides powerful error handling capabilities implemented through the gerror component, with all components returning…
+- [Data Validation](https://goframe.org/en/docs/core/gvalid.llms.txt) (17 docs, ~30,491 tokens): Introduction to the GoFrame gvalid data validation component, providing dozens of built-in validation rules, multi-data multi-rule batch…
+- [Type Conversion](https://goframe.org/en/docs/core/gconv.llms.txt) (11 docs, ~26,613 tokens): The gconv package in the GoFrame framework provides efficient type conversion functionality, supporting conversion from common data types…
+- [Database ORM](https://goframe.org/en/docs/core/gdb.llms.txt) (75 docs, ~135,945 tokens): A comprehensive overview of the database ORM component implemented by the gdb module in GoFrame, covering installation and blank-import…
+- [Caching](https://goframe.org/en/docs/core/gcache.llms.txt) (4 docs, ~12,038 tokens): Overview of the gcache module in GoFrame, providing unified cache management with a lazily initialized high-speed in-memory adapter via…
+- [Template Engine](https://goframe.org/en/docs/core/gview.llms.txt) (9 docs, ~10,865 tokens): Comprehensive overview of the GoFrame gview template engine and general view management. Covers singleton retrieval via gview.Instance and…
+- [I18N](https://goframe.org/en/docs/core/gi18n.llms.txt) (2 docs, ~5,555 tokens): Overview of GoFrame's I18N internationalization component implemented by the gi18n module, featuring multi-format decoding with automatic…
+- [Resource](https://goframe.org/en/docs/core/gres.llms.txt) (5 docs, ~8,031 tokens): Resource management through the GoFrame framework, which packages any file or directory into a Golang source file for efficient memory…
+
+## Documents
+
+### Direct Documents
+
+- [Objects](https://goframe.org/en/docs/core/g.md) (updated: 2026-12-18, ~3,250 tokens)
+  - Summary: Detailed guide to GoFrame object management via the frame/g facade module. Covers core type aliases built on Go any (Var, Ctx, Meta, Map*, List*, Slice*, Array*), all 16 core…
+  - Sections: Data Types | Common Objects | Common Utility Functions and Debug Toggle
+  - Keywords: GoFrame, GoFrame Framework, Object Management, frame/g, Data Types, g.Meta, g.Map, g.Client
+- [Debug Mode](https://goframe.org/en/docs/core/debugging.md) (updated: 2026-12-18, ~1,476 tokens)
+  - Summary: Detailed guide to GoFrame internal debug mode (internal/intlog), explaining how to enable [INTE] diagnostic logs to stdout via CLI flag --gf.debug, environment variable GF_DEBUG,…
+  - Sections: Introduction | Enabling Debug Mode | Difference from Running Mode (util/gmode) | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, Debug Mode, intlog, INTE Log, GF_DEBUG, gf.debug, g.SetDebug
+
+### Database ORM / ORM - Configuration
+
+- [ORM Configuration - File](https://goframe.org/en/docs/core/gdb-config-file.md) (updated: 2026-12-18, ~2,729 tokens)
+  - Summary: A complete guide to managing GoFrame ORM database configurations with config.yaml and other formats, covering link syntax for all 12 official drivers (including OceanBase, GaussDB…
+  - Sections: Simple Configuration | Complete Configuration | Cluster Mode | Log Configuration
+  - Keywords: GoFrame, GoFrame Framework, Database Configuration, Configuration File, ORM, gdb, config.yaml, link Configuration
+- [ORM Configuration - Methods](https://goframe.org/en/docs/core/gdb-config-funcs.md) (updated: 2026-12-18, ~2,672 tokens)
+  - Summary: A complete reference to programmatic database configuration in GoFrame gdb, detailing all 28 exported fields of ConfigNode and Role constants, package-level configuration…
+  - Sections: Data Structures | Package-Level Configuration Functions | Runtime DB Configuration Methods | Retrieving All Configurations
+  - Keywords: GoFrame, GoFrame Framework, ORM Configuration, ConfigNode, ConfigGroup, gdb.SetConfig, gdb.SetConfigGroup, gdb.GetConfigGroup
+- [ORM Configuration - FAQ](https://goframe.org/en/docs/core/gdb-config-faq.md) (updated: 2026-12-18, ~1,186 tokens)
+  - Summary: Frequently asked questions for GoFrame ORM database configuration, covering encrypted credentials via a custom Driver, pure-Go (sqlite) vs CGO (sqlitecgo) SQLite driver type and…
+  - Sections: How to Encrypt Database Credentials in Configuration Files | How to Configure Pure-Go (sqlite) vs CGO (sqlitecgo) Drivers | How to Configure Multiple Schemas in PostgreSQL / GaussDB (name vs namespace) | How to Configure Schema Case Sensitivity and Timezone for Dameng (dm)
+  - Keywords: GoFrame, GoFrame Framework, ORM Configuration FAQ, Database Encryption, Custom Driver, sqlite, sqlitecgo, SQLite Configuration
+
+### Data Validation / Data Validation - Data Type / Data Type - Map
+
+- [Map Validation - Example](https://goframe.org/en/docs/core/gvalid-parameter-type-map-example.md) (updated: 2026-12-18, ~514 tokens)
+  - Summary: A detailed guide to validating Map data with the GoFrame gvalid component. Includes two practical examples covering default error messages and custom error messages via chained…
+  - Sections: Default Error Messages | Custom Error Messages
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, gvalid, Parameter Validation, Map Validation, Custom Error Messages, Default Error Messages
+- [Map Validation - Sequence](https://goframe.org/en/docs/core/gvalid-parameter-type-map-sequence.md) (updated: 2026-12-18, ~567 tokens)
+  - Summary: Learn how to enforce deterministic validation order for Map validation in the GoFrame gvalid component. Because Go maps are unordered, changing the rules parameter to a []string…
+  - Sections: Introduction | Sequential Validation
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, gvalid, Map Validation, Validation Order, Sequential Validation, Parameter Validation
+
+### Data Validation / Data Validation - Data Type / Data Type - Struct
+
+- [Struct Validation - Example](https://goframe.org/en/docs/core/gvalid-parameter-type-struct-example.md) (updated: 2026-12-18, ~1,613 tokens)
+  - Summary: Comprehensive guide to validating Go structs with the GoFrame gvalid component. Explains the [FieldAlias@]ValidationRule[#ErrorMessage] tag format, v/valid validation tags,…
+  - Sections: Validation tag Rules Introduction | Validation tag Usage Example | Using map to Specify Validation Rules | Struct Recursive Validation (Nested Validation)
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, gvalid, Struct Validation, Parameter Validation, Field Alias, Validation Rules
+- [Struct Validation - Assoc](https://goframe.org/en/docs/core/gvalid-parameter-type-struct-assoc.md) (updated: 2026-12-18, ~278 tokens)
+  - Summary: Detailed guide to using the Assoc method (v2.0+) in the GoFrame gvalid component to avoid validation pitfalls caused by struct field default values. Assoc validates structs…
+  - Sections: Usage Example
+  - Keywords: GoFrame, GoFrame Framework, gvalid, Struct Validation, Assoc Method, Parameter Validation, Structure Validation, GoFrame v2.0
+
+### Template Engine / Template Engine - Funcs
+
+- [Template Funcs - Intro](https://goframe.org/en/docs/core/gview-funcs-index.md) (updated: 2026-12-18, ~1,328 tokens)
+  - Summary: A comprehensive guide to Go standard library template functions and GoFrame gview enhancements, covering logical operators (and, or, not), function invocation and indexing (call,…
+  - Sections: and | call | index | len | not | or ...
+  - Keywords: Golang, GoFrame, GoFrame framework, template engine, gview, basic functions, template functions, logical operations
+- [Template Funcs - Built-In](https://goframe.org/en/docs/core/gview-funcs-builtin.md) (updated: 2026-12-18, ~1,925 tokens)
+  - Summary: Comprehensive reference for all built-in template functions registered in the GoFrame gview template engine. Covers variadic arithmetic functions (plus, minus, times, divide…
+  - Sections: plus/minus/times/divide | text | htmlencode/encode/html | htmldecode/decode | urlencode/url | urldecode ...
+  - Keywords: GoFrame, GoFrame Framework, Template Engine, gview, Template Functions, Built-in Functions, plus, minus
+- [Template Funcs - Custom](https://goframe.org/en/docs/core/gview-funcs-custom.md) (updated: 2026-12-18, ~802 tokens)
+  - Summary: Learn how to register and use custom template functions in GoFrame gview with BindFunc for single binding and BindFuncMap with gview.FuncMap for batch binding. Covers function…
+  - Sections: Introduction | Examples
+  - Keywords: GoFrame, GoFrame framework, template engine, gview, template functions, custom functions, BindFunc, BindFuncMap
+
+### Error Handling / Error Handling - Error Code
+
+- [Error Code - Interface](https://goframe.org/en/docs/core/gerror-code-interface.md) (updated: 2026-12-18, ~820 tokens)
+  - Summary: Comprehensive guide to the interface-based design of GoFrame gcode, covering the Code interface (Code(), Message(), Detail() any), the built-in New and WithCode constructors with…
+  - Sections: Introduction | Interface Definition | Default Implementation | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, gcode, gerror, Error Handling, Error Code Interface, Code, New
+- [Error Code - Example](https://goframe.org/en/docs/core/gerror-code-example.md) (updated: 2026-12-18, ~1,647 tokens)
+  - Summary: Comprehensive guide to creating and manipulating error objects with error codes in GoFrame gerror, covering NewCode/NewCodef, WrapCode/WrapCodef, NewCodeSkip/WrapCodeSkip for…
+  - Sections: Create an error with Error Code | Code | HasCode | (*Error).SetCode | Custom Error Code Interface ICode
+  - Keywords: GoFrame, GoFrame Framework, Error Handling, Error Code, Stack Information, NewCode, NewCodef, NewCodeSkip
+- [Error Code - Extension](https://goframe.org/en/docs/core/gerror-code-extension.md) (updated: 2026-12-18, ~713 tokens)
+  - Summary: Detailed guide to extending error codes in GoFrame gcode using the Detail field for complex business scenarios. Demonstrates defining a BizCode struct with user context, attaching…
+  - Sections: Business Error Codes | Customizing Response Middleware | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, Error Handling, Error Code Extension, gcode, gerror, Detail, WithCode
+- [Error Code - Implementation](https://goframe.org/en/docs/core/gerror-code-custom.md) (updated: 2026-12-18, ~685 tokens)
+  - Summary: Detailed guide to implementing custom business error codes in GoFrame by satisfying the gcode.Code interface with a custom BizCode struct containing string business codes and HTTP…
+  - Sections: Custom Error Codes | Usage in Middleware
+  - Keywords: GoFrame, GoFrame framework, error handling, error code, custom error code, gcode, gcode.Code, business error code
+- [Error Code - Built-in Codes](https://goframe.org/en/docs/core/gerror-code-builtin.md) (updated: 2026-12-18, ~872 tokens)
+  - Summary: Complete reference of all 22 built-in error codes predefined in GoFrame gcode (from CodeNil to CodeBusinessValidationFailed), including integer values, default messages, semantics…
+  - Sections: Numbering Convention | Built-in Error Codes Reference | Usage Example
+  - Keywords: GoFrame, GoFrame framework, error handling, built-in error codes, error code definition, business error codes, gcode, framework reserved
+- [Error Handling - Error Code](https://goframe.org/en/docs/core/gerror-code.md) (updated: 2026-12-18, ~294 tokens)
+  - Summary: Introduces the error code feature and usage of the GoFrame framework's gcode component as a documentation navigation page guiding developers through error code interface…
+  - Sections: Documentation List | Further Reading
+  - Keywords: GoFrame, GoFrame Framework, Error Code Feature, Error Handling, Golang, Programming, Web Development, Software Framework
+
+### Database ORM / ORM - Model
+
+- [ORM Model - Insert/Save](https://goframe.org/en/docs/core/gdb-chaining-insert-save.md) (updated: 2026-12-18, ~2,249 tokens)
+  - Summary: Comprehensive guide to ORM chaining insert and save operations in GoFrame. Covers Insert, InsertIgnore, InsertAndGetId, Replace, Save, OnConflict, OnDuplicate, OnDuplicateEx,…
+  - Sections: Common Methods | Usage Examples | RawSQL Statement Embedding
+  - Keywords: GoFrame, GoFrame Framework, ORM, ORM Chained Operations, Data Insertion, Data Save, Insert, InsertIgnore
+- [ORM - Model 🔥](https://goframe.org/en/docs/core/gdb-chaining.md) (updated: 2026-12-18, ~1,933 tokens)
+  - Summary: Overview of gdb ORM chaining operations in GoFrame, explaining how db.Model and tx.Model create *Model instances and detailing the latest operation support matrix across all 12…
+  - Sections: Introduction | Database Operation Support | Documentation
+  - Keywords: GoFrame, GoFrame Framework, ORM Chaining Operation, gdb, Model, Replace, Save, InsertIgnore
+- [ORM Model - Object Input](https://goframe.org/en/docs/core/gdb-chaining-object-parameter.md) (updated: 2026-12-18, ~597 tokens)
+  - Summary: Detailed guide on object input parameters for ORM chaining operations in GoFrame. Explains how Data, Where, WherePri, and WhereOr accept string, map, slice, struct, and ordered…
+  - Sections: struct Mapping & Tag Priority | Ordered Container Input & Composite Indexes
+  - Keywords: GoFrame, GoFrame Framework, ORM, ORM Chaining Operations, Object Input, Struct Mapping, orm Tag, gconv Tag
+- [ORM Model - Fields Filtering](https://goframe.org/en/docs/core/gdb-chaining-fields-filtering.md) (updated: 2026-12-18, ~2,417 tokens)
+  - Summary: Detailed guide on field filtering in GoFrame ORM operations. Covers Fields, FieldsPrefix, FieldsEx, and FieldsExPrefix for single-table and JOIN queries, OmitEmpty and OmitNil…
+  - Sections: Fields/FieldsEx Field Filtering | OmitEmpty Empty Value Filtering | OmitNil Nil Value Filtering | Automatic Field Filtering (Built-in)
+  - Keywords: GoFrame, GoFrame Framework, ORM, ORM Chaining Operations, Field Filtering, Fields, FieldsPrefix, FieldsEx
+- [ORM Model - Fields Retrieval](https://goframe.org/en/docs/core/gdb-chaining-fields-retrieving.md) (updated: 2026-12-18, ~1,470 tokens)
+  - Summary: A detailed guide to retrieving table field lists and column metadata in GoFrame ORM, covering exact signatures and return-value differences between GetFieldsStr and GetFieldsExStr…
+  - Sections: GetFieldsStr and GetFieldsExStr | Field Checks & Table Metadata Methods
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Chaining Operations, Field Retrieval, GetFieldsStr, GetFieldsExStr
+- [ORM Model - Transaction](https://goframe.org/en/docs/core/gdb-chaining-transaction.md) (updated: 2026-12-18, ~1,777 tokens)
+  - Summary: A comprehensive guide to transactional chaining operations in GoFrame ORM, covering Model.Transaction and Model.TransactionWithOptions signatures and semantics, binding…
+  - Sections: 1. Method Signatures | 2. Example 1: Using the Transaction Closure (Recommended) | 3. Example 2: Using TX Chaining Operations | 4. Automatic Query Cache Disabling in Transactions
+  - Keywords: GoFrame, GoFrame Framework, ORM Chaining, Transaction Handling, Transaction, TransactionWithOptions, TxOptions, Model.TX
+- [ORM Model - Master/Slave](https://goframe.org/en/docs/core/gdb-chaining-master-slave.md) (updated: 2026-12-18, ~888 tokens)
+  - Summary: Implement application-layer master-slave routing, read-write separation, and explicit node switching with GoFrame gdb. Covers Model.Master()/Model.Slave() for handling replication…
+  - Sections: Introduction | Master/Slave Switching in Chaining Operations | Raw Connection Access and Health Checks
+  - Keywords: GoFrame, GoFrame Framework, gdb, ORM Chaining Operations, Master-Slave Switching, Read-Write Separation, Database Configuration, Master
+- [ORM Model - Schema](https://goframe.org/en/docs/core/gdb-chaining-schema.md) (updated: 2026-12-18, ~927 tokens)
+  - Summary: Detailed guide on dynamically switching databases (schemas) during ORM chaining operations in the GoFrame framework. Covers configuration group switching, creating…
+  - Sections: Switching Methods | Related Methods
+  - Keywords: GoFrame, GoFrame Framework, ORM, ORM Chaining Operations, Database Switching, Schema Switching, DB Object, Model Object
+- [ORM Model - Hook](https://goframe.org/en/docs/core/gdb-chaining-hook.md) (updated: 2026-12-18, ~1,919 tokens)
+  - Summary: Detailed guide on using the ORM Hook feature in GoFrame to attach Select, Insert, Update, and Delete hooks to a Model. Documents all four hook input structs, the IsTransaction…
+  - Sections: Definitions | Key Mechanisms | Usage Examples
+  - Keywords: GoFrame, GoFrame framework, ORM, ORM chaining operation, Hook feature, CRUD hooks, HookHandler, HookSelectInput
+- [ORM Model - Handler](https://goframe.org/en/docs/core/gdb-chaining-handler.md) (updated: 2026-12-18, ~824 tokens)
+  - Summary: Detailed guide on using the ORM Model Handler feature in GoFrame to reuse common query filters and pagination logic. Includes ModelHandler definitions, composable query and…
+  - Sections: Definitions | Example 1: Composable Queries | Example 2: Reusable Pagination
+  - Keywords: GoFrame, GoFrame Framework, ORM, ORM Chaining Operation, Handler Feature, ModelHandler, Safe Chain Mode, Query Reuse
+- [ORM Model - Lock](https://goframe.org/en/docs/core/gdb-chaining-locks.md) (updated: 2026-12-18, ~2,481 tokens)
+  - Summary: Comprehensive guide to implementing pessimistic and optimistic locking with GoFrame ORM chaining operations. Covers dialect-adaptive LockShared, exclusive LockUpdate,…
+  - Sections: Pessimistic Locks | Optimistic Locks | Summary
+  - Keywords: GoFrame, GoFrame Framework, ORM, ORM Chaining Operations, Pessimistic Lock, Optimistic Lock, Lock, LockUpdate
+- [ORM Model - Model](https://goframe.org/en/docs/core/gdb-chaining-model.md) (updated: 2026-12-18, ~1,398 tokens)
+  - Summary: Covers chaining operations with the GoFrame ORM tool, focusing on model creation, using Model objects, and approaches to achieving chaining safety. Demonstrates creating Model…
+  - Sections: Model Creation | Chaining Safety
+  - Keywords: GoFrame, GoFrame Framework, Chaining Operations, Model Creation, Model Object, g.Model, Raw Method, Chaining Safety
+- [ORM Model - Update/Delete](https://goframe.org/en/docs/core/gdb-chaining-update-delete.md) (updated: 2026-12-18, ~1,626 tokens)
+  - Summary: Detailed guide on performing ORM chaining update and delete operations in GoFrame. Covers Update, UpdateAndGetAffected, and Delete with mandatory WHERE safety checks, Counter…
+  - Sections: Update Method | Counter Update Feature | Increment/Decrement | RawSQL Statement Embedding | Delete Method | Soft Delete Feature
+  - Keywords: GoFrame, GoFrame framework, ORM, ORM chaining operations, data update, data delete, Update, UpdateAndGetAffected
+- [ORM Model - Query Cache](https://goframe.org/en/docs/core/gdb-chaining-query-cache.md) (updated: 2026-12-18, ~2,961 tokens)
+  - Summary: A comprehensive guide to ORM query caching in GoFrame, covering Cache and separate pagination caching via PageCache, CacheOption configuration, Force caching of empty results to…
+  - Sections: Query Cache | Pagination Query Cache (PageCache) | Important Behavior Notes | Cache Management | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Query Cache, Chaining Operations, Cache, PageCache
+
+### Command
+
+- [Command - Concepts](https://goframe.org/en/docs/core/gcmd-intro.md) (updated: 2026-12-18, ~1,067 tokens)
+  - Summary: Systematic introduction to command-line Arguments and Options in GoFrame gcmd component, explaining argument ordering, option naming and shorthand aliases, space and equal-sign…
+  - Sections: Basic Concepts | Option Positioning and the = Sign | Default Parsing Rules
+  - Keywords: GoFrame, GoFrame Framework, Command Management, gcmd Component, Command Line Arguments, Command Line Options, Argument, Option
+- [Command - Methods](https://goframe.org/en/docs/core/gcmd-funcs.md) (updated: 2026-12-18, ~1,480 tokens)
+  - Summary: Comprehensive overview of package-level basic functions and context key constants in GoFrame gcmd, covering Init for custom command-line arguments, GetArg/GetArgAll for positional…
+  - Sections: Common Methods | Exported Context Key Constants | Init Custom Command Line | GetArg Argument Retrieval | GetOpt Option Retrieval | GetOptWithEnv Feature ...
+  - Keywords: GoFrame, GoFrame Framework, Command Management, gcmd Component, Basic Methods, Init, GetArg, GetArgAll
+- [Command - Args Parsing](https://goframe.org/en/docs/core/gcmd-parser.md) (updated: 2026-12-18, ~1,756 tokens)
+  - Summary: Detailed guide to the Parser in GoFrame gcmd component, covering Parse, ParseArgs, ParserFromCtx, and MarshalJSON methods, along with ParserOption case-sensitivity and strict mode…
+  - Sections: Introduction | Related Methods | Option Configuration and Parsing Features | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, Command Line Parsing, gcmd, Parser, Parse, ParseArgs, ParserOption
+- [Command](https://goframe.org/en/docs/core/gcmd.md) (updated: 2026-12-18, ~890 tokens)
+  - Summary: Introduces the gcmd command-line management component of the GoFrame framework, providing structured parameter management, multi-level commands, automatic type conversion,…
+  - Sections: Introduction | Features | Comparison with Cobra | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, gcmd, Command Line Management, Command Line Arguments, Command Line Parsing, Cobra, Parameter Validation
+- [Command - Object](https://goframe.org/en/docs/core/gcmd-command.md) (updated: 2026-12-18, ~2,995 tokens)
+  - Summary: Comprehensive guide to the Command object in GoFrame gcmd component, covering Command and Argument struct definitions, CaseSensitive option parsing, default value display in help…
+  - Sections: Introduction | Callback Methods | Public Methods | Help Information Generation | Hierarchical Command Management
+  - Keywords: GoFrame, GoFrame Framework, Command Line Management, gcmd, Command Object, Argument Struct, AddCommand, AddObject
+- [Command - Structure](https://goframe.org/en/docs/core/gcmd-struct.md) (updated: 2026-12-18, ~3,264 tokens)
+  - Summary: In-depth guide to object-oriented and structured command-line parameter management in GoFrame gcmd, covering NewFromObject and AddObject subcommand registration, method signature…
+  - Sections: Pain Points in Command-Line Management | Object-Oriented Command Management | Structured Parameter Management | Complete Usage Example | Predefined Tags | Advanced Features
+  - Keywords: GoFrame, GoFrame Framework, Command Line Management, gcmd, Structured Parameters, NewFromObject, AddObject, Input Struct
+- [Command - Interaction](https://goframe.org/en/docs/core/gcmd-scan.md) (updated: 2026-12-18, ~356 tokens)
+  - Summary: Detailed guide to terminal interaction in GoFrame gcmd component, explaining the Scan and Scanf function signatures, formatted prompt output, standard input reading, automatic…
+  - Sections: Introduction | Scan Usage | Scanf Usage
+  - Keywords: GoFrame, GoFrame Framework, Command Management, Terminal Interaction, gcmd Component, User Input, Scan Method, Scanf Method
+- [Command - Tracing](https://goframe.org/en/docs/core/gcmd-tracing.md) (updated: 2026-12-18, ~366 tokens)
+  - Summary: A detailed introduction to the cross-process tracing feature of the GoFrame framework's command management component. Based on the OpenTelemetry specification, it automatically…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, Command Management, Tracing, OpenTelemetry, Main Process, Sub Process, gcmd
+
+### Database ORM / ORM - Transaction
+
+- [ORM Transaction - Methods](https://goframe.org/en/docs/core/gdb-transaction-basic.md) (updated: 2026-12-18, ~1,499 tokens)
+  - Summary: A detailed guide to basic ORM transaction operations in the GoFrame framework, covering Begin, BeginWithOptions, Commit, and Rollback for starting, committing, and rolling back…
+  - Sections: 1. Starting a Transaction | 2. Transaction Rollback | 3. Transaction Commit | 4. Transactional Chaining Operations | 5. Propagating Transactions via tx.GetCtx()
+  - Keywords: GoFrame, GoFrame Framework, ORM Transaction, Basic Transaction, Begin, BeginWithOptions, Commit, Rollback
+- [ORM Transaction - Closure](https://goframe.org/en/docs/core/gdb-transaction-closure.md) (updated: 2024-11-25, ~656 tokens)
+  - Summary: The advantages of using closure operations for ORM transaction handling in the GoFrame framework, including reducing redundant code, lowering operational risks, and simplifying…
+  - Sections: 1. Pain Points | 2. Closure Operation
+  - Keywords: GoFrame, GoFrame framework, ORM transaction handling, closure operation, transaction management, code simplification, nested transactions, automatic commit
+- [ORM Transaction - Nested](https://goframe.org/en/docs/core/gdb-transaction-nested.md) (updated: 2026-12-18, ~3,258 tokens)
+  - Summary: A comprehensive guide to handling nested transactions with GoFrame ORM, explaining implicit transaction propagation through context, the Transaction Save Point mechanism,…
+  - Sections: 1. Example SQL | 2. Manual Operations (Not Recommended) | 3. Closure Operations (Recommended) | 4. SavePoint / RollbackTo | 5. Reference Example of Nested Transactions in a Project
+  - Keywords: GoFrame, GoFrame Framework, ORM, Nested Transactions, Transaction Handling, Database, SQL, Transaction Save Point
+- [ORM - Transaction](https://goframe.org/en/docs/core/gdb-transaction.md) (updated: 2024-11-24, ~603 tokens)
+  - Summary: Using the ORM component of the GoFrame framework for transaction operations is very simple and safe, with two methods: conventional operation and closure operation. Conventional…
+  - Sections: Directory Index
+  - Keywords: GoFrame, GoFrame framework, ORM transaction, transaction handling, closure operation, transaction safety, nested transaction, database
+- [ORM Transactions - Propagation](https://goframe.org/en/docs/core/gdb-transaction-propagation.md) (updated: 2026-12-18, ~6,194 tokens)
+  - Summary: A comprehensive guide to GoFrame ORM transaction propagation, covering all 7 propagation behaviors (defaulting to PropagationNested), a quick comparison table, full API signatures…
+  - Sections: Basic Introduction | Core Types and Function Signatures | Advantages | Application Scenarios | Usage Examples | Conclusion
+  - Keywords: GoFrame, GoFrame Framework, ORM, Transaction, Transaction Propagation, Propagation, PropagationNested, PropagationRequired
+- [ORM Transactions - Isolation Levels](https://goframe.org/en/docs/core/gdb-transaction-isolation-level.md) (updated: 2026-12-18, ~3,225 tokens)
+  - Summary: A comprehensive guide to GoFrame ORM transaction isolation levels, covering dirty reads, non-repeatable reads, and phantom reads, standard SQL isolation levels mapped to Go…
+  - Sections: Basic Concepts | Types of Isolation Levels | Advantages and Application Scenarios | Using Transaction Isolation Levels in GoFrame | Important Considerations | Practical Application Examples ...
+  - Keywords: GoFrame, GoFrame Framework, ORM, Transaction, Isolation Level, Database, TxOptions, BeginWithOptions
+- [ORM Transactions - Read-Only Mode](https://goframe.org/en/docs/core/gdb-transaction-readonly.md) (updated: 2026-12-18, ~3,447 tokens)
+  - Summary: A comprehensive guide to GoFrame ORM transaction read-only mode (ReadOnly), covering BeginWithOptions and TransactionWithOptions with TxOptions, MySQL read-only transaction…
+  - Sections: Basic Introduction | Advantages of Read-Only Mode | Application Scenarios | Basic Usage | Read-Only Transactions in MySQL | Important Considerations ...
+  - Keywords: GoFrame, GoFrame Framework, ORM, Transaction, Read-Only Mode, ReadOnly, TxOptions, BeginWithOptions
+
+### Database ORM / ORM - Model / ORM Model - Query
+
+- [Model Query - Where](https://goframe.org/en/docs/core/gdb-chaining-query-where.md) (updated: 2026-12-18, ~4,449 tokens)
+  - Summary: A comprehensive guide to conditional query methods in GoFrame ORM, covering Where, WhereOr, Wheref, WhereOrf, WhereNot, WherePri, the complete WherePrefix and WhereOrPrefix method…
+  - Sections: Method Overview | Where/WhereOr Query Conditions | Wheref and WhereOrf Formatted Condition Strings | WherePri Primary Key Query Conditions | WherePrefix/WhereOrPrefix Prefixed Query Conditions | WhereBuilder Complex Condition Grouping ...
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Where, WhereOr, Wheref, WhereOrf
+- [Model Query - Methods](https://goframe.org/en/docs/core/gdb-chaining-query-all-one-array-value-count.md) (updated: 2026-12-18, ~1,269 tokens)
+  - Summary: A detailed guide to the six most common terminal query methods in GoFrame ORM: All, One, Array, Value, Count, and CountColumn, covering exact v2.10.6 method signatures, gdb.Array…
+  - Sections: Introduction | Usage Examples | Note: Multi-Column Validation in Array / Value / Count | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Data Query, All, One, Array
+- [Model Query - AllAndCount](https://goframe.org/en/docs/core/gdb-chaining-query-all-and-count.md) (updated: 2026-12-18, ~1,126 tokens)
+  - Summary: A detailed guide to Model.AllAndCount in GoFrame ORM, covering its method signature, execution flow, useFieldForCount rules for single-field, multi-field, and Distinct queries,…
+  - Sections: Introduction | Usage Examples | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, AllAndCount, Model.AllAndCount, Pagination Query, Total Count
+- [Model Query - Exist](https://goframe.org/en/docs/core/gdb-chaining-query-exist.md) (updated: 2026-12-18, ~553 tokens)
+  - Summary: A detailed guide to Model.Exist in the GoFrame ORM component, covering its method signature, underlying SELECT 1 with LIMIT 1 query optimization, sample MySQL table schema, and…
+  - Sections: Introduction | Example Table Schema | Usage Examples | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Exist, Model.Exist, Existence Check, Data Query
+- [Model Query - Scan](https://goframe.org/en/docs/core/gdb-chaining-query-scan.md) (updated: 2024-11-24, ~361 tokens)
+  - Summary: Techniques for using the Scan method for ORM queries in the GoFrame framework, mainly including how to convert query results to struct objects and struct arrays. Illustrated with…
+  - Sections: struct Object | struct Array
+  - Keywords: GoFrame, GoFrame framework, ORM query, Scan method, struct conversion, struct array, gdb, query result
+- [Model Query - ScanAndCount](https://goframe.org/en/docs/core/gdb-chaining-query-scan-and-count.md) (updated: 2026-12-18, ~1,132 tokens)
+  - Summary: A detailed guide to Model.ScanAndCount in GoFrame ORM, covering its method signature, parameters, pagination and join examples, early short-circuit behavior skipping Scan when…
+  - Sections: Introduction | Usage Examples | Execution Behavior and Notes | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, ScanAndCount, Model.ScanAndCount, Pagination Query, Struct Mapping
+- [Model Query - Join](https://goframe.org/en/docs/core/gdb-chaining-query-join.md) (updated: 2026-12-18, ~3,202 tokens)
+  - Summary: A comprehensive guide to Join queries in GoFrame ORM, covering LeftJoin/RightJoin/InnerJoin, custom table aliases, subquery joins, same-column joins via *JoinOnField,…
+  - Sections: *Join Series Methods | Custom Table Aliases | Joining with a Subquery | *JoinOnField Series Methods | *JoinOnFields Series Methods | Selecting and Excluding Columns in Join (FieldsPrefix / FieldsEx / FieldsExPrefix) ...
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Join Query, LeftJoin, RightJoin, InnerJoin
+- [Model Query - Group/Order](https://goframe.org/en/docs/core/gdb-chaining-query-group-order-having.md) (updated: 2026-12-18, ~1,221 tokens)
+  - Summary: A detailed guide to grouping, sorting, and result filtering in GoFrame ORM, covering variadic Group clauses, flexible Order syntax including multi-argument and gdb.Raw expressions…
+  - Sections: Methods Overview | Group Grouping Queries | Order Sorting Queries | Having Condition Filtering
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Group, Order, OrderAsc, OrderDesc
+- [Model Query - Union/UnionAll](https://goframe.org/en/docs/core/gdb-chaining-query-union.md) (updated: 2026-12-18, ~1,209 tokens)
+  - Summary: A complete guide to Union and UnionAll composite queries in the GoFrame ORM component, covering both Core.Union/UnionAll and Model.Union/UnionAll signatures, deduplication…
+  - Sections: Introduction | Method Definitions | Union | UnionAll | Branch Sorting and Outer Pagination | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Union, UnionAll, Core.Union, Core.UnionAll
+- [Model Query - Subquery](https://goframe.org/en/docs/core/gdb-chaining-query-sub-query.md) (updated: 2026-12-18, ~1,096 tokens)
+  - Summary: A complete guide to subquery features supported by GoFrame ORM, covering scalar and IN subqueries in Where, WhereExists and WhereNotExists existence subqueries, Having aggregate…
+  - Sections: Where Subquery | WhereExists / WhereNotExists Subquery | Having Subquery | From Subquery | Join Subquery | Related Reading
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Subquery, Where Subquery, WhereExists, WhereNotExists
+- [Model Query - Operators](https://goframe.org/en/docs/core/gdb-chaining-query-example.md) (updated: 2026-12-18, ~2,513 tokens)
+  - Summary: Common chaining query examples in GoFrame ORM covering IN, LIKE, BETWEEN, NULL, and DISTINCT filters, shortcut aggregate methods Min/Max/Avg/Sum/Count/CountColumn, and…
+  - Sections: in Query | like Query | min/max/avg/sum Aggregate Queries | count Query | distinct Query | between Query ...
+  - Keywords: GoFrame, GoFrame Framework, ORM Query, gdb, Chaining Queries, WhereIn, WhereLike, WhereBetween
+- [Model Query - Paging/Chunk](https://goframe.org/en/docs/core/gdb-chaining-query-page-chunk.md) (updated: 2026-12-18, ~3,616 tokens)
+  - Summary: A comprehensive guide to pagination and chunked querying in GoFrame ORM, covering Limit, Offset, and Page usage, negative and zero boundary handling, streaming large datasets with…
+  - Sections: Introduction | Limiting Queries with Limit and Offset | Page-Based Pagination with Page | Negative and Zero Boundary Handling | Streaming Large Datasets with Model.Chunk | Splitting In-Memory Results with Result.Chunk ...
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Pagination, Chunk Query, Limit, Offset
+- [Model Query - Partition](https://goframe.org/en/docs/core/gdb-chaining-query-partition.md) (updated: 2026-12-18, ~2,544 tokens)
+  - Summary: A complete guide to Model.Partition in GoFrame ORM, covering single- and multi-partition SELECT queries, SQL clause placement with As/Join/Count/Group/Clone, driver dialect…
+  - Sections: Introduction | Basic Usage Examples | SQL Clause Placement Rules in Complex Queries | Driver Dialect Differences (FormatPartitionClause) | Critical Safety Constraint: SELECT Queries Only | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Partition Query, Model.Partition, Partitioned Table, Partition Pruning
+
+### Data Validation / Data Validation - Data Type
+
+- [Data Type - Value](https://goframe.org/en/docs/core/gvalid-parameter-type-basic.md) (updated: 2026-12-18, ~724 tokens)
+  - Summary: Detailed guide to single-value data validation in the GoFrame gvalid component, using the Data method to specify the value to validate and the Rules method to specify validation…
+  - Sections: Validate Data Length With Default Error Messages | Validate Data Type and Size With Custom Error Messages | Use Custom Regex to Validate Data Format With Default Error Messages
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, Single Data Validation, Validation Rules, Error Messages, Data Length, Validation Types
+
+### Configuration
+
+- [Configuration - Methods](https://goframe.org/en/docs/core/gcfg-funcs.md) (updated: 2026-12-18, ~3,897 tokens)
+  - Summary: Comprehensive reference of GoFrame gcfg package constructors and common methods, including New, NewWithAdapter, Instance, Available, Get/MustGet, v2.10.1…
+  - Sections: Constructors and Singleton Access | Available | GetEffective and MustGetEffective (v2.10.1+) | GetWithEnv | MustGetWithEnv | GetWithCmd ...
+  - Keywords: GoFrame, GoFrame Framework, Configuration Management, gcfg, GetEffective, MustGetEffective, GetWithEnv, MustGetWithEnv
+- [Configuration - Object](https://goframe.org/en/docs/core/gcfg-cfg.md) (updated: 2026-12-18, ~975 tokens)
+  - Summary: Guide to acquiring and using configuration management objects in GoFrame via g.Cfg() and gcfg.Instance() singletons, covering dot-delimited hierarchical access, automatic…
+  - Sections: Using g.Cfg | Using gcfg.Instance | Auto Search Feature
+  - Keywords: GoFrame, GoFrame Framework, Configuration Management, gcfg, Global Configuration, Singleton Pattern, g.Cfg, gcfg.Instance
+- [Configuration - File](https://goframe.org/en/docs/core/gcfg-file.md) (updated: 2026-12-18, ~3,296 tokens)
+  - Summary: A comprehensive guide to GoFrame gcfg default file-system adapter AdapterFile supporting TOML, YAML (YML), JSON, INI, XML, and PROPERTIES. Covers default file and path overrides…
+  - Sections: Configuration File | Configuration Directory | Content Configuration | Common Public Methods | Hierarchical Access | Precautions ...
+  - Keywords: GoFrame, GoFrame framework, gcfg, configuration management, file configuration, AdapterFile, auto detect update, directory configuration
+- [Configuration](https://goframe.org/en/docs/core/gcfg.md) (updated: 2026-12-18, ~1,502 tokens)
+  - Summary: An overview of GoFrame concurrency-safe configuration component gcfg with interface-oriented architecture, built-in file and content adapters,…
+  - Sections: Introduction | Features | Official Config Center Adapters | Precautions | Related Documentation
+  - Keywords: GoFrame, GoFrame framework, gcfg, configuration management, file system interface, configuration file format, yml, GetEffective
+- [Configuration - YAML](https://goframe.org/en/docs/core/gcfg-yaml.md) (updated: 2026-12-18, ~1,535 tokens)
+  - Summary: A practical guide to YAML (.yaml / .yml) configuration syntax in the GoFrame framework, parsed via encoding/gyaml. Covers objects, arrays, composite structures, scalars, single vs…
+  - Sections: I. Introduction | II. Object | III. Array | IV. Composite Structures | V. Scalars | VI. Strings ...
+  - Keywords: GoFrame, GoFrame framework, configuration management, gcfg, YAML format, yml, gyaml, data serialization
+- [Configuration - TOML](https://goframe.org/en/docs/core/gcfg-toml.md) (updated: 2024-11-24, ~1,786 tokens)
+  - Summary: The use of TOML format in the GoFrame framework, including its comparison with other file formats, basic syntax, numeric and BOOL value processing, date and time, arrays, tables,…
+  - Sections: Introduction | Comparison with Other Formats | Basic Syntax | Comments | Strings | Numbers and BOOL Values ...
+  - Keywords: GoFrame, TOML Configuration, Configuration Management, TOML Syntax, Key-Value Pairs, Table Arrays, Data Serialization, YAML Comparison
+- [Configuration - Loader](https://goframe.org/en/docs/core/gcfg-loader.md) (updated: 2026-12-18, ~3,404 tokens)
+  - Summary: A detailed guide to GoFrame gcfg generic configuration loader Loader[T] introduced in v2.10.0, providing Spring Boot @ConfigurationProperties-like strongly-typed struct binding,…
+  - Sections: Features | Basic Usage | Configuration File Example | Advanced Features | API Reference | Complete Example ...
+  - Keywords: GoFrame, GoFrame framework, configuration management, gcfg, Loader, config loader, auto binding, config watching
+- [Configuration - Watcher Callback](https://goframe.org/en/docs/core/gcfg-watcher.md) (updated: 2026-12-18, ~4,137 tokens)
+  - Summary: Comprehensive guide to GoFrame gcfg configuration watcher callbacks, covering the complete WatcherAdapter interface (including WatcherFunc and IsWatching), the WatcherRegistry…
+  - Sections: Introduction | Interface Definition and Core Types | Adapter Support Status | Context Keys and Operation Type Constants | Usage | Adapter Watcher Context Reference ...
+  - Keywords: GoFrame, GoFrame Framework, Configuration Management, gcfg, WatcherAdapter, WatcherFunc, WatcherRegistry, IsWatching
+
+### Configuration / Configuration - Interface
+
+- [Configuration - AdapterFile](https://goframe.org/en/docs/core/gcfg-interface-adapter-file.md) (updated: 2026-12-18, ~482 tokens)
+  - Summary: Comprehensive guide to AdapterFile in the GoFrame gcfg component, the default file-based configuration management implementation. Covers two usage approaches: convenient access…
+  - Sections: AdapterFile | Using via the g.Cfg Singleton Object | Using via gcfg.NewWithAdapter
+  - Keywords: GoFrame, GoFrame Framework, Configuration Management, AdapterFile, g.Cfg Object, File-Based Configuration, gcfg.NewWithAdapter, Configuration Component
+- [Configuration - Config Center Adapters](https://goframe.org/en/docs/core/gcfg-interface-adapter-contrib.md) (updated: 2026-12-18, ~4,070 tokens)
+  - Summary: A comprehensive reference for all five official community config center adapters in GoFrame contrib/config (apollo, consul, kubecm, nacos, polaris). Covers module installation…
+  - Sections: Overview | Installation and Top-Level boot Initialization Convention | Adapter Configuration Reference | Dynamic Watching, Hot Reload, and AdapterCtx Metadata | Related Documentation
+  - Keywords: GoFrame, GoFrame framework, configuration management, gcfg, config center, Adapter, WatcherAdapter, Apollo
+- [Configuration - Interface](https://goframe.org/en/docs/core/gcfg-interface.md) (updated: 2026-12-18, ~1,836 tokens)
+  - Summary: A detailed overview of the interface-oriented architecture of GoFrame gcfg, covering the core Adapter interface (Available, Get, Data) and the WatcherAdapter extension interface (…
+  - Sections: Interface Definition | Official Adapters | Setting Interface Implementation | Retrieving Interface Implementation | Related Documentation
+  - Keywords: GoFrame, GoFrame framework, configuration management, gcfg, interface design, Adapter, WatcherAdapter, SetAdapter
+- [Configuration - AdapterContent](https://goframe.org/en/docs/core/gcfg-interface-adapter-content.md) (updated: 2026-12-18, ~1,044 tokens)
+  - Summary: A detailed guide to AdapterContent in GoFrame gcfg, an in-memory configuration adapter supporting YAML, JSON, TOML, XML, INI, and PROPERTIES without external files. Shows how to…
+  - Sections: AdapterContent | Basic Usage Example | Dynamic Updates and Watcher Callbacks (SetContent) | Related Documentation
+  - Keywords: GoFrame, GoFrame framework, configuration management, gcfg, AdapterContent, NewAdapterContent, SetContent, NewWithAdapter
+
+### Database ORM / ORM - Result Handling
+
+- [ORM Result - Types](https://goframe.org/en/docs/core/gdb-result-types.md) (updated: 2026-12-18, ~2,781 tokens)
+  - Summary: A comprehensive overview of core ORM result types in GoFrame, covering Value, Array (gvar.Vars), Record, Result, Map, List, and write-operation SqlResult definitions and methods,…
+  - Sections: 1. Data Structures | 2. Record Data Record | 3. Result Data Collection
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Result Types, Data Structures, Value, Array
+- [ORM Result - Empty Check](https://goframe.org/en/docs/core/gdb-result-empty-check.md) (updated: 2026-12-18, ~1,483 tokens)
+  - Summary: A detailed guide to checking empty query results in GoFrame ORM, covering gdb.Result collections, gdb.Record single rows, gdb.Value single-column values, gdb.Array column value…
+  - Sections: I. Data Sets (Multiple Records) | II. Data Records (Single Record) | III. Data Field Value | IV. Field Value Array | V. Struct Object (🔥Note🔥) | VI. Struct Slice
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Result Processing, Empty Check, IsEmpty, IsNil
+- [ORM Result - Empty Array](https://goframe.org/en/docs/core/gdb-result-empty-array.md) (updated: 2024-11-24, ~566 tokens)
+  - Summary: Handling ORM query results in the GoFrame framework by initializing an empty array to avoid returning a null value when no data is queried, thereby enhancing user-friendly…
+  - Sections: Pain Point Description | Improvement Plan
+  - Keywords: GoFrame, ORM, Go Language, Database Operations, JSON Encoding, Frontend Development, Data Processing, Backend Development
+
+### Database ORM / ORM - Model / ORM Model - Association
+
+- [Model Association - ScanList](https://goframe.org/en/docs/core/gdb-chaining-relation-scan-list.md) (updated: 2026-12-18, ~2,283 tokens)
+  - Summary: Detailed guide to GoFrame ORM's dynamic model association via ScanList, featuring complete 1:1 and 1:N examples for users, user details, and user scores, covering transactional…
+  - Sections: Data Structure | Data Model | Data Insertion | Data Query | Core Methods
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Model Association, Dynamic Association, ScanList, Result.ScanList
+- [Model Association - With](https://goframe.org/en/docs/core/gdb-chaining-relation-with.md) (updated: 2026-12-18, ~5,587 tokens)
+  - Summary: Comprehensive guide to GoFrame ORM's With/WithAll static model association feature, covering table and struct definitions, transactional inserts, single and list association…
+  - Sections: 1. Design Background | 2. An Example | 3. Detailed Explanation | 4. Usage Restrictions | 5. Recursive Association | 6. Model Examples ...
+  - Keywords: GoFrame, GoFrame Framework, With Feature, WithAll, ORM, gdb, Model Association, Static Association
+
+### Logging
+
+- [Logging - Configuration](https://goframe.org/en/docs/core/glog-config.md) (updated: 2026-12-18, ~2,139 tokens)
+  - Summary: A comprehensive guide to configuring the GoFrame glog logging component via configuration files and programmatic APIs. Documents every configuration field bound to glog.Config…
+  - Sections: Configuration File (Recommended) | Configuration Methods (Advanced) | Precautions
+  - Keywords: GoFrame, GoFrame framework, glog, logging component, configuration management, Config, DefaultConfig, SetConfig
+- [Logging - Log Level](https://goframe.org/en/docs/core/glog-level.md) (updated: 2026-12-18, ~1,366 tokens)
+  - Summary: A comprehensive guide to log level management in the GoFrame glog component, covering all log level constants (including LEVEL_NONE, LEVEL_CRIT, LEVEL_PANI, and LEVEL_FATA) and…
+  - Sections: Log Level | Level Name
+  - Keywords: GoFrame, GoFrame framework, logging component, log level, glog, SetLevel, GetLevel, SetLevelStr
+- [Logging - File Directory](https://goframe.org/en/docs/core/glog-file-folder.md) (updated: 2026-12-18, ~840 tokens)
+  - Summary: Learn how to configure log file naming patterns and output directories in GoFrame glog. Customize log filenames with gtime date placeholders using SetFile or chained File (default…
+  - Sections: Log Files | Log Directory
+  - Keywords: GoFrame, GoFrame framework, logging component, file directory, log file, glog, SetFile, File
+- [Logging - Chaining Operations](https://goframe.org/en/docs/core/glog-chaining.md) (updated: 2026-12-18, ~947 tokens)
+  - Summary: A detailed guide to chaining operations in the GoFrame glog component, listing full signatures and usage for Expose, To, Path, Cat, File, Level, LevelStr, Skip, Stack,…
+  - Sections: Chaining Methods | Example 1: Basic Usage | Example 2: Print Call Line Number | Example 3: File Backtrack Skip
+  - Keywords: GoFrame, GoFrame framework, logging component, chaining operations, glog, Expose, To, Path
+- [Logging - Color Printing](https://goframe.org/en/docs/core/glog-color.md) (updated: 2026-12-18, ~921 tokens)
+  - Summary: A detailed guide to color printing in the GoFrame glog component, explaining how leveled logs default to colored terminal output while unleveled Print/Printf and file/writer…
+  - Sections: Color Printing | Effect Example | Configuration | Color Constants and Default Mapping
+  - Keywords: GoFrame, GoFrame framework, logging component, color printing, glog, log level, log configuration, stdoutColorDisabled
+- [Logging](https://goframe.org/en/docs/core/glog.md) (updated: 2026-12-18, ~2,846 tokens)
+  - Summary: An overview of the high-performance glog logging module in the GoFrame framework, covering basic usage, the ILogger interface, default logger management, and singleton mode.…
+  - Sections: Introduction | Features | ILogger Interface and Default Logger | Singleton Object | Differences between glog.Print and g.Log().Print | Documentation
+  - Keywords: GoFrame, GoFrame framework, glog, logging component, log management, high performance, ILogger, DefaultLogger
+- [Logging - Context](https://goframe.org/en/docs/core/glog-context.md) (updated: 2026-12-18, ~1,282 tokens)
+  - Summary: A detailed guide to context-aware logging with the GoFrame glog component, where ctx is a mandatory first parameter starting from v2. Covers configuring custom CtxKeys via config…
+  - Sections: Custom CtxKeys | Delivery to Handler | Trace Support
+  - Keywords: GoFrame, GoFrame framework, glog, logging component, Context, CtxKeys, SetCtxKeys, AppendCtxKeys
+- [Logging - Handler](https://goframe.org/en/docs/core/glog-handler.md) (updated: 2026-12-18, ~3,527 tokens)
+  - Summary: A detailed guide to the middleware-style Handler feature in the GoFrame glog component. Covers Handler and HandlerInput definitions along with ValuesContent, String, and Next…
+  - Sections: Definitions | Usage Examples | Global Default Handler | Built-in General Handlers | Standard Library log/slog Bridge (SlogHandler)
+  - Keywords: GoFrame, GoFrame framework, logging component, glog, Handler, HandlerInput, ValuesContent, SetHandlers
+- [Logging - JSON Format](https://goframe.org/en/docs/core/glog-json.md) (updated: 2026-12-18, ~1,123 tokens)
+  - Summary: A detailed guide to outputting JSON-formatted logs with the GoFrame glog component. Highlights the built-in glog.HandlerJson for pure single-line JSON (JSONL) output—including v2.…
+  - Sections: Pure Single-Line JSON with glog.HandlerJson (Recommended) | Using map/struct Parameters in Default Text Mode | Combining with gjson.MustEncode
+  - Keywords: GoFrame, GoFrame framework, logging component, JSON format, glog, HandlerJson, SetDefaultHandler, SetHandlers
+- [Logging - Asynchronous Output](https://goframe.org/en/docs/core/glog-async.md) (updated: 2026-12-18, ~1,247 tokens)
+  - Summary: Learn how to use asynchronous logging in the GoFrame glog component, backed by a single-worker grpool to reduce resource usage while preserving async log order. Covers global…
+  - Sections: SetAsync | Async Chaining Operation | Synchronous Output for Fatal / Fatalf
+  - Keywords: GoFrame, GoFrame framework, logging component, asynchronous output, glog, goroutine, grpool, SetAsync
+- [Logging - Stack Printing](https://goframe.org/en/docs/core/glog-stack.md) (updated: 2026-12-18, ~1,936 tokens)
+  - Summary: A detailed guide to stack trace printing in the GoFrame glog component. Clarifies that only Error*, Critical*, Panic*, and Fatal* automatically print stacks when StStatus == 1 (No…
+  - Sections: Automatic Trigger Scope | Stack Control Methods and Filtering | Usage Examples
+  - Keywords: GoFrame, GoFrame framework, logging component, stack printing, glog, GetStack, PrintStack, SetStack
+- [Logging - Debug Info](https://goframe.org/en/docs/core/glog-debug.md) (updated: 2026-12-18, ~658 tokens)
+  - Summary: Learn how to record and control debug logs using Debug and Debugf in the GoFrame glog component for development and testing environments. Covers dynamically toggling debug output…
+  - Sections: Basic Usage | Disabling via Command-Line Flag or Environment Variable
+  - Keywords: GoFrame, GoFrame framework, logging component, debug information, glog, Debug, Debugf, SetDebug
+- [Logging - Writer Interface](https://goframe.org/en/docs/core/glog-writer.md) (updated: 2026-12-18, ~1,318 tokens)
+  - Summary: A comprehensive guide to customizing log output using the io.Writer interface in the GoFrame glog module. Explains the three independent output channels (StdoutPrint, Path file…
+  - Sections: Custom Writer Interface | Three Independent Output Channels | Example 1: Implementing a Log HOOK | Example 2: Integrating with Graylog
+  - Keywords: GoFrame, GoFrame framework, logging component, Writer interface, io.Writer, SetWriter, GetWriter, NewWithWriter
+- [Logging - Flags](https://goframe.org/en/docs/core/glog-flags.md) (updated: 2026-12-18, ~1,046 tokens)
+  - Summary: A comprehensive guide to the Flags feature of the GoFrame glog component. Covers all exported flag constants including F_ASYNC, F_FILE_LONG, F_FILE_SHORT, F_CALLER_FN, F_TIME_DATE…
+  - Sections: Flag Constants | Precedence Between TimeFormat and F_TIME_* | Configuration Methods | Usage Example
+  - Keywords: GoFrame, GoFrame framework, glog, logging component, Flags, SetFlags, GetFlags, F_ASYNC
+- [Logging - Rotation](https://goframe.org/en/docs/core/glog-rotate.md) (updated: 2026-12-18, ~1,719 tokens)
+  - Summary: A detailed guide to the Rotate log rotation feature of the glog component in GoFrame, covering size-based rotation (RotateSize), time-based expiration rotation (RotateExpire),…
+  - Sections: Feature Activation | File Format | Configuration Examples | Considerations
+  - Keywords: GoFrame, GoFrame framework, glog, logging component, log rotation, log rolling, RotateSize, RotateExpire
+- [Logging - Slog Integration](https://goframe.org/en/docs/core/glog-slog.md) (updated: 2026-12-18, ~2,771 tokens)
+  - Summary: A detailed guide to glog.SlogHandler and glog.NewSlogHandler introduced in GoFrame v2.10.5 for bridging Go standard library log/slog with glog. Covers basic usage and…
+  - Sections: Overview | Core API | Basic Usage | Log Level Mapping Rules | Structured Attribute and Group Flattening | Accurate Caller Location and Error Stack Restoration ...
+  - Keywords: GoFrame, GoFrame framework, logging, glog, slog, log/slog, SlogHandler, NewSlogHandler
+- [Logging - FAQ](https://goframe.org/en/docs/core/glog-faq.md) (updated: 2026-12-18, ~160 tokens)
+  - Summary: Frequently asked questions when using the GoFrame logging component. Explains how to print the stack trace of an error variable by contrasting Error and Printf: Error logs only…
+  - Sections: How to Print an error Variable's Own Stack Trace Instead of the Log Method Call Stack
+  - Keywords: GoFrame, GoFrame Framework, Logging Component, FAQ, error Variable, Error Stack, Log Method, Print Error
+
+### Error Handling
+
+- [Error Handling - Methods](https://goframe.org/en/docs/core/gerror-funcs.md) (updated: 2026-12-18, ~963 tokens)
+  - Summary: Covers the commonly used error creation and wrapping functions in GoFrame gerror, including New/Newf for creating errors with stack traces, Wrap/Wrapf for building multi-level…
+  - Sections: New/Newf | Wrap/Wrapf | NewSkip/NewSkipf | WrapSkip/WrapSkipf | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, Error Handling, gerror, Error Creation, Error Wrapping, New, Newf
+- [Error Handling - Stack](https://goframe.org/en/docs/core/gerror-stack.md) (updated: 2026-12-18, ~1,889 tokens)
+  - Summary: In-depth guide to stack tracing and automatic duplicate stack-frame deduplication in the GoFrame gerror component. Covers automatic stack capture with New and Wrap, exact return…
+  - Sections: Error Stack | HasStack Determine Whether an Error Includes a Stack | Stack Get Stack Information | Current Get the Current error | Unwrap Get the Next Level error | Cause Get the Root Error error ...
+  - Keywords: GoFrame, GoFrame framework, error handling, stack features, gerror, Go language, error tracing, stack recording
+- [Error Handling - Comparison](https://goframe.org/en/docs/core/gerror-comparison.md) (updated: 2026-12-18, ~1,926 tokens)
+  - Summary: Detailed guide to error comparison and type matching in GoFrame gerror, covering Equal and its IEqual interface, Is for error chain matching (including deprecation notice for…
+  - Sections: Equal Comparison Method | Is Checking Whether an Error Chain Contains a Target Error | As Converting an Error to a Specific Type | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, Error Handling, Error Comparison, gerror, Equal, Is, As
+- [Error Handling - Other Features](https://goframe.org/en/docs/core/gerror-other.md) (updated: 2026-12-18, ~3,379 tokens)
+  - Summary: Detailed guide to advanced features of the GoFrame gerror component, including creating custom error objects with NewWithOption and the Option struct (including Args), printing…
+  - Sections: NewWithOption Custom Error Creation | fmt Formatting | Log Component Support | JSON Serialization Support | Stack Printing Mode | Deprecated APIs and Configurations
+  - Keywords: GoFrame, GoFrame Framework, Error Handling, gerror, NewWithOption, Option, fmt formatting, Log Output
+- [Error Handling - i18n Support](https://goframe.org/en/docs/core/gerror-i18n.md) (updated: 2026-12-18, ~2,185 tokens)
+  - Summary: Detailed guide to error internationalization support in the GoFrame gerror component (v2.9.8+). Explains how the ITextArgs interface separates error message templates from…
+  - Sections: Basic Introduction | Interface Definition | Use Cases | Complete Examples
+  - Keywords: GoFrame, GoFrame Framework, Error Handling, Internationalization, i18n, ITextArgs, Multi-language, Error Translation
+- [Error Handling - Interface Design](https://goframe.org/en/docs/core/gerror-interface.md) (updated: 2026-12-18, ~1,930 tokens)
+  - Summary: A complete reference to all seven public error extension interfaces in GoFrame errors/gerror/gerror.go (IEqual, ICode, IStack, ICause, ICurrent, IUnwrap, ITextArgs) and how they…
+  - Sections: Overview | Summary of All 7 Public Extension Interfaces | Notes on gerror.Is and gerror.As | Complete Example: Custom Error Implementing Extension Interfaces | Related Documentation
+  - Keywords: GoFrame, GoFrame framework, error handling, gerror, interface design, custom error, IEqual, ICode
+- [Error Handling - Best Practices](https://goframe.org/en/docs/core/gerror-practice.md) (updated: 2026-12-18, ~914 tokens)
+  - Summary: Summarizes key best practices for error handling with GoFrame gerror, focusing on printing stack traces with %+v, understanding the output difference between the default brief…
+  - Sections: Print Stack Information in Error Objects | Avoid Repeated Error Message Printing When Using the Wrap Method | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, Error Handling, Best Practices, gerror, Error Stack, Wrap, Wrapf
+- [Error Handling](https://goframe.org/en/docs/core/gerror.md) (updated: 2024-11-27, ~613 tokens)
+  - Summary: The GoFrame framework provides powerful error handling capabilities implemented through the gerror component, with all components returning errors accompanied by stack information…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame framework, error handling, gerror, stack information, developers, API documentation, unified error handling
+- [Error Handling - Performance](https://goframe.org/en/docs/core/gerror-benchmark.md) (updated: 2026-12-18, ~246 tokens)
+  - Summary: Provides benchmark performance test results for various error handling methods in the GoFrame framework's gerror component, including New, Newf, Wrap, Wrapf, NewSkip, and NewCode.…
+  - Keywords: GoFrame, GoFrame Framework, Error Handling, Performance Testing, Benchmark, Performance Optimization, Go Language, Programming Framework
+
+### Data Validation
+
+- [Data Validation - Rules](https://goframe.org/en/docs/core/gvalid-rules.md) (updated: 2026-12-18, ~11,773 tokens)
+  - Summary: Comprehensive reference for all 67 built-in validation rules in the GoFrame gvalid component, covering modifier rules (ci, bail, foreach) and functional rules (required* series,…
+  - Sections: Modifier Rules | Functional Rules
+  - Keywords: GoFrame, GoFrame framework, data validation, validation rules, built-in rules, parameter validation, struct validation, joint validation
+- [Data Validation - Object](https://goframe.org/en/docs/core/gvalid-validator.md) (updated: 2026-12-18, ~1,203 tokens)
+  - Summary: A comprehensive overview of the Validator object and its complete chaining API in GoFrame gvalid. Covers New(cached ...bool) with optional tag parse caching, Assoc, Bail, Ci,…
+  - Sections: Validator Object | Usage Examples
+  - Keywords: GoFrame, GoFrame framework, gvalid, data validation, Validator object, Validator, chained operations, New
+- [Data Validation - Result](https://goframe.org/en/docs/core/gvalid-result-handling.md) (updated: 2026-12-18, ~1,105 tokens)
+  - Summary: A detailed guide to validation result handling in GoFrame gvalid, covering every method of the gvalid.Error interface (Code, Current, Error, FirstItem, FirstRule, FirstError,…
+  - Sections: Introduction | Support for gerror.Current
+  - Keywords: GoFrame, GoFrame framework, gvalid, data validation, validation result, Error interface, gvalid.Error, CodeValidationFailed
+- [Data Validation - Optional Rule](https://goframe.org/en/docs/core/gvalid-optional-rule.md) (updated: 2026-12-18, ~800 tokens)
+  - Summary: Comprehensive guide to optional validation rules in the GoFrame gvalid component. When validation rules do not contain required*, nil and empty string values are ignored while…
+  - Sections: Optional Validation Rules | Example 1: Empty String | Example 2: Null Pointer Attribute | Example 3: Empty Integer Attribute | Example 4: Parameter Passing Through map
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, gvalid, Optional Validation, Validation Rules, required rule, Empty String
+- [Data Validation - Recursive](https://goframe.org/en/docs/core/gvalid-recursive-validating.md) (updated: 2026-12-18, ~1,293 tokens)
+  - Summary: Comprehensive guide to recursive (nested) validation in the GoFrame gvalid component. Demonstrates automatic recursive validation for struct, slice, array, and map fields,…
+  - Sections: Example 1, Recursive Validation: struct | Example 2, Recursive Validation: slice | Example 3, Recursive Validation: map | Note: Impact of Empty Objects on Recursive Validation | Skipping Recursive Validation for Specific Fields
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, gvalid, Recursive Validation, Nested Validation, Struct Validation, Map Validation
+- [Data Validation - Skip Validation](https://goframe.org/en/docs/core/gvalid-skip-validation.md) (updated: 2026-12-18, ~2,180 tokens)
+  - Summary: A comprehensive guide to the two built-in mechanisms for skipping recursive validation in the GoFrame gvalid component: the struct field tag nv (gtag.NoValidation) and the…
+  - Sections: Approach 1: Skip Field Recursive Validation with the nv Tag | Approach 2: Implement the NoValidation() Interface | Comparison and Guidelines | Notes and Caveats
+  - Keywords: GoFrame, GoFrame framework, data validation, gvalid, skip validation, nv tag, NoValidation, iNoValidation
+- [Data Validation](https://goframe.org/en/docs/core/gvalid.md) (updated: 2026-12-18, ~981 tokens)
+  - Summary: Introduction to the GoFrame gvalid data validation component, providing dozens of built-in validation rules, multi-data multi-rule batch validation, custom error messages,…
+  - Sections: Introduction | Features | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, Form Validation, gvalid, Validation Rules, Custom Validation, Internationalization
+- [Data Validation - Error Msg](https://goframe.org/en/docs/core/gvalid-custom-validating-message.md) (updated: 2026-12-18, ~1,836 tokens)
+  - Summary: Comprehensive guide to customizing validation error messages and i18n internationalization in the GoFrame gvalid component. Covers error message resolution priority, global built-…
+  - Sections: Error Message Resolution Priority | Configuration Conventions and Examples | Development Example
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, gvalid, Custom Error, i18n, gi18n, Internationalization
+- [Data Validation - Methods](https://goframe.org/en/docs/core/gvalid-funcs.md) (updated: 2026-12-18, ~3,237 tokens)
+  - Summary: A comprehensive reference to all Validator chaining methods and package-level exported functions in GoFrame gvalid. Covers New(cached ...bool), Run, Clone, I18n, Bail, Foreach, Ci…
+  - Sections: New | Run | Clone | I18n | Bail | Foreach ...
+  - Keywords: GoFrame, GoFrame framework, gvalid, Validator, data validation, validation rules, custom validation, Foreach
+- [Data Validation - FAQ](https://goframe.org/en/docs/core/gvalid-faq.md) (updated: 2026-12-18, ~340 tokens)
+  - Summary: Solutions for how Struct default values affect the required rule during data validation in the GoFrame framework. Covers three approaches: using pointer types to bypass default…
+  - Sections: Impact of Struct Default Values on the required Rule
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, Struct Default Value, required Rule, Pointer Type, Combined Validation Rules, Assoc Joint Validation
+
+### Data Validation / Data Validation - Custom
+
+- [Custom Rule - Registration](https://goframe.org/en/docs/core/gvalid-custom-rules-register.md) (updated: 2026-12-18, ~2,352 tokens)
+  - Summary: A comprehensive guide to custom validation rule registration and management in GoFrame gvalid. Covers the RuleFunc signature and full RuleFuncInput struct (Rule, Message, Field,…
+  - Sections: Relevant Data Structures | Global Validation Rule Registration and Management | Local Validation Rule Registration
+  - Keywords: GoFrame, GoFrame framework, custom rules, data validation, gvalid, rule registration, global validation rules, local validation rules
+- [Custom Rule - Input Object](https://goframe.org/en/docs/core/gvalid-custom-rules-handle-input-parameters.md) (updated: 2026-12-18, ~480 tokens)
+  - Summary: Learn how to validate an entire Go struct object using custom rules in the GoFrame gvalid component. By embedding g.Meta metadata with a custom rule tag and running g.Validator().…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, gvalid, Custom Rule, Complete Data Validation, g.Meta, Metadata
+- [Data Validation - Custom](https://goframe.org/en/docs/core/gvalid-custom-rules.md) (updated: 2026-12-18, ~196 tokens)
+  - Summary: Overview of custom validation rules in the GoFrame gvalid component. Although gvalid includes dozens of built-in validation rules, developers can define reusable custom rules for…
+  - Sections: Directory Index
+  - Keywords: GoFrame, GoFrame Framework, gvalid, Custom Validation, Data Validation, Business Scenarios, Validation Rules, Flexibility
+
+### Database ORM / ORM - Sharding
+
+- [ORM - Sharding](https://goframe.org/en/docs/core/gdb-sharding.md) (updated: 2026-12-18, ~157 tokens)
+  - Summary: GoFrame ORM sharding provides a flexible and efficient data sharding solution, supporting custom database and table sharding rules to easily implement horizontal database scaling…
+  - Sections: Documentation List | Further Reading
+  - Keywords: Database Sharding, Horizontal Database Sharding, Horizontal Table Sharding, Sharding, sharding, database sharding, table sharding
+- [ORM Sharding - Table Sharding](https://goframe.org/en/docs/core/gdb-sharding-table.md) (updated: 2026-12-18, ~2,719 tokens)
+  - Summary: GoFrame ORM Table Sharding provides a simple and efficient horizontal table partitioning solution with a built-in hash-modulo DefaultShardingRule, custom ShardingRule support for…
+  - Sections: Basic Introduction | Advantages of Table Sharding | Application Scenarios | Basic Usage | Complete Example | Important Considerations ...
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Table Sharding, Horizontal Sharding, Table Partitioning, Sharding
+- [ORM Sharding - Database Sharding](https://goframe.org/en/docs/core/gdb-sharding-schema.md) (updated: 2026-12-18, ~3,675 tokens)
+  - Summary: GoFrame ORM Database Sharding (Schema Sharding) routes a logical table across multiple schemas within the same database configuration group using a built-in hash-modulo…
+  - Sections: Basic Introduction | Advantages of Database Sharding | Application Scenarios | Basic Usage | Complete Example | Using Hook for Dynamic Database Sharding ...
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Database Sharding, Horizontal Sharding, Schema Sharding, Sharding
+
+### Database ORM / ORM - Senior Features
+
+- [ORM Senior - RawSQL](https://goframe.org/en/docs/core/gdb-senior-raw-sql.md) (updated: 2026-12-18, ~1,524 tokens)
+  - Summary: A detailed guide to the RawSQL feature in GoFrame ORM using the gdb.Raw type, demonstrating how to embed raw SQL fragments and database functions directly into Insert, Update,…
+  - Sections: Using RawSQL in Insert | Using RawSQL in Update | Using RawSQL in Select / Where | Using RawSQL in Fields | Using RawSQL in Order | Using RawSQL in OnDuplicate
+  - Keywords: GoFrame, GoFrame Framework, ORM, RawSQL, SQL Injection, gdb.Raw, Insert, Update
+- [ORM Senior - SQL Capture](https://goframe.org/en/docs/core/gdb-senior-catch-sql.md) (updated: 2026-12-18, ~1,670 tokens)
+  - Summary: A detailed guide to SQL capture and SQL generation in GoFrame ORM, covering gdb.CatchSQL for recording executed SQL statements within a closure, gdb.ToSQL for previewing the final…
+  - Sections: CatchSQL | ToSQL
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, CatchSQL, ToSQL, SQL Capture, SQL Generation
+- [ORM Senior - Debug Mode](https://goframe.org/en/docs/core/gdb-senior-debugging.md) (updated: 2026-12-18, ~844 tokens)
+  - Summary: A detailed guide to Debug Mode in GoFrame ORM, explaining how to enable and toggle SQL debug logging via the debug configuration option or runtime methods db.SetDebug and…
+  - Sections: Introduction | Enable via Configuration File | Dynamic Control in Code | Log Output Example
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Debug Mode, Debug, SetDebug, GetDebug
+- [ORM Senior - Logging](https://goframe.org/en/docs/core/gdb-senior-logging.md) (updated: 2026-12-18, ~1,662 tokens)
+  - Summary: A comprehensive guide to ORM logging in the GoFrame framework, covering the correct Map syntax for database.logger in configuration files, programmatic logger customization via DB…
+  - Sections: Log Configuration | Configuring Logger in Code | Log Output Format Details
+  - Keywords: GoFrame, GoFrame Framework, ORM, ORM Logging, SQL Debugging, Log Configuration, database.logger, SetLogger
+- [ORM Senior - Field Mapping](https://goframe.org/en/docs/core/gdb-senior-fields-mapping.md) (updated: 2026-12-18, ~1,674 tokens)
+  - Summary: A detailed guide to automatic field mapping and table metadata management in GoFrame ORM. Explains case- and symbol-insensitive matching when passing maps or structs to Fields,…
+  - Sections: Introduction | Important Notes | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, ORM Senior Features, Field Mapping, Automatic Table Recognition, TableFields
+- [ORM Senior - Dry Run](https://goframe.org/en/docs/core/gdb-senior-dry-run.md) (updated: 2026-12-18, ~849 tokens)
+  - Summary: A comprehensive guide to the DryRun feature in GoFrame ORM, where read queries still execute normally while write, update, and delete executions are skipped and return an empty…
+  - Sections: Introduction | Enable via Configuration File | Enable via Command-Line Arguments and Environment Variables | Dynamic Control in Code
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Dry Run, DryRun, SetDryRun, GetDryRun
+- [ORM Senior - Type Recognition](https://goframe.org/en/docs/core/gdb-senior-type-recognization.md) (updated: 2026-12-18, ~1,786 tokens)
+  - Summary: A detailed explanation of automatic column type recognition in GoFrame ORM based on gdb_core_structure.go and gdb_core_underlying.go. Covers the two-stage recognition pipeline,…
+  - Sections: Introduction | Type Recognition Mechanism | Database Type to Go Type Mapping | Special Types & Notes
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Type Recognition, CheckLocalTypeForField, ConvertValueForLocal, ConvertColumnValueForLocal
+- [ORM Senior - Type Conversion](https://goframe.org/en/docs/core/gdb-senior-type-converting.md) (updated: 2026-12-18, ~597 tokens)
+  - Summary: A practical guide to record value type conversion in GoFrame gdb. Explains how gdb.Value aliases *gvar.Var to provide dozens of built-in conversion methods, and walks through a…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Type Conversion, Value, Record, Result
+- [ORM Senior - Connection Pool](https://goframe.org/en/docs/core/gdb-senior-connection-pool.md) (updated: 2026-12-18, ~1,086 tokens)
+  - Summary: A detailed guide to inspecting ORM database connection pool statistics in GoFrame via DB.Stats, covering the DB.Stats and StatsItem interface definitions (Node and Stats methods),…
+  - Sections: Method & Interface Definition | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Connection Pool, Connection Pool Stats, DB.Stats, StatsItem
+- [ORM Senior - Embedded Struct](https://goframe.org/en/docs/core/gdb-senior-nested-struct-support.md) (updated: 2024-11-24, ~141 tokens)
+  - Summary: The ORM component in the GoFrame framework supports advanced features for embedded structs, including parameter passing and result processing. Examples demonstrate how to apply…
+  - Keywords: GoFrame, GoFrame framework, ORM, embedded struct, parameter passing, result processing, struct, nested struct
+- [ORM Senior - Custom Type Conversion](https://goframe.org/en/docs/core/gdb-senior-custom-type-converting.md) (updated: 2026-12-18, ~2,518 tokens)
+  - Summary: A comprehensive guide to bidirectional custom type conversion in GoFrame ORM (gdb). Covers the read/scan path via gdb.GetConverter(), RegisterAnyConverterFunc,…
+  - Sections: Introduction | Read / Scan Path: Isolated Converter via gdb.GetConverter() | Read / Scan Path: Implementing UnmarshalValue | Write / Parameter Path: ConvertValueForField Interfaces
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Custom Type Conversion, GetConverter, gconv.Converter, RegisterTypeConverterFunc
+- [ORM Senior - Table Fields Registration](https://goframe.org/en/docs/core/gdb-senior-table-fields.md) (updated: 2026-12-18, ~3,365 tokens)
+  - Summary: A detailed guide to manual table field metadata registration in GoFrame ORM, covering Core.SetTableFields and TableField definitions, automated generation with gf gen dao…
+  - Sections: Introduction | Core Method & Data Structure | Automated Workflow with gf gen dao -genTable | Three Core Use Cases | Cache Invalidation & Interaction Notes | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, SetTableFields, TableField, Table Metadata, Metadata Registration
+
+### Type Conversion
+
+- [Type Conversion - Types](https://goframe.org/en/docs/core/gconv-basic.md) (updated: 2026-12-18, ~2,034 tokens)
+  - Summary: A comprehensive guide to basic scalar and primitive slice type conversion in the GoFrame gconv package. Covers signed/unsigned integers, floats, booleans, strings, Byte/Bytes,…
+  - Sections: Method Overview | Basic Examples | Notes
+  - Keywords: GoFrame, GoFrame framework, type conversion, basic types, gconv, Int conversion, Uint conversion, Float conversion
+- [Type Conversion - Map](https://goframe.org/en/docs/core/gconv-map.md) (updated: 2026-12-18, ~2,548 tokens)
+  - Summary: A detailed guide to map conversion functions in GoFrame gconv, covering Map, MapStrStr, Maps/SliceMap, MapToMap, and MapToMaps with MapOption configuration. Explains default…
+  - Sections: Method Signatures and MapOption | Basic Example | Property Tags and omitempty | Custom Tags | Recursive Conversion (Deep: true) | Other Map Conversion Functions ...
+  - Keywords: GoFrame, GoFrame Framework, Type Conversion, gconv, Map Conversion, MapOption, MapStrStr, Maps
+- [Type Conversion - Struct](https://goframe.org/en/docs/core/gconv-struct.md) (updated: 2026-12-18, ~2,640 tokens)
+  - Summary: A detailed guide to struct conversion in GoFrame gconv with Struct and StructTag. Explains v2 conversion rules (including automatic JSON string/[]byte unmarshaling, map/struct…
+  - Sections: Method Signatures | Conversion Rules | Matching Rules Priority (Map to Struct) | Priority Tag Matching with StructTag | Automatic Object Creation | Struct Recursive Conversion ...
+  - Keywords: GoFrame, GoFrame framework, gconv, type conversion, struct conversion, Struct, StructTag, data mapping
+- [Type Conversion - Structs](https://goframe.org/en/docs/core/gconv-structs.md) (updated: 2026-12-18, ~1,138 tokens)
+  - Summary: A detailed guide to batch struct slice conversion in GoFrame using gconv.Structs, gconv.SliceStruct, and gconv.StructsTag. Covers target pointer requirements, custom…
+  - Sections: Introduction | Method Definitions | Usage Examples
+  - Keywords: GoFrame, GoFrame framework, type conversion, gconv, Struct, Structs, SliceStruct, StructsTag
+- [Type Conversion - Scan](https://goframe.org/en/docs/core/gconv-scan.md) (updated: 2026-12-18, ~3,175 tokens)
+  - Summary: A comprehensive guide to gconv.Scan and gconv.ScanWithOptions in GoFrame for automatic type conversion across basic types, pointers, structs, struct slices, maps, and map slices.…
+  - Sections: Method Definition | Basic Data Type Conversion | Auto-Recognition Conversion to Struct | Auto-Recognition Conversion to Struct Slice | Auto-Recognition Conversion to Map | Auto-Recognition Conversion to Map Slice ...
+  - Keywords: GoFrame, GoFrame framework, type conversion, gconv, Scan, ScanWithOptions, ScanOption, OmitEmpty
+- [Type Conversion - Interface](https://goframe.org/en/docs/core/gconv-unmarshal-value.md) (updated: 2026-12-18, ~2,078 tokens)
+  - Summary: A comprehensive guide to custom unmarshalling interfaces in GoFrame gconv. Covers the exported gconv.IUnmarshalValue interface and pointer-receiver requirement, details all four…
+  - Sections: gconv.IUnmarshalValue Interface Definition | Automatically Recognized Unmarshalling and Assignment Interfaces | Usage Examples
+  - Keywords: GoFrame, GoFrame framework, gconv, IUnmarshalValue, UnmarshalValue, UnmarshalText, UnmarshalJSON, Set interface
+- [Type Conversion](https://goframe.org/en/docs/core/gconv.md) (updated: 2024-11-27, ~881 tokens)
+  - Summary: The gconv package in the GoFrame framework provides efficient type conversion functionality, supporting conversion from common data types to specified types, and can convert any…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame Framework, Type Conversion, gconv, Efficient Conversion, Struct Conversion, Data Types, Programming Efficiency
+- [Type Conversion - ScanList](https://goframe.org/en/docs/core/gconv-scan-list.md) (updated: 2026-12-18, ~2,299 tokens)
+  - Summary: A comprehensive guide to gconv.ScanList in GoFrame for complex in-memory slice relational binding. Supports binding any struct or map slice into composite struct slices (*[]struct…
+  - Sections: Overview | Signature and Parameters | Usage Examples | Notes and Caveats | Related Documentation
+  - Keywords: GoFrame, GoFrame framework, type conversion, gconv, ScanList, slice binding, struct slice, one-to-one
+- [Type Conversion - Dynamic & Pointer](https://goframe.org/en/docs/core/gconv-dynamic-and-ptr.md) (updated: 2026-12-18, ~3,075 tokens)
+  - Summary: A systematic guide to four high-frequency conversion capabilities in GoFrame gconv: dynamic conversion by type name or reference value (Convert, ConvertWithRefer), the pointer…
+  - Sections: Dynamic Conversion: Convert and ConvertWithRefer | Pointer Conversion Family: Ptr* | Time and Duration Conversion: Time, Duration, GTime | Zero-Copy High-Performance Conversion: UnsafeStrToBytes and UnsafeBytesToStr | Related Documentation
+  - Keywords: GoFrame, GoFrame framework, type conversion, gconv, Convert, ConvertWithRefer, pointer conversion, PtrString
+- [Type Conversion - Converter](https://goframe.org/en/docs/core/gconv-converter.md) (updated: 2026-12-18, ~3,263 tokens)
+  - Summary: A comprehensive guide to the gconv.Converter interface and NewConverter constructor introduced in GoFrame v2.9+. Lists all 10 sub-interface method signatures and all 7 option…
+  - Sections: Interface Definitions | Conversion Option Struct Definitions | Creating a Converter Object | Basic Usage | Key Differences from Package-Level gconv Functions | Related Documentation
+  - Keywords: GoFrame, GoFrame framework, Type Conversion, gconv, Converter, NewConverter, Conversion Object, Strict Conversion
+- [Type Conversion - Custom Type Conversion](https://goframe.org/en/docs/core/gconv-register-converter-func.md) (updated: 2026-12-18, ~4,029 tokens)
+  - Summary: A complete guide to custom type conversion in GoFrame gconv using RegisterTypeConverterFunc for typed pairs and RegisterAnyConverterFunc for flexible multi-source or…
+  - Sections: RegisterTypeConverterFunc | RegisterAnyConverterFunc | Comparison of the Two Registration APIs | Best Practices | Related Documentation
+  - Keywords: GoFrame, GoFrame framework, type conversion, gconv, custom converter, RegisterTypeConverterFunc, RegisterAnyConverterFunc, AnyConvertFunc
+- [Type Conversion - Performance](https://goframe.org/en/docs/core/gconv-benchmark.md) (updated: 2026-12-18, ~334 tokens)
+  - Summary: Presents benchmark test results for the GoFrame framework's gconv type conversion component. Covers performance across various basic type conversion operations including String,…
+  - Keywords: GoFrame, Type Conversion, Performance Testing, Benchmark, gconv, GoFrame Framework, Basic Type Conversion, Go Language
+
+### Database ORM
+
+- [ORM - Context](https://goframe.org/en/docs/core/gdb-context.md) (updated: 2026-12-18, ~1,393 tokens)
+  - Summary: A detailed guide to context.Context propagation in GoFrame ORM, covering DB.Ctx and Model.Ctx chaining, request timeout control via native DB.Query, distributed trace propagation,…
+  - Sections: Binding Context | Request Timeout Control | Trace Information | Model Context Operations | Context Helper Functions | Nested Transaction Support
+  - Keywords: GoFrame, GoFrame Framework, ORM Context, gdb, context, DB.Ctx, Model.Ctx, WithDB
+- [ORM - FAQ](https://goframe.org/en/docs/core/gdb-faq.md) (updated: 2026-12-18, ~1,594 tokens)
+  - Summary: Frequently asked questions and solutions for GoFrame ORM (gdb), covering multi-statement SQL file execution, driver bad connection tuning with maxLifeTime and maxIdleTime, dryRun…
+  - Sections: Can ORM Execute a SQL File Directly? | driver: bad connection | update/insert Operations Do Not Take Effect | cannot find database driver for specified database type "xxx", did you misspell type name "xxx" or forget importing the database driver? | WHERE 0=1 Appears in SQL Statements When DEBUG Logging Is Enabled | Emoji Encoding Garbled When Querying MySQL ...
+  - Keywords: GoFrame, GoFrame Framework, ORM FAQ, gdb, Connection Pool, maxLifeTime, maxIdleTime, bad connection
+- [ORM - Method Ops (Native)](https://goframe.org/en/docs/core/gdb-funcs.md) (updated: 2026-12-18, ~1,786 tokens)
+  - Summary: A complete guide to native SQL and direct DB method operations in GoFrame gdb. Verified against GoFrame v2.10.6, covering accurate method signatures for Query, Exec, Prepare,…
+  - Sections: Method Operations | Operation Examples
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Native SQL, Method Operations, Query, Exec
+- [ORM - Timezone](https://goframe.org/en/docs/core/gdb-timezone.md) (updated: 2026-12-18, ~1,697 tokens)
+  - Summary: A detailed guide to timezone handling in GoFrame ORM, covering unified multi-driver configuration via ConfigNode.Timezone (MySQL, PostgreSQL, GaussDB, MSSQL, and Dameng DM), the…
+  - Sections: Introduction | Unified Timezone Configuration with timezone | Conversion Examples | Recommendations
+  - Keywords: GoFrame, GoFrame Framework, ORM Timezone, gdb, ConfigNode.Timezone, timezone configuration, MySQL timezone, time_zone
+- [ORM - Model Generation](https://goframe.org/en/docs/core/gdb-model-generating.md) (updated: 2026-12-18, ~412 tokens)
+  - Summary: Overview of automatic ORM database model generation in GoFrame via the gf gen dao CLI command, covering generated dao, do, entity, and optional table field metadata files (--genTa…
+  - Sections: Automatic Model Generation
+  - Keywords: GoFrame, GoFrame Framework, ORM, Model Generation, Database Table, gf CLI, gf gen dao, gen dao
+- [ORM - Drivers & Features](https://goframe.org/en/docs/core/gdb-drivers.md) (updated: 2026-12-18, ~5,491 tokens)
+  - Summary: A complete reference to all 12 official GoFrame ORM database drivers (mysql, mariadb, tidb, oceanbase, pgsql, gaussdb, dm, mssql, oracle, sqlite, sqlitecgo, clickhouse), covering…
+  - Sections: Driver Registration & Overview | MySQL Protocol Family (mysql / mariadb / tidb / oceanbase) | PostgreSQL and GaussDB (pgsql / gaussdb) | Dameng (dm) | SQL Server (mssql) | Oracle (oracle) ...
+  - Keywords: GoFrame, GoFrame Framework, ORM Drivers, gdb, MySQL, MariaDB, TiDB, OceanBase
+- [Database ORM🔥](https://goframe.org/en/docs/core/gdb.md) (updated: 2026-12-18, ~2,977 tokens)
+  - Summary: A comprehensive overview of the database ORM component implemented by the gdb module in GoFrame, covering installation and blank-import usage for all 12 official community drivers…
+  - Sections: Driver Registration🔥 | Introduction | Features | Component Dependencies | g.DB vs gdb.New, gdb.NewByGroup, and gdb.Instance | Documentation
+  - Keywords: GoFrame, GoFrame Framework, Database ORM, gdb Module, Database Driver, Connection Pool, SQL Prepared Statement, MySQL
+
+### Database ORM / ORM - Interface
+
+- [ORM Interface - Callback](https://goframe.org/en/docs/core/gdb-interface-callback.md) (updated: 2026-12-18, ~1,641 tokens)
+  - Summary: When developing custom ORM interfaces in GoFrame, you can embed an official driver such as mysql.Driver and override DoCommit, DoFilter, DoQuery, or DoExec for SQL auditing,…
+  - Sections: Introduction | Example Usage | DoCommitInput and SqlType Reference | Notes
+  - Keywords: GoFrame, GoFrame Framework, ORM Interface, gdb Interface, Custom Callback, DoCommit, DoFilter, DoQuery
+- [ORM Interface - Driver](https://goframe.org/en/docs/core/gdb-interface-driver.md) (updated: 2026-12-18, ~2,398 tokens)
+  - Summary: A complete guide to developing and registering custom ORM database drivers in GoFrame. Covers embedding *gdb.Core to implement gdb.Driver and gdb.DB, automatic TableFields caching…
+  - Sections: Driver Registration | Driver Implementation | Required Core Interface Methods | Optional Dialect Extension Methods
+  - Keywords: GoFrame, GoFrame Framework, Database Driver, Custom Driver, Interface Development, Driver Development, gdb Module, Driver Interface
+- [ORM - Interface](https://goframe.org/en/docs/core/gdb-interface.md) (updated: 2026-12-18, ~1,224 tokens)
+  - Summary: A guide to ORM interface development in GoFrame gdb. Through its extensible DB and Driver interface design, developers can embed Core or an existing official driver and override…
+  - Sections: DB Interface | DB Interface Relationships | Driver Interface | Documentation
+  - Keywords: GoFrame, GoFrame Framework, ORM Interface, gdb Module, DB Interface, Driver Interface, Core, Link Interface
+
+### Caching
+
+- [Caching - Interface](https://goframe.org/en/docs/core/gcache-interface.md) (updated: 2026-12-18, ~2,218 tokens)
+  - Summary: Detailed guide to the interface-oriented design of GoFrame gcache component, listing the complete Adapter interface method signatures and Func type definition. Explains why…
+  - Sections: Interface Definition | Creating a Cache Object with an Adapter | Registering Interface Implementation | Obtaining Interface Implementation
+  - Keywords: GoFrame, GoFrame framework, cache management, interface design, Adapter interface, gcache, cache interface, custom implementation
+- [Caching - In-Memory](https://goframe.org/en/docs/core/gcache-memory.md) (updated: 2026-12-18, ~2,094 tokens)
+  - Summary: Comprehensive guide to GoFrame gcache default high-speed in-memory adapter AdapterMemory, covering basic read/write usage, TTL expiration and asynchronous cleanup, GetOrSetFunc…
+  - Sections: Usage Examples | Performance Testing
+  - Keywords: GoFrame, GoFrame Framework, Cache Management, In-Memory Cache, AdapterMemory, Efficient Caching, gcache, Go Language
+- [Caching - Redis](https://goframe.org/en/docs/core/gcache-redis.md) (updated: 2026-12-18, ~1,238 tokens)
+  - Summary: Detailed guide to GoFrame gcache Redis adapter AdapterRedis, showing how to initialize Redis caches cleanly with gcache.NewWithAdapter and gcache.NewAdapterRedis to avoid unused…
+  - Sections: Introduction | Usage Examples | Notes
+  - Keywords: GoFrame, GoFrame Framework, Cache Management, Redis Cache, gcache, AdapterRedis, NewAdapterRedis, NewWithAdapter
+- [Caching - Methods](https://goframe.org/en/docs/core/gcache-funcs.md) (updated: 2026-12-18, ~6,488 tokens)
+  - Summary: Complete reference of exported types, constants, constructors, adapters, and methods in GoFrame v2.10.6 gcache package, covering Func, DurationNoExpire, New/NewWithAdapter, memory…
+  - Sections: Types and Constants | Constructors and Adapters | Write and Update Methods | Query and Inspection Methods | Deletion and Lifecycle Methods | Must* Shortcut Methods
+  - Keywords: GoFrame, GoFrame Framework, cache management, gcache, methods reference, Func, DurationNoExpire, NewWithAdapter
+- [Caching](https://goframe.org/en/docs/core/gcache.md) (updated: 2026-12-18, ~1,272 tokens)
+  - Summary: Overview of the gcache module in GoFrame, providing unified cache management with a lazily initialized high-speed in-memory adapter via sync.OnceValue and extensible adapters such…
+  - Sections: Introduction | Notes | Documentation
+  - Keywords: GoFrame, GoFrame Framework, gcache, cache management, in-memory cache, Redis cache, cache adapter, key-value pair
+
+### Template Engine
+
+- [Template Engine - Configuration](https://goframe.org/en/docs/core/gview-config.md) (updated: 2026-12-18, ~1,925 tokens)
+  - Summary: A detailed guide to configuring the GoFrame gview template engine, covering the Config struct and DefaultConfig function, single and multi-instance configuration files, SetConfig…
+  - Sections: Configuration Object | Configuration File | Configuration Methods | Notes
+  - Keywords: GoFrame, GoFrame Framework, Template Engine, Configuration Management, View Component, Template Configuration, gview, Config
+- [Template Engine - Tags](https://goframe.org/en/docs/core/gview-tags.md) (updated: 2026-12-18, ~1,423 tokens)
+  - Summary: A complete guide to template tags and syntax in GoFrame gview, including customizing delimiters via View.SetDelimiters, accessing local and root contexts, pipelines, if...else…
+  - Sections: if … else … end | range … end | with … end | define | template | block ...
+  - Keywords: GoFrame, GoFrame Framework, Template Engine, gview, Template Tags, SetDelimiters, pipeline, if...else
+- [Template Engine - XSS](https://goframe.org/en/docs/core/gview-xss.md) (updated: 2024-11-24, ~258 tokens)
+  - Summary: XSS handling when using the GoFrame framework's template engine. By default, output variables are not HTML encoded, which may lead to XSS vulnerabilities. However, the GoFrame…
+  - Keywords: GoFrame, GoFrame Framework, Template Engine, XSS Handling, HTML Encoding, AutoEncode, SetAutoEncode, Variable Output
+- [Template Engine - Others](https://goframe.org/en/docs/core/gview-more.md) (updated: 2026-12-18, ~1,663 tokens)
+  - Summary: Advanced usage of the GoFrame gview template engine for internationalization and WebServer integration. Covers I18N multi-language rendering, binding custom gi18n.Manager…
+  - Sections: I18N Support | HTTP Object View | Request-Scoped View Variables and Route Rendering
+  - Keywords: GoFrame, GoFrame Framework, Template Engine, gview, I18N Support, SetI18n, I18nLanguage, HTTP Object View
+- [Template Engine - Variables](https://goframe.org/en/docs/core/gview-variable.md) (updated: 2026-12-18, ~715 tokens)
+  - Summary: Detailed guide on built-in template variables and custom struct variable objects in the GoFrame gview template engine. Covers the engine's built-in {{.version}} and {{.I18nLanguag…
+  - Sections: Built-in Variables | Variable Objects
+  - Keywords: GoFrame, GoFrame Framework, Template Engine, gview, Template Variables, Built-in Variables, version, I18nLanguage
+- [Template Engine - Layout](https://goframe.org/en/docs/core/gview-layout.md) (updated: 2026-12-18, ~826 tokens)
+  - Summary: A comprehensive introduction to the two layout approaches in the GoFrame framework's gview template engine. The first combines define and template tags—defining template content…
+  - Sections: define + template | include Template Embedding
+  - Keywords: GoFrame, GoFrame Framework, gview, Template Engine, layout, define, template, include
+- [Template Engine](https://goframe.org/en/docs/core/gview.md) (updated: 2026-12-18, ~2,640 tokens)
+  - Summary: Comprehensive overview of the GoFrame gview template engine and general view management. Covers singleton retrieval via gview.Instance and g.View, creating standalone instances…
+  - Sections: Features of the Template Engine | General View Management | Directory Configuration | Modifying the Template Directory and Error Logging | Automatic Update Detection | Documentation
+  - Keywords: GoFrame, GoFrame Framework, Template Engine, gview, gview.Instance, gview.New, Parse, ParseDefault
+
+### Database ORM / ORM - Best Practices
+
+- [Utilizing Pointer Properties and Do Objects for Flexible Modification Interfaces](https://goframe.org/en/docs/core/gdb-practice-using-pointer-and-do-for-update-api.md) (updated: 2026-12-18, ~765 tokens)
+  - Summary: Learn how to combine pointer-typed request fields with do objects generated by gf gen dao in GoFrame to build flexible partial-update APIs. Omitted fields remain nil and are…
+  - Sections: Data Structure | Request API Definition | Business Logic Implementation
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, do Object, gf gen dao, Pointer Properties, API Design
+- [Try to use JSON for complex types for storage, facilitating automatic conversion to objects upon scanning, avoiding custom parsing](https://goframe.org/en/docs/core/gdb-practice-using-json-for-complicated-field.md) (updated: 2024-11-24, ~792 tokens)
+  - Summary: The advantages of storing complex type data using JSON format in database design, primarily achieving automatic conversion through the GoFrame framework, thereby simplifying code.…
+  - Keywords: GoFrame, JSON Storage, Data Automatic Conversion, Complex Types, Database Design, ORM Component, Go Language, Product Sale Specification
+- [Avoid Object Initialization and sql.ErrNoRows Judgment in Queries](https://goframe.org/en/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error.md) (updated: 2026-12-18, ~457 tokens)
+  - Summary: Best practices for executing SQL queries in GoFrame ORM: avoid pre-initializing the returned struct object, pass the address of a nil pointer (&out) to Scan, and detect empty…
+  - Sections: Avoid Object Initialization and sql.ErrNoRows Judgment in Queries
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, SQL Queries, Object Initialization, Scan, sql.ErrNoRows
+- [ORM - Best Practices](https://goframe.org/en/docs/core/gdb-practice.md) (updated: 2024-11-24, ~296 tokens)
+  - Summary: The best practices for database operations using the GoFrame framework. GoFrame offers powerful and flexible database components, supporting database operations in various complex…
+  - Sections: Directory Index
+  - Keywords: GoFrame, GoFrame Framework, Database Operations, ORM Best Practices, Database Components, GoFrame Database, Business Projects, Flexible Operations
+
+### I18N
+
+- [I18N - Configuration](https://goframe.org/en/docs/core/gi18n-config.md) (updated: 2026-12-18, ~2,044 tokens)
+  - Summary: Detailed guide to configuring GoFrame's gi18n internationalization component, covering all supported file formats and v2.10.1 extension-based automatic decoding, default directory…
+  - Sections: File Formats | Reading Path | File Storage | Options and Configuration Methods | Resource Manager | Local File Hot Reload
+  - Keywords: I18N, Internationalization, Configuration, GoFrame Framework, gi18n, Options, File Formats, Extension Auto Detection
+- [I18N - Example](https://goframe.org/en/docs/core/gi18n-example.md) (updated: 2026-12-18, ~3,511 tokens)
+  - Summary: Comprehensive guide to using the gi18n internationalization component in GoFrame, covering singleton instances (g.I18n / gi18n.Instance), independent instances (gi18n.New),…
+  - Sections: Object Creation | Language Setting | Common Methods | I18N and the View Engine
+  - Keywords: GoFrame, i18n, gi18n, Internationalization, Multilingual, Context, Template Translation, T Method
+- [I18N](https://goframe.org/en/docs/core/gi18n.md) (updated: 2026-12-18, ~908 tokens)
+  - Summary: Overview of GoFrame's I18N internationalization component implemented by the gi18n module, featuring multi-format decoding with automatic file extension detection, single-file and…
+  - Sections: Introduction | Features | Documentation
+  - Keywords: GoFrame, GoFrame Framework, I18N, Internationalization, Localization, Multilingual, gi18n, gi18n Module
+
+### Database ORM / ORM - Model / ORM Model - Time Fields
+
+- [Time Fields - Intro](https://goframe.org/en/docs/core/gdb-chaining-soft-time-example.md) (updated: 2026-12-18, ~1,555 tokens)
+  - Summary: Detailed guide to basic usage of datetime time fields in GoFrame ORM chaining operations, covering automatic created_at and updated_at population, deleted_at soft deletion, multi-…
+  - Sections: Example SQL | created_at Creation Time | deleted_at Soft Delete | updated_at Update Time | Scenarios of Join Query | Unscoped Ignoring Time Features
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Time Maintenance, Soft Delete, Hard Delete, created_at
+- [Time Fields - Integer Fields](https://goframe.org/en/docs/core/gdb-chaining-soft-time-numeric-fields.md) (updated: 2026-12-18, ~1,341 tokens)
+  - Summary: Detailed guide on using integer time fields (created_at, updated_at, deleted_at) in GoFrame ORM chaining operations, covering automatic Unix second timestamp population,…
+  - Sections: Example SQL | created_at Creation Time | deleted_at Soft Delete | updated_at Update Time | Scenarios of Join Query | Controlling Time Writing Granularity
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Time Maintenance, Integer Fields, Unix Timestamp, created_at
+- [Time Fields - Boolean Fields](https://goframe.org/en/docs/core/gdb-chaining-soft-time-bool-fields.md) (updated: 2026-12-18, ~906 tokens)
+  - Summary: Detailed guide on using boolean fields for soft deletion in GoFrame ORM chaining operations, explaining Go bool parameter binding on insert/update, dialect-aware WHERE literals…
+  - Sections: Write and Filter Mechanism | Example SQL | created_at Creation Time | deleted_at Soft Delete
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Time Maintenance, Time Fields, Boolean Fields, bit(1)
+- [Time Fields - SoftTimeOption](https://goframe.org/en/docs/core/gdb-chaining-soft-time-option.md) (updated: 2026-12-18, ~957 tokens)
+  - Summary: Detailed guide on using Model.SoftTime and SoftTimeOption in GoFrame to customize ORM time field writing granularity, including struct and method signatures, SoftTimeType…
+  - Sections: Method and Struct Definitions | Example SQL | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Time Maintenance, SoftTimeOption, SoftTimeType, SoftTime
+- [ORM Model - Time Fields](https://goframe.org/en/docs/core/gdb-chaining-soft-time.md) (updated: 2026-12-18, ~1,046 tokens)
+  - Summary: Overview of the automatic time maintenance feature for ORM chaining operations in GoFrame's gdb module, covering default field naming conventions, supported time/integer/boolean…
+  - Sections: Introduction | Feature Configuration | Feature Activation | Auto-Fill Skip Rules | Documentation
+  - Keywords: GoFrame, GoFrame Framework, ORM, Chaining Operations, Time Maintenance, gdb, Auto-Fill, Soft Delete
+
+### Resource
+
+- [Resource - Packing With Tool](https://goframe.org/en/docs/core/gres-pack-using-cli.md) (updated: 2026-12-18, ~1,030 tokens)
+  - Summary: Detailed guide on using the GoFrame gf CLI tool to pack resource files. Explains how to use gf pack to package configuration, static assets, and template directories into internal…
+  - Sections: Generating a Go File with gf pack | Using the Packed Go File | Printing the Resource File List
+  - Keywords: GoFrame, GoFrame Framework, gf CLI Tool, gf pack, Resource Packing, gres Module, Go File Generation, internal/packed
+- [Resource - Packing With Method](https://goframe.org/en/docs/core/gres-pack-using-funcs.md) (updated: 2026-12-18, ~1,507 tokens)
+  - Summary: Detailed guide on implementing custom file packing and unpacking using the GoFrame gres resource management package. Covers the recommended PackWithOption, PackToFileWithOption,…
+  - Sections: Packing Methods and gres.Option | Custom Packing Example | Custom Unpacking Example
+  - Keywords: GoFrame, GoFrame Framework, Resource Management, Method Packing, File Packing, Binary File, Encryption and Decryption, PackWithOption
+- [Resource - Methods](https://goframe.org/en/docs/core/gres-funcs.md) (updated: 2026-12-18, ~4,071 tokens)
+  - Summary: Comprehensive reference for structs, package-level functions, and object methods in the GoFrame gres resource management package. Covers manager instantiation (Instance, New),…
+  - Sections: Resource Manager Instances | Packing and Unpacking Methods | Resource Loading and Retrieval Methods | File Object Methods
+  - Keywords: GoFrame, GoFrame Framework, Resource Management, Methods, gres, Instance, New, PackWithOption
+- [Resource - Examples](https://goframe.org/en/docs/core/gres-example.md) (updated: 2026-12-18, ~709 tokens)
+  - Summary: Demonstrates practical usage of the GoFrame framework's resource management component through a complete example integrating static file serving, configuration management, and the…
+  - Sections: Resource Files | Creating the Application
+  - Keywords: GoFrame, GoFrame Framework, Resource Management, WebServer, Static Service, Configuration Management, Template Engine, Resource Files
+- [Resource - Best Practices](https://goframe.org/en/docs/core/gres-practice.md) (updated: 2026-12-18, ~714 tokens)
+  - Summary: Best practices for resource management in the GoFrame framework. Explains how to keep static asset development unaffected during development using the standard GoFrame project…
+  - Sections: Prepare the Project | Development Phase | Prepare for Release | Release and Run
+  - Keywords: Resource Management, GoFrame, GoFrame Framework, Project Structure, Static Files, Development Phase, CLI Tool, Cross Compilation
+- [Resource](https://goframe.org/en/docs/core/gres.md) (updated: 2024-11-27, ~929 tokens)
+  - Summary: Resource management through the GoFrame framework, which packages any file or directory into a Golang source file for efficient memory operations. Resource files support custom…
+  - Sections: Introduction | Features | Comparison with embed.FS | Documentation
+  - Keywords: Resource Management, GoFrame, GoFrame Framework, Golang, File Management, Memory Operations, Binary Resources, IO Efficiency

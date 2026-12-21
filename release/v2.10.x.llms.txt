@@ -1,0 +1,47 @@
+# GoFrame — v2.10.x 发布记录
+
+> GoFrame v2.10.x 系列版本更新日志与新特性说明
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：版本发布记录 / v2.10.x
+- 文档版本：2.10.x(Latest)
+- 收录文档：8 篇（总计约 17,434 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[版本发布记录](https://goframe.org/release.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [v2.10.7 2026-12-07](https://goframe.org/release/v2.10.7.md)（更新：2026-12-07，约 1,995 tokens）
+  - 摘要：GoFrame v2.10.7 发布说明，重写 gf doc 命令为交互式下载向导、为请求耗时指标新增 http.router 属性，修复 ghttp 响应头泄漏与 X-Url-Path 伪造、gclient 证书校验、gsession 并发读取空会话、gdb 实例缓存与切片转换、gstr 数字格式化等问题，并带来多项性能优化与代码重构。
+  - 核心章节：GoFrame v2.10.7 发布：重写 gf doc 为交互式下载向导，新增请求耗时指标的 http.router 属性，修复 ghttp、gsession、gstr 等模块问题 | 新功能 | 问题修复 | 性能优化 | 代码重构 | 文档 等
+  - 关键词：GoFrame, v2.10.7, 版本发布, cmd/gf, gf doc, ghttp, 监控指标, gclient
+- [v2.10.6 2026-11-27](https://goframe.org/release/v2.10.6.md)（更新：2026-12-18，约 2,251 tokens）
+  - 摘要：GoFrame v2.10.6 发布说明，新增 ghttp.Server 的 AutoDecodingBodyDisabled 配置与 grpcx 一元请求服务端超时，重点加固 zip 解压路径穿越、静态文件与路径搜索越界读取，修复 gdb 分区查询、gtime 时区偏移与时间戳溢出、gcron 死循环等问题，并补充大量单元测试与现代化重构。
+  - 核心章节：GoFrame v2.10.6 发布：新增 ghttp 请求体自动解码开关与 grpcx 服务端超时，加固解压与静态文件安全，修复 gdb、gtime、gcompress 等模块问题 | 新功能 | 问题修复 | 代码重构 | 测试与质量 | CI 与依赖 等
+  - 关键词：GoFrame, v2.10.6, 版本发布, ghttp, gdb, gcompress, gfile, gspath
+- [v2.10.5 2026-11-20](https://goframe.org/release/v2.10.5.md)（更新：2026-12-18，约 1,830 tokens）
+  - 摘要：GoFrame v2.10.5 版本发布说明，升级 OpenTelemetry 依赖至 v1.45.0 并将最低 Go 版本提升至 1.25，新增标准库 slog 转发到 glog 的日志处理器，修复 ghttp、gdb、gconv、glog、gstr、gtime、gcache、gsession、gtree 等多个核心模块的问题，并带来 ORM 关联批量扫…
+  - 核心章节：GoFrame v2.10.5 发布：升级 Go 1.25 与 OpenTelemetry v1.45，新增 slog 处理器，修复 ghttp、gdb、gconv 等模块并优化 ORM 批量扫描 | 新功能 | 问题修复 | 性能优化 | 代码重构 | CI 与依赖 等
+  - 关键词：GoFrame, v2.10.5, 版本发布, OpenTelemetry, slog, Go 1.25, loong64, glog
+- [v2.10.4 2026-10-28](https://goframe.org/release/v2.10.4.md)（更新：2026-12-18，约 2,407 tokens）
+  - 摘要：GoFrame v2.10.4 版本发布说明，新增 JSON 数组请求体支持、HTTP 请求头名称常量与本地编码 Agent 配置命令，重点修复达梦、GaussDB、Oracle、MSSQL、PgSQL、SQLite、ClickHouse 等数据库驱动及 contrib/nosql/redis、ORM、HTTP 服务、配置、会话、进程等模块问题并带来多项性…
+  - 核心章节：GoFrame v2.10.4 发布：新增 JSON 数组请求体与 HTTP 头常量，全面修复达梦、GaussDB、Oracle、MSSQL 等数据库驱动并优化性能 | 新功能 | 问题修复 | 性能优化 | 代码重构 | 测试 等
+  - 关键词：GoFrame, v2.10.4, 版本发布, JSON数组请求体, HTTP头常量, 数据库驱动, 达梦, GaussDB
+- [v2.10.3 2026-08-26](https://goframe.org/release/v2.10.3.md)（更新：2026-12-18，约 1,619 tokens）
+  - 摘要：GoFrame v2.10.3 版本发布说明，新增达梦数据库 DAO 代码生成、MSSQL uniqueidentifier 映射 UUID、协程池动态调整容量上限、红黑树左右节点弹出及 loong64 架构支持等实用能力，并修复 net/ghttp、net/gclient、net/goai、util/gvalid、util/gconv、os/gcfg、o…
+  - 核心章节：GoFrame v2.10.3 发布：达梦 DAO 生成、MSSQL UUID、协程池动态扩缩与红黑树节点弹出，新增 loong64 架构支持 | 新功能 | 问题修复 | 测试 | 新贡献者 | 升级建议
+  - 关键词：GoFrame, v2.10.3, 版本发布, 达梦数据库, MSSQL UUID, 协程池, grpool, 红黑树
+- [v2.10.2 2026-05-14](https://goframe.org/release/v2.10.2.md)（更新：2026-12-07，约 243 tokens）
+  - 摘要：GoFrame v2.10.2 发布说明，包含 CLI 版本更新与 cmd/gf 代码结构重构，提升代码可读性与可维护性。
+  - 核心章节：GoFrame v2.10.2 发布：CLI 版本更新与 cmd/gf 代码结构重构 | 问题修复 | 代码重构 | 升级建议
+  - 关键词：GoFrame, v2.10.2, 版本发布, CLI, 代码结构, 问题修复
+- [v2.10.1 2026-05-14](https://goframe.org/release/v2.10.1.md)（更新：2026-12-18，约 1,413 tokens）
+  - 摘要：GoFrame v2.10.1 版本发布说明，新增 i18n 文件按扩展名自动解码加载、配置管理 GetEffective 优先级取值方法与 crypto/gsha512 哈希算法实现，修复 etcd 注册中心、数据库 ORM 与 PgSQL 驱动的多项缺陷，并大幅扩充 MySQL、MariaDB、PgSQL 与 GaussDB 数据库驱动的单元测试覆盖。
+  - 核心章节：GoFrame v2.10.1 发布：i18n 文件自动加载、配置 GetEffective、SHA512 与数据库修复 | 新功能 | 问题修复 | 代码重构与杂项 | 测试 | 新贡献者 等
+  - 关键词：GoFrame, v2.10.1, 版本发布, i18n, gi18n, GetEffective, gcfg, SHA512
+- [v2.10.0 2026-01-28](https://goframe.org/release/v2.10.0.md)（更新：2026-12-07，约 5,676 tokens）
+  - 摘要：GoFrame v2.10 正式版本发布说明，涵盖容器组件全面泛型化支持、GaussDB 数据库驱动、配置自动绑定与监听加载器、数据库连接池与锁机制优化、RSA 加密与 SHA256 哈希算法、类型转换能力增强、命令行开发工具改进等多项核心特性升级，以及大量问题修复和性能优化内容。
+  - 核心章节：主要内容 | 特别致谢 | 兼容提示 | 组件改进 | 社区组件 | 开发工具 等
+  - 关键词：GoFrame, v2.10, v2.10.0, 版本发布, 泛型容器, KVMap, TSet, TList

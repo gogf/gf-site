@@ -1,0 +1,123 @@
+# GoFrame — Microservice Tutorial - Proxima Book
+
+> This book uses the GoFrame framework and the Proxima Book project as a practical example to help readers quickly master GoFrame microservices development. It is ideal for developers who are already comfortable with GoFrame and want to advance into…
+
+## Section Metadata
+
+- Section Path: Community Tutorials / Microservice Tutorial - Proxima Book
+- Section Page: https://goframe.org/en/course/proxima-book
+- Section Overview (Markdown): https://goframe.org/en/course/proxima-book.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 23 docs (~11,603 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Community Tutorials](https://goframe.org/en/course.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Chapter 1 - Basic Information](https://goframe.org/en/course/proxima-book/about.llms.txt) (5 docs, ~2,306 tokens)
+- [Chapter 2 - User Service](https://goframe.org/en/course/proxima-book/user.llms.txt) (6 docs, ~3,466 tokens): This chapter provides a detailed guide on implementing a user service using the GoFrame framework, covering core functionalities such as…
+- [Chapter 3 - Word Service](https://goframe.org/en/course/proxima-book/word.llms.txt) (6 docs, ~2,215 tokens): This chapter provides a detailed guide on implementing the Word Service using the GoFrame framework, covering core functionalities such as…
+- [Chapter 4 - API Gateway](https://goframe.org/en/course/proxima-book/gateway.llms.txt) (5 docs, ~3,358 tokens): This chapter provides a comprehensive guide on implementing an API Gateway using the GoFrame framework, covering core functionalities such…
+
+## Documents
+
+### Chapter 1 - Basic Information
+
+- [1.1 Writing Conventions](https://goframe.org/en/course/proxima-book/about-convention.md) (updated: 2024-12-17, ~182 tokens)
+  - Summary: This chapter introduces the writing conventions used in the GoFrame microservices tutorial, including code simplification principles, command line usage standards, and code…
+  - Sections: Simplified Code Examples | Command Line Usage | Code Omissions
+  - Keywords: GoFrame, proxima-book, writing convention, code examples, command line usage, code simplification, microservices development
+- [1.2 Architecture Overview](https://goframe.org/en/course/proxima-book/about-arch.md) (updated: 2024-12-17, ~471 tokens)
+  - Summary: An overview of the Proxima Notebook project's microservices architecture, including the functional separation of user and word services, and the role and responsibilities of the…
+  - Sections: Code Repository
+  - Keywords: GoFrame, microservices, architecture design, API gateway, user service, word service, gRPC, HTTP
+- [1.3 Environment Setup](https://goframe.org/en/course/proxima-book/about-prepare.md) (updated: 2026-12-18, ~1,041 tokens)
+  - Summary: A comprehensive guide to setting up the development environment for the Proxima Notebook microservices tutorial with GoFrame v2.10.6, covering the Go >= 1.25.0 and GoFrame CLI…
+  - Sections: GoFrame | gRPC | Protocol Buffers | etcd | Database
+  - Keywords: GoFrame, GoFrame Framework, Proxima-Book, microservices environment setup, Go 1.25.0, GoFrame v2.10.6, gRPC, Protocol Buffers
+- [1.4 Project Initialization](https://goframe.org/en/course/proxima-book/about-init.md) (updated: 2024-12-17, ~317 tokens)
+  - Summary: A detailed guide on initializing a microservices project using the GoFrame CLI tool, including creating a Monorepo repository, configuring dependencies, and setting up the project…
+  - Sections: Repository Initialization | Installing Microservice Components | Installing Database Drivers | Installing etcd Components
+  - Keywords: GoFrame, project initialization, Monorepo, project structure, dependency management, go.mod, microservices setup
+- [1.5 Source Code](https://goframe.org/en/course/proxima-book/about-source.md) (updated: 2024-12-17, ~295 tokens)
+  - Summary: Access the tutorial project's source code, including the GitHub repository link and detailed information about the MIT open source license.
+  - Keywords: GoFrame, source code, GitHub repository, MIT license, open source, proxima project
+
+### Chapter 2 - User Service
+
+- [2.1 Prerequisites](https://goframe.org/en/course/proxima-book/user-overview.md) (updated: 2026-12-18, ~619 tokens)
+  - Summary: This section covers the prerequisites for the user service, including initializing the service with GoFrame CLI, configuring the database, and generating DAO and pbentity data…
+  - Sections: Code Initialization | Generating Data Models
+  - Keywords: GoFrame, microservice setup, user service initialization, database configuration, project structure, service preparation
+- [2.2 Business Logic](https://goframe.org/en/course/proxima-book/user-logic.md) (updated: 2026-12-18, ~308 tokens)
+  - Summary: Detailed guide to implementing the business logic layer for the Proxima Notebook user microservice in GoFrame v2.10.6, covering Register, Login, and Info functions under app/user/…
+  - Sections: Implementing Business Logic
+  - Keywords: GoFrame, GoFrame Framework, Proxima-Book, user service, business logic, internal/logic, account, Register
+- [2.3 Protocol Files](https://goframe.org/en/course/proxima-book/user-protocol.md) (updated: 2026-12-18, ~912 tokens)
+  - Summary: Introduces Protocol Buffers protocol file definitions in the user service, including protocol design for user registration, login, and query interfaces, along with gRPC service…
+  - Sections: User Registration | User Login/Query
+  - Keywords: GoFrame, Protocol Buffers, gRPC, API definition, microservices communication, proto files, user service protocol
+- [2.4 Controllers](https://goframe.org/en/course/proxima-book/user-controller.md) (updated: 2024-12-17, ~444 tokens)
+  - Summary: A detailed guide on using GoFrame's code generation tools to generate gRPC controllers and implementing various functional interfaces for the user service.
+  - Keywords: GoFrame, controller generation, gRPC controller, protobuf generation, microservices controller, service implementation
+- [2.5 Service Startup](https://goframe.org/en/course/proxima-book/user-run.md) (updated: 2024-12-17, ~818 tokens)
+  - Summary: A comprehensive guide on starting and running the user microservice, including service registration, gRPC service configuration, etcd integration, and service health checks.
+  - Sections: Importing Controllers in CMD | Main Entry File | Configuration File | Starting the Service | Testing Results
+  - Keywords: GoFrame, gRPC service, service startup, microservices deployment, service registration, etcd integration
+- [2.6 Service Registration](https://goframe.org/en/course/proxima-book/user-etcd-register.md) (updated: 2026-12-18, ~365 tokens)
+  - Summary: A guide on registering the user microservice with the etcd service registry, including configuration file setup, registration logic implementation, and verifying service discovery.
+  - Keywords: GoFrame, etcd, service registration, service discovery, microservices registry, configuration management
+
+### Chapter 3 - Word Service
+
+- [3.1 Prerequisites](https://goframe.org/en/course/proxima-book/word-prepare.md) (updated: 2026-12-18, ~558 tokens)
+  - Summary: A detailed guide to prerequisites for the Proxima Notebook Word microservice in GoFrame v2.10.6, covering sub-service initialization with gf init app/word -a, creating the words…
+  - Sections: Code Initialization | Generating Data Models
+  - Keywords: GoFrame, GoFrame Framework, Proxima-Book, word service, prerequisites, gf init, gf gen dao, gf gen pbentity
+- [3.2 Business Logic](https://goframe.org/en/course/proxima-book/word-logic.md) (updated: 2024-12-17, ~166 tokens)
+  - Summary: This section covers the implementation of core business logic for the Word Service, including basic functionalities such as word creation and retrieval.
+  - Keywords: GoFrame, business logic, word management, CRUD operations, microservices logic, vocabulary service
+- [3.3 Protocol Files](https://goframe.org/en/course/proxima-book/word-protocol.md) (updated: 2024-12-17, ~156 tokens)
+  - Summary: This section covers the Protocol Buffers protocol file definitions for the Word Service, including the design and implementation of interfaces for creating and retrieving words.
+  - Keywords: GoFrame, Protocol Buffers, gRPC, API definition, word service protocol, microservices communication
+- [3.4 Controllers](https://goframe.org/en/course/proxima-book/word-controller.md) (updated: 2024-12-17, ~311 tokens)
+  - Summary: A comprehensive guide on generating and implementing controllers for the Word Service, including using GoFrame's code generation tools and implementing specific business logic.
+  - Keywords: GoFrame, controller generation, gRPC controller, word service controller, protobuf generation, service implementation
+- [3.5 Service Startup](https://goframe.org/en/course/proxima-book/word-run.md) (updated: 2026-12-18, ~766 tokens)
+  - Summary: A comprehensive guide to starting and running the Proxima Notebook Word microservice with GoFrame v2.10.6, covering gRPC controller and validation interceptor registration in app/…
+  - Sections: Importing Controllers in CMD | Main Entry File | Configuration File | Starting the Service | Testing Results
+  - Keywords: GoFrame, GoFrame Framework, Proxima-Book, word service, service startup, gRPC server, grpcx, UnaryValidate
+- [3.6 Service Registration](https://goframe.org/en/course/proxima-book/word-etcd-register.md) (updated: 2024-12-17, ~258 tokens)
+  - Summary: Learn how to register the Word microservice with the etcd service registry, including configuration file setup and registration logic implementation.
+  - Keywords: GoFrame, etcd, service registration, word service discovery, microservices registry, configuration
+
+### Chapter 4 - API Gateway
+
+- [4.1 Prerequisites](https://goframe.org/en/course/proxima-book/gateway-prepare.md) (updated: 2024-12-17, ~159 tokens)
+  - Summary: A guide on initializing the API Gateway, including creating the gateway service using GoFrame CLI and setting up the project structure.
+  - Sections: Code Initialization
+  - Keywords: GoFrame, gateway initialization, API Gateway setup, microservices gateway, project structure
+- [4.2 APIs and Controllers](https://goframe.org/en/course/proxima-book/gateway-controller.md) (updated: 2024-12-17, ~557 tokens)
+  - Summary: A detailed guide on designing APIs and implementing controllers for the API Gateway, including the definition and request handling logic for user login, registration, and other…
+  - Sections: API | Controller
+  - Keywords: GoFrame, API design, gateway controller, HTTP endpoints, request validation, response handling
+- [4.3 Service Startup](https://goframe.org/en/course/proxima-book/gateway-run.md) (updated: 2026-12-18, ~1,359 tokens)
+  - Summary: Detailed instructions on configuring and starting the Proxima Notebook API Gateway service with GoFrame v2.10.6, covering config.yaml and etcd.yaml setup, binding HTTP routes and…
+  - Sections: Configuration Files | Command File | Starting the Service
+  - Keywords: GoFrame, GoFrame Framework, Proxima-Book, API gateway, service startup, HTTP server, OpenAPI, Swagger
+- [4.4 Implementing the gRPC Client](https://goframe.org/en/course/proxima-book/gateway-client.md) (updated: 2024-12-17, ~724 tokens)
+  - Summary: A detailed guide on implementing and configuring gRPC clients in the API Gateway for communication with microservices, including client initialization and service discovery…
+  - Sections: Client Implementation | Interceptors
+  - Keywords: GoFrame, gRPC client, microservices communication, client configuration, service discovery, etcd integration
+- [4.5 Calling Microservices](https://goframe.org/en/course/proxima-book/gateway-call.md) (updated: 2024-12-17, ~559 tokens)
+  - Summary: A detailed guide on integrating and calling microservices from the API Gateway, including implementations for both user and word services, and the encapsulation of business logic.
+  - Sections: User Service | Word Service
+  - Keywords: GoFrame, microservices integration, service invocation, gRPC communication, gateway implementation, service orchestration
+
+### 第五章-进一步的方向
+
+- [Chapter 5 - Further Learning](https://goframe.org/en/course/proxima-book/appendix.md) (updated: 2024-12-17, ~258 tokens)
+  - Summary: This chapter summarizes advanced learning paths for GoFrame microservices development, covering key topics such as user authentication, multi-service calls, interceptor usage, and…
+  - Sections: Further Learning Directions | Buy Me a Coffee
+  - Keywords: GoFrame, microservices learning, authentication, load balancing, service configuration, interceptors, future directions

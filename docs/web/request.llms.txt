@@ -1,0 +1,49 @@
+# GoFrame — 请求输入
+
+> 本文详细介绍在 GoFrame 框架中通过 ghttp.Request 对象处理各类 HTTP 请求输入参数的完整机制，涵盖 Get、GetQuery、GetForm、GetRequest、GetBody 与 GetJson 等常用获取方法，路由、查询字符串、表单、请求体和自定义五类提交方式，泛型变量自动类型转换、参数同名覆盖优先级规则，以及参数名称大小写敏感对服务端结构体对象绑定的影响与完整代码示例。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / WEB服务开发 / 请求输入
+- 栏目主页：https://goframe.org/docs/web/request
+- 栏目导读 (Markdown)：https://goframe.org/docs/web/request.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：8 篇（总计约 17,338 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[WEB服务开发](https://goframe.org/docs/web.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [请求输入-参数处理](https://goframe.org/docs/web/request-parameters.md)（更新：2026-12-18，约 3,205 tokens）
+  - 摘要：详细介绍 GoFrame 框架中 ghttp.Request 的复杂参数解析规则与常用参数处理特性，包括同名参数与 v2.10.4 结构体切片字段自动绑定、数组与多级 Map 参数、v2.10.5 过滤 GetQueryMap 保留 GET Body 参数值、v2.9.1 起支持默认值的 GetHeader、v2.10.4 导出的规范化…
+  - 核心章节：复杂参数 | 同名参数 | 数组参数 | Map 参数 | GetQueryMap 过滤与 GET Body 参数保留 | Header 参数与常量
+  - 关键词：GoFrame, GoFrame框架, 复杂参数, 请求输入, Query参数, Form参数, 同名参数, 切片绑定
+- [请求输入-对象处理](https://goframe.org/docs/web/request-struct-converting.md)（更新：2026-12-18，约 3,382 tokens）
+  - 摘要：本文详细介绍在 GoFrame 框架中将 HTTP 请求参数绑定到结构体与结构体切片的完整方式，涵盖默认与自定义参数映射规则、规范路由中的 in 参数来源标签（header/cookie/path/query）与冲突检查机制、v2.10.4 新增的 body:"*" 整包 JSON 数组请求体绑定能力与校验约束，以及 Request.Parse、Parse…
+  - 核心章节：对象转换 | 参数映射 | 接收 JSON 数组请求体（body:"*"） | Parse 转换
+  - 关键词：GoFrame, GoFrame框架, 对象转换, 参数映射, struct转换, 自定义映射, in标签, Header参数
+- [请求输入-请求校验](https://goframe.org/docs/web/request-validation.md)（更新：2026-12-18，约 1,431 tokens）
+  - 摘要：本文详细介绍在 GoFrame 框架中通过结构体 v 标签结合 gvalid 模块实现 HTTP 请求输入自动校验的方法，包括 r.Parse 与规范路由底层默认启用 Bail 快速失败模式的行为说明、使用 p 标签显式指定客户端参数名称、通过 gvalid.Error 接口断言和 gerror.Current 精细化处理校验错误，以及使用 curl 测试…
+  - 核心章节：示例1，基本使用 | 示例2，校验错误处理
+  - 关键词：GoFrame, GoFrame框架, 请求校验, gvalid, Struct校验, v标签, p标签, Bail模式
+- [请求输入-JSON/XML](https://goframe.org/docs/web/request-json-xml-parameter.md)（更新：2026-12-18，约 3,157 tokens）
+  - 摘要：详细介绍 GoFrame 框架对客户端 JSON 和 XML 请求体的原生解析、对象转换与数据校验能力，涵盖 v2.10.6 新增的 AutoDecodingBodyDisabled 严格解析配置、非法 JSON/XML 请求体报错机制、规范路由 body:"*" 与普通路由 JSON 数组绑定、开启 StrNumber 精度保护的 r.GetJson()…
+  - 核心章节：示例1，简单示例 | 示例2，对象转换及校验 | 自动解析开关：AutoDecodingBodyDisabled | 非法 JSON/XML 请求体错误处理 | JSON 数组请求体绑定 | 使用 r.GetJson() 直接解析与大整数精度保护 等
+  - 关键词：GoFrame, GoFrame框架, 请求输入, JSON, XML, AutoDecodingBodyDisabled, Content-Type, GetJson
+- [请求输入-默认值绑定](https://goframe.org/docs/web/request-default-value.md)（更新：2026-12-18，约 1,112 tokens）
+  - 摘要：详细介绍 GoFrame 框架中通过 struct tag（d 或 default）为请求输入结构体属性绑定默认值的使用方法与生效规则。结合规范路由示例与场景对照表，清晰说明仅在参数未提交或值为 nil（如 JSON null）时填充默认值，提交空字符串、0、false 或空查询参数时默认值不会生效。
+  - 核心章节：参数对象定义 | 参数对象使用 | 生效规则与注意事项
+  - 关键词：GoFrame, GoFrame框架, 请求输入, 默认值绑定, struct tag, default标签, d标签, 参数对象
+- [请求输入-自定义参数](https://goframe.org/docs/web/request-custom-parameters.md)（更新：2026-12-18，约 1,426 tokens）
+  - 摘要：详细介绍了 GoFrame 框架中 ghttp.Request 的自定义参数设置与获取机制，包括 SetParam、SetParamMap、GetParam 方法的准确签名与返回值类型，以及面向特定参数源的 SetQuery 和 SetForm 方法。通过完整代码示例展示如何在中间件中覆盖客户端参数、批量注入参数及在请求流程中共享变量。
+  - 核心章节：基本介绍 | 方法列表 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, ghttp, Request, 自定义参数, 请求变量, 参数覆盖, 变量共享
+- [请求输入-Context](https://goframe.org/docs/web/request-context.md)（更新：2026-12-18，约 1,825 tokens）
+  - 摘要：详细介绍 GoFrame 框架中 ghttp.Request 的 Context 上下文对象使用方法，包括 Context、GetCtx、SetCtx、GetCtxVar、SetCtxVar，以及用于异步协程防取消的 GetNeverDoneCtx 与内置中间件 ghttp.MiddlewareNeverDoneCtx，和用于在规范路由或业务层反取请求对象…
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 请求上下文, Context对象, 上下文变量, GetCtx, SetCtx, GetCtxVar
+- [请求输入-文件上传](https://goframe.org/docs/web/request-file-uploading.md)（更新：2026-12-18，约 1,800 tokens）
+  - 摘要：本文从服务端请求输入视角详细介绍在 GoFrame 框架中处理多部分表单文件上传的完整方式，涵盖 r.GetUploadFile 与 r.GetUploadFiles 方法、UploadFile 和 UploadFiles 对象的保存目录自动创建、同名覆盖与随机重命名能力、规范路由中使用 *ghttp.UploadFile 与…
+  - 核心章节：常用类型与方法 | 规范路由接收文件（推荐） | Request 对象直接接收文件 | 服务端上传配置
+  - 关键词：GoFrame, GoFrame框架, 文件上传, 请求输入, UploadFile, UploadFiles, GetUploadFile, GetUploadFiles

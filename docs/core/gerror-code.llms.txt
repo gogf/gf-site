@@ -1,0 +1,37 @@
+# GoFrame — 错误处理-错误码特性
+
+> 介绍`GoFrame`框架`gcode`组件的错误码特性和使用方法，作为文档导航页面引导开发者学习错误码的接口定义、使用方法、实现方式、扩展功能以及内置错误码列表。通过详细的示例和指南，帮助开发者轻松识别和处理错误，提高代码的可靠性和可维护性。延伸阅读提供`Go`开发中优雅使用错误码的最佳实践。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 核心组件 / 错误处理 / 错误处理-错误码特性
+- 栏目主页：https://goframe.org/docs/core/gerror-code
+- 栏目导读 (Markdown)：https://goframe.org/docs/core/gerror-code.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：5 篇（总计约 4,509 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[错误处理](https://goframe.org/docs/core/gerror.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [错误处理-错误码接口](https://goframe.org/docs/core/gerror-code-interface.md)（更新：2026-12-18，约 788 tokens）
+  - 摘要：全面介绍 `GoFrame` 框架 `gcode` 错误码组件的接口化设计和高扩展性，详细讲解 `Code` 接口的 `Code()`、`Message()`、`Detail() any` 三个核心方法，提供框架默认实现的 `New` 与 `WithCode` 构造函数签名和示例，并说明默认实现支持 `fmt.Stringer` 的字符串格式化规则及自定义…
+  - 核心章节：基本介绍 | 接口定义 | 默认实现 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, gcode, gerror, 错误处理, 错误码接口, Code, New
+- [错误处理-错误码使用](https://goframe.org/docs/core/gerror-code-example.md)（更新：2026-12-18，约 1,627 tokens）
+  - 摘要：全面讲解 `GoFrame` 框架 `gerror` 组件中带错误码的 `error` 对象创建与操作方法，涵盖使用 `NewCode`/`NewCodef` 创建带错误码与堆栈信息的错误对象、使用 `WrapCode`/`WrapCodef` 包裹已有错误并附加错误码、使用 `NewCodeSkip`/`WrapCodeSkip` 跳过指定层数调用堆栈、…
+  - 核心章节：创建带错误码的 error | Code | HasCode | (*Error).SetCode | 自定义错误码扩展接口 ICode
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 错误码, 堆栈信息, NewCode, NewCodef, NewCodeSkip
+- [错误处理-错误码扩展](https://goframe.org/docs/core/gerror-code-extension.md)（更新：2026-12-18，约 663 tokens）
+  - 摘要：详细讲解 `GoFrame` 框架 `gcode` 组件的错误码扩展功能，通过 `Detail` 扩展字段实现复杂业务场景下的错误码定制。结合包含用户信息的 `BizCode` 结构体示例，展示如何使用 `gcode.WithCode` 注入业务扩展数据，并在 `ghttp` 中间件中提取错误码详情记录日志、将实际错误码与错误消息准确返回给调用端。
+  - 核心章节：业务错误码 | 改写中间件 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 错误码扩展, gcode, gerror, Detail, WithCode
+- [错误处理-错误码实现](https://goframe.org/docs/core/gerror-code-custom.md)（更新：2026-12-18，约 655 tokens）
+  - 摘要：详细讲解在 `GoFrame` 框架中如何根据复杂业务场景自定义实现错误码体系。通过实现 `gcode.Code` 接口定义包含整型码、提示消息与扩展详情（如字符串业务错误码和对应 HTTP 状态码）的自定义错误码结构体 `BizCode`，并提供完整可靠的 `ghttp` 响应处理中间件 `ResponseHandler` 代码示例，演示如何正确区分正常…
+  - 核心章节：自定义错误码 | 使用到中间件
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 错误码, 自定义错误码, gcode, gcode.Code, 业务错误码
+- [错误处理-内置错误码](https://goframe.org/docs/core/gerror-code-builtin.md)（更新：2026-12-18，约 776 tokens）
+  - 摘要：完整列出 `GoFrame` 框架 `gcode` 组件中预定义的全部 22 个内置错误码（覆盖从 `CodeNil` 到 `CodeBusinessValidationFailed` 的所有常见系统与业务状态），详述每个内置错误码对应的整型编号、默认提示消息与使用语义，并提供结合 `NewCode` 和 `WithCode` 扩展详情的代码示例，同时明确…
+  - 核心章节：预留编码规范 | 内置错误码列表 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 内置错误码, 错误码定义, 业务错误码, gcode, 框架预留

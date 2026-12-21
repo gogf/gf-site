@@ -1,0 +1,38 @@
+# GoFrame — 第二章-用户服务
+
+> 本章详细介绍了基于 GoFrame 框架的用户服务实现，包括用户注册、登录和信息查询等核心功能的开发流程。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：社区教程 / 微服务实战教程-比邻英语本 / 第二章-用户服务
+- 栏目主页：https://goframe.org/course/proxima-book/user
+- 文档版本：2.10.x(Latest)
+- 收录文档：6 篇（总计约 3,113 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[微服务实战教程-比邻英语本](https://goframe.org/course/proxima-book.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [2.1.前置准备](https://goframe.org/course/proxima-book/user-overview.md)（更新：2024-12-17，约 555 tokens）
+  - 摘要：本节介绍了用户服务的前置准备工作，包括使用 GoFrame CLI 初始化服务、配置数据库连接、设置项目结构等基础内容。
+  - 核心章节：代码初始化 | 生成数据模型
+  - 关键词：GoFrame, microservice setup, user service initialization, database configuration, project structure, service preparation
+- [2.2.业务逻辑](https://goframe.org/course/proxima-book/user-logic.md)（更新：2026-12-18，约 279 tokens）
+  - 摘要：详细介绍比邻英语本用户微服务中业务逻辑层的规范设计与具体实现方法，说明如何在 app/user/internal/logic/account 目录下组织并编写用户注册 Register、用户登录 Login 以及用户信息查询 Info 等核心业务函数，结合 GoFrame v2.10.6 的 gtime 时间管理组件与代码生成的 entity.Users…
+  - 核心章节：编写业务逻辑
+  - 关键词：GoFrame, GoFrame框架, Proxima-Book, 用户服务, 业务逻辑, internal/logic, account, Register
+- [2.3.协议文件](https://goframe.org/course/proxima-book/user-protocol.md)（更新：2024-12-17，约 816 tokens）
+  - 摘要：介绍了用户服务中的 Protocol Buffers 协议文件定义，包括用户注册、登录等接口的协议设计，以及 gRPC 服务定义的最佳实践。
+  - 核心章节：用户注册 | 用户登录/查询
+  - 关键词：GoFrame, Protocol Buffers, gRPC, API definition, microservices communication, proto files, user service protocol
+- [2.4.控制器](https://goframe.org/course/proxima-book/user-controller.md)（更新：2024-12-17，约 413 tokens）
+  - 摘要：详细介绍了如何使用 GoFrame 的代码生成工具生成 gRPC 控制器，以及如何实现用户服务的各项功能接口。
+  - 关键词：GoFrame, controller generation, gRPC controller, protobuf generation, microservices controller, service implementation
+- [2.5.启动运行](https://goframe.org/course/proxima-book/user-run.md)（更新：2024-12-17，约 732 tokens）
+  - 摘要：详细说明了如何启动和运行用户微服务，包括服务注册、gRPC 服务配置、与 etcd 的集成以及服务健康检查等关键步骤。
+  - 核心章节：cmd引入控制器 | 主入口文件 | 配置文件 | 启动运行 | 测试结果
+  - 关键词：GoFrame, gRPC service, service startup, microservices deployment, service registration, etcd integration
+- [2.6.服务注册](https://goframe.org/course/proxima-book/user-etcd-register.md)（更新：2024-12-17，约 318 tokens）
+  - 摘要：介绍了如何将用户微服务注册到 etcd 服务注册中心，包括配置文件设置、注册逻辑实现以及服务发现机制的配置。
+  - 关键词：GoFrame, etcd, service registration, service discovery, microservices registry, configuration management

@@ -1,0 +1,33 @@
+# GoFrame — 缓存管理
+
+> GoFrame框架中的gcache模块提供统一的缓存管理功能，内置基于sync.OnceValue懒加载初始化的高速内存缓存适配实现，并支持灵活扩展自定义缓存适配器与Redis缓存。所有查询与更新方法统一返回*gvar.Var泛型对象以安全完成类型转换，同时支持DurationNoExpire永不过期常量与灵活的过期控制策略。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 核心组件 / 缓存管理
+- 栏目主页：https://goframe.org/docs/core/gcache
+- 栏目导读 (Markdown)：https://goframe.org/docs/core/gcache.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：4 篇（总计约 11,591 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[核心组件](https://goframe.org/docs/core.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [缓存管理-接口设计](https://goframe.org/docs/core/gcache-interface.md)（更新：2026-12-18，约 2,175 tokens）
+  - 摘要：详细介绍GoFrame框架缓存管理组件gcache的接口化设计，完整列出Adapter接口的全部方法签名及Func回调类型定义。重点说明如何通过NewWithAdapter构造函数避免默认内存适配器后台定时器残留，以及如何使用SetAdapter与GetAdapter注册和获取底层缓存适配器实现。
+  - 核心章节：接口定义 | 通过适配器创建缓存对象 | 注册接口实现 | 获取接口实现
+  - 关键词：GoFrame, GoFrame框架, 缓存管理, 接口设计, Adapter接口, gcache, 缓存接口, 自定义实现
+- [缓存管理-内存缓存](https://goframe.org/docs/core/gcache-memory.md)（更新：2026-12-18，约 2,010 tokens）
+  - 摘要：全面介绍GoFrame框架高速内存缓存组件gcache的默认适配器AdapterMemory，涵盖基本读写、过期控制与后台异步清理机制、GetOrSetFunc与GetOrSetFuncLock并发控制，以及基于同步立即淘汰与未命中不污染链表的LRU缓存淘汰控制原理与示例。
+  - 核心章节：使用示例 | 性能测试
+  - 关键词：GoFrame, GoFrame框架, 缓存管理, 内存缓存, AdapterMemory, 高效缓存, gcache, Go语言
+- [缓存管理-Redis缓存](https://goframe.org/docs/core/gcache-redis.md)（更新：2026-12-18，约 1,172 tokens）
+  - 摘要：详细介绍GoFrame框架gcache模块的Redis缓存适配器AdapterRedis，展示如何通过gcache.NewWithAdapter与gcache.NewAdapterRedis避免多余内存定时器开销并快速接入Redis，同时深入说明Clear/Size全库影响、Data/Keys/Values调用KEYS *的风险以及GetOrSetFunc…
+  - 核心章节：基本介绍 | 使用示例 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, 缓存管理, Redis缓存, gcache, AdapterRedis, NewAdapterRedis, NewWithAdapter
+- [缓存管理-方法介绍](https://goframe.org/docs/core/gcache-funcs.md)（更新：2026-12-18，约 6,234 tokens）
+  - 摘要：全面介绍GoFrame框架v2.10.6缓存管理组件gcache的所有公开类型、常量、构造函数与方法，包括Func与DurationNoExpire、New/NewWithAdapter与内存及Redis适配器构造、SetIfNotExistFunc/Lock、GetOrSetFunc/Lock写锁语义、Close行为以及全部Must*快捷方法的签名与示例。
+  - 核心章节：类型与常量 | 创建与适配器 | 写入与更新方法 | 查询与遍历方法 | 删除与生命周期方法 | Must* 快捷方法
+  - 关键词：GoFrame, GoFrame框架, 缓存管理, gcache, 方法介绍, Func, DurationNoExpire, NewWithAdapter

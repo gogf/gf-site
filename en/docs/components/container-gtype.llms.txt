@@ -1,0 +1,29 @@
+# GoFrame — Safe Type
+
+> The concurrency-safe basic types package gtype in the GoFrame framework is built on sync/atomic primitives and provides 14 thread-safe types (Any, Interface, Bool, Byte, Bytes, Float32, Float64, Int, Int32, Int64, String, Uint, Uint32, Uint64) with far higher…
+
+## Section Metadata
+
+- Section Path: Documentation / Components Category / Container / Safe Type
+- Section Page: https://goframe.org/en/docs/components/container-gtype
+- Section Overview (Markdown): https://goframe.org/en/docs/components/container-gtype.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 3 docs (~3,909 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Container](https://goframe.org/en/docs/components/container.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Safe Type - Usage](https://goframe.org/en/docs/components/container-gtype-example.md) (updated: 2026-12-18, ~641 tokens)
+  - Summary: Basic usage guide for concurrency-safe types in GoFrame's gtype package, including the complete method list of gtype.Int, method availability differences across numeric and…
+  - Sections: Basic Usage | JSON Serialization/Deserialization
+  - Keywords: GoFrame, GoFrame framework, gtype, concurrent safety, JSON serialization, JSON deserialization, Go language, basic usage
+- [Safe Type - Performance](https://goframe.org/en/docs/components/container-gtype-benchmark.md) (updated: 2026-12-18, ~719 tokens)
+  - Summary: Performance benchmark source links and results for GoFrame's container/gtype concurrency-safe types, comparing Set/Val/Add latency and memory allocations across Int, Int32, Int64,…
+  - Sections: Benchmark Source | Benchmark Results
+  - Keywords: GoFrame, GoFrame framework, gtype, benchmark, performance testing, safe types, concurrent programming, atomic operations
+- [Safe Type - Methods](https://goframe.org/en/docs/components/container-gtype-funcs.md) (updated: 2026-12-18, ~2,549 tokens)
+  - Summary: Complete API reference for all 14 concurrency-safe exported types in GoFrame's container/gtype package (Any, Interface, Bool, Byte, Bytes, Float32, Float64, Int, Int32, Int64,…
+  - Sections: All Exported Types and Constructors | Method Capability Matrix | Core Methods | Comprehensive Usage Example
+  - Keywords: GoFrame, GoFrame Framework, gtype, Safe Type, Method Reference, Concurrent Safe, atomic, Cas

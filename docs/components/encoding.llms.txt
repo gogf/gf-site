@@ -1,0 +1,106 @@
+# GoFrame — 编码解码
+
+> 全面概览 GoFrame 框架 encoding 编码解码模块下的全部 13 个子包，涵盖 JSON、XML、YAML、TOML、INI、Properties 等结构化数据格式解析与互转，以及 Binary 二进制字节序、BASE64、URL、HTML 转义、经典 Hash 算法、多字符集转换与 Zlib/GZip/Zip 压缩解压组件，助力开发者按场景快速选型。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 组件列表 / 编码解码
+- 栏目主页：https://goframe.org/docs/components/encoding
+- 栏目导读 (Markdown)：https://goframe.org/docs/components/encoding.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：20 篇（总计约 36,275 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[组件列表](https://goframe.org/docs/components.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [通用编解码-gjson](https://goframe.org/docs/components/encoding-gjson.llms.txt)（7 篇，约 16,653 tokens）：GoFrame框架中的gjson模块，它提供了强大的数据编码和解析功能，支持多种数据格式的相互转换，包括JSON、XML、INI、YAML、TOML等。gjson模块特别适合需要进行数据层级检索和动态创建或修改数据对象的场景，同时它还支持运行时的数据修改功能，是构建网站时的理想…
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [二进制编解码-gbinary](https://goframe.org/docs/components/encoding-gbinary.md)（更新：2026-12-18，约 3,283 tokens）
+  - 摘要：详细介绍 GoFrame 框架 encoding/gbinary 包的二进制数据编解码功能，支持各种基础数据类型与字节切片之间的双向转换及按位操作，广泛应用于网络协议通信与二进制文件处理。涵盖默认小端序方法族（Encode、EncodeByLength、Decode、Encode*/DecodeTo*）、显式小端序 Le* 与大端序 Be* 完整方法族、L…
+  - 核心章节：基本介绍 | 接口列表 | 使用示例 | 编解码注意事项
+  - 关键词：GoFrame, GoFrame框架, gbinary, 二进制编解码, 小端序, 大端序, LittleEndian, BigEndian
+- [BASE64编解码-gbase64](https://goframe.org/docs/components/encoding-gbase64.md)（更新：2026-12-18，约 1,416 tokens）
+  - 摘要：详细介绍 GoFrame 框架 encoding/gbase64 组件的 BASE64 编解码能力，封装 Go 标准库 base64.StdEncoding，提供面向字节切片、字符串与本地文件的全部 13 个公开编解码接口及其 Must* 快捷变体。涵盖方法签名一览、编码字符集与错误处理注意事项，以及字符串、字节与文件编解码的完整可运行示例。
+  - 核心章节：基本介绍 | 接口列表 | 使用注意事项 | 使用示例 | 相关组件
+  - 关键词：GoFrame, GoFrame框架, gbase64, BASE64, BASE64编解码, Encode, EncodeString, EncodeToString
+- [经典哈希函数-ghash](https://goframe.org/docs/components/encoding-ghash.md)（更新：2024-11-11，约 525 tokens）
+  - 摘要：经典哈希函数在Go语言中的实现，并提供了用于uint32及uint64类型的哈希函数的使用方式。通过GoFrame框架，用户可以更高效地实现哈希功能，文档中包括了详细的接口文档和基准测试结果，帮助用户优化和理解编码性能。同时，通过简单的重复性测试，展示了不同哈希函数的特性和表现。
+  - 核心章节：基本介绍 | 基准测试 | 重复测试
+  - 关键词：GoFrame, GoFrame框架, 哈希函数, Go语言, ghash, 编码, 基准测试, 重复测试
+- [HTML编解码-ghtml](https://goframe.org/docs/components/encoding-ghtml.md)（更新：2026-12-18，约 1,508 tokens）
+  - 摘要：详细介绍 GoFrame 框架 encoding/ghtml 组件的 HTML 内容处理与转义功能，涵盖 StripTags 标签剥离、Entities 与 EntitiesDecode 实体编解码、SpecialChars 与 SpecialCharsDecode 特殊字符编解码，以及对 Map 或 Struct 字符串字段执行批量就地转义的…
+  - 核心章节：基本介绍 | 接口列表 | 方法差异与使用注意 | 使用示例 | 相关组件
+  - 关键词：GoFrame, GoFrame框架, ghtml, HTML编解码, HTML转义, StripTags, Entities, EntitiesDecode
+- [URL编解码-gurl](https://goframe.org/docs/components/encoding-gurl.md)（更新：2026-12-18，约 1,525 tokens）
+  - 摘要：GoFrame 框架中 encoding/gurl 组件的完整使用文档，提供 URL 编解码、RFC 3986 原始编解码、查询参数构建与 URL 组件解析能力。涵盖 Encode、Decode、RawEncode、RawDecode、BuildQuery 与 ParseURL 六个公开接口，重点对比 Encode/Decode 与…
+  - 核心章节：基本介绍 | 接口列表 | Encode/Decode 与 RawEncode/RawDecode 的差异 | 使用示例 | 相关组件
+  - 关键词：GoFrame, GoFrame框架, gurl, URL编解码, URL编码, URL解码, Encode, Decode
+- [XML编解码-gxml](https://goframe.org/docs/components/encoding-gxml.md)（更新：2026-12-18，约 1,824 tokens）
+  - 摘要：GoFrame 框架中 encoding/gxml 组件的完整使用文档，基于 github.com/clbanning/mxj/v2 提供 XML 数据的解析、编码、缩进格式化、特殊字符转义及 JSON 转换能力。涵盖 Decode、DecodeWithoutRoot、Encode、EncodeWithIndent、ToJson 与…
+  - 核心章节：基本介绍 | 接口列表 | 特性与规则说明 | 使用示例 | 相关组件
+  - 关键词：GoFrame, GoFrame框架, gxml, XML, XML编解码, XML解析, XML编码, Decode
+- [INI编解码-gini](https://goframe.org/docs/components/encoding-gini.md)（更新：2026-12-18，约 1,260 tokens）
+  - 摘要：GoFrame 框架中 encoding/gini 组件的完整使用文档，提供 INI 格式数据的解析、编码与 JSON 转换能力。详细介绍 Decode（要求包含 [section] 节头、支持 ; 与 # 注释、键值含等号及末行无换行符与超长行解析）、Encode 与 ToJson 三个核心接口，并说明解析规则与完整可运行示例。
+  - 核心章节：基本介绍 | 接口列表 | 解析与编码规则说明 | 使用示例 | 相关组件
+  - 关键词：GoFrame, GoFrame框架, gini, INI, INI编解码, INI解析, INI编码, 配置文件解析
+- [YAML编解码-gyaml](https://goframe.org/docs/components/encoding-gyaml.md)（更新：2026-12-18，约 1,401 tokens）
+  - 摘要：GoFrame 框架 encoding/gyaml 组件的完整使用文档，提供 YAML 格式数据的编码、缩进编码、Map 解码、结构体反序列化与 JSON 转换能力。详细介绍 Encode、EncodeIndent、Decode、DecodeTo 与 ToJson 全部公开接口及结构体 yaml 标签用法，并说明底层引擎迁移至…
+  - 核心章节：基本介绍 | 接口列表 | 底层依赖与 YAML 1.2 行为说明 | 使用示例 | 相关组件
+  - 关键词：GoFrame, GoFrame框架, gyaml, YAML, YAML编解码, YAML 1.2, go.yaml.in/yaml/v3, Encode
+- [TOML编解码-gtoml](https://goframe.org/docs/components/encoding-gtoml.md)（更新：2026-12-18，约 1,316 tokens）
+  - 摘要：GoFrame 框架中 encoding/gtoml 组件的完整使用文档，基于 github.com/BurntSushi/toml 提供 TOML 格式数据的编码、解码、结构体反序列化及 JSON 转换能力。详细介绍 Encode、Decode、DecodeTo 与 ToJson 四个核心接口，包含 toml 标签映射规则、类型对应关系与完整可运行示例。
+  - 核心章节：基本介绍 | 接口列表 | 使用说明与注意事项 | 使用示例 | 相关组件
+  - 关键词：GoFrame, GoFrame框架, gtoml, TOML, TOML编解码, TOML解析, TOML编码, 配置文件解析
+- [字符集转换-gcharset](https://goframe.org/docs/components/encoding-gcharset.md)（更新：2026-12-18，约 1,133 tokens）
+  - 摘要：GoFrame 框架中 encoding/gcharset 字符集转换组件的完整使用文档，基于 golang.org/x/text/encoding/ianaindex 支持中文（GBK/GB18030/GB2312/Big5）、日文、韩文、Unicode 及多种国际字符集的相互转换。详细介绍 Supported、Convert、ToUTF8 与…
+  - 核心章节：基本介绍 | 接口列表 | 使用说明与注意事项 | 使用示例 | 相关组件
+  - 关键词：GoFrame, GoFrame框架, gcharset, 字符集转换, 字符编码转换, Convert, ToUTF8, UTF8To
+- [压缩/解压-gcompress](https://goframe.org/docs/components/encoding-gcompress.md)（更新：2026-12-18，约 2,452 tokens）
+  - 摘要：详细介绍 GoFrame 框架 encoding/gcompress 模块的数据压缩与解压缩能力，全面支持 Zlib 内存编解码、GZip 内存/流/文件压缩解压以及 Zip 单路径/多路径文件与目录归档压缩及按前缀解压。涵盖全部 12 个公开接口签名与完整可运行示例，并重点说明 v2.10.6 新增的 Zip Slip 路径穿越与符号链接逃逸安全防护（#…
+  - 核心章节：基本介绍 | 接口列表 | 安全与资源释放说明（v2.10.6+） | 使用示例 | 相关组件
+  - 关键词：GoFrame, GoFrame框架, gcompress, 压缩解压, Zlib, UnZlib, GZip, UnGzip
+- [Properties编解码-gproperties](https://goframe.org/docs/components/encoding-gproperties.md)（更新：2026-12-18，约 1,228 tokens）
+  - 摘要：GoFrame 框架中 encoding/gproperties 组件的完整使用文档，提供 .properties 格式数据的解码、编码与 JSON 转换能力。涵盖 Decode（基于 magiconair/properties 按 UTF-8 解析并按点号拆分为嵌套 map，同时将末级键名转为小写）、Encode（将嵌套 map 展平为按字典序排序的小写…
+  - 核心章节：基本介绍 | 接口列表 | 解析与编码规则说明 | 使用示例 | 相关组件
+  - 关键词：GoFrame, GoFrame框架, gproperties, Properties编解码, .properties, 配置文件解析, Decode, Encode
+
+### 通用编解码-gjson
+
+- [通用编解码-对象创建](https://goframe.org/docs/components/encoding-gjson-creation.md)（更新：2026-12-18，约 2,246 tokens）
+  - 摘要：详细介绍如何在 GoFrame 框架中使用 encoding/gjson 模块创建和加载 Json 对象。涵盖 New、NewWithTag、NewWithOptions 等内存创建方式，以及推荐使用的 LoadPath、LoadWithOptions、LoadContent、LoadProperties 等文件与内容加载方法，并完整说明 Options…
+  - 核心章节：Options 配置项与 ContentType 常量 | 使用 New* 方法创建 | 使用 Load* 方法创建
+  - 关键词：GoFrame, GoFrame框架, gjson, 对象创建, New, NewWithTag, NewWithOptions, LoadPath
+- [通用编解码-gjson](https://goframe.org/docs/components/encoding-gjson.md)（更新：2024-11-11，约 751 tokens）
+  - 摘要：GoFrame框架中的gjson模块，它提供了强大的数据编码和解析功能，支持多种数据格式的相互转换，包括JSON、XML、INI、YAML、TOML等。gjson模块特别适合需要进行数据层级检索和动态创建或修改数据对象的场景，同时它还支持运行时的数据修改功能，是构建网站时的理想选择。
+  - 核心章节：使用方式： | 相关文档
+  - 关键词：GoFrame, GoFrame框架, gjson, 数据编码, 数据解析, 数据格式转换, JSON, XML
+- [通用编解码-层级访问](https://goframe.org/docs/components/encoding-gjson-nested-visiting.md)（更新：2026-12-18，约 1,043 tokens）
+  - 摘要：详细介绍在 GoFrame 框架中使用 gjson 进行数据层级访问的完整用法，包括基于默认分隔符与自定义分隔符检索未知数据结构、通过 SetViolenceCheck 处理键名自带分隔符的冲突场景，以及切片下标访问的非负整数边界约束与 map/slice 引用类型修改对底层数据的影响。
+  - 核心章节：层级访问 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, gjson, 数据层级访问, Get, SetSplitChar, SetViolenceCheck, 层级分隔符
+- [通用编解码-Struct转换](https://goframe.org/docs/components/encoding-gjson-struct-converting.md)（更新：2026-12-18，约 484 tokens）
+  - 摘要：介绍如何在 GoFrame 框架中使用 gjson 的 Scan 方法将 Json 对象或其子节点内容转换为目标结构体或结构体切片。详细说明 Scan 方法签名、自动区分单对象与切片映射的机制、可选字段映射参数 mapping，以及整对象转换、子节点转换与数组转结构体切片的完整示例代码。
+  - 核心章节：使用 Scan 转换为 Struct
+  - 关键词：GoFrame, GoFrame框架, gjson, Struct转换, Scan, 结构体映射, 切片转换, JSON解析
+- [通用编解码-动态创建修改](https://goframe.org/docs/components/encoding-gjson-dynamic-creating-and-editing.md)（更新：2026-12-18，约 719 tokens）
+  - 摘要：详细介绍在 GoFrame 框架中使用 gjson 动态创建、修改和删除层级数据结构的完整方法。通过 runnable 示例展示 Set/MustSet 动态构建对象与数组、Append/MustAppend 追加切片元素，并重点辨析 Set(pattern, nil)（设为 null）与 Remove/MustRemove（真正删除键或数组元素）的行为差…
+  - 核心章节：动态创建 | 动态修改 | 动态删除
+  - 关键词：GoFrame, GoFrame框架, gjson, 动态创建, 动态修改, 动态删除, Set, MustSet
+- [通用编解码-数据格式转换](https://goframe.org/docs/components/encoding-gjson-format-converting.md)（更新：2026-12-18，约 850 tokens）
+  - 摘要：详细介绍在 GoFrame 框架中使用 gjson 进行多数据格式相互转换的方法与示例，支持 JSON、XML、YAML/YML、TOML、INI、Properties 以及 Struct 之间的灵活互转。涵盖各类 To* 与 MustTo* 方法说明、完整的六种文本格式转换运行示例，以及数字精度选项对 YAML/TOML 输出的影响说明。
+  - 核心章节：支持的数据格式与转换方法 | 多格式转换示例
+  - 关键词：GoFrame, GoFrame框架, gjson, 数据格式转换, JSON, XML, YAML, TOML
+- [通用编解码-方法介绍](https://goframe.org/docs/components/encoding-gjson-funcs.md)（更新：2026-12-18，约 11,109 tokens）
+  - 摘要：全面介绍 GoFrame 框架 encoding/gjson 模块的所有公开类型、常量、函数及 Json 对象方法，涵盖 Options 与 ContentType 定义、New*/Load* 对象创建（含 LoadPath、LoadWithOptions、LoadProperties 与已废弃的 Load）、JSON 标准编解码函数、JSON/XML/Y…
+  - 核心章节：核心类型与常量 | 对象创建与加载 | JSON 标准编解码工具函数 | Json 对象配置 | 数据格式转换 | 标准接口实现 等
+  - 关键词：GoFrame, GoFrame框架, gjson, Json对象, 方法介绍, Options, ContentType, LoadPath
+- [通用编解码-FAQ](https://goframe.org/docs/components/encoding-gjson-faq.md)（更新：2024-11-11，约 202 tokens）
+  - 摘要：在使用GoFrame框架处理JSON数据时可能遇到的大数字精度丢失问题，并提供了具体的解决方案示例代码。通过调整gjson选项，可以避免精度丢失，确保数据的准确性。同时，文中还提供了相关链接供进一步参考。
+  - 核心章节：JSON中的大数字精度丢失问题
+  - 关键词：GoFrame, GoFrame框架, JSON, 编码, 解码, 大数字精度, gjson, Go语言

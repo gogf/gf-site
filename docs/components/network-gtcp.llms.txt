@@ -1,0 +1,50 @@
+# GoFrame — TCP组件
+
+> 详细介绍 GoFrame 框架中的 gtcp 网络通信组件，该组件实现了简便易用、轻量级且支持高并发连接的 TCPServer 服务端。本文系统梳理了服务端创建、单例获取、加密通信监听、动态随机空闲端口配置以及实际监听地址与端口查询等核心接口定义，并通过完整的回显服务器示例演示如何快速构建高并发网络服务。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 组件列表 / 网络组件 / TCP组件
+- 栏目主页：https://goframe.org/docs/components/network-gtcp
+- 栏目导读 (Markdown)：https://goframe.org/docs/components/network-gtcp.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：6 篇（总计约 9,180 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[网络组件](https://goframe.org/docs/components/network.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [TCP组件-连接对象](https://goframe.org/docs/components/network-gtcp-conn.llms.txt)（2 篇，约 3,805 tokens）：详细介绍 GoFrame 框架中 gtcp 模块提供的核心连接对象 Conn 的接口定义与使用方法，全面覆盖连接创建、数据写入与错误重试、按长度及按行或指定分隔符读取、读写超时与缓冲区等待时间控制等能力，并通过简单收发、回显服务与原始 HTTP 客户端三个示例展示实战用法。
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [TCP组件-工具方法](https://goframe.org/docs/components/network-gtcp-funcs.md)（更新：2026-12-18，约 932 tokens）
+  - 摘要：详细介绍 GoFrame 框架中 gtcp 模块提供的各类常用网络工具方法，涵盖标准库连接创建、安全加密客户端连接、短连接数据与消息包收发以及系统空闲端口获取等核心能力。本文对照最新源码列出全部导出函数签名与参数说明，并通过实战示例演示短连接请求与空闲端口分配的具体用法。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, TCP组件, gtcp模块, 工具方法, NewNetConn, NewNetConnTLS, NewNetConnKeyCrt
+- [TCP组件-连接池特性](https://goframe.org/docs/components/network-gtcp-connection-pool.md)（更新：2026-12-18，约 1,474 tokens）
+  - 摘要：详细介绍 GoFrame 框架中 gtcp 模块基于 PoolConn 实现的连接池特性，其内部默认连接缓存存活时间为 10 秒，并具备数据发送阶段的自动重连与异常连接销毁机制，非常适合高频短连接及高并发网络通信场景。本文完整列出连接池核心接口，并通过基础复用与连接断开两个示例深入解析其工作原理。
+  - 核心章节：基本介绍 | 示例 1：基本使用 | 示例 2：连接断开情况
+  - 关键词：GoFrame, GoFrame框架, TCP连接池, gtcp模块, PoolConn, NewPoolConn, 连接池特性, 短连接操作
+- [TCP组件-TLS加密](https://goframe.org/docs/components/network-gtcp-tls.md)（更新：2026-12-18，约 955 tokens）
+  - 摘要：详细介绍如何在 GoFrame 框架中使用 gtcp 模块实现安全可靠的 TLS 加密网络通信。本文讲解了通过证书与私钥文件创建加密服务端和客户端的核心接口、正确处理服务端创建返回错误与上下文日志打印的规范写法，并结合完整可编译示例演示自签名或过期证书场景下跳过校验的调试方法。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, gtcp, TLS加密, 安全通信, 网络通信, NewServerTLS, NewServerKeyCrt
+
+### TCP组件-连接对象
+
+- [连接对象-消息包处理](https://goframe.org/docs/components/network-gtcp-conn-package.md)（更新：2026-12-18，约 1,843 tokens）
+  - 摘要：详细介绍 GoFrame 框架中 gtcp 模块用于解决网络字节流粘包与拆包问题的简单消息包协议与封包解包操作方法。本文完整说明了大端字节序长度头协议结构、PkgOption 头部长度与最大包体大小自动推导规则，并通过基础收发与自定义结构体上报示例演示 SendPkg、RecvPkg 及 SendRecvPkg 的实战应用。
+  - 核心章节：简单协议 | 操作方法 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, TCP, 粘包, 拆包, gtcp, 数据协议, 封包解包
+- [TCP组件-连接对象](https://goframe.org/docs/components/network-gtcp-conn.md)（更新：2026-12-18，约 2,014 tokens）
+  - 摘要：详细介绍 GoFrame 框架中 gtcp 模块提供的核心连接对象 Conn 的接口定义与使用方法，全面覆盖连接创建、数据写入与错误重试、按长度及按行或指定分隔符读取、读写超时与缓冲区等待时间控制等能力，并通过简单收发、回显服务与原始 HTTP 客户端三个示例展示实战用法。
+  - 核心章节：基本介绍 | 写入操作 | 读取操作 | 超时处理 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, gtcp, TCP连接对象, gtcp.Conn, NewConn, NewConnTLS, NewConnKeyCrt
+- [连接对象-通信开发进阶](https://goframe.org/docs/components/network-gtcp-conn-senior.md)（更新：2026-12-18，约 1,962 tokens）
+  - 摘要：详细介绍如何在 GoFrame 框架中使用 gtcp 网络组件开发高并发长连接与异步全双工通信程序。本文系统讲解了读写分离与并发安全注意事项、自定义数据格式消息包编解码封装、基于 gtimer 定时器的心跳保活与超时控制机制，并提供完整的服务端与客户端可编译实战代码。
+  - 核心章节：开发进阶 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, gtcp, gtcp.Conn, TCP长连接, 异步通信, 全双工通信, SendPkg

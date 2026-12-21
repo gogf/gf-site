@@ -1,0 +1,493 @@
+# GoFrame — Examples
+
+> Official runnable examples for HTTP Server, gRPC, ORM, Redis, config centers, registries, load balancers, observability, and best practices
+
+## Section Metadata
+
+- Section Path: Examples
+- Docs Version: 2.10.x(Latest)
+- Documents: 67 docs (~55,525 tokens, last updated: 2026-12-18)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [gRPC](https://goframe.org/en/examples/grpc.llms.txt) (5 docs, ~2,515 tokens): Github Source//github.com/gogf/examples/tree/main/grpc
+- [NoSQL](https://goframe.org/en/examples/nosql.llms.txt) (2 docs, ~1,289 tokens): Comprehensive NoSQL database integration examples in GoFrame, demonstrating how to use various non-relational database solutions. Includes…
+- [Database](https://goframe.org/en/examples/database.llms.txt) (2 docs, ~3,030 tokens): A comprehensive collection of database operation examples in GoFrame demonstrating how to use GoFrame ORM components for various database…
+- [HTTP Server](https://goframe.org/en/examples/httpserver.llms.txt) (13 docs, ~10,366 tokens): A comprehensive collection of HTTP server feature examples in GoFrame covering common web application development scenarios. Includes JWT…
+- [Configuration Management](https://goframe.org/en/examples/config.llms.txt) (6 docs, ~5,065 tokens): A collection of configuration management examples in GoFrame demonstrating how to integrate various configuration center solutions. Covers…
+- [Load Balancer](https://goframe.org/en/examples/balancer.llms.txt) (2 docs, ~1,098 tokens): A comprehensive collection of load balancing examples in GoFrame demonstrating how to implement service load balancing in distributed…
+- [Observability](https://goframe.org/en/examples/observability.llms.txt) (19 docs, ~15,281 tokens): A comprehensive collection of observability examples in GoFrame covering distributed tracing and metric monitoring. Demonstrates how to…
+- [Service Registry](https://goframe.org/en/examples/registry.llms.txt) (6 docs, ~4,393 tokens): Comprehensive service registration and discovery examples in GoFrame using the gsvc abstraction interface. Covers all six official registry…
+- [Practices](https://goframe.org/en/examples/practices.llms.txt) (5 docs, ~9,463 tokens)
+
+## Documents
+
+### gRPC
+
+- [gRPC](https://goframe.org/en/examples/grpc.md) (updated: 2026-12-18, ~342 tokens)
+  - Summary: Github Source//github.com/gogf/examples/tree/main/grpc
+  - Sections: Overview | Notes | Examples
+
+### gRPC / basic
+
+- [Basic Usage](https://goframe.org/en/examples/grpc/basic.md) (updated: 2026-02-11, ~485 tokens)
+  - Summary: Demonstrates fundamental gRPC implementation in GoFrame applications covering protocol buffer definitions, service creation, and client-server communication. This example…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites | Usage ...
+  - Keywords: grpc, basic, goframe
+
+### HTTP Server / jwt
+
+- [JWT Authentication](https://goframe.org/en/examples/httpserver/jwt.md) (updated: 2026-02-11, ~440 tokens)
+  - Summary: Demonstrates comprehensive JWT (JSON Web Token) authentication implementation in GoFrame HTTP servers for secure API access control. This example showcases JWT token generation…
+  - Sections: Features | Project Structure | API Endpoints | Running the Example | Testing the API | Security Notes ...
+  - Keywords: http, server, jwt, authentication, goframe
+
+### NoSQL
+
+- [NoSQL](https://goframe.org/en/examples/nosql.md) (updated: 2026-12-18, ~193 tokens)
+  - Summary: Comprehensive NoSQL database integration examples in GoFrame, demonstrating how to use various non-relational database solutions. Includes Redis caching and data storage, MongoDB…
+  - Sections: Overview | Notes | Examples
+  - Keywords: nosql, mongodb, redis, database, goframe
+
+### gRPC / ctx
+
+- [Context Usage](https://goframe.org/en/examples/grpc/ctx.md) (updated: 2026-02-11, ~481 tokens)
+  - Summary: Demonstrates advanced context and metadata management in gRPC services using GoFrame for request tracking and data propagation. This example showcases how to pass metadata through…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites
+  - Keywords: grpc, context, metadata, goframe
+
+### NoSQL / redis
+
+- [Redis](https://goframe.org/en/examples/nosql/redis.md) (updated: 2026-12-18, ~698 tokens)
+  - Summary: Demonstrates integrating Redis in a GoFrame application using GoFrame configuration management (g.Cfg()) and the github.com/redis/go-redis/v9 client. Covers loading address and…
+  - Sections: Overview | Requirements | Code Structure | Features | Configuration | Running Redis with Docker ...
+  - Keywords: nosql, redis, go-redis, cache, database, goframe, gcfg, yaml config
+
+### Observability / Tracing / inprocess
+
+- [In-Process Service (HTTP Exporter)](https://goframe.org/en/examples/observability/trace/inprocess.md) (updated: 2026-12-18, ~1,289 tokens)
+  - Summary: Demonstrates distributed tracing in single-process applications using GoFrame v2.10.6 and the OTLP HTTP-based OpenTelemetry exporter (otlphttp). This example showcases connecting…
+  - Sections: Description | Requirements | Structure | Features | Prerequisites | Usage ...
+  - Keywords: trace, inprocess, GoFrame, otlphttp, OpenTelemetry, OTLP HTTP, Jaeger, Span
+
+### Service Registry / zookeeper
+
+- [ZooKeeper](https://goframe.org/en/examples/registry/zookeeper.md) (updated: 2026-12-18, ~1,677 tokens)
+  - Summary: Demonstrates integrating Apache ZooKeeper as a service registry in GoFrame v2.10.6 for distributed service registration and discovery. Covers complete HTTP (ghttp/gclient) and…
+  - Sections: Description | Directory Structure | Core Options | Requirements | Usage | Implementation Details ...
+  - Keywords: GoFrame, GoFrame framework, service registry, ZooKeeper, service discovery, service registration, gsvc, contrib/registry/zookeeper
+
+### Database / sharding-and-tx
+
+- [Database Sharding & Advanced Transactions](https://goframe.org/en/examples/database/sharding-and-tx.md) (updated: 2026-12-18, ~2,231 tokens)
+  - Summary: Demonstrates advanced GoFrame v2.10.6 database ORM capabilities including database and table sharding with Model.Sharding, ShardingConfig, DefaultShardingRule, custom ShardingRule…
+  - Sections: Description | Requirements | Structure | Usage | Implementation Details | Notes
+  - Keywords: goframe, database, ORM, gdb, sharding, Model.Sharding, DefaultShardingRule, ShardingRule
+
+### HTTP Server
+
+- [HTTP Server](https://goframe.org/en/examples/httpserver.md) (updated: 2026-12-18, ~811 tokens)
+  - Summary: A comprehensive collection of HTTP server feature examples in GoFrame covering common web application development scenarios. Includes JWT authentication, Basic Auth, reverse proxy…
+  - Sections: Overview | Notes | Examples
+  - Keywords: http, server, goframe
+
+### NoSQL / mongodb
+
+- [MongoDB](https://goframe.org/en/examples/nosql/mongodb.md) (updated: 2026-02-11, ~591 tokens)
+  - Summary: Demonstrates comprehensive MongoDB integration with GoFrame for document-based data storage and retrieval. This example showcases MongoDB connection setup and configuration with…
+  - Sections: Overview | Requirements | Configuration | Running MongoDB with Docker | Running the Example | Code Structure ...
+  - Keywords: nosql, mongodb, database, goframe
+
+### Configuration Management
+
+- [Configuration Management](https://goframe.org/en/examples/config.md) (updated: 2026-12-18, ~435 tokens)
+  - Summary: A collection of configuration management examples in GoFrame demonstrating how to integrate various configuration center solutions. Covers Apollo distributed configuration center,…
+  - Sections: Overview | Notes | Examples
+  - Keywords: configuration management, config, goframe
+
+### Observability / slog
+
+- [Standard Library slog with glog](https://goframe.org/en/examples/observability/slog.md) (updated: 2026-12-18, ~1,546 tokens)
+  - Summary: Demonstrates a complete runnable example of glog.NewSlogHandler and glog.SlogHandler introduced in GoFrame v2.10.5 to bridge Go standard library log/slog with GoFrame glog. Covers…
+  - Sections: Description | Directory Structure | Core API and Level Mapping | Requirements | Usage | Example Output ...
+  - Keywords: GoFrame, GoFrame framework, observability, logging, glog, slog, log/slog, SlogHandler
+
+### Load Balancer
+
+- [Load Balancer](https://goframe.org/en/examples/balancer.md) (updated: 2026-12-18, ~204 tokens)
+  - Summary: A comprehensive collection of load balancing examples in GoFrame demonstrating how to implement service load balancing in distributed systems. Covers HTTP service load balancing,…
+  - Sections: Overview | Notes | Examples
+  - Keywords: load balancer, load balancing, goframe
+
+### HTTP Server / request-json-array
+
+- [Request with JSON Array (body:"*")](https://goframe.org/en/examples/httpserver/request-json-array.md) (updated: 2026-12-18, ~1,514 tokens)
+  - Summary: Demonstrates receiving top-level JSON array request bodies in GoFrame v2.10.4+ (verified on v2.10.6) strict routing using the body:"*" struct field tag. Covers whole-body array…
+  - Sections: Description | Requirements | Structure | Usage | Implementation Details | Notes
+  - Keywords: goframe, http, server, ghttp, json, array, request body, body:"*"
+
+### Observability
+
+- [Observability](https://goframe.org/en/examples/observability.md) (updated: 2026-12-18, ~220 tokens)
+  - Summary: A comprehensive collection of observability examples in GoFrame covering distributed tracing and metric monitoring. Demonstrates how to integrate mainstream observability…
+  - Sections: Overview | Examples
+  - Keywords: observability, monitoring, metrics, tracing, goframe
+
+### Service Registry
+
+- [Service Registry](https://goframe.org/en/examples/registry.md) (updated: 2026-12-18, ~820 tokens)
+  - Summary: Comprehensive service registration and discovery examples in GoFrame using the gsvc abstraction interface. Covers all six official registry adapters: Etcd, Consul, Nacos, Polaris,…
+  - Sections: Overview | Notes | Examples
+  - Keywords: service registry, service discovery, goframe, gsvc, etcd, consul, nacos, polaris
+
+### HTTP Server / sdk-httpclient
+
+- [HTTP Client SDK (httpclient)](https://goframe.org/en/examples/httpserver/sdk-httpclient.md) (updated: 2026-12-18, ~1,779 tokens)
+  - Summary: Demonstrates building and calling a type-safe HTTP client SDK in GoFrame v2.10.6 using the official contrib/sdk/httpclient/v2 submodule together with gf gen ctrl -k code…
+  - Sections: Description | Requirements | Structure | Usage | Generating the SDK with gf gen ctrl | Implementation Details ...
+  - Keywords: goframe, http, client, SDK, httpclient, contrib, gclient, gf gen ctrl
+
+### gRPC / rawgrpc
+
+- [Raw gRPC Example](https://goframe.org/en/examples/grpc/rawgrpc.md) (updated: 2026-02-11, ~486 tokens)
+  - Summary: Demonstrates raw gRPC implementation in GoFrame without framework abstractions for maximum control and flexibility. This example showcases how to create gRPC servers and clients…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites
+  - Keywords: grpc, raw, implementation, goframe
+
+### Configuration Management / loader
+
+- [Generic Config Loader (gcfg.Loader)](https://goframe.org/en/examples/config/loader.md) (updated: 2026-12-18, ~1,563 tokens)
+  - Summary: Demonstrates a complete runnable example of GoFrame generic configuration loader gcfg.Loader[T] (v2.10.0+) and standard 12-Factor priority reader Config.GetEffective (v2.10.1+).…
+  - Sections: Description | Directory Structure | Core API Overview | Requirements | Usage | Example Output ...
+  - Keywords: GoFrame, GoFrame framework, configuration management, gcfg, Loader, generic config loader, NewLoader, NewLoaderWithAdapter
+
+### Load Balancer / http
+
+- [HTTP Service](https://goframe.org/en/examples/balancer/http.md) (updated: 2026-02-11, ~484 tokens)
+  - Summary: Demonstrates HTTP service load balancing implementation using GoFrame with etcd-based service registration and discovery. This example showcases client-side load balancing with…
+  - Sections: Description | Requirements | Structure | Prerequisites | Usage | Implementation Details ...
+  - Keywords: load balancer, http, service discovery, goframe
+
+### Load Balancer / polaris
+
+- [Polaris Integration](https://goframe.org/en/examples/balancer/polaris.md) (updated: 2026-02-11, ~614 tokens)
+  - Summary: Demonstrates HTTP service load balancing implementation using GoFrame integrated with Polaris service mesh platform. This example showcases service registration and discovery…
+  - Sections: Description | Requirements | Structure | Prerequisites | Configuration | Usage ...
+  - Keywords: load balancer, polaris, service discovery, goframe
+
+### Configuration Management / apollo
+
+- [Apollo](https://goframe.org/en/examples/config/apollo.md) (updated: 2026-02-11, ~788 tokens)
+  - Summary: Demonstrates seamless integration of Apollo configuration center with GoFrame applications for centralized configuration management. This example showcases Apollo client…
+  - Sections: Description | Directory Structure | Requirements | Features | Configuration | Usage ...
+  - Keywords: config, apollo, goframe
+
+### Configuration Management / consul
+
+- [Consul](https://goframe.org/en/examples/config/consul.md) (updated: 2026-02-11, ~652 tokens)
+  - Summary: Demonstrates comprehensive integration of HashiCorp Consul configuration center with GoFrame applications for distributed configuration management. This example showcases Consul…
+  - Sections: Consul Configuration Center Example | Description | Directory Structure | Requirements | Features | Configuration ...
+  - Keywords: config, consul, goframe
+
+### Configuration Management / kubecm
+
+- [Kubernetes ConfigMap](https://goframe.org/en/examples/config/kubecm.md) (updated: 2026-02-11, ~825 tokens)
+  - Summary: Demonstrates comprehensive integration of Kubernetes ConfigMap with GoFrame applications for cloud-native configuration management. This example showcases both in-pod and…
+  - Sections: Description | Directory Structure | Requirements | Features | Configuration | Usage ...
+  - Keywords: config, kubernetes, configmap, goframe
+
+### Configuration Management / nacos
+
+- [Nacos](https://goframe.org/en/examples/config/nacos.md) (updated: 2026-02-11, ~519 tokens)
+  - Summary: Demonstrates seamless integration of Alibaba Nacos configuration center with GoFrame applications for dynamic configuration management. This example showcases Nacos client…
+  - Sections: Nacos Configuration Center Example | Description | Directory Structure | Requirements | Features | Configuration ...
+  - Keywords: config, nacos, goframe
+
+### Configuration Management / polaris
+
+- [Polaris](https://goframe.org/en/examples/config/polaris.md) (updated: 2026-02-11, ~718 tokens)
+  - Summary: Demonstrates seamless integration of Tencent Cloud Polaris configuration center with GoFrame applications for service mesh configuration management. This example showcases Polaris…
+  - Sections: Description | Directory Structure | Requirements | Features | Configuration | Usage ...
+  - Keywords: config, polaris, goframe
+
+### Database / encoded-pass
+
+- [Encoded Password Database Connection](https://goframe.org/en/examples/database/encoded-pass.md) (updated: 2026-02-11, ~799 tokens)
+  - Summary: Demonstrates implementation of a custom database driver in GoFrame that handles encrypted database passwords for enhanced security. This example showcases how to create a custom…
+  - Sections: Description | Requirements | Structure | Features | Setup | Password Encryption ...
+  - Keywords: database, security, encoded password, encryption, goframe
+
+### gRPC / balancer
+
+- [Load Balancing](https://goframe.org/en/examples/grpc/balancer.md) (updated: 2026-02-11, ~535 tokens)
+  - Summary: Demonstrates comprehensive gRPC load balancing implementation in GoFrame for building resilient distributed systems. This example showcases how to configure gRPC load balancers…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites | Usage
+  - Keywords: grpc, load balancing, service discovery, goframe
+
+### gRPC / resolver
+
+- [Service Resolver](https://goframe.org/en/examples/grpc/resolver.md) (updated: 2026-02-11, ~528 tokens)
+  - Summary: Demonstrates gRPC service resolver implementation with etcd integration in GoFrame for dynamic service discovery and resolution. This example showcases how to configure service…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites | Usage ...
+  - Keywords: grpc, resolver, etcd, goframe
+
+### HTTP Server / basic-auth
+
+- [Basic Authentication](https://goframe.org/en/examples/httpserver/basic-auth.md) (updated: 2026-02-11, ~698 tokens)
+  - Summary: Demonstrates HTTP Basic Authentication implementation in GoFrame for simple credential-based access control. This example showcases Basic Authentication middleware setup and…
+  - Sections: Description | Requirements | Structure | Features | Setup | Usage ...
+  - Keywords: http, server, basic auth, authentication, goframe
+
+### HTTP Server / mcp-http
+
+- [GoFrame MCP HTTP Example](https://goframe.org/en/examples/httpserver/mcp-http.md) (updated: 2026-02-11, ~783 tokens)
+  - Summary: Demonstrates Model Context Protocol (MCP) server implementation using GoFrame with HTTP streaming for AI model integration. This example showcases MCP server setup using HTTP…
+  - Sections: Prerequisites | Installation | Usage | MCP Client Configuration | Features | Code Structure ...
+  - Keywords: mcp, http, streaming, goframe, model context protocol
+
+### HTTP Server / mcp-sse
+
+- [GoFrame MCP SSE Example](https://goframe.org/en/examples/httpserver/mcp-sse.md) (updated: 2026-12-18, ~901 tokens)
+  - Summary: Demonstrates implementing a Model Context Protocol (MCP) server over Server-Sent Events (SSE) transport using GoFrame ghttp server and the mark3labs/mcp-go SDK. Covers MCP server…
+  - Sections: Prerequisites | Installation & Running | Usage | Features | Code Structure
+  - Keywords: mcp, sse, server-sent events, goframe, ghttp, model context protocol, mcp-go, ai
+
+### HTTP Server / proxy
+
+- [Proxy](https://goframe.org/en/examples/httpserver/proxy.md) (updated: 2026-02-11, ~539 tokens)
+  - Summary: Demonstrates reverse proxy server implementation using GoFrame for request forwarding and load distribution. This example showcases reverse proxy setup and configuration with…
+  - Sections: Description | Requirements | Structure | Features | Setup | Usage ...
+  - Keywords: http, server, proxy, reverse, goframe
+
+### HTTP Server / rate-limit
+
+- [Rate Limit](https://goframe.org/en/examples/httpserver/rate-limit.md) (updated: 2026-12-18, ~721 tokens)
+  - Summary: Demonstrates implementing a single-instance global rate limiting middleware in a GoFrame HTTP server using the token bucket algorithm from golang.org/x/time/rate. Covers global…
+  - Sections: Description | Requirements | Structure | Features | Usage | Implementation Details ...
+  - Keywords: http, server, rate limit, middleware, goframe, ghttp, token bucket, rate limiter
+
+### HTTP Server / response-json-array
+
+- [Response with JSON Array](https://goframe.org/en/examples/httpserver/response-json-array.md) (updated: 2026-02-11, ~489 tokens)
+  - Summary: Demonstrates JSON array response handling in GoFrame HTTP servers for RESTful API development. This example showcases returning JSON arrays as HTTP responses, proper content-type…
+  - Sections: Description | Requirements | Structure | Features | Usage | Implementation Details ...
+  - Keywords: http, server, json, array, goframe
+
+### HTTP Server / sse
+
+- [Server-Sent Events(SSE)](https://goframe.org/en/examples/httpserver/sse.md) (updated: 2026-02-11, ~503 tokens)
+  - Summary: Demonstrates Server-Sent Events (SSE) implementation using GoFrame for real-time server-to-client streaming. This example showcases SSE server setup with persistent connections,…
+  - Sections: Description | Requirements | Structure | Features | Setup | Usage ...
+  - Keywords: http, server, sse, server-sent events, streaming, goframe
+
+### HTTP Server / swagger-auth
+
+- [Swagger Auth](https://goframe.org/en/examples/httpserver/swagger-auth.md) (updated: 2026-02-11, ~541 tokens)
+  - Summary: Demonstrates Swagger API documentation with Basic Authentication integration using GoFrame for secure API documentation access. This example showcases Swagger UI integration with…
+  - Sections: Description | Requirements | Structure | Features | Setup | Usage ...
+  - Keywords: http, server, swagger, auth, basic auth, goframe
+
+### HTTP Server / upload-file
+
+- [File Upload Example](https://goframe.org/en/examples/httpserver/upload-file.md) (updated: 2026-02-11, ~620 tokens)
+  - Summary: Demonstrates file upload handling in GoFrame HTTP servers for multipart form data processing. This example showcases single and multiple file upload support, multipart form data…
+  - Sections: Description | Requirements | Structure | Features | Usage | Implementation Details ...
+  - Keywords: http, server, file, upload, goframe
+
+### HTTP Server / websocket
+
+- [WebSocket](https://goframe.org/en/examples/httpserver/websocket.md) (updated: 2026-02-11, ~838 tokens)
+  - Summary: Demonstrates WebSocket server and client implementation using GoFrame for bidirectional real-time communication. This example showcases WebSocket server setup with connection…
+  - Sections: Description | Requirements | Structure | Features | Setup | Usage ...
+  - Keywords: websocket, server, client, goframe, https
+
+### Observability / Metrics
+
+- [Metrics](https://goframe.org/en/examples/observability/metric.md) (updated: 2026-12-18, ~582 tokens)
+  - Summary: A comprehensive collection of metric collection examples in GoFrame based on OpenTelemetry and Prometheus. Covers basic metric types (Counter/Gauge/Histogram/UpDownCounter), HTTP…
+  - Sections: Overview | Notes | Examples
+  - Keywords: metrics, monitoring, prometheus, opentelemetry, goframe
+
+### Observability / Metrics / basic
+
+- [Basic](https://goframe.org/en/examples/observability/metric/basic.md) (updated: 2026-02-11, ~560 tokens)
+  - Summary: Demonstrates comprehensive basic metric types and their usage in GoFrame with OpenTelemetry and Prometheus integration. This example showcases counter metrics for tracking event…
+  - Sections: Description | Structure | Features | Requirements | Usage | Implementation Details ...
+  - Keywords: metrics, basic, prometheus, opentelemetry, goframe
+
+### Observability / Metrics / callback
+
+- [Callback](https://goframe.org/en/examples/observability/metric/callback.md) (updated: 2026-02-11, ~557 tokens)
+  - Summary: Demonstrates callback-based metric collection in GoFrame using OpenTelemetry and Prometheus for asynchronous metric updates. This example showcases callback function registration…
+  - Sections: Description | Structure | Features | Requirements | Usage | Implementation Details ...
+  - Keywords: metrics, callback, prometheus, opentelemetry, goframe
+
+### Observability / Metrics / dynamic_attributes
+
+- [Dynamic Attributes](https://goframe.org/en/examples/observability/metric/dynamic_attributes.md) (updated: 2026-02-11, ~583 tokens)
+  - Summary: Demonstrates dynamic metric attribute management in GoFrame using OpenTelemetry and Prometheus for runtime attribute updates. This example showcases runtime attribute modification…
+  - Sections: Description | Structure | Features | Requirements | Usage | Implementation Details ...
+  - Keywords: metrics, dynamic attributes, prometheus, opentelemetry, goframe
+
+### Observability / Metrics / global_attributes
+
+- [Global Attributes](https://goframe.org/en/examples/observability/metric/global_attributes.md) (updated: 2026-02-11, ~588 tokens)
+  - Summary: Demonstrates global metric attributes management in GoFrame using OpenTelemetry and Prometheus for consistent metric labeling. This example showcases global attribute…
+  - Sections: Description | Structure | Features | Requirements | Usage | Implementation Details ...
+  - Keywords: metrics, global attributes, prometheus, opentelemetry, goframe
+
+### Observability / Metrics / http_client
+
+- [HTTP Client](https://goframe.org/en/examples/observability/metric/http_client.md) (updated: 2026-02-11, ~601 tokens)
+  - Summary: Demonstrates comprehensive HTTP client metrics collection in GoFrame using OpenTelemetry and Prometheus for monitoring outbound HTTP requests. This example showcases automatic…
+  - Sections: Description | Structure | Features | Requirements | Usage | Implementation Details ...
+  - Keywords: metrics, http client, prometheus, opentelemetry, goframe
+
+### Observability / Metrics / http_server
+
+- [HTTP Server](https://goframe.org/en/examples/observability/metric/http_server.md) (updated: 2026-02-11, ~676 tokens)
+  - Summary: Demonstrates comprehensive HTTP server metrics collection in GoFrame using OpenTelemetry and Prometheus for monitoring inbound HTTP requests. This example showcases automatic HTTP…
+  - Sections: Description | Structure | Features | Requirements | Usage | Implementation Details ...
+  - Keywords: metrics, http server, prometheus, opentelemetry, goframe
+
+### Observability / Metrics / meter_attributes
+
+- [Meter Attributes](https://goframe.org/en/examples/observability/metric/meter_attributes.md) (updated: 2026-02-11, ~577 tokens)
+  - Summary: Demonstrates meter-level attribute management in GoFrame using OpenTelemetry and Prometheus for scoped metric labeling. This example showcases meter-specific attribute…
+  - Sections: Description | Structure | Features | Requirements | Usage | Implementation Details ...
+  - Keywords: metrics, meter attributes, prometheus, opentelemetry, goframe
+
+### Observability / Metrics / prometheus
+
+- [Prometheus Integration](https://goframe.org/en/examples/observability/metric/prometheus.md) (updated: 2026-02-11, ~523 tokens)
+  - Summary: Demonstrates direct Prometheus metrics integration in GoFrame without OpenTelemetry for lightweight monitoring solutions. This example showcases native Prometheus client library…
+  - Sections: Description | Structure | Features | Requirements | Usage | Implementation Details ...
+  - Keywords: metrics, prometheus, direct integration, goframe
+
+### Observability / Tracing
+
+- [Tracing](https://goframe.org/en/examples/observability/trace.md) (updated: 2026-12-18, ~591 tokens)
+  - Summary: A comprehensive collection of distributed tracing examples in the GoFrame framework built on the OpenTelemetry standard. Covers HTTP service tracing, combined HTTP request and…
+  - Sections: Introduction | Notes | Example List
+  - Keywords: tracing, monitoring, opentelemetry, goframe
+
+### Observability / Tracing / grpc-with-db
+
+- [gRPC with Database](https://goframe.org/en/examples/observability/trace/grpc-with-db.md) (updated: 2026-02-11, ~1,069 tokens)
+  - Summary: Demonstrates comprehensive distributed tracing in gRPC services with database operations using GoFrame and OpenTelemetry. This example showcases end-to-end trace instrumentation…
+  - Sections: Description | Requirements | Structure | Features | Prerequisites | Configuration ...
+  - Keywords: trace, grpc, database, opentelemetry, goframe
+
+### Observability / Tracing / http
+
+- [HTTP Service](https://goframe.org/en/examples/observability/trace/http.md) (updated: 2026-02-11, ~524 tokens)
+  - Summary: Demonstrates comprehensive distributed tracing implementation in HTTP services using GoFrame with OpenTelemetry integration. This example showcases HTTP request and response…
+  - Sections: Description | Requirements | Structure | Features | Prerequisites | Usage ...
+  - Keywords: trace, http, goframe
+
+### Observability / Tracing / http-with-db
+
+- [HTTP with Database](https://goframe.org/en/examples/observability/trace/http-with-db.md) (updated: 2026-12-18, ~1,797 tokens)
+  - Summary: Demonstrates end-to-end distributed tracing for HTTP services interacting with MySQL and Redis using GoFrame and OpenTelemetry (otlphttp). Covers local Jaeger OTLP/HTTP endpoint…
+  - Sections: Description | Requirements | Structure | Features | Prerequisites | Configuration ...
+  - Keywords: trace, distributed tracing, opentelemetry, otlp, otlphttp, jaeger, http, database
+
+### Observability / Tracing / inprocess-grpc
+
+- [In-Process Service (gRPC Exporter)](https://goframe.org/en/examples/observability/trace/inprocess-grpc.md) (updated: 2026-02-11, ~781 tokens)
+  - Summary: Demonstrates distributed tracing implementation in single-process applications using GoFrame with high-performance gRPC-based OpenTelemetry exporter. This example showcases…
+  - Sections: Description | Requirements | Structure | Features | Prerequisites | Usage ...
+  - Keywords: trace, inprocess, grpc, goframe, otlp-grpc
+
+### Observability / Tracing / otlp
+
+- [OpenTelemetry Example](https://goframe.org/en/examples/observability/trace/otlp.md) (updated: 2026-02-11, ~808 tokens)
+  - Summary: Demonstrates comprehensive OpenTelemetry trace data export methods in GoFrame using OTLP protocol with both gRPC and HTTP exporters. This example showcases OTLP (OpenTelemetry…
+  - Sections: Description | Directory Structure | Requirements | Prerequisites | Comparison of Export Methods | Usage ...
+  - Keywords: trace, otlp, grpc, http, goframe
+
+### Observability / Tracing / processes
+
+- [Multi-Process Example](https://goframe.org/en/examples/observability/trace/processes.md) (updated: 2026-02-11, ~756 tokens)
+  - Summary: Demonstrates comprehensive distributed tracing across multiple processes using GoFrame's process management approaches including gcmd and gproc. This example showcases…
+  - Sections: Description | Directory Structure | Requirements | Features | Comparison of Approaches | Usage ...
+  - Keywords: trace, processes, gcmd, gproc, goframe
+
+### Observability / Tracing / provider
+
+- [OpenTelemetry Provider Examples](https://goframe.org/en/examples/observability/trace/provider.md) (updated: 2026-02-11, ~873 tokens)
+  - Summary: Demonstrates comprehensive OpenTelemetry trace provider configurations in GoFrame including gRPC and HTTP exporters with different setup patterns. This example showcases trace…
+  - Sections: Description | Directory Structure | Requirements | Features | Comparison of Providers | Usage ...
+  - Keywords: trace, provider, grpc, http, goframe
+
+### Practices / injection
+
+- [Dependency Injection](https://goframe.org/en/examples/practices/injection.md) (updated: 2026-02-11, ~929 tokens)
+  - Summary: Demonstrates dependency injection patterns using GoFrame with do package for testable and maintainable architecture. Features DI container setup, interface-based dependency…
+  - Sections: Introduction | Requirements | Directory Structure | Features | Installation | Usage ...
+  - Keywords: dependency injection, di, testing, goframe, do package, microservices, clean architecture, unit testing
+
+### Practices / mvc-demo-chat
+
+- [MVC Demo Chat](https://goframe.org/en/examples/practices/mvc-demo-chat.md) (updated: 2026-12-18, ~2,305 tokens)
+  - Summary: Full-stack real-time chat room example built with GoFrame v2.10.6 MVC pattern, demonstrating WebSocket upgrades via gorilla/websocket, type-safe concurrent connection tracking and…
+  - Sections: Introduction | Project Structure | Features | Requirements | Installation | Usage ...
+  - Keywords: GoFrame, MVC Pattern, WebSocket, gorilla/websocket, gmap.KVMap, Generic Container, Real-time Chat, Session Management
+
+### Practices / quick-demo
+
+- [Quick Demo](https://goframe.org/en/examples/practices/quick-demo.md) (updated: 2026-12-18, ~1,576 tokens)
+  - Summary: Quick-start HTTP RESTful API engineering practice built with GoFrame v2.10.6, comprehensively demonstrating standard project layout, g.Meta routing definitions, complete user CRUD…
+  - Sections: Introduction | Project Structure | Features | Requirements | Prerequisites | Installation ...
+  - Keywords: GoFrame, Quick Start, HTTP Server, RESTful API, MySQL, CRUD Operations, OpenAPI, Swagger
+
+### Practices / user-grpc-service
+
+- [gRPC Service](https://goframe.org/en/examples/practices/user-grpc-service.md) (updated: 2026-12-18, ~2,212 tokens)
+  - Summary: Demonstrates a complete user management gRPC microservice engineering practice built with GoFrame v2.10.6 and grpcx. Covers Protocol Buffers interface definitions,…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites | Configuration ...
+  - Keywords: gRPC, grpcx, user service, CRUD, MySQL, DAO, GoFrame, microservice
+
+### Practices / user-http-service
+
+- [User HTTP Service](https://goframe.org/en/examples/practices/user-http-service.md) (updated: 2026-12-18, ~2,441 tokens)
+  - Summary: Demonstrates a complete HTTP RESTful API user management service built with GoFrame, covering registration, sign-in, sign-out, profile retrieval, and passport/nickname…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites | Configuration ...
+  - Keywords: http, user, service, crud, mysql, dao, goframe, rest api
+
+### Service Registry / consul
+
+- [Consul](https://goframe.org/en/examples/registry/consul.md) (updated: 2026-02-11, ~532 tokens)
+  - Summary: Demonstrates comprehensive HashiCorp Consul service registry integration with GoFrame for enterprise-grade service discovery and health monitoring. This example showcases service…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites | Usage ...
+  - Keywords: registry, consul, service discovery, goframe
+
+### Service Registry / etcd
+
+- [Etcd](https://goframe.org/en/examples/registry/etcd.md) (updated: 2026-02-11, ~628 tokens)
+  - Summary: Demonstrates comprehensive Etcd service registry integration with GoFrame for distributed service discovery and registration. This example showcases service registration with Etcd…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites | Usage ...
+  - Keywords: registry, etcd, service discovery, goframe
+
+### Service Registry / file
+
+- [File](https://goframe.org/en/examples/registry/file.md) (updated: 2026-02-11, ~509 tokens)
+  - Summary: Demonstrates file-based service registry implementation in GoFrame for simple service discovery without external dependencies. This example showcases service registration using…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites | Usage ...
+  - Keywords: registry, file, service discovery, goframe
+
+### Service Registry / nacos
+
+- [Nacos](https://goframe.org/en/examples/registry/nacos.md) (updated: 2026-02-11, ~585 tokens)
+  - Summary: Demonstrates comprehensive Alibaba Nacos service registry integration with GoFrame for dynamic service management and configuration. This example showcases service registration…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites | Usage ...
+  - Keywords: registry, nacos, service discovery, goframe
+
+### Service Registry / polaris
+
+- [Polaris](https://goframe.org/en/examples/registry/polaris.md) (updated: 2026-02-11, ~462 tokens)
+  - Summary: Demonstrates comprehensive Tencent Cloud Polaris service registry integration with GoFrame for service mesh and traffic management. This example showcases service registration…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites | Usage ...
+  - Keywords: registry, polaris, service discovery, goframe

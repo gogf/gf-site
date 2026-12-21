@@ -1,0 +1,61 @@
+# GoFrame — 模板引擎
+
+> 全面介绍 GoFrame 框架模板引擎 gview 的核心特性与通用视图管理方式。详细说明如何通过 gview.Instance、g.View 和 gview.New 获取与创建视图对象，使用 Parse、ParseDefault、ParseContent、ParseWithOptions（及 gview.ParseContent 包级函数）解析模板文件与内容，以及默认多目录搜索规则（包含 template 与 resource/template 子目录及 gres 资源管理支持）、模板目录与错误日志输出环境变量…
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 核心组件 / 模板引擎
+- 栏目主页：https://goframe.org/docs/core/gview
+- 栏目导读 (Markdown)：https://goframe.org/docs/core/gview.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：9 篇（总计约 10,168 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[核心组件](https://goframe.org/docs/core.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [模板引擎-模板函数](https://goframe.org/docs/core/gview-funcs.llms.txt)（3 篇，约 3,771 tokens）：介绍`GoFrame`框架`gview`模板引擎的模板函数系统，作为文档导航页面引导开发者掌握模板函数的使用。涵盖基础函数、内置函数和自定义函数三大类别，通过丰富的模板函数实现动态模板渲染和视图处理，支持函数扩展提升Web应用程序开发的灵活性和效率。
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [模板引擎-模板标签](https://goframe.org/docs/core/gview-tags.md)（更新：2026-12-18，约 1,299 tokens）
+  - 摘要：全面讲解 `GoFrame` 框架 `gview` 模板引擎的标签语法、上下文变量与使用方法。介绍如何通过视图实例方法 `SetDelimiters` 自定义左右模板闭合标签，使用 `.` 访问当前局部变量、`$` 访问模板根级全局变量。详细说明 `pipeline` 管道机制、`if...else` 条件判断、`range` 遍历 `array`/`sl…
+  - 核心章节：if … else … end | range … end | with … end | define | template | block 等
+  - 关键词：GoFrame, GoFrame框架, 模板引擎, gview, 模板标签, SetDelimiters, pipeline, if...else
+- [模板引擎-模板变量](https://goframe.org/docs/core/gview-variable.md)（更新：2026-12-18，约 664 tokens）
+  - 摘要：详细讲解 GoFrame 框架模板引擎 gview 中的内置模板变量与自定义变量对象用法。介绍 gview 自动注入的框架版本号变量 {{.version}} 和国际化语言变量 {{.I18nLanguage}}，并链接 WebServer 视图内置变量说明；同时通过完整示例演示如何在模板中访问结构体导出属性与调用对象方法，准确阐明 Go 语言方法集规则下…
+  - 核心章节：内置变量 | 变量对象
+  - 关键词：GoFrame, GoFrame框架, 模板引擎, gview, 模板变量, 内置变量, version, I18nLanguage
+- [模板引擎-模板布局](https://goframe.org/docs/core/gview-layout.md)（更新：2026-02-11，约 788 tokens）
+  - 摘要：全面介绍`GoFrame`框架`gview`模板引擎的两种布局方式。第一种是使用`define`和`template`标签组合，通过`define`定义模板内容块、`template`标签跨文件引入内容块实现模块化布局。第二种是使用`include`标签直接嵌入模板文件实现页面组合。两种方式均支持模板变量传递，需要使用`.`符号传递上下文。通过完整的代码示…
+  - 核心章节：define + template | include模板嵌入
+  - 关键词：GoFrame, GoFrame框架, gview, 模板引擎, layout, define, template, include
+- [模板引擎-模板配置](https://goframe.org/docs/core/gview-config.md)（更新：2026-12-18，约 1,814 tokens）
+  - 摘要：详细介绍 `GoFrame` 框架 `gview` 视图模板引擎的配置对象 `Config` 结构体定义、`DefaultConfig` 默认配置构造函数以及配置文件管理方式。全面涵盖单实例与多 `View` 单例对象配置、通过 `SetConfig` 与 `SetConfigWithMap` 以代码方式灵活修改配置项（含单模板目录 `path` 键自动兼…
+  - 核心章节：配置对象 | 配置文件 | 配置方法 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, 模板引擎, 配置管理, 视图组件, 模板配置, gview, Config
+- [模板引擎-XSS处理](https://goframe.org/docs/core/gview-xss.md)（更新：2024-11-11，约 224 tokens）
+  - 摘要：在使用GoFrame框架的模板引擎时进行XSS处理。默认情况下，输出变量未进行HTML转码，可能导致XSS漏洞，但GoFrame框架提供了灵活的配置参数，通过AutoEncode或SetAutoEncode方法控制转义效果，以增强输出安全性。
+  - 关键词：GoFrame, GoFrame框架, 模板引擎, XSS处理, HTML转码, AutoEncode, SetAutoEncode, 变量输出
+- [模板引擎-其他使用](https://goframe.org/docs/core/gview-more.md)（更新：2026-12-18，约 1,608 tokens）
+  - 摘要：详细介绍 GoFrame 框架模板引擎 gview 在国际化和 WebServer 中的高级使用场景。涵盖 I18N 多语言渲染支持、通过 view.SetI18n 绑定自定义国际化管理器以及保留模板变量 I18nLanguage 的单页语言覆盖与上下文语言读取；讲解 HTTP 响应对象 Response 的 WriteTpl、WriteTplDefaul…
+  - 核心章节：I18N 支持 | HTTP 对象视图 | 请求级视图变量与路由渲染
+  - 关键词：GoFrame, GoFrame框架, 模板引擎, gview, I18N支持, SetI18n, I18nLanguage, HTTP对象视图
+
+### 模板引擎-模板函数
+
+- [模板函数-基础函数](https://goframe.org/docs/core/gview-funcs-index.md)（更新：2026-12-18，约 1,191 tokens）
+  - 摘要：详细讲解 `GoFrame` 框架 `gview` 模板引擎支持的 `Golang` 标准库基础语法与基础模板函数及框架改进，包括管道传参、逻辑运算函数（`and`、`or`、`not`）、函数调用与索引长度函数（`call`、`index`、`len`）、格式化输出函数（`print`、`printf`、`println`）、编码函数 `urlquery…
+  - 核心章节：and | call | index | len | not | or 等
+  - 关键词：Golang, GoFrame, GoFrame框架, 模板引擎, gview, 基础函数, 模板函数, 逻辑运算
+- [模板函数-内置函数](https://goframe.org/docs/core/gview-funcs-builtin.md)（更新：2026-12-18，约 1,844 tokens）
+  - 摘要：全面介绍 GoFrame 框架 gview 模板引擎注册的内置模板函数，涵盖可变多参数算术运算（plus、minus、times、divide 及管道传参顺序与除零行为）、HTML 与 URL 编解码（text、htmlencode、htmldecode、urlencode、urldecode）、日期格式化（date）、字符串处理（compare、repl…
+  - 核心章节：plus/minus/times/divide | text | htmlencode/encode/html | htmldecode/decode | urlencode/url | urldecode 等
+  - 关键词：GoFrame, GoFrame框架, 模板引擎, gview, 模板函数, 内置函数, plus, minus
+- [模板函数-自定义函数](https://goframe.org/docs/core/gview-funcs-custom.md)（更新：2026-12-18，约 736 tokens）
+  - 摘要：详细讲解 `GoFrame` 框架 `gview` 模板引擎中自定义模板函数的注册与使用方法，包括单个绑定的 `BindFunc` 与通过 `gview.FuncMap` 批量绑定的 `BindFuncMap` 方法。说明自定义模板函数支持返回 1 个值或 `(any, error)` 2 个值的签名规范，提醒注册方法非并发安全需在程序启动阶段调用，并提供…
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 模板引擎, gview, 模板函数, 自定义函数, BindFunc, BindFuncMap

@@ -1,0 +1,414 @@
+# GoFrame — WEB服务开发
+
+> 了解如何使用GoFrame框架进行WEB服务开发，涵盖从基本概念到高级应用的各个方面。通过本指南，您将掌握使用Go语言构建高效、可靠的WEB应用程序的技巧和方法。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / WEB服务开发
+- 栏目主页：https://goframe.org/docs/web
+- 文档版本：2.10.x(Latest)
+- 收录文档：88 篇（总计约 151,325 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[开发手册](https://goframe.org/docs.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [路由管理](https://goframe.org/docs/web/router.llms.txt)（15 篇，约 30,011 tokens）：GoFrame框架中的路由管理，旨在帮助用户更深入地理解路由管理的核心概念和应用示例，从而提升Web Server开发中的效率和项目的质量水准。
+- [接口文档](https://goframe.org/docs/web/api-document.llms.txt)（3 篇，约 10,567 tokens）：使用GoFrame框架生成自动化接口文档的功能。GoFrame框架支持通过OpenAPIv3协议的标准化方式生成接口文档，确保代码与文档同步更新。建议用户在使用此功能前，先了解框架的规范路由特性，以便于更好地管理路由和注册接口。
+- [请求输入](https://goframe.org/docs/web/request.llms.txt)（8 篇，约 17,338 tokens）：本文详细介绍在 GoFrame 框架中通过 ghttp.Request 对象处理各类 HTTP 请求输入参数的完整机制，涵盖 Get、GetQuery、GetForm、GetRequest、GetBody 与 GetJson 等常用获取方法，路由、查询字符串、表单、请求体和自定…
+- [数据返回](https://goframe.org/docs/web/response.llms.txt)（7 篇，约 7,488 tokens）：详细介绍GoFrame框架中HTTP服务器的数据返回处理机制与核心设计。围绕ghttp.Response响应对象、内存缓冲区输出控制、实时刷新方法Flush以及Write、WriteJson、WriteJsonP、WriteXml、WriteTpl和WriteStatus等常用…
+- [服务配置](https://goframe.org/docs/web/server-config.llms.txt)（3 篇，约 4,637 tokens）：GoFrame框架的WebServer配置管理非常方便，支持通过配置文件配置、多种配置文件格式、多种配置方式以及多种配置方法，实现灵活、高效的服务配置管理，为开发者提供简便的操作体验。
+- [Session](https://goframe.org/docs/web/session.llms.txt)（6 篇，约 7,311 tokens）：全面介绍GoFrame框架中基于gsession组件的Session管理功能，涵盖核心对象（Manager、Session、Storage）、四种内置存储实现对比、ghttp.Server常用Session配置项汇总、懒初始化与注销销毁机制、登录后通过RegenerateId防…
+- [HTTPClient](https://goframe.org/docs/web/http-client.llms.txt)（14 篇，约 21,075 tokens）：详细介绍GoFrame框架内置的高性能HTTP客户端gclient组件，涵盖g.Client、gclient.New、NewWithTimeout与NewWithHttpClient构造方法、默认30秒超时与Transport连接池配置、常用Set*配置与链式调用方法、结构化请…
+- [分页管理](https://goframe.org/docs/web/paging.llms.txt)（5 篇，约 2,949 tokens）：详细介绍GoFrame框架中的分页管理功能，主要通过util/gpage模块与ghttp.Request.GetPage方法实现，支持动态分页、静态分页、Ajax分页、自定义URL模板以及灵活的分页样式定制，适用于传统服务端页面渲染与MVC开发场景。同时明确提示自v2.10.0…
+- [高级特性](https://goframe.org/docs/web/senior.llms.txt)（14 篇，约 29,207 tokens）：GoFrame框架中的高级特性，适用于有一定编程经验的开发者。通过学习这些特性，您将掌握更灵活的API设计技巧，提高代码的性能和可维护性，实现模块化和代码复用的最佳实践。
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [Cookie](https://goframe.org/docs/web/cookie.md)（更新：2026-12-18，约 1,630 tokens）
+  - 摘要：详细介绍在GoFrame框架中使用ghttp.Cookie进行HTTP Cookie读写与会话管理的完整方法，涵盖Get、Set、SetCookie、SetHttpCookie、Remove及SessionId相关API签名与使用示例，说明CookieOptions（SameSite、Secure、HttpOnly）安全属性及ServerConfig全局C…
+  - 核心章节：基本介绍 | 基本使用示例 | Cookie 安全选项与全局配置 | Cookie 会话过期
+  - 关键词：Cookie, GoFrame, GoFrame框架, ghttp, SessionId, gfsessionid, CookieOptions, SameSite
+- [常见问题](https://goframe.org/docs/web/faq.md)（更新：2026-12-18，约 839 tokens）
+  - 摘要：解答使用GoFrame框架开发HTTP服务时服务端频繁出现context canceled错误的常见原因与最佳实践。详细说明Go标准库http.Server的请求取消传播机制，分别演示在耗时异步任务中局部使用r.GetNeverDoneCtx或gctx.NeverDone以及直接注册内置中间件ghttp.MiddlewareNeverDoneCtx的规范写…
+  - 核心章节：服务端频繁出现 context canceled 错误
+  - 关键词：GoFrame, GoFrame框架, 常见问题, FAQ, context canceled, context cancel, ghttp, HTTP Server
+- [开始使用](https://goframe.org/docs/web/start.md)（更新：2026-12-18，约 1,797 tokens）
+  - 摘要：GoFrame框架Web服务开发入门指南，详细介绍由ghttp模块实现的强大WebServer核心能力，涵盖Hello World快速启动、默认随机空闲端口说明、静态文件服务、多端口监听、同进程多实例运行、多域名绑定、混合路由规则以及配置管理、平滑重启与HTTPS支持，帮助开发者快速上手构建可靠的HTTP/HTTPS服务。
+  - 核心章节：哈喽世界 | 静态服务 | 多端口监听 | 多实例支持 | 域名绑定 | 路由特性 等
+  - 关键词：GoFrame, GoFrame框架, WebServer, ghttp, Router, SetPort, 随机空闲端口, 静态文件服务
+- [异常处理](https://goframe.org/docs/web/panic-handling.md)（更新：2026-12-18，约 2,863 tokens）
+  - 摘要：详细介绍GoFrame框架中HTTP请求的异常捕获与统一错误处理机制。阐述Server自动捕获panic防止进程崩溃的底层原理，演示通过r.GetError与r.SetError结合后置中间件记录业务日志与自定义友好返回，重点讲解v2规范路由下返回gerror配合MiddlewareHandlerResponse的推荐错误处理实践，以及如何格式化输出完整错…
+  - 核心章节：基本介绍 | 推荐实践：v2 规范路由统一错误处理 | 获取与设置请求错误 | 获取异常堆栈
+  - 关键词：异常处理, GoFrame, GoFrame框架, WebServer, ghttp, HTTP请求, panic捕获, GetError
+- [性能测试](https://goframe.org/docs/web/performance.md)（更新：2026-12-18，约 453 tokens）
+  - 摘要：介绍GoFrame框架HTTP Server（ghttp）组件的第三方性能基准测试参考与本地微基准测试方法。提供TechEmpower Framework Benchmarks官方最新测试门户及Round 23综合报告入口，标注历史Round 21测试截图的对应轮次与时间，并说明如何在本地运行net/ghttp内置基准测试。
+  - 核心章节：关于性能测试 | 最新第三方基准测试报告 | 历史测试截图参考（Round 21，2022 年） | 本地运行 net/ghttp 微基准测试
+  - 关键词：GoFrame, GoFrame框架, 性能测试, 基准测试, TechEmpower, Round 23, HTTP Server, ghttp
+
+### 路由管理
+
+- [路由管理-路由规则](https://goframe.org/docs/web/router-pattern.md)（更新：2026-12-18，约 2,599 tokens）
+  - 摘要：详细介绍 GoFrame 框架中强大的路由规则与匹配机制，涵盖精准匹配以及命名匹配、模糊匹配和字段匹配三种动态路由规则，说明 BindHandler 对标准处理函数与规范路由函数的支持、r.Router 结构体完整字段输出及 GetRouter/GetRouterMap 参数获取方式，并深入讲解基于深度优先策略的路由优先级控制规则。
+  - 核心章节：一个示例 | 注册规则 | 优先级控制
+  - 关键词：GoFrame, GoFrame框架, ghttp, 路由管理, 路由规则, BindHandler, Router, RegRule
+- [路由管理🔥](https://goframe.org/docs/web/router.md)（更新：2024-11-11，约 274 tokens）
+  - 摘要：GoFrame框架中的路由管理，旨在帮助用户更深入地理解路由管理的核心概念和应用示例，从而提升Web Server开发中的效率和项目的质量水准。
+  - 核心章节：目录导航
+  - 关键词：GoFrame, GoFrame框架, 路由管理, HTTP Web Server, 开发效率, 项目质量, 示例讲解, 概念应用
+
+### 路由管理 / 路由管理-路由注册
+
+- [路由注册-函数注册](https://goframe.org/docs/web/router-registering-callback.md)（更新：2026-12-18，约 1,403 tokens）
+  - 摘要：详细介绍 GoFrame 框架中基于 BindHandler 的函数注册方式，涵盖标准请求处理函数与规范路由函数的双重支持，通过 Hello World、包方法、对象方法（结合并发安全类型 gtype.Int）及规范路由示例演示灵活的路由绑定方法，并系统介绍标准库处理器适配函数 ghttp.WrapF 与 ghttp.WrapH，帮助开发者无缝集成原生…
+  - 核心章节：函数注册 | 使用示例 | 标准库处理器适配：WrapF 与 WrapH
+  - 关键词：GoFrame, GoFrame框架, ghttp, 路由注册, 函数注册, BindHandler, 对象方法, 包方法
+- [路由管理-路由注册](https://goframe.org/docs/web/router-registering.md)（更新：2024-11-11，约 547 tokens）
+  - 摘要：在GoFrame框架中如何进行路由注册和管理。WebServer通过ghttp包提供多种路由注册模式，提供强大的接口功能。特别是从框架v2版本开始，加入了规范路由的特性，旨在增强项目的工程化能力和复杂业务场景的适配。建议开发者在复杂业务中使用规范路由。
+  - 核心章节：基本介绍 | 注意事项 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 路由管理, 路由注册, WebServer, ghttp, 路由模式, 接口功能
+- [路由注册-对象注册](https://goframe.org/docs/web/router-registering-struct.md)（更新：2026-12-18，约 3,962 tokens）
+  - 摘要：对象注册通过实例化的对象来执行路由注册，每个请求交由同一常驻内存的对象处理。本文基于 GoFrame v2 源码详细介绍 BindObject、BindObjectMethod 与 BindObjectRest 的准确方法签名及用法，说明普通路由方法与规范路由方法的双重支持和注册校验规则，并讲解路由内置变量、命名风格转换规则、RESTful 映射以及…
+  - 核心章节：基本介绍 | 对象注册 - BindObject | 绑定路由方法 - BindObjectMethod | RESTful 对象注册 - BindObjectRest | 构造方法 Init 与析构方法 Shut
+  - 关键词：路由注册, 对象注册, GoFrame, GoFrame框架, ghttp, BindObject, BindObjectMethod, BindObjectRest
+- [路由注册-分组路由](https://goframe.org/docs/web/router-registering-group.md)（更新：2026-12-18，约 3,316 tokens）
+  - 摘要：详细介绍 GoFrame 框架中基于 RouterGroup 的分组路由注册与管理机制，全面涵盖 Server.Group、Domain.Group、嵌套子分组与 Clone 克隆方法，完整列出支持链式调用的 Bind、ALL/GET/PUT/POST/DELETE/PATCH/HEAD/CONNECT/OPTIONS/TRACE、REST、Hook、Mi…
+  - 核心章节：分组路由 | 简单示例 | 规范路由绑定 - Bind | 层级注册 | 批量注册
+  - 关键词：GoFrame, GoFrame框架, ghttp, 分组路由, RouterGroup, 路由注册, Group.Bind, Domain.Group
+- [路由注册-域名路由](https://goframe.org/docs/web/router-registering-domain.md)（更新：2026-12-18，约 2,477 tokens）
+  - 摘要：详细介绍GoFrame框架中基于Server.Domain的多域名路由注册与管理机制。完整覆盖Domain对象支持的分组路由（Domain.Group）、域名级中间件（Use/BindMiddleware/BindMiddlewareDefault）、函数与对象注册、Hook事件回调、自定义状态码处理及域名级PProf分析，讲解规范路由中通过g.Meta的…
+  - 核心章节：基本介绍 | Domain 对象完整方法一览 | 分组路由与域名级中间件（推荐） | 对象注册与 Hook 回调 | 规范路由通过 g.Meta 绑定域名 | 匹配优先级与重要约束
+  - 关键词：GoFrame, GoFrame框架, ghttp, 域名路由, 多域名, Server.Domain, Domain, Domain.Group
+
+### 接口文档
+
+- [接口文档-OpenAPIv3](https://goframe.org/docs/web/api-document-openapiv3.md)（更新：2026-12-18，约 5,050 tokens）
+  - 摘要：全面介绍GoFrame框架中goai组件基于OpenAPIv3协议自动生成接口文档的机制与配置方法。涵盖g.Meta元数据与协议标签、响应标签、x-扩展标签、整体请求体body:"*"、对象类型Query参数deepObject序列化、uuid.UUID等特殊Go类型映射、类型枚举自动转换、数据校验规则映射、goai.Config配置及api.json自定…
+  - 核心章节：一、OpenAPIv3 | 二、g.Meta 元数据 | 三、常用协议标签 | 四、请求体、参数与类型自动映射 | 五、数据校验规则自动转换 | 六、扩展 OpenAPIv3 信息与 goai.Config 配置 等
+  - 关键词：OpenAPIv3, GoFrame, GoFrame框架, goai, 接口文档, 规范路由, g.Meta, swagger
+- [接口文档](https://goframe.org/docs/web/api-document.md)（更新：2024-11-11，约 355 tokens）
+  - 摘要：使用GoFrame框架生成自动化接口文档的功能。GoFrame框架支持通过OpenAPIv3协议的标准化方式生成接口文档，确保代码与文档同步更新。建议用户在使用此功能前，先了解框架的规范路由特性，以便于更好地管理路由和注册接口。
+  - 核心章节：基本介绍 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 接口文档, 自动化, OpenAPIv3, API文档生成, 路由特性, 框架规范
+- [接口文档-扩展Response](https://goframe.org/docs/web/api-document-extendable-response.md)（更新：2026-12-18，约 3,525 tokens）
+  - 摘要：详细介绍GoFrame框架中goai组件OpenAPIv3接口文档的Response扩展功能，支持自定义默认响应状态码、多状态码响应结构体与示例数据以及通过resEg从外部资源文件加载示例。重点说明实现IEnhanceResponseStatus必须使用值接收者的关键约束，以及覆盖CommonResponse通用响应结构体的完整条件。
+  - 核心章节：一、概述 | 二、接口定义 | 三、接口字段与行为说明 | 四、使用方法 | 五、完整示例 | 六、常见状态码使用场景 等
+  - 关键词：OpenAPIv3, Swagger, Response, 状态码, 接口文档, GoFrame, GoFrame框架, goai
+- [接口文档-自定义UI](https://goframe.org/docs/web/api-document-swagger-ui.md)（更新：2026-12-18，约 1,992 tokens）
+  - 摘要：详细介绍在GoFrame框架中自定义OpenAPI接口文档UI的方法，替代默认内置的Redoc v2.5.3模板，支持切换为SwaggerUI、openapi-ui或接入企业内网静态资源以消除外网依赖。同时说明SetSwaggerUITemplate方法与config.yaml中server.swaggerUITemplate配置项的使用方式、内部Hook…
+  - 核心章节：基本介绍 | 使用示例 | 常见 UI 模板
+  - 关键词：GoFrame, GoFrame框架, SwaggerUI, 接口文档, OpenAPI, OpenAPIv3, UI模板, SetSwaggerUITemplate
+
+### 路由管理 / 路由管理-中间件/拦截器
+
+- [中间件/拦截器-基本介绍](https://goframe.org/docs/web/router-middleware-intro.md)（更新：2026-12-18，约 2,597 tokens）
+  - 摘要：系统介绍 GoFrame 框架 net/ghttp 中间件与拦截器的核心原理与使用方法，涵盖洋葱执行模型、前置与后置中间件定义、Server 与 Domain 全局中间件注册（BindMiddleware、BindMiddlewareDefault、Use）、分组路由中间件、5 个内置导出中间件、基于 GetMetaTag 读取路由元数据、执行优先级以及流…
+  - 核心章节：中间件定义 | 中间件类型 | 中间件注册 | 内置中间件 | 在中间件中读取路由元数据（GetMetaTag） | 执行优先级 等
+  - 关键词：GoFrame, GoFrame框架, 中间件, 拦截器, HTTP, HandlerFunc, 洋葱模型, 全局中间件
+- [中间件/拦截器-使用示例](https://goframe.org/docs/web/router-middleware-example.md)（更新：2026-12-18，约 2,693 tokens）
+  - 摘要：通过完整可运行的 GoFrame v2 示例代码，演示 HTTP 服务中中间件与拦截器的常见实战用法，涵盖允许跨域请求及内置 ghttp.MiddlewareCORS 的使用、分组中间件鉴权与鉴权例外、基于后置中间件的统一错误处理以及基于全局中间件的自定义请求日志记录。
+  - 核心章节：允许跨域请求 | 请求鉴权处理 | 鉴权例外处理 | 统一的错误处理 | 自定义日志处理
+  - 关键词：GoFrame, GoFrame框架, 中间件, 拦截器, 跨域请求, MiddlewareCORS, 内置中间件, 请求鉴权
+- [路由管理-中间件/拦截器](https://goframe.org/docs/web/router-middleware.md)（更新：2025-05-08，约 349 tokens）
+  - 摘要：在GoFrame框架中进行路由管理，尤其是中间件和拦截器的使用方法。通过这些功能，开发者可以更好地控制HTTP请求的流程，增强Web应用的安全性和性能。
+  - 核心章节：文档列表 | 延伸阅读
+  - 关键词：路由管理, 中间件, 拦截器, GoFrame框架, Web开发, HTTP请求, Web路由, API管理
+- [中间件/拦截器-常见问题](https://goframe.org/docs/web/router-middleware-faq.md)（更新：2026-12-18，约 1,309 tokens）
+  - 摘要：总结在 GoFrame 框架中间件中修改请求参数与请求 Body 的常见问题及最佳实践，涵盖自定义参数覆盖（SetParam）、按来源修改参数（SetQuery、SetForm）、修改 RawQuery 与 Body 后调用 ReloadParam 的缓存重置注意事项，以及使用 MakeBodyRepeatableRead 保证请求 Body 可重复读取的…
+  - 核心章节：如何通过中间件修改请求参数 | 通过中间件修改请求 Body 的注意事项
+  - 关键词：GoFrame, GoFrame框架, 中间件, 常见问题, 请求参数, 参数覆盖, SetParam, SetQuery
+- [中间件/拦截器-内置中间件](https://goframe.org/docs/web/router-middleware-builtin.md)（更新：2026-12-18，约 2,722 tokens）
+  - 摘要：全面介绍GoFrame框架net/ghttp包提供的全部内置服务端中间件，系统涵盖5个导出内置中间件（MiddlewareHandlerResponse、MiddlewareCORS、MiddlewareGzip、MiddlewareJsonBody、MiddlewareNeverDoneCtx）以及服务创建时默认自动启用的OpenTelemetry链路追…
+  - 核心章节：基本介绍 | MiddlewareHandlerResponse：统一响应与错误处理 | MiddlewareCORS：默认跨域处理 | MiddlewareGzip：响应 GZIP 压缩 | MiddlewareJsonBody：请求体 JSON 格式校验 | MiddlewareNeverDoneCtx：忽略客户端断连取消 等
+  - 关键词：GoFrame, GoFrame框架, ghttp, 内置中间件, MiddlewareHandlerResponse, MiddlewareCORS, MiddlewareGzip, MiddlewareJsonBody
+
+### 路由管理 / 路由管理-路由注册 / 路由注册-规范路由
+
+- [规范路由-基本示例](https://goframe.org/docs/web/router-registering-strict-router-example.md)（更新：2026-12-18，约 1,833 tokens）
+  - 摘要：通过一个完整可运行的 Hello 服务示例演示 GoFrame 框架规范路由的核心使用流程，全面涵盖 config.yaml 配置文件设置、请求与响应结构体定义、Group.Bind 统一路由注册、OpenAPIv3 接口文档与 SwaggerUI 页面自动生成，并结合最新源码详细剖析内置返回中间件 MiddlewareHandlerResponse 对已…
+  - 核心章节：配置文件 | 示例代码 | 接口文档 | SwaggerUI | 返回中间件
+  - 关键词：GoFrame, GoFrame框架, 规范路由, 路由注册, 接口文档, SwaggerUI, Redoc, OpenAPIv3
+- [规范路由-如何使用](https://goframe.org/docs/web/router-registering-strict-router-usage.md)（更新：2026-12-18，约 2,751 tokens）
+  - 摘要：详细讲解 GoFrame v2 规范路由的完整用法，涵盖路由方法签名与返回类型说明（v2.8.0 起取消 Req/Res 后缀强制限制并支持泛型与非结构体指针返回）、Group.Bind 与 BindHandler 统一注册、规范参数结构体与 v2.10.4 新增的 body:"*" 顶层 JSON 数组请求体接收、输入数据校验、统一返回中间件跳过规则以及…
+  - 核心章节：路由方法定义 | 路由统一注册 | 规范参数结构 | 输入数据校验 | 统一返回中间件 | 扩展介绍
+  - 关键词：GoFrame, GoFrame框架, 规范路由, 路由方法定义, 请求对象, 响应对象, 泛型响应, body标签
+- [规范路由-常见问题](https://goframe.org/docs/web/router-registering-strict-router-faq.md)（更新：2026-12-18，约 986 tokens）
+  - 摘要：汇总 GoFrame v2 规范路由开发中的高频常见问题与解决方案，包括同一接口绑定多种 HTTP Method 或使用 method:"all" 绑定全部请求方法、通过 v2.10.4 新增的 body:"*" 标签在请求结构体 Req 中直接接收顶层 JSON 数组请求体，以及利用类型别名让响应结构体 Res 直接返回 JSON 数组。
+  - 核心章节：在规范路由下，同一接口如何支持多种 HTTP Method 提交方式 | 规范路由请求 Req 如何直接接收顶层 JSON 数组请求体 | 使用默认提供的 Response 结构体，如何让 Data 字段只返回数组而无需指定名称的键值对
+  - 关键词：GoFrame, GoFrame框架, 规范路由, 常见问题, HTTP Method, method:all, RESTful接口, API设计
+- [路由注册-规范路由](https://goframe.org/docs/web/router-registering-strict-router.md)（更新：2024-11-11，约 467 tokens）
+  - 摘要：GoFrame框架的规范路由注册方式，适合复杂项目和团队协作。新版本从v2.0开始支持，涵盖API结构化设计、参数风格定义、接口文档自动生成及同步维护等特性。
+  - 核心章节：基本介绍 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 路由注册, 规范路由, API设计, 接口文档, OpenAPIv3, SwaggerUI
+
+### 请求输入
+
+- [请求输入-参数处理](https://goframe.org/docs/web/request-parameters.md)（更新：2026-12-18，约 3,205 tokens）
+  - 摘要：详细介绍 GoFrame 框架中 ghttp.Request 的复杂参数解析规则与常用参数处理特性，包括同名参数与 v2.10.4 结构体切片字段自动绑定、数组与多级 Map 参数、v2.10.5 过滤 GetQueryMap 保留 GET Body 参数值、v2.9.1 起支持默认值的 GetHeader、v2.10.4 导出的规范化…
+  - 核心章节：复杂参数 | 同名参数 | 数组参数 | Map 参数 | GetQueryMap 过滤与 GET Body 参数保留 | Header 参数与常量
+  - 关键词：GoFrame, GoFrame框架, 复杂参数, 请求输入, Query参数, Form参数, 同名参数, 切片绑定
+- [请求输入-对象处理](https://goframe.org/docs/web/request-struct-converting.md)（更新：2026-12-18，约 3,382 tokens）
+  - 摘要：本文详细介绍在 GoFrame 框架中将 HTTP 请求参数绑定到结构体与结构体切片的完整方式，涵盖默认与自定义参数映射规则、规范路由中的 in 参数来源标签（header/cookie/path/query）与冲突检查机制、v2.10.4 新增的 body:"*" 整包 JSON 数组请求体绑定能力与校验约束，以及 Request.Parse、Parse…
+  - 核心章节：对象转换 | 参数映射 | 接收 JSON 数组请求体（body:"*"） | Parse 转换
+  - 关键词：GoFrame, GoFrame框架, 对象转换, 参数映射, struct转换, 自定义映射, in标签, Header参数
+- [请求输入-请求校验](https://goframe.org/docs/web/request-validation.md)（更新：2026-12-18，约 1,431 tokens）
+  - 摘要：本文详细介绍在 GoFrame 框架中通过结构体 v 标签结合 gvalid 模块实现 HTTP 请求输入自动校验的方法，包括 r.Parse 与规范路由底层默认启用 Bail 快速失败模式的行为说明、使用 p 标签显式指定客户端参数名称、通过 gvalid.Error 接口断言和 gerror.Current 精细化处理校验错误，以及使用 curl 测试…
+  - 核心章节：示例1，基本使用 | 示例2，校验错误处理
+  - 关键词：GoFrame, GoFrame框架, 请求校验, gvalid, Struct校验, v标签, p标签, Bail模式
+- [请求输入-JSON/XML](https://goframe.org/docs/web/request-json-xml-parameter.md)（更新：2026-12-18，约 3,157 tokens）
+  - 摘要：详细介绍 GoFrame 框架对客户端 JSON 和 XML 请求体的原生解析、对象转换与数据校验能力，涵盖 v2.10.6 新增的 AutoDecodingBodyDisabled 严格解析配置、非法 JSON/XML 请求体报错机制、规范路由 body:"*" 与普通路由 JSON 数组绑定、开启 StrNumber 精度保护的 r.GetJson()…
+  - 核心章节：示例1，简单示例 | 示例2，对象转换及校验 | 自动解析开关：AutoDecodingBodyDisabled | 非法 JSON/XML 请求体错误处理 | JSON 数组请求体绑定 | 使用 r.GetJson() 直接解析与大整数精度保护 等
+  - 关键词：GoFrame, GoFrame框架, 请求输入, JSON, XML, AutoDecodingBodyDisabled, Content-Type, GetJson
+- [请求输入🔥](https://goframe.org/docs/web/request.md)（更新：2026-12-18，约 2,790 tokens）
+  - 摘要：本文详细介绍在 GoFrame 框架中通过 ghttp.Request 对象处理各类 HTTP 请求输入参数的完整机制，涵盖 Get、GetQuery、GetForm、GetRequest、GetBody 与 GetJson 等常用获取方法，路由、查询字符串、表单、请求体和自定义五类提交方式，泛型变量自动类型转换、参数同名覆盖优先级规则，以及参数名称大小写…
+  - 核心章节：简要说明 | 提交方式 | 参数类型 | 参数优先级 | 大小写敏感 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, ghttp.Request, 请求输入, 参数获取, GetRequest, GetQuery, GetForm
+- [请求输入-默认值绑定](https://goframe.org/docs/web/request-default-value.md)（更新：2026-12-18，约 1,112 tokens）
+  - 摘要：详细介绍 GoFrame 框架中通过 struct tag（d 或 default）为请求输入结构体属性绑定默认值的使用方法与生效规则。结合规范路由示例与场景对照表，清晰说明仅在参数未提交或值为 nil（如 JSON null）时填充默认值，提交空字符串、0、false 或空查询参数时默认值不会生效。
+  - 核心章节：参数对象定义 | 参数对象使用 | 生效规则与注意事项
+  - 关键词：GoFrame, GoFrame框架, 请求输入, 默认值绑定, struct tag, default标签, d标签, 参数对象
+- [请求输入-自定义参数](https://goframe.org/docs/web/request-custom-parameters.md)（更新：2026-12-18，约 1,426 tokens）
+  - 摘要：详细介绍了 GoFrame 框架中 ghttp.Request 的自定义参数设置与获取机制，包括 SetParam、SetParamMap、GetParam 方法的准确签名与返回值类型，以及面向特定参数源的 SetQuery 和 SetForm 方法。通过完整代码示例展示如何在中间件中覆盖客户端参数、批量注入参数及在请求流程中共享变量。
+  - 核心章节：基本介绍 | 方法列表 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, ghttp, Request, 自定义参数, 请求变量, 参数覆盖, 变量共享
+- [请求输入-Context](https://goframe.org/docs/web/request-context.md)（更新：2026-12-18，约 1,825 tokens）
+  - 摘要：详细介绍 GoFrame 框架中 ghttp.Request 的 Context 上下文对象使用方法，包括 Context、GetCtx、SetCtx、GetCtxVar、SetCtxVar，以及用于异步协程防取消的 GetNeverDoneCtx 与内置中间件 ghttp.MiddlewareNeverDoneCtx，和用于在规范路由或业务层反取请求对象…
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 请求上下文, Context对象, 上下文变量, GetCtx, SetCtx, GetCtxVar
+- [请求输入-文件上传](https://goframe.org/docs/web/request-file-uploading.md)（更新：2026-12-18，约 1,800 tokens）
+  - 摘要：本文从服务端请求输入视角详细介绍在 GoFrame 框架中处理多部分表单文件上传的完整方式，涵盖 r.GetUploadFile 与 r.GetUploadFiles 方法、UploadFile 和 UploadFiles 对象的保存目录自动创建、同名覆盖与随机重命名能力、规范路由中使用 *ghttp.UploadFile 与…
+  - 核心章节：常用类型与方法 | 规范路由接收文件（推荐） | Request 对象直接接收文件 | 服务端上传配置
+  - 关键词：GoFrame, GoFrame框架, 文件上传, 请求输入, UploadFile, UploadFiles, GetUploadFile, GetUploadFiles
+
+### 数据返回
+
+- [数据返回-缓冲控制](https://goframe.org/docs/web/response-buffering.md)（更新：2026-12-18，约 913 tokens）
+  - 摘要：详细介绍GoFrame框架中ghttp.Response响应对象的数据返回缓冲控制原理、内部机制与典型应用场景。全面梳理Buffer、BufferString、BufferLength、SetBuffer、ClearBuffer、Flush以及BytesWritten、IsHeaderWrote、IsHijacked和RawWriter等常用缓冲区操作与底…
+  - 核心章节：基本介绍 | 相关方法 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, Response缓冲, 缓冲控制, Buffer, ClearBuffer, SetBuffer, Flush
+- [数据返回-JSON/XML](https://goframe.org/docs/web/response-json-xml.md)（更新：2026-12-18，约 942 tokens）
+  - 摘要：详细介绍GoFrame框架中通过ghttp.Response响应对象实现JSON、JSONP与XML数据格式返回的常用方法与完整示例。涵盖WriteJson、WriteJsonExit、WriteJsonP、WriteJsonPExit、WriteXml和WriteXmlExit六个无返回值方法的准确签名、字符串与字节切片直写行为、序列化异常捕获机制、各自…
+  - 核心章节：相关方法 | JSON | JSONP | XML
+  - 关键词：GoFrame, GoFrame框架, JSON, XML, JSONP, 数据返回, ghttp.Response, WriteJson
+- [数据返回-Redirect](https://goframe.org/docs/web/response-redirect.md)（更新：2026-12-18，约 714 tokens）
+  - 摘要：详细介绍在GoFrame框架中使用ghttp.Response对象提供的RedirectTo和RedirectBack方法实现HTTP页面重定向与上一页跳转。文档清晰说明Location响应头与Referer请求头的工作原理、可选状态码参数默认302临时重定向及自定义301永久重定向的用法，同时解释方法内部自动调用退出函数立即终止当前处理流程的执行机制与缺…
+  - 核心章节：相关方法 | RedirectTo | RedirectBack
+  - 关键词：GoFrame, GoFrame框架, 数据返回, 页面跳转, RedirectTo, RedirectBack, Location Header, 网页重定向
+- [数据返回-Exit控制](https://goframe.org/docs/web/response-exit-exitall-exithook.md)（更新：2026-12-18，约 1,176 tokens）
+  - 摘要：详细介绍GoFrame框架中请求流程退出控制方法Exit、ExitAll、ExitHook及状态判断方法IsExited的底层机制与使用场景。说明这些方法在路由处理函数、全局与分组中间件以及HOOK事件回调中的精确生效范围，结合中间件权限校验与CORS预检请求等实例帮助开发者安全控制请求生命周期。
+  - 核心章节：相关方法 | Exit、ExitAll、ExitHook 与 IsExited | Exit 返回方法 | 在中间件中使用 ExitAll 与 IsExited
+  - 关键词：GoFrame, GoFrame框架, Exit, ExitAll, ExitHook, IsExited, ghttp.Request, 中间件流程控制
+- [数据返回-文件下载](https://goframe.org/docs/web/response-file-downloading.md)（更新：2026-12-18，约 1,146 tokens）
+  - 摘要：详细介绍在GoFrame框架中通过ghttp.Response响应对象实现静态文件在线展示、附件流式下载与内存字节流输出的完整能力。全面覆盖ServeFile、ServeFileDownload和ServeContent三个核心方法，解析内置内存资源管理器与本地磁盘文件的查找优先级、遵循RFC 6266标准的UTF-8中文文件名编码与路径穿越安全清洗、自动…
+  - 核心章节：相关方法 | ServeFile | ServeFileDownload | ServeContent
+  - 关键词：GoFrame, GoFrame框架, 文件下载, ServeFile, ServeFileDownload, ServeContent, gres, Content-Disposition
+- [数据返回](https://goframe.org/docs/web/response.md)（更新：2026-12-18，约 1,729 tokens）
+  - 摘要：详细介绍GoFrame框架中HTTP服务器的数据返回处理机制与核心设计。围绕ghttp.Response响应对象、内存缓冲区输出控制、实时刷新方法Flush以及Write、WriteJson、WriteJsonP、WriteXml、WriteTpl和WriteStatus等常用无返回值与有返回值方法签名展开说明，同时介绍如何通过标准库响应头接口与规范化He…
+  - 核心章节：基本介绍 | Header 操作 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, HTTP Server, ghttp.Response, 数据返回, Buffer机制, Flush, Write方法
+- [数据返回-模板解析](https://goframe.org/docs/web/response-template.md)（更新：2026-12-18，约 1,241 tokens）
+  - 摘要：详细介绍在GoFrame框架中使用ghttp.Response与ghttp.Request对象进行服务器端模板解析与页面渲染输出的完整流程。涵盖WriteTpl和ParseTpl系列渲染方法、请求级自定义模板引擎设置与获取方法、在中间件中预先注入公共模板变量的Assign与Assigns方法、多级模板变量合并优先级规则，以及基于config.yaml默认配…
+  - 核心章节：相关方法 | 内置变量 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 模板解析, ghttp.Response, ghttp.Request, WriteTpl, ParseTpl, Assign
+- [数据返回-Stream返回](https://goframe.org/docs/web/response-stream.md)（更新：2026-12-18，约 1,356 tokens）
+  - 摘要：详细介绍如何在GoFrame框架中基于响应刷新机制实现HTTP流式数据返回与SSE服务器推送事件流。文档提供基础路由写法、规范路由控制器完整示例以及早期版本兼容实现，深入讲解客户端断开连接监听、与内置统一响应处理中间件和Gzip压缩中间件的自动兼容机制、避免误用ExitAll的原因，以及长连接场景下合理配置服务端写入超时与反向代理关闭缓冲等生产实践注意事项。
+  - 核心章节：基础用法（v2.4 及以上版本） | 规范路由中使用 SSE | 兼容写法（v2.4 以下版本） | 示例结果 | 延伸阅读 | 注意事项 等
+  - 关键词：GoFrame, GoFrame框架, HTTP流式数据返回, 流式数据, SSE, Server-Sent Events, Flush, 规范路由
+
+### 服务配置
+
+- [服务配置-配置文件](https://goframe.org/docs/web/server-config-file.md)（更新：2026-12-18，约 1,420 tokens）
+  - 摘要：详细介绍使用配置文件管理GoFrame框架HTTP Server的方法，涵盖server与httpserver双配置节点兼容规则、默认与多实例单例配置加载机制、随机空闲端口行为、请求头/请求体与表单内存上传限制、v2.10.6新增的autoDecodingBodyDisabled请求体自动嗅探解析控制以及Server内置Logger配置示例。
+  - 核心章节：示例 1，默认配置项 | 示例 2，多个配置项 | 示例 3，较完整示例 | 上传与表单内存限制 | 请求体自动嗅探解析控制（v2.10.6 新增） | 日志配置
+  - 关键词：服务配置, 配置文件, GoFrame, GoFrame框架, Server对象, 单例, http server, httpserver
+- [服务配置-配置文件模板](https://goframe.org/docs/web/server-config-file-template.md)（更新：2026-12-18，约 2,022 tokens）
+  - 摘要：提供GoFrame框架v2.10.6完整准确的HTTP Server配置文件模板，涵盖ServerConfig全部可配置参数及真实默认值，包括基本监听与服务发现配置、OpenAPI与SwaggerUI、静态文件与路由重写、Cookie安全属性、Session有效期与存储、服务日志与滚动切分、PProf、平滑重启以及v2.10.6新增的autoDecodin…
+  - 关键词：GoFrame, GoFrame框架, 服务配置, 配置文件模板, ServerConfig, HTTP Server, httpserver, TLS/HTTPS
+- [服务配置-配置方法](https://goframe.org/docs/web/server-config-funcs.md)（更新：2026-12-18，约 1,195 tokens）
+  - 摘要：详细介绍在GoFrame框架中通过代码方法配置HTTP Server的方式，涵盖ServerConfig对象、SetConfig、SetConfigWithMap与ConfigFromMap的差异（包括可读大小字符串自动转换）、无单独Set*方法的配置字段清单（如v2.10.6新增的AutoDecodingBodyDisabled及Cookie安全选项），…
+  - 核心章节：配置对象 | 配置方法
+  - 关键词：GoFrame, GoFrame框架, 服务配置, SetConfig, SetConfigWithMap, ConfigFromMap, ServerConfig, AutoDecodingBodyDisabled
+- [服务配置](https://goframe.org/docs/web/server-config.md)（更新：2024-11-08，约 276 tokens）
+  - 摘要：GoFrame框架的WebServer配置管理非常方便，支持通过配置文件配置、多种配置文件格式、多种配置方式以及多种配置方法，实现灵活、高效的服务配置管理，为开发者提供简便的操作体验。
+  - 核心章节：目录导航
+  - 关键词：GoFrame, GoFrame框架, WebServer, 服务配置, 配置管理, 配置文件, 配置方式, 配置格式
+
+### Session
+
+- [Session-File](https://goframe.org/docs/web/session-file.md)（更新：2026-12-18，约 1,228 tokens）
+  - 摘要：详细介绍在GoFrame框架中使用StorageFile实现Session文件持久化存储的原理与配置方法。解析请求级懒加载、8字节毫秒时间戳TTL校验、脏写回与Unix原子快照落盘、每10秒异步批量刷新TTL及每小时自动清理过期文件的机制，说明默认目录、NewStorageFile及AES加密开关，并提供完整可运行示例。
+  - 核心章节：文件存储（StorageFile） | 使用示例
+  - 关键词：GoFrame, GoFrame框架, Session, 文件存储, ghttp.Server, StorageFile, NewStorageFile, DefaultStorageFilePath
+- [Session-Memory](https://goframe.org/docs/web/session-memory.md)（更新：2026-12-18，约 449 tokens）
+  - 摘要：详细介绍在GoFrame框架中使用StorageMemory实现基于内存的Session存储。说明StorageMemory底层依托gcache内存缓存组件实现自动过期与续期，单节点访问性能极高但不支持持久化、应用重启即丢失，并提供包含设置、读取与清理Session的完整可运行示例。
+  - 核心章节：内存存储（StorageMemory） | 使用示例
+  - 关键词：GoFrame, GoFrame框架, Session存储, 内存存储, Session数据, StorageMemory, NewStorageMemory, gsession
+- [Session-Redis-KeyValue](https://goframe.org/docs/web/session-redis-key-value.md)（更新：2026-12-18，约 1,120 tokens）
+  - 摘要：详细介绍在GoFrame框架中使用StorageRedis实现基于Redis Key-Value的分布式Session存储。解析请求级拉取、dirty写回SETEX、只读请求通过后台定时器每10秒批量异步EXPIRE续期的完整机制，说明可选键前缀prefix参数，并提供包含Redis驱动导入与config.yaml配置的完整可运行示例。
+  - 核心章节：StorageRedis（Key-Value 存储） | 配置准备 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, Redis, Session, KeyValue, 多节点部署, StorageRedis, DefaultStorageRedisLoopInterval
+- [Session-Redis-HashTable](https://goframe.org/docs/web/session-redis-hash-table.md)（更新：2026-12-18，约 1,083 tokens）
+  - 摘要：详细介绍在GoFrame框架中使用StorageRedisHashTable实现基于Redis HashTable的Session分布式存储。说明其与StorageRedis的区别、单字段直连Redis读写机制、只读请求GetSession自动调用EXPIRE刷新TTL的特性、可选键前缀prefix配置以及Get方法返回字符串的注意事项，并提供包含Redi…
+  - 核心章节：StorageRedisHashTable | 配置准备 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, StorageRedisHashTable, StorageRedis, Session, Redis存储, HashTable, Session管理
+- [Session-Storage接口开发](https://goframe.org/docs/web/session-storage.md)（更新：2026-12-18，约 1,797 tokens）
+  - 摘要：详细介绍在GoFrame框架中基于gsession.Storage接口开发自定义Session存储的完整方法。提供与v2.10.6源码一致的Storage接口精确签名（含Data与3参数GetSession）、StorageBase基类匿名嵌入与ErrorDisabled默认回退机制说明，并给出可直接编译运行的自定义Storage实现示例。
+  - 核心章节：Storage 接口定义 | StorageBase 基类与 ErrorDisabled 机制 | 自定义 Storage 示例 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, gsession, Session-Storage, Storage接口, StorageBase, ErrorDisabled, 自定义存储
+- [Session](https://goframe.org/docs/web/session.md)（更新：2026-12-18，约 2,025 tokens）
+  - 摘要：全面介绍GoFrame框架中基于gsession组件的Session管理功能，涵盖核心对象（Manager、Session、Storage）、四种内置存储实现对比、ghttp.Server常用Session配置项汇总、懒初始化与注销销毁机制、登录后通过RegenerateId防范会话固定攻击及Redis驱动导入提示。
+  - 核心章节：基本介绍 | gsession 模块 | 存储实现方式 | ghttp.Server 常用 Session 配置项 | Session 的初始化 | Session ID 重新生成（防范会话固定攻击） 等
+  - 关键词：GoFrame, GoFrame框架, Session管理, gsession, HTTP服务, SessionId, gfsessionid, 并发安全
+- [Session-RegenerateId](https://goframe.org/docs/web/session-regenerate-id.md)（更新：2026-12-18，约 1,634 tokens）
+  - 摘要：详细介绍GoFrame框架中通过RegenerateId和MustRegenerateId重新生成Session ID防止会话固定攻击的原理与用法。清晰区分默认Cookie模式（通过Set-Cookie响应头自动下发）与纯Header无Cookie模式（需手动下发newId），并提供完整的登录、鉴权、注销示例代码与安全建议。
+  - 核心章节：会话固定攻击简介 | 防范会话固定攻击 | RegenerateId 与 MustRegenerateId
+  - 关键词：GoFrame, GoFrame框架, Session管理, gsession, RegenerateId, MustRegenerateId, 会话固定攻击, 会话安全
+
+### HTTPClient
+
+- [HTTPClient-基本使用](https://goframe.org/docs/web/http-client-example.md)（更新：2026-12-18，约 1,647 tokens）
+  - 摘要：详细介绍GoFrame框架中gclient HTTP客户端的基本使用方法，涵盖GET、POST、DELETE请求及文件下载，支持表单参数、map/struct与JSON数据自动识别提交。同时补充说明PostForm与规范路由DoRequestObj方法、*Bytes/*Content/*Var快捷方法，以及自v2.9.0起使用服务名URL时需显式开启服务发…
+  - 核心章节：基本使用 | *Bytes 及 *Content 方法 | *Var 方法
+  - 关键词：HTTP, GoFrame, GoFrame框架, HTTPClient, gclient, HTTP客户端, GET请求, POST请求
+- [HTTPClient-文件上传](https://goframe.org/docs/web/http-client-file-uploading.md)（更新：2026-12-18，约 1,990 tokens）
+  - 摘要：详细介绍GoFrame框架中HTTP客户端与服务端的文件上传实现方案，涵盖单文件上传、多文件批量上传以及@file:参数语法。同时讲解了通过UploadFile.Filename自定义保存文件名、ClientMaxBodySize大小限制，以及规范路由通过*ghttp.UploadFile与ghttp.UploadFiles自动识别OpenAPI文件类型的…
+  - 核心章节：服务端 | 客户端 | 自定义文件名称 | 规范路由接收上传文件
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, gclient, HTTP客户端, 文件上传, 单文件上传, 多文件上传
+- [HTTPClient-自定义Cookie](https://goframe.org/docs/web/http-client-cookie.md)（更新：2026-12-18，约 971 tokens）
+  - 摘要：详细介绍GoFrame框架中gclient HTTP客户端自定义和管理Cookie的方法，包括原地设置SetCookie/SetCookieMap、链式克隆设置Cookie，以及自动保存与回传服务端Cookie的浏览器模式SetBrowserMode。通过完整的服务端和客户端示例演示如何正确发送、接收Cookie并及时关闭响应对象。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：HTTPClient, gclient, 自定义Cookie, GoFrame, GoFrame框架, SetCookie, SetCookieMap, Cookie
+- [HTTPClient-自定义Header](https://goframe.org/docs/web/http-client-header.md)（更新：2026-12-18，约 900 tokens）
+  - 摘要：详细介绍GoFrame框架中gclient HTTP客户端自定义HTTP请求Header的方法，涵盖原地设置的SetHeader、SetHeaderMap、SetHeaderRaw和快捷设置User-Agent的SetAgent，以及链式调用方法Header与HeaderRaw。通过完整的服务端和客户端代码示例，展示如何传递自定义Header并正确关闭响应。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：HTTPClient, gclient, 自定义Header, GoFrame, GoFrame框架, SetHeader, SetHeaderMap, SetHeaderRaw
+- [HTTPClient-自定义ContentType](https://goframe.org/docs/web/http-client-content-type.md)（更新：2026-12-18，约 1,068 tokens）
+  - 摘要：详细介绍在GoFrame框架HTTPClient（gclient）中使用SetContentType、ContentType、ContentJson与ContentXml配置请求Content-Type的方法，以及基于mime.ParseMediaType的自动参数编码规则：支持application/json与application/xml（含chars…
+  - 核心章节：方法列表与编码规则 | 示例1，提交 JSON 请求 | 示例2，提交 XML 请求 | 示例3，自定义 ContentType
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, gclient, ContentType, SetContentType, ContentJson, ContentXml
+- [HTTPClient-自定义Transport](https://goframe.org/docs/web/http-client-transport.md)（更新：2026-12-18，约 1,670 tokens）
+  - 摘要：详细介绍在GoFrame框架中自定义HTTPClient（gclient）底层Transport的完整用法。解析默认Transport配置与长连接池复用必须将DisableKeepAlives设为false的关键要点，涵盖SetTransport、v2.10.3新增的Transport细粒度超时配置方法、SetTLSKeyCrt/SetTLSConfig/…
+  - 核心章节：基本介绍与默认 Transport 配置 | 核心配套配置方法 | 设置客户端连接池与开启长连接复用 | 配置 Transport 阶段细粒度超时（v2.10.3） | 配置 TLS 证书校验与双向认证（mTLS） | 使用 Unix Socket
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, gclient, Transport, SetTransport, DisableKeepAlives, 客户端连接池
+- [HTTPClient-请求信息打印](https://goframe.org/docs/web/http-client-raw-request-response.md)（更新：2026-12-18，约 448 tokens）
+  - 摘要：详细介绍GoFrame框架中gclient HTTP客户端获取和打印原始HTTP请求与响应信息的方法，包括Raw、RawDump、RawRequest和RawResponse，便于开发与接口调试。示例展示如何发送POST请求、及时关闭Response对象，以及当前版本默认User-Agent格式的完整终端输出。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, gclient, HTTP客户端, 请求信息打印, 原始请求, 原始响应
+- [HTTPClient-代理Proxy设置](https://goframe.org/docs/web/http-client-proxy.md)（更新：2026-12-18，约 902 tokens）
+  - 摘要：详细介绍在GoFrame框架HTTPClient（gclient）中配置HTTP与SOCKS5代理服务器地址的方法。涵盖SetProxy配置方法与Proxy链式调用、支持鉴权的代理URL格式、默认环境变量代理继承机制，重点提示SOCKS5代理下必须先调用SetTimeout再调用SetProxy（或先Timeout后Proxy）的顺序要求，并提供完整的错误…
+  - 核心章节：代理 Proxy 设置 | 普通调用示例 | SOCKS5 代理示例 | 链式调用示例
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, gclient, HTTP客户端, 代理设置, SetProxy, Proxy方法
+- [HTTPClient-拦截器/中间件](https://goframe.org/docs/web/http-client-middleware.md)（更新：2026-12-18，约 1,490 tokens）
+  - 摘要：详细介绍GoFrame框架中HTTPClient（gclient）拦截器与中间件机制，包括HandlerFunc签名、Use注册与Next链式执行模型、前置中间件修改请求体与后置中间件配合SetBodyContent改写响应体的标准写法，并通过完整的服务端与客户端签名注入可编译示例演示如何安全实现接口参数签名校验。
+  - 核心章节：基本介绍 | 中间件类型 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, gclient, 拦截器, 中间件, HandlerFunc, Use
+- [HTTPClient-常见问题](https://goframe.org/docs/web/http-client-faq.md)（更新：2024-11-11，约 366 tokens）
+  - 摘要：解释如何有效使用GoFrame框架中的gclient.Client对象，以提高效率和降低资源使用。包含gclient.Client对象复用的建议以及如何处理非法字符问题，通过示例演示设置正确的ContentType。
+  - 核心章节：是否需要保存复用创建的 gclient.Client 对象 | invalid semicolon separator in query
+  - 关键词：HTTPClient, GoFrame, GoFrame框架, gclient.Client, 连接池, 高效, 资源使用, 短连接请求
+- [HTTPClient](https://goframe.org/docs/web/http-client.md)（更新：2026-12-18，约 4,352 tokens）
+  - 摘要：详细介绍GoFrame框架内置的高性能HTTP客户端gclient组件，涵盖g.Client、gclient.New、NewWithTimeout与NewWithHttpClient构造方法、默认30秒超时与Transport连接池配置、常用Set*配置与链式调用方法、结构化请求DoRequestObj、Response返回对象操作与资源关闭规范，以及v2…
+  - 核心章节：基本介绍 | 常用配置方法 | 链式操作 | 结构化请求 | 返回对象 | 重要说明 等
+  - 关键词：GoFrame, GoFrame框架, HTTP客户端, gclient, HTTP请求, 链式操作, HTTP方法, 自定义请求
+- [HTTPClient-监控指标](https://goframe.org/docs/web/http-client-metrics.md)（更新：2026-12-18，约 1,124 tokens）
+  - 摘要：详细介绍GoFrame框架HTTPClient（gclient）内置监控指标体系，包括默认关闭策略与全局gmetric启用条件、7项核心指标的准确名称与指标类型（含http.client.connection_duration下划线命名及UpDownCounter类型）、Histogram默认分桶配置，以及各指标绑定的Label属性集合与http.resp…
+  - 核心章节：指标列表 | 属性列表 | 各指标绑定的 Label 集合
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, gclient, HTTP客户端, 监控指标, gmetric, OpenTelemetry
+- [HTTPClient-超时与重试](https://goframe.org/docs/web/http-client-timeout-retry.md)（更新：2026-12-18，约 2,294 tokens）
+  - 摘要：全面介绍GoFrame框架中HTTPClient（gclient）客户端的超时控制与请求失败重试配置机制。详细说明客户端整体超时默认值（30秒）、NewWithTimeout构造方法、SetTimeout与链式Timeout调用以及context.WithTimeout的协作规则，强调配置SOCKS5代理时必须先设置超时的顺序要求；深入讲解v2.10.3新…
+  - 核心章节：基本介绍 | 整体请求超时控制 | Transport 阶段细粒度超时（v2.10.3 新增） | 请求失败重试
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, gclient, 超时控制, 请求重试, NewWithTimeout, SetTimeout
+- [HTTPClient-服务发现与负载均衡](https://goframe.org/docs/web/http-client-discovery.md)（更新：2026-12-18，约 2,310 tokens）
+  - 摘要：详细介绍GoFrame框架中HTTPClient（gclient）的服务发现与客户端负载均衡配置方法。重点说明自v2.9.0起的重要行为变更：即使全局调用了gsvc.SetRegistry，gclient默认也不再自动启用服务发现，必须显式调用SetDiscovery或链式Discovery开启。同时介绍使用Discovery(nil)针对单次请求关闭服务…
+  - 核心章节：基本介绍 | 重要行为变更（v2.9.0 起） | 核心配置方法 | 开启服务发现 | 单次请求临时关闭服务发现：Discovery(nil) | 客户端负载均衡策略 等
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, gclient, 服务发现, 负载均衡, SetDiscovery, Discovery
+- [HTTPClient-客户端SDK](https://goframe.org/docs/web/http-client-sdk.md)（更新：2026-12-18，约 3,895 tokens）
+  - 摘要：详细介绍GoFrame框架中contrib/sdk/httpclient/v2客户端SDK组件的完整用法。涵盖配合gf gen ctrl自动生成强类型HTTP客户端SDK的完整流程与配置项，详解httpclient.Config各项配置、Handler接口与内置DefaultHandler响应解析及错误码转换机制、自定义响应解析器编写、注入自定义gclie…
+  - 核心章节：基本介绍 | 配合 gf gen ctrl 生成强类型 SDK | 独立使用 httpclient.Client | httpclient.Config 配置详解 | Handler 响应处理机制与自定义扩展 | 注入自定义 *gclient.Client 等
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, 客户端SDK, httpclient, contrib/sdk/httpclient, gf gen ctrl, sdkPath
+
+### 分页管理
+
+- [分页管理-动态分页](https://goframe.org/docs/web/paging-dynamic.md)（更新：2026-12-18，约 409 tokens）
+  - 摘要：详细介绍如何在GoFrame框架中使用util/gpage组件实现动态分页功能，通过GET请求的QueryString查询字符串传递分页参数，默认参数名称为page，并结合完整可编译代码示例演示四种预定义分页样式的集成与页面渲染流程。同时明确提示自v2.10.0起gpage与Request.GetPage已被标记为废弃并计划在v3.0版本移除，推荐新项目改…
+  - 关键词：动态分页, GoFrame, GoFrame框架, 分页管理, gpage, util/gpage, Request.GetPage, GET参数
+- [分页管理-静态分页](https://goframe.org/docs/web/paging-static.md)（更新：2026-12-18，约 742 tokens）
+  - 摘要：介绍在GoFrame框架中实现静态分页管理的方法。静态分页通过路由传参的方式传递页码，与Server路由定义具有较高的耦合性，本文通过完整示例说明如何结合模糊匹配路由、命名匹配路由以及字段匹配路由实现分页功能，并提示自v2.10.0起gpage与Request.GetPage已标记为废弃并计划在v3.0移除。
+  - 核心章节：示例1，使用模糊匹配路由 | 示例2，使用字段匹配路由
+  - 关键词：GoFrame, GoFrame框架, 静态分页, 分页管理, gpage, util/gpage, Request.GetPage, 路由传参
+- [分页管理-Ajax分页](https://goframe.org/docs/web/paging-ajax.md)（更新：2026-12-18，约 589 tokens）
+  - 摘要：详细介绍在GoFrame框架中使用util/gpage组件实现Ajax异步分页的技术细节。区别于传统整页刷新分页方式，Ajax分页通过设置AjaxActionName属性调用前端JavaScript分页处理函数，结合浏览器原生fetch接口异步获取并局部渲染目标分页内容，带来更流畅的交互体验。同时明确提示自v2.10.0起gpage与Request.Get…
+  - 关键词：Ajax分页, 分页管理, JavaScript分页, fetch, GoFrame, GoFrame框架, gpage, util/gpage
+- [分页管理-URL模板](https://goframe.org/docs/web/paging-template.md)（更新：2026-12-18，约 418 tokens）
+  - 摘要：详细介绍如何在GoFrame框架中使用util/gpage组件的自定义URL模板功能，通过配置分页对象的UrlTemplate属性并利用内置页码占位变量自动替换为实际页码，从而灵活生成符合业务路由规则的分页链接并完成模板页面渲染。同时明确提示自v2.10.0起gpage与Request.GetPage已标记为废弃并计划在v3.0版本移除，推荐新项目改用OR…
+  - 关键词：GoFrame, GoFrame框架, gpage, util/gpage, 分页管理, URL模板, UrlTemplate, 自定义URL
+- [分页管理-自定义分页](https://goframe.org/docs/web/paging-customization.md)（更新：2026-12-18，约 791 tokens）
+  - 摘要：详细介绍如何在GoFrame框架中基于util/gpage组件实现自定义分页样式与分页标签名称。由于gpage.Page分页对象的所有属性与方法均为公开设计，开发者既可以通过字符串或正则替换方式重写预定义分页输出标签，也可以直接组合公开方法实现个性化分页栏展示。同时明确提示自v2.10.0起gpage与Request.GetPage已标记为废弃并计划在v3…
+  - 核心章节：自定义标签替换 | 定义分页标签名称
+  - 关键词：自定义分页, 分页管理, GoFrame, GoFrame框架, gpage, util/gpage, Request.GetPage, 标签替换
+- [分页管理](https://goframe.org/docs/web/paging.md)（更新：2026-12-18，约 1,359 tokens）
+  - 摘要：详细介绍GoFrame框架中的分页管理功能，主要通过util/gpage模块与ghttp.Request.GetPage方法实现，支持动态分页、静态分页、Ajax分页、自定义URL模板以及灵活的分页样式定制，适用于传统服务端页面渲染与MVC开发场景。同时明确提示自v2.10.0起gpage组件与Request.GetPage方法已标记为Deprecated…
+  - 核心章节：基本介绍 | 创建分页对象 | 预定义分页样式 | 使用 Ajax 分页功能 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 分页管理, gpage, gpage模块, util/gpage, Request.GetPage, 动态分页
+
+### 高级特性
+
+- [静态文件服务](https://goframe.org/docs/web/senior-static-server.md)（更新：2026-12-18，约 2,286 tokens）
+  - 摘要：详细介绍在GoFrame框架中配置与使用HTTP Server静态文件服务的完整能力，涵盖SetServerRoot、AddSearchPath、AddStaticPath、SetIndexFiles与GetIndexFiles、SetIndexFolder、URI重写等配置方法，完整说明请求处理与文件检索优先级、v2.10.6新增的os.OpenRoot…
+  - 核心章节：静态文件服务配置 | 请求与文件检索优先级 | 安全特性（v2.10.6+） | 示例 1：基本使用 | 示例 2：静态目录映射 | 示例 3：静态目录映射，优先级控制 等
+  - 关键词：GoFrame, GoFrame框架, ghttp, 静态文件服务, SetServerRoot, AddSearchPath, AddStaticPath, GetIndexFiles
+- [服务日志管理](https://goframe.org/docs/web/senior-logging.md)（更新：2026-12-18，约 2,051 tokens）
+  - 摘要：全面介绍GoFrame框架HTTP Server的服务日志管理，涵盖ServerConfig全部日志配置属性（含LogLevel与各属性默认值及配置方法差异）、SetLogPath自动开启访问与错误日志的行为说明、YAML配置文件管理、访问日志与v2.10.6错误日志格式（统一秒级耗时与业务错误码三元组）、自定义日志处理以及Server日志与glog业务日…
+  - 核心章节：日志配置 | 日志格式 | 自定义日志处理 | Server 日志与业务日志
+  - 关键词：GoFrame, GoFrame框架, ghttp, Server日志管理, access log, error log, LogPath, LogLevel
+- [HTTPS & TLS](https://goframe.org/docs/web/senior-https.md)（更新：2026-12-18，约 2,842 tokens）
+  - 摘要：全面介绍如何在GoFrame框架中构建与配置安全可靠的HTTPS及TLS服务。详细说明EnableHTTPS、SetTLSConfig、SetHTTPSAddr、SetHTTPSPort与GetListenedHTTPSPort等核心方法签名与YAML配置文件选项，涵盖使用openssl生成本地测试自签名证书、单个Server实例同时监听HTTP与HTTP…
+  - 核心章节：核心方法与配置 | HTTPS 基础服务 | 同 Server 同时支持 HTTPS 与 HTTP | 进阶用法 | 使用 Let's Encrypt 免费证书
+  - 关键词：GoFrame, GoFrame框架, HTTPS, TLS, EnableHTTPS, SetTLSConfig, SetHTTPSAddr, SetHTTPSPort
+- [平滑重启特性](https://goframe.org/docs/web/senior-hot-reload.md)（更新：2026-12-18，约 2,950 tokens）
+  - 摘要：全面介绍GoFrame v2框架中WebServer的平滑重启与优雅关闭核心特性。详细说明graceful、gracefulTimeout与gracefulShutdownTimeout配置项及对应设置方法，准确梳理包级函数RestartAllServer、ShutdownAllServer以及Server实例的EnableAdmin与Shutdown方法…
+  - 核心章节：基本介绍 | 特性开启与超时配置 | 注意事项 | 管理方法 | 使用示例 | 命令行信号管理 等
+  - 关键词：GoFrame, GoFrame框架, 平滑重启, 热重启, Graceful, SetGraceful, SetGracefulTimeout, SetGracefulShutdownTimeout
+- [CORS跨域处理](https://goframe.org/docs/web/senior-cors.md)（更新：2026-12-18，约 2,213 tokens）
+  - 摘要：详细介绍如何在GoFrame框架中处理CORS跨域请求，涵盖内置ghttp.MiddlewareCORS中间件的开箱即用方式、Response提供的CORS与DefaultCORSOptions核心方法、未携带Origin请求头时自动回退解析Referer协议与域名的行为、基于AllowDomain限制受信任来源域名、OPTIONS预检请求自动处理机制，以…
+  - 核心章节：基本介绍 | CORS 对象 | CORS 配置 | OPTIONS 预检请求 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, CORS, 跨域请求, MiddlewareCORS, CORSOptions, CORSDefault, DefaultCORSOptions
+- [CSRF防御设置](https://goframe.org/docs/web/senior-csrf.md)（更新：2026-12-18，约 1,203 tokens）
+  - 摘要：详细介绍如何在GoFrame v2框架中集成社区CSRF防御中间件github.com/gogf/csrf/v2以保护Web应用安全。涵盖v2依赖包安装与导入、csrf.Config配置项与默认值说明、安全方法与状态变更请求的Token校验机制、前端从Cookie读取并在Header或表单中携带Token的对接步骤，以及默认配置与自定义Cookie/Sam…
+  - 核心章节：基本介绍 | 如何防御 | 使用方式 | 代码示例 | 验证效果
+  - 关键词：GoFrame, GoFrame框架, CSRF防御, 跨站请求伪造, CSRF攻击, XSRF, github.com/gogf/csrf/v2, Token校验
+- [HOOK事件回调](https://goframe.org/docs/web/senior-hook.md)（更新：2026-12-18，约 3,525 tokens）
+  - 摘要：详细介绍GoFrame v2框架中ghttp.Server、Domain及RouterGroup提供的HOOK事件回调机制，涵盖HookName强类型参数与完整注册方法签名、请求生命周期四大钩子事件、路由匹配优先级与ExitHook及ExitAll流程控制、接口鉴权与静态文件请求判断技巧、与Middleware中间件在作用域及执行模型上的核心区别，并提供多…
+  - 核心章节：基本介绍 | 回调优先级 | ExitHook 方法 | 接口鉴权控制 | 中间件与事件回调 | 静态文件事件 等
+  - 关键词：GoFrame, GoFrame框架, HOOK事件, 事件回调, HookName, BindHookHandler, BindHookHandlerByMap, RouterGroup.Hook
+- [WebSocket服务](https://goframe.org/docs/web/senior-websocket.md)（更新：2026-12-18，约 2,607 tokens）
+  - 摘要：详细介绍在GoFrame框架中配合github.com/gorilla/websocket开发WebSocket服务的完整实践指南，涵盖已废弃内置接口（r.WebSocket与gclient.NewWebSocket）的迁移提示、前端HTML5客户端页面实现、HTTP与HTTPS（WSS）服务端协议升级及消息收发示例、生产环境CheckOrigin来源白名…
+  - 核心章节：HTML5 客户端 | WebSocket 服务端 | HTTPS 的 WebSocket（WSS） | 示例结果展示 | WebSocket 安全校验 | WebSocket Client 客户端
+  - 关键词：WebSocket, GoFrame, GoFrame框架, WebSocket服务, ghttp, gorilla/websocket, Upgrader, Upgrade
+- [自定义状态码处理](https://goframe.org/docs/web/senior-status-handler.md)（更新：2026-12-18，约 1,338 tokens）
+  - 摘要：详细介绍在GoFrame框架HTTP服务器中实现自定义状态码处理的完整方法与注意事项，包括全局Server与指定域名Domain级别的BindStatusHandler和BindStatusHandlerByMap注册方式、针对404/403/500等非200响应的自定义页面内容输出与r.Response.RedirectTo重定向示例，以及在全局启用gh…
+  - 核心章节：基本使用 | 批量设置 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, ghttp, 自定义状态码处理, BindStatusHandler, BindStatusHandlerByMap, Domain, 404
+- [PProf服务性能分析](https://goframe.org/docs/web/senior-pprof.md)（更新：2026-12-18，约 1,904 tokens）
+  - 摘要：全面介绍在GoFrame框架Web服务中启用与使用PProf性能分析工具的完整指南。详细涵盖Server.EnablePProf默认开启、Domain.EnablePProf按内部域名开启、YAML配置文件pprofEnabled与pprofPattern灵活开关、独立StartPProfServer(address, pattern...)的正确函数签名…
+  - 核心章节：基本介绍 | PProf 启用方式 | PProf 常用指标 | PProf 页面 | 性能采集分析🔥
+  - 关键词：GoFrame, GoFrame框架, PProf, 性能分析, EnablePProf, Domain.EnablePProf, StartPProfServer, pprofEnabled
+- [SameSite设置](https://goframe.org/docs/web/senior-same-site.md)（更新：2026-12-18，约 1,400 tokens）
+  - 摘要：详细介绍在GoFrame框架HTTP服务器中配置Cookie SameSite跨站安全属性的三种完整方式，涵盖全局ServerConfig配置项（cookieSameSite、cookieSecure、cookieHttpOnly，自动作用于普通业务Cookie与框架默认Session Cookie）、单次写入使用r.Cookie.SetCookie配合g…
+  - 核心章节：SameSite 介绍 | 设置方式 | 相关文档
+  - 关键词：SameSite设置, GoFrame, GoFrame框架, ghttp, Cookie, CookieOptions, ServerConfig, cookieSameSite
+- [HTTPServer-监控指标](https://goframe.org/docs/web/senior-server-metrics.md)（更新：2026-12-18，约 1,154 tokens）
+  - 摘要：详细介绍GoFrame框架HTTP Server内置监控指标功能的全局启用条件、六项核心请求指标（包含UpDownCounter类型活跃请求数与Histogram默认毫秒分桶配置）、八项指标属性Label及其真实数据类型（例如整型error.code与未匹配动态路由时http.route回退规则），并完整说明不同指标绑定的属性子集差异与高基数防护设计，帮助…
+  - 核心章节：指标列表 | 属性列表 | 各指标绑定的属性范围
+  - 关键词：GoFrame, GoFrame框架, HTTP Server, ghttp, gmetric, 监控指标, UpDownCounter, Histogram
+- [BasicAuth基础认证](https://goframe.org/docs/web/senior-basic-auth.md)（更新：2026-12-18，约 1,711 tokens）
+  - 摘要：详细介绍GoFrame框架中ghttp.Request内置的服务端HTTP Basic Auth基础认证方法BasicAuth(user, pass, tips...)。系统说明Authorization请求头解析校验流程、默认realm提示文案与401和403响应状态码返回规则，完整展示在分组路由中间件、HookBeforeServe事件钩子（保护Ope…
+  - 核心章节：基本介绍 | 认证流程与状态码规则 | 使用示例 | 客户端调用与测试 | 安全注意事项与多账号扩展
+  - 关键词：GoFrame, GoFrame框架, ghttp, BasicAuth, HTTP基础认证, Authorization, WWW-Authenticate, 401 Unauthorized
+- [Server插件开发](https://goframe.org/docs/web/senior-plugin.md)（更新：2026-12-18，约 2,023 tokens）
+  - 摘要：深入讲解GoFrame框架net/ghttp包原生的HTTP Server服务端插件扩展机制。详细介绍ghttp.Plugin接口定义（Name、Author、Version、Description、Install、Remove）与Server.Plugin插件注册方法，完整剖析Install在Server.Start启动阶段（分组路由最终生效前支持动态注…
+  - 核心章节：基本介绍 | 接口定义与注册方法 | 生命周期与执行时机 | 完整示例：健康检查与请求统计插件 | 插件（Plugin）与中间件（Middleware）选型建议
+  - 关键词：GoFrame, GoFrame框架, ghttp, Server插件, Plugin, ghttp.Plugin, Server.Plugin, Install

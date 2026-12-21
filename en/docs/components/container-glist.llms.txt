@@ -1,0 +1,28 @@
+# GoFrame — List
+
+> Overview of GoFrame's container/glist concurrency-safe doubly linked list package, covering both traditional List/Element and the v2.10+ native generic TList[T]/TElement[T]. Highlights the generic constructor names glist.NewT and glist.NewTFrom and links to…
+
+## Section Metadata
+
+- Section Path: Documentation / Components Category / Container / List
+- Section Page: https://goframe.org/en/docs/components/container-glist
+- Section Overview (Markdown): https://goframe.org/en/docs/components/container-glist.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 3 docs (~4,931 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Container](https://goframe.org/en/docs/components/container.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [List - Usage](https://goframe.org/en/docs/components/container-glist-example.md) (updated: 2026-12-18, ~2,111 tokens)
+  - Summary: Complete runnable examples for GoFrame's container/glist doubly linked list package, covering both v2.10+ generic TList[T] (constructed via NewT and NewTFrom) and traditional List…
+  - Sections: Generic List (Recommended) | Traditional List Type | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, Linked List, Doubly Linked List, glist, TList, TElement, NewT
+- [List - Performance](https://goframe.org/en/docs/components/container-glist-benchmark.md) (updated: 2025-02-27, ~136 tokens)
+  - Summary: Under the GoFrame framework, the performance test results of the linked list (container/glist). A series of benchmark tests, including PushBack, PushFront, Len, PopFront, and…
+  - Keywords: GoFrame, GoFrame Framework, Linked List Performance Test, Go Language, Performance Benchmark, PushBack, PushFront, Len
+- [List - Methods](https://goframe.org/en/docs/components/container-glist-funcs.md) (updated: 2026-12-18, ~2,684 tokens)
+  - Summary: Complete API reference for GoFrame's container/glist package covering both the traditional List/Element and v2.10+ generic TList[T]/TElement[T]. Highlights the generic constructor…
+  - Sections: Type Definitions and Constructors | Push / Insertion Methods (Push*) | Pop Methods (Pop*) | Read, Peek, and Length Methods | Relative Insertion and Movement Methods | Removal and Clearing Methods ...
+  - Keywords: GoFrame, GoFrame Framework, glist, Linked List, Doubly Linked List, Method Reference, TList, TElement

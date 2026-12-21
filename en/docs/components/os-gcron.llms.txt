@@ -1,0 +1,33 @@
+# GoFrame — Cron Job
+
+> Overview and core API reference for the gcron cron job module in the GoFrame framework, supporting Linux crontab-style 6-field and 5-field expressions with second-level scheduling. Covers creation, singleton, one-time, limited-times, and delayed registration,…
+
+## Section Metadata
+
+- Section Path: Documentation / Components Category / System / Cron Job
+- Section Page: https://goframe.org/en/docs/components/os-gcron
+- Section Overview (Markdown): https://goframe.org/en/docs/components/os-gcron.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 4 docs (~6,564 tokens, last updated: 2026-12-18)
+- Parent Section Index: [System](https://goframe.org/en/docs/components/os.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Cron Job - Expressions](https://goframe.org/en/docs/components/os-gcron-pattern.md) (updated: 2026-12-18, ~1,384 tokens)
+  - Summary: Detailed guide to cron expression syntax and best practices in the GoFrame gcron module, covering 6-field second-level patterns, the # ignore-seconds mode for 5-field Linux…
+  - Sections: Introduction | Special Characters | Predefined Formats | Intervals | Expression Examples | Notes 🔥
+  - Keywords: GoFrame, GoFrame Framework, Scheduled Tasks, gcron, cron Expressions, Linux Crontab, Time Scheduling, Special Characters
+- [Cron Job - Usage](https://goframe.org/en/docs/components/os-gcron-example.md) (updated: 2026-12-18, ~3,947 tokens)
+  - Summary: Comprehensive usage examples for the GoFrame gcron cron job component, covering job registration, singleton, one-time, limited-times, and DelayAdd delayed jobs, inspecting Entries…
+  - Sections: Basic Usage | AddSingleton Add Singleton Cron Job | AddOnce Add One-Time Cron Job | AddTimes Add Specified-Times Cron Job | DelayAdd* Add Delayed Cron Jobs | Entries Get Registered Cron Job List ...
+  - Keywords: cron jobs, GoFrame, GoFrame framework, gcron, singleton cron job, one-time cron job, specified times job, delayed registration
+- [Cron Job - Logging](https://goframe.org/en/docs/components/os-gcron-logging.md) (updated: 2026-12-18, ~940 tokens)
+  - Summary: Detailed guide to logging management in the GoFrame gcron component, explaining the default nil logger behavior, automatic fallback to glog.DefaultLogger on task panics, and how…
+  - Sections: Introduction | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, gcron, Log Management, Scheduled Task, Log Component, SetLogger, GetLogger
+- [Cron Job](https://goframe.org/en/docs/components/os-gcron-differ-with-gtimer.md) (updated: 2024-11-25, ~293 tokens)
+  - Summary: The difference between the scheduled task module gcron and the timer module gtimer in the GoFrame framework. gtimer is a high-performance module suitable for various scheduling…
+  - Sections: Difference between gcron and gtimer
+  - Keywords: GoFrame, GoFrame Framework, Scheduled Task, gcron, gtimer, Performance Module, crontab, Time Interval

@@ -1,0 +1,147 @@
+# GoFrame — 入门实战教程-星辰英语本
+
+> 本书通过GoFrame框架，以星辰英语本项目实战为例，帮助读者快速掌握GoFrame框架和Golang语言。不涉及前端开发，适合对Golang有基础的读者，包括在校学生和程序员。本书提供编程技巧和经验分享，建议读者结合官方手册进行学习，以更好地理解和实践。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：社区教程 / 入门实战教程-星辰英语本
+- 栏目主页：https://goframe.org/course/starbook
+- 栏目导读 (Markdown)：https://goframe.org/course/starbook.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：28 篇（总计约 20,095 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[社区教程](https://goframe.org/course.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [第一章-基础信息](https://goframe.org/course/starbook/about.llms.txt)（5 篇，约 3,578 tokens）：GoFrame框架是一款开源的、高性能的Web应用开发框架，支持模块化设计，适用于企业级应用开发。其易于上手的特性和强大的功能集合使其成为开发人员实现高效后端开发的可靠工具。
+- [第二章-用户注册](https://goframe.org/course/starbook/register.llms.txt)（6 篇，约 7,462 tokens）：本节详细描述了如何在GoFrame框架中实现用户注册功能，包括账号创建、用户信息验证以及安全保障。用户可以通过该流程轻松注册并管理个人账号，享受优质的用户体验。
+- [第三章-会话管理](https://goframe.org/course/starbook/session.llms.txt)（4 篇，约 2,786 tokens）：GoFrame是一个高效率的Go语言开发框架，适用于快速构建可扩展的应用程序。通过使用GoFrame框架，开发者能够轻松应对复杂的工程项目需求，同时提供丰富的功能模块以支持各种应用场景。
+- [第四章-单词管理](https://goframe.org/course/starbook/word.llms.txt)（8 篇，约 4,944 tokens）：使用GoFrame构建单词管理的课程内容，通过详细的指南帮助用户更好地理解和应用GoFrame框架。
+- [第五章-学习单词](https://goframe.org/course/starbook/learn-word.llms.txt)（4 篇，约 1,120 tokens）：本章节涵盖了GoFrame框架在Starbook中的应用，提供详细的课程指南和学习教程，帮助开发者深入掌握GoFrame框架的使用，提升编程技能和开发效率，适用于各种应用开发场景。
+
+## 收录文档 (Documents)
+
+### 第一章-基础信息
+
+- [1.1.项目介绍](https://goframe.org/course/starbook/about-intro.md)（更新：2024-11-23，约 538 tokens）
+  - 摘要：星辰英语本是一个GoFrame实战演示项目，帮助用户学习和管理英语单词，包括注册及登陆功能，并提供随机复习和掌握度设置。项目采用前后端分离模式，使用GoFrame框架进行开发，输出标准的Json格式数据，以便前端通过HTTP请求获取并构建页面。
+  - 核心章节：前后端分离
+  - 关键词：项目需求, 星辰英语本, 用户注册, 单词管理, 掌握度设置, 前后端分离, Web程序, 前端框架
+- [1.2.MVC](https://goframe.org/course/starbook/about-mvc.md)（更新：2024-12-17，约 243 tokens）
+  - 摘要：了解MVC(Model-View-Controller)程序设计架构，其中Model负责应用程序的数据和业务逻辑，管理数据与数据库交互；View负责显示数据和用户界面，与用户交互展示数据；Controller处理用户输入和请求，作为模型与视图之间的中介。前后端分离中，注重Controller和Model层。
+  - 关键词：MVC, Model, View, Controller, GoFrame, 程序设计架构, 前后端分离, 数据管理
+- [1.3.写作约定](https://goframe.org/course/starbook/about-convention.md)（更新：2024-12-17，约 129 tokens）
+  - 摘要：本书在某些部分使用命令行，其中使用美元符号作为提示符号。通过命令输出信息到终端，并在不必要的代码中省略部分以保持整洁。示例展示了如何使用GoFrame框架进行基本的输出操作和代码编写技巧。
+  - 核心章节：命令行 | 代码省略
+  - 关键词：命令行, GoFrame, GoFrame框架, 代码省略, 输出命令, 终端, 提示符, 代码整洁
+- [1.4.环境准备](https://goframe.org/course/starbook/about-environment.md)（更新：2026-12-18，约 2,383 tokens）
+  - 摘要：详细介绍星辰英语本项目的环境准备流程，明确 GoFrame v2.10.6 要求 Go 1.25.0 及以上版本，涵盖 MySQL、MariaDB、TiDB、GaussDB、OceanBase 等官方支持数据库、接口测试工具、GF CLI 安装与升级、gf init 交互式向导与远程模板初始化能力，以及项目目录结构和本书省略 service 接口注入层的架…
+  - 核心章节：基础环境 | 安装 GF CLI 工具 | 初始化项目 | 项目目录结构
+  - 关键词：GoFrame, GoFrame框架, Go 1.25, Go语言, MySQL, MariaDB, TiDB, GaussDB
+- [1.5.本书源码](https://goframe.org/course/starbook/about-source.md)（更新：2024-11-23，约 285 tokens）
+  - 摘要：本书的源码开源于GitHub，其开源许可证基于MIT协议，允许用户免费使用、复制及修改软件而不受限制。文档中详细描述了软件许可的内容和条件，确保用户在使用版权内容时遵循规定，并对软件的适用性和责任做出声明，以便于更好地应用和开发。
+  - 关键词：GoFrame, 开源, 源码, MIT协议, 软件许可, 代码管理, 版权, 软件发布
+
+### 第二章-用户注册
+
+- [2.1.前置说明](https://goframe.org/course/starbook/register-overview.md)（更新：2026-12-18，约 1,345 tokens）
+  - 摘要：星辰英语本项目的用户注册功能前置说明，详细阐述了 GoFrame 框架的代码分层设计与 ORM（gdb）核心原理，提供 MySQL 以及 MariaDB、TiDB、GaussDB、OceanBase 等全部官方数据库驱动的安装与导入说明（含 MariaDB 独立驱动迁移提示），并演示如何通过配置文件与 PingMaster 检查数据库连接。
+  - 核心章节：代码分层 | ORM | 数据库驱动
+  - 关键词：星辰英语本, 用户注册, GoFrame, GoFrame框架, 代码分层, MVC思想, ORM, gdb
+- [2.2.数据模型](https://goframe.org/course/starbook/register-model.md)（更新：2024-12-17，约 459 tokens）
+  - 摘要：在数据库中创建名为users的数据表用于储存用户信息，包括用户名和密码等字段，支持自动递增主键标识。通过修改配置文件和执行GF-CLI命令生成数据模型和数据访问对象，生成的四个文件在model和dao层负责管理数据结构和数据访问，GoFrame框架通过ORM实现对数据表的操作。
+  - 核心章节：建立数据表 | 生成数据模型
+  - 关键词：GoFrame框架, 数据表, 数据库, 数据模型, GF-CLI, 数据访问对象, 创建时间, 用户信息
+- [2.3.注册接口](https://goframe.org/course/starbook/register-general.md)（更新：2026-12-18，约 1,681 tokens）
+  - 摘要：使用 GoFrame 框架从零开发用户注册接口，完整演示定义 Api 请求与响应结构体、通过 gf gen ctrl 生成控制器、编写 Logic 业务逻辑层、在 Controller 中调用 Logic、在 cmd 中注册分组路由，以及启动服务并通过 curl 与数据库查询验证注册结果的完整流程。
+  - 核心章节：添加 Api | 编写 Logic | Controller 调用 Logic | 注册控制器 | 运行项目
+  - 关键词：GoFrame, GoFrame框架, 用户注册接口, 数据模型, API开发, gf gen ctrl, 业务逻辑层, Logic层
+- [2.4.业务优化](https://goframe.org/course/starbook/register-optimization.md)（更新：2026-12-18，约 3,081 tokens）
+  - 摘要：详细讲解星辰英语本用户注册流程的四项核心优化：在请求结构体业务字段上使用 v 标签启用 gvalid 参数校验并配置包含 alpha、alpha-dash、alpha-num、lowercase、numeric、uppercase 等规则的 i18n 国际化文案、通过代码检查与唯一索引禁止重复用户名、使用 gmd5 对密码加密入库，以及通过…
+  - 核心章节：参数校验 | 禁止重复用户名 | 密码加密 | Register 函数优化
+  - 关键词：GoFrame, GoFrame框架, 注册流程优化, 接口参数校验, gvalid, 用户名校验, 密码加密, gmd5
+- [2.5.接口文档](https://goframe.org/course/starbook/register-api-doc.md)（更新：2026-12-18，约 809 tokens）
+  - 摘要：介绍如何使用 GoFrame 框架内置的 OpenAPIv3 与 Swagger UI 能力为前端自动生成接口文档。通过在 Api 请求结构体中添加 path、method、sm、tags、dc 等标签即可自动生成 /swagger 与 /api.json 文档，并汇总常见 OpenAPIv3 标签及 GoFrame v2.10.4 新增的整包 JSON…
+  - 关键词：GoFrame, GoFrame框架, 接口文档, 自动生成, API工具, 注册接口, Swagger, Swagger UI
+- [2.6.总结](https://goframe.org/course/starbook/register-summary.md)（更新：2024-11-23，约 87 tokens）
+  - 摘要：使用GoFrame完成注册接口的实践过程中，学习了安装数据库驱动、生成数据模型、通过DAO与数据库交互、编写API文件、使用gf gen ctrl生成控制器、以及接口参数校检和国际化处理方法，掌握了Controller层与Logic层的业务逻辑对接。
+  - 关键词：GoFrame, 注册接口, 数据库驱动, gf gen dao, 数据模型, GoFrame ORM, api文件, gf gen ctrl
+
+### 第三章-会话管理
+
+- [3.1.前置说明](https://goframe.org/course/starbook/session-overview.md)（更新：2024-11-23，约 301 tokens）
+  - 摘要：我们需要实现用户会话管理功能，包括登录和用户信息获取。JWT是一种用于用户身份验证的现代解决方案，通过HTTP头部传递，不依赖Cookie，并且支持跨域。JWT由Header、Payload和Signature组成，在前后端分离项目中广泛使用。
+  - 核心章节：JWT 简介 | 安装 golang-jwt
+  - 关键词：GoFrame, 用户会话管理, JWT, HTTP无状态协议, Cookie, Json Web Token, golang-jwt, 用户登录
+- [3.2.登录](https://goframe.org/course/starbook/session-login.md)（更新：2026-12-18，约 757 tokens）
+  - 摘要：详细讲解星辰英语本登录接口的完整实现：接收并校验用户名与密码，通过 dao 查询用户并比对加密后的密码，使用 golang-jwt/jwt/v5 结合自定义结构体 jwtClaims 与 consts.JwtKey 生成有效期 6 小时的 HS256 签名 Token，在 Controller 中调用 Logic 层方法并通过 curl 完成接口测试。
+  - 核心章节：添加 Api | 编写 Logic | Controller 调用 Logic | 接口测试
+  - 关键词：GoFrame, GoFrame框架, 登录接口, 用户认证, JWT, golang-jwt, 生成Token, jwtClaims
+- [3.3.获取用户信息](https://goframe.org/course/starbook/session-get-user-info.md)（更新：2026-12-18，约 1,355 tokens）
+  - 摘要：介绍如何在 GoFrame 中实现需要鉴权的用户信息接口：编写前置 Auth 中间件统一校验 HTTP Header 中的 JWT Token，定义包含 *gtime.Time 字段的 Account Info 接口，在 Logic 层通过 g.RequestFromCtx 与 consts.JwtKey 解析 Token 并查询用户信息，最后通过分组路由…
+  - 核心章节：Auth 中间件 | 添加 Api | 编写 Logic | Controller 调用 Logic | 注册新的控制器 | 接口测试
+  - 关键词：GoFrame, GoFrame框架, 用户信息接口, 中间件, Auth中间件, 权限认证, Token验证, ghttp
+- [3.4.总结](https://goframe.org/course/starbook/session-summary.md)（更新：2024-11-23，约 373 tokens）
+  - 摘要：使用GoFrame完成用户会话管理，实现登录和用户信息获取功能。通过声明用户结构体生成Token，以及Token解析用户信息接口，深入理解GoFrame。引入中间件完成用户权限认证，并应用于分组路由。在使用JWT时，介绍解决退出登录问题的黑白名单机制，讨论其优劣和实现方式。
+  - 核心章节：关于退出登录
+  - 关键词：GoFrame, 用户会话管理, 登录功能, 获取用户信息, Token生成, 权限认证, 中间件使用, 分组路由
+
+### 第四章-单词管理
+
+- [4.1.前置说明](https://goframe.org/course/starbook/word-overview.md)（更新：2024-12-17，约 418 tokens）
+  - 摘要：程序员的核心技能CRUD操作，通过创建、读取、更新和删除操作完成单词管理。RESTful是一种设计原则，实现资源管理的简单灵活的Web服务架构，使用URI访问资源，通过GET、POST、PUT、PATCH、DELETE等HTTP动词进行操作确保系统之间的通信
+  - 核心章节：RESTful简介
+  - 关键词：GoFrame, CRUD操作, 单词管理, RESTful架构, Web服务, HTTP方法, 增删查改, 资源管理
+- [4.2.数据模型](https://goframe.org/course/starbook/word-model.md)（更新：2025-01-02，约 331 tokens）
+  - 摘要：创建新的数据表保存单词信息，并加入联合唯一索引限制用户重复添加。生成数据模型并自定义ProficiencyLevel类型，用于表示单词掌握程度，定义五个等级。此种使用固定枚举值的技巧提升代码可读性维护性，适用于多种状态场景。
+  - 核心章节：建立数据表 | 生成单词数据模型
+  - 关键词：建立数据表, 单词管理, GoFrame框架, 数据模型生成, 自定义数据模型, 单词定义, 中文翻译, 发音记录
+- [4.3.新增单词](https://goframe.org/course/starbook/word-create.md)（更新：2025-05-14，约 1,441 tokens）
+  - 摘要：使用GoFrame框架实现RESTful风格的单词创建API，包括架构设计中的API层和逻辑层的职责划分，强调数据结构不宜透传。详细解说如何在逻辑层中确保数据的一致性并避免重复输入，以及在控制器中调用多层逻辑以保持功能单一。此外，还涵盖了控制器的路由注册及接口测试的方法。
+  - 核心章节：添加 Api | 编写Logic | Controller调用Logic | 注册控制器 | 接口测试
+  - 关键词：GoFrame, RESTful, API, 单词创建, 数据接收层, 逻辑操作层, 数据模型, 数据库一致性
+- [4.4.编辑单词](https://goframe.org/course/starbook/word-update.md)（更新：2025-05-14，约 855 tokens）
+  - 摘要：利用GoFrame框架中的REST API来更新单词信息，包括单词的定义、例句、中文翻译及发音等。强调了在编辑操作中的唯一性检查和权限验证逻辑，并通过代码示例展示了如何使用数据库进行数据更新及错误处理。
+  - 核心章节：添加 Api | 编写Logic | Controller调用Logic | 接口测试
+  - 关键词：GoFrame, 单词更新, REST API, PUT请求, 单词定义, 唯一性检查, 更新逻辑, 权限验证
+- [4.5.单词分页列表](https://goframe.org/course/starbook/word-list.md)（更新：2026-12-18，约 874 tokens）
+  - 摘要：使用 GET 方式在 GoFrame 中实现支持模糊查询的单词分页列表接口：在 Api 层定义使用同包 ProficiencyLevel 枚举的 List 结构体，并为 ListReq 配置 d:"1" 与 d:"10" 默认值标签；在 Logic 层结合 WhereLike、OrderDesc、Page 与 ScanAndCount 完成分页与总数统计，…
+  - 核心章节：添加 Api | 编写 Logic | Controller 调用 Logic | 接口测试
+  - 关键词：GoFrame, GoFrame框架, 单词查询, API分页, 模糊查询, WhereLike, ScanAndCount, 默认值标签
+- [4.6.单词详情](https://goframe.org/course/starbook/word-detail.md)（更新：2025-01-02，约 620 tokens）
+  - 摘要：单词详情接口通过GET请求获取不在列表中的单词详细信息，包含例句、中文翻译、发音等字段。使用模糊路由匹配，并通过接口的逻辑层实现对数据库的查询操作。
+  - 核心章节：添加Api | 编写Logic | Controller调用Logic | 接口测试
+  - 关键词：GoFrame, 单词详情, 中文翻译, 模糊路由, 例句, Pronunciation, 接口测试, GoFrame框架
+- [4.7.删除单词](https://goframe.org/course/starbook/word-delete.md)（更新：2025-01-02，约 264 tokens）
+  - 摘要：通过API实现单词删除功能，使用DELETE方法请求删除指定ID的单词。Logic层根据用户ID和单词ID进行数据库删除操作，控制器层负责接收请求并调用逻辑删除单词。提供了详细的接口测试步骤用于验证功能实现。
+  - 核心章节：添加Api | 编写Logic | Controller调用Logic | 接口测试
+  - 关键词：GoFrame框架, DELETE方法, API删除单词, Logic层实现, 接口开发, 控制器调用, 请求响应, 上下文管理
+- [4.8.总结](https://goframe.org/course/starbook/word-summary.md)（更新：2024-11-23，约 141 tokens）
+  - 摘要：基于RESTful开发单词管理功能，包括创建、读取、更新和删除单词，实现枚举值管理状态，采用分层数据模型进行数据操作，支持联合索引和分页、模糊查询的优化技术。
+  - 关键词：GoFrame, 单词管理, 创建单词, 读取单词, 更新单词, 删除单词, RESTful API, 数据库操作
+
+### 第五章-学习单词
+
+- [5.1.前置说明](https://goframe.org/course/starbook/learn-word-overview.md)（更新：2024-11-23，约 57 tokens）
+  - 摘要：本章探讨星辰英语本的两个功能，用户可以随机获取单词以便复习，还可以设置单词的掌握程度，从而能够更好地明确复习目标。通过这两个功能，用户对单词学习有更清晰的规划。同时，深入学习RESTful相关技术，增强接口的丰富性与实用性。
+  - 关键词：GoFrame, 单词复习, 星辰英语本, 单词掌握程度, RESTful接口, 随机获取单词, 用户功能, 复习目标
+- [5.2.随机获取若干单词](https://goframe.org/course/starbook/learn-word-rand.md)（更新：2025-01-02，约 566 tokens）
+  - 摘要：使用GoFrame框架设计随机获取单词接口。提供路径words/rand的API，支持在1到300之间限制获取单词个数。使用OrderRandom实现随机查询，Limit限制查询返回数量。控制器调用逻辑处理查询结果，并进行接口测试以验证功能。
+  - 核心章节：添加Api | 编写Logic | Controller调用Logic | 接口测试
+  - 关键词：GoFrame, API, 随机单词, 单词查询, GoFrame框架, 分页列表, 接口设计, 编程逻辑
+- [5.3.设置掌握程度](https://goframe.org/course/starbook/learn-word-set-level.md)（更新：2026-12-18，约 461 tokens）
+  - 摘要：通过 GoFrame 框架实现设置单词掌握程度接口：采用符合局部更新语义的 PATCH 方法与 words/{id}/level 路由风格，在 Api 层使用 between:1,5 校验等级范围，在 Logic 层严格校验熟练度值处于 1-5 之间并调用 ORM Update 更新字段，最后通过 Controller 绑定与 curl 请求验证功能。
+  - 核心章节：添加 Api | 编写 Logic | Controller 调用 Logic | 接口测试
+  - 关键词：GoFrame, GoFrame框架, ProficiencyLevel, PATCH方法, RESTful, API设计, 路由风格, 数据验证
+- [5.4.总结](https://goframe.org/course/starbook/learn-word-summary.md)（更新：2024-11-23，约 36 tokens）
+  - 摘要：本章节开发了获取随机单词和使用PATCH方式加深RESTful理解的功能。这包括随机查询技术，以及通过实践提升对RESTful架构的理解，帮助用户在单词学习过程中应用和掌握相关编程技术。
+  - 关键词：GoFrame, 单词学习, 功能开发, 随机查询, RESTful, PATCH方法, 编程技术, 网络应用
+
+### 第六章-附言
+
+- [第六章-附言](https://goframe.org/course/starbook/appendix.md)（更新：2024-12-17，约 205 tokens）
+  - 摘要：本书提供了一系列开发功能的优化建议，包括中间件的使用和自定义错误信息，将Jwtkey纳入配置文件，实施JWT黑白名单机制以及在入库数据时进行验证。通过这些方向，读者可以在加深对GoFrame和Golang的理解的同时，提升编程技能，并在业务优化中获得更多经验。
+  - 核心章节：进一步的学习方向与建议 | 来杯咖啡
+  - 关键词：GoFrame, GoFrame框架, Golang, 中间件, JWT机制, 配置管理, 业务优化, 错误信息自定义

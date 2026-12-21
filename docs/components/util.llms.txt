@@ -1,0 +1,50 @@
+# GoFrame — 实用工具
+
+> 全面介绍GoFrame框架util实用工具目录下的全部9个子包组件及其核心应用场景，涵盖高性能随机数模块grand、全局唯一数生成模块guid、结构体元数据模块gmeta、通用类型转换模块gconv、声明式数据校验模块gvalid、已废弃的服务端分页管理模块gpage、常用开发工具方法集合gutil、结构体标签管理中心gtag以及应用运行环境模式管理模块gmode，帮助开发者快速查阅并高效使用框架工具库。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 组件列表 / 实用工具
+- 栏目主页：https://goframe.org/docs/components/util
+- 栏目导读 (Markdown)：https://goframe.org/docs/components/util.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：9 篇（总计约 11,419 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[组件列表](https://goframe.org/docs/components.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [随机数-grand](https://goframe.org/docs/components/util-grand.md)（更新：2026-12-18，约 961 tokens）
+  - 摘要：详细介绍GoFrame框架实用工具中的高性能随机数模块util/grand，解析其基于加密随机源异步缓冲通道兼顾随机质量与高并发读取性能的底层设计。文章全面涵盖半开区间与闭区间随机整数生成方法、闭区间随机时间间隔生成及粒度保持机制、随机字节与支持多语言字符的随机字符串方法、随机排列以及概率命中计算方法，并提供可直接编译运行的完整代码示例。
+  - 核心章节：基本介绍 | 字符列表 | 随机整数 | 随机时间间隔 | 随机字节与字符串 | 随机排列与概率计算 等
+  - 关键词：GoFrame, GoFrame框架, grand, util/grand, 随机数, 随机整数, 随机字符串, 随机时间间隔
+- [唯一数-guid](https://goframe.org/docs/components/util-guid.md)（更新：2026-12-18，约 985 tokens）
+  - 摘要：详细介绍GoFrame框架实用工具中的全局唯一数生成模块util/guid。说明guid.S生成32字节仅含数字与小写英文字母的高性能唯一字符串机制、默认与自定义参数两种字节组成结构、传入超过2个自定义切片参数触发panic的强约束以及基准测试和SessionId生成等完整可编译示例。
+  - 核心章节：基本介绍 | 生成机制 | 基准测试 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, guid, GUID, util/guid, guid.S, 全局唯一数, 唯一ID
+- [元数据-gmeta](https://goframe.org/docs/components/util-gmeta.md)（更新：2026-12-18，约 695 tokens）
+  - 摘要：详细介绍GoFrame框架实用工具中的元数据组件util/gmeta，说明如何通过嵌入gmeta.Meta（常用别名为g.Meta）为自定义结构体附加元数据标签并在程序运行时动态获取这些标签内容。文章全面涵盖空结构体定义、Data与Get方法的准确签名与返回值边界说明、非结构体与未嵌入元数据的返回值区别、标签占位符展开机制、序列化无侵入特性以及可直接编译运…
+  - 核心章节：基本介绍 | 返回值与边界说明 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, gmeta, gmeta.Meta, g.Meta, 元数据, 结构体元数据, 结构体标签
+- [类型转换-gconv](https://goframe.org/docs/components/util-gconv.md)（更新：2024-11-11，约 28 tokens）
+  - 摘要：GoFrame框架中的类型转换功能，该功能由gconv模块实现。通过引用具体章节，用户可以深入了解如何在GoFrame中进行类型转换，以提升开发效率和代码可靠性。
+  - 关键词：GoFrame, GoFrame框架, gconv模块, 类型转换, GoFrame类型转换, gconv类型转换, GoFrame gconv, GoFrame文档
+- [数据校验-gvalid](https://goframe.org/docs/components/util-gvalid.md)（更新：2024-11-11，约 29 tokens）
+  - 摘要：GoFrame框架中的gvalid模块，该模块是实现数据和表单校验的核心组件。gvalid在GoFrame中扮演着重要角色，提供了强大的数据验证功能，适用于多种应用场景。
+  - 关键词：GoFrame, GoFrame框架, 数据校验, gvalid模块, 数据验证, 表单校验, 核心组件, gvalid使用
+- [分页管理-gpage](https://goframe.org/docs/components/util-gpage.md)（更新：2026-12-18，约 159 tokens）
+  - 摘要：介绍GoFrame框架实用工具中的分页管理组件util/gpage，涵盖动态分页、静态分页、Ajax异步分页、自定义URL模板与分页样式定制等核心能力说明，适用于传统服务端模板渲染开发场景。同时明确提示自v2.10.0起gpage组件与ghttp.Request.GetPage方法已标记为废弃并计划在v3.0版本移除，推荐改用gdb ORM分页、业务层自定…
+  - 关键词：GoFrame, GoFrame框架, gpage, gpage模块, util/gpage, 分页管理, WEB服务开发, Request.GetPage
+- [工具方法-gutil](https://goframe.org/docs/components/util-gutil.md)（更新：2026-12-18，约 3,768 tokens）
+  - 摘要：全面介绍GoFrame框架实用工具中的常用工具方法组件util/gutil，涵盖数据格式化打印（Dump/DumpWithType/DumpWithOption/DumpTo/DumpJson）、安全异步协程与异常捕获（Go/Try/TryCatch/Throw）、深拷贝与空值/类型/默认值辅助、泛型与基础比较器（ComparatorT/Comparato…
+  - 核心章节：基本介绍 | 数据格式化打印 | 安全异步协程与异常捕获 | 深拷贝、空值/类型判断与默认值 | 泛型与基础比较器 | 集合工具：Keys、Values 与 Map* 系列 等
+  - 关键词：GoFrame, GoFrame框架, gutil, util/gutil, 工具方法, Dump, DumpWithType, DumpWithOption
+- [标签管理-gtag](https://goframe.org/docs/components/util-gtag.md)（更新：2026-12-18，约 3,095 tokens）
+  - 摘要：全面介绍GoFrame框架util/gtag结构体标签管理组件，涵盖框架41个标准Struct Tag常量与短标签全景表、StructTagPriority字段映射优先级、v2.10新增整包请求体标签body:"*"约束规则、标签变量注册与{key}占位符解析机制（Set/SetOver/Sets/SetsOver/Get/Parse），以及支撑gf…
+  - 核心章节：基本介绍 | 使用方式 | 接口文档 | 框架标准 Struct Tag 常量全景 | 标签文本注册与 {key} 占位符解析 | 全局枚举管理 等
+  - 关键词：GoFrame, GoFrame框架, gtag, 结构体标签, Struct Tag, StructTagPriority, 标签占位符, gtag.Parse
+- [运行模式-gmode](https://goframe.org/docs/components/util-gmode.md)（更新：2026-12-18，约 1,699 tokens）
+  - 摘要：详细介绍GoFrame框架util/gmode运行环境模式管理组件，涵盖NOT_SET、DEVELOP、TESTING、STAGING、PRODUCT五个模式常量，Set/SetDevelop/SetTesting/SetStaging/SetProduct设置方法与Mode/IsDevelop/IsTesting/IsStaging/IsProduct判…
+  - 核心章节：基本介绍 | 使用方式 | 接口文档 | 模式常量 | API 方法一览 | Mode() 自动推断优先级 等
+  - 关键词：GoFrame, GoFrame框架, gmode, 运行模式, 环境模式, DEVELOP, TESTING, STAGING

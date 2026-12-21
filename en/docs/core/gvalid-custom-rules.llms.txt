@@ -1,0 +1,25 @@
+# GoFrame — Data Validation - Custom
+
+> Overview of custom validation rules in the GoFrame gvalid component. Although gvalid includes dozens of built-in validation rules, developers can define reusable custom rules for specialized business scenarios. Serves as a documentation hub to help developers…
+
+## Section Metadata
+
+- Section Path: Documentation / Core Components / Data Validation / Data Validation - Custom
+- Section Page: https://goframe.org/en/docs/core/gvalid-custom-rules
+- Section Overview (Markdown): https://goframe.org/en/docs/core/gvalid-custom-rules.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 2 docs (~2,832 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Data Validation](https://goframe.org/en/docs/core/gvalid.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Custom Rule - Registration](https://goframe.org/en/docs/core/gvalid-custom-rules-register.md) (updated: 2026-12-18, ~2,352 tokens)
+  - Summary: A comprehensive guide to custom validation rule registration and management in GoFrame gvalid. Covers the RuleFunc signature and full RuleFuncInput struct (Rule, Message, Field,…
+  - Sections: Relevant Data Structures | Global Validation Rule Registration and Management | Local Validation Rule Registration
+  - Keywords: GoFrame, GoFrame framework, custom rules, data validation, gvalid, rule registration, global validation rules, local validation rules
+- [Custom Rule - Input Object](https://goframe.org/en/docs/core/gvalid-custom-rules-handle-input-parameters.md) (updated: 2026-12-18, ~480 tokens)
+  - Summary: Learn how to validate an entire Go struct object using custom rules in the GoFrame gvalid component. By embedding g.Meta metadata with a custom rule tag and running g.Validator().…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, gvalid, Custom Rule, Complete Data Validation, g.Meta, Metadata

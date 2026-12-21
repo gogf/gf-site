@@ -1,0 +1,25 @@
+# GoFrame — 对象复用-gpool
+
+> 详细介绍GoFrame框架并发安全对象复用池container/gpool的核心特性、使用场景、v2.10+泛型对象池TPool[T]及导出函数类型与常用方法，完整说明ttl等于0、小于0与大于0三种过期语义，并对比gpool与标准库sync.Pool的设计差异。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 组件列表 / 数据结构 / 对象复用-gpool
+- 栏目主页：https://goframe.org/docs/components/container-gpool
+- 栏目导读 (Markdown)：https://goframe.org/docs/components/container-gpool.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：2 篇（总计约 2,726 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[数据结构](https://goframe.org/docs/components/container.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [对象复用-基本使用](https://goframe.org/docs/components/container-gpool-example.md)（更新：2026-12-18，约 1,022 tokens）
+  - 摘要：提供GoFrame框架container/gpool对象复用池的完整可运行示例，涵盖传统Pool与v2.10+泛型TPool[T]的对象获取、归还、动态创建与过期销毁回调（结合gtcp.Conn与自定义结构体），帮助高效管理短生命周期资源并提升程序性能。
+  - 核心章节：基本使用 | 创建及销毁方法 | 泛型使用示例 | 相关文档
+  - 关键词：对象复用, GoFrame, GoFrame框架, gpool, 对象池, TPool, NewTPool, TPoolNewFunc
+- [对象复用-方法介绍](https://goframe.org/docs/components/container-gpool-funcs.md)（更新：2026-12-18，约 1,704 tokens）
+  - 摘要：详细介绍GoFrame框架container/gpool组件中Pool与v2.10+泛型TPool[T]的完整API参考，涵盖New与NewTPool构造函数、函数类型定义、TTL/NewFunc/ExpireFunc导出字段、Get/Put/MustPut/Size/Clear/Close核心方法，以及ttl==0、ttl<0、ttl>0三种过期语义与后…
+  - 核心章节：类型定义与导出字段 | 三种 TTL 过期语义 | 构造函数 | 核心方法 | 综合使用示例
+  - 关键词：GoFrame, GoFrame框架, gpool, 对象复用, 对象池, 方法介绍, TPool, NewTPool

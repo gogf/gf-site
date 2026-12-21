@@ -1,0 +1,28 @@
+# GoFrame — AI Vibe Coding
+
+> 未来软件开发的大趋势是与 AI 的深度结合，GoFrame 框架提供完整的 AI 辅助开发工具链，串联 GoFrame Skills（goframe-v2 技能集）、gf agents 本地多编辑器软链配置（支持 67 款工具）以及官网 AI 原生文档服务（llms.txt、多级栏目 .llms.txt 轻量索引、单页 .md 原文与 search-index.json），助力开发者高效完成代码生成、架构设计与工程排查。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：AI Vibe Coding
+- 栏目主页：https://goframe.org/ai/vibe-coding
+- 栏目导读 (Markdown)：https://goframe.org/ai/vibe-coding.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：3 篇（总计约 7,470 tokens，最近更新：2026-12-21）
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [GoFrame Skills](https://goframe.org/ai/goframe-skills.md)（更新：2026-12-18，约 2,042 tokens）
+  - 摘要：GoFrame Skills（技能标识名 goframe-v2）是专为 GoFrame v2 框架定制的 AI 技能集，帮助 AI 编辑器深度理解 GoFrame 的开发规范与最佳实践，从而生成高质量、生产就绪的代码。本文介绍技能安装与更新、支持的主流 AI 编辑器、结合 gf agents 的多人多编辑器团队协作方案、常见使用场景与问题排查。
+  - 核心章节：关于 GoFrame Skills | 支持的 AI 编辑器 | 安装 GoFrame Skills | 更新 GoFrame Skills | 常见使用场景 | 常见问题 等
+  - 关键词：GoFrame, GoFrame Skills, goframe-v2, Skills, AI编程, AI编辑器, gf agents, AGENTS.md
+- [本地Agent配置 (gf agents)](https://goframe.org/ai/local-agents.md)（更新：2026-12-18，约 2,599 tokens）
+  - 摘要：gf agents 是 GoFrame CLI 自 v2.10.4 起提供的本地 AI 编码助手配置工具，通过相对符号链接将各类编辑器的私有技能目录、斜杠命令目录与规则文件统一映射到项目的 AGENTS.md 与 .agents/ 规范源。本文详细介绍目录约定、67 款内置工具的原生支持与需配置分组机制、交互式与非交互用法，以及与 GoFrame…
+  - 核心章节：关于 gf agents | 项目规范源目录约定 | 支持的 AI 工具与分组机制 | 命令选项与使用方式 | 与 GoFrame Skills 结合的团队协作工作流 | 相关文档
+  - 关键词：GoFrame, gf agents, AI编程, AI Agent, AGENTS.md, .agents, 符号链接, symlink
+- [AI文档索引与LLMs支持 (llms.txt)](https://goframe.org/ai/llms-txt.md)（更新：2026-12-21，约 2,829 tokens）
+  - 摘要：GoFrame 官网内置了完整的 AI 原生机器可读文档体系，支持中英文 llms.txt 入口索引、按文档层级自动生成的全站多级栏目 .llms.txt 轻量索引、任意文档 URL 追加 .md 获取纯净 Markdown 原文，以及结构化的 search-index.json 与 Atom/JSON 订阅源。本文详细介绍各入口约定及在 Cursor、C…
+  - 核心章节：概述 | 机器可读入口总览 | LLMs.txt 入口索引 | 单页纯净 Markdown 访问 (.md) | 栏目轻量索引 (.llms.txt) 与页面快捷入口 | 结构化检索索引 (search-index.json) 等
+  - 关键词：GoFrame, llms.txt, AI文档索引, LLMs, 栏目索引, search-index.json, Markdown, Cursor

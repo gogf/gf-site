@@ -1,0 +1,22 @@
+# GoFrame — 错误管理
+
+> 在GoFrame框架中进行错误管理和处理。通过适当的方法捕获和处理错误，可以提高Web应用的稳定性和用户体验。详细讲解了错误日志记录和异常捕获的方法，帮助开发者更好地应对运行时错误。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 组件列表 / 错误管理
+- 栏目主页：https://goframe.org/docs/components/error
+- 文档版本：2.10.x(Latest)
+- 收录文档：2 篇（总计约 57 tokens，最近更新：2026-02-11）
+- 上级栏目索引：[组件列表](https://goframe.org/docs/components.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [错误处理-gerror](https://goframe.org/docs/components/error-gerror.md)（更新：2024-11-11，约 29 tokens）
+  - 摘要：GoFrame框架下的gerror模块用于错误处理。gerror模块作为GoFrame的核心组件，提供了统一的错误处理机制，提升了代码的可读性和可维护性，适用于Go语言的软件开发。
+  - 关键词：GoFrame, GoFrame框架, gerror, 错误处理, Go语言, 编程, 软件开发, 代码可读性
+- [错误码接口-gcode](https://goframe.org/docs/components/error-gcode.md)（更新：2026-02-11，约 28 tokens）
+  - 摘要：`GoFrame`框架`gcode`错误码接口组件的使用，作为错误处理核心组件之一。`gcode`提供标准化的错误码接口设计，支持自定义错误码实现、内置错误码、错误码方法和扩展等功能。帮助开发者构建稳定、可靠的应用程序，确保系统的高可用性和可维护性。详细内容请参考错误处理-错误码接口章节，了解接口定义、实现方式和最佳实践。
+  - 关键词：GoFrame, GoFrame框架, 错误码接口, 错误处理, 核心组件, 接口参考, gcode, 组件开发

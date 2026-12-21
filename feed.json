@@ -13,6 +13,145 @@
   ],
   "items": [
     {
+      "id": "https://goframe.org/preface",
+      "url": "https://goframe.org/preface",
+      "title": "写在最前",
+      "summary": "GoFrame 官方入门导读与学习路线指南。面向 Go 新手与工程开发者整理 Go 语言推荐学习资料、框架选型对比、Hello World 快速上手、模块化组件与脚手架工具、AI Vibe Coding 辅助开发生态（GoFrame Skills、gf agents 与 llms.txt）以及 DeepWiki 等 AI 问答与社区交流入口。",
+      "date_published": "2025-05-06T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame入门",
+        "写在最前",
+        "Go语言学习",
+        "快速开始",
+        "项目脚手架",
+        "AI Vibe Coding",
+        "GoFrame Skills",
+        "gf agents",
+        "llms.txt",
+        "DeepWiki",
+        "WEB服务开发",
+        "微服务开发",
+        "数据库ORM",
+        "社区案例",
+        "贡献指南"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/preface.md",
+      "_goframe_section": "快速开始",
+      "_goframe_category_path": [
+        "快速开始",
+        "preface"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1207
+    },
+    {
+      "id": "https://goframe.org/ai/vibe-coding",
+      "url": "https://goframe.org/ai/vibe-coding",
+      "title": "AI Vibe Coding",
+      "summary": "未来软件开发的大趋势是与 AI 的深度结合，GoFrame 框架提供完整的 AI 辅助开发工具链，串联 GoFrame Skills（goframe-v2 技能集）、gf agents 本地多编辑器软链配置（支持 67 款工具）以及官网 AI 原生文档服务（llms.txt、多级栏目 .llms.txt 轻量索引、单页 .md 原文与 search-index.json），助力开发者高效完成代码生成、架构设计与工程排查。",
+      "date_published": "2026-02-28T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "AI",
+        "GoFrame",
+        "AI Vibe Coding",
+        "AI编程",
+        "GoFrame Skills",
+        "goframe-v2",
+        "gf agents",
+        "AGENTS.md",
+        "llms.txt",
+        "栏目索引",
+        "search-index.json",
+        "AI编辑器",
+        "代码生成",
+        "最佳实践",
+        "AI工具链",
+        "MCP",
+        "RAG",
+        "大模型"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/ai/vibe-coding.md",
+      "_goframe_section": "AI 辅助开发",
+      "_goframe_category_path": [
+        "AI 辅助开发",
+        "vibe-coding"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 890
+    },
+    {
+      "id": "https://goframe.org/ai/llms-txt",
+      "url": "https://goframe.org/ai/llms-txt",
+      "title": "AI文档索引与LLMs支持 (llms.txt)",
+      "summary": "GoFrame 官网内置了完整的 AI 原生机器可读文档体系，支持中英文 llms.txt 入口索引、按文档层级自动生成的全站多级栏目 .llms.txt 轻量索引、任意文档 URL 追加 .md 获取纯净 Markdown 原文，以及结构化的 search-index.json 与 Atom/JSON 订阅源。本文详细介绍各入口约定及在 Cursor、Claude Projects 与自定义 Agent/RAG 中的接入方法。",
+      "date_published": "2026-12-18T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "llms.txt",
+        "AI文档索引",
+        "LLMs",
+        "栏目索引",
+        "search-index.json",
+        "Markdown",
+        "Cursor",
+        "Claude Projects",
+        "RAG",
+        "AI Agent",
+        "MCP",
+        "GEO",
+        "机器可读文档",
+        "Atom Feed",
+        "JSON Feed",
+        "GoFrame Skills"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/ai/llms-txt.md",
+      "_goframe_section": "AI 辅助开发",
+      "_goframe_category_path": [
+        "AI 辅助开发",
+        "vibe-coding"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2829
+    },
+    {
+      "id": "https://goframe.org/articles/goframe-geo-ai-agent-guide",
+      "url": "https://goframe.org/articles/goframe-geo-ai-agent-guide",
+      "title": "GoFrame官网正式支持GEO：让AI Agent读文档更快、更准、效果更好",
+      "summary": "直接将网页链接喂给AI查GoFrame文档，常因HTML噪音多、图表丢失或抓到旧版本导致回答不准。goframe.org现已全面支持GEO，通过llms.txt与.md镜像让AI自动高效读取，无需改变习惯即可提升开发准确率。",
+      "date_published": "2026-11-30T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GEO",
+        "生成式引擎优化",
+        "AI Agent",
+        "llms.txt",
+        "Markdown",
+        "JSON-LD",
+        "Mermaid",
+        "search-index.json",
+        "GoFrame Skills",
+        "Claude Code",
+        "Cursor",
+        "Codex",
+        "AI编程",
+        "开发文档",
+        "Context Engineering"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/articles/goframe-geo-ai-agent-guide.md",
+      "_goframe_section": "社区交流",
+      "_goframe_category_path": [
+        "社区交流",
+        "社区投稿"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1932
+    },
+    {
       "id": "https://goframe.org/course/proxima-book/about-prepare",
       "url": "https://goframe.org/course/proxima-book/about-prepare",
       "title": "1.3.环境准备",
@@ -10523,40 +10662,6 @@
       "_goframe_estimated_tokens": 1298
     },
     {
-      "id": "https://goframe.org/preface",
-      "url": "https://goframe.org/preface",
-      "title": "写在最前",
-      "summary": "GoFrame 官方入门导读与学习路线指南。面向 Go 新手与工程开发者整理 Go 语言推荐学习资料、框架选型对比、Hello World 快速上手、模块化组件与脚手架工具、AI Vibe Coding 辅助开发生态（GoFrame Skills、gf agents 与 llms.txt）以及 DeepWiki 等 AI 问答与社区交流入口。",
-      "date_published": "2025-05-06T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame入门",
-        "写在最前",
-        "Go语言学习",
-        "快速开始",
-        "项目脚手架",
-        "AI Vibe Coding",
-        "GoFrame Skills",
-        "gf agents",
-        "llms.txt",
-        "DeepWiki",
-        "WEB服务开发",
-        "微服务开发",
-        "数据库ORM",
-        "社区案例",
-        "贡献指南"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/preface.md",
-      "_goframe_section": "快速开始",
-      "_goframe_category_path": [
-        "快速开始",
-        "preface"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1200
-    },
-    {
       "id": "https://goframe.org/docs/web/performance",
       "url": "https://goframe.org/docs/web/performance",
       "title": "性能测试",
@@ -11572,77 +11677,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 2026
-    },
-    {
-      "id": "https://goframe.org/ai/vibe-coding",
-      "url": "https://goframe.org/ai/vibe-coding",
-      "title": "AI Vibe Coding",
-      "summary": "未来软件开发的大趋势是与 AI 的深度结合，GoFrame 框架提供完整的 AI 辅助开发工具链，串联 GoFrame Skills（goframe-v2 技能集）、gf agents 本地多编辑器软链配置（支持 67 款工具）以及官网 AI 原生文档服务（llms.txt、9 个 Topic Bundles、单页 .md 原文与 search-index.json），助力开发者高效完成代码生成、架构设计与工程排查。",
-      "date_published": "2026-02-28T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "AI",
-        "GoFrame",
-        "AI Vibe Coding",
-        "AI编程",
-        "GoFrame Skills",
-        "goframe-v2",
-        "gf agents",
-        "AGENTS.md",
-        "llms.txt",
-        "Topic Bundles",
-        "search-index.json",
-        "AI编辑器",
-        "代码生成",
-        "最佳实践",
-        "AI工具链",
-        "MCP",
-        "RAG",
-        "大模型"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/ai/vibe-coding.md",
-      "_goframe_section": "AI 辅助开发",
-      "_goframe_category_path": [
-        "AI 辅助开发",
-        "vibe-coding"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 872
-    },
-    {
-      "id": "https://goframe.org/ai/llms-txt",
-      "url": "https://goframe.org/ai/llms-txt",
-      "title": "AI文档索引与LLMs支持 (llms.txt)",
-      "summary": "GoFrame 官网内置了完整的 AI 原生机器可读文档体系，支持中英文 llms.txt 入口索引、任意文档 URL 追加 .md 获取纯净 Markdown 原文、9 个按领域聚合的 Topic Bundles 全文上下文分片，以及结构化的 search-index.json 与 Atom/JSON 订阅源。本文详细介绍各入口约定及在 Cursor、Claude Projects 与自定义 Agent/RAG 中的接入方法。",
-      "date_published": "2026-12-18T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "llms.txt",
-        "AI文档索引",
-        "LLMs",
-        "Topic Bundles",
-        "search-index.json",
-        "Markdown",
-        "Cursor",
-        "Claude Projects",
-        "RAG",
-        "AI Agent",
-        "MCP",
-        "上下文分片",
-        "机器可读文档",
-        "Atom Feed",
-        "JSON Feed",
-        "GoFrame Skills"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/ai/llms-txt.md",
-      "_goframe_section": "AI 辅助开发",
-      "_goframe_category_path": [
-        "AI 辅助开发",
-        "vibe-coding"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 2857
     },
     {
       "id": "https://goframe.org/docs/components/encoding-gbase64",
@@ -17212,40 +17246,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 2423
-    },
-    {
-      "id": "https://goframe.org/articles/goframe-geo-ai-agent-guide",
-      "url": "https://goframe.org/articles/goframe-geo-ai-agent-guide",
-      "title": "GoFrame官网正式支持GEO：让AI Agent读文档更快、更准、效果更好",
-      "summary": "直接将网页链接喂给AI查GoFrame文档，常因HTML噪音多、图表丢失或抓到旧版本导致回答不准。goframe.org现已全面支持GEO，通过llms.txt与.md镜像让AI自动高效读取，无需改变习惯即可提升开发准确率。",
-      "date_published": "2026-11-30T00:00:00+08:00",
-      "date_modified": "2026-11-30T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GEO",
-        "生成式引擎优化",
-        "AI Agent",
-        "llms.txt",
-        "Markdown",
-        "JSON-LD",
-        "Mermaid",
-        "search-index.json",
-        "GoFrame Skills",
-        "Claude Code",
-        "Cursor",
-        "Codex",
-        "AI编程",
-        "开发文档",
-        "Context Engineering"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/articles/goframe-geo-ai-agent-guide.md",
-      "_goframe_section": "社区交流",
-      "_goframe_category_path": [
-        "社区交流",
-        "社区投稿"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1870
     },
     {
       "id": "https://goframe.org/articles/goframe-hailaz-golang-tools-pr700",
@@ -23695,7 +23695,7 @@
       "id": "https://goframe.org/docs/changelog",
       "url": "https://goframe.org/docs/changelog",
       "title": "文档更新记录",
-      "summary": "- 12-18 20 complete v2.10.6 bilingual sync for components, examples, courses and i18n",
+      "summary": "- 12-21 11 replace topic bundles with per-section llms.txt indexes and UI",
       "tags": [
         "文档"
       ],
@@ -23705,7 +23705,7 @@
         "文档"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 13810
+      "_goframe_estimated_tokens": 13821
     }
   ]
 }

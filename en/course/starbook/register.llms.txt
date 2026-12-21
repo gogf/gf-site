@@ -1,0 +1,38 @@
+# GoFrame — Chapter 2 - User Registration
+
+> This section provides a detailed description of how to implement user registration features in the GoFrame framework, including account creation, user information validation, and security assurance. Users can easily register and manage their personal accounts…
+
+## Section Metadata
+
+- Section Path: Community Tutorials / Practical Tutorial - Star English Book / Chapter 2 - User Registration
+- Section Page: https://goframe.org/en/course/starbook/register
+- Docs Version: 2.10.x(Latest)
+- Documents: 6 docs (~8,171 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Practical Tutorial - Star English Book](https://goframe.org/en/course/starbook.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [2.1 Preface](https://goframe.org/en/course/starbook/register-overview.md) (updated: 2026-12-18, ~1,483 tokens)
+  - Summary: Preface to the user registration feature of the StarBook project. Explains GoFrame's layered architecture and built-in ORM (gdb), provides installation and import instructions for…
+  - Sections: Code Layering | ORM | Database Driver
+  - Keywords: StarBook, User Registration, GoFrame, GoFrame Framework, Code Layering, MVC, ORM, gdb
+- [2.2 Data Model](https://goframe.org/en/course/starbook/register-model.md) (updated: 2026-12-18, ~542 tokens)
+  - Summary: Create a data table named users in the database to store user information, including fields such as username and password with an auto-increment primary key. Modify the…
+  - Sections: Create Data Table | Generate Data Model
+  - Keywords: GoFrame framework, data table, database, data model, GF-CLI, data access object, creation time, user information
+- [2.3 Registration API](https://goframe.org/en/course/starbook/register-general.md) (updated: 2026-12-18, ~1,799 tokens)
+  - Summary: Step-by-step guide to building the user registration API with the GoFrame framework: defining Api request and response structs, generating controllers with gf gen ctrl,…
+  - Sections: Add API | Write Logic | Controller Calls Logic | Register the Controller | Run the Project
+  - Keywords: GoFrame, GoFrame Framework, User Registration API, Data Model, API Development, gf gen ctrl, Business Logic Layer, Logic Layer
+- [2.4 Business Optimization](https://goframe.org/en/course/starbook/register-optimization.md) (updated: 2026-12-18, ~3,312 tokens)
+  - Summary: Covers four key optimizations for the StarBook user registration workflow: enabling gvalid validation via the v struct tag on request business fields with i18n customization (incl…
+  - Sections: Parameter Validation | Prevent Duplicate Usernames | Password Encryption | Register Function Optimization
+  - Keywords: GoFrame, GoFrame Framework, Registration Optimization, Parameter Validation, gvalid, Username Validation, Password Encryption, gmd5
+- [2.5 API Documentation](https://goframe.org/en/course/starbook/register-api-doc.md) (updated: 2026-12-18, ~922 tokens)
+  - Summary: Explains how to automatically generate API documentation for frontend teams using GoFrame's built-in OpenAPIv3 and Swagger UI support. Demonstrates adding path, method, sm, tags,…
+  - Keywords: GoFrame, GoFrame Framework, API Documentation, Auto Generation, API Tools, Registration API, Swagger, Swagger UI
+- [2.6 Summary](https://goframe.org/en/course/starbook/register-summary.md) (updated: 2024-11-24, ~113 tokens)
+  - Summary: In the process of completing the registration interface using GoFrame, we learned to install database drivers, generate data models, interact with the database through DAO, write…
+  - Keywords: GoFrame, Register Interface, Database Driver, gf gen dao, Data Model, GoFrame ORM, API File, gf gen ctrl

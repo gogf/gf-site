@@ -1,0 +1,52 @@
+# GoFrame — Quick Start
+
+> Through this quick start guide, master the basic steps and techniques for web development using the GoFrame framework. This article provides a detailed project setup process and important API references to help developers quickly get started with the GoFrame…
+
+## Section Metadata
+
+- Section Path: Getting Started / Quick Start
+- Section Page: https://goframe.org/en/quick
+- Docs Version: 2.10.x(Latest)
+- Documents: 9 docs (~8,054 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Getting Started & Scaffold](https://goframe.org/en/quick-start.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Installation](https://goframe.org/en/quick/install.md) (updated: 2026-12-18, ~515 tokens)
+  - Summary: Quick start and installation guide for the GoFrame framework. GoFrame is a modular, loosely coupled Go development framework with rich core components and CLI tooling suitable for…
+  - Sections: Go Version Requirements | Installation | Quick Test
+  - Keywords: GoFrame, GoFrame Framework, Install GoFrame, Download GoFrame, Go 1.25, v2.10.6, go get, go.mod
+- [Hello World](https://goframe.org/en/quick/hello-world.md) (updated: 2026-12-18, ~976 tokens)
+  - Summary: Build a simple Hello World Web Server using the GoFrame framework. GoFrame is a modular Go framework that makes constructing web servers straightforward. This guide walks through…
+  - Sections: Hello World | Execution Result | Learning Summary
+  - Keywords: GoFrame framework, Web Server, Go language, modular framework, route binding, automatic API documentation, g.Server, network request
+- [Parameters Retrieving](https://goframe.org/en/quick/request-input.md) (updated: 2026-12-18, ~710 tokens)
+  - Summary: Learn how to retrieve client-submitted request parameters in a GoFrame Web Server using r.Get across Query String, Form, and Body inputs, including default value handling and *gva…
+  - Sections: Handling Parameters | Testing the API | Room for Improvement
+  - Keywords: GoFrame, GoFrame Framework, Request Parameters, HTTP Parameter Retrieval, r.Get, gvar.Var, AutoDecodingBodyDisabled, ServerConfig
+- [Parameters Structure](https://goframe.org/en/quick/request-struct.md) (updated: 2026-12-18, ~688 tokens)
+  - Summary: Resolve the issue of hardcoded parameter names by introducing structured request objects. Learn how to define request structs to receive client parameters and leverage the GoFrame…
+  - Sections: Request Object | Example Code | Execution Result | Learning Summary
+  - Keywords: GoFrame, GoFrame framework, request data structure, structured request, parameter mapping, data validation, Web Server, request object
+- [Standard Routing](https://goframe.org/en/quick/strict-router.md) (updated: 2026-12-18, ~1,058 tokens)
+  - Summary: Use standard routing in the GoFrame framework to simplify route registration and focus on business logic. Standardize route registration by defining request and response data…
+  - Sections: Data Structure Definition | Route Object Management | Complete Example Code | Execution Result | Learning Summary
+  - Keywords: GoFrame, GoFrame framework, standard routing, route registration, data structure, route object management, Go language, web server
+- [Using Middleware](https://goframe.org/en/quick/middleware.md) (updated: 2026-12-18, ~1,022 tokens)
+  - Summary: Use middleware in the GoFrame framework to intercept requests and responses, applying custom logic via pre-middleware and post-middleware. The example demonstrates how to define…
+  - Sections: Introduction to Middleware | Using Middleware | Execution Result | Learning Summary
+  - Keywords: GoFrame, Middleware, Web Server, ErrorHandler, Request Interception, Pre-middleware, Post-middleware, Custom Error Handling
+- [Response Structure](https://goframe.org/en/quick/common-response.md) (updated: 2026-12-18, ~1,145 tokens)
+  - Summary: Implement a unified JSON response structure for API endpoints in the GoFrame framework using middleware. Covers response struct design, strict route handlers, ResponseMiddleware…
+  - Sections: Response Structure | API Contracts | Handler Implementation | Response Middleware | Complete Example | Testing the API ...
+  - Keywords: GoFrame, GoFrame Framework, Unified Response Structure, JSON Format, API Data Structure, Route Handler, ResponseMiddleware, MiddlewareHandlerResponse
+- [API Documentation](https://goframe.org/en/quick/api-doc.md) (updated: 2026-12-18, ~1,681 tokens)
+  - Summary: Generate standards-compliant API documentation effortlessly with the GoFrame framework. This guide explains how to enrich API structs with g.Meta tags to automatically generate…
+  - Sections: Enhanced API Definitions | Complete Implementation | Running the Application | Key Takeaways
+  - Keywords: GoFrame, GoFrame Framework, API Documentation Generation, OpenAPIv3, Swagger UI, CommonResponse, CommonResponseDataField, GetOpenApi
+- [What's Next](https://goframe.org/en/quick-next.md) (updated: 2024-11-26, ~259 tokens)
+  - Summary: Quickly understand the development process and features of the Web Server API by viewing the Documents sections to resolve any doubts. GoFrame is a low-coupling, modular design…
+  - Sections: What You've Learned | Building Real Applications
+  - Keywords: GoFrame, GoFrame Framework, Web Server, Documents, Modular Design, Low Coupling, Video Tutorial, Project Scaffold

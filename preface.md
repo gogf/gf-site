@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "快速开始"
 category: "快速开始 / preface"
 published: "2025-05-06"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "GoFrame 官方入门导读与学习路线指南。面向 Go 新手与工程开发者整理 Go 语言推荐学习资料、框架选型对比、Hello World 快速上手、模块化组件与脚手架工具、AI Vibe Coding 辅助开发生态（GoFrame Skills、gf agents 与 llms.txt）以及 DeepWiki 等 AI 问答与社区交流入口。"
 keywords: ["GoFrame", "GoFrame入门", "写在最前", "Go语言学习", "快速开始", "项目脚手架", "AI Vibe Coding", "GoFrame Skills", "gf agents", "llms.txt", "DeepWiki", "WEB服务开发", "微服务开发", "数据库ORM", "社区案例", "贡献指南"]
 ---
@@ -71,7 +71,7 @@ keywords: ["GoFrame", "GoFrame入门", "写在最前", "Go语言学习", "快速
 
 - **[GoFrame Skills](https://goframe.org/ai/goframe-skills)**：官方 `goframe-v2` 技能集（`npx skills add github.com/gogf/skills`），让 `AI` 编辑器深度理解 `GoFrame` 开发规范与最佳实践；
 - **[本地 Agent 配置 (`gf agents`)](https://goframe.org/ai/local-agents)**：`gf CLI` 内置命令，将项目的 `AGENTS.md` 与 `.agents/` 规范源通过相对软链统一接入 67 款本地 `AI` 编程工具；
-- **[AI 文档索引与 LLMs 支持 (`llms.txt`)](https://goframe.org/ai/llms-txt)**：提供 `/llms.txt`、9 个领域 `Topic Bundles` 与单页 `.md` 原文端点，便于 `AI` 编辑器与自定义 `Agent` / `RAG` 高精度查证官方文档。
+- **[AI 文档索引与 LLMs 支持 (`llms.txt`)](https://goframe.org/ai/llms-txt)**：提供 `/llms.txt`、覆盖全站层级目录的栏目 `.llms.txt` 轻量索引与单页 `.md` 原文端点，便于 `AI` 编辑器与自定义 `Agent` / `RAG` 高精度查证官方文档。
 
 ### 进阶
 

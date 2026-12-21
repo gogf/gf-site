@@ -1,0 +1,58 @@
+# GoFrame — 路由管理-路由注册
+
+> 在GoFrame框架中如何进行路由注册和管理。WebServer通过ghttp包提供多种路由注册模式，提供强大的接口功能。特别是从框架v2版本开始，加入了规范路由的特性，旨在增强项目的工程化能力和复杂业务场景的适配。建议开发者在复杂业务中使用规范路由。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / WEB服务开发 / 路由管理 / 路由管理-路由注册
+- 栏目主页：https://goframe.org/docs/web/router-registering
+- 栏目导读 (Markdown)：https://goframe.org/docs/web/router-registering.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：8 篇（总计约 17,195 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[路由管理](https://goframe.org/docs/web/router.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [路由注册-规范路由](https://goframe.org/docs/web/router-registering-strict-router.llms.txt)（3 篇，约 5,570 tokens）：GoFrame框架的规范路由注册方式，适合复杂项目和团队协作。新版本从v2.0开始支持，涵盖API结构化设计、参数风格定义、接口文档自动生成及同步维护等特性。
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [路由注册-函数注册](https://goframe.org/docs/web/router-registering-callback.md)（更新：2026-12-18，约 1,403 tokens）
+  - 摘要：详细介绍 GoFrame 框架中基于 BindHandler 的函数注册方式，涵盖标准请求处理函数与规范路由函数的双重支持，通过 Hello World、包方法、对象方法（结合并发安全类型 gtype.Int）及规范路由示例演示灵活的路由绑定方法，并系统介绍标准库处理器适配函数 ghttp.WrapF 与 ghttp.WrapH，帮助开发者无缝集成原生…
+  - 核心章节：函数注册 | 使用示例 | 标准库处理器适配：WrapF 与 WrapH
+  - 关键词：GoFrame, GoFrame框架, ghttp, 路由注册, 函数注册, BindHandler, 对象方法, 包方法
+- [路由注册-对象注册](https://goframe.org/docs/web/router-registering-struct.md)（更新：2026-12-18，约 3,962 tokens）
+  - 摘要：对象注册通过实例化的对象来执行路由注册，每个请求交由同一常驻内存的对象处理。本文基于 GoFrame v2 源码详细介绍 BindObject、BindObjectMethod 与 BindObjectRest 的准确方法签名及用法，说明普通路由方法与规范路由方法的双重支持和注册校验规则，并讲解路由内置变量、命名风格转换规则、RESTful 映射以及…
+  - 核心章节：基本介绍 | 对象注册 - BindObject | 绑定路由方法 - BindObjectMethod | RESTful 对象注册 - BindObjectRest | 构造方法 Init 与析构方法 Shut
+  - 关键词：路由注册, 对象注册, GoFrame, GoFrame框架, ghttp, BindObject, BindObjectMethod, BindObjectRest
+- [路由注册-分组路由](https://goframe.org/docs/web/router-registering-group.md)（更新：2026-12-18，约 3,316 tokens）
+  - 摘要：详细介绍 GoFrame 框架中基于 RouterGroup 的分组路由注册与管理机制，全面涵盖 Server.Group、Domain.Group、嵌套子分组与 Clone 克隆方法，完整列出支持链式调用的 Bind、ALL/GET/PUT/POST/DELETE/PATCH/HEAD/CONNECT/OPTIONS/TRACE、REST、Hook、Mi…
+  - 核心章节：分组路由 | 简单示例 | 规范路由绑定 - Bind | 层级注册 | 批量注册
+  - 关键词：GoFrame, GoFrame框架, ghttp, 分组路由, RouterGroup, 路由注册, Group.Bind, Domain.Group
+- [路由注册-域名路由](https://goframe.org/docs/web/router-registering-domain.md)（更新：2026-12-18，约 2,477 tokens）
+  - 摘要：详细介绍GoFrame框架中基于Server.Domain的多域名路由注册与管理机制。完整覆盖Domain对象支持的分组路由（Domain.Group）、域名级中间件（Use/BindMiddleware/BindMiddlewareDefault）、函数与对象注册、Hook事件回调、自定义状态码处理及域名级PProf分析，讲解规范路由中通过g.Meta的…
+  - 核心章节：基本介绍 | Domain 对象完整方法一览 | 分组路由与域名级中间件（推荐） | 对象注册与 Hook 回调 | 规范路由通过 g.Meta 绑定域名 | 匹配优先级与重要约束
+  - 关键词：GoFrame, GoFrame框架, ghttp, 域名路由, 多域名, Server.Domain, Domain, Domain.Group
+
+### 路由注册-规范路由
+
+- [规范路由-基本示例](https://goframe.org/docs/web/router-registering-strict-router-example.md)（更新：2026-12-18，约 1,833 tokens）
+  - 摘要：通过一个完整可运行的 Hello 服务示例演示 GoFrame 框架规范路由的核心使用流程，全面涵盖 config.yaml 配置文件设置、请求与响应结构体定义、Group.Bind 统一路由注册、OpenAPIv3 接口文档与 SwaggerUI 页面自动生成，并结合最新源码详细剖析内置返回中间件 MiddlewareHandlerResponse 对已…
+  - 核心章节：配置文件 | 示例代码 | 接口文档 | SwaggerUI | 返回中间件
+  - 关键词：GoFrame, GoFrame框架, 规范路由, 路由注册, 接口文档, SwaggerUI, Redoc, OpenAPIv3
+- [规范路由-如何使用](https://goframe.org/docs/web/router-registering-strict-router-usage.md)（更新：2026-12-18，约 2,751 tokens）
+  - 摘要：详细讲解 GoFrame v2 规范路由的完整用法，涵盖路由方法签名与返回类型说明（v2.8.0 起取消 Req/Res 后缀强制限制并支持泛型与非结构体指针返回）、Group.Bind 与 BindHandler 统一注册、规范参数结构体与 v2.10.4 新增的 body:"*" 顶层 JSON 数组请求体接收、输入数据校验、统一返回中间件跳过规则以及…
+  - 核心章节：路由方法定义 | 路由统一注册 | 规范参数结构 | 输入数据校验 | 统一返回中间件 | 扩展介绍
+  - 关键词：GoFrame, GoFrame框架, 规范路由, 路由方法定义, 请求对象, 响应对象, 泛型响应, body标签
+- [规范路由-常见问题](https://goframe.org/docs/web/router-registering-strict-router-faq.md)（更新：2026-12-18，约 986 tokens）
+  - 摘要：汇总 GoFrame v2 规范路由开发中的高频常见问题与解决方案，包括同一接口绑定多种 HTTP Method 或使用 method:"all" 绑定全部请求方法、通过 v2.10.4 新增的 body:"*" 标签在请求结构体 Req 中直接接收顶层 JSON 数组请求体，以及利用类型别名让响应结构体 Res 直接返回 JSON 数组。
+  - 核心章节：在规范路由下，同一接口如何支持多种 HTTP Method 提交方式 | 规范路由请求 Req 如何直接接收顶层 JSON 数组请求体 | 使用默认提供的 Response 结构体，如何让 Data 字段只返回数组而无需指定名称的键值对
+  - 关键词：GoFrame, GoFrame框架, 规范路由, 常见问题, HTTP Method, method:all, RESTful接口, API设计
+- [路由注册-规范路由](https://goframe.org/docs/web/router-registering-strict-router.md)（更新：2024-11-11，约 467 tokens）
+  - 摘要：GoFrame框架的规范路由注册方式，适合复杂项目和团队协作。新版本从v2.0开始支持，涵盖API结构化设计、参数风格定义、接口文档自动生成及同步维护等特性。
+  - 核心章节：基本介绍 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 路由注册, 规范路由, API设计, 接口文档, OpenAPIv3, SwaggerUI
