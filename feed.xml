@@ -3,10 +3,74 @@
   <id>https://goframe.org/</id>
   <title>GoFrame Documentation</title>
   <subtitle>GoFrame 是一款模块化、高性能、企业级的 Go 语言开发框架，提供完整的工程规范、丰富的核心组件（ORM、Web Server、微服务、OpenTelemetry 可观测性、CLI 代码生成）与开箱即用的基础库。</subtitle>
-  <updated>2026-12-18T00:00:00+08:00</updated>
+  <updated>2026-12-21T00:00:00+08:00</updated>
   <link rel="self" type="application/atom+xml" href="https://goframe.org/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://goframe.org/"/>
   <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+  <entry>
+    <id>https://goframe.org/preface</id>
+    <title>写在最前</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/preface"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/preface.md"/>
+    <published>2025-05-06T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame 官方入门导读与学习路线指南。面向 Go 新手与工程开发者整理 Go 语言推荐学习资料、框架选型对比、Hello World 快速上手、模块化组件与脚手架工具、AI Vibe Coding 辅助开发生态（GoFrame Skills、gf agents 与 llms.txt）以及 DeepWiki 等 AI 问答与社区交流入口。</summary>
+    <category term="快速开始"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame入门"/>
+    <category term="写在最前"/>
+    <category term="Go语言学习"/>
+    <category term="快速开始"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/ai/vibe-coding</id>
+    <title>AI Vibe Coding</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/ai/vibe-coding"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/ai/vibe-coding.md"/>
+    <published>2026-02-28T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">未来软件开发的大趋势是与 AI 的深度结合，GoFrame 框架提供完整的 AI 辅助开发工具链，串联 GoFrame Skills（goframe-v2 技能集）、gf agents 本地多编辑器软链配置（支持 67 款工具）以及官网 AI 原生文档服务（llms.txt、多级栏目 .llms.txt 轻量索引、单页 .md 原文与 search-index.json），助力开发者高效完成代码生成、架构设计与工程排查。</summary>
+    <category term="AI 辅助开发"/>
+    <category term="AI"/>
+    <category term="GoFrame"/>
+    <category term="AI Vibe Coding"/>
+    <category term="AI编程"/>
+    <category term="GoFrame Skills"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/ai/llms-txt</id>
+    <title>AI文档索引与LLMs支持 (llms.txt)</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/ai/llms-txt"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/ai/llms-txt.md"/>
+    <published>2026-12-18T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame 官网内置了完整的 AI 原生机器可读文档体系，支持中英文 llms.txt 入口索引、按文档层级自动生成的全站多级栏目 .llms.txt 轻量索引、任意文档 URL 追加 .md 获取纯净 Markdown 原文，以及结构化的 search-index.json 与 Atom/JSON 订阅源。本文详细介绍各入口约定及在 Cursor、Claude Projects 与自定义 Agent/RAG 中的接入方法。</summary>
+    <category term="AI 辅助开发"/>
+    <category term="GoFrame"/>
+    <category term="llms.txt"/>
+    <category term="AI文档索引"/>
+    <category term="LLMs"/>
+    <category term="栏目索引"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/articles/goframe-geo-ai-agent-guide</id>
+    <title>GoFrame官网正式支持GEO：让AI Agent读文档更快、更准、效果更好</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/articles/goframe-geo-ai-agent-guide"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/articles/goframe-geo-ai-agent-guide.md"/>
+    <published>2026-11-30T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">直接将网页链接喂给AI查GoFrame文档，常因HTML噪音多、图表丢失或抓到旧版本导致回答不准。goframe.org现已全面支持GEO，通过llms.txt与.md镜像让AI自动高效读取，无需改变习惯即可提升开发准确率。</summary>
+    <category term="社区交流"/>
+    <category term="GoFrame"/>
+    <category term="GEO"/>
+    <category term="生成式引擎优化"/>
+    <category term="AI Agent"/>
+    <category term="llms.txt"/>
+  </entry>
   <entry>
     <id>https://goframe.org/course/proxima-book/about-prepare</id>
     <title>1.3.环境准备</title>
@@ -902,69 +966,5 @@
     <category term="gcron"/>
     <category term="定时任务"/>
     <category term="crontab"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/deploy/standalone</id>
-    <title>独立部署</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/deploy/standalone"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/deploy/standalone.md"/>
-    <published>2024-10-21T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">详细介绍如何将 GoFrame 应用程序独立部署到 *nix（Linux、macOS、*BSD）和 Windows 服务器，涵盖 nohup、tmux、supervisor、systemctl（systemd）、screen 与 Windows NSSM 进程守护方案，提供非特权账号运行安全建议，以及通过 --gf.gcfg.file 命令行参数或 GF_GCFG_FILE 环境变量指定生产配置文件的实用示例。</summary>
-    <category term="项目部署"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame框架"/>
-    <category term="独立部署"/>
-    <category term="服务器部署"/>
-    <category term="Linux部署"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/components/container-gqueue-example</id>
-    <title>队列类型-基本使用</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-gqueue-example"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-gqueue-example.md"/>
-    <published>2024-10-21T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">详细介绍GoFrame框架中gqueue队列组件的基本使用，包含v2.10新增泛型队列TQueue[T]的基本入队出队、生产者-消费者模式及关闭检测，以及传统Queue类型的Queue.Pop、Queue.C、队列长度获取与队列关闭示例，并说明废弃方法Size与底层glist链表的关系。</summary>
-    <category term="组件列表"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame框架"/>
-    <category term="队列"/>
-    <category term="gqueue"/>
-    <category term="gtimer"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/components/container-gqueue</id>
-    <title>队列类型-gqueue</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-gqueue"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-gqueue.md"/>
-    <published>2024-10-21T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">GoFrame框架中的动态/定长并发安全队列组件gqueue，支持无限容量的动态队列与基于channel的高性能静态定长队列，适用于多goroutine间的FIFO数据通信。v2.10起提供编译期类型安全的泛型队列TQueue[T]及导出通道C，帮助开发者构建高效可靠的并发程序。</summary>
-    <category term="组件列表"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame框架"/>
-    <category term="gqueue"/>
-    <category term="队列"/>
-    <category term="并发安全"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/components/container-gpool-funcs</id>
-    <title>对象复用-方法介绍</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-gpool-funcs"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-gpool-funcs.md"/>
-    <published>2026-12-18T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">详细介绍GoFrame框架container/gpool组件中Pool与v2.10+泛型TPool[T]的完整API参考，涵盖New与NewTPool构造函数、函数类型定义、TTL/NewFunc/ExpireFunc导出字段、Get/Put/MustPut/Size/Clear/Close核心方法，以及ttl==0、ttl&lt;0、ttl&gt;0三种过期语义与后台定时清理机制。</summary>
-    <category term="组件列表"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame框架"/>
-    <category term="gpool"/>
-    <category term="对象复用"/>
-    <category term="对象池"/>
   </entry>
 </feed>

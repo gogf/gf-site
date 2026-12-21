@@ -1,0 +1,45 @@
+# GoFrame — 命令管理
+
+> 介绍GoFrame框架的gcmd命令行管理组件，提供结构化参数管理、多层级命令、自动类型转换、参数校验、链路跟踪等特性，支持从配置组件读取参数和自动生成帮助信息。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 核心组件 / 命令管理
+- 栏目主页：https://goframe.org/docs/core/gcmd
+- 栏目导读 (Markdown)：https://goframe.org/docs/core/gcmd.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：7 篇（总计约 10,607 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[核心组件](https://goframe.org/docs/core.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [命令管理-基本概念](https://goframe.org/docs/core/gcmd-intro.md)（更新：2026-12-18，约 989 tokens）
+  - 摘要：系统讲解GoFrame框架gcmd组件中命令行参数(Argument)与命令行选项(Option)的核心概念及本质区别，深入剖析位置参数的顺序性、选项的无序性与单字母缩写规则、空格与等号连接语法，并结合底层默认解析算法重点说明无数据选项的位置约束与Orphan显式声明机制，帮助开发者准确掌握并避免命令行解析常见误区。
+  - 核心章节：基本概念 | 选项位置与 = 号 | 默认解析规则
+  - 关键词：GoFrame, GoFrame框架, 命令管理, gcmd组件, 命令行参数, 命令行选项, Argument, Option
+- [命令管理-基础方法](https://goframe.org/docs/core/gcmd-funcs.md)（更新：2026-12-18，约 1,375 tokens）
+  - 摘要：全面介绍GoFrame框架gcmd组件提供的常用包级基础方法与导出上下文键常量，涵盖Init自定义命令行数据初始化、GetArg与GetArgAll位置参数获取、GetOpt与GetOptAll选项读取、GetOptWithEnv命令行选项与环境变量联合回退读取、BuildOptions命令行选项字符串拼接，以及CtxKey系列上下文键的典型使用方式与完整…
+  - 核心章节：常用方法 | 导出上下文键常量 | Init 自定义命令行 | GetArg 参数获取 | GetOpt 选项获取 | GetOptWithEnv 特性 等
+  - 关键词：GoFrame, GoFrame框架, 命令管理, gcmd组件, 基础方法, Init, GetArg, GetArgAll
+- [命令管理-Parser解析](https://goframe.org/docs/core/gcmd-parser.md)（更新：2026-12-18，约 1,670 tokens）
+  - 摘要：详细介绍GoFrame框架gcmd组件的Parser命令行解析器，涵盖Parse、ParseArgs、ParserFromCtx、GetArg、GetOpt与MarshalJSON等核心方法，深入讲解ParserOption大小写敏感与严格模式配置、supportedOptions为空时默认解析算法回退以及多无参短选项合并解析特性，并提供完整可运行的代码示…
+  - 核心章节：基本介绍 | 相关方法 | 选项配置与解析特性 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 命令行解析, gcmd, Parser解析, Parse, ParseArgs, ParserOption
+- [命令管理-命令行对象](https://goframe.org/docs/core/gcmd-command.md)（更新：2026-12-18，约 2,840 tokens）
+  - 摘要：全面介绍GoFrame框架gcmd组件的Command命令行对象管理方式，详细解析Command与Argument结构体定义、CaseSensitive大小写敏感解析选项、选项默认值自动展示到帮助信息、Func与FuncWithValue回调方法、Run与RunWithSpecificArgs等运行方法族、CommandFromCtx上下文获取、Print…
+  - 核心章节：基本介绍 | 回调方法 | 常用公开方法 | 帮助信息生成 | 层级命令管理
+  - 关键词：GoFrame, GoFrame框架, 命令行管理, gcmd, Command对象, Argument结构体, AddCommand, AddObject
+- [命令管理-结构化参数](https://goframe.org/docs/core/gcmd-struct.md)（更新：2026-12-18，约 3,053 tokens）
+  - 摘要：深入讲解GoFrame框架gcmd组件的对象化与结构化命令行参数管理，涵盖NewFromObject与AddObject子命令挂载、方法签名与Input/Output命名校验规则、匿名嵌入结构体展开、完整预定义标签说明、默认值自动展示到帮助信息、自动类型转换、参数校验及配置读取等核心特性，助力高效开发复杂命令行工具。
+  - 核心章节：命令行管理痛点 | 对象化管理命令 | 结构化管理入参 | 完整使用案例 | 预定义的标签 | 高级特性
+  - 关键词：GoFrame, GoFrame框架, 命令行管理, gcmd, 结构化参数, NewFromObject, AddObject, Input结构体
+- [命令管理-终端交互](https://goframe.org/docs/core/gcmd-scan.md)（更新：2026-12-18，约 343 tokens）
+  - 摘要：详细介绍GoFrame框架gcmd组件的终端交互功能，全面讲解Scan和Scanf两个核心方法的函数签名、格式化提示输出与标准输入读取机制，说明返回值自动调用gstr.Trim去除首尾空白及换行符的特性，并提供完整可运行的交互式命令行代码示例，适用于信息录入与操作确认等终端交互场景。
+  - 核心章节：基本介绍 | Scan 使用 | Scanf 使用
+  - 关键词：GoFrame, GoFrame框架, 命令管理, 终端交互, gcmd组件, 用户输入, Scan方法, Scanf方法
+- [命令管理-链路跟踪](https://goframe.org/docs/core/gcmd-tracing.md)（更新：2026-02-11，约 337 tokens）
+  - 摘要：详细介绍`GoFrame`框架命令管理组件的跨进程链路跟踪功能，基于`OpenTelemetry`规范实现主进程与子进程之间的链路信息自动传递，特别适用于临时运行的进程场景，通过`gctx.GetInitCtx()`获取初始化上下文实现链路信息的传递。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 命令管理, 链路跟踪, OpenTelemetry, 主进程, 子进程, gcmd

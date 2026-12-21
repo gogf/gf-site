@@ -1,0 +1,33 @@
+# GoFrame — ORM链式操作-时间维护
+
+> 介绍GoFrame框架中gdb模块ORM链式操作的时间维护特性，包括默认时间字段命名约定、支持的时间/整型/布尔字段类型、配置文件自定义与关闭、自动填充跳过规则（显式传值与FieldsEx排除）以及软删除自动启用机制，帮助开发者高效管理数据记录的创建、更新和软删除时间。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 核心组件 / 数据库ORM / ORM链式操作 / ORM链式操作-时间维护
+- 栏目主页：https://goframe.org/docs/core/gdb-chaining-soft-time
+- 栏目导读 (Markdown)：https://goframe.org/docs/core/gdb-chaining-soft-time.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：4 篇（总计约 4,537 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[ORM链式操作](https://goframe.org/docs/core/gdb-chaining.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [时间维护-基本使用](https://goframe.org/docs/core/gdb-chaining-soft-time-example.md)（更新：2026-12-18，约 1,484 tokens）
+  - 摘要：详细介绍GoFrame框架ORM链式操作中datetime类型时间字段的基本使用方法，包括created_at写入时间、updated_at更新时间、deleted_at数据软删除、多表联表查询的软删除条件拼接，以及使用Unscoped忽略时间特性和执行物理硬删除的完整示例。
+  - 核心章节：示例 SQL | created_at 写入时间 | deleted_at 数据软删除 | updated_at 更新时间 | 联表查询的场景 | Unscoped 忽略时间特性
+  - 关键词：GoFrame, GoFrame框架, ORM, gdb, 时间维护, 软删除, 物理删除, created_at
+- [时间维护-整型字段](https://goframe.org/docs/core/gdb-chaining-soft-time-numeric-fields.md)（更新：2026-12-18，约 1,277 tokens）
+  - 摘要：详细介绍GoFrame框架ORM链式操作中整型时间字段（created_at、updated_at、deleted_at）的自动维护机制，包括秒级时间戳自动填充、软删除条件deleted_at=0、多表联表查询软删除拼接、更新操作行为以及通过SoftTimeOption调整时间粒度的方法。
+  - 核心章节：示例 SQL | created_at 写入时间 | deleted_at 数据软删除 | updated_at 更新时间 | 联表查询的场景 | 控制写入时间粒度
+  - 关键词：GoFrame, GoFrame框架, ORM, gdb, 时间维护, 整型字段, 时间戳, created_at
+- [时间维护-布尔字段](https://goframe.org/docs/core/gdb-chaining-soft-time-bool-fields.md)（更新：2026-12-18，约 851 tokens）
+  - 摘要：详细介绍GoFrame框架ORM链式操作中布尔类型时间字段（特别是deleted_at软删除字段）的支持机制，包括写入与软删除绑定Go bool参数、不同数据库方言通过GetBoolLiteral生成WHERE条件字面量（MySQL为0，PostgreSQL/GaussDB/ClickHouse为false）以及字段类型选型建议。
+  - 核心章节：写入与过滤机制 | 示例 SQL | created_at 写入时间 | deleted_at 数据软删除
+  - 关键词：GoFrame, GoFrame框架, ORM, gdb, 时间维护, 时间字段, 布尔字段, bit(1)
+- [时间维护-SoftTimeOption](https://goframe.org/docs/core/gdb-chaining-soft-time-option.md)（更新：2026-12-18，约 925 tokens）
+  - 摘要：详细介绍在GoFrame框架中使用Model.SoftTime与SoftTimeOption自定义ORM时间维护写入粒度的方法，涵盖SoftTimeOption结构体与方法签名、SoftTimeType全部粒度常量说明、bigint建表SQL以及毫秒级时间戳写入与软删除示例。
+  - 核心章节：方法与结构体定义 | 示例 SQL | 使用示例
+  - 关键词：GoFrame, GoFrame框架, ORM, gdb, 时间维护, SoftTimeOption, SoftTimeType, SoftTime

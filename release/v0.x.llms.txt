@@ -1,0 +1,27 @@
+# GoFrame — 历史版本记录 v0.x
+
+> 本节详细记录了GoFrame框架v0.x版本的所有历史更新，包括各个版本的功能改进、性能优化和问题修复等内容，以便开发者快速了解版本变化和新特性。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：版本发布记录 / 历史版本记录 v0.x
+- 栏目主页：https://goframe.org/release/v0.x
+- 文档版本：2.10.x(Latest)
+- 收录文档：3 篇（总计约 2,233 tokens，最近更新：2024-11-18）
+- 上级栏目索引：[版本发布记录](https://goframe.org/release.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [v0.3 2018-08-07](https://goframe.org/release/v0.3.0.md)（更新：2024-11-18，约 1,103 tokens）
+  - 摘要：GoFrame框架的v0.3版本的新增特性、功能改进和问题修复。新特性包括增加DES加密/解密算法包、Kafka的Gololang客户端、以及对象复用池等。功能改进涵盖了网络通信包的重构、数据库查询缓存特性、HTPP客户端账号密码设置，以及服务器路由匹配规则增强等。另外，还对多个包和函数进行了优化，提高了系统性能和稳定性。
+  - 核心章节：新特性 | 新功能 | 功能改进 | 问题修复
+  - 关键词：GoFrame, GoFrame框架, DES加密, Kafka客户端, 对象复用池, 网络通信, 并发安全, 数据库调试
+- [v0.2 2018-05-21](https://goframe.org/release/v0.2.0.md)（更新：2024-11-18，约 744 tokens）
+  - 摘要：此版本v0.2包括多个新特性和功能更新，如GoFrame框架的平滑重启特性、gflock文件锁模块、gproc进程管理模块以及强大的gpage分页管理模块。此外，还新增了ghttp.Server多端口监听特性和gspath目录检索工具。功能改进涵盖增强的gredis客户端、gdb方法的性能优化以及ghttp包中请求记录的增强。多个问题修复确保了GoFram…
+  - 核心章节：新特性 | 新功能 | 功能改进 | 问题修复
+  - 关键词：GoFrame, GoFrame框架, v0.2, 平滑重启, gflock, gproc, gpage, ghttp
+- [v0.1 2018-04-23](https://goframe.org/release/v0.1.0.md)（更新：2024-11-18，约 386 tokens）
+  - 摘要：v0.1版本更新发布，新增多个模块并改进现有功能，包括GoFrame框架的gfsnotify文件监控、配置和模板引擎更新机制、gconv类型转换、gpage分页管理、多样化日志处理、gredis封装Redis操作，增强ghttp和gdb功能，提供详细开发文档，并修复多项问题。
+  - 关键词：GoFrame, GoFrame框架, gfsnotify, 配置管理, 模板引擎, gconv, gpage分页, ghttp

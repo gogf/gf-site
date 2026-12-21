@@ -1,0 +1,25 @@
+# GoFrame — UDP组件
+
+> 全面介绍GoFrame框架中的net/gudp无连接UDP网络通信组件，详细说明服务端基于gudp.Server与gudp.ServerConn监听和响应数据报、客户端基于可复用的gudp.ClientConn连接对象与包级短连接工具方法发起通信的核心架构与使用方式。完整列出FreePortAddress常量、ServerHandler回调类型及Server全部公开方法，并提供基础监听测试、命名单例管理以及随机空闲端口监听的完整可运行示例代码。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 组件列表 / 网络组件 / UDP组件
+- 栏目主页：https://goframe.org/docs/components/network-gudp
+- 栏目导读 (Markdown)：https://goframe.org/docs/components/network-gudp.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：2 篇（总计约 2,982 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[网络组件](https://goframe.org/docs/components/network.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [UDP组件-连接对象](https://goframe.org/docs/components/network-gudp-conn.md)（更新：2026-12-18，约 1,806 tokens）
+  - 摘要：详细介绍GoFrame框架net/gudp网络组件中的服务端连接对象gudp.ServerConn、客户端连接对象gudp.ClientConn以及重试配置结构体gudp.Retry。系统梳理两者在连接设计与发送签名上的差异、完整公开方法列表、UDP数据报边界与缓冲区注意事项、客户端连接复用机制以及超时与失败重试控制，并提供基于ServerConn与Cli…
+  - 核心章节：基本介绍 | 接口列表 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, gudp, gudp.ServerConn, gudp.ClientConn, gudp.Retry, NewServerConn, NewClientConn
+- [UDP组件-工具方法](https://goframe.org/docs/components/network-gudp-funcs.md)（更新：2026-12-18，约 1,176 tokens）
+  - 摘要：全面介绍GoFrame框架net/gudp网络组件提供的包级工具方法与最佳实践，详细讲解用于创建标准库UDP连接的NewNetConn函数、适用于短连接一次性发送与收发请求的Send与SendRecv函数（支持自定义接收缓冲区大小及Retry失败重试配置），同时明确标注源码中已废弃的GetFreePort、GetFreePorts与MustGetFreeP…
+  - 核心章节：基本介绍 | 常用工具方法 | 已废弃的端口获取方法 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, gudp, UDP组件, 工具方法, NewNetConn, Send, SendRecv

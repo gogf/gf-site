@@ -1,0 +1,25 @@
+# GoFrame — ORM接口开发
+
+> GoFrame 框架中 gdb 模块的 ORM 接口开发指南。通过高度可扩展的 DB 与 Driver 接口设计，开发者可以继承 Core 或已有驱动灵活覆盖 DoFilter、DoCommit、DoQuery、DoExec 等底层方法，轻松实现自定义回调处理或接入第三方数据库驱动。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 核心组件 / 数据库ORM / ORM接口开发
+- 栏目主页：https://goframe.org/docs/core/gdb-interface
+- 栏目导读 (Markdown)：https://goframe.org/docs/core/gdb-interface.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：2 篇（总计约 3,856 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[数据库ORM](https://goframe.org/docs/core/gdb.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [ORM接口开发-回调处理](https://goframe.org/docs/core/gdb-interface-callback.md)（更新：2026-12-18，约 1,582 tokens）
+  - 摘要：在使用 GoFrame 框架进行 ORM 接口开发时，可通过继承官方驱动（如 mysql.Driver）并覆盖 DoCommit、DoFilter、DoQuery、DoExec 等底层方法实现 SQL 审计、日志记录与鉴权拦截。本文详细演示安全覆盖 DoCommit 的完整示例，并说明事务阶段 in.Link 为 nil 与主从只读从库等关键注意事项。
+  - 核心章节：基本介绍 | 使用示例 | DoCommitInput 与 SqlType 说明 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, ORM接口, gdb接口, 自定义回调, DoCommit, DoFilter, DoQuery
+- [ORM接口开发-驱动开发](https://goframe.org/docs/core/gdb-interface-driver.md)（更新：2026-12-18，约 2,274 tokens）
+  - 摘要：在 GoFrame 框架中进行 ORM 数据库驱动开发与注册的完整指南。详细介绍如何通过嵌入 *gdb.Core 实现 gdb.Driver 与 gdb.DB 接口、使用 gdb.Register 注册驱动并享受 DriverWrapperDB 自动缓存，以及非 MySQL 方言驱动开发所需的执行重写、方言元信息与类型转换等全套扩展方法。
+  - 核心章节：驱动注册 | 驱动实现 | 核心必选接口方法 | 方言扩展接口方法（按需覆盖）
+  - 关键词：GoFrame, GoFrame框架, 数据库驱动, 自定义驱动, 接口开发, 驱动开发, gdb模块, Driver接口

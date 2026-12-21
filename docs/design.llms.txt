@@ -1,0 +1,93 @@
+# GoFrame — 框架设计
+
+> 介绍 GoFrame 框架的核心设计思想，包括全链路跟踪、全错误堆栈、接口化与泛型、模块化、统一框架、隐式与显式初始化等理念。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 框架设计
+- 栏目主页：https://goframe.org/docs/design
+- 栏目导读 (Markdown)：https://goframe.org/docs/design.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：16 篇（总计约 31,254 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[开发手册](https://goframe.org/docs.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [工程开发设计](https://goframe.org/docs/design/project.llms.txt)（7 篇，约 14,284 tokens）：GoFrame框架是一个模块化设计的工具库，适用于开发业务项目特别是微服务项目。本文档提供了工程开发设计和实践，通过丰富的经验帮助开发者解决常见难题，同时强调理解设计背景和思路对推动团队开发的价值。
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [模块化设计](https://goframe.org/docs/design/modular.md)（更新：2026-12-18，约 2,931 tokens）
+  - 摘要：介绍软件模块化设计的核心原则与 GoFrame v2 框架的模块化演进实践，包括模块复用三大原则（REP 复用/发布等同原则、CCP 共同闭包原则、CRP 共同复用原则）及其张力平衡；详解 GoFrame v2 主模块 github.com/gogf/gf/v2 轻量核心聚合与 contrib/ 下 29 个独立版本管理子模块的分层解耦设计，兼顾统一维护与…
+  - 核心章节：一、什么是模块 | 二、模块化的目标 | 三、模块复用原则 | 四、框架模块设计 | 五、常见问题解答
+  - 关键词：模块化设计, 软件解耦, 代码复用, GoFrame框架, GoFrame v2, Golang模块, go.mod, contrib子模块
+- [统一框架设计](https://goframe.org/docs/design/unified.md)（更新：2026-02-11，约 1,734 tokens）
+  - 摘要：介绍GoFrame统一框架设计的意义和必要性，包括技术体系化（体系完善、组件丰富、规范统一、设计严密）、开发规范化（代码结构、分层模型、封装设计）、组件统一化（收归统一管理、降低选择成本）、版本一致性（降低维护复杂度）、解决方案沉淀（工具和代码形式优先）、避免资源浪费（避免重复造轮）等六大方面，使得开发人员能够将精力关注于业务本身。
+  - 核心章节：一、技术体系化 | 二、开发规范化 | 三、组件统一化 | 四、版本一致性 | 五、解决方案沉淀 | 六、避免资源浪费
+  - 关键词：GoFrame, GoFrame框架, 开发框架, 软件架构, 技术体系化, 开发规范化, 组件统一化, 版本一致性
+- [全链路跟踪设计](https://goframe.org/docs/design/tracing.md)（更新：2026-12-18，约 1,298 tokens）
+  - 摘要：介绍 GoFrame 框架的全链路跟踪设计理念与工程实践，包括对 OpenTelemetry（OTEL）标准的原生支持、全核心组件统一透传 ctx 上下文变量、日志组件自动关联 TraceID 与 Span 信息、HTTP 与 gRPC 跨服务隐式链路传递，以及基于 net/gtrace、otlpgrpc、otlphttp 与 grpcx 的生产接入指南。
+  - 核心章节：一、项目实践的痛点 | 二、框架全链路跟踪设计 | 三、落地接入与相关组件
+  - 关键词：GoFrame, 全链路跟踪, OpenTelemetry, OTEL, 服务可观测性, gtrace, gctx, glog
+- [全错误堆栈设计](https://goframe.org/docs/design/error-stack.md)（更新：2026-02-11，约 783 tokens）
+  - 摘要：介绍 GoFrame 框架的全错误堆栈设计，包括统一的错误处理组件、统一的错误处理方案、全组件对带有错误堆栈的 error 返回支持、关键组件的错误堆栈打印功能。解决了项目实践中缺少统一错误处理方案、日志打桩随处可见、错误堆栈缺失难以定位、第三方组件错误不带堆栈等常见痛点，降低错误排查和维护成本。
+  - 核心章节：一、项目错误处理痛点 | 二、框架全错误堆栈设计
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 错误堆栈, 统一错误处理, 日志打桩, 错误组件, 堆栈信息
+- [接口化与泛型设计](https://goframe.org/docs/design/interface-generic.md)（更新：2026-12-18，约 3,249 tokens）
+  - 摘要：深入介绍 GoFrame v2.10 框架中三层互补的抽象体系：面向组件扩展的接口化设计（Adapter、Driver、Storage、Registry、Selector、Provider）、面向跨存储与协议边界的动态变量（gvar.Var），以及基于 Go 1.25 原生编译期泛型的并发安全容器（KVMap、TArray、TSet、TPool 等）、强类…
+  - 核心章节：一、基本介绍 | 二、组件接口化设计 | 三、跨存储边界的动态变量（gvar.Var） | 四、Go 原生编译期泛型设计（[T]） | 五、选型与使用建议
+  - 关键词：GoFrame, 接口化设计, Go原生泛型, 动态变量, gvar, KVMap, TArray, SortedTArray
+- [隐式与显式初始化](https://goframe.org/docs/design/initialization.md)（更新：2026-12-18，约 1,555 tokens）
+  - 摘要：详细介绍 Go 程序启动阶段的隐式初始化与显式初始化机制及 GoFrame v2 标准工程范式：剖析 init 函数在 Golang v1.21+ 中的执行顺序风险与适用边界，展示如何通过 main.go 匿名导入完成资源打包、服务实现与数据库/Redis 驱动的轻量隐式注册，以及如何将所有涉及配置读取、外部 I/O、依赖顺序和错误返回的业务显式初始化统一…
+  - 核心章节：一、隐式初始化 | 二、显式初始化（GoFrame v2 标准范式） | 三、如何选择 | 四、扩展阅读
+  - 关键词：GoFrame, GoFrame框架, 隐式初始化, 显式初始化, init函数, gcmd.Command, gctx.GetInitCtx, 匿名导入
+- [Golang枚举值管理](https://goframe.org/docs/design/enums.md)（更新：2026-12-18，约 1,814 tokens）
+  - 摘要：介绍在 Go 语言中使用自定义具名类型与 const 常量模拟枚举值的规范实践，以及 GoFrame v2.10 围绕枚举值构建的自动化工程闭环：详解 gf gen enums 的 AST 语法识别约束（包级导出常量与包内自定义具名类型）、默认扫描目录 api 与输出路径 internal/packed/packed_enums.go、启动自动注册机制，以…
+  - 核心章节：一、Go 实现枚举值 | 二、GoFrame 枚举定义规范与识别约束 | 三、自动化生成与加载闭环（gf gen enums） | 四、文档与参数校验双闭环 | 五、扩展阅读
+  - 关键词：GoFrame, GoFrame框架, Golang枚举, const枚举, 自定义类型, 导出常量, gf gen enums, packed_enums.go
+- [Context共享变量](https://goframe.org/docs/design/context-variable.md)（更新：2026-12-18，约 2,923 tokens）
+  - 摘要：详细介绍在 GoFrame v2 项目中如何基于标准库 context.Context 规范传递和管理请求级共享变量，涵盖使用 gctx.StrKey 避免 staticcheck SA1029 告警、在 internal/consts 与 internal/model 中定义键名与上下文结构、通过 internal/logic/bizctx 与 gf…
+  - 核心章节：一、键名与结构定义 | 二、业务逻辑封装（internal/logic/bizctx + gf gen service） | 三、上下文变量注入 | 四、上下文变量使用 | 五、空指针防护与并发安全 | 六、其他注意事项
+  - 关键词：GoFrame, GoFrame框架, Context, 上下文变量, 共享变量, gctx.StrKey, SA1029, internal/logic/bizctx
+
+### 工程开发设计
+
+- [代码分层设计](https://goframe.org/docs/design/project-layer.md)（更新：2024-11-11，约 1,614 tokens）
+  - 摘要：GoFrame框架的代码分层设计，包括MVC设计模式和三层架构设计。MVC设计模式适合需要服务端渲染页面的业务场景，而三层架构设计强调高内聚低耦合的思想，通过将业务逻辑层与数据访问层进行分离，提高项目的维护性和灵活性。
+  - 核心章节：一、基本介绍 | 二、 MVC 设计模式 | 三、 3-Tier Architecture | 四、更进一步了解
+  - 关键词：GoFrame框架, 代码分层设计, MVC设计模式, 三层架构, 业务逻辑层, 数据访问层, 表示层UI, 模型定义层
+- [工程目录设计🔥](https://goframe.org/docs/design/project-structure.md)（更新：2026-12-18，约 3,433 tokens）
+  - 摘要：详细介绍GoFrame框架的工程目录设计，基于三层架构模型并结合现代工程实践进行改进，为不同复杂度的业务项目提供通用且灵活的目录结构规范。涵盖api、controller、logic与service接口解耦分层、dao、model、packed、manifest、utility及Makefile等目录与文件的完整职责说明。
+  - 核心章节：一、工程目录结构 | 二、请求分层流转 | 三、常见问题解答
+  - 关键词：GoFrame, GoFrame框架, 工程目录设计, 代码分层, 框架设计, 业务逻辑, 目录结构, 项目开发
+- [工程开发设计(🔥重点🔥)](https://goframe.org/docs/design/project.md)（更新：2026-01-30，约 683 tokens）
+  - 摘要：GoFrame框架是一个模块化设计的工具库，适用于开发业务项目特别是微服务项目。本文档提供了工程开发设计和实践，通过丰富的经验帮助开发者解决常见难题，同时强调理解设计背景和思路对推动团队开发的价值。
+  - 核心章节：基本介绍 | 注意事项 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 工程开发, 设计实践, 微服务项目, 模块化设计, 工具库, 开箱即用
+- [结构化编程设计](https://goframe.org/docs/design/project-struct-parameter.md)（更新：2026-12-18，约 1,637 tokens）
+  - 摘要：详细介绍在GoFrame框架下如何通过结构化编程提升工程代码质量，对比controller与service层的非结构化痛点，给出标准的GoFrame v2请求响应与业务入参出参结构体示例，讲解v2.10新增的body:"*"整包JSON数组请求体绑定能力，以及gf gen ctrl与gf gen service工具链自动化支撑。
+  - 核心章节：一、基本介绍 | 二、结构化编程 | 三、工具链自动化支撑 | 四、注意事项
+  - 关键词：GoFrame, GoFrame框架, 结构化编程, 参数管理, 代码设计, 接口优化, 自动化文档生成, 代码维护
+- [数据模型与业务模型](https://goframe.org/docs/design/project-models.md)（更新：2026-12-18，约 1,816 tokens）
+  - 摘要：全面介绍GoFrame框架中的数据模型与业务模型分类与规范，包括由gf gen dao自动生成的Entity数据模型（含orm与json标签）、api层版本化接口输入输出模型（XxxReq/XxxRes）、model层业务输入输出模型（XxxInput/XxxOutput），以及采用do:true元数据标签与any字段类型简化DAO操作的DO领域模型。
+  - 核心章节：一、数据模型 | 二、业务模型 | 三、其他模型
+  - 关键词：GoFrame, GoFrame框架, 数据模型, 业务模型, Entity, DO模型, 接口输入输出模型, 业务输入输出模型
+- [微服务大仓管理模式](https://goframe.org/docs/design/project-mono-repo.md)（更新：2026-12-18，约 2,448 tokens）
+  - 摘要：全面介绍GoFrame框架对微服务单仓管理（mono-repo）模式的支持，涵盖大仓与子服务的gf init脚手架初始化命令、go.work多模块协作、仓库职责划分、代码可见性管理、接口兼容性规范、Docker镜像构建与Kustomize部署，以及内置的Makefile工程开发指令。
+  - 核心章节：一、前置阅读 | 二、大仓管理
+  - 关键词：GoFrame, GoFrame框架, 微服务, 单仓管理, 大仓管理, mono-repo, 代码开发, 权限管理
+
+### 工程开发设计 / DAO封装设计
+
+- [DAO-组件痛点及改进](https://goframe.org/docs/design/project-dao-pain.md)（更新：2026-12-18，约 1,970 tokens）
+  - 摘要：介绍在GoFrame框架中使用DAO设计的优点，以及现有ORM组件使用中的痛点与工程化解决方案。通过DAO对象封装、自动字段映射与过滤、Columns方法消除字符串硬编码、OpenTelemetry可观测性支持与模型解耦设计，大幅提升数据库开发维护效率并降低耦合与线上风险。
+  - 核心章节：一、现有 ORM 使用示例 | 二、现有痛点描述 | 三、改进方案设计
+  - 关键词：DAO, GoFrame, GoFrame框架, 数据访问对象, ORM, GRPC, 数据库优化, 代码封装
+- [DAO-工程痛点及改进](https://goframe.org/docs/design/project-dao-improvement.md)（更新：2026-12-18，约 1,366 tokens）
+  - 摘要：深入探讨在GoFrame框架业务项目开发中的DAO工程痛点及系统化改进策略。通过自动化数据模型管理、数据与业务模型隔离、自动化DAO代码生成、引入DO数据转换模型以及基于gf gen dao多分组配置的数据操作权限收口，全面提升数据操作效率并降低维护成本与线上风险。
+  - 核心章节：一、基本介绍 | 二、工程化痛点 | 三、工程化改进
+  - 关键词：GoFrame, GoFrame框架, DAO改进, 数据库操作, 数据模型, 业务模型, ORM抽象, 工程化设计

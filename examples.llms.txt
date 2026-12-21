@@ -1,0 +1,493 @@
+# GoFrame — 功能示例
+
+> 涵盖 HTTP Server、gRPC、数据库 ORM、Redis、配置中心、服务注册发现、负载均衡、可观测性与工程最佳实践示例
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：功能示例
+- 文档版本：2.10.x(Latest)
+- 收录文档：67 篇（总计约 47,495 tokens，最近更新：2026-12-18）
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [gRPC](https://goframe.org/examples/grpc.llms.txt)（5 篇，约 1,098 tokens）：Github Source//github.com/gogf/examples/tree/main/grpc
+- [NoSQL](https://goframe.org/examples/nosql.llms.txt)（2 篇，约 1,076 tokens）：GoFrame框架中NoSQL数据库集成全面示例集合，展示如何使用各种非SQL数据库解决方案。包含Redis缓存与数据存储、MongoDB文档型数据库等主流NoSQL方案。演示了Redis的键值操作、分布式锁、发布订阅模式、缓存策略、MongoDB的CRUD操作、聚合查询、索引…
+- [数据库](https://goframe.org/examples/database.llms.txt)（2 篇，约 2,798 tokens）：GoFrame框架中的数据库操作全面示例集合，展示如何使用GoFrame的ORM组件进行各种数据库操作。包含ORM基础CRUD操作、复杂条件查询、联表查询、聚合查询、事务处理与回滚、数据库连接池配置与管理、加密密码安全连接、预编译语句防SQL注入、批量插入与更新优化、分页查询实…
+- [HTTP Server](https://goframe.org/examples/httpserver.llms.txt)（13 篇，约 8,697 tokens）：GoFrame框架中的HTTP服务器全面功能示例集合，涵盖Web应用开发的各种常见场景。包含JWT身份认证、Basic Auth基础认证、反向代理实现、请求限流控制、Server-Sent Events(SSE)实时推送、WebSocket双向通信、文件上传处理、Swagger…
+- [配置管理](https://goframe.org/examples/config.llms.txt)（6 篇，约 2,437 tokens）：GoFrame框架中的配置管理功能示例集合，展示如何集成多种配置中心解决方案。包含Apollo分布式配置中心、Consul键值存储、Nacos配置管理、Polaris北极星配置、Kubernetes ConfigMap集成等多种方案。演示动态配置加载、实时配置更新、配置版本管理…
+- [注册发现](https://goframe.org/examples/registry.llms.txt)（6 篇，约 3,741 tokens）：GoFrame 框架中的服务注册与发现示例集合，全面展示基于 gsvc 抽象接口集成多种主流注册中心方案的用法，涵盖 Etcd、Consul、Nacos、北极星 Polaris、ZooKeeper（contrib/registry/zookeeper）以及基于本地文件的…
+- [负载均衡](https://goframe.org/examples/balancer.llms.txt)（2 篇，约 460 tokens）：GoFrame框架中的负载均衡功能全面示例集合，展示如何实现分布式系统中的服务负载均衡。包含HTTP服务负载均衡、北极星Polaris服务网格集成等多种方案。演示了服务实例管理、负载均衡算法(轮询、加权轮询、最少连接、随机、哈希)、健康检查机制、服务故障转移、动态权重调整、粘性…
+- [可观测性](https://goframe.org/examples/observability.llms.txt)（19 篇，约 14,853 tokens）：GoFrame框架中的可观测性功能全面示例集合，涵盖分布式链路追踪(Tracing)和指标监控(Metrics)两大核心领域。展示如何集成OpenTelemetry标准、Jaeger链路追踪、Prometheus指标收集、Zipkin分布式追踪等主流可观测性方案。包含HTTP/…
+- [工程实践](https://goframe.org/examples/practices.llms.txt)（5 篇，约 8,291 tokens）
+
+## 收录文档 (Documents)
+
+### gRPC
+
+- [gRPC](https://goframe.org/examples/grpc.md)（更新：2025-02-21，约 515 tokens）
+  - 摘要：Github Source//github.com/gogf/examples/tree/main/grpc
+  - 核心章节：介绍 | 注意事项 | 示例列表
+
+### gRPC / basic
+
+- [基础示例](https://goframe.org/examples/grpc/basic.md)（更新：2026-02-11，约 203 tokens）
+  - 摘要：演示GoFrame应用程序中gRPC的基础实现，涵盖协议缓冲区定义、服务创建和客户端-服务器通信。本示例展示了如何使用GoFrame创建gRPC服务器和客户端、定义和编译用于服务契约的协议缓冲区、实现带有业务逻辑的服务处理器、进行同步和异步RPC调用、处理错误和状态码、以及与GoFrame的配置和日志系统集成。主要功能包括:完整的服务器和客户端设置、协议缓…
+  - 核心章节：介绍 | 目录结构 | 环境要求 | 使用说明
+  - 关键词：grpc, 基础, goframe
+
+### HTTP Server / jwt
+
+- [JWT认证](https://goframe.org/examples/httpserver/jwt.md)（更新：2026-02-11，约 380 tokens）
+  - 摘要：演示在GoFrame HTTP服务器中实现全面的JWT(JSON Web Token)认证，用于安全的API访问控制。本示例展示了带有自定义声明和过期时间的JWT令牌生成、令牌验证和校验中间件、使用HS256/RS256算法进行安全令牌签名、用于延长会话的刷新令牌机制、带有认证中间件的受保护路由实现、对无效或过期令牌的错误处理、以及与GoFrame中间件系…
+  - 核心章节：功能特性 | 项目结构 | API接口 | 运行示例 | 测试API | 安全注意事项 等
+  - 关键词：http, server, jwt, authentication, goframe
+
+### NoSQL
+
+- [NoSQL](https://goframe.org/examples/nosql.md)（更新：2026-02-11，约 223 tokens）
+  - 摘要：GoFrame框架中NoSQL数据库集成全面示例集合，展示如何使用各种非SQL数据库解决方案。包含Redis缓存与数据存储、MongoDB文档型数据库等主流NoSQL方案。演示了Redis的键值操作、分布式锁、发布订阅模式、缓存策略、MongoDB的CRUD操作、聚合查询、索引管理、事务处理等功能。展示了连接池管理、数据序列化、错误处理、性能优化等最佳实践…
+  - 核心章节：介绍 | 注意事项 | 示例列表
+  - 关键词：nosql, mongodb, redis, database, goframe
+
+### 配置管理 / apollo
+
+- [Apollo](https://goframe.org/examples/config/apollo.md)（更新：2026-02-11，约 205 tokens）
+  - 摘要：演示如何在GoFrame应用程序中无缝集成Apollo配置中心实现集中式配置管理。本示例展示了Apollo客户端的初始化与配置、配置适配器的实现方法、动态配置加载与解析、实时配置更新机制、完善的错误处理和日志记录、以及配置值的获取方式。主要功能包括:通过Apollo实现集中式配置管理、支持多环境和命名空间、自动配置刷新能力、使用GoFrame配置组件进行类…
+  - 核心章节：介绍 | 目录结构 | 环境要求 | 使用说明
+  - 关键词：配置中心, apollo, goframe
+
+### 配置管理 / consul
+
+- [Consul](https://goframe.org/examples/config/consul.md)（更新：2026-02-11，约 197 tokens）
+  - 摘要：演示如何在GoFrame应用程序中全面集成HashiCorp Consul配置中心实现分布式配置管理。本示例展示了Consul客户端的设置与初始化、GoFrame配置组件的适配器实现、动态配置加载与解析、实时配置监听与更新、完善的错误处理和日志记录、以及安全的配置值获取。主要功能包括:通过Consul KV存储实现分布式配置管理、支持多数据中心和命名空间、…
+  - 核心章节：介绍 | 目录结构 | 环境要求 | 使用说明
+  - 关键词：配置中心, consul, goframe
+
+### 配置管理 / nacos
+
+- [Nacos](https://goframe.org/examples/config/nacos.md)（更新：2026-02-11，约 212 tokens）
+  - 摘要：演示如何在GoFrame应用程序中无缝集成阿里巴巴Nacos配置中心实现动态配置管理。本示例展示了Nacos客户端的初始化与配置、GoFrame配置组件适配器的实现、动态配置加载与热更新、实时配置监听与变更通知、命名空间和分组管理、完善的错误处理和日志记录、以及安全的配置值获取。主要功能包括:通过Nacos实现集中式配置管理、支持多环境和命名空间隔离、无需…
+  - 核心章节：介绍 | 目录结构 | 环境要求 | 使用说明
+  - 关键词：配置中心, nacos, goframe
+
+### 配置管理 / polaris
+
+- [Polaris](https://goframe.org/examples/config/polaris.md)（更新：2026-02-11，约 217 tokens）
+  - 摘要：演示如何在GoFrame应用程序中无缝集成腾讯云Polaris配置中心实现服务网格配置管理。本示例展示了Polaris客户端的设置与初始化、GoFrame配置组件适配器的实现、动态配置加载与热更新、实时配置监听与同步、命名空间和文件分组管理、完善的错误处理和日志记录、以及安全的配置值获取。主要功能包括:通过Polaris实现集中式配置管理、支持多命名空间和…
+  - 核心章节：介绍 | 目录结构 | 环境要求 | 使用说明
+  - 关键词：配置中心, polaris, goframe
+
+### 数据库 / encoded-pass
+
+- [加密密码数据库连接](https://goframe.org/examples/database/encoded-pass.md)（更新：2026-02-11，约 652 tokens）
+  - 摘要：演示如何在GoFrame中实现自定义数据库驱动以处理加密的数据库密码，提升应用程序安全性。本示例展示了如何创建带有AES加密和Base64编码的自定义MySQL驱动、连接建立时的自动密码解密机制、配置文件中的安全凭据存储、透明的数据库连接处理、以及与GoFrame数据库组件的无缝集成。主要功能包括:加密密码存储、自定义驱动注册、自动解密中间件、生产级安全模…
+  - 核心章节：介绍 | 环境要求 | 目录结构 | 功能特点 | 设置步骤 | 密码加密 等
+  - 关键词：数据库, 安全, 加密密码, 加密, goframe
+
+### gRPC / resolver
+
+- [服务发现](https://goframe.org/examples/grpc/resolver.md)（更新：2026-02-11，约 253 tokens）
+  - 摘要：演示在GoFrame中实现gRPC服务解析器并集成etcd以实现动态服务发现和解析。本示例展示了如何使用etcd作为服务注册中心配置服务解析器、通过自动心跳向etcd注册gRPC服务、使用解析器API动态发现和解析服务、自动处理服务实例的更新和移除、实现客户端服务发现、以及管理服务健康监控。主要功能包括:基于etcd的服务注册中心、自动服务注册和注销、动态…
+  - 核心章节：介绍 | 目录结构 | 环境要求 | 使用说明
+  - 关键词：grpc, 服务发现, etcd, goframe
+
+### HTTP Server / proxy
+
+- [反向代理](https://goframe.org/examples/httpserver/proxy.md)（更新：2026-02-11，约 233 tokens）
+  - 摘要：演示使用GoFrame实现反向代理服务器以进行请求转发和负载分发。本示例展示了带有目标后端服务器的反向代理设置和配置、带有头保留的HTTP请求和响应转发、自定义头操作和转换、连接池和keepalive管理、错误处理和故障转移逻辑、以及与GoFrame中间件系统集成。主要功能包括:灵活的代理配置、透明请求转发、响应流支持、自定义路由规则、负载均衡集成、生产级…
+  - 核心章节：介绍 | 环境要求 | 使用说明
+  - 关键词：http, 服务器, 代理, 反向代理, goframe
+
+### NoSQL / redis
+
+- [Redis](https://goframe.org/examples/nosql/redis.md)（更新：2026-12-18，约 647 tokens）
+  - 摘要：演示在 GoFrame 应用中结合配置组件 g.Cfg() 与第三方客户端 github.com/redis/go-redis/v9 连接并操作 Redis。本示例展示了从 config.yaml 读取地址与密码配置、使用 gctx 上下文初始化 Redis 客户端、执行 PING 连通性检查以及完成基础 SET/GET 键值读写与日志输出的完整流程。
+  - 核心章节：概述 | 环境要求 | 代码结构 | 功能特性 | 配置说明 | 使用 Docker 运行 Redis 等
+  - 关键词：nosql, redis, go-redis, 缓存, cache, database, 数据库, goframe
+
+### 可观测性 / 指标收集 / basic
+
+- [基础用法](https://goframe.org/examples/observability/metric/basic.md)（更新：2026-02-11，约 664 tokens）
+  - 摘要：演示在GoFrame中使用OpenTelemetry和Prometheus集成的全面基础指标类型及其用法。本示例展示了用于跟踪事件发生的计数器指标、用于测量分布的直方图指标、用于当前值的仪表指标、以及用于双向计数的UpDownCounter。主要功能包括:指标创建和注册、属性配置和标签、指标值记录和观察、与Prometheus导出器集成、OpenTelem…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明
+  - 关键词：指标, 基础, prometheus, opentelemetry, goframe
+
+### 可观测性 / 指标收集 / callback
+
+- [回调处理](https://goframe.org/examples/observability/metric/callback.md)（更新：2026-02-11，约 473 tokens）
+  - 摘要：演示在GoFrame中使用OpenTelemetry和Prometheus实现基于回调的指标收集以进行异步指标更新。本示例展示了指标的回调函数注册、通过回调自动更新指标值、异步指标观察、可观察的计数器和仪表模式、系统资源指标收集、以及定时指标更新。主要功能包括:非阻塞指标收集、周期性回调执行、系统指标集成(CPU、内存、goroutines)、延迟指标评估…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明
+  - 关键词：指标, 回调, prometheus, opentelemetry, goframe
+
+### 可观测性 / 指标收集 / dynamic_attributes
+
+- [动态属性](https://goframe.org/examples/observability/metric/dynamic_attributes.md)（更新：2026-02-11，约 615 tokens）
+  - 摘要：演示在GoFrame中使用OpenTelemetry和Prometheus管理动态指标属性以实现运行时属性更新。本示例展示了运行时属性修改、基于上下文的属性注入、请求作用域的指标标签、动态属性值解析、每请求指标自定义、以及灵活的标签模式。主要功能包括:在指标记录时更新属性、从请求上下文提取属性、注入用户/租户/会话ID、动态标签值计算、属性值缓存、生产级模…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明
+  - 关键词：指标, 动态属性, prometheus, opentelemetry, goframe
+
+### 可观测性 / 指标收集 / global_attributes
+
+- [全局属性](https://goframe.org/examples/observability/metric/global_attributes.md)（更新：2026-02-11，约 574 tokens）
+  - 摘要：演示在GoFrame中使用OpenTelemetry和Prometheus管理全局指标属性以实现一致的指标标签。本示例展示了全局属性配置和管理、跨所有指标自动应用属性、服务级元数据(service.name、service.version)、环境识别属性、一致的指标标签、以及属性继承模式。主要功能包括:集中式属性管理、自动属性传播、语义约定支持、多租户标签…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明
+  - 关键词：指标, 全局属性, prometheus, opentelemetry, goframe
+
+### 可观测性 / 指标收集 / http_client
+
+- [HTTP客户端](https://goframe.org/examples/observability/metric/http_client.md)（更新：2026-02-11，约 674 tokens）
+  - 摘要：演示在GoFrame中使用OpenTelemetry和Prometheus收集全面的HTTP客户端指标以监控出站HTTP请求。本示例展示了自动HTTP客户端埋点、请求持续时间直方图、按状态码和方法分类的请求计数指标、错误率跟踪、连接池指标、以及重试尝试监控。主要功能包括:无需代码更改的自动指标收集、详细的请求/响应属性、与GoFrame HTTP客户端集成…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明
+  - 关键词：指标, http客户端, prometheus, opentelemetry, goframe
+
+### 可观测性 / 指标收集 / http_server
+
+- [HTTP服务器](https://goframe.org/examples/observability/metric/http_server.md)（更新：2026-02-11，约 768 tokens）
+  - 摘要：演示在GoFrame中使用OpenTelemetry和Prometheus收集全面的HTTP服务器指标以监控入站HTTP请求。本示例展示了自动HTTP服务器埋点、请求延迟直方图、按端点和方法分类的吞吐量指标、HTTP状态码分布、并发请求跟踪、以及错误率监控。主要功能包括:通过中间件自动收集指标、详细的请求属性(路径、方法、状态)、与GoFrame HTTP…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明
+  - 关键词：指标, http服务器, prometheus, opentelemetry, goframe
+
+### 可观测性 / 指标收集 / meter_attributes
+
+- [指标计量器属性](https://goframe.org/examples/observability/metric/meter_attributes.md)（更新：2026-02-11，约 607 tokens）
+  - 摘要：演示在GoFrame中使用OpenTelemetry和Prometheus管理仪表级属性以实现作用域指标标签。本示例展示了仪表特定的属性配置、仪表内的属性作用域、隔离的指标标签、仪表级元数据管理、从仪表到指标的属性继承、以及精细的属性控制。主要功能包括:创建带有自定义属性的仪表、将属性作用域限制在特定指标组、隔离的属性命名空间、自动将属性应用于仪表指标、基…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明
+  - 关键词：指标, 计量器属性, prometheus, opentelemetry, goframe
+
+### 可观测性 / 指标收集 / prometheus
+
+- [Prometheus集成](https://goframe.org/examples/observability/metric/prometheus.md)（更新：2026-02-11，约 536 tokens）
+  - 摘要：演示在GoFrame中不使用OpenTelemetry直接集成Prometheus指标以实现轻量级监控解决方案。本示例展示了原生Prometheus客户端库的使用、直接向Prometheus注册表注册指标、counter、gauge、histogram和summary指标类型、自定义指标收集器、用于/metrics端点暴露的HTTP处理器、以及标签管理。主…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明
+  - 关键词：指标, prometheus, 直接集成, goframe
+
+### 可观测性 / 链路跟踪 / grpc-with-db
+
+- [gRPC带数据库](https://goframe.org/examples/observability/trace/grpc-with-db.md)（更新：2026-02-11，约 797 tokens）
+  - 摘要：演示在GoFrame中使用OpenTelemetry实现gRPC服务与数据库操作的全面分布式跟踪。本示例展示了从gRPC调用到数据库查询的端到端trace埋点、自动gRPC方法和数据库操作跟踪、RPC通信中的trace上下文传播、服务调用与数据库操作之间的span关系、与tracing集成的服务发现、以及分布式系统的性能监控。主要功能包括:全栈gRPC…
+  - 核心章节：简介 | 环境要求 | 目录结构 | 前置条件 | 配置说明 | 使用说明 等
+  - 关键词：链路跟踪, grpc, 数据库, opentelemetry, goframe
+
+### 可观测性 / 链路跟踪 / http
+
+- [HTTP服务](https://goframe.org/examples/observability/trace/http.md)（更新：2026-02-11，约 481 tokens）
+  - 摘要：演示在GoFrame中使用OpenTelemetry集成实现HTTP服务的全面分布式链路跟踪。本示例展示了带有自动埋点的HTTP请求和响应跟踪、跨服务边界的trace上下文传播、span创建和属性管理、向OpenTelemetry收集器导出trace数据、与GoFrame HTTP服务器中间件集成、以及分布式trace的可视化。主要功能包括:自动HTTP…
+  - 核心章节：简介 | 环境要求 | 目录结构 | 前置条件 | 使用说明 | API接口 等
+  - 关键词：链路跟踪, http, goframe
+
+### 可观测性 / 链路跟踪 / http-with-db
+
+- [HTTP带数据库](https://goframe.org/examples/observability/trace/http-with-db.md)（更新：2026-12-18，约 1,718 tokens）
+  - 摘要：演示在 GoFrame 中使用 OpenTelemetry（otlphttp）实现 HTTP 服务与 MySQL、Redis 数据库操作的端到端分布式链路跟踪。本示例展示了本地 Jaeger OTLP/HTTP 接入配置、跨 HTTP 客户端与服务端的上下文传播、MySQL ORM 查询与 Redis 缓存适配器自动链路埋点，以及 /user/insert…
+  - 核心章节：简介 | 环境要求 | 目录结构 | 功能特性 | 前置条件 | 配置说明 等
+  - 关键词：链路跟踪, 分布式追踪, opentelemetry, otlp, otlphttp, jaeger, http, 数据库
+
+### 可观测性 / 链路跟踪 / inprocess
+
+- [进程内服务 (HTTP导出器)](https://goframe.org/examples/observability/trace/inprocess.md)（更新：2026-12-18，约 1,184 tokens）
+  - 摘要：演示在单进程应用中使用 GoFrame v2.10.6 和基于 OTLP HTTP 协议的 OpenTelemetry 导出器（otlphttp）实现分布式链路跟踪。本示例展示了对接本地 Jaeger OTLP HTTP 端点（localhost:4318 与 /v1/traces）的初始化配置、进程内嵌套函数调用的父子 Span 创建与管理、Trace…
+  - 核心章节：简介 | 环境要求 | 目录结构 | 功能特性 | 前置条件 | 使用说明 等
+  - 关键词：链路跟踪, 进程内, GoFrame, otlphttp, OpenTelemetry, OTLP HTTP, Jaeger, Span
+
+### 可观测性 / 链路跟踪 / inprocess-grpc
+
+- [进程内服务 (gRPC导出器)](https://goframe.org/examples/observability/trace/inprocess-grpc.md)（更新：2026-02-11，约 498 tokens）
+  - 摘要：演示在单进程应用中使用GoFrame和高性能gRPC基础的OpenTelemetry导出器实现分布式跟踪。本示例展示了使用gRPC OTLP导出器配置的进程内函数调用跟踪、内部操作的span创建和管理、单进程内的trace上下文传播、高效的基于gRPC的trace数据导出到OpenTelemetry收集器、嵌套函数调用的父子span关系、以及高吞吐量tra…
+  - 核心章节：简介 | 环境要求 | 目录结构 | 前置条件 | 使用说明 | 实现说明 等
+  - 关键词：链路跟踪, 进程内, grpc, goframe, otlp-grpc
+
+### 可观测性 / 链路跟踪 / processes
+
+- [多进程示例](https://goframe.org/examples/observability/trace/processes.md)（更新：2026-02-11，约 596 tokens）
+  - 摘要：演示使用GoFrame的进程管理方式（包括gcmd和gproc）实现跨多个进程的全面分布式跟踪。本示例展示了进程间的trace上下文传播、带有跟踪的进程生成和生命周期管理、跨进程边界的分布式span关系、多进程架构中的trace关联、带有跟踪支持的不同进程通信模式、以及与GoFrame命令和进程组件的集成。主要功能包括:多进程trace可见性、进程间自动上…
+  - 核心章节：简介 | 目录结构 | 环境要求 | 功能特性 | 管理方式对比 | 使用说明 等
+  - 关键词：链路跟踪, 多进程, gcmd, gproc, goframe
+
+### 注册发现 / consul
+
+- [Consul](https://goframe.org/examples/registry/consul.md)（更新：2026-02-11，约 415 tokens）
+  - 摘要：演示在GoFrame中全面集成HashiCorp Consul服务注册中心实现企业级服务发现和健康监控。本示例展示了向Consul代理注册服务包括健康检查配置、使用过滤器和基于标签的查询进行服务发现、内置健康监控和自动移除不健康服务、服务元数据和版本管理支持、多数据中心服务发现、以及与GoFrame服务器和客户端组件集成。主要功能包括:企业服务注册中心、自…
+  - 核心章节：简介 | 目录结构 | 环境要求 | 使用说明 | 实现说明 | 注意事项
+  - 关键词：注册中心, consul, 服务发现, goframe
+
+### 注册发现 / etcd
+
+- [Etcd](https://goframe.org/examples/registry/etcd.md)（更新：2026-02-11，约 456 tokens）
+  - 摘要：演示在GoFrame中全面集成Etcd服务注册中心实现分布式服务发现和注册。本示例展示了使用自动心跳机制向Etcd注册服务、服务发现和监听实时更新、基于TTL的服务健康管理、服务元数据和端点配置、关闭时自动服务注销、以及与GoFrame服务器和客户端组件集成。主要功能包括:分布式服务注册中心、通过watch机制实现实时服务更新、健康检查集成、负载均衡器集成…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明
+  - 关键词：注册中心, etcd, 服务发现, goframe
+
+### 注册发现 / file
+
+- [File](https://goframe.org/examples/registry/file.md)（更新：2026-02-11，约 383 tokens）
+  - 摘要：演示在GoFrame框架中实现基于文件系统的服务注册与发现机制。本示例展示了如何使用本地文件系统作为轻量级注册中心，支持服务自动注册、服务列表查询、服务实例管理、配置文件存储、以及无需外部依赖的简单部署。主要功能包括:本地文件存储服务信息、JSON/YAML格式服务描述、自动文件监听和刷新、多实例注册管理、简单的配置管理、零外部依赖部署。适合开发环境快速测…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明 等
+  - 关键词：注册中心, 文件, 服务发现, goframe
+
+### 注册发现 / nacos
+
+- [Nacos](https://goframe.org/examples/registry/nacos.md)（更新：2026-02-11，约 482 tokens）
+  - 摘要：演示在GoFrame中全面集成阿里巴巴Nacos服务注册中心实现动态服务管理和配置。本示例展示了使用命名空间和分组隔离向Nacos注册服务、使用实例过滤和选择策略进行服务发现、内置健康监控和心跳机制、服务元数据和基于权重的负载均衡、与Nacos配置中心集成、以及无缝的GoFrame组件集成。主要功能包括:集中式服务注册中心、实时服务状态更新、健康检查自动化…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明
+  - 关键词：注册中心, nacos, 服务发现, goframe
+
+### 注册发现 / polaris
+
+- [Polaris](https://goframe.org/examples/registry/polaris.md)（更新：2026-02-11，约 462 tokens）
+  - 摘要：演示在GoFrame中全面集成腾讯云Polaris服务注册中心实现服务网格和流量管理。本示例展示了使用高级配置选项向Polaris注册服务、与熔断器和限流集成的服务发现、健康检查配置和自动实例隔离、服务路由和流量管理、与Polaris网格集成实现统一治理、以及无缝的GoFrame组件集成。主要功能包括:服务网格注册中心、流量控制策略、熔断器模式、基于健康的…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明 等
+  - 关键词：注册中心, polaris, 服务发现, goframe
+
+### 注册发现 / zookeeper
+
+- [ZooKeeper](https://goframe.org/examples/registry/zookeeper.md)（更新：2026-12-18，约 1,543 tokens）
+  - 摘要：演示在 GoFrame v2.10.6 中集成 Apache ZooKeeper 服务注册中心实现分布式服务注册与发现。涵盖 HTTP（ghttp/gclient）与 gRPC（grpcx）完整服务端与客户端示例，演示 zookeeper.New、WithRootPath 自定义命名空间根路径、WithDigestACL 摘要访问控制列表、临时节点（Eph…
+  - 核心章节：简介 | 目录结构 | 核心配置项 | 环境要求 | 使用说明 | 实现说明 等
+  - 关键词：GoFrame, GoFrame框架, 注册中心, ZooKeeper, 服务发现, 服务注册, gsvc, contrib/registry/zookeeper
+
+### 数据库 / sharding-and-tx
+
+- [数据库分片与高级事务示例](https://goframe.org/examples/database/sharding-and-tx.md)（更新：2026-12-18，约 2,146 tokens）
+  - 摘要：演示如何在 GoFrame v2.10.6 中使用数据库 ORM 高级特性，涵盖基于 Model.Sharding、ShardingConfig、DefaultShardingRule 与自定义 ShardingRule 的分库分表方案及 gf gen dao 的 shardingPattern 配置，基于 Model.Partition 的分区表查询与写…
+  - 核心章节：介绍 | 环境要求 | 目录结构 | 快速运行 | 核心特性解析 | 注意事项
+  - 关键词：goframe, 数据库, ORM, gdb, 分库分表, Sharding, DefaultShardingRule, ShardingRule
+
+### gRPC / balancer
+
+- [负载均衡](https://goframe.org/examples/grpc/balancer.md)（更新：2026-02-11，约 238 tokens）
+  - 摘要：演示在GoFrame中实现全面的gRPC负载均衡以构建弹性分布式系统。本示例展示了如何使用多种策略配置gRPC负载均衡器、实现客户端负载均衡以获得最佳性能、与etcd等服务发现机制集成、处理自动故障转移和服务健康检查、在多个服务器实例间分发请求、以及管理连接池。主要功能包括:多种负载均衡算法(轮询、加权、最少连接)、自动服务实例发现、基于健康状态的路由、连…
+  - 核心章节：介绍 | 目录结构 | 环境要求 | 使用说明
+  - 关键词：grpc, 负载均衡, 服务发现, goframe
+
+### HTTP Server
+
+- [HTTP Server](https://goframe.org/examples/httpserver.md)（更新：2026-02-11，约 1,173 tokens）
+  - 摘要：GoFrame框架中的HTTP服务器全面功能示例集合，涵盖Web应用开发的各种常见场景。包含JWT身份认证、Basic Auth基础认证、反向代理实现、请求限流控制、Server-Sent Events(SSE)实时推送、WebSocket双向通信、文件上传处理、Swagger API文档集成、MCP HTTP/SSE协议实现、JSON数组响应等多种功能。…
+  - 核心章节：介绍 | 注意事项 | 示例列表
+  - 关键词：http, 服务器, goframe
+
+### HTTP Server / rate-limit
+
+- [访问限流](https://goframe.org/examples/httpserver/rate-limit.md)（更新：2026-12-18，约 638 tokens）
+  - 摘要：演示在 GoFrame HTTP 服务器中使用 golang.org/x/time/rate 令牌桶算法实现单机全局访问限流中间件。本示例展示了全局限流中间件注册、每秒 10 次请求且突发容量为 1 的速率控制、超限时返回 HTTP 429 Too Many Requests 状态码，以及结合 GoFrame 规范路由绑定和参数校验构建 /hello 接口…
+  - 核心章节：介绍 | 环境要求 | 目录结构 | 功能特性 | 使用说明 | 实现细节 等
+  - 关键词：http, 服务器, 限流, 中间件, goframe, ghttp, 令牌桶, token bucket
+
+### NoSQL / mongodb
+
+- [MongoDB](https://goframe.org/examples/nosql/mongodb.md)（更新：2026-02-11，约 429 tokens）
+  - 摘要：演示在GoFrame中全面集成MongoDB用于基于文档的数据存储和检索。本示例展示了使用官方Go驱动的MongoDB连接设置和配置、文档的CRUD操作(创建、读取、更新、删除)、带有过滤器和投影的高级查询、用于数据分析的聚合管道使用、用于性能优化的索引创建和管理、用于数据一致性的事务支持、以及连接池配置。主要功能包括:自动连接管理、错误处理模式、在适用情…
+  - 核心章节：概述 | 环境要求 | 代码结构 | 配置说明 | 使用 Docker 运行 MongoDB | 运行示例 等
+  - 关键词：nosql, mongodb, database, goframe
+
+### 配置管理
+
+- [配置管理](https://goframe.org/examples/config.md)（更新：2026-02-11，约 596 tokens）
+  - 摘要：GoFrame框架中的配置管理功能示例集合，展示如何集成多种配置中心解决方案。包含Apollo分布式配置中心、Consul键值存储、Nacos配置管理、Polaris北极星配置、Kubernetes ConfigMap集成等多种方案。演示动态配置加载、实时配置更新、配置版本管理、环境隔离、灰度发布支持、配置加密与安全管理。适合微服务架构中的配置管理、多环境…
+  - 核心章节：介绍 | 注意事项 | 示例列表
+  - 关键词：配置管理, goframe
+
+### gRPC / ctx
+
+- [上下文示例](https://goframe.org/examples/grpc/ctx.md)（更新：2026-02-11，约 203 tokens）
+  - 摘要：演示在GoFrame的gRPC服务中进行高级上下文和元数据管理，用于请求跟踪和数据传播。本示例展示了如何通过gRPC上下文传递元数据以处理横切关注点、处理上下文值和截止时间以实现请求取消、跨服务边界管理请求上下文、处理和提取上下文元数据、实现分布式追踪集成、以及传播认证令牌和关联ID。主要功能包括:元数据注入和提取、上下文超时和取消处理、自定义元数据键和值…
+  - 核心章节：介绍 | 目录结构 | 环境要求 | 使用说明
+  - 关键词：grpc, 上下文, 元数据, goframe
+
+### HTTP Server / upload-file
+
+- [文件上传](https://goframe.org/examples/httpserver/upload-file.md)（更新：2026-02-11，约 213 tokens）
+  - 摘要：演示在GoFrame HTTP服务器中处理文件上传用于多部分表单数据处理。本示例展示了单文件和多文件上传支持、多部分表单数据解析和处理、文件大小验证和限制、带有MIME类型检查的文件类型验证、带有唯一命名的安全文件存储、以及与GoFrame请求处理集成。主要功能包括:自动文件解析、可配置的上传限制、文件元数据提取、进度跟踪支持、无效上传的错误处理、生产级模…
+  - 核心章节：介绍 | 环境要求 | 目录结构 | 使用说明
+  - 关键词：http, 服务器, 文件, 上传, goframe
+
+### 可观测性 / slog
+
+- [标准库slog集成glog](https://goframe.org/examples/observability/slog.md)（更新：2026-12-18，约 1,482 tokens）
+  - 摘要：演示 GoFrame v2.10.5 新增的标准库 log/slog 桥接处理器 glog.NewSlogHandler 与 glog.SlogHandler 的完整可运行示例。涵盖将标准库 slog.New(glog.NewSlogHandler(g.Log())) 与全局 slog.SetDefault 无缝转发至 GoFrame glog，展示日志级…
+  - 核心章节：简介 | 目录结构 | 核心 API 与级别映射 | 环境要求 | 使用说明 | 示例输出 等
+  - 关键词：GoFrame, GoFrame框架, 可观测性, 日志组件, glog, slog, log/slog, SlogHandler
+
+### 注册发现
+
+- [注册发现](https://goframe.org/examples/registry.md)（更新：2026-12-18，约 1,009 tokens）
+  - 摘要：GoFrame 框架中的服务注册与发现示例集合，全面展示基于 gsvc 抽象接口集成多种主流注册中心方案的用法，涵盖 Etcd、Consul、Nacos、北极星 Polaris、ZooKeeper（contrib/registry/zookeeper）以及基于本地文件的 File 注册中心。包含 HTTP 与 gRPC 服务的自动注册、服务发现与变更监听、…
+  - 核心章节：介绍 | 注意事项 | 示例列表
+  - 关键词：注册中心, 服务发现, 服务注册, goframe, gsvc, etcd, consul, nacos
+
+### 负载均衡
+
+- [负载均衡](https://goframe.org/examples/balancer.md)（更新：2026-02-11，约 257 tokens）
+  - 摘要：GoFrame框架中的负载均衡功能全面示例集合，展示如何实现分布式系统中的服务负载均衡。包含HTTP服务负载均衡、北极星Polaris服务网格集成等多种方案。演示了服务实例管理、负载均衡算法(轮询、加权轮询、最少连接、随机、哈希)、健康检查机制、服务故障转移、动态权重调整、粘性会话保持、服务熟断隔离等高级功能。适合微服务架构中的服务调用、高可用服务设计、流…
+  - 核心章节：介绍 | 注意事项 | 示例列表
+  - 关键词：负载均衡, goframe
+
+### HTTP Server / websocket
+
+- [WebSocket](https://goframe.org/examples/httpserver/websocket.md)（更新：2026-02-11，约 714 tokens）
+  - 摘要：演示使用GoFrame实现WebSocket服务器和客户端用于双向实时通信。本示例展示了带有连接处理的WebSocket服务器设置、客户端连接建立和管理、双向消息发送和接收、连接生命周期管理(连接、断开、错误)、从HTTP到WebSocket的协议升级、以及与GoFrame服务器组件集成。主要功能包括:全双工通信、自动ping/pong心跳、连接池和广播、…
+  - 核心章节：描述 | 环境要求 | 目录结构 | 功能特性 | 安装设置 | 使用方法 等
+  - 关键词：websocket, server, client, goframe, https
+
+### HTTP Server / request-json-array
+
+- [JSON数组请求体(body:"*")示例](https://goframe.org/examples/httpserver/request-json-array.md)（更新：2026-12-18，约 1,503 tokens）
+  - 摘要：演示在 GoFrame v2.10.4 及以上版本（基于 v2.10.6 验证）的 HTTP Server 规范路由中，使用结构体字段标签 body:"*" 直接接收顶层 JSON 数组请求体。示例涵盖批量接口整包绑定与元素级数据校验、与 path/query/header 参数混用及同名查询参数防污染、使用指针切片区分省略请求体与空数组 []、非数组请求…
+  - 核心章节：介绍 | 环境要求 | 目录结构 | 快速运行 | 核心实现与标签约束 | 注意事项
+  - 关键词：goframe, http, 服务器, ghttp, json, 数组, 请求体, body:"*"
+
+### 可观测性
+
+- [可观测性](https://goframe.org/examples/observability.md)（更新：2026-02-11，约 271 tokens）
+  - 摘要：GoFrame框架中的可观测性功能全面示例集合，涵盖分布式链路追踪(Tracing)和指标监控(Metrics)两大核心领域。展示如何集成OpenTelemetry标准、Jaeger链路追踪、Prometheus指标收集、Zipkin分布式追踪等主流可观测性方案。包含HTTP/gRPC服务自动埋点、跨进程链路传播、自定义Span创建、指标类型实现(Coun…
+  - 核心章节：介绍 | 示例列表
+  - 关键词：可观测性, 监控, 指标, 追踪, goframe
+
+### HTTP Server / sdk-httpclient
+
+- [HTTP客户端SDK(httpclient)示例](https://goframe.org/examples/httpserver/sdk-httpclient.md)（更新：2026-12-18，约 1,777 tokens）
+  - 摘要：演示在 GoFrame v2.10.6 中使用官方扩展子模块 contrib/sdk/httpclient/v2 配合 gf gen ctrl -k 自动生成强类型 HTTP 客户端 SDK 的完整实践。本示例展示了共享 API 接口定义（api/user/v1）、一行命令生成服务端控制器与客户端 SDK、基于 g.Meta（path/method）复用…
+  - 核心章节：介绍 | 环境要求 | 目录结构 | 快速运行 | 使用 gf gen ctrl 生成客户端 SDK | 核心用法解析 等
+  - 关键词：goframe, http, 客户端, SDK, httpclient, contrib, gclient, gf gen ctrl
+
+### 可观测性 / 链路跟踪 / otlp
+
+- [OpenTelemetry示例](https://goframe.org/examples/observability/trace/otlp.md)（更新：2026-02-11，约 672 tokens）
+  - 摘要：演示在GoFrame中使用OTLP协议通过gRPC和HTTP导出器实现全面的OpenTelemetry链路跟踪数据导出方法。本示例展示了用于trace导出的OTLP（OpenTelemetry协议）配置、gRPC和HTTP导出器的设置与比较、trace数据的序列化和传输、连接管理和重试逻辑、批处理和性能优化、以及与OpenTelemetry收集器的集成。主…
+  - 核心章节：简介 | 目录结构 | 环境要求 | 前置条件 | 导出方法对比 | 使用说明 等
+  - 关键词：链路跟踪, otlp, grpc, http, goframe
+
+### 配置管理 / kubecm
+
+- [Kubernetes ConfigMap](https://goframe.org/examples/config/kubecm.md)（更新：2026-02-11，约 181 tokens）
+  - 摘要：演示如何在GoFrame应用程序中全面集成Kubernetes ConfigMap实现云原生配置管理。本示例展示了Pod内部和外部两种配置场景、Kubernetes客户端的初始化与认证、ConfigMap的访问与动态加载、实时配置监听与更新、命名空间和资源管理、完善的错误处理和日志记录、以及安全的配置值获取。主要功能包括:原生Kubernetes…
+  - 核心章节：介绍 | 目录结构 | 环境要求
+  - 关键词：配置中心, kubernetes, configmap, goframe
+
+### gRPC / rawgrpc
+
+- [原生 gRPC 示例](https://goframe.org/examples/grpc/rawgrpc.md)（更新：2026-02-11，约 201 tokens）
+  - 摘要：演示在GoFrame中不使用框架抽象层直接实现原生gRPC，提供最大的控制力和灵活性。本示例展示了如何直接使用原生gRPC库创建gRPC服务器和客户端、不使用额外封装直接使用协议缓冲区、通过直接gRPC API访问实现服务处理器、进行具有完全控制权的低级RPC调用、处理流式RPC和高级模式、以及有选择地集成GoFrame组件。主要功能包括:直接创建gRPC…
+  - 核心章节：介绍 | 目录结构 | 环境要求 | 使用说明
+  - 关键词：grpc, 原生, 实现, goframe
+
+### 可观测性 / 链路跟踪 / provider
+
+- [OpenTelemetry Provider](https://goframe.org/examples/observability/trace/provider.md)（更新：2026-02-11，约 955 tokens）
+  - 摘要：演示在GoFrame中配置包括gRPC和HTTP导出器的全面OpenTelemetry链路跟踪provider配置和不同设置模式。本示例展示了trace provider的初始化和配置、用于服务识别的资源属性管理、采样策略配置和选择、基于gRPC和HTTP的导出器设置与比较、用于批处理和简单处理的span处理器配置、以及provider生命周期管理。主要功…
+  - 核心章节：简介 | 目录结构 | 环境要求 | 功能特性 | Provider对比 | 使用说明 等
+  - 关键词：链路跟踪, provider, grpc, http, goframe
+
+### 配置管理 / loader
+
+- [泛型配置加载器(gcfg.Loader)](https://goframe.org/examples/config/loader.md)（更新：2026-12-18，约 1,425 tokens）
+  - 摘要：演示 GoFrame v2.10.0+ 新增的泛型配置加载器 gcfg.Loader[T] 与 v2.10.1+ 标准优先级读取方法 Config.GetEffective 的完整可运行示例。涵盖全量与子配置段结构体强类型自动绑定、通过 SetReuseTargetStruct 保留结构体默认值、基于 SetConverter 实现自定义转换与配置校验、基…
+  - 核心章节：简介 | 目录结构 | 核心 API 一览 | 环境要求 | 使用说明 | 示例输出 等
+  - 关键词：GoFrame, GoFrame框架, 配置管理, gcfg, Loader, 泛型配置加载器, NewLoader, NewLoaderWithAdapter
+
+### HTTP Server / response-json-array
+
+- [JSON数组响应](https://goframe.org/examples/httpserver/response-json-array.md)（更新：2026-02-11，约 203 tokens）
+  - 摘要：演示在GoFrame HTTP服务器中处理JSON数组响应用于RESTful API开发。本示例展示了返回JSON数组作为HTTP响应、适当的content-type头配置、带有自定义格式的数组序列化、大型数据集的分页支持、大型数组的高效内存管理、以及与GoFrame响应写入系统集成。主要功能包括:自动JSON序列化、适当的HTTP状态码、空数组处理、大型…
+  - 核心章节：介绍 | 环境要求 | 目录结构 | 使用说明
+  - 关键词：http, 服务器, json, 数组, goframe
+
+### 负载均衡 / http
+
+- [HTTP负载均衡](https://goframe.org/examples/balancer/http.md)（更新：2026-02-11，约 168 tokens）
+  - 摘要：演示如何使用GoFrame框架结合etcd实现HTTP服务的负载均衡功能。本示例展示了基于客户端的负载均衡实现，采用轮询策略进行请求分发，支持自动服务发现和动态路由。主要功能包括：使用etcd进行服务注册与发现、客户端轮询负载均衡策略、多服务实例请求分发、与GoFrame的HTTP服务器和客户端组件无缝集成，适用于构建高可用、可扩展的微服务架构系统。通过本…
+  - 核心章节：介绍 | 目录结构 | 环境要求 | 使用说明
+  - 关键词：负载均衡, http, 服务发现, goframe
+
+### 负载均衡 / polaris
+
+- [使用Polaris实现负载均衡](https://goframe.org/examples/balancer/polaris.md)（更新：2026-02-11，约 292 tokens）
+  - 摘要：演示如何使用GoFrame框架集成Polaris服务网格平台实现HTTP服务的负载均衡功能。本示例展示了基于Polaris的服务注册与发现机制、客户端轮询负载均衡策略、本地缓存配置优化性能、以及集中式日志管理。主要功能包括:使用Polaris作为服务注册中心、可配置的TTL(存活时间)心跳机制、自动服务发现、动态请求路由、与GoFrame的HTTP服务器和…
+  - 核心章节：介绍 | 目录结构 | 环境要求 | 配置说明 | 使用说明
+  - 关键词：负载均衡, polaris, 服务发现, goframe
+
+### HTTP Server / basic-auth
+
+- [基本认证](https://goframe.org/examples/httpserver/basic-auth.md)（更新：2026-02-11，约 563 tokens）
+  - 摘要：演示在GoFrame中实现HTTP基础认证，用于简单的凭据基础访问控制。本示例展示了基础认证中间件的设置和配置、针对配置凭据的用户名和密码验证、Base64凭据编码和解码、用于浏览器提示的WWW-Authenticate头处理、受保护路由实现、自定义认证失败响应、以及与GoFrame中间件系统的集成。主要功能包括:无需外部依赖的简单认证、浏览器兼容的认证对…
+  - 核心章节：介绍 | 环境要求 | 目录结构 | 功能特点 | 安装设置 | 使用方法 等
+  - 关键词：http, 服务器, 基本认证, 身份验证, goframe
+
+### HTTP Server / mcp-http
+
+- [GoFrame MCP HTTP 示例](https://goframe.org/examples/httpserver/mcp-http.md)（更新：2026-02-11，约 690 tokens）
+  - 摘要：演示使用GoFrame和HTTP流式传输实现模型上下文协议(MCP)服务器用于AI模型集成。本示例展示了使用HTTP传输的MCP服务器设置、实时模型输出的流式响应处理、协议消息编码和解码、上下文管理和传播、与AI模型和服务集成、以及MCP操作的错误处理。主要功能包括:基于HTTP的MCP传输、流式API支持、高效消息序列化、请求间上下文共享、可扩展协议处理…
+  - 核心章节：先决条件 | 安装 | 用法 | MCP 客户端配置 | 功能 | 代码结构 等
+  - 关键词：mcp, http, 流式传输, goframe, 模型上下文协议
+
+### HTTP Server / mcp-sse
+
+- [GoFrame MCP SSE 示例](https://goframe.org/examples/httpserver/mcp-sse.md)（更新：2026-12-18，约 883 tokens）
+  - 摘要：演示使用 GoFrame 的 ghttp 服务器和 mark3labs/mcp-go SDK，通过 Server-Sent Events（SSE）传输协议实现模型上下文协议（MCP）服务器。本示例展示了 MCP 服务器初始化、add 加法工具注册、使用 ghttp.WrapH 绑定 GET /sse 与 POST /message 端点，以及在支持远程…
+  - 核心章节：环境要求 | 安装与运行 | 用法 | 功能 | 代码结构
+  - 关键词：mcp, sse, server-sent events, 服务器发送事件, goframe, ghttp, 模型上下文协议, model context protocol
+
+### HTTP Server / sse
+
+- [Server-Sent Events(SSE)](https://goframe.org/examples/httpserver/sse.md)（更新：2026-02-11，约 436 tokens）
+  - 摘要：演示使用GoFrame实现服务器发送事件(SSE)用于实时服务器到客户端流式传输。本示例展示了带有持久连接的SSE服务器设置、带有数据、事件类型和ID的事件流格式化、带有Last-Event-ID的自动客户端重连处理、发送实时更新和通知、适当的content-type和头配置、以及连接生命周期管理。主要功能包括:从服务器到客户端的单向流式传输、自动重连支持…
+  - 核心章节：描述 | 要求 | 结构 | 特性 | 设置 | 使用方法 等
+  - 关键词：http, server, sse, server-sent events, 服务器发送事件, 流式传输, goframe
+
+### HTTP Server / swagger-auth
+
+- [Swagger认证](https://goframe.org/examples/httpserver/swagger-auth.md)（更新：2026-02-11，约 464 tokens）
+  - 摘要：演示使用GoFrame实现带有基础认证集成的Swagger API文档用于安全的API文档访问。本示例展示了Swagger UI与GoFrame HTTP服务器集成、Swagger端点的基础认证保护、OpenAPI规范生成和服务、文档访问的认证中间件、自定义Swagger UI配置、以及与GoFrame路由系统集成。主要功能包括:受保护的API文档、自动O…
+  - 核心章节：描述 | 依赖要求 | 目录结构 | 特性 | 安装设置 | 使用方法 等
+  - 关键词：http, server, swagger, auth, basic auth, goframe
+
+### 可观测性 / 指标收集
+
+- [指标收集](https://goframe.org/examples/observability/metric.md)（更新：2026-02-11，约 798 tokens）
+  - 摘要：GoFrame框架中的指标收集功能全面示例集合，基于OpenTelemetry标准和Prometheus实现。涵盖基础指标类型(Counter/Gauge/Histogram/UpDownCounter)、HTTP客户端指标收集、HTTP服务器指标收集、原生Prometheus直接集成、基于回调的异步指标、全局属性管理、仪表级属性作用域、动态属性注入等多种…
+  - 核心章节：介绍 | 注意事项 | 示例列表
+  - 关键词：指标, 监控, prometheus, opentelemetry, goframe
+
+### 可观测性 / 链路跟踪
+
+- [链路跟踪](https://goframe.org/examples/observability/trace.md)（更新：2026-02-11，约 761 tokens）
+  - 摘要：GoFrame框架中的分布式链路追踪功能全面示例集合，基于OpenTelemetry标准实现。涵盖HTTP服务追踪、HTTP请求与数据库联动追踪、gRPC服务链路追踪、进程内跨组件追踪、进程内gRPC调用追踪、OTLP导出器配置、多进程分布式追踪、自定义Tracing Provider实现等多种场景。展示了自动埋点、Span创建与传播、属性标记、异常捕捉、…
+  - 核心章节：介绍 | 注意事项 | 示例列表
+  - 关键词：链路跟踪, 监控, opentelemetry, goframe
+
+### 工程实践 / injection
+
+- [依赖注入](https://goframe.org/examples/practices/injection.md)（更新：2026-02-11，约 761 tokens）
+  - 摘要：演示在GoFrame框架中使用do包实现依赖注入模式的全面示例。展示了如何通过接口抽象实现松耦合架构、使用do包管理依赖关系、注册和解析服务实例、单例模式管理、接口注入与实现替换、以及单元测试Mock实现。包含User服务、Gateway网关等实际应用场景，演示了服务分层、接口定义、实现注册、依赖解析等完整流程。非常适合微服务架构开发、可测试代码编写、模块…
+  - 核心章节：简介 | 环境要求 | 目录结构 | 功能特性 | 安装设置 | 使用方法 等
+  - 关键词：依赖注入, 测试, goframe, di
+
+### 工程实践 / mvc-demo-chat
+
+- [MVC开发实例](https://goframe.org/examples/practices/mvc-demo-chat.md)（更新：2026-12-18，约 1,993 tokens）
+  - 摘要：基于 GoFrame v2.10.6 MVC 模式构建的实时聊天室全栈示例应用，全面演示使用 gorilla/websocket 升级 WebSocket 双向实时通信、通过泛型并发安全容器 gmap.KVMap 管理在线连接与用户列表广播、服务端会话持久化、HTML 模板引擎条件渲染、昵称唯一性校验、XSS 安全消毒以及基于缓存 TTL 的消息发送限流，…
+  - 核心章节：简介 | 项目结构 | 特性 | 要求 | 安装 | 使用 等
+  - 关键词：GoFrame, MVC模式, WebSocket, gorilla/websocket, gmap.KVMap, 泛型容器, 实时聊天, 会话管理
+
+### 工程实践 / quick-demo
+
+- [快速开发示例](https://goframe.org/examples/practices/quick-demo.md)（更新：2026-12-18，约 1,445 tokens）
+  - 摘要：基于 GoFrame v2.10.6 的快速入门 HTTP RESTful API 工程实践示例，全面展示标准项目目录结构、规范路由与 g.Meta 标签接口定义、用户增删改查完整业务接口、MySQL 数据库集成与 DAO/DO/Entity 代码自动生成、请求参数规则验证、统一响应处理中间件以及 OpenAPI 与 Swagger 接口文档自动生成，帮助…
+  - 核心章节：简介 | 项目结构 | 特性 | 要求 | 前置条件 | 安装 等
+  - 关键词：GoFrame, 快速开始, HTTP服务器, RESTful API, MySQL, CRUD操作, OpenAPI, Swagger
+
+### 工程实践 / user-grpc-service
+
+- [gRPC项目示例](https://goframe.org/examples/practices/user-grpc-service.md)（更新：2026-12-18，约 1,978 tokens）
+  - 摘要：演示基于 GoFrame v2.10.6 与 grpcx 组件构建的完整用户管理 gRPC 微服务工程实践，全面涵盖 Protocol Buffers 接口协议定义、按依赖顺序执行 pbentity 与 pb 代码生成、MySQL 数据库集成与 DAO/DO/Entity 数据访问层、Service 层业务逻辑封装、UnaryValidate 一元拦截器参…
+  - 核心章节：介绍 | 目录结构 | 功能特性 | 环境要求 | 前置准备 | 配置说明 等
+  - 关键词：gRPC, grpcx, 用户服务, CRUD, MySQL, DAO, GoFrame, 微服务
+
+### 工程实践 / user-http-service
+
+- [HTTP项目示例](https://goframe.org/examples/practices/user-http-service.md)（更新：2026-12-18，约 2,114 tokens）
+  - 摘要：演示基于 GoFrame 与 HTTP RESTful API 构建的完整用户管理服务实践，涵盖用户注册、登录、登出、资料查询、账号与昵称可用性检查等功能。展示 Session 会话管理、自定义业务上下文、中间件认证授权、自动生成 OpenAPI 与 Swagger UI 文档、MySQL 数据库集成以及 DAO 模式数据访问等工程化特性。
+  - 核心章节：介绍 | 目录结构 | 功能特性 | 环境要求 | 前置准备 | 配置说明 等
+  - 关键词：http, 用户, 服务, crud, mysql, dao, goframe, rest api

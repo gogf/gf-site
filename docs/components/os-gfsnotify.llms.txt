@@ -1,0 +1,29 @@
+# GoFrame — 文件监控-gfsnotify
+
+> 使用GoFrame框架中gfsnotify模块来实现文件和目录的监控。gfsnotify能够检测文件的增加、删除、修改、重命名等变动操作，并提供方便的接口函数如Add和Remove进行监控和取消监控操作。适用于*nix系统的inotify机制，在使用时会受到系统内核参数的限制。通过实例代码展示如何设置、移除监控及进行文件操作监控。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 组件列表 / 系统相关 / 文件监控-gfsnotify
+- 栏目主页：https://goframe.org/docs/components/os-gfsnotify
+- 栏目导读 (Markdown)：https://goframe.org/docs/components/os-gfsnotify.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：3 篇（总计约 2,843 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[系统相关](https://goframe.org/docs/components/os.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [文件监控-添加监控](https://goframe.org/docs/components/os-gfsnotify-add.md)（更新：2026-12-18，约 1,476 tokens）
+  - 摘要：详细介绍如何在 GoFrame 框架中使用 os/gfsnotify 组件为文件与目录添加实时变动监控，全面涵盖基本监控回调注册、文件创建写入删除重命名与权限变更五类事件位掩码常量及便捷判断方法、通过监控选项灵活开启或关闭目录递归监听、基于唯一名称避免重复注册的幂等监控添加、回调函数内自动注销自身以及独立监控实例的重新挂载与优雅关闭管理。
+  - 核心章节：添加监控 | 事件类型与位掩码常量 | WatchOption 与递归监控 | 幂等注册监控：AddOnce | 回调内自注销：Exit | 独立监控实例：Watcher 常用方法
+  - 关键词：GoFrame, GoFrame框架, gfsnotify, 文件监控, 添加监控, WatchOption, NoRecursive, 递归监控
+- [文件监控-移除监控](https://goframe.org/docs/components/os-gfsnotify-remove.md)（更新：2026-12-18，约 1,062 tokens）
+  - 摘要：详细介绍如何在 GoFrame 框架中使用 os/gfsnotify 组件按路径整体移除文件与目录监控、按唯一标识移除单个回调函数以及在回调内部自动注销自身。重点对比包级回调移除函数返回错误与监控器实例方法无返回值的签名差异，说明最后一个回调移除后自动释放底层操作系统文件监听句柄以避免资源泄漏的清理机制，并提供完整的延时移除与回调自退出代码示例。
+  - 核心章节：移除方式概览 | 使用示例1：按回调 ID 逐个移除 | 使用示例2：定时移除目录监控回调 | 使用示例3：在回调函数内调用 Exit 自动移除
+  - 关键词：GoFrame, GoFrame框架, gfsnotify, 文件监控, 移除监控, Remove, RemoveCallback, Exit
+- [文件监控-系统参数](https://goframe.org/docs/components/os-gfsnotify-system-variables.md)（更新：2024-11-13，约 305 tokens）
+  - 摘要：在Linux系统下gfsnotify模块通过inotify特性实现文件和目录监控，受限于系统内核参数如fs.inotify.max_user_instances和fs.inotify.max_user_watches，通过命令行可以查看和修改这些参数以适应不同的监控需求。
+  - 核心章节：系统参数影响 | 查看与修改
+  - 关键词：GoFrame, GoFrame框架, gfsnotify, 文件监控, inotify, 系统参数, linux, 监控实例

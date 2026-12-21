@@ -1,0 +1,107 @@
+# GoFrame — HTTP Server
+
+> GoFrame框架中的HTTP服务器全面功能示例集合，涵盖Web应用开发的各种常见场景。包含JWT身份认证、Basic Auth基础认证、反向代理实现、请求限流控制、Server-Sent Events(SSE)实时推送、WebSocket双向通信、文件上传处理、Swagger API文档集成、MCP HTTP/SSE协议实现、JSON数组响应等多种功能。展示了路由管理、中间件使用、请求验证、响应处理、错误管理、安全防护等核心技术。适合RESTful API开发、微服务网关构建、实时应用开发、企业级Web服务、以…
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：功能示例 / HTTP Server
+- 栏目主页：https://goframe.org/examples/httpserver
+- 栏目导读 (Markdown)：https://goframe.org/examples/httpserver.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：13 篇（总计约 8,697 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[功能示例](https://goframe.org/examples.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+### jwt
+
+- [JWT认证](https://goframe.org/examples/httpserver/jwt.md)（更新：2026-02-11，约 380 tokens）
+  - 摘要：演示在GoFrame HTTP服务器中实现全面的JWT(JSON Web Token)认证，用于安全的API访问控制。本示例展示了带有自定义声明和过期时间的JWT令牌生成、令牌验证和校验中间件、使用HS256/RS256算法进行安全令牌签名、用于延长会话的刷新令牌机制、带有认证中间件的受保护路由实现、对无效或过期令牌的错误处理、以及与GoFrame中间件系…
+  - 核心章节：功能特性 | 项目结构 | API接口 | 运行示例 | 测试API | 安全注意事项 等
+  - 关键词：http, server, jwt, authentication, goframe
+
+### proxy
+
+- [反向代理](https://goframe.org/examples/httpserver/proxy.md)（更新：2026-02-11，约 233 tokens）
+  - 摘要：演示使用GoFrame实现反向代理服务器以进行请求转发和负载分发。本示例展示了带有目标后端服务器的反向代理设置和配置、带有头保留的HTTP请求和响应转发、自定义头操作和转换、连接池和keepalive管理、错误处理和故障转移逻辑、以及与GoFrame中间件系统集成。主要功能包括:灵活的代理配置、透明请求转发、响应流支持、自定义路由规则、负载均衡集成、生产级…
+  - 核心章节：介绍 | 环境要求 | 使用说明
+  - 关键词：http, 服务器, 代理, 反向代理, goframe
+
+### rate-limit
+
+- [访问限流](https://goframe.org/examples/httpserver/rate-limit.md)（更新：2026-12-18，约 638 tokens）
+  - 摘要：演示在 GoFrame HTTP 服务器中使用 golang.org/x/time/rate 令牌桶算法实现单机全局访问限流中间件。本示例展示了全局限流中间件注册、每秒 10 次请求且突发容量为 1 的速率控制、超限时返回 HTTP 429 Too Many Requests 状态码，以及结合 GoFrame 规范路由绑定和参数校验构建 /hello 接口…
+  - 核心章节：介绍 | 环境要求 | 目录结构 | 功能特性 | 使用说明 | 实现细节 等
+  - 关键词：http, 服务器, 限流, 中间件, goframe, ghttp, 令牌桶, token bucket
+
+### upload-file
+
+- [文件上传](https://goframe.org/examples/httpserver/upload-file.md)（更新：2026-02-11，约 213 tokens）
+  - 摘要：演示在GoFrame HTTP服务器中处理文件上传用于多部分表单数据处理。本示例展示了单文件和多文件上传支持、多部分表单数据解析和处理、文件大小验证和限制、带有MIME类型检查的文件类型验证、带有唯一命名的安全文件存储、以及与GoFrame请求处理集成。主要功能包括:自动文件解析、可配置的上传限制、文件元数据提取、进度跟踪支持、无效上传的错误处理、生产级模…
+  - 核心章节：介绍 | 环境要求 | 目录结构 | 使用说明
+  - 关键词：http, 服务器, 文件, 上传, goframe
+
+### websocket
+
+- [WebSocket](https://goframe.org/examples/httpserver/websocket.md)（更新：2026-02-11，约 714 tokens）
+  - 摘要：演示使用GoFrame实现WebSocket服务器和客户端用于双向实时通信。本示例展示了带有连接处理的WebSocket服务器设置、客户端连接建立和管理、双向消息发送和接收、连接生命周期管理(连接、断开、错误)、从HTTP到WebSocket的协议升级、以及与GoFrame服务器组件集成。主要功能包括:全双工通信、自动ping/pong心跳、连接池和广播、…
+  - 核心章节：描述 | 环境要求 | 目录结构 | 功能特性 | 安装设置 | 使用方法 等
+  - 关键词：websocket, server, client, goframe, https
+
+### request-json-array
+
+- [JSON数组请求体(body:"*")示例](https://goframe.org/examples/httpserver/request-json-array.md)（更新：2026-12-18，约 1,503 tokens）
+  - 摘要：演示在 GoFrame v2.10.4 及以上版本（基于 v2.10.6 验证）的 HTTP Server 规范路由中，使用结构体字段标签 body:"*" 直接接收顶层 JSON 数组请求体。示例涵盖批量接口整包绑定与元素级数据校验、与 path/query/header 参数混用及同名查询参数防污染、使用指针切片区分省略请求体与空数组 []、非数组请求…
+  - 核心章节：介绍 | 环境要求 | 目录结构 | 快速运行 | 核心实现与标签约束 | 注意事项
+  - 关键词：goframe, http, 服务器, ghttp, json, 数组, 请求体, body:"*"
+
+### sdk-httpclient
+
+- [HTTP客户端SDK(httpclient)示例](https://goframe.org/examples/httpserver/sdk-httpclient.md)（更新：2026-12-18，约 1,777 tokens）
+  - 摘要：演示在 GoFrame v2.10.6 中使用官方扩展子模块 contrib/sdk/httpclient/v2 配合 gf gen ctrl -k 自动生成强类型 HTTP 客户端 SDK 的完整实践。本示例展示了共享 API 接口定义（api/user/v1）、一行命令生成服务端控制器与客户端 SDK、基于 g.Meta（path/method）复用…
+  - 核心章节：介绍 | 环境要求 | 目录结构 | 快速运行 | 使用 gf gen ctrl 生成客户端 SDK | 核心用法解析 等
+  - 关键词：goframe, http, 客户端, SDK, httpclient, contrib, gclient, gf gen ctrl
+
+### response-json-array
+
+- [JSON数组响应](https://goframe.org/examples/httpserver/response-json-array.md)（更新：2026-02-11，约 203 tokens）
+  - 摘要：演示在GoFrame HTTP服务器中处理JSON数组响应用于RESTful API开发。本示例展示了返回JSON数组作为HTTP响应、适当的content-type头配置、带有自定义格式的数组序列化、大型数据集的分页支持、大型数组的高效内存管理、以及与GoFrame响应写入系统集成。主要功能包括:自动JSON序列化、适当的HTTP状态码、空数组处理、大型…
+  - 核心章节：介绍 | 环境要求 | 目录结构 | 使用说明
+  - 关键词：http, 服务器, json, 数组, goframe
+
+### basic-auth
+
+- [基本认证](https://goframe.org/examples/httpserver/basic-auth.md)（更新：2026-02-11，约 563 tokens）
+  - 摘要：演示在GoFrame中实现HTTP基础认证，用于简单的凭据基础访问控制。本示例展示了基础认证中间件的设置和配置、针对配置凭据的用户名和密码验证、Base64凭据编码和解码、用于浏览器提示的WWW-Authenticate头处理、受保护路由实现、自定义认证失败响应、以及与GoFrame中间件系统的集成。主要功能包括:无需外部依赖的简单认证、浏览器兼容的认证对…
+  - 核心章节：介绍 | 环境要求 | 目录结构 | 功能特点 | 安装设置 | 使用方法 等
+  - 关键词：http, 服务器, 基本认证, 身份验证, goframe
+
+### mcp-http
+
+- [GoFrame MCP HTTP 示例](https://goframe.org/examples/httpserver/mcp-http.md)（更新：2026-02-11，约 690 tokens）
+  - 摘要：演示使用GoFrame和HTTP流式传输实现模型上下文协议(MCP)服务器用于AI模型集成。本示例展示了使用HTTP传输的MCP服务器设置、实时模型输出的流式响应处理、协议消息编码和解码、上下文管理和传播、与AI模型和服务集成、以及MCP操作的错误处理。主要功能包括:基于HTTP的MCP传输、流式API支持、高效消息序列化、请求间上下文共享、可扩展协议处理…
+  - 核心章节：先决条件 | 安装 | 用法 | MCP 客户端配置 | 功能 | 代码结构 等
+  - 关键词：mcp, http, 流式传输, goframe, 模型上下文协议
+
+### mcp-sse
+
+- [GoFrame MCP SSE 示例](https://goframe.org/examples/httpserver/mcp-sse.md)（更新：2026-12-18，约 883 tokens）
+  - 摘要：演示使用 GoFrame 的 ghttp 服务器和 mark3labs/mcp-go SDK，通过 Server-Sent Events（SSE）传输协议实现模型上下文协议（MCP）服务器。本示例展示了 MCP 服务器初始化、add 加法工具注册、使用 ghttp.WrapH 绑定 GET /sse 与 POST /message 端点，以及在支持远程…
+  - 核心章节：环境要求 | 安装与运行 | 用法 | 功能 | 代码结构
+  - 关键词：mcp, sse, server-sent events, 服务器发送事件, goframe, ghttp, 模型上下文协议, model context protocol
+
+### sse
+
+- [Server-Sent Events(SSE)](https://goframe.org/examples/httpserver/sse.md)（更新：2026-02-11，约 436 tokens）
+  - 摘要：演示使用GoFrame实现服务器发送事件(SSE)用于实时服务器到客户端流式传输。本示例展示了带有持久连接的SSE服务器设置、带有数据、事件类型和ID的事件流格式化、带有Last-Event-ID的自动客户端重连处理、发送实时更新和通知、适当的content-type和头配置、以及连接生命周期管理。主要功能包括:从服务器到客户端的单向流式传输、自动重连支持…
+  - 核心章节：描述 | 要求 | 结构 | 特性 | 设置 | 使用方法 等
+  - 关键词：http, server, sse, server-sent events, 服务器发送事件, 流式传输, goframe
+
+### swagger-auth
+
+- [Swagger认证](https://goframe.org/examples/httpserver/swagger-auth.md)（更新：2026-02-11，约 464 tokens）
+  - 摘要：演示使用GoFrame实现带有基础认证集成的Swagger API文档用于安全的API文档访问。本示例展示了Swagger UI与GoFrame HTTP服务器集成、Swagger端点的基础认证保护、OpenAPI规范生成和服务、文档访问的认证中间件、自定义Swagger UI配置、以及与GoFrame路由系统集成。主要功能包括:受保护的API文档、自动O…
+  - 核心章节：描述 | 依赖要求 | 目录结构 | 特性 | 安装设置 | 使用方法 等
+  - 关键词：http, server, swagger, auth, basic auth, goframe

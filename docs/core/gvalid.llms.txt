@@ -1,0 +1,104 @@
+# GoFrame — 数据校验
+
+> 介绍 GoFrame 框架的 gvalid 数据校验组件，提供数十种内置校验规则、多数据多规则批量校验、自定义错误信息、国际化支持、结构体标签绑定等功能。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 核心组件 / 数据校验
+- 栏目主页：https://goframe.org/docs/core/gvalid
+- 栏目导读 (Markdown)：https://goframe.org/docs/core/gvalid.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：17 篇（总计约 28,790 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[核心组件](https://goframe.org/docs/core.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [数据校验-参数类型](https://goframe.org/docs/core/gvalid-parameter-type.llms.txt)（5 篇，约 3,326 tokens）：介绍`GoFrame`框架`gvalid`组件支持的各种参数类型校验方式，涵盖单数据校验、结构体校验、映射校验等不同场景。本章节作为数据校验参数类型的导航页面，帮助开发者根据实际业务需求选择合适的校验方式，有效处理和验证各种类型的输入数据，提升应用程序的数据可靠性和安全性。
+- [数据校验-自定义规则](https://goframe.org/docs/core/gvalid-custom-rules.llms.txt)（2 篇，约 2,758 tokens）：介绍`GoFrame`框架`gvalid`组件的自定义校验规则功能，虽然`gvalid`已内置几十种常用校验规则，但在特殊业务场景下开发者可以自定义可重复使用的校验规则。本章节作为自定义规则的导航页面，引导开发者掌握高灵活性、高复用性的校验特性，满足复杂的业务数据校验需求。
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [数据校验-校验规则](https://goframe.org/docs/core/gvalid-rules.md)（更新：2026-12-18，约 11,167 tokens）
+  - 摘要：全面介绍 `GoFrame` 框架 `gvalid` 数据校验组件内置的全部 67 项校验规则及其使用方法，涵盖修饰规则（`ci`、`bail`、`foreach`）与功能规则（`required*` 系列、日期时间、数值与容器长度、枚举、网络地址、字符格式、字段比较与正则表达式等），提供完整可运行的示例代码与准确输出结果，帮助开发者高效实现各类参数与结构…
+  - 核心章节：修饰规则 | 功能规则
+  - 关键词：GoFrame, GoFrame框架, 数据校验, 校验规则, 内置规则, 参数校验, 结构体校验, 联合校验
+- [数据校验-校验对象](https://goframe.org/docs/core/gvalid-validator.md)（更新：2026-12-18，约 1,133 tokens）
+  - 摘要：全面介绍 `GoFrame` 框架数据校验组件 `gvalid` 的核心校验对象 `Validator` 及其完整链式操作方法列表。详细说明支持可选静态标签解析缓存开关的 `New(cached ...bool)` 构造方法，逐一解析关联数据校验、遇错即停、忽略大小写、对象克隆、数组元素遍历校验、国际化组件配置、自定义错误提示与局部自定义规则注册等常用链式…
+  - 核心章节：校验对象 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, gvalid, 数据校验, 校验对象, Validator, 链式操作, New
+- [数据校验-校验结果](https://goframe.org/docs/core/gvalid-result-handling.md)（更新：2026-12-18，约 1,080 tokens）
+  - 摘要：详细介绍 `GoFrame` 框架数据校验组件 `gvalid` 的校验结果对象与错误处理机制，完整解析 `gvalid.Error` 接口定义的全部导出方法（包括错误码获取、当前错误、错误字符串、首条错误项、首条出错规则、首条错误对象、错误列表与层级错误映射等）。重点说明错误码方法在普通数据校验失败（`gcode.CodeValidationFailed…
+  - 核心章节：基本介绍 | gerror.Current 支持
+  - 关键词：GoFrame, GoFrame框架, gvalid, 数据校验, 校验结果, Error接口, gvalid.Error, CodeValidationFailed
+- [数据校验-可选校验](https://goframe.org/docs/core/gvalid-optional-rule.md)（更新：2026-12-18，约 747 tokens）
+  - 摘要：详细讲解 `GoFrame` 框架 `gvalid` 数据校验组件中的可选校验规则使用方法。当校验规则中不包含 `required*` 规则时，对于 `nil` 或空字符串将忽略校验。通过空字符串、空指针属性、空整型属性和 `map` 传参四个实际代码示例，帮助开发者理解可选校验的处理逻辑及注意事项（如 `0` 和 `false` 仍会被校验），并说明与…
+  - 核心章节：可选校验规则 | 示例1，空字符串 | 示例2，空指针属性 | 示例3，空整型属性 | 示例4，通过 map 传参
+  - 关键词：GoFrame, GoFrame框架, 数据校验, gvalid, 可选校验, 校验规则, required规则, 空字符串
+- [数据校验-递归校验](https://goframe.org/docs/core/gvalid-recursive-validating.md)（更新：2026-12-18，约 1,191 tokens）
+  - 摘要：详细介绍 `GoFrame` 框架 `gvalid` 数据校验组件的递归校验（嵌套校验）特性。支持对 `struct`、`slice`、`array`、`map` 等复杂数据类型进行自动递归校验，通过多个示例演示嵌套结构体的校验行为，重点说明空结构体值与结构体指针在递归校验中的差异，并介绍如何通过 `nv` 标签或 `NoValidation()` 接口跳…
+  - 核心章节：示例1，递归校验：struct | 示例2，递归校验：slice | 示例3，递归校验：map | 注意事项：空对象对递归校验的影响 | 跳过特定字段的递归校验
+  - 关键词：GoFrame, GoFrame框架, 数据校验, gvalid, 递归校验, 嵌套校验, struct校验, map校验
+- [数据校验-跳过校验](https://goframe.org/docs/core/gvalid-skip-validation.md)（更新：2026-12-18，约 2,039 tokens）
+  - 摘要：详细介绍 `GoFrame` 框架 `gvalid` 数据校验组件内置的两种跳过递归校验机制：结构体字段标签 `nv`（`gtag.NoValidation`）以及 `NoValidation()` 方法接口（`iNoValidation`）。涵盖使用场景、执行边界、值接收者与指针接收者差异、框架内置 `*gtime.Time` 实现解析及完整可运行示例，…
+  - 核心章节：方式一：使用 nv 标签跳过字段递归校验 | 方式二：实现 NoValidation() 接口跳过类型递归校验 | 两种方式对比与选型建议 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, 数据校验, gvalid, 跳过校验, nv标签, NoValidation, iNoValidation
+- [数据校验-自定义错误](https://goframe.org/docs/core/gvalid-custom-validating-message.md)（更新：2026-12-18，约 1,721 tokens）
+  - 摘要：详细介绍 `GoFrame` 框架 `gvalid` 数据校验组件自定义错误提示及 `i18n` 国际化配置机制。包含错误消息查找优先级、内置规则全局国际化键名规范 `gf.gvalid.rule.<规则名>` 与兜底键 `gf.gvalid.rule.__default__`、全部模板占位符说明、中英文 `TOML` 配置示例以及结合 `gi18n.Wi…
+  - 核心章节：错误消息查找优先级 | 配置规范与示例 | 开发示例
+  - 关键词：GoFrame, GoFrame框架, 数据校验, gvalid, 自定义错误, i18n, gi18n, 国际化
+- [数据校验-方法介绍](https://goframe.org/docs/core/gvalid-funcs.md)（更新：2026-12-18，约 3,109 tokens）
+  - 摘要：全面介绍 `GoFrame` 框架数据校验组件 `gvalid` 的校验对象链式操作方法与全部包级导出函数。详细说明支持可选静态标签解析缓存开关的构造方法 `New(cached ...bool)`，逐一讲解执行校验、对象克隆、国际化消息配置、遇错即停、数组元素遍历、忽略大小写比较、数据绑定、关联校验数据、自定义规则与错误提示及局部自定义规则函数注册等核心…
+  - 核心章节：New | Run | Clone | I18n | Bail | Foreach 等
+  - 关键词：GoFrame, GoFrame框架, gvalid, Validator, 数据校验, 校验规则, 自定义校验, Foreach
+- [数据校验-常见问题](https://goframe.org/docs/core/gvalid-faq.md)（更新：2026-02-11，约 278 tokens）
+  - 摘要：解决使用`GoFrame`框架进行数据校验时，`Struct`默认值对`required`规则的影响及其解决方案。提供三种解决方法：使用指针类型绕过默认值影响、使用组合校验规则弥补默认值影响、以及使用`Assoc`联合校验方法设置联合校验参数，确保校验准确性，特别适用于`Server`结构化`API`输入输出场景。
+  - 核心章节：Struct默认值对required规则的影响
+  - 关键词：GoFrame, GoFrame框架, 数据校验, Struct默认值, required规则, 指针类型, 组合校验规则, Assoc联合校验
+
+### 数据校验-参数类型 / 数据校验-Map校验
+
+- [Map校验-基本使用](https://goframe.org/docs/core/gvalid-parameter-type-map-example.md)（更新：2026-12-18，约 483 tokens）
+  - 摘要：详细讲解 `GoFrame` 框架 `gvalid` 组件中对 `Map` 类型数据进行校验的基本使用方法。包括两个实用示例：使用默认错误提示进行校验，以及使用自定义错误提示进行校验。展示如何通过链式方法 `Rules` 和 `Messages` 传入校验规则与提示文案，对 `passport`、`password` 等字段应用 `required`、`l…
+  - 核心章节：默认错误提示 | 自定义错误提示
+  - 关键词：GoFrame, GoFrame框架, 数据校验, gvalid, 参数校验, Map校验, 自定义错误提示, 默认错误提示
+- [Map校验-校验顺序性](https://goframe.org/docs/core/gvalid-parameter-type-map-sequence.md)（更新：2026-12-18，约 504 tokens）
+  - 摘要：详细讲解 `GoFrame` 框架 `gvalid` 组件中实现 `Map` 校验顺序性的方法。由于 `Golang` 中 `map` 类型具有无序性导致校验结果随机，通过将 `rules` 参数类型修改为 `[]string` 切片类型，并按照 `字段@规则#错误提示` 的格式编写，即可确保返回的错误信息顺序与设定规则一致，同时支持通过链式方法 `.Me…
+  - 核心章节：基本介绍 | 顺序校验
+  - 关键词：GoFrame, GoFrame框架, 数据校验, gvalid, Map校验, 校验顺序性, 参数校验, golang
+
+### 数据校验-参数类型 / 数据校验-Struct校验
+
+- [Struct校验-基本使用](https://goframe.org/docs/core/gvalid-parameter-type-struct-example.md)（更新：2026-12-18，约 1,464 tokens）
+  - 摘要：全面讲解 `GoFrame` 框架 `gvalid` 组件中 `Struct` 类型数据的校验方法。详细介绍校验 `tag` 规则格式 `[属性别名@]校验规则[#错误提示]`、`v`/`valid` 校验标签、`p`/`param` 参数别名标签及 `nv` 跳过递归校验标签，并通过完整代码示例展示标签绑定、使用 `map` 指定规则，以及匿名嵌入结构体…
+  - 核心章节：校验 tag 规则介绍 | 校验 tag 使用示例 | 使用 map 指定校验规则 | 结构体递归校验（嵌套校验）
+  - 关键词：GoFrame, GoFrame框架, 数据校验, gvalid, Struct校验, 参数校验, 属性别名, 校验规则
+- [Struct校验-Assoc关联](https://goframe.org/docs/core/gvalid-parameter-type-struct-assoc.md)（更新：2026-02-11，约 236 tokens）
+  - 摘要：详细讲解`GoFrame`框架`gvalid`组件中`Assoc`方法的使用（`v2.0+`），用于解决结构体属性默认值导致的校验困惑问题。`Assoc`方法使结构体校验严格按照给定的参数进行，而不是按照结构体属性值，避免默认值影响校验结果。特别适用于接收客户端请求参数的校验场景，校验规则仍从结构体`gvalid tag`中读取。
+  - 核心章节：使用示例
+  - 关键词：GoFrame, GoFrame框架, gvalid, Struct校验, Assoc方法, 参数校验, 结构体校验, goframe v2.0
+
+### 数据校验-参数类型
+
+- [数据校验-单数据校验](https://goframe.org/docs/core/gvalid-parameter-type-basic.md)（更新：2026-02-11，约 639 tokens）
+  - 摘要：详细讲解`GoFrame`框架`gvalid`组件的单数据校验功能，通过`Data`方法指定被校验数据，`Rules`方法指定校验规则。包含三个实用示例：校验数据长度（`length`规则）、校验数据类型及大小（`integer`、`between`规则并自定义错误提示）、使用正则表达式校验数据格式（`regex`规则）。支持通过字符串或`map`方式自定…
+  - 核心章节：校验数据长度，使用默认的错误提示 | 校验数据类型及大小，并且使用自定义的错误提示 | 使用自定义正则校验数据格式，使用默认错误提示
+  - 关键词：GoFrame, GoFrame框架, 数据校验, 单数据校验, 校验规则, 错误提示, 数据长度, 校验类型
+
+### 数据校验-自定义规则
+
+- [自定义规则-规则注册](https://goframe.org/docs/core/gvalid-custom-rules-register.md)（更新：2026-12-18，约 2,293 tokens）
+  - 摘要：全面讲解 `GoFrame` 框架数据校验组件 `gvalid` 的自定义校验规则注册与管理机制，完整呈现 `RuleFunc` 函数签名与 `RuleFuncInput` 输入参数结构体全部导出字段（`Rule`、`Message`、`Field`、`ValueType`、`Value`、`Data`）。详细介绍全局自定义规则注册查询与删除函数（`Reg…
+  - 核心章节：相关数据结构 | 全局校验规则注册与管理 | 局部校验规则注册
+  - 关键词：GoFrame, GoFrame框架, 自定义规则, 数据校验, gvalid, 规则注册, 全局校验规则, 局部校验规则
+- [自定义规则-完整数据校验](https://goframe.org/docs/core/gvalid-custom-rules-handle-input-parameters.md)（更新：2026-12-18，约 465 tokens）
+  - 摘要：详细讲解 `GoFrame` 框架 `gvalid` 组件如何使用自定义规则对结构体进行完整数据校验。通过在结构体中嵌入 `g.Meta` 元数据并绑定自定义校验规则名称，调用 `g.Validator().RuleFunc(...).Data(user).Run(ctx)` 即可实现对整个结构体对象的自定义校验。以 `UserCreateReq` 为例，…
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 数据校验, gvalid, 自定义规则, 完整数据校验, g.Meta, 元数据
+- [数据校验-自定义规则](https://goframe.org/docs/core/gvalid-custom-rules.md)（更新：2026-02-11，约 241 tokens）
+  - 摘要：介绍`GoFrame`框架`gvalid`组件的自定义校验规则功能，虽然`gvalid`已内置几十种常用校验规则，但在特殊业务场景下开发者可以自定义可重复使用的校验规则。本章节作为自定义规则的导航页面，引导开发者掌握高灵活性、高复用性的校验特性，满足复杂的业务数据校验需求。
+  - 核心章节：目录导航
+  - 关键词：GoFrame, GoFrame框架, gvalid, 自定义校验, 数据校验, 业务场景, 校验规则, 灵活性

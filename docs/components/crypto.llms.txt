@@ -1,0 +1,49 @@
+# GoFrame — 加密解密
+
+> 介绍GoFrame框架内置的crypto加密解密组件集合，涵盖AES与DES/3DES对称加密（gaes、gdes）、RSA非对称加密（grsa）、SHA-256与SHA-512安全哈希摘要（gsha256、gsha512）、SHA-1与MD5传统哈希（gsha1、gmd5）以及CRC32循环冗余校验（gcrc32），帮助开发者按业务场景正确选型并安全落地。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 组件列表 / 加密解密
+- 栏目主页：https://goframe.org/docs/components/crypto
+- 栏目导读 (Markdown)：https://goframe.org/docs/components/crypto.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：8 篇（总计约 14,824 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[组件列表](https://goframe.org/docs/components.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [AES算法-gaes](https://goframe.org/docs/components/crypto-gaes.md)（更新：2026-12-18，约 2,026 tokens）
+  - 摘要：在GoFrame框架中使用gaes组件进行AES对称加密解密。gaes基于Go标准库crypto/aes与crypto/cipher封装，支持AES-128/192/256密钥长度，提供CBC模式（PKCS#7补位）、CFB模式（ZeroPadding补位）及PKCS#5/PKCS#7/Zero补位辅助函数，并结合随机IV生成与Base64编解码最佳实践保…
+  - 核心章节：基本介绍 | 使用方式 | 接口文档 | 常量与 API 方法一览 | 使用示例 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, AES算法, 对称加密, 加解密, gaes, EncryptCBC, DecryptCBC
+- [CRC32算法-gcrc32](https://goframe.org/docs/components/crypto-gcrc32.md)（更新：2026-12-18，约 878 tokens）
+  - 摘要：在GoFrame框架中使用gcrc32组件计算数据的CRC32循环冗余校验和。gcrc32基于Go标准库hash/crc32的IEEE多项式封装，导出Encrypt(v any) uint32方法，支持将任意Go数据类型自动转换后快速生成32位无符号整数校验值，适用于数据传输误码检测、缓存分片路由与非安全场景下的快速指纹计算。
+  - 核心章节：基本介绍 | 使用方式 | 接口文档 | API 方法一览 | 使用示例 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, gcrc32, CRC32, CRC-32, IEEE, ChecksumIEEE, 循环冗余校验
+- [DES算法-gdes](https://goframe.org/docs/components/crypto-gdes.md)（更新：2026-12-18，约 1,775 tokens）
+  - 摘要：在GoFrame框架中使用gdes组件进行DES与3DES（TripleDES）对称加密解密。gdes基于Go标准库crypto/des封装，完整支持ECB与CBC模式下的DES及3DES加解密、PKCS5PADDING与NOPADDING补位方式以及16字节自动扩展为24字节的3DES密钥处理，适用于历史系统协议对接与兼容场景。
+  - 核心章节：基本介绍 | 使用方式 | 接口文档 | 常量与 API 方法一览 | 使用示例 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, DES算法, 3DES, TripleDES, gdes, 对称加密, EncryptECB
+- [MD5算法-gmd5](https://goframe.org/docs/components/crypto-gmd5.md)（更新：2026-12-18，约 1,432 tokens）
+  - 摘要：在GoFrame框架中使用gmd5组件计算数据的MD5摘要。gmd5基于Go标准库crypto/md5封装，提供Encrypt、MustEncrypt、EncryptBytes、MustEncryptBytes、EncryptString、MustEncryptString、EncryptFile与MustEncryptFile共8个公开函数，输出32位小…
+  - 核心章节：基本介绍 | 使用方式 | 接口文档 | API 方法一览 | 使用示例 | 注意事项 等
+  - 关键词：GoFrame, GoFrame框架, gmd5, MD5, MD5算法, 哈希算法, 数据摘要, Encrypt
+- [RSA算法-grsa](https://goframe.org/docs/components/crypto-grsa.md)（更新：2026-12-18，约 3,780 tokens）
+  - 摘要：在GoFrame框架中使用grsa组件进行RSA非对称加密解密与密钥管理。grsa自v2.9.7起提供，支持PKCS#1与PKCS#8格式PEM密钥对生成、公钥提取与私钥格式自动识别，同时提供推荐的OAEP填充（含自定义哈希与Base64封装）及用于历史兼容的PKCS#1 v1.5加解密方法，适用于安全密钥交换与敏感短数据加密场景。
+  - 核心章节：基本介绍 | 使用方式 | 接口文档 | 常量与 API 方法一览 | 使用示例 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, RSA算法, 加密解密, grsa, 公钥加密, 私钥解密, 非对称加密
+- [SHA1算法-gsha1](https://goframe.org/docs/components/crypto-gsha1.md)（更新：2026-12-18，约 1,231 tokens）
+  - 摘要：在GoFrame框架中使用gsha1组件计算SHA-1摘要。gsha1基于Go标准库crypto/sha1封装，导出Encrypt、EncryptFile与MustEncryptFile三个函数，支持任意类型数据与大文件流式SHA-1计算，输出40位小写十六进制摘要字符串，适用于传统协议兼容与非安全场景校验，同时提供现代安全算法迁移建议。
+  - 核心章节：基本介绍 | 使用方式 | 接口文档 | API 方法一览 | 使用示例 | 注意事项 等
+  - 关键词：GoFrame, GoFrame框架, gsha1, SHA1, SHA-1, 哈希算法, 数据摘要, 文件校验
+- [SHA256算法-gsha256](https://goframe.org/docs/components/crypto-gsha256.md)（更新：2026-12-18，约 2,076 tokens）
+  - 摘要：在GoFrame框架中使用gsha256组件进行SHA-256摘要计算。gsha256自v2.9.7起提供，基于Go标准库crypto/sha256封装，导出Encrypt、EncryptFile与MustEncryptFile三个核心函数，支持任意类型数据与大文件流式SHA-256哈希计算，返回64位小写十六进制摘要字符串，适用于数据完整性校验、文件指纹…
+  - 核心章节：基本介绍 | 使用方式 | 接口文档 | API 方法一览 | 使用示例 | 注意事项 等
+  - 关键词：GoFrame, GoFrame框架, gsha256, SHA256, SHA-256, 哈希算法, 数据摘要, 密码学哈希
+- [SHA512算法-gsha512](https://goframe.org/docs/components/crypto-gsha512.md)（更新：2026-12-18，约 1,626 tokens）
+  - 摘要：在GoFrame框架中使用gsha512组件进行SHA-512摘要计算。gsha512自v2.10.1起提供，基于Go标准库crypto/sha512封装，提供Encrypt、EncryptFile与MustEncryptFile三个核心函数，支持任意类型数据与大文件流式SHA-512哈希计算，输出128位十六进制摘要字符串，适用于文件完整性校验、数字指纹…
+  - 核心章节：基本介绍 | 使用方式 | 接口文档 | API 方法一览 | 使用示例 | 注意事项 等
+  - 关键词：GoFrame, GoFrame框架, gsha512, SHA512, SHA-512, 哈希算法, 数据摘要, 密码学哈希

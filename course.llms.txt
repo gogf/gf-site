@@ -1,0 +1,263 @@
+# GoFrame — 社区教程
+
+> 整合社区中优质的GoFrame框架学习资源，方便大家学习和使用。感谢社区老师们贡献的学习资料，欢迎为他们的努力续上一杯咖啡。本章节内容将不断更新，欢迎参与贡献。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：社区教程
+- 栏目主页：https://goframe.org/course
+- 栏目导读 (Markdown)：https://goframe.org/course.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：54 篇（总计约 31,639 tokens，最近更新：2026-12-18）
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [微服务实战教程-比邻英语本](https://goframe.org/course/proxima-book.llms.txt)（23 篇，约 10,568 tokens）：本书通过GoFrame框架，以比邻英语本项目实战为例，帮助读者快速掌握GoFrame微服务开发。适合已经对`GoFrame`小有所成，希望进一步掌握微服务开发的朋友。
+- [入门实战教程-星辰英语本](https://goframe.org/course/starbook.llms.txt)（28 篇，约 20,095 tokens）：本书通过GoFrame框架，以星辰英语本项目实战为例，帮助读者快速掌握GoFrame框架和Golang语言。不涉及前端开发，适合对Golang有基础的读者，包括在校学生和程序员。本书提供编程技巧和经验分享，建议读者结合官方手册进行学习，以更好地理解和实践。
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [视频入门教程](https://goframe.org/course/bilibili-video.md)（更新：2024-11-17，约 72 tokens）
+  - 摘要：无限十三年老师制作的入门系列视频教程，通过循序渐进的方式非常适合初学者学习，提供了构建GoFrame框架的基础知识和实践经验，帮助用户快速上手并掌握GoFrame的使用技巧。
+  - 关键词：GoFrame, GoFrame框架, 入门教程, 视频教程, 无限十三年, 学习视频, 循序渐进, Bilibili
+
+### 微服务实战教程-比邻英语本
+
+- [微服务实战教程-比邻英语本](https://goframe.org/course/proxima-book.md)（更新：2024-12-17，约 388 tokens）
+  - 摘要：本书通过GoFrame框架，以比邻英语本项目实战为例，帮助读者快速掌握GoFrame微服务开发。适合已经对`GoFrame`小有所成，希望进一步掌握微服务开发的朋友。
+  - 核心章节：本书简介 | 编写本书的动机 | 目标读者 | 联系作者 | 遇到问题
+  - 关键词：GoFrame, GoFrame框架, 比邻英语本, 微服务, gRPC, etcd, 服务注册, GoFrame微服务
+
+### 微服务实战教程-比邻英语本 / 第一章-基础信息
+
+- [1.1.写作约定](https://goframe.org/course/proxima-book/about-convention.md)（更新：2024-12-17，约 161 tokens）
+  - 摘要：本章介绍了 GoFrame 微服务教程的写作约定，包括代码示例的简化原则、命令行使用规范和代码省略说明，帮助读者更好地理解教程内容。
+  - 核心章节：代码从简 | 命令行 | 代码省略
+  - 关键词：GoFrame, proxima-book, writing convention, code examples, command line usage, code simplification, microservices development
+- [1.2.架构介绍](https://goframe.org/course/proxima-book/about-arch.md)（更新：2024-12-17，约 360 tokens）
+  - 摘要：介绍比邻英语本项目的微服务架构设计，包括用户服务和单词服务的功能拆分，以及API网关的角色和功能，详细说明了微服务间的通信方式和网关的核心职责。
+  - 核心章节：代码仓库
+  - 关键词：GoFrame, microservices, architecture design, API gateway, user service, word service, gRPC, HTTP
+- [1.3.环境准备](https://goframe.org/course/proxima-book/about-prepare.md)（更新：2026-12-18，约 902 tokens）
+  - 摘要：详细介绍基于 GoFrame v2.10.6 框架开发比邻英语本微服务实战项目所需的完整本地环境准备工作，系统说明 Go >= 1.25.0 工具链与 GoFrame CLI 的版本基线要求及模块依赖兼容性，并逐步演示 gRPC 与 Protobuf 编译器及 Go 代码生成插件的安装验证方法、常见 gRPC 接口测试工具的使用方式、借助 Docker…
+  - 核心章节：GoFrame | gRPC | Protobuf | etcd | 数据库
+  - 关键词：GoFrame, GoFrame框架, Proxima-Book, 比邻英语本, 微服务环境准备, Go 1.25.0, GoFrame v2.10.6, gRPC
+- [1.4.项目初始化](https://goframe.org/course/proxima-book/about-init.md)（更新：2024-12-17，约 268 tokens）
+  - 摘要：详细说明了如何使用 GoFrame CLI 工具初始化微服务项目，包括创建 Monorepo 仓库、配置依赖版本、设置项目结构等关键步骤。
+  - 核心章节：初始化仓库 | 安装微服务组件 | 安装数据库驱动 | 安装etcd组件
+  - 关键词：GoFrame, project initialization, Monorepo, project structure, dependency management, go.mod, microservices setup
+- [1.5.本书源码](https://goframe.org/course/proxima-book/about-source.md)（更新：2024-12-17，约 287 tokens）
+  - 摘要：提供了本教程项目的源代码获取方式，包括 GitHub 仓库地址和 MIT 开源许可证的详细说明。
+  - 关键词：GoFrame, source code, GitHub repository, MIT license, open source, proxima project
+
+### 入门实战教程-星辰英语本
+
+- [入门实战教程-星辰英语本](https://goframe.org/course/starbook.md)（更新：2024-12-17，约 516 tokens）
+  - 摘要：本书通过GoFrame框架，以星辰英语本项目实战为例，帮助读者快速掌握GoFrame框架和Golang语言。不涉及前端开发，适合对Golang有基础的读者，包括在校学生和程序员。本书提供编程技巧和经验分享，建议读者结合官方手册进行学习，以更好地理解和实践。
+  - 核心章节：本书简介 | 目标读者 | 阅读建议 | 联系作者 | 遇到问题
+  - 关键词：GoFrame, GoFrame框架, 星辰英语本, Golang教程, 编程技巧, 项目开发, 程序员入门, 技术栈
+
+### 入门实战教程-星辰英语本 / 第一章-基础信息
+
+- [1.1.项目介绍](https://goframe.org/course/starbook/about-intro.md)（更新：2024-11-23，约 538 tokens）
+  - 摘要：星辰英语本是一个GoFrame实战演示项目，帮助用户学习和管理英语单词，包括注册及登陆功能，并提供随机复习和掌握度设置。项目采用前后端分离模式，使用GoFrame框架进行开发，输出标准的Json格式数据，以便前端通过HTTP请求获取并构建页面。
+  - 核心章节：前后端分离
+  - 关键词：项目需求, 星辰英语本, 用户注册, 单词管理, 掌握度设置, 前后端分离, Web程序, 前端框架
+- [1.2.MVC](https://goframe.org/course/starbook/about-mvc.md)（更新：2024-12-17，约 243 tokens）
+  - 摘要：了解MVC(Model-View-Controller)程序设计架构，其中Model负责应用程序的数据和业务逻辑，管理数据与数据库交互；View负责显示数据和用户界面，与用户交互展示数据；Controller处理用户输入和请求，作为模型与视图之间的中介。前后端分离中，注重Controller和Model层。
+  - 关键词：MVC, Model, View, Controller, GoFrame, 程序设计架构, 前后端分离, 数据管理
+- [1.3.写作约定](https://goframe.org/course/starbook/about-convention.md)（更新：2024-12-17，约 129 tokens）
+  - 摘要：本书在某些部分使用命令行，其中使用美元符号作为提示符号。通过命令输出信息到终端，并在不必要的代码中省略部分以保持整洁。示例展示了如何使用GoFrame框架进行基本的输出操作和代码编写技巧。
+  - 核心章节：命令行 | 代码省略
+  - 关键词：命令行, GoFrame, GoFrame框架, 代码省略, 输出命令, 终端, 提示符, 代码整洁
+- [1.4.环境准备](https://goframe.org/course/starbook/about-environment.md)（更新：2026-12-18，约 2,383 tokens）
+  - 摘要：详细介绍星辰英语本项目的环境准备流程，明确 GoFrame v2.10.6 要求 Go 1.25.0 及以上版本，涵盖 MySQL、MariaDB、TiDB、GaussDB、OceanBase 等官方支持数据库、接口测试工具、GF CLI 安装与升级、gf init 交互式向导与远程模板初始化能力，以及项目目录结构和本书省略 service 接口注入层的架…
+  - 核心章节：基础环境 | 安装 GF CLI 工具 | 初始化项目 | 项目目录结构
+  - 关键词：GoFrame, GoFrame框架, Go 1.25, Go语言, MySQL, MariaDB, TiDB, GaussDB
+- [1.5.本书源码](https://goframe.org/course/starbook/about-source.md)（更新：2024-11-23，约 285 tokens）
+  - 摘要：本书的源码开源于GitHub，其开源许可证基于MIT协议，允许用户免费使用、复制及修改软件而不受限制。文档中详细描述了软件许可的内容和条件，确保用户在使用版权内容时遵循规定，并对软件的适用性和责任做出声明，以便于更好地应用和开发。
+  - 关键词：GoFrame, 开源, 源码, MIT协议, 软件许可, 代码管理, 版权, 软件发布
+
+### 微服务实战教程-比邻英语本 / 第二章-用户服务
+
+- [2.1.前置准备](https://goframe.org/course/proxima-book/user-overview.md)（更新：2024-12-17，约 555 tokens）
+  - 摘要：本节介绍了用户服务的前置准备工作，包括使用 GoFrame CLI 初始化服务、配置数据库连接、设置项目结构等基础内容。
+  - 核心章节：代码初始化 | 生成数据模型
+  - 关键词：GoFrame, microservice setup, user service initialization, database configuration, project structure, service preparation
+- [2.2.业务逻辑](https://goframe.org/course/proxima-book/user-logic.md)（更新：2026-12-18，约 279 tokens）
+  - 摘要：详细介绍比邻英语本用户微服务中业务逻辑层的规范设计与具体实现方法，说明如何在 app/user/internal/logic/account 目录下组织并编写用户注册 Register、用户登录 Login 以及用户信息查询 Info 等核心业务函数，结合 GoFrame v2.10.6 的 gtime 时间管理组件与代码生成的 entity.Users…
+  - 核心章节：编写业务逻辑
+  - 关键词：GoFrame, GoFrame框架, Proxima-Book, 用户服务, 业务逻辑, internal/logic, account, Register
+- [2.3.协议文件](https://goframe.org/course/proxima-book/user-protocol.md)（更新：2024-12-17，约 816 tokens）
+  - 摘要：介绍了用户服务中的 Protocol Buffers 协议文件定义，包括用户注册、登录等接口的协议设计，以及 gRPC 服务定义的最佳实践。
+  - 核心章节：用户注册 | 用户登录/查询
+  - 关键词：GoFrame, Protocol Buffers, gRPC, API definition, microservices communication, proto files, user service protocol
+- [2.4.控制器](https://goframe.org/course/proxima-book/user-controller.md)（更新：2024-12-17，约 413 tokens）
+  - 摘要：详细介绍了如何使用 GoFrame 的代码生成工具生成 gRPC 控制器，以及如何实现用户服务的各项功能接口。
+  - 关键词：GoFrame, controller generation, gRPC controller, protobuf generation, microservices controller, service implementation
+- [2.5.启动运行](https://goframe.org/course/proxima-book/user-run.md)（更新：2024-12-17，约 732 tokens）
+  - 摘要：详细说明了如何启动和运行用户微服务，包括服务注册、gRPC 服务配置、与 etcd 的集成以及服务健康检查等关键步骤。
+  - 核心章节：cmd引入控制器 | 主入口文件 | 配置文件 | 启动运行 | 测试结果
+  - 关键词：GoFrame, gRPC service, service startup, microservices deployment, service registration, etcd integration
+- [2.6.服务注册](https://goframe.org/course/proxima-book/user-etcd-register.md)（更新：2024-12-17，约 318 tokens）
+  - 摘要：介绍了如何将用户微服务注册到 etcd 服务注册中心，包括配置文件设置、注册逻辑实现以及服务发现机制的配置。
+  - 关键词：GoFrame, etcd, service registration, service discovery, microservices registry, configuration management
+
+### 入门实战教程-星辰英语本 / 第二章-用户注册
+
+- [2.1.前置说明](https://goframe.org/course/starbook/register-overview.md)（更新：2026-12-18，约 1,345 tokens）
+  - 摘要：星辰英语本项目的用户注册功能前置说明，详细阐述了 GoFrame 框架的代码分层设计与 ORM（gdb）核心原理，提供 MySQL 以及 MariaDB、TiDB、GaussDB、OceanBase 等全部官方数据库驱动的安装与导入说明（含 MariaDB 独立驱动迁移提示），并演示如何通过配置文件与 PingMaster 检查数据库连接。
+  - 核心章节：代码分层 | ORM | 数据库驱动
+  - 关键词：星辰英语本, 用户注册, GoFrame, GoFrame框架, 代码分层, MVC思想, ORM, gdb
+- [2.2.数据模型](https://goframe.org/course/starbook/register-model.md)（更新：2024-12-17，约 459 tokens）
+  - 摘要：在数据库中创建名为users的数据表用于储存用户信息，包括用户名和密码等字段，支持自动递增主键标识。通过修改配置文件和执行GF-CLI命令生成数据模型和数据访问对象，生成的四个文件在model和dao层负责管理数据结构和数据访问，GoFrame框架通过ORM实现对数据表的操作。
+  - 核心章节：建立数据表 | 生成数据模型
+  - 关键词：GoFrame框架, 数据表, 数据库, 数据模型, GF-CLI, 数据访问对象, 创建时间, 用户信息
+- [2.3.注册接口](https://goframe.org/course/starbook/register-general.md)（更新：2026-12-18，约 1,681 tokens）
+  - 摘要：使用 GoFrame 框架从零开发用户注册接口，完整演示定义 Api 请求与响应结构体、通过 gf gen ctrl 生成控制器、编写 Logic 业务逻辑层、在 Controller 中调用 Logic、在 cmd 中注册分组路由，以及启动服务并通过 curl 与数据库查询验证注册结果的完整流程。
+  - 核心章节：添加 Api | 编写 Logic | Controller 调用 Logic | 注册控制器 | 运行项目
+  - 关键词：GoFrame, GoFrame框架, 用户注册接口, 数据模型, API开发, gf gen ctrl, 业务逻辑层, Logic层
+- [2.4.业务优化](https://goframe.org/course/starbook/register-optimization.md)（更新：2026-12-18，约 3,081 tokens）
+  - 摘要：详细讲解星辰英语本用户注册流程的四项核心优化：在请求结构体业务字段上使用 v 标签启用 gvalid 参数校验并配置包含 alpha、alpha-dash、alpha-num、lowercase、numeric、uppercase 等规则的 i18n 国际化文案、通过代码检查与唯一索引禁止重复用户名、使用 gmd5 对密码加密入库，以及通过…
+  - 核心章节：参数校验 | 禁止重复用户名 | 密码加密 | Register 函数优化
+  - 关键词：GoFrame, GoFrame框架, 注册流程优化, 接口参数校验, gvalid, 用户名校验, 密码加密, gmd5
+- [2.5.接口文档](https://goframe.org/course/starbook/register-api-doc.md)（更新：2026-12-18，约 809 tokens）
+  - 摘要：介绍如何使用 GoFrame 框架内置的 OpenAPIv3 与 Swagger UI 能力为前端自动生成接口文档。通过在 Api 请求结构体中添加 path、method、sm、tags、dc 等标签即可自动生成 /swagger 与 /api.json 文档，并汇总常见 OpenAPIv3 标签及 GoFrame v2.10.4 新增的整包 JSON…
+  - 关键词：GoFrame, GoFrame框架, 接口文档, 自动生成, API工具, 注册接口, Swagger, Swagger UI
+- [2.6.总结](https://goframe.org/course/starbook/register-summary.md)（更新：2024-11-23，约 87 tokens）
+  - 摘要：使用GoFrame完成注册接口的实践过程中，学习了安装数据库驱动、生成数据模型、通过DAO与数据库交互、编写API文件、使用gf gen ctrl生成控制器、以及接口参数校检和国际化处理方法，掌握了Controller层与Logic层的业务逻辑对接。
+  - 关键词：GoFrame, 注册接口, 数据库驱动, gf gen dao, 数据模型, GoFrame ORM, api文件, gf gen ctrl
+
+### 微服务实战教程-比邻英语本 / 第三章-单词服务
+
+- [3.1.前置准备](https://goframe.org/course/proxima-book/word-prepare.md)（更新：2026-12-18，约 494 tokens）
+  - 摘要：详细介绍比邻英语本单词微服务开发前的全部前置准备工作，包括使用 GoFrame CLI 命令 gf init app/word -a 在大仓模式下初始化独立子服务、清理示例骨架文件以保留整洁目录结构、在 word 独立数据库中执行建表语句创建保存单词数据的 words 数据表、正确在 app/word/hack/config.yaml 中配置 gfcli.…
+  - 核心章节：代码初始化 | 生成数据模型
+  - 关键词：GoFrame, GoFrame框架, Proxima-Book, 单词服务, 前置准备, gf init, gf gen dao, gf gen pbentity
+- [3.2.业务逻辑](https://goframe.org/course/proxima-book/word-logic.md)（更新：2024-12-17，约 158 tokens）
+  - 摘要：介绍了单词服务的核心业务逻辑实现，包括单词的创建、查询等基本功能的代码实现。
+  - 关键词：GoFrame, business logic, word management, CRUD operations, microservices logic, vocabulary service
+- [3.3.协议文件](https://goframe.org/course/proxima-book/word-protocol.md)（更新：2024-12-17，约 149 tokens）
+  - 摘要：介绍了单词服务的 Protocol Buffers 协议文件定义，包括创建和获取单词等接口的协议设计和实现。
+  - 关键词：GoFrame, Protocol Buffers, gRPC, API definition, word service protocol, microservices communication
+- [3.4.控制器](https://goframe.org/course/proxima-book/word-controller.md)（更新：2024-12-17，约 300 tokens）
+  - 摘要：详细介绍了如何生成和实现单词服务的控制器，包括使用 GoFrame 的代码生成工具和实现具体的业务逻辑。
+  - 关键词：GoFrame, controller generation, gRPC controller, word service controller, protobuf generation, service implementation
+- [3.5.启动运行](https://goframe.org/course/proxima-book/word-run.md)（更新：2026-12-18，约 727 tokens）
+  - 摘要：详细说明基于 GoFrame v2.10.6 框架启动、运行与验证比邻英语本单词微服务的完整实战步骤，涵盖在 app/word/internal/cmd/cmd.go 中创建 gRPC 服务并挂载控制器与参数校验拦截器、在 app/word/main.go 主入口文件中导入 MySQL 数据库驱动与启动命令、正确编写…
+  - 核心章节：cmd引入控制器 | 主入口文件 | 配置文件 | 启动运行 | 测试结果
+  - 关键词：GoFrame, GoFrame框架, Proxima-Book, 单词服务, 启动运行, gRPC服务端, grpcx, UnaryValidate
+- [3.6.服务注册](https://goframe.org/course/proxima-book/word-etcd-register.md)（更新：2024-12-17，约 237 tokens）
+  - 摘要：介绍了如何将单词微服务注册到 etcd 服务注册中心，包括配置文件设置和注册逻辑的实现。
+  - 关键词：GoFrame, etcd, service registration, word service discovery, microservices registry, configuration
+
+### 入门实战教程-星辰英语本 / 第三章-会话管理
+
+- [3.1.前置说明](https://goframe.org/course/starbook/session-overview.md)（更新：2024-11-23，约 301 tokens）
+  - 摘要：我们需要实现用户会话管理功能，包括登录和用户信息获取。JWT是一种用于用户身份验证的现代解决方案，通过HTTP头部传递，不依赖Cookie，并且支持跨域。JWT由Header、Payload和Signature组成，在前后端分离项目中广泛使用。
+  - 核心章节：JWT 简介 | 安装 golang-jwt
+  - 关键词：GoFrame, 用户会话管理, JWT, HTTP无状态协议, Cookie, Json Web Token, golang-jwt, 用户登录
+- [3.2.登录](https://goframe.org/course/starbook/session-login.md)（更新：2026-12-18，约 757 tokens）
+  - 摘要：详细讲解星辰英语本登录接口的完整实现：接收并校验用户名与密码，通过 dao 查询用户并比对加密后的密码，使用 golang-jwt/jwt/v5 结合自定义结构体 jwtClaims 与 consts.JwtKey 生成有效期 6 小时的 HS256 签名 Token，在 Controller 中调用 Logic 层方法并通过 curl 完成接口测试。
+  - 核心章节：添加 Api | 编写 Logic | Controller 调用 Logic | 接口测试
+  - 关键词：GoFrame, GoFrame框架, 登录接口, 用户认证, JWT, golang-jwt, 生成Token, jwtClaims
+- [3.3.获取用户信息](https://goframe.org/course/starbook/session-get-user-info.md)（更新：2026-12-18，约 1,355 tokens）
+  - 摘要：介绍如何在 GoFrame 中实现需要鉴权的用户信息接口：编写前置 Auth 中间件统一校验 HTTP Header 中的 JWT Token，定义包含 *gtime.Time 字段的 Account Info 接口，在 Logic 层通过 g.RequestFromCtx 与 consts.JwtKey 解析 Token 并查询用户信息，最后通过分组路由…
+  - 核心章节：Auth 中间件 | 添加 Api | 编写 Logic | Controller 调用 Logic | 注册新的控制器 | 接口测试
+  - 关键词：GoFrame, GoFrame框架, 用户信息接口, 中间件, Auth中间件, 权限认证, Token验证, ghttp
+- [3.4.总结](https://goframe.org/course/starbook/session-summary.md)（更新：2024-11-23，约 373 tokens）
+  - 摘要：使用GoFrame完成用户会话管理，实现登录和用户信息获取功能。通过声明用户结构体生成Token，以及Token解析用户信息接口，深入理解GoFrame。引入中间件完成用户权限认证，并应用于分组路由。在使用JWT时，介绍解决退出登录问题的黑白名单机制，讨论其优劣和实现方式。
+  - 核心章节：关于退出登录
+  - 关键词：GoFrame, 用户会话管理, 登录功能, 获取用户信息, Token生成, 权限认证, 中间件使用, 分组路由
+
+### 微服务实战教程-比邻英语本 / 第四章-业务网关
+
+- [4.1.前置准备](https://goframe.org/course/proxima-book/gateway-prepare.md)（更新：2024-12-17，约 137 tokens）
+  - 摘要：介绍了业务网关的初始化过程，包括使用 GoFrame CLI 创建网关服务、配置项目结构等基础准备工作。
+  - 核心章节：代码初始化
+  - 关键词：GoFrame, gateway initialization, API Gateway setup, microservices gateway, project structure
+- [4.2.接口与控制器](https://goframe.org/course/proxima-book/gateway-controller.md)（更新：2024-12-17，约 541 tokens）
+  - 摘要：详细介绍了业务网关的 API 接口设计和控制器实现，包括用户登录、注册等接口的定义和请求处理逻辑。
+  - 核心章节：Api | Controller
+  - 关键词：GoFrame, API design, gateway controller, HTTP endpoints, request validation, response handling
+- [4.3.启动运行](https://goframe.org/course/proxima-book/gateway-run.md)（更新：2026-12-18，约 1,304 tokens）
+  - 摘要：详细说明基于 GoFrame v2.10.6 框架配置、启动并验证比邻英语本业务网关服务的完整操作过程，涵盖编写 config.yaml 服务端口与 OpenAPI 文档及日志配置、编写 etcd.yaml 注册中心地址配置、在 cmd.go 中绑定 HTTP 路由分组与统一响应中间件、在 main.go 中注册 etcd 服务发现组件、执行 gf run…
+  - 核心章节：编写配置文件 | CMD文件 | 启动运行
+  - 关键词：GoFrame, GoFrame框架, Proxima-Book, 业务网关, 启动运行, API网关, HTTP服务, OpenAPI
+- [4.4.封装gRPC客户端](https://goframe.org/course/proxima-book/gateway-client.md)（更新：2024-12-17，约 696 tokens）
+  - 摘要：详细介绍了如何在业务网关中封装和配置 gRPC 客户端，实现与微服务的通信，包括客户端初始化、服务发现等功能。
+  - 核心章节：客户端 | 拦截器
+  - 关键词：GoFrame, gRPC client, microservices communication, client configuration, service discovery, etcd integration
+- [4.5.调用微服务](https://goframe.org/course/proxima-book/gateway-call.md)（更新：2024-12-17，约 538 tokens）
+  - 摘要：详细说明了如何在业务网关中调用微服务，包括用户服务和单词服务的调用实现，以及业务逻辑的封装方式。
+  - 核心章节：用户服务 | 单词服务
+  - 关键词：GoFrame, microservices integration, service invocation, gRPC communication, gateway implementation, service orchestration
+
+### 入门实战教程-星辰英语本 / 第四章-单词管理
+
+- [4.1.前置说明](https://goframe.org/course/starbook/word-overview.md)（更新：2024-12-17，约 418 tokens）
+  - 摘要：程序员的核心技能CRUD操作，通过创建、读取、更新和删除操作完成单词管理。RESTful是一种设计原则，实现资源管理的简单灵活的Web服务架构，使用URI访问资源，通过GET、POST、PUT、PATCH、DELETE等HTTP动词进行操作确保系统之间的通信
+  - 核心章节：RESTful简介
+  - 关键词：GoFrame, CRUD操作, 单词管理, RESTful架构, Web服务, HTTP方法, 增删查改, 资源管理
+- [4.2.数据模型](https://goframe.org/course/starbook/word-model.md)（更新：2025-01-02，约 331 tokens）
+  - 摘要：创建新的数据表保存单词信息，并加入联合唯一索引限制用户重复添加。生成数据模型并自定义ProficiencyLevel类型，用于表示单词掌握程度，定义五个等级。此种使用固定枚举值的技巧提升代码可读性维护性，适用于多种状态场景。
+  - 核心章节：建立数据表 | 生成单词数据模型
+  - 关键词：建立数据表, 单词管理, GoFrame框架, 数据模型生成, 自定义数据模型, 单词定义, 中文翻译, 发音记录
+- [4.3.新增单词](https://goframe.org/course/starbook/word-create.md)（更新：2025-05-14，约 1,441 tokens）
+  - 摘要：使用GoFrame框架实现RESTful风格的单词创建API，包括架构设计中的API层和逻辑层的职责划分，强调数据结构不宜透传。详细解说如何在逻辑层中确保数据的一致性并避免重复输入，以及在控制器中调用多层逻辑以保持功能单一。此外，还涵盖了控制器的路由注册及接口测试的方法。
+  - 核心章节：添加 Api | 编写Logic | Controller调用Logic | 注册控制器 | 接口测试
+  - 关键词：GoFrame, RESTful, API, 单词创建, 数据接收层, 逻辑操作层, 数据模型, 数据库一致性
+- [4.4.编辑单词](https://goframe.org/course/starbook/word-update.md)（更新：2025-05-14，约 855 tokens）
+  - 摘要：利用GoFrame框架中的REST API来更新单词信息，包括单词的定义、例句、中文翻译及发音等。强调了在编辑操作中的唯一性检查和权限验证逻辑，并通过代码示例展示了如何使用数据库进行数据更新及错误处理。
+  - 核心章节：添加 Api | 编写Logic | Controller调用Logic | 接口测试
+  - 关键词：GoFrame, 单词更新, REST API, PUT请求, 单词定义, 唯一性检查, 更新逻辑, 权限验证
+- [4.5.单词分页列表](https://goframe.org/course/starbook/word-list.md)（更新：2026-12-18，约 874 tokens）
+  - 摘要：使用 GET 方式在 GoFrame 中实现支持模糊查询的单词分页列表接口：在 Api 层定义使用同包 ProficiencyLevel 枚举的 List 结构体，并为 ListReq 配置 d:"1" 与 d:"10" 默认值标签；在 Logic 层结合 WhereLike、OrderDesc、Page 与 ScanAndCount 完成分页与总数统计，…
+  - 核心章节：添加 Api | 编写 Logic | Controller 调用 Logic | 接口测试
+  - 关键词：GoFrame, GoFrame框架, 单词查询, API分页, 模糊查询, WhereLike, ScanAndCount, 默认值标签
+- [4.6.单词详情](https://goframe.org/course/starbook/word-detail.md)（更新：2025-01-02，约 620 tokens）
+  - 摘要：单词详情接口通过GET请求获取不在列表中的单词详细信息，包含例句、中文翻译、发音等字段。使用模糊路由匹配，并通过接口的逻辑层实现对数据库的查询操作。
+  - 核心章节：添加Api | 编写Logic | Controller调用Logic | 接口测试
+  - 关键词：GoFrame, 单词详情, 中文翻译, 模糊路由, 例句, Pronunciation, 接口测试, GoFrame框架
+- [4.7.删除单词](https://goframe.org/course/starbook/word-delete.md)（更新：2025-01-02，约 264 tokens）
+  - 摘要：通过API实现单词删除功能，使用DELETE方法请求删除指定ID的单词。Logic层根据用户ID和单词ID进行数据库删除操作，控制器层负责接收请求并调用逻辑删除单词。提供了详细的接口测试步骤用于验证功能实现。
+  - 核心章节：添加Api | 编写Logic | Controller调用Logic | 接口测试
+  - 关键词：GoFrame框架, DELETE方法, API删除单词, Logic层实现, 接口开发, 控制器调用, 请求响应, 上下文管理
+- [4.8.总结](https://goframe.org/course/starbook/word-summary.md)（更新：2024-11-23，约 141 tokens）
+  - 摘要：基于RESTful开发单词管理功能，包括创建、读取、更新和删除单词，实现枚举值管理状态，采用分层数据模型进行数据操作，支持联合索引和分页、模糊查询的优化技术。
+  - 关键词：GoFrame, 单词管理, 创建单词, 读取单词, 更新单词, 删除单词, RESTful API, 数据库操作
+
+### 入门实战教程-星辰英语本 / 第五章-学习单词
+
+- [5.1.前置说明](https://goframe.org/course/starbook/learn-word-overview.md)（更新：2024-11-23，约 57 tokens）
+  - 摘要：本章探讨星辰英语本的两个功能，用户可以随机获取单词以便复习，还可以设置单词的掌握程度，从而能够更好地明确复习目标。通过这两个功能，用户对单词学习有更清晰的规划。同时，深入学习RESTful相关技术，增强接口的丰富性与实用性。
+  - 关键词：GoFrame, 单词复习, 星辰英语本, 单词掌握程度, RESTful接口, 随机获取单词, 用户功能, 复习目标
+- [5.2.随机获取若干单词](https://goframe.org/course/starbook/learn-word-rand.md)（更新：2025-01-02，约 566 tokens）
+  - 摘要：使用GoFrame框架设计随机获取单词接口。提供路径words/rand的API，支持在1到300之间限制获取单词个数。使用OrderRandom实现随机查询，Limit限制查询返回数量。控制器调用逻辑处理查询结果，并进行接口测试以验证功能。
+  - 核心章节：添加Api | 编写Logic | Controller调用Logic | 接口测试
+  - 关键词：GoFrame, API, 随机单词, 单词查询, GoFrame框架, 分页列表, 接口设计, 编程逻辑
+- [5.3.设置掌握程度](https://goframe.org/course/starbook/learn-word-set-level.md)（更新：2026-12-18，约 461 tokens）
+  - 摘要：通过 GoFrame 框架实现设置单词掌握程度接口：采用符合局部更新语义的 PATCH 方法与 words/{id}/level 路由风格，在 Api 层使用 between:1,5 校验等级范围，在 Logic 层严格校验熟练度值处于 1-5 之间并调用 ORM Update 更新字段，最后通过 Controller 绑定与 curl 请求验证功能。
+  - 核心章节：添加 Api | 编写 Logic | Controller 调用 Logic | 接口测试
+  - 关键词：GoFrame, GoFrame框架, ProficiencyLevel, PATCH方法, RESTful, API设计, 路由风格, 数据验证
+- [5.4.总结](https://goframe.org/course/starbook/learn-word-summary.md)（更新：2024-11-23，约 36 tokens）
+  - 摘要：本章节开发了获取随机单词和使用PATCH方式加深RESTful理解的功能。这包括随机查询技术，以及通过实践提升对RESTful架构的理解，帮助用户在单词学习过程中应用和掌握相关编程技术。
+  - 关键词：GoFrame, 单词学习, 功能开发, 随机查询, RESTful, PATCH方法, 编程技术, 网络应用
+
+### 入门实战教程-星辰英语本 / 第六章-附言
+
+- [第六章-附言](https://goframe.org/course/starbook/appendix.md)（更新：2024-12-17，约 205 tokens）
+  - 摘要：本书提供了一系列开发功能的优化建议，包括中间件的使用和自定义错误信息，将Jwtkey纳入配置文件，实施JWT黑白名单机制以及在入库数据时进行验证。通过这些方向，读者可以在加深对GoFrame和Golang的理解的同时，提升编程技能，并在业务优化中获得更多经验。
+  - 核心章节：进一步的学习方向与建议 | 来杯咖啡
+  - 关键词：GoFrame, GoFrame框架, Golang, 中间件, JWT机制, 配置管理, 业务优化, 错误信息自定义
+
+### 微服务实战教程-比邻英语本 / 第五章-进一步的方向
+
+- [第五章-进一步的方向](https://goframe.org/course/proxima-book/appendix.md)（更新：2024-12-17，约 196 tokens）
+  - 摘要：本章总结了 GoFrame 微服务开发的进阶学习方向，包括用户认证、多服务调用、拦截器使用、负载均衡策略等关键主题。
+  - 核心章节：进一步的学习方向 | 来杯咖啡
+  - 关键词：GoFrame, microservices learning, authentication, load balancing, service configuration, interceptors, future directions

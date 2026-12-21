@@ -1,0 +1,276 @@
+# GoFrame — 版本发布记录
+
+> 涵盖 GoFrame 各主/次版本发布说明、兼容性保证、升级指南与 Go 语言版本记录
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：版本发布记录
+- 文档版本：2.10.x(Latest)
+- 收录文档：68 篇（总计约 99,251 tokens，最近更新：2026-12-18）
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [v2.10.x 发布记录](https://goframe.org/release/v2.10.x.llms.txt)（8 篇，约 17,434 tokens）：GoFrame v2.10.x 系列版本更新日志与新特性说明
+- [历史版本记录 v1.x](https://goframe.org/release/v1.x.llms.txt)（17 篇，约 27,478 tokens）：了解GoFrame框架V1.x版本的历史变化，涵盖多个版本的功能改进和错误修复。详细记录每个版本的发布内容，帮助开发者快速了解新版本带来的变化和可能影响。
+- [历史版本记录 v0.x](https://goframe.org/release/v0.x.llms.txt)（3 篇，约 2,233 tokens）：本节详细记录了GoFrame框架v0.x版本的所有历史更新，包括各个版本的功能改进、性能优化和问题修复等内容，以便开发者快速了解版本变化和新特性。
+- [Go语言版本发布记录](https://goframe.org/release/golang.llms.txt)（28 篇，约 28,662 tokens）：这里记录了 Go 语言各个重要版本的发布说明以及新特性介绍。
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [版本发布说明](https://goframe.org/release/note.md)（更新：2026-12-18，约 742 tokens）
+  - 摘要：GoFrame 框架的版本发布说明，详细介绍基于 GNU 风格的版本命名规则、主版本号与子版本号及修正版本号的定义、各版本间的向后兼容性保证，以及推荐的 go modules 与 gf CLI 版本升级方式，同时说明 master 分支贡献规范与指定 git revision 安装特定版本的方法，帮助开发者高效管理和升级框架版本。
+  - 核心章节：版本命名 | 兼容性保证 | 版本升级方式 | 使用特定版本
+  - 关键词：GoFrame, GoFrame框架, 版本发布说明, 版本命名规则, 版本升级, 兼容性保证, GNU风格, 主版本号
+- [v2.9 2025-03-18](https://goframe.org/release/v2.9.0.md)（更新：2025-12-09，约 2,132 tokens）
+  - 摘要：GoFrame v2.9版本发布说明，包含多项重要特性和改进，如ORM分库分表、事务传播、OpenAPIv3.1支持、gzip中间件、Converter类型转换等功能增强，以及多项问题修复和命令行工具改进。
+  - 核心章节：主要内容 | 特别致谢 | 兼容提示 | 组件改进 | 社区组件 | 开发工具
+  - 关键词：GoFrame, v2.9, 版本发布, 分库分表, 事务传播, OpenAPIv3.1, 中间件, gzip
+- [v2.8 2024-11-18](https://goframe.org/release/v2.8.0.md)（更新：2025-03-17，约 1,816 tokens）
+  - 摘要：此版本更新包含多个重要改进，包括最低Golang版本要求从1.18调整为1.20，废弃gring组件，删除jaeger组件，改进gjson参数形式，以及提高ghttp和gudp的灵活性。新特性包括数据库连接支持unix socket，支持time字段类型，gdb增加Exist方法，提升gconv转换性能，改进gvalid校验规则与gtest断言方法，增强g…
+  - 核心章节：版本亮点 | 未来展望 | 特别致谢 | 兼容提示 | 组件改进 | 社区组件 等
+  - 关键词：GoFrame, Golang, v2.8, 组件改进, 兼容提示, 数据库, 网络服务, 文件监听
+- [v2.7 2024-04-09](https://goframe.org/release/v2.7.0.md)（更新：2024-11-18，约 1,941 tokens）
+  - 摘要：GoFrame框架发布v2.7.0版本，新增metric监控组件并提供HTTP Client和Server的监控指标实现，支持多个数据库的Save操作，改进gcron定时任务组件，增强gdb数据库组件功能。同时，修复若干系统问题，提升框架性能和稳定性。
+  - 核心章节：组件改进 | 社区组件 | 开发工具
+  - 关键词：GoFrame, metric监控, OpenTelemetry, 数据库支持, 定时任务, gcron, HTTP监控, 中间件
+- [v2.6 2023-12-19](https://goframe.org/release/v2.6.0.md)（更新：2024-11-18，约 1,823 tokens）
+  - 摘要：GoFrame框架发布v2.6.0版本，升级Golang版本，改善异步goroutine、新增日志打印结构化功能，扩展数据库实现和服务注册组件，优化开发工具及错误处理模块。此外，改进gmutex互斥操作和gcfg配置管理，提升框架的稳定性和功能丰富性。
+  - 核心章节：功能改进 | 社区组件 | 开发工具
+  - 关键词：GoFrame, v2.6.0, 代码改进, Bug修复, 数据库实现, 服务注册发现, 微服务组件, 开发工具
+- [v2.5 2023-07-17](https://goframe.org/release/v2.5.0.md)（更新：2025-12-09，约 1,515 tokens）
+  - 摘要：GoFrame框架发布了v2.5.0版本，提升开发工具和功能组件，新增gf gen ctrl命令以规范化API接口开发和代码生成，支持Golang工程界面规范化，并改进日志、数据库等核心模块。社区组件亦有多项优化。
+  - 核心章节：功能改进 | 社区组件 | 开发工具 | 兼容提示
+  - 关键词：GoFrame, GoFrame框架, v2.5, Golang, gf gen ctrl, API接口, 代码生成, 数据库
+- [v2.4 2023-04-24](https://goframe.org/release/v2.4.0.md)（更新：2024-11-18，约 1,938 tokens）
+  - 摘要：GoFrame框架发布v2.4.0版本，重点推出微服务开发功能特性及工具，丰富的开发文档强调框架的灵活性与扩展性。该版本修复多项功能改进，对数据库、网络和系统组件进行优化。新增命令帮助开发者更高效地构建微服务应用。
+  - 核心章节：新特性 | 功能改进 | 开发工具
+  - 关键词：GoFrame, 微服务, 开发工具, 工程脚手架, 数据库组件, 网络组件, 系统组件, 社区组件
+- [v2.3 2023-01-18](https://goframe.org/release/v2.3.0.md)（更新：2024-11-18，约 2,585 tokens）
+  - 摘要：此次的GoFrame框架更新包括接口化设计以减少对第三方组件耦合，提升系统灵活性。同时引入如redis的社区组件，增强易用性和性能。新增nacos和zookeeper组件接口实现以支持常用服务，升级工具提升框架使用体验。这些更新为未来微服务组件的拓展铺平了道路。
+  - 核心章节：新特性 | 功能改进 | 功能修复 | 开发工具 | 兼容提示 | 下一版本目标
+  - 关键词：GoFrame框架, 接口化设计, 微服务开发, redis组件, 数据库ORM, 配置管理, 注册发现, nacos
+- [v2.2 2022-10-11](https://goframe.org/release/v2.2.0.md)（更新：2024-11-18，约 2,308 tokens）
+  - 摘要：GoFrame框架v2.2.0版本发布，重构校验组件和改进数据库组件接口设计，支持达梦数据库，并新增多种配置中心实现。感谢超过44位代码贡献者的支持，使得GoFrame框架更加强大与灵活。
+  - 核心章节：新特性 | 主要改进 | 功能修复 | 开发工具
+  - 关键词：GoFrame, GoFrame框架, v2.2.0, 校验组件, 数据库组件, 达梦数据库, Apollo, Polaris
+- [v2.1 2022-06-22](https://goframe.org/release/v2.1.0.md)（更新：2026-01-27，约 1,854 tokens）
+  - 摘要：本次GoFrame v2.1版本发布新增了多个业务实用特性，包括数据库组件和网络组件的改进，支持更灵活的SQL条件组合和自定义钩子事件处理。服务注册、负载均衡和系统组件功能得到增强。同时优化内存使用和改进服务发现逻辑。
+  - 核心章节：新特性 | 主要改进 | 开发工具 | 不兼容事项
+  - 关键词：GoFrame, 版本更新, 特性改进, Bug修复, 数据库组件, 服务注册, 负载均衡, 网络组件
+- [v2.0 2022-03-09](https://goframe.org/release/v2.0.0.md)（更新：2025-12-09，约 4,253 tokens）
+  - 摘要：GoFrame v2.0版本发布，增强了工程设计和全链路跟踪功能，提供了严格规范的命名和参数传递方式。新增特性包括全面的错误码支持和组件接口化设计，提升了扩展性和开发效率。同时，ORM和日志组件功能得到重大改进，框架更加易用。
+  - 核心章节：一、重要特性 | 二、功能改进 | 三、CLI工具链
+  - 关键词：GoFrame, GoFrame框架, v2.0发布, 全链路跟踪, ORM改进, 组件接口化, 全新功能, 开发效率
+
+### v2.10.x
+
+- [v2.10.7 2026-12-07](https://goframe.org/release/v2.10.7.md)（更新：2026-12-07，约 1,995 tokens）
+  - 摘要：GoFrame v2.10.7 发布说明，重写 gf doc 命令为交互式下载向导、为请求耗时指标新增 http.router 属性，修复 ghttp 响应头泄漏与 X-Url-Path 伪造、gclient 证书校验、gsession 并发读取空会话、gdb 实例缓存与切片转换、gstr 数字格式化等问题，并带来多项性能优化与代码重构。
+  - 核心章节：GoFrame v2.10.7 发布：重写 gf doc 为交互式下载向导，新增请求耗时指标的 http.router 属性，修复 ghttp、gsession、gstr 等模块问题 | 新功能 | 问题修复 | 性能优化 | 代码重构 | 文档 等
+  - 关键词：GoFrame, v2.10.7, 版本发布, cmd/gf, gf doc, ghttp, 监控指标, gclient
+- [v2.10.6 2026-11-27](https://goframe.org/release/v2.10.6.md)（更新：2026-12-18，约 2,251 tokens）
+  - 摘要：GoFrame v2.10.6 发布说明，新增 ghttp.Server 的 AutoDecodingBodyDisabled 配置与 grpcx 一元请求服务端超时，重点加固 zip 解压路径穿越、静态文件与路径搜索越界读取，修复 gdb 分区查询、gtime 时区偏移与时间戳溢出、gcron 死循环等问题，并补充大量单元测试与现代化重构。
+  - 核心章节：GoFrame v2.10.6 发布：新增 ghttp 请求体自动解码开关与 grpcx 服务端超时，加固解压与静态文件安全，修复 gdb、gtime、gcompress 等模块问题 | 新功能 | 问题修复 | 代码重构 | 测试与质量 | CI 与依赖 等
+  - 关键词：GoFrame, v2.10.6, 版本发布, ghttp, gdb, gcompress, gfile, gspath
+- [v2.10.5 2026-11-20](https://goframe.org/release/v2.10.5.md)（更新：2026-12-18，约 1,830 tokens）
+  - 摘要：GoFrame v2.10.5 版本发布说明，升级 OpenTelemetry 依赖至 v1.45.0 并将最低 Go 版本提升至 1.25，新增标准库 slog 转发到 glog 的日志处理器，修复 ghttp、gdb、gconv、glog、gstr、gtime、gcache、gsession、gtree 等多个核心模块的问题，并带来 ORM 关联批量扫…
+  - 核心章节：GoFrame v2.10.5 发布：升级 Go 1.25 与 OpenTelemetry v1.45，新增 slog 处理器，修复 ghttp、gdb、gconv 等模块并优化 ORM 批量扫描 | 新功能 | 问题修复 | 性能优化 | 代码重构 | CI 与依赖 等
+  - 关键词：GoFrame, v2.10.5, 版本发布, OpenTelemetry, slog, Go 1.25, loong64, glog
+- [v2.10.4 2026-10-28](https://goframe.org/release/v2.10.4.md)（更新：2026-12-18，约 2,407 tokens）
+  - 摘要：GoFrame v2.10.4 版本发布说明，新增 JSON 数组请求体支持、HTTP 请求头名称常量与本地编码 Agent 配置命令，重点修复达梦、GaussDB、Oracle、MSSQL、PgSQL、SQLite、ClickHouse 等数据库驱动及 contrib/nosql/redis、ORM、HTTP 服务、配置、会话、进程等模块问题并带来多项性…
+  - 核心章节：GoFrame v2.10.4 发布：新增 JSON 数组请求体与 HTTP 头常量，全面修复达梦、GaussDB、Oracle、MSSQL 等数据库驱动并优化性能 | 新功能 | 问题修复 | 性能优化 | 代码重构 | 测试 等
+  - 关键词：GoFrame, v2.10.4, 版本发布, JSON数组请求体, HTTP头常量, 数据库驱动, 达梦, GaussDB
+- [v2.10.3 2026-08-26](https://goframe.org/release/v2.10.3.md)（更新：2026-12-18，约 1,619 tokens）
+  - 摘要：GoFrame v2.10.3 版本发布说明，新增达梦数据库 DAO 代码生成、MSSQL uniqueidentifier 映射 UUID、协程池动态调整容量上限、红黑树左右节点弹出及 loong64 架构支持等实用能力，并修复 net/ghttp、net/gclient、net/goai、util/gvalid、util/gconv、os/gcfg、o…
+  - 核心章节：GoFrame v2.10.3 发布：达梦 DAO 生成、MSSQL UUID、协程池动态扩缩与红黑树节点弹出，新增 loong64 架构支持 | 新功能 | 问题修复 | 测试 | 新贡献者 | 升级建议
+  - 关键词：GoFrame, v2.10.3, 版本发布, 达梦数据库, MSSQL UUID, 协程池, grpool, 红黑树
+- [v2.10.2 2026-05-14](https://goframe.org/release/v2.10.2.md)（更新：2026-12-07，约 243 tokens）
+  - 摘要：GoFrame v2.10.2 发布说明，包含 CLI 版本更新与 cmd/gf 代码结构重构，提升代码可读性与可维护性。
+  - 核心章节：GoFrame v2.10.2 发布：CLI 版本更新与 cmd/gf 代码结构重构 | 问题修复 | 代码重构 | 升级建议
+  - 关键词：GoFrame, v2.10.2, 版本发布, CLI, 代码结构, 问题修复
+- [v2.10.1 2026-05-14](https://goframe.org/release/v2.10.1.md)（更新：2026-12-18，约 1,413 tokens）
+  - 摘要：GoFrame v2.10.1 版本发布说明，新增 i18n 文件按扩展名自动解码加载、配置管理 GetEffective 优先级取值方法与 crypto/gsha512 哈希算法实现，修复 etcd 注册中心、数据库 ORM 与 PgSQL 驱动的多项缺陷，并大幅扩充 MySQL、MariaDB、PgSQL 与 GaussDB 数据库驱动的单元测试覆盖。
+  - 核心章节：GoFrame v2.10.1 发布：i18n 文件自动加载、配置 GetEffective、SHA512 与数据库修复 | 新功能 | 问题修复 | 代码重构与杂项 | 测试 | 新贡献者 等
+  - 关键词：GoFrame, v2.10.1, 版本发布, i18n, gi18n, GetEffective, gcfg, SHA512
+- [v2.10.0 2026-01-28](https://goframe.org/release/v2.10.0.md)（更新：2026-12-07，约 5,676 tokens）
+  - 摘要：GoFrame v2.10 正式版本发布说明，涵盖容器组件全面泛型化支持、GaussDB 数据库驱动、配置自动绑定与监听加载器、数据库连接池与锁机制优化、RSA 加密与 SHA256 哈希算法、类型转换能力增强、命令行开发工具改进等多项核心特性升级，以及大量问题修复和性能优化内容。
+  - 核心章节：主要内容 | 特别致谢 | 兼容提示 | 组件改进 | 社区组件 | 开发工具 等
+  - 关键词：GoFrame, v2.10, v2.10.0, 版本发布, 泛型容器, KVMap, TSet, TList
+
+### 历史版本记录 v1.x
+
+- [v1.16 2021-06-01](https://goframe.org/release/v1.16.0.md)（更新：2024-11-18，约 2,372 tokens）
+  - 摘要：GoFrame v1.16版本全新发布，框架新增全链路跟踪特性，带来数据库ORM模型关联、嵌套事务、子查询等多种改进功能。HTTP客户端增加中间件拦截器，数据校验组件支持Context及I18N增强，定时器组件全新重构，此外还有大量代码优化。
+  - 核心章节：重要特性 | 功能改进 | 开发工具链
+  - 关键词：GoFrame, GoFrame框架, Golang, 全链路跟踪, 数据库ORM, HTTP客户端, 数据校验, 定时器组件
+- [v1.15 2020-12-31](https://goframe.org/release/v1.15.0.md)（更新：2024-12-17，约 2,465 tokens）
+  - 摘要：GoFrame v1.15 版本提供了一系列的新功能和改进，为企业级 Golang 开发提供了高效、模块化的框架支持。此次更新涵盖了 HTTP 客户端改进、数据库 ORM 特性增强、错误码支持等诸多方面。GoFrame 通过高代码质量、丰富的开发文档以及活跃的社区支持，为开发者提供便捷的项目开发环境，广泛应用于各类互联网公司。
+  - 核心章节：GoFrame | 特点 | Change Logs | Bug Fix
+  - 关键词：GoFrame, Golang, 企业级开发框架, 网页开发, 高性能框架, 模块化设计, 社区活跃, 开源项目
+- [v1.14 2020-10-27](https://goframe.org/release/v1.14.0.md)（更新：2024-11-18，约 2,656 tokens）
+  - 摘要：GoFrame是一款模块化、高性能的Go开发框架，提供丰富的基础开发模块和Web服务核心组件，包括缓存、日志、数据校验、数据库ORM等。框架支持热重启、TLS/HTTPS以及Redis适配器，具备高代码质量和完善的中文支持，适合团队和企业使用。
+  - 核心章节：GoFrame | Change Log
+  - 关键词：GoFrame, Go框架, 高性能, Web服务, 模块化, 缓存, ORM, 开发工具
+- [v1.13 2020-06-10](https://goframe.org/release/v1.13.0.md)（更新：2024-11-18，约 2,885 tokens）
+  - 摘要：GoFrame是一个模块化、高性能的Go语言开发框架，提供丰富的基础和Web服务开发组件，如缓存、日志、数据库ORM、TCP/UDP组件等。框架设计松耦合，易于维护并具备高代码质量，适合团队和企业应用的开发需求。
+  - 核心章节：GoFrame | Change Log
+  - 关键词：GoFrame, Go开发框架, 模块化设计, Web服务组件, 缓存管理, 数据库ORM, TCP/UDP组件, 中间件支持
+- [v1.12 2020-03-31](https://goframe.org/release/v1.12.0.md)（更新：2024-11-18，约 3,787 tokens）
+  - 摘要：GoFrame 是一款模块化、高性能、生产级的Go基础开发框架，提供了缓存、日志、队列、容器等基础模块，并支持Web服务开发的核心组件，适合企业及团队使用。本版本更新了许多功能，包括对数据库操作、日志管理、文件操作的改进，以及新增了Swagger工具支持。
+  - 核心章节：GoFrame | Change Log | Bug Fix
+  - 关键词：GoFrame, 高性能, 模块化, 基础开发框架, 单元测试, 缓存, 日志, 数据校验
+- [v1.11 2020-01-14](https://goframe.org/release/v1.11.0.md)（更新：2024-11-18，约 1,722 tokens）
+  - 摘要：GoFrame是一款模块化、高性能、生产级的Go基础开发框架，提供缓存、日志、文件、时间、命令行等丰富核心组件，支持Web服务开发并具备热重启、多域名等特性。被广泛应用于微服务、物联网、区块链等领域，适合电商系统和银行项目。
+  - 核心章节：新特性 | 功能改进 | Bug Fix
+  - 关键词：GoFrame, GoFrame框架, 模块化, 高性能, 生产级, 微服务, 物联网, 区块链
+- [v1.10 2019-12-05](https://goframe.org/release/v1.10.0.md)（更新：2024-11-18，约 2,038 tokens）
+  - 摘要：GoFrame 框架推出 v1.10 版本，为开发者带来了多个新特性和改进。这次更新包括 WebServer 中间件和路由实现优化、增加文件配置管理、Session 多种存储实现、日志组件单例对象、JSON 数据格式支持、guuid 模块用于 UUID 生成，数据库、网络、容器等多个模块的性能改进，进一步提高了操作效率和开发体验。
+  - 核心章节：新特性 | 功能改进 | Bug Fix
+  - 关键词：GoFrame, WebServer, Session Storage, 日志组件, JSON 数据格式, guuid 模块, 数据库改进, ghttp 改进
+- [v1.9 2019-09-24](https://goframe.org/release/v1.9.0.md)（更新：2024-11-18，约 1,209 tokens）
+  - 摘要：GoFrame框架发布v1.9版本，包含重要的新特性和功能改进。新增了gf命令行工具、gres资源管理器和gsession模块等，并启用更便捷的WebServer路由注册方式。改进了ghttp和gdb等模块，调整container分类模块，同时修复了一些已知问题。
+  - 核心章节：新特性 | 重大调整 | 功能改进 | Bug Fix
+  - 关键词：GoFrame, GoFrame框架, gf命令行, gres资源管理器, gsession模块, gi18n国际化, gini模块, gcmd解析
+- [v1.8 2019-07-15](https://goframe.org/release/v1.8.0.md)（更新：2024-11-18，约 1,372 tokens）
+  - 摘要：新版GoFrame框架发布，带来多项改进与新功能。包括新增错误处理模块、字符编码转换支持、日志模块异步输出与自定义格式、数据库ORM错误处理与链式操作，以及数据转换与通信模块的增强。此更新还解决了多个模块的已知问题，提升框架整体性能与稳定性。
+  - 核心章节：新功能改进 | Bug Fix | 注意事项
+  - 关键词：GoFrame, gerror, gcharset, gmutex, glog, gdb, gconv, ghttp
+- [v1.7 2019-06-10](https://goframe.org/release/v1.7.0.md)（更新：2024-11-18，约 1,233 tokens）
+  - 摘要：GoFrame框架v1.7版本发布于2019年6月10日，包含多个模块的重构与改进，如glog日志模块的性能提升与异步输出，gmap支持多种数据结构，gtime增加更多PHP时间格式，gdb新增GetLastSql方法，gtcp支持TLS通信，gconv新增递归转换功能，同时修复了若干Bug，提升框架的稳定性和性能。
+  - 核心章节：新功能/改进 | Bug Fix
+  - 关键词：GoFrame, GoFrame框架, glog, gmap, gtime, gdb, gtcp, gconv
+- [v1.6 2019-04-09](https://goframe.org/release/v1.6.0.md)（更新：2024-11-18，约 962 tokens）
+  - 摘要：v1.6版本带来了多项功能和改进，包括gcron定时任务模块的运行日志记录、gredis模块的全局分组配置、gcfg和gview模块的默认配置文件检索路径优化、ghttp模块的CORS特性、TLSConfig配置、以及gdb模块的新链式操作方法。修复了多个模块的资源竞争问题和转换失败问题，全面提升了系统的稳定性和安全性。
+  - 核心章节：新功能/改进 | Bug Fix
+  - 关键词：GoFrame, GoFrame框架, gcron, gredis, gcfg, gview, ghttp, gdb
+- [v1.5 2019-02-28](https://goframe.org/release/v1.5.0.md)（更新：2024-11-18，约 885 tokens）
+  - 摘要：GoFrame框架v1.5版本发布，主库迁移至GitHub并做出多项模块改进，包括garray、gset、gmap、gstr等容器模块和gform的参数支持。新增greuseport模块，并在ghttp中改进多项功能。同时，修复了一些已知问题如gvalid的检查规则和gcron的定时器问题。了解更多详情请访问GoFrame官网。
+  - 核心章节：新特性 | 新功能/改进 | Bug Fix
+  - 关键词：GoFrame, GoFrame框架, v1.5更新, 模块改进, 容器模块, 新特性, bug修复, ghttp
+- [v1.4 2019-01-24](https://goframe.org/release/v1.4.0.md)（更新：2024-11-18，约 613 tokens）
+  - 摘要：本次GoFrame框架v1.4版本更新带来了多项新特性和功能改进。新增高性能任务定时器模块gtimer，以及对gcron模块的重构优化。gconv模块支持结构体指针属性转换，gform增加数据库类型的自动识别特性。此外，还改进了多个模块的性能，提高了并发安全性，并修复了一些已知问题。
+  - 核心章节：新特性 | 新功能 | 功能改进 | Bug Fix
+  - 关键词：GoFrame, GoFrame框架, v1.4更新, gtimer定时器, gcron重构, gconv类型转换, gform自动识别, Travis CI支持
+- [v1.3 2018-12-26](https://goframe.org/release/v1.3.0.md)（更新：2024-11-18，约 600 tokens）
+  - 摘要：本次发布的GoFrame框架v1.3版本涵盖多个新特性，包括gform的重构、WebServer分组路由及Rewrite路由重写特性，并改善框架在开发环境下的自动识别。此外，集成了Travis CI自动化构建与测试，优化了WebServer静态文件服务，提升了gcache性能，并修复多项功能Bug，增强了整体的稳定性和扩展性。
+  - 核心章节：新特性 | 新功能 | 功能改进 | Bug Fix
+  - 关键词：GoFrame, GoFrame框架, v1.3, gform, WebServer, gcache, gredis, Travis CI
+- [v1.2 2018-11-26](https://goframe.org/release/v1.2.0.md)（更新：2024-11-18，约 913 tokens）
+  - 摘要：GoFrame框架v1.2版本的新特性、新功能以及功能改进。此版本增加了对SQLServer和Oracle数据库的支持，完善了gvalid模块的顺序特性，改进了ghttp.Request的处理机制。模板引擎新增多种内置函数，并在gvar、gform、gfsnotify等模块中进行了多项升级和优化。
+  - 核心章节：新特性 | 新功能 | 功能改进 | 问题修复
+  - 关键词：GoFrame框架, SQLServer支持, Oracle支持, gvalid校验, ghttp改进, 模板引擎函数, gconv改进, gform配置
+- [v1.1 2018-11-26](https://goframe.org/release/v1.1.0.md)（更新：2024-11-18，约 23 tokens）
+  - 摘要：该文档介绍了GoFrame框架的v1.1版本，该版本的功能合并到v1.2一起发布。通过这个更新日志，用户可以了解版本的改进和功能调整细节。
+  - 关键词：GoFrame, GoFrame框架, v1.1, 版本更新, 功能合并, v1.2, 更新日志, 软件发布
+- [v1.0 2018-10-24](https://goframe.org/release/v1.0.0.md)（更新：2024-11-18，约 1,743 tokens）
+  - 摘要：GoFrame v1.0发布，包括新特性如gf-orm对SQLite的支持，gkafka模块的增加，gcron定时任务模块以及gredis的单例操作改进等。同时新增模块如gmlock内存锁和gaes算法模块，并完善日志管理、模板引擎和数据库操作等功能，提升开发者的使用体验和性能。
+  - 核心章节：新特性 | 新功能 | 功能改进 | 问题修复 | 其他改动
+  - 关键词：GoFrame, GoFrame框架, gf-orm, gkafka, gcron, gredis, gmlock, gaes
+
+### 历史版本记录 v0.x
+
+- [v0.3 2018-08-07](https://goframe.org/release/v0.3.0.md)（更新：2024-11-18，约 1,103 tokens）
+  - 摘要：GoFrame框架的v0.3版本的新增特性、功能改进和问题修复。新特性包括增加DES加密/解密算法包、Kafka的Gololang客户端、以及对象复用池等。功能改进涵盖了网络通信包的重构、数据库查询缓存特性、HTPP客户端账号密码设置，以及服务器路由匹配规则增强等。另外，还对多个包和函数进行了优化，提高了系统性能和稳定性。
+  - 核心章节：新特性 | 新功能 | 功能改进 | 问题修复
+  - 关键词：GoFrame, GoFrame框架, DES加密, Kafka客户端, 对象复用池, 网络通信, 并发安全, 数据库调试
+- [v0.2 2018-05-21](https://goframe.org/release/v0.2.0.md)（更新：2024-11-18，约 744 tokens）
+  - 摘要：此版本v0.2包括多个新特性和功能更新，如GoFrame框架的平滑重启特性、gflock文件锁模块、gproc进程管理模块以及强大的gpage分页管理模块。此外，还新增了ghttp.Server多端口监听特性和gspath目录检索工具。功能改进涵盖增强的gredis客户端、gdb方法的性能优化以及ghttp包中请求记录的增强。多个问题修复确保了GoFram…
+  - 核心章节：新特性 | 新功能 | 功能改进 | 问题修复
+  - 关键词：GoFrame, GoFrame框架, v0.2, 平滑重启, gflock, gproc, gpage, ghttp
+- [v0.1 2018-04-23](https://goframe.org/release/v0.1.0.md)（更新：2024-11-18，约 386 tokens）
+  - 摘要：v0.1版本更新发布，新增多个模块并改进现有功能，包括GoFrame框架的gfsnotify文件监控、配置和模板引擎更新机制、gconv类型转换、gpage分页管理、多样化日志处理、gredis封装Redis操作，增强ghttp和gdb功能，提供详细开发文档，并修复多项问题。
+  - 关键词：GoFrame, GoFrame框架, gfsnotify, 配置管理, 模板引擎, gconv, gpage分页, ghttp
+
+### Go语言版本发布记录
+
+- [Go 1.27 (2026-08-19)](https://goframe.org/release/golang/go1.27.md)（更新：2026-11-20，约 3,139 tokens）
+  - 摘要：Go 1.27 版本于 2026 年 8 月发布，距离 Go 1.26 发布已过去六个月。大多数变化在工具链、运行时和库的实现中。Go 1.27 继续维持 Go 1 兼容性承诺。我们预期几乎所有 Go 程序都能继续正常编译和运行。
+  - 核心章节：语言变化 | 工具链 | 运行时 | 编译器 | 链接器 | 标准库 等
+- [Go 1.26 (2026-02-10)](https://goframe.org/release/golang/go1.26.md)（更新：2026-02-11，约 1,320 tokens）
+  - 摘要：Go 1.26 版本于 2026 年 2 月发布，距离 Go 1.25 发布已过去六个月。大多数变化在工具链、运行时和库的实现中。Go 1.26 继续维持 Go 1 兼容性承诺。我们预期几乎所有 Go 程序都能继续正常编译和运行。
+  - 核心章节：语言变化 | 工具链 | 运行时 | 编译器 | 链接器 | Bootstrap 等
+- [Go 1.25 (2025-08-12)](https://goframe.org/release/golang/go1.25.md)（更新：2025-12-11，约 3,767 tokens）
+  - 摘要：Go 1.25 版本在 2025 年 8 月发布。此版本在工具链、运行时和标准库方面进行了大量改进，同时保持了 Go 1 的兼容性承诺。
+  - 核心章节：语言变化 | 工具链 | 运行时 | 编译器 | 链接器 | 标准库 等
+- [Go 1.24 (2025-02-11)](https://goframe.org/release/golang/go1.24.md)（更新：2025-12-11，约 8,044 tokens）
+  - 摘要：Go 1.24 版本于 2025 年 2 月发布，距离 Go 1.23 发布已过去六个月。大多数变化在工具链、运行时和库的实现中。Go 1.24 继续维持 Go 1 兼容性承诺。我们预期几乎所有 Go 程序都能继续正常编译和运行。
+  - 核心章节：语言变化 | 工具链 | 运行时 | 编译器 | 链接器 | Bootstrap 等
+- [Go 1.23 (2024-08-13)](https://goframe.org/release/golang/go1.23.md)（更新：2025-12-09，约 513 tokens）
+  - 摘要：Go 1.23 版本于 2024 年 8 月发布，引入了迭代器支持、遥测功能以及工具链的改进。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.22 (2024-02-06)](https://goframe.org/release/golang/go1.22.md)（更新：2025-12-09，约 511 tokens）
+  - 摘要：Go 1.22 版本于 2024 年 2 月发布，主要解决了长期存在的循环变量问题，并增强了 HTTP 路由功能。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.21 (2023-08-08)](https://goframe.org/release/golang/go1.21.md)（更新：2025-12-09，约 420 tokens）
+  - 摘要：Go 1.21 版本于 2023 年 8 月发布，带来了内置函数、结构化日志以及 PGO 的正式支持。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.20 (2023-02-01)](https://goframe.org/release/golang/go1.20.md)（更新：2025-12-09，约 615 tokens）
+  - 摘要：Go 1.20 版本于 2023 年 2 月发布，主要关注性能优化、编译器改进以及标准库的增强。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.19 (2022-08-02)](https://goframe.org/release/golang/go1.19.md)（更新：2025-12-09，约 618 tokens）
+  - 摘要：Go 1.19 版本于 2022 年 8 月发布，主要完善了泛型支持、改进了文档注释，并引入了重要的内存管理特性。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.18 (2022-03-15)](https://goframe.org/release/golang/go1.18.md)（更新：2025-12-09，约 549 tokens）
+  - 摘要：Go 1.18 版本于 2022 年 3 月发布，是 Go 语言历史上最重要的版本之一，引入了泛型、模糊测试和工作区模式。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.17 (2021-08-16)](https://goframe.org/release/golang/go1.17.md)（更新：2025-12-09，约 469 tokens）
+  - 摘要：Go 1.17 版本于 2021 年 8 月发布，带来了编译器性能提升、模块图修剪以及新的构建标签语法。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.16 (2021-02-16)](https://goframe.org/release/golang/go1.16.md)（更新：2025-12-09，约 681 tokens）
+  - 摘要：Go 1.16 版本于 2021 年 2 月发布，引入了文件嵌入 (embed) 支持，并默认启用了 Go Modules。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.15 (2020-08-11)](https://goframe.org/release/golang/go1.15.md)（更新：2025-12-09，约 646 tokens）
+  - 摘要：Go 1.15 版本于 2020 年 8 月发布，主要改进了链接器和运行时性能，并对工具链进行了一些优化。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.14 (2020-02-25)](https://goframe.org/release/golang/go1.14.md)（更新：2025-12-09，约 508 tokens）
+  - 摘要：Go 1.14 版本于 2020 年 2 月发布，标志着 Go Modules 可以在生产环境中使用了，并带来了显著的运行时性能提升。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.13 (2019-09-03)](https://goframe.org/release/golang/go1.13.md)（更新：2025-12-09，约 555 tokens）
+  - 摘要：Go 1.13 于 2019 年 9 月发布，改进了数字字面量和错误处理，并对 Modules 机制进行了完善。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.12 (2019-02-25)](https://goframe.org/release/golang/go1.12.md)（更新：2025-12-09，约 519 tokens）
+  - 摘要：Go 1.12 于 2019 年 2 月发布，主要改进了运行时性能、模块支持以及 TLS 1.3 的初步支持。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.11 (2018-08-24)](https://goframe.org/release/golang/go1.11.md)（更新：2025-12-09，约 567 tokens）
+  - 摘要：Go 1.11 于 2018 年 8 月发布，这是一个重要的版本，引入了两个重大的实验性功能：Go Modules（模块支持）和 WebAssembly 支持。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.10 (2018-02-16)](https://goframe.org/release/golang/go1.10.md)（更新：2025-12-09，约 561 tokens）
+  - 摘要：Go 1.10 于 2018 年 2 月 16 日发布。此版本主要关注工具链的改进，特别是引入了构建缓存和测试缓存，显著提升了日常开发的效率。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.9 (2017-08-24)](https://goframe.org/release/golang/go1.9.md)（更新：2025-12-09，约 600 tokens）
+  - 摘要：Go 1.9 于 2017 年 8 月 24 日发布。此版本包含两个语言层面的变更（类型别名），并在标准库中引入了 sync.Map、math/bits 等重要新特性，同时改进了 time 包对单调时间的支持。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.8 (2017-02-16)](https://goframe.org/release/golang/go1.8.md)（更新：2025-12-09，约 704 tokens）
+  - 摘要：Go 1.8 于 2017 年 2 月 16 日发布。此版本在保持 Go 1 兼容性承诺的同时，带来了显著的性能提升（特别是 GC 和 defer），以及 HTTP/2 Server Push、HTTP Server 优雅关闭、插件系统等重要功能。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.7 (2016-08-15)](https://goframe.org/release/golang/go1.7.md)（更新：2025-12-09，约 405 tokens）
+  - 摘要：Go 1.7 于 2016 年 8 月发布，引入了 context 包、SSA 编译器后端以及测试框架的重大改进。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.6 (2016-02-17)](https://goframe.org/release/golang/go1.6.md)（更新：2025-12-09，约 404 tokens）
+  - 摘要：Go 1.6 于 2016 年 2 月发布，默认启用了 HTTP/2 支持，并增强了模板功能和运行时检测。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.5 (2015-08-19)](https://goframe.org/release/golang/go1.5.md)（更新：2025-12-09，约 509 tokens）
+  - 摘要：Go 1.5 于 2015 年 8 月发布，这是一个具有里程碑意义的版本。在此版本中，Go 编译器和运行时完全用 Go 语言重写（实现了自举），并引入了全新的并发垃圾回收器。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.4 (2014-12-10)](https://goframe.org/release/golang/go1.4.md)（更新：2025-12-09，约 489 tokens）
+  - 摘要：Go 1.4 于 2014 年 12 月发布，主要关注于实现方面的改进，包括垃圾回收器的优化和运行时的 C 代码重写（为 Go 1.5 的自举做准备）。此外，还增加了对 Android 的官方支持。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.3 (2014-06-18)](https://goframe.org/release/golang/go1.3.md)（更新：2025-12-09，约 400 tokens）
+  - 摘要：Go 1.3 于 2014 年 6 月发布，主要改进了栈管理、垃圾回收器和工具链性能，并增加了对多个新操作系统的支持。
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.2 (2013-12-01)](https://goframe.org/release/golang/go1.2.md)（更新：2025-12-09，约 304 tokens）
+  - 摘要：主要变化
+  - 核心章节：主要变化 | 参考资源
+- [Go 1.1 (2013-05-13)](https://goframe.org/release/golang/go1.1.md)（更新：2025-12-09，约 314 tokens）
+  - 摘要：主要变化
+  - 核心章节：主要变化 | 参考资源
+- [Go 1 (2012-03-28)](https://goframe.org/release/golang/go1.0.md)（更新：2025-12-09，约 531 tokens）
+  - 摘要：Go 1 是 Go 语言的第一个正式稳定版本，发布于 2012 年 3 月 28 日。它标志着 Go 语言的成熟，并带来了极其重要的兼容性承诺以及统一的工具链体验。
+  - 核心章节：主要变化 | 参考资源
+- [Go语言版本发布记录](https://goframe.org/release/golang.md)（更新：2026-11-20，约 537 tokens）
+  - 摘要：这里记录了 Go 语言各个重要版本的发布说明以及新特性介绍。
+  - 核心章节：版本列表

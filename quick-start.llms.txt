@@ -1,0 +1,118 @@
+# GoFrame — 快速开始与脚手架
+
+> 涵盖框架简介、安装运行、Hello World 快速体验与官方工程脚手架目录结构规范
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：快速开始与脚手架
+- 文档版本：2.10.x(Latest)
+- 收录文档：22 篇（总计约 26,333 tokens，最近更新：2026-12-21）
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [快速开始](https://goframe.org/quick.llms.txt)（9 篇，约 7,794 tokens）：通过本快速开始指南，掌握使用GoFrame框架进行Web开发的基本步骤和技巧。本文提供了详细的项目搭建流程和重要的API参考，帮助开发者迅速上手GoFrame框架并提升编程效率。
+- [项目脚手架](https://goframe.org/quick/scaffold.llms.txt)（12 篇，约 17,332 tokens）：利用GoFrame框架搭建项目脚手架，尤其适合希望通过Go语言与GoFrame框架高效结合，实现前端与后端技术的无缝集成的开发者，助力快速启动与灵活高效的项目开发。
+
+## 收录文档 (Documents)
+
+### preface
+
+- [写在最前](https://goframe.org/preface.md)（更新：2026-12-21，约 1,207 tokens）
+  - 摘要：GoFrame 官方入门导读与学习路线指南。面向 Go 新手与工程开发者整理 Go 语言推荐学习资料、框架选型对比、Hello World 快速上手、模块化组件与脚手架工具、AI Vibe Coding 辅助开发生态（GoFrame Skills、gf agents 与 llms.txt）以及 DeepWiki 等 AI 问答与社区交流入口。
+  - 核心章节：初次见面 | 开始使用 | 遇到问题 | 参与改进
+  - 关键词：GoFrame, GoFrame入门, 写在最前, Go语言学习, 快速开始, 项目脚手架, AI Vibe Coding, GoFrame Skills
+
+### 快速开始
+
+- [下载与使用](https://goframe.org/quick/install.md)（更新：2026-12-18，约 498 tokens）
+  - 摘要：GoFrame 框架的快速开始与下载安装指南。GoFrame 是一款模块化、低耦合设计的 Go 语言开发框架，包含常用基础组件和开发工具，既可作为完整业务项目框架，也可按需引用独立组件。本文介绍 Go 1.25+ 环境要求、使用 go get 安装最新正式版 v2.10.6 以及运行首个版本验证程序的完整步骤。
+  - 核心章节：限制 | 安装 | 运行
+  - 关键词：GoFrame, GoFrame框架, 安装GoFrame, 下载GoFrame, Go 1.25, v2.10.6, go get, go.mod
+- [Hello World](https://goframe.org/quick/hello-world.md)（更新：2025-03-17，约 866 tokens）
+  - 摘要：使用GoFrame框架构建一个简单的Hello World Web Server。GoFrame是一款模块化的Go语言框架，提供方便的Web服务器构建方式。本文详细解析了代码示例，包括Server对象的创建、路由绑定、端口设置及运行结果的解读，为初学者提供了一条快速入门的路径。
+  - 核心章节：Hello World | 执行结果 | 学习小结
+  - 关键词：GoFrame框架, Web Server, Go语言, 模块化框架, 路由绑定, 自动接口文档, g.Server, 网络请求
+- [获取请求参数](https://goframe.org/quick/request-input.md)（更新：2026-12-18，约 743 tokens）
+  - 摘要：使用 GoFrame 框架在 Web Server 中获取客户端提交的请求参数，重点讲解通过 r.Get 方法获取 Query String、Form 和 Body 等各类 HTTP 请求参数、设置参数默认值以及利用 *gvar.Var 进行类型转换。同时说明 v2.10.6 起新增的…
+  - 核心章节：参数示例 | 执行结果 | 学习小结
+  - 关键词：GoFrame, GoFrame框架, 请求参数, HTTP参数获取, r.Get, gvar.Var, AutoDecodingBodyDisabled, ServerConfig
+- [请求数据结构](https://goframe.org/quick/request-struct.md)（更新：2025-02-14，约 623 tokens）
+  - 摘要：通过数据结构化解决参数名称硬编码问题，介绍了如何定义请求对象以接收客户端参数，通过GoFrame框架实现参数映射与校验，提高代码可维护性。同时，示例程序展示了避免冗余校验逻辑的方法，探讨了更简洁的解决方案。
+  - 核心章节：请求对象 | 示例代码 | 执行结果 | 学习小结
+  - 关键词：GoFrame, GoFrame框架, 请求数据结构, 结构化请求, 参数映射, 数据校验, Web Server, 请求对象
+- [使用规范路由](https://goframe.org/quick/strict-router.md)（更新：2025-02-14，约 992 tokens）
+  - 摘要：在GoFrame框架中使用规范路由，以简化路由注册，聚焦业务逻辑。通过定义请求和响应的数据结构，标准化路由注册，并使用对象化的方式管理路由，提升代码的可维护性。提供了完整的示例代码和执行结果指导读者在实际项目中应用。
+  - 核心章节：数据结构定义 | 路由对象管理 | 完整示例代码 | 执行结果 | 学习小结
+  - 关键词：GoFrame, GoFrame框架, 规范路由, 路由注册, 数据结构, 路由对象管理, Go语言, web server
+- [中间件初试用](https://goframe.org/quick/middleware.md)（更新：2025-02-19，约 922 tokens）
+  - 摘要：在GoFrame框架中使用中间件来拦截请求和返回结果，通过前置和后置中间件实现自定义的处理逻辑。示例代码展示了如何定义错误处理中间件，并在路由中绑定。中间件使得请求错误处理和输出格式统一化变得灵活且强大。
+  - 核心章节：中间件介绍 | 使用中间件 | 执行结果 | 学习小结
+  - 关键词：GoFrame, 中间件, Web Server, ErrorHandler, 请求拦截, 前置中间件, 后置中间件, 自定义错误处理
+- [统一返回结构](https://goframe.org/quick/common-response.md)（更新：2026-12-18，约 1,188 tokens）
+  - 摘要：使用 GoFrame 框架通过中间件实现统一接口 JSON 返回结构封装，详细讲解返回结构体定义、规范路由函数、ResponseMiddleware 中间件编写及完整可运行示例代码。同时介绍框架内置的 ghttp.MiddlewareHandlerResponse 中间件与 ghttp.DefaultHandlerResponse 默认返回结构，帮助业务项…
+  - 核心章节：返回格式定义 | 接口数据结构 | 路由函数 | 中间件定义 | 完整示例代码 | 执行结果 等
+  - 关键词：GoFrame, GoFrame框架, 统一返回结构, JSON格式, 接口数据结构, 路由函数, 中间件定义, ResponseMiddleware
+- [生成接口文档](https://goframe.org/quick/api-doc.md)（更新：2026-12-18，约 1,757 tokens）
+  - 摘要：使用 GoFrame 框架快速实现自动化接口文档生成。本文详细介绍如何通过 g.Meta 元数据标签结合 OpenAPIv3 协议与内置 Swagger UI 自动生成并展示标准化接口文档，同时说明如何配置 CommonResponse 与 CommonResponseDataField 让接口文档准确呈现自定义统一响应外层包装结构。
+  - 核心章节：接口定义完善 | 完整代码示例 | 执行结果 | 学习小结
+  - 关键词：GoFrame, GoFrame框架, 接口文档生成, OpenAPIv3, Swagger UI, CommonResponse, CommonResponseDataField, GetOpenApi
+- [What's Next](https://goframe.org/quick-next.md)（更新：2024-11-16，约 205 tokens）
+  - 摘要：快速了解Web Server接口的开发流程和特性，通过查看开发手册章节解决疑惑。GoFrame是低耦合、模块化设计的框架，各模块设计独立，文档独立编写。社区提供入门视频教程，后续将使用GoFrame框架项目脚手架开发完整业务项目。
+  - 核心章节：学习小结 | 项目脚手架
+  - 关键词：GoFrame, GoFrame框架, Web Server, 开发手册, 模块化设计, 低耦合, 视频教程, 项目脚手架
+
+### 项目脚手架 / 接口开发
+
+- [Step1 - 设计数据表](https://goframe.org/quick/scaffold-api-sql.md)（更新：2026-12-18，约 498 tokens）
+  - 摘要：介绍在 GoFrame 脚手架接口开发前设计并初始化 MySQL 数据表的完整步骤，涵盖兼容 MySQL 8.0+ / 8.4 的无告警建表 SQL（使用 int unsigned 与 utf8mb4 字符集）、通过官方 mysql:8.4 Docker 镜像快速启动本地数据库服务，以及连接数据库并应用表结构的实操示例。
+  - 核心章节：设计数据表 | 应用数据表 | 学习小结
+  - 关键词：GoFrame, GoFrame框架, 数据表设计, MySQL, MySQL 8.4, Docker, SQL语句, InnoDB
+- [接口开发🌟](https://goframe.org/quick/scaffold-api.md)（更新：2024-12-09，约 606 tokens）
+  - 摘要：学习使用GoFrame框架提供的工具开发CRUD接口，包括API开发的基本步骤和技巧，并提供完整示例源码以供参考，帮助初学者快速上手接口开发。
+  - 核心章节：目录导航
+  - 关键词：接口开发, Golang, CRUD接口, GoFrame, GoFrame框架, API开发, 脚手架工具, 快速演示
+- [Step2 - 生成/dao/do/entity](https://goframe.org/quick/scaffold-api-gen-dao.md)（更新：2026-12-18，约 1,516 tokens）
+  - 摘要：介绍如何通过 GoFrame 脚手架的 hack/config.yaml 配置与 make dao / gf gen dao 命令自动生成数据表对应的 dao、do 与 entity 代码文件。文档展示最新单仓模板的 CLI 配置以及 v2.10.6 生成的 userDao 匿名嵌入结构与 any 类型 do 模型，帮助开发者高效开展数据库 CRUD 操作。
+  - 核心章节：检查工具配置 | 执行代码生成 | 学习小结
+  - 关键词：GoFrame, GoFrame框架, CLI工具, gf gen dao, make dao, hack/config.yaml, DAO, DO
+- [Step3 - 编写api接口定义](https://goframe.org/quick/scaffold-api-definition.md)（更新：2024-12-17，约 1,367 tokens）
+  - 摘要：在项目的api目录下定义CRUD接口，采用RESTful风格的接口设计，使用HTTP Method来规范接口请求。接口定义中使用g.Meta管理元数据信息，包括路由地址、请求方式和接口描述。请求参数和返回数据结构体定义了详细的参数校验规则。接口版本控制上开始使用v1版本，以便维护未来的兼容性。接口参数采用灵活接收方式，满足接口请求的多样化需求。
+  - 核心章节：创建接口 | 删除接口 | 更新接口 | 查询接口（单个） | 查询接口（列表） | 学习小结
+  - 关键词：GoFrame, 接口定义, RESTful, HTTP Method, 版本控制, 参数校验, 用户管理, 元数据管理
+- [Step4 - 生成controller代码](https://goframe.org/quick/scaffold-api-controller.md)（更新：2024-11-20，约 1,449 tokens）
+  - 摘要：根据API定义生成控制器代码，包括API接口文件、路由对象管理及路由实现代码等内容，利用GoFrame框架的命令工具快速生成相关代码模板，确保接口的完整实现，并展示如何通过一个个文件实现具体业务逻辑。
+  - 核心章节：根据api生成代码 | api接口抽象文件 | controller路由对象管理 | controller路由实现代码 | 学习小结
+  - 关键词：GoFrame, API代码生成, 控制器代码, 生成控制器, 代码自动生成, 接口实现, GoFrame框架, 路由对象管理
+- [Step5 - 完成接口逻辑实现](https://goframe.org/quick/scaffold-api-implements.md)（更新：2026-12-18，约 1,320 tokens）
+  - 摘要：介绍如何使用 GoFrame 框架的 DAO 与 ORM 组件快速完成 CRUD 接口的业务逻辑实现。通过脚手架预先生成的接口与控制器骨架，开发者只需聚焦核心逻辑，涵盖创建、删除、更新、单条查询与列表查询接口的实现细节，以及基于请求结构体 v 标签的自动参数校验与 Scan 智能映射机制。
+  - 核心章节：创建接口 | 删除接口 | 更新接口 | 查询接口（单个） | 查询接口（列表） | 学习小结
+  - 关键词：GoFrame, GoFrame框架, CRUD逻辑, 接口实现, Controller, DAO, DO模型, 参数校验
+- [Step6 - 配置与路由](https://goframe.org/quick/scaffold-api-config-and-route.md)（更新：2026-12-18，约 1,368 tokens）
+  - 摘要：介绍在 GoFrame 脚手架项目中引入 MySQL 数据库驱动、区分 hack/config.yaml 工具配置与 manifest/config/config.yaml 业务配置，以及通过 internal/cmd/cmd.go 完成控制器路由注册的完整步骤。同时说明最新脚手架已移除默认 internal/packed 导入，按需使用 gf pack/…
+  - 核心章节：引入数据库驱动 | 添加数据库配置 | 添加路由注册 | 学习小结
+  - 关键词：GoFrame, GoFrame框架, 数据库驱动, MySQL驱动, main.go, 路由注册, group.Bind, manifest/config/config.yaml
+- [Step7 - 启动与测试](https://goframe.org/quick/scaffold-api-run-and-test.md)（更新：2026-12-18，约 1,739 tokens）
+  - 摘要：通过命令行启动 GoFrame HTTP 服务并查看自动生成的 OpenAPI 与 Swagger UI 接口文档，随后使用规范的 curl 命令（携带 Content-Type: application/json 请求头）逐一测试用户创建、参数校验失败提示、单条查询、列表过滤查询、数据修改与删除等完整 RESTful CRUD 接口。
+  - 核心章节：启动服务 | 接口文档 | 接口测试 | 学习小结
+  - 关键词：GoFrame, GoFrame框架, 启动服务, 接口文档, Swagger UI, OpenAPI, 接口测试, curl
+
+### 项目脚手架
+
+- [基本介绍](https://goframe.org/quick/scaffold-index.md)（更新：2026-12-18，约 2,561 tokens）
+  - 摘要：介绍如何使用 GoFrame 官方脚手架工具构建标准化业务项目，涵盖 CLI 工具的源码安装（含 Go 1.26.0 版本要求）与预编译安装、版本验证、gf init 单仓/大仓/交互式/远程模板初始化、单仓目录结构说明、gf run 热编译启动与 OpenAPI/Swagger 接口文档访问，以及框架版本一键升级。
+  - 核心章节：安装框架工具 | 创建项目模板 | 运行项目模板 | 升级框架版本 | 学习小结
+  - 关键词：GoFrame, GoFrame框架, 项目脚手架, gf工具, CLI安装, go install, gf init, gf run
+- [大仓模式脚手架 (Mono-Repo)](https://goframe.org/quick/scaffold-mono.md)（更新：2026-12-18，约 2,139 tokens）
+  - 摘要：介绍如何使用 GoFrame 官方大仓模式脚手架（template-mono）与 gf init -m / -a 命令快速搭建多服务 Mono-Repo 工程。内容涵盖大仓目录结构、api-template、svc-template、job-template 与共享 utility 模块说明，以及新增子应用、独立管理各子服务…
+  - 核心章节：概述 | 初始化大仓项目 (gf init -m) | 内置模块与子服务模板说明 | 在大仓中新增子应用 (gf init -a) | 子服务独立运行、配置与构建工作流 | 下一步学习
+  - 关键词：GoFrame, Mono-Repo, 大仓模式, 项目脚手架, template-mono, template-mono-app, gf init, 微服务
+- [项目启动](https://goframe.org/quick/scaffold-boost.md)（更新：2026-12-18，约 2,231 tokens）
+  - 摘要：结合最新单仓脚手架模板源码，详细解析 GoFrame 项目的完整启动流程与目录串联关系。内容涵盖 main.go 入口文件、internal/cmd 引导启动、分组路由与规范路由注册、api 接口契约与 controller 路由对象实现，以及服务阻塞运行、OpenAPI/Swagger 文档查看与优雅退出机制。
+  - 核心章节：main.go | 引导启动 | 路由注册 | 路由对象 | 运行服务 | 学习小结
+  - 关键词：GoFrame, GoFrame框架, 项目启动, 程序入口, main.go, internal/cmd, 引导启动, 路由注册
+- [What's Next](https://goframe.org/quick/scaffold-next.md)（更新：2026-01-30，约 538 tokens）
+  - 摘要：总结了使用GoFrame框架进行业务项目搭建、项目启动、配置组件使用、数据库组件使用的基础知识，并提供了Web项目和微服务开发的学习路径。建议通过丰富的示例项目，提高对GoFrame框架的掌握，特别是其核心组件的使用。
+  - 核心章节：简单总结 | 接下来的学习 | 重要的Tips
+  - 关键词：GoFrame框架, Web项目, 微服务开发, 核心组件, 业务项目, API项目, 服务组件, 配置组件

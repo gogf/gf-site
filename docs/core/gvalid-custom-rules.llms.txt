@@ -1,0 +1,25 @@
+# GoFrame — 数据校验-自定义规则
+
+> 介绍`GoFrame`框架`gvalid`组件的自定义校验规则功能，虽然`gvalid`已内置几十种常用校验规则，但在特殊业务场景下开发者可以自定义可重复使用的校验规则。本章节作为自定义规则的导航页面，引导开发者掌握高灵活性、高复用性的校验特性，满足复杂的业务数据校验需求。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 核心组件 / 数据校验 / 数据校验-自定义规则
+- 栏目主页：https://goframe.org/docs/core/gvalid-custom-rules
+- 栏目导读 (Markdown)：https://goframe.org/docs/core/gvalid-custom-rules.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：2 篇（总计约 2,758 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[数据校验](https://goframe.org/docs/core/gvalid.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [自定义规则-规则注册](https://goframe.org/docs/core/gvalid-custom-rules-register.md)（更新：2026-12-18，约 2,293 tokens）
+  - 摘要：全面讲解 `GoFrame` 框架数据校验组件 `gvalid` 的自定义校验规则注册与管理机制，完整呈现 `RuleFunc` 函数签名与 `RuleFuncInput` 输入参数结构体全部导出字段（`Rule`、`Message`、`Field`、`ValueType`、`Value`、`Data`）。详细介绍全局自定义规则注册查询与删除函数（`Reg…
+  - 核心章节：相关数据结构 | 全局校验规则注册与管理 | 局部校验规则注册
+  - 关键词：GoFrame, GoFrame框架, 自定义规则, 数据校验, gvalid, 规则注册, 全局校验规则, 局部校验规则
+- [自定义规则-完整数据校验](https://goframe.org/docs/core/gvalid-custom-rules-handle-input-parameters.md)（更新：2026-12-18，约 465 tokens）
+  - 摘要：详细讲解 `GoFrame` 框架 `gvalid` 组件如何使用自定义规则对结构体进行完整数据校验。通过在结构体中嵌入 `g.Meta` 元数据并绑定自定义校验规则名称，调用 `g.Validator().RuleFunc(...).Data(user).Run(ctx)` 即可实现对整个结构体对象的自定义校验。以 `UserCreateReq` 为例，…
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 数据校验, gvalid, 自定义规则, 完整数据校验, g.Meta, 元数据

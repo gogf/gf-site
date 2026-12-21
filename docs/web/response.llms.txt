@@ -1,0 +1,45 @@
+# GoFrame — 数据返回
+
+> 详细介绍GoFrame框架中HTTP服务器的数据返回处理机制与核心设计。围绕ghttp.Response响应对象、内存缓冲区输出控制、实时刷新方法Flush以及Write、WriteJson、WriteJsonP、WriteXml、WriteTpl和WriteStatus等常用无返回值与有返回值方法签名展开说明，同时介绍如何通过标准库响应头接口与规范化Header常量高效设置各类HTTP响应头部，帮助开发者规范且高效地构建稳定的接口输出。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / WEB服务开发 / 数据返回
+- 栏目主页：https://goframe.org/docs/web/response
+- 栏目导读 (Markdown)：https://goframe.org/docs/web/response.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：7 篇（总计约 7,488 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[WEB服务开发](https://goframe.org/docs/web.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [数据返回-缓冲控制](https://goframe.org/docs/web/response-buffering.md)（更新：2026-12-18，约 913 tokens）
+  - 摘要：详细介绍GoFrame框架中ghttp.Response响应对象的数据返回缓冲控制原理、内部机制与典型应用场景。全面梳理Buffer、BufferString、BufferLength、SetBuffer、ClearBuffer、Flush以及BytesWritten、IsHeaderWrote、IsHijacked和RawWriter等常用缓冲区操作与底…
+  - 核心章节：基本介绍 | 相关方法 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, Response缓冲, 缓冲控制, Buffer, ClearBuffer, SetBuffer, Flush
+- [数据返回-JSON/XML](https://goframe.org/docs/web/response-json-xml.md)（更新：2026-12-18，约 942 tokens）
+  - 摘要：详细介绍GoFrame框架中通过ghttp.Response响应对象实现JSON、JSONP与XML数据格式返回的常用方法与完整示例。涵盖WriteJson、WriteJsonExit、WriteJsonP、WriteJsonPExit、WriteXml和WriteXmlExit六个无返回值方法的准确签名、字符串与字节切片直写行为、序列化异常捕获机制、各自…
+  - 核心章节：相关方法 | JSON | JSONP | XML
+  - 关键词：GoFrame, GoFrame框架, JSON, XML, JSONP, 数据返回, ghttp.Response, WriteJson
+- [数据返回-Redirect](https://goframe.org/docs/web/response-redirect.md)（更新：2026-12-18，约 714 tokens）
+  - 摘要：详细介绍在GoFrame框架中使用ghttp.Response对象提供的RedirectTo和RedirectBack方法实现HTTP页面重定向与上一页跳转。文档清晰说明Location响应头与Referer请求头的工作原理、可选状态码参数默认302临时重定向及自定义301永久重定向的用法，同时解释方法内部自动调用退出函数立即终止当前处理流程的执行机制与缺…
+  - 核心章节：相关方法 | RedirectTo | RedirectBack
+  - 关键词：GoFrame, GoFrame框架, 数据返回, 页面跳转, RedirectTo, RedirectBack, Location Header, 网页重定向
+- [数据返回-Exit控制](https://goframe.org/docs/web/response-exit-exitall-exithook.md)（更新：2026-12-18，约 1,176 tokens）
+  - 摘要：详细介绍GoFrame框架中请求流程退出控制方法Exit、ExitAll、ExitHook及状态判断方法IsExited的底层机制与使用场景。说明这些方法在路由处理函数、全局与分组中间件以及HOOK事件回调中的精确生效范围，结合中间件权限校验与CORS预检请求等实例帮助开发者安全控制请求生命周期。
+  - 核心章节：相关方法 | Exit、ExitAll、ExitHook 与 IsExited | Exit 返回方法 | 在中间件中使用 ExitAll 与 IsExited
+  - 关键词：GoFrame, GoFrame框架, Exit, ExitAll, ExitHook, IsExited, ghttp.Request, 中间件流程控制
+- [数据返回-文件下载](https://goframe.org/docs/web/response-file-downloading.md)（更新：2026-12-18，约 1,146 tokens）
+  - 摘要：详细介绍在GoFrame框架中通过ghttp.Response响应对象实现静态文件在线展示、附件流式下载与内存字节流输出的完整能力。全面覆盖ServeFile、ServeFileDownload和ServeContent三个核心方法，解析内置内存资源管理器与本地磁盘文件的查找优先级、遵循RFC 6266标准的UTF-8中文文件名编码与路径穿越安全清洗、自动…
+  - 核心章节：相关方法 | ServeFile | ServeFileDownload | ServeContent
+  - 关键词：GoFrame, GoFrame框架, 文件下载, ServeFile, ServeFileDownload, ServeContent, gres, Content-Disposition
+- [数据返回-模板解析](https://goframe.org/docs/web/response-template.md)（更新：2026-12-18，约 1,241 tokens）
+  - 摘要：详细介绍在GoFrame框架中使用ghttp.Response与ghttp.Request对象进行服务器端模板解析与页面渲染输出的完整流程。涵盖WriteTpl和ParseTpl系列渲染方法、请求级自定义模板引擎设置与获取方法、在中间件中预先注入公共模板变量的Assign与Assigns方法、多级模板变量合并优先级规则，以及基于config.yaml默认配…
+  - 核心章节：相关方法 | 内置变量 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 模板解析, ghttp.Response, ghttp.Request, WriteTpl, ParseTpl, Assign
+- [数据返回-Stream返回](https://goframe.org/docs/web/response-stream.md)（更新：2026-12-18，约 1,356 tokens）
+  - 摘要：详细介绍如何在GoFrame框架中基于响应刷新机制实现HTTP流式数据返回与SSE服务器推送事件流。文档提供基础路由写法、规范路由控制器完整示例以及早期版本兼容实现，深入讲解客户端断开连接监听、与内置统一响应处理中间件和Gzip压缩中间件的自动兼容机制、避免误用ExitAll的原因，以及长连接场景下合理配置服务端写入超时与反向代理关闭缓冲等生产实践注意事项。
+  - 核心章节：基础用法（v2.4 及以上版本） | 规范路由中使用 SSE | 兼容写法（v2.4 以下版本） | 示例结果 | 延伸阅读 | 注意事项 等
+  - 关键词：GoFrame, GoFrame框架, HTTP流式数据返回, 流式数据, SSE, Server-Sent Events, Flush, 规范路由

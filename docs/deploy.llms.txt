@@ -1,0 +1,28 @@
+# GoFrame — 项目部署
+
+> 介绍GoFrame框架应用的项目部署方式，包括代理部署（使用Nginx等WebServer作为反向代理）、容器部署（Docker化部署方式）、独立部署（直接运行可执行文件）等多种部署方案。从准备服务器环境到应用上线的完整步骤，帮助开发者选择合适的部署方式并顺利完成部署过程。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 项目部署
+- 栏目主页：https://goframe.org/docs/deploy
+- 文档版本：2.10.x(Latest)
+- 收录文档：3 篇（总计约 5,411 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[开发手册](https://goframe.org/docs.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [独立部署](https://goframe.org/docs/deploy/standalone.md)（更新：2026-12-18，约 1,747 tokens）
+  - 摘要：详细介绍如何将 GoFrame 应用程序独立部署到 *nix（Linux、macOS、*BSD）和 Windows 服务器，涵盖 nohup、tmux、supervisor、systemctl（systemd）、screen 与 Windows NSSM 进程守护方案，提供非特权账号运行安全建议，以及通过 --gf.gcfg.file 命令行参数或 GF_…
+  - 核心章节：*nix | Windows
+  - 关键词：GoFrame, GoFrame框架, 独立部署, 服务器部署, Linux部署, Ubuntu部署, 后台守护进程, 进程管理
+- [代理部署](https://goframe.org/docs/deploy/proxy.md)（更新：2026-12-18，约 1,537 tokens）
+  - 摘要：详细介绍使用 Nginx 作为反向代理前端接入层部署 GoFrame v2 应用的完整方案。配置对齐脚手架默认的 resource/public 静态资源目录，提供按后缀与按目录动静分离、WebSocket 协议升级透传、X-Forwarded-Proto 协议转发，以及结合 ghttp.Request.GetClientIp() 与 GetSchema(…
+  - 核心章节：Nginx
+  - 关键词：代理部署, GoFrame, GoFrame框架, 反向代理, Nginx, 静态文件, resource/public, WebServer
+- [容器部署](https://goframe.org/docs/deploy/container.md)（更新：2026-12-18，约 2,127 tokens）
+  - 摘要：详细介绍 GoFrame 应用的 Docker 容器化部署最佳实践，涵盖 go build 与 gf build 静态交叉编译、基于官方活跃多架构镜像（alpine:3.20 / debian:bookworm-slim）编写生产级 Dockerfile、使用 gf docker 与脚手架内置 Makefile（make build / make…
+  - 核心章节：1. 编译程序 | 2. 构建镜像 | 3. 标准工程化流程（Makefile 与 Kustomize） | 4. 运行镜像 | 5. 镜像分发 | 6. 容器编排
+  - 关键词：容器部署, GoFrame, GoFrame框架, Docker, Golang, 交叉编译, 静态编译, gf build

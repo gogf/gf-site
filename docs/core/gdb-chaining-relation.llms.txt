@@ -1,0 +1,24 @@
+# GoFrame — ORM链式操作-模型关联
+
+> 在GoFrame框架中使用ORM链式操作来实现模型关联。通过详细的示例和解析，帮助开发者理解和应用GoFrame中的数据库处理能力，从而提高开发效率，实现复杂数据关系的轻松管理。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 核心组件 / 数据库ORM / ORM链式操作 / ORM链式操作-模型关联
+- 栏目主页：https://goframe.org/docs/core/gdb-chaining-relation
+- 文档版本：2.10.x(Latest)
+- 收录文档：2 篇（总计约 7,914 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[ORM链式操作](https://goframe.org/docs/core/gdb-chaining.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [模型关联-动态关联-ScanList](https://goframe.org/docs/core/gdb-chaining-relation-scan-list.md)（更新：2026-12-18，约 2,227 tokens）
+  - 摘要：详细介绍GoFrame框架ORM中的动态模型关联方案ScanList，通过用户、用户详情、用户学分的1:1与1:N完整示例，讲解事务写入、单条Scan查询、多条Model.ScanList与Result.ScanList动态关联绑定，以及ListItemValues与ListItemValuesUnique方法定义和用法。
+  - 核心章节：数据结构 | 数据模型 | 数据写入 | 数据查询 | 核心方法说明
+  - 关键词：GoFrame, GoFrame框架, ORM, gdb, 模型关联, 动态关联, ScanList, Result.ScanList
+- [模型关联-静态关联-With特性](https://goframe.org/docs/core/gdb-chaining-relation-with.md)（更新：2026-12-18，约 5,687 tokens）
+  - 摘要：详细介绍GoFrame框架ORM中的With/WithAll静态模型关联特性，通过完整示例讲解表结构与模型定义、事务数据写入、单条与列表关联查询、where/order多字段排序/unscoped/chunk分批查询标签、嵌套分层批量查询、TableName接口自定义表名以及DB.With/TX.With快捷入口。
+  - 核心章节：一、设计背景 | 二、举个例子 | 三、详细说明 | 四、使用限制 | 五、递归关联 | 六、模型示例 等
+  - 关键词：GoFrame, GoFrame框架, With特性, WithAll, ORM, gdb, 模型关联, 静态关联

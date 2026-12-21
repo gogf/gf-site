@@ -1,0 +1,25 @@
+# GoFrame — TCP组件-连接对象
+
+> 详细介绍 GoFrame 框架中 gtcp 模块提供的核心连接对象 Conn 的接口定义与使用方法，全面覆盖连接创建、数据写入与错误重试、按长度及按行或指定分隔符读取、读写超时与缓冲区等待时间控制等能力，并通过简单收发、回显服务与原始 HTTP 客户端三个示例展示实战用法。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 组件列表 / 网络组件 / TCP组件 / TCP组件-连接对象
+- 栏目主页：https://goframe.org/docs/components/network-gtcp-conn
+- 栏目导读 (Markdown)：https://goframe.org/docs/components/network-gtcp-conn.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：2 篇（总计约 3,805 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[TCP组件](https://goframe.org/docs/components/network-gtcp.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [连接对象-消息包处理](https://goframe.org/docs/components/network-gtcp-conn-package.md)（更新：2026-12-18，约 1,843 tokens）
+  - 摘要：详细介绍 GoFrame 框架中 gtcp 模块用于解决网络字节流粘包与拆包问题的简单消息包协议与封包解包操作方法。本文完整说明了大端字节序长度头协议结构、PkgOption 头部长度与最大包体大小自动推导规则，并通过基础收发与自定义结构体上报示例演示 SendPkg、RecvPkg 及 SendRecvPkg 的实战应用。
+  - 核心章节：简单协议 | 操作方法 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, TCP, 粘包, 拆包, gtcp, 数据协议, 封包解包
+- [连接对象-通信开发进阶](https://goframe.org/docs/components/network-gtcp-conn-senior.md)（更新：2026-12-18，约 1,962 tokens）
+  - 摘要：详细介绍如何在 GoFrame 框架中使用 gtcp 网络组件开发高并发长连接与异步全双工通信程序。本文系统讲解了读写分离与并发安全注意事项、自定义数据格式消息包编解码封装、基于 gtimer 定时器的心跳保活与超时控制机制，并提供完整的服务端与客户端可编译实战代码。
+  - 核心章节：开发进阶 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, gtcp, gtcp.Conn, TCP长连接, 异步通信, 全双工通信, SendPkg
