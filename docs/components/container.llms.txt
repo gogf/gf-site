@@ -1,0 +1,173 @@
+# GoFrame — 数据结构
+
+> 在GoFrame框架中如何创建和管理数据结构。通过容器组件，用户可以高效地组织和优化项目的代码结构。同时，我们提供了详尽的开发指南，帮助开发者更好地理解和使用GoFrame框架的强大功能。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：组件列表 / 数据结构
+- 栏目主页：https://goframe.org/docs/components/container
+- 文档版本：2.9.x
+- 收录文档：30 篇（总计约 44,142 tokens，最近更新：2026-01-27）
+- 上级栏目索引：[组件列表](https://goframe.org/docs/components.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [字典类型-gmap](https://goframe.org/docs/components/container-gmap.llms.txt)（3 篇，约 7,699 tokens）：在GoFrame框架中使用gmap字典类型的基本方法和注意事项。gmap模块提供了多种并发安全的map数据结构选项，包括HashMap、TreeMap和ListMap。适用于在Go应用程序中任何涉及并发访问和哈希表操作的场景，并详细描述了每种类型的性能和特性。
+- [数组类型-garray](https://goframe.org/docs/components/container-garray.llms.txt)（2 篇，约 8,552 tokens）：GoFrame框架中的数组类型garray及其基本功能。通过garray模块，用户能够使用并发安全的数组容器，支持普通数组与排序数组，提供对数据项唯一性矫正、int/string/interface{}数据类型的支持及详细的接口文档等功能。
+- [集合类型-gset](https://goframe.org/docs/components/container-gset.llms.txt)（3 篇，约 5,342 tokens）：GoFrame框架中的集合类型gset，其特点是不重复元素集合，支持任意类型的元素。gset提供了并发安全的选项，是一种高效的集合操作工具，适合在Go语言中应用。提供了详细的使用方式及接口文档链接，便于开发者查阅。
+- [链表类型-glist](https://goframe.org/docs/components/container-glist.llms.txt)（2 篇，约 1,541 tokens）：GoFrame框架中的glist组件，支持并发安全的双向链表。glist提供了链表的数据结构和并发控制，适用于需要使用双向链表的场景，从而提高Go语言程序的开发效率和运行性能。
+- [泛型类型-gvar](https://goframe.org/docs/components/container-gvar.llms.txt)（3 篇，约 5,803 tokens）：GoFrame框架中的gvar类型，它是一种运行时泛型实现，旨在提高开发便捷性和效率。gvar支持内置数据类型转换，并可作为interface{}的替代类型，其与并发安全特性使其在需要频繁数据转换的场景下表现出色。此外，还介绍了gvar类型的使用方式和相关接口文档。
+- [安全类型-gtype](https://goframe.org/docs/components/container-gtype.llms.txt)（2 篇，约 893 tokens）：GoFrame框架中的安全类型gtype，适用于任何需要并发安全的场景。通过提供对最常用基本数据类型的并发安全支持，gtype具备比互斥锁更高的性能，使用atomic原子操作简化并发控制，方便开发者在复杂场景下进行高效的并发编程。
+- [队列类型-gqueue](https://goframe.org/docs/components/container-gqueue.llms.txt)（2 篇，约 876 tokens）：GoFrame框架中的动态大小并发安全队列gqueue，其支持固定和动态大小队列的功能，与标准库的channel效率相当。gqueue特别适合于多goroutine之间的数据通信，并为开发者提供了简便且强大的并发处理能力。
+- [树形类型-gtree](https://goframe.org/docs/components/container-gtree.llms.txt)（2 篇，约 6,597 tokens）：该文档介绍了GoFrame框架提供的树形容器组件，包括RedBlackTree、AVLTree和BTree等数据结构。树形容器支持并发安全和有序遍历，适合处理大数据量的存储需求。通过GoFrame框架，开发者可以高效地实现关联数组、排序键值对和大数据量内存CRUD等场景。
+- [对象复用-gpool](https://goframe.org/docs/components/container-gpool.llms.txt)（1 篇，约 365 tokens）：GoFrame框架中的对象复用池gpool的基本功能和使用场景，包括提供对象缓存复用、过期时间、创建和销毁方法的定义。gpool设计与sync.Pool的区别在于对过期时间的支持和GC压力缓解功能的不同，是并发安全的。
+
+## 收录文档 (Documents)
+
+### 字典类型-gmap
+
+- [字典类型-基本使用](https://goframe.org/docs/components/container-gmap-example.md)（更新：2026-01-27，约 1,432 tokens）
+  - 摘要：GoFrame框架下gmap模块的基本使用方法，包括并发安全特性的开关操作，键值对的设置、查询和删除，以及数据结构的有序遍历、序列化与反序列化等内容，并提供了详细的代码示例与执行结果。
+  - 核心章节：并发安全 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, gmap, 并发安全, 数据结构, 键值对操作, 有序遍历, JSON序列化
+- [字典类型-gmap](https://goframe.org/docs/components/container-gmap.md)（更新：2026-01-27，约 777 tokens）
+  - 摘要：在GoFrame框架中使用gmap字典类型的基本方法和注意事项。gmap模块提供了多种并发安全的map数据结构选项，包括HashMap、TreeMap和ListMap。适用于在Go应用程序中任何涉及并发访问和哈希表操作的场景，并详细描述了每种类型的性能和特性。
+  - 核心章节：基本介绍 | NilChecker 与 typed nil 支持 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, gmap, map容器, HashMap, TreeMap, ListMap, 并发安全
+- [字典类型-性能测试](https://goframe.org/docs/components/container-gmap-benchmark.md)（更新：2026-01-27，约 938 tokens）
+  - 摘要：针对字典类型的性能进行详细测试和分析。通过对GoFrame框架中的gmap与标准库sync.Map的性能比较，揭示在并发安全与非并发安全不同场景下的效率表现。包括不同类型map的性能基准测试，如HashMap、ListMap和TreeMap，提供开发者优化应用程序的实时参考。
+  - 核心章节：性能测试
+  - 关键词：GoFrame, GoFrame框架, 字典类型, 性能测试, 并发安全, 非并发安全, map性能, gmap
+- [字典类型-方法介绍](https://goframe.org/docs/components/container-gmap-funcs.md)（更新：2026-01-27，约 5,329 tokens）
+  - 摘要：GoFrame框架中AnyAnyMap的各种方法，包括创建、克隆、迭代、设置、删除和合并等操作。同时，还提供了代码示例以帮助理解这些方法的使用方式确保代码的并发安全性，更详细内容可参考GoFrame框架文档。
+  - 核心章节：泛型 NilChecker 相关方法 | New | NewFrom | Iterator | Clone | Map 等
+  - 关键词：GoFrame, GoFrame框架, AnyAnyMap, gmap, map操作, 并发安全, map方法, GoFrame文档
+
+### 数组类型-garray
+
+- [数组类型-基本使用](https://goframe.org/docs/components/container-garray-example.md)（更新：2026-01-27，约 1,856 tokens）
+  - 摘要：在 GoFrame 框架中使用数组类型，包括创建并发安全的数组、排序数组、数组遍历与修改以及数组的随机获取和出栈操作。通过示例代码演示了基本的数组操作，提供了数组的排序、过滤及翻转等高级用法，帮助开发者更好地理解和掌握 GoFrame 框架中的数组处理能力。
+  - 核心章节：普通数组 | 排序数组 | Iterate* 数组遍历 | Pop* 数组项出栈 | Rand/PopRand 数组项随机获取/出栈 | Contains/ContainsI 包含判断 等
+  - 关键词：GoFrame, 数组, Go语言, 并发安全, 排序数组, 数组遍历, 出栈, 随机获取
+- [数组类型-方法介绍](https://goframe.org/docs/components/container-garray-funcs.md)（更新：2026-01-27，约 6,696 tokens）
+  - 摘要：使用GoFrame框架处理数组类型的方法，包括Append、At、Chunk等常用方法。您将学习如何在数组中添加、访问元素，分割数组，清除数据，克隆数组及判定数组状态的方法。每个方法配有具体示例帮助理解和应用。
+  - 核心章节：Append | At | Chunk | Clear | Clone | Contains 等
+  - 关键词：GoFrame, 数组操作, 方法介绍, 字符串处理, 数据结构, 数组优化, 编程技巧, 代码示例
+- [数组类型-garray](https://goframe.org/docs/components/container-garray.md)（更新：2026-01-27，约 412 tokens）
+  - 摘要：GoFrame框架中的数组类型garray及其基本功能。通过garray模块，用户能够使用并发安全的数组容器，支持普通数组与排序数组，提供对数据项唯一性矫正、int/string/interface{}数据类型的支持及详细的接口文档等功能。
+  - 核心章节：基本介绍 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, garray, 数组容器, 并发安全, 排序数组, 接口文档, 数据类型
+
+### 注意事项
+
+- [NilChecker 与 typed nil](https://goframe.org/docs/components/container-nilchecker.md)（更新：2026-01-27，约 1,900 tokens）
+  - 摘要：说明在 GoFrame 数据结构容器中，如何使用 NilChecker 解决 typed nil 带来的判定问题，并给出 gmap/gset/gtree 中的使用示例和最佳实践。
+  - 核心章节：场景示例：懒加载缓存遇到 typed nil | 什么是 typed nil，为什么会出问题？ | NilChecker 通用模型 | gmap 中的 NilChecker | gset 中的 NilChecker | gtree 中的 NilChecker 等
+  - 关键词：GoFrame, GoFrame框架, NilChecker, typed nil, 容器, 泛型, gmap, gset
+
+### 集合类型-gset
+
+- [集合类型-基本使用](https://goframe.org/docs/components/container-gset-example.md)（更新：2026-01-27，约 1,265 tokens）
+  - 摘要：在GoFrame框架中使用集合类型及其基本操作方法，包括集合的创建、添加、删除、遍历等，并探讨了交集、差集、并集、补集等高级操作。此外，文章还详细解释了包含判断、集合项出栈、子集判断、判断性写入等功能，并以代码示例展示了如何进行JSON序列化和反序列化处理。
+  - 核心章节：基本使用 | 交差并补集 | Contains/ContainsI 包含判断 | Pop/Pops 集合项出栈 | Join 集合项串连 | IsSubsetOf 子集判断 等
+  - 关键词：GoFrame, GoFrame框架, 集合, gset, 交集, 差集, 并集, 补集
+- [集合类型-性能测试](https://goframe.org/docs/components/container-gset-benchmark.md)（更新：2026-01-27，约 350 tokens）
+  - 摘要：在GoFrame框架中集合类型的性能测试结果，包含各种数据类型如整数、任意数据类型和字符串的集合操作的基准测试。这些基准测试展示了不同集合操作的性能指标，帮助开发者优化代码性能并在使用GoFrame框架构建高效应用时提高效率。
+  - 关键词：GoFrame, 性能测试, 集合类型, container, benchmark, 测试, GoFrame框架, gset
+- [集合类型-方法介绍](https://goframe.org/docs/components/container-gset-funcs.md)（更新：2026-01-27，约 3,727 tokens）
+  - 摘要：利用GoFrame库实现集合类型的基本操作方法，包括创建集合、新增元素、集合运算、元素检查与删除、集合迭代等多种功能，还提供了具体的代码示例以帮助理解和应用这些方法。
+  - 核心章节：泛型 NilChecker 相关方法 | NewStrSet | NewStrSetFrom | Add | AddIfNotExist | AddIfNotExistFunc 等
+  - 关键词：GoFrame, 集合类型, StrSet, 方法介绍, 集合操作, 并发安全, 字符串集合, 代码示例
+- [集合类型-gset](https://goframe.org/docs/components/container-gset.md)（更新：2026-01-27，约 621 tokens）
+  - 摘要：GoFrame框架中的集合类型gset，其特点是不重复元素集合，支持任意类型的元素。gset提供了并发安全的选项，是一种高效的集合操作工具，适合在Go语言中应用。提供了详细的使用方式及接口文档链接，便于开发者查阅。
+  - 核心章节：基本介绍 | NilChecker 与 typed nil 支持 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, gset, 集合类型, 并发安全, 元素集合, Go语言, 集合操作
+
+### 链表类型-glist
+
+- [链表类型-基本使用](https://goframe.org/docs/components/container-glist-example.md)（更新：2026-01-27，约 1,405 tokens）
+  - 摘要：使用GoFrame框架中的glist容器进行链表操作，包括基本使用、链表遍历、元素入栈与出栈、插入与移动操作、串联与移除操作以及JSON序列化反序列化。示例代码展示了在非并发安全与并发安全场景下的不同操作，帮助理解Go语言中链表的应用。
+  - 核心章节：基础使用 | 链表遍历 | Push* 元素项入栈 | Pop* 元素项出栈 | Move*/Insert* 元素项移动、插入 | Join 元素项串连 等
+  - 关键词：GoFrame, GoFrame框架, 链表, glist, 并发安全, 数据结构, JSON序列化, Go语言
+- [链表类型-性能测试](https://goframe.org/docs/components/container-glist-benchmark.md)（更新：2026-01-27，约 136 tokens）
+  - 摘要：在GoFrame框架下，链表(container/glist)的性能测试结果。通过一系列基准测试，包括PushBack、PushFront、Len、PopFront和PopBack，评估了链表操作的效率和性能，以帮助开发者优化代码性能。
+  - 关键词：GoFrame, GoFrame框架, 链表性能测试, Go语言, 性能基准, PushBack, PushFront, Len
+- [链表类型-glist](https://goframe.org/docs/components/container-glist.md)（更新：2026-01-27，约 257 tokens）
+  - 摘要：GoFrame框架中的glist组件，支持并发安全的双向链表。glist提供了链表的数据结构和并发控制，适用于需要使用双向链表的场景，从而提高Go语言程序的开发效率和运行性能。
+  - 核心章节：基本介绍 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 链表, 双向链表, 并发安全, glist, 组件, Go语言
+
+### 泛型类型-gvar
+
+- [泛型类型-基本使用](https://goframe.org/docs/components/container-gvar-example.md)（更新：2026-01-27，约 307 tokens）
+  - 摘要：在使用GoFrame框架时，利用gvar.Var容器进行泛型类型的基本使用，包括基本类型转换和slice转换。还展示了如何实现JSON格式的数据序列化和反序列化操作，借助GoFrame框架提供的接口，用户能够轻松操作复杂数据结构，实现高效的数据处理。
+  - 核心章节：基本使用 | JSON 序列化/反序列
+  - 关键词：GoFrame, GoFrame框架, 泛型类型, JSON序列化, JSON反序列化, 基本类型转换, slice转换, gvar.Var
+- [泛型类型-方法介绍](https://goframe.org/docs/components/container-gvar-funcs.md)（更新：2026-01-27，约 5,162 tokens）
+  - 摘要：GoFrame框架中的常用方法，包括创建新变量、克隆变量、设置变量、获取变量值等操作。通过示例代码讲解每个方法的使用方式，帮助用户更好地理解和应用这些方法。
+  - 核心章节：New | Clone | Set | Val | Interface | Bytes 等
+  - 关键词：方法介绍, 泛型类型, GoFrame, 方法使用, gvar包, 数据类型转换, 示例代码, 变量操作
+- [泛型类型-注意事项](https://goframe.org/docs/components/container-gvar-notice.md)（更新：2026-01-27，约 334 tokens）
+  - 摘要：使用GoFrame框架中的泛型类型的注意事项。尽管泛型提高了开发便捷性，但在复杂业务项目中可能影响长期维护。建议在基础组件和中间件项目中使用泛型，同时明确业务模型的数据类型以发挥编译型语言的优势。
+  - 核心章节：注意事项 | 使用建议
+  - 关键词：GoFrame, GoFrame框架, 泛型类型, 业务模型, 长期维护, 基础组件, 中间件项目, 编译型语言
+- [泛型类型-gvar](https://goframe.org/docs/components/container-gvar.md)（更新：2026-01-27，约 446 tokens）
+  - 摘要：GoFrame框架中的gvar类型，它是一种运行时泛型实现，旨在提高开发便捷性和效率。gvar支持内置数据类型转换，并可作为interface{}的替代类型，其与并发安全特性使其在需要频繁数据转换的场景下表现出色。此外，还介绍了gvar类型的使用方式和相关接口文档。
+  - 核心章节：基本介绍 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, gvar, 泛型类型, 运行时泛型, 并发安全, 数据类型转换, g.Var
+
+### 安全类型-gtype
+
+- [安全类型-基本使用](https://goframe.org/docs/components/container-gtype-example.md)（更新：2026-01-27，约 401 tokens）
+  - 摘要：在GoFrame框架中使用gtype模块实现并发安全的基本类型操作。通过示例代码展示了如何创建和操作线程安全的基本类型，如整数类型的增减操作，以及gtype容器类型的JSON序列化和反序列化功能，帮助开发者便捷地管理数据。
+  - 核心章节：基本使用 | JSON 序列化/反序列
+  - 关键词：GoFrame, GoFrame框架, gtype, 并发安全, JSON序列化, Go语言, 基本使用, 线程安全
+- [安全类型-性能测试](https://goframe.org/docs/components/container-gtype-benchmark.md)（更新：2026-01-27，约 492 tokens）
+  - 摘要：展示了GoFrame框架中gtype包的安全类型性能基准测试结果，通过详细测试数据对比，分析不同数据类型的方法执行效率，为Go语言的开发者提供参考，提高并发编程中的数据处理能力。
+  - 关键词：GoFrame, GoFrame框架, 基准测试, 性能测试, 安全类型, 并发编程, 数据类型, Go语言
+- [安全类型-gtype](https://goframe.org/docs/components/container-gtype.md)（更新：2026-01-27，约 452 tokens）
+  - 摘要：GoFrame框架中的安全类型gtype，适用于任何需要并发安全的场景。通过提供对最常用基本数据类型的并发安全支持，gtype具备比互斥锁更高的性能，使用atomic原子操作简化并发控制，方便开发者在复杂场景下进行高效的并发编程。
+  - 核心章节：基本介绍 | 相关文档
+  - 关键词：GoFrame, 安全类型, 并发编程, 并发安全, gtype, 基本类型, atomic操作, 性能优化
+
+### 队列类型-gqueue
+
+- [队列类型-基本使用](https://goframe.org/docs/components/container-gqueue-example.md)（更新：2026-01-27，约 624 tokens）
+  - 摘要：使用GoFrame框架中的gqueue组件进行基本的队列操作，包括元素的入队和出队、队列长度的获取以及队列的关闭。详细演示了通过Push和Pop方法管理队列元素，并展示了队列与glist链表的关系，确保在GoFrame框架下高效构建并发安全的程序逻辑。
+  - 核心章节：基本使用 | 元素入队/出队 | 队列长度 | 队列关闭 | gqueue 与 glist
+  - 关键词：GoFrame, GoFrame框架, 队列, gqueue, gtimer, Pop, Push, 队列长度
+- [队列类型-性能测试](https://goframe.org/docs/components/container-gqueue-benchmark.md)（更新：2026-01-27，约 252 tokens）
+  - 摘要：在GoFrame框架中gqueue与标准库channel的性能测试。通过基准测试展示了gqueue在动态存储和弹性容量上的优势，相对于channel的固定内存分配和容量限制，gqueue在创建效率和灵活性表现更佳。
+  - 关键词：GoFrame, GoFrame框架, gqueue, 性能测试, 队列类型, channel, 基准测试, 动态队列
+- [队列类型-gqueue](https://goframe.org/docs/components/container-gqueue.md)（更新：2026-01-27，约 299 tokens）
+  - 摘要：GoFrame框架中的动态大小并发安全队列gqueue，其支持固定和动态大小队列的功能，与标准库的channel效率相当。gqueue特别适合于多goroutine之间的数据通信，并为开发者提供了简便且强大的并发处理能力。
+  - 核心章节：基本介绍 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, gqueue, 队列, 并发安全, 动态队列, 固定队列, goroutine
+
+### 树形类型-gtree
+
+- [树形类型-基本使用](https://goframe.org/docs/components/container-gtree-example.md)（更新：2026-01-27，约 475 tokens）
+  - 摘要：在GoFrame框架中使用树形类型的数据结构进行基本操作。通过示例代码展示了如何创建和操作RedBlackTree和AVL树，包括节点的添加、删除和遍历等功能，使开发者能够轻松实现高效的数据存储和查找。
+  - 核心章节：基本使用 | 前序/后续遍历
+  - 关键词：GoFrame, GoFrame框架, 树形结构, RedBlackTree, AVL树, gtree, 数据结构, 遍历
+- [树形类型-方法介绍](https://goframe.org/docs/components/container-gtree-funcs.md)（更新：2026-01-27，约 6,122 tokens）
+  - 摘要：GoFrame框架中树形结构的多种操作方法，包括NewBTree、Clone、Set、Get等，详细的示例展示了如何使用这些方法进行节点的添加、查找、删除等操作，同时支持并发安全的设置，用户可以通过本文档快速掌握树形结构的使用技巧。
+  - 核心章节：泛型 NilChecker 相关方法 | NewBTree | NewBTreeFrom | Clone | Set | Sets 等
+  - 关键词：GoFrame, 树形结构, BTree, 节点管理, 并发安全, 键值操作, 高度计算, 查找
+- [树形类型-gtree](https://goframe.org/docs/components/container-gtree.md)（更新：2026-01-27，约 932 tokens）
+  - 摘要：该文档介绍了GoFrame框架提供的树形容器组件，包括RedBlackTree、AVLTree和BTree等数据结构。树形容器支持并发安全和有序遍历，适合处理大数据量的存储需求。通过GoFrame框架，开发者可以高效地实现关联数组、排序键值对和大数据量内存CRUD等场景。
+  - 核心章节：基本介绍 | NilChecker 与 typed nil 支持 | 相关文档
+  - 关键词：GoFrame, 树形容器, gtree, 并发安全, 红黑树, AVL树, BTree, 排序
+
+### 对象复用-gpool
+
+- [对象复用-基本使用](https://goframe.org/docs/components/container-gpool-example.md)（更新：2026-01-27，约 365 tokens）
+  - 摘要：在GoFrame框架中使用gpool进行对象复用。在示例中，我们创建和操作了一个对象池，展示了对象的获取、返回及过期处理方法。此方法对于管理短生命周期的资源非常有效，可以显著提高程序性能和资源利用率。
+  - 核心章节：基本使用 | 创建及销毁方法
+  - 关键词：对象复用, GoFrame, GoFrame框架, gpool, 对象池, Go语言, golang, 网络连接
+- [对象复用-gpool](https://goframe.org/docs/components/container-gpool.md)（更新：2026-01-27，约 378 tokens）
+  - 摘要：GoFrame框架中的对象复用池gpool的基本功能和使用场景，包括提供对象缓存复用、过期时间、创建和销毁方法的定义。gpool设计与sync.Pool的区别在于对过期时间的支持和GC压力缓解功能的不同，是并发安全的。
+  - 核心章节：基本介绍 | gpool 与 sync.Pool | 相关文档
+  - 关键词：对象复用, GoFrame框架, gpool, 过期时间, 创建方法, 销毁方法, 并发安全, sync.Pool

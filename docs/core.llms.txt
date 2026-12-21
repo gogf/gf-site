@@ -1,0 +1,789 @@
+# GoFrame — 核心组件
+
+> 核心组件是GoFrame框架的重要组成部分，提供了基础的开发工具和系统架构支持，为应用开发提供了坚实可靠的基础。本文档介绍核心组件及其在GoFrame框架中的应用，帮助开发者更好地理解和使用这些组件。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：核心组件
+- 栏目主页：https://goframe.org/docs/core
+- 栏目导读 (Markdown)：https://goframe.org/docs/core.md
+- 文档版本：2.9.x
+- 收录文档：172 篇（总计约 173,988 tokens，最近更新：2026-01-27）
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [命令管理](https://goframe.org/docs/core/gcmd.llms.txt)（7 篇，约 6,047 tokens）：GoFrame框架中的命令行管理组件gcmd。gcmd提供了强大的命令行管理功能，包括灵活的参数管理、自定义解析、多层级命令管理、自动类型转换、参数校验、读取配置组件参数、链路跟踪和自动生成命令行帮助信息等特性。
+- [配置管理](https://goframe.org/docs/core/gcfg.llms.txt)（9 篇，约 9,247 tokens）：GoFrame框架的配置管理组件gcfg，该组件支持并发安全操作，提供文件系统接口实现，支持多种配置文件格式如yaml、toml、json等，并允许在配置项缺失时读取环境变量或命令行参数，具有自动检测配置文件热更新、单例管理等特性。
+- [日志组件](https://goframe.org/docs/core/glog.llms.txt)（15 篇，约 11,627 tokens）：glog 是 GoFrame 框架的核心日志管理模块，提供高性能的日志管理功能。它支持文件输出、日志级别、日志分类以及丰富的调试、调用跟踪特性。通过 glog.New 创建自定义 Logger 对象或使用默认方法打印日志。glog 组件的显著特性包括简便功能、支持颜色打印、异步…
+- [错误处理](https://goframe.org/docs/core/gerror.llms.txt)（12 篇，约 9,529 tokens）：GoFrame框架提供了强大的错误处理能力，通过gerror组件实现，所有组件在返回错误时带有堆栈信息，方便开发者快速定位问题。使用该框架能有效提升编程效率及程序稳定性。
+- [数据校验](https://goframe.org/docs/core/gvalid.llms.txt)（16 篇，约 21,716 tokens）：GoFrame框架中的gvalid组件，它是一个功能强大且灵活易扩展的数据和表单校验工具。gvalid组件提供了多种常用校验规则、支持多数据多规则校验、自定义错误信息、国际化处理等功能，使其成为Go语言中最强大的数据校验模块。
+- [类型转换](https://goframe.org/docs/core/gconv.llms.txt)（9 篇，约 10,266 tokens）：GoFrame框架中的gconv包，该包提供了高效的类型转换功能，支持从常用数据类型到指定类型的转换，并可将任意类型转换为struct对象。gconv广泛使用断言，有效提升程序性能，是开发者实现类型转换的理想选择。
+- [缓存管理](https://goframe.org/docs/core/gcache.llms.txt)（4 篇，约 6,630 tokens）：GoFrame框架中的gcache模块，它提供了统一的缓存管理功能，包括内存缓存适配实现。gcache支持自定义键名的数据类型和存储任意的数据类型，通过泛型对象进行类型转换，避免直接使用类型断言带来的风险。此外，gcache还提供了缓存过期时间设置，灵活适用于各种缓存应用场景。
+- [模板引擎](https://goframe.org/docs/core/gview.llms.txt)（9 篇，约 6,753 tokens）：GoFrame框架的模板引擎提供了简单、易用、强大的功能，支持多模板目录搜索、layout模板设计以及模板文件自动更新等特性。通过gview模块实现通用视图管理，支持模板对象单例模式及视图对象管理器的使用，方便进行模板目录配置和模板变量、函数渲染。
+- [数据库ORM](https://goframe.org/docs/core/gdb.llms.txt)（71 篇，约 69,139 tokens）：在GoFrame框架中使用gdb模块实现数据库的ORM功能，强调了连接池设计、预处理SQL参数以及自动识别Map/Struct的特点。GoFrame ORM组件支持事务嵌套、接口化设计，并兼容主流数据库驱动，具备强大的配置管理和调试特性。
+- [I18N国际化](https://goframe.org/docs/core/gi18n.llms.txt)（2 篇，约 2,549 tokens）：GoFrame框架中的I18N国际化组件，它由gi18n模块实现。通过导入相关模块，开发者能够在软件项目中轻松实现多语言支持，从而提高应用的国际化能力。详细接口文档可通过提供的网址查看，以获得更多技术细节。
+- [资源管理](https://goframe.org/docs/core/gres.llms.txt)（5 篇，约 4,920 tokens）：通过GoFrame框架进行资源管理，将任意文件或目录打包为Golang源码文件，实现高效的内存操作。资源文件支持自定义加解密和压缩，并可作为独立二进制资源文件，使得文件操作更快捷。
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [对象管理](https://goframe.org/docs/core/g.md)（更新：2026-01-27，约 1,707 tokens）
+  - 摘要：GoFrame框架提供了一系列常用数据类型和对象获取方法，通过g模块轻松获取常用对象，包括HTTP客户端、数据校验、配置管理、日志管理、模板引擎、WEB服务器、数据库ORM、Redis客户端等，实现简便高效的对象管理，满足不同应用场景需求。
+  - 核心章节：数据类型 | 常用对象
+  - 关键词：GoFrame, 对象管理, 数据类型, 常用对象, 单例模式, 配置管理, 日志管理, 模板引擎
+- [调试模式](https://goframe.org/docs/core/debugging.md)（更新：2026-01-27，约 682 tokens）
+  - 摘要：GoFrame框架的调试模式，该模式从v1.10.0版本开始对所有使用者开放。在该模式下，关键功能节点将以[INTE]级别日志输出调试信息。开发者可通过命令行参数或环境变量打开调试模式，但调试信息仅输出到终端标准输出，不支持日志文件。在GoFrame v1.14.0版本中，使用g.SetDebug方法手动控制调试模式。
+  - 核心章节：基本介绍 | 特性开启 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 调试模式, 日志输出, 环境变量, 命令行参数, 终端标准输出, v1.10.0
+
+### 错误处理 / 错误处理-错误码特性
+
+- [错误处理-内置错误码](https://goframe.org/docs/core/gerror-code-builtin.md)（更新：2026-01-27，约 82 tokens）
+  - 摘要：GoFrame框架提供的常见内置错误码定义，供开发者直接使用。注意，业务使用的整型错误码应定义在大于1000，以避免与框架预留错误码冲突。提供了错误码定义文件的链接，帮助开发者更好地进行错误处理与使用。
+  - 关键词：GoFrame框架, 错误处理, 内置错误码, 错误码定义, 业务错误码, gcode, GoFrame, 框架预留
+- [错误处理-错误码接口](https://goframe.org/docs/core/gerror-code-interface.md)（更新：2026-01-27，约 380 tokens）
+  - 摘要：GoFrame框架中用于错误处理的错误码接口，基本描述了错误码组件gcode的接口化设计和高扩展性。通过实现Code接口，开发者可以自定义错误码。框架提供了默认实现，开发者也可以根据需求自行扩展，实现自己的错误码逻辑。
+  - 核心章节：基本介绍 | 接口定义 | 默认实现
+  - 关键词：GoFrame, GoFrame框架, gcode, 错误处理, 错误码接口, 接口定义, 高扩展性, 错误码组件
+- [错误处理-错误码使用](https://goframe.org/docs/core/gerror-code-example.md)（更新：2026-01-27，约 1,150 tokens）
+  - 摘要：在GoFrame框架中使用NewCode和WrapCode方法进行错误处理，通过这些方法可以创建和包裹带有自定义错误码和堆栈信息的error对象。文档提供了基于GoFrame框架的示例代码，帮助开发者更好地理解错误码在程序中的应用。
+  - 核心章节：创建带错误码的 error | Code | HasCode
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 错误码, 堆栈信息, NewCode, WrapCode, error
+- [错误处理-错误码扩展](https://goframe.org/docs/core/gerror-code-extension.md)（更新：2026-01-27，约 514 tokens）
+  - 摘要：在GoFrame框架中进行错误处理，尤其是错误码的扩展。通过使用错误码的Detail参数，可以根据业务需求自定义错误码。在具体场景中，我们可以通过WithCode方法灵活地创建新的错误码，并在中间件中进行应用和处理。该解决方案不仅增强了业务逻辑的灵活性，还为上层提供了详细的错误信息。
+  - 核心章节：业务错误码 | 改写中间件
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 错误码扩展, 业务逻辑, 中间件, 自定义扩展, 错误码定义
+- [错误处理-错误码实现](https://goframe.org/docs/core/gerror-code-custom.md)（更新：2026-01-27，约 371 tokens）
+  - 摘要：在GoFrame框架中自定义实现业务的错误码，通过实现gcode.Code接口，可以定义复杂的错误码；并提供错误处理的代码实例，展示如何使用自定义错误码与中间件结合。
+  - 核心章节：自定义错误码 | 使用到中间件
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 错误码, 自定义错误码, gcode, 业务错误码, HttpCode
+- [错误处理-错误码特性](https://goframe.org/docs/core/gerror-code.md)（更新：2026-01-27，约 459 tokens）
+  - 摘要：在GoFrame框架中进行错误处理，特别是错误码特性的使用。通过详细的示例和指南，帮助开发者轻松识别和处理错误，提高代码的可靠性和可维护性。这是了解GoFrame框架错误处理机制的重要资源。
+  - 核心章节：文档列表 | 延伸阅读
+  - 关键词：GoFrame, GoFrame框架, 错误码特性, 错误处理, Golang, 编程, Web开发, 软件框架
+
+### 模板引擎 / 模板引擎-模板函数
+
+- [模板函数-基础函数](https://goframe.org/docs/core/gview-funcs-index.md)（更新：2026-01-27，约 927 tokens）
+  - 摘要：Golang标准库中的基础函数及其在GoFrame框架中的改进使用。通过实用示例展示了如何在不同模板函数中进行参数传递，以及如何灵活调用函数。详细解读了and、or、not、call、index等函数的用法，以及GoFrame框架中对eq/ne/lt/le/gt/ge比较函数的自动类型转换优化。
+  - 核心章节：and | call | index | len | not | or 等
+  - 关键词：Golang, GoFrame, 模板引擎, 基础函数, 逻辑运算, 数据比较, 参数传递, 函数调用
+- [模板函数-内置函数](https://goframe.org/docs/core/gview-funcs-builtin.md)（更新：2026-01-27，约 1,257 tokens）
+  - 摘要：介绍GoFrame框架中模板使用的内置函数，这些函数可以用于数学计算、HTML和URL转义、字符串处理、日期格式化以及数据格式转换，包括plus、minus、times、divide等函数，提升开发效率。
+  - 核心章节：plus/minus/times/divide | text | htmlencode/encode/html | htmldecode/decode | urlencode/url | urldecode 等
+  - 关键词：GoFrame, 模板函数, 内置函数, plus函数, minus函数, times函数, divide函数, 字符串操作
+- [模板函数-自定义函数](https://goframe.org/docs/core/gview-funcs-custom.md)（更新：2026-01-27，约 211 tokens）
+  - 摘要：在GoFrame框架中自定义模板函数，开发者可以将这些函数全局绑定到指定的视图对象中。此外，还可以将自定义对象赋值给模板并通过该对象调用其封装的方法。示例代码展示了如何定义和绑定模板函数，以及使用普通方式和管道方式传递参数进行模板解析。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 模板函数, 自定义函数, 视图对象, 全局绑定, 对象赋值, 方法调用
+
+### 数据库ORM / ORM使用配置
+
+- [ORM使用配置-配置文件](https://goframe.org/docs/core/gdb-config-file.md)（更新：2026-01-27，约 1,961 tokens）
+  - 摘要：使用GoFrame框架的配置组件来管理数据库配置，包括推荐使用的yaml格式配置文件。通过g对象轻松获取数据库操作的单例对象，支持多种数据格式下的配置和简化的连接配置方式，实现集群模式与日志输出功能。
+  - 核心章节：简单配置 | 完整配置 | 集群模式 | 日志配置
+  - 关键词：GoFrame, GoFrame框架, 数据库配置, 配置文件, ORM, 数据库管理, yaml配置, 数据格式
+- [ORM使用配置-配置方法](https://goframe.org/docs/core/gdb-config-funcs.md)（更新：2026-01-27，约 1,062 tokens）
+  - 摘要：在GoFrame框架中配置管理gdb数据库模块。主要涵盖了数据结构设计、配置特点、以及具体的配置方法。通过配置ConfigNode和ConfigGroup，开发者可以灵活地管理多节点数据库集群，实现高效的负载均衡和读写分离。此外，还提供了一些默认的分组和自定义全局配置的示例。
+  - 核心章节：数据结构 | 配置方法
+  - 关键词：GoFrame, ORM使用配置, 数据库节点管理, 连接属性配置, 数据库集群, 关系型数据库, 读写分离, 负载均衡
+- [ORM使用配置-常见问题](https://goframe.org/docs/core/gdb-config-faq.md)（更新：2026-01-27，约 155 tokens）
+  - 摘要：在GoFrame框架中实现数据库账号密码在配置文件中的加密，避免敏感信息泄露。用户可以通过自定义Driver的方式，在连接数据库时对加密的字段进行解密处理。以mysql为例，代码示例展示了如何包裹mysql driver并覆盖其Open方法，确保数据库连接的安全性与灵活性。
+  - 核心章节：如何实现数据库账号密码在配置文件中加密
+  - 关键词：GoFrame, GoFrame框架, 数据库加密, 自定义Driver, mysql, 密码解密, 配置文件加密, ORM接口开发
+
+### 数据校验 / 数据校验-参数类型 / 数据校验-Map校验
+
+- [Map校验-基本使用](https://goframe.org/docs/core/gvalid-parameter-type-map-example.md)（更新：2026-01-27，约 479 tokens）
+  - 摘要：在GoFrame框架中进行Map校验，演示了如何使用默认及自定义错误提示。通过示例代码展示了如何对参数进行验证，以及在验证失败时输出相应的错误信息，帮助开发者更好地实现数据验证和错误处理机制。
+  - 核心章节：默认错误提示 | 自定义错误提示
+  - 关键词：GoFrame, GoFrame框架, 参数校验, Map校验, 自定义错误提示, 默认错误提示, 框架使用, 验证规则
+- [Map校验-校验顺序性](https://goframe.org/docs/core/gvalid-parameter-type-map-sequence.md)（更新：2026-01-27，约 493 tokens）
+  - 摘要：在GoFrame框架中实现Map校验的顺序性。通过修改规则参数类型为[]string，可以确保返回的错误信息顺序与设定规则一致，解决了golang中map类型无序性导致的校验结果不固定的问题。本教程提供了详细的示例代码和执行结果，帮助用户理解如何使用GoFrame进行顺序校验。
+  - 核心章节：基本介绍 | 顺序校验
+  - 关键词：Map校验, 校验顺序性, GoFrame, 参数校验, golang, map类型, 规则排序, 校验错误信息
+
+### 数据校验 / 数据校验-参数类型 / 数据校验-Struct校验
+
+- [Struct校验-基本使用](https://goframe.org/docs/core/gvalid-parameter-type-struct-example.md)（更新：2026-01-27，约 1,216 tokens）
+  - 摘要：使用GoFrame框架进行Struct类型数据的校验，包括对校验tag规则的详细说明以及不同类型的数据校验方法，如基本校验、使用map自定义规则、以及结构体的递归校验示例。通过示例代码展示如何设置属性别名和自定义错误提示信息，实现对struct对象中不同属性的复杂校验逻辑。
+  - 核心章节：校验 tag 规则介绍 | 校验 tag 使用示例 | 使用 map 指定校验规则 | 结构体递归校验（嵌套校验）
+  - 关键词：Struct校验, GoFrame框架, gvalid, 参数校验, 属性别名, 校验规则, 链式操作, 嵌套校验
+- [Struct校验-Assoc关联](https://goframe.org/docs/core/gvalid-parameter-type-struct-assoc.md)（更新：2026-01-27，约 236 tokens）
+  - 摘要：在GoFrame框架中，为了避免结构体默认值带来的问题，引入了Assoc方法，可以严格按照给定参数进行结构体校验。此方法特别适用于需要处理客户端请求参数的场景，确保校验规则不受默认值影响。
+  - 核心章节：使用示例
+  - 关键词：GoFrame, GoFrame框架, gvalid, Struct校验, Assoc方法, 参数校验, 结构体校验, goframe v2.0
+
+### 数据库ORM / ORM链式操作
+
+- [ORM链式操作-模型创建](https://goframe.org/docs/core/gdb-chaining-model.md)（更新：2026-01-27，约 1,266 tokens）
+  - 摘要：使用GoFrame框架中的ORM工具进行链式操作，重点讲解了模型创建、Model对象的使用以及实现链式安全的几种方式。通过使用Model、Raw方法，在默认和切换的数据库配置上创建模型对象，并探讨链式安全的实现，包括默认非链式安全、Clone方法克隆、Safe方法设置链式安全等操作技巧。
+  - 核心章节：模型创建 | 链式安全
+  - 关键词：GoFrame, GoFrame框架, 链式操作, 模型创建, Model对象, g.Model, Raw方法, 链式安全
+- [ORM链式操作-写入保存](https://goframe.org/docs/core/gdb-chaining-insert-save.md)（更新：2026-01-27，约 1,584 tokens）
+  - 摘要：GoFrame框架中ORM链式操作的写入保存方法，包括Insert、Replace、Save等方法的使用。这些方法支持自动单条或批量的数据写入，适用于多种数据库环境，并提供详细示例帮助理解如何结合使用Data方法进行数据操作。
+  - 核心章节：常用方法 | 使用示例 | RawSQL 语句嵌入
+  - 关键词：ORM链式操作, 数据写入, GoFrame, Insert, Replace, Save, 数据库, 批量操作
+- [ORM链式操作(🔥重点🔥)](https://goframe.org/docs/core/gdb-chaining.md)（更新：2026-01-27，约 1,727 tokens）
+  - 摘要：GoFrame框架中gdb的链式操作方式，这是一种灵活且官方推荐的数据库操作方式。通过db.Model或tx.Model方法，可以基于数据表返回链式操作对象*Model，支持多种数据库操作，如Replace、Save、InsertGetId等，并详细说明了每种数据库的支持情况。
+  - 核心章节：基本介绍 | 部分不支持的操作 | 相关文档
+  - 关键词：GoFrame框架, ORM链式操作, gdb, 数据库操作, Model方法, 事务处理, 接口文档, 数据库对象
+- [ORM链式操作-更新删除](https://goframe.org/docs/core/gdb-chaining-update-delete.md)（更新：2026-01-27，约 1,115 tokens）
+  - 摘要：在GoFrame框架中进行ORM链式操作的数据更新和删除。详细阐述了使用Update和Delete方法时需要结合Where条件的重要性。此外，还探讨了通过Counter参数实现字段数值增减的特性，以及使用Increment和Decrement方法对字段进行自增自减的操作。同时，还讲解了嵌入原生SQL语句的技巧和实现软删除的方式，以确保数据处理的灵活性和安全…
+  - 核心章节：Update 更新方法 | Counter 更新特性 | Increment/Decrement 自增/减 | RawSQL 语句嵌入 | Delete 删除方法 | 软删除特性
+  - 关键词：GoFrame, GoFrame框架, ORM链式操作, 数据更新, 数据删除, Counter特性, 自增操作, 自减操作
+- [ORM链式操作-对象输入](https://goframe.org/docs/core/gdb-chaining-object-parameter.md)（更新：2026-01-27，约 315 tokens）
+  - 摘要：该文档介绍了如何在GoFrame框架中使用链式操作的对象输入功能，支持不同类型的数据参数，使得gdb具有极高的灵活性。详细说明了使用struct对象进行参数输入时的映射关系以及标签的优先级，以实现数据库ORM的有效转换。
+  - 关键词：GoFrame, GoFrame框架, ORM链式操作, 对象输入, gdb, struct映射, 数据库ORM, 映射关系
+- [ORM链式操作-字段过滤](https://goframe.org/docs/core/gdb-chaining-fields-filtering.md)（更新：2026-01-27，约 1,870 tokens）
+  - 摘要：在使用GoFrame框架进行数据库操作时如何进行字段过滤。详细描述了Fields和FieldsEx方法的用途与示例，并深入探讨了OmitEmpty及OmitNil特性如何帮助在数据库写入过程中过滤空值数据。此外，还探讨了在数据查询过程中空值对条件参数的影响。
+  - 核心章节：Fields/FieldsEx 字段过滤 | OmitEmpty 空值过滤 | OmitNil 空值过滤 | Filter 字段过滤(已内置)
+  - 关键词：GoFrame, GoFrame框架, ORM, 字段过滤, Fields, FieldsEx, OmitEmpty, OmitNil
+- [ORM链式操作-字段获取](https://goframe.org/docs/core/gdb-chaining-fields-retrieving.md)（更新：2026-01-27，约 233 tokens）
+  - 摘要：使用GoFrame框架中的ORM链式操作来获取数据库表字段的技巧，包括使用GetFieldsStr和GetFieldsExStr方法获取指定表的字段及排除字段的用法，支持字段前缀自定义，提升开发效率和代码可读性。
+  - 核心章节：GetFieldsStr/GetFieldsExStr 字段获取
+  - 关键词：ORM, 链式操作, 字段获取, GetFieldsStr, GetFieldsExStr, GoFrame, GoFrame框架, 数据库字段
+- [ORM链式操作-事务处理](https://goframe.org/docs/core/gdb-chaining-transaction.md)（更新：2026-01-27，约 648 tokens）
+  - 摘要：在GoFrame框架中使用事务处理对于ORM链式操作的方法。通过Transaction和TX接口，可以实现对数据库的事务性操作，确保数据的一致性和可靠性。详细讲解了使用TX接口创建Model对象的方法及其事务处理中Commit和Rollback的机制。
+  - 核心章节：示例1，通过 Transaction | 示例2，通过 TX 链式操作
+  - 关键词：GoFrame, 事务处理, ORM链式操作, GoFrame框架, Transaction, TX接口, 数据库对象, 事务对象
+- [ORM链式操作-主从切换](https://goframe.org/docs/core/gdb-chaining-master-slave.md)（更新：2026-01-27，约 448 tokens）
+  - 摘要：在GoFrame框架中使用gdb实现应用层的主从配置和读写分离。通过简单的配置，gdb可以自动进行主从切换，大幅度提高数据库的运行效率和可用性。本文还提供了一些使用Master和Slave方法自定义节点操作的示例，帮助开发者更好地应对主从同步延迟带来的问题，确保数据的即时性和准确性。
+  - 关键词：GoFrame, GoFrame框架, gdb, 主从切换, 读写分离, 数据库配置, ORM链式操作, SQL请求
+- [ORM链式操作-查询缓存](https://goframe.org/docs/core/gdb-chaining-query-cache.md)（更新：2026-01-27，约 2,012 tokens）
+  - 摘要：使用GoFrame框架中的ORM进行查询缓存操作。它支持对查询结果进行缓存优化，适用于多读少写场景。文中详细介绍了缓存管理和适配，特别是如何通过Redis实现分布式缓存。还提供了示例代码展示数据表结构及其缓存效果，演示了查询缓存的实现与缓存清理功能。
+  - 核心章节：查询缓存 | 缓存管理 | 分页查询缓存 | 使用示例
+  - 关键词：GoFrame, ORM, 查询缓存, 链式操作, 缓存管理, Redis, 数据库, 缓存清理
+- [ORM链式操作-数据库切换](https://goframe.org/docs/core/gdb-chaining-schema.md)（更新：2026-01-27，约 425 tokens）
+  - 摘要：在使用GoFrame框架进行ORM链式操作时切换数据库。我们通过不同的配置分组、运行时更改单例对象的数据库配置、使用Schema方法进行链式操作，以及通过表名中带数据库名称来实现多种数据库切换方案。这些方法为开发者提供了灵活的数据库操作方式。
+  - 关键词：GoFrame, GoFrame框架, ORM, 链式操作, 数据库切换, DB对象, Model对象, 配置分组
+- [ORM链式操作-Hook特性](https://goframe.org/docs/core/gdb-chaining-hook.md)（更新：2026-01-27，约 374 tokens）
+  - 摘要：在GoFrame框架中使用Hook特性，为Model对象绑定CRUD钩子，从而实现对数据库操作的增强和优化。文中详细介绍了相关定义、Hook注册方法以及使用示例，通过挂钩函数对查询操作进行了演示。
+  - 核心章节：相关定义 | 使用示例
+  - 关键词：GoFrame框架, ORM链式操作, Hook特性, CRUD钩子, 模型, 数据库查询, gdb, Go语言
+- [ORM链式操作-Handler特性](https://goframe.org/docs/core/gdb-chaining-handler.md)（更新：2026-01-27，约 402 tokens）
+  - 摘要：在GoFrame框架中使用ORM链式操作实现Handler特性，通过示例展示了如何复用常见的查询逻辑和分页操作，从而简化代码，提高开发效率。Handler特性允许开发者定义通用逻辑并应用于数据库模型，实现更为简洁和可维护的代码结构。
+  - 核心章节：示例1，查询 | 示例2，分页
+  - 关键词：GoFrame, GoFrame框架, ORM链式操作, Handler特性, 查询示例, 分页示例, 代码复用, 数据库操作
+- [ORM链式操作-悲观锁 & 乐观锁](https://goframe.org/docs/core/gdb-chaining-locks.md)（更新：2026-01-27，约 765 tokens）
+  - 摘要：在GoFrame框架中如何通过链式操作实现悲观锁和乐观锁。悲观锁用于在每次数据访问时上锁以避免冲突，常用于高并发场景；而乐观锁则通过版本号机制检查数据更新，适用于多读少写的场合。详细分析了适用场景、实现方法及锁机制的优缺点，帮助开发者优化数据库性能。
+  - 核心章节：悲观锁使用 | 乐观锁使用 | 锁机制总结
+  - 关键词：悲观锁, 乐观锁, GoFrame, GoFrame框架, 链式操作, SQL, 共享锁, FOR UPDATE
+
+### 命令管理
+
+- [命令管理-基本概念](https://goframe.org/docs/core/gcmd-intro.md)（更新：2026-01-27，约 503 tokens）
+  - 摘要：GoFrame框架中的命令行参数和选项的基本概念，讨论了参数与选项的定义、区别及其在命令行中的表现方式。详细解释了选项与参数的解析规则，包括使用等号连接选项与数据的情况。并提供了gcmd组件在GoFrame中的实现细节和使用示例，以帮助用户更好地管理命令行输入。
+  - 核心章节：基本概念 | 选项位置与 = 号 | 默认解析规则
+  - 关键词：GoFrame, GoFrame框架, 命令行参数, 选项管理, 参数和选项, 命令行解析, gcmd组件, 命令行优化
+- [命令管理-基础方法](https://goframe.org/docs/core/gcmd-funcs.md)（更新：2026-01-27，约 827 tokens）
+  - 摘要：GoFrame框架中的gcmd组件基本功能，包括如何获取命令行参数和选项及其常用方法。通过示例讲解如何使用Init方法自定义命令行数据，以及如何利用GetArg和GetOpt方法分别获取命令行参数和选项，详细展示了参数获取和选项获取的实现，帮助开发者快速掌握GoFrame中的命令管理功能。
+  - 核心章节：常用方法 | Init 自定义命令行 | GetArg* 参数获取 | GetOpt* 选项获取 | GetOptWithEnv 特性
+  - 关键词：GoFrame, GoFrame框架, 命令管理, gcmd组件, 基础方法, 命令行参数, 命令行选项, 参数获取
+- [命令管理-Parser解析](https://goframe.org/docs/core/gcmd-parser.md)（更新：2026-01-27，约 637 tokens）
+  - 摘要：GoFrame框架的命令行解析功能，重点讲解了gcmd组件的Parser解析方法。通过自定义选项名称和数值解析，能够高效管理和解析命令行选项。包括代码示例和详细的接口文档，帮助开发者理解和应用于实际项目中。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 命令行解析, gcmd, Parser解析, Go开发, 代码示例, 选项管理
+- [命令管理](https://goframe.org/docs/core/gcmd.md)（更新：2026-01-27，约 999 tokens）
+  - 摘要：GoFrame框架中的命令行管理组件gcmd。gcmd提供了强大的命令行管理功能，包括灵活的参数管理、自定义解析、多层级命令管理、自动类型转换、参数校验、读取配置组件参数、链路跟踪和自动生成命令行帮助信息等特性。
+  - 核心章节：基本介绍 | 组件特性 | 与 Cobra 比较 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, gcmd, 命令行管理, 命令行参数, 命令行解析, Cobra, 参数校验
+- [命令管理-命令行对象](https://goframe.org/docs/core/gcmd-command.md)（更新：2026-01-27，约 1,393 tokens）
+  - 摘要：使用GoFrame框架中的gcmd库管理命令行对象和命令，涵盖了Command对象的定义、回调方法的使用以及命令的层级管理。同时，提供了在GoFrame框架下启动HTTP和gRPC服务的命令行实现示例，展示了如何为命令增加子命令，并自动生成帮助信息。
+  - 核心章节：基本介绍 | 回调方法 | Func 回调 | 帮助信息生成 | 层级命令管理
+  - 关键词：GoFrame, 命令行管理, gcmd, Command对象, 回调方法, Parser解析, 启动命令, 层级命令
+- [命令管理-结构化参数](https://goframe.org/docs/core/gcmd-struct.md)（更新：2026-01-27，约 2,128 tokens）
+  - 摘要：通过GoFrame框架实现命令行管理的结构化参数处理。通过对象化管理父级及子级命令，定义规范化的输入参数对象，实现命令行的自动数据转换及校验功能。通过GoFrame的框架开发工具，用户可以轻松管理多个命令行项目，支持从配置中读取数据，提升项目的开发效率和稳定性。
+  - 核心章节：命令行管理痛点 | 对象化管理命令 | 结构化管理入参 | 完整使用案例 | 预定义的标签 | 高级特性
+  - 关键词：GoFrame, GoFrame框架, 命令行管理, 结构化参数, 自动数据转换, 参数校验, 命令行工具, 数据类型转换
+- [命令管理-终端交互](https://goframe.org/docs/core/gcmd-scan.md)（更新：2026-01-27，约 222 tokens）
+  - 摘要：GoFrame框架中的gcmd组件，用于在终端环境中实现与用户的交互。主要提供了Scan和Scanf两个核心方法，通过这些方法可以便捷地从终端读取用户输入，并在命令行界面中进行交互展示。这些实用功能适用于需要与用户数据输入交互的命令行程序开发。
+  - 核心章节：基本介绍 | Scan 使用 | Scanf 使用
+  - 关键词：GoFrame, GoFrame框架, 命令管理, 终端交互, gcmd组件, 用户输入, Scan方法, Scanf方法
+- [命令管理-链路跟踪](https://goframe.org/docs/core/gcmd-tracing.md)（更新：2026-01-27，约 337 tokens）
+  - 摘要：使用GoFrame框架的命令管理组件进行链路跟踪。通过OpenTelemetry规范，使用GoFrame可以实现跨进程的链路跟踪，特别适用于临时运行的进程。示例中展示了如何通过主进程调用子进程，并自动传递链路信息。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 命令管理, 链路跟踪, OpenTelemetry, 主进程, 子进程, gcmd
+
+### 配置管理
+
+- [配置管理-常用方法](https://goframe.org/docs/core/gcfg-funcs.md)（更新：2026-01-27，约 1,682 tokens）
+  - 摘要：GoFrame框架中的配置管理常用方法，包括如何从环境变量及命令行获取配置数据，Data方法用于获取和组装配置数据，以及配置适配器的使用。通过示例代码，帮助开发者更好地掌握配置管理相关的技术要点。
+  - 核心章节：GetWithEnv | GetWithCmd | MustGetWithCmd | MustGetWithEnv | Data | MustData 等
+  - 关键词：GoFrame, 配置管理, GetWithEnv, GetWithCmd, MustGetWithCmd, Data方法, Golang配置, 环境变量获取
+- [配置管理-配置对象](https://goframe.org/docs/core/gcfg-cfg.md)（更新：2026-01-27，约 615 tokens）
+  - 摘要：使用GoFrame框架进行配置管理，使用单例模式获取配置对象。通过g.Cfg()和gcfg.Instance方法，可以方便地读取全局配置，如数据库连接信息和模板引擎目录配置。支持通过文件后缀名自动检索和缓存配置文件，提升开发效率。
+  - 核心章节：使用 g.Cfg | 使用 gcfg.Instance | 自动检索特性
+  - 关键词：GoFrame, 配置管理, 全局配置, 单例模式, g.Cfg, gcfg.Instance, MySQL数据库, 配置读取
+- [配置管理-文件配置](https://goframe.org/docs/core/gcfg-file.md)（更新：2026-01-27，约 1,650 tokens）
+  - 摘要：GoFrame框架中的gcfg组件，该组件支持多种配置文件格式如JSON、XML、YAML等，并提供灵活的目录配置和层级访问功能。它采用接口化设计，允许通过设置环境变量和命令行参数来动态修改配置项。独特的缓存机制和自动检测更新功能确保配置的高效性和实时性，是进行配置管理的理想选择。
+  - 核心章节：配置文件 | 配置目录 | 内容配置 | 层级访问 | 注意事项 | 检测更新
+  - 关键词：GoFrame, GoFrame框架, gcfg, 配置管理, 文件配置, 自动检测更新, 目录配置, 多格式支持
+- [配置管理](https://goframe.org/docs/core/gcfg.md)（更新：2026-01-27，约 868 tokens）
+  - 摘要：GoFrame框架的配置管理组件gcfg，该组件支持并发安全操作，提供文件系统接口实现，支持多种配置文件格式如yaml、toml、json等，并允许在配置项缺失时读取环境变量或命令行参数，具有自动检测配置文件热更新、单例管理等特性。
+  - 核心章节：基本介绍 | 组件特性 | 注意事项 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, gcfg, 配置管理, 文件系统接口, 配置文件格式, 环境变量, 命令行参数
+- [配置管理-YAML格式](https://goframe.org/docs/core/gcfg-yaml.md)（更新：2026-01-27，约 1,352 tokens）
+  - 摘要：在GoFrame框架中使用YAML格式进行配置管理。YAML是一种便于人类读写的数据串行化格式，支持对象、数组和纯量等数据结构。文章还提供了YAML与JavaScript之间的转换示例，帮助读者更好地理解YAML格式的应用和实现。
+  - 核心章节：一、简介 | 二、对象 | 三、数组 | 四、复合结构 | 五、纯量 | 六、字符串 等
+  - 关键词：配置管理, YAML格式, GoFrame, 数据串行化, 映射, 数组, 纯量, 对象
+- [配置管理-TOML格式](https://goframe.org/docs/core/gcfg-toml.md)（更新：2026-01-27，约 1,555 tokens）
+  - 摘要：TOML格式在GoFrame框架中的使用，包括其与其他文件格式的比较、基础语法、数值与BOOL值处理、日期时间、数组、表格、表格数组等内容，帮助用户更好地理解和应用TOML配置管理。
+  - 核心章节：基本介绍 | 与其他格式比较 | 基础语法 | 注释 | 字符串 | 数值与BOOL值 等
+  - 关键词：GoFrame, TOML配置, 配置管理, TOML语法, 键值对, 表格数组, 数据序列化, YAML比较
+- [配置管理-配置监听回调](https://goframe.org/docs/core/gcfg-watcher.md)（更新：2026-01-27，约 1,113 tokens）
+  - 摘要：WatcherAdapter 是 gcfg 包中的一个接口，用于实现配置文件变化监听功能。当配置文件被修改、创建、删除或权限发生变化时，注册的观察者会收到通知。
+  - 核心章节：基本介绍 | 接口定义 | 使用方法 | 观察者上下文信息 | 实际应用场景
+  - 关键词：GoFrame, GoFrame框架, 配置管理, 接口化设计, 高扩展性, 配置监听, 自定义回调, Watcher
+
+### 配置管理 / 配置管理-接口化设计
+
+- [配置管理-AdapterFile](https://goframe.org/docs/core/gcfg-interface-adapter-file.md)（更新：2026-01-27，约 442 tokens）
+  - 摘要：GoFrame框架中配置管理的实现，主要通过AdapterFile进行基于文件的配置加载和读取。用户可以通过g.Cfg单例对象便捷地使用配置管理，亦可通过gcfg.NewWithAdapter方法创建配置管理对象。示例代码展示了如何在Go语言中实现和运行这些配置操作。
+  - 核心章节：AdapterFile | 通过 g.Cfg 单例对象使用 | 通过 gcfg.NewWithAdapter 使用
+  - 关键词：GoFrame, GoFrame框架, 配置管理, AdapterFile, g.Cfg对象, 基于文件的配置, gcfg.NewWithAdapter, 配置组件
+- [配置管理-AdapterContent](https://goframe.org/docs/core/gcfg-interface-adapter-content.md)（更新：2026-01-27，约 255 tokens）
+  - 摘要：使用GoFrame框架中的AdapterContent接口来管理配置。用户可以通过给定具体的配置内容生成相应的Adapter接口对象，支持多种格式。通过示例代码展示了如何使用g.Cfg单例对象进行基于文件的配置管理。
+  - 核心章节：AdapterContent | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 配置管理, AdapterContent, 配置内容, 配置格式, g.Cfg单例, gcfg
+- [配置管理-接口化设计](https://goframe.org/docs/core/gcfg-interface.md)（更新：2026-01-27，约 583 tokens）
+  - 摘要：GoFrame框架中gcfg组件的接口化设计及其高扩展性。通过接口化设计，用户可以自定义配置获取方式，包括使用etcd、zookeeper、consul、kubernetes configmap和apollo等，满足多样化的配置管理需求。详细的接口定义和实现设置指导为您提供配置功能的灵活性。
+  - 核心章节：接口定义 | 设置接口实现 | 获取接口实现 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 配置管理, 接口化设计, 高扩展性, 配置获取方式, etcd, zookeeper
+
+### 数据库ORM / ORM链式操作 / ORM链式操作-数据查询
+
+- [ORM查询-Where条件](https://goframe.org/docs/core/gdb-chaining-query-where.md)（更新：2026-01-27，约 2,738 tokens）
+  - 摘要：GoFrame框架中ORM组件提供的多种条件查询方法，详细阐述了Where、WhereOr、Wheref等方法的使用方式，及它们如何进行条件组合作用。通过示例展示了如何利用这些方法进行复杂数据库查询，并探讨了使用主键查询的优势。
+  - 核心章节：Where/WhereOr 查询条件 | Wheref 格式化条件字符串 | WherePri 支持主键的查询条件 | WhereBuilder 复杂条件组合 | WhereExists/WhereNotExists 子查询条件 | 注意事项：空数组条件引发的 0=1 条件
+  - 关键词：GoFrame, ORM, 查询, Where条件, 条件查询, 数据库, 条件方法, Go语言
+- [ORM查询-常用查询方法](https://goframe.org/docs/core/gdb-chaining-query-all-one-array-value-count.md)（更新：2026-01-27，约 353 tokens）
+  - 摘要：使用GoFrame框架中的五个常用数据查询方法：All、One、Array、Value和Count。这些方法允许您轻松地从数据库中获取多条或单条记录，并支持条件参数的直接输入。通过示例代码，您将学习如何在GoFrame中有效地进行数据库操作。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, ORM, 数据查询, All方法, One方法, Array方法, Value方法
+- [ORM查询-AllAndCount](https://goframe.org/docs/core/gdb-chaining-query-all-and-count.md)（更新：2026-01-27，约 556 tokens）
+  - 摘要：该文档介绍了GoFrame框架中从v2.5.0版本开始提供的AllAndCount方法，该方法用于在分页查询场景中同时检索数据记录列表及总数量，简化查询逻辑。通过在查询时忽略Limit/Page操作，AllAndCount方法能够提供一种便捷的方式对数据进行检索和计数。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, ORM查询, AllAndCount, 分页查询, 数据查询, 总数量查询, v2.5.0
+- [ORM查询-Exist](https://goframe.org/docs/core/gdb-chaining-query-exist.md)（更新：2026-01-27，约 196 tokens）
+  - 摘要：使用GoFrame框架的Exist方法能够有效判断满足特定条件的数据是否存在而无需获取完整数据结果。配合MySQL表结构，通过SELECT 1方式提升查询效率，降低不必要的数据传输。本文包含方法定义、MySQL表结构示例及实际使用情境，帮助开发者更好地优化模型查询环节。
+  - 核心章节：示例SQL | 使用示例
+  - 关键词：GoFrame, GoFrame框架, ORM查询, Exist方法, 数据检索, MySQL表结构, 模型查询, Where条件
+- [ORM查询-Scan](https://goframe.org/docs/core/gdb-chaining-query-scan.md)（更新：2026-01-27，约 320 tokens）
+  - 摘要：在GoFrame框架中使用Scan方法进行ORM查询的技巧，主要包括如何将查询结果转换为struct对象和struct数组。通过示例代码说明了Scan方法的用法，如单条记录转换为struct对象、多条记录转换为struct数组等，帮助用户有效地处理数据库查询结果。
+  - 核心章节：struct 对象 | struct 数组
+  - 关键词：GoFrame, GoFrame框架, ORM查询, Scan方法, 结构体转换, struct数组, gdb, 查询结果
+- [ORM查询-ScanAndCount](https://goframe.org/docs/core/gdb-chaining-query-scan-and-count.md)（更新：2026-01-27，约 744 tokens）
+  - 摘要：在使用GoFrame框架进行ORM查询时简化分页查询场景。通过ScanAndCount方法，可以在一次操作中完成数据查询和总数量查询，有效减少代码冗余，提高开发效率。适用于需要同时获取数据和其总数量的情况，如分页查询。
+  - 核心章节：基本介绍 | 使用示例 | 注意事项 | 配合 PageCache 使用
+  - 关键词：GoFrame, GoFrame框架, ORM查询, ScanAndCount, 分页查询, Limit, Page, 数据查询
+- [ORM查询-Join查询](https://goframe.org/docs/core/gdb-chaining-query-join.md)（更新：2026-01-27，约 1,202 tokens）
+  - 摘要：在GoFrame框架中如何使用ORM进行LeftJoin、RightJoin和InnerJoin查询，包括使用不同的关联查询方法及其应用场景。文中强调在大数据量和高并发环境中谨慎使用Join操作，推荐使用代码实现数据聚合。此外，还提供了通过自定义数据表别名和字段操作符进行join查询的示例，并结合dao展示具体的使用方法。
+  - 核心章节：*Join系列方法 | 自定义数据表别名 | *JoinOnFields系列方法 | 结合 dao 使用示例
+  - 关键词：ORM查询, LeftJoin, RightJoin, InnerJoin, GoFrame, 关联查询, 数据表别名, 字段操作符
+- [ORM查询-分组排序过滤](https://goframe.org/docs/core/gdb-chaining-query-group-order-having.md)（更新：2026-01-27，约 351 tokens）
+  - 摘要：使用GoFrame框架的ORM进行查询操作，包括分组、排序和条件过滤。通过Group方法实现数据分组，通过Order方法进行排序，以及通过Having方法对查询结果进行条件过滤，提供了详细的代码示例和方法说明，帮助用户更好地掌握数据库操作技能。
+  - 核心章节：Group/Order 分组与排序 | Having 条件过滤
+  - 关键词：GoFrame, GoFrame框架, ORM, Group, Order, Having, 排序, 分组查询
+- [ORM查询-Union/UnionAll](https://goframe.org/docs/core/gdb-chaining-query-union.md)（更新：2026-01-27，约 611 tokens）
+  - 摘要：使用GoFrame框架中的ORM组件进行Union和UnionAll查询操作。使用Union操作符可以删除重复数据，而UnionAll操作符则保留所有数据。通过链式操作或者方法操作可以轻松实现这两种查询方式。文章还介绍了如何在MySQL中进行组合查询，并提供了详细的代码示例。
+  - 核心章节：方法定义 | Union | UnionAll
+  - 关键词：GoFrame, GoFrame框架, ORM, Union, UnionAll, 链式操作, 方法操作, 查询优化
+- [ORM查询-子查询特性](https://goframe.org/docs/core/gdb-chaining-query-sub-query.md)（更新：2026-01-27，约 313 tokens）
+  - 摘要：GoFrame框架中ORM组件支持的三种子查询特性：Where子查询、Having子查询及From子查询。通过示例讲解如何在Where、Having条件以及使用Model方法创建模型时利用子查询提升数据库查询效率。
+  - 核心章节：Where 子查询 | Having 子查询 | From 子查询
+  - 关键词：ORM, 子查询, Where 子查询, Having 子查询, From 子查询, GoFrame, GoFrame框架, 数据库查询
+- [ORM查询-常用操作示例](https://goframe.org/docs/core/gdb-chaining-query-example.md)（更新：2026-01-27，约 2,278 tokens）
+  - 摘要：使用GoFrame框架进行ORM查询的常用操作示例，包括IN、LIKE、MIN/MAX/AVG/SUM等操作，同时介绍了WhereIn、WhereNotIn、WhereBetween等链式查询方法的使用，通过案例帮助理解不同的查询策略和参数过滤方式。
+  - 核心章节：in 查询 | like 查询 | min/max/avg/sum | count 查询 | distinct 查询 | between 查询 等
+  - 关键词：GoFrame, ORM查询, 数据库操作, 链式查询, 常用条件, 统计方法, 字段唯一性, 查询示例
+
+### 数据库ORM / ORM事务处理
+
+- [ORM事务处理-常规操作](https://goframe.org/docs/core/gdb-transaction-basic.md)（更新：2026-01-27，约 474 tokens）
+  - 摘要：在GoFrame框架中进行ORM事务处理的基础操作，包括如何使用Begin、Commit和Rollback方法来开启、提交和回滚事务。同时特别提示事务操作后需要及时关闭事务以避免资源泄露，建议使用Transaction闭包方法实现安全事务操作。
+  - 核心章节：一、开启事务操作 | 二、事务回滚操作 | 三、事务提交操作 | 四、事务链式操作
+  - 关键词：事务操作, Begin, Commit, Rollback, GoFrame, 数据库操作, Transaction, 闭包方法
+- [ORM事务处理-闭包操作](https://goframe.org/docs/core/gdb-transaction-closure.md)（更新：2026-01-27，约 556 tokens）
+  - 摘要：在GoFrame框架中使用闭包操作进行ORM事务处理的优点，包括减少冗余代码、降低操作风险和简化嵌套事务，实现自动提交和回滚功能，并介绍了上下文参数在嵌套事务管理中的作用，确保事务处理的安全性和简便性。
+  - 核心章节：一、痛点描述 | 二、闭包操作
+  - 关键词：GoFrame, GoFrame框架, ORM事务处理, 闭包操作, 事务管理, 代码简化, 嵌套事务, 自动提交
+- [ORM事务处理-嵌套事务](https://goframe.org/docs/core/gdb-transaction-nested.md)（更新：2026-01-27，约 2,814 tokens）
+  - 摘要：使用GoFrame框架中的ORM功能来处理嵌套事务的问题。文章详细讲解了嵌套事务的基本原理、方法以及日志信息，同时给出了常规操作和闭包操作的示例，并指出可能出现的问题。最后提供了嵌套事务在工程中的参考示例，帮助开发者理解在实际项目中如何应用。
+  - 核心章节：一、示例SQL | 二、常规操作（不推荐） | 三、闭包操作(推荐) | 四、 SavePoint/RollbackTo | 五、嵌套事务在工程中的参考示例
+  - 关键词：GoFrame, GoFrame框架, ORM, 嵌套事务, 事务处理, 数据库, SQL, 事务保存点
+- [ORM事务处理](https://goframe.org/docs/core/gdb-transaction.md)（更新：2026-01-27，约 659 tokens）
+  - 摘要：使用GoFrame框架的ORM组件进行事务操作非常简便且安全，有两种方式：常规操作和闭包操作。常规操作通过Begin开启事务，返回一个事务接口gdb.TX，而闭包操作通过Transaction方法封装事务逻辑，并自动管理事务的关闭，支持嵌套事务，推荐使用闭包操作以确保事务安全。
+  - 核心章节：目录导航
+  - 关键词：GoFrame, GoFrame框架, ORM事务, 事务处理, 闭包操作, 事务安全, 嵌套事务, 数据库
+- [ORM事务处理-事务传播](https://goframe.org/docs/core/gdb-transaction-propagation.md)（更新：2026-01-27，约 4,231 tokens）
+  - 摘要：GoFrame ORM事务传播功能提供了灵活的事务管理机制，支持多种事务传播行为，满足复杂业务场景下的事务处理需求。
+  - 核心章节：基本介绍 | 使用优势 | 应用场景 | 使用示例 | 总结
+  - 关键词：GoFrame, ORM, 事务, 事务传播, 嵌套事务, 分布式事务
+- [ORM事务处理-隔离级别](https://goframe.org/docs/core/gdb-transaction-isolation-level.md)（更新：2026-01-27，约 2,008 tokens）
+  - 摘要：GoFrame ORM 事务隔离级别详解，包括基本概念、不同隔离级别的特点、优势与应用场景，以及在 GoFrame 中使用事务隔离级别的代码示例和实际应用案例。
+  - 核心章节：基本概念 | 隔离级别类型 | 优势与应用场景 | 在 GoFrame 中使用事务隔离级别 | 注意事项 | 实际应用示例 等
+  - 关键词：事务, 隔离级别, ORM, 数据库, 脏读, 不可重复读, 幻读, Read Uncommitted
+- [ORM事务处理-只读模式](https://goframe.org/docs/core/gdb-transaction-readonly.md)（更新：2026-01-27，约 2,165 tokens）
+  - 摘要：GoFrame ORM 事务只读模式详解，包括基本概念、优势、应用场景以及代码示例，帮助开发者提高数据库操作的安全性和性能。
+  - 核心章节：基本介绍 | 只读模式的优点 | 应用场景 | 基本使用 | MySQL中的只读事务 | 注意事项 等
+  - 关键词：事务, 只读模式, ReadOnly, ORM, 数据库, 事务安全, 数据一致性
+
+### 数据校验 / 数据校验-参数类型
+
+- [数据校验-单数据校验](https://goframe.org/docs/core/gvalid-parameter-type-basic.md)（更新：2026-01-27，约 639 tokens）
+  - 摘要：在GoFrame框架中如何进行单数据校验。它讨论了通过Data方法指定被校验数据，以及通过Rule方法指定校验规则的使用方法。实例演示了校验数据长度、数据类型和大小、以及正则表达式校验等不同的校验场景，包括如何应用多个自定义错误提示。
+  - 核心章节：校验数据长度，使用默认的错误提示 | 校验数据类型及大小，并且使用自定义的错误提示 | 使用自定义正则校验数据格式，使用默认错误提示
+  - 关键词：GoFrame, GoFrame框架, 数据校验, 单数据校验, 校验规则, 错误提示, 数据长度, 校验类型
+
+### 日志组件
+
+- [日志组件-配置管理](https://goframe.org/docs/core/glog-config.md)（更新：2026-01-27，约 1,183 tokens）
+  - 摘要：GoFrame框架中日志组件的配置管理功能，包括如何通过配置文件和配置方法管理Logger对象。日志组件支持多种配置格式，模块化设计使其能独立地进行日志输出配置。配置项涵盖日志路径、输出级别和终端显示等，日志级别支持多种模式，确保灵活记录各级别信息。
+  - 核心章节：配置文件（推荐） | 配置方法（高级） | 注意事项
+  - 关键词：GoFrame, 日志组件, 配置管理, 日志输出, 日志级别, 配置文件, Logger, 模块化
+- [日志组件-日志级别](https://goframe.org/docs/core/glog-level.md)（更新：2026-01-27，约 1,082 tokens）
+  - 摘要：在GoFrame框架中使用日志组件来管理和设定日志级别，包括SetLevel、SetLevelStr和SetLevelPrint方法的具体用法示例。我们还讨论了如何通过不同的日志级别名称来过滤和显示日志内容，实现灵活的日志管理。
+  - 核心章节：日志级别 | 级别名称
+  - 关键词：GoFrame, 日志组件, 日志级别, GoFrame框架, SetLevel, SetLevelStr, SetLevelPrint, 级别名称
+- [日志组件-文件目录](https://goframe.org/docs/core/glog-file-folder.md)（更新：2026-01-27，约 665 tokens）
+  - 摘要：使用GoFrame框架中的日志组件设置日志文件的名称和目录路径。通过SetFile方法，用户可以自定义日志文件的格式并支持gtime时间格式。通过SetPath方法，用户可以将日志内容写入指定目录，并利用gfpool优化文件写入效率。
+  - 核心章节：日志文件 | 日志目录
+  - 关键词：GoFrame, 日志组件, 文件目录, 日志文件, SetFile方法, gtime时间格式, 链式操作, SetPath方法
+- [日志组件-链式操作](https://goframe.org/docs/core/glog-chaining.md)（更新：2026-01-27，约 766 tokens）
+  - 摘要：GoFrame框架中的glog模块，支持链式操作的日志功能。包括设置日志输出路径、日志文件分类、日志级别、开启trace打印等功能。此外，提供如何设置文件回溯值，实现异步输出日志的示例代码和应用场景。全面优化日志使用体验。
+  - 核心章节：示例1, 基本使用 | 示例2, 打印调用行号 | 示例3, 文件回溯 Skip
+  - 关键词：GoFrame, GoFrame框架, 日志组件, 链式操作, glog, 日志输出, 日志级别, 文件回溯
+- [日志组件-颜色打印](https://goframe.org/docs/core/glog-color.md)（更新：2026-01-27，约 369 tokens）
+  - 摘要：在GoFrame框架中使用日志组件的颜色打印功能，以提高日志的可查看性。通过添加字体颜色来突出显示不同的日志等级，包括Debug、Info、Notice、Warning、Error等。此外，本文还提供了在配置文件以及代码中启用日志颜色打印的示例，并说明了默认情况下不同日志等级对应的颜色设置。
+  - 核心章节：颜色打印 | 效果示例 | 使用配置 | 默认颜色对应表
+  - 关键词：GoFrame, GoFrame框架, 日志组件, 颜色打印, 日志等级, 日志配置, 日志可查看性, 终端颜色输出
+- [日志组件](https://goframe.org/docs/core/glog.md)（更新：2026-01-27，约 2,126 tokens）
+  - 摘要：glog 是 GoFrame 框架的核心日志管理模块，提供高性能的日志管理功能。它支持文件输出、日志级别、日志分类以及丰富的调试、调用跟踪特性。通过 glog.New 创建自定义 Logger 对象或使用默认方法打印日志。glog 组件的显著特性包括简便功能、支持颜色打印、异步输出、链式操作和自定义日志处理。
+  - 核心章节：基本介绍 | 组件特性 | 单例对象 | glog.Print 和 g.Log().Print 区别 | 相关文档
+  - 关键词：glog, 日志管理, 高性能, GoFrame, 日志组件, 调试管理, 日志级别, 链式操作
+- [日志组件-Context](https://goframe.org/docs/core/glog-context.md)（更新：2026-01-27，约 511 tokens）
+  - 摘要：GoFrame框架中glog日志组件的使用，特别是如何通过Context上下文变量实现日志打印。文章详细讲解了自定义CtxKeys的配置和使用示例，并提供了链路跟踪支持的功能。此外，还涉及了日志Handler的实现，以帮助开发者更好地集成日志功能。
+  - 核心章节：自定义 CtxKeys | 传递给 Handler | 链路跟踪支持
+  - 关键词：GoFrame, GoFrame框架, glog, 日志组件, Context, CtxKeys, 日志输出, OpenTelemetry
+- [日志组件-Handler](https://goframe.org/docs/core/glog-handler.md)（更新：2026-01-27，约 2,421 tokens）
+  - 摘要：文章介绍了从v2.0版本开始，GoFrame框架的glog组件新增的可自定义日志处理的Handler特性。开发者可以通过Handler实现日志输出的自定义内容，例如将日志转为Json格式输出或者输出至第三方服务如Graylog。详细示例展示了如何在GoFrame框架中使用Handler进行日志处理。
+  - 核心章节：相关定义 | 使用示例 | 全局默认 Handler | 组件通用 Handler
+  - 关键词：GoFrame, 日志组件, Handler特性, 日志处理, 自定义输出, Json格式, Graylog服务, 日志收集
+- [日志组件-JSON格式](https://goframe.org/docs/core/glog-json.md)（更新：2026-01-27，约 299 tokens）
+  - 摘要：使用GoFrame框架中的glog组件以JSON格式输出日志，适合日志分析工具解析。您将学习如何通过map或struct参数实现JSON日志格式输出，以及结合gjson.MustEncode方法实现更复杂的JSON内容输出。
+  - 核心章节：使用 map/struct 参数 | 结合 gjson.MustEncode
+  - 关键词：日志组件, JSON格式, GoFrame, GoFrame框架, glog, 日志分析, 结构体日志, 日志输出
+- [日志组件-异步输出](https://goframe.org/docs/core/glog-async.md)（更新：2026-01-27，约 663 tokens）
+  - 摘要：使用GoFrame框架进行日志的异步输出，以提高日志打印的效率。您可以通过SetAsync或链式方法设置异步输出，异步输出能够减少资源占用，但需注意可能导致日志乱序的问题。
+  - 核心章节：SetAsync | Async 链式操作
+  - 关键词：GoFrame, 日志组件, 异步输出, glog, goroutine, SetAsync, SetFlags, 链式操作
+- [日志组件-堆栈打印](https://goframe.org/docs/core/glog-stack.md)（更新：2026-01-27，约 771 tokens）
+  - 摘要：GoFrame框架日志组件中堆栈打印的功能，该功能允许开发者自动打印日志调用方法的堆栈信息，并可以通过多种方法获取或打印堆栈信息。这些功能对于调试错误日志信息非常有用，特别是在处理复杂应用程序时。本文通过代码示例展示了如何使用这些功能，帮助开发者更好地理解和应用日志组件的堆栈打印特性。
+  - 核心章节：示例1，通过 Error 方法触发 | 示例2，通过 Stack 方法打印 | 示例3，打印 gerror.Error
+  - 关键词：GoFrame, GoFrame框架, 日志组件, 堆栈打印, glog, GetStack, PrintStack, gerror
+- [日志组件-调试信息](https://goframe.org/docs/core/glog-debug.md)（更新：2026-01-27，约 382 tokens）
+  - 摘要：在GoFrame框架中使用Debug/Debugf方法进行调试信息记录的方式，适用于开发和测试环境。通过代码示例演示如何使用SetDebug方法控制调试信息的输出，以及通过命令行参数和环境变量关闭调试日志的操作。
+  - 关键词：GoFrame, 日志组件, 调试信息, Debug方法, 测试环境, SetDebug, 示例代码, 日志输出
+- [日志组件-Writer接口](https://goframe.org/docs/core/glog-writer.md)（更新：2026-01-27，约 774 tokens）
+  - 摘要：在GoFrame框架中使用glog模块的Writer接口来自定义日志输出。通过实现自定义Writer对象，可以灵活地将日志输出到不同的目标如文件、标准输出和Graylog等。此外，还提供了示例代码说明如何实现日志HOOK功能，以便及时将严重错误通知到监控服务。
+  - 核心章节：自定义 Writer 接口 | 示例1，实现日志 HOOK | 示例2，整合 graylog
+  - 关键词：GoFrame, GoFrame框架, 日志组件, Writer接口, 日志自定义输出, 自定义Writer, glog模块, 日志HOOK
+- [日志组件-Flags特性](https://goframe.org/docs/core/glog-flags.md)（更新：2026-01-27，约 332 tokens）
+  - 摘要：GoFrame框架中日志组件的Flags特性，说明如何通过不同的常量组合来控制日志输出的额外特性，包括异步输出、调用行号信息打印以及多种时间格式的选择。这些特性能够帮助开发者实现更灵活的日志记录和调试。
+  - 关键词：GoFrame, GoFrame框架, glog, 日志组件, Flags特性, 日志异步输出, 调用行号信息, 时间格式
+- [日志组件-Rotate特性](https://goframe.org/docs/core/glog-rotate.md)（更新：2026-01-27，约 1,269 tokens）
+  - 摘要：GoFrame框架中glog组件的日志滚动切分特性，包括通过设置日志文件名称按照日期输出、通过设置RotateSize和RotateExpire进行日志滚动切分、支持日志文件压缩与备份、配置示例，以及注意事项等内容。提供详细的配置项说明和示例代码，帮助开发者更好地管理日志文件。
+  - 核心章节：功能开启 | 文件格式 | 配置示例 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, glog, 日志组件, 日志切分, 日志滚动, 日志压缩, 日志配置
+- [日志组件-常见问题](https://goframe.org/docs/core/glog-faq.md)（更新：2026-01-27，约 140 tokens）
+  - 摘要：在使用GoFrame框架进行日志记录时，打印error变量的堆栈信息，而不是打印日志方法调用时的堆栈。提供了具体的Go代码示例，帮助开发者更准确地进行错误日志的记录和调试。
+  - 核心章节：如果打印 error 变量，打印出 error 对应的堆栈而不是日志方法调用时的堆栈
+  - 关键词：GoFrame, GoFrame框架, 日志组件, 常见问题, error变量, 错误堆栈, 日志方法, 打印错误
+
+### 数据库ORM / ORM结果处理
+
+- [ORM结果处理-结果类型](https://goframe.org/docs/core/gdb-result-types.md)（更新：2026-01-27，约 1,266 tokens）
+  - 摘要：GoFrame框架中ORM结果处理的几种结果类型，包括Value、Record和Result的数据结构定义。通过示例详细讲解了如何将数据表记录转换为struct对象，以及Result/Record类型在特定字段检索场景下的应用。
+  - 核心章节：一、数据结构 | 二、 Record 数据记录 | 三、 Result 数据集合
+  - 关键词：GoFrame, 数据结构, ORM, 结果类型, Record, Result, gdb, 数据库
+- [ORM结果处理-为空判断](https://goframe.org/docs/core/gdb-result-empty-check.md)（更新：2026-01-27，约 925 tokens）
+  - 摘要：使用GoFrame框架进行ORM结果处理中的为空判断。包括处理数据集合、多条数据记录、数据字段值，以及Struct对象和Struct数组的结果处理方法。通过使用IsEmpty和IsNil等方法，可以轻松地判断查询结果是否为空。
+  - 核心章节：一、数据集合（多条） | 二、数据记录（单条） | 三、数据字段值 | 四、字段值数组 | 五、 Struct 对象（🔥注意🔥） | 六、 Struct 数组
+  - 关键词：GoFrame, GoFrame框架, ORM, 结果处理, 为空判断, 数据集合, 数据记录, 数据字段值
+- [ORM结果处理-空数组结构返回](https://goframe.org/docs/core/gdb-result-empty-array.md)（更新：2026-01-27，约 510 tokens）
+  - 摘要：在GoFrame框架中处理ORM查询结果，当未查询到数据时，通过初始化空数组避免返回null值，从而增强与前端的友好交互。这种改进可以在数据需要展示于网页时，确保返回格式的预测性与稳定性。
+  - 核心章节：痛点描述 | 改进方案
+  - 关键词：GoFrame, ORM, Go语言, 数据库操作, JSON编码, 前端开发, 数据处理, 后端开发
+
+### 数据库ORM / ORM链式操作 / ORM链式操作-模型关联
+
+- [模型关联-动态关联-ScanList](https://goframe.org/docs/core/gdb-chaining-relation-scan-list.md)（更新：2026-01-27，约 2,073 tokens）
+  - 摘要：GoFrame框架中如何处理模型关联的设计，通过简化标签内容和关联属性，降低心智负担。详细讲解了如何使用ScanList方法进行数据结构的动态关联，展示了用户、用户详情和用户学分之间的1:1和1:N关系，并提供了Go语言的示例代码进行数据查询和写入操作，包括事务处理和数据绑定的实现方式。
+  - 核心章节：数据结构 | 数据模型 | 数据写入 | 数据查询
+  - 关键词：GoFrame, 动态关联, ScanList, 数据写入, 数据查询, 数据模型, 事务处理, 绑定数据
+- [模型关联-静态关联-With特性](https://goframe.org/docs/core/gdb-chaining-relation-with.md)（更新：2026-01-27，约 4,594 tokens）
+  - 摘要：GoFrame框架中的With特性，通过示例展示了如何使用With特性实现模型关联、数据查询，介绍了数据结构定义、事务操作、数据写入与查询等方面的内容，帮助开发者更好地理解和使用GoFrame框架进行高效开发。
+  - 核心章节：一、设计背景 | 二、举个例子 | 三、详细说明 | 四、使用限制 | 五、递归关联 | 六、模型示例 等
+  - 关键词：GoFrame, With特性, ORM, 模型关联, 数据查询, 事务操作, 数据结构, Go语言
+
+### 错误处理
+
+- [错误处理-常用方法](https://goframe.org/docs/core/gerror-funcs.md)（更新：2026-01-27，约 605 tokens）
+  - 摘要：GoFrame框架中关于错误处理的常用方法，包括错误创建、错误包装以及错误码相关的函数，提供了创建和包装自定义错误信息的多种方式，以便开发者在使用GoFrame框架时能够有效管理错误和调试代码。
+  - 核心章节：New/Newf | Wrap/Wrapf | NewSkip/NewSkipf | WrapSkip/WrapSkipf
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 错误创建, New, Wrap, NewSkip, 错误码
+- [错误处理-堆栈特性](https://goframe.org/docs/core/gerror-stack.md)（更新：2026-01-27，约 1,465 tokens）
+  - 摘要：GoFrame框架中的错误处理堆栈特性，通过gerror模块实现对错误的堆栈追溯，增强错误信息的可读性和可维护性。文中详细讲解了如何利用Wrap方法叠加错误信息、检查错误堆栈的HasStack方法、获取堆栈信息的Stack方法以及访问不同层级错误信息的方法。
+  - 核心章节：错误堆栈 | HasStack 判断错误是否带堆栈 | Stack 获取堆栈信息 | Current 获取当前 error | Unwrap 获取下一层 error | Cause 获取根错误 error
+  - 关键词：GoFrame, 错误处理, 堆栈特性, gerror, Go语言, 错误追溯, 堆栈记录, Wrap方法
+- [错误处理-错误比较](https://goframe.org/docs/core/gerror-comparison.md)（更新：2026-01-27，约 1,266 tokens）
+  - 摘要：GoFrame框架中错误处理的比较方法，包括Equal和Is方法的使用。Equal方法用于判断两个错误对象是否相同，而Is方法用于判断给定错误是否在指定的错误链路中。并提供了接口定义和使用示例，帮助开发者更好地理解和应用这些方法。
+  - 核心章节：Equal 比较方法 | Is 判断错误链中是否包含目标错误 | As 将错误转换为特定类型
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 错误比较, Equal方法, Is方法, 错误对象, 接口定义
+- [错误处理-其他特性](https://goframe.org/docs/core/gerror-other.md)（更新：2026-01-27，约 2,403 tokens）
+  - 摘要：在GoFrame框架中进行错误处理的其他特性，涵盖了如何使用NewOption自定义错误对象创建、通过fmt格式化打印完整的堆栈信息，以及日志输出的强大支持。此外，从v2.6.0版本开始，错误组件在打印堆栈信息时提供了不同的打印模式以供选择，满足不同场景下的开发需求。
+  - 核心章节：NewWithOption 自定义的错误创建 | fmt 格式化 | 日志组件支持 | 堆栈打印模式
+  - 关键词：GoFrame, 错误处理, NewOption, fmt格式化, 日志输出, 堆栈打印, 错误组件, 代码调用链
+- [错误处理-最佳实践](https://goframe.org/docs/core/gerror-practice.md)（更新：2026-01-27，约 593 tokens）
+  - 摘要：在GoFrame框架中有效地处理错误，包括打印错误对象的堆栈信息和正确使用Wrap方式包裹错误对象，避免错误信息的重复。通过具体代码示例，展示应如何优化错误处理，提高GoFrame框架的应用程序稳定性。
+  - 核心章节：打印错误对象中的堆栈信息 | 使用Wrap方法时，避免重复的错误信息打印
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 最佳实践, 错误堆栈, Wrap方式, 错误对象, Golang
+- [错误处理](https://goframe.org/docs/core/gerror.md)（更新：2026-01-27，约 713 tokens）
+  - 摘要：GoFrame框架提供了强大的错误处理能力，通过gerror组件实现，所有组件在返回错误时带有堆栈信息，方便开发者快速定位问题。使用该框架能有效提升编程效率及程序稳定性。
+  - 核心章节：基本介绍 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 错误处理, gerror, 堆栈信息, 开发者, 接口文档, 统一错误处理
+- [错误处理-性能测试](https://goframe.org/docs/core/gerror-benchmark.md)（更新：2026-01-27，约 241 tokens）
+  - 摘要：涵盖了使用GoFrame框架进行错误处理的基准性能测试，提供了常用方法的性能对比结果。通过这些性能测试，开发者可以更好地理解和优化Go语言编程中的错误处理效率，从而提升整个应用程序的性能表现。数据来源于GitHub上GoFrame的开源项目，详细列举了不同错误处理方法在不同配置下的性能表现，供开发者参考。
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 性能测试, 基准测试, 性能优化, Go语言, 编程框架
+
+### 数据校验
+
+- [数据校验-校验规则](https://goframe.org/docs/core/gvalid-rules.md)（更新：2026-01-27，约 9,654 tokens）
+  - 摘要：GoFrame框架中的数据校验规则及其应用。GoFrame框架内置了多种常用的校验规则，支持开发者在处理数据时进行参数校验和结构体校验。文章详细讲解了不同情况下如何使用各种校验规则，包括必需参数、日期格式、数值范围、枚举值验证等，为开发者提供了灵活的校验机制。
+  - 核心章节：修饰规则 | 功能规则
+  - 关键词：GoFrame, 数据校验, 校验规则, GoFrame框架, 校验逻辑, 格, 参数校验, 内置规则
+- [数据校验-校验对象](https://goframe.org/docs/core/gvalid-validator.md)（更新：2026-01-27，约 934 tokens）
+  - 摘要：使用GoFrame框架中的数据校验组件进行数据校验，包括校验对象的配置管理和链式操作等内容。通过详细的示例展示了单数据校验、结构体和映射的数据校验方法，帮助开发者快速掌握数据校验的使用技巧。
+  - 核心章节：校验对象 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 数据校验, 校验对象, 验证器, 链式操作, 国际化, 自定义校验
+- [数据校验-校验结果](https://goframe.org/docs/core/gvalid-result-handling.md)（更新：2026-01-27，约 1,028 tokens）
+  - 摘要：利用GoFrame框架进行数据校验，描述了gvalid.Error接口的实现及使用方法。通过不同方法获取校验错误信息，包括顺序性和非顺序性校验的影响。同时，示例演示如何获取校验错误中的第一条错误信息，为开发者提供实用指引。
+  - 核心章节：基本介绍 | gerror.Current 支持
+  - 关键词：GoFrame框架, 数据校验, 校验结果, Error接口, gvalid.Error, GoFrame v2, 校验方法, 错误信息
+- [数据校验-可选校验](https://goframe.org/docs/core/gvalid-optional-rule.md)（更新：2026-01-27，约 646 tokens）
+  - 摘要：使用GoFrame框架进行数据校验，尤其是针对可选校验规则的使用。当校验规则中不包含required时，可选校验规则不会强制校验空字符串或nil值。文档提供了多个实际代码示例，展示了在Go语言中通过GoFrame框架实现可选数据校验的过程和注意事项，适合开发者在项目中应用。
+  - 核心章节：可选校验规则 | 示例1，空字符串 | 示例2，空指针属性 | 示例3，空整型属性 | 示例4，通过 map 传参
+  - 关键词：GoFrame, GoFrame框架, 数据校验, 可选校验, 校验规则, 示例, 校验组件, 参数校验
+- [数据校验-递归校验](https://goframe.org/docs/core/gvalid-recursive-validating.md)（更新：2026-01-27，约 807 tokens）
+  - 摘要：GoFrame框架中数据校验组件的递归校验特性。通过示例代码展示了如何对结构体、切片及映射类型的数据进行嵌套校验，实现对复杂数据结构的有效验证。特别说明了在递归校验中空对象的处理方法，以及带有默认值的空对象将被视为已传递并被校验。
+  - 核心章节：示例1，递归校验： struct | 示例2，递归校验： slice | 示例3，递归校验： map | 注意事项：空对象对递归校验的影响
+  - 关键词：数据校验, 递归校验, GoFrame, GoFrame框架, 嵌套校验, struct校验, map校验, slice校验
+- [数据校验](https://goframe.org/docs/core/gvalid.md)（更新：2026-01-27，约 1,177 tokens）
+  - 摘要：GoFrame框架中的gvalid组件，它是一个功能强大且灵活易扩展的数据和表单校验工具。gvalid组件提供了多种常用校验规则、支持多数据多规则校验、自定义错误信息、国际化处理等功能，使其成为Go语言中最强大的数据校验模块。
+  - 核心章节：基本介绍 | 组件特性 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 数据校验, 表单校验, gvalid, 校验规则, 自定义校验, 国际化
+- [数据校验-自定义错误](https://goframe.org/docs/core/gvalid-custom-validating-message.md)（更新：2026-01-27，约 534 tokens）
+  - 摘要：在使用GoFrame框架的数据校验组件时，自定义错误提示并支持i18n国际化功能。通过结合i18n组件，可以方便地设置不同语言的错误信息。文中详细说明了如何配置英文和中文的i18n文件，以及如何通过中间件进行错误提示语言的设置，帮助开发者更高效地进行国际化处理。
+  - 核心章节：配置示例 | 开发示例
+  - 关键词：数据校验, 自定义错误, GoFrame, GoFrame框架, i18n, 国际化, 验证消息, 中文错误提示
+- [数据校验-方法介绍](https://goframe.org/docs/core/gvalid-funcs.md)（更新：2026-01-27，约 2,329 tokens）
+  - 摘要：GoFrame框架中的数据校验功能，详细描述了包括New、Run、Clone、I18n、Bail、Ci等常用校验方法的使用。通过具体示例讲解如何使用这些方法进行有效的数据校验，并提供了定制化校验规则和错误提示的方法，帮助开发者更好地完成应用程序的数据校验工作。
+  - 核心章节：New | Run | Clone | I18n | Bail | Ci 等
+  - 关键词：GoFrame框架, Validator, 数据校验, 校验规则, 自定义校验, I18N国际化, 字段比较, 校验方法
+- [数据校验-常见问题](https://goframe.org/docs/core/gvalid-faq.md)（更新：2026-01-27，约 278 tokens）
+  - 摘要：在使用GoFrame框架进行数据校验时，Struct默认值对required规则的影响及其解决方案，包括使用指针类型绕过默认值影响、组合校验规则以及Assoc联合校验方法，以确保校验准确性。
+  - 核心章节：Struct 默认值对 required 规则的影响
+  - 关键词：GoFrame, GoFrame框架, 数据校验, Struct默认值, required规则, 指针类型, 组合校验规则, Assoc联合校验
+
+### 数据校验 / 数据校验-自定义规则
+
+- [自定义规则-规则注册](https://goframe.org/docs/core/gvalid-custom-rules-register.md)（更新：2026-01-27，约 1,707 tokens）
+  - 摘要：在GoFrame框架下如何进行自定义规则注册及数据校验。详细讲解了自定义规则的定义方法、参数说明以及全局和局部规则的注册方式。通过示例代码展示了订单ID存在校验和用户唯一性校验两种常见场景的实现，使开发者能够灵活应用自定义校验规则功能。
+  - 核心章节：相关数据结构 | 全局校验规则注册 | 局部校验规则注册
+  - 关键词：GoFrame, GoFrame框架, 自定义规则, 数据校验, 规则注册, 全局校验规则, 局部校验规则, i18n特性
+- [自定义规则-完整数据校验](https://goframe.org/docs/core/gvalid-custom-rules-handle-input-parameters.md)（更新：2026-01-27，约 457 tokens）
+  - 摘要：在GoFrame框架中使用自定义规则对结构体进行完整数据校验。通过给结构体添加元数据g.Meta，能够注册和使用自定义校验规则，例如UserCreateReq，实现对创建用户请求的校验。示例代码演示了如何实现和应用自定义校验方法，以确保数据的唯一性和有效性。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, 自定义规则, 完整数据校验, UserCreateReq, 校验组件, 结构体校验, GoFrame框架, gvalid
+- [数据校验-自定义规则](https://goframe.org/docs/core/gvalid-custom-rules.md)（更新：2026-01-27，约 279 tokens）
+  - 摘要：在GoFrame框架中使用gvalid进行数据校验的自定义规则。通过灵活配置，开发者可以定义业务需要的校验标准，提升代码的复用性和适应性，为各种业务场景提供更强的校验能力，有效满足复杂的数据校验需求。
+  - 核心章节：目录导航
+  - 关键词：GoFrame, GoFrame框架, gvalid, 自定义校验, 数据校验, 业务场景, 校验规则, 灵活性
+
+### 类型转换
+
+- [类型转换](https://goframe.org/docs/core/gconv.md)（更新：2026-01-27，约 969 tokens）
+  - 摘要：GoFrame框架中的gconv包，该包提供了高效的类型转换功能，支持从常用数据类型到指定类型的转换，并可将任意类型转换为struct对象。gconv广泛使用断言，有效提升程序性能，是开发者实现类型转换的理想选择。
+  - 核心章节：基本介绍 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 类型转换, gconv, 高效转换, 结构体转换, 数据类型, 编程效率
+- [类型转换-基本类型](https://goframe.org/docs/core/gconv-basic.md)（更新：2026-01-27，约 485 tokens）
+  - 摘要：使用GoFrame框架进行常用基本类型转换的方法。重点阐述了gconv包在整数、浮点数、布尔值、字符串等类型转换中的应用。提供了简单易懂的代码示例，展示了如何在实际开发中使用这些转换函数进行高效的类型转换操作。
+  - 核心章节：基本示例 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, 类型转换, 基本类型, gconv, Int转换, Uint转换, Float转换
+- [类型转换-Map转换](https://goframe.org/docs/core/gconv-map.md)（更新：2026-01-27，约 981 tokens）
+  - 摘要：使用GoFrame框架中的gconv.Map方法实现类型转换，包括将任意map或struct/*struct类型转换为map[string]interface{}类型。支持属性标签和自定义标签，并可通过MapDeep方法实现递归转换，解析出嵌套对象的详细结构，适合多层次数据处理。
+  - 核心章节：基本示例 | 属性标签 | 自定义标签 | 递归转换
+  - 关键词：GoFrame, 类型转换, Map转换, GoFrame框架, 属性标签, 递归转换, 自定义标签, MapDeep
+- [类型转换-Struct转换](https://goframe.org/docs/core/gconv-struct.md)（更新：2026-01-27，约 1,740 tokens）
+  - 摘要：使用GoFrame的gconv模块进行结构体转换，包括从各种数据类型到结构体的映射、自动创建对象、递归转换以及映射规则等实用功能，帮助开发者提升编码效率和项目维护能力。
+  - 核心章节：转换规则 | 匹配规则优先级说明(只针对于map到struct的转换) | 自动创建对象 | Struct 递归转换 | 示例1，基本使用 | 示例2，复杂属性类型
+  - 关键词：GoFrame, gconv, 结构体转换, 数据映射, struct转换, 自动创建对象, 递归转换, 映射规则
+- [类型转换-Structs转换](https://goframe.org/docs/core/gconv-structs.md)（更新：2026-01-27，约 302 tokens）
+  - 摘要：GoFrame框架中的类型转换方法，主要聚焦于使用Structs方法实现对struct数组的转换。Structs方法与Struct方法类似，并在其基础上扩展了对struct数组的支持。文中还提供了具体的代码示例，演示了如何在实际应用中使用这一功能。
+  - 核心章节：基本介绍 | 方法定义 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 类型转换, Struct, Structs, struct数组, 转换方法, gconv
+- [类型转换-Scan转换](https://goframe.org/docs/core/gconv-scan.md)（更新：2026-01-27，约 1,110 tokens）
+  - 摘要：了解如何使用GoFrame框架中强大的Scan方法实现任意参数到struct、struct数组、map、map数组的自动识别转换。本文介绍Scan方法的定义及其在Go语言中的应用，同时提供多个编程示例帮助快速理解和掌握此功能，为开发者提供高效便捷的类型转换解决方案。
+  - 核心章节：基础数据类型转换 | 自动识别转换 Struct | 自动识别转换 Struct 数组 | 自动识别转换Map | 自动识别转换 Map 数组
+  - 关键词：GoFrame, GoFrame框架, 类型转换, Scan方法, struct转换, map转换, Go语言, 自动识别
+- [类型转换-Converter](https://goframe.org/docs/core/gconv-converter.md)（更新：2026-01-27，约 1,434 tokens）
+  - 摘要：使用GoFrame框架的gconv.Converter接口实现严谨的类型转换，支持错误处理、自定义转换规则和类型注册。相比传统的gconv包方法，Converter提供更严格的类型检查和错误处理机制，适合对数据准确性要求高的场景。
+  - 核心章节：基本介绍 | 创建Converter对象 | 基本用法 | 与传统gconv包方法的区别
+  - 关键词：GoFrame, GoFrame框架, 类型转换, Converter, 转换对象, 严谨转换, 错误处理, 自定义转换
+- [类型转换-自定义类型转换](https://goframe.org/docs/core/gconv-register-converter-func.md)（更新：2026-01-27，约 2,375 tokens）
+  - 摘要：介绍GoFrame框架中gconv包的自定义类型转换功能，包括RegisterTypeConverterFunc和RegisterAnyConverterFunc两种注册机制的使用方法和示例。
+  - 核心章节：RegisterTypeConverterFunc | RegisterAnyConverterFunc | 两种转换函数的比较 | 最佳实践
+  - 关键词：gconv, type conversion, custom converter, RegisterTypeConverterFunc, RegisterAnyConverterFunc, GoFrame
+- [类型转换-UnmarshalValue](https://goframe.org/docs/core/gconv-unmarshal-value.md)（更新：2026-01-27，约 1,508 tokens）
+  - 摘要：使用GoFrame框架中的gconv模块实现类型转换，尤其是通过UnmarshalValue接口实现自定义转换。详细探讨了反射特性在复杂类型转换中的应用及其性能影响，并提供了多个代码示例，包括自定义结构体转换和TCP数据解包，帮助开发者优化转换效率。
+  - 核心章节：接口定义 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, gconv, UnmarshalValue, 类型转换, 自定义转换, 结构体转换, 接口定义
+- [类型转换-性能测试](https://goframe.org/docs/core/gconv-benchmark.md)（更新：2026-01-27，约 331 tokens）
+  - 摘要：通过性能基准测试对GoFrame框架中的基本类型转换使用进行了详细的介绍和分析。通过多个不同的数据类型转换性能测试，展示了其在不同条件下的效率表现，为开发者在使用GoFrame框架时提供优化参考和指导。
+  - 关键词：GoFrame, 类型转换, 性能测试, 基准测试, gconv, GoFrame框架, 基本类型转换, Go语言
+
+### 数据库ORM / ORM分库分表
+
+- [ORM分库分表](https://goframe.org/docs/core/gdb-sharding.md)（更新：2026-01-27，约 145 tokens）
+  - 摘要：GoFrame ORM分库分表功能提供了灵活高效的数据分片解决方案，支持自定义分库分表规则，轻松实现数据库水平扩展，解决大规模数据存储和高并发访问问题。
+  - 核心章节：文档列表 | 延伸阅读
+  - 关键词：分库分表, 水平分库, 水平分表, 分片, sharding, database sharding, table sharding
+- [ORM分库分表-分表特性](https://goframe.org/docs/core/gdb-sharding-table.md)（更新：2026-01-27，约 1,885 tokens）
+  - 摘要：GoFrame ORM分表特性提供了简单高效的表分片功能，支持自定义分表规则，轻松应对大数据量场景。
+  - 核心章节：基本介绍 | 分表的优点 | 应用场景 | 基本使用 | 完整示例 | 注意事项 等
+  - 关键词：分表, 水平分表, 表分片, sharding, table sharding
+- [ORM分库分表-分库特性](https://goframe.org/docs/core/gdb-sharding-schema.md)（更新：2026-01-27，约 2,197 tokens）
+  - 摘要：GoFrame ORM分库特性提供了灵活高效的库分片功能，支持自定义分库规则，轻松实现数据库水平扩展。
+  - 核心章节：基本介绍 | 分库的优点 | 应用场景 | 基本使用 | 完整示例 | 使用Hook实现动态分库 等
+  - 关键词：分库, 水平分库, 库分片, sharding, database sharding
+
+### 数据库ORM / ORM高级特性
+
+- [ORM高级特性-RawSQL](https://goframe.org/docs/core/gdb-senior-raw-sql.md)（更新：2026-01-27，约 530 tokens）
+  - 摘要：在GoFrame框架中使用ORM的RawSQL特性，通过使用gdb.Raw类型，可以在生成的SQL语句中嵌入自定义的SQL片段，实现更灵活的数据库操作。详细讲解了在Insert、Update和Select操作中使用RawSQL的方法及其示例，确保SQL语句的安全性和灵活性。
+  - 核心章节：在 Insert 中使用 RawSQL | 在 Update 中使用 RawSQL | 在 Select 中使用 RawSQL
+  - 关键词：GoFrame, ORM, RawSQL, SQL注入, gdb.Raw, 数据插入, 数据更新, 数据查询
+- [ORM高级特性-SQL捕获](https://goframe.org/docs/core/gdb-senior-catch-sql.md)（更新：2026-01-27，约 1,046 tokens）
+  - 摘要：GoFrame框架中ORM的高级特性，主要关注SQL捕获和转换功能。通过CatchSQL和ToSQL方法，能够在执行SQL语句前捕获或预估SQL操作，并配合上下文对象实现操作记录与调试。这些功能有助于开发者高效调试和测试数据库操作。
+  - 核心章节：CatchSQL | ToSQL
+  - 关键词：GoFrame, CatchSQL, ToSQL, SQL捕获, SQL转换, ORM特性, Go语言, 数据库操作
+- [ORM高级特性-调试模式](https://goframe.org/docs/core/gdb-senior-debugging.md)（更新：2026-01-27，约 342 tokens）
+  - 摘要：在GoFrame框架中使用ORM高级特性的调试模式。在开发阶段，通过Debug配置文件配置项或SetDebug配置方式，可以开启调试模式，使数据库SQL操作语句以DEBUG级别输出到终端或日志文件中，便于开发者进行问题排查和性能优化。
+  - 关键词：GoFrame, GoFrame框架, ORM, 调试模式, SQL, 日志, 数据库, 配置示例
+- [ORM高级特性-日志输出](https://goframe.org/docs/core/gdb-senior-logging.md)（更新：2026-01-27，约 697 tokens）
+  - 摘要：GoFrame框架中ORM组件的日志输出功能，重点讲解了如何通过SetLogger和GetLogger方法设置日志，以及如何在配置文件中启用日志输出功能。文中示例展示了SQL语句的调试过程，包括日志级别、执行耗时、SQL语句等详细信息，帮助用户更好地理解和调试应用程序中的数据库操作。
+  - 关键词：GoFrame, GoFrame框架, ORM日志, SQL调试, 日志配置, 事务ID, 数据库驱动, SQL语句
+- [ORM高级特性-字段映射](https://goframe.org/docs/core/gdb-senior-fields-mapping.md)（更新：2026-01-27，约 1,485 tokens）
+  - 摘要：通过GoFrame框架的ORM高级特性，可实现自动化字段映射和识别。使用Map或Struct类型参数时，可自动匹配数据表字段名称，大幅减少开发者在数据字段与业务属性间人工匹配的工作量。此外，通过设计接口并在内存中缓存字段信息，提升数据操作效率。本文还展示了如何通过实际示例实现用户和医生信息的高效查询。
+  - 核心章节：基本介绍 | 重要说明 | 使用示例
+  - 关键词：ORM高级特性, 字段映射, 数据表自动识别, GoFrame框架, 接口设计, 字段缓存管理, Protobuf接口, 用户信息查询
+- [ORM高级特性-空跑特性](https://goframe.org/docs/core/gdb-senior-dry-run.md)（更新：2026-01-27，约 174 tokens）
+  - 摘要：GoFrame框架中的ORM空跑特性，该特性通过DryRun配置项启用，可以在不开启实际写入、更新、删除操作的情况下调试SQL语句。本文提供了详细的配置示例以及如何利用命令行参数和环境变量全局修改该特性的使用方法，帮助开发者在开发过程中验证SQL执行的正确性。
+  - 关键词：GoFrame, GoFrame框架, ORM, 空跑特性, DryRun, SQL, 调试模式, 日志输出
+- [ORM高级特性-类型识别](https://goframe.org/docs/core/gdb-senior-type-recognization.md)（更新：2026-01-27，约 299 tokens）
+  - 摘要：在使用GoFrame框架进行ORM查询时的高级特性——类型识别。通过GoFrame框架，查询结果中的字段值会自动识别并映射为对应的Go语言变量类型，例如int类型或string类型。这一功能对于将查询结果编码并通过JSON等方式直接返回给客户端非常实用，并有助于提升开发效率。
+  - 关键词：GoFrame, GoFrame框架, ORM, 类型识别, Go语言, 数据库映射, 自动识别, MySQL
+- [ORM高级特性-类型转换](https://goframe.org/docs/core/gdb-senior-type-converting.md)（更新：2026-01-27，约 264 tokens）
+  - 摘要：使用GoFrame框架中的gdb模块进行ORM高级特性实现，重点是在数据库记录结果的数据类型转换功能。gdb模块灵活支持多种数据类型的转换，并通过示例展示了如何在Go代码中实现对数据库表中商品信息的获取和处理。
+  - 关键词：GoFrame, GoFrame框架, ORM, 类型转换, gdb, gvar.Var, 数据库操作, 数据结构
+- [ORM高级特性-连接池状态](https://goframe.org/docs/core/gdb-senior-connection-pool.md)（更新：2026-01-27，约 316 tokens）
+  - 摘要：使用GoFrame框架的DB.Stats方法获取ORM对象的连接池状态。通过示例代码，开发者可以了解如何配置数据库连接，并通过GoFrame获取连接池的详细状态信息。同时，介绍了连接池状态输出的具体字段及其意义。
+  - 关键词：GoFrame, GoFrame框架, ORM, 连接池, DB Stats, 数据库连接, gdb, mysql
+- [ORM高级特性-内嵌结构支持](https://goframe.org/docs/core/gdb-senior-nested-struct-support.md)（更新：2026-01-27，约 121 tokens）
+  - 摘要：GoFrame框架中ORM组件对内嵌结构的高级特性支持，包括结构体的参数传递和结果处理。通过示例讲解了如何在实践中应用这些功能，支持多层级的struct嵌套，提高开发效率。
+  - 关键词：GoFrame, GoFrame框架, ORM, 内嵌结构, 参数传递, 结果处理, struct, 嵌套struct
+- [ORM高级特性-自定义类型转换](https://goframe.org/docs/core/gdb-senior-custom-type-converting.md)（更新：2026-01-27，约 69 tokens）
+  - 摘要：在GoFrame框架中使用ORM的自定义类型转换特性，通过特定接口将查询结果转换为所需类型，无论是直接类型还是struct属性。此功能增强了GoFrame框架的灵活性，提供高效解决方案，助力开发者实现更高级的数据库交互。
+  - 关键词：GoFrame, GoFrame框架, ORM, 自定义类型转换, 类型转换接口, 查询结果处理, 灵活扩展, 高效解决方案
+
+### 缓存管理
+
+- [缓存管理-接口设计](https://goframe.org/docs/core/gcache-interface.md)（更新：2026-01-27，约 275 tokens）
+  - 摘要：GoFrame框架中缓存管理组件的接口设计与实现，提供了Adapter接口，使得开发者可以灵活地注册并自定义缓存管理对象，实现不同缓存策略的无缝接入。详细描述了如何通过SetAdapter和GetAdapter方法进行接口实现的注册与获取。
+  - 核心章节：接口定义 | 注册接口实现 | 获取接口实现
+  - 关键词：GoFrame, GoFrame框架, 缓存管理, 接口设计, Adapter接口, gcache, 缓存接口, 自定义实现
+- [缓存管理-内存缓存](https://goframe.org/docs/core/gcache-memory.md)（更新：2026-01-27，约 1,386 tokens）
+  - 摘要：使用GoFrame框架的内存缓存进行高效缓存管理，包括缓存的基本使用方法、过期控制、GetOrSetFunc函数的使用以及LRU缓存淘汰控制。通过示例代码详细展示了如何设置缓存、获取缓存值以及进行并发控制等操作，旨在帮助用户优化程序性能。
+  - 核心章节：使用示例 | 性能测试
+  - 关键词：GoFrame, GoFrame框架, 缓存管理, 内存缓存, 高效缓存, gcache, Go语言, 性能优化
+- [缓存管理-Redis缓存](https://goframe.org/docs/core/gcache-redis.md)（更新：2026-01-27，约 395 tokens）
+  - 摘要：GoFrame框架中的缓存管理模块，重点讲解Redis缓存的适配实现及其使用方法，通过示例展示如何在多节点环境下确保数据一致性。文中提供了设置Redis客户端和使用Redis缓存适配器的详细步骤，同时探讨了Clear和Size方法在多对象连接情况下的操作注意事项，并建议针对不同业务配置独立的Redis db。
+  - 核心章节：基本介绍 | 使用示例 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, 缓存管理, Redis缓存, gcache, redis适配, Session共享, 数据库查询缓存
+- [缓存管理-方法介绍](https://goframe.org/docs/core/gcache-funcs.md)（更新：2026-01-27，约 4,574 tokens）
+  - 摘要：在GoFrame框架中使用缓存管理的方法，包括基本的设置和获取操作、适配器设置方法及缓存更新策略。用户可以通过示例代码了解如何在GoFrame框架中高效管理和操作缓存数据。
+  - 核心章节：Set | SetAdapter | SetIfNotExist | SetMap | Size | Update 等
+  - 关键词：GoFrame, 缓存管理, 数据存储, 方法介绍, 高效缓存, Go语言, 接口实现, 缓存适配器
+- [缓存管理](https://goframe.org/docs/core/gcache.md)（更新：2026-01-27，约 1,247 tokens）
+  - 摘要：GoFrame框架中的gcache模块，它提供了统一的缓存管理功能，包括内存缓存适配实现。gcache支持自定义键名的数据类型和存储任意的数据类型，通过泛型对象进行类型转换，避免直接使用类型断言带来的风险。此外，gcache还提供了缓存过期时间设置，灵活适用于各种缓存应用场景。
+  - 核心章节：基本介绍 | 注意事项 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, gcache, 缓存管理, 内存缓存, 缓存适配, 键值对, 接口设计
+
+### 数据库ORM / ORM接口开发
+
+- [ORM接口开发-回调处理](https://goframe.org/docs/core/gdb-interface-callback.md)（更新：2026-01-27，约 847 tokens）
+  - 摘要：在使用GoFrame框架进行ORM接口开发时，通过自定义回调处理来对SQL语句进行日志记录或鉴权。通过实现并覆盖DoQuery、DoExec等接口方法，开发者可以注入自定义逻辑到默认实现中。示例中展示了如何自定义MySQL驱动以记录执行的SQL语句，并配置gdb以使用该驱动。
+  - 核心章节：基本介绍 | 使用示例 | 注意事项
+  - 关键词：GoFrame, ORM接口, SQL语句, 自定义回调, 日志记录, 鉴权操作, 数据库驱动, MySQL驱动
+- [ORM接口开发-驱动开发](https://goframe.org/docs/core/gdb-interface-driver.md)（更新：2026-01-27，约 495 tokens）
+  - 摘要：在GoFrame框架中进行ORM接口开发，特别是数据库驱动的开发和注册。通过实现gdb模块的接口，可以新增GoFrame默认不支持的第三方数据库驱动或对已有支持的驱动进行定制化修改，实现上层业务操作的一致性。本文档提供了详细的步骤和示例代码，帮助开发者快速上手。
+  - 核心章节：驱动注册 | 驱动实现 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, 数据库驱动, 自定义驱动, 接口开发, 驱动开发, 数据库组件, gdb模块
+- [ORM接口开发](https://goframe.org/docs/core/gdb-interface.md)（更新：2026-01-27，约 669 tokens）
+  - 摘要：GoFrame框架中gdb模块的ORM接口开发，通过灵活的接口设计，开发者可以方便地自定义数据库操作实现。DB接口作为核心接口，提供了数据库连接创建、查询与执行等方法，而Driver接口则允许用户定义自己的驱动实现。详细的接口文档和方法说明将帮助您快速上手并进行二次开发。
+  - 核心章节：DB 接口 | DB 接口关系 | Driver 接口 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, ORM接口, gdb模块, 数据库操作, 接口设计, Open方法, Driver接口
+
+### 模板引擎
+
+- [模板引擎-模板标签](https://goframe.org/docs/core/gview-tags.md)（更新：2026-01-27，约 1,013 tokens）
+  - 摘要：GoFrame框架中的模板引擎与模板标签基本用法，包括如何自定义模板闭合标签，使用pipeline在模板中传递数据，条件语句if...else的使用，range用于迭代slice、map等类型，使用define定义模板块，template标签结合define实现模板嵌套和复用，以及include标签在GoFrame框架中的使用差异。
+  - 核心章节：if … else … end | range … end | with … end | define | template | include 等
+  - 关键词：GoFrame, GoFrame框架, 模板引擎, 模板标签, gview.SetDelimiters, pipeline, if...else, range
+- [模板引擎-模板变量](https://goframe.org/docs/core/gview-variable.md)（更新：2026-01-27，约 247 tokens）
+  - 摘要：模板引擎中如何使用自定义对象作为模板变量，并在模板中访问对象的属性和调用方法。通过示例，详细说明了如何在GoFrame框架中实现模板内容解析，以及对象指针和对象变量的使用区别与方法调用规则，帮助开发者更好地掌握GoFrame框架中的模板技术。
+  - 核心章节：内置变量 | 变量对象
+  - 关键词：模板引擎, 模板变量, 自定义对象, 对象属性, 对象方法, GoFrame, GoFrame框架, 模板解析
+- [模板引擎-模板布局](https://goframe.org/docs/core/gview-layout.md)（更新：2026-01-27，约 788 tokens）
+  - 摘要：GoFrame框架中的gview模板引擎的layout模板布局方式。gview支持两种布局方式：通过define和template标签进行内容块管理，以及通过include标签进行模板嵌入。这两种方式均支持模板变量的传递。示例代码演示了如何在GoFrame框架中使用这些模板引擎技术。
+  - 核心章节：define + template | include 模板嵌入
+  - 关键词：GoFrame, GoFrame框架, gview, 模板引擎, layout, define, template, include
+- [模板引擎-模板配置](https://goframe.org/docs/core/gview-config.md)（更新：2026-01-27，约 914 tokens）
+  - 摘要：GoFrame框架的视图组件是核心之一，支持便捷的配置管理。本文详细介绍了通过配置文件管理视图组件的方式，包括配置项定义和示例。同时介绍了如何使用SetConfigWithMap方法进行特定配置的设置，确保模板解析的正常进行。
+  - 核心章节：配置对象 | 配置文件 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, 模板引擎, 配置管理, 视图组件, 模板配置, gview, 模板解析
+- [模板引擎-XSS处理](https://goframe.org/docs/core/gview-xss.md)（更新：2026-01-27，约 224 tokens）
+  - 摘要：在使用GoFrame框架的模板引擎时进行XSS处理。默认情况下，输出变量未进行HTML转码，可能导致XSS漏洞，但GoFrame框架提供了灵活的配置参数，通过AutoEncode或SetAutoEncode方法控制转义效果，以增强输出安全性。
+  - 关键词：GoFrame, GoFrame框架, 模板引擎, XSS处理, HTML转码, AutoEncode, SetAutoEncode, 变量输出
+- [模板引擎-其他使用](https://goframe.org/docs/core/gview-more.md)（更新：2026-01-27，约 1,172 tokens）
+  - 摘要：在GoFrame框架中使用模板引擎的不同功能，包括支持I18N特性及在Http对象和控制器中的实现。通过示例代码，我们展示了模板解析语法和在多线程环境下的数据隔离管理。也包含了不推荐的控制器注册方式的使用注意事项。
+  - 核心章节：I18N 支持 | HTTP对象视图 | 控制器视图管理
+  - 关键词：GoFrame, GoFrame框架, 模板引擎, I18N支持, HTTP对象视图, 控制器视图管理, GoFrame框架, gview
+- [模板引擎](https://goframe.org/docs/core/gview.md)（更新：2026-01-27，约 2,016 tokens）
+  - 摘要：GoFrame框架的模板引擎提供了简单、易用、强大的功能，支持多模板目录搜索、layout模板设计以及模板文件自动更新等特性。通过gview模块实现通用视图管理，支持模板对象单例模式及视图对象管理器的使用，方便进行模板目录配置和模板变量、函数渲染。
+  - 核心章节：模板引擎特点 | 通用视图管理 | 目录配置方法 | 修改模板目录 | 自动检测更新 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 模板引擎, gview, 模板管理, 缓存机制, 自动检测更新, 模板目录
+
+### 数据库ORM
+
+- [ORM方法操作(原生)](https://goframe.org/docs/core/gdb-funcs.md)（更新：2026-01-27，约 1,077 tokens）
+  - 摘要：使用GoFrame框架进行原生SQL的ORM方法操作。详细讲解了通过方法操作来执行复杂SQL的方法，包括数据库查询、数据插入、更新、删除和批量操作的具体用法，同时提供了具体的代码示例。
+  - 核心章节：方法操作 | 操作示例
+  - 关键词：GoFrame, GoFrame框架, ORM, SQL操作, 数据库查询, 数据插入, 数据更新, 数据删除
+- [数据库ORM🔥](https://goframe.org/docs/core/gdb.md)（更新：2026-01-27，约 1,892 tokens）
+  - 摘要：在GoFrame框架中使用gdb模块实现数据库的ORM功能，强调了连接池设计、预处理SQL参数以及自动识别Map/Struct的特点。GoFrame ORM组件支持事务嵌套、接口化设计，并兼容主流数据库驱动，具备强大的配置管理和调试特性。
+  - 核心章节：驱动引入🔥 | 基本介绍 | 组件特性 | 组件关联 | g.DB 与 gdb.New、 gdb.Instance | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 数据库ORM, gdb模块, 数据库驱动, 链接池, 预处理, 自动化
+- [ORM常见问题](https://goframe.org/docs/core/gdb-faq.md)（更新：2026-01-27，约 785 tokens）
+  - 摘要：在使用GoFrame框架进行ORM操作时可能遇到的几种常见问题及其解决方案，包括数据库连接池过期导致的连接错误、update和insert操作不生效、无法找到数据库驱动、查询条件带有WHERE 0=1的问题以及MySQL表情存储乱码问题等。同时给出了一些配置建议以优化使用体验。
+  - 核心章节：ORM是否可以直接执行SQL文件 | driver: bad connection | update/insert 操作不生效 | cannot find database driver for specified database type "xxx"， did you misspell type name "xxx" or forget importing the database driver? | 数据库打开 DEBUG 日志后，查询的 SQL 语句中发现出现 WHERE 0=1 的语句 | MYSQL中的表情,用SQL查询后,乱码问题 等
+  - 关键词：ORM常见问题, GoFrame, GoFrame框架, 数据库连接池, MaxLifeTime, SQL查询, 数据库驱动, 调试日志
+- [ORM时区处理](https://goframe.org/docs/core/gdb-timezone.md)（更新：2026-01-27，约 944 tokens）
+  - 摘要：在GoFrame框架中处理ORM操作中的时区问题，特别是使用MySQL数据库时的时区转换。我们讲解了如何通过设置loc参数来控制time.Time对象在提交到数据库时的时区处理，并提供了相关代码示例和配置建议，帮助开发者在处理数据库操作时更好地管理时区。
+  - 核心章节：基本介绍 | 转换示例 | 改进建议
+  - 关键词：GoFrame框架, ORM时区处理, MySQL时区, time.Time, 数据库驱动, 时区转换, loc参数, 时区设置
+- [ORM模型生成](https://goframe.org/docs/core/gdb-model-generating.md)（更新：2026-01-27，约 47 tokens）
+  - 摘要：GoFrame框架提供了简单的ORM数据表模型自动生成功能，通过gf gen dao/model命令实现，适用于开发者快速生成数据库模型。具体使用方法可参考相关开发工具章节，优化开发效率。
+  - 核心章节：模型自动生成
+  - 关键词：GoFrame, GoFrame框架, ORM, 模型生成, 数据表, gf工具链, gen dao, 开发工具
+- [ORM上下文变量](https://goframe.org/docs/core/gdb-context.md)（更新：2026-01-27，约 501 tokens）
+  - 摘要：在GoFrame框架中如何通过ORM支持自定义的上下文变量，以实现异步IO控制、链路跟踪、嵌套事务等功能。通过使用Ctx方法，开发者可以轻松传递自定义上下文变量，实现更复杂的请求控制和跟踪。文章提供了请求超时控制和模型上下文操作的具体示例和建议。
+  - 核心章节：请求超时控制 | 链路跟踪信息 | 模型上下文操作 | 嵌套事务支持
+  - 关键词：GoFrame, GoFrame框架, ORM上下文变量, 异步IO控制, 链路跟踪, 上下文变量, 请求超时, 嵌套事务
+
+### 数据库ORM / ORM最佳实践
+
+- [利用指针属性和do对象实现灵活的修改接口](https://goframe.org/docs/core/gdb-practice-using-pointer-and-do-for-update-api.md)（更新：2026-01-27，约 650 tokens）
+  - 摘要：利用GoFrame框架中的指针和do对象实现灵活的修改接口API。通过指针类型的属性参数和do对象，开发者可以轻松实现用户信息的修改操作，包括密码、昵称、状态等字段的更新，从而有效简化数据库更新的复杂度。
+  - 核心章节：数据结构 | 请求API定义 | 业务逻辑实现
+  - 关键词：GoFrame, GoFrame框架, do对象, 指针, API, 用户信息修改, 数据库更新, 请求参数
+- [复杂类型尽量使用json存储，便于Scan到对象时自动化转换，避免自定义解析](https://goframe.org/docs/core/gdb-practice-using-json-for-complicated-field.md)（更新：2026-01-27，约 701 tokens）
+  - 摘要：在数据库设计中使用JSON格式存储复杂类型数据的优势，主要通过GoFrame框架实现自动化转换，从而简化代码。以产品售卖规格为例，通过定义和使用Go结构体实现数据库的增删查改，避免自定义解析的复杂操作。此外，详细展示了如何在Go应用中进行数据写入和查询，确保高效率的数据处理过程。
+  - 关键词：GoFrame, JSON存储, 数据自动化转换, 复杂类型, 数据库设计, ORM组件, Go语言, 产品售卖规格
+- [查询时避免返回对象初始化及sql.ErrNoRows判断](https://goframe.org/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error.md)（更新：2026-01-27，约 313 tokens）
+  - 摘要：在使用GoFrame框架进行SQL查询时，避免对象初始化以及sql.ErrNoRows错误判断问题。通过不初始化查询结果对象，使用指针为nil判断的方法，统一项目中对空查询结果的处理逻辑，从而降低代码对错误处理的复杂度。
+  - 核心章节：查询时避免返回对象初始化及 sql.ErrNoRows 判断
+  - 关键词：GoFrame, GoFrame框架, SQL查询, 对象初始化, sql.ErrNoRows, 错误处理, 指针判断, ORM结果处理
+- [ORM最佳实践](https://goframe.org/docs/core/gdb-practice.md)（更新：2026-01-27，约 372 tokens）
+  - 摘要：使用GoFrame框架进行数据库操作的最佳实践。GoFrame提供了强大而灵活的数据库组件，支持各种复杂业务项目中的数据库操作。本文档中包含多个最佳实践案例，供开发者参考和学习，帮助您更高效地实现数据库操作。
+  - 核心章节：目录导航
+  - 关键词：GoFrame, GoFrame框架, 数据库操作, ORM最佳实践, 数据库组件, GoFrame数据库, 业务项目, 灵活操作
+
+### 数据库ORM / ORM链式操作 / ORM链式操作-时间维护
+
+- [时间维护-基本使用](https://goframe.org/docs/core/gdb-chaining-soft-time-example.md)（更新：2026-01-27，约 1,128 tokens）
+  - 摘要：本文介绍了使用GoFrame框架管理数据库时间字段的基本方法，包括created_at、updated_at和deleted_at字段的写入和更新机制，以及软删除特性对查询和更新操作的影响，同时展示了联表查询和忽略时间特性Unscoped的方法。通过这些示例，可以有效管理数据的软删除和时间戳，确保数据库记录的准确性。
+  - 核心章节：示例SQL | created_at 写入时间 | deleted_at 数据软删除 | updated_at 更新时间 | 联表查询的场景 | Unscoped 忽略时间特性
+  - 关键词：GoFrame, 时间维护, 软删除, created_at, updated_at, deleted_at, 数据库操作, 联表查询
+- [时间维护-整型字段](https://goframe.org/docs/core/gdb-chaining-soft-time-numeric-fields.md)（更新：2026-01-27，约 1,101 tokens）
+  - 摘要：如果时间字段如created_at、updated_at、deleted_at为整型字段，GoFrame框架的ORM组件会自动识别并写入秒级时间戳。插入操作时created_at自动更新，但更新和删除不改变created_at。使用Replace方法会更新所有时间字段。在软删除情况下，所有查询自动包含deleted_at=0条件。
+  - 核心章节：示例SQL | created_at 写入时间 | deleted_at 数据软删除 | updated_at 更新时间 | 联表查询的场景 | 控制写入时间粒度
+  - 关键词：GoFrame, 时间维护, 整型字段, created_at, updated_at, deleted_at, 软删除, ORM组件
+- [时间维护-布尔字段](https://goframe.org/docs/core/gdb-chaining-soft-time-bool-fields.md)（更新：2026-01-27，约 419 tokens）
+  - 摘要：介绍GoFrame框架中时间字段为布尔字段的支持，通过示例展示如何使用布尔类型的deleted_at字段进行数据软删除。提供MySQL表结构定义以及在GoFrame中使用ORM组件进行创建记录和软删除操作的示例。
+  - 核心章节：示例SQL | created_at 写入时间 | deleted_at 数据软删除
+  - 关键词：GoFrame, GoFrame框架, 时间字段, 布尔字段, ORM组件, 自动识别, MySQL表结构, 软删除
+- [时间维护-SoftTimeOption](https://goframe.org/docs/core/gdb-chaining-soft-time-option.md)（更新：2026-01-27，约 443 tokens）
+  - 摘要：介绍如何在GoFrame框架中使用SoftTimeOption控制时间写入粒度，实现秒级到毫秒级的时间戳转换，并提供相关MySQL表结构和示例代码，帮助开发者灵活配置时间字段，支持多种时间粒度选项以满足不同项目需求，并通过ORM方法插入数据
+  - 核心章节：示例SQL | created_at 写入时间
+  - 关键词：GoFrame, 时间维护, SoftTimeOption, 数据库操作, 时间粒度, 毫秒级时间戳, MySQL表结构, ORM操作
+- [ORM链式操作-时间维护](https://goframe.org/docs/core/gdb-chaining-soft-time.md)（更新：2026-01-27，约 778 tokens）
+  - 摘要：使用GoFrame框架中的gdb模块进行ORM链式操作时的时间维护特性。通过自动填充创建、更新和删除时间，有效提高了开发效率。文章详细讲解了如何启用这些特性以及在执行数据库操作如插入、更新和删除时的实现方式。此外，还提供了针对软删除和忽略时间维护等场景的解决方案。
+  - 核心章节：基本介绍 | 特性配置 | 特性启用 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, ORM, 链式操作, 时间维护, gdb, 自动填充, 软删除
+
+### I18N国际化
+
+- [I18N国际化-配置管理](https://goframe.org/docs/core/gi18n-config.md)（更新：2026-01-27，约 541 tokens）
+  - 摘要：I18N国际化组件是GoFrame框架的核心组件之一，支持多种配置文件格式如xml、ini、yaml、toml等，并兼容多种目录结构和文件格式，开发者可通过配置实现多语言支持。系统自动识别语言文件，支持自定义路径设置，推荐使用标准国际化语言码进行文件命名，确保程序多语言兼容性。
+  - 核心章节：文件格式 | 读取路径 | 文件存储 | 资源管理器
+  - 关键词：I18N国际化, 配置管理, GoFrame框架, 文件格式, 国际化组件, 配置文件, 目录结构, 资源管理器
+- [I18N国际化-使用介绍](https://goframe.org/docs/core/gi18n-example.md)（更新：2026-01-27，约 2,008 tokens）
+  - 摘要：在GoFrame框架中使用i18n国际化功能，包括对象创建、语言设置、常用方法以及与视图引擎的集成。详细描述了通过单例和独立对象管理语言转译的方式，使用SetLanguage和WithLanguage方法进行语言设定，并通过T和Tf方法实现关键字和模板内容的转译。文章还展示了通过上下文设置和视图引擎进行国际化操作的示例。
+  - 核心章节：对象创建 | 语言设置 | 常用方法 | I18N 与视图引擎
+  - 关键词：GoFrame, i18n, 国际化, 多语言, 上下文, 模板转译, context, T方法
+- [I18N国际化](https://goframe.org/docs/core/gi18n.md)（更新：2026-01-27，约 254 tokens）
+  - 摘要：GoFrame框架中的I18N国际化组件，它由gi18n模块实现。通过导入相关模块，开发者能够在软件项目中轻松实现多语言支持，从而提高应用的国际化能力。详细接口文档可通过提供的网址查看，以获得更多技术细节。
+  - 核心章节：基本介绍 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, I18N, 国际化, gi18n模块, Go语言, 编程框架, 开源项目
+
+### 资源管理
+
+- [资源管理-工具打包](https://goframe.org/docs/core/gres-pack-using-cli.md)（更新：2026-01-27，约 918 tokens）
+  - 摘要：使用GoFrame框架中的gf命令行工具进行资源打包。通过gf pack命令可以将项目的config, public, template目录打包成Go文件，生成的文件自动引入到项目中。在boot包中优先引入packed资源包，并通过gres模块操作打包的资源文件。通过gres.Dump()方法可以打印资源文件列表，方便管理与调试。
+  - 核心章节：gf pack 生成 Go 文件 | 使用打包的 Go 文件 | 打印资源管理文件列表
+  - 关键词：GoFrame, GoFrame框架, gf命令行工具, 资源打包, gres模块, Go文件生成, 项目目录结构, 资源管理
+- [资源管理-方法打包](https://goframe.org/docs/core/gres-pack-using-funcs.md)（更新：2026-01-27，约 664 tokens）
+  - 摘要：使用GoFrame框架进行资源管理和方法打包。通过自定义的方法实现文件和目录的打包解包操作，支持二进制和Go代码文件。同时，示例演示了如何通过自定义加解密来保护资源文件内容，提供了详细的接口文档和实现细节。
+  - 核心章节：自定义打包示例 | 自定义解包示例
+  - 关键词：GoFrame, 资源管理, 方法打包, 文件打包, 二进制文件, 加密解密, Pack方法, Unpack方法
+- [资源管理-方法介绍](https://goframe.org/docs/core/gres-funcs.md)（更新：2026-01-27，约 2,135 tokens）
+  - 摘要：在GoFrame框架中进行资源管理的方法，包括如何添加资源、加载资源文件、获取指定路径文件、检查资源是否存在、扫描目录中的文件，并提供相关示例代码以便于理解和使用。
+  - 核心章节：Add | Load | Get | GetWithIndex | GetContent | Contains 等
+  - 关键词：GoFrame, 资源管理, 方法介绍, Add, Load, Get, GetWithIndex, GetContent
+- [资源管理-使用示例](https://goframe.org/docs/core/gres-example.md)（更新：2026-01-27，约 660 tokens）
+  - 摘要：一个使用GoFrame框架进行资源管理的示例，展示在WebServer的静态服务、配置管理、以及模板引擎中的应用。通过导入资源文件，无需对代码做额外设置，实现便捷的资源管理。
+  - 核心章节：资源文件 | 创建应用
+  - 关键词：GoFrame, GoFrame框架, 资源管理, WebServer, 静态服务, 配置管理, 模板引擎, 资源文件
+- [资源管理-最佳实践](https://goframe.org/docs/core/gres-practice.md)（更新：2026-01-27，约 543 tokens）
+  - 摘要：在GoFrame框架中进行资源管理的最佳实践。通过使用GoFrame提供的工程化目录结构和CLI工具，开发者可以在不影响开发过程的前提下有效管理静态资源。在发布阶段，资源组件会打包静态文件到二进制可执行文件中，实现资源的高效发布和管理。
+  - 核心章节：准备工程 | 开发阶段 | 准备发布 | 发布运行
+  - 关键词：资源管理, GoFrame, 框架工程, 静态文件, 开发阶段, CLI工具, 交叉编译, 二进制文件
+- [资源管理](https://goframe.org/docs/core/gres.md)（更新：2026-01-27，约 915 tokens）
+  - 摘要：通过GoFrame框架进行资源管理，将任意文件或目录打包为Golang源码文件，实现高效的内存操作。资源文件支持自定义加解密和压缩，并可作为独立二进制资源文件，使得文件操作更快捷。
+  - 核心章节：基本介绍 | 组件特性 | 与 embed.FS 的比较 | 相关文档
+  - 关键词：资源管理, GoFrame, GoFrame框架, Golang, 文件管理, 内存操作, 二进制资源, IO效率

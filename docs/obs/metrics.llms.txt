@@ -1,0 +1,44 @@
+# GoFrame — 服务监控告警
+
+> 使用GoFrame框架进行服务监控告警，从v2.7版本开始，开发者可快速实现监控指标及其暴露，便于对系统进行全面的监控和及时预警。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：服务可观测性 / 服务监控告警
+- 栏目主页：https://goframe.org/docs/obs/metrics
+- 栏目导读 (Markdown)：https://goframe.org/docs/obs/metrics.md
+- 文档版本：2.9.x
+- 收录文档：7 篇（总计约 9,047 tokens，最近更新：2026-01-27）
+- 上级栏目索引：[服务可观测性](https://goframe.org/docs/obs.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [监控告警-基本介绍](https://goframe.org/docs/obs/metrics-intro.md)（更新：2026-01-27，约 1,588 tokens）
+  - 摘要：GoFrame框架中监控告警的基础知识，重点介绍了OpenTelemetry关于监控和告警设计的相关规范和组件，涵盖了Meter Provider、Meter、Instrument等组件与数据流关系。文中还阐述了框架如何通过gmetric组件实现可观测性，采用抽象解耦设计，支持同步和异步多种指标类型，帮助开发者灵活处理和扩展监控功能。
+  - 核心章节：OpenTelemetry | 框架监控组件 | 参考资料
+  - 关键词：GoFrame, GoFrame框架, 监控告警, OpenTelemetry, 指标类型, 插件接口化, Metrics标准, 抽象解耦设计
+- [监控告警-基本使用](https://goframe.org/docs/obs/metrics-example.md)（更新：2026-01-27，约 2,623 tokens）
+  - 摘要：在GoFrame框架中使用gmetric组件进行监控指标的开发。通过引入otelmetric组件，可以利用OpenTelemetry实现框架的监控指标接口。文章详细描述了指标管理对象的创建、各种监控指标对象的使用及初始化方法，并通过代码示例展示了如何读取和操作指标数据。
+  - 核心章节：基本介绍 | 指标管理组件的创建 | 监控指标对象的创建 | 初始化监控指标实现 | 监控指标对象的使用 | 监控指标的数据读取
+  - 关键词：GoFrame, 监控指标, otelmetric, OpenTelemetry, 指标管理, Counter, MetricOption, gmetric
+- [监控告警-同步指标](https://goframe.org/docs/obs/metrics-sync.md)（更新：2026-01-27，约 880 tokens）
+  - 摘要：在GoFrame框架中使用同步指标，通过gmetric提供的Counter、UpDownCounter和Histogram等类型快速暴露和记录HTTP请求的相关数据。利用Prometheus协议实现指标输出，以供外部监控工具抓取和分析，达到有效的性能监控和管理。
+  - 核心章节：基本介绍 | Counter&UpDownCounter | Histogram | Primetheus Exporter
+  - 关键词：GoFrame, 监控, 同步指标, Counter, UpDownCounter, Histogram, Prometheus, OpenTelemetry
+- [监控告警-异步指标](https://goframe.org/docs/obs/metrics-async.md)（更新：2026-01-27，约 987 tokens）
+  - 摘要：在GoFrame框架下使用异步监控指标，详细说明了ObservableCounter、ObservableUpDownCounter和ObservableGauge三种异步指标的使用方法。通过定义Callback函数管理指标数值变化，并利用Prometheus导出指标数据。
+  - 核心章节：基本介绍 | Meter Callback | Metric Callback | Primetheus Exporter
+  - 关键词：GoFrame, GoFrame框架, 异步指标, 监控告警, ObservableCounter, ObservableUpDownCounter, ObservableGauge, Callback函数
+- [监控告警-指标属性](https://goframe.org/docs/obs/metrics-attributes.md)（更新：2026-01-27，约 2,165 tokens）
+  - 摘要：在GoFrame框架中的监控告警组件中使用指标属性进行过滤、汇总和统计。提供了常量属性、变量属性和全局属性三种属性注入方式，并通过具体示例演示了如何在不同场景下应用这些属性。结合OpenTelemetry和Prometheus，展示了如何定义和应用指标属性，以实现灵活高效的数据监控和分析。
+  - 核心章节：常量属性 | 变量属性 | 全局属性
+  - 关键词：监控告警, 指标属性, GoFrame, 常量属性, 变量属性, 全局属性, OpenTelemetry, Prometheus
+- [监控告警-内置指标](https://goframe.org/docs/obs/metrics-builtin.md)（更新：2026-01-27，约 727 tokens）
+  - 摘要：GoFrame框架中监控告警内置指标的使用方法，涵盖了如何通过otelmetric开启Go基础指标，以及如何结合Prometheus和OpenTelemetry进行性能监控和优化。文中提供了示例代码和详细的指标说明，包括指标名称、指标类型以及描述，以帮助用户理解和实施性能监测。
+  - 核心章节：基本介绍 | 内置指标说明
+  - 关键词：GoFrame, GoFrame框架, 内置指标, 监控告警, 指标类型, 性能监控, Prometheus, OpenTelemetry
+- [监控告警-组件指标](https://goframe.org/docs/obs/metrics-components.md)（更新：2026-01-27，约 77 tokens）
+  - 摘要：已支持监控指标的GoFrame框架组件，包括HTTP Client和HTTP Server。读者可以通过文档链接获取更详细的监控指标信息。其他组件指标将在后续版本中陆续提供，保证对系统性能的全面监测。
+  - 关键词：监控告警, 组件指标, HTTP Client, HTTP Server, 监控指标, GoFrame, GoFrame框架, WEB服务开发

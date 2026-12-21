@@ -1,0 +1,48 @@
+# GoFrame — 微服务开发
+
+> GoFrame框架的微服务开发特性，包括支持HTTP和GRPC协议的微服务组件、低藕性设计、服务注册发现组件的使用以及链路跟踪能力的示例教程，帮助团队快速实现微服务的开发与转型。示例涵盖了如何使用GoFrame进行微服务架构的设置与通信。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：微服务开发
+- 栏目主页：https://goframe.org/docs/micro-service
+- 栏目导读 (Markdown)：https://goframe.org/docs/micro-service.md
+- 文档版本：2.9.x
+- 收录文档：8 篇（总计约 11,580 tokens，最近更新：2026-01-27）
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [环境准备](https://goframe.org/docs/micro-service/prepare-environment.md)（更新：2026-01-27，约 230 tokens）
+  - 摘要：为微服务开发准备环境，主要包括GRPC协议的依赖安装指南和GoFrame框架的CLI工具。学习者需确保GRPC相关工具的安装，并掌握GRPC协议在GoFrame框架中微服务开发中的基本应用。
+  - 核心章节：依赖安装 | 框架工具
+  - 关键词：环境准备, 微服务, GRPC协议, GoFrame, GoFrame框架, 依赖安装, CLI开发工具, protoc工具
+- [工程管理](https://goframe.org/docs/micro-service/structure.md)（更新：2026-01-27，约 649 tokens）
+  - 摘要：使用GoFrame框架进行微服务开发的标准工程目录结构，包括协议文件和接口文件的管理。详细描述了如何利用GoFrame框架的开发工具生成数据表结构对应的protobuf文件，以及如何编译协议文件生成接口和控制器。同时，说明了服务的启动和接口实现的具体步骤，并介绍了标签注入和数据校验插件的使用方法。
+  - 核心章节：基本介绍 | 协议文件 | 接口文件 | 开发工具 | 服务的启动 | 接口的实现与注册 等
+  - 关键词：GoFrame, GoFrame框架, 微服务, 工程目录, 协议文件, 接口文件, 开发工具, 服务启动
+- [脚手架模块](https://goframe.org/docs/micro-service/scaffold.md)（更新：2026-01-27，约 3,643 tokens）
+  - 摘要：GoFrame框架中的脚手架模块提供了便捷的GRPC服务端和客户端实现，包含上下文、负载均衡和服务注册发现等功能。通过grpcx组件，用户可以轻松地构建和管理微服务应用，支持多种负载均衡策略以及etcd注册中心，简化服务间通信与数据传递。
+  - 核心章节：服务端- Server | 客户端- Client | 上下文- Ctx | 负载均衡- Balancer | 注册发现- Resolver
+  - 关键词：GoFrame, 微服务, GRPC, 脚手架, 服务端, 客户端, 上下文, 负载均衡
+- [服务端配置](https://goframe.org/docs/micro-service/config.md)（更新：2026-01-27，约 920 tokens）
+  - 摘要：服务端的配置方式，包括如何通过GoFrame框架读取和管理配置文件。提供了一份完整的配置模板示例，涵盖服务名称、服务监听地址、日志存储目录、错误日志记录及访问日志记录的设置方法。该配置与框架自动读取逻辑一致，确保了便捷的服务部署和高效的日志管理，以及如何设置和使用参数日志组件的配置进行独立的grpc server日志管理。
+  - 核心章节：基本介绍 | 配置模板 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, 配置管理, 服务端配置, GrpcServerConfig, 日志配置, 日志组件, 服务监听
+- [拦截器组件](https://goframe.org/docs/micro-service/interceptor.md)（更新：2026-01-27，约 328 tokens）
+  - 摘要：在GoFrame框架中使用GRPC拦截器的方法，详细说明了服务端和客户端的拦截器实现，包括链路跟踪、错误处理和自动错误校验等功能。通过使用grpcx组件，用户可以灵活地添加和自定义拦截器，提高GRPC服务和客户端的可扩展性与稳定性。
+  - 核心章节：拦截器使用 | 拦截器列表
+  - 关键词：GoFrame, GoFrame框架, GRPC拦截器, 服务端拦截器, 客户端拦截器, grpcx组件, 链路跟踪, 错误处理
+- [服务注册发现](https://goframe.org/docs/micro-service/registry-discovery.md)（更新：2026-01-27，约 1,874 tokens）
+  - 摘要：GoFrame框架内服务注册发现组件的使用和实现，由gsvc组件管理，支持etcd、zookeeper、polaris等多种实现方式。通过合理配置实现全局服务注册发现，提高服务调用的灵活性和可扩展性，是开发微服务架构的重要指南。
+  - 核心章节：基本介绍 | 组件启用 | 常用组件 | 使用示例
+  - 关键词：GoFrame框架, 服务注册, 服务发现, 微服务架构, gsvc组件, etcd, zookeeper, polaris
+- [服务负载均衡](https://goframe.org/docs/micro-service/load-balance.md)（更新：2026-01-27，约 2,607 tokens）
+  - 摘要：GoFrame框架中的负载均衡组件，gsel组件提供了多种内置负载均衡策略，包括LeastConnection、Random、RoundRobin和Weight。开发者可以根据需求选择合适的策略或自定义实现，并通过HTTP和GRPC示例展示了负载均衡策略的实际应用。
+  - 核心章节：基本介绍 | 策略列表 | 使用示例
+  - 关键词：负载均衡, GoFrame, gsel组件, LeastConnection, Random, RoundRobin, Weight, HTTP服务
+- [服务配置管理](https://goframe.org/docs/micro-service/config-service.md)（更新：2026-01-27，约 1,329 tokens）
+  - 摘要：在GoFrame框架中使用配置管理组件，通过解耦化设计，支持多种第三方配置中心如Polaris、Apollo、Nacos、Consul等。通过详细代码展示了如何初始化和启用Polaris配置客户端，并提供了使用示例和错误处理方式。
+  - 核心章节：基本介绍 | 组件启用 | 常用组件 | 使用示例
+  - 关键词：GoFrame, 配置管理, 微服务, Polaris, Apollo, Nacos, Consul, Kubernetes

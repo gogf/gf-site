@@ -1,0 +1,72 @@
+# GoFrame — 错误处理
+
+> GoFrame框架提供了强大的错误处理能力，通过gerror组件实现，所有组件在返回错误时带有堆栈信息，方便开发者快速定位问题。使用该框架能有效提升编程效率及程序稳定性。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：核心组件 / 错误处理
+- 栏目主页：https://goframe.org/docs/core/gerror
+- 栏目导读 (Markdown)：https://goframe.org/docs/core/gerror.md
+- 文档版本：2.9.x
+- 收录文档：12 篇（总计约 9,529 tokens，最近更新：2026-01-27）
+- 上级栏目索引：[核心组件](https://goframe.org/docs/core.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [错误处理-错误码特性](https://goframe.org/docs/core/gerror-code.llms.txt)（5 篇，约 2,497 tokens）：在GoFrame框架中进行错误处理，特别是错误码特性的使用。通过详细的示例和指南，帮助开发者轻松识别和处理错误，提高代码的可靠性和可维护性。这是了解GoFrame框架错误处理机制的重要资源。
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [错误处理-常用方法](https://goframe.org/docs/core/gerror-funcs.md)（更新：2026-01-27，约 605 tokens）
+  - 摘要：GoFrame框架中关于错误处理的常用方法，包括错误创建、错误包装以及错误码相关的函数，提供了创建和包装自定义错误信息的多种方式，以便开发者在使用GoFrame框架时能够有效管理错误和调试代码。
+  - 核心章节：New/Newf | Wrap/Wrapf | NewSkip/NewSkipf | WrapSkip/WrapSkipf
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 错误创建, New, Wrap, NewSkip, 错误码
+- [错误处理-堆栈特性](https://goframe.org/docs/core/gerror-stack.md)（更新：2026-01-27，约 1,465 tokens）
+  - 摘要：GoFrame框架中的错误处理堆栈特性，通过gerror模块实现对错误的堆栈追溯，增强错误信息的可读性和可维护性。文中详细讲解了如何利用Wrap方法叠加错误信息、检查错误堆栈的HasStack方法、获取堆栈信息的Stack方法以及访问不同层级错误信息的方法。
+  - 核心章节：错误堆栈 | HasStack 判断错误是否带堆栈 | Stack 获取堆栈信息 | Current 获取当前 error | Unwrap 获取下一层 error | Cause 获取根错误 error
+  - 关键词：GoFrame, 错误处理, 堆栈特性, gerror, Go语言, 错误追溯, 堆栈记录, Wrap方法
+- [错误处理-错误比较](https://goframe.org/docs/core/gerror-comparison.md)（更新：2026-01-27，约 1,266 tokens）
+  - 摘要：GoFrame框架中错误处理的比较方法，包括Equal和Is方法的使用。Equal方法用于判断两个错误对象是否相同，而Is方法用于判断给定错误是否在指定的错误链路中。并提供了接口定义和使用示例，帮助开发者更好地理解和应用这些方法。
+  - 核心章节：Equal 比较方法 | Is 判断错误链中是否包含目标错误 | As 将错误转换为特定类型
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 错误比较, Equal方法, Is方法, 错误对象, 接口定义
+- [错误处理-其他特性](https://goframe.org/docs/core/gerror-other.md)（更新：2026-01-27，约 2,403 tokens）
+  - 摘要：在GoFrame框架中进行错误处理的其他特性，涵盖了如何使用NewOption自定义错误对象创建、通过fmt格式化打印完整的堆栈信息，以及日志输出的强大支持。此外，从v2.6.0版本开始，错误组件在打印堆栈信息时提供了不同的打印模式以供选择，满足不同场景下的开发需求。
+  - 核心章节：NewWithOption 自定义的错误创建 | fmt 格式化 | 日志组件支持 | 堆栈打印模式
+  - 关键词：GoFrame, 错误处理, NewOption, fmt格式化, 日志输出, 堆栈打印, 错误组件, 代码调用链
+- [错误处理-最佳实践](https://goframe.org/docs/core/gerror-practice.md)（更新：2026-01-27，约 593 tokens）
+  - 摘要：在GoFrame框架中有效地处理错误，包括打印错误对象的堆栈信息和正确使用Wrap方式包裹错误对象，避免错误信息的重复。通过具体代码示例，展示应如何优化错误处理，提高GoFrame框架的应用程序稳定性。
+  - 核心章节：打印错误对象中的堆栈信息 | 使用Wrap方法时，避免重复的错误信息打印
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 最佳实践, 错误堆栈, Wrap方式, 错误对象, Golang
+- [错误处理-性能测试](https://goframe.org/docs/core/gerror-benchmark.md)（更新：2026-01-27，约 241 tokens）
+  - 摘要：涵盖了使用GoFrame框架进行错误处理的基准性能测试，提供了常用方法的性能对比结果。通过这些性能测试，开发者可以更好地理解和优化Go语言编程中的错误处理效率，从而提升整个应用程序的性能表现。数据来源于GitHub上GoFrame的开源项目，详细列举了不同错误处理方法在不同配置下的性能表现，供开发者参考。
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 性能测试, 基准测试, 性能优化, Go语言, 编程框架
+
+### 错误处理-错误码特性
+
+- [错误处理-内置错误码](https://goframe.org/docs/core/gerror-code-builtin.md)（更新：2026-01-27，约 82 tokens）
+  - 摘要：GoFrame框架提供的常见内置错误码定义，供开发者直接使用。注意，业务使用的整型错误码应定义在大于1000，以避免与框架预留错误码冲突。提供了错误码定义文件的链接，帮助开发者更好地进行错误处理与使用。
+  - 关键词：GoFrame框架, 错误处理, 内置错误码, 错误码定义, 业务错误码, gcode, GoFrame, 框架预留
+- [错误处理-错误码接口](https://goframe.org/docs/core/gerror-code-interface.md)（更新：2026-01-27，约 380 tokens）
+  - 摘要：GoFrame框架中用于错误处理的错误码接口，基本描述了错误码组件gcode的接口化设计和高扩展性。通过实现Code接口，开发者可以自定义错误码。框架提供了默认实现，开发者也可以根据需求自行扩展，实现自己的错误码逻辑。
+  - 核心章节：基本介绍 | 接口定义 | 默认实现
+  - 关键词：GoFrame, GoFrame框架, gcode, 错误处理, 错误码接口, 接口定义, 高扩展性, 错误码组件
+- [错误处理-错误码使用](https://goframe.org/docs/core/gerror-code-example.md)（更新：2026-01-27，约 1,150 tokens）
+  - 摘要：在GoFrame框架中使用NewCode和WrapCode方法进行错误处理，通过这些方法可以创建和包裹带有自定义错误码和堆栈信息的error对象。文档提供了基于GoFrame框架的示例代码，帮助开发者更好地理解错误码在程序中的应用。
+  - 核心章节：创建带错误码的 error | Code | HasCode
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 错误码, 堆栈信息, NewCode, WrapCode, error
+- [错误处理-错误码扩展](https://goframe.org/docs/core/gerror-code-extension.md)（更新：2026-01-27，约 514 tokens）
+  - 摘要：在GoFrame框架中进行错误处理，尤其是错误码的扩展。通过使用错误码的Detail参数，可以根据业务需求自定义错误码。在具体场景中，我们可以通过WithCode方法灵活地创建新的错误码，并在中间件中进行应用和处理。该解决方案不仅增强了业务逻辑的灵活性，还为上层提供了详细的错误信息。
+  - 核心章节：业务错误码 | 改写中间件
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 错误码扩展, 业务逻辑, 中间件, 自定义扩展, 错误码定义
+- [错误处理-错误码实现](https://goframe.org/docs/core/gerror-code-custom.md)（更新：2026-01-27，约 371 tokens）
+  - 摘要：在GoFrame框架中自定义实现业务的错误码，通过实现gcode.Code接口，可以定义复杂的错误码；并提供错误处理的代码实例，展示如何使用自定义错误码与中间件结合。
+  - 核心章节：自定义错误码 | 使用到中间件
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 错误码, 自定义错误码, gcode, 业务错误码, HttpCode
+- [错误处理-错误码特性](https://goframe.org/docs/core/gerror-code.md)（更新：2026-01-27，约 459 tokens）
+  - 摘要：在GoFrame框架中进行错误处理，特别是错误码特性的使用。通过详细的示例和指南，帮助开发者轻松识别和处理错误，提高代码的可靠性和可维护性。这是了解GoFrame框架错误处理机制的重要资源。
+  - 核心章节：文档列表 | 延伸阅读
+  - 关键词：GoFrame, GoFrame框架, 错误码特性, 错误处理, Golang, 编程, Web开发, 软件框架

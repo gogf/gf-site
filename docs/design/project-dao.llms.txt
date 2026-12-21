@@ -1,0 +1,24 @@
+# GoFrame — DAO封装设计
+
+> 在GoFrame框架中进行DAO封装设计，详细探讨了数据访问对象设计的各种模式和方法，帮助开发者实现高效的代码封装和数据库操作，提升软件架构的模块化和可维护性。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：框架设计 / 工程开发设计 / DAO封装设计
+- 栏目主页：https://goframe.org/docs/design/project-dao
+- 文档版本：2.9.x
+- 收录文档：2 篇（总计约 2,459 tokens，最近更新：2026-01-27）
+- 上级栏目索引：[工程开发设计](https://goframe.org/docs/design/project.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [DAO-组件痛点及改进](https://goframe.org/docs/design/project-dao-pain.md)（更新：2026-01-27，约 1,433 tokens）
+  - 摘要：在GoFrame框架中使用DAO设计的优点，以及现有ORM组件使用中的痛点和解决方案。通过DAO设计，极大地提高了开发和维护效率，降低了代码的耦合度，还增加了可观测性支持。文章详细描述了如何克服使用ORM时的常见问题，如字段映射、硬编码和数据结构不一致等。此外，改进方案设计还包括对DAO对象的封装和SQL日志功能的支持。
+  - 核心章节：一、现有 ORM 使用示例 | 二、现有痛点描述 | 三、改进方案设计
+  - 关键词：DAO, GoFrame, 数据访问对象, ORM, GRPC, 数据库优化, 代码封装, 自动映射
+- [DAO-工程痛点及改进](https://goframe.org/docs/design/project-dao-improvement.md)（更新：2026-01-27，约 1,026 tokens）
+  - 摘要：在使用GoFrame框架进行项目开发中的DAO工程痛点及其相应的改进策略。通过自动化数据模型管理、数据与业务模型隔离、自动化DAO代码管理以及引入DO数据转换模型，提升数据操作管理效率。强调数据操作权限收口的重要性，以降低项目维护成本和数据操作风险。
+  - 核心章节：一、基本介绍 | 二、工程化痛点 | 三、工程化改进
+  - 关键词：GoFrame, GoFrame框架, DAO改进, 数据库操作, 数据模型, 业务模型, ORM抽象, 工程化设计

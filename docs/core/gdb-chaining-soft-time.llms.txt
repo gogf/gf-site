@@ -1,0 +1,33 @@
+# GoFrame — ORM链式操作-时间维护
+
+> 使用GoFrame框架中的gdb模块进行ORM链式操作时的时间维护特性。通过自动填充创建、更新和删除时间，有效提高了开发效率。文章详细讲解了如何启用这些特性以及在执行数据库操作如插入、更新和删除时的实现方式。此外，还提供了针对软删除和忽略时间维护等场景的解决方案。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：核心组件 / 数据库ORM / ORM链式操作 / ORM链式操作-时间维护
+- 栏目主页：https://goframe.org/docs/core/gdb-chaining-soft-time
+- 栏目导读 (Markdown)：https://goframe.org/docs/core/gdb-chaining-soft-time.md
+- 文档版本：2.9.x
+- 收录文档：4 篇（总计约 3,091 tokens，最近更新：2026-01-27）
+- 上级栏目索引：[ORM链式操作](https://goframe.org/docs/core/gdb-chaining.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [时间维护-基本使用](https://goframe.org/docs/core/gdb-chaining-soft-time-example.md)（更新：2026-01-27，约 1,128 tokens）
+  - 摘要：本文介绍了使用GoFrame框架管理数据库时间字段的基本方法，包括created_at、updated_at和deleted_at字段的写入和更新机制，以及软删除特性对查询和更新操作的影响，同时展示了联表查询和忽略时间特性Unscoped的方法。通过这些示例，可以有效管理数据的软删除和时间戳，确保数据库记录的准确性。
+  - 核心章节：示例SQL | created_at 写入时间 | deleted_at 数据软删除 | updated_at 更新时间 | 联表查询的场景 | Unscoped 忽略时间特性
+  - 关键词：GoFrame, 时间维护, 软删除, created_at, updated_at, deleted_at, 数据库操作, 联表查询
+- [时间维护-整型字段](https://goframe.org/docs/core/gdb-chaining-soft-time-numeric-fields.md)（更新：2026-01-27，约 1,101 tokens）
+  - 摘要：如果时间字段如created_at、updated_at、deleted_at为整型字段，GoFrame框架的ORM组件会自动识别并写入秒级时间戳。插入操作时created_at自动更新，但更新和删除不改变created_at。使用Replace方法会更新所有时间字段。在软删除情况下，所有查询自动包含deleted_at=0条件。
+  - 核心章节：示例SQL | created_at 写入时间 | deleted_at 数据软删除 | updated_at 更新时间 | 联表查询的场景 | 控制写入时间粒度
+  - 关键词：GoFrame, 时间维护, 整型字段, created_at, updated_at, deleted_at, 软删除, ORM组件
+- [时间维护-布尔字段](https://goframe.org/docs/core/gdb-chaining-soft-time-bool-fields.md)（更新：2026-01-27，约 419 tokens）
+  - 摘要：介绍GoFrame框架中时间字段为布尔字段的支持，通过示例展示如何使用布尔类型的deleted_at字段进行数据软删除。提供MySQL表结构定义以及在GoFrame中使用ORM组件进行创建记录和软删除操作的示例。
+  - 核心章节：示例SQL | created_at 写入时间 | deleted_at 数据软删除
+  - 关键词：GoFrame, GoFrame框架, 时间字段, 布尔字段, ORM组件, 自动识别, MySQL表结构, 软删除
+- [时间维护-SoftTimeOption](https://goframe.org/docs/core/gdb-chaining-soft-time-option.md)（更新：2026-01-27，约 443 tokens）
+  - 摘要：介绍如何在GoFrame框架中使用SoftTimeOption控制时间写入粒度，实现秒级到毫秒级的时间戳转换，并提供相关MySQL表结构和示例代码，帮助开发者灵活配置时间字段，支持多种时间粒度选项以满足不同项目需求，并通过ORM方法插入数据
+  - 核心章节：示例SQL | created_at 写入时间
+  - 关键词：GoFrame, 时间维护, SoftTimeOption, 数据库操作, 时间粒度, 毫秒级时间戳, MySQL表结构, ORM操作

@@ -1,0 +1,75 @@
+# GoFrame — 日志组件
+
+> glog 是 GoFrame 框架的核心日志管理模块，提供高性能的日志管理功能。它支持文件输出、日志级别、日志分类以及丰富的调试、调用跟踪特性。通过 glog.New 创建自定义 Logger 对象或使用默认方法打印日志。glog 组件的显著特性包括简便功能、支持颜色打印、异步输出、链式操作和自定义日志处理。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：核心组件 / 日志组件
+- 栏目主页：https://goframe.org/docs/core/glog
+- 栏目导读 (Markdown)：https://goframe.org/docs/core/glog.md
+- 文档版本：2.9.x
+- 收录文档：15 篇（总计约 11,627 tokens，最近更新：2026-01-27）
+- 上级栏目索引：[核心组件](https://goframe.org/docs/core.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [日志组件-配置管理](https://goframe.org/docs/core/glog-config.md)（更新：2026-01-27，约 1,183 tokens）
+  - 摘要：GoFrame框架中日志组件的配置管理功能，包括如何通过配置文件和配置方法管理Logger对象。日志组件支持多种配置格式，模块化设计使其能独立地进行日志输出配置。配置项涵盖日志路径、输出级别和终端显示等，日志级别支持多种模式，确保灵活记录各级别信息。
+  - 核心章节：配置文件（推荐） | 配置方法（高级） | 注意事项
+  - 关键词：GoFrame, 日志组件, 配置管理, 日志输出, 日志级别, 配置文件, Logger, 模块化
+- [日志组件-日志级别](https://goframe.org/docs/core/glog-level.md)（更新：2026-01-27，约 1,082 tokens）
+  - 摘要：在GoFrame框架中使用日志组件来管理和设定日志级别，包括SetLevel、SetLevelStr和SetLevelPrint方法的具体用法示例。我们还讨论了如何通过不同的日志级别名称来过滤和显示日志内容，实现灵活的日志管理。
+  - 核心章节：日志级别 | 级别名称
+  - 关键词：GoFrame, 日志组件, 日志级别, GoFrame框架, SetLevel, SetLevelStr, SetLevelPrint, 级别名称
+- [日志组件-文件目录](https://goframe.org/docs/core/glog-file-folder.md)（更新：2026-01-27，约 665 tokens）
+  - 摘要：使用GoFrame框架中的日志组件设置日志文件的名称和目录路径。通过SetFile方法，用户可以自定义日志文件的格式并支持gtime时间格式。通过SetPath方法，用户可以将日志内容写入指定目录，并利用gfpool优化文件写入效率。
+  - 核心章节：日志文件 | 日志目录
+  - 关键词：GoFrame, 日志组件, 文件目录, 日志文件, SetFile方法, gtime时间格式, 链式操作, SetPath方法
+- [日志组件-链式操作](https://goframe.org/docs/core/glog-chaining.md)（更新：2026-01-27，约 766 tokens）
+  - 摘要：GoFrame框架中的glog模块，支持链式操作的日志功能。包括设置日志输出路径、日志文件分类、日志级别、开启trace打印等功能。此外，提供如何设置文件回溯值，实现异步输出日志的示例代码和应用场景。全面优化日志使用体验。
+  - 核心章节：示例1, 基本使用 | 示例2, 打印调用行号 | 示例3, 文件回溯 Skip
+  - 关键词：GoFrame, GoFrame框架, 日志组件, 链式操作, glog, 日志输出, 日志级别, 文件回溯
+- [日志组件-颜色打印](https://goframe.org/docs/core/glog-color.md)（更新：2026-01-27，约 369 tokens）
+  - 摘要：在GoFrame框架中使用日志组件的颜色打印功能，以提高日志的可查看性。通过添加字体颜色来突出显示不同的日志等级，包括Debug、Info、Notice、Warning、Error等。此外，本文还提供了在配置文件以及代码中启用日志颜色打印的示例，并说明了默认情况下不同日志等级对应的颜色设置。
+  - 核心章节：颜色打印 | 效果示例 | 使用配置 | 默认颜色对应表
+  - 关键词：GoFrame, GoFrame框架, 日志组件, 颜色打印, 日志等级, 日志配置, 日志可查看性, 终端颜色输出
+- [日志组件-Context](https://goframe.org/docs/core/glog-context.md)（更新：2026-01-27，约 511 tokens）
+  - 摘要：GoFrame框架中glog日志组件的使用，特别是如何通过Context上下文变量实现日志打印。文章详细讲解了自定义CtxKeys的配置和使用示例，并提供了链路跟踪支持的功能。此外，还涉及了日志Handler的实现，以帮助开发者更好地集成日志功能。
+  - 核心章节：自定义 CtxKeys | 传递给 Handler | 链路跟踪支持
+  - 关键词：GoFrame, GoFrame框架, glog, 日志组件, Context, CtxKeys, 日志输出, OpenTelemetry
+- [日志组件-Handler](https://goframe.org/docs/core/glog-handler.md)（更新：2026-01-27，约 2,421 tokens）
+  - 摘要：文章介绍了从v2.0版本开始，GoFrame框架的glog组件新增的可自定义日志处理的Handler特性。开发者可以通过Handler实现日志输出的自定义内容，例如将日志转为Json格式输出或者输出至第三方服务如Graylog。详细示例展示了如何在GoFrame框架中使用Handler进行日志处理。
+  - 核心章节：相关定义 | 使用示例 | 全局默认 Handler | 组件通用 Handler
+  - 关键词：GoFrame, 日志组件, Handler特性, 日志处理, 自定义输出, Json格式, Graylog服务, 日志收集
+- [日志组件-JSON格式](https://goframe.org/docs/core/glog-json.md)（更新：2026-01-27，约 299 tokens）
+  - 摘要：使用GoFrame框架中的glog组件以JSON格式输出日志，适合日志分析工具解析。您将学习如何通过map或struct参数实现JSON日志格式输出，以及结合gjson.MustEncode方法实现更复杂的JSON内容输出。
+  - 核心章节：使用 map/struct 参数 | 结合 gjson.MustEncode
+  - 关键词：日志组件, JSON格式, GoFrame, GoFrame框架, glog, 日志分析, 结构体日志, 日志输出
+- [日志组件-异步输出](https://goframe.org/docs/core/glog-async.md)（更新：2026-01-27，约 663 tokens）
+  - 摘要：使用GoFrame框架进行日志的异步输出，以提高日志打印的效率。您可以通过SetAsync或链式方法设置异步输出，异步输出能够减少资源占用，但需注意可能导致日志乱序的问题。
+  - 核心章节：SetAsync | Async 链式操作
+  - 关键词：GoFrame, 日志组件, 异步输出, glog, goroutine, SetAsync, SetFlags, 链式操作
+- [日志组件-堆栈打印](https://goframe.org/docs/core/glog-stack.md)（更新：2026-01-27，约 771 tokens）
+  - 摘要：GoFrame框架日志组件中堆栈打印的功能，该功能允许开发者自动打印日志调用方法的堆栈信息，并可以通过多种方法获取或打印堆栈信息。这些功能对于调试错误日志信息非常有用，特别是在处理复杂应用程序时。本文通过代码示例展示了如何使用这些功能，帮助开发者更好地理解和应用日志组件的堆栈打印特性。
+  - 核心章节：示例1，通过 Error 方法触发 | 示例2，通过 Stack 方法打印 | 示例3，打印 gerror.Error
+  - 关键词：GoFrame, GoFrame框架, 日志组件, 堆栈打印, glog, GetStack, PrintStack, gerror
+- [日志组件-调试信息](https://goframe.org/docs/core/glog-debug.md)（更新：2026-01-27，约 382 tokens）
+  - 摘要：在GoFrame框架中使用Debug/Debugf方法进行调试信息记录的方式，适用于开发和测试环境。通过代码示例演示如何使用SetDebug方法控制调试信息的输出，以及通过命令行参数和环境变量关闭调试日志的操作。
+  - 关键词：GoFrame, 日志组件, 调试信息, Debug方法, 测试环境, SetDebug, 示例代码, 日志输出
+- [日志组件-Writer接口](https://goframe.org/docs/core/glog-writer.md)（更新：2026-01-27，约 774 tokens）
+  - 摘要：在GoFrame框架中使用glog模块的Writer接口来自定义日志输出。通过实现自定义Writer对象，可以灵活地将日志输出到不同的目标如文件、标准输出和Graylog等。此外，还提供了示例代码说明如何实现日志HOOK功能，以便及时将严重错误通知到监控服务。
+  - 核心章节：自定义 Writer 接口 | 示例1，实现日志 HOOK | 示例2，整合 graylog
+  - 关键词：GoFrame, GoFrame框架, 日志组件, Writer接口, 日志自定义输出, 自定义Writer, glog模块, 日志HOOK
+- [日志组件-Flags特性](https://goframe.org/docs/core/glog-flags.md)（更新：2026-01-27，约 332 tokens）
+  - 摘要：GoFrame框架中日志组件的Flags特性，说明如何通过不同的常量组合来控制日志输出的额外特性，包括异步输出、调用行号信息打印以及多种时间格式的选择。这些特性能够帮助开发者实现更灵活的日志记录和调试。
+  - 关键词：GoFrame, GoFrame框架, glog, 日志组件, Flags特性, 日志异步输出, 调用行号信息, 时间格式
+- [日志组件-Rotate特性](https://goframe.org/docs/core/glog-rotate.md)（更新：2026-01-27，约 1,269 tokens）
+  - 摘要：GoFrame框架中glog组件的日志滚动切分特性，包括通过设置日志文件名称按照日期输出、通过设置RotateSize和RotateExpire进行日志滚动切分、支持日志文件压缩与备份、配置示例，以及注意事项等内容。提供详细的配置项说明和示例代码，帮助开发者更好地管理日志文件。
+  - 核心章节：功能开启 | 文件格式 | 配置示例 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, glog, 日志组件, 日志切分, 日志滚动, 日志压缩, 日志配置
+- [日志组件-常见问题](https://goframe.org/docs/core/glog-faq.md)（更新：2026-01-27，约 140 tokens）
+  - 摘要：在使用GoFrame框架进行日志记录时，打印error变量的堆栈信息，而不是打印日志方法调用时的堆栈。提供了具体的Go代码示例，帮助开发者更准确地进行错误日志的记录和调试。
+  - 核心章节：如果打印 error 变量，打印出 error 对应的堆栈而不是日志方法调用时的堆栈
+  - 关键词：GoFrame, GoFrame框架, 日志组件, 常见问题, error变量, 错误堆栈, 日志方法, 打印错误

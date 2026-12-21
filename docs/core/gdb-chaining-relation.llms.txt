@@ -1,0 +1,24 @@
+# GoFrame — ORM链式操作-模型关联
+
+> 在GoFrame框架中使用ORM链式操作来实现模型关联。通过详细的示例和解析，帮助开发者理解和应用GoFrame中的数据库处理能力，从而提高开发效率，实现复杂数据关系的轻松管理。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：核心组件 / 数据库ORM / ORM链式操作 / ORM链式操作-模型关联
+- 栏目主页：https://goframe.org/docs/core/gdb-chaining-relation
+- 文档版本：2.9.x
+- 收录文档：2 篇（总计约 6,667 tokens，最近更新：2026-01-27）
+- 上级栏目索引：[ORM链式操作](https://goframe.org/docs/core/gdb-chaining.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [模型关联-动态关联-ScanList](https://goframe.org/docs/core/gdb-chaining-relation-scan-list.md)（更新：2026-01-27，约 2,073 tokens）
+  - 摘要：GoFrame框架中如何处理模型关联的设计，通过简化标签内容和关联属性，降低心智负担。详细讲解了如何使用ScanList方法进行数据结构的动态关联，展示了用户、用户详情和用户学分之间的1:1和1:N关系，并提供了Go语言的示例代码进行数据查询和写入操作，包括事务处理和数据绑定的实现方式。
+  - 核心章节：数据结构 | 数据模型 | 数据写入 | 数据查询
+  - 关键词：GoFrame, 动态关联, ScanList, 数据写入, 数据查询, 数据模型, 事务处理, 绑定数据
+- [模型关联-静态关联-With特性](https://goframe.org/docs/core/gdb-chaining-relation-with.md)（更新：2026-01-27，约 4,594 tokens）
+  - 摘要：GoFrame框架中的With特性，通过示例展示了如何使用With特性实现模型关联、数据查询，介绍了数据结构定义、事务操作、数据写入与查询等方面的内容，帮助开发者更好地理解和使用GoFrame框架进行高效开发。
+  - 核心章节：一、设计背景 | 二、举个例子 | 三、详细说明 | 四、使用限制 | 五、递归关联 | 六、模型示例 等
+  - 关键词：GoFrame, With特性, ORM, 模型关联, 数据查询, 事务操作, 数据结构, Go语言

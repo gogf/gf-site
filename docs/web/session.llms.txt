@@ -1,0 +1,41 @@
+# GoFrame — Session
+
+> GoFrame框架中Session管理的相关功能，包括Session的基本概念、gsession模块的实现方式及其在不同场景中的应用。详细讨论了SessionId的传递方式和Session的初始化、销毁等操作，提供了四种常见的Session存储实现方式及其特点，为开发者在HTTP等多种服务环境下的Session管理提供了丰富的工具支持。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：WEB服务开发 / Session
+- 栏目主页：https://goframe.org/docs/web/session
+- 栏目导读 (Markdown)：https://goframe.org/docs/web/session.md
+- 文档版本：2.9.x
+- 收录文档：6 篇（总计约 4,021 tokens，最近更新：2026-01-27）
+- 上级栏目索引：[WEB服务开发](https://goframe.org/docs/web.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [Session-File](https://goframe.org/docs/web/session-file.md)（更新：2026-01-27，约 599 tokens）
+  - 摘要：使用GoFrame框架的ghttp.Server实现Session的文件存储。默认情况下，Session存储采用内存和文件结合的方式，通过StorageFile实现持久化管理。得益于gcache模块，Session数据操作高效，特别适合读多写少的场景。同时，演示示例展示了如何在GoFrame项目中设置与获取Session。
+  - 核心章节：文件存储 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, Session, 文件存储, ghttp.Server, StorageFile, gcache, 序列化
+- [Session-Memory](https://goframe.org/docs/web/session-memory.md)（更新：2026-01-27，约 356 tokens）
+  - 摘要：在GoFrame框架中使用内存存储实现Session功能。内存存储方式简单高效，但不支持持久化，因此在应用程序重启后Session数据会丢失。通过示例代码，详细说明了如何设置Session的过期时间以及如何存储和获取Session数据。
+  - 核心章节：内存存储 | 使用示例
+  - 关键词：GoFrame, Session存储, 内存存储, Session数据, StorageMemory, gsession, GoFrame框架, Session示例
+- [Session-Redis-KeyValue](https://goframe.org/docs/web/session-redis-key-value.md)（更新：2026-01-27，约 629 tokens）
+  - 摘要：在GoFrame框架中使用Redis进行Session的KeyValue存储，以解决多节点部署下Session共享的问题。通过使用StorageRedis对象实现Redis存储，提高执行效率，适合单个用户Session数据量较小的场景，并提供具体的使用示例和说明。在示例中，Session过期时间设为1分钟，展示了设置、获取、删除Session的方法及Red…
+  - 核心章节：Redis KeyValue Storage | 使用示例
+  - 关键词：GoFrame, GoFrame框架, Redis, Session, KeyValue, 多节点部署, StorageRedis, 内存+Redis
+- [Session-Redis-HashTable](https://goframe.org/docs/web/session-redis-hash-table.md)（更新：2026-01-27，约 458 tokens）
+  - 摘要：在GoFrame框架中使用RedisHashTableStorage进行Session管理，区别于RedisKeyValueStorage，该方法直接通过Redis服务进行操作，无需全量拉取。通过示例代码，展示了基本的Session设置、获取和删除操作，以及如何在GoFrame中集成这个功能。
+  - 核心章节：RedisHashTableStorage | 使用示例
+  - 关键词：GoFrame, GoFrame框架, RedisHashTableStorage, Session, Redis存储, Session管理, Go开发, Web开发
+- [Session-Storage接口开发](https://goframe.org/docs/web/session-storage.md)（更新：2026-01-27，约 783 tokens）
+  - 摘要：在GoFrame框架中使用gsession组件进行Session-Storage接口开发。通过组件内置的Storage实现，可以满足大部分业务场景的需求。开发者还可以根据特定情况，自定义Session存储。文中详细描述了Storage接口的定义及调用时机，为提高Session性能，建议使用gmap容器类型。本指南将帮助开发者更好地实现和优化存储接口。
+  - 核心章节：Storage定义 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, gsession, Session-Storage, 自定义存储, 接口开发, Storage接口, TTL
+- [Session-RegenerateId](https://goframe.org/docs/web/session-regenerate-id.md)（更新：2026-01-27，约 1,196 tokens）
+  - 摘要：GoFrame框架中的Session ID重新生成功能，通过RegenerateId和MustRegenerateId方法防止会话固定攻击，提高Web应用的安全性。详细介绍了会话固定攻击的原理、危害以及防范方法，并提供了完整的代码示例和安全建议。
+  - 核心章节：会话固定攻击简介 | 防范会话固定攻击 | RegenerateId 方法
+  - 关键词：GoFrame, GoFrame框架, Session管理, gsession, RegenerateId, 会话固定攻击, 会话安全, Session Fixation

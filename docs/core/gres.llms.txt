@@ -1,0 +1,37 @@
+# GoFrame — 资源管理
+
+> 通过GoFrame框架进行资源管理，将任意文件或目录打包为Golang源码文件，实现高效的内存操作。资源文件支持自定义加解密和压缩，并可作为独立二进制资源文件，使得文件操作更快捷。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：核心组件 / 资源管理
+- 栏目主页：https://goframe.org/docs/core/gres
+- 栏目导读 (Markdown)：https://goframe.org/docs/core/gres.md
+- 文档版本：2.9.x
+- 收录文档：5 篇（总计约 4,920 tokens，最近更新：2026-01-27）
+- 上级栏目索引：[核心组件](https://goframe.org/docs/core.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [资源管理-工具打包](https://goframe.org/docs/core/gres-pack-using-cli.md)（更新：2026-01-27，约 918 tokens）
+  - 摘要：使用GoFrame框架中的gf命令行工具进行资源打包。通过gf pack命令可以将项目的config, public, template目录打包成Go文件，生成的文件自动引入到项目中。在boot包中优先引入packed资源包，并通过gres模块操作打包的资源文件。通过gres.Dump()方法可以打印资源文件列表，方便管理与调试。
+  - 核心章节：gf pack 生成 Go 文件 | 使用打包的 Go 文件 | 打印资源管理文件列表
+  - 关键词：GoFrame, GoFrame框架, gf命令行工具, 资源打包, gres模块, Go文件生成, 项目目录结构, 资源管理
+- [资源管理-方法打包](https://goframe.org/docs/core/gres-pack-using-funcs.md)（更新：2026-01-27，约 664 tokens）
+  - 摘要：使用GoFrame框架进行资源管理和方法打包。通过自定义的方法实现文件和目录的打包解包操作，支持二进制和Go代码文件。同时，示例演示了如何通过自定义加解密来保护资源文件内容，提供了详细的接口文档和实现细节。
+  - 核心章节：自定义打包示例 | 自定义解包示例
+  - 关键词：GoFrame, 资源管理, 方法打包, 文件打包, 二进制文件, 加密解密, Pack方法, Unpack方法
+- [资源管理-方法介绍](https://goframe.org/docs/core/gres-funcs.md)（更新：2026-01-27，约 2,135 tokens）
+  - 摘要：在GoFrame框架中进行资源管理的方法，包括如何添加资源、加载资源文件、获取指定路径文件、检查资源是否存在、扫描目录中的文件，并提供相关示例代码以便于理解和使用。
+  - 核心章节：Add | Load | Get | GetWithIndex | GetContent | Contains 等
+  - 关键词：GoFrame, 资源管理, 方法介绍, Add, Load, Get, GetWithIndex, GetContent
+- [资源管理-使用示例](https://goframe.org/docs/core/gres-example.md)（更新：2026-01-27，约 660 tokens）
+  - 摘要：一个使用GoFrame框架进行资源管理的示例，展示在WebServer的静态服务、配置管理、以及模板引擎中的应用。通过导入资源文件，无需对代码做额外设置，实现便捷的资源管理。
+  - 核心章节：资源文件 | 创建应用
+  - 关键词：GoFrame, GoFrame框架, 资源管理, WebServer, 静态服务, 配置管理, 模板引擎, 资源文件
+- [资源管理-最佳实践](https://goframe.org/docs/core/gres-practice.md)（更新：2026-01-27，约 543 tokens）
+  - 摘要：在GoFrame框架中进行资源管理的最佳实践。通过使用GoFrame提供的工程化目录结构和CLI工具，开发者可以在不影响开发过程的前提下有效管理静态资源。在发布阶段，资源组件会打包静态文件到二进制可执行文件中，实现资源的高效发布和管理。
+  - 核心章节：准备工程 | 开发阶段 | 准备发布 | 发布运行
+  - 关键词：资源管理, GoFrame, 框架工程, 静态文件, 开发阶段, CLI工具, 交叉编译, 二进制文件

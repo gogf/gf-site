@@ -1,0 +1,155 @@
+# GoFrame — ORM链式操作
+
+> GoFrame框架中gdb的链式操作方式，这是一种灵活且官方推荐的数据库操作方式。通过db.Model或tx.Model方法，可以基于数据表返回链式操作对象*Model，支持多种数据库操作，如Replace、Save、InsertGetId等，并详细说明了每种数据库的支持情况。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：核心组件 / 数据库ORM / ORM链式操作
+- 栏目主页：https://goframe.org/docs/core/gdb-chaining
+- 栏目导读 (Markdown)：https://goframe.org/docs/core/gdb-chaining.md
+- 文档版本：2.9.x
+- 收录文档：31 篇（总计约 31,655 tokens，最近更新：2026-01-27）
+- 上级栏目索引：[数据库ORM](https://goframe.org/docs/core/gdb.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [ORM链式操作-数据查询](https://goframe.org/docs/core/gdb-chaining-query.llms.txt)（11 篇，约 9,662 tokens）：使用GoFrame框架进行数据库操作时的ORM链式数据查询方法。通过链式操作，开发者可以更加方便地构建查询语句，提高查询效率和代码可读性。这些功能为开发者提供了更丰富的查询能力。
+- [ORM链式操作-模型关联](https://goframe.org/docs/core/gdb-chaining-relation.llms.txt)（2 篇，约 6,667 tokens）：在GoFrame框架中使用ORM链式操作来实现模型关联。通过详细的示例和解析，帮助开发者理解和应用GoFrame中的数据库处理能力，从而提高开发效率，实现复杂数据关系的轻松管理。
+- [ORM链式操作-时间维护](https://goframe.org/docs/core/gdb-chaining-soft-time.llms.txt)（4 篇，约 3,091 tokens）：使用GoFrame框架中的gdb模块进行ORM链式操作时的时间维护特性。通过自动填充创建、更新和删除时间，有效提高了开发效率。文章详细讲解了如何启用这些特性以及在执行数据库操作如插入、更新和删除时的实现方式。此外，还提供了针对软删除和忽略时间维护等场景的解决方案。
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [ORM链式操作-模型创建](https://goframe.org/docs/core/gdb-chaining-model.md)（更新：2026-01-27，约 1,266 tokens）
+  - 摘要：使用GoFrame框架中的ORM工具进行链式操作，重点讲解了模型创建、Model对象的使用以及实现链式安全的几种方式。通过使用Model、Raw方法，在默认和切换的数据库配置上创建模型对象，并探讨链式安全的实现，包括默认非链式安全、Clone方法克隆、Safe方法设置链式安全等操作技巧。
+  - 核心章节：模型创建 | 链式安全
+  - 关键词：GoFrame, GoFrame框架, 链式操作, 模型创建, Model对象, g.Model, Raw方法, 链式安全
+- [ORM链式操作-写入保存](https://goframe.org/docs/core/gdb-chaining-insert-save.md)（更新：2026-01-27，约 1,584 tokens）
+  - 摘要：GoFrame框架中ORM链式操作的写入保存方法，包括Insert、Replace、Save等方法的使用。这些方法支持自动单条或批量的数据写入，适用于多种数据库环境，并提供详细示例帮助理解如何结合使用Data方法进行数据操作。
+  - 核心章节：常用方法 | 使用示例 | RawSQL 语句嵌入
+  - 关键词：ORM链式操作, 数据写入, GoFrame, Insert, Replace, Save, 数据库, 批量操作
+- [ORM链式操作-更新删除](https://goframe.org/docs/core/gdb-chaining-update-delete.md)（更新：2026-01-27，约 1,115 tokens）
+  - 摘要：在GoFrame框架中进行ORM链式操作的数据更新和删除。详细阐述了使用Update和Delete方法时需要结合Where条件的重要性。此外，还探讨了通过Counter参数实现字段数值增减的特性，以及使用Increment和Decrement方法对字段进行自增自减的操作。同时，还讲解了嵌入原生SQL语句的技巧和实现软删除的方式，以确保数据处理的灵活性和安全…
+  - 核心章节：Update 更新方法 | Counter 更新特性 | Increment/Decrement 自增/减 | RawSQL 语句嵌入 | Delete 删除方法 | 软删除特性
+  - 关键词：GoFrame, GoFrame框架, ORM链式操作, 数据更新, 数据删除, Counter特性, 自增操作, 自减操作
+- [ORM链式操作-对象输入](https://goframe.org/docs/core/gdb-chaining-object-parameter.md)（更新：2026-01-27，约 315 tokens）
+  - 摘要：该文档介绍了如何在GoFrame框架中使用链式操作的对象输入功能，支持不同类型的数据参数，使得gdb具有极高的灵活性。详细说明了使用struct对象进行参数输入时的映射关系以及标签的优先级，以实现数据库ORM的有效转换。
+  - 关键词：GoFrame, GoFrame框架, ORM链式操作, 对象输入, gdb, struct映射, 数据库ORM, 映射关系
+- [ORM链式操作-字段过滤](https://goframe.org/docs/core/gdb-chaining-fields-filtering.md)（更新：2026-01-27，约 1,870 tokens）
+  - 摘要：在使用GoFrame框架进行数据库操作时如何进行字段过滤。详细描述了Fields和FieldsEx方法的用途与示例，并深入探讨了OmitEmpty及OmitNil特性如何帮助在数据库写入过程中过滤空值数据。此外，还探讨了在数据查询过程中空值对条件参数的影响。
+  - 核心章节：Fields/FieldsEx 字段过滤 | OmitEmpty 空值过滤 | OmitNil 空值过滤 | Filter 字段过滤(已内置)
+  - 关键词：GoFrame, GoFrame框架, ORM, 字段过滤, Fields, FieldsEx, OmitEmpty, OmitNil
+- [ORM链式操作-字段获取](https://goframe.org/docs/core/gdb-chaining-fields-retrieving.md)（更新：2026-01-27，约 233 tokens）
+  - 摘要：使用GoFrame框架中的ORM链式操作来获取数据库表字段的技巧，包括使用GetFieldsStr和GetFieldsExStr方法获取指定表的字段及排除字段的用法，支持字段前缀自定义，提升开发效率和代码可读性。
+  - 核心章节：GetFieldsStr/GetFieldsExStr 字段获取
+  - 关键词：ORM, 链式操作, 字段获取, GetFieldsStr, GetFieldsExStr, GoFrame, GoFrame框架, 数据库字段
+- [ORM链式操作-事务处理](https://goframe.org/docs/core/gdb-chaining-transaction.md)（更新：2026-01-27，约 648 tokens）
+  - 摘要：在GoFrame框架中使用事务处理对于ORM链式操作的方法。通过Transaction和TX接口，可以实现对数据库的事务性操作，确保数据的一致性和可靠性。详细讲解了使用TX接口创建Model对象的方法及其事务处理中Commit和Rollback的机制。
+  - 核心章节：示例1，通过 Transaction | 示例2，通过 TX 链式操作
+  - 关键词：GoFrame, 事务处理, ORM链式操作, GoFrame框架, Transaction, TX接口, 数据库对象, 事务对象
+- [ORM链式操作-主从切换](https://goframe.org/docs/core/gdb-chaining-master-slave.md)（更新：2026-01-27，约 448 tokens）
+  - 摘要：在GoFrame框架中使用gdb实现应用层的主从配置和读写分离。通过简单的配置，gdb可以自动进行主从切换，大幅度提高数据库的运行效率和可用性。本文还提供了一些使用Master和Slave方法自定义节点操作的示例，帮助开发者更好地应对主从同步延迟带来的问题，确保数据的即时性和准确性。
+  - 关键词：GoFrame, GoFrame框架, gdb, 主从切换, 读写分离, 数据库配置, ORM链式操作, SQL请求
+- [ORM链式操作-查询缓存](https://goframe.org/docs/core/gdb-chaining-query-cache.md)（更新：2026-01-27，约 2,012 tokens）
+  - 摘要：使用GoFrame框架中的ORM进行查询缓存操作。它支持对查询结果进行缓存优化，适用于多读少写场景。文中详细介绍了缓存管理和适配，特别是如何通过Redis实现分布式缓存。还提供了示例代码展示数据表结构及其缓存效果，演示了查询缓存的实现与缓存清理功能。
+  - 核心章节：查询缓存 | 缓存管理 | 分页查询缓存 | 使用示例
+  - 关键词：GoFrame, ORM, 查询缓存, 链式操作, 缓存管理, Redis, 数据库, 缓存清理
+- [ORM链式操作-数据库切换](https://goframe.org/docs/core/gdb-chaining-schema.md)（更新：2026-01-27，约 425 tokens）
+  - 摘要：在使用GoFrame框架进行ORM链式操作时切换数据库。我们通过不同的配置分组、运行时更改单例对象的数据库配置、使用Schema方法进行链式操作，以及通过表名中带数据库名称来实现多种数据库切换方案。这些方法为开发者提供了灵活的数据库操作方式。
+  - 关键词：GoFrame, GoFrame框架, ORM, 链式操作, 数据库切换, DB对象, Model对象, 配置分组
+- [ORM链式操作-Hook特性](https://goframe.org/docs/core/gdb-chaining-hook.md)（更新：2026-01-27，约 374 tokens）
+  - 摘要：在GoFrame框架中使用Hook特性，为Model对象绑定CRUD钩子，从而实现对数据库操作的增强和优化。文中详细介绍了相关定义、Hook注册方法以及使用示例，通过挂钩函数对查询操作进行了演示。
+  - 核心章节：相关定义 | 使用示例
+  - 关键词：GoFrame框架, ORM链式操作, Hook特性, CRUD钩子, 模型, 数据库查询, gdb, Go语言
+- [ORM链式操作-Handler特性](https://goframe.org/docs/core/gdb-chaining-handler.md)（更新：2026-01-27，约 402 tokens）
+  - 摘要：在GoFrame框架中使用ORM链式操作实现Handler特性，通过示例展示了如何复用常见的查询逻辑和分页操作，从而简化代码，提高开发效率。Handler特性允许开发者定义通用逻辑并应用于数据库模型，实现更为简洁和可维护的代码结构。
+  - 核心章节：示例1，查询 | 示例2，分页
+  - 关键词：GoFrame, GoFrame框架, ORM链式操作, Handler特性, 查询示例, 分页示例, 代码复用, 数据库操作
+- [ORM链式操作-悲观锁 & 乐观锁](https://goframe.org/docs/core/gdb-chaining-locks.md)（更新：2026-01-27，约 765 tokens）
+  - 摘要：在GoFrame框架中如何通过链式操作实现悲观锁和乐观锁。悲观锁用于在每次数据访问时上锁以避免冲突，常用于高并发场景；而乐观锁则通过版本号机制检查数据更新，适用于多读少写的场合。详细分析了适用场景、实现方法及锁机制的优缺点，帮助开发者优化数据库性能。
+  - 核心章节：悲观锁使用 | 乐观锁使用 | 锁机制总结
+  - 关键词：悲观锁, 乐观锁, GoFrame, GoFrame框架, 链式操作, SQL, 共享锁, FOR UPDATE
+
+### ORM链式操作-数据查询
+
+- [ORM查询-Where条件](https://goframe.org/docs/core/gdb-chaining-query-where.md)（更新：2026-01-27，约 2,738 tokens）
+  - 摘要：GoFrame框架中ORM组件提供的多种条件查询方法，详细阐述了Where、WhereOr、Wheref等方法的使用方式，及它们如何进行条件组合作用。通过示例展示了如何利用这些方法进行复杂数据库查询，并探讨了使用主键查询的优势。
+  - 核心章节：Where/WhereOr 查询条件 | Wheref 格式化条件字符串 | WherePri 支持主键的查询条件 | WhereBuilder 复杂条件组合 | WhereExists/WhereNotExists 子查询条件 | 注意事项：空数组条件引发的 0=1 条件
+  - 关键词：GoFrame, ORM, 查询, Where条件, 条件查询, 数据库, 条件方法, Go语言
+- [ORM查询-常用查询方法](https://goframe.org/docs/core/gdb-chaining-query-all-one-array-value-count.md)（更新：2026-01-27，约 353 tokens）
+  - 摘要：使用GoFrame框架中的五个常用数据查询方法：All、One、Array、Value和Count。这些方法允许您轻松地从数据库中获取多条或单条记录，并支持条件参数的直接输入。通过示例代码，您将学习如何在GoFrame中有效地进行数据库操作。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, ORM, 数据查询, All方法, One方法, Array方法, Value方法
+- [ORM查询-AllAndCount](https://goframe.org/docs/core/gdb-chaining-query-all-and-count.md)（更新：2026-01-27，约 556 tokens）
+  - 摘要：该文档介绍了GoFrame框架中从v2.5.0版本开始提供的AllAndCount方法，该方法用于在分页查询场景中同时检索数据记录列表及总数量，简化查询逻辑。通过在查询时忽略Limit/Page操作，AllAndCount方法能够提供一种便捷的方式对数据进行检索和计数。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, ORM查询, AllAndCount, 分页查询, 数据查询, 总数量查询, v2.5.0
+- [ORM查询-Exist](https://goframe.org/docs/core/gdb-chaining-query-exist.md)（更新：2026-01-27，约 196 tokens）
+  - 摘要：使用GoFrame框架的Exist方法能够有效判断满足特定条件的数据是否存在而无需获取完整数据结果。配合MySQL表结构，通过SELECT 1方式提升查询效率，降低不必要的数据传输。本文包含方法定义、MySQL表结构示例及实际使用情境，帮助开发者更好地优化模型查询环节。
+  - 核心章节：示例SQL | 使用示例
+  - 关键词：GoFrame, GoFrame框架, ORM查询, Exist方法, 数据检索, MySQL表结构, 模型查询, Where条件
+- [ORM查询-Scan](https://goframe.org/docs/core/gdb-chaining-query-scan.md)（更新：2026-01-27，约 320 tokens）
+  - 摘要：在GoFrame框架中使用Scan方法进行ORM查询的技巧，主要包括如何将查询结果转换为struct对象和struct数组。通过示例代码说明了Scan方法的用法，如单条记录转换为struct对象、多条记录转换为struct数组等，帮助用户有效地处理数据库查询结果。
+  - 核心章节：struct 对象 | struct 数组
+  - 关键词：GoFrame, GoFrame框架, ORM查询, Scan方法, 结构体转换, struct数组, gdb, 查询结果
+- [ORM查询-ScanAndCount](https://goframe.org/docs/core/gdb-chaining-query-scan-and-count.md)（更新：2026-01-27，约 744 tokens）
+  - 摘要：在使用GoFrame框架进行ORM查询时简化分页查询场景。通过ScanAndCount方法，可以在一次操作中完成数据查询和总数量查询，有效减少代码冗余，提高开发效率。适用于需要同时获取数据和其总数量的情况，如分页查询。
+  - 核心章节：基本介绍 | 使用示例 | 注意事项 | 配合 PageCache 使用
+  - 关键词：GoFrame, GoFrame框架, ORM查询, ScanAndCount, 分页查询, Limit, Page, 数据查询
+- [ORM查询-Join查询](https://goframe.org/docs/core/gdb-chaining-query-join.md)（更新：2026-01-27，约 1,202 tokens）
+  - 摘要：在GoFrame框架中如何使用ORM进行LeftJoin、RightJoin和InnerJoin查询，包括使用不同的关联查询方法及其应用场景。文中强调在大数据量和高并发环境中谨慎使用Join操作，推荐使用代码实现数据聚合。此外，还提供了通过自定义数据表别名和字段操作符进行join查询的示例，并结合dao展示具体的使用方法。
+  - 核心章节：*Join系列方法 | 自定义数据表别名 | *JoinOnFields系列方法 | 结合 dao 使用示例
+  - 关键词：ORM查询, LeftJoin, RightJoin, InnerJoin, GoFrame, 关联查询, 数据表别名, 字段操作符
+- [ORM查询-分组排序过滤](https://goframe.org/docs/core/gdb-chaining-query-group-order-having.md)（更新：2026-01-27，约 351 tokens）
+  - 摘要：使用GoFrame框架的ORM进行查询操作，包括分组、排序和条件过滤。通过Group方法实现数据分组，通过Order方法进行排序，以及通过Having方法对查询结果进行条件过滤，提供了详细的代码示例和方法说明，帮助用户更好地掌握数据库操作技能。
+  - 核心章节：Group/Order 分组与排序 | Having 条件过滤
+  - 关键词：GoFrame, GoFrame框架, ORM, Group, Order, Having, 排序, 分组查询
+- [ORM查询-Union/UnionAll](https://goframe.org/docs/core/gdb-chaining-query-union.md)（更新：2026-01-27，约 611 tokens）
+  - 摘要：使用GoFrame框架中的ORM组件进行Union和UnionAll查询操作。使用Union操作符可以删除重复数据，而UnionAll操作符则保留所有数据。通过链式操作或者方法操作可以轻松实现这两种查询方式。文章还介绍了如何在MySQL中进行组合查询，并提供了详细的代码示例。
+  - 核心章节：方法定义 | Union | UnionAll
+  - 关键词：GoFrame, GoFrame框架, ORM, Union, UnionAll, 链式操作, 方法操作, 查询优化
+- [ORM查询-子查询特性](https://goframe.org/docs/core/gdb-chaining-query-sub-query.md)（更新：2026-01-27，约 313 tokens）
+  - 摘要：GoFrame框架中ORM组件支持的三种子查询特性：Where子查询、Having子查询及From子查询。通过示例讲解如何在Where、Having条件以及使用Model方法创建模型时利用子查询提升数据库查询效率。
+  - 核心章节：Where 子查询 | Having 子查询 | From 子查询
+  - 关键词：ORM, 子查询, Where 子查询, Having 子查询, From 子查询, GoFrame, GoFrame框架, 数据库查询
+- [ORM查询-常用操作示例](https://goframe.org/docs/core/gdb-chaining-query-example.md)（更新：2026-01-27，约 2,278 tokens）
+  - 摘要：使用GoFrame框架进行ORM查询的常用操作示例，包括IN、LIKE、MIN/MAX/AVG/SUM等操作，同时介绍了WhereIn、WhereNotIn、WhereBetween等链式查询方法的使用，通过案例帮助理解不同的查询策略和参数过滤方式。
+  - 核心章节：in 查询 | like 查询 | min/max/avg/sum | count 查询 | distinct 查询 | between 查询 等
+  - 关键词：GoFrame, ORM查询, 数据库操作, 链式查询, 常用条件, 统计方法, 字段唯一性, 查询示例
+
+### ORM链式操作-模型关联
+
+- [模型关联-动态关联-ScanList](https://goframe.org/docs/core/gdb-chaining-relation-scan-list.md)（更新：2026-01-27，约 2,073 tokens）
+  - 摘要：GoFrame框架中如何处理模型关联的设计，通过简化标签内容和关联属性，降低心智负担。详细讲解了如何使用ScanList方法进行数据结构的动态关联，展示了用户、用户详情和用户学分之间的1:1和1:N关系，并提供了Go语言的示例代码进行数据查询和写入操作，包括事务处理和数据绑定的实现方式。
+  - 核心章节：数据结构 | 数据模型 | 数据写入 | 数据查询
+  - 关键词：GoFrame, 动态关联, ScanList, 数据写入, 数据查询, 数据模型, 事务处理, 绑定数据
+- [模型关联-静态关联-With特性](https://goframe.org/docs/core/gdb-chaining-relation-with.md)（更新：2026-01-27，约 4,594 tokens）
+  - 摘要：GoFrame框架中的With特性，通过示例展示了如何使用With特性实现模型关联、数据查询，介绍了数据结构定义、事务操作、数据写入与查询等方面的内容，帮助开发者更好地理解和使用GoFrame框架进行高效开发。
+  - 核心章节：一、设计背景 | 二、举个例子 | 三、详细说明 | 四、使用限制 | 五、递归关联 | 六、模型示例 等
+  - 关键词：GoFrame, With特性, ORM, 模型关联, 数据查询, 事务操作, 数据结构, Go语言
+
+### ORM链式操作-时间维护
+
+- [时间维护-基本使用](https://goframe.org/docs/core/gdb-chaining-soft-time-example.md)（更新：2026-01-27，约 1,128 tokens）
+  - 摘要：本文介绍了使用GoFrame框架管理数据库时间字段的基本方法，包括created_at、updated_at和deleted_at字段的写入和更新机制，以及软删除特性对查询和更新操作的影响，同时展示了联表查询和忽略时间特性Unscoped的方法。通过这些示例，可以有效管理数据的软删除和时间戳，确保数据库记录的准确性。
+  - 核心章节：示例SQL | created_at 写入时间 | deleted_at 数据软删除 | updated_at 更新时间 | 联表查询的场景 | Unscoped 忽略时间特性
+  - 关键词：GoFrame, 时间维护, 软删除, created_at, updated_at, deleted_at, 数据库操作, 联表查询
+- [时间维护-整型字段](https://goframe.org/docs/core/gdb-chaining-soft-time-numeric-fields.md)（更新：2026-01-27，约 1,101 tokens）
+  - 摘要：如果时间字段如created_at、updated_at、deleted_at为整型字段，GoFrame框架的ORM组件会自动识别并写入秒级时间戳。插入操作时created_at自动更新，但更新和删除不改变created_at。使用Replace方法会更新所有时间字段。在软删除情况下，所有查询自动包含deleted_at=0条件。
+  - 核心章节：示例SQL | created_at 写入时间 | deleted_at 数据软删除 | updated_at 更新时间 | 联表查询的场景 | 控制写入时间粒度
+  - 关键词：GoFrame, 时间维护, 整型字段, created_at, updated_at, deleted_at, 软删除, ORM组件
+- [时间维护-布尔字段](https://goframe.org/docs/core/gdb-chaining-soft-time-bool-fields.md)（更新：2026-01-27，约 419 tokens）
+  - 摘要：介绍GoFrame框架中时间字段为布尔字段的支持，通过示例展示如何使用布尔类型的deleted_at字段进行数据软删除。提供MySQL表结构定义以及在GoFrame中使用ORM组件进行创建记录和软删除操作的示例。
+  - 核心章节：示例SQL | created_at 写入时间 | deleted_at 数据软删除
+  - 关键词：GoFrame, GoFrame框架, 时间字段, 布尔字段, ORM组件, 自动识别, MySQL表结构, 软删除
+- [时间维护-SoftTimeOption](https://goframe.org/docs/core/gdb-chaining-soft-time-option.md)（更新：2026-01-27，约 443 tokens）
+  - 摘要：介绍如何在GoFrame框架中使用SoftTimeOption控制时间写入粒度，实现秒级到毫秒级的时间戳转换，并提供相关MySQL表结构和示例代码，帮助开发者灵活配置时间字段，支持多种时间粒度选项以满足不同项目需求，并通过ORM方法插入数据
+  - 核心章节：示例SQL | created_at 写入时间
+  - 关键词：GoFrame, 时间维护, SoftTimeOption, 数据库操作, 时间粒度, 毫秒级时间戳, MySQL表结构, ORM操作
+- [ORM链式操作-时间维护](https://goframe.org/docs/core/gdb-chaining-soft-time.md)（更新：2026-01-27，约 778 tokens）
+  - 摘要：使用GoFrame框架中的gdb模块进行ORM链式操作时的时间维护特性。通过自动填充创建、更新和删除时间，有效提高了开发效率。文章详细讲解了如何启用这些特性以及在执行数据库操作如插入、更新和删除时的实现方式。此外，还提供了针对软删除和忽略时间维护等场景的解决方案。
+  - 核心章节：基本介绍 | 特性配置 | 特性启用 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, ORM, 链式操作, 时间维护, gdb, 自动填充, 软删除

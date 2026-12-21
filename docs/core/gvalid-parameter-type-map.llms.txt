@@ -1,0 +1,24 @@
+# GoFrame — 数据校验-Map校验
+
+> 使用GoFrame框架进行数据校验，特别是针对Map类型的数据校验方法。通过GoFrame框架，开发者可以轻松实现对输入数据的验证，确保数据的有效性和完整性。页面详细阐述了使用验证规则的步骤，以提升应用程序的安全性和可靠性。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：核心组件 / 数据校验 / 数据校验-参数类型 / 数据校验-Map校验
+- 栏目主页：https://goframe.org/docs/core/gvalid-parameter-type-map
+- 文档版本：2.9.x
+- 收录文档：2 篇（总计约 972 tokens，最近更新：2026-01-27）
+- 上级栏目索引：[数据校验-参数类型](https://goframe.org/docs/core/gvalid-parameter-type.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [Map校验-基本使用](https://goframe.org/docs/core/gvalid-parameter-type-map-example.md)（更新：2026-01-27，约 479 tokens）
+  - 摘要：在GoFrame框架中进行Map校验，演示了如何使用默认及自定义错误提示。通过示例代码展示了如何对参数进行验证，以及在验证失败时输出相应的错误信息，帮助开发者更好地实现数据验证和错误处理机制。
+  - 核心章节：默认错误提示 | 自定义错误提示
+  - 关键词：GoFrame, GoFrame框架, 参数校验, Map校验, 自定义错误提示, 默认错误提示, 框架使用, 验证规则
+- [Map校验-校验顺序性](https://goframe.org/docs/core/gvalid-parameter-type-map-sequence.md)（更新：2026-01-27，约 493 tokens）
+  - 摘要：在GoFrame框架中实现Map校验的顺序性。通过修改规则参数类型为[]string，可以确保返回的错误信息顺序与设定规则一致，解决了golang中map类型无序性导致的校验结果不固定的问题。本教程提供了详细的示例代码和执行结果，帮助用户理解如何使用GoFrame进行顺序校验。
+  - 核心章节：基本介绍 | 顺序校验
+  - 关键词：Map校验, 校验顺序性, GoFrame, 参数校验, golang, map类型, 规则排序, 校验错误信息
