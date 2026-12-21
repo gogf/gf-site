@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "Core Components"
 category: "Core Components / Type Conversion"
 published: "2024-11-24"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "A comprehensive guide to basic scalar and primitive slice type conversion in the GoFrame gconv package. Covers signed/unsigned integers, floats, booleans, strings, Byte/Bytes, Rune/Runes, and the complete slice conversion family (SliceAny, SliceBool, SliceInt*, SliceUint*, SliceFloat*, SliceStr and their plural aliases), along with exact numeric string parsing (hexadecimal 0x/0X and decimal) and boolean conversion rules."
 keywords: ["GoFrame", "GoFrame framework", "type conversion", "basic types", "gconv", "Int conversion", "Uint conversion", "Float conversion", "Bool conversion", "Byte", "Rune", "Runes", "string conversion", "slice conversion", "SliceInt", "hexadecimal"]
 ---
@@ -165,7 +165,7 @@ When `gconv.Int*` or `gconv.Uint*` receives a `string`, it parses the value in t
 
 1. **Sign handling (`Int*` only)**: Recognizes a leading `+` or `-` sign.
 2. **Hexadecimal parsing**: Strings prefixed with `0x` or `0X` are parsed in base 16 (e.g., `gconv.Int("0xff")` returns `255`, `gconv.Int("-0xA")` returns `-10`, and `gconv.Uint("0X10")` returns `16`).
-3. **Decimal parsing**: Strings without a `0x`/`0X` prefix are parsed in **base 10 (decimal)**.
+3. **Decimal parsing & boundary protection**: Strings without a `0x`/`0X` prefix are parsed in **base 10 (decimal)**. Starting from `v2.10.7`, `gconv.Int64` accurately parses the minimum `int64` strings `"-9223372036854775808"` and `"-0x8000000000000000"` as `math.MinInt64` across all architectures (including `arm64`), rather than falling back to float conversion.
 4. **Float string fallback**: If integer parsing fails, `gconv` attempts `Float64` parsing and truncates toward zero (e.g., `gconv.Int("123.456")` returns `123`; `"NaN"` returns `0`). If parsing still fails, package-level functions return `0`.
 
 :::note No Automatic Octal or Binary Parsing

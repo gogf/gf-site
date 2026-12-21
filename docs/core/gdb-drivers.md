@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "核心组件"
 category: "核心组件 / 数据库ORM"
 published: "2026-12-18"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "一站式汇总GoFrame框架ORM模块官方支持的全部12个数据库驱动包，涵盖mysql、mariadb、tidb、oceanbase、pgsql、gaussdb、dm、mssql、oracle、sqlite、sqlitecgo与clickhouse的安装引入方式、配置link格式、类型映射、Upsert实现、行锁与方言特性差异。"
 keywords: ["GoFrame", "GoFrame框架", "ORM驱动", "gdb", "MySQL", "MariaDB", "TiDB", "OceanBase", "PostgreSQL", "GaussDB", "达梦DM", "SQLServer", "Oracle", "SQLite", "sqlitecgo", "ClickHouse", "数据库方言"]
 ---
@@ -162,7 +162,7 @@ database:
 
 - **不自动加双引号**：`GetChars()` 返回空字符串 `("", "")`，避免达梦将自动加双引号的标识符当作大小写敏感处理。
 - **大小写折叠与双引号保留**：`FoldIdentifier` 将未加引号的标识符折叠为大写以匹配达梦默认大写存储，同时完整保留显式双引号标识符的大小写语义（如 `"user"` 或 `"SYSDBA"."user"`）。
-- **`columnNameCase` 兼容**：元数据查询内部采用大小写不敏感的列名匹配，即使在 `extra` 中设置了达梦驱动参数 `columnNameCase=lower` 或 `upper`，`TableFields` 与 `WherePri` 仍可正常工作。
+- **`columnNameCase` 兼容与 `Tables` 按 `Schema` 过滤**：元数据查询内部采用大小写不敏感的列名匹配，即使在 `extra` 中设置了达梦驱动参数 `columnNameCase=lower` 或 `upper`，`TableFields` 与 `WherePri` 仍可正常工作；自 `v2.10.7` 起，`Driver.Tables(ctx, schema...)` 会严格按折叠后的目标 `schema` 通过 `WHERE OWNER = ?` 过滤并读取 `TABLE_NAME`，避免返回登录账号可见的跨 `schema` 全部表（当 `schema` 为空时返回 `gcode.CodeInvalidParameter` 错误）。
 
 ### 写入原子性与 SQL 改写
 
@@ -185,6 +185,7 @@ database:
 
 - **`uniqueidentifier` 混合字节序转换**：SQL Server 底层按小端前 8 字节 + 大端后 8 字节（COM/Win32 GUID 布局）传输 `UNIQUEIDENTIFIER`。`mssql` 驱动自动通过 `go-mssqldb` 的 `UniqueIdentifier.Scan` 完成字节序重排并转换为标准 RFC 4122 格式的 `uuid.UUID`。
 - **自动支持 `LastInsertId()`**：执行普通 `INSERT` 时，若目标表包含 `IDENTITY` 自增列，驱动会自动在列清单后注入 `OUTPUT INSERTED."col"` 子句并以查询方式取回首行返回值作为 `LastInsertId()`。
+- **`TableFields` 元数据查询优化**：支持数据表、视图及同库同义词的字段元数据解析；自 `v2.10.7` 起，通过 `DECLARE @object_id` 一次性解析目标对象 `ID` 后再筛选 `sys.columns`，大幅降低大型数据库中首次读取表结构元数据时的查询耗时。
 - **基于 `MERGE` 的 Upsert**：`Save`、`Replace` 与 `InsertIgnore` 均基于 `MERGE` 实现（需主键或 `OnConflict`；事务内多条记录使用 `SAVEPOINT gf_merge` 保护）。
 - **行锁子句自动转为表提示（Table Hints）**：由于 SQL Server 不支持末尾 `FOR UPDATE` 等子句，驱动会在 `DoFilter` 中自动将行锁子句移至主表名及别名之后并转换为等价的表提示：
 

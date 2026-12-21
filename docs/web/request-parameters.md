@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "WEB 服务开发"
 category: "WEB 服务开发 / 请求输入"
 published: "2024-10-21"
-updated: "2026-12-18"
-description: "详细介绍 GoFrame 框架中 ghttp.Request 的复杂参数解析规则与常用参数处理特性，包括同名参数与 v2.10.4 结构体切片字段自动绑定、数组与多级 Map 参数、v2.10.5 过滤 GetQueryMap 保留 GET Body 参数值、v2.9.1 起支持默认值的 GetHeader、v2.10.4 导出的规范化 ghttp.Header* 常量以及规范路由 in:\"header\" / in:\"cookie\" 标签绑定。"
-keywords: ["GoFrame", "GoFrame框架", "复杂参数", "请求输入", "Query参数", "Form参数", "同名参数", "切片绑定", "数组参数", "Map参数", "GetQueryMap", "Header参数", "GetHeader", "Header常量", "in标签", "Cookie绑定", "ghttp"]
+updated: "2026-12-21"
+description: "详细介绍 GoFrame 框架中 ghttp.Request 的复杂参数解析规则与常用参数处理特性，包括同名参数与 v2.10.4 结构体切片字段自动绑定、数组与多级 Map 参数、v2.10.5 过滤 GetQueryMap 保留 GET Body 参数值、v2.9.1 起支持默认值的 GetHeader、v2.10.4 导出的规范化 ghttp.Header* 常量、v2.10.7 废弃 HeaderXUrlPath 改用 RequestWithServePath 进行进程内路由重分发，以及规范路由 in:\"header\" / in:\"cookie\" 标签绑定。"
+keywords: ["GoFrame", "GoFrame框架", "复杂参数", "请求输入", "Query参数", "Form参数", "同名参数", "切片绑定", "数组参数", "Map参数", "GetQueryMap", "Header参数", "GetHeader", "Header常量", "RequestWithServePath", "in标签", "Cookie绑定", "ghttp"]
 ---
 
 # 请求输入-参数处理
@@ -337,11 +337,30 @@ X-Custom-Header: default-value
 | `ghttp.HeaderAccessControlRequestHeaders` | `"Access-Control-Request-Headers"` |
 | `ghttp.HeaderAccessControlRequestMethod` | `"Access-Control-Request-Method"` |
 
-#### 自定义路由头
+#### 进程内路由重分发（`v2.10.7` 安全变更）
 
-| 常量名 | 对应值 | 说明 |
-| --- | --- | --- |
-| `ghttp.HeaderXUrlPath` | `"X-Url-Path"` | 用于自定义路由处理器指定匹配路径而不修改原始 `URL.Path`（`v2.10.4` 起规范化为 `"X-Url-Path"`）。 |
+| 常量 / 函数 | 说明 |
+| --- | --- |
+| `ghttp.HeaderXUrlPath` | **已废弃（`Deprecated`，`v2.10.7` 起）**：历史路由覆盖头 `"X-Url-Path"`。自 `v2.10.7` 起，`Server.ServeHTTP` 在路由匹配前会主动忽略并删除客户端传入的 `X-Url-Path` 请求头，防止外部客户端伪造请求头绕过基于路径的访问控制。 |
+| `ghttp.RequestWithServePath(r *http.Request, path string) *http.Request` | **`v2.10.7` 新增**：用于在服务端应用代码（如 `s.SetHandler`）中通过请求 `context` 安全指定进程内路由重分发路径，同时保持客户端原始 `r.URL.Path` 不变，且目标路由上的中间件与 `Hook` 会正常执行。传入空字符串 `""` 可清除此前设置的覆盖路径。 |
+
+如业务此前在 `SetHandler` 中通过设置 `ghttp.HeaderXUrlPath` 实现进程内路由重分发，请迁移为 `ghttp.RequestWithServePath`：
+
+```go
+s.SetHandler(func(w http.ResponseWriter, r *http.Request) {
+	// 迁移前（v2.10.7 起已失效，请求头会被忽略并清除）：
+	// r.Header.Set(ghttp.HeaderXUrlPath, "/internal")
+	// s.ServeHTTP(w, r)
+
+	// 迁移后（v2.10.7+ 推荐）：
+	r = ghttp.RequestWithServePath(r, "/internal")
+	s.ServeHTTP(w, r)
+})
+```
+
+:::warning 安全提示
+传入 `ghttp.RequestWithServePath` 的 `path` 必须由服务端应用逻辑自行决定，**切勿**将客户端请求头或其他用户可控输入直接传入，否则仍可能导致访问控制绕过。
+:::
 
 ### 结构体 `in:"header"` 与 `in:"cookie"` 标签绑定
 

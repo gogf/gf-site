@@ -13,6 +13,40 @@
   ],
   "items": [
     {
+      "id": "https://goframe.org/en/docs/components/crypto-gaes",
+      "url": "https://goframe.org/en/docs/components/crypto-gaes",
+      "title": "AES",
+      "summary": "Use the gaes component in the GoFrame framework for AES symmetric encryption and decryption. Built on Go standard library crypto/aes and crypto/cipher, gaes supports AES-128/192/256 key lengths, CBC mode with PKCS#7 padding, CFB mode with ZeroPadding, standalone PKCS#5/PKCS#7/Zero padding utilities, and production best practices for random IVs and Base64 encoding.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame Framework",
+        "AES Algorithm",
+        "Symmetric Encryption",
+        "Encryption and Decryption",
+        "gaes",
+        "EncryptCBC",
+        "DecryptCBC",
+        "EncryptCFB",
+        "DecryptCFB",
+        "PKCS7Padding",
+        "PKCS5Padding",
+        "ZeroPadding",
+        "IVDefaultValue",
+        "Base64",
+        "crypto"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/components/crypto-gaes.md",
+      "_goframe_section": "Components",
+      "_goframe_category_path": [
+        "Components",
+        "Cryptography"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2298
+    },
+    {
       "id": "https://goframe.org/en/ai/llms-txt",
       "url": "https://goframe.org/en/ai/llms-txt",
       "title": "AI Docs Index & LLMs Support (llms.txt)",
@@ -84,6 +118,245 @@
       "_goframe_estimated_tokens": 914
     },
     {
+      "id": "https://goframe.org/en/docs/components/container-garray-funcs",
+      "url": "https://goframe.org/en/docs/components/container-garray-funcs",
+      "title": "Array - Methods",
+      "summary": "Comprehensive method reference for GoFrame's garray package, covering common array operations (illustrated with StrArray), v2.10+ generic array constructors (TArray[T comparable] and SortedTArray[T comparable]), and sorted-array-specific methods (Add, SetUnique, SetComparator, SetSorter). Includes verified signatures and runnable examples for Append, InsertBefore/InsertAfter, Filter/FilterNil/FilterEmpty, RemoveValues, Range (including negative and omitted end), SubSlice, Sort, DeepCopy, and more.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame Framework",
+        "garray",
+        "array manipulation",
+        "method reference",
+        "StrArray",
+        "TArray",
+        "SortedTArray",
+        "Filter",
+        "FilterNil",
+        "RemoveValues",
+        "DeepCopy",
+        "Range",
+        "SubSlice",
+        "SetUnique",
+        "SetComparator",
+        "SetSorter"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/components/container-garray-funcs.md",
+      "_goframe_section": "Components",
+      "_goframe_category_path": [
+        "Components",
+        "Data Structures",
+        "数组类型-garray"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 8879
+    },
+    {
+      "id": "https://goframe.org/en/docs/cli",
+      "url": "https://goframe.org/en/docs/cli",
+      "title": "CLI Tool",
+      "summary": "Overview of the powerful gf command-line development tool provided by the GoFrame framework. Covering 14 core subcommands—project scaffolding, code generation, auto compiling, cross-compiling, resource packing, Docker image building, template parsing, offline documentation serving, AI coding-agent linking, Golang environment inspection, framework upgrades, and compatibility fixing—gf supports both CLI flags and hack/config.yaml configuration along with debug mode to streamline engineering workflows.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame framework",
+        "gf command line tool",
+        "development tools",
+        "CLI tool",
+        "framework design conventions",
+        "command line options",
+        "configuration file",
+        "debug mode",
+        "code generation",
+        "cross-compiling",
+        "auto compiling",
+        "template parsing",
+        "offline docs",
+        "coding agents",
+        "environment variables"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/cli.md",
+      "_goframe_section": "Development Tools",
+      "_goframe_category_path": [
+        "Development Tools"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2158
+    },
+    {
+      "id": "https://goframe.org/en/docs/web/cookie",
+      "url": "https://goframe.org/en/docs/web/cookie",
+      "title": "Cookie",
+      "summary": "A complete guide to HTTP Cookie management using ghttp.Cookie in GoFrame. Covers accurate API signatures and examples for Get, Set, SetCookie, SetHttpCookie, Remove, and SessionId helpers, explains CookieOptions (SameSite, Secure, HttpOnly) and global ServerConfig Cookie settings, and demonstrates how to configure browser-session cookies.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "Cookie",
+        "GoFrame",
+        "GoFrame Framework",
+        "ghttp",
+        "SessionId",
+        "gfsessionid",
+        "CookieOptions",
+        "SameSite",
+        "Secure",
+        "HttpOnly",
+        "SetCookie",
+        "SetHttpCookie",
+        "HTTP Server",
+        "ServerConfig",
+        "Session Management",
+        "Web Development"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/web/cookie.md",
+      "_goframe_section": "Web Server",
+      "_goframe_category_path": [
+        "Web Server"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1743
+    },
+    {
+      "id": "https://goframe.org/en/docs/components/os-gcron-pattern",
+      "url": "https://goframe.org/en/docs/components/os-gcron-pattern",
+      "title": "Cron Job - Expressions",
+      "summary": "Detailed guide to cron expression syntax and best practices in the GoFrame gcron module, covering 6-field second-level patterns, the # ignore-seconds mode for 5-field Linux crontab compatibility, allowed values including short and full month/weekday names, special characters with step validation rules, predefined aliases, and @every intervals powered by gtime.ParseDuration.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame Framework",
+        "Scheduled Tasks",
+        "gcron",
+        "cron Expressions",
+        "Linux Crontab",
+        "Time Scheduling",
+        "Special Characters",
+        "Step Validation",
+        "Predefined Formats",
+        "Time Interval",
+        "gtime.ParseDuration",
+        "Full Month Names",
+        "Expression Examples",
+        "Second-Level Scheduling"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/components/os-gcron-pattern.md",
+      "_goframe_section": "Components",
+      "_goframe_category_path": [
+        "Components",
+        "OS & System",
+        "定时任务-gcron"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1493
+    },
+    {
+      "id": "https://goframe.org/en/docs/cli/gen-dao",
+      "url": "https://goframe.org/en/docs/cli/gen-dao",
+      "title": "Dao/Do/Entity Generating",
+      "summary": "Usage and configuration guide for GoFrame CLI's gf gen dao command, which automatically generates dao, do, entity, and optional table field definition Go files from database schemas. Built-in drivers support MySQL, MariaDB, TiDB, PostgreSQL, MSSQL, Oracle, SQLite, and ClickHouse out of the box, with Dameng (dm) enabled via -tags dm, plus wildcard table matching, fileNameCase, typeMapping, fieldMapping, shardingPattern, and genTable.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame Framework",
+        "gf gen dao",
+        "gen dao",
+        "Data Access Object",
+        "Data Transformation Model",
+        "Entity Model",
+        "Go Code Generation",
+        "ORM Configuration",
+        "fileNameCase",
+        "shardingPattern",
+        "typeMapping",
+        "fieldMapping",
+        "genTable",
+        "Database Drivers",
+        "DM Driver",
+        "hack/config.yaml"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/cli/gen-dao.md",
+      "_goframe_section": "Development Tools",
+      "_goframe_category_path": [
+        "Development Tools",
+        "代码生成-gen"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 6667
+    },
+    {
+      "id": "https://goframe.org/en/docs/components/crypto-gdes",
+      "url": "https://goframe.org/en/docs/components/crypto-gdes",
+      "title": "DES",
+      "summary": "Use the gdes component in the GoFrame framework for DES and 3DES (TripleDES) symmetric encryption and decryption. Built on Go standard library crypto/des, gdes supports ECB and CBC modes for both DES and TripleDES, PKCS5PADDING and NOPADDING options, and automatic expansion of 16-byte TripleDES keys to 24 bytes for legacy system compatibility.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame Framework",
+        "DES Algorithm",
+        "3DES",
+        "TripleDES",
+        "gdes",
+        "Symmetric Encryption",
+        "EncryptECB",
+        "DecryptECB",
+        "EncryptECBTriple",
+        "DecryptECBTriple",
+        "EncryptCBC",
+        "DecryptCBC",
+        "EncryptCBCTriple",
+        "DecryptCBCTriple",
+        "PKCS5PADDING",
+        "NOPADDING",
+        "crypto"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/components/crypto-gdes.md",
+      "_goframe_section": "Components",
+      "_goframe_category_path": [
+        "Components",
+        "Cryptography"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1976
+    },
+    {
+      "id": "https://goframe.org/en/docs/cli/doc",
+      "url": "https://goframe.org/en/docs/cli/doc",
+      "title": "Docs Download",
+      "summary": "Download the official GoFrame documentation from pages.goframe.org with gf doc and serve it locally for offline reading. Supports Chinese, English and bilingual docs, the latest and archived versions, a per-language lite archive and a full archive. The command runs an interactive wizard for version and download source selection, probes GitHub and built-in mirrors for connectivity, reuses downloaded copies and can download a corrupted archive again.",
+      "date_published": "2026-12-01T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame framework",
+        "gf command line",
+        "documentation download",
+        "gf doc",
+        "offline docs",
+        "local documentation server",
+        "interactive wizard",
+        "mirror acceleration",
+        "proxy download",
+        "multilingual docs",
+        "archived docs",
+        "CLI tool",
+        "GoFrame documentation",
+        "lite edition"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/cli/doc.md",
+      "_goframe_section": "Development Tools",
+      "_goframe_category_path": [
+        "Development Tools"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2804
+    },
+    {
       "id": "https://goframe.org/en/articles/goframe-geo-ai-agent-guide",
       "url": "https://goframe.org/en/articles/goframe-geo-ai-agent-guide",
       "title": "GoFrame Official Website Now Supports GEO: Faster, Cleaner, and More Accurate Documentation for AI Agents",
@@ -118,6 +391,253 @@
       "_goframe_estimated_tokens": 2441
     },
     {
+      "id": "https://goframe.org/en/docs/micro-service/config",
+      "url": "https://goframe.org/en/docs/micro-service/config",
+      "title": "GRPC Server Configuration",
+      "summary": "A comprehensive guide to gRPC server configuration in GoFrame v2.10.6. Covers all fields of GrpcServerConfig, default values returned by NewConfig(), batch updates via SetWithMap and MustSetWithMap, and the v2.10.6 server-side unary timeout controls (Timeout, MethodTimeouts, and the built-in UnaryTimeout interceptor) including cooperative cancellation notes. Also includes a complete YAML configuration template, logger extension settings, random port listening, and custom registration endpoints.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame Framework",
+        "Configuration Management",
+        "Server Configuration",
+        "GrpcServerConfig",
+        "Timeout",
+        "MethodTimeouts",
+        "UnaryTimeout",
+        "Options",
+        "SetWithMap",
+        "MustSetWithMap",
+        "Log Configuration",
+        "Log Component",
+        "Server Listening",
+        "Error Logging",
+        "Access Logging",
+        "gRPC Service",
+        "Service Registration",
+        "Endpoints"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/micro-service/config.md",
+      "_goframe_section": "Microservices",
+      "_goframe_category_path": [
+        "Microservices"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 3126
+    },
+    {
+      "id": "https://goframe.org/en/docs/components/encoding-ghtml",
+      "url": "https://goframe.org/en/docs/components/encoding-ghtml",
+      "title": "HTML",
+      "summary": "Complete guide to the encoding/ghtml package in GoFrame for HTML tag stripping, HTML entity and special-character escaping/unescaping, and in-place escaping of string values in maps and struct pointers via SpecialCharsMapOrStruct. Includes all 6 API signatures, behavioral differences, usage caveats, and runnable examples.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame framework",
+        "ghtml",
+        "HTML encoding",
+        "HTML escaping",
+        "StripTags",
+        "Entities",
+        "EntitiesDecode",
+        "SpecialChars",
+        "SpecialCharsDecode",
+        "SpecialCharsMapOrStruct",
+        "XSS prevention",
+        "strip HTML tags",
+        "html.EscapeString",
+        "web security"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/components/encoding-ghtml.md",
+      "_goframe_section": "Components",
+      "_goframe_category_path": [
+        "Components",
+        "Encoding & Decoding"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1563
+    },
+    {
+      "id": "https://goframe.org/en/docs/web/http-client",
+      "url": "https://goframe.org/en/docs/web/http-client",
+      "title": "HTTPClient",
+      "summary": "A comprehensive overview of GoFrame's high-performance HTTP client component gclient. Covers constructors including g.Client, gclient.New, NewWithTimeout, and NewWithHttpClient, default 30-second timeout and Transport connection pool settings, Set* configuration and chainable methods, structured DoRequestObj requests, Response handling and closing rules, and key behavioral notes such as opt-in service discovery since v2.9.0.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame Framework",
+        "HTTP Client",
+        "gclient",
+        "HTTP Request",
+        "Chain Operations",
+        "HTTP Methods",
+        "Custom Requests",
+        "Connection Pool",
+        "Return Objects",
+        "NewWithTimeout",
+        "NewWithHttpClient",
+        "DoRequestObj",
+        "SetTransportTimeout",
+        "SetDiscovery",
+        "SetBodyContent"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/web/http-client.md",
+      "_goframe_section": "Web Server",
+      "_goframe_category_path": [
+        "Web Server",
+        "HTTPClient"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 4129
+    },
+    {
+      "id": "https://goframe.org/en/docs/web/http-client-transport",
+      "url": "https://goframe.org/en/docs/web/http-client-transport",
+      "title": "HTTPClient - Transport",
+      "summary": "A comprehensive guide to customizing the underlying Transport of GoFrame's HTTPClient (gclient). Explains default Transport settings and why DisableKeepAlives must be set to false for connection pooling to take effect, plus SetTransport, v2.10.3 fine-grained transport timeouts, TLS verification and mTLS with SetTLSKeyCrt/SetTLSConfig/LoadKeyCrt, and Unix Socket transport.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame Framework",
+        "HTTPClient",
+        "gclient",
+        "Transport",
+        "SetTransport",
+        "DisableKeepAlives",
+        "Client Connection Pool",
+        "MaxIdleConnsPerHost",
+        "MaxConnsPerHost",
+        "SetTransportTimeout",
+        "SetResponseHeaderTimeout",
+        "SetTLSHandshakeTimeout",
+        "SetExpectContinueTimeout",
+        "SetTLSKeyCrt",
+        "SetTLSConfig",
+        "LoadKeyCrt",
+        "Unix Socket"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/web/http-client-transport.md",
+      "_goframe_section": "Web Server",
+      "_goframe_category_path": [
+        "Web Server",
+        "HTTPClient"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1861
+    },
+    {
+      "id": "https://goframe.org/en/docs/web/senior-server-metrics",
+      "url": "https://goframe.org/en/docs/web/senior-server-metrics",
+      "title": "HTTPServer - Metrics",
+      "summary": "A complete reference to GoFrame HTTP Server built-in monitoring metrics, covering how gmetric enables collection, all 6 server metrics (including UpDownCounter and Histogram default millisecond buckets), all 8 attribute labels with accurate types (such as integer error.code and http.route fallback), and the exact per-metric attribute subsets (including http.route added to http.server.request.duration in v2.10.7).",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame Framework",
+        "HTTP Server",
+        "ghttp",
+        "gmetric",
+        "Monitoring Metrics",
+        "UpDownCounter",
+        "Histogram",
+        "Counter",
+        "Metric Attributes",
+        "Labels",
+        "Performance Optimization",
+        "Request Duration",
+        "Active Requests",
+        "Byte Size",
+        "OpenTelemetry",
+        "Prometheus"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/web/senior-server-metrics.md",
+      "_goframe_section": "Web Server",
+      "_goframe_category_path": [
+        "Web Server",
+        "Advanced Features"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1287
+    },
+    {
+      "id": "https://goframe.org/en/docs/components/container-gmap-funcs",
+      "url": "https://goframe.org/en/docs/components/container-gmap-funcs",
+      "title": "Map - Methods",
+      "summary": "Comprehensive method reference for GoFrame's container/gmap module, covering v2.10+ generic map constructors (KVMap, ListKVMap, TreeKVMap), NilChecker and SetNilChecker APIs, v2.10.3+ error-returning lazy-loading methods (GetOrSetFuncWithError, SetIfNotExistFuncWithError), and full traditional AnyAnyMap and ListMap operations including iteration, diffing, deep copying, and JSON serialization.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame Framework",
+        "gmap",
+        "AnyAnyMap",
+        "KVMap",
+        "ListKVMap",
+        "TreeKVMap",
+        "NilChecker",
+        "SetNilChecker",
+        "GetOrSetFuncWithError",
+        "SetIfNotExistFuncWithError",
+        "Diff",
+        "IsSubOf",
+        "DeepCopy",
+        "IteratorAsc",
+        "IteratorDesc",
+        "map methods",
+        "concurrency safety"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/components/container-gmap-funcs.md",
+      "_goframe_section": "Components",
+      "_goframe_category_path": [
+        "Components",
+        "Data Structures",
+        "字典类型-gmap"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 8473
+    },
+    {
+      "id": "https://goframe.org/en/docs/core/gdb-drivers",
+      "url": "https://goframe.org/en/docs/core/gdb-drivers",
+      "title": "ORM - Drivers & Features",
+      "summary": "A complete reference to all 12 official GoFrame ORM database drivers (mysql, mariadb, tidb, oceanbase, pgsql, gaussdb, dm, mssql, oracle, sqlite, sqlitecgo, clickhouse), covering installation, link formats, type mappings, upsert implementations, row locks, and dialect-specific behaviors.",
+      "date_published": "2026-12-18T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame Framework",
+        "ORM Drivers",
+        "gdb",
+        "MySQL",
+        "MariaDB",
+        "TiDB",
+        "OceanBase",
+        "PostgreSQL",
+        "GaussDB",
+        "DM",
+        "Dameng",
+        "SQL Server",
+        "Oracle",
+        "SQLite",
+        "sqlitecgo",
+        "ClickHouse",
+        "SQL Dialects"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/core/gdb-drivers.md",
+      "_goframe_section": "Core Components",
+      "_goframe_category_path": [
+        "Core Components",
+        "Database ORM"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 5640
+    },
+    {
       "id": "https://goframe.org/en/preface",
       "url": "https://goframe.org/en/preface",
       "title": "Preface",
@@ -150,6 +670,434 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 1427
+    },
+    {
+      "id": "https://goframe.org/en/docs/components/contrib-nosql-redis-conn",
+      "url": "https://goframe.org/en/docs/components/contrib-nosql-redis-conn",
+      "title": "Redis - Conn",
+      "summary": "Detailed guide to advanced features in GoFrame's gredis component, covering dedicated pinned physical connections via Conn and MustConn (supporting MULTI/EXEC, SELECT, and WATCH in single-instance and Sentinel modes since v2.10.3+, plus Cluster mode fallback caveats), full Conn and ConnCommand interfaces, Pub/Sub usage, and raw go-redis UniversalClient access via Client() for Pipeline and PoolStats().",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame framework",
+        "gredis",
+        "Redis",
+        "Conn object",
+        "MustConn",
+        "pinned connection",
+        "transaction",
+        "MULTI",
+        "EXEC",
+        "SELECT",
+        "WATCH",
+        "PubSub",
+        "raw client",
+        "Client",
+        "UniversalClient",
+        "Pipeline",
+        "PoolStats"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/components/contrib-nosql-redis-conn.md",
+      "_goframe_section": "Components",
+      "_goframe_category_path": [
+        "Components",
+        "NoSQL Redis"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2268
+    },
+    {
+      "id": "https://goframe.org/en/docs/components/text-gregex-funcs",
+      "url": "https://goframe.org/en/docs/components/text-gregex-funcs",
+      "title": "Regular Expressions - Methods",
+      "summary": "Complete reference for all public methods of the GoFrame text/gregex regular expression component, covering IsMatch/IsMatchString checks, Match/MatchAll subpattern extraction, Quote metacharacter escaping, Replace/ReplaceFunc/ReplaceFuncMatch callback replacements, Split regex splitting, and Validate pattern validation with signatures and runnable examples.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame framework",
+        "gregex",
+        "regular expressions",
+        "IsMatch",
+        "IsMatchString",
+        "Match",
+        "MatchString",
+        "MatchAll",
+        "MatchAllString",
+        "Quote",
+        "Replace",
+        "ReplaceString",
+        "ReplaceFunc",
+        "ReplaceStringFunc",
+        "ReplaceFuncMatch",
+        "ReplaceStringFuncMatch",
+        "Split",
+        "Validate"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/components/text-gregex-funcs.md",
+      "_goframe_section": "Components",
+      "_goframe_category_path": [
+        "Components",
+        "Text Processing",
+        "正则表达式-gregex"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1964
+    },
+    {
+      "id": "https://goframe.org/en/docs/web/request-file-uploading",
+      "url": "https://goframe.org/en/docs/web/request-file-uploading",
+      "title": "Request - File Uploading",
+      "summary": "This document provides a server-side guide to handling multipart file uploads in GoFrame, covering r.GetUploadFile and r.GetUploadFiles, UploadFile and UploadFiles Save methods with optional random renaming, structured single and multiple file receiving in standard routing using *ghttp.UploadFile and ghttp.UploadFiles with the type:\"file\" tag, and ClientMaxBodySize and FormParsingMemory server settings.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame framework",
+        "File Uploading",
+        "Request Input",
+        "UploadFile",
+        "UploadFiles",
+        "GetUploadFile",
+        "GetUploadFiles",
+        "multipart",
+        "standard router",
+        "type tag",
+        "ClientMaxBodySize",
+        "FormParsingMemory",
+        "single file upload",
+        "multiple file upload",
+        "Save method"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/web/request-file-uploading.md",
+      "_goframe_section": "Web Server",
+      "_goframe_category_path": [
+        "Web Server",
+        "Request Input"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2001
+    },
+    {
+      "id": "https://goframe.org/en/docs/web/request-parameters",
+      "url": "https://goframe.org/en/docs/web/request-parameters",
+      "title": "Request - Parameters",
+      "summary": "Learn how ghttp.Request parses complex Query and Form parameters in GoFrame, including repeated query parameter auto-binding to struct slice fields (v2.10.4), array and nested Map parameters, filtered GetQueryMap preserving GET body values (v2.10.5), GetHeader default values (since v2.9.1), exported canonical ghttp.Header* constants (v2.10.4), deprecating HeaderXUrlPath in favor of RequestWithServePath for in-process route re-dispatch (v2.10.7), and strict-routing in:\"header\" / in:\"cookie\" struct tag binding.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame framework",
+        "complex parameters",
+        "request input",
+        "Query parameters",
+        "Form parameters",
+        "repeated parameters",
+        "slice binding",
+        "array parameters",
+        "Map parameters",
+        "GetQueryMap",
+        "Header parameters",
+        "GetHeader",
+        "Header constants",
+        "RequestWithServePath",
+        "in tag",
+        "Cookie binding",
+        "ghttp"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/web/request-parameters.md",
+      "_goframe_section": "Web Server",
+      "_goframe_category_path": [
+        "Web Server",
+        "Request Input"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 3656
+    },
+    {
+      "id": "https://goframe.org/en/docs/components/crypto-grsa",
+      "url": "https://goframe.org/en/docs/components/crypto-grsa",
+      "title": "RSA Algorithm-grsa",
+      "summary": "Use the grsa component in the GoFrame framework for RSA asymmetric encryption, decryption, and key management. Available since GoFrame v2.9.7, grsa supports generating PKCS#1 and PKCS#8 PEM key pairs, extracting PKCS#1 public keys, auto-detecting private key formats, and encrypting/decrypting with recommended OAEP padding (including custom hashes and Base64 helpers) as well as legacy PKCS#1 v1.5 compatibility.",
+      "date_published": "2026-01-27T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame Framework",
+        "RSA Algorithm",
+        "Encryption and Decryption",
+        "grsa",
+        "Public Key Encryption",
+        "Private Key Decryption",
+        "Asymmetric Encryption",
+        "PKCS1",
+        "PKCS8",
+        "PKIX",
+        "OAEP",
+        "PEM",
+        "Base64",
+        "EncryptOAEP",
+        "DecryptOAEP",
+        "GenerateKeyPair",
+        "crypto"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/components/crypto-grsa.md",
+      "_goframe_section": "Components",
+      "_goframe_category_path": [
+        "Components",
+        "Cryptography"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 4075
+    },
+    {
+      "id": "https://goframe.org/en/docs/micro-service/registry-discovery",
+      "url": "https://goframe.org/en/docs/micro-service/registry-discovery",
+      "title": "Service Registry and Discovery",
+      "summary": "Comprehensive guide to service registry and discovery in the GoFrame microservice framework managed by the gsvc component. Covers all 6 official registry implementations (file, etcd, polaris, zookeeper, consul, and nacos), highlighting consul.New error handling and functional options, nacos SDK v2.3.6 concurrency-safe functional options and deprecated Set* methods, and etcd inline auth and Option configuration. Also explains gsvc environment variable overrides, why gclient disables discovery by default and how to enable it via SetDiscovery or chained Discovery, and complete HTTP and gRPC examples.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame framework",
+        "service registry",
+        "service discovery",
+        "microservice architecture",
+        "gsvc component",
+        "etcd",
+        "zookeeper",
+        "polaris",
+        "consul",
+        "nacos",
+        "file",
+        "gclient discovery",
+        "functional options",
+        "environment variables",
+        "service governance"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/micro-service/registry-discovery.md",
+      "_goframe_section": "Microservices",
+      "_goframe_category_path": [
+        "Microservices"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 3869
+    },
+    {
+      "id": "https://goframe.org/en/docs/components/net-gsvc",
+      "url": "https://goframe.org/en/docs/components/net-gsvc",
+      "title": "Service Registry and Discovery",
+      "summary": "Overview and navigation bridge for GoFrame net/gsvc service registry and discovery abstraction, summarizing Registry, Registrar, Discovery, and Watcher interfaces along with LocalService, Endpoint, Endpoints, and Metadata data structures, linking to detailed microservices guides.",
+      "date_published": "2026-12-18T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame Framework",
+        "gsvc",
+        "Service Registry",
+        "Service Discovery",
+        "Microservices",
+        "Registry",
+        "Registrar",
+        "Discovery",
+        "Watcher",
+        "Service",
+        "LocalService",
+        "Endpoint",
+        "Endpoints",
+        "Metadata",
+        "SearchInput",
+        "Network Component"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/components/net-gsvc.md",
+      "_goframe_section": "Components",
+      "_goframe_category_path": [
+        "Components",
+        "Networking"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1109
+    },
+    {
+      "id": "https://goframe.org/en/docs/web/session-file",
+      "url": "https://goframe.org/en/docs/web/session-file",
+      "title": "Session - File",
+      "summary": "A complete guide to persistent file-backed Session storage using StorageFile in GoFrame. Explains per-request lazy loading, 8-byte millisecond timestamp TTL verification, dirty-only writes with Unix atomic snapshot replacement, asynchronous batched TTL refresh every 10 seconds, hourly expired file cleanup, custom directory paths, AES encryption options, and provides a runnable example.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame Framework",
+        "Session",
+        "File Storage",
+        "ghttp.Server",
+        "StorageFile",
+        "NewStorageFile",
+        "DefaultStorageFilePath",
+        "DefaultStorageFileUpdateTTLInterval",
+        "DefaultStorageFileClearExpiredInterval",
+        "SetCryptoEnabled",
+        "SetCryptoKey",
+        "Atomic Write",
+        "JSON Serialization",
+        "Session Management",
+        "Session Persistence"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/web/session-file.md",
+      "_goframe_section": "Web Server",
+      "_goframe_category_path": [
+        "Web Server",
+        "Session"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1427
+    },
+    {
+      "id": "https://goframe.org/en/docs/components/container-gset-funcs",
+      "url": "https://goframe.org/en/docs/components/container-gset-funcs",
+      "title": "Set - Methods",
+      "summary": "Comprehensive method reference for GoFrame's container/gset module, covering v2.10+ generic TSet[T comparable] constructors, NilChecker and SetNilChecker APIs, DeepCopy, conditional writes (AddIfNotExist*), set algebra (Intersect, Diff, Union, Complement), membership checks, Walk transformations, and JSON/UnmarshalValue serialization examples.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame Framework",
+        "Set Type",
+        "gset",
+        "TSet",
+        "Set",
+        "IntSet",
+        "StrSet",
+        "NilChecker",
+        "NewTSet",
+        "NewTSetFrom",
+        "NewTSetWithChecker",
+        "NewTSetWithCheckerFrom",
+        "SetNilChecker",
+        "DeepCopy",
+        "AddIfNotExist",
+        "IsSubsetOf",
+        "UnmarshalValue",
+        "Concurrent Safety"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/components/container-gset-funcs.md",
+      "_goframe_section": "Components",
+      "_goframe_category_path": [
+        "Components",
+        "Data Structures",
+        "集合类型-gset"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 4487
+    },
+    {
+      "id": "https://goframe.org/en/docs/components/text-gstr",
+      "url": "https://goframe.org/en/docs/components/text-gstr",
+      "title": "String Processing",
+      "summary": "Complete reference for the GoFrame text/gstr string processing component, providing rich string utilities beyond the Go standard library including NotFoundIndex, judgment and length, case and naming conversion (CaseConvert/CaseTypeMatch), splitting and destructuring (List2/List3), position lookup, callback replacement (ReplaceFunc/ReplaceIFunc), substring limiting, version validation and comparison (IsGNUVersion), and similarity calculation.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame framework",
+        "gstr",
+        "string processing",
+        "text processing component",
+        "string judgment",
+        "case conversion",
+        "string comparison",
+        "split and join",
+        "naming conversion",
+        "CaseConvert",
+        "List2",
+        "ReplaceFunc",
+        "IsGNUVersion",
+        "NotFoundIndex",
+        "position finding",
+        "substring extraction"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/components/text-gstr.md",
+      "_goframe_section": "Components",
+      "_goframe_category_path": [
+        "Components",
+        "Text Processing"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 11518
+    },
+    {
+      "id": "https://goframe.org/en/docs/components/os-gtime-funcs",
+      "url": "https://goframe.org/en/docs/components/os-gtime-funcs",
+      "title": "Time - Methods",
+      "summary": "Comprehensive reference for core public methods of GoFrame's os/gtime component. Covers New and NewFrom* constructors, Format/FormatNew/FormatTo and Layout/LayoutNew/LayoutTo formatting, timestamps and time zone conversions (ToZone/ToLocation/Local/UTC), time arithmetic (Add/AddStr/AddDate/Round/Truncate/Sub/Clone), StartOf*/EndOf* boundaries with nanosecond precision options, comparisons, WeeksOfYear calendar helpers, and JSON/SQL Scan and Value interfaces.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame framework",
+        "gtime",
+        "time management",
+        "methods",
+        "NewFromStr",
+        "FormatNew",
+        "LayoutNew",
+        "EndOfDay",
+        "StartOfDay",
+        "AddStr",
+        "Round",
+        "Truncate",
+        "Sub",
+        "Clone",
+        "MarshalJSON",
+        "UnmarshalJSON",
+        "WeeksOfYear",
+        "Scan",
+        "Value"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/components/os-gtime-funcs.md",
+      "_goframe_section": "Components",
+      "_goframe_category_path": [
+        "Components",
+        "OS & System",
+        "时间管理-gtime"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 5055
+    },
+    {
+      "id": "https://goframe.org/en/docs/core/gconv-basic",
+      "url": "https://goframe.org/en/docs/core/gconv-basic",
+      "title": "Type Conversion - Types",
+      "summary": "A comprehensive guide to basic scalar and primitive slice type conversion in the GoFrame gconv package. Covers signed/unsigned integers, floats, booleans, strings, Byte/Bytes, Rune/Runes, and the complete slice conversion family (SliceAny, SliceBool, SliceInt*, SliceUint*, SliceFloat*, SliceStr and their plural aliases), along with exact numeric string parsing (hexadecimal 0x/0X and decimal) and boolean conversion rules.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame framework",
+        "type conversion",
+        "basic types",
+        "gconv",
+        "Int conversion",
+        "Uint conversion",
+        "Float conversion",
+        "Bool conversion",
+        "Byte",
+        "Rune",
+        "Runes",
+        "string conversion",
+        "slice conversion",
+        "SliceInt",
+        "hexadecimal"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/core/gconv-basic.md",
+      "_goframe_section": "Core Components",
+      "_goframe_category_path": [
+        "Core Components",
+        "Type Conversion"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2102
     },
     {
       "id": "https://goframe.org/en/course/starbook/about-mvc",
@@ -958,40 +1906,6 @@
       "_goframe_estimated_tokens": 6948
     },
     {
-      "id": "https://goframe.org/en/docs/components/crypto-gaes",
-      "url": "https://goframe.org/en/docs/components/crypto-gaes",
-      "title": "AES",
-      "summary": "Use the gaes component in the GoFrame framework for AES symmetric encryption and decryption. Built on Go standard library crypto/aes and crypto/cipher, gaes supports AES-128/192/256 key lengths, CBC mode with PKCS#7 padding, CFB mode with ZeroPadding, standalone PKCS#5/PKCS#7/Zero padding utilities, and production best practices for random IVs and Base64 encoding.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame Framework",
-        "AES Algorithm",
-        "Symmetric Encryption",
-        "Encryption and Decryption",
-        "gaes",
-        "EncryptCBC",
-        "DecryptCBC",
-        "EncryptCFB",
-        "DecryptCFB",
-        "PKCS7Padding",
-        "PKCS5Padding",
-        "ZeroPadding",
-        "IVDefaultValue",
-        "Base64",
-        "crypto"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/components/crypto-gaes.md",
-      "_goframe_section": "Components",
-      "_goframe_category_path": [
-        "Components",
-        "Cryptography"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 2208
-    },
-    {
       "id": "https://goframe.org/en/quick/scaffold-api",
       "url": "https://goframe.org/en/quick/scaffold-api",
       "title": "API Development Tutorial🌟",
@@ -1255,42 +2169,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 693
-    },
-    {
-      "id": "https://goframe.org/en/docs/components/container-garray-funcs",
-      "url": "https://goframe.org/en/docs/components/container-garray-funcs",
-      "title": "Array - Methods",
-      "summary": "Comprehensive method reference for GoFrame's garray package, covering common array operations (illustrated with StrArray), v2.10+ generic array constructors (TArray[T comparable] and SortedTArray[T comparable]), and sorted-array-specific methods (Add, SetUnique, SetComparator, SetSorter). Includes verified signatures and runnable examples for Append, InsertBefore/InsertAfter, Filter/FilterNil/FilterEmpty, RemoveValues, Range (including negative and omitted end), SubSlice, Sort, DeepCopy, and more.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame Framework",
-        "garray",
-        "array manipulation",
-        "method reference",
-        "StrArray",
-        "TArray",
-        "SortedTArray",
-        "Filter",
-        "FilterNil",
-        "RemoveValues",
-        "DeepCopy",
-        "Range",
-        "SubSlice",
-        "SetUnique",
-        "SetComparator",
-        "SetSorter"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/components/container-garray-funcs.md",
-      "_goframe_section": "Components",
-      "_goframe_category_path": [
-        "Components",
-        "Data Structures",
-        "数组类型-garray"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 8697
     },
     {
       "id": "https://goframe.org/en/docs/components/container-garray-example",
@@ -1820,39 +2698,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 1156
-    },
-    {
-      "id": "https://goframe.org/en/docs/cli",
-      "url": "https://goframe.org/en/docs/cli",
-      "title": "CLI Tool",
-      "summary": "Overview of the powerful gf command-line development tool provided by the GoFrame framework. Covering 14 core subcommands—project scaffolding, code generation, auto compiling, cross-compiling, resource packing, Docker image building, template parsing, offline documentation serving, AI coding-agent linking, Golang environment inspection, framework upgrades, and compatibility fixing—gf supports both CLI flags and hack/config.yaml configuration along with debug mode to streamline engineering workflows.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame framework",
-        "gf command line tool",
-        "development tools",
-        "CLI tool",
-        "framework design conventions",
-        "command line options",
-        "configuration file",
-        "debug mode",
-        "code generation",
-        "cross-compiling",
-        "auto compiling",
-        "template parsing",
-        "offline docs",
-        "coding agents",
-        "environment variables"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/cli.md",
-      "_goframe_section": "Development Tools",
-      "_goframe_category_path": [
-        "Development Tools"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 2143
     },
     {
       "id": "https://goframe.org/en/docs/cli/gen",
@@ -3205,39 +4050,6 @@
       "_goframe_estimated_tokens": 3252
     },
     {
-      "id": "https://goframe.org/en/docs/web/cookie",
-      "url": "https://goframe.org/en/docs/web/cookie",
-      "title": "Cookie",
-      "summary": "A complete guide to HTTP Cookie management using ghttp.Cookie in GoFrame. Covers accurate API signatures and examples for Get, Set, SetCookie, SetHttpCookie, Remove, and SessionId helpers, explains CookieOptions (SameSite, Secure, HttpOnly) and global ServerConfig Cookie settings, and demonstrates how to configure browser-session cookies.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "Cookie",
-        "GoFrame",
-        "GoFrame Framework",
-        "ghttp",
-        "SessionId",
-        "gfsessionid",
-        "CookieOptions",
-        "SameSite",
-        "Secure",
-        "HttpOnly",
-        "SetCookie",
-        "SetHttpCookie",
-        "HTTP Server",
-        "ServerConfig",
-        "Session Management",
-        "Web Development"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/web/cookie.md",
-      "_goframe_section": "Web Server",
-      "_goframe_category_path": [
-        "Web Server"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1705
-    },
-    {
       "id": "https://goframe.org/en/docs/core",
       "url": "https://goframe.org/en/docs/core",
       "title": "Core Components 🔥",
@@ -3373,40 +4185,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 1630
-    },
-    {
-      "id": "https://goframe.org/en/docs/components/os-gcron-pattern",
-      "url": "https://goframe.org/en/docs/components/os-gcron-pattern",
-      "title": "Cron Job - Expressions",
-      "summary": "Detailed guide to cron expression syntax and best practices in the GoFrame gcron module, covering 6-field second-level patterns, the # ignore-seconds mode for 5-field Linux crontab compatibility, allowed values including short and full month/weekday names, special characters with step validation rules, predefined aliases, and @every intervals powered by gtime.ParseDuration.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame Framework",
-        "Scheduled Tasks",
-        "gcron",
-        "cron Expressions",
-        "Linux Crontab",
-        "Time Scheduling",
-        "Special Characters",
-        "Step Validation",
-        "Predefined Formats",
-        "Time Interval",
-        "gtime.ParseDuration",
-        "Full Month Names",
-        "Expression Examples",
-        "Second-Level Scheduling"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/components/os-gcron-pattern.md",
-      "_goframe_section": "Components",
-      "_goframe_category_path": [
-        "Components",
-        "OS & System",
-        "定时任务-gcron"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1384
     },
     {
       "id": "https://goframe.org/en/docs/components/os-gcron-logging",
@@ -3653,41 +4431,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 2352
-    },
-    {
-      "id": "https://goframe.org/en/docs/cli/gen-dao",
-      "url": "https://goframe.org/en/docs/cli/gen-dao",
-      "title": "Dao/Do/Entity Generating",
-      "summary": "Usage and configuration guide for GoFrame CLI's gf gen dao command, which automatically generates dao, do, entity, and optional table field definition Go files from database schemas. Built-in drivers support MySQL, MariaDB, TiDB, PostgreSQL, MSSQL, Oracle, SQLite, and ClickHouse out of the box, with Dameng (dm) enabled via -tags dm, plus wildcard table matching, fileNameCase, typeMapping, fieldMapping, shardingPattern, and genTable.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame Framework",
-        "gf gen dao",
-        "gen dao",
-        "Data Access Object",
-        "Data Transformation Model",
-        "Entity Model",
-        "Go Code Generation",
-        "ORM Configuration",
-        "fileNameCase",
-        "shardingPattern",
-        "typeMapping",
-        "fieldMapping",
-        "genTable",
-        "Database Drivers",
-        "DM Driver",
-        "hack/config.yaml"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/cli/gen-dao.md",
-      "_goframe_section": "Development Tools",
-      "_goframe_category_path": [
-        "Development Tools",
-        "代码生成-gen"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 6619
     },
     {
       "id": "https://goframe.org/en/docs/design/project-models",
@@ -4411,42 +5154,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 1747
-    },
-    {
-      "id": "https://goframe.org/en/docs/components/crypto-gdes",
-      "url": "https://goframe.org/en/docs/components/crypto-gdes",
-      "title": "DES",
-      "summary": "Use the gdes component in the GoFrame framework for DES and 3DES (TripleDES) symmetric encryption and decryption. Built on Go standard library crypto/des, gdes supports ECB and CBC modes for both DES and TripleDES, PKCS5PADDING and NOPADDING options, and automatic expansion of 16-byte TripleDES keys to 24 bytes for legacy system compatibility.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame Framework",
-        "DES Algorithm",
-        "3DES",
-        "TripleDES",
-        "gdes",
-        "Symmetric Encryption",
-        "EncryptECB",
-        "DecryptECB",
-        "EncryptECBTriple",
-        "DecryptECBTriple",
-        "EncryptCBC",
-        "DecryptCBC",
-        "EncryptCBCTriple",
-        "DecryptCBCTriple",
-        "PKCS5PADDING",
-        "NOPADDING",
-        "crypto"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/components/crypto-gdes.md",
-      "_goframe_section": "Components",
-      "_goframe_category_path": [
-        "Components",
-        "Cryptography"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1872
     },
     {
       "id": "https://goframe.org/en/docs/components/net-gtrace",
@@ -6165,42 +6872,6 @@
       "_goframe_estimated_tokens": 2220
     },
     {
-      "id": "https://goframe.org/en/docs/micro-service/config",
-      "url": "https://goframe.org/en/docs/micro-service/config",
-      "title": "GRPC Server Configuration",
-      "summary": "A comprehensive guide to gRPC server configuration in GoFrame v2.10.6. Covers all fields of GrpcServerConfig, default values returned by NewConfig(), batch updates via SetWithMap and MustSetWithMap, and the v2.10.6 server-side unary timeout controls (Timeout, MethodTimeouts, and the built-in UnaryTimeout interceptor) including cooperative cancellation notes. Also includes a complete YAML configuration template, logger extension settings, random port listening, and custom registration endpoints.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame Framework",
-        "Configuration Management",
-        "Server Configuration",
-        "GrpcServerConfig",
-        "Timeout",
-        "MethodTimeouts",
-        "UnaryTimeout",
-        "Options",
-        "SetWithMap",
-        "MustSetWithMap",
-        "Log Configuration",
-        "Log Component",
-        "Server Listening",
-        "Error Logging",
-        "Access Logging",
-        "gRPC Service",
-        "Service Registration",
-        "Endpoints"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/micro-service/config.md",
-      "_goframe_section": "Microservices",
-      "_goframe_category_path": [
-        "Microservices"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 2977
-    },
-    {
       "id": "https://goframe.org/en/examples/practices/user-grpc-service",
       "url": "https://goframe.org/en/examples/practices/user-grpc-service",
       "title": "gRPC Service",
@@ -6391,39 +7062,6 @@
       "_goframe_estimated_tokens": 4467
     },
     {
-      "id": "https://goframe.org/en/docs/components/encoding-ghtml",
-      "url": "https://goframe.org/en/docs/components/encoding-ghtml",
-      "title": "HTML",
-      "summary": "Complete guide to the encoding/ghtml package in GoFrame for HTML tag stripping, HTML entity and special-character escaping/unescaping, and in-place escaping of string values in maps and struct pointers via SpecialCharsMapOrStruct. Includes all 6 API signatures, behavioral differences, usage caveats, and runnable examples.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame framework",
-        "ghtml",
-        "HTML encoding",
-        "HTML escaping",
-        "StripTags",
-        "Entities",
-        "EntitiesDecode",
-        "SpecialChars",
-        "SpecialCharsDecode",
-        "SpecialCharsMapOrStruct",
-        "XSS prevention",
-        "strip HTML tags",
-        "html.EscapeString",
-        "web security"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/components/encoding-ghtml.md",
-      "_goframe_section": "Components",
-      "_goframe_category_path": [
-        "Components",
-        "Encoding & Decoding"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1511
-    },
-    {
       "id": "https://goframe.org/en/docs/components/net-gclient",
       "url": "https://goframe.org/en/docs/components/net-gclient",
       "title": "HTTP Client",
@@ -6586,40 +7224,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 1797
-    },
-    {
-      "id": "https://goframe.org/en/docs/web/http-client",
-      "url": "https://goframe.org/en/docs/web/http-client",
-      "title": "HTTPClient",
-      "summary": "A comprehensive overview of GoFrame's high-performance HTTP client component gclient. Covers constructors including g.Client, gclient.New, NewWithTimeout, and NewWithHttpClient, default 30-second timeout and Transport connection pool settings, Set* configuration and chainable methods, structured DoRequestObj requests, Response handling and closing rules, and key behavioral notes such as opt-in service discovery since v2.9.0.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame Framework",
-        "HTTP Client",
-        "gclient",
-        "HTTP Request",
-        "Chain Operations",
-        "HTTP Methods",
-        "Custom Requests",
-        "Connection Pool",
-        "Return Objects",
-        "NewWithTimeout",
-        "NewWithHttpClient",
-        "DoRequestObj",
-        "SetTransportTimeout",
-        "SetDiscovery",
-        "SetBodyContent"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/web/http-client.md",
-      "_goframe_section": "Web Server",
-      "_goframe_category_path": [
-        "Web Server",
-        "HTTPClient"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 4099
     },
     {
       "id": "https://goframe.org/en/docs/web/http-client-sdk",
@@ -7025,42 +7629,6 @@
       "_goframe_estimated_tokens": 2431
     },
     {
-      "id": "https://goframe.org/en/docs/web/http-client-transport",
-      "url": "https://goframe.org/en/docs/web/http-client-transport",
-      "title": "HTTPClient - Transport",
-      "summary": "A comprehensive guide to customizing the underlying Transport of GoFrame's HTTPClient (gclient). Explains default Transport settings and why DisableKeepAlives must be set to false for connection pooling to take effect, plus SetTransport, v2.10.3 fine-grained transport timeouts, TLS verification and mTLS with SetTLSKeyCrt/SetTLSConfig/LoadKeyCrt, and Unix Socket transport.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame Framework",
-        "HTTPClient",
-        "gclient",
-        "Transport",
-        "SetTransport",
-        "DisableKeepAlives",
-        "Client Connection Pool",
-        "MaxIdleConnsPerHost",
-        "MaxConnsPerHost",
-        "SetTransportTimeout",
-        "SetResponseHeaderTimeout",
-        "SetTLSHandshakeTimeout",
-        "SetExpectContinueTimeout",
-        "SetTLSKeyCrt",
-        "SetTLSConfig",
-        "LoadKeyCrt",
-        "Unix Socket"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/web/http-client-transport.md",
-      "_goframe_section": "Web Server",
-      "_goframe_category_path": [
-        "Web Server",
-        "HTTPClient"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1752
-    },
-    {
       "id": "https://goframe.org/en/docs/web/senior-https",
       "url": "https://goframe.org/en/docs/web/senior-https",
       "title": "HTTPS & TLS",
@@ -7093,41 +7661,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 2991
-    },
-    {
-      "id": "https://goframe.org/en/docs/web/senior-server-metrics",
-      "url": "https://goframe.org/en/docs/web/senior-server-metrics",
-      "title": "HTTPServer - Metrics",
-      "summary": "A complete reference to GoFrame HTTP Server built-in monitoring metrics, covering how gmetric enables collection, all 6 server metrics (including UpDownCounter and Histogram default millisecond buckets), all 8 attribute labels with accurate types (such as integer error.code and http.route fallback), and the exact per-metric attribute subsets.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame Framework",
-        "HTTP Server",
-        "ghttp",
-        "gmetric",
-        "Monitoring Metrics",
-        "UpDownCounter",
-        "Histogram",
-        "Counter",
-        "Metric Attributes",
-        "Labels",
-        "Performance Optimization",
-        "Request Duration",
-        "Active Requests",
-        "Byte Size",
-        "OpenTelemetry",
-        "Prometheus"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/web/senior-server-metrics.md",
-      "_goframe_section": "Web Server",
-      "_goframe_category_path": [
-        "Web Server",
-        "Advanced Features"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1249
     },
     {
       "id": "https://goframe.org/en/docs/core/gi18n",
@@ -8491,43 +9024,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 996
-    },
-    {
-      "id": "https://goframe.org/en/docs/components/container-gmap-funcs",
-      "url": "https://goframe.org/en/docs/components/container-gmap-funcs",
-      "title": "Map - Methods",
-      "summary": "Comprehensive method reference for GoFrame's container/gmap module, covering v2.10+ generic map constructors (KVMap, ListKVMap, TreeKVMap), NilChecker and SetNilChecker APIs, v2.10.3+ error-returning lazy-loading methods (GetOrSetFuncWithError, SetIfNotExistFuncWithError), and full traditional AnyAnyMap and ListMap operations including iteration, diffing, deep copying, and JSON serialization.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame Framework",
-        "gmap",
-        "AnyAnyMap",
-        "KVMap",
-        "ListKVMap",
-        "TreeKVMap",
-        "NilChecker",
-        "SetNilChecker",
-        "GetOrSetFuncWithError",
-        "SetIfNotExistFuncWithError",
-        "Diff",
-        "IsSubOf",
-        "DeepCopy",
-        "IteratorAsc",
-        "IteratorDesc",
-        "map methods",
-        "concurrency safety"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/components/container-gmap-funcs.md",
-      "_goframe_section": "Components",
-      "_goframe_category_path": [
-        "Components",
-        "Data Structures",
-        "字典类型-gmap"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 8409
     },
     {
       "id": "https://goframe.org/en/docs/components/container-gmap-benchmark",
@@ -10289,42 +10785,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 1393
-    },
-    {
-      "id": "https://goframe.org/en/docs/core/gdb-drivers",
-      "url": "https://goframe.org/en/docs/core/gdb-drivers",
-      "title": "ORM - Drivers & Features",
-      "summary": "A complete reference to all 12 official GoFrame ORM database drivers (mysql, mariadb, tidb, oceanbase, pgsql, gaussdb, dm, mssql, oracle, sqlite, sqlitecgo, clickhouse), covering installation, link formats, type mappings, upsert implementations, row locks, and dialect-specific behaviors.",
-      "date_published": "2026-12-18T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame Framework",
-        "ORM Drivers",
-        "gdb",
-        "MySQL",
-        "MariaDB",
-        "TiDB",
-        "OceanBase",
-        "PostgreSQL",
-        "GaussDB",
-        "DM",
-        "Dameng",
-        "SQL Server",
-        "Oracle",
-        "SQLite",
-        "sqlitecgo",
-        "ClickHouse",
-        "SQL Dialects"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/core/gdb-drivers.md",
-      "_goframe_section": "Core Components",
-      "_goframe_category_path": [
-        "Core Components",
-        "Database ORM"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 5491
     },
     {
       "id": "https://goframe.org/en/docs/core/gdb-faq",
@@ -13123,42 +13583,6 @@
       "_goframe_estimated_tokens": 2269
     },
     {
-      "id": "https://goframe.org/en/docs/components/contrib-nosql-redis-conn",
-      "url": "https://goframe.org/en/docs/components/contrib-nosql-redis-conn",
-      "title": "Redis - Conn",
-      "summary": "Detailed guide to advanced features in GoFrame's gredis component, covering dedicated pinned physical connections via Conn and MustConn (supporting MULTI/EXEC, SELECT, and WATCH in single-instance and Sentinel modes since v2.10.3+, plus Cluster mode fallback caveats), full Conn and ConnCommand interfaces, Pub/Sub usage, and raw go-redis UniversalClient access via Client() for Pipeline and PoolStats().",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame framework",
-        "gredis",
-        "Redis",
-        "Conn object",
-        "MustConn",
-        "pinned connection",
-        "transaction",
-        "MULTI",
-        "EXEC",
-        "SELECT",
-        "WATCH",
-        "PubSub",
-        "raw client",
-        "Client",
-        "UniversalClient",
-        "Pipeline",
-        "PoolStats"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/components/contrib-nosql-redis-conn.md",
-      "_goframe_section": "Components",
-      "_goframe_category_path": [
-        "Components",
-        "NoSQL Redis"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 2151
-    },
-    {
       "id": "https://goframe.org/en/docs/components/contrib-nosql-redis-do-and-serialization",
       "url": "https://goframe.org/en/docs/components/contrib-nosql-redis-do-and-serialization",
       "title": "Redis - Do",
@@ -13475,44 +13899,6 @@
       "_goframe_estimated_tokens": 4158
     },
     {
-      "id": "https://goframe.org/en/docs/components/text-gregex-funcs",
-      "url": "https://goframe.org/en/docs/components/text-gregex-funcs",
-      "title": "Regular Expressions - Methods",
-      "summary": "Complete reference for all public methods of the GoFrame text/gregex regular expression component, covering IsMatch/IsMatchString checks, Match/MatchAll subpattern extraction, Quote metacharacter escaping, Replace/ReplaceFunc/ReplaceFuncMatch callback replacements, Split regex splitting, and Validate pattern validation with signatures and runnable examples.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame framework",
-        "gregex",
-        "regular expressions",
-        "IsMatch",
-        "IsMatchString",
-        "Match",
-        "MatchString",
-        "MatchAll",
-        "MatchAllString",
-        "Quote",
-        "Replace",
-        "ReplaceString",
-        "ReplaceFunc",
-        "ReplaceStringFunc",
-        "ReplaceFuncMatch",
-        "ReplaceStringFuncMatch",
-        "Split",
-        "Validate"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/components/text-gregex-funcs.md",
-      "_goframe_section": "Components",
-      "_goframe_category_path": [
-        "Components",
-        "Text Processing",
-        "正则表达式-gregex"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1912
-    },
-    {
       "id": "https://goframe.org/en/docs/web/request-context",
       "url": "https://goframe.org/en/docs/web/request-context",
       "title": "Request - Context",
@@ -13615,40 +14001,6 @@
       "_goframe_estimated_tokens": 1144
     },
     {
-      "id": "https://goframe.org/en/docs/web/request-file-uploading",
-      "url": "https://goframe.org/en/docs/web/request-file-uploading",
-      "title": "Request - File Uploading",
-      "summary": "This document provides a server-side guide to handling multipart file uploads in GoFrame, covering r.GetUploadFile and r.GetUploadFiles, UploadFile and UploadFiles Save methods with optional random renaming, structured single and multiple file receiving in standard routing using *ghttp.UploadFile and ghttp.UploadFiles with the type:\"file\" tag, and ClientMaxBodySize and FormParsingMemory server settings.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame framework",
-        "File Uploading",
-        "Request Input",
-        "UploadFile",
-        "UploadFiles",
-        "GetUploadFile",
-        "GetUploadFiles",
-        "multipart",
-        "standard router",
-        "type tag",
-        "ClientMaxBodySize",
-        "FormParsingMemory",
-        "single file upload",
-        "multiple file upload",
-        "Save method"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/web/request-file-uploading.md",
-      "_goframe_section": "Web Server",
-      "_goframe_category_path": [
-        "Web Server",
-        "Request Input"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1912
-    },
-    {
       "id": "https://goframe.org/en/docs/web/request-json-xml-parameter",
       "url": "https://goframe.org/en/docs/web/request-json-xml-parameter",
       "title": "Request - JSON/XML",
@@ -13717,41 +14069,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 3664
-    },
-    {
-      "id": "https://goframe.org/en/docs/web/request-parameters",
-      "url": "https://goframe.org/en/docs/web/request-parameters",
-      "title": "Request - Parameters",
-      "summary": "Learn how ghttp.Request parses complex Query and Form parameters in GoFrame, including repeated query parameter auto-binding to struct slice fields (v2.10.4), array and nested Map parameters, filtered GetQueryMap preserving GET body values (v2.10.5), GetHeader default values (since v2.9.1), exported canonical ghttp.Header* constants (v2.10.4), and strict-routing in:\"header\" / in:\"cookie\" struct tag binding.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame framework",
-        "complex parameters",
-        "request input",
-        "Query parameters",
-        "Form parameters",
-        "repeated parameters",
-        "slice binding",
-        "array parameters",
-        "Map parameters",
-        "GetQueryMap",
-        "Header parameters",
-        "GetHeader",
-        "Header constants",
-        "in tag",
-        "Cookie binding",
-        "ghttp"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/web/request-parameters.md",
-      "_goframe_section": "Web Server",
-      "_goframe_category_path": [
-        "Web Server",
-        "Request Input"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 3325
     },
     {
       "id": "https://goframe.org/en/docs/web/request-validation",
@@ -14425,42 +14742,6 @@
       "_goframe_estimated_tokens": 2640
     },
     {
-      "id": "https://goframe.org/en/docs/components/crypto-grsa",
-      "url": "https://goframe.org/en/docs/components/crypto-grsa",
-      "title": "RSA Algorithm-grsa",
-      "summary": "Use the grsa component in the GoFrame framework for RSA asymmetric encryption, decryption, and key management. Available since GoFrame v2.9.7, grsa supports generating PKCS#1 and PKCS#8 PEM key pairs, extracting PKCS#1 public keys, auto-detecting private key formats, and encrypting/decrypting with recommended OAEP padding (including custom hashes and Base64 helpers) as well as legacy PKCS#1 v1.5 compatibility.",
-      "date_published": "2026-01-27T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame Framework",
-        "RSA Algorithm",
-        "Encryption and Decryption",
-        "grsa",
-        "Public Key Encryption",
-        "Private Key Decryption",
-        "Asymmetric Encryption",
-        "PKCS1",
-        "PKCS8",
-        "PKIX",
-        "OAEP",
-        "PEM",
-        "Base64",
-        "EncryptOAEP",
-        "DecryptOAEP",
-        "GenerateKeyPair",
-        "crypto"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/components/crypto-grsa.md",
-      "_goframe_section": "Components",
-      "_goframe_category_path": [
-        "Components",
-        "Cryptography"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 4057
-    },
-    {
       "id": "https://goframe.org/en/docs/components/util-gmode",
       "url": "https://goframe.org/en/docs/components/util-gmode",
       "title": "Running Mode-gmode",
@@ -14967,74 +15248,6 @@
       "_goframe_estimated_tokens": 820
     },
     {
-      "id": "https://goframe.org/en/docs/micro-service/registry-discovery",
-      "url": "https://goframe.org/en/docs/micro-service/registry-discovery",
-      "title": "Service Registry and Discovery",
-      "summary": "Comprehensive guide to service registry and discovery in the GoFrame microservice framework managed by the gsvc component. Covers all 6 official registry implementations (file, etcd, polaris, zookeeper, consul, and nacos), highlighting consul.New error handling and functional options, nacos SDK v2.3.6 concurrency-safe functional options and deprecated Set* methods, and etcd inline auth and Option configuration. Also explains gsvc environment variable overrides, why gclient disables discovery by default and how to enable it via SetDiscovery or chained Discovery, and complete HTTP and gRPC examples.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame framework",
-        "service registry",
-        "service discovery",
-        "microservice architecture",
-        "gsvc component",
-        "etcd",
-        "zookeeper",
-        "polaris",
-        "consul",
-        "nacos",
-        "file",
-        "gclient discovery",
-        "functional options",
-        "environment variables",
-        "service governance"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/micro-service/registry-discovery.md",
-      "_goframe_section": "Microservices",
-      "_goframe_category_path": [
-        "Microservices"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 3825
-    },
-    {
-      "id": "https://goframe.org/en/docs/components/net-gsvc",
-      "url": "https://goframe.org/en/docs/components/net-gsvc",
-      "title": "Service Registry and Discovery",
-      "summary": "Overview and navigation bridge for GoFrame net/gsvc service registry and discovery abstraction, summarizing Registry, Registrar, Discovery, and Watcher interfaces along with LocalService, Endpoint, Endpoints, and Metadata data structures, linking to detailed microservices guides.",
-      "date_published": "2026-12-18T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame Framework",
-        "gsvc",
-        "Service Registry",
-        "Service Discovery",
-        "Microservices",
-        "Registry",
-        "Registrar",
-        "Discovery",
-        "Watcher",
-        "Service",
-        "LocalService",
-        "Endpoint",
-        "Endpoints",
-        "Metadata",
-        "SearchInput",
-        "Network Component"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/components/net-gsvc.md",
-      "_goframe_section": "Components",
-      "_goframe_category_path": [
-        "Components",
-        "Networking"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1023
-    },
-    {
       "id": "https://goframe.org/en/docs/micro-service/registry-discovery-components",
       "url": "https://goframe.org/en/docs/micro-service/registry-discovery-components",
       "title": "Service Registry and Discovery - Component Configuration",
@@ -15131,40 +15344,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 1990
-    },
-    {
-      "id": "https://goframe.org/en/docs/web/session-file",
-      "url": "https://goframe.org/en/docs/web/session-file",
-      "title": "Session - File",
-      "summary": "A complete guide to persistent file-backed Session storage using StorageFile in GoFrame. Explains per-request lazy loading, 8-byte millisecond timestamp TTL verification, dirty-only writes with Unix atomic snapshot replacement, asynchronous batched TTL refresh every 10 seconds, hourly expired file cleanup, custom directory paths, AES encryption options, and provides a runnable example.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame Framework",
-        "Session",
-        "File Storage",
-        "ghttp.Server",
-        "StorageFile",
-        "NewStorageFile",
-        "DefaultStorageFilePath",
-        "DefaultStorageFileUpdateTTLInterval",
-        "DefaultStorageFileClearExpiredInterval",
-        "SetCryptoEnabled",
-        "SetCryptoKey",
-        "Atomic Write",
-        "JSON Serialization",
-        "Session Management",
-        "Session Persistence"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/web/session-file.md",
-      "_goframe_section": "Web Server",
-      "_goframe_category_path": [
-        "Web Server",
-        "Session"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1316
     },
     {
       "id": "https://goframe.org/en/docs/web/session-memory",
@@ -15404,44 +15583,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 723
-    },
-    {
-      "id": "https://goframe.org/en/docs/components/container-gset-funcs",
-      "url": "https://goframe.org/en/docs/components/container-gset-funcs",
-      "title": "Set - Methods",
-      "summary": "Comprehensive method reference for GoFrame's container/gset module, covering v2.10+ generic TSet[T comparable] constructors, NilChecker and SetNilChecker APIs, DeepCopy, conditional writes (AddIfNotExist*), set algebra (Intersect, Diff, Union, Complement), membership checks, Walk transformations, and JSON/UnmarshalValue serialization examples.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame Framework",
-        "Set Type",
-        "gset",
-        "TSet",
-        "Set",
-        "IntSet",
-        "StrSet",
-        "NilChecker",
-        "NewTSet",
-        "NewTSetFrom",
-        "NewTSetWithChecker",
-        "NewTSetWithCheckerFrom",
-        "SetNilChecker",
-        "DeepCopy",
-        "AddIfNotExist",
-        "IsSubsetOf",
-        "UnmarshalValue",
-        "Concurrent Safety"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/components/container-gset-funcs.md",
-      "_goframe_section": "Components",
-      "_goframe_category_path": [
-        "Components",
-        "Data Structures",
-        "集合类型-gset"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 4442
     },
     {
       "id": "https://goframe.org/en/docs/components/container-gset-example",
@@ -16015,41 +16156,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 1732
-    },
-    {
-      "id": "https://goframe.org/en/docs/components/text-gstr",
-      "url": "https://goframe.org/en/docs/components/text-gstr",
-      "title": "String Processing",
-      "summary": "Complete reference for the GoFrame text/gstr string processing component, providing rich string utilities beyond the Go standard library including NotFoundIndex, judgment and length, case and naming conversion (CaseConvert/CaseTypeMatch), splitting and destructuring (List2/List3), position lookup, callback replacement (ReplaceFunc/ReplaceIFunc), substring limiting, version validation and comparison (IsGNUVersion), and similarity calculation.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame framework",
-        "gstr",
-        "string processing",
-        "text processing component",
-        "string judgment",
-        "case conversion",
-        "string comparison",
-        "split and join",
-        "naming conversion",
-        "CaseConvert",
-        "List2",
-        "ReplaceFunc",
-        "IsGNUVersion",
-        "NotFoundIndex",
-        "position finding",
-        "substring extraction"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/components/text-gstr.md",
-      "_goframe_section": "Components",
-      "_goframe_category_path": [
-        "Components",
-        "Text Processing"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 11269
     },
     {
       "id": "https://goframe.org/en/docs/core/gvalid-parameter-type-struct-assoc",
@@ -16816,45 +16922,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 1690
-    },
-    {
-      "id": "https://goframe.org/en/docs/components/os-gtime-funcs",
-      "url": "https://goframe.org/en/docs/components/os-gtime-funcs",
-      "title": "Time - Methods",
-      "summary": "Comprehensive reference for core public methods of GoFrame's os/gtime component. Covers New and NewFrom* constructors, Format/FormatNew/FormatTo and Layout/LayoutNew/LayoutTo formatting, timestamps and time zone conversions (ToZone/ToLocation/Local/UTC), time arithmetic (Add/AddStr/AddDate/Round/Truncate/Sub/Clone), StartOf*/EndOf* boundaries with nanosecond precision options, comparisons, WeeksOfYear calendar helpers, and JSON/SQL Scan and Value interfaces.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame framework",
-        "gtime",
-        "time management",
-        "methods",
-        "NewFromStr",
-        "FormatNew",
-        "LayoutNew",
-        "EndOfDay",
-        "StartOfDay",
-        "AddStr",
-        "Round",
-        "Truncate",
-        "Sub",
-        "Clone",
-        "MarshalJSON",
-        "UnmarshalJSON",
-        "WeeksOfYear",
-        "Scan",
-        "Value"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/components/os-gtime-funcs.md",
-      "_goframe_section": "Components",
-      "_goframe_category_path": [
-        "Components",
-        "OS & System",
-        "时间管理-gtime"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 5027
     },
     {
       "id": "https://goframe.org/en/docs/components/os-gtime-timezone",
@@ -17916,40 +17983,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 1138
-    },
-    {
-      "id": "https://goframe.org/en/docs/core/gconv-basic",
-      "url": "https://goframe.org/en/docs/core/gconv-basic",
-      "title": "Type Conversion - Types",
-      "summary": "A comprehensive guide to basic scalar and primitive slice type conversion in the GoFrame gconv package. Covers signed/unsigned integers, floats, booleans, strings, Byte/Bytes, Rune/Runes, and the complete slice conversion family (SliceAny, SliceBool, SliceInt*, SliceUint*, SliceFloat*, SliceStr and their plural aliases), along with exact numeric string parsing (hexadecimal 0x/0X and decimal) and boolean conversion rules.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame framework",
-        "type conversion",
-        "basic types",
-        "gconv",
-        "Int conversion",
-        "Uint conversion",
-        "Float conversion",
-        "Bool conversion",
-        "Byte",
-        "Rune",
-        "Runes",
-        "string conversion",
-        "slice conversion",
-        "SliceInt",
-        "hexadecimal"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/core/gconv-basic.md",
-      "_goframe_section": "Core Components",
-      "_goframe_category_path": [
-        "Core Components",
-        "Type Conversion"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 2034
     },
     {
       "id": "https://goframe.org/en/docs/components/network-gudp",
@@ -19114,32 +19147,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 2118
-    },
-    {
-      "id": "https://goframe.org/en/docs/cli/doc",
-      "url": "https://goframe.org/en/docs/cli/doc",
-      "title": "Docs Download",
-      "summary": "Download the official GoFrame documentation from pages.goframe.org with gf doc and serve it locally for offline reading. Supports Chinese, English and bilingual docs, the latest and archived versions, a per-language lite archive and a full archive. The command runs an interactive wizard for version and download source selection, probes GitHub and built-in mirrors for connectivity, reuses downloaded copies and can download a corrupted archive again.",
-      "date_published": "2026-12-01T00:00:00+08:00",
-      "date_modified": "2026-12-02T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "gf command line",
-        "documentation download",
-        "gf doc",
-        "offline docs",
-        "local documentation server",
-        "mirror acceleration",
-        "CLI tool",
-        "GoFrame documentation"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/cli/doc.md",
-      "_goframe_section": "Development Tools",
-      "_goframe_category_path": [
-        "Development Tools"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 2768
     },
     {
       "id": "https://goframe.org/en/articles/goframe-hailaz-golang-tools-pr700",
@@ -23700,7 +23707,7 @@
       "id": "https://goframe.org/en/docs/changelog",
       "url": "https://goframe.org/en/docs/changelog",
       "title": "Docs Changelog",
-      "summary": "- 12-21 11 replace topic bundles with per-section llms.txt indexes and UI",
+      "summary": "- 12-21 16 sync v2.10.7 component documentation in zh and en",
       "tags": [
         "Documentation"
       ],
@@ -23710,7 +23717,7 @@
         "Documentation"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 13011
+      "_goframe_estimated_tokens": 13341
     }
   ]
 }

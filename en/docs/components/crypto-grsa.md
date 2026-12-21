@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "Components"
 category: "Components / Cryptography"
 published: "2026-01-27"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "Use the grsa component in the GoFrame framework for RSA asymmetric encryption, decryption, and key management. Available since GoFrame v2.9.7, grsa supports generating PKCS#1 and PKCS#8 PEM key pairs, extracting PKCS#1 public keys, auto-detecting private key formats, and encrypting/decrypting with recommended OAEP padding (including custom hashes and Base64 helpers) as well as legacy PKCS#1 v1.5 compatibility."
 keywords: ["GoFrame", "GoFrame Framework", "RSA Algorithm", "Encryption and Decryption", "grsa", "Public Key Encryption", "Private Key Decryption", "Asymmetric Encryption", "PKCS1", "PKCS8", "PKIX", "OAEP", "PEM", "Base64", "EncryptOAEP", "DecryptOAEP", "GenerateKeyPair", "crypto"]
 ---
@@ -71,7 +71,7 @@ All functions below automatically detect `PKIX`/`PKCS#1` public keys and `PKCS#8
 | --- | --- |
 | `EncryptOAEP(plainText, publicKey []byte) ([]byte, error)` | Encrypts with `OAEP` padding using `SHA-256` and a `nil` label. |
 | `DecryptOAEP(cipherText, privateKey []byte) ([]byte, error)` | Decrypts `OAEP` ciphertext using `SHA-256` and a `nil` label. |
-| `EncryptOAEPWithHash(plainText, publicKey, label []byte, hash hash.Hash) ([]byte, error)` | Encrypts with `OAEP` padding using a custom `label` and hash function (e.g., `sha256.New()`, `sha512.New()`). |
+| `EncryptOAEPWithHash(plainText, publicKey, label []byte, hash hash.Hash) ([]byte, error)` | Encrypts with `OAEP` padding using a custom `label` and hash function (e.g., `sha256.New()`, `sha512.New()`; since `v2.10.7`, returns `gcode.CodeInvalidParameter` if `hash` is `nil`). |
 | `DecryptOAEPWithHash(cipherText, privateKey, label []byte, hash hash.Hash) ([]byte, error)` | Decrypts `OAEP` ciphertext using the matching `label` and hash function. |
 | `EncryptOAEPBase64(plainText []byte, publicKeyBase64 string) (string, error)` | Encrypts with a `Base64`-encoded `PEM` public key using `OAEP` (`SHA-256`) and returns `Base64`-encoded ciphertext. |
 | `DecryptOAEPBase64(cipherTextBase64, privateKeyBase64 string) ([]byte, error)` | Decrypts `Base64`-encoded `OAEP` ciphertext using a `Base64`-encoded `PEM` private key. |

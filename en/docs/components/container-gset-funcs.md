@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "Components"
 category: "Components / Data Structures / 集合类型-gset"
 published: "2024-11-24"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "Comprehensive method reference for GoFrame's container/gset module, covering v2.10+ generic TSet[T comparable] constructors, NilChecker and SetNilChecker APIs, DeepCopy, conditional writes (AddIfNotExist*), set algebra (Intersect, Diff, Union, Complement), membership checks, Walk transformations, and JSON/UnmarshalValue serialization examples."
 keywords: ["GoFrame", "GoFrame Framework", "Set Type", "gset", "TSet", "Set", "IntSet", "StrSet", "NilChecker", "NewTSet", "NewTSetFrom", "NewTSetWithChecker", "NewTSetWithCheckerFrom", "SetNilChecker", "DeepCopy", "AddIfNotExist", "IsSubsetOf", "UnmarshalValue", "Concurrent Safety"]
 ---
@@ -15,7 +15,7 @@ keywords: ["GoFrame", "GoFrame Framework", "Set Type", "gset", "TSet", "Set", "I
 # Set - Methods
 
 :::tip
-This method reference is verified against `GoFrame v2.10.6`. For complete API details and latest updates, see [https://pkg.go.dev/github.com/gogf/gf/v2/container/gset](https://pkg.go.dev/github.com/gogf/gf/v2/container/gset). For new projects, prefer the `v2.10+` type-safe generic set `TSet[T comparable]`.
+This method reference is verified against `GoFrame v2.10.7`. For complete API details and latest updates, see [https://pkg.go.dev/github.com/gogf/gf/v2/container/gset](https://pkg.go.dev/github.com/gogf/gf/v2/container/gset). For new projects, prefer the `v2.10+` type-safe generic set `TSet[T comparable]`.
 :::
 
 ## Generic Set Type and Constructors (`v2.10+`)
@@ -252,7 +252,7 @@ func ExampleStrSet_Clear() {
 
 ## `Intersect`
 
-- Description: `Intersect` computes the intersection of `set` and `others` and returns a new set `newSet` containing elements present in both `set` and `others`.
+- Description: `Intersect` computes the intersection of `set` and one or more `others`, returning a new set `newSet` containing elements present in `set` and in every non-nil set in `others` (`v2.10.7` fixed multi-set intersection calculation).
 - Signature:
 
 ```go
@@ -276,7 +276,7 @@ func ExampleStrSet_Intersect() {
 
 ## `Diff`
 
-- Description: `Diff` computes the difference from `set` to `others` and returns a new set `newSet` containing elements in `set` but not in `others`. Note that `others` accepts multiple sets.
+- Description: `Diff` computes the difference from `set` to `others`, returning a new set `newSet` containing elements in `set` that are not present in any of the sets in `others`. Note that `others` accepts multiple sets (`v2.10.7` fixed sequential subtraction when multiple sets are passed).
 - Signature:
 
 ```go

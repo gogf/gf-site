@@ -8,7 +8,7 @@
 - Section Page: https://goframe.org/en/docs/web/http-client
 - Section Overview (Markdown): https://goframe.org/en/docs/web/http-client.md
 - Docs Version: 2.10.x(Latest)
-- Documents: 14 docs (~21,980 tokens, last updated: 2026-12-18)
+- Documents: 14 docs (~22,089 tokens, last updated: 2026-12-21)
 - Parent Section Index: [WEB Service Development](https://goframe.org/en/docs/web.llms.txt)
 - Site Index: https://goframe.org/en/llms.txt
 - Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
@@ -35,7 +35,7 @@
   - Summary: A complete guide to customizing request Content-Type in GoFrame's HTTPClient (gclient) using SetContentType, ContentType, ContentJson, and ContentXml. Explains the…
   - Sections: Methods & Encoding Rules | Example 1: Submit a JSON Request | Example 2: Submit an XML Request | Example 3: Custom ContentType
   - Keywords: GoFrame, GoFrame Framework, HTTPClient, gclient, ContentType, SetContentType, ContentJson, ContentXml
-- [HTTPClient - Transport](https://goframe.org/en/docs/web/http-client-transport.md) (updated: 2026-12-18, ~1,752 tokens)
+- [HTTPClient - Transport](https://goframe.org/en/docs/web/http-client-transport.md) (updated: 2026-12-21, ~1,861 tokens)
   - Summary: A comprehensive guide to customizing the underlying Transport of GoFrame's HTTPClient (gclient). Explains default Transport settings and why DisableKeepAlives must be set to false…
   - Sections: Introduction & Default Transport Settings | Core Configuration Methods | Configuring Connection Pooling & Keep-Alive | Configuring Fine-Grained Transport Timeouts (v2.10.3) | Configuring TLS Verification & Mutual TLS (mTLS) | Using Unix Socket
   - Keywords: GoFrame, GoFrame Framework, HTTPClient, gclient, Transport, SetTransport, DisableKeepAlives, Client Connection Pool

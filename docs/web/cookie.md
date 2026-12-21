@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "WEB 服务开发"
 category: "WEB 服务开发"
 published: "2024-10-21"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "详细介绍在GoFrame框架中使用ghttp.Cookie进行HTTP Cookie读写与会话管理的完整方法，涵盖Get、Set、SetCookie、SetHttpCookie、Remove及SessionId相关API签名与使用示例，说明CookieOptions（SameSite、Secure、HttpOnly）安全属性及ServerConfig全局Cookie配置项，并演示如何配置随浏览器会话过期的Cookie。"
 keywords: ["Cookie", "GoFrame", "GoFrame框架", "ghttp", "SessionId", "gfsessionid", "CookieOptions", "SameSite", "Secure", "HttpOnly", "SetCookie", "SetHttpCookie", "HTTP Server", "ServerConfig", "会话管理", "Web开发"]
 ---
@@ -38,7 +38,7 @@ type Cookie
 // CookieOptions 为 Cookie 提供安全相关属性配置
 type CookieOptions struct {
     SameSite http.SameSite // Cookie SameSite 属性
-    Secure   bool          // Cookie Secure 属性
+    Secure   bool          // Cookie Secure 属性，仅在通过 HTTPS 提供服务时启用
     HttpOnly bool          // Cookie HttpOnly 属性
 }
 ```
@@ -143,7 +143,7 @@ func main() {
 | `cookiePath` | `string` | `"/"` | 默认 `Cookie` 有效路径，同时影响 `SessionId` Cookie |
 | `cookieDomain` | `string` | `""` | 默认 `Cookie` 有效域名，为空时默认当前请求域名，同时影响 `SessionId` Cookie |
 | `cookieSameSite` | `string` | `""` | 全局 `SameSite` 策略，可选值：`"lax"`、`"none"`、`"strict"`（区分小写），为空使用默认模式，同时影响 `SessionId` Cookie |
-| `cookieSecure` | `bool` | `false` | 是否仅允许在 `HTTPS` 连接下传输 `Cookie`，同时影响 `SessionId` Cookie |
+| `cookieSecure` | `bool` | `false` | 是否仅允许在 `HTTPS` 连接下传输 `Cookie`，同时影响 `SessionId` Cookie（默认 `false` 以兼容纯 `HTTP` 部署，生产 `HTTPS` 环境建议开启） |
 | `cookieHttpOnly` | `bool` | `false` | 是否禁止前端 `JavaScript` 访问 `Cookie`，同时影响 `SessionId` Cookie |
 
 YAML 配置文件示例：

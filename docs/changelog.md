@@ -6,10 +6,39 @@ locale: "zh-Hans"
 version: "2.10.x(Latest)"
 section: "文档"
 category: "文档"
-description: "- 12-21 11 replace topic bundles with per-section llms.txt indexes and UI"
+description: "- 12-21 16 sync v2.10.7 component documentation in zh and en"
 ---
 
 # 文档更新记录
+
+- [12-21 16:14](https://github.com/gogf/gf-site/commit/0b99be668758eefed116917f362320e531583138) - [John] - docs: sync v2.10.7 component documentation in zh and en
+    - [Cookie](https://goframe.org/docs/web/cookie)
+    - [HTTPClient-自定义Transport](https://goframe.org/docs/web/http-client-transport)
+    - [HTTPClient](https://goframe.org/docs/web/http-client)
+    - [Session-File](https://goframe.org/docs/web/session-file)
+    - [请求输入-参数处理](https://goframe.org/docs/web/request-parameters)
+    - [请求输入-文件上传](https://goframe.org/docs/web/request-file-uploading)
+    - [HTTPServer-监控指标](https://goframe.org/docs/web/senior-server-metrics)
+    - [数据规范-gen dao](https://goframe.org/docs/cli/gen-dao)
+    - [开发工具](https://goframe.org/docs/cli)
+    - [文档下载-doc](https://goframe.org/docs/cli/doc)
+    - [服务注册发现](https://goframe.org/docs/micro-service/registry-discovery)
+    - [服务端配置](https://goframe.org/docs/micro-service/config)
+    - [ORM驱动支持与特性说明](https://goframe.org/docs/core/gdb-drivers)
+    - [类型转换-基本类型](https://goframe.org/docs/core/gconv-basic)
+    - [Redis-高级特性](https://goframe.org/docs/components/contrib-nosql-redis-conn)
+    - [AES算法-gaes](https://goframe.org/docs/components/crypto-gaes)
+    - [DES算法-gdes](https://goframe.org/docs/components/crypto-gdes)
+    - [RSA算法-grsa](https://goframe.org/docs/components/crypto-grsa)
+    - [字典类型-方法介绍](https://goframe.org/docs/components/container-gmap-funcs)
+    - [数组类型-方法介绍](https://goframe.org/docs/components/container-garray-funcs)
+    - [集合类型-方法介绍](https://goframe.org/docs/components/container-gset-funcs)
+    - [字符串处理-gstr](https://goframe.org/docs/components/text-gstr)
+    - [正则表达式-方法介绍](https://goframe.org/docs/components/text-gregex-funcs)
+    - [定时任务-表达式](https://goframe.org/docs/components/os-gcron-pattern)
+    - [时间管理-方法介绍](https://goframe.org/docs/components/os-gtime-funcs)
+    - [HTML编解码-ghtml](https://goframe.org/docs/components/encoding-ghtml)
+    - [服务注册发现-gsvc](https://goframe.org/docs/components/net-gsvc)
 
 - [12-21 11:12](https://github.com/gogf/gf-site/commit/c4c54c12654ec5e21e7678e16bd7b8d75a96187d) - [John] - feat(geo): replace topic bundles with per-section llms.txt indexes and UI
     - [AI文档索引与LLMs支持 (llms.txt)](https://goframe.org/ai/llms-txt)
@@ -709,8 +738,3 @@ description: "- 12-21 11 replace topic bundles with per-section llms.txt indexes
     - [快速开发示例](https://goframe.org/examples/practices/quick-demo)
 
 - [02-11 10:55](https://github.com/gogf/gf-site/commit/0c83db0d4add08819d650c57b9cffc7aca1cf368) - [hailaz] - docs: 添加 Go 1.26 发布说明文档 (#312)
-
-- [02-11 09:58](https://github.com/gogf/gf-site/commit/8fa04f0a00d4d241c7e4cbe618795d0dcebf8af2) - [hailaz] - fix: 修复重复图片问题 (#311)
-    - [Warm Coffee☕️](https://goframe.org/supportus/donate)
-    - [技术交流群](https://goframe.org/share/group)
-    - [社区投稿](https://goframe.org/articles)

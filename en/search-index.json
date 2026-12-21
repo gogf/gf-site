@@ -138,7 +138,7 @@
           "/docs/components/container-gring"
         ],
         "docCount": 36,
-        "estimatedTokens": 84955,
+        "estimatedTokens": 85246,
         "bytes": 22131
       },
       {
@@ -151,7 +151,7 @@
         "parentId": "/docs/components/container",
         "childIds": [],
         "docCount": 3,
-        "estimatedTokens": 14058,
+        "estimatedTokens": 14122,
         "bytes": 2699
       },
       {
@@ -164,7 +164,7 @@
         "parentId": "/docs/components/os",
         "childIds": [],
         "docCount": 5,
-        "estimatedTokens": 10115,
+        "estimatedTokens": 10143,
         "bytes": 3418
       },
       {
@@ -359,8 +359,8 @@
           "/docs/other"
         ],
         "docCount": 513,
-        "estimatedTokens": 971473,
-        "bytes": 283210
+        "estimatedTokens": 974254,
+        "bytes": 283205
       },
       {
         "id": "/docs/web/router",
@@ -433,7 +433,7 @@
         "parentId": "/docs/components/container",
         "childIds": [],
         "docCount": 2,
-        "estimatedTokens": 11887,
+        "estimatedTokens": 12069,
         "bytes": 2011
       },
       {
@@ -446,7 +446,7 @@
         "parentId": "/docs/components/text",
         "childIds": [],
         "docCount": 2,
-        "estimatedTokens": 1995,
+        "estimatedTokens": 2047,
         "bytes": 2068
       },
       {
@@ -465,7 +465,7 @@
           "/docs/components/os-gproc"
         ],
         "docCount": 41,
-        "estimatedTokens": 66683,
+        "estimatedTokens": 66820,
         "bytes": 23353
       },
       {
@@ -623,7 +623,7 @@
         "parentId": "/docs/components/container",
         "childIds": [],
         "docCount": 3,
-        "estimatedTokens": 7376,
+        "estimatedTokens": 7421,
         "bytes": 2422
       },
       {
@@ -638,7 +638,7 @@
           "/docs/components/text-gregex"
         ],
         "docCount": 4,
-        "estimatedTokens": 13485,
+        "estimatedTokens": 13786,
         "bytes": 3326
       },
       {
@@ -741,7 +741,7 @@
         "parentId": "/docs/web",
         "childIds": [],
         "docCount": 8,
-        "estimatedTokens": 18222,
+        "estimatedTokens": 18642,
         "bytes": 5555
       },
       {
@@ -769,8 +769,8 @@
           "/docs/cli/gen"
         ],
         "docCount": 21,
-        "estimatedTokens": 40020,
-        "bytes": 12007
+        "estimatedTokens": 40104,
+        "bytes": 12015
       },
       {
         "id": "/docs/obs/tracing-http-example",
@@ -880,7 +880,7 @@
           "/docs/components/encoding-gjson"
         ],
         "docCount": 20,
-        "estimatedTokens": 36880,
+        "estimatedTokens": 36932,
         "bytes": 11637
       },
       {
@@ -957,7 +957,7 @@
           "/docs/core/gres"
         ],
         "docCount": 184,
-        "estimatedTokens": 329912,
+        "estimatedTokens": 330129,
         "bytes": 105651
       },
       {
@@ -1038,7 +1038,7 @@
           "/docs/components/network-gudp"
         ],
         "docCount": 18,
-        "estimatedTokens": 24169,
+        "estimatedTokens": 24255,
         "bytes": 10848
       },
       {
@@ -1112,7 +1112,7 @@
         "parentId": "/docs/cli",
         "childIds": [],
         "docCount": 6,
-        "estimatedTokens": 18103,
+        "estimatedTokens": 18151,
         "bytes": 4173
       },
       {
@@ -1155,7 +1155,7 @@
           "/docs/components/frame"
         ],
         "docCount": 158,
-        "estimatedTokens": 292164,
+        "estimatedTokens": 293360,
         "bytes": 86502
       },
       {
@@ -1168,7 +1168,7 @@
         "parentId": "/docs/components",
         "childIds": [],
         "docCount": 8,
-        "estimatedTokens": 16014,
+        "estimatedTokens": 16226,
         "bytes": 5355
       },
       {
@@ -1217,7 +1217,7 @@
           "/docs/web/senior"
         ],
         "docCount": 88,
-        "estimatedTokens": 156254,
+        "estimatedTokens": 157000,
         "bytes": 51798
       },
       {
@@ -1230,7 +1230,7 @@
         "parentId": "/docs",
         "childIds": [],
         "docCount": 9,
-        "estimatedTokens": 31883,
+        "estimatedTokens": 32076,
         "bytes": 6230
       },
       {
@@ -1327,7 +1327,7 @@
         "parentId": "/docs/web",
         "childIds": [],
         "docCount": 6,
-        "estimatedTokens": 7775,
+        "estimatedTokens": 7886,
         "bytes": 4153
       },
       {
@@ -1366,7 +1366,7 @@
         "parentId": "/docs/core",
         "childIds": [],
         "docCount": 11,
-        "estimatedTokens": 26613,
+        "estimatedTokens": 26681,
         "bytes": 7353
       },
       {
@@ -1405,7 +1405,7 @@
         "parentId": "/docs/components/os",
         "childIds": [],
         "docCount": 4,
-        "estimatedTokens": 6564,
+        "estimatedTokens": 6673,
         "bytes": 3177
       },
       {
@@ -1427,7 +1427,7 @@
           "/docs/core/gdb-practice"
         ],
         "docCount": 75,
-        "estimatedTokens": 135945,
+        "estimatedTokens": 136094,
         "bytes": 45095
       },
       {
@@ -1492,7 +1492,7 @@
         "parentId": "/docs/web",
         "childIds": [],
         "docCount": 14,
-        "estimatedTokens": 21980,
+        "estimatedTokens": 22089,
         "bytes": 8665
       },
       {
@@ -1614,7 +1614,7 @@
         "parentId": "/docs/web",
         "childIds": [],
         "docCount": 14,
-        "estimatedTokens": 30278,
+        "estimatedTokens": 30316,
         "bytes": 8738
       },
       {
@@ -1653,7 +1653,7 @@
         "parentId": "/docs/components",
         "childIds": [],
         "docCount": 6,
-        "estimatedTokens": 14612,
+        "estimatedTokens": 14729,
         "bytes": 4450
       },
       {
@@ -1869,7 +1869,7 @@
         "bytes": 4995
       }
     ],
-    "generatedAt": "2026-12-21T05:38:21.820Z",
+    "generatedAt": "2026-12-21T08:24:03.756Z",
     "totalDocuments": 784
   },
   "documents": [
@@ -7163,7 +7163,7 @@
       "locale": "en",
       "version": "2.10.x(Latest)",
       "title": "Docs Changelog",
-      "description": "- 12-21 11 replace topic bundles with per-section llms.txt indexes and UI",
+      "description": "- 12-21 16 sync v2.10.7 component documentation in zh and en",
       "url": "https://goframe.org/en/docs/changelog",
       "markdownUrl": "https://goframe.org/en/docs/changelog.md",
       "section": "Documentation",
@@ -7175,8 +7175,8 @@
       "headings": [],
       "publishedAt": null,
       "updatedAt": null,
-      "charCount": 51539,
-      "estimatedTokens": 13011,
+      "charCount": 52864,
+      "estimatedTokens": 13341,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -7246,9 +7246,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 7160,
-      "estimatedTokens": 1705,
+      "updatedAt": "2026-12-21",
+      "charCount": 7322,
+      "estimatedTokens": 1743,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -7719,9 +7719,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 7684,
-      "estimatedTokens": 1752,
+      "updatedAt": "2026-12-21",
+      "charCount": 8122,
+      "estimatedTokens": 1861,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -8046,9 +8046,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 16487,
-      "estimatedTokens": 4099,
+      "updatedAt": "2026-12-21",
+      "charCount": 16605,
+      "estimatedTokens": 4129,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -8515,9 +8515,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 5410,
-      "estimatedTokens": 1316,
+      "updatedAt": "2026-12-21",
+      "charCount": 5867,
+      "estimatedTokens": 1427,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -10733,7 +10733,7 @@
       "locale": "en",
       "version": "2.10.x(Latest)",
       "title": "Request - Parameters",
-      "description": "Learn how ghttp.Request parses complex Query and Form parameters in GoFrame, including repeated query parameter auto-binding to struct slice fields (v2.10.4), array and nested Map parameters, filtered GetQueryMap preserving GET body values (v2.10.5), GetHeader default values (since v2.9.1), exported canonical ghttp.Header* constants (v2.10.4), and strict-routing in:\"header\" / in:\"cookie\" struct tag binding.",
+      "description": "Learn how ghttp.Request parses complex Query and Form parameters in GoFrame, including repeated query parameter auto-binding to struct slice fields (v2.10.4), array and nested Map parameters, filtered GetQueryMap preserving GET body values (v2.10.5), GetHeader default values (since v2.9.1), exported canonical ghttp.Header* constants (v2.10.4), deprecating HeaderXUrlPath in favor of RequestWithServePath for in-process route re-dispatch (v2.10.7), and strict-routing in:\"header\" / in:\"cookie\" struct tag binding.",
       "url": "https://goframe.org/en/docs/web/request-parameters",
       "markdownUrl": "https://goframe.org/en/docs/web/request-parameters.md",
       "section": "Web Server",
@@ -10757,6 +10757,7 @@
         "Header parameters",
         "GetHeader",
         "Header constants",
+        "RequestWithServePath",
         "in tag",
         "Cookie binding",
         "ghttp"
@@ -10819,9 +10820,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 13696,
-      "estimatedTokens": 3325,
+      "updatedAt": "2026-12-21",
+      "charCount": 15045,
+      "estimatedTokens": 3656,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -11444,9 +11445,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 7962,
-      "estimatedTokens": 1912,
+      "updatedAt": "2026-12-21",
+      "charCount": 8337,
+      "estimatedTokens": 2001,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -13767,7 +13768,7 @@
       "locale": "en",
       "version": "2.10.x(Latest)",
       "title": "HTTPServer - Metrics",
-      "description": "A complete reference to GoFrame HTTP Server built-in monitoring metrics, covering how gmetric enables collection, all 6 server metrics (including UpDownCounter and Histogram default millisecond buckets), all 8 attribute labels with accurate types (such as integer error.code and http.route fallback), and the exact per-metric attribute subsets.",
+      "description": "A complete reference to GoFrame HTTP Server built-in monitoring metrics, covering how gmetric enables collection, all 6 server metrics (including UpDownCounter and Histogram default millisecond buckets), all 8 attribute labels with accurate types (such as integer error.code and http.route fallback), and the exact per-metric attribute subsets (including http.route added to http.server.request.duration in v2.10.7).",
       "url": "https://goframe.org/en/docs/web/senior-server-metrics",
       "markdownUrl": "https://goframe.org/en/docs/web/senior-server-metrics.md",
       "section": "Web Server",
@@ -13813,9 +13814,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 5130,
-      "estimatedTokens": 1249,
+      "updatedAt": "2026-12-21",
+      "charCount": 5288,
+      "estimatedTokens": 1287,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -15113,9 +15114,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 29350,
-      "estimatedTokens": 6619,
+      "updatedAt": "2026-12-21",
+      "charCount": 29552,
+      "estimatedTokens": 6667,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -15868,9 +15869,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 9041,
-      "estimatedTokens": 2143,
+      "updatedAt": "2026-12-21",
+      "charCount": 9099,
+      "estimatedTokens": 2158,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -16351,14 +16352,20 @@
       "columnLlmsUrl": "https://goframe.org/en/docs/cli.llms.txt",
       "keywords": [
         "GoFrame",
+        "GoFrame framework",
         "gf command line",
         "documentation download",
         "gf doc",
         "offline docs",
         "local documentation server",
+        "interactive wizard",
         "mirror acceleration",
+        "proxy download",
+        "multilingual docs",
+        "archived docs",
         "CLI tool",
-        "GoFrame documentation"
+        "GoFrame documentation",
+        "lite edition"
       ],
       "headings": [
         {
@@ -16408,9 +16415,9 @@
         }
       ],
       "publishedAt": "2026-12-01",
-      "updatedAt": "2026-12-02",
-      "charCount": 12029,
-      "estimatedTokens": 2768,
+      "updatedAt": "2026-12-21",
+      "charCount": 12170,
+      "estimatedTokens": 2804,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -17098,6 +17105,11 @@
         },
         {
           "level": 3,
+          "id": "service-name-constraints-since-v2107",
+          "text": "Service Name Constraints (Since v2.10.7)"
+        },
+        {
+          "level": 3,
           "id": "listening-port-configuration",
           "text": "Listening Port Configuration"
         },
@@ -17108,9 +17120,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 12964,
-      "estimatedTokens": 2977,
+      "updatedAt": "2026-12-21",
+      "charCount": 13577,
+      "estimatedTokens": 3126,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -17283,9 +17295,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 15509,
-      "estimatedTokens": 3825,
+      "updatedAt": "2026-12-21",
+      "charCount": 15687,
+      "estimatedTokens": 3869,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -25763,9 +25775,9 @@
         }
       ],
       "publishedAt": "2026-12-18",
-      "updatedAt": "2026-12-18",
-      "charCount": 22548,
-      "estimatedTokens": 5491,
+      "updatedAt": "2026-12-21",
+      "charCount": 23154,
+      "estimatedTokens": 5640,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -30578,9 +30590,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 8571,
-      "estimatedTokens": 2034,
+      "updatedAt": "2026-12-21",
+      "charCount": 8842,
+      "estimatedTokens": 2102,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -36789,9 +36801,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 9392,
-      "estimatedTokens": 2151,
+      "updatedAt": "2026-12-21",
+      "charCount": 9866,
+      "estimatedTokens": 2268,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -37435,9 +37447,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 9228,
-      "estimatedTokens": 2208,
+      "updatedAt": "2026-12-21",
+      "charCount": 9599,
+      "estimatedTokens": 2298,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -37545,9 +37557,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 7846,
-      "estimatedTokens": 1872,
+      "updatedAt": "2026-12-21",
+      "charCount": 8264,
+      "estimatedTokens": 1976,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -37939,9 +37951,9 @@
         }
       ],
       "publishedAt": "2026-01-27",
-      "updatedAt": "2026-12-18",
-      "charCount": 16819,
-      "estimatedTokens": 4057,
+      "updatedAt": "2026-12-21",
+      "charCount": 16893,
+      "estimatedTokens": 4075,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -39819,9 +39831,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 35732,
-      "estimatedTokens": 8409,
+      "updatedAt": "2026-12-21",
+      "charCount": 35992,
+      "estimatedTokens": 8473,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -41387,9 +41399,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 37096,
-      "estimatedTokens": 8697,
+      "updatedAt": "2026-12-21",
+      "charCount": 37850,
+      "estimatedTokens": 8879,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -43437,9 +43449,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 18749,
-      "estimatedTokens": 4442,
+      "updatedAt": "2026-12-21",
+      "charCount": 18934,
+      "estimatedTokens": 4487,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -44106,9 +44118,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 54876,
-      "estimatedTokens": 11269,
+      "updatedAt": "2026-12-21",
+      "charCount": 55918,
+      "estimatedTokens": 11518,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -44325,9 +44337,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 9043,
-      "estimatedTokens": 1912,
+      "updatedAt": "2026-12-21",
+      "charCount": 9254,
+      "estimatedTokens": 1964,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -45246,9 +45258,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 6056,
-      "estimatedTokens": 1384,
+      "updatedAt": "2026-12-21",
+      "charCount": 6511,
+      "estimatedTokens": 1493,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -47813,9 +47825,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 21238,
-      "estimatedTokens": 5027,
+      "updatedAt": "2026-12-21",
+      "charCount": 21354,
+      "estimatedTokens": 5055,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -48708,9 +48720,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 6289,
-      "estimatedTokens": 1511,
+      "updatedAt": "2026-12-21",
+      "charCount": 6500,
+      "estimatedTokens": 1563,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -51625,9 +51637,9 @@
         }
       ],
       "publishedAt": "2026-12-18",
-      "updatedAt": "2026-12-18",
-      "charCount": 4090,
-      "estimatedTokens": 1023,
+      "updatedAt": "2026-12-21",
+      "charCount": 4437,
+      "estimatedTokens": 1109,
       "hasMermaid": false,
       "isCategoryIndex": false
     },

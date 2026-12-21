@@ -13,6 +13,461 @@
   ],
   "items": [
     {
+      "id": "https://goframe.org/docs/components/os-gcron-pattern",
+      "url": "https://goframe.org/docs/components/os-gcron-pattern",
+      "title": "定时任务-表达式",
+      "summary": "详细介绍GoFrame框架gcron模块中cron表达式的语法规则与使用技巧，涵盖6段秒级格式、忽略秒符号#转换为5段crontab格式、各字段允许值与月份星期英文缩写及全称、特殊字符与步长校验规则、预定义表达式以及基于gtime.ParseDuration的@every间隔语法。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "定时任务",
+        "gcron",
+        "cron表达式",
+        "Linux Crontab",
+        "时间调度",
+        "特殊字符",
+        "步长校验",
+        "预定义格式",
+        "时间间隔",
+        "gtime.ParseDuration",
+        "英文全称",
+        "表达式示例",
+        "秒级定时"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/components/os-gcron-pattern.md",
+      "_goframe_section": "组件列表",
+      "_goframe_category_path": [
+        "组件列表",
+        "系统相关",
+        "定时任务-gcron"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1423
+    },
+    {
+      "id": "https://goframe.org/docs/micro-service/config",
+      "url": "https://goframe.org/docs/micro-service/config",
+      "title": "服务端配置",
+      "summary": "详细介绍GoFrame v2.10.6框架gRPC服务端的配置管理方法和最佳实践。系统讲解GrpcServerConfig配置对象的全部字段、NewConfig()各项默认值、SetWithMap与MustSetWithMap批量赋值方式，以及v2.10.6新增的Unary服务端全局超时（Timeout）、方法级超时（MethodTimeouts）与内置UnaryTimeout拦截器的工作机制和协作式取消注意事项。同时提供完整的YAML配置模板、日志扩展配置、随机端口监听与自定义服务注册地址说明。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "配置管理",
+        "服务端配置",
+        "GrpcServerConfig",
+        "Timeout",
+        "MethodTimeouts",
+        "UnaryTimeout",
+        "Options",
+        "SetWithMap",
+        "MustSetWithMap",
+        "日志配置",
+        "日志组件",
+        "服务监听",
+        "错误日志",
+        "访问日志",
+        "gRPC服务",
+        "服务注册",
+        "Endpoints"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/micro-service/config.md",
+      "_goframe_section": "微服务开发",
+      "_goframe_category_path": [
+        "微服务开发"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2991
+    },
+    {
+      "id": "https://goframe.org/docs/micro-service/registry-discovery",
+      "url": "https://goframe.org/docs/micro-service/registry-discovery",
+      "title": "服务注册发现",
+      "summary": "全面介绍 GoFrame 框架微服务架构中服务注册发现组件 gsvc 的接口设计与使用方法。系统涵盖官方维护的全部 6 个注册中心实现（file、etcd、polaris、zookeeper、consul、nacos），重点说明 consul.New 的错误返回与函数式选项、nacos 升级至 SDK v2.3.6 后新增的并发安全 With* 选项及废弃的 Set* 方法，以及 etcd 的鉴权地址格式与 Option 配置。同时讲解 gsvc 服务键环境变量覆盖规则、gclient 默认禁用服务发现的显式开启方式（SetDiscovery 与链式 Discovery），以及 HTTP 与 gRPC 完整实战示例。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "服务注册",
+        "服务发现",
+        "微服务架构",
+        "gsvc组件",
+        "etcd",
+        "zookeeper",
+        "polaris",
+        "consul",
+        "nacos",
+        "file",
+        "gclient服务发现",
+        "函数式选项",
+        "环境变量配置",
+        "服务治理"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/micro-service/registry-discovery.md",
+      "_goframe_section": "微服务开发",
+      "_goframe_category_path": [
+        "微服务开发"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 3728
+    },
+    {
+      "id": "https://goframe.org/docs/components/net-gsvc",
+      "url": "https://goframe.org/docs/components/net-gsvc",
+      "title": "服务注册发现-gsvc",
+      "summary": "GoFrame框架中net/gsvc服务注册与发现抽象组件的详细介绍与导航桥接页，梳理Registry、Registrar、Discovery、Watcher接口定义以及LocalService、Endpoint、Endpoints与Metadata核心数据结构，并引导至微服务服务注册发现与多注册中心配置详细章节。",
+      "date_published": "2026-12-18T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "gsvc",
+        "服务注册",
+        "服务发现",
+        "微服务",
+        "Registry",
+        "Registrar",
+        "Discovery",
+        "Watcher",
+        "Service",
+        "LocalService",
+        "Endpoint",
+        "Endpoints",
+        "Metadata",
+        "SearchInput",
+        "网络组件"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/components/net-gsvc.md",
+      "_goframe_section": "组件列表",
+      "_goframe_category_path": [
+        "组件列表",
+        "网络组件"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1047
+    },
+    {
+      "id": "https://goframe.org/docs/components/container-gset-funcs",
+      "url": "https://goframe.org/docs/components/container-gset-funcs",
+      "title": "集合类型-方法介绍",
+      "summary": "全面介绍GoFrame框架container/gset模块的常用方法，涵盖v2.10+泛型集合TSet[T comparable]的全部构造函数、NilChecker与SetNilChecker自定义空值检查器、DeepCopy深拷贝，以及集合增删、条件写入AddIfNotExist*、交差并补集运算、包含判断、遍历修改与JSON/UnmarshalValue序列化示例。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "集合类型",
+        "gset",
+        "TSet",
+        "Set",
+        "IntSet",
+        "StrSet",
+        "NilChecker",
+        "NewTSet",
+        "NewTSetFrom",
+        "NewTSetWithChecker",
+        "NewTSetWithCheckerFrom",
+        "SetNilChecker",
+        "DeepCopy",
+        "AddIfNotExist",
+        "IsSubsetOf",
+        "UnmarshalValue",
+        "并发安全"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/components/container-gset-funcs.md",
+      "_goframe_section": "组件列表",
+      "_goframe_category_path": [
+        "组件列表",
+        "数据结构",
+        "集合类型-gset"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 4372
+    },
+    {
+      "id": "https://goframe.org/docs/cli",
+      "url": "https://goframe.org/docs/cli",
+      "title": "开发工具",
+      "summary": "GoFrame 框架提供了功能强大的 gf 命令行开发辅助工具，是框架工程生态的重要组成部分。工具涵盖项目初始化、代码生成、自动编译、交叉编译、资源打包、Docker 镜像构建、模板解析、离线文档服务、AI 编码助手链接、Golang 环境变量查看、框架一键升级与兼容修复等 14 个核心子命令，全面支持命令行参数与 hack/config.yaml 配置文件两种配置方式及调试模式，助力团队规范高效地推进工程开发。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "gf命令行工具",
+        "开发工具",
+        "CLI工具",
+        "框架设计规范",
+        "命令行参数",
+        "配置文件",
+        "调试模式",
+        "代码生成",
+        "交叉编译",
+        "自动编译",
+        "模板解析",
+        "离线文档",
+        "编码助手",
+        "环境变量"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/cli.md",
+      "_goframe_section": "开发工具",
+      "_goframe_category_path": [
+        "开发工具"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2434
+    },
+    {
+      "id": "https://goframe.org/docs/core/gconv-basic",
+      "url": "https://goframe.org/docs/core/gconv-basic",
+      "title": "类型转换-基本类型",
+      "summary": "全面介绍 `GoFrame` 框架类型转换组件 `gconv` 的常用基本标量类型与基础切片类型转换功能。涵盖有符号整型、无符号整型、浮点型、布尔型、字符串、字节与字节切片（`Byte`/`Bytes`）、字符与字符切片（`Rune`/`Runes`）以及完整的基础切片转换函数族（`SliceAny`/`SliceBool`/`SliceInt*`/`SliceUint*`/`SliceFloat*`/`SliceStr` 及其复数别名），并结合源码准确说明字符串转整数时的十六进制与十进制解析规则及布尔值判定规则。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "类型转换",
+        "基本类型",
+        "gconv",
+        "Int转换",
+        "Uint转换",
+        "Float转换",
+        "Bool转换",
+        "Byte",
+        "Rune",
+        "Runes",
+        "字符串转换",
+        "切片转换",
+        "SliceInt",
+        "十六进制"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/core/gconv-basic.md",
+      "_goframe_section": "核心组件",
+      "_goframe_category_path": [
+        "核心组件",
+        "类型转换"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2025
+    },
+    {
+      "id": "https://goframe.org/docs/web/request-parameters",
+      "url": "https://goframe.org/docs/web/request-parameters",
+      "title": "请求输入-参数处理",
+      "summary": "详细介绍 GoFrame 框架中 ghttp.Request 的复杂参数解析规则与常用参数处理特性，包括同名参数与 v2.10.4 结构体切片字段自动绑定、数组与多级 Map 参数、v2.10.5 过滤 GetQueryMap 保留 GET Body 参数值、v2.9.1 起支持默认值的 GetHeader、v2.10.4 导出的规范化 ghttp.Header* 常量、v2.10.7 废弃 HeaderXUrlPath 改用 RequestWithServePath 进行进程内路由重分发，以及规范路由 in:\"header\" / in:\"cookie\" 标签绑定。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "复杂参数",
+        "请求输入",
+        "Query参数",
+        "Form参数",
+        "同名参数",
+        "切片绑定",
+        "数组参数",
+        "Map参数",
+        "GetQueryMap",
+        "Header参数",
+        "GetHeader",
+        "Header常量",
+        "RequestWithServePath",
+        "in标签",
+        "Cookie绑定",
+        "ghttp"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/web/request-parameters.md",
+      "_goframe_section": "WEB 服务开发",
+      "_goframe_category_path": [
+        "WEB 服务开发",
+        "请求输入"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 3498
+    },
+    {
+      "id": "https://goframe.org/docs/web/request-file-uploading",
+      "url": "https://goframe.org/docs/web/request-file-uploading",
+      "title": "请求输入-文件上传",
+      "summary": "本文从服务端请求输入视角详细介绍在 GoFrame 框架中处理多部分表单文件上传的完整方式，涵盖 r.GetUploadFile 与 r.GetUploadFiles 方法、UploadFile 和 UploadFiles 对象的保存目录自动创建、同名覆盖与随机重命名能力、规范路由中使用 *ghttp.UploadFile 与 ghttp.UploadFiles 配合 type:\"file\" 标签结构化接收单文件与多文件，以及 ClientMaxBodySize 与 FormParsingMemory 服务端配置项详解。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "文件上传",
+        "请求输入",
+        "UploadFile",
+        "UploadFiles",
+        "GetUploadFile",
+        "GetUploadFiles",
+        "multipart",
+        "规范路由",
+        "type标签",
+        "ClientMaxBodySize",
+        "FormParsingMemory",
+        "单文件上传",
+        "多文件上传",
+        "Save方法"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/web/request-file-uploading.md",
+      "_goframe_section": "WEB 服务开发",
+      "_goframe_category_path": [
+        "WEB 服务开发",
+        "请求输入"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1873
+    },
+    {
+      "id": "https://goframe.org/docs/components/os-gtime-funcs",
+      "url": "https://goframe.org/docs/components/os-gtime-funcs",
+      "title": "时间管理-方法介绍",
+      "summary": "全面介绍 GoFrame 框架中 os/gtime 时间管理组件的核心公开方法与实用示例，系统涵盖时间对象构造系列、自定义与标准库时间格式化及原地转换、多精度时间戳获取与跨时区转换、时间加减与四舍五入截断运算、时间差值与深拷贝克隆、周期起止时间与纳秒精度控制、时间大小比较、闰年与 ISO 周数等日历统计，以及结构体 JSON 序列化和数据库读写接口实现。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "gtime",
+        "时间管理",
+        "方法介绍",
+        "NewFromStr",
+        "FormatNew",
+        "LayoutNew",
+        "EndOfDay",
+        "StartOfDay",
+        "AddStr",
+        "Round",
+        "Truncate",
+        "Sub",
+        "Clone",
+        "MarshalJSON",
+        "UnmarshalJSON",
+        "WeeksOfYear",
+        "Scan",
+        "Value"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/components/os-gtime-funcs.md",
+      "_goframe_section": "组件列表",
+      "_goframe_category_path": [
+        "组件列表",
+        "系统相关",
+        "时间管理-gtime"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 4871
+    },
+    {
+      "id": "https://goframe.org/docs/cli/gen-dao",
+      "url": "https://goframe.org/docs/cli/gen-dao",
+      "title": "数据规范-gen dao",
+      "summary": "GoFrame框架的gf gen dao命令用于根据数据库表结构自动生成dao数据访问对象、do数据转化模型、entity实体数据模型及可选的table字段定义Go代码文件。默认内置支持MySQL、MariaDB、TiDB、PostgreSQL、MSSQL、Oracle、SQLite与ClickHouse，支持通过-tags dm条件编译启用达梦驱动，并提供tables/tablesEx通配符、fileNameCase、typeMapping、fieldMapping、shardingPattern与genTable等完整能力。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "gf gen dao",
+        "gen dao",
+        "数据访问对象",
+        "数据转化模型",
+        "entity实体",
+        "Go代码生成",
+        "ORM配置",
+        "fileNameCase",
+        "shardingPattern",
+        "typeMapping",
+        "fieldMapping",
+        "genTable",
+        "数据库驱动",
+        "达梦dm",
+        "hack/config.yaml"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/cli/gen-dao.md",
+      "_goframe_section": "开发工具",
+      "_goframe_category_path": [
+        "开发工具",
+        "代码生成-gen"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 6525
+    },
+    {
+      "id": "https://goframe.org/docs/components/container-garray-funcs",
+      "url": "https://goframe.org/docs/components/container-garray-funcs",
+      "title": "数组类型-方法介绍",
+      "summary": "全面介绍GoFrame框架garray数组类型的常用方法，涵盖普通数组（以StrArray为例）、v2.10+泛型数组构造器（TArray[T comparable]与SortedTArray[T comparable]）以及排序数组特有方法（Add、SetUnique、SetComparator、SetSorter）。详细列出Append、InsertBefore/InsertAfter、Filter/FilterNil/FilterEmpty、RemoveValues、Range（含负数end与省略end语义）、SubSlice、Sort、DeepCopy等完整签名与可运行示例。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "garray",
+        "数组操作",
+        "方法介绍",
+        "StrArray",
+        "TArray",
+        "SortedTArray",
+        "Filter",
+        "FilterNil",
+        "RemoveValues",
+        "DeepCopy",
+        "Range",
+        "SubSlice",
+        "SetUnique",
+        "SetComparator",
+        "SetSorter"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/components/container-garray-funcs.md",
+      "_goframe_section": "组件列表",
+      "_goframe_category_path": [
+        "组件列表",
+        "数据结构",
+        "数组类型-garray"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 8462
+    },
+    {
+      "id": "https://goframe.org/docs/cli/doc",
+      "url": "https://goframe.org/docs/cli/doc",
+      "title": "文档下载-doc",
+      "summary": "GoFrame命令行工具的文档下载命令，通过gf doc将pages.goframe.org官方文档下载到本地并启动本地HTTP服务离线阅读。支持中文、英文、中英双语，支持最新版本与历史版本快照，支持lite按语言下载与full完整下载两种形态。命令内置交互向导，可选择版本与下载源，自动探测GitHub官方与多个镜像的连通性，已下载文档会被复用，损坏的压缩包可以重新下载。",
+      "date_published": "2026-12-01T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "gf命令行",
+        "文档下载",
+        "gf doc",
+        "离线文档",
+        "本地文档服务器",
+        "交互式向导",
+        "镜像加速",
+        "代理下载",
+        "多语言文档",
+        "历史版本文档",
+        "CLI工具",
+        "GoFrame文档",
+        "lite模式"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/cli/doc.md",
+      "_goframe_section": "开发工具",
+      "_goframe_category_path": [
+        "开发工具"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2437
+    },
+    {
       "id": "https://goframe.org/preface",
       "url": "https://goframe.org/preface",
       "title": "写在最前",
@@ -45,6 +500,150 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 1207
+    },
+    {
+      "id": "https://goframe.org/docs/components/text-gregex-funcs",
+      "url": "https://goframe.org/docs/components/text-gregex-funcs",
+      "title": "正则表达式-方法介绍",
+      "summary": "详细介绍GoFrame框架中text/gregex正则表达式组件的全部公开方法，涵盖IsMatch/IsMatchString匹配判断、Match/MatchAll子模式提取、Quote特殊符号转义、Replace/ReplaceFunc/ReplaceFuncMatch回调替换、Split正则切割以及Validate表达式校验，并提供完整函数签名与运行示例。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "gregex",
+        "正则表达式",
+        "IsMatch",
+        "IsMatchString",
+        "Match",
+        "MatchString",
+        "MatchAll",
+        "MatchAllString",
+        "Quote",
+        "Replace",
+        "ReplaceString",
+        "ReplaceFunc",
+        "ReplaceStringFunc",
+        "ReplaceFuncMatch",
+        "ReplaceStringFuncMatch",
+        "Split",
+        "Validate"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/components/text-gregex-funcs.md",
+      "_goframe_section": "组件列表",
+      "_goframe_category_path": [
+        "组件列表",
+        "文本处理",
+        "正则表达式-gregex"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1863
+    },
+    {
+      "id": "https://goframe.org/docs/components/container-gmap-funcs",
+      "url": "https://goframe.org/docs/components/container-gmap-funcs",
+      "title": "字典类型-方法介绍",
+      "summary": "全面介绍GoFrame框架container/gmap模块的常用方法，涵盖v2.10+泛型字典KVMap、ListKVMap、TreeKVMap构造函数与NilChecker/SetNilChecker自定义空值检查器、v2.10.3+带错误返回的GetOrSetFuncWithError与SetIfNotExistFuncWithError系列方法，以及传统AnyAnyMap、ListMap的读写、遍历、比较、深拷贝和JSON序列化方法。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "gmap",
+        "AnyAnyMap",
+        "KVMap",
+        "ListKVMap",
+        "TreeKVMap",
+        "NilChecker",
+        "SetNilChecker",
+        "GetOrSetFuncWithError",
+        "SetIfNotExistFuncWithError",
+        "Diff",
+        "IsSubOf",
+        "DeepCopy",
+        "IteratorAsc",
+        "IteratorDesc",
+        "map方法",
+        "并发安全"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/components/container-gmap-funcs.md",
+      "_goframe_section": "组件列表",
+      "_goframe_category_path": [
+        "组件列表",
+        "数据结构",
+        "字典类型-gmap"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 8251
+    },
+    {
+      "id": "https://goframe.org/docs/components/text-gstr",
+      "url": "https://goframe.org/docs/components/text-gstr",
+      "title": "字符串处理-gstr",
+      "summary": "GoFrame框架text/gstr字符串处理组件完整方法参考，提供比Go标准库更丰富的字符串操作函数，涵盖常量NotFoundIndex、判断与长度、大小写与命名风格转换（CaseConvert/CaseTypeMatch）、切分组合与解构（List2/List3）、位置查找、正则外查找替换（ReplaceFunc/ReplaceIFunc）、子串截取、版本校验与比较（IsGNUVersion）及相似度计算。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "gstr",
+        "字符串处理",
+        "文本处理组件",
+        "字符串判断",
+        "大小写转换",
+        "字符串比较",
+        "切分组合",
+        "命名转换",
+        "CaseConvert",
+        "List2",
+        "ReplaceFunc",
+        "IsGNUVersion",
+        "NotFoundIndex",
+        "位置查找",
+        "子串截取"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/components/text-gstr.md",
+      "_goframe_section": "组件列表",
+      "_goframe_category_path": [
+        "组件列表",
+        "文本处理"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 11080
+    },
+    {
+      "id": "https://goframe.org/docs/components/crypto-gaes",
+      "url": "https://goframe.org/docs/components/crypto-gaes",
+      "title": "AES算法-gaes",
+      "summary": "在GoFrame框架中使用gaes组件进行AES对称加密解密。gaes基于Go标准库crypto/aes与crypto/cipher封装，支持AES-128/192/256密钥长度，提供CBC模式（PKCS#7补位）、CFB模式（ZeroPadding补位）及PKCS#5/PKCS#7/Zero补位辅助函数，并结合随机IV生成与Base64编解码最佳实践保障生产环境数据安全。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "AES算法",
+        "对称加密",
+        "加解密",
+        "gaes",
+        "EncryptCBC",
+        "DecryptCBC",
+        "EncryptCFB",
+        "DecryptCFB",
+        "PKCS7Padding",
+        "PKCS5Padding",
+        "ZeroPadding",
+        "IVDefaultValue",
+        "Base64",
+        "crypto"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/components/crypto-gaes.md",
+      "_goframe_section": "组件列表",
+      "_goframe_category_path": [
+        "组件列表",
+        "加密解密"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2105
     },
     {
       "id": "https://goframe.org/ai/vibe-coding",
@@ -118,6 +717,75 @@
       "_goframe_estimated_tokens": 2829
     },
     {
+      "id": "https://goframe.org/docs/web/cookie",
+      "url": "https://goframe.org/docs/web/cookie",
+      "title": "Cookie",
+      "summary": "详细介绍在GoFrame框架中使用ghttp.Cookie进行HTTP Cookie读写与会话管理的完整方法，涵盖Get、Set、SetCookie、SetHttpCookie、Remove及SessionId相关API签名与使用示例，说明CookieOptions（SameSite、Secure、HttpOnly）安全属性及ServerConfig全局Cookie配置项，并演示如何配置随浏览器会话过期的Cookie。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "Cookie",
+        "GoFrame",
+        "GoFrame框架",
+        "ghttp",
+        "SessionId",
+        "gfsessionid",
+        "CookieOptions",
+        "SameSite",
+        "Secure",
+        "HttpOnly",
+        "SetCookie",
+        "SetHttpCookie",
+        "HTTP Server",
+        "ServerConfig",
+        "会话管理",
+        "Web开发"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/web/cookie.md",
+      "_goframe_section": "WEB 服务开发",
+      "_goframe_category_path": [
+        "WEB 服务开发"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1657
+    },
+    {
+      "id": "https://goframe.org/docs/components/crypto-gdes",
+      "url": "https://goframe.org/docs/components/crypto-gdes",
+      "title": "DES算法-gdes",
+      "summary": "在GoFrame框架中使用gdes组件进行DES与3DES（TripleDES）对称加密解密。gdes基于Go标准库crypto/des封装，完整支持ECB与CBC模式下的DES及3DES加解密、PKCS5PADDING与NOPADDING补位方式以及16字节自动扩展为24字节的3DES密钥处理，适用于历史系统协议对接与兼容场景。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "DES算法",
+        "3DES",
+        "TripleDES",
+        "gdes",
+        "对称加密",
+        "EncryptECB",
+        "DecryptECB",
+        "EncryptECBTriple",
+        "DecryptECBTriple",
+        "EncryptCBC",
+        "DecryptCBC",
+        "EncryptCBCTriple",
+        "DecryptCBCTriple",
+        "PKCS5PADDING",
+        "NOPADDING",
+        "crypto"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/components/crypto-gdes.md",
+      "_goframe_section": "组件列表",
+      "_goframe_category_path": [
+        "组件列表",
+        "加密解密"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1877
+    },
+    {
       "id": "https://goframe.org/articles/goframe-geo-ai-agent-guide",
       "url": "https://goframe.org/articles/goframe-geo-ai-agent-guide",
       "title": "GoFrame官网正式支持GEO：让AI Agent读文档更快、更准、效果更好",
@@ -150,6 +818,286 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 1932
+    },
+    {
+      "id": "https://goframe.org/docs/components/encoding-ghtml",
+      "url": "https://goframe.org/docs/components/encoding-ghtml",
+      "title": "HTML编解码-ghtml",
+      "summary": "详细介绍 GoFrame 框架 encoding/ghtml 组件的 HTML 内容处理与转义功能，涵盖 StripTags 标签剥离、Entities 与 EntitiesDecode 实体编解码、SpecialChars 与 SpecialCharsDecode 特殊字符编解码，以及对 Map 或 Struct 字符串字段执行批量就地转义的 SpecialCharsMapOrStruct 方法签名、差异说明与完整示例。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "ghtml",
+        "HTML编解码",
+        "HTML转义",
+        "StripTags",
+        "Entities",
+        "EntitiesDecode",
+        "SpecialChars",
+        "SpecialCharsDecode",
+        "SpecialCharsMapOrStruct",
+        "XSS防护",
+        "HTML标签过滤",
+        "html.EscapeString",
+        "Web安全"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/components/encoding-ghtml.md",
+      "_goframe_section": "组件列表",
+      "_goframe_category_path": [
+        "组件列表",
+        "编码解码"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1567
+    },
+    {
+      "id": "https://goframe.org/docs/web/http-client",
+      "url": "https://goframe.org/docs/web/http-client",
+      "title": "HTTPClient",
+      "summary": "详细介绍GoFrame框架内置的高性能HTTP客户端gclient组件，涵盖g.Client、gclient.New、NewWithTimeout与NewWithHttpClient构造方法、默认30秒超时与Transport连接池配置、常用Set*配置与链式调用方法、结构化请求DoRequestObj、Response返回对象操作与资源关闭规范，以及v2.9服务发现默认关闭等重要行为说明。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "HTTP客户端",
+        "gclient",
+        "HTTP请求",
+        "链式操作",
+        "HTTP方法",
+        "自定义请求",
+        "连接池",
+        "返回对象",
+        "NewWithTimeout",
+        "NewWithHttpClient",
+        "DoRequestObj",
+        "SetTransportTimeout",
+        "SetDiscovery",
+        "SetBodyContent"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/web/http-client.md",
+      "_goframe_section": "WEB 服务开发",
+      "_goframe_category_path": [
+        "WEB 服务开发",
+        "HTTPClient"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 4371
+    },
+    {
+      "id": "https://goframe.org/docs/web/http-client-transport",
+      "url": "https://goframe.org/docs/web/http-client-transport",
+      "title": "HTTPClient-自定义Transport",
+      "summary": "详细介绍在GoFrame框架中自定义HTTPClient（gclient）底层Transport的完整用法。解析默认Transport配置与长连接池复用必须将DisableKeepAlives设为false的关键要点，涵盖SetTransport、v2.10.3新增的Transport细粒度超时配置方法、SetTLSKeyCrt/SetTLSConfig/LoadKeyCrt双向TLS认证与证书校验，以及Unix Socket通信实战示例。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "HTTPClient",
+        "gclient",
+        "Transport",
+        "SetTransport",
+        "DisableKeepAlives",
+        "客户端连接池",
+        "MaxIdleConnsPerHost",
+        "MaxConnsPerHost",
+        "SetTransportTimeout",
+        "SetResponseHeaderTimeout",
+        "SetTLSHandshakeTimeout",
+        "SetExpectContinueTimeout",
+        "SetTLSKeyCrt",
+        "SetTLSConfig",
+        "LoadKeyCrt",
+        "Unix Socket"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/web/http-client-transport.md",
+      "_goframe_section": "WEB 服务开发",
+      "_goframe_category_path": [
+        "WEB 服务开发",
+        "HTTPClient"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1763
+    },
+    {
+      "id": "https://goframe.org/docs/web/senior-server-metrics",
+      "url": "https://goframe.org/docs/web/senior-server-metrics",
+      "title": "HTTPServer-监控指标",
+      "summary": "详细介绍GoFrame框架HTTP Server内置监控指标功能的全局启用条件、六项核心请求指标（包含UpDownCounter类型活跃请求数与Histogram默认毫秒分桶配置）、八项指标属性Label及其真实数据类型（例如整型error.code与未匹配动态路由时http.route回退规则），并完整说明不同指标绑定的属性子集差异（包括v2.10.7起http.server.request.duration新增http.route属性）与高基数防护设计，帮助开发者快速搭建服务可观测性与性能监控体系。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "HTTP Server",
+        "ghttp",
+        "gmetric",
+        "监控指标",
+        "UpDownCounter",
+        "Histogram",
+        "Counter",
+        "指标属性",
+        "Label",
+        "性能优化",
+        "请求耗时",
+        "活跃请求",
+        "字节大小",
+        "OpenTelemetry",
+        "Prometheus"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/web/senior-server-metrics.md",
+      "_goframe_section": "WEB 服务开发",
+      "_goframe_category_path": [
+        "WEB 服务开发",
+        "高级特性"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1184
+    },
+    {
+      "id": "https://goframe.org/docs/core/gdb-drivers",
+      "url": "https://goframe.org/docs/core/gdb-drivers",
+      "title": "ORM驱动支持与特性说明",
+      "summary": "一站式汇总GoFrame框架ORM模块官方支持的全部12个数据库驱动包，涵盖mysql、mariadb、tidb、oceanbase、pgsql、gaussdb、dm、mssql、oracle、sqlite、sqlitecgo与clickhouse的安装引入方式、配置link格式、类型映射、Upsert实现、行锁与方言特性差异。",
+      "date_published": "2026-12-18T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "ORM驱动",
+        "gdb",
+        "MySQL",
+        "MariaDB",
+        "TiDB",
+        "OceanBase",
+        "PostgreSQL",
+        "GaussDB",
+        "达梦DM",
+        "SQLServer",
+        "Oracle",
+        "SQLite",
+        "sqlitecgo",
+        "ClickHouse",
+        "数据库方言"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/core/gdb-drivers.md",
+      "_goframe_section": "核心组件",
+      "_goframe_category_path": [
+        "核心组件",
+        "数据库ORM"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 5333
+    },
+    {
+      "id": "https://goframe.org/docs/components/contrib-nosql-redis-conn",
+      "url": "https://goframe.org/docs/components/contrib-nosql-redis-conn",
+      "title": "Redis-高级特性",
+      "summary": "详细介绍GoFrame框架gredis组件的高级特性，包括Conn与MustConn获取独占底层物理连接（v2.10.3+在单实例与哨兵模式下支持MULTI/EXEC、SELECT、WATCH等连接有状态命令及集群模式回退说明）、完整Conn/ConnCommand接口定义、发布/订阅示例，以及通过Client()获取原生go-redis UniversalClient执行Pipeline批量管道与PoolStats()连接池统计。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "gredis",
+        "Redis",
+        "Conn对象",
+        "MustConn",
+        "独占连接",
+        "事务",
+        "MULTI",
+        "EXEC",
+        "SELECT",
+        "WATCH",
+        "订阅发布",
+        "PubSub",
+        "原始客户端",
+        "Client",
+        "UniversalClient",
+        "Pipeline",
+        "PoolStats"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/components/contrib-nosql-redis-conn.md",
+      "_goframe_section": "组件列表",
+      "_goframe_category_path": [
+        "组件列表",
+        "NoSQL Redis"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2095
+    },
+    {
+      "id": "https://goframe.org/docs/components/crypto-grsa",
+      "url": "https://goframe.org/docs/components/crypto-grsa",
+      "title": "RSA算法-grsa",
+      "summary": "在GoFrame框架中使用grsa组件进行RSA非对称加密解密与密钥管理。grsa自v2.9.7起提供，支持PKCS#1与PKCS#8格式PEM密钥对生成、公钥提取与私钥格式自动识别，同时提供推荐的OAEP填充（含自定义哈希与Base64封装）及用于历史兼容的PKCS#1 v1.5加解密方法，适用于安全密钥交换与敏感短数据加密场景。",
+      "date_published": "2026-01-27T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "RSA算法",
+        "加密解密",
+        "grsa",
+        "公钥加密",
+        "私钥解密",
+        "非对称加密",
+        "PKCS1",
+        "PKCS8",
+        "PKIX",
+        "OAEP",
+        "PEM",
+        "Base64",
+        "EncryptOAEP",
+        "DecryptOAEP",
+        "GenerateKeyPair",
+        "crypto"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/components/crypto-grsa.md",
+      "_goframe_section": "组件列表",
+      "_goframe_category_path": [
+        "组件列表",
+        "加密解密"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 3800
+    },
+    {
+      "id": "https://goframe.org/docs/web/session-file",
+      "url": "https://goframe.org/docs/web/session-file",
+      "title": "Session-File",
+      "summary": "详细介绍在GoFrame框架中使用StorageFile实现Session文件持久化存储的原理与配置方法。解析请求级懒加载、8字节毫秒时间戳TTL校验、脏写回与Unix原子快照落盘、每10秒异步批量刷新TTL及每小时自动清理过期文件的机制，说明默认目录、NewStorageFile及AES加密开关，并提供完整可运行示例。",
+      "date_published": "2024-10-21T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame框架",
+        "Session",
+        "文件存储",
+        "ghttp.Server",
+        "StorageFile",
+        "NewStorageFile",
+        "DefaultStorageFilePath",
+        "DefaultStorageFileUpdateTTLInterval",
+        "DefaultStorageFileClearExpiredInterval",
+        "SetCryptoEnabled",
+        "SetCryptoKey",
+        "原子写入",
+        "JSON序列化",
+        "会话管理",
+        "Session持久化"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/docs/web/session-file.md",
+      "_goframe_section": "WEB 服务开发",
+      "_goframe_category_path": [
+        "WEB 服务开发",
+        "Session"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1321
     },
     {
       "id": "https://goframe.org/course/proxima-book/about-prepare",
@@ -1979,40 +2927,6 @@
       "_goframe_estimated_tokens": 1843
     },
     {
-      "id": "https://goframe.org/docs/components/os-gcron-pattern",
-      "url": "https://goframe.org/docs/components/os-gcron-pattern",
-      "title": "定时任务-表达式",
-      "summary": "详细介绍GoFrame框架gcron模块中cron表达式的语法规则与使用技巧，涵盖6段秒级格式、忽略秒符号#转换为5段crontab格式、各字段允许值与月份星期英文缩写及全称、特殊字符与步长校验规则、预定义表达式以及基于gtime.ParseDuration的@every间隔语法。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "定时任务",
-        "gcron",
-        "cron表达式",
-        "Linux Crontab",
-        "时间调度",
-        "特殊字符",
-        "步长校验",
-        "预定义格式",
-        "时间间隔",
-        "gtime.ParseDuration",
-        "英文全称",
-        "表达式示例",
-        "秒级定时"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/components/os-gcron-pattern.md",
-      "_goframe_section": "组件列表",
-      "_goframe_category_path": [
-        "组件列表",
-        "系统相关",
-        "定时任务-gcron"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1331
-    },
-    {
       "id": "https://goframe.org/docs/components/os-gcron-example",
       "url": "https://goframe.org/docs/components/os-gcron-example",
       "title": "定时任务-基本使用",
@@ -2920,42 +3834,6 @@
       "_goframe_estimated_tokens": 418
     },
     {
-      "id": "https://goframe.org/docs/micro-service/config",
-      "url": "https://goframe.org/docs/micro-service/config",
-      "title": "服务端配置",
-      "summary": "详细介绍GoFrame v2.10.6框架gRPC服务端的配置管理方法和最佳实践。系统讲解GrpcServerConfig配置对象的全部字段、NewConfig()各项默认值、SetWithMap与MustSetWithMap批量赋值方式，以及v2.10.6新增的Unary服务端全局超时（Timeout）、方法级超时（MethodTimeouts）与内置UnaryTimeout拦截器的工作机制和协作式取消注意事项。同时提供完整的YAML配置模板、日志扩展配置、随机端口监听与自定义服务注册地址说明。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "配置管理",
-        "服务端配置",
-        "GrpcServerConfig",
-        "Timeout",
-        "MethodTimeouts",
-        "UnaryTimeout",
-        "Options",
-        "SetWithMap",
-        "MustSetWithMap",
-        "日志配置",
-        "日志组件",
-        "服务监听",
-        "错误日志",
-        "访问日志",
-        "gRPC服务",
-        "服务注册",
-        "Endpoints"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/micro-service/config.md",
-      "_goframe_section": "微服务开发",
-      "_goframe_category_path": [
-        "微服务开发"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 2858
-    },
-    {
       "id": "https://goframe.org/docs/micro-service/load-balance",
       "url": "https://goframe.org/docs/micro-service/load-balance",
       "title": "服务负载均衡",
@@ -3157,39 +4035,6 @@
       "_goframe_estimated_tokens": 2051
     },
     {
-      "id": "https://goframe.org/docs/micro-service/registry-discovery",
-      "url": "https://goframe.org/docs/micro-service/registry-discovery",
-      "title": "服务注册发现",
-      "summary": "全面介绍 GoFrame 框架微服务架构中服务注册发现组件 gsvc 的接口设计与使用方法。系统涵盖官方维护的全部 6 个注册中心实现（file、etcd、polaris、zookeeper、consul、nacos），重点说明 consul.New 的错误返回与函数式选项、nacos 升级至 SDK v2.3.6 后新增的并发安全 With* 选项及废弃的 Set* 方法，以及 etcd 的鉴权地址格式与 Option 配置。同时讲解 gsvc 服务键环境变量覆盖规则、gclient 默认禁用服务发现的显式开启方式（SetDiscovery 与链式 Discovery），以及 HTTP 与 gRPC 完整实战示例。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "服务注册",
-        "服务发现",
-        "微服务架构",
-        "gsvc组件",
-        "etcd",
-        "zookeeper",
-        "polaris",
-        "consul",
-        "nacos",
-        "file",
-        "gclient服务发现",
-        "函数式选项",
-        "环境变量配置",
-        "服务治理"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/micro-service/registry-discovery.md",
-      "_goframe_section": "微服务开发",
-      "_goframe_category_path": [
-        "微服务开发"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 3687
-    },
-    {
       "id": "https://goframe.org/docs/micro-service/registry-discovery-components",
       "url": "https://goframe.org/docs/micro-service/registry-discovery-components",
       "title": "服务注册发现-组件配置",
@@ -3222,41 +4067,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 5849
-    },
-    {
-      "id": "https://goframe.org/docs/components/net-gsvc",
-      "url": "https://goframe.org/docs/components/net-gsvc",
-      "title": "服务注册发现-gsvc",
-      "summary": "GoFrame框架中net/gsvc服务注册与发现抽象组件的详细介绍与导航桥接页，梳理Registry、Registrar、Discovery、Watcher接口定义以及LocalService、Endpoint、Endpoints与Metadata核心数据结构，并引导至微服务服务注册发现与多注册中心配置详细章节。",
-      "date_published": "2026-12-18T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "gsvc",
-        "服务注册",
-        "服务发现",
-        "微服务",
-        "Registry",
-        "Registrar",
-        "Discovery",
-        "Watcher",
-        "Service",
-        "LocalService",
-        "Endpoint",
-        "Endpoints",
-        "Metadata",
-        "SearchInput",
-        "网络组件"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/components/net-gsvc.md",
-      "_goframe_section": "组件列表",
-      "_goframe_category_path": [
-        "组件列表",
-        "网络组件"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 970
     },
     {
       "id": "https://goframe.org/docs/components/net-gsel",
@@ -4152,44 +4962,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 2561
-    },
-    {
-      "id": "https://goframe.org/docs/components/container-gset-funcs",
-      "url": "https://goframe.org/docs/components/container-gset-funcs",
-      "title": "集合类型-方法介绍",
-      "summary": "全面介绍GoFrame框架container/gset模块的常用方法，涵盖v2.10+泛型集合TSet[T comparable]的全部构造函数、NilChecker与SetNilChecker自定义空值检查器、DeepCopy深拷贝，以及集合增删、条件写入AddIfNotExist*、交差并补集运算、包含判断、遍历修改与JSON/UnmarshalValue序列化示例。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "集合类型",
-        "gset",
-        "TSet",
-        "Set",
-        "IntSet",
-        "StrSet",
-        "NilChecker",
-        "NewTSet",
-        "NewTSetFrom",
-        "NewTSetWithChecker",
-        "NewTSetWithCheckerFrom",
-        "SetNilChecker",
-        "DeepCopy",
-        "AddIfNotExist",
-        "IsSubsetOf",
-        "UnmarshalValue",
-        "并发安全"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/components/container-gset-funcs.md",
-      "_goframe_section": "组件列表",
-      "_goframe_category_path": [
-        "组件列表",
-        "数据结构",
-        "集合类型-gset"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 4331
     },
     {
       "id": "https://goframe.org/docs/components/container-gset-example",
@@ -5166,39 +5938,6 @@
       "_goframe_estimated_tokens": 1615
     },
     {
-      "id": "https://goframe.org/docs/cli",
-      "url": "https://goframe.org/docs/cli",
-      "title": "开发工具",
-      "summary": "GoFrame 框架提供了功能强大的 gf 命令行开发辅助工具，是框架工程生态的重要组成部分。工具涵盖项目初始化、代码生成、自动编译、交叉编译、资源打包、Docker 镜像构建、模板解析、离线文档服务、AI 编码助手链接、Golang 环境变量查看、框架一键升级与兼容修复等 14 个核心子命令，全面支持命令行参数与 hack/config.yaml 配置文件两种配置方式及调试模式，助力团队规范高效地推进工程开发。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "gf命令行工具",
-        "开发工具",
-        "CLI工具",
-        "框架设计规范",
-        "命令行参数",
-        "配置文件",
-        "调试模式",
-        "代码生成",
-        "交叉编译",
-        "自动编译",
-        "模板解析",
-        "离线文档",
-        "编码助手",
-        "环境变量"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/cli.md",
-      "_goframe_section": "开发工具",
-      "_goframe_category_path": [
-        "开发工具"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 2420
-    },
-    {
       "id": "https://goframe.org/docs/install-go/config-env",
       "url": "https://goframe.org/docs/install-go/config-env",
       "title": "开发环境配置",
@@ -5405,40 +6144,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 2985
-    },
-    {
-      "id": "https://goframe.org/docs/core/gconv-basic",
-      "url": "https://goframe.org/docs/core/gconv-basic",
-      "title": "类型转换-基本类型",
-      "summary": "全面介绍 `GoFrame` 框架类型转换组件 `gconv` 的常用基本标量类型与基础切片类型转换功能。涵盖有符号整型、无符号整型、浮点型、布尔型、字符串、字节与字节切片（`Byte`/`Bytes`）、字符与字符切片（`Rune`/`Runes`）以及完整的基础切片转换函数族（`SliceAny`/`SliceBool`/`SliceInt*`/`SliceUint*`/`SliceFloat*`/`SliceStr` 及其复数别名），并结合源码准确说明字符串转整数时的十六进制与十进制解析规则及布尔值判定规则。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "类型转换",
-        "基本类型",
-        "gconv",
-        "Int转换",
-        "Uint转换",
-        "Float转换",
-        "Bool转换",
-        "Byte",
-        "Rune",
-        "Runes",
-        "字符串转换",
-        "切片转换",
-        "SliceInt",
-        "十六进制"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/core/gconv-basic.md",
-      "_goframe_section": "核心组件",
-      "_goframe_category_path": [
-        "核心组件",
-        "类型转换"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1959
     },
     {
       "id": "https://goframe.org/docs/core/gconv-register-converter-func",
@@ -7544,41 +8249,6 @@
       "_goframe_estimated_tokens": 2950
     },
     {
-      "id": "https://goframe.org/docs/web/request-parameters",
-      "url": "https://goframe.org/docs/web/request-parameters",
-      "title": "请求输入-参数处理",
-      "summary": "详细介绍 GoFrame 框架中 ghttp.Request 的复杂参数解析规则与常用参数处理特性，包括同名参数与 v2.10.4 结构体切片字段自动绑定、数组与多级 Map 参数、v2.10.5 过滤 GetQueryMap 保留 GET Body 参数值、v2.9.1 起支持默认值的 GetHeader、v2.10.4 导出的规范化 ghttp.Header* 常量以及规范路由 in:\"header\" / in:\"cookie\" 标签绑定。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "复杂参数",
-        "请求输入",
-        "Query参数",
-        "Form参数",
-        "同名参数",
-        "切片绑定",
-        "数组参数",
-        "Map参数",
-        "GetQueryMap",
-        "Header参数",
-        "GetHeader",
-        "Header常量",
-        "in标签",
-        "Cookie绑定",
-        "ghttp"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/web/request-parameters.md",
-      "_goframe_section": "WEB 服务开发",
-      "_goframe_category_path": [
-        "WEB 服务开发",
-        "请求输入"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 3205
-    },
-    {
       "id": "https://goframe.org/docs/web/request-struct-converting",
       "url": "https://goframe.org/docs/web/request-struct-converting",
       "title": "请求输入-对象处理",
@@ -7679,40 +8349,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 1431
-    },
-    {
-      "id": "https://goframe.org/docs/web/request-file-uploading",
-      "url": "https://goframe.org/docs/web/request-file-uploading",
-      "title": "请求输入-文件上传",
-      "summary": "本文从服务端请求输入视角详细介绍在 GoFrame 框架中处理多部分表单文件上传的完整方式，涵盖 r.GetUploadFile 与 r.GetUploadFiles 方法、UploadFile 和 UploadFiles 对象的保存目录自动创建、同名覆盖与随机重命名能力、规范路由中使用 *ghttp.UploadFile 与 ghttp.UploadFiles 配合 type:\"file\" 标签结构化接收单文件与多文件，以及 ClientMaxBodySize 与 FormParsingMemory 服务端配置项详解。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "文件上传",
-        "请求输入",
-        "UploadFile",
-        "UploadFiles",
-        "GetUploadFile",
-        "GetUploadFiles",
-        "multipart",
-        "规范路由",
-        "type标签",
-        "ClientMaxBodySize",
-        "FormParsingMemory",
-        "单文件上传",
-        "多文件上传",
-        "Save方法"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/web/request-file-uploading.md",
-      "_goframe_section": "WEB 服务开发",
-      "_goframe_category_path": [
-        "WEB 服务开发",
-        "请求输入"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1800
     },
     {
       "id": "https://goframe.org/docs/web/request-custom-parameters",
@@ -8574,45 +9210,6 @@
       "_goframe_estimated_tokens": 1757
     },
     {
-      "id": "https://goframe.org/docs/components/os-gtime-funcs",
-      "url": "https://goframe.org/docs/components/os-gtime-funcs",
-      "title": "时间管理-方法介绍",
-      "summary": "全面介绍 GoFrame 框架中 os/gtime 时间管理组件的核心公开方法与实用示例，系统涵盖时间对象构造系列、自定义与标准库时间格式化及原地转换、多精度时间戳获取与跨时区转换、时间加减与四舍五入截断运算、时间差值与深拷贝克隆、周期起止时间与纳秒精度控制、时间大小比较、闰年与 ISO 周数等日历统计，以及结构体 JSON 序列化和数据库读写接口实现。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "gtime",
-        "时间管理",
-        "方法介绍",
-        "NewFromStr",
-        "FormatNew",
-        "LayoutNew",
-        "EndOfDay",
-        "StartOfDay",
-        "AddStr",
-        "Round",
-        "Truncate",
-        "Sub",
-        "Clone",
-        "MarshalJSON",
-        "UnmarshalJSON",
-        "WeeksOfYear",
-        "Scan",
-        "Value"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/components/os-gtime-funcs.md",
-      "_goframe_section": "组件列表",
-      "_goframe_category_path": [
-        "组件列表",
-        "系统相关",
-        "时间管理-gtime"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 4839
-    },
-    {
       "id": "https://goframe.org/docs/components/os-gtime-common-funcs",
       "url": "https://goframe.org/docs/components/os-gtime-common-funcs",
       "title": "时间管理-工具方法",
@@ -9271,41 +9868,6 @@
       "_goframe_estimated_tokens": 1356
     },
     {
-      "id": "https://goframe.org/docs/cli/gen-dao",
-      "url": "https://goframe.org/docs/cli/gen-dao",
-      "title": "数据规范-gen dao",
-      "summary": "GoFrame框架的gf gen dao命令用于根据数据库表结构自动生成dao数据访问对象、do数据转化模型、entity实体数据模型及可选的table字段定义Go代码文件。默认内置支持MySQL、MariaDB、TiDB、PostgreSQL、MSSQL、Oracle、SQLite与ClickHouse，支持通过-tags dm条件编译启用达梦驱动，并提供tables/tablesEx通配符、fileNameCase、typeMapping、fieldMapping、shardingPattern与genTable等完整能力。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "gf gen dao",
-        "gen dao",
-        "数据访问对象",
-        "数据转化模型",
-        "entity实体",
-        "Go代码生成",
-        "ORM配置",
-        "fileNameCase",
-        "shardingPattern",
-        "typeMapping",
-        "fieldMapping",
-        "genTable",
-        "数据库驱动",
-        "达梦dm",
-        "hack/config.yaml"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/cli/gen-dao.md",
-      "_goframe_section": "开发工具",
-      "_goframe_category_path": [
-        "开发工具",
-        "代码生成-gen"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 6485
-    },
-    {
       "id": "https://goframe.org/docs/components/container",
       "url": "https://goframe.org/docs/components/container",
       "title": "数据结构",
@@ -9718,42 +10280,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 1721
-    },
-    {
-      "id": "https://goframe.org/docs/components/container-garray-funcs",
-      "url": "https://goframe.org/docs/components/container-garray-funcs",
-      "title": "数组类型-方法介绍",
-      "summary": "全面介绍GoFrame框架garray数组类型的常用方法，涵盖普通数组（以StrArray为例）、v2.10+泛型数组构造器（TArray[T comparable]与SortedTArray[T comparable]）以及排序数组特有方法（Add、SetUnique、SetComparator、SetSorter）。详细列出Append、InsertBefore/InsertAfter、Filter/FilterNil/FilterEmpty、RemoveValues、Range（含负数end与省略end语义）、SubSlice、Sort、DeepCopy等完整签名与可运行示例。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "garray",
-        "数组操作",
-        "方法介绍",
-        "StrArray",
-        "TArray",
-        "SortedTArray",
-        "Filter",
-        "FilterNil",
-        "RemoveValues",
-        "DeepCopy",
-        "Range",
-        "SubSlice",
-        "SetUnique",
-        "SetComparator",
-        "SetSorter"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/components/container-garray-funcs.md",
-      "_goframe_section": "组件列表",
-      "_goframe_category_path": [
-        "组件列表",
-        "数据结构",
-        "数组类型-garray"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 8291
     },
     {
       "id": "https://goframe.org/docs/components/container-garray-example",
@@ -10867,44 +11393,6 @@
       "_goframe_estimated_tokens": 1699
     },
     {
-      "id": "https://goframe.org/docs/components/text-gregex-funcs",
-      "url": "https://goframe.org/docs/components/text-gregex-funcs",
-      "title": "正则表达式-方法介绍",
-      "summary": "详细介绍GoFrame框架中text/gregex正则表达式组件的全部公开方法，涵盖IsMatch/IsMatchString匹配判断、Match/MatchAll子模式提取、Quote特殊符号转义、Replace/ReplaceFunc/ReplaceFuncMatch回调替换、Split正则切割以及Validate表达式校验，并提供完整函数签名与运行示例。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "gregex",
-        "正则表达式",
-        "IsMatch",
-        "IsMatchString",
-        "Match",
-        "MatchString",
-        "MatchAll",
-        "MatchAllString",
-        "Quote",
-        "Replace",
-        "ReplaceString",
-        "ReplaceFunc",
-        "ReplaceStringFunc",
-        "ReplaceFuncMatch",
-        "ReplaceStringFuncMatch",
-        "Split",
-        "Validate"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/components/text-gregex-funcs.md",
-      "_goframe_section": "组件列表",
-      "_goframe_category_path": [
-        "组件列表",
-        "文本处理",
-        "正则表达式-gregex"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1805
-    },
-    {
       "id": "https://goframe.org/docs/web/router-middleware-faq",
       "url": "https://goframe.org/docs/web/router-middleware-faq",
       "title": "中间件/拦截器-常见问题",
@@ -11257,43 +11745,6 @@
       "_goframe_estimated_tokens": 634
     },
     {
-      "id": "https://goframe.org/docs/components/container-gmap-funcs",
-      "url": "https://goframe.org/docs/components/container-gmap-funcs",
-      "title": "字典类型-方法介绍",
-      "summary": "全面介绍GoFrame框架container/gmap模块的常用方法，涵盖v2.10+泛型字典KVMap、ListKVMap、TreeKVMap构造函数与NilChecker/SetNilChecker自定义空值检查器、v2.10.3+带错误返回的GetOrSetFuncWithError与SetIfNotExistFuncWithError系列方法，以及传统AnyAnyMap、ListMap的读写、遍历、比较、深拷贝和JSON序列化方法。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "gmap",
-        "AnyAnyMap",
-        "KVMap",
-        "ListKVMap",
-        "TreeKVMap",
-        "NilChecker",
-        "SetNilChecker",
-        "GetOrSetFuncWithError",
-        "SetIfNotExistFuncWithError",
-        "Diff",
-        "IsSubOf",
-        "DeepCopy",
-        "IteratorAsc",
-        "IteratorDesc",
-        "map方法",
-        "并发安全"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/components/container-gmap-funcs.md",
-      "_goframe_section": "组件列表",
-      "_goframe_category_path": [
-        "组件列表",
-        "数据结构",
-        "字典类型-gmap"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 8198
-    },
-    {
       "id": "https://goframe.org/docs/components/container-gmap-example",
       "url": "https://goframe.org/docs/components/container-gmap-example",
       "title": "字典类型-基本使用",
@@ -11400,41 +11851,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 979
-    },
-    {
-      "id": "https://goframe.org/docs/components/text-gstr",
-      "url": "https://goframe.org/docs/components/text-gstr",
-      "title": "字符串处理-gstr",
-      "summary": "GoFrame框架text/gstr字符串处理组件完整方法参考，提供比Go标准库更丰富的字符串操作函数，涵盖常量NotFoundIndex、判断与长度、大小写与命名风格转换（CaseConvert/CaseTypeMatch）、切分组合与解构（List2/List3）、位置查找、正则外查找替换（ReplaceFunc/ReplaceIFunc）、子串截取、版本校验与比较（IsGNUVersion）及相似度计算。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "gstr",
-        "字符串处理",
-        "文本处理组件",
-        "字符串判断",
-        "大小写转换",
-        "字符串比较",
-        "切分组合",
-        "命名转换",
-        "CaseConvert",
-        "List2",
-        "ReplaceFunc",
-        "IsGNUVersion",
-        "NotFoundIndex",
-        "位置查找",
-        "子串截取"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/components/text-gstr.md",
-      "_goframe_section": "组件列表",
-      "_goframe_category_path": [
-        "组件列表",
-        "文本处理"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 10845
     },
     {
       "id": "https://goframe.org/docs/components/encoding-gcharset",
@@ -11645,40 +12061,6 @@
       "_goframe_estimated_tokens": 4535
     },
     {
-      "id": "https://goframe.org/docs/components/crypto-gaes",
-      "url": "https://goframe.org/docs/components/crypto-gaes",
-      "title": "AES算法-gaes",
-      "summary": "在GoFrame框架中使用gaes组件进行AES对称加密解密。gaes基于Go标准库crypto/aes与crypto/cipher封装，支持AES-128/192/256密钥长度，提供CBC模式（PKCS#7补位）、CFB模式（ZeroPadding补位）及PKCS#5/PKCS#7/Zero补位辅助函数，并结合随机IV生成与Base64编解码最佳实践保障生产环境数据安全。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "AES算法",
-        "对称加密",
-        "加解密",
-        "gaes",
-        "EncryptCBC",
-        "DecryptCBC",
-        "EncryptCFB",
-        "DecryptCFB",
-        "PKCS7Padding",
-        "PKCS5Padding",
-        "ZeroPadding",
-        "IVDefaultValue",
-        "Base64",
-        "crypto"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/components/crypto-gaes.md",
-      "_goframe_section": "组件列表",
-      "_goframe_category_path": [
-        "组件列表",
-        "加密解密"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 2026
-    },
-    {
       "id": "https://goframe.org/docs/components/encoding-gbase64",
       "url": "https://goframe.org/docs/components/encoding-gbase64",
       "title": "BASE64编解码-gbase64",
@@ -11781,39 +12163,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 2923
-    },
-    {
-      "id": "https://goframe.org/docs/web/cookie",
-      "url": "https://goframe.org/docs/web/cookie",
-      "title": "Cookie",
-      "summary": "详细介绍在GoFrame框架中使用ghttp.Cookie进行HTTP Cookie读写与会话管理的完整方法，涵盖Get、Set、SetCookie、SetHttpCookie、Remove及SessionId相关API签名与使用示例，说明CookieOptions（SameSite、Secure、HttpOnly）安全属性及ServerConfig全局Cookie配置项，并演示如何配置随浏览器会话过期的Cookie。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "Cookie",
-        "GoFrame",
-        "GoFrame框架",
-        "ghttp",
-        "SessionId",
-        "gfsessionid",
-        "CookieOptions",
-        "SameSite",
-        "Secure",
-        "HttpOnly",
-        "SetCookie",
-        "SetHttpCookie",
-        "HTTP Server",
-        "ServerConfig",
-        "会话管理",
-        "Web开发"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/web/cookie.md",
-      "_goframe_section": "WEB 服务开发",
-      "_goframe_category_path": [
-        "WEB 服务开发"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1630
     },
     {
       "id": "https://goframe.org/docs/web/senior-cors",
@@ -11982,42 +12331,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 1970
-    },
-    {
-      "id": "https://goframe.org/docs/components/crypto-gdes",
-      "url": "https://goframe.org/docs/components/crypto-gdes",
-      "title": "DES算法-gdes",
-      "summary": "在GoFrame框架中使用gdes组件进行DES与3DES（TripleDES）对称加密解密。gdes基于Go标准库crypto/des封装，完整支持ECB与CBC模式下的DES及3DES加解密、PKCS5PADDING与NOPADDING补位方式以及16字节自动扩展为24字节的3DES密钥处理，适用于历史系统协议对接与兼容场景。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "DES算法",
-        "3DES",
-        "TripleDES",
-        "gdes",
-        "对称加密",
-        "EncryptECB",
-        "DecryptECB",
-        "EncryptECBTriple",
-        "DecryptECBTriple",
-        "EncryptCBC",
-        "DecryptCBC",
-        "EncryptCBCTriple",
-        "DecryptCBCTriple",
-        "PKCS5PADDING",
-        "NOPADDING",
-        "crypto"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/components/crypto-gdes.md",
-      "_goframe_section": "组件列表",
-      "_goframe_category_path": [
-        "组件列表",
-        "加密解密"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1775
     },
     {
       "id": "https://goframe.org/docs/install-go/go-module",
@@ -12233,39 +12546,6 @@
       "_goframe_estimated_tokens": 3525
     },
     {
-      "id": "https://goframe.org/docs/components/encoding-ghtml",
-      "url": "https://goframe.org/docs/components/encoding-ghtml",
-      "title": "HTML编解码-ghtml",
-      "summary": "详细介绍 GoFrame 框架 encoding/ghtml 组件的 HTML 内容处理与转义功能，涵盖 StripTags 标签剥离、Entities 与 EntitiesDecode 实体编解码、SpecialChars 与 SpecialCharsDecode 特殊字符编解码，以及对 Map 或 Struct 字符串字段执行批量就地转义的 SpecialCharsMapOrStruct 方法签名、差异说明与完整示例。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "ghtml",
-        "HTML编解码",
-        "HTML转义",
-        "StripTags",
-        "Entities",
-        "EntitiesDecode",
-        "SpecialChars",
-        "SpecialCharsDecode",
-        "SpecialCharsMapOrStruct",
-        "XSS防护",
-        "HTML标签过滤",
-        "html.EscapeString",
-        "Web安全"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/components/encoding-ghtml.md",
-      "_goframe_section": "组件列表",
-      "_goframe_category_path": [
-        "组件列表",
-        "编码解码"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1508
-    },
-    {
       "id": "https://goframe.org/examples/observability/trace/http-with-db",
       "url": "https://goframe.org/examples/observability/trace/http-with-db",
       "title": "HTTP带数据库",
@@ -12447,40 +12727,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 2114
-    },
-    {
-      "id": "https://goframe.org/docs/web/http-client",
-      "url": "https://goframe.org/docs/web/http-client",
-      "title": "HTTPClient",
-      "summary": "详细介绍GoFrame框架内置的高性能HTTP客户端gclient组件，涵盖g.Client、gclient.New、NewWithTimeout与NewWithHttpClient构造方法、默认30秒超时与Transport连接池配置、常用Set*配置与链式调用方法、结构化请求DoRequestObj、Response返回对象操作与资源关闭规范，以及v2.9服务发现默认关闭等重要行为说明。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "HTTP客户端",
-        "gclient",
-        "HTTP请求",
-        "链式操作",
-        "HTTP方法",
-        "自定义请求",
-        "连接池",
-        "返回对象",
-        "NewWithTimeout",
-        "NewWithHttpClient",
-        "DoRequestObj",
-        "SetTransportTimeout",
-        "SetDiscovery",
-        "SetBodyContent"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/web/http-client.md",
-      "_goframe_section": "WEB 服务开发",
-      "_goframe_category_path": [
-        "WEB 服务开发",
-        "HTTPClient"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 4352
     },
     {
       "id": "https://goframe.org/docs/web/http-client-timeout-retry",
@@ -12888,42 +13134,6 @@
       "_goframe_estimated_tokens": 900
     },
     {
-      "id": "https://goframe.org/docs/web/http-client-transport",
-      "url": "https://goframe.org/docs/web/http-client-transport",
-      "title": "HTTPClient-自定义Transport",
-      "summary": "详细介绍在GoFrame框架中自定义HTTPClient（gclient）底层Transport的完整用法。解析默认Transport配置与长连接池复用必须将DisableKeepAlives设为false的关键要点，涵盖SetTransport、v2.10.3新增的Transport细粒度超时配置方法、SetTLSKeyCrt/SetTLSConfig/LoadKeyCrt双向TLS认证与证书校验，以及Unix Socket通信实战示例。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "HTTPClient",
-        "gclient",
-        "Transport",
-        "SetTransport",
-        "DisableKeepAlives",
-        "客户端连接池",
-        "MaxIdleConnsPerHost",
-        "MaxConnsPerHost",
-        "SetTransportTimeout",
-        "SetResponseHeaderTimeout",
-        "SetTLSHandshakeTimeout",
-        "SetExpectContinueTimeout",
-        "SetTLSKeyCrt",
-        "SetTLSConfig",
-        "LoadKeyCrt",
-        "Unix Socket"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/web/http-client-transport.md",
-      "_goframe_section": "WEB 服务开发",
-      "_goframe_category_path": [
-        "WEB 服务开发",
-        "HTTPClient"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1670
-    },
-    {
       "id": "https://goframe.org/docs/web/senior-https",
       "url": "https://goframe.org/docs/web/senior-https",
       "title": "HTTPS & TLS",
@@ -12956,41 +13166,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 2842
-    },
-    {
-      "id": "https://goframe.org/docs/web/senior-server-metrics",
-      "url": "https://goframe.org/docs/web/senior-server-metrics",
-      "title": "HTTPServer-监控指标",
-      "summary": "详细介绍GoFrame框架HTTP Server内置监控指标功能的全局启用条件、六项核心请求指标（包含UpDownCounter类型活跃请求数与Histogram默认毫秒分桶配置）、八项指标属性Label及其真实数据类型（例如整型error.code与未匹配动态路由时http.route回退规则），并完整说明不同指标绑定的属性子集差异与高基数防护设计，帮助开发者快速搭建服务可观测性与性能监控体系。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "HTTP Server",
-        "ghttp",
-        "gmetric",
-        "监控指标",
-        "UpDownCounter",
-        "Histogram",
-        "Counter",
-        "指标属性",
-        "Label",
-        "性能优化",
-        "请求耗时",
-        "活跃请求",
-        "字节大小",
-        "OpenTelemetry",
-        "Prometheus"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/web/senior-server-metrics.md",
-      "_goframe_section": "WEB 服务开发",
-      "_goframe_category_path": [
-        "WEB 服务开发",
-        "高级特性"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1154
     },
     {
       "id": "https://goframe.org/docs/core/gi18n",
@@ -15086,41 +15261,6 @@
       "_goframe_estimated_tokens": 391
     },
     {
-      "id": "https://goframe.org/docs/core/gdb-drivers",
-      "url": "https://goframe.org/docs/core/gdb-drivers",
-      "title": "ORM驱动支持与特性说明",
-      "summary": "一站式汇总GoFrame框架ORM模块官方支持的全部12个数据库驱动包，涵盖mysql、mariadb、tidb、oceanbase、pgsql、gaussdb、dm、mssql、oracle、sqlite、sqlitecgo与clickhouse的安装引入方式、配置link格式、类型映射、Upsert实现、行锁与方言特性差异。",
-      "date_published": "2026-12-18T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "ORM驱动",
-        "gdb",
-        "MySQL",
-        "MariaDB",
-        "TiDB",
-        "OceanBase",
-        "PostgreSQL",
-        "GaussDB",
-        "达梦DM",
-        "SQLServer",
-        "Oracle",
-        "SQLite",
-        "sqlitecgo",
-        "ClickHouse",
-        "数据库方言"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/core/gdb-drivers.md",
-      "_goframe_section": "核心组件",
-      "_goframe_category_path": [
-        "核心组件",
-        "数据库ORM"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 5195
-    },
-    {
       "id": "https://goframe.org/docs/core/gdb-context",
       "url": "https://goframe.org/docs/core/gdb-context",
       "title": "ORM上下文变量",
@@ -15608,43 +15748,6 @@
       "_goframe_estimated_tokens": 6059
     },
     {
-      "id": "https://goframe.org/docs/components/contrib-nosql-redis-conn",
-      "url": "https://goframe.org/docs/components/contrib-nosql-redis-conn",
-      "title": "Redis-高级特性",
-      "summary": "详细介绍GoFrame框架gredis组件的高级特性，包括Conn与MustConn获取独占底层物理连接（v2.10.3+在单实例与哨兵模式下支持MULTI/EXEC、SELECT、WATCH等连接有状态命令及集群模式回退说明）、完整Conn/ConnCommand接口定义、发布/订阅示例，以及通过Client()获取原生go-redis UniversalClient执行Pipeline批量管道与PoolStats()连接池统计。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "gredis",
-        "Redis",
-        "Conn对象",
-        "MustConn",
-        "独占连接",
-        "事务",
-        "MULTI",
-        "EXEC",
-        "SELECT",
-        "WATCH",
-        "订阅发布",
-        "PubSub",
-        "原始客户端",
-        "Client",
-        "UniversalClient",
-        "Pipeline",
-        "PoolStats"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/components/contrib-nosql-redis-conn.md",
-      "_goframe_section": "组件列表",
-      "_goframe_category_path": [
-        "组件列表",
-        "NoSQL Redis"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1992
-    },
-    {
       "id": "https://goframe.org/docs/components/contrib-nosql-redis-interface",
       "url": "https://goframe.org/docs/components/contrib-nosql-redis-interface",
       "title": "Redis-接口化设计",
@@ -15818,42 +15921,6 @@
       "_goframe_estimated_tokens": 230
     },
     {
-      "id": "https://goframe.org/docs/components/crypto-grsa",
-      "url": "https://goframe.org/docs/components/crypto-grsa",
-      "title": "RSA算法-grsa",
-      "summary": "在GoFrame框架中使用grsa组件进行RSA非对称加密解密与密钥管理。grsa自v2.9.7起提供，支持PKCS#1与PKCS#8格式PEM密钥对生成、公钥提取与私钥格式自动识别，同时提供推荐的OAEP填充（含自定义哈希与Base64封装）及用于历史兼容的PKCS#1 v1.5加解密方法，适用于安全密钥交换与敏感短数据加密场景。",
-      "date_published": "2026-01-27T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "RSA算法",
-        "加密解密",
-        "grsa",
-        "公钥加密",
-        "私钥解密",
-        "非对称加密",
-        "PKCS1",
-        "PKCS8",
-        "PKIX",
-        "OAEP",
-        "PEM",
-        "Base64",
-        "EncryptOAEP",
-        "DecryptOAEP",
-        "GenerateKeyPair",
-        "crypto"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/components/crypto-grsa.md",
-      "_goframe_section": "组件列表",
-      "_goframe_category_path": [
-        "组件列表",
-        "加密解密"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 3780
-    },
-    {
       "id": "https://goframe.org/docs/web/senior-same-site",
       "url": "https://goframe.org/docs/web/senior-same-site",
       "title": "SameSite设置",
@@ -15958,40 +16025,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 2025
-    },
-    {
-      "id": "https://goframe.org/docs/web/session-file",
-      "url": "https://goframe.org/docs/web/session-file",
-      "title": "Session-File",
-      "summary": "详细介绍在GoFrame框架中使用StorageFile实现Session文件持久化存储的原理与配置方法。解析请求级懒加载、8字节毫秒时间戳TTL校验、脏写回与Unix原子快照落盘、每10秒异步批量刷新TTL及每小时自动清理过期文件的机制，说明默认目录、NewStorageFile及AES加密开关，并提供完整可运行示例。",
-      "date_published": "2024-10-21T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame框架",
-        "Session",
-        "文件存储",
-        "ghttp.Server",
-        "StorageFile",
-        "NewStorageFile",
-        "DefaultStorageFilePath",
-        "DefaultStorageFileUpdateTTLInterval",
-        "DefaultStorageFileClearExpiredInterval",
-        "SetCryptoEnabled",
-        "SetCryptoKey",
-        "原子写入",
-        "JSON序列化",
-        "会话管理",
-        "Session持久化"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/web/session-file.md",
-      "_goframe_section": "WEB 服务开发",
-      "_goframe_category_path": [
-        "WEB 服务开发",
-        "Session"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1228
     },
     {
       "id": "https://goframe.org/docs/web/session-memory",
@@ -17220,32 +17253,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 1995
-    },
-    {
-      "id": "https://goframe.org/docs/cli/doc",
-      "url": "https://goframe.org/docs/cli/doc",
-      "title": "文档下载-doc",
-      "summary": "GoFrame命令行工具的文档下载命令，通过gf doc将pages.goframe.org官方文档下载到本地并启动本地HTTP服务离线阅读。支持中文、英文、中英双语，支持最新版本与历史版本快照，支持lite按语言下载与full完整下载两种形态。命令内置交互向导，可选择版本与下载源，自动探测GitHub官方与多个镜像的连通性，已下载文档会被复用，损坏的压缩包可以重新下载。",
-      "date_published": "2026-12-01T00:00:00+08:00",
-      "date_modified": "2026-12-02T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "gf命令行",
-        "文档下载",
-        "gf doc",
-        "离线文档",
-        "本地文档服务器",
-        "镜像加速",
-        "CLI工具",
-        "GoFrame文档"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/docs/cli/doc.md",
-      "_goframe_section": "开发工具",
-      "_goframe_category_path": [
-        "开发工具"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 2423
     },
     {
       "id": "https://goframe.org/articles/goframe-hailaz-golang-tools-pr700",
@@ -23695,7 +23702,7 @@
       "id": "https://goframe.org/docs/changelog",
       "url": "https://goframe.org/docs/changelog",
       "title": "文档更新记录",
-      "summary": "- 12-21 11 replace topic bundles with per-section llms.txt indexes and UI",
+      "summary": "- 12-21 16 sync v2.10.7 component documentation in zh and en",
       "tags": [
         "文档"
       ],
@@ -23705,7 +23712,7 @@
         "文档"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 13821
+      "_goframe_estimated_tokens": 14300
     }
   ]
 }

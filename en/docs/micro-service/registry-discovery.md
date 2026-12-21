@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "Microservices"
 category: "Microservices"
 published: "2024-11-24"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "Comprehensive guide to service registry and discovery in the GoFrame microservice framework managed by the gsvc component. Covers all 6 official registry implementations (file, etcd, polaris, zookeeper, consul, and nacos), highlighting consul.New error handling and functional options, nacos SDK v2.3.6 concurrency-safe functional options and deprecated Set* methods, and etcd inline auth and Option configuration. Also explains gsvc environment variable overrides, why gclient disables discovery by default and how to enable it via SetDiscovery or chained Discovery, and complete HTTP and gRPC examples."
 keywords: ["GoFrame", "GoFrame framework", "service registry", "service discovery", "microservice architecture", "gsvc component", "etcd", "zookeeper", "polaris", "consul", "nacos", "file", "gclient discovery", "functional options", "environment variables", "service governance"]
 ---
@@ -247,7 +247,7 @@ $ go run client.go
 ### `gRPC`
 
 :::warning
-For the `gRPC` protocol, you must register the registry implementation through `grpcx.Resolver.Register`. On the server side, if `grpc.name` is not set in `config.yaml`, the service name defaults to `default`.
+For the `gRPC` protocol, you must register the registry implementation through `grpcx.Resolver.Register`. On the server side, if `grpc.name` is not set in `config.yaml`, the service name defaults to `default`. Starting from `v2.10.7`, service names must not contain `/`; otherwise server initialization/registration panics and client dialing returns a `gcode.CodeInvalidParameter` error.
 :::
 
 Complete runnable example: [https://github.com/gogf/examples/tree/main/registry/etcd](https://github.com/gogf/examples/tree/main/registry/etcd)

@@ -8,14 +8,14 @@
 - 栏目主页：https://goframe.org/docs/cli
 - 栏目导读 (Markdown)：https://goframe.org/docs/cli.md
 - 文档版本：2.10.x(Latest)
-- 收录文档：21 篇（总计约 37,681 tokens，最近更新：2026-12-18）
+- 收录文档：21 篇（总计约 37,735 tokens，最近更新：2026-12-21）
 - 上级栏目索引：[开发手册](https://goframe.org/docs.llms.txt)
 - 全站总索引：https://goframe.org/llms.txt
 - 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
 
 ## 子栏目索引 (Sub-Column Indexes)
 
-- [代码生成-gen](https://goframe.org/docs/cli/gen.llms.txt)（6 篇，约 17,253 tokens）：GoFrame框架CLI工具的核心代码生成功能模块，从v2版本开始提供自动化代码生成能力，涵盖dao/do/entity数据模型生成、protobuf协议编译、pbentity实体生成、接口控制器与SDK生成、业务服务接口生成以及枚举值维护等子命令。该工具旨在规范化项目代码编写…
+- [代码生成-gen](https://goframe.org/docs/cli/gen.llms.txt)（6 篇，约 17,293 tokens）：GoFrame框架CLI工具的核心代码生成功能模块，从v2版本开始提供自动化代码生成能力，涵盖dao/do/entity数据模型生成、protobuf协议编译、pbentity实体生成、接口控制器与SDK生成、业务服务接口生成以及枚举值维护等子命令。该工具旨在规范化项目代码编写…
 
 ## 收录文档 (Documents)
 
@@ -57,10 +57,10 @@
   - 摘要：GoFrame CLI 工具提供的 gf fix 命令用于自动修复 GoFrame 版本升级过程中的代码兼容性问题。该命令从 v2.3 版本开始提供，默认自动读取项目 go.mod 检测当前 GoFrame 版本（也可通过 -v/--version 手动指定基准版本），按版本顺序递归修复当前工作目录下的 Go 源码，涵盖 v2.3（*gdb.TX 接口化、…
   - 核心章节：使用场景 | 使用方式 | 内置版本修复明细 | 使用示例 | 注意事项
   - 关键词：GoFrame, GoFrame框架, 兼容修复, gf fix, CLI工具, 代码更新, 版本升级, 向下兼容
-- [文档下载-doc](https://goframe.org/docs/cli/doc.md)（更新：2026-12-02，约 2,423 tokens）
+- [文档下载-doc](https://goframe.org/docs/cli/doc.md)（更新：2026-12-21，约 2,437 tokens）
   - 摘要：GoFrame命令行工具的文档下载命令，通过gf doc将pages.goframe.org官方文档下载到本地并启动本地HTTP服务离线阅读。支持中文、英文、中英双语，支持最新版本与历史版本快照，支持lite按语言下载与full完整下载两种形态。命令内置交互向导，可选择版本与下载源，自动探测GitHub官方与多个镜像的连通性，已下载文档会被复用，损坏的压缩…
   - 核心章节：使用方式 | 交互向导 | 命令选项 | 版本与形态 | 下载源与镜像 | 缓存与下载 等
-  - 关键词：GoFrame, gf命令行, 文档下载, gf doc, 离线文档, 本地文档服务器, 镜像加速, CLI工具
+  - 关键词：GoFrame, GoFrame框架, gf命令行, 文档下载, gf doc, 离线文档, 本地文档服务器, 交互式向导
 - [工具帮助-help](https://goframe.org/docs/cli/help.md)（更新：2026-12-18，约 930 tokens）
   - 摘要：GoFrame 框架命令行工具 gf 的帮助命令与全局选项完整使用指南，详细介绍通过 gf -h 查看工具顶层帮助输出的方法。文档覆盖 gf cli v2.10.6 全部 14 个顶层子命令以及跳过确认提示、查看版本、开启详细调试日志、查看帮助等全局通用选项说明，并演示如何使用 gf [COMMAND] -h 及多级子命令（如 gf gen -h、gf…
   - 核心章节：使用方式 | 顶层帮助输出 | 全局通用选项 | 多级子命令帮助查询
@@ -84,7 +84,7 @@
   - 摘要：GoFrame框架提供的gf gen ctrl命令用于根据API接口定义自动生成接口契约、控制器代码与HTTP SDK。支持标准三级目录及多级子模块递归解析，要求*Req结构体嵌套g.Meta，支持通过hack/config.yaml的gfcli.gen.ctrl节点统一配置，并具备*Req注释自动同步、人工维护接口文件自动改生.if.go防覆盖、clea…
   - 核心章节：基本介绍 | 前置约定 | 命令使用 | 进阶特性与安全机制 | 使用示例 | 常见问题
   - 关键词：GoFrame, GoFrame框架, gf gen ctrl, API接口, HTTP开发, 控制器生成, HTTP SDK, g.Meta
-- [数据规范-gen dao](https://goframe.org/docs/cli/gen-dao.md)（更新：2026-12-18，约 6,485 tokens）
+- [数据规范-gen dao](https://goframe.org/docs/cli/gen-dao.md)（更新：2026-12-21，约 6,525 tokens）
   - 摘要：GoFrame框架的gf gen dao命令用于根据数据库表结构自动生成dao数据访问对象、do数据转化模型、entity实体数据模型及可选的table字段定义Go代码文件。默认内置支持MySQL、MariaDB、TiDB、PostgreSQL、MSSQL、Oracle、SQLite与ClickHouse，支持通过-tags dm条件编译启用达梦驱动，并提…
   - 核心章节：使用方式 | 配置示例 | 参数说明 | 使用示例 | 注意事项
   - 关键词：GoFrame, GoFrame框架, gf gen dao, gen dao, 数据访问对象, 数据转化模型, entity实体, Go代码生成

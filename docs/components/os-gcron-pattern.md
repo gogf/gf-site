@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "组件列表"
 category: "组件列表 / 系统相关 / 定时任务-gcron"
 published: "2024-10-21"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "详细介绍GoFrame框架gcron模块中cron表达式的语法规则与使用技巧，涵盖6段秒级格式、忽略秒符号#转换为5段crontab格式、各字段允许值与月份星期英文缩写及全称、特殊字符与步长校验规则、预定义表达式以及基于gtime.ParseDuration的@every间隔语法。"
 keywords: ["GoFrame", "GoFrame框架", "定时任务", "gcron", "cron表达式", "Linux Crontab", "时间调度", "特殊字符", "步长校验", "预定义格式", "时间间隔", "gtime.ParseDuration", "英文全称", "表达式示例", "秒级定时"]
 ---
@@ -60,6 +60,10 @@ Seconds Minutes Hours Day Month Week
 ### 连字符（`-`）
 
 连字符用于定义连续范围（闭区间）。例如，在第三个字段（`Hours`）中使用 `9-17` 表示每天上午 `9` 点至下午 `17` 点（含）的整点小时匹配。
+
+:::warning
+取值范围校验规则（`v2.10.7` 起）：各字段中的数值与区间必须落在对应字段的合法范围内，且区间起始值不得大于结束值。例如秒/分超出 `0-59`、小时超出 `0-23` 或出现倒序范围（如 `10-5`）时，`gcron` 会直接拒绝该表达式并返回错误码为 `gcode.CodeInvalidParameter` 的错误，避免任务被静默注册却永不触发。
+:::
 
 ### 忽略号（`#`）
 

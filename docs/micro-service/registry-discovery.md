@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "微服务开发"
 category: "微服务开发"
 published: "2024-10-21"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "全面介绍 GoFrame 框架微服务架构中服务注册发现组件 gsvc 的接口设计与使用方法。系统涵盖官方维护的全部 6 个注册中心实现（file、etcd、polaris、zookeeper、consul、nacos），重点说明 consul.New 的错误返回与函数式选项、nacos 升级至 SDK v2.3.6 后新增的并发安全 With* 选项及废弃的 Set* 方法，以及 etcd 的鉴权地址格式与 Option 配置。同时讲解 gsvc 服务键环境变量覆盖规则、gclient 默认禁用服务发现的显式开启方式（SetDiscovery 与链式 Discovery），以及 HTTP 与 gRPC 完整实战示例。"
 keywords: ["GoFrame", "GoFrame框架", "服务注册", "服务发现", "微服务架构", "gsvc组件", "etcd", "zookeeper", "polaris", "consul", "nacos", "file", "gclient服务发现", "函数式选项", "环境变量配置", "服务治理"]
 ---
@@ -247,7 +247,7 @@ $ go run client.go
 ### `gRPC`
 
 :::warning
-对于 `gRPC` 协议，必须使用 `grpcx.Resolver.Register` 方法来设置服务注册发现组件。当服务端在 `config.yaml` 中没有设置 `grpc.name` 时，默认服务名称为 `default`。
+对于 `gRPC` 协议，必须使用 `grpcx.Resolver.Register` 方法来设置服务注册发现组件。当服务端在 `config.yaml` 中没有设置 `grpc.name` 时，默认服务名称为 `default`。此外，自 `v2.10.7` 起，服务名称禁止包含 `/` 分隔符，否则服务端初始化/注册会 `panic`，客户端连接会返回 `gcode.CodeInvalidParameter` 错误。
 :::
 
 完整可运行示例代码请参考：[https://github.com/gogf/examples/tree/main/registry/etcd](https://github.com/gogf/examples/tree/main/registry/etcd)

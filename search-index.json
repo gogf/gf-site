@@ -151,7 +151,7 @@
           "/docs/components/container-gring"
         ],
         "docCount": 36,
-        "estimatedTokens": 81570,
+        "estimatedTokens": 81835,
         "bytes": 28694
       },
       {
@@ -164,7 +164,7 @@
         "parentId": "/docs/components/container",
         "childIds": [],
         "docCount": 3,
-        "estimatedTokens": 13578,
+        "estimatedTokens": 13631,
         "bytes": 3258
       },
       {
@@ -346,8 +346,8 @@
           "/docs/other"
         ],
         "docCount": 513,
-        "estimatedTokens": 935881,
-        "bytes": 362827
+        "estimatedTokens": 938556,
+        "bytes": 362809
       },
       {
         "id": "/docs/obs/metrics",
@@ -389,7 +389,7 @@
         "parentId": "/docs/components/container",
         "childIds": [],
         "docCount": 2,
-        "estimatedTokens": 11292,
+        "estimatedTokens": 11463,
         "bytes": 2512
       },
       {
@@ -415,7 +415,7 @@
         "parentId": "/docs/components/text",
         "childIds": [],
         "docCount": 2,
-        "estimatedTokens": 1885,
+        "estimatedTokens": 1943,
         "bytes": 2284
       },
       {
@@ -434,7 +434,7 @@
           "/docs/components/os-gproc"
         ],
         "docCount": 41,
-        "estimatedTokens": 64422,
+        "estimatedTokens": 64546,
         "bytes": 31557
       },
       {
@@ -571,7 +571,7 @@
         "parentId": "/docs/components/container",
         "childIds": [],
         "docCount": 3,
-        "estimatedTokens": 7161,
+        "estimatedTokens": 7202,
         "bytes": 3056
       },
       {
@@ -586,7 +586,7 @@
           "/docs/components/text-gregex"
         ],
         "docCount": 4,
-        "estimatedTokens": 12981,
+        "estimatedTokens": 13274,
         "bytes": 3888
       },
       {
@@ -800,8 +800,8 @@
           "/docs/cli/gen"
         ],
         "docCount": 21,
-        "estimatedTokens": 37681,
-        "bytes": 16559
+        "estimatedTokens": 37735,
+        "bytes": 16566
       },
       {
         "id": "/docs/components/encoding",
@@ -815,7 +815,7 @@
           "/docs/components/encoding-gjson"
         ],
         "docCount": 20,
-        "estimatedTokens": 36275,
+        "estimatedTokens": 36334,
         "bytes": 15236
       },
       {
@@ -854,7 +854,7 @@
         "parentId": "/docs/web",
         "childIds": [],
         "docCount": 8,
-        "estimatedTokens": 17338,
+        "estimatedTokens": 17704,
         "bytes": 6944
       },
       {
@@ -918,7 +918,7 @@
           "/docs/core/gres"
         ],
         "docCount": 184,
-        "estimatedTokens": 315722,
+        "estimatedTokens": 315926,
         "bytes": 134672
       },
       {
@@ -999,8 +999,8 @@
           "/docs/components/network-gudp"
         ],
         "docCount": 18,
-        "estimatedTokens": 23459,
-        "bytes": 14558
+        "estimatedTokens": 23536,
+        "bytes": 14560
       },
       {
         "id": "/docs/web/response",
@@ -1101,7 +1101,7 @@
         "parentId": "/docs/cli",
         "childIds": [],
         "docCount": 6,
-        "estimatedTokens": 17253,
+        "estimatedTokens": 17293,
         "bytes": 5482
       },
       {
@@ -1129,8 +1129,8 @@
           "/docs/components/frame"
         ],
         "docCount": 158,
-        "estimatedTokens": 283193,
-        "bytes": 113239
+        "estimatedTokens": 284315,
+        "bytes": 113241
       },
       {
         "id": "/docs/components/crypto",
@@ -1142,7 +1142,7 @@
         "parentId": "/docs/components",
         "childIds": [],
         "docCount": 8,
-        "estimatedTokens": 14824,
+        "estimatedTokens": 15025,
         "bytes": 6685
       },
       {
@@ -1223,7 +1223,7 @@
         "parentId": "/docs",
         "childIds": [],
         "docCount": 9,
-        "estimatedTokens": 30641,
+        "estimatedTokens": 30815,
         "bytes": 7750
       },
       {
@@ -1262,7 +1262,7 @@
         "parentId": "/docs/components/os",
         "childIds": [],
         "docCount": 5,
-        "estimatedTokens": 9642,
+        "estimatedTokens": 9674,
         "bytes": 4720
       },
       {
@@ -1291,7 +1291,7 @@
         "parentId": "/docs/core",
         "childIds": [],
         "docCount": 11,
-        "estimatedTokens": 25634,
+        "estimatedTokens": 25700,
         "bytes": 9380
       },
       {
@@ -1356,7 +1356,7 @@
         "parentId": "/docs/components/os",
         "childIds": [],
         "docCount": 4,
-        "estimatedTokens": 6291,
+        "estimatedTokens": 6383,
         "bytes": 3844
       },
       {
@@ -1379,8 +1379,8 @@
           "/docs/web/senior"
         ],
         "docCount": 88,
-        "estimatedTokens": 151325,
-        "bytes": 66797
+        "estimatedTokens": 151953,
+        "bytes": 66783
       },
       {
         "id": "/docs/web/session",
@@ -1392,7 +1392,7 @@
         "parentId": "/docs/web",
         "childIds": [],
         "docCount": 6,
-        "estimatedTokens": 7311,
+        "estimatedTokens": 7404,
         "bytes": 5196
       },
       {
@@ -1514,7 +1514,7 @@
         "parentId": "/docs/web",
         "childIds": [],
         "docCount": 14,
-        "estimatedTokens": 21075,
+        "estimatedTokens": 21168,
         "bytes": 11047
       },
       {
@@ -1536,7 +1536,7 @@
           "/docs/core/gdb-practice"
         ],
         "docCount": 75,
-        "estimatedTokens": 129896,
+        "estimatedTokens": 130034,
         "bytes": 55929
       },
       {
@@ -1627,7 +1627,7 @@
         "parentId": "/docs/components",
         "childIds": [],
         "docCount": 6,
-        "estimatedTokens": 13841,
+        "estimatedTokens": 13944,
         "bytes": 5411
       },
       {
@@ -1640,8 +1640,8 @@
         "parentId": "/docs/web",
         "childIds": [],
         "docCount": 14,
-        "estimatedTokens": 29207,
-        "bytes": 10971
+        "estimatedTokens": 29237,
+        "bytes": 10957
       },
       {
         "id": "/docs/core/gres",
@@ -1869,7 +1869,7 @@
         "bytes": 7178
       }
     ],
-    "generatedAt": "2026-12-21T05:36:23.282Z",
+    "generatedAt": "2026-12-21T08:22:05.326Z",
     "totalDocuments": 784
   },
   "documents": [
@@ -10779,9 +10779,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 6732,
-      "estimatedTokens": 1959,
+      "updatedAt": "2026-12-21",
+      "charCount": 6903,
+      "estimatedTokens": 2025,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -20929,9 +20929,9 @@
         }
       ],
       "publishedAt": "2026-12-18",
-      "updatedAt": "2026-12-18",
-      "charCount": 15949,
-      "estimatedTokens": 5195,
+      "updatedAt": "2026-12-21",
+      "charCount": 16306,
+      "estimatedTokens": 5333,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -24734,9 +24734,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 21529,
-      "estimatedTokens": 6485,
+      "updatedAt": "2026-12-21",
+      "charCount": 21632,
+      "estimatedTokens": 6525,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -25350,9 +25350,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 6965,
-      "estimatedTokens": 2420,
+      "updatedAt": "2026-12-21",
+      "charCount": 7002,
+      "estimatedTokens": 2434,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -25915,14 +25915,20 @@
       "columnLlmsUrl": "https://goframe.org/docs/cli.llms.txt",
       "keywords": [
         "GoFrame",
+        "GoFrame框架",
         "gf命令行",
         "文档下载",
         "gf doc",
         "离线文档",
         "本地文档服务器",
+        "交互式向导",
         "镜像加速",
+        "代理下载",
+        "多语言文档",
+        "历史版本文档",
         "CLI工具",
-        "GoFrame文档"
+        "GoFrame文档",
+        "lite模式"
       ],
       "headings": [
         {
@@ -25972,9 +25978,9 @@
         }
       ],
       "publishedAt": "2026-12-01",
-      "updatedAt": "2026-12-02",
-      "charCount": 6918,
-      "estimatedTokens": 2423,
+      "updatedAt": "2026-12-21",
+      "charCount": 6948,
+      "estimatedTokens": 2437,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -28808,6 +28814,11 @@
         },
         {
           "level": 3,
+          "id": "服务名称约束v2107-起",
+          "text": "服务名称约束（v2.10.7 起）"
+        },
+        {
+          "level": 3,
           "id": "访问端口配置",
           "text": "访问端口配置"
         },
@@ -28818,9 +28829,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 9041,
-      "estimatedTokens": 2858,
+      "updatedAt": "2026-12-21",
+      "charCount": 9384,
+      "estimatedTokens": 2991,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -28993,9 +29004,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 12405,
-      "estimatedTokens": 3687,
+      "updatedAt": "2026-12-21",
+      "charCount": 12501,
+      "estimatedTokens": 3728,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -31188,9 +31199,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 5080,
-      "estimatedTokens": 1508,
+      "updatedAt": "2026-12-21",
+      "charCount": 5219,
+      "estimatedTokens": 1567,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -32522,9 +32533,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 6621,
-      "estimatedTokens": 2026,
+      "updatedAt": "2026-12-21",
+      "charCount": 6827,
+      "estimatedTokens": 2105,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -32724,9 +32735,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 6220,
-      "estimatedTokens": 1775,
+      "updatedAt": "2026-12-21",
+      "charCount": 6474,
+      "estimatedTokens": 1877,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -32963,9 +32974,9 @@
         }
       ],
       "publishedAt": "2026-01-27",
-      "updatedAt": "2026-12-18",
-      "charCount": 12651,
-      "estimatedTokens": 3780,
+      "updatedAt": "2026-12-21",
+      "charCount": 12717,
+      "estimatedTokens": 3800,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -36488,9 +36499,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 15503,
-      "estimatedTokens": 4331,
+      "updatedAt": "2026-12-21",
+      "charCount": 15578,
+      "estimatedTokens": 4372,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -38043,9 +38054,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 28197,
-      "estimatedTokens": 8291,
+      "updatedAt": "2026-12-21",
+      "charCount": 28531,
+      "estimatedTokens": 8462,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -38668,9 +38679,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 29926,
-      "estimatedTokens": 8198,
+      "updatedAt": "2026-12-21",
+      "charCount": 30066,
+      "estimatedTokens": 8251,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -39189,9 +39200,9 @@
         }
       ],
       "publishedAt": "2026-12-18",
-      "updatedAt": "2026-12-18",
-      "charCount": 2877,
-      "estimatedTokens": 970,
+      "updatedAt": "2026-12-21",
+      "charCount": 3067,
+      "estimatedTokens": 1047,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -40140,9 +40151,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 7453,
-      "estimatedTokens": 1805,
+      "updatedAt": "2026-12-21",
+      "charCount": 7588,
+      "estimatedTokens": 1863,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -40857,9 +40868,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 46816,
-      "estimatedTokens": 10845,
+      "updatedAt": "2026-12-21",
+      "charCount": 47349,
+      "estimatedTokens": 11080,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -41230,9 +41241,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 3520,
-      "estimatedTokens": 1331,
+      "updatedAt": "2026-12-21",
+      "charCount": 3717,
+      "estimatedTokens": 1423,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -42796,9 +42807,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 16815,
-      "estimatedTokens": 4839,
+      "updatedAt": "2026-12-21",
+      "charCount": 16897,
+      "estimatedTokens": 4871,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -44947,9 +44958,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 6697,
-      "estimatedTokens": 1992,
+      "updatedAt": "2026-12-21",
+      "charCount": 6972,
+      "estimatedTokens": 2095,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -45284,7 +45295,7 @@
       "locale": "zh-Hans",
       "version": "2.10.x(Latest)",
       "title": "文档更新记录",
-      "description": "- 12-21 11 replace topic bundles with per-section llms.txt indexes and UI",
+      "description": "- 12-21 16 sync v2.10.7 component documentation in zh and en",
       "url": "https://goframe.org/docs/changelog",
       "markdownUrl": "https://goframe.org/docs/changelog.md",
       "section": "文档",
@@ -45296,8 +45307,8 @@
       "headings": [],
       "publishedAt": null,
       "updatedAt": null,
-      "charCount": 48492,
-      "estimatedTokens": 13821,
+      "charCount": 50199,
+      "estimatedTokens": 14300,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -45367,9 +45378,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 5441,
-      "estimatedTokens": 1630,
+      "updatedAt": "2026-12-21",
+      "charCount": 5505,
+      "estimatedTokens": 1657,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -47081,7 +47092,7 @@
       "locale": "zh-Hans",
       "version": "2.10.x(Latest)",
       "title": "HTTPServer-监控指标",
-      "description": "详细介绍GoFrame框架HTTP Server内置监控指标功能的全局启用条件、六项核心请求指标（包含UpDownCounter类型活跃请求数与Histogram默认毫秒分桶配置）、八项指标属性Label及其真实数据类型（例如整型error.code与未匹配动态路由时http.route回退规则），并完整说明不同指标绑定的属性子集差异与高基数防护设计，帮助开发者快速搭建服务可观测性与性能监控体系。",
+      "description": "详细介绍GoFrame框架HTTP Server内置监控指标功能的全局启用条件、六项核心请求指标（包含UpDownCounter类型活跃请求数与Histogram默认毫秒分桶配置）、八项指标属性Label及其真实数据类型（例如整型error.code与未匹配动态路由时http.route回退规则），并完整说明不同指标绑定的属性子集差异（包括v2.10.7起http.server.request.duration新增http.route属性）与高基数防护设计，帮助开发者快速搭建服务可观测性与性能监控体系。",
       "url": "https://goframe.org/docs/web/senior-server-metrics",
       "markdownUrl": "https://goframe.org/docs/web/senior-server-metrics.md",
       "section": "WEB 服务开发",
@@ -47127,9 +47138,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 3328,
-      "estimatedTokens": 1154,
+      "updatedAt": "2026-12-21",
+      "charCount": 3418,
+      "estimatedTokens": 1184,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -49055,7 +49066,7 @@
       "locale": "zh-Hans",
       "version": "2.10.x(Latest)",
       "title": "请求输入-参数处理",
-      "description": "详细介绍 GoFrame 框架中 ghttp.Request 的复杂参数解析规则与常用参数处理特性，包括同名参数与 v2.10.4 结构体切片字段自动绑定、数组与多级 Map 参数、v2.10.5 过滤 GetQueryMap 保留 GET Body 参数值、v2.9.1 起支持默认值的 GetHeader、v2.10.4 导出的规范化 ghttp.Header* 常量以及规范路由 in:\"header\" / in:\"cookie\" 标签绑定。",
+      "description": "详细介绍 GoFrame 框架中 ghttp.Request 的复杂参数解析规则与常用参数处理特性，包括同名参数与 v2.10.4 结构体切片字段自动绑定、数组与多级 Map 参数、v2.10.5 过滤 GetQueryMap 保留 GET Body 参数值、v2.9.1 起支持默认值的 GetHeader、v2.10.4 导出的规范化 ghttp.Header* 常量、v2.10.7 废弃 HeaderXUrlPath 改用 RequestWithServePath 进行进程内路由重分发，以及规范路由 in:\"header\" / in:\"cookie\" 标签绑定。",
       "url": "https://goframe.org/docs/web/request-parameters",
       "markdownUrl": "https://goframe.org/docs/web/request-parameters.md",
       "section": "WEB 服务开发",
@@ -49079,6 +49090,7 @@
         "Header参数",
         "GetHeader",
         "Header常量",
+        "RequestWithServePath",
         "in标签",
         "Cookie绑定",
         "ghttp"
@@ -49141,9 +49153,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 10714,
-      "estimatedTokens": 3205,
+      "updatedAt": "2026-12-21",
+      "charCount": 11512,
+      "estimatedTokens": 3498,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -49765,9 +49777,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 5723,
-      "estimatedTokens": 1800,
+      "updatedAt": "2026-12-21",
+      "charCount": 5887,
+      "estimatedTokens": 1873,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -50924,9 +50936,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 6171,
-      "estimatedTokens": 1670,
+      "updatedAt": "2026-12-21",
+      "charCount": 6411,
+      "estimatedTokens": 1763,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -51251,9 +51263,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 12520,
-      "estimatedTokens": 4352,
+      "updatedAt": "2026-12-21",
+      "charCount": 12563,
+      "estimatedTokens": 4371,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -51722,9 +51734,9 @@
         }
       ],
       "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 3334,
-      "estimatedTokens": 1228,
+      "updatedAt": "2026-12-21",
+      "charCount": 3515,
+      "estimatedTokens": 1321,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
