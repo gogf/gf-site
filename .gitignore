@@ -55,3 +55,77 @@ go.work.sum
 .scripts/ai-trans/config.yaml
 .scripts/gen-seo/config.yaml
 
+# =============================================================================
+# Agent private project directories & rule symlinks
+# Managed locally by `gf agents`.
+# Sources live under AGENTS.md and .agents/; per-tool symlinks
+# created at the repo root must not be committed.
+# =============================================================================
+.windsurfrules
+/.adal/
+/.aider-desk/
+/.augment/
+/.autohand/
+/.bob/
+/.claude/
+/.codeartsdoer/
+/.codebuddy/
+/.codemaker/
+/.codestudio/
+/.codex/
+/.commandcode/
+/.continue/
+/.cortex/
+/.crush/
+/.cursor/
+/.devin/
+/.factory/
+/.forge/
+/.gemini/
+/.goose/
+/.grok/
+/.hermes/
+/.iflow/
+/.inferencesh/
+/.jazz/
+/.junie/
+/.kilocode/
+/.kiro/
+/.kode/
+/.lingma/
+/.mcpjam/
+/.moxby/
+/.mux/
+/.neovate/
+/.ona/
+/.openhands/
+/.pi/
+/.pochi/
+/.qoder/
+/.qwen/
+/.reasonix/
+/.roo/
+/.rovodev/
+/.tabnine/
+/.terramind/
+/.tinycloud/
+/.trae/
+/.vibe/
+/.windsurf/
+/.zencoder/
+
+# rootCollision agent (openclaw) — only created with explicit --agent=openclaw --force.
+/skills
+
+# AGENTS.md is the single source of truth; per-tool guide files are local symlinks.
+/CLAUDE.md
+/GEMINI.md
+/CRUSH.md
+/IFLOW.md
+/QWEN.md
+/TABNINE.md
+/CONVENTIONS.md
+/.augment-guidelines
+/.continuerules
+
+
