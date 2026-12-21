@@ -1,0 +1,25 @@
+# GoFrame — ORM最佳实践
+
+> 基本介绍
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：核心组件 / 数据库ORM / ORM最佳实践
+- 栏目主页：https://goframe.org/核心组件/数据库ORM/ORM最佳实践
+- 栏目导读 (Markdown)：https://goframe.org/核心组件/数据库ORM/ORM最佳实践.md
+- 文档版本：2.5.x
+- 收录文档：3 篇（总计约 1,663 tokens，最近更新：2024-12-24）
+- 上级栏目索引：[数据库ORM](https://goframe.org/核心组件/数据库ORM.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [利用指针属性和do对象实现灵活的修改接口](https://goframe.org/核心组件/数据库ORM/ORM最佳实践/利用指针属性和do对象实现灵活的修改接口.md)（更新：2024-12-24，约 646 tokens）
+  - 摘要：大家都知道框架自带的开发工具可以生成 do 对象代码，该 do 对象主要用于查询、修改、写入等操作时对操作字段的自动 nil 过滤。
+  - 核心章节：数据结构 | 请求API定义 | 业务逻辑实现
+- [复杂类型尽量使用json存储，便于Scan到对象时自动化转换，避免自定义解析](https://goframe.org/核心组件/数据库ORM/ORM最佳实践/复杂类型尽量使用json存储，便于Scan到对象时自动化转换，避免自定义解析.md)（更新：2024-10-31，约 701 tokens）
+  - 摘要：举一个🌰。假如我们需要实现产品售卖规格列表，其中包含可选择的分片数量、分片容量以及副本数量，如下图（非现网代码，仅供示例学习）：
+- [查询时避免返回对象初始化及sql.ErrNoRows判断](https://goframe.org/核心组件/数据库ORM/ORM最佳实践/查询时避免返回对象初始化及sql.ErrNoRows判断.md)（更新：2024-10-31，约 316 tokens）
+  - 摘要：查询时避免返回对象初始化及 sql.ErrNoRows 判断
+  - 核心章节：查询时避免返回对象初始化及 sql.ErrNoRows 判断

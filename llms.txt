@@ -1,6 +1,6 @@
 # GoFrame (goframe.org)
 
-> GoFrame 是 Go 语言的模块化企业级应用开发框架（github.com/gogf/gf/v2）。本文件是当前最新版本文档的 AI 入口索引，AI Agent 可按主题分片或章节目录直接获取对应纯净 Markdown 原文。
+> GoFrame 是 Go 语言的模块化企业级应用开发框架（github.com/gogf/gf/v2）。本文件是当前最新版本文档的 AI 入口索引，AI Agent 可按多级栏目轻量索引或章节目录直接获取对应纯净 Markdown 原文。
 
 ## 机器可读入口 (Machine-Readable Endpoints)
 
@@ -9,20 +9,28 @@
 - [English Documentation Index](https://goframe.org/en/llms.txt)
 - [GoFrame Agent Skills 仓库](https://github.com/gogf/skills): 专为 Claude Code / Cursor / Codex / Copilot 等 AI 编辑器定制的 GoFrame 技能集（`npx skills add github.com/gogf/skills`）
 - 约定：当前版本任意公开文档页面 URL 追加 `.md` 即可获取对应的纯净 Markdown 原文（例如 `https://goframe.org/quick/install.md`）。
+- 栏目轻量索引：全站共生成 64 个层级栏目轻量索引（`<column-slug>.llms.txt`，含文档摘要、核心章节大纲与 Token 估算，例如 `https://goframe.org/docs/core/gdb.llms.txt`），适合按需精准检索。
 
-## 按主题打包的全文上下文 (Topic Bundles)
+## 按栏目划分的轻量索引 (Column Indexes)
 
-> 为避免单文件过大超过上下文窗口限制，全站当前版本正文按领域拆分为 9 个语义内聚的聚合文本：
+> 以下列出核心栏目入口，全站共 64 个多级栏目均提供独立的轻量 `.llms.txt` 索引（不含全文正文，可在任意栏目 `.llms.txt` 中继续下钻子栏目，或在 `search-index.json` 的 `site.columnIndexes` 中查看完整清单）：
 
-- [快速开始、项目脚手架与 AI 辅助开发](https://goframe.org/llms/getting-started.txt): 涵盖框架简介、安装运行、Hello World、工程脚手架目录规范与 GoFrame Agent Skills 指南 (0 篇, 1 KB)
-- [数据库 ORM（gdb）](https://goframe.org/llms/orm.txt): 涵盖 gdb 数据库连接配置、链式操作、事务管理、关联模型、分库分表、软删除、Hook 与性能优化 (0 篇, 1 KB)
-- [核心组件（对象管理、配置、日志、校验、错误、缓存与模板）](https://goframe.org/llms/core-components.txt): 涵盖 g 对象管理、gcfg 配置管理、glog 日志、gvalid 数据校验、gerror 错误处理、gconv 类型转换、gcache 缓存、gview 模板引擎、gcmd 命令行与 I18N (0 篇, 1 KB)
-- [WEB 服务开发（ghttp / HTTPClient / OpenAPIv3）](https://goframe.org/llms/web-server.txt): 涵盖规范路由、中间件、请求参数解析与校验、统一响应、OpenAPIv3/Swagger 自动文档、Session、分页与 HTTPClient (0 篇, 1 KB)
-- [微服务开发与服务可观测性](https://goframe.org/llms/microservice-and-observability.txt): 涵盖 gRPC 微服务（gf/contrib/rpc/grpcx）、服务注册发现、负载均衡与 OpenTelemetry 链路追踪/指标/日志可观测性 (0 篇, 1 KB)
-- [实用组件库（数据结构、系统、编解码、网络、Redis 与加解密）](https://goframe.org/llms/components.txt): 涵盖并发安全容器（garray/gmap/gset/gtree）、文件与定时任务、JSON/YAML/XML 编解码、gredis、TCP/UDP 网络、加解密与单元测试工具 (0 篇, 1 KB)
-- [框架设计、CLI 开发工具、部署与 FAQ](https://goframe.org/llms/design-cli-and-ops.txt): 涵盖 GoFrame 工程架构设计思想、gf CLI 代码生成与构建工具（gen dao/service/ctrl/pb）、项目部署、开发环境准备与常见问题 (0 篇, 1 KB)
-- [官方功能与工程示例 (Examples)](https://goframe.org/llms/examples.txt): 涵盖 HTTP Server、gRPC、数据库 ORM、Redis、配置中心、服务注册发现、负载均衡、可观测性与工程最佳实践示例 (0 篇, 1 KB)
-- [实战教程、社区深度文章与版本发布记录](https://goframe.org/llms/tutorials-and-community.txt): 涵盖星辰英语本与比邻微服务实战教程、社区架构实践投稿文章以及 GoFrame / Go 历史版本发布说明 (409 篇, 1.83 MB)
+- [TCP组件](https://goframe.org/网络服务开发/TCP组件.llms.txt)（6 篇，约 7,530 tokens）：gtcp 模块实现简便易用、轻量级的 TCPServer 服务端。
+- [项目开发](https://goframe.org/项目开发.llms.txt)（11 篇，约 7,693 tokens）：介绍 GoFrame 框架项目开发从基本的环境安装到程序部署的基础教程。
+- [开发工具](https://goframe.org/开发工具.llms.txt)（17 篇，约 14,402 tokens）：GoFrame 框架提供了功能强大的 gf 命令行开发辅助工具，是框架发展的一个重要组成部分，工具地址：
+- [UDP组件](https://goframe.org/网络服务开发/UDP组件.llms.txt)（2 篇，约 1,131 tokens）：UDP (User Datagram Protocol) 一种无连接的传输层协议，提供面向事务的简单不可靠信息传送服务。 UDP 服务端通过 gudp.Server 实现，客户端通过…
+- [路由管理](https://goframe.org/WEB服务开发/路由管理.llms.txt)（12 篇，约 15,768 tokens）：路由管理是 HTTP Web Server 开发的基础，我们尽可能地通过详尽的示例让您能更好理解本章节。
+- [核心组件](https://goframe.org/核心组件.llms.txt)（159 篇，约 137,026 tokens）：核心组件是 GoFrame 框架的核心组成部分。
+- [接口文档](https://goframe.org/WEB服务开发/接口文档.llms.txt)（2 篇，约 2,356 tokens）：基本介绍
+- [组件列表](https://goframe.org/组件列表.llms.txt)（112 篇，约 102,990 tokens）：模块列表包含绝大部分框架的核心模块以及社区模块介绍文档。
+- [请求输入](https://goframe.org/WEB服务开发/请求输入.llms.txt)（8 篇，约 5,920 tokens）：请求输入依靠 ghttp.Request 对象实现， ghttp.Request 继承了底层的 http.Request 对象。 ghttp.Request 包含一个与当前请求对应的返回输出对象…
+- [微服务开发](https://goframe.org/微服务开发.llms.txt)（18 篇，约 24,365 tokens）：微服务完整特性及相关组件从 v2.4 版本开始提供。
+- [数据返回](https://goframe.org/WEB服务开发/数据返回.llms.txt)（7 篇，约 3,496 tokens）：HTTP Server 的数据返回通过 ghttp.Response 对象实现， ghttp.Response 对象实现了标准库的 http.ResponseWriter 接口。数据输出使用…
+- [服务配置](https://goframe.org/WEB服务开发/服务配置.llms.txt)（3 篇，约 2,617 tokens）：GoFrame 框架的 WebServer 配置管理非常方便，支持通过配置文件配置、多种配置文件格式、多种配置方式以及若干配置方法。
+- [Session](https://goframe.org/WEB服务开发/Session.llms.txt)（5 篇，约 2,824 tokens）：GoFrame 框架提供了完善的 Session 管理能力，由 gsession 组件实现。由于 Session 机制在 HTTP 服务中最常用，因此后续章节中将着重以 HTTP 服务为示例介绍…
+- [HTTPClient](https://goframe.org/WEB服务开发/HTTPClient.llms.txt)（10 篇，约 6,199 tokens）：基本介绍
+- [分页管理](https://goframe.org/WEB服务开发/分页管理.llms.txt)（5 篇，约 2,093 tokens）：分页管理由 gpage 模块实现， gpage 提供了强大的动态分页及静态分页功能，并且为开发者自定义分页样式提供了极高的灵活度。
+- [高级特性](https://goframe.org/WEB服务开发/高级特性.llms.txt)（11 篇，约 17,156 tokens）
 
 ## 从这里开始 (Start Here)
 
