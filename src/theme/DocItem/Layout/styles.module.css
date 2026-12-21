@@ -26,6 +26,8 @@
   margin-left: auto;
   display: inline-flex;
   align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 @media (min-width: 997px) {

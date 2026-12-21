@@ -196,11 +196,6 @@ function verifyLocale(locale) {
     `${tag} search-index.json site.language mismatch: ${searchIndex.site?.language}`,
   );
   assert(
-    Array.isArray(searchIndex.site?.topicBundles) &&
-      searchIndex.site.topicBundles.length === 9,
-    `${tag} Expected 9 topic bundles, got ${searchIndex.site?.topicBundles?.length}`,
-  );
-  assert(
     Array.isArray(searchIndex.documents) && searchIndex.documents.length >= 650,
     `${tag} Unexpected search-index.json document count: ${searchIndex.documents?.length}`,
   );
@@ -217,14 +212,46 @@ function verifyLocale(locale) {
     `${tag} feed.json invalid or incomplete (${feedJson.items?.length} items)`,
   );
 
-  // Verify all 9 topic bundles exist on disk and are non-empty
-  for (const bundle of searchIndex.site.topicBundles) {
-    const f = urlToBuildFile(bundle.url);
-    assert(Boolean(f), `${tag} Topic bundle missing on disk: ${bundle.url}`);
+  // Ensure deprecated fixed topic bundles directory is not emitted
+  assert(
+    !fs.existsSync(path.join(locale.outDir, 'llms')),
+    `${tag} Unexpected legacy llms/ topic bundles directory found in build output`,
+  );
+
+  // Verify per-column lightweight `.llms.txt` indexes
+  const columnIndexes = searchIndex.site?.columnIndexes;
+  assert(
+    Array.isArray(columnIndexes) && columnIndexes.length >= 100,
+    `${tag} Expected >= 100 column .llms.txt indexes, got ${columnIndexes?.length}`,
+  );
+  let columnLlmsLinkCount = 0;
+  let columnLlmsBroken = 0;
+  for (const colIdx of columnIndexes || []) {
     assert(
-      typeof bundle.docCount === 'number' && bundle.docCount > 0,
-      `${tag} Topic bundle "${bundle.id}" has 0 documents (check relDocPath matching)`,
+      typeof colIdx.url === 'string' && colIdx.url.endsWith('.llms.txt'),
+      `${tag} Invalid column index URL: ${colIdx.url}`,
     );
+    const f = urlToBuildFile(colIdx.url);
+    assert(Boolean(f), `${tag} Column .llms.txt missing on disk: ${colIdx.url}`);
+    if (f) {
+      const content = fs.readFileSync(f, 'utf8');
+      assert(content.trim().length > 0, `${tag} Empty column index: ${colIdx.url}`);
+      assert(
+        !content.includes(
+          '================================================================================',
+        ),
+        `${tag} Column index unexpectedly contains full-text bundle separator: ${colIdx.url}`,
+      );
+      for (const m of content.matchAll(/\]\((https:\/\/goframe\.org[^)\s]+)\)/g)) {
+        columnLlmsLinkCount += 1;
+        if (!urlToBuildFile(m[1])) {
+          columnLlmsBroken += 1;
+          if (columnLlmsBroken <= 15) {
+            fail(`${tag} Broken internal link in ${colIdx.id}.llms.txt: ${m[1]}`);
+          }
+        }
+      }
+    }
   }
 
   // Verify core sections appear in llms.txt
@@ -319,6 +346,10 @@ function verifyLocale(locale) {
       if (/<DocCardList\b|<Tabs\b|<TabItem\b|<img\b/i.test(line)) {
         fail(`${tag} Unexpanded MDX/HTML tag in ${doc.slug}.md:${lineNo} -> ${line.trim().slice(0, 80)}`);
       }
+      const lineOutsideInlineCode = line.replace(/(`+)(?!`)[^\n]*?\1/g, '');
+      if (/<NW(?:\s|>)|<span\s+style=\{\{\s*whiteSpace:\s*['"]nowrap['"]\s*\}\}/.test(lineOutsideInlineCode)) {
+        fail(`${tag} Unstripped MDX nowrap tag in ${doc.slug}.md:${lineNo}`);
+      }
       for (const im of line.matchAll(
         /!\[[^\]]*\]\((<[^>]+>|[^)\s]+)(?:\s+"[^"]*")?\)/g,
       )) {
@@ -354,12 +385,27 @@ function verifyLocale(locale) {
       /type=(?:"text\/markdown"|'text\/markdown'|text\/markdown)/i.test(html),
       `${tag} Missing <link rel="alternate" type="text/markdown"> on ${doc.slug}`,
     );
+    assert(
+      typeof doc.columnLlmsUrl === 'string' &&
+        doc.columnLlmsUrl.endsWith('.llms.txt'),
+      `${tag} Missing columnLlmsUrl in search-index.json for ${doc.slug}`,
+    );
+    assert(
+      html.includes('data-copy-markdown-widget'),
+      `${tag} Missing CopyMarkdownButton widget on ${doc.slug}`,
+    );
+    assert(
+      html.includes('data-column-geo-widget'),
+      `${tag} Missing ColumnGeoButton widget on ${doc.slug}`,
+    );
+    if (doc.columnLlmsUrl) {
+      assert(
+        html.includes(doc.columnLlmsUrl),
+        `${tag} Missing column .llms.txt alternate link in HTML on ${doc.slug}`,
+      );
+    }
 
     if (!doc.isCategoryIndex) {
-      assert(
-        html.includes('data-copy-markdown-widget'),
-        `${tag} Missing CopyMarkdownButton widget on ${doc.slug}`,
-      );
       const ldBlocks = extractLdJsonBlocks(html);
       assert(ldBlocks.length >= 1, `${tag} Missing JSON-LD structured data on ${doc.slug}`);
       let foundArticleSchema = false;
@@ -408,7 +454,19 @@ function verifyLocale(locale) {
     }
   }
 
-  // 5. Verify historical version pages do NOT emit broken .md alternate links or CopyMarkdownButton
+  // 4.5 Verify representative category landing pages render card-level GEO badges
+  for (const catSlug of ['/docs/web', '/docs/core', '/docs/core/gdb']) {
+    const catHtmlPath = slugToHtmlPath(locale.outDir, catSlug);
+    if (fs.existsSync(catHtmlPath)) {
+      const catHtml = fs.readFileSync(catHtmlPath, 'utf8');
+      assert(
+        catHtml.includes('data-card-geo-badge'),
+        `${tag} Missing DocCard GeoPill badge on category page ${catSlug}`,
+      );
+    }
+  }
+
+  // 5. Verify historical version pages do NOT emit broken .md/.llms.txt alternate links or GEO widgets
   const legacySample = path.join(locale.outDir, '2.9.x/quick/install.html');
   if (fs.existsSync(legacySample)) {
     const legacyHtml = fs.readFileSync(legacySample, 'utf8');
@@ -419,6 +477,14 @@ function verifyLocale(locale) {
     assert(
       !legacyHtml.includes('data-copy-markdown-widget'),
       `${tag} Historical version page unexpectedly renders CopyMarkdownButton: 2.9.x/quick/install.html`,
+    );
+    assert(
+      !legacyHtml.includes('data-column-geo-widget'),
+      `${tag} Historical version page unexpectedly renders ColumnGeoButton: 2.9.x/quick/install.html`,
+    );
+    assert(
+      !/\.llms\.txt/i.test(legacyHtml),
+      `${tag} Historical version page unexpectedly exposes .llms.txt link: 2.9.x/quick/install.html`,
     );
   } else {
     warn(`${tag} Historical version sample not found (skipped): ${path.relative(ROOT_DIR, legacySample)}`);
@@ -444,6 +510,8 @@ function verifyLocale(locale) {
     mermaidDocsChecked,
     llmsLinkCount,
     llmsBytes: Buffer.byteLength(llmsTxt, 'utf8'),
+    columnIndexCount: (columnIndexes || []).length,
+    columnLlmsLinkCount,
     sitemapLastmods: sitemapLastmods.length,
     sizeComparisons,
   };
@@ -498,6 +566,9 @@ function main() {
     console.log(`  Mermaid SSR docs verified:       ${s.mermaidDocsChecked}`);
     console.log(
       `  llms.txt links / size:           ${s.llmsLinkCount} links (${(s.llmsBytes / 1024).toFixed(1)} KB)`,
+    );
+    console.log(
+      `  Column .llms.txt verified:       ${s.columnIndexCount} files (${s.columnLlmsLinkCount} links)`,
     );
     console.log(`  Sitemap lastmod entries:         ${s.sitemapLastmods}`);
     if (s.sizeComparisons.length > 0) {

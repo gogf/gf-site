@@ -1,11 +1,15 @@
 .pill {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: stretch;
   height: 28px;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 7px;
-  background: var(--ifm-background-surface-color);
-  box-shadow: 0 1px 2px rgba(23, 43, 77, 0.04);
+  border: 1px solid rgba(23, 43, 77, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 1px 2px rgba(23, 43, 77, 0.05),
+    0 4px 12px rgba(23, 43, 77, 0.05);
+  color: #3d4f6f;
   font-size: 12.5px;
   line-height: 1;
   overflow: visible;
@@ -16,13 +20,20 @@
 }
 
 .pill:hover {
-  border-color: rgba(47, 128, 237, 0.48);
-  box-shadow: 0 1px 3px rgba(47, 128, 237, 0.1);
+  border-color: rgba(47, 128, 237, 0.42);
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(47, 128, 237, 0.08),
+    0 6px 16px rgba(47, 128, 237, 0.1);
 }
 
-.pillCopied {
+.pillCopied,
+.pillCopied:hover {
   border-color: rgba(22, 163, 74, 0.45);
   background: rgba(240, 253, 244, 0.96);
+  box-shadow:
+    0 1px 2px rgba(22, 163, 74, 0.08),
+    0 4px 12px rgba(22, 163, 74, 0.08);
 }
 
 .pillError {
@@ -33,11 +44,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.34rem;
-  padding: 0 0.58rem;
+  padding: 0 0.56rem 0 0.62rem;
   border: 0;
-  border-radius: 6px 0 0 6px;
+  border-radius: 999px 0 0 999px;
   background: transparent;
-  color: var(--ifm-color-emphasis-800);
+  color: #3d4f6f;
   font-family: inherit;
   font-size: inherit;
   font-weight: 500;
@@ -51,7 +62,7 @@
 
 .copyBtn:hover {
   color: var(--ifm-color-primary);
-  background: rgba(47, 128, 237, 0.06);
+  background: rgba(47, 128, 237, 0.07);
 }
 
 .copyBtn:disabled {
@@ -88,7 +99,7 @@
   width: 1px;
   align-self: stretch;
   margin: 6px 0;
-  background: var(--ifm-color-emphasis-300);
+  background: rgba(23, 43, 77, 0.12);
   flex: 0 0 auto;
 }
 
@@ -97,18 +108,23 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 0.48rem;
-  border-radius: 0 6px 6px 0;
-  color: var(--ifm-color-emphasis-700) !important;
+  padding: 0 0.46rem;
+  border-radius: 0;
+  color: #505f79 !important;
   text-decoration: none !important;
   transition:
     color 150ms ease,
     background-color 150ms ease;
 }
 
+.rawLink:last-child {
+  padding: 0 0.56rem 0 0.46rem;
+  border-radius: 0 999px 999px 0;
+}
+
 .rawLink:hover {
   color: var(--ifm-color-primary) !important;
-  background: rgba(47, 128, 237, 0.06);
+  background: rgba(47, 128, 237, 0.07);
 }
 
 .rawLink::after {
@@ -170,19 +186,32 @@
 [data-theme='dark'] .pill {
   background: rgba(255, 255, 255, 0.04);
   border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 [data-theme='dark'] .pill:hover {
   border-color: rgba(89, 153, 238, 0.55);
+  background: rgba(255, 255, 255, 0.06);
 }
 
-[data-theme='dark'] .pillCopied {
+[data-theme='dark'] .pillCopied,
+[data-theme='dark'] .pillCopied:hover {
   border-color: rgba(74, 222, 128, 0.45);
   background: rgba(22, 101, 52, 0.24);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 [data-theme='dark'] .copyBtn {
   color: var(--ifm-color-emphasis-800);
+}
+
+[data-theme='dark'] .copyBtn:hover,
+[data-theme='dark'] .rawLink:hover {
+  background: rgba(89, 153, 238, 0.14);
+}
+
+[data-theme='dark'] .rawLink {
+  color: var(--ifm-color-emphasis-700) !important;
 }
 
 [data-theme='dark'] .divider {
@@ -204,11 +233,15 @@
   }
 
   .copyBtn {
-    padding: 0 0.48rem;
+    padding: 0 0.48rem 0 0.54rem;
   }
 
   .rawLink {
     padding: 0 0.42rem;
+  }
+
+  .rawLink:last-child {
+    padding: 0 0.5rem 0 0.42rem;
   }
 }
 

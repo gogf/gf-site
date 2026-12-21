@@ -64,7 +64,7 @@ If you build `GoFrame` projects with `AI` coding assistants such as `Claude Code
 
 - **[GoFrame Skills](/ai/goframe-skills)**: Official `goframe-v2` skill set (`npx skills add github.com/gogf/skills`) so your `AI` editor deeply understands `GoFrame` conventions and best practices;
 - **[Local Agent Setup (`gf agents`)](/ai/local-agents)**: Built-in `gf CLI` command that maps your project's canonical `AGENTS.md` and `.agents/` directory to 67 local `AI` coding tools via relative symlinks;
-- **[AI Docs Index & LLMs Support (`llms.txt`)](/ai/llms-txt)**: Machine-readable `/en/llms.txt`, 9 domain-scoped `Topic Bundles`, and per-page `.md` endpoints for `AI` editors and custom `Agent` / `RAG` workflows.
+- **[AI Docs Index & LLMs Support (`llms.txt`)](/ai/llms-txt)**: Machine-readable `/en/llms.txt`, hierarchical per-section `.llms.txt` indexes, and per-page `.md` endpoints for `AI` editors and custom `Agent` / `RAG` workflows.
 
 ### Advanced
 

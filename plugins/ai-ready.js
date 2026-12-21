@@ -34,7 +34,7 @@ const LOCALE_CONFIG = {
     },
     copy: {
       summary:
-        'GoFrame 是 Go 语言的模块化企业级应用开发框架（github.com/gogf/gf/v2）。本文件是当前最新版本文档的 AI 入口索引，AI Agent 可按主题分片或章节目录直接获取对应纯净 Markdown 原文。',
+        'GoFrame 是 Go 语言的模块化企业级应用开发框架（github.com/gogf/gf/v2）。本文件是当前最新版本文档的 AI 入口索引，AI Agent 可按多级栏目轻量索引或章节目录直接获取对应纯净 Markdown 原文。',
       endpointsHeading: '机器可读入口 (Machine-Readable Endpoints)',
       searchIndexLabel: '全站搜索索引 (JSON)',
       searchIndexDesc: (count) =>
@@ -45,9 +45,12 @@ const LOCALE_CONFIG = {
         '专为 Claude Code / Cursor / Codex / Copilot 等 AI 编辑器定制的 GoFrame 技能集（`npx skills add github.com/gogf/skills`）',
       mdConvention:
         '约定：当前版本任意公开文档页面 URL 追加 `.md` 即可获取对应的纯净 Markdown 原文（例如 `https://goframe.org/quick/install.md`）。',
-      bundlesHeading: '按主题打包的全文上下文 (Topic Bundles)',
-      bundlesIntro:
-        '为避免单文件过大超过上下文窗口限制，全站当前版本正文按领域拆分为 9 个语义内聚的聚合文本：',
+      columnConvention: (count) =>
+        `栏目轻量索引：全站共生成 ${count} 个层级栏目轻量索引（\`<column-slug>.llms.txt\`，含文档摘要、核心章节大纲与 Token 估算，例如 \`https://goframe.org/docs/core/gdb.llms.txt\`），适合按需精准检索。`,
+      columnIndexesHeading: '按栏目划分的轻量索引 (Column Indexes)',
+      columnIndexesIntro: (count) =>
+        `以下列出核心栏目入口，全站共 ${count} 个多级栏目均提供独立的轻量 \`.llms.txt\` 索引（不含全文正文，可在任意栏目 \`.llms.txt\` 中继续下钻子栏目，或在 \`search-index.json\` 的 \`site.columnIndexes\` 中查看完整清单）：`,
+      sectionColumnPointer: (title, url) => `> 栏目轻量索引：[${title}](${url})`,
       startHeading: '从这里开始 (Start Here)',
       startOrder:
         '推荐阅读顺序：前言 → 快速开始 → 核心组件（g / gdb） → WEB 服务开发（规范路由） → CLI 代码生成。使用 AI 辅助生成代码前建议先阅读 GoFrame Skills。',
@@ -58,10 +61,6 @@ const LOCALE_CONFIG = {
       externalHeading: '外部资源 (External Resources)',
       dirNavHeading: '目录导航',
       docsCount: (n) => `${n} 篇`,
-      bundleSiteLabel: '站点主页',
-      bundleIndexLabel: '全站索引',
-      bundleCountLabel: '包含文档数',
-      bundleVersionLabel: '文档版本',
       external: [
         ['官方网站', SITE_URL],
         ['英文文档站', `${SITE_URL}/en`],
@@ -92,7 +91,7 @@ const LOCALE_CONFIG = {
     },
     copy: {
       summary:
-        'GoFrame is a modular enterprise application framework for Go (`github.com/gogf/gf/v2`). This file is the AI entry index for the latest documentation version. AI agents can load a topic bundle or fetch individual clean Markdown pages directly.',
+        'GoFrame is a modular enterprise application framework for Go (`github.com/gogf/gf/v2`). This file is the AI entry index for the latest documentation version. AI agents can navigate lightweight per-section `.llms.txt` indexes or fetch individual clean Markdown pages directly.',
       endpointsHeading: 'Machine-Readable Endpoints',
       searchIndexLabel: 'Full-Site Search Index (JSON)',
       searchIndexDesc: (count) =>
@@ -104,9 +103,12 @@ const LOCALE_CONFIG = {
         'Official Agent Skills for Claude Code, Cursor, Codex, Copilot, and more (`npx skills add github.com/gogf/skills`)',
       mdConvention:
         'Convention: Append `.md` to any latest public doc URL to retrieve its clean Markdown source (e.g. `https://goframe.org/en/quick/install.md`).',
-      bundlesHeading: 'Topic Bundles',
-      bundlesIntro:
-        'To avoid oversized single-file truncation in LLM context windows, the latest docs are partitioned into 9 cohesive topic bundles:',
+      columnConvention: (count) =>
+        `Section Indexes: ${count} hierarchical lightweight section indexes (\`<column-slug>.llms.txt\` with summaries, heading outlines, and token estimates, e.g. \`https://goframe.org/en/docs/core/gdb.llms.txt\`) for focused retrieval.`,
+      columnIndexesHeading: 'Section Indexes (.llms.txt)',
+      columnIndexesIntro: (count) =>
+        `Core section entry points below — all ${count} nested documentation sections publish their own lightweight \`.llms.txt\` index (metadata & outlines only, linking to child sections and listed completely in \`search-index.json\` under \`site.columnIndexes\`):`,
+      sectionColumnPointer: (title, url) => `> Section Index: [${title}](${url})`,
       startHeading: 'Start Here',
       startOrder:
         'Suggested order: Preface -> Quick Start -> Core Components (g / gdb) -> Web Server (Strict Routing) -> CLI Codegen. Read GoFrame Skills before generating code.',
@@ -117,10 +119,6 @@ const LOCALE_CONFIG = {
       externalHeading: 'External Resources',
       dirNavHeading: 'Directory Index',
       docsCount: (n) => `${n} docs`,
-      bundleSiteLabel: 'Site Home',
-      bundleIndexLabel: 'LLMs Index',
-      bundleCountLabel: 'Document Count',
-      bundleVersionLabel: 'Docs Version',
       external: [
         ['Official Website', SITE_URL],
         ['Chinese LLMs.txt', `${SITE_URL}/llms.txt`],
@@ -142,139 +140,6 @@ const START_SLUGS = [
   '/docs/web/router-registering-strict-router',
   '/docs/cli/gen',
   '/ai/goframe-skills',
-];
-
-/**
- * 9 semantically cohesive Topic Bundles (fixed order).
- * Every published current doc matches exactly one bundle by `relDocPath`.
- */
-const TOPIC_BUNDLES = [
-  {
-    id: 'getting-started',
-    titles: {
-      'zh-Hans': '快速开始、项目脚手架与 AI 辅助开发',
-      en: 'Quick Start, Project Scaffold & AI Coding',
-    },
-    descriptions: {
-      'zh-Hans':
-        '涵盖框架简介、安装运行、Hello World、工程脚手架目录规范与 GoFrame Agent Skills 指南',
-      en: 'Framework preface, installation, Hello World, project scaffolding, and GoFrame Agent Skills guide',
-    },
-    match: (doc) =>
-      doc.relDocPath.startsWith('quick/') || doc.relDocPath.startsWith('ai/'),
-  },
-  {
-    id: 'orm',
-    titles: {
-      'zh-Hans': '数据库 ORM（gdb）',
-      en: 'Database ORM (gdb)',
-    },
-    descriptions: {
-      'zh-Hans':
-        '涵盖 gdb 数据库连接配置、链式操作、事务管理、关联模型、分库分表、软删除、Hook 与性能优化',
-      en: 'Database configuration, chaining queries, transactions, associations, sharding, soft delete, hooks, and performance tuning',
-    },
-    match: (doc) => doc.relDocPath.startsWith('docs/核心组件/数据库ORM/'),
-  },
-  {
-    id: 'core-components',
-    titles: {
-      'zh-Hans': '核心组件（对象管理、配置、日志、校验、错误、缓存与模板）',
-      en: 'Core Components (g, Config, Logging, Validation, Error, Cache & View)',
-    },
-    descriptions: {
-      'zh-Hans':
-        '涵盖 g 对象管理、gcfg 配置管理、glog 日志、gvalid 数据校验、gerror 错误处理、gconv 类型转换、gcache 缓存、gview 模板引擎、gcmd 命令行与 I18N',
-      en: 'Object manager (g), config (gcfg), logging (glog), validation (gvalid), error handling (gerror), type conversion (gconv), cache, view engine, CLI commands, and i18n',
-    },
-    match: (doc) => doc.relDocPath.startsWith('docs/核心组件/'),
-  },
-  {
-    id: 'web-server',
-    titles: {
-      'zh-Hans': 'WEB 服务开发（ghttp / HTTPClient / OpenAPIv3）',
-      en: 'Web Server Development (ghttp / HTTPClient / OpenAPIv3)',
-    },
-    descriptions: {
-      'zh-Hans':
-        '涵盖规范路由、中间件、请求参数解析与校验、统一响应、OpenAPIv3/Swagger 自动文档、Session、分页与 HTTPClient',
-      en: 'Strict routing, middleware, request parsing & validation, uniform responses, OpenAPIv3/Swagger docs, sessions, pagination, and HTTPClient',
-    },
-    match: (doc) => doc.relDocPath.startsWith('docs/WEB服务开发/'),
-  },
-  {
-    id: 'microservice-and-observability',
-    titles: {
-      'zh-Hans': '微服务开发与服务可观测性',
-      en: 'Microservices & OpenTelemetry Observability',
-    },
-    descriptions: {
-      'zh-Hans':
-        '涵盖 gRPC 微服务（gf/contrib/rpc/grpcx）、服务注册发现、负载均衡与 OpenTelemetry 链路追踪/指标/日志可观测性',
-      en: 'gRPC microservices (grpcx), service discovery, load balancing, and OpenTelemetry tracing, metrics, and logging',
-    },
-    match: (doc) =>
-      doc.relDocPath.startsWith('docs/微服务开发/') ||
-      doc.relDocPath.startsWith('docs/服务可观测性/'),
-  },
-  {
-    id: 'components',
-    titles: {
-      'zh-Hans': '实用组件库（数据结构、系统、编解码、网络、Redis 与加解密）',
-      en: 'Utility Components Library (Containers, OS, Encoding, Network, Redis & Crypto)',
-    },
-    descriptions: {
-      'zh-Hans':
-        '涵盖并发安全容器（garray/gmap/gset/gtree）、文件与定时任务、JSON/YAML/XML 编解码、gredis、TCP/UDP 网络、加解密与单元测试工具',
-      en: 'Concurrency-safe containers, OS/file/cron utilities, JSON/YAML/XML codecs, gredis, TCP/UDP networking, cryptography, and testing utilities',
-    },
-    match: (doc) => doc.relDocPath.startsWith('docs/组件列表/'),
-  },
-  {
-    id: 'design-cli-and-ops',
-    titles: {
-      'zh-Hans': '框架设计、CLI 开发工具、部署与 FAQ',
-      en: 'Framework Design, CLI Tools, Deployment & FAQ',
-    },
-    descriptions: {
-      'zh-Hans':
-        '涵盖 GoFrame 工程架构设计思想、gf CLI 代码生成与构建工具（gen dao/service/ctrl/pb）、项目部署、开发环境准备与常见问题',
-      en: 'GoFrame architecture & engineering design, gf CLI codegen/build tools (gen dao/service/ctrl/pb), deployment, environment setup, and FAQ',
-    },
-    match: (doc) =>
-      doc.relDocPath.startsWith('docs/框架设计/') ||
-      doc.relDocPath.startsWith('docs/开发工具/') ||
-      doc.relDocPath.startsWith('docs/项目部署/') ||
-      doc.relDocPath.startsWith('docs/其他资料/') ||
-      doc.relDocPath === 'docs/常见问题-FAQ.md' ||
-      doc.relDocPath.startsWith('docs/'),
-  },
-  {
-    id: 'examples',
-    titles: {
-      'zh-Hans': '官方功能与工程示例 (Examples)',
-      en: 'Official Examples & Recipes',
-    },
-    descriptions: {
-      'zh-Hans':
-        '涵盖 HTTP Server、gRPC、数据库 ORM、Redis、配置中心、服务注册发现、负载均衡、可观测性与工程最佳实践示例',
-      en: 'Working examples for HTTP Server, gRPC, ORM, Redis, config centers, service registries, load balancers, observability, and best practices',
-    },
-    match: (doc) => doc.relDocPath.startsWith('examples/'),
-  },
-  {
-    id: 'tutorials-and-community',
-    titles: {
-      'zh-Hans': '实战教程、社区深度文章与版本发布记录',
-      en: 'Tutorials, Community Articles & Release Notes',
-    },
-    descriptions: {
-      'zh-Hans':
-        '涵盖星辰英语本与比邻微服务实战教程、社区架构实践投稿文章以及 GoFrame / Go 历史版本发布说明',
-      en: 'StarBook & ProximaBook hands-on tutorials, community engineering articles, and GoFrame / Go release notes',
-    },
-    match: () => true,
-  },
 ];
 
 const CORE_SECTIONS = [
@@ -389,6 +254,102 @@ const SUBDIR_EN_LABELS = {
   分页管理: 'Pagination',
   服务配置: 'Server Configuration',
 };
+
+/**
+ * Top-level / grouped directories that do not have a same-name landing doc.
+ * Explicit stable slugs ensure every single public doc resolves to a column
+ * and gets a clean lightweight `<slug>.llms.txt` index in both locales.
+ */
+const EXTRA_COLUMN_LLMS_DEFS = [
+  {
+    dirRel: 'docs',
+    slug: '/docs',
+    titles: {'zh-Hans': '开发手册', en: 'Documentation'},
+    shortLabels: {'zh-Hans': '开发手册', en: 'Documentation'},
+    descriptions: {
+      'zh-Hans':
+        'GoFrame 核心开发手册，涵盖核心组件、WEB 服务开发、微服务开发、服务可观测性、组件列表、框架设计、CLI 开发工具、项目部署与 FAQ',
+      en: 'GoFrame developer handbook covering core components, Web server, microservices, observability, utility libraries, framework design, CLI tools, deployment, and FAQ',
+    },
+    sortPos: 1,
+  },
+  {
+    dirRel: 'quick',
+    slug: '/quick-start',
+    titles: {'zh-Hans': '快速开始与脚手架', en: 'Getting Started & Scaffold'},
+    shortLabels: {'zh-Hans': '快速开始与脚手架', en: 'Getting Started'},
+    descriptions: {
+      'zh-Hans':
+        '涵盖框架简介、安装运行、Hello World 快速体验与官方工程脚手架目录结构规范',
+      en: 'Framework preface, installation, Hello World quickstart, and official project scaffolding conventions',
+    },
+    sortPos: 0,
+  },
+  {
+    dirRel: 'examples',
+    slug: '/examples',
+    titles: {'zh-Hans': '功能示例', en: 'Examples'},
+    shortLabels: {'zh-Hans': '功能示例', en: 'Examples'},
+    descriptions: {
+      'zh-Hans':
+        '涵盖 HTTP Server、gRPC、数据库 ORM、Redis、配置中心、服务注册发现、负载均衡、可观测性与工程最佳实践示例',
+      en: 'Official runnable examples for HTTP Server, gRPC, ORM, Redis, config centers, registries, load balancers, observability, and best practices',
+    },
+    sortPos: 2,
+  },
+  {
+    dirRel: 'course',
+    slug: '/course',
+    titles: {'zh-Hans': '社区教程', en: 'Community Tutorials'},
+    shortLabels: {'zh-Hans': '社区教程', en: 'Tutorials'},
+    descriptions: {
+      'zh-Hans': '整合 GoFrame 视频入门教程、星辰英语本与比邻英语本微服务实战教程',
+      en: 'Curated GoFrame video tutorials, StarBook starter project, and ProximaBook microservices tutorial',
+    },
+    sortPos: 3,
+  },
+  {
+    dirRel: 'release',
+    slug: '/release',
+    titles: {'zh-Hans': '版本发布记录', en: 'Release Notes'},
+    shortLabels: {'zh-Hans': '版本发布记录', en: 'Release Notes'},
+    descriptions: {
+      'zh-Hans': '涵盖 GoFrame 各主/次版本发布说明、兼容性保证、升级指南与 Go 语言版本记录',
+      en: 'GoFrame version release notes, compatibility guarantees, upgrade guides, and Go release records',
+    },
+    sortPos: 4,
+  },
+  {
+    dirRel: 'release/v2.10.x',
+    slug: '/release/v2.10.x',
+    titles: {'zh-Hans': 'v2.10.x 发布记录', en: 'v2.10.x Release Notes'},
+    shortLabels: {'zh-Hans': 'v2.10.x', en: 'v2.10.x'},
+    descriptions: {
+      'zh-Hans': 'GoFrame v2.10.x 系列版本更新日志与新特性说明',
+      en: 'Release notes and changelogs for the GoFrame v2.10.x series',
+    },
+    sortPos: -2.5,
+  },
+  {
+    dirRel: 'community',
+    slug: '/community',
+    titles: {'zh-Hans': '社区交流', en: 'Community'},
+    shortLabels: {'zh-Hans': '社区交流', en: 'Community'},
+    descriptions: {
+      'zh-Hans': '涵盖 GoFrame 社区交流群、社区实践投稿文章与开源赞助支持方式',
+      en: 'GoFrame community channels, contributed engineering articles, and ways to support the project',
+    },
+    sortPos: 5,
+  },
+];
+
+function cleanColumnLabel(raw) {
+  return String(raw || '')
+    .replace(/[(（]\s*🔥[^)）]*🔥\s*[)）]/g, '')
+    .replace(/[🔥🌟]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 function toPosix(filePath) {
   return filePath.split(path.sep).join('/').normalize('NFC');
@@ -561,13 +522,6 @@ function yamlScalar(value) {
     .replace(/\r?\n/g, ' ')
     .trim();
   return JSON.stringify(str);
-}
-
-function formatBytes(bytes) {
-  if (bytes >= 1024 * 1024) {
-    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-  }
-  return `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
 
 function formatDateRfc3339(day) {
@@ -1016,6 +970,38 @@ function expandDocCardList(doc, allDocs, localeCfg) {
   return lines.join('\n').trim();
 }
 
+function stripNowrapWrappersInLine(line) {
+  let cur = line;
+  let prev;
+  // Inline code spans match first and are kept verbatim so docs mentioning
+  // `<NW>` or `<span style={{whiteSpace: 'nowrap'}}>` inside backticks stay intact.
+  const tokenRe =
+    /(`+)(?!`)[^\n]*?\1|<NW(\s+[^>]*)?>((?:(?!<\/?NW\b)[\s\S])*?)<\/NW>|<span\s+(?:style=\{\{\s*whiteSpace:\s*['"]nowrap['"]\s*\}\}|className=["'][^"']*\bmd-nowrap\b[^"']*["'])\s*>((?:(?!<\/?span\b)[\s\S])*?)<\/span>/g;
+  const singleStrongRe = /^\s*<strong>((?:(?!<\/?strong\b)[\s\S])*)<\/strong>\s*$/i;
+
+  do {
+    prev = cur;
+    cur = cur.replace(
+      tokenRe,
+      (match, codeTicks, nwAttrs, nwInner, spanInner) => {
+        if (codeTicks) {
+          return match;
+        }
+        if (nwInner !== undefined) {
+          const isBold = /\b(?:b|bold)(?:\s*=\s*\{\s*true\s*\})?(?=[\s/>]|$)/.test(
+            nwAttrs || '',
+          );
+          return isBold ? `**${nwInner}**` : nwInner;
+        }
+        const strongMatch = singleStrongRe.exec(spanInner);
+        return strongMatch ? `**${strongMatch[1]}**` : spanInner;
+      },
+    );
+  } while (cur !== prev);
+
+  return cur;
+}
+
 function cleanMarkdownBody({
   doc,
   rawBody,
@@ -1209,8 +1195,12 @@ function cleanMarkdownBody({
       continue;
     }
 
+    // Unwrap MDX nowrap tags (`<NW>`, `<NW b>`, `<span style={{whiteSpace: 'nowrap'}}>`)
+    // outside inline code spans so standalone Markdown stays clean for LLMs.
+    let transformed = stripNowrapWrappersInLine(line);
+
     // Convert standalone/inline HTML <img ...> tags to standard Markdown images
-    let transformed = line.replace(/<img\b[^>]*\/?>/gi, (imgTag) => {
+    transformed = transformed.replace(/<img\b[^>]*\/?>/gi, (imgTag) => {
       const src = extractAttr(imgTag, 'src');
       if (!src) {
         return '';
@@ -1282,49 +1272,6 @@ function buildStandaloneMarkdown(doc, cleanBody) {
   return bodyParts.join('\n');
 }
 
-function buildBundleText(bundle, docs, localeCfg, versionLabel) {
-  const title = bundle.titles[localeCfg.id];
-  const description = bundle.descriptions[localeCfg.id];
-  const header = [
-    `# ${localeCfg.siteTitle} — ${title}`,
-    '',
-    `> ${description}`,
-    `> ${localeCfg.copy.bundleSiteLabel}: ${localeCfg.origin}`,
-    `> ${localeCfg.copy.bundleIndexLabel}: ${localeCfg.origin}/llms.txt`,
-    `> ${localeCfg.copy.bundleVersionLabel}: ${versionLabel}`,
-    `> ${localeCfg.copy.bundleCountLabel}: ${docs.length}`,
-    '',
-  ];
-
-  const sections = docs.map((doc) => {
-    const meta = [
-      '================================================================================',
-      `TITLE: ${doc.title}`,
-      `URL: ${doc.url}`,
-      `MARKDOWN: ${doc.markdownUrl}`,
-      `CATEGORY: ${doc.categoryPath.join(' / ')}`,
-    ];
-    if (doc.publishedAt) {
-      meta.push(`PUBLISHED: ${doc.publishedAt}`);
-    }
-    if (doc.updatedAt) {
-      meta.push(`UPDATED: ${doc.updatedAt}`);
-    }
-    if (doc.keywords.length > 0) {
-      meta.push(`KEYWORDS: ${doc.keywords.join(', ')}`);
-    }
-    meta.push(
-      '================================================================================',
-      '',
-      doc.cleanBody,
-      '',
-    );
-    return meta.join('\n');
-  });
-
-  return `${header.join('\n')}\n${sections.join('\n')}`;
-}
-
 function matchesSection(doc, section) {
   if ((section.files || []).includes(doc.relDocPath)) {
     return true;
@@ -1337,9 +1284,535 @@ function matchesSection(doc, section) {
   return false;
 }
 
-function buildLlmsTxt({allDocs, docsBySlug, bundleSummaries, localeCfg}) {
+function compareColumnsOrder(a, b, localeId) {
+  const aPos = Number.isFinite(a.sortPos)
+    ? a.sortPos
+    : Number.POSITIVE_INFINITY;
+  const bPos = Number.isFinite(b.sortPos)
+    ? b.sortPos
+    : Number.POSITIVE_INFINITY;
+  if (aPos !== bPos) {
+    return aPos - bPos;
+  }
+  const aParts = a.dirRel.split('/');
+  const bParts = b.dirRel.split('/');
+  const len = Math.min(aParts.length, bParts.length);
+  for (let i = 0; i < len; i += 1) {
+    if (aParts[i] === bParts[i]) {
+      continue;
+    }
+    return compareSegments(aParts[i], bParts[i], localeId);
+  }
+  return aParts.length - bParts.length;
+}
+
+function isColumnLandingCandidate(doc) {
+  if (!doc || !doc.relDocPath) {
+    return false;
+  }
+  const dirRel = path.posix.dirname(doc.relDocPath);
+  if (!dirRel || dirRel === '.') {
+    return false;
+  }
+  if (doc.isCategoryIndex) {
+    return true;
+  }
+  if (/<DocCardList\b/.test(doc.rawBody || '')) {
+    return true;
+  }
+  const dirBase = path.posix.basename(dirRel);
+  const fileStem = path.posix.basename(
+    doc.relDocPath,
+    path.posix.extname(doc.relDocPath),
+  );
+  if (fileStem === dirBase || fileStem === 'index' || fileStem === 'README') {
+    return true;
+  }
+  if (dirRel === 'course' && doc.slug === '/course') {
+    return true;
+  }
+  return false;
+}
+
+function collectColumnGeoEntries(docsList, localeCfg) {
+  const byDir = new Map();
+  const bySlug = new Map();
+
+  // 1. Auto-discover all directories that own a landing doc AND have child docs
+  for (const doc of docsList) {
+    if (!isColumnLandingCandidate(doc)) {
+      continue;
+    }
+    const dirRel = path.posix.dirname(doc.relDocPath);
+    if (!dirRel || dirRel === '.' || byDir.has(dirRel)) {
+      continue;
+    }
+    const prefix = `${dirRel}/`;
+    const hasChildArticles = docsList.some(
+      (other) =>
+        other.relDocPath !== doc.relDocPath &&
+        other.relDocPath.startsWith(prefix) &&
+        !other.isCategoryIndex,
+    );
+    if (!hasChildArticles) {
+      continue;
+    }
+    const slug = normalizePermalink(doc.slug);
+    if (bySlug.has(slug)) {
+      continue;
+    }
+    const cleanTitle = cleanColumnLabel(doc.title) || doc.title;
+    const llmsPath = `${localeCfg.prefix}${slug}.llms.txt`;
+    const col = {
+      id: slug,
+      slug,
+      dirRel,
+      title: cleanTitle,
+      rawTitle: doc.title,
+      shortLabel: cleanTitle,
+      description: doc.description || '',
+      llmsPath,
+      llmsUrl: `${SITE_URL}${llmsPath}`,
+      landingPermalink: doc.permalink,
+      landingUrl: doc.url,
+      landingDoc: doc,
+      hasOwnPage: true,
+      isPureCategoryIndex: doc.isCategoryIndex,
+      sortPos: Number.isFinite(doc.sidebarPosition)
+        ? doc.sidebarPosition
+        : Number.POSITIVE_INFINITY,
+    };
+    byDir.set(dirRel, col);
+    bySlug.set(slug, col);
+  }
+
+  // 2. Merge explicit top-level / grouped directories without a landing page
+  for (const def of EXTRA_COLUMN_LLMS_DEFS) {
+    const dirRel = toPosix(def.dirRel);
+    if (byDir.has(dirRel)) {
+      continue;
+    }
+    const slug = normalizePermalink(def.slug);
+    if (bySlug.has(slug)) {
+      continue;
+    }
+    const prefix = `${dirRel}/`;
+    const hasChildArticles = docsList.some(
+      (d) => d.relDocPath.startsWith(prefix) && !d.isCategoryIndex,
+    );
+    if (!hasChildArticles) {
+      continue;
+    }
+    const title = def.titles[localeCfg.id] || def.titles['zh-Hans'];
+    const shortLabel =
+      def.shortLabels?.[localeCfg.id] || title;
+    const description =
+      def.descriptions?.[localeCfg.id] || def.descriptions?.['zh-Hans'] || '';
+    const llmsPath = `${localeCfg.prefix}${slug}.llms.txt`;
+    const col = {
+      id: slug,
+      slug,
+      dirRel,
+      title,
+      rawTitle: title,
+      shortLabel,
+      description,
+      llmsPath,
+      llmsUrl: `${SITE_URL}${llmsPath}`,
+      landingPermalink: null,
+      landingUrl: null,
+      landingDoc: null,
+      hasOwnPage: false,
+      isPureCategoryIndex: false,
+      sortPos: Number.isFinite(def.sortPos)
+        ? def.sortPos
+        : Number.POSITIVE_INFINITY,
+    };
+    byDir.set(dirRel, col);
+    bySlug.set(slug, col);
+  }
+
+  const columns = [...byDir.values()].sort((a, b) =>
+    compareColumnsOrder(a, b, localeCfg.id),
+  );
+  const colById = new Map(columns.map((c) => [c.id, c]));
+
+  // 3. Link parent/child hierarchy & attach substantive descendant articles
+  for (const col of columns) {
+    col.childIds = [];
+    let cur = path.posix.dirname(col.dirRel);
+    let parentId = null;
+    while (cur && cur !== '.') {
+      const parentCol = byDir.get(cur);
+      if (parentCol) {
+        parentId = parentCol.id;
+        break;
+      }
+      const next = path.posix.dirname(cur);
+      if (next === cur) {
+        break;
+      }
+      cur = next;
+    }
+    col.parentId = parentId;
+
+    const prefix = `${col.dirRel}/`;
+    col.articles = docsList.filter(
+      (d) =>
+        d.relDocPath.startsWith(prefix) &&
+        !d.isCategoryIndex &&
+        d.permalink !== col.landingPermalink,
+    );
+    col.docCount = col.articles.length;
+
+    let latestUpdated = null;
+    for (const art of col.articles) {
+      const d = art.updatedAt || art.publishedAt;
+      if (d && (!latestUpdated || d > latestUpdated)) {
+        latestUpdated = d;
+      }
+    }
+    if (!latestUpdated && col.landingDoc) {
+      latestUpdated =
+        col.landingDoc.updatedAt || col.landingDoc.publishedAt || null;
+    }
+    col.latestUpdated = latestUpdated;
+    col.firstDocPermalink =
+      col.articles[0]?.permalink || col.landingPermalink || null;
+  }
+
+  for (const col of columns) {
+    if (col.parentId && colById.has(col.parentId)) {
+      colById.get(col.parentId).childIds.push(col.id);
+    }
+  }
+  for (const col of columns) {
+    col.childIds.sort((aId, bId) =>
+      compareColumnsOrder(colById.get(aId), colById.get(bId), localeCfg.id),
+    );
+  }
+
+  // Build localized categoryPath from ancestor column titles
+  for (const col of columns) {
+    const chain = [];
+    let cursor = col;
+    const visited = new Set();
+    while (cursor && !visited.has(cursor.id)) {
+      visited.add(cursor.id);
+      chain.unshift(cursor.shortLabel);
+      cursor = cursor.parentId ? colById.get(cursor.parentId) : null;
+    }
+    col.categoryPath = chain;
+  }
+
+  return {columns, colById, colByDir: byDir};
+}
+
+function buildColumnGeoGlobalData(columnGeoState) {
+  const {columns, colByDir} = columnGeoState;
+  const columnsById = {};
+  const dirToColumnId = {};
+  const permalinkToColumnId = {};
+  const cardByParentAndLabel = {};
+
+  for (const col of columns) {
+    columnsById[col.id] = {
+      id: col.id,
+      slug: col.slug,
+      title: col.title,
+      shortLabel: col.shortLabel,
+      description: col.description || '',
+      llmsPath: col.llmsPath,
+      landingPermalink: col.landingPermalink,
+      parentId: col.parentId,
+      childIds: col.childIds,
+      docCount: col.docCount,
+      hasOwnPage: col.hasOwnPage,
+      dirRel: col.dirRel,
+    };
+    dirToColumnId[col.dirRel] = col.id;
+    if (col.landingPermalink) {
+      permalinkToColumnId[col.landingPermalink] = col.id;
+    }
+    const immediateParentDir = path.posix.dirname(col.dirRel);
+    const parentCol =
+      immediateParentDir && immediateParentDir !== '.'
+        ? colByDir.get(immediateParentDir)
+        : null;
+    if (parentCol) {
+      const dirLabel = path.posix.basename(col.dirRel);
+      const labels = new Set([dirLabel, col.shortLabel, col.title, col.rawTitle]);
+      for (const lbl of labels) {
+        if (lbl) {
+          cardByParentAndLabel[`${parentCol.id}::${lbl}`] = col.id;
+        }
+      }
+    }
+  }
+
+  return {
+    columnsById,
+    dirToColumnId,
+    permalinkToColumnId,
+    cardByParentAndLabel,
+  };
+}
+
+function resolveDocNearestColumnId(doc, colByDir) {
+  if (!doc || !doc.relDocPath) {
+    return null;
+  }
+  let cur = path.posix.dirname(doc.relDocPath);
+  while (cur && cur !== '.') {
+    const col = colByDir.get(cur);
+    if (col) {
+      return col.id;
+    }
+    const next = path.posix.dirname(cur);
+    if (next === cur) {
+      break;
+    }
+    cur = next;
+  }
+  return null;
+}
+
+function resolveRelativeSubdirLabel(colDirRel, relSubDir, colByDir, localeId) {
+  const parts = relSubDir.split('/').filter(Boolean);
+  const labels = [];
+  let accum = colDirRel;
+  for (const seg of parts) {
+    accum = `${accum}/${seg}`;
+    const matchedCol = colByDir.get(accum);
+    if (matchedCol) {
+      labels.push(matchedCol.shortLabel);
+    } else if (localeId === 'en') {
+      labels.push(SUBDIR_EN_LABELS[seg] || seg);
+    } else {
+      labels.push(seg);
+    }
+  }
+  return labels.join(' / ');
+}
+
+function buildColumnLlmsTxt(
+  col,
+  {colById, colByDir, getDocStats, localeCfg, versionLabel},
+) {
+  const isEn = localeCfg.id === 'en';
+  const sep = isEn ? ': ' : '：';
+  const stats = col.articles.map((doc) => ({doc, ...getDocStats(doc)}));
+  const totalTokens = stats.reduce((sum, s) => sum + s.estimatedTokens, 0);
+  const parentCol = col.parentId ? colById.get(col.parentId) : null;
+  const childCols = col.childIds.map((id) => colById.get(id)).filter(Boolean);
+
+  const lines = [`# ${localeCfg.siteTitle} — ${col.title}`, ''];
+  if (col.description) {
+    lines.push(`> ${oneLine(col.description, 260)}`, '');
+  }
+
+  lines.push(
+    isEn ? '## Section Metadata' : '## 栏目元信息 (Column Metadata)',
+    '',
+  );
+  lines.push(
+    `${isEn ? '- Section Path: ' : '- 栏目路径：'}${col.categoryPath.join(' / ')}`,
+  );
+  if (col.landingUrl) {
+    lines.push(
+      `${isEn ? '- Section Page: ' : '- 栏目主页：'}${col.landingUrl}`,
+    );
+    if (!col.isPureCategoryIndex && col.landingDoc) {
+      lines.push(
+        `${isEn ? '- Section Overview (Markdown): ' : '- 栏目导读 (Markdown)：'}${col.landingDoc.markdownUrl}`,
+      );
+    }
+  }
+  lines.push(
+    `${isEn ? '- Docs Version: ' : '- 文档版本：'}${versionLabel}`,
+  );
+  const updatedSuffix = col.latestUpdated
+    ? isEn
+      ? `, last updated: ${col.latestUpdated}`
+      : `，最近更新：${col.latestUpdated}`
+    : '';
+  lines.push(
+    isEn
+      ? `- Documents: ${col.docCount} docs (~${totalTokens.toLocaleString('en-US')} tokens${updatedSuffix})`
+      : `- 收录文档：${col.docCount} 篇（总计约 ${totalTokens.toLocaleString('en-US')} tokens${updatedSuffix}）`,
+  );
+  if (parentCol) {
+    lines.push(
+      isEn
+        ? `- Parent Section Index: [${escapeLinkText(parentCol.title)}](${parentCol.llmsUrl})`
+        : `- 上级栏目索引：[${escapeLinkText(parentCol.title)}](${parentCol.llmsUrl})`,
+    );
+  }
+  lines.push(
+    `${isEn ? '- Site Index: ' : '- 全站总索引：'}${localeCfg.origin}/llms.txt`,
+  );
+  lines.push(
+    isEn
+      ? '- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.'
+      : '- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。',
+  );
+  lines.push('');
+
+  if (childCols.length > 0) {
+    lines.push(
+      isEn ? '## Sub-Section Indexes' : '## 子栏目索引 (Sub-Column Indexes)',
+      '',
+    );
+    for (const child of childCols) {
+      const childTokens = child.articles.reduce(
+        (sum, d) => sum + getDocStats(d).estimatedTokens,
+        0,
+      );
+      const desc = child.description
+        ? `${sep}${oneLine(child.description, 140)}`
+        : '';
+      lines.push(
+        isEn
+          ? `- [${escapeLinkText(child.title)}](${child.llmsUrl}) (${child.docCount} docs, ~${childTokens.toLocaleString('en-US')} tokens)${desc}`
+          : `- [${escapeLinkText(child.title)}](${child.llmsUrl})（${child.docCount} 篇，约 ${childTokens.toLocaleString('en-US')} tokens）${desc}`,
+      );
+    }
+    lines.push('');
+  }
+
+  lines.push(isEn ? '## Documents' : '## 收录文档 (Documents)', '');
+
+  // Group articles by relative subdirectory path inside this column
+  const colPrefix = `${col.dirRel}/`;
+  const groups = new Map();
+  for (const entry of stats) {
+    const relInside = entry.doc.relDocPath.slice(colPrefix.length);
+    const subDir = path.posix.dirname(relInside);
+    const groupKey = subDir === '.' ? '' : subDir;
+    if (!groups.has(groupKey)) {
+      groups.set(groupKey, []);
+    }
+    groups.get(groupKey).push(entry);
+  }
+
+  const groupSortPos = (key) => {
+    if (key === '') {
+      return -Infinity;
+    }
+    const subCol = colByDir.get(`${col.dirRel}/${key}`);
+    if (subCol && Number.isFinite(subCol.sortPos)) {
+      return subCol.sortPos;
+    }
+    const items = groups.get(key) || [];
+    let minPos = Number.POSITIVE_INFINITY;
+    for (const it of items) {
+      if (Number.isFinite(it.doc.sidebarPosition) && it.doc.sidebarPosition < minPos) {
+        minPos = it.doc.sidebarPosition;
+      }
+    }
+    return minPos;
+  };
+
+  const orderedKeys = [...groups.keys()].sort((a, b) => {
+    if (a === '') {
+      return -1;
+    }
+    if (b === '') {
+      return 1;
+    }
+    const aPos = groupSortPos(a);
+    const bPos = groupSortPos(b);
+    if (aPos !== bPos) {
+      return aPos - bPos;
+    }
+    const aParts = a.split('/');
+    const bParts = b.split('/');
+    const len = Math.min(aParts.length, bParts.length);
+    for (let i = 0; i < len; i += 1) {
+      if (aParts[i] === bParts[i]) {
+        continue;
+      }
+      return compareSegments(aParts[i], bParts[i], localeCfg.id);
+    }
+    return aParts.length - bParts.length;
+  });
+
+  const hasNamedGroups = orderedKeys.some((k) => k !== '');
+  for (const key of orderedKeys) {
+    if (hasNamedGroups) {
+      const headingLabel =
+        key === ''
+          ? isEn
+            ? 'Direct Documents'
+            : '本栏目直属文档'
+          : resolveRelativeSubdirLabel(col.dirRel, key, colByDir, localeCfg.id);
+      lines.push(`### ${headingLabel}`, '');
+    }
+
+    for (const {doc, headings, estimatedTokens} of groups.get(key)) {
+      const metaBits = [];
+      const day = doc.updatedAt || doc.publishedAt;
+      if (day) {
+        metaBits.push(isEn ? `updated: ${day}` : `更新：${day}`);
+      }
+      metaBits.push(
+        isEn
+          ? `~${estimatedTokens.toLocaleString('en-US')} tokens`
+          : `约 ${estimatedTokens.toLocaleString('en-US')} tokens`,
+      );
+      lines.push(
+        isEn
+          ? `- [${escapeLinkText(doc.title)}](${doc.markdownUrl}) (${metaBits.join(', ')})`
+          : `- [${escapeLinkText(doc.title)}](${doc.markdownUrl})（${metaBits.join('，')}）`,
+      );
+      if (doc.description) {
+        lines.push(
+          `  - ${isEn ? 'Summary: ' : '摘要：'}${oneLine(doc.description, 180)}`,
+        );
+      }
+      const h2List = headings
+        .filter((h) => h.level === 2)
+        .map((h) => h.text)
+        .filter(Boolean);
+      const outlineSource =
+        h2List.length > 0
+          ? h2List
+          : headings.map((h) => h.text).filter(Boolean);
+      if (outlineSource.length > 0) {
+        const capped = outlineSource.slice(0, 6);
+        const more =
+          outlineSource.length > 6 ? (isEn ? ' ...' : ' 等') : '';
+        lines.push(
+          `  - ${isEn ? 'Sections: ' : '核心章节：'}${capped.join(' | ')}${more}`,
+        );
+      }
+      if (doc.keywords && doc.keywords.length > 0) {
+        lines.push(
+          `  - ${isEn ? 'Keywords: ' : '关键词：'}${doc.keywords.slice(0, 8).join(', ')}`,
+        );
+      }
+    }
+    lines.push('');
+  }
+
+  return `${lines.join('\n').trim()}\n`;
+}
+
+function buildLlmsTxt({
+  allDocs,
+  docsBySlug,
+  columnGeoState,
+  columnIndexSummaries,
+  localeCfg,
+}) {
   const c = localeCfg.copy;
-  const sep = localeCfg.id === 'en' ? ': ' : '：';
+  const isEn = localeCfg.id === 'en';
+  const sep = isEn ? ': ' : '：';
+  const colByDir = columnGeoState?.colByDir || new Map();
+  const colSummaryById = new Map(
+    (columnIndexSummaries || []).map((item) => [item.id, item]),
+  );
+
   const lines = [
     `# ${localeCfg.siteTitle} (goframe.org)`,
     '',
@@ -1352,19 +1825,75 @@ function buildLlmsTxt({allDocs, docsBySlug, bundleSummaries, localeCfg}) {
     `- [${localeCfg.altLocale.label}](${localeCfg.altLocale.llmsTxt})`,
     `- [${c.skillsLabel}](${SKILLS_REPO}): ${c.skillsDesc}`,
     `- ${c.mdConvention}`,
-    '',
-    `## ${c.bundlesHeading}`,
-    '',
-    `> ${c.bundlesIntro}`,
-    '',
   ];
-
-  for (const b of bundleSummaries) {
-    lines.push(
-      `- [${b.title}](${b.url}): ${b.description} (${c.docsCount(b.docCount)}, ${formatBytes(b.bytes)})`,
-    );
+  if (columnIndexSummaries && columnIndexSummaries.length > 0) {
+    lines.push(`- ${c.columnConvention(columnIndexSummaries.length)}`);
   }
   lines.push('');
+
+  // Lightweight per-column indexes (top-level sections + core sub-columns in tree order)
+  if (columnGeoState && columnIndexSummaries && columnIndexSummaries.length > 0) {
+    const rootOrder = [
+      '/quick-start',
+      '/docs',
+      '/ai/vibe-coding',
+      '/examples',
+      '/course',
+      '/release',
+      '/community',
+    ];
+    const rootRank = (id) => {
+      const idx = rootOrder.indexOf(id);
+      return idx === -1 ? rootOrder.length : idx;
+    };
+    const rootColumns = columnGeoState.columns
+      .filter((col) => col.parentId === null)
+      .sort((a, b) => {
+        const diff = rootRank(a.id) - rootRank(b.id);
+        return diff !== 0 ? diff : compareColumnsOrder(a, b, localeCfg.id);
+      });
+    const formatColumnEntry = (col, indent = '') => {
+      const sum = colSummaryById.get(col.id);
+      const tokensStr = sum
+        ? isEn
+          ? `~${sum.estimatedTokens.toLocaleString('en-US')} tokens`
+          : `约 ${sum.estimatedTokens.toLocaleString('en-US')} tokens`
+        : '';
+      const metaStr = tokensStr
+        ? isEn
+          ? ` (${c.docsCount(col.docCount)}, ${tokensStr})`
+          : `（${c.docsCount(col.docCount)}，${tokensStr}）`
+        : isEn
+          ? ` (${c.docsCount(col.docCount)})`
+          : `（${c.docsCount(col.docCount)}）`;
+      const desc = col.description
+        ? `${sep}${oneLine(col.description, 100)}`
+        : '';
+      return `${indent}- [${escapeLinkText(col.title)}](${col.llmsUrl})${metaStr}${desc}`;
+    };
+
+    if (rootColumns.length > 0) {
+      lines.push(
+        `## ${c.columnIndexesHeading}`,
+        '',
+        `> ${c.columnIndexesIntro(columnIndexSummaries.length)}`,
+        '',
+      );
+      const expandChildrenFor = new Set(['/quick-start', '/docs', '/examples']);
+      for (const rootCol of rootColumns) {
+        lines.push(formatColumnEntry(rootCol));
+        if (expandChildrenFor.has(rootCol.id)) {
+          for (const childId of rootCol.childIds) {
+            const childCol = columnGeoState.colById.get(childId);
+            if (childCol) {
+              lines.push(formatColumnEntry(childCol, '  '));
+            }
+          }
+        }
+      }
+      lines.push('');
+    }
+  }
 
   const formatDocLine = (doc) => {
     const desc = doc.description ? `${sep}${oneLine(doc.description, 110)}` : '';
@@ -1392,6 +1921,22 @@ function buildLlmsTxt({allDocs, docsBySlug, bundleSummaries, localeCfg}) {
       continue;
     }
     lines.push(`## ${section.titles[localeCfg.id]}`, '');
+    let sectionCol = null;
+    for (const dir of section.dirs || []) {
+      if (colByDir.has(dir)) {
+        sectionCol = colByDir.get(dir);
+        break;
+      }
+    }
+    if (!sectionCol && section.id === 'ai') {
+      sectionCol = colByDir.get('ai/vibe-coding') || null;
+    }
+    if (sectionCol) {
+      lines.push(
+        c.sectionColumnPointer(escapeLinkText(sectionCol.title), sectionCol.llmsUrl),
+        '',
+      );
+    }
     if (section.groupBySubdir) {
       const rootDir = section.dirs[0];
       const prefix = `${rootDir}/`;
@@ -1403,20 +1948,29 @@ function buildLlmsTxt({allDocs, docsBySlug, bundleSummaries, localeCfg}) {
           : doc.relDocPath;
         const slashIdx = rest.indexOf('/');
         const rawSub = slashIdx === -1 ? '' : rest.slice(0, slashIdx);
+        const subDirFull = rawSub ? `${rootDir}/${rawSub}` : '';
+        const subCol = subDirFull ? colByDir.get(subDirFull) : null;
         const subLabel = rawSub
-          ? localeCfg.id === 'en'
-            ? SUBDIR_EN_LABELS[rawSub] || rawSub
-            : rawSub
+          ? subCol?.shortLabel ||
+            (localeCfg.id === 'en'
+              ? SUBDIR_EN_LABELS[rawSub] || rawSub
+              : rawSub)
           : localeCfg.id === 'en'
             ? 'Overview'
             : '概览';
         if (!groups.has(subLabel)) {
-          groups.set(subLabel, []);
+          groups.set(subLabel, {items: [], subCol});
         }
-        groups.get(subLabel).push(doc);
+        groups.get(subLabel).items.push(doc);
       }
-      for (const [subName, items] of groups.entries()) {
+      for (const [subName, {items, subCol}] of groups.entries()) {
         lines.push(`### ${subName}`, '');
+        if (subCol) {
+          lines.push(
+            c.sectionColumnPointer(escapeLinkText(subCol.title), subCol.llmsUrl),
+            '',
+          );
+        }
         for (const doc of items) {
           lines.push(formatDocLine(doc));
         }
@@ -1456,6 +2010,13 @@ function buildLlmsTxt({allDocs, docsBySlug, bundleSummaries, localeCfg}) {
   lines.push(`## ${c.optionalHeading}`, '');
   if (tutorialDocs.length > 0) {
     lines.push(`### ${c.tutorialsHeading}`, '');
+    const courseCol = colByDir.get('course');
+    if (courseCol) {
+      lines.push(
+        c.sectionColumnPointer(escapeLinkText(courseCol.title), courseCol.llmsUrl),
+        '',
+      );
+    }
     for (const doc of tutorialDocs) {
       lines.push(formatDocLine(doc));
     }
@@ -1463,6 +2024,16 @@ function buildLlmsTxt({allDocs, docsBySlug, bundleSummaries, localeCfg}) {
   }
   if (communityDocs.length > 0) {
     lines.push(`### ${c.communityHeading}`, '');
+    const communityCol = colByDir.get('community');
+    if (communityCol) {
+      lines.push(
+        c.sectionColumnPointer(
+          escapeLinkText(communityCol.title),
+          communityCol.llmsUrl,
+        ),
+        '',
+      );
+    }
     for (const doc of communityDocs) {
       lines.push(formatDocLine(doc));
     }
@@ -1470,6 +2041,13 @@ function buildLlmsTxt({allDocs, docsBySlug, bundleSummaries, localeCfg}) {
   }
   if (releaseDocs.length > 0) {
     lines.push(`### ${c.releaseHeading}`, '');
+    const releaseCol = colByDir.get('release');
+    if (releaseCol) {
+      lines.push(
+        c.sectionColumnPointer(escapeLinkText(releaseCol.title), releaseCol.llmsUrl),
+        '',
+      );
+    }
     for (const doc of releaseDocs) {
       lines.push(formatDocLine(doc));
     }
@@ -1667,6 +2245,7 @@ function aiReadyPlugin(context) {
   const currentLocale = context.i18n?.currentLocale || 'zh-Hans';
   const localeCfg = LOCALE_CONFIG[currentLocale] || LOCALE_CONFIG['zh-Hans'];
   let collectedDocs = [];
+  let columnGeoState = null;
   let versionLabel = 'current';
 
   function renderDevDocumentMarkdown(doc) {
@@ -1769,6 +2348,38 @@ function aiReadyPlugin(context) {
                   }
                 }
 
+                // 1.5 Live per-column GEO lightweight index `GET /<slug>.llms.txt`
+                if (decodedPath.endsWith('.llms.txt') && columnGeoState) {
+                  const withoutSuffix =
+                    decodedPath.slice(0, -'.llms.txt'.length) || '/';
+                  const targetSlug = stripLocalePrefix(
+                    withoutSuffix,
+                    localeCfg.prefix,
+                  );
+                  const matchedCol = columnGeoState.colById.get(targetSlug);
+                  if (matchedCol) {
+                    try {
+                      const body = buildColumnLlmsTxt(matchedCol, {
+                        colById: columnGeoState.colById,
+                        colByDir: columnGeoState.colByDir,
+                        getDocStats: (doc) => ({
+                          headings: extractMarkdownHeadingsFallback(doc.rawBody),
+                          estimatedTokens: estimateTokens(doc.rawBody),
+                        }),
+                        localeCfg,
+                        versionLabel,
+                      });
+                      sendText('text/plain', body);
+                      return;
+                    } catch (err) {
+                      console.error(
+                        `[ai-ready] Dev column llms render failed for ${decodedPath}:`,
+                        err,
+                      );
+                    }
+                  }
+                }
+
                 // 2. Serve built static AI index files from build/ if available
                 const buildBacked = {
                   [`${localeCfg.prefix}/llms.txt`]: 'text/plain',
@@ -1787,21 +2398,6 @@ function aiReadyPlugin(context) {
                       buildBacked[decodedPath],
                       fs.readFileSync(diskPath, 'utf8'),
                     );
-                    return;
-                  }
-                }
-                const bundleRe = new RegExp(
-                  `^${localeCfg.prefix.replace('/', '\\/')}\\/llms\\/[a-z0-9-]+\\.txt$`,
-                  'i',
-                );
-                if (bundleRe.test(decodedPath)) {
-                  const diskPath = path.join(
-                    siteDir,
-                    'build',
-                    decodedPath.replace(/^\/+/, ''),
-                  );
-                  if (fs.existsSync(diskPath)) {
-                    sendText('text/plain', fs.readFileSync(diskPath, 'utf8'));
                     return;
                   }
                 }
@@ -1906,7 +2502,6 @@ function aiReadyPlugin(context) {
           hasMermaid: detectMermaid(rawBody),
           rawBody,
         };
-        rec.topicBundle = TOPIC_BUNDLES.find((b) => b.match(rec)).id;
         records.push(rec);
       }
 
@@ -1938,6 +2533,9 @@ function aiReadyPlugin(context) {
           updatedAt: d.updatedAt,
         }));
 
+      columnGeoState = collectColumnGeoEntries(collectedDocs, localeCfg);
+      const columnGeo = buildColumnGeoGlobalData(columnGeoState);
+
       actions.setGlobalData({
         locale: localeCfg.id,
         version: versionLabel,
@@ -1945,6 +2543,7 @@ function aiReadyPlugin(context) {
         totalArticles: articlesOnly.length,
         sectionCounts,
         recentArticles,
+        columnGeo,
       });
     },
 
@@ -2005,35 +2604,50 @@ function aiReadyPlugin(context) {
         ensureWriteFile(slugToMdPath(outDir, doc.slug), standaloneMd);
       }
 
-      // 2. Emit 9 topic bundles `llms/<bundleId>.txt`
-      const bundleSummaries = [];
-      for (const bundle of TOPIC_BUNDLES) {
-        const bundleDocs = collectedDocs.filter(
-          (doc) => doc.topicBundle === bundle.id && !doc.isCategoryIndex,
-        );
-        const content = buildBundleText(
-          bundle,
-          bundleDocs,
+      // 2. Emit per-column lightweight GEO indexes `<slug>.llms.txt`
+      if (!columnGeoState) {
+        columnGeoState = collectColumnGeoEntries(collectedDocs, localeCfg);
+      }
+      const columnIndexSummaries = [];
+      for (const col of columnGeoState.columns) {
+        const content = buildColumnLlmsTxt(col, {
+          colById: columnGeoState.colById,
+          colByDir: columnGeoState.colByDir,
+          getDocStats: (doc) => ({
+            headings: doc.headings || [],
+            estimatedTokens:
+              doc.estimatedTokens || estimateTokens(doc.cleanBody || doc.rawBody),
+          }),
           localeCfg,
           versionLabel,
+        });
+        const relOut = `${col.slug.replace(/^\/+/, '')}.llms.txt`;
+        ensureWriteFile(path.join(outDir, relOut), content);
+        const totalTokens = col.articles.reduce(
+          (sum, d) => sum + (d.estimatedTokens || 0),
+          0,
         );
-        const filePath = path.join(outDir, 'llms', `${bundle.id}.txt`);
-        ensureWriteFile(filePath, content);
-        bundleSummaries.push({
-          id: bundle.id,
-          title: bundle.titles[localeCfg.id],
-          description: bundle.descriptions[localeCfg.id],
-          url: `${localeCfg.origin}/llms/${bundle.id}.txt`,
-          docCount: bundleDocs.length,
+        columnIndexSummaries.push({
+          id: col.id,
+          title: col.title,
+          shortLabel: col.shortLabel,
+          description: col.description,
+          url: col.llmsUrl,
+          landingUrl: col.landingUrl,
+          parentId: col.parentId,
+          childIds: col.childIds,
+          docCount: col.docCount,
+          estimatedTokens: totalTokens,
           bytes: Buffer.byteLength(content, 'utf8'),
         });
       }
 
-      // 3. Emit `llms.txt`
+      // 3. Emit `llms.txt` (includes core column index directory & per-section `.llms.txt` pointers)
       const llmsTxt = buildLlmsTxt({
         allDocs: collectedDocs,
         docsBySlug,
-        bundleSummaries,
+        columnGeoState,
+        columnIndexSummaries,
         localeCfg,
       });
       ensureWriteFile(path.join(outDir, 'llms.txt'), llmsTxt);
@@ -2061,32 +2675,41 @@ function aiReadyPlugin(context) {
           },
           sourceRepo: SOURCE_REPO,
           skillsRepo: SKILLS_REPO,
-          topicBundles: bundleSummaries,
+          columnIndexes: columnIndexSummaries,
           generatedAt,
           totalDocuments: collectedDocs.length,
         },
-        documents: collectedDocs.map((doc) => ({
-          id: doc.id,
-          slug: doc.slug,
-          type: doc.type,
-          locale: doc.locale,
-          version: doc.version,
-          title: doc.title,
-          description: doc.description,
-          url: doc.url,
-          markdownUrl: doc.markdownUrl,
-          section: doc.section,
-          categoryPath: doc.categoryPath,
-          topicBundle: doc.topicBundle,
-          keywords: doc.keywords,
-          headings: doc.headings,
-          publishedAt: doc.publishedAt,
-          updatedAt: doc.updatedAt,
-          charCount: doc.charCount,
-          estimatedTokens: doc.estimatedTokens,
-          hasMermaid: doc.hasMermaid,
-          isCategoryIndex: doc.isCategoryIndex,
-        })),
+        documents: collectedDocs.map((doc) => {
+          const nearestColId = resolveDocNearestColumnId(
+            doc,
+            columnGeoState.colByDir,
+          );
+          const nearestCol = nearestColId
+            ? columnGeoState.colById.get(nearestColId)
+            : null;
+          return {
+            id: doc.id,
+            slug: doc.slug,
+            type: doc.type,
+            locale: doc.locale,
+            version: doc.version,
+            title: doc.title,
+            description: doc.description,
+            url: doc.url,
+            markdownUrl: doc.markdownUrl,
+            section: doc.section,
+            categoryPath: doc.categoryPath,
+            columnLlmsUrl: nearestCol ? nearestCol.llmsUrl : null,
+            keywords: doc.keywords,
+            headings: doc.headings,
+            publishedAt: doc.publishedAt,
+            updatedAt: doc.updatedAt,
+            charCount: doc.charCount,
+            estimatedTokens: doc.estimatedTokens,
+            hasMermaid: doc.hasMermaid,
+            isCategoryIndex: doc.isCategoryIndex,
+          };
+        }),
       };
       ensureWriteFile(
         path.join(outDir, 'search-index.json'),
@@ -2115,7 +2738,7 @@ function aiReadyPlugin(context) {
       );
 
       console.log(
-        `[ai-ready:${localeCfg.id}] Generated ${collectedDocs.length} .md files, ${localeCfg.prefix}/llms.txt, ${bundleSummaries.length} topic bundles, ${localeCfg.prefix}/search-index.json, ${localeCfg.prefix}/feed.xml, and ${localeCfg.prefix}/feed.json.`,
+        `[ai-ready:${localeCfg.id}] Generated ${collectedDocs.length} .md files, ${columnIndexSummaries.length} column .llms.txt indexes, ${localeCfg.prefix}/llms.txt, ${localeCfg.prefix}/search-index.json, ${localeCfg.prefix}/feed.xml, and ${localeCfg.prefix}/feed.json.`,
       );
     },
   };

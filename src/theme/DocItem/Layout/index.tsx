@@ -17,6 +17,11 @@ import ContentVisibility from '@theme/ContentVisibility';
 import type {Props} from '@theme/DocItem/Layout';
 import StructuredData from '@site/src/components/StructuredData';
 import CopyMarkdownButton from '@site/src/components/CopyMarkdownButton';
+import ColumnGeoButton from '@site/src/components/ColumnGeoButton';
+import {
+  useDocColumnGeo,
+  type ResolvedDocColumnGeo,
+} from '@site/src/components/ColumnGeoButton/useColumnGeo';
 
 import styles from './styles.module.css';
 
@@ -146,10 +151,12 @@ function DocSeoHead({
   isCurrentVersion,
   isCategoryList,
   git,
+  columnGeo,
 }: {
   isCurrentVersion: boolean;
   isCategoryList: boolean;
   git?: ArticleGitDate;
+  columnGeo: ResolvedDocColumnGeo | null;
 }): JSX.Element | null {
   const {metadata, frontMatter} = useDoc();
   const versionMeta = useDocsVersion();
@@ -164,6 +171,10 @@ function DocSeoHead({
   const permalink = normalizePermalink(metadata.permalink);
   const canonicalUrl = `${SITE_URL}${permalink}`;
   const markdownUrl = `${canonicalUrl}.md`;
+  const columnLlmsUrl =
+    isCurrentVersion && columnGeo
+      ? `${SITE_URL}${columnGeo.nearest.llmsPath}`
+      : null;
   const section = extractArticleSection(metadata.source, isEn);
   const keywords = normalizeKeywords(frontMatter.keywords);
 
@@ -189,6 +200,14 @@ function DocSeoHead({
           href={markdownUrl}
           title={`${metadata.title} (Markdown)`}
         />
+        {columnLlmsUrl && columnGeo && (
+          <link
+            rel="alternate"
+            type="text/plain"
+            href={columnLlmsUrl}
+            title={`${columnGeo.nearest.title} (LLMs Index)`}
+          />
+        )}
       </Head>
     );
   }
@@ -241,6 +260,14 @@ function DocSeoHead({
             title={`${metadata.title} (Markdown)`}
           />
         )}
+        {columnLlmsUrl && columnGeo && (
+          <link
+            rel="alternate"
+            type="text/plain"
+            href={columnLlmsUrl}
+            title={`${columnGeo.nearest.title} (LLMs Index)`}
+          />
+        )}
         <meta property="og:type" content="article" />
         <meta property="article:section" content={section} />
         {published && (
@@ -282,8 +309,12 @@ export default function DocItemLayout({children}: Props): JSX.Element {
 
   const isCurrentVersion =
     versionMeta.version === 'current' || versionMeta.isLast;
-  const showCopyMarkdown =
-    isCurrentVersion && !isCategoryList && !metadata.draft && !metadata.unlisted;
+  const canShowGeo =
+    isCurrentVersion && !metadata.draft && !metadata.unlisted;
+  const columnGeo = useDocColumnGeo(
+    canShowGeo ? metadata.source : undefined,
+    canShowGeo ? metadata.permalink : undefined,
+  );
 
   return (
     <div className="row">
@@ -291,6 +322,7 @@ export default function DocItemLayout({children}: Props): JSX.Element {
         isCurrentVersion={isCurrentVersion}
         isCategoryList={isCategoryList}
         git={git}
+        columnGeo={columnGeo}
       />
       <div className={clsx('col', !docTOC.hidden && styles.docItemCol)}>
         <ContentVisibility metadata={metadata} />
@@ -301,9 +333,18 @@ export default function DocItemLayout({children}: Props): JSX.Element {
               <div className={styles.breadcrumbsWrap}>
                 <DocBreadcrumbs />
               </div>
-              {showCopyMarkdown && (
+              {canShowGeo && (
                 <div className={styles.docActions}>
-                  <CopyMarkdownButton permalink={metadata.permalink} />
+                  <CopyMarkdownButton
+                    permalink={metadata.permalink}
+                    trailing={
+                      <ColumnGeoButton
+                        source={metadata.source}
+                        permalink={metadata.permalink}
+                        variant="inline-icon"
+                      />
+                    }
+                  />
                 </div>
               )}
             </div>

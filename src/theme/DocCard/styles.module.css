@@ -1,0 +1,227 @@
+/* Stretched-link card container so interactive GEO badge stays valid HTML without nesting <a>/<button> */
+.cardContainer {
+  --ifm-link-color: var(--ifm-color-emphasis-800);
+  --ifm-link-hover-color: var(--ifm-color-emphasis-700);
+  --ifm-link-hover-decoration: none;
+
+  position: relative;
+  box-shadow: 0 1.5px 3px 0 rgb(0 0 0 / 15%);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  transition: all var(--ifm-transition-fast) ease;
+  transition-property: border, box-shadow;
+}
+
+.cardContainer:hover {
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 3px 6px 0 rgb(0 0 0 / 20%);
+}
+
+.cardContainer:has(.cardLink:focus-visible) {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.cardContainer > *:last-child {
+  margin-bottom: 0;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  margin-bottom: 0.45rem;
+}
+
+.cardHeader:last-child {
+  margin-bottom: 0;
+}
+
+.cardTitle {
+  flex: 1 1 0;
+  min-width: 0;
+  margin-bottom: 0 !important;
+  font-size: 1.2rem;
+}
+
+.cardLink {
+  color: inherit !important;
+  text-decoration: none !important;
+  outline: none;
+}
+
+.cardLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.cardContainer:hover .cardTitle {
+  color: var(--ifm-color-primary);
+}
+
+.cardDescription {
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+/* Column GEO llms.txt Pill (interactive layer z-index: 2 above card stretched link) */
+.geoBadge {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: stretch;
+  height: 24px;
+  border: 1px solid rgba(23, 43, 77, 0.12);
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #5e6c84;
+  font-size: 11px;
+  line-height: 1;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.cardContainer:hover .geoBadge {
+  background: #ffffff;
+  border-color: rgba(47, 128, 237, 0.3);
+}
+
+.geoBadge:hover {
+  border-color: rgba(47, 128, 237, 0.48);
+  box-shadow: 0 2px 6px rgba(47, 128, 237, 0.14);
+}
+
+.geoBadgeCopied {
+  border-color: rgba(22, 163, 74, 0.44) !important;
+  background: rgba(240, 253, 244, 0.98) !important;
+}
+
+.geoCopyBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 7px 0 8px;
+  border: 0;
+  border-radius: 999px 0 0 999px;
+  background: transparent;
+  color: #505f79;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color 120ms ease,
+    background-color 120ms ease;
+}
+
+.geoCopyBtn:hover {
+  color: var(--ifm-color-primary);
+  background: rgba(47, 128, 237, 0.08);
+}
+
+.geoCopyBtnCopied {
+  color: #15803d !important;
+  font-family: var(--ifm-font-family-base);
+  font-weight: 600;
+}
+
+.geoIcon {
+  flex: 0 0 auto;
+  color: var(--ifm-color-primary);
+  opacity: 0.88;
+}
+
+.geoCopyBtnCopied .geoIcon {
+  color: #16a34a;
+  opacity: 1;
+}
+
+.geoSep {
+  width: 1px;
+  margin: 5px 0;
+  background: rgba(23, 43, 77, 0.12);
+  flex: 0 0 auto;
+}
+
+.geoOpenLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  padding: 0 2px 0 0;
+  border-radius: 0 999px 999px 0;
+  color: #6b778c !important;
+  text-decoration: none !important;
+  transition:
+    color 120ms ease,
+    background-color 120ms ease;
+}
+
+.geoOpenLink:hover {
+  color: var(--ifm-color-primary) !important;
+  background: rgba(47, 128, 237, 0.08);
+  text-decoration: none !important;
+}
+
+.geoCopyBtn:focus-visible,
+.geoOpenLink:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+/* Dark theme */
+[data-theme='dark'] .geoBadge {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .cardContainer:hover .geoBadge {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(89, 153, 238, 0.45);
+}
+
+[data-theme='dark'] .geoBadgeCopied {
+  border-color: rgba(74, 222, 128, 0.48) !important;
+  background: rgba(22, 101, 52, 0.3) !important;
+}
+
+[data-theme='dark'] .geoCopyBtn {
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .geoCopyBtn:hover,
+[data-theme='dark'] .geoOpenLink:hover {
+  background: rgba(89, 153, 238, 0.15);
+}
+
+[data-theme='dark'] .geoCopyBtnCopied {
+  color: #4ade80 !important;
+}
+
+[data-theme='dark'] .geoCopyBtnCopied .geoIcon {
+  color: #4ade80;
+}
+
+[data-theme='dark'] .geoSep {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme='dark'] .geoOpenLink {
+  color: #94a3b8 !important;
+}
+
+@media print {
+  .geoBadge {
+    display: none !important;
+  }
+}

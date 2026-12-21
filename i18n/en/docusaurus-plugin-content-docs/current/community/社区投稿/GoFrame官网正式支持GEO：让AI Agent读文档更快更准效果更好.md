@@ -39,7 +39,7 @@ If traditional `SEO` helps search engines index web pages and win clicks from hu
 | Comparison Dimension | Traditional `SEO` | Next-Gen `GEO` |
 | :--- | :--- | :--- |
 | Target Audience | Traditional search engines and human readers | `AI` search engines, LLMs, and coding `AI Agent`s |
-| Primary Format | Visual `HTML` pages and keyword placement | Clean `Markdown`, topic bundles, and structured data |
+| Primary Format | Visual `HTML` pages and keyword placement | Clean `Markdown`, section indexes, and structured data |
 | Core Goal | Page rankings and click-through rates | Low-noise context, minimal `Token` usage, and accurate citations |
 
 For a technical documentation site, the biggest practical value of `GEO` is automatically exposing web pages — normally wrapped in sidebars, stylesheets, scripts, and banners — as clean, `AI`-native knowledge sources under the hood, preventing noise from diluting context and significantly reducing model hallucinations.
@@ -53,16 +53,16 @@ This upgrade automatically derives a complete suite of `AI`-oriented static asse
 | `GEO` Capability | Underlying Mechanism or Entry Point | Benefits for `AI Agent`s |
 | :--- | :--- | :--- |
 | `llms.txt` Site Index | Standard root entry `/en/llms.txt` (`/llms.txt`) and `HTML` declarations | `AI` automatically discovers the latest directory and recommended reading order |
-| `9` Full-Text Topic Bundles | `/en/llms/*.txt` (`/llms/*.txt`) linked from `llms.txt` | Loads context on demand by domain, avoiding oversized single-file truncation |
+| Per-Section `.llms.txt` Indexes | Hierarchical `<column>.llms.txt` generated for every docs section | Lightweight summaries and heading outlines so `AI` picks target `.md` files on demand |
 | Per-Page Clean `.md` Mirrors | `.md` endpoint for every latest doc and `alternate` link declaration | Lets `AI` fetch noise-free prose directly — `90.6%` smaller on average |
 | `HTML` Semantics & Diagram Preservation | `JSON-LD` structured data and raw `Mermaid` source | Reads doc versions, update dates, and architecture diagrams without running `JS` |
 | Search Index & Open Crawler Policy | `search-index.json`, `Feed`s, and `robots.txt` | Supports heading-outline search, incremental subscriptions, and mainstream `AI` access |
-| One-Click `Copy Markdown` | Quick action button at the top-right corner of every doc page | Copies clean Markdown in one click when pasting manually — easier than selecting web text |
+| Top-Right `GEO` & Card Actions | Top-right controls on doc/section pages and category cards | One-click copy of clean Markdown or any section's `.llms.txt` URL for `AI` |
 
 Three underlying design choices are especially worth highlighting:
 
 1. **Per-page `.md` mirrors cut payload size by over `90%`**: Measured across all `730` latest (`2.10.x`) public English docs, average `HTML` size is about `58.9 KB`, while cleaned `.md` mirrors average just `5.5 KB` — a **`90.6%` average reduction** (`90.8%` across the `720+` Chinese docs, from `60.1 KB` down to `5.5 KB`). All category navigation components are automatically expanded into standard lists, relative internal links and image paths are normalized to absolute `URL`s, and code blocks and parameter tables remain lossless.
-2. **`9` topic bundles instead of a monolithic `llms-full.txt`**: Combining the entire documentation site into one giant file easily overflows model context windows or triggers truncation. The website splits full-text docs by engineering domain into `9` semantically cohesive bundles (`107 KB` to `882 KB` each on the English site; `110 KB` to `876 KB` on the Chinese site), allowing `AI Agent`s to pull only the relevant modules on demand.
+2. **Hierarchical per-section `.llms.txt` indexes instead of a monolithic `llms-full.txt`**: Combining the entire documentation site into one giant file easily overflows model context windows or triggers truncation. The website automatically generates a lightweight `.llms.txt` index mirroring every nested documentation section (summaries, heading outlines, token counts, and sub-section links, without full bodies), allowing `AI Agent`s to locate and pull only the exact `.md` pages needed.
 3. **Explicitly allowing mainstream `AI` crawlers while downranking older versions**: `robots.txt` explicitly permits mainstream `AI` search and retrieval crawlers — including `OAI-SearchBot`, `ChatGPT-User`, `GPTBot`, `Claude-SearchBot`, `Claude-User`, `ClaudeBot`, `PerplexityBot`, and `Google-Extended` — to access public docs. Meanwhile, `sitemap.xml` writes authentic update timestamps from `Git` history and lowers the priority of historical version docs to `0.3`, guiding `AI` to prefer the latest documentation.
 
 ## What Changes When You Paste a Website URL Directly to an AI Agent
@@ -75,7 +75,7 @@ The flowchart below illustrates what happens automatically behind the scenes:
 flowchart TD
     U["Developer pastes a goframe.org URL as usual<br/>or asks AI to check goframe.org"] --> H["Website exposes GEO signals<br/>via standard endpoints & HTML head tags"]
 
-    H --> A["Protocol-aware AI Agents<br/>auto-fetch llms.txt / topic bundles / .md mirrors"]
+    H --> A["Protocol-aware AI Agents<br/>auto-fetch llms.txt / section .llms.txt / .md mirrors"]
     H --> B["HTML-only fetchers<br/>read JSON-LD version metadata & Mermaid source"]
 
     A --> R1["90.6% smaller on average, zero page noise<br/>Lossless code blocks & tables"]
@@ -87,12 +87,12 @@ flowchart TD
 
 Concretely, even if your habits stay completely unchanged, two substantial improvements happen under the hood:
 
-1. **Mainstream `AI Agent`s automatically discover clean prose and the site index**: The website provides standards-compliant `llms.txt` entry points (`/en/llms.txt` and `/llms.txt`), and every latest-version documentation page injects `<link rel="alternate" type="text/markdown">` and `llms.txt` references in its `HTML` `<head>`. When a standards-aware `AI Agent` visits a regular `URL` you paste (such as `https://goframe.org/en/docs/core/gdb`) or searches `goframe.org`, it automatically resolves the clean `.md` source or fetches the relevant domain bundle without you editing suffixes or assembling paths. In practice, the `gdb` overview page drops from `52.5 KB` to `8.1 KB`, and the quick installation guide drops from `30.7 KB` to `2.4 KB` — faster reads, fewer `Token`s spent, and zero garbled code or tables.
+1. **Mainstream `AI Agent`s automatically discover clean prose and section indexes**: The website provides standards-compliant `llms.txt` entry points (`/en/llms.txt` and `/llms.txt`), and every latest-version documentation and section page injects `<link rel="alternate" type="text/markdown">` and `<link rel="alternate" type="text/plain" href="...llms.txt">` references in its `HTML` `<head>`. When a standards-aware `AI Agent` visits a regular `URL` you paste (such as `https://goframe.org/en/docs/core/gdb`) or searches `goframe.org`, it automatically resolves the clean `.md` source or lightweight section `.llms.txt` index without you editing suffixes or assembling paths. In practice, the `gdb` overview page drops from `52.5 KB` to `8.1 KB`, and the quick installation guide drops from `30.7 KB` to `2.4 KB` — faster reads, fewer `Token`s spent, and zero garbled code or tables.
 2. **Even `HTML`-only tools achieve higher comprehension accuracy**: Embedded `TechArticle` `JSON-LD` structured data clearly declares the current documentation version (`2.10.x`), section category, and authentic `Git` update date; static `HTML` also preserves raw `Mermaid` diagram source so architecture diagrams are never lost simply because a fetcher does not execute client-side `JS`.
 
 ## What Do Developers Need to Keep in Mind? Practically Nothing
 
-The good news is that **`GEO` is built as an underlying capability for `AI` to consume automatically — it does not introduce new rules for developers**. You never need to memorize `llms.txt` or topic bundle paths, nor manually rewrite URL suffixes. Keep browsing the docs and pasting links exactly the way you always have.
+The good news is that **`GEO` is built as an underlying capability for `AI` to consume automatically — it does not introduce new rules for developers**. You never need to memorize `llms.txt` or section index paths, nor manually rewrite URL suffixes. Keep browsing the docs and pasting links exactly the way you always have.
 
 In day-to-day work, only two convenient details are worth knowing:
 

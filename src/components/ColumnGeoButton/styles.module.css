@@ -1,0 +1,567 @@
+/* Root anchor for inline or standalone pill trigger + dropdown popover */
+.root {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  height: 100%;
+  flex: 0 0 auto;
+}
+
+.rootStandalone {
+  height: 28px;
+}
+
+.divider {
+  width: 1px;
+  align-self: stretch;
+  margin: 6px 0;
+  background: rgba(23, 43, 77, 0.12);
+  flex: 0 0 auto;
+}
+
+/* Inline icon trigger: compact Sparkles + dropdown chevron at the right end of CopyMarkdownButton pill */
+.inlineTrigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  padding: 0 8px 0 7px;
+  border: 0;
+  border-radius: 0 999px 999px 0;
+  background: transparent;
+  color: #505f79;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.inlineTrigger:hover,
+.inlineTriggerOpen {
+  color: var(--ifm-color-primary);
+  background: rgba(47, 128, 237, 0.07);
+}
+
+.inlineTrigger:focus-visible,
+.pillTrigger:focus-visible,
+.actionBtn:focus-visible,
+.actionLink:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+.inlineIcon {
+  flex: 0 0 auto;
+  color: var(--ifm-color-primary);
+  opacity: 0.88;
+}
+
+.inlineTrigger:hover .inlineIcon,
+.inlineTriggerOpen .inlineIcon {
+  opacity: 1;
+}
+
+.chevron {
+  flex: 0 0 auto;
+  opacity: 0.62;
+  transition: transform 160ms ease, opacity 120ms ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* Instant tooltip on inline trigger (hidden when dropdown is open) */
+.inlineTrigger[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  z-index: 60;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #172b4d;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(23, 43, 77, 0.22);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 80ms ease 0ms, visibility 0ms linear 80ms;
+}
+
+.inlineTrigger[data-tooltip]::before {
+  content: '';
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  border: 5px solid transparent;
+  border-bottom-color: #172b4d;
+  border-top: 0;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 80ms ease 0ms, visibility 0ms linear 80ms;
+}
+
+.inlineTrigger[data-tooltip]:hover::after,
+.inlineTrigger[data-tooltip]:hover::before,
+.inlineTrigger[data-tooltip]:focus-visible::after,
+.inlineTrigger[data-tooltip]:focus-visible::before {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 80ms ease 0ms, visibility 0ms linear 0ms;
+}
+
+/* Standalone pill trigger: unified across both category and article top-right toolbars */
+.pillTrigger {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  height: 28px;
+  padding: 0 0.68rem 0 0.6rem;
+  border: 1px solid rgba(23, 43, 77, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 1px 2px rgba(23, 43, 77, 0.05),
+    0 4px 12px rgba(23, 43, 77, 0.05);
+  color: #3d4f6f;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.pillTrigger:hover,
+.pillTriggerOpen {
+  color: var(--ifm-color-primary);
+  border-color: rgba(47, 128, 237, 0.42);
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(47, 128, 237, 0.08),
+    0 6px 16px rgba(47, 128, 237, 0.1);
+}
+
+.pillMonoBadge {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(47, 128, 237, 0.09);
+  color: var(--ifm-color-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Dropdown popover */
+.popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 90;
+  width: 392px;
+  max-width: calc(100vw - 24px);
+  border: 1px solid rgba(23, 43, 77, 0.12);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow:
+    0 4px 12px rgba(23, 43, 77, 0.08),
+    0 16px 36px rgba(23, 43, 77, 0.12);
+  color: #172b4d;
+  text-align: left;
+  overflow: hidden;
+  animation: geoPopoverIn 130ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes geoPopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.popoverHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 13px 9px;
+  border-bottom: 1px solid rgba(23, 43, 77, 0.07);
+  background: linear-gradient(180deg, #fafcff 0%, #ffffff 100%);
+}
+
+.popoverTitleGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.popoverTitle {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: #172b4d;
+  letter-spacing: 0.01em;
+}
+
+.popoverHint {
+  font-size: 11px;
+  color: #777e90;
+  white-space: nowrap;
+}
+
+.sectionBlock {
+  padding: 8px 8px 6px;
+}
+
+.sectionBlock + .sectionBlock {
+  border-top: 1px solid rgba(23, 43, 77, 0.07);
+}
+
+.sectionLabel {
+  padding: 0 6px 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #777e90;
+  letter-spacing: 0.02em;
+}
+
+.itemList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ancestorListScroll {
+  max-height: 260px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.childListScroll {
+  max-height: 312px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.itemRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 7px;
+  border-radius: 8px;
+  transition: background-color 110ms ease;
+}
+
+.itemRow:hover {
+  background: rgba(47, 128, 237, 0.06);
+}
+
+.itemInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.itemTitleLine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.levelTag {
+  flex: 0 0 auto;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(23, 43, 77, 0.06);
+  color: #42526e;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.levelTagPrimary {
+  background: rgba(47, 128, 237, 0.11);
+  color: #1366d6;
+}
+
+.itemTitle {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #172b4d;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemMeta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 11px;
+  color: #6b778c;
+  line-height: 1.3;
+}
+
+.itemPath {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemCount {
+  flex: 0 0 auto;
+  color: #8993a4;
+  font-variant-numeric: tabular-nums;
+}
+
+.itemActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+}
+
+.actionBtn,
+.actionLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid rgba(23, 43, 77, 0.09);
+  border-radius: 6px;
+  background: #fff;
+  color: #505f79 !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition:
+    color 120ms ease,
+    border-color 120ms ease,
+    background-color 120ms ease;
+}
+
+.actionBtn:hover,
+.actionLink:hover {
+  color: var(--ifm-color-primary) !important;
+  border-color: rgba(47, 128, 237, 0.35);
+  background: rgba(47, 128, 237, 0.06);
+}
+
+.actionBtnCopied,
+.actionBtnCopied:hover {
+  color: #15803d !important;
+  border-color: rgba(22, 163, 74, 0.42);
+  background: rgba(240, 253, 244, 0.98);
+}
+
+.popoverFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 13px;
+  border-top: 1px solid rgba(23, 43, 77, 0.07);
+  background: #f8fafc;
+  font-size: 11.5px;
+  color: #6b778c;
+}
+
+.footerNote {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.footerLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+  color: var(--ifm-color-primary) !important;
+  font-weight: 500;
+  text-decoration: none !important;
+}
+
+.footerLink:hover {
+  text-decoration: underline !important;
+}
+
+/* Dark theme overrides */
+[data-theme='dark'] .divider {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme='dark'] .inlineTrigger {
+  color: var(--ifm-color-emphasis-700);
+}
+
+[data-theme='dark'] .inlineTrigger:hover,
+[data-theme='dark'] .inlineTriggerOpen {
+  color: var(--ifm-color-primary);
+  background: rgba(89, 153, 238, 0.14);
+}
+
+[data-theme='dark'] .inlineTrigger[data-tooltip]::after {
+  background: #2b3240;
+}
+
+[data-theme='dark'] .inlineTrigger[data-tooltip]::before {
+  border-bottom-color: #2b3240;
+}
+
+[data-theme='dark'] .pillTrigger {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--ifm-color-emphasis-800);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme='dark'] .pillTrigger:hover,
+[data-theme='dark'] .pillTriggerOpen {
+  color: var(--ifm-color-primary);
+  border-color: rgba(89, 153, 238, 0.55);
+  background: rgba(89, 153, 238, 0.1);
+}
+
+[data-theme='dark'] .pillMonoBadge {
+  background: rgba(89, 153, 238, 0.16);
+}
+
+[data-theme='dark'] .popover {
+  background: #1b1f27;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.4),
+    0 18px 42px rgba(0, 0, 0, 0.5);
+  color: #e2e8f0;
+}
+
+[data-theme='dark'] .popoverHeader {
+  background: linear-gradient(180deg, #212733 0%, #1b1f27 100%);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .popoverTitle,
+[data-theme='dark'] .itemTitle {
+  color: #f1f5f9;
+}
+
+[data-theme='dark'] .popoverHint,
+[data-theme='dark'] .sectionLabel,
+[data-theme='dark'] .itemMeta {
+  color: #94a3b8;
+}
+
+[data-theme='dark'] .itemCount {
+  color: #64748b;
+}
+
+[data-theme='dark'] .sectionBlock + .sectionBlock {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .itemRow:hover {
+  background: rgba(89, 153, 238, 0.1);
+}
+
+[data-theme='dark'] .levelTag {
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .levelTagPrimary {
+  background: rgba(89, 153, 238, 0.2);
+  color: #93c5fd;
+}
+
+[data-theme='dark'] .actionBtn,
+[data-theme='dark'] .actionLink {
+  background: #232936;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #cbd5e1 !important;
+}
+
+[data-theme='dark'] .actionBtn:hover,
+[data-theme='dark'] .actionLink:hover {
+  color: var(--ifm-color-primary) !important;
+  border-color: rgba(89, 153, 238, 0.5);
+  background: rgba(89, 153, 238, 0.14);
+}
+
+[data-theme='dark'] .actionBtnCopied,
+[data-theme='dark'] .actionBtnCopied:hover {
+  color: #4ade80 !important;
+  border-color: rgba(74, 222, 128, 0.45);
+  background: rgba(22, 101, 52, 0.3);
+}
+
+[data-theme='dark'] .popoverFooter {
+  background: #161920;
+  border-top-color: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+}
+
+@media (max-width: 576px) {
+  .rootStandalone {
+    height: 27px;
+  }
+
+  .inlineTrigger {
+    padding: 0 7px 0 6px;
+  }
+
+  .pillTrigger {
+    height: 27px;
+    padding: 0 0.56rem 0 0.5rem;
+    font-size: 12px;
+  }
+
+  .pillMonoBadge {
+    display: none;
+  }
+
+  .popover {
+    width: 332px;
+  }
+
+  .childListScroll {
+    max-height: 248px;
+  }
+}
+
+@media print {
+  .root {
+    display: none !important;
+  }
+}

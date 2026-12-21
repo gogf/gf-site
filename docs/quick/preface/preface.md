@@ -65,7 +65,7 @@ description: 'GoFrame 官方入门导读与学习路线指南。面向 Go 新手
 
 - **[GoFrame Skills](/ai/goframe-skills)**：官方 `goframe-v2` 技能集（`npx skills add github.com/gogf/skills`），让 `AI` 编辑器深度理解 `GoFrame` 开发规范与最佳实践；
 - **[本地 Agent 配置 (`gf agents`)](/ai/local-agents)**：`gf CLI` 内置命令，将项目的 `AGENTS.md` 与 `.agents/` 规范源通过相对软链统一接入 67 款本地 `AI` 编程工具；
-- **[AI 文档索引与 LLMs 支持 (`llms.txt`)](/ai/llms-txt)**：提供 `/llms.txt`、9 个领域 `Topic Bundles` 与单页 `.md` 原文端点，便于 `AI` 编辑器与自定义 `Agent` / `RAG` 高精度查证官方文档。
+- **[AI 文档索引与 LLMs 支持 (`llms.txt`)](/ai/llms-txt)**：提供 `/llms.txt`、覆盖全站层级目录的栏目 `.llms.txt` 轻量索引与单页 `.md` 原文端点，便于 `AI` 编辑器与自定义 `Agent` / `RAG` 高精度查证官方文档。
 
 ### 进阶
 

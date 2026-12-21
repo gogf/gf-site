@@ -74,12 +74,12 @@ function CopyIcon({className}: {className?: string}): JSX.Element {
   return (
     <svg
       className={className}
-      width="13.5"
-      height="13.5"
+      width="13"
+      height="13"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.9"
+      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true">
@@ -93,8 +93,8 @@ function CheckIcon({className}: {className?: string}): JSX.Element {
   return (
     <svg
       className={className}
-      width="13.5"
-      height="13.5"
+      width="13"
+      height="13"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -111,8 +111,8 @@ function LoaderIcon({className}: {className?: string}): JSX.Element {
   return (
     <svg
       className={className}
-      width="13.5"
-      height="13.5"
+      width="13"
+      height="13"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -147,9 +147,11 @@ function ExternalLinkIcon({className}: {className?: string}): JSX.Element {
 
 export default function CopyMarkdownButton({
   permalink,
+  trailing,
   className,
 }: {
   permalink: string;
+  trailing?: React.ReactNode;
   className?: string;
 }): JSX.Element {
   const {i18n} = useDocusaurusContext();
@@ -261,10 +263,10 @@ export default function CopyMarkdownButton({
         rel="noopener noreferrer"
         className={styles.rawLink}
         data-tooltip={rawTooltip}
-        title={rawTooltip}
         aria-label={rawTooltip}>
         <ExternalLinkIcon />
       </a>
+      {trailing}
     </div>
   );
 }
