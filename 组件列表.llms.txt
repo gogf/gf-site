@@ -1,0 +1,397 @@
+# GoFrame — 组件列表
+
+> 模块列表包含框架的核心模块以及社区模块。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：组件列表
+- 栏目主页：https://goframe.org/组件列表
+- 栏目导读 (Markdown)：https://goframe.org/组件列表.md
+- 文档版本：2.1.x
+- 收录文档：108 篇（总计约 101,746 tokens，最近更新：2025-02-27）
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [通用编解码-gjson](https://goframe.org/组件列表/编码解码/通用编解码-gjson.llms.txt)（7 篇，约 11,891 tokens）：gjson 模块实现了强大的数据编码/解析功能，支持数据层级检索、动态创建修改 Json 对象，并支持常见数据格式的解析和转换等特点。
+- [字典类型-gmap](https://goframe.org/组件列表/数据结构/字典类型-gmap.llms.txt)（3 篇，约 7,207 tokens）：基本介绍
+- [定时器-gtimer](https://goframe.org/组件列表/系统相关/定时器-gtimer.llms.txt)（2 篇，约 1,018 tokens）：基本介绍
+- [数组类型-garray](https://goframe.org/组件列表/数据结构/数组类型-garray.llms.txt)（2 篇，约 8,553 tokens）：基本介绍
+- [正则表达式-gregex](https://goframe.org/组件列表/文本处理/正则表达式-gregex.llms.txt)（2 篇，约 1,613 tokens）：基本介绍
+- [集合类型-gset](https://goframe.org/组件列表/数据结构/集合类型-gset.llms.txt)（3 篇，约 4,938 tokens）：基本介绍
+- [链表类型-glist](https://goframe.org/组件列表/数据结构/链表类型-glist.llms.txt)（2 篇，约 1,541 tokens）：基本介绍
+- [泛型类型-gvar](https://goframe.org/组件列表/数据结构/泛型类型-gvar.llms.txt)（3 篇，约 5,882 tokens）：基本介绍
+- [安全类型-gtype](https://goframe.org/组件列表/数据结构/安全类型-gtype.llms.txt)（2 篇，约 893 tokens）：基本介绍
+- [时间管理-gtime](https://goframe.org/组件列表/系统相关/时间管理-gtime.llms.txt)（4 篇，约 5,205 tokens）：基本介绍
+- [队列类型-gqueue](https://goframe.org/组件列表/数据结构/队列类型-gqueue.llms.txt)（2 篇，约 771 tokens）：基本介绍
+- [定时任务-gcron](https://goframe.org/组件列表/系统相关/定时任务-gcron.llms.txt)（3 篇，约 3,183 tokens）：基本介绍
+- [单元测试](https://goframe.org/组件列表/单元测试.llms.txt)（1 篇，约 823 tokens）：- 单元测试-gtest
+- [树形类型-gtree](https://goframe.org/组件列表/数据结构/树形类型-gtree.llms.txt)（2 篇，约 5,942 tokens）：基本介绍
+- [对象复用-gpool](https://goframe.org/组件列表/数据结构/对象复用-gpool.llms.txt)（1 篇，约 365 tokens）：基本介绍
+- [功能调试](https://goframe.org/组件列表/功能调试.llms.txt)（1 篇，约 355 tokens）：- 调试功能-gdebug
+- [并发安全环-gring](https://goframe.org/组件列表/数据结构/并发安全环-gring.llms.txt)（2 篇，约 2,491 tokens）：基本介绍
+- [I18N组件](https://goframe.org/组件列表/I18N组件.llms.txt)（1 篇，约 23 tokens）：- 国际化-gi18n
+- [进程管理-gproc](https://goframe.org/组件列表/系统相关/进程管理-gproc.llms.txt)（4 篇，约 2,275 tokens）：进程管理以及进程间的通信是通过 gproc 模块实现的，其中进程间通信采用的是本地socket通信机制。
+
+## 收录文档 (Documents)
+
+### 编码解码 / 通用编解码-gjson
+
+- [通用编解码-FAQ](https://goframe.org/组件列表/编码解码/通用编解码-gjson/通用编解码-FAQ.md)（更新：2024-10-31，约 202 tokens）
+  - 摘要：JSON中的大数字精度丢失问题
+  - 核心章节：JSON中的大数字精度丢失问题
+- [通用编解码-对象创建](https://goframe.org/组件列表/编码解码/通用编解码-gjson/通用编解码-对象创建.md)（更新：2024-10-31，约 618 tokens）
+  - 摘要：gjson 模块除了最基础支持的 JSON 数据格式创建 Json 对象，还支持常用的数据格式内容创建 Json 对象。支持的数据格式为： JSON, XML, INI, YAML, TOML, PROPERTIES。此外，也支持直接通过 struct 对象创建 Json 对象。
+  - 核心章节：使用 New 方法创建 | 使用 Load* 方法创建
+- [通用编解码-gjson](https://goframe.org/组件列表/编码解码/通用编解码-gjson.md)（更新：2024-10-31，约 177 tokens）
+  - 摘要：gjson 模块实现了强大的数据编码/解析功能，支持数据层级检索、动态创建修改 Json 对象，并支持常见数据格式的解析和转换等特点。
+  - 核心章节：使用方式：
+- [通用编解码-层级访问](https://goframe.org/组件列表/编码解码/通用编解码-gjson/通用编解码-层级访问.md)（更新：2024-10-31，约 648 tokens）
+  - 摘要：层级访问
+  - 核心章节：层级访问 | 注意事项
+- [通用编解码-Struct转换](https://goframe.org/组件列表/编码解码/通用编解码-gjson/通用编解码-Struct转换.md)（更新：2024-10-31，约 101 tokens）
+  - 摘要：Struct 转换
+  - 核心章节：Struct 转换
+- [通用编解码-动态创建修改](https://goframe.org/组件列表/编码解码/通用编解码-gjson/通用编解码-动态创建修改.md)（更新：2024-10-31，约 791 tokens）
+  - 摘要：gjson 除了能够灵活解析、检索未知数据结构内容，还能够动态创建和修改数据结构内容。
+  - 核心章节：动态创建 | 动态修改 | 动态创建 | 动态修改
+- [通用编解码-数据格式转换](https://goframe.org/组件列表/编码解码/通用编解码-gjson/通用编解码-数据格式转换.md)（更新：2024-10-31，约 339 tokens）
+  - 摘要：数据格式转换有很多方法，具体请查看接口文档： https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gjson
+- [通用编解码-方法介绍](https://goframe.org/组件列表/编码解码/通用编解码-gjson/通用编解码-方法介绍.md)（更新：2024-10-31，约 9,192 tokens）
+  - 摘要：以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gjson
+  - 核心章节：New | NewWithTag | NewWithOptions | Load | LoadJson | LoadXml 等
+
+### 错误管理
+
+- [错误处理-gerror](https://goframe.org/组件列表/错误管理/错误处理-gerror.md)（更新：2024-10-31，约 32 tokens）
+  - 摘要：错误处理功能由 gerror 模块实现，具体请参考 错误处理 章节。
+- [错误码接口-gcode](https://goframe.org/组件列表/错误管理/错误码接口-gcode.md)（更新：2024-10-31，约 39 tokens）
+  - 摘要：请参考核心组件章节： 错误处理-错误码接口
+
+### 加密解密
+
+- [MD5算法-gmd5](https://goframe.org/组件列表/加密解密/MD5算法-gmd5.md)（更新：2024-10-31，约 55 tokens）
+  - 摘要：MD5算法。
+- [AES算法-gaes](https://goframe.org/组件列表/加密解密/AES算法-gaes.md)（更新：2024-10-31，约 55 tokens）
+  - 摘要：AES算法。
+- [DES算法-gdes](https://goframe.org/组件列表/加密解密/DES算法-gdes.md)（更新：2024-10-31，约 126 tokens）
+  - 摘要：DES算法。
+- [SHA1算法-gsha1](https://goframe.org/组件列表/加密解密/SHA1算法-gsha1.md)（更新：2024-10-31，约 57 tokens）
+  - 摘要：SHA1算法。
+- [CRC32算法-gcrc32](https://goframe.org/组件列表/加密解密/CRC32算法-gcrc32.md)（更新：2024-10-31，约 58 tokens）
+  - 摘要：CRC32算法。
+
+### 实用工具
+
+- [随机数-grand](https://goframe.org/组件列表/实用工具/随机数-grand.md)（更新：2024-10-31，约 502 tokens）
+  - 摘要：grand 模块实现了对随机数操作的封装和改进，实现了极高的随机数生成性能，提供了丰富的随机数相关操作方法。
+  - 核心章节：字符列表 | 随机整数 | 随机字符串 | 概率性计算
+- [唯一数-guid](https://goframe.org/组件列表/实用工具/唯一数-guid.md)（更新：2024-10-31，约 836 tokens）
+  - 摘要：guid 提供了更简便更高性能的全局唯一数生成功能。生成的 uid 字符串仅包含 数字及小写英文字符。
+  - 核心章节：基本介绍 | 基准测试 | 示例1，基本使用 | 示例2，自定义参数
+- [元数据-gmeta](https://goframe.org/组件列表/实用工具/元数据-gmeta.md)（更新：2024-10-31，约 335 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍 | 使用示例
+- [类型转换-gconv](https://goframe.org/组件列表/实用工具/类型转换-gconv.md)（更新：2024-10-31，约 31 tokens）
+  - 摘要：类型转换功能由 gconv 模块实现，具体请参考 类型转换 章节。
+- [数据校验-gvalid](https://goframe.org/组件列表/实用工具/数据校验-gvalid.md)（更新：2024-10-31，约 32 tokens）
+  - 摘要：数据/表单校验由 gvalid 模块实现，具体请参考 数据校验 章节。
+- [分页管理-gpage](https://goframe.org/组件列表/实用工具/分页管理-gpage.md)（更新：2024-10-31，约 29 tokens）
+  - 摘要：分页管理由 gpage 模块实现，具体请参考 分页管理 章节。
+- [工具方法-gutil](https://goframe.org/组件列表/实用工具/工具方法-gutil.md)（更新：2024-10-31，约 699 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍 | 常用方法
+
+### 数据管理
+
+- [数据库ORM-gdb](https://goframe.org/组件列表/数据管理/数据库ORM-gdb.md)（更新：2024-10-31，约 32 tokens）
+  - 摘要：数据库 ORM 功能由 gdb 模块实现，具体请参考 数据库ORM 章节。
+- [Redis客户端-gredis](https://goframe.org/组件列表/数据管理/Redis客户端-gredis.md)（更新：2024-10-31，约 32 tokens）
+  - 摘要：Redis 的功能由 gredis 模块实现，具体请参考 NoSQL Redis 章节。
+
+### 数据结构 / 字典类型-gmap
+
+- [字典类型-基本使用](https://goframe.org/组件列表/数据结构/字典类型-gmap/字典类型-基本使用.md)（更新：2024-10-31，约 1,432 tokens）
+  - 摘要：并发安全
+  - 核心章节：并发安全 | 使用示例
+- [字典类型-gmap](https://goframe.org/组件列表/数据结构/字典类型-gmap.md)（更新：2024-10-31，约 251 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍
+- [字典类型-性能测试](https://goframe.org/组件列表/数据结构/字典类型-gmap/字典类型-性能测试.md)（更新：2025-02-27，约 938 tokens）
+  - 摘要：性能测试
+  - 核心章节：性能测试
+- [字典类型-方法介绍](https://goframe.org/组件列表/数据结构/字典类型-gmap/字典类型-方法介绍.md)（更新：2024-10-31，约 4,837 tokens）
+  - 摘要：以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： https://pkg.go.dev/github.com/gogf/gf/v2/container/gmap
+  - 核心章节：New | NewFrom | Iterator | Clone | Map | MapCopy 等
+
+### 文本处理
+
+- [字符串处理-gstr](https://goframe.org/组件列表/文本处理/字符串处理-gstr.md)（更新：2024-10-31，约 9,145 tokens）
+  - 摘要：gstr 提供了强大便捷的文本处理组件，组件内置了大量常用的字符串处理方法，比较于 Golang 标准库更加全面丰富，可应对绝大部分业务场景。
+  - 核心章节：字符串判断 | 字符串长度 | 字符串创建 | 大小写转换 | 字符串比较 | 切分组合 等
+
+### 系统相关 / 定时器-gtimer
+
+- [定时器-基本使用](https://goframe.org/组件列表/系统相关/定时器-gtimer/定时器-基本使用.md)（更新：2024-10-31，约 958 tokens）
+  - 摘要：基本示例
+  - 核心章节：基本示例 | 单例任务 | 延迟任务 | SetTimeout 与 SetInterval | Exit 退出
+- [定时器-gtimer](https://goframe.org/组件列表/系统相关/定时器-gtimer.md)（更新：2024-11-12，约 689 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍 | 默认定时器 | 与 gcron 区别
+- [定时器-性能测试](https://goframe.org/组件列表/系统相关/定时器-gtimer/定时器-性能测试.md)（更新：2024-10-31，约 60 tokens）
+  - 摘要：性能测试
+  - 核心章节：性能测试
+
+### 编码解码
+
+- [二进制编解码-gbinary](https://goframe.org/组件列表/编码解码/二进制编解码-gbinary.md)（更新：2025-02-27，约 2,417 tokens）
+  - 摘要：goframe 框架提供了独立的二进制数据操作包 gbinary，主要用于各种数据类型与 [ ]byte 二进制类型之间的相互转换；以及针对于整型数据进行精准按位处理的功能。常用于网络通信时数据编码/解码，以及数据文件操作时的编码/解码。
+  - 核心章节：二进制操作示例 | 按位操作处理示例
+- [BASE64编解码-gbase64](https://goframe.org/组件列表/编码解码/BASE64编解码-gbase64.md)（更新：2024-10-31，约 62 tokens）
+  - 摘要：BASE64 编码解析。
+- [经典哈希函数-ghash](https://goframe.org/组件列表/编码解码/经典哈希函数-ghash.md)（更新：2024-10-31，约 525 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍 | 基准测试 | 重复测试
+- [HTML编解码-ghtml](https://goframe.org/组件列表/编码解码/HTML编解码-ghtml.md)（更新：2024-10-31，约 60 tokens）
+  - 摘要：HTML编码解析。
+- [URL编解码-gurl](https://goframe.org/组件列表/编码解码/URL编解码-gurl.md)（更新：2024-10-31，约 490 tokens）
+  - 摘要：URL 编码解析。
+  - 核心章节：URL 参数构建 | URL 参数编码与解码 | 解析 URL
+- [XML编解码-gxml](https://goframe.org/组件列表/编码解码/XML编解码-gxml.md)（更新：2024-10-31，约 61 tokens）
+  - 摘要：XML数据格式编码解析。
+- [INI编解码-gini](https://goframe.org/组件列表/编码解码/INI编解码-gini.md)（更新：2024-10-31，约 61 tokens）
+  - 摘要：INI数据格式编码解析。
+- [YAML编解码-gyaml](https://goframe.org/组件列表/编码解码/YAML编解码-gyaml.md)（更新：2024-10-31，约 63 tokens）
+  - 摘要：YAML 数据格式编码解析。
+- [TOML编解码-gtoml](https://goframe.org/组件列表/编码解码/TOML编解码-gtoml.md)（更新：2024-10-31，约 63 tokens）
+  - 摘要：TOML 数据格式编码解析。
+- [字符集转换-gcharset](https://goframe.org/组件列表/编码解码/字符集转换-gcharset.md)（更新：2024-10-31，约 237 tokens）
+  - 摘要：GoFrame 框架提供了强大的字符编码转换模块 gchatset，支持常见字符集的相互转换。
+- [压缩/解压-gcompress](https://goframe.org/组件列表/编码解码/压缩解压-gcompress.md)（更新：2024-10-31，约 72 tokens）
+  - 摘要：二进制数据压缩/解压，支持 Zlib/ GZip 算法。
+
+### 数据结构 / 数组类型-garray
+
+- [数组类型-基本使用](https://goframe.org/组件列表/数据结构/数组类型-garray/数组类型-基本使用.md)（更新：2024-10-31，约 1,863 tokens）
+  - 摘要：普通数组
+  - 核心章节：普通数组 | 排序数组 | Iterate* 数组遍历 | Pop* 数组项出栈 | Rand/PopRand 数组项随机获取/出栈 | Contains/ContainsI 包含判断 等
+- [数组类型-方法介绍](https://goframe.org/组件列表/数据结构/数组类型-garray/数组类型-方法介绍.md)（更新：2024-10-31，约 6,690 tokens）
+  - 摘要：以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： https://pkg.go.dev/github.com/gogf/gf/v2/container/garray
+  - 核心章节：Append | At | Chunk | Clear | Clone | Contains 等
+- [数组类型-garray](https://goframe.org/组件列表/数据结构/数组类型-garray.md)（更新：2024-10-31，约 225 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍
+
+### 文本处理 / 正则表达式-gregex
+
+- [正则表达式-基本使用](https://goframe.org/组件列表/文本处理/正则表达式-gregex/正则表达式-基本使用.md)（更新：2024-10-31，约 78 tokens）
+  - 摘要：一个简单示例：
+- [正则表达式-方法介绍](https://goframe.org/组件列表/文本处理/正则表达式-gregex/正则表达式-方法介绍.md)（更新：2024-10-31，约 1,535 tokens）
+  - 摘要：以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： https://pkg.go.dev/github.com/gogf/gf/v2/text/gregex
+  - 核心章节：IsMatch/IsMatchString | Match/MatchString | MatchAll/MatchAllString | Quote | Replace/ReplaceString | ReplaceFunc/ReplaceStringFunc 等
+- [正则表达式-gregex](https://goframe.org/组件列表/文本处理/正则表达式-gregex.md)（更新：2024-10-31，约 96 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍
+
+### 系统相关
+
+- [内存锁-gmlock](https://goframe.org/组件列表/系统相关/内存锁-gmlock.md)（更新：2024-10-31，约 801 tokens）
+  - 摘要：内存锁模块，也称之为 动态互斥锁 模块，支持按照 给定键名动态生成互斥锁，并发安全并支持 Try*Lock 特性。
+  - 核心章节：示例1，基本使用 | 示例2，TryLock非阻塞锁
+- [互斥锁-gmutex](https://goframe.org/组件列表/系统相关/互斥锁-gmutex.md)（更新：2025-02-27，约 1,038 tokens）
+  - 摘要：gmutex 模块是基于 atomic \+ channel 实现的高级互斥锁模块，支持更丰富的互斥锁特性。
+  - 核心章节：基准测试 | 示例1，基本使用 | 示例2， *Func 使用
+- [缓存管理-gcache](https://goframe.org/组件列表/系统相关/缓存管理-gcache.md)（更新：2024-10-31，约 30 tokens）
+  - 摘要：缓存管理由 gcache 模块实现，具体请参考 缓存管理 章节。
+- [命令管理-gcmd](https://goframe.org/组件列表/系统相关/命令管理-gcmd.md)（更新：2024-10-31，约 22 tokens）
+  - 摘要：具体请参考章节： 命令管理
+- [日志管理-glog](https://goframe.org/组件列表/系统相关/日志管理-glog.md)（更新：2024-10-31，约 31 tokens）
+  - 摘要：日志管理功能由 glog 模块实现，具体请参考 日志组件 章节。
+- [文件管理-gfile](https://goframe.org/组件列表/系统相关/文件管理-gfile.md)（更新：2024-10-31，约 10,530 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍 | 内容管理 | 内容替换 | 文件时间 | 文件大小 | 文件排序 等
+- [资源管理-gres](https://goframe.org/组件列表/系统相关/资源管理-gres.md)（更新：2024-10-31，约 30 tokens）
+  - 摘要：资源管理由 gres 模块实现，具体请参考 资源管理 章节。
+- [配置管理-gcfg](https://goframe.org/组件列表/系统相关/配置管理-gcfg.md)（更新：2024-10-31，约 30 tokens）
+  - 摘要：配置管理由 gcfg 模块实现，具体请参考 配置管理 章节。
+- [环境变量-genv](https://goframe.org/组件列表/系统相关/环境变量-genv.md)（更新：2024-10-31，约 500 tokens）
+  - 摘要：环境变量管理组件。
+  - 核心章节：SetMap | GetWithCmd | All | Map | Get | Set 等
+- [文件监控-gfsnotify](https://goframe.org/组件列表/系统相关/文件监控-gfsnotify.md)（更新：2024-10-31，约 1,074 tokens）
+  - 摘要：gfsnotify 能监控指定文件/目录的改变，如文件的增加、删除、修改、重命名等操作。
+  - 核心章节：添加监听 | 移除监听 | fs.inotify.max_user_instances与fs.inotify.max_user_watches
+- [模板引擎-gview](https://goframe.org/组件列表/系统相关/模板引擎-gview.md)（更新：2024-10-31，约 30 tokens）
+  - 摘要：模板引擎由 gview 模块实现，具体请参考 模板引擎 章节。
+- [协程管理-grpool](https://goframe.org/组件列表/系统相关/协程管理-grpool.md)（更新：2024-10-31，约 1,995 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍 | 使用示例
+- [构建信息-gbuild](https://goframe.org/组件列表/系统相关/构建信息-gbuild.md)（更新：2024-10-31，约 65 tokens）
+  - 摘要：用于获取采用 gf build 命令构建程序的构建信息。
+- [对象信息-gstructs](https://goframe.org/组件列表/系统相关/对象信息-gstructs.md)（更新：2024-10-31，约 468 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍 | 常用方法
+
+### 数据结构 / 集合类型-gset
+
+- [集合类型-基本使用](https://goframe.org/组件列表/数据结构/集合类型-gset/集合类型-基本使用.md)（更新：2024-10-31，约 1,265 tokens）
+  - 摘要：基本使用
+  - 核心章节：基本使用 | 交差并补集 | Contains/ContainsI 包含判断 | Pop/Pops 集合项出栈 | Join 集合项串连 | IsSubsetOf 子集判断 等
+- [集合类型-性能测试](https://goframe.org/组件列表/数据结构/集合类型-gset/集合类型-性能测试.md)（更新：2025-02-27，约 350 tokens）
+  - 摘要：https://github.com/gogf/gf/blob/master/container/gset/gset\z\bench\test.go
+- [集合类型-方法介绍](https://goframe.org/组件列表/数据结构/集合类型-gset/集合类型-方法介绍.md)（更新：2024-10-31，约 3,323 tokens）
+  - 摘要：以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： https://pkg.go.dev/github.com/gogf/gf/v2/container/gset
+  - 核心章节：NewStrSet | NewStrSetFrom | Add | AddIfNotExist | AddIfNotExistFunc | AddIfNotExistFuncLock 等
+- [集合类型-gset](https://goframe.org/组件列表/数据结构/集合类型-gset.md)（更新：2024-10-31，约 101 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍
+
+### 数据结构 / 链表类型-glist
+
+- [链表类型-基本使用](https://goframe.org/组件列表/数据结构/链表类型-glist/链表类型-基本使用.md)（更新：2024-10-31，约 1,405 tokens）
+  - 摘要：基础使用
+  - 核心章节：基础使用 | 链表遍历 | Push* 元素项入栈 | Pop* 元素项出栈 | Move*/Insert* 元素项移动、插入 | Join 元素项串连 等
+- [链表类型-性能测试](https://goframe.org/组件列表/数据结构/链表类型-glist/链表类型-性能测试.md)（更新：2025-02-27，约 136 tokens）
+  - 摘要：https://github.com/gogf/gf/blob/master/container/glist/glist\z\bench\test.go
+- [链表类型-glist](https://goframe.org/组件列表/数据结构/链表类型-glist.md)（更新：2024-10-31，约 75 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍
+
+### 数据结构 / 泛型类型-gvar
+
+- [泛型类型-基本使用](https://goframe.org/组件列表/数据结构/泛型类型-gvar/泛型类型-基本使用.md)（更新：2024-10-31，约 307 tokens）
+  - 摘要：基本使用
+  - 核心章节：基本使用 | JSON 序列化/反序列
+- [泛型类型-方法介绍](https://goframe.org/组件列表/数据结构/泛型类型-gvar/泛型类型-方法介绍.md)（更新：2024-10-31，约 5,241 tokens）
+  - 摘要：以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： https://pkg.go.dev/github.com/gogf/gf/v2/container/gvar
+  - 核心章节：New | Create | Clone | Set | Val | Interface 等
+- [泛型类型-注意事项](https://goframe.org/组件列表/数据结构/泛型类型-gvar/泛型类型-注意事项.md)（更新：2024-10-31，约 334 tokens）
+  - 摘要：注意事项
+  - 核心章节：注意事项 | 使用建议
+- [泛型类型-gvar](https://goframe.org/组件列表/数据结构/泛型类型-gvar.md)（更新：2024-10-31，约 189 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍
+
+### 数据结构 / 安全类型-gtype
+
+- [安全类型-基本使用](https://goframe.org/组件列表/数据结构/安全类型-gtype/安全类型-基本使用.md)（更新：2024-10-31，约 401 tokens）
+  - 摘要：gtype 并发安全基本类型的使用非常简单，往往就类似以下几个方法(以 gtype.Int 类型举例)：
+  - 核心章节：基本使用 | JSON 序列化/反序列
+- [安全类型-性能测试](https://goframe.org/组件列表/数据结构/安全类型-gtype/安全类型-性能测试.md)（更新：2024-10-31，约 492 tokens）
+  - 摘要：基准测试结果如下：
+- [安全类型-gtype](https://goframe.org/组件列表/数据结构/安全类型-gtype.md)（更新：2024-10-31，约 278 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍
+
+### 系统相关 / 时间管理-gtime
+
+- [时间管理-工具方法](https://goframe.org/组件列表/系统相关/时间管理-gtime/时间管理-工具方法.md)（更新：2024-10-31，约 1,230 tokens）
+  - 摘要：接口文档：
+  - 核心章节：示例1，基本使用 | 示例2，设置时区 | 示例3， StrToTime
+- [时间管理-方法介绍](https://goframe.org/组件列表/系统相关/时间管理-gtime/时间管理-方法介绍.md)（更新：2024-10-31，约 2,498 tokens）
+  - 摘要：以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： https://pkg.go.dev/github.com/gogf/gf/v2/os/gtime
+  - 核心章节：New | Now | Format | String | Timestamp | ToZone 等
+- [时间管理-gtime](https://goframe.org/组件列表/系统相关/时间管理-gtime.md)（更新：2024-10-31，约 152 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍
+- [时间管理-时间格式](https://goframe.org/组件列表/系统相关/时间管理-gtime/时间管理-时间格式.md)（更新：2024-10-31，约 542 tokens）
+  - 摘要：注意事项： gtime.Time 对象通过 Format 方法来实现自定义格式的时间日期转换，该方法与标准库 time.Time 的 Format 方法冲突。在 gtime.Time 对象中，通过 Layout 方法实现标准库 time.Time 的 Format 格式，例如： `t.Layout(2006-01-02 1505)`。
+- [时间管理-时间对象](https://goframe.org/组件列表/系统相关/时间管理-gtime/时间管理-时间对象.md)（更新：2024-10-31，约 935 tokens）
+  - 摘要：时间对象
+  - 核心章节：时间对象 | 创建对象 | 使用示例
+
+### 数据结构 / 队列类型-gqueue
+
+- [队列类型-基本使用](https://goframe.org/组件列表/数据结构/队列类型-gqueue/队列类型-基本使用.md)（更新：2024-10-31，约 519 tokens）
+  - 摘要：基本使用
+  - 核心章节：基本使用 | 元素入队/出队 | 队列长度 | 队列关闭 | gqueue 与 glist
+- [队列类型-性能测试](https://goframe.org/组件列表/数据结构/队列类型-gqueue/队列类型-性能测试.md)（更新：2025-02-27，约 252 tokens）
+  - 摘要：https://github.com/gogf/gf/blob/master/container/gqueue/gqueue\z\bench\test.go
+- [队列类型-gqueue](https://goframe.org/组件列表/数据结构/队列类型-gqueue.md)（更新：2024-10-31，约 121 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍
+
+### 系统相关 / 定时任务-gcron
+
+- [定时任务-表达式](https://goframe.org/组件列表/系统相关/定时任务-gcron/定时任务-表达式.md)（更新：2024-10-31，约 707 tokens）
+  - 摘要：定时任务采用了类 Linux Crontab 的表达格式，使得开发者能够快速理解掌握定时任务表达式技巧。但需要注意的是，由于定时任务模块是基于代码层面的控制，因此控制的粒度会更细，最小粒度到 秒，格式被划分为了 6 段。而 Linux Crontab 是基于程序层面的控制，最小粒度到 分，格式被划分为了 5 段。
+  - 核心章节：基本介绍 | 特殊字符 | 表达式示例
+- [定时任务-基本使用](https://goframe.org/组件列表/系统相关/定时任务-gcron/定时任务-基本使用.md)（更新：2024-10-31，约 2,220 tokens）
+  - 摘要：基本使用
+  - 核心章节：基本使用 | 单例定时任务 | 单次定时任务 | 指定次数的定时任务 | 获取所有注册的定时任务信息 | 任务搜索 等
+- [定时任务-gcron与gtimer](https://goframe.org/组件列表/系统相关/定时任务-gcron/定时任务-gcron与gtimer.md)（更新：2024-10-31，约 256 tokens）
+  - 摘要：gcron 与 gtimer 区别
+  - 核心章节：gcron 与 gtimer 区别
+- [定时任务-gcron](https://goframe.org/组件列表/系统相关/定时任务-gcron.md)（更新：2024-11-12，约 401 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍
+
+### 单元测试
+
+- [单元测试-gtest](https://goframe.org/组件列表/单元测试/单元测试-gtest.md)（更新：2024-10-31，约 823 tokens）
+  - 摘要：gtest 模块提供了简便化的、轻量级的、常用的单元测试方法。是基于标准库 testing 的功能扩展封装，主要增加实现了以下特性：
+- [单元测试](https://goframe.org/组件列表/单元测试.md)（更新：2024-10-31，约 21 tokens）
+  - 摘要：- 单元测试-gtest
+
+### 数据结构 / 树形类型-gtree
+
+- [树形类型-基本使用](https://goframe.org/组件列表/数据结构/树形类型-gtree/树形类型-基本使用.md)（更新：2024-10-31，约 475 tokens）
+  - 摘要：基本使用
+  - 核心章节：基本使用 | 前序/后续遍历
+- [树形类型-方法介绍](https://goframe.org/组件列表/数据结构/树形类型-gtree/树形类型-方法介绍.md)（更新：2024-10-31，约 5,467 tokens）
+  - 摘要：以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： https://pkg.go.dev/github.com/gogf/gf/v2/container/gtree
+  - 核心章节：NewBTree | NewBTreeFrom | Clone | Set | Sets | Get 等
+- [树形类型-gtree](https://goframe.org/组件列表/数据结构/树形类型-gtree.md)（更新：2024-12-09，约 459 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍
+
+### 数据结构 / 对象复用-gpool
+
+- [对象复用-基本使用](https://goframe.org/组件列表/数据结构/对象复用-gpool/对象复用-基本使用.md)（更新：2024-10-31，约 365 tokens）
+  - 摘要：基本使用
+  - 核心章节：基本使用 | 创建及销毁方法
+- [对象复用-gpool](https://goframe.org/组件列表/数据结构/对象复用-gpool.md)（更新：2024-10-31，约 286 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍 | gpool 与 sync.Pool
+
+### 功能调试
+
+- [调试功能-gdebug](https://goframe.org/组件列表/功能调试/调试功能-gdebug.md)（更新：2024-10-31，约 355 tokens）
+  - 摘要：goframe 框架提供了丰富的调试功能，由 gdebug 组件实现。
+- [功能调试](https://goframe.org/组件列表/功能调试.md)（更新：2024-10-31，约 22 tokens）
+  - 摘要：- 调试功能-gdebug
+
+### 数据结构 / 并发安全环-gring
+
+- [并发安全环-基本使用](https://goframe.org/组件列表/数据结构/并发安全环-gring/并发安全环-基本使用.md)（更新：2024-10-31，约 642 tokens）
+  - 摘要：约瑟夫问题
+  - 核心章节：约瑟夫问题
+- [并发安全环-方法介绍](https://goframe.org/组件列表/数据结构/并发安全环-gring/并发安全环-方法介绍.md)（更新：2024-10-31，约 1,849 tokens）
+  - 摘要：以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： https://pkg.go.dev/github.com/gogf/gf/v2/container/gring
+  - 核心章节：New | Val | Len | Cap | Set | Put 等
+- [并发安全环-gring](https://goframe.org/组件列表/数据结构/并发安全环-gring.md)（更新：2024-10-31，约 144 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍
+
+### I18N组件
+
+- [国际化-gi18n](https://goframe.org/组件列表/I18N组件/国际化-gi18n.md)（更新：2024-10-31，约 23 tokens）
+  - 摘要：详情请参考章节： I18N国际化
+- [I18N组件](https://goframe.org/组件列表/I18N组件.md)（更新：2024-10-31，约 20 tokens）
+  - 摘要：- 国际化-gi18n
+
+### 系统相关 / 进程管理-gproc
+
+- [进程管理-进程通信](https://goframe.org/组件列表/系统相关/进程管理-gproc/进程管理-进程通信.md)（更新：2024-10-31，约 600 tokens）
+  - 摘要：目前 gproc 组件提供的进程通信特性属于实验性特性！
+- [进程管理-信号监听](https://goframe.org/组件列表/系统相关/进程管理-gproc/进程管理-信号监听.md)（更新：2024-10-31，约 899 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍 | 示例1，使用标准库信号监听 | 示例2，使用 gproc 信号监听
+- [进程管理-gproc](https://goframe.org/组件列表/系统相关/进程管理-gproc.md)（更新：2024-10-31，约 220 tokens）
+  - 摘要：进程管理以及进程间的通信是通过 gproc 模块实现的，其中进程间通信采用的是本地socket通信机制。
+- [进程管理-基本使用](https://goframe.org/组件列表/系统相关/进程管理-gproc/进程管理-基本使用.md)（更新：2024-10-31，约 533 tokens）
+  - 摘要：执行Shell命令
+  - 核心章节：执行Shell命令 | 主进程与子进程 | 多进程管理
+- [进程管理-链路跟踪](https://goframe.org/组件列表/系统相关/进程管理-gproc/进程管理-链路跟踪.md)（更新：2024-10-31，约 243 tokens）
+  - 摘要：基本介绍
+  - 核心章节：基本介绍 | 使用示例

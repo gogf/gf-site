@@ -1,0 +1,33 @@
+# GoFrame — 数据返回
+
+> HTTP Server 的数据返回通过 ghttp.Response 对象实现， ghttp.Response 对象实现了标准库的 http.ResponseWriter 接口。数据输出使用 Write* 相关方法实现，并且数据输出采用了 Buffer 机制，因此数据的处理效率比较高。任何时候可以通过 OutputBuffer 方法输出缓冲区数据到客户端，并清空缓冲区数据。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：数据返回
+- 栏目主页：https://goframe.org/WEB服务开发/数据返回
+- 栏目导读 (Markdown)：https://goframe.org/WEB服务开发/数据返回.md
+- 文档版本：2.1.x
+- 收录文档：6 篇（总计约 2,945 tokens，最近更新：2024-10-31）
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [数据返回-缓冲控制](https://goframe.org/WEB服务开发/数据返回/数据返回-缓冲控制.md)（更新：2024-10-31，约 358 tokens）
+  - 摘要：Response 输出采用了缓冲控制，输出的内容预先写入到一块缓冲区，等待服务方法执行完毕后才真正地输出到客户端。该特性在提高执行效率同时为输出内容的控制提供了更高的灵活性。
+- [数据返回-JSON/XML](https://goframe.org/WEB服务开发/数据返回/数据返回-JSONXML.md)（更新：2024-10-31，约 697 tokens）
+  - 摘要：相关方法：
+  - 核心章节：JSON | JSONP | XML
+- [数据返回-Redirect](https://goframe.org/WEB服务开发/数据返回/数据返回-Redirect.md)（更新：2024-10-31，约 407 tokens）
+  - 摘要：我们可以通过 RedirectTo/RedirectBack 来实现页面之间的跳转，该功能通过 Location Header 实现。相关方法：
+  - 核心章节：RedirectTo | RedirectBack
+- [数据返回-Exit控制](https://goframe.org/WEB服务开发/数据返回/数据返回-Exit控制.md)（更新：2024-10-31，约 476 tokens）
+  - 摘要：Exit, ExitAll 与 ExitHook
+  - 核心章节：Exit, ExitAll 与 ExitHook | Exit 返回方法
+- [数据返回-文件下载](https://goframe.org/WEB服务开发/数据返回/数据返回-文件下载.md)（更新：2024-10-31，约 389 tokens）
+  - 摘要：Response 对象支持文件下载。
+  - 核心章节：ServeFile | ServeFileDownload
+- [数据返回-模板解析](https://goframe.org/WEB服务开发/数据返回/数据返回-模板解析.md)（更新：2024-10-31，约 618 tokens）
+  - 摘要：相关方法：
+  - 核心章节：内置变量 | 使用示例
