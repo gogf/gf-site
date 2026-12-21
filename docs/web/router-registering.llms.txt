@@ -1,0 +1,58 @@
+# GoFrame — Router - Registration
+
+> How to perform route registration and management in the GoFrame framework. The WebServer provides multiple route registration modes through the ghttp package and offers powerful API functionality. Especially since version 2 of the framework, the feature of…
+
+## Section Metadata
+
+- Section Path: Documentation / WEB Service Development / Router / Router - Registration
+- Section Page: https://goframe.org/docs/web/router-registering
+- Section Overview (Markdown): https://goframe.org/docs/web/router-registering.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 8 docs (~17,916 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Router](https://goframe.org/en/docs/web/router.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Standard Router](https://goframe.org/en/docs/web/router-registering-strict-router.llms.txt) (3 docs, ~5,853 tokens): Standardized router registration method of GoFrame framework, suitable for complex projects and team collaboration. Supported from version…
+
+## Documents
+
+### Direct Documents
+
+- [Registration - Function](https://goframe.org/docs/web/router-registering-callback.md) (updated: 2026-12-18, ~1,477 tokens)
+  - Summary: A detailed guide to function-based route registration via BindHandler in GoFrame. Covers dual support for standard request handlers and strict-route functions with runnable…
+  - Sections: Function Registration | Examples | Standard Library Handler Adapters: WrapF and WrapH
+  - Keywords: GoFrame, GoFrame Framework, ghttp, Route Registration, Function Registration, BindHandler, Object Methods, Package Methods
+- [Registration - Object](https://goframe.org/docs/web/router-registering-struct.md) (updated: 2026-12-18, ~4,155 tokens)
+  - Summary: Object registration binds routes through an instantiated controller object that stays resident in memory across requests. Based on GoFrame v2 source code, this guide covers the…
+  - Sections: Introduction | Object Registering - BindObject | Binding Route Methods - BindObjectMethod | RESTful Object Registering - BindObjectRest | Constructor Method Init and Destructor Method Shut
+  - Keywords: route registering, object registering, GoFrame, GoFrame framework, ghttp, BindObject, BindObjectMethod, BindObjectRest
+- [Registration - Group Routing](https://goframe.org/docs/web/router-registering-group.md) (updated: 2026-12-18, ~3,401 tokens)
+  - Summary: A complete guide to group routing with RouterGroup in GoFrame, covering Server.Group, Domain.Group, nested subgroups, and Clone, along with chainable methods including Bind,…
+  - Sections: Group Routing | Simple Example | Strict-Route Binding - Bind | Hierarchical Registration | Batch Registration
+  - Keywords: GoFrame, GoFrame Framework, ghttp, Group Routing, RouterGroup, Router Registration, Group.Bind, Domain.Group
+- [Registration - Domain Routing](https://goframe.org/docs/web/router-registering-domain.md) (updated: 2026-12-18, ~2,530 tokens)
+  - Summary: A comprehensive guide to multi-domain route registration and management via Server.Domain in GoFrame. Covers Domain group routing (Domain.Group), domain-scoped middleware (Use/Bin…
+  - Sections: Introduction | Complete *ghttp.Domain API Reference | Group Routing & Domain-Scoped Middleware (Recommended) | Object Binding & Domain Hooks | Binding Domains via g.Meta in Strict Routing | Matching Priority & Important Constraints
+  - Keywords: GoFrame, GoFrame Framework, ghttp, Domain Routing, Multi-Domain, Server.Domain, Domain, Domain.Group
+
+### Standard Router
+
+- [Standard Router - Example](https://goframe.org/docs/web/router-registering-strict-router-example.md) (updated: 2026-12-18, ~1,891 tokens)
+  - Summary: Walkthrough of setting up and running a complete Hello service with GoFrame's Standard Router, covering config.yaml configuration, request/response struct definitions, Group.Bind…
+  - Sections: Configuration File | Sample Code | API Documentation | SwaggerUI | Return Middleware
+  - Keywords: GoFrame, GoFrame Framework, Standard Router, Strict Routing, Router, API Documentation, SwaggerUI, Redoc
+- [Standard Router - Usage](https://goframe.org/docs/web/router-registering-strict-router-usage.md) (updated: 2026-12-18, ~2,965 tokens)
+  - Summary: Comprehensive usage guide for GoFrame v2 strict routing, covering handler signatures and return types (removal of mandatory Req/Res suffix checks since v2.8.0 with generic and non…
+  - Sections: Router Method Definition | Unified Router Registration | Standardized Parameter Structure | Input Data Validation | Unified Return Middleware | Extended Introduction
+  - Keywords: GoFrame, GoFrame Framework, Strict Routing, Standard Router, Handler Signature, Request Struct, Response Struct, Generic Response
+- [Standard Router - FAQ](https://goframe.org/docs/web/router-registering-strict-router-faq.md) (updated: 2026-12-18, ~997 tokens)
+  - Summary: Frequently asked questions and solutions for GoFrame v2 strict routing, including binding multiple HTTP methods or all methods via method:"all", receiving a top-level JSON array…
+  - Sections: How to support multiple HTTP Method submissions for the same API under strict routing | How to receive a top-level JSON array request body directly in a strict-route Req struct | How to make the Data field return only as an array without a named key-value pair using the default provided Response structure
+  - Keywords: GoFrame, GoFrame Framework, Strict Routing, Standard Router, FAQ, HTTP Method, method:all, RESTful API
+- [Standard Router](https://goframe.org/docs/web/router-registering-strict-router.md) (updated: 2024-11-27, ~500 tokens)
+  - Summary: Standardized router registration method of GoFrame framework, suitable for complex projects and team collaboration. Supported from version v2.0, covering features like structured…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame Framework, Router Registration, Specified Router, API Design, API Documentation, OpenAPIv3, SwaggerUI

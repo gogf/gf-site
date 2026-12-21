@@ -1,0 +1,50 @@
+# GoFrame — Utilities
+
+> Overview and index of all 9 utility sub-packages under GoFrame's util directory: grand (random), guid (unique ID), gmeta (struct metadata), gconv (type conversion), gvalid (validation), gpage (pagination, deprecated), gutil (utility functions), gtag (struct…
+
+## Section Metadata
+
+- Section Path: Documentation / Components Category / Utilities
+- Section Page: https://goframe.org/docs/components/util
+- Section Overview (Markdown): https://goframe.org/docs/components/util.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 9 docs (~11,925 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Components Category](https://goframe.org/en/docs/components.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Random](https://goframe.org/docs/components/util-grand.md) (updated: 2026-12-18, ~1,024 tokens)
+  - Summary: Detailed guide to GoFrame's high-performance random utility package util/grand, powered by an asynchronous crypto/rand buffered channel for both cryptographic randomness and high…
+  - Sections: Basic Introduction | Characters | Random Integers | Random Duration | Random Bytes & Strings | Permutations & Probability Calculations ...
+  - Keywords: GoFrame, GoFrame Framework, grand, util/grand, random number, random integer, random string, random duration
+- [Unique Number](https://goframe.org/docs/components/util-guid.md) (updated: 2026-12-18, ~1,019 tokens)
+  - Summary: Detailed guide to GoFrame's util/guid package for generating high-performance 32-byte global unique strings composed of digits and lowercase letters. Covers default and…
+  - Sections: Basic Introduction | Generation Mechanism | Benchmark | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, guid, GUID, util/guid, guid.S, global unique ID, unique identifier
+- [Metadata](https://goframe.org/docs/components/util-gmeta.md) (updated: 2026-12-18, ~713 tokens)
+  - Summary: Detailed guide to the util/gmeta metadata package in GoFrame, explaining how to embed gmeta.Meta (aliased as g.Meta) into custom structs to attach metadata tags and retrieve them…
+  - Sections: Basic Introduction | Return Values & Edge Cases | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, gmeta, gmeta.Meta, g.Meta, metadata, struct metadata, struct tag
+- [Type Conversion](https://goframe.org/docs/components/util-gconv.md) (updated: 2024-11-24, ~40 tokens)
+  - Summary: The type conversion feature in the GoFrame framework is implemented by the gconv module. By referring to specific sections, users can gain an in-depth understanding of how to…
+  - Keywords: GoFrame, GoFrame Framework, gconv Module, Type Conversion, GoFrame Type Conversion, gconv Type Conversion, GoFrame gconv, GoFrame Documentation
+- [Data Validation](https://goframe.org/docs/components/util-gvalid.md) (updated: 2024-11-24, ~39 tokens)
+  - Summary: GoFrame framework's gvalid module, which is the core component for implementing data and form validation. gvalid plays an important role in GoFrame, providing powerful data…
+  - Keywords: GoFrame, GoFrame framework, data validation, gvalid module, data verification, form validation, core component, gvalid usage
+- [Pagination](https://goframe.org/docs/components/util-gpage.md) (updated: 2026-12-18, ~205 tokens)
+  - Summary: Overview of GoFrame's util/gpage utility package for web pagination management, covering dynamic, static, Ajax, and custom pagination styles. Note that util/gpage and…
+  - Keywords: GoFrame, GoFrame framework, gpage, gpage module, util/gpage, pagination management, web service development, Request.GetPage
+- [Utility Functions](https://goframe.org/docs/components/util-gutil.md) (updated: 2026-12-18, ~3,821 tokens)
+  - Summary: Comprehensive guide to GoFrame's util/gutil package covering pretty data dumping (Dump/DumpWithType/DumpWithOption/DumpTo/DumpJson), safe goroutines and panic recovery (Go/Try/Try…
+  - Sections: Basic Introduction | Data Dumping & Debugging | Safe Goroutines & Exception Handling | Deep Copy, Empty/Type Checks & Default Values | Generic & Basic Comparators | Collection Utilities: Keys, Values & Map* ...
+  - Keywords: GoFrame, GoFrame Framework, gutil, util/gutil, utility functions, Dump, DumpWithType, DumpWithOption
+- [Tag Management-gtag](https://goframe.org/docs/components/util-gtag.md) (updated: 2026-12-18, ~3,278 tokens)
+  - Summary: Comprehensive guide to GoFrame util/gtag struct tag management, covering all 41 standard struct tag constants and short tags, StructTagPriority field mapping precedence, the v2.10…
+  - Sections: Basic Introduction | Usage | API Documentation | Standard Framework Struct Tag Constants | Tag Text Registration & {key} Placeholder Parsing | Global Enums Management ...
+  - Keywords: GoFrame, GoFrame Framework, gtag, Struct Tag, StructTagPriority, Tag Placeholder, gtag.Parse, BodyValueAll
+- [Running Mode-gmode](https://goframe.org/docs/components/util-gmode.md) (updated: 2026-12-18, ~1,786 tokens)
+  - Summary: Detailed guide to the GoFrame util/gmode package for application release/runtime mode management. Covers the five constants (NOT_SET, DEVELOP, TESTING, STAGING, PRODUCT), setter…
+  - Sections: Basic Introduction | Usage | API Documentation | Mode Constants | Exported API Summary | Mode() Auto-Detection Priority ...
+  - Keywords: GoFrame, GoFrame Framework, gmode, Running Mode, Environment Mode, DEVELOP, TESTING, STAGING

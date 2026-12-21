@@ -1,0 +1,50 @@
+# GoFrame — TCP
+
+> Detailed introduction to the gtcp network communication component in the GoFrame framework, which implements an easy-to-use, lightweight, high-concurrency TCPServer. Covers core APIs including server creation, singleton retrieval, TLS encrypted listening,…
+
+## Section Metadata
+
+- Section Path: Documentation / Components Category / Network / TCP
+- Section Page: https://goframe.org/docs/components/network-gtcp
+- Section Overview (Markdown): https://goframe.org/docs/components/network-gtcp.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 6 docs (~9,347 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Network](https://goframe.org/en/docs/components/network.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [TCP - Object](https://goframe.org/en/docs/components/network-gtcp-conn.llms.txt) (2 docs, ~3,867 tokens): Detailed guide to the gtcp.Conn TCP connection object in GoFrame, covering connection creation, data writing with retry policies, reading…
+
+## Documents
+
+### Direct Documents
+
+- [TCP - Methods](https://goframe.org/docs/components/network-gtcp-funcs.md) (updated: 2026-12-18, ~964 tokens)
+  - Summary: Detailed introduction to the common utility methods provided by the gtcp module in GoFrame, covering standard library net.Conn creation, TLS encrypted client connections,…
+  - Sections: Introduction | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, TCP Component, gtcp Module, Utility Methods, NewNetConn, NewNetConnTLS, NewNetConnKeyCrt
+- [TCP - TLS](https://goframe.org/docs/components/network-gtcp-tls.md) (updated: 2026-12-18, ~1,004 tokens)
+  - Summary: Detailed guide on implementing secure TLS encrypted network communication with the gtcp module in GoFrame. Explains server and client creation APIs using certificate and key files…
+  - Sections: Introduction | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, gtcp, TLS Encryption, Secure Communication, Network Communication, NewServerTLS, NewServerKeyCrt
+- [TCP - Connection Pool](https://goframe.org/docs/components/network-gtcp-connection-pool.md) (updated: 2026-12-18, ~1,517 tokens)
+  - Summary: Detailed introduction to the connection pool feature in GoFrame's gtcp module implemented via PoolConn, which caches connections with a default TTL of 10 seconds and provides…
+  - Sections: Introduction | Example 1: Basic Usage | Example 2: Connection Disconnection Handling
+  - Keywords: GoFrame, GoFrame Framework, TCP Connection Pool, gtcp Module, PoolConn, NewPoolConn, Connection Pool Feature, Short Connection Operations
+
+### TCP - Object
+
+- [TCP - Object](https://goframe.org/docs/components/network-gtcp-conn.md) (updated: 2026-12-18, ~1,995 tokens)
+  - Summary: Detailed guide to the gtcp.Conn TCP connection object in GoFrame, covering connection creation, data writing with retry policies, reading by length/line/delimiter, read/write…
+  - Sections: Introduction | Writing Operations | Reading Operations | Timeout Handling | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, gtcp, TCP Connection Object, gtcp.Conn, NewConn, NewConnTLS, NewConnKeyCrt
+- [TCP Object - Senior](https://goframe.org/docs/components/network-gtcp-conn-senior.md) (updated: 2026-12-18, ~2,010 tokens)
+  - Summary: Detailed guide on building high-concurrency TCP long-lived connections and asynchronous full-duplex communication using gtcp in GoFrame. Covers read/write separation and…
+  - Sections: Advanced Development | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, gtcp, gtcp.Conn, TCP Long Connection, Asynchronous Communication, Full Duplex Communication, SendPkg
+- [TCP Object - Package](https://goframe.org/docs/components/network-gtcp-conn-package.md) (updated: 2026-12-18, ~1,857 tokens)
+  - Summary: Detailed guide to solving TCP sticky-packet issues with the simple message package protocol in GoFrame's gtcp module. Explains the big-endian length-prefix protocol format,…
+  - Sections: Simple Protocol | Operation Methods | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, TCP, Sticky Packet, Packet Framing, gtcp, Data Protocol, Pack and Unpack

@@ -1,0 +1,81 @@
+# GoFrame — Error Handling
+
+> The GoFrame framework provides powerful error handling capabilities implemented through the gerror component, with all components returning errors accompanied by stack information, allowing developers to quickly pinpoint issues. Using this framework can…
+
+## Section Metadata
+
+- Section Path: Documentation / Core Components / Error Handling
+- Section Page: https://goframe.org/docs/core/gerror
+- Section Overview (Markdown): https://goframe.org/docs/core/gerror.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 14 docs (~18,426 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Core Components](https://goframe.org/en/docs/core.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Error Handling - Error Code](https://goframe.org/en/docs/core/gerror-code.llms.txt) (5 docs, ~4,727 tokens): Introduces the error code feature and usage of the GoFrame framework's gcode component as a documentation navigation page guiding…
+
+## Documents
+
+### Direct Documents
+
+- [Error Handling - Methods](https://goframe.org/docs/core/gerror-funcs.md) (updated: 2026-12-18, ~956 tokens)
+  - Summary: Covers the commonly used error creation and wrapping functions in GoFrame gerror, including New/Newf for creating errors with stack traces, Wrap/Wrapf for building multi-level…
+  - Sections: New/Newf | Wrap/Wrapf | NewSkip/NewSkipf | WrapSkip/WrapSkipf | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, Error Handling, gerror, Error Creation, Error Wrapping, New, Newf
+- [Error Handling - Stack](https://goframe.org/docs/core/gerror-stack.md) (updated: 2026-12-18, ~1,888 tokens)
+  - Summary: In-depth guide to stack tracing and automatic duplicate stack-frame deduplication in the GoFrame gerror component. Covers automatic stack capture with New and Wrap, exact return…
+  - Sections: Error Stack | HasStack Determine Whether an Error Includes a Stack | Stack Get Stack Information | Current Get the Current error | Unwrap Get the Next Level error | Cause Get the Root Error error ...
+  - Keywords: GoFrame, GoFrame framework, error handling, stack features, gerror, Go language, error tracing, stack recording
+- [Error Handling - Comparison](https://goframe.org/docs/core/gerror-comparison.md) (updated: 2026-12-18, ~1,920 tokens)
+  - Summary: Detailed guide to error comparison and type matching in GoFrame gerror, covering Equal and its IEqual interface, Is for error chain matching (including deprecation notice for…
+  - Sections: Equal Comparison Method | Is Checking Whether an Error Chain Contains a Target Error | As Converting an Error to a Specific Type | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, Error Handling, Error Comparison, gerror, Equal, Is, As
+- [Error Handling - Other Features](https://goframe.org/docs/core/gerror-other.md) (updated: 2026-12-18, ~3,379 tokens)
+  - Summary: Detailed guide to advanced features of the GoFrame gerror component, including creating custom error objects with NewWithOption and the Option struct (including Args), printing…
+  - Sections: NewWithOption Custom Error Creation | fmt Formatting | Log Component Support | JSON Serialization Support | Stack Printing Mode | Deprecated APIs and Configurations
+  - Keywords: GoFrame, GoFrame Framework, Error Handling, gerror, NewWithOption, Option, fmt formatting, Log Output
+- [Error Handling - i18n Support](https://goframe.org/docs/core/gerror-i18n.md) (updated: 2026-12-18, ~2,185 tokens)
+  - Summary: Detailed guide to error internationalization support in the GoFrame gerror component (v2.9.8+). Explains how the ITextArgs interface separates error message templates from…
+  - Sections: Basic Introduction | Interface Definition | Use Cases | Complete Examples
+  - Keywords: GoFrame, GoFrame Framework, Error Handling, Internationalization, i18n, ITextArgs, Multi-language, Error Translation
+- [Error Handling - Interface Design](https://goframe.org/docs/core/gerror-interface.md) (updated: 2026-12-18, ~1,925 tokens)
+  - Summary: A complete reference to all seven public error extension interfaces in GoFrame errors/gerror/gerror.go (IEqual, ICode, IStack, ICause, ICurrent, IUnwrap, ITextArgs) and how they…
+  - Sections: Overview | Summary of All 7 Public Extension Interfaces | Notes on gerror.Is and gerror.As | Complete Example: Custom Error Implementing Extension Interfaces | Related Documentation
+  - Keywords: GoFrame, GoFrame framework, error handling, gerror, interface design, custom error, IEqual, ICode
+- [Error Handling - Best Practices](https://goframe.org/docs/core/gerror-practice.md) (updated: 2026-12-18, ~910 tokens)
+  - Summary: Summarizes key best practices for error handling with GoFrame gerror, focusing on printing stack traces with %+v, understanding the output difference between the default brief…
+  - Sections: Print Stack Information in Error Objects | Avoid Repeated Error Message Printing When Using the Wrap Method | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, Error Handling, Best Practices, gerror, Error Stack, Wrap, Wrapf
+- [Error Handling - Performance](https://goframe.org/docs/core/gerror-benchmark.md) (updated: 2026-12-18, ~246 tokens)
+  - Summary: Provides benchmark performance test results for various error handling methods in the GoFrame framework's gerror component, including New, Newf, Wrap, Wrapf, NewSkip, and NewCode.…
+  - Keywords: GoFrame, GoFrame Framework, Error Handling, Performance Testing, Benchmark, Performance Optimization, Go Language, Programming Framework
+
+### Error Handling - Error Code
+
+- [Error Code - Interface](https://goframe.org/docs/core/gerror-code-interface.md) (updated: 2026-12-18, ~815 tokens)
+  - Summary: Comprehensive guide to the interface-based design of GoFrame gcode, covering the Code interface (Code(), Message(), Detail() any), the built-in New and WithCode constructors with…
+  - Sections: Introduction | Interface Definition | Default Implementation | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, gcode, gerror, Error Handling, Error Code Interface, Code, New
+- [Error Code - Example](https://goframe.org/docs/core/gerror-code-example.md) (updated: 2026-12-18, ~1,646 tokens)
+  - Summary: Comprehensive guide to creating and manipulating error objects with error codes in GoFrame gerror, covering NewCode/NewCodef, WrapCode/WrapCodef, NewCodeSkip/WrapCodeSkip for…
+  - Sections: Create an error with Error Code | Code | HasCode | (*Error).SetCode | Custom Error Code Interface ICode
+  - Keywords: GoFrame, GoFrame Framework, Error Handling, Error Code, Stack Information, NewCode, NewCodef, NewCodeSkip
+- [Error Code - Extension](https://goframe.org/docs/core/gerror-code-extension.md) (updated: 2026-12-18, ~709 tokens)
+  - Summary: Detailed guide to extending error codes in GoFrame gcode using the Detail field for complex business scenarios. Demonstrates defining a BizCode struct with user context, attaching…
+  - Sections: Business Error Codes | Customizing Response Middleware | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, Error Handling, Error Code Extension, gcode, gerror, Detail, WithCode
+- [Error Code - Implementation](https://goframe.org/docs/core/gerror-code-custom.md) (updated: 2026-12-18, ~685 tokens)
+  - Summary: Detailed guide to implementing custom business error codes in GoFrame by satisfying the gcode.Code interface with a custom BizCode struct containing string business codes and HTTP…
+  - Sections: Custom Error Codes | Usage in Middleware
+  - Keywords: GoFrame, GoFrame framework, error handling, error code, custom error code, gcode, gcode.Code, business error code
+- [Error Code - Built-in Codes](https://goframe.org/docs/core/gerror-code-builtin.md) (updated: 2026-12-18, ~872 tokens)
+  - Summary: Complete reference of all 22 built-in error codes predefined in GoFrame gcode (from CodeNil to CodeBusinessValidationFailed), including integer values, default messages, semantics…
+  - Sections: Numbering Convention | Built-in Error Codes Reference | Usage Example
+  - Keywords: GoFrame, GoFrame framework, error handling, built-in error codes, error code definition, business error codes, gcode, framework reserved
+- [Error Handling - Error Code](https://goframe.org/docs/core/gerror-code.md) (updated: 2026-12-18, ~290 tokens)
+  - Summary: Introduces the error code feature and usage of the GoFrame framework's gcode component as a documentation navigation page guiding developers through error code interface…
+  - Sections: Documentation List | Further Reading
+  - Keywords: GoFrame, GoFrame Framework, Error Code Feature, Error Handling, Golang, Programming, Web Development, Software Framework

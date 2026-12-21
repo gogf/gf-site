@@ -1,0 +1,29 @@
+# GoFrame — Standard Router
+
+> Standardized router registration method of GoFrame framework, suitable for complex projects and team collaboration. Supported from version v2.0, covering features like structured API design, parameter style definition, automatic generation and synchronized…
+
+## Section Metadata
+
+- Section Path: Documentation / WEB Service Development / Router / Router - Registration / Standard Router
+- Section Page: https://goframe.org/docs/web/router-registering-strict-router
+- Section Overview (Markdown): https://goframe.org/docs/web/router-registering-strict-router.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 3 docs (~5,853 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Router - Registration](https://goframe.org/en/docs/web/router-registering.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Standard Router - Example](https://goframe.org/docs/web/router-registering-strict-router-example.md) (updated: 2026-12-18, ~1,891 tokens)
+  - Summary: Walkthrough of setting up and running a complete Hello service with GoFrame's Standard Router, covering config.yaml configuration, request/response struct definitions, Group.Bind…
+  - Sections: Configuration File | Sample Code | API Documentation | SwaggerUI | Return Middleware
+  - Keywords: GoFrame, GoFrame Framework, Standard Router, Strict Routing, Router, API Documentation, SwaggerUI, Redoc
+- [Standard Router - Usage](https://goframe.org/docs/web/router-registering-strict-router-usage.md) (updated: 2026-12-18, ~2,965 tokens)
+  - Summary: Comprehensive usage guide for GoFrame v2 strict routing, covering handler signatures and return types (removal of mandatory Req/Res suffix checks since v2.8.0 with generic and non…
+  - Sections: Router Method Definition | Unified Router Registration | Standardized Parameter Structure | Input Data Validation | Unified Return Middleware | Extended Introduction
+  - Keywords: GoFrame, GoFrame Framework, Strict Routing, Standard Router, Handler Signature, Request Struct, Response Struct, Generic Response
+- [Standard Router - FAQ](https://goframe.org/docs/web/router-registering-strict-router-faq.md) (updated: 2026-12-18, ~997 tokens)
+  - Summary: Frequently asked questions and solutions for GoFrame v2 strict routing, including binding multiple HTTP methods or all methods via method:"all", receiving a top-level JSON array…
+  - Sections: How to support multiple HTTP Method submissions for the same API under strict routing | How to receive a top-level JSON array request body directly in a strict-route Req struct | How to make the Data field return only as an array without a named key-value pair using the default provided Response structure
+  - Keywords: GoFrame, GoFrame Framework, Strict Routing, Standard Router, FAQ, HTTP Method, method:all, RESTful API

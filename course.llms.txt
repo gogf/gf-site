@@ -1,0 +1,263 @@
+# GoFrame — Community Tutorials
+
+> Integrate high-quality learning resources of the GoFrame framework from the community to facilitate everyone's learning and usage. Thanks to the community teachers for contributing learning materials, and feel free to buy them a coffee for their efforts. The…
+
+## Section Metadata
+
+- Section Path: Community Tutorials
+- Section Page: https://goframe.org/course
+- Section Overview (Markdown): https://goframe.org/course.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 54 docs (~34,903 tokens, last updated: 2026-12-18)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Microservice Tutorial - Proxima Book](https://goframe.org/en/course/proxima-book.llms.txt) (23 docs, ~11,599 tokens): This book uses the GoFrame framework and the Proxima Book project as a practical example to help readers quickly master GoFrame…
+- [Practical Tutorial - Star English Book](https://goframe.org/en/course/starbook.llms.txt) (28 docs, ~22,060 tokens): This book uses the GoFrame framework and the Star English Book project as a practical example to help readers quickly master the GoFrame…
+
+## Documents
+
+### Direct Documents
+
+- [Introduction Video Tutorial](https://goframe.org/course/bilibili-video.md) (updated: 2024-11-24, ~87 tokens)
+  - Summary: Infinite Thirteen Years' introductory series of video tutorials, very suitable for beginners to learn in a step-by-step way, provides foundational knowledge and practical…
+  - Keywords: GoFrame, GoFrame Framework, Introduction Tutorial, Video Tutorial, Infinite Thirteen Years, Learning Video, Step-by-Step, Bilibili
+
+### Microservice Tutorial - Proxima Book
+
+- [Microservice Tutorial - Proxima Book](https://goframe.org/course/proxima-book.md) (updated: 2026-12-18, ~515 tokens)
+  - Summary: This book uses the GoFrame framework and the Proxima Book project as a practical example to help readers quickly master GoFrame microservices development. It is ideal for…
+  - Sections: Introduction | Motivation | Target Audience | Contact the Author | Troubleshooting
+  - Keywords: GoFrame, GoFrame Framework, Proxima Book, Microservices, gRPC, etcd, Service Registration, GoFrame Microservices
+
+### Microservice Tutorial - Proxima Book / Chapter 1 - Basic Information
+
+- [1.1 Writing Conventions](https://goframe.org/course/proxima-book/about-convention.md) (updated: 2024-12-17, ~182 tokens)
+  - Summary: This chapter introduces the writing conventions used in the GoFrame microservices tutorial, including code simplification principles, command line usage standards, and code…
+  - Sections: Simplified Code Examples | Command Line Usage | Code Omissions
+  - Keywords: GoFrame, proxima-book, writing convention, code examples, command line usage, code simplification, microservices development
+- [1.2 Architecture Overview](https://goframe.org/course/proxima-book/about-arch.md) (updated: 2024-12-17, ~471 tokens)
+  - Summary: An overview of the Proxima Notebook project's microservices architecture, including the functional separation of user and word services, and the role and responsibilities of the…
+  - Sections: Code Repository
+  - Keywords: GoFrame, microservices, architecture design, API gateway, user service, word service, gRPC, HTTP
+- [1.3 Environment Setup](https://goframe.org/course/proxima-book/about-prepare.md) (updated: 2026-12-18, ~1,040 tokens)
+  - Summary: A comprehensive guide to setting up the development environment for the Proxima Notebook microservices tutorial with GoFrame v2.10.6, covering the Go >= 1.25.0 and GoFrame CLI…
+  - Sections: GoFrame | gRPC | Protocol Buffers | etcd | Database
+  - Keywords: GoFrame, GoFrame Framework, Proxima-Book, microservices environment setup, Go 1.25.0, GoFrame v2.10.6, gRPC, Protocol Buffers
+- [1.4 Project Initialization](https://goframe.org/course/proxima-book/about-init.md) (updated: 2024-12-17, ~317 tokens)
+  - Summary: A detailed guide on initializing a microservices project using the GoFrame CLI tool, including creating a Monorepo repository, configuring dependencies, and setting up the project…
+  - Sections: Repository Initialization | Installing Microservice Components | Installing Database Drivers | Installing etcd Components
+  - Keywords: GoFrame, project initialization, Monorepo, project structure, dependency management, go.mod, microservices setup
+- [1.5 Source Code](https://goframe.org/course/proxima-book/about-source.md) (updated: 2024-12-17, ~295 tokens)
+  - Summary: Access the tutorial project's source code, including the GitHub repository link and detailed information about the MIT open source license.
+  - Keywords: GoFrame, source code, GitHub repository, MIT license, open source, proxima project
+
+### Practical Tutorial - Star English Book
+
+- [Practical Tutorial - Star English Book](https://goframe.org/course/starbook.md) (updated: 2024-12-17, ~642 tokens)
+  - Summary: This book uses the GoFrame framework and the Star English Book project as a practical example to help readers quickly master the GoFrame framework and the Golang language. It does…
+  - Sections: Book Introduction | Target Audience | Reading Suggestions | Contact the Author | Facing Problems
+  - Keywords: GoFrame, GoFrame framework, Star English Book, Golang tutorial, programming skills, project development, programmer entry-level, tech stack
+
+### Practical Tutorial - Star English Book / Chapter 1 - Basic Information
+
+- [1.1 Project Introduction](https://goframe.org/course/starbook/about-intro.md) (updated: 2024-11-24, ~700 tokens)
+  - Summary: Star English Book is a demonstration project using GoFrame to help users learn and manage English vocabulary, including registration and login features, and provides random review…
+  - Sections: Front-end and Back-end Separation
+  - Keywords: Project Requirements, Star English Book, User Registration, Word Management, Proficiency Setting, Front-end and Back-end Separation, Web Application, Front-end Framework
+- [1.2 MVC](https://goframe.org/course/starbook/about-mvc.md) (updated: 2026-12-18, ~295 tokens)
+  - Summary: Learn about the MVC (Model-View-Controller) software design architecture: the Model handles application data, business logic, and database interactions; the View handles data…
+  - Keywords: MVC, Model, View, Controller, GoFrame, Software Architecture, Frontend-Backend Separation, Data Management
+- [1.3 Writing Conventions](https://goframe.org/course/starbook/about-convention.md) (updated: 2026-12-18, ~134 tokens)
+  - Summary: This book uses the command line in several places, with the dollar sign ($) serving as the prompt, and uses ellipses (...) to omit unnecessary sections of code blocks to keep…
+  - Sections: Command Line | Code Omission
+  - Keywords: Command Line, GoFrame, GoFrame Framework, Code Omission, Output Command, Terminal, Prompt, Clean Code
+- [1.4 Environment Preparation](https://goframe.org/course/starbook/about-environment.md) (updated: 2026-12-18, ~2,631 tokens)
+  - Summary: Detailed guide to environment preparation for the StarBook project using GoFrame v2.10.6, which requires Go 1.25.0 or higher. Covers officially supported databases including MySQL…
+  - Sections: Basic Environment | Install GF CLI Tool | Project Initialization | Project Directory Structure
+  - Keywords: GoFrame, GoFrame Framework, Go 1.25, Go Language, MySQL, MariaDB, TiDB, GaussDB
+- [1.5 The Source Code of This Book](https://goframe.org/course/starbook/about-source.md) (updated: 2024-11-24, ~296 tokens)
+  - Summary: The source code of this book is open source on GitHub, and its open-source license is based on the MIT protocol, allowing users to use, copy, and modify the software freely…
+  - Keywords: GoFrame, open source, source code, MIT License, software licensing, code management, copyright, software release
+
+### Microservice Tutorial - Proxima Book / Chapter 2 - User Service
+
+- [2.1 Prerequisites](https://goframe.org/course/proxima-book/user-overview.md) (updated: 2026-12-18, ~619 tokens)
+  - Summary: This section covers the prerequisites for the user service, including initializing the service with GoFrame CLI, configuring the database, and generating DAO and pbentity data…
+  - Sections: Code Initialization | Generating Data Models
+  - Keywords: GoFrame, microservice setup, user service initialization, database configuration, project structure, service preparation
+- [2.2 Business Logic](https://goframe.org/course/proxima-book/user-logic.md) (updated: 2026-12-18, ~308 tokens)
+  - Summary: Detailed guide to implementing the business logic layer for the Proxima Notebook user microservice in GoFrame v2.10.6, covering Register, Login, and Info functions under app/user/…
+  - Sections: Implementing Business Logic
+  - Keywords: GoFrame, GoFrame Framework, Proxima-Book, user service, business logic, internal/logic, account, Register
+- [2.3 Protocol Files](https://goframe.org/course/proxima-book/user-protocol.md) (updated: 2026-12-18, ~912 tokens)
+  - Summary: Introduces Protocol Buffers protocol file definitions in the user service, including protocol design for user registration, login, and query interfaces, along with gRPC service…
+  - Sections: User Registration | User Login/Query
+  - Keywords: GoFrame, Protocol Buffers, gRPC, API definition, microservices communication, proto files, user service protocol
+- [2.4 Controllers](https://goframe.org/course/proxima-book/user-controller.md) (updated: 2024-12-17, ~444 tokens)
+  - Summary: A detailed guide on using GoFrame's code generation tools to generate gRPC controllers and implementing various functional interfaces for the user service.
+  - Keywords: GoFrame, controller generation, gRPC controller, protobuf generation, microservices controller, service implementation
+- [2.5 Service Startup](https://goframe.org/course/proxima-book/user-run.md) (updated: 2024-12-17, ~818 tokens)
+  - Summary: A comprehensive guide on starting and running the user microservice, including service registration, gRPC service configuration, etcd integration, and service health checks.
+  - Sections: Importing Controllers in CMD | Main Entry File | Configuration File | Starting the Service | Testing Results
+  - Keywords: GoFrame, gRPC service, service startup, microservices deployment, service registration, etcd integration
+- [2.6 Service Registration](https://goframe.org/course/proxima-book/user-etcd-register.md) (updated: 2026-12-18, ~365 tokens)
+  - Summary: A guide on registering the user microservice with the etcd service registry, including configuration file setup, registration logic implementation, and verifying service discovery.
+  - Keywords: GoFrame, etcd, service registration, service discovery, microservices registry, configuration management
+
+### Practical Tutorial - Star English Book / Chapter 2 - User Registration
+
+- [2.1 Preface](https://goframe.org/course/starbook/register-overview.md) (updated: 2026-12-18, ~1,482 tokens)
+  - Summary: Preface to the user registration feature of the StarBook project. Explains GoFrame's layered architecture and built-in ORM (gdb), provides installation and import instructions for…
+  - Sections: Code Layering | ORM | Database Driver
+  - Keywords: StarBook, User Registration, GoFrame, GoFrame Framework, Code Layering, MVC, ORM, gdb
+- [2.2 Data Model](https://goframe.org/course/starbook/register-model.md) (updated: 2026-12-18, ~542 tokens)
+  - Summary: Create a data table named users in the database to store user information, including fields such as username and password with an auto-increment primary key. Modify the…
+  - Sections: Create Data Table | Generate Data Model
+  - Keywords: GoFrame framework, data table, database, data model, GF-CLI, data access object, creation time, user information
+- [2.3 Registration API](https://goframe.org/course/starbook/register-general.md) (updated: 2026-12-18, ~1,797 tokens)
+  - Summary: Step-by-step guide to building the user registration API with the GoFrame framework: defining Api request and response structs, generating controllers with gf gen ctrl,…
+  - Sections: Add API | Write Logic | Controller Calls Logic | Register the Controller | Run the Project
+  - Keywords: GoFrame, GoFrame Framework, User Registration API, Data Model, API Development, gf gen ctrl, Business Logic Layer, Logic Layer
+- [2.4 Business Optimization](https://goframe.org/course/starbook/register-optimization.md) (updated: 2026-12-18, ~3,311 tokens)
+  - Summary: Covers four key optimizations for the StarBook user registration workflow: enabling gvalid validation via the v struct tag on request business fields with i18n customization (incl…
+  - Sections: Parameter Validation | Prevent Duplicate Usernames | Password Encryption | Register Function Optimization
+  - Keywords: GoFrame, GoFrame Framework, Registration Optimization, Parameter Validation, gvalid, Username Validation, Password Encryption, gmd5
+- [2.5 API Documentation](https://goframe.org/course/starbook/register-api-doc.md) (updated: 2026-12-18, ~921 tokens)
+  - Summary: Explains how to automatically generate API documentation for frontend teams using GoFrame's built-in OpenAPIv3 and Swagger UI support. Demonstrates adding path, method, sm, tags,…
+  - Keywords: GoFrame, GoFrame Framework, API Documentation, Auto Generation, API Tools, Registration API, Swagger, Swagger UI
+- [2.6 Summary](https://goframe.org/course/starbook/register-summary.md) (updated: 2024-11-24, ~113 tokens)
+  - Summary: In the process of completing the registration interface using GoFrame, we learned to install database drivers, generate data models, interact with the database through DAO, write…
+  - Keywords: GoFrame, Register Interface, Database Driver, gf gen dao, Data Model, GoFrame ORM, API File, gf gen ctrl
+
+### Microservice Tutorial - Proxima Book / Chapter 3 - Word Service
+
+- [3.1 Prerequisites](https://goframe.org/course/proxima-book/word-prepare.md) (updated: 2026-12-18, ~558 tokens)
+  - Summary: A detailed guide to prerequisites for the Proxima Notebook Word microservice in GoFrame v2.10.6, covering sub-service initialization with gf init app/word -a, creating the words…
+  - Sections: Code Initialization | Generating Data Models
+  - Keywords: GoFrame, GoFrame Framework, Proxima-Book, word service, prerequisites, gf init, gf gen dao, gf gen pbentity
+- [3.2 Business Logic](https://goframe.org/course/proxima-book/word-logic.md) (updated: 2024-12-17, ~166 tokens)
+  - Summary: This section covers the implementation of core business logic for the Word Service, including basic functionalities such as word creation and retrieval.
+  - Keywords: GoFrame, business logic, word management, CRUD operations, microservices logic, vocabulary service
+- [3.3 Protocol Files](https://goframe.org/course/proxima-book/word-protocol.md) (updated: 2024-12-17, ~156 tokens)
+  - Summary: This section covers the Protocol Buffers protocol file definitions for the Word Service, including the design and implementation of interfaces for creating and retrieving words.
+  - Keywords: GoFrame, Protocol Buffers, gRPC, API definition, word service protocol, microservices communication
+- [3.4 Controllers](https://goframe.org/course/proxima-book/word-controller.md) (updated: 2024-12-17, ~311 tokens)
+  - Summary: A comprehensive guide on generating and implementing controllers for the Word Service, including using GoFrame's code generation tools and implementing specific business logic.
+  - Keywords: GoFrame, controller generation, gRPC controller, word service controller, protobuf generation, service implementation
+- [3.5 Service Startup](https://goframe.org/course/proxima-book/word-run.md) (updated: 2026-12-18, ~765 tokens)
+  - Summary: A comprehensive guide to starting and running the Proxima Notebook Word microservice with GoFrame v2.10.6, covering gRPC controller and validation interceptor registration in app/…
+  - Sections: Importing Controllers in CMD | Main Entry File | Configuration File | Starting the Service | Testing Results
+  - Keywords: GoFrame, GoFrame Framework, Proxima-Book, word service, service startup, gRPC server, grpcx, UnaryValidate
+- [3.6 Service Registration](https://goframe.org/course/proxima-book/word-etcd-register.md) (updated: 2024-12-17, ~258 tokens)
+  - Summary: Learn how to register the Word microservice with the etcd service registry, including configuration file setup and registration logic implementation.
+  - Keywords: GoFrame, etcd, service registration, word service discovery, microservices registry, configuration
+
+### Practical Tutorial - Star English Book / Chapter 3 - Session Management
+
+- [3.1 Preface](https://goframe.org/course/starbook/session-overview.md) (updated: 2024-11-24, ~362 tokens)
+  - Summary: We need to implement user session management functions, including login and user information retrieval. JWT is a modern solution for user authentication, transmitted through HTTP…
+  - Sections: Introduction to JWT | Install golang-jwt
+  - Keywords: GoFrame, User Session Management, JWT, HTTP Stateless Protocol, Cookie, Json Web Token, golang-jwt, User Login
+- [3.2 Login](https://goframe.org/course/starbook/session-login.md) (updated: 2026-12-18, ~807 tokens)
+  - Summary: Complete guide to implementing the StarBook login endpoint with GoFrame: validating username and password, querying the user via dao and comparing hashed passwords, signing a…
+  - Sections: Add API | Write Logic | Controller Calls Logic | API Testing
+  - Keywords: GoFrame, GoFrame Framework, Login API, User Authentication, JWT, golang-jwt, Generate Token, jwtClaims
+- [3.3 Get User Information](https://goframe.org/course/starbook/session-get-user-info.md) (updated: 2026-12-18, ~1,425 tokens)
+  - Summary: Explains how to implement an authenticated user info endpoint in GoFrame: building a pre-request Auth middleware to validate JWT tokens from HTTP headers, defining an Account Info…
+  - Sections: Auth Middleware | Add API | Write Logic | Controller Calls Logic | Register the New Controller | API Testing
+  - Keywords: GoFrame, GoFrame Framework, User Information API, Middleware, Auth Middleware, Authentication, Token Verification, ghttp
+- [3.4 Summary](https://goframe.org/course/starbook/session-summary.md) (updated: 2024-11-24, ~458 tokens)
+  - Summary: With GoFrame, accomplish user session management, implementing login and user information retrieval. Understand GoFrame in depth through token generation and user information…
+  - Sections: About Logging Out
+  - Keywords: GoFrame, User Session Management, Login Functionality, User Information Retrieval, Token Generation, Permission Authentication, Middleware Usage, Grouped Routing
+
+### Microservice Tutorial - Proxima Book / Chapter 4 - API Gateway
+
+- [4.1 Prerequisites](https://goframe.org/course/proxima-book/gateway-prepare.md) (updated: 2024-12-17, ~159 tokens)
+  - Summary: A guide on initializing the API Gateway, including creating the gateway service using GoFrame CLI and setting up the project structure.
+  - Sections: Code Initialization
+  - Keywords: GoFrame, gateway initialization, API Gateway setup, microservices gateway, project structure
+- [4.2 APIs and Controllers](https://goframe.org/course/proxima-book/gateway-controller.md) (updated: 2024-12-17, ~557 tokens)
+  - Summary: A detailed guide on designing APIs and implementing controllers for the API Gateway, including the definition and request handling logic for user login, registration, and other…
+  - Sections: API | Controller
+  - Keywords: GoFrame, API design, gateway controller, HTTP endpoints, request validation, response handling
+- [4.3 Service Startup](https://goframe.org/course/proxima-book/gateway-run.md) (updated: 2026-12-18, ~1,357 tokens)
+  - Summary: Detailed instructions on configuring and starting the Proxima Notebook API Gateway service with GoFrame v2.10.6, covering config.yaml and etcd.yaml setup, binding HTTP routes and…
+  - Sections: Configuration Files | Command File | Starting the Service
+  - Keywords: GoFrame, GoFrame Framework, Proxima-Book, API gateway, service startup, HTTP server, OpenAPI, Swagger
+- [4.4 Implementing the gRPC Client](https://goframe.org/course/proxima-book/gateway-client.md) (updated: 2024-12-17, ~724 tokens)
+  - Summary: A detailed guide on implementing and configuring gRPC clients in the API Gateway for communication with microservices, including client initialization and service discovery…
+  - Sections: Client Implementation | Interceptors
+  - Keywords: GoFrame, gRPC client, microservices communication, client configuration, service discovery, etcd integration
+- [4.5 Calling Microservices](https://goframe.org/course/proxima-book/gateway-call.md) (updated: 2024-12-17, ~559 tokens)
+  - Summary: A detailed guide on integrating and calling microservices from the API Gateway, including implementations for both user and word services, and the encapsulation of business logic.
+  - Sections: User Service | Word Service
+  - Keywords: GoFrame, microservices integration, service invocation, gRPC communication, gateway implementation, service orchestration
+
+### Practical Tutorial - Star English Book / Chapter 4 - Word Management
+
+- [4.1 Preface](https://goframe.org/course/starbook/word-overview.md) (updated: 2026-12-18, ~501 tokens)
+  - Summary: Learn the core programmer skill of CRUD operations—Create, Read, Update, and Delete—to implement word management, along with an introduction to RESTful web service design…
+  - Sections: Introduction to RESTful
+  - Keywords: GoFrame, CRUD Operations, Word Management, RESTful Architecture, Web Services, HTTP Methods, Create Read Update Delete, Resource Management
+- [4.2 Data Model](https://goframe.org/course/starbook/word-model.md) (updated: 2026-12-18, ~377 tokens)
+  - Summary: Create a new database table named words to store word information with a composite unique index on (uid, word) to prevent duplicate entries by the same user, and generate the…
+  - Sections: Create Data Table | Generate Word Data Model
+  - Keywords: Create Data Table, Word Management, GoFrame Framework, Generate Data Model, Word Definition, Chinese Translation, Pronunciation, Proficiency Level
+- [4.3 Add Word](https://goframe.org/course/starbook/word-create.md) (updated: 2026-12-18, ~1,551 tokens)
+  - Summary: Implement a RESTful word creation POST API using GoFrame: define the ProficiencyLevel custom enum and CreateReq in the API layer, enforce per-user uniqueness in the Logic layer,…
+  - Sections: Add API | Write Logic | Controller Calls Logic | Register Controller | API Testing
+  - Keywords: GoFrame, RESTful, API, Word Creation, ProficiencyLevel, Logic Layer, CreateInput, Database Consistency
+- [4.4 Edit Word](https://goframe.org/course/starbook/word-update.md) (updated: 2026-12-18, ~900 tokens)
+  - Summary: Implement a RESTful PUT API to update word information in GoFrame, including definition, example sentence, Chinese translation, pronunciation, and proficiency level, with…
+  - Sections: Add API | Write Logic | Controller Calls Logic | API Testing
+  - Keywords: GoFrame, Word Update, REST API, PUT Request, Word Definition, Uniqueness Check, Update Logic, Authorization Check
+- [4.5 Word Pagination](https://goframe.org/course/starbook/word-list.md) (updated: 2026-12-18, ~917 tokens)
+  - Summary: Implements a paginated word listing GET endpoint with fuzzy search in GoFrame: defines the List struct reusing the package-local ProficiencyLevel enum and adds d:"1" and d:"10"…
+  - Sections: Add API | Write Logic | Controller Calls Logic | API Testing
+  - Keywords: GoFrame, GoFrame Framework, Word Query, API Pagination, Fuzzy Search, WhereLike, ScanAndCount, Default Value Tag
+- [4.6 Word Detail](https://goframe.org/course/starbook/word-detail.md) (updated: 2025-01-02, ~631 tokens)
+  - Summary: The word detail interface obtains detailed information of a word not in the list through a GET request, including fields such as example sentence, Chinese translation, and…
+  - Sections: Add Api | Write Logic | Controller Calls Logic | Interface Testing
+  - Keywords: GoFrame, Word Detail, Chinese Translation, Fuzzy Routing, Example Sentence, Pronunciation, Interface Testing, GoFrame Framework
+- [4.7 Delete Word](https://goframe.org/course/starbook/word-delete.md) (updated: 2025-01-02, ~255 tokens)
+  - Summary: Implement word deletion functionality through API using DELETE method to request the deletion of a word with a specified ID. The Logic layer performs database deletion operations…
+  - Sections: Add Api | Write Logic | Controller Invokes Logic | Interface Testing
+  - Keywords: GoFrame Framework, DELETE Method, API Delete Word, Logic Layer Implementation, Interface Development, Controller Invocation, Request-Response, Context Management
+- [4.8 Summary](https://goframe.org/course/starbook/word-summary.md) (updated: 2024-11-24, ~155 tokens)
+  - Summary: Developing word management functions based on RESTful, including creating, reading, updating, and deleting words, implementing enumeration value management status, using a layered…
+  - Keywords: GoFrame, Word Management, Create Word, Read Word, Update Word, Delete Word, RESTful API, Database Operations
+
+### Practical Tutorial - Star English Book / Chapter 5 - Learning Words
+
+- [5.1 Preface](https://goframe.org/course/starbook/learn-word-overview.md) (updated: 2024-11-24, ~74 tokens)
+  - Summary: This chapter explores two features of the Star English Book, where users can randomly retrieve words for review and set the level of word mastery to better clarify their review…
+  - Keywords: GoFrame, Word Review, Star English Book, Word Mastery Level, RESTful Interface, Random Word Retrieval, User Functionality, Review Target
+- [5.2 Randomly Retrieve Words](https://goframe.org/course/starbook/learn-word-rand.md) (updated: 2025-01-02, ~610 tokens)
+  - Summary: Design a random word retrieval API using the GoFrame framework. Provide a path words/rand API that supports retrieving a limited number of words between 1 and 300. Use OrderRandom…
+  - Sections: Add Api | Write Logic | Controller Calls Logic | API Testing
+  - Keywords: GoFrame, API, Random Words, Word Query, GoFrame Framework, Paginated List, API Design, Programming Logic
+- [5.3 Set Proficiency Level](https://goframe.org/course/starbook/learn-word-set-level.md) (updated: 2026-12-18, ~491 tokens)
+  - Summary: Implements the word proficiency level update endpoint in GoFrame using the PATCH method and hierarchical words/{id}/level route style. Validates the level with between:1,5 in the…
+  - Sections: Add API | Write Logic | Controller Calls Logic | API Testing
+  - Keywords: GoFrame, GoFrame Framework, ProficiencyLevel, PATCH Method, RESTful, API Design, Route Style, Parameter Validation
+- [5.4 Summary](https://goframe.org/course/starbook/learn-word-summary.md) (updated: 2024-11-24, ~46 tokens)
+  - Summary: This chapter developed functions for obtaining random words and understanding RESTful through the PATCH method. This includes random query techniques and enhances understanding of…
+  - Keywords: GoFrame, word learning, feature development, random query, RESTful, PATCH method, programming technology, web application
+
+### Practical Tutorial - Star English Book / 第六章-附言
+
+- [Chapter 6 - Postscript](https://goframe.org/course/starbook/appendix.md) (updated: 2026-12-18, ~278 tokens)
+  - Summary: This chapter provides further learning directions and optimization suggestions for the Star English Book project, including post-middleware and custom error messages, moving…
+  - Sections: Further Learning Directions and Suggestions | Buy Me a Coffee
+  - Keywords: GoFrame, GoFrame framework, Golang, middleware, JWT mechanism, configuration management, business optimization, custom error messages
+
+### Microservice Tutorial - Proxima Book / 第五章-进一步的方向
+
+- [Chapter 5 - Further Learning](https://goframe.org/course/proxima-book/appendix.md) (updated: 2024-12-17, ~258 tokens)
+  - Summary: This chapter summarizes advanced learning paths for GoFrame microservices development, covering key topics such as user authentication, multi-service calls, interceptor usage, and…
+  - Sections: Further Learning Directions | Buy Me a Coffee
+  - Keywords: GoFrame, microservices learning, authentication, load balancing, service configuration, interceptors, future directions

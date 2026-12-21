@@ -1,0 +1,72 @@
+# GoFrame — Metrics
+
+> A comprehensive collection of metric collection examples in GoFrame based on OpenTelemetry and Prometheus. Covers basic metric types (Counter/Gauge/Histogram/UpDownCounter), HTTP client metrics, HTTP server metrics, native Prometheus integration,…
+
+## Section Metadata
+
+- Section Path: Examples / Observability / Metrics
+- Section Page: https://goframe.org/examples/observability/metric
+- Section Overview (Markdown): https://goframe.org/examples/observability/metric.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 8 docs (~4,665 tokens, last updated: 2026-02-11)
+- Parent Section Index: [Observability](https://goframe.org/en/examples/observability.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+### basic
+
+- [Basic](https://goframe.org/examples/observability/metric/basic.md) (updated: 2026-02-11, ~560 tokens)
+  - Summary: Demonstrates comprehensive basic metric types and their usage in GoFrame with OpenTelemetry and Prometheus integration. This example showcases counter metrics for tracking event…
+  - Sections: Description | Structure | Features | Requirements | Usage | Implementation Details ...
+  - Keywords: metrics, basic, prometheus, opentelemetry, goframe
+
+### callback
+
+- [Callback](https://goframe.org/examples/observability/metric/callback.md) (updated: 2026-02-11, ~557 tokens)
+  - Summary: Demonstrates callback-based metric collection in GoFrame using OpenTelemetry and Prometheus for asynchronous metric updates. This example showcases callback function registration…
+  - Sections: Description | Structure | Features | Requirements | Usage | Implementation Details ...
+  - Keywords: metrics, callback, prometheus, opentelemetry, goframe
+
+### dynamic_attributes
+
+- [Dynamic Attributes](https://goframe.org/examples/observability/metric/dynamic_attributes.md) (updated: 2026-02-11, ~583 tokens)
+  - Summary: Demonstrates dynamic metric attribute management in GoFrame using OpenTelemetry and Prometheus for runtime attribute updates. This example showcases runtime attribute modification…
+  - Sections: Description | Structure | Features | Requirements | Usage | Implementation Details ...
+  - Keywords: metrics, dynamic attributes, prometheus, opentelemetry, goframe
+
+### global_attributes
+
+- [Global Attributes](https://goframe.org/examples/observability/metric/global_attributes.md) (updated: 2026-02-11, ~588 tokens)
+  - Summary: Demonstrates global metric attributes management in GoFrame using OpenTelemetry and Prometheus for consistent metric labeling. This example showcases global attribute…
+  - Sections: Description | Structure | Features | Requirements | Usage | Implementation Details ...
+  - Keywords: metrics, global attributes, prometheus, opentelemetry, goframe
+
+### http_client
+
+- [HTTP Client](https://goframe.org/examples/observability/metric/http_client.md) (updated: 2026-02-11, ~601 tokens)
+  - Summary: Demonstrates comprehensive HTTP client metrics collection in GoFrame using OpenTelemetry and Prometheus for monitoring outbound HTTP requests. This example showcases automatic…
+  - Sections: Description | Structure | Features | Requirements | Usage | Implementation Details ...
+  - Keywords: metrics, http client, prometheus, opentelemetry, goframe
+
+### http_server
+
+- [HTTP Server](https://goframe.org/examples/observability/metric/http_server.md) (updated: 2026-02-11, ~676 tokens)
+  - Summary: Demonstrates comprehensive HTTP server metrics collection in GoFrame using OpenTelemetry and Prometheus for monitoring inbound HTTP requests. This example showcases automatic HTTP…
+  - Sections: Description | Structure | Features | Requirements | Usage | Implementation Details ...
+  - Keywords: metrics, http server, prometheus, opentelemetry, goframe
+
+### meter_attributes
+
+- [Meter Attributes](https://goframe.org/examples/observability/metric/meter_attributes.md) (updated: 2026-02-11, ~577 tokens)
+  - Summary: Demonstrates meter-level attribute management in GoFrame using OpenTelemetry and Prometheus for scoped metric labeling. This example showcases meter-specific attribute…
+  - Sections: Description | Structure | Features | Requirements | Usage | Implementation Details ...
+  - Keywords: metrics, meter attributes, prometheus, opentelemetry, goframe
+
+### prometheus
+
+- [Prometheus Integration](https://goframe.org/examples/observability/metric/prometheus.md) (updated: 2026-02-11, ~523 tokens)
+  - Summary: Demonstrates direct Prometheus metrics integration in GoFrame without OpenTelemetry for lightweight monitoring solutions. This example showcases native Prometheus client library…
+  - Sections: Description | Structure | Features | Requirements | Usage | Implementation Details ...
+  - Keywords: metrics, prometheus, direct integration, goframe

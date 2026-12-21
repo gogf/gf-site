@@ -1,0 +1,25 @@
+# GoFrame — Tracing - HTTP Example
+
+> Trace the link when using the GoFrame framework. Through two examples, demonstrating the context data transfer between services and the full link tracing of HTTP, database, Redis, and logging components to help developers better understand the request…
+
+## Section Metadata
+
+- Section Path: Documentation / Service Observability / Service Tracing / Tracing - HTTP Example
+- Section Page: https://goframe.org/docs/obs/tracing-http-example
+- Section Overview (Markdown): https://goframe.org/docs/obs/tracing-http-example.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 2 docs (~4,693 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Service Tracing](https://goframe.org/en/docs/obs/tracing.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Tracing HTTP - Baggage](https://goframe.org/docs/obs/tracing-http-example-baggage.md) (updated: 2026-12-18, ~1,943 tokens)
+  - Summary: Learn how to propagate custom OpenTelemetry Baggage data across HTTP services in GoFrame v2.10.6. Includes compilable client and server examples initialized with otlphttp.Init…
+  - Sections: Baggage Cross-Service Data Propagation | Client | Server | Viewing the Results
+  - Keywords: GoFrame, GoFrame framework, tracing, HTTP example, Baggage, gclient, ghttp, client
+- [Tracing HTTP - Data Ops](https://goframe.org/docs/obs/tracing-http-example-with-database.md) (updated: 2026-12-18, ~2,750 tokens)
+  - Summary: Implement end-to-end distributed tracing across HTTP, MySQL ORM, Redis caching, and Logging in GoFrame v2.10.6. Provides runnable client and server code with required MySQL/Redis…
+  - Sections: HTTP+DB+Redis+Logging | Client | Server | Viewing Results
+  - Keywords: GoFrame, GoFrame Framework, Tracing, HTTP Example, Database Operations, Cache Management, ORM, gdb

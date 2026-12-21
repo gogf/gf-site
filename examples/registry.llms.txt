@@ -1,0 +1,58 @@
+# GoFrame — Service Registry
+
+> Comprehensive service registration and discovery examples in GoFrame using the gsvc abstraction interface. Covers all six official registry adapters: Etcd, Consul, Nacos, Polaris, ZooKeeper (contrib/registry/zookeeper), and local File registry, demonstrating…
+
+## Section Metadata
+
+- Section Path: Examples / Service Registry
+- Section Page: https://goframe.org/examples/registry
+- Section Overview (Markdown): https://goframe.org/examples/registry.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 6 docs (~4,393 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Examples](https://goframe.org/en/examples.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+### zookeeper
+
+- [ZooKeeper](https://goframe.org/examples/registry/zookeeper.md) (updated: 2026-12-18, ~1,677 tokens)
+  - Summary: Demonstrates integrating Apache ZooKeeper as a service registry in GoFrame v2.10.6 for distributed service registration and discovery. Covers complete HTTP (ghttp/gclient) and…
+  - Sections: Description | Directory Structure | Core Options | Requirements | Usage | Implementation Details ...
+  - Keywords: GoFrame, GoFrame framework, service registry, ZooKeeper, service discovery, service registration, gsvc, contrib/registry/zookeeper
+
+### consul
+
+- [Consul](https://goframe.org/examples/registry/consul.md) (updated: 2026-02-11, ~532 tokens)
+  - Summary: Demonstrates comprehensive HashiCorp Consul service registry integration with GoFrame for enterprise-grade service discovery and health monitoring. This example showcases service…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites | Usage ...
+  - Keywords: registry, consul, service discovery, goframe
+
+### etcd
+
+- [Etcd](https://goframe.org/examples/registry/etcd.md) (updated: 2026-02-11, ~628 tokens)
+  - Summary: Demonstrates comprehensive Etcd service registry integration with GoFrame for distributed service discovery and registration. This example showcases service registration with Etcd…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites | Usage ...
+  - Keywords: registry, etcd, service discovery, goframe
+
+### file
+
+- [File](https://goframe.org/examples/registry/file.md) (updated: 2026-02-11, ~509 tokens)
+  - Summary: Demonstrates file-based service registry implementation in GoFrame for simple service discovery without external dependencies. This example showcases service registration using…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites | Usage ...
+  - Keywords: registry, file, service discovery, goframe
+
+### nacos
+
+- [Nacos](https://goframe.org/examples/registry/nacos.md) (updated: 2026-02-11, ~585 tokens)
+  - Summary: Demonstrates comprehensive Alibaba Nacos service registry integration with GoFrame for dynamic service management and configuration. This example showcases service registration…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites | Usage ...
+  - Keywords: registry, nacos, service discovery, goframe
+
+### polaris
+
+- [Polaris](https://goframe.org/examples/registry/polaris.md) (updated: 2026-02-11, ~462 tokens)
+  - Summary: Demonstrates comprehensive Tencent Cloud Polaris service registry integration with GoFrame for service mesh and traffic management. This example showcases service registration…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites | Usage ...
+  - Keywords: registry, polaris, service discovery, goframe

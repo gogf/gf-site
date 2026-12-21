@@ -1,0 +1,26 @@
+# GoFrame — Support Us
+
+## Section Metadata
+
+- Section Path: Community / Support Us
+- Section Page: https://goframe.org/supportus
+- Docs Version: 2.10.x(Latest)
+- Documents: 3 docs (~9,801 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Community](https://goframe.org/en/community.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Warm Coffee☕️](https://goframe.org/supportus/donate.md) (updated: 2026-12-18, ~7,983 tokens)
+  - Summary: Support the GoFrame open-source project via WeChat, Alipay, or Gitee. Include your GitHub or Gitee account name in your payment note.
+  - Sections: Alipay | WeChat | Donations
+  - Keywords: GoFrame, GoFrame framework, donate, sponsorship, WeChat Pay, Alipay, Gitee, open source support
+- [Become a Contributor](https://goframe.org/supportus/pr.md) (updated: 2024-12-04, ~814 tokens)
+  - Summary: GoFrame is an open-source, free framework, welcoming all developers to contribute to its code and documentation. Through the main GitHub repository, you can take part in code…
+  - Sections: 1. Code Contribution | 2. Documentation Contribution | 3. Other Assistance
+  - Keywords: GoFrame, GoFrame framework, open source, code contribution, documentation contribution, GitHub, gitee, open source project
+- [Join the Community Team](https://goframe.org/supportus/team.md) (updated: 2024-11-23, ~1,004 tokens)
+  - Summary: As the GoFrame framework continues to grow, we are committed to further improvement, enhancing releases to attract more attention. Joining the community team allows you to solve…
+  - Sections: 1. Why Recruit for the Community? | 2. What Can You Gain by Joining the Community Team? | 3. We Also Have a Gentleman's Agreement! | 4. Criteria for Becoming a Community Team Member | 5. How to Become a Community Team Member
+  - Keywords: GoFrame, GoFrame Framework, Open Source Project, Community Team, Technical Sharing, Project Development, Open Source Contribution, Career Competitiveness

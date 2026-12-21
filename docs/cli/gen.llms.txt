@@ -1,0 +1,41 @@
+# GoFrame — Code Generating
+
+> Core code generation module of the GoFrame CLI tool starting from v2, offering automated code generation for dao/do/entity ORM models, protobuf compilation, pbentity message files, HTTP controllers and SDKs, service interfaces, and enum maintenance. Designed…
+
+## Section Metadata
+
+- Section Path: Documentation / CLI Tool / Code Generating
+- Section Page: https://goframe.org/docs/cli/gen
+- Section Overview (Markdown): https://goframe.org/docs/cli/gen.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 6 docs (~18,095 tokens, last updated: 2026-12-18)
+- Parent Section Index: [CLI Tool](https://goframe.org/en/docs/cli.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Controller Generating](https://goframe.org/docs/cli/gen-ctrl.md) (updated: 2026-12-18, ~3,251 tokens)
+  - Summary: Generate API interface contracts, HTTP controllers, and HTTP SDK code from API definitions using GoFrame CLI's gf gen ctrl command. Supports both standard three-level and…
+  - Sections: Introduction | Pre-conditions | Command Usage | Advanced Features & Safety Guarantees | Usage Example | FAQ
+  - Keywords: GoFrame, GoFrame Framework, gf gen ctrl, API Interface, HTTP Development, Controller Generation, HTTP SDK, g.Meta
+- [Dao/Do/Entity Generating](https://goframe.org/docs/cli/gen-dao.md) (updated: 2026-12-18, ~6,614 tokens)
+  - Summary: Usage and configuration guide for GoFrame CLI's gf gen dao command, which automatically generates dao, do, entity, and optional table field definition Go files from database…
+  - Sections: Usage | Configuration Example | Parameter Description | Usage Example | Notes
+  - Keywords: GoFrame, GoFrame Framework, gf gen dao, gen dao, Data Access Object, Data Transformation Model, Entity Model, Go Code Generation
+- [Service Generating](https://goframe.org/docs/cli/gen-service.md) (updated: 2026-12-18, ~2,881 tokens)
+  - Summary: Use GoFrame CLI's gf gen service command to parse business logic packages under internal/logic via AST and automatically generate internal/service interface definitions, logic.go…
+  - Sections: Introduction | Things to Note | Command Usage | Specific Usage: Step by Step | Common Issues FAQ
+  - Keywords: GoFrame, GoFrame Framework, gf gen service, Golang, Business Logic, logic Layer, service Interface, Module Management
+- [Enums Maintenance](https://goframe.org/docs/cli/gen-enums.md) (updated: 2026-12-18, ~1,130 tokens)
+  - Summary: Use GoFrame CLI's gf gen enums command to parse source code in the specified directory and generate an enum registration Go file (defaulting to internal/packed/packed_enums.go)…
+  - Sections: Introduction | Addressed Pain Points | Command Usage | Usage of the Generated File | Further Reading
+  - Keywords: GoFrame, GoFrame Framework, gf gen enums, Enum Maintenance, OpenAPIv3, API Documentation, Enum Values, Source Code Analysis
+- [Protobuf Compilation](https://goframe.org/docs/cli/gen-pb.md) (updated: 2026-12-18, ~1,412 tokens)
+  - Summary: Compile .proto files with GoFrame CLI's gf gen pb command to generate Go protobuf interfaces and gRPC controllers automatically. Beyond running protoc, it injects proto field…
+  - Sections: Introduction | Command Usage | Core Features | Precautions
+  - Keywords: GoFrame, GoFrame Framework, gf gen pb, Protocol Compilation, protobuf, protoc, gRPC Service, grpcx
+- [DB Table To Protobuf](https://goframe.org/docs/cli/gen-pbentity.md) (updated: 2026-12-18, ~2,807 tokens)
+  - Summary: Automatically convert database table schemas into Protobuf3 (.proto) message definition files using GoFrame CLI's gf gen pbentity command. Supports multi-database configuration…
+  - Sections: Introduction | Command Usage | Configuration Example | Parameter Description | Differences from gen dao's entity
+  - Keywords: GoFrame, GoFrame Framework, gf gen pbentity, pbentity, proto3, Protobuf, gRPC Service, Database Table Generation

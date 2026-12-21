@@ -1,0 +1,70 @@
+# GoFrame — Configuration
+
+> An overview of GoFrame concurrency-safe configuration component gcfg with interface-oriented architecture, built-in file and content adapters, toml/yaml/yml/json/ini/xml/properties support, 12-Factor GetEffective priority override, generic Loader[T] binding…
+
+## Section Metadata
+
+- Section Path: Documentation / Core Components / Configuration
+- Section Page: https://goframe.org/docs/core/gcfg
+- Section Overview (Markdown): https://goframe.org/docs/core/gcfg.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 11 docs (~26,424 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Core Components](https://goframe.org/en/docs/core.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Configuration - Interface](https://goframe.org/en/docs/core/gcfg-interface.llms.txt) (3 docs, ~5,586 tokens): A detailed overview of the interface-oriented architecture of GoFrame gcfg, covering the core Adapter interface (Available, Get, Data) and…
+
+## Documents
+
+### Direct Documents
+
+- [Configuration - Methods](https://goframe.org/docs/core/gcfg-funcs.md) (updated: 2026-12-18, ~3,895 tokens)
+  - Summary: Comprehensive reference of GoFrame gcfg package constructors and common methods, including New, NewWithAdapter, Instance, Available, Get/MustGet, v2.10.1…
+  - Sections: Constructors and Singleton Access | Available | GetEffective and MustGetEffective (v2.10.1+) | GetWithEnv | MustGetWithEnv | GetWithCmd ...
+  - Keywords: GoFrame, GoFrame Framework, Configuration Management, gcfg, GetEffective, MustGetEffective, GetWithEnv, MustGetWithEnv
+- [Configuration - Object](https://goframe.org/docs/core/gcfg-cfg.md) (updated: 2026-12-18, ~975 tokens)
+  - Summary: Guide to acquiring and using configuration management objects in GoFrame via g.Cfg() and gcfg.Instance() singletons, covering dot-delimited hierarchical access, automatic…
+  - Sections: Using g.Cfg | Using gcfg.Instance | Auto Search Feature
+  - Keywords: GoFrame, GoFrame Framework, Configuration Management, gcfg, Global Configuration, Singleton Pattern, g.Cfg, gcfg.Instance
+- [Configuration - File](https://goframe.org/docs/core/gcfg-file.md) (updated: 2026-12-18, ~3,291 tokens)
+  - Summary: A comprehensive guide to GoFrame gcfg default file-system adapter AdapterFile supporting TOML, YAML (YML), JSON, INI, XML, and PROPERTIES. Covers default file and path overrides…
+  - Sections: Configuration File | Configuration Directory | Content Configuration | Common Public Methods | Hierarchical Access | Precautions ...
+  - Keywords: GoFrame, GoFrame framework, gcfg, configuration management, file configuration, AdapterFile, auto detect update, directory configuration
+- [Configuration - YAML](https://goframe.org/docs/core/gcfg-yaml.md) (updated: 2026-12-18, ~1,535 tokens)
+  - Summary: A practical guide to YAML (.yaml / .yml) configuration syntax in the GoFrame framework, parsed via encoding/gyaml. Covers objects, arrays, composite structures, scalars, single vs…
+  - Sections: I. Introduction | II. Object | III. Array | IV. Composite Structures | V. Scalars | VI. Strings ...
+  - Keywords: GoFrame, GoFrame framework, configuration management, gcfg, YAML format, yml, gyaml, data serialization
+- [Configuration - TOML](https://goframe.org/docs/core/gcfg-toml.md) (updated: 2024-11-24, ~1,786 tokens)
+  - Summary: The use of TOML format in the GoFrame framework, including its comparison with other file formats, basic syntax, numeric and BOOL value processing, date and time, arrays, tables,…
+  - Sections: Introduction | Comparison with Other Formats | Basic Syntax | Comments | Strings | Numbers and BOOL Values ...
+  - Keywords: GoFrame, TOML Configuration, Configuration Management, TOML Syntax, Key-Value Pairs, Table Arrays, Data Serialization, YAML Comparison
+- [Configuration - Loader](https://goframe.org/docs/core/gcfg-loader.md) (updated: 2026-12-18, ~3,400 tokens)
+  - Summary: A detailed guide to GoFrame gcfg generic configuration loader Loader[T] introduced in v2.10.0, providing Spring Boot @ConfigurationProperties-like strongly-typed struct binding,…
+  - Sections: Features | Basic Usage | Configuration File Example | Advanced Features | API Reference | Complete Example ...
+  - Keywords: GoFrame, GoFrame framework, configuration management, gcfg, Loader, config loader, auto binding, config watching
+- [Configuration - Watcher Callback](https://goframe.org/docs/core/gcfg-watcher.md) (updated: 2026-12-18, ~4,135 tokens)
+  - Summary: Comprehensive guide to GoFrame gcfg configuration watcher callbacks, covering the complete WatcherAdapter interface (including WatcherFunc and IsWatching), the WatcherRegistry…
+  - Sections: Introduction | Interface Definition and Core Types | Adapter Support Status | Context Keys and Operation Type Constants | Usage | Adapter Watcher Context Reference ...
+  - Keywords: GoFrame, GoFrame Framework, Configuration Management, gcfg, WatcherAdapter, WatcherFunc, WatcherRegistry, IsWatching
+
+### Configuration - Interface
+
+- [Configuration - AdapterFile](https://goframe.org/docs/core/gcfg-interface-adapter-file.md) (updated: 2026-12-18, ~482 tokens)
+  - Summary: Comprehensive guide to AdapterFile in the GoFrame gcfg component, the default file-based configuration management implementation. Covers two usage approaches: convenient access…
+  - Sections: AdapterFile | Using via the g.Cfg Singleton Object | Using via gcfg.NewWithAdapter
+  - Keywords: GoFrame, GoFrame Framework, Configuration Management, AdapterFile, g.Cfg Object, File-Based Configuration, gcfg.NewWithAdapter, Configuration Component
+- [Configuration - Config Center Adapters](https://goframe.org/docs/core/gcfg-interface-adapter-contrib.md) (updated: 2026-12-18, ~4,064 tokens)
+  - Summary: A comprehensive reference for all five official community config center adapters in GoFrame contrib/config (apollo, consul, kubecm, nacos, polaris). Covers module installation…
+  - Sections: Overview | Installation and Top-Level boot Initialization Convention | Adapter Configuration Reference | Dynamic Watching, Hot Reload, and AdapterCtx Metadata | Related Documentation
+  - Keywords: GoFrame, GoFrame framework, configuration management, gcfg, config center, Adapter, WatcherAdapter, Apollo
+- [Configuration - Interface](https://goframe.org/docs/core/gcfg-interface.md) (updated: 2026-12-18, ~1,821 tokens)
+  - Summary: A detailed overview of the interface-oriented architecture of GoFrame gcfg, covering the core Adapter interface (Available, Get, Data) and the WatcherAdapter extension interface (…
+  - Sections: Interface Definition | Official Adapters | Setting Interface Implementation | Retrieving Interface Implementation | Related Documentation
+  - Keywords: GoFrame, GoFrame framework, configuration management, gcfg, interface design, Adapter, WatcherAdapter, SetAdapter
+- [Configuration - AdapterContent](https://goframe.org/docs/core/gcfg-interface-adapter-content.md) (updated: 2026-12-18, ~1,040 tokens)
+  - Summary: A detailed guide to AdapterContent in GoFrame gcfg, an in-memory configuration adapter supporting YAML, JSON, TOML, XML, INI, and PROPERTIES without external files. Shows how to…
+  - Sections: AdapterContent | Basic Usage Example | Dynamic Updates and Watcher Callbacks (SetContent) | Related Documentation
+  - Keywords: GoFrame, GoFrame framework, configuration management, gcfg, AdapterContent, NewAdapterContent, SetContent, NewWithAdapter

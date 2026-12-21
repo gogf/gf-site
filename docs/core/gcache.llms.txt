@@ -1,0 +1,33 @@
+# GoFrame — Caching
+
+> Overview of the gcache module in GoFrame, providing unified cache management with a lazily initialized high-speed in-memory adapter via sync.OnceValue and extensible adapters such as Redis. Explains *gvar.Var generic return values for safe type conversion,…
+
+## Section Metadata
+
+- Section Path: Documentation / Core Components / Caching
+- Section Page: https://goframe.org/docs/core/gcache
+- Section Overview (Markdown): https://goframe.org/docs/core/gcache.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 4 docs (~12,035 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Core Components](https://goframe.org/en/docs/core.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Caching - Interface](https://goframe.org/docs/core/gcache-interface.md) (updated: 2026-12-18, ~2,215 tokens)
+  - Summary: Detailed guide to the interface-oriented design of GoFrame gcache component, listing the complete Adapter interface method signatures and Func type definition. Explains why…
+  - Sections: Interface Definition | Creating a Cache Object with an Adapter | Registering Interface Implementation | Obtaining Interface Implementation
+  - Keywords: GoFrame, GoFrame framework, cache management, interface design, Adapter interface, gcache, cache interface, custom implementation
+- [Caching - In-Memory](https://goframe.org/docs/core/gcache-memory.md) (updated: 2026-12-18, ~2,094 tokens)
+  - Summary: Comprehensive guide to GoFrame gcache default high-speed in-memory adapter AdapterMemory, covering basic read/write usage, TTL expiration and asynchronous cleanup, GetOrSetFunc…
+  - Sections: Usage Examples | Performance Testing
+  - Keywords: GoFrame, GoFrame Framework, Cache Management, In-Memory Cache, AdapterMemory, Efficient Caching, gcache, Go Language
+- [Caching - Redis](https://goframe.org/docs/core/gcache-redis.md) (updated: 2026-12-18, ~1,238 tokens)
+  - Summary: Detailed guide to GoFrame gcache Redis adapter AdapterRedis, showing how to initialize Redis caches cleanly with gcache.NewWithAdapter and gcache.NewAdapterRedis to avoid unused…
+  - Sections: Introduction | Usage Examples | Notes
+  - Keywords: GoFrame, GoFrame Framework, Cache Management, Redis Cache, gcache, AdapterRedis, NewAdapterRedis, NewWithAdapter
+- [Caching - Methods](https://goframe.org/docs/core/gcache-funcs.md) (updated: 2026-12-18, ~6,488 tokens)
+  - Summary: Complete reference of exported types, constants, constructors, adapters, and methods in GoFrame v2.10.6 gcache package, covering Func, DurationNoExpire, New/NewWithAdapter, memory…
+  - Sections: Types and Constants | Constructors and Adapters | Write and Update Methods | Query and Inspection Methods | Deletion and Lifecycle Methods | Must* Shortcut Methods
+  - Keywords: GoFrame, GoFrame Framework, cache management, gcache, methods reference, Func, DurationNoExpire, NewWithAdapter

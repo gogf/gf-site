@@ -1,0 +1,28 @@
+# GoFrame — Set
+
+> Overview of GoFrame's gset container for deduplicated collections with optional concurrency safety. Covers built-in non-generic sets (Set, IntSet, StrSet) as well as v2.10+ generic TSet[T comparable], including NewTSetFrom, NewTSetWithChecker,…
+
+## Section Metadata
+
+- Section Path: Documentation / Components Category / Container / Set
+- Section Page: https://goframe.org/docs/components/container-gset
+- Section Overview (Markdown): https://goframe.org/docs/components/container-gset.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 3 docs (~7,374 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Container](https://goframe.org/en/docs/components/container.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Set - Usage](https://goframe.org/docs/components/container-gset-example.md) (updated: 2026-12-18, ~2,583 tokens)
+  - Summary: Usage guide for GoFrame's gset package, covering v2.10+ generic TSet[T comparable] creation, set operations, custom NilChecker and SetNilChecker (with the crucial behavioral…
+  - Sections: Generic Set (Recommended) | Traditional Set Types
+  - Keywords: GoFrame, GoFrame Framework, set, gset, intersection, difference, union, complement
+- [Set - Performance](https://goframe.org/docs/components/container-gset-benchmark.md) (updated: 2025-02-27, ~350 tokens)
+  - Summary: Performance test results of collection types in the GoFrame framework, including benchmark tests for set operations with various data types such as integers, any data type, and…
+  - Keywords: GoFrame, Performance Test, Collection Type, Container, Benchmark, Test, GoFrame Framework, GSet
+- [Set - Methods](https://goframe.org/docs/components/container-gset-funcs.md) (updated: 2026-12-18, ~4,441 tokens)
+  - Summary: Comprehensive method reference for GoFrame's container/gset module, covering v2.10+ generic TSet[T comparable] constructors, NilChecker and SetNilChecker APIs, DeepCopy,…
+  - Sections: Generic Set Type and Constructors (v2.10+) | NilChecker and SetNilChecker | NewStrSet | NewStrSetFrom | Add | AddIfNotExist ...
+  - Keywords: GoFrame, GoFrame Framework, Set Type, gset, TSet, Set, IntSet, StrSet

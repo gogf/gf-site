@@ -1,0 +1,203 @@
+# GoFrame — Container
+
+> Complete overview of all 10 container subpackages in GoFrame (garray, glist, gmap, gpool, gqueue, gring, gset, gtree, gtype, gvar). Includes a side-by-side matrix covering use cases, safe ...bool concurrency conventions, v2.10+ compile-time generic types and…
+
+## Section Metadata
+
+- Section Path: Documentation / Components Category / Container
+- Section Page: https://goframe.org/docs/components/container
+- Section Overview (Markdown): https://goframe.org/docs/components/container.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 36 docs (~84,898 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Components Category](https://goframe.org/en/docs/components.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Map](https://goframe.org/en/docs/components/container-gmap.llms.txt) (3 docs, ~14,054 tokens): Overview and selection guide for GoFrame's gmap dictionary containers, covering traditional HashMap (AnyAnyMap), ListMap, and TreeMap as…
+- [Array](https://goframe.org/en/docs/components/container-garray.llms.txt) (2 docs, ~11,887 tokens): Comprehensive overview of the garray array container package in the GoFrame framework. garray provides normal arrays and sorted arrays with…
+- [Set](https://goframe.org/en/docs/components/container-gset.llms.txt) (3 docs, ~7,374 tokens): Overview of GoFrame's gset container for deduplicated collections with optional concurrency safety. Covers built-in non-generic sets (Set,…
+- [List](https://goframe.org/en/docs/components/container-glist.llms.txt) (3 docs, ~4,926 tokens): Overview of GoFrame's container/glist concurrency-safe doubly linked list package, covering both traditional List/Element and the v2.10+…
+- [Generic](https://goframe.org/en/docs/components/container-gvar.llms.txt) (3 docs, ~7,839 tokens): GoFrame's container/gvar package provides the runtime dynamic universal variable gvar.Var and the slice wrapper gvar.Vars, wrapping any…
+- [Safe Type](https://goframe.org/en/docs/components/container-gtype.llms.txt) (3 docs, ~3,907 tokens): The concurrency-safe basic types package gtype in the GoFrame framework is built on sync/atomic primitives and provides 14 thread-safe…
+- [Queue](https://goframe.org/en/docs/components/container-gqueue.llms.txt) (2 docs, ~2,012 tokens): The concurrent-safe FIFO queue component gqueue in the GoFrame framework supports both unlimited dynamic queues and high-performance fixed-…
+- [Tree](https://goframe.org/en/docs/components/container-gtree.llms.txt) (2 docs, ~10,183 tokens): Comprehensive overview of GoFrame's gtree tree container package, covering both traditional and v2.10+ compile-time generic tree structures…
+- [Pool](https://goframe.org/en/docs/components/container-gpool.llms.txt) (2 docs, ~2,974 tokens): Overview of GoFrame's concurrency-safe object reuse pool container/gpool, covering its core features, v2.10+ generic TPool[T], exported…
+- [Concurrency-Safe Ring-gring](https://goframe.org/en/docs/components/container-gring.llms.txt) (2 docs, ~6,235 tokens): Overview of GoFrame's container/gring concurrency-safe ring package, covering its circular buffer behavior and the v2.10+ generic TRing[T]…
+
+## Documents
+
+### Direct Documents
+
+- [Generic Containers - NilChecker & typed nil](https://goframe.org/docs/components/container-generic-nil-checker.md) (updated: 2026-12-18, ~2,736 tokens)
+  - Summary: In-depth guide to default typed nil detection and custom NilChecker functions across GoFrame v2.10+ generic containers (gmap, gset, gtree). Covers the empty.IsNil reflection…
+  - Sections: Background and Default Behavior | Two Core Benefits of Custom NilChecker | Complete Exported Symbol Matrix | Method-Level NilChecker Trigger Matrix | Usage Examples | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, Generic Containers, NilChecker, typed nil, SetNilChecker, empty.IsNil, KVMap
+
+### Map
+
+- [Map](https://goframe.org/docs/components/container-gmap.md) (updated: 2026-12-18, ~991 tokens)
+  - Summary: Overview and selection guide for GoFrame's gmap dictionary containers, covering traditional HashMap (AnyAnyMap), ListMap, and TreeMap as well as v2.10+ generic maps KVMap[K…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame Framework, gmap, map container, HashMap, AnyAnyMap, TreeMap, ListMap
+- [Map - Usage](https://goframe.org/docs/components/container-gmap-example.md) (updated: 2026-12-18, ~3,777 tokens)
+  - Summary: Basic usage of GoFrame's gmap module, covering v2.10+ generic maps KVMap, ListKVMap, and TreeKVMap, custom NilChecker and SetNilChecker usage, v2.10.3+ error-returning…
+  - Sections: Generic Maps (Recommended) | Traditional Map Types
+  - Keywords: GoFrame, GoFrame Framework, gmap, Concurrent Safety, Data Structure, Key-Value Operations, Ordered Traversal, JSON Serialization
+- [Map - Performance](https://goframe.org/docs/components/container-gmap-benchmark.md) (updated: 2026-12-18, ~1,869 tokens)
+  - Summary: Performance benchmarks and analysis for GoFrame's gmap containers, including v2.10+ generic KVMap[K, V] refactoring benchmarks comparing KVMap, IntIntMap, AnyAnyMap, ListKVMap,…
+  - Sections: v2.10+ Generic Refactoring & Performance | Built-in Repository Benchmarks (Historical Reference)
+  - Keywords: GoFrame, GoFrame Framework, Map Type, Performance Testing, Concurrent Safe, Non-Concurrent Safe, map performance, gmap
+- [Map - Methods](https://goframe.org/docs/components/container-gmap-funcs.md) (updated: 2026-12-18, ~8,408 tokens)
+  - Summary: Comprehensive method reference for GoFrame's container/gmap module, covering v2.10+ generic map constructors (KVMap, ListKVMap, TreeKVMap), NilChecker and SetNilChecker APIs,…
+  - Sections: Generic Map Types and Constructors (v2.10+) | NilChecker and SetNilChecker | GetOrSetFuncWithError | GetOrSetFuncLockWithError | SetIfNotExistFuncWithError | SetIfNotExistFuncLockWithError ...
+  - Keywords: GoFrame, GoFrame Framework, gmap, AnyAnyMap, KVMap, ListKVMap, TreeKVMap, NilChecker
+
+### Array
+
+- [Array - Usage](https://goframe.org/docs/components/container-garray-example.md) (updated: 2026-12-18, ~3,190 tokens)
+  - Summary: Detailed guide to using garray containers in GoFrame, covering v2.10+ generic arrays TArray[T comparable] and SortedTArray[T comparable] as well as traditional array types.…
+  - Sections: Generic Arrays (Recommended) | Traditional Array Types
+  - Keywords: GoFrame, array, Go language, concurrency-safe, sorted array, array traversal, pop, random access
+- [Array](https://goframe.org/docs/components/container-garray.md) (updated: 2026-12-18, ~690 tokens)
+  - Summary: Comprehensive overview of the garray array container package in the GoFrame framework. garray provides normal arrays and sorted arrays with an optional concurrency-safety switch,…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame Framework, garray, array container, concurrent safe, sorted array, interface documentation, data type
+- [Array - Methods](https://goframe.org/docs/components/container-garray-funcs.md) (updated: 2026-12-18, ~8,697 tokens)
+  - Summary: Comprehensive method reference for GoFrame's garray package, covering common array operations (illustrated with StrArray), v2.10+ generic array constructors (TArray[T comparable]…
+  - Sections: Append | At | Chunk | Clear | Clone | Contains ...
+  - Keywords: GoFrame, GoFrame Framework, garray, array manipulation, method reference, StrArray, TArray, SortedTArray
+
+### Set
+
+- [Set - Usage](https://goframe.org/docs/components/container-gset-example.md) (updated: 2026-12-18, ~2,583 tokens)
+  - Summary: Usage guide for GoFrame's gset package, covering v2.10+ generic TSet[T comparable] creation, set operations, custom NilChecker and SetNilChecker (with the crucial behavioral…
+  - Sections: Generic Set (Recommended) | Traditional Set Types
+  - Keywords: GoFrame, GoFrame Framework, set, gset, intersection, difference, union, complement
+- [Set - Performance](https://goframe.org/docs/components/container-gset-benchmark.md) (updated: 2025-02-27, ~350 tokens)
+  - Summary: Performance test results of collection types in the GoFrame framework, including benchmark tests for set operations with various data types such as integers, any data type, and…
+  - Keywords: GoFrame, Performance Test, Collection Type, Container, Benchmark, Test, GoFrame Framework, GSet
+- [Set](https://goframe.org/docs/components/container-gset.md) (updated: 2026-12-18, ~719 tokens)
+  - Summary: Overview of GoFrame's gset container for deduplicated collections with optional concurrency safety. Covers built-in non-generic sets (Set, IntSet, StrSet) as well as v2.10+…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame Framework, gset, Set Type, Concurrent Safety, Element Set, Go Language, Set Operations
+- [Set - Methods](https://goframe.org/docs/components/container-gset-funcs.md) (updated: 2026-12-18, ~4,441 tokens)
+  - Summary: Comprehensive method reference for GoFrame's container/gset module, covering v2.10+ generic TSet[T comparable] constructors, NilChecker and SetNilChecker APIs, DeepCopy,…
+  - Sections: Generic Set Type and Constructors (v2.10+) | NilChecker and SetNilChecker | NewStrSet | NewStrSetFrom | Add | AddIfNotExist ...
+  - Keywords: GoFrame, GoFrame Framework, Set Type, gset, TSet, Set, IntSet, StrSet
+
+### List
+
+- [List - Usage](https://goframe.org/docs/components/container-glist-example.md) (updated: 2026-12-18, ~2,106 tokens)
+  - Summary: Complete runnable examples for GoFrame's container/glist doubly linked list package, covering both v2.10+ generic TList[T] (constructed via NewT and NewTFrom) and traditional List…
+  - Sections: Generic List (Recommended) | Traditional List Type | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, Linked List, Doubly Linked List, glist, TList, TElement, NewT
+- [List - Performance](https://goframe.org/docs/components/container-glist-benchmark.md) (updated: 2025-02-27, ~136 tokens)
+  - Summary: Under the GoFrame framework, the performance test results of the linked list (container/glist). A series of benchmark tests, including PushBack, PushFront, Len, PopFront, and…
+  - Keywords: GoFrame, GoFrame Framework, Linked List Performance Test, Go Language, Performance Benchmark, PushBack, PushFront, Len
+- [List - Methods](https://goframe.org/docs/components/container-glist-funcs.md) (updated: 2026-12-18, ~2,684 tokens)
+  - Summary: Complete API reference for GoFrame's container/glist package covering both the traditional List/Element and v2.10+ generic TList[T]/TElement[T]. Highlights the generic constructor…
+  - Sections: Type Definitions and Constructors | Push / Insertion Methods (Push*) | Pop Methods (Pop*) | Read, Peek, and Length Methods | Relative Insertion and Movement Methods | Removal and Clearing Methods ...
+  - Keywords: GoFrame, GoFrame Framework, glist, Linked List, Doubly Linked List, Method Reference, TList, TElement
+- [List](https://goframe.org/docs/components/container-glist.md) (updated: 2026-12-18, ~836 tokens)
+  - Summary: Overview of GoFrame's container/glist concurrency-safe doubly linked list package, covering both traditional List/Element and the v2.10+ native generic TList[T]/TElement[T].…
+  - Sections: Introduction | Generic Support and Constructors | Documentation
+  - Keywords: GoFrame, GoFrame Framework, Linked List, Doubly Linked List, Concurrent Safe, glist, TList, TElement
+
+### Generic
+
+- [Generic - Usage](https://goframe.org/docs/components/container-gvar-example.md) (updated: 2024-11-24, ~329 tokens)
+  - Summary: When using the GoFrame framework, utilize the gvar.Var container for the basic usage of generic types, including basic type conversion and slice conversion. It also demonstrates…
+  - Sections: Basic Usage | JSON Serialization/Deserialization
+  - Keywords: GoFrame, GoFrame Framework, Generic Type, JSON Serialization, JSON Deserialization, Basic Type Conversion, slice Conversion, gvar.Var
+- [Generic - Methods](https://goframe.org/docs/components/container-gvar-funcs.md) (updated: 2026-12-18, ~6,853 tokens)
+  - Summary: Complete API reference for GoFrame v2.10.6's container/gvar package, covering gvar.Var creation, read/write, shallow/deep copy (Copy/Clone/DeepCopy), full scalar and slice…
+  - Sections: Creation, Read/Write, and Copy | Basic Type Conversions | Time Conversions | Serialization and Deserialization | Type Checks | List and Struct Conversions ...
+  - Keywords: GoFrame, GoFrame Framework, gvar, gvar.Var, gvar.Vars, MapOption, Method Reference, Runtime Dynamic Type
+- [Generic - Precautions](https://goframe.org/docs/components/container-gvar-notice.md) (updated: 2026-12-18, ~657 tokens)
+  - Summary: Precautions for using GoFrame's gvar.Var runtime dynamic universal variable. While gvar.Var simplifies dynamic data handling, overusing it in business models obscures concrete…
+  - Sections: Precautions | Recommendations
+  - Keywords: GoFrame, GoFrame framework, gvar, gvar.Var, g.Var, runtime dynamic type, universal variable, generic types
+- [Generic](https://goframe.org/docs/components/container-gvar.md) (updated: 2026-12-18, ~806 tokens)
+  - Summary: GoFrame's container/gvar package provides the runtime dynamic universal variable gvar.Var and the slice wrapper gvar.Vars, wrapping any with built-in gconv dynamic type…
+  - Sections: Introduction | Core Types | Documentation
+  - Keywords: GoFrame, GoFrame Framework, gvar, gvar.Var, gvar.Vars, g.Var, Runtime Dynamic Variable, Universal Variable
+
+### Safe Type
+
+- [Safe Type - Usage](https://goframe.org/docs/components/container-gtype-example.md) (updated: 2026-12-18, ~640 tokens)
+  - Summary: Basic usage guide for concurrency-safe types in GoFrame's gtype package, including the complete method list of gtype.Int, method availability differences across numeric and…
+  - Sections: Basic Usage | JSON Serialization/Deserialization
+  - Keywords: GoFrame, GoFrame framework, gtype, concurrent safety, JSON serialization, JSON deserialization, Go language, basic usage
+- [Safe Type - Performance](https://goframe.org/docs/components/container-gtype-benchmark.md) (updated: 2026-12-18, ~718 tokens)
+  - Summary: Performance benchmark source links and results for GoFrame's container/gtype concurrency-safe types, comparing Set/Val/Add latency and memory allocations across Int, Int32, Int64,…
+  - Sections: Benchmark Source | Benchmark Results
+  - Keywords: GoFrame, GoFrame framework, gtype, benchmark, performance testing, safe types, concurrent programming, atomic operations
+- [Safe Type - Methods](https://goframe.org/docs/components/container-gtype-funcs.md) (updated: 2026-12-18, ~2,549 tokens)
+  - Summary: Complete API reference for all 14 concurrency-safe exported types in GoFrame's container/gtype package (Any, Interface, Bool, Byte, Bytes, Float32, Float64, Int, Int32, Int64,…
+  - Sections: All Exported Types and Constructors | Method Capability Matrix | Core Methods | Comprehensive Usage Example
+  - Keywords: GoFrame, GoFrame Framework, gtype, Safe Type, Method Reference, Concurrent Safe, atomic, Cas
+- [Safe Type](https://goframe.org/docs/components/container-gtype.md) (updated: 2026-12-18, ~829 tokens)
+  - Summary: The concurrency-safe basic types package gtype in the GoFrame framework is built on sync/atomic primitives and provides 14 thread-safe types (Any, Interface, Bool, Byte, Bytes,…
+  - Sections: Introduction | Supported Types | Documentation
+  - Keywords: GoFrame, GoFrame framework, safe type, concurrent programming, concurrency safety, gtype, basic type, atomic operations
+
+### Queue
+
+- [Queue - Usage](https://goframe.org/docs/components/container-gqueue-example.md) (updated: 2026-12-18, ~1,715 tokens)
+  - Summary: Detailed basic usage guide for the gqueue component in GoFrame, covering the v2.10 generic queue TQueue[T] (enqueuing, dequeuing, producer-consumer pattern, and closure detection)…
+  - Sections: Generic Queue (Recommended) | Legacy Queue Type | gqueue and glist
+  - Keywords: GoFrame, GoFrame framework, queue, gqueue, gtimer, Pop, Push, Len
+- [Queue - Performance](https://goframe.org/docs/components/container-gqueue-benchmark.md) (updated: 2025-02-27, ~297 tokens)
+  - Summary: Performance testing of gqueue and the standard library channel in the GoFrame framework. Benchmark tests demonstrate gqueue's advantages in dynamic storage and elastic capacity,…
+  - Keywords: GoFrame, GoFrame framework, gqueue, performance testing, queue type, channel, benchmark, dynamic queue
+- [Queue](https://goframe.org/docs/components/container-gqueue.md) (updated: 2026-12-18, ~667 tokens)
+  - Summary: The concurrent-safe FIFO queue component gqueue in the GoFrame framework supports both unlimited dynamic queues and high-performance fixed-size static queues comparable to Go's…
+  - Sections: Introduction | Generic Queue and Operating Modes | Documentation
+  - Keywords: GoFrame, GoFrame framework, gqueue, queue, concurrent safe, dynamic queue, fixed queue, static queue
+
+### Tree
+
+- [Tree - Usage](https://goframe.org/docs/components/container-gtree-example.md) (updated: 2026-12-18, ~2,101 tokens)
+  - Summary: Practical guide to using GoFrame's gtree containers, covering CRUD and ascending/descending in-order traversal on traditional RedBlackTree and AVLTree, as well as v2.10+ generic…
+  - Sections: Basic Usage | Ascending/Descending Traversal | Generic Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, Tree Structure, RedBlackTree, AVLTree, RedBlackKVTree, AVLKVTree, gtree
+- [Tree - Methods](https://goframe.org/docs/components/container-gtree-funcs.md) (updated: 2026-12-18, ~8,082 tokens)
+  - Summary: Comprehensive method reference for GoFrame's gtree package, covering BTree, RedBlackTree, AVLTree, and v2.10+ generic trees RedBlackKVTree, AVLKVTree, and BKVTree with NilChecker/…
+  - Sections: NewBTree | NewBTreeFrom | Clone | Set | Sets | Get ...
+  - Keywords: GoFrame, GoFrame Framework, gtree, tree structure, BTree, RedBlackTree, AVLTree, RedBlackKVTree
+- [Tree](https://goframe.org/docs/components/container-gtree.md) (updated: 2026-12-18, ~1,832 tokens)
+  - Summary: Comprehensive overview of GoFrame's gtree tree container package, covering both traditional and v2.10+ compile-time generic tree structures: Red-Black Tree (RedBlackTree/RedBlackK…
+  - Sections: Introduction | Generic Support | Documentation
+  - Keywords: GoFrame, GoFrame Framework, tree container, gtree, concurrency-safe, Red-black tree, AVL tree, BTree
+
+### Pool
+
+- [Pool - Usage](https://goframe.org/docs/components/container-gpool-example.md) (updated: 2026-12-18, ~1,100 tokens)
+  - Summary: Complete runnable examples for GoFrame's container/gpool object reuse pool, demonstrating both traditional Pool and v2.10+ generic TPool[T] for acquiring, returning, dynamically…
+  - Sections: Basic Usage | Create and Destroy Methods | Generic Usage Examples | Related Documentation
+  - Keywords: object reuse, GoFrame, GoFrame framework, gpool, object pool, TPool, NewTPool, TPoolNewFunc
+- [Pool - Methods](https://goframe.org/docs/components/container-gpool-funcs.md) (updated: 2026-12-18, ~1,874 tokens)
+  - Summary: Complete API reference for Pool and the v2.10+ generic TPool[T] in GoFrame's container/gpool package, covering New and NewTPool constructors, callback function types, exported…
+  - Sections: Type Definitions and Exported Fields | Three TTL Expiration Semantics | Constructors | Core Methods | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, gpool, Object Pool, Object Reuse, Method Reference, TPool, NewTPool
+- [Pool](https://goframe.org/docs/components/container-gpool.md) (updated: 2026-12-18, ~1,443 tokens)
+  - Summary: Overview of GoFrame's concurrency-safe object reuse pool container/gpool, covering its core features, v2.10+ generic TPool[T], exported callback types and common methods, the…
+  - Sections: Introduction | Generic Support | gpool vs sync.Pool | Documentation
+  - Keywords: object reuse, GoFrame, GoFrame framework, gpool, object pool, TPool, NewTPool, TPoolNewFunc
+
+### Concurrency-Safe Ring-gring
+
+- [Concurrency-Safe Ring-Basic Usage](https://goframe.org/docs/components/container-gring-example.md) (updated: 2026-12-18, ~2,440 tokens)
+  - Summary: Complete runnable examples for GoFrame's container/gring package covering the Josephus problem, circular buffers, sliding window statistics, and concurrent writes. Highlights the…
+  - Sections: Josephus Problem | Generic Version Implementation | Concurrency-Safe Usage | Type Safety Comparison | Performance and Usage Notes
+  - Keywords: Concurrency-Safe Ring, GoFrame, GoFrame Framework, gring, TRing, NewTRing, Ring, Deprecated
+- [Concurrency-Safe Ring-Methods](https://goframe.org/docs/components/container-gring-funcs.md) (updated: 2026-12-18, ~3,795 tokens)
+  - Summary: Complete API reference for GoFrame's container/gring package covering TRing[T] and the deprecated Ring type. Clearly marks the Deprecated status of the gring package and Ring/New,…
+  - Sections: Constructor Methods | Basic Methods | Setter Methods | Move Methods | Link Methods | Iterator Methods ...
+  - Keywords: Concurrency-Safe Ring, GoFrame, GoFrame Framework, gring, Methods, API Documentation, Generic, TRing
+- [Concurrency-Safe Ring-gring](https://goframe.org/docs/components/container-gring.md) (updated: 2026-12-18, ~1,958 tokens)
+  - Summary: Overview of GoFrame's container/gring concurrency-safe ring package, covering its circular buffer behavior and the v2.10+ generic TRing[T] type. Note that the entire gring package…
+  - Sections: Basic Introduction | Generic Support | Performance and Usage Notes
+  - Keywords: Concurrency-Safe Ring, GoFrame, GoFrame Framework, gring, TRing, NewTRing, Ring, Deprecated

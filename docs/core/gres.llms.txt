@@ -1,0 +1,37 @@
+# GoFrame — Resource
+
+> Resource management through the GoFrame framework, which packages any file or directory into a Golang source file for efficient memory operations. Resource files support custom encryption, decryption, and compression, making file operations quicker as they…
+
+## Section Metadata
+
+- Section Path: Documentation / Core Components / Resource
+- Section Page: https://goframe.org/docs/core/gres
+- Section Overview (Markdown): https://goframe.org/docs/core/gres.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 5 docs (~8,028 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Core Components](https://goframe.org/en/docs/core.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Resource - Packing With Tool](https://goframe.org/docs/core/gres-pack-using-cli.md) (updated: 2026-12-18, ~1,028 tokens)
+  - Summary: Detailed guide on using the GoFrame gf CLI tool to pack resource files. Explains how to use gf pack to package configuration, static assets, and template directories into internal…
+  - Sections: Generating a Go File with gf pack | Using the Packed Go File | Printing the Resource File List
+  - Keywords: GoFrame, GoFrame Framework, gf CLI Tool, gf pack, Resource Packing, gres Module, Go File Generation, internal/packed
+- [Resource - Packing With Method](https://goframe.org/docs/core/gres-pack-using-funcs.md) (updated: 2026-12-18, ~1,507 tokens)
+  - Summary: Detailed guide on implementing custom file packing and unpacking using the GoFrame gres resource management package. Covers the recommended PackWithOption, PackToFileWithOption,…
+  - Sections: Packing Methods and gres.Option | Custom Packing Example | Custom Unpacking Example
+  - Keywords: GoFrame, GoFrame Framework, Resource Management, Method Packing, File Packing, Binary File, Encryption and Decryption, PackWithOption
+- [Resource - Methods](https://goframe.org/docs/core/gres-funcs.md) (updated: 2026-12-18, ~4,071 tokens)
+  - Summary: Comprehensive reference for structs, package-level functions, and object methods in the GoFrame gres resource management package. Covers manager instantiation (Instance, New),…
+  - Sections: Resource Manager Instances | Packing and Unpacking Methods | Resource Loading and Retrieval Methods | File Object Methods
+  - Keywords: GoFrame, GoFrame Framework, Resource Management, Methods, gres, Instance, New, PackWithOption
+- [Resource - Examples](https://goframe.org/docs/core/gres-example.md) (updated: 2026-12-18, ~709 tokens)
+  - Summary: Demonstrates practical usage of the GoFrame framework's resource management component through a complete example integrating static file serving, configuration management, and the…
+  - Sections: Resource Files | Creating the Application
+  - Keywords: GoFrame, GoFrame Framework, Resource Management, WebServer, Static Service, Configuration Management, Template Engine, Resource Files
+- [Resource - Best Practices](https://goframe.org/docs/core/gres-practice.md) (updated: 2026-12-18, ~713 tokens)
+  - Summary: Best practices for resource management in the GoFrame framework. Explains how to keep static asset development unaffected during development using the standard GoFrame project…
+  - Sections: Prepare the Project | Development Phase | Prepare for Release | Release and Run
+  - Keywords: Resource Management, GoFrame, GoFrame Framework, Project Structure, Static Files, Development Phase, CLI Tool, Cross Compilation

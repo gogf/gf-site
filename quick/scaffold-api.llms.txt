@@ -1,0 +1,45 @@
+# GoFrame — API Development Tutorial
+
+> Learn how to build CRUD APIs using the scaffolding tools provided by the GoFrame framework, covering essential steps, practical techniques, and complete example source code to help beginners quickly get started with API development.
+
+## Section Metadata
+
+- Section Path: Getting Started / Project Scaffold / API Development Tutorial
+- Section Page: https://goframe.org/quick/scaffold-api
+- Section Overview (Markdown): https://goframe.org/quick/scaffold-api.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 7 docs (~9,543 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Project Scaffold](https://goframe.org/en/quick/scaffold.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Step1 - Design Data Structure](https://goframe.org/quick/scaffold-api-sql.md) (updated: 2026-12-18, ~521 tokens)
+  - Summary: Design and initialize the MySQL data table before building CRUD APIs with the GoFrame scaffold. This guide provides warning-free MySQL 8.0+ / 8.4 table DDL using int unsigned and…
+  - Sections: Design Data Structure SQL | Apply Data Structure SQL | Learning Summary
+  - Keywords: GoFrame, GoFrame framework, data table design, MySQL, MySQL 8.4, Docker, SQL schema, InnoDB
+- [Step2 - Generate dao/do/entity](https://goframe.org/quick/scaffold-api-gen-dao.md) (updated: 2026-12-18, ~1,573 tokens)
+  - Summary: Learn how to configure hack/config.yaml and run make dao or gf gen dao to automatically generate dao, do, and entity files for your database tables. This guide reflects the latest…
+  - Sections: CLI Tool Configuration | Execute Code Generation | Learning Summary
+  - Keywords: GoFrame, GoFrame framework, CLI tool, gf gen dao, make dao, hack/config.yaml, DAO, DO
+- [Step3 - Write API Definition](https://goframe.org/quick/scaffold-api-definition.md) (updated: 2026-12-18, ~1,441 tokens)
+  - Summary: Define CRUD APIs in the project's api directory following RESTful design principles and standard HTTP Methods. Use g.Meta to manage endpoint metadata including route paths,…
+  - Sections: Create API | Delete API | Update API | Query API (Single) | Query API (List) | Learning Summary
+  - Keywords: GoFrame, API definition, RESTful, HTTP Method, versioning, parameter validation, user management, metadata management
+- [Step4 - Generate Controller](https://goframe.org/quick/scaffold-api-controller.md) (updated: 2024-11-25, ~1,600 tokens)
+  - Summary: Generate controller code based on API definition, including API API files, route object management, and route implementation code, using GoFrame framework's command tool to…
+  - Sections: Generate Codes From API Definition | Abstraction API For API | Controller Router Object | Controller Router Implementation | Learning Summary
+  - Keywords: GoFrame, API Code Generation, Controller Code, Generate Controller, Code Auto Generation, API Implementation, GoFrame Framework, Route Object Management
+- [Step5 - Implement API Logic](https://goframe.org/quick/scaffold-api-implements.md) (updated: 2026-12-18, ~1,257 tokens)
+  - Summary: Implement CRUD business logic cleanly with GoFrame DAO and ORM components. Building on the scaffold-generated API and controller skeletons, this step walks through Create, Delete,…
+  - Sections: Create | Delete | Update | GetOne | GetList | Learning Summary
+  - Keywords: GoFrame, GoFrame framework, CRUD logic, API implementation, Controller, DAO, DO model, parameter validation
+- [Step6 - Configuration and Routing](https://goframe.org/quick/scaffold-api-config-and-route.md) (updated: 2026-12-18, ~1,420 tokens)
+  - Summary: Import the MySQL database driver in main.go, configure hack/config.yaml and manifest/config/config.yaml, and register the new user controller via group.Bind in internal/cmd/cmd.go…
+  - Sections: Import the Database Driver | Add Database Configuration | Add Route Registration | Learning Summary
+  - Keywords: GoFrame, GoFrame framework, database driver, MySQL driver, main.go, route registration, group.Bind, manifest/config/config.yaml
+- [Step7 - Run and Test](https://goframe.org/quick/scaffold-api-run-and-test.md) (updated: 2026-12-18, ~1,731 tokens)
+  - Summary: Start the GoFrame HTTP server from the command line, inspect the auto-generated OpenAPI and Swagger UI documentation, and test all RESTful CRUD endpoints—create, validation error…
+  - Sections: Start the Service | API Documentation | API Testing | Learning Summary
+  - Keywords: GoFrame, GoFrame framework, start service, API documentation, Swagger UI, OpenAPI, API testing, curl

@@ -13,6 +13,145 @@
   ],
   "items": [
     {
+      "id": "https://goframe.org/ai/llms-txt",
+      "url": "https://goframe.org/ai/llms-txt",
+      "title": "AI Docs Index & LLMs Support (llms.txt)",
+      "summary": "The GoFrame documentation website ships a complete AI-native, machine-readable documentation layer with bilingual llms.txt indexes, hierarchical per-section .llms.txt indexes matching the docs structure, clean per-page Markdown via .md suffixes, a structured search-index.json, and Atom/JSON feeds. This guide explains every endpoint and how to integrate them into Cursor, Claude Projects, and custom Agent or RAG pipelines.",
+      "date_published": "2026-12-18T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "llms.txt",
+        "AI documentation index",
+        "LLMs",
+        "Section Indexes",
+        "search-index.json",
+        "Markdown",
+        "Cursor",
+        "Claude Projects",
+        "RAG",
+        "AI Agent",
+        "MCP",
+        "GEO",
+        "machine-readable docs",
+        "Atom Feed",
+        "JSON Feed",
+        "GoFrame Skills"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/ai/llms-txt.md",
+      "_goframe_section": "AI Assisted Development",
+      "_goframe_category_path": [
+        "AI Assisted Development",
+        "vibe-coding"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2933
+    },
+    {
+      "id": "https://goframe.org/ai/vibe-coding",
+      "url": "https://goframe.org/ai/vibe-coding",
+      "title": "AI Vibe Coding",
+      "summary": "The future of software development is deeply integrated with AI. GoFrame delivers a complete AI-assisted development toolchain combining GoFrame Skills (the goframe-v2 skill set), the gf agents CLI command for symlinking AGENTS.md and .agents/ across 67 local AI coding tools, and AI-native website documentation endpoints (llms.txt, hierarchical per-section .llms.txt indexes, per-page .md sources, and search-index.json).",
+      "date_published": "2026-02-28T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "AI",
+        "GoFrame",
+        "AI Vibe Coding",
+        "AI programming",
+        "GoFrame Skills",
+        "goframe-v2",
+        "gf agents",
+        "AGENTS.md",
+        "llms.txt",
+        "Section Indexes",
+        "search-index.json",
+        "AI editor",
+        "code generation",
+        "best practices",
+        "AI toolchain",
+        "MCP",
+        "RAG",
+        "LLM"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/ai/vibe-coding.md",
+      "_goframe_section": "AI Assisted Development",
+      "_goframe_category_path": [
+        "AI Assisted Development",
+        "vibe-coding"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 909
+    },
+    {
+      "id": "https://goframe.org/articles/goframe-geo-ai-agent-guide",
+      "url": "https://goframe.org/articles/goframe-geo-ai-agent-guide",
+      "title": "GoFrame Official Website Now Supports GEO: Faster, Cleaner, and More Accurate Documentation for AI Agents",
+      "summary": "Feeding raw web pages to AI tools to look up GoFrame docs often brings noisy HTML, missing diagrams, or outdated APIs. goframe.org now fully supports GEO via llms.txt and clean .md mirrors so AI reads faster and more accurately with zero workflow changes.",
+      "date_published": "2026-11-30T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GEO",
+        "Generative Engine Optimization",
+        "AI Agent",
+        "llms.txt",
+        "Markdown",
+        "JSON-LD",
+        "Mermaid",
+        "search-index.json",
+        "GoFrame Skills",
+        "Claude Code",
+        "Cursor",
+        "Codex",
+        "AI Coding",
+        "Documentation",
+        "Context Engineering"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/articles/goframe-geo-ai-agent-guide.md",
+      "_goframe_section": "Community",
+      "_goframe_category_path": [
+        "Community",
+        "社区投稿"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2441
+    },
+    {
+      "id": "https://goframe.org/preface",
+      "url": "https://goframe.org/preface",
+      "title": "Preface",
+      "summary": "Official onboarding guide and learning roadmap for GoFrame. Covers recommended Go language learning resources, framework comparisons, Hello World quick start, standalone modules, project scaffolding, the AI Vibe Coding ecosystem (GoFrame Skills, gf agents, and llms.txt), and AI-powered Q&A channels including DeepWiki and community support.",
+      "date_published": "2025-05-06T00:00:00+08:00",
+      "date_modified": "2026-12-21T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame Preface",
+        "Getting Started",
+        "Go Learning Resources",
+        "Quick Start",
+        "Project Scaffold",
+        "AI Vibe Coding",
+        "GoFrame Skills",
+        "gf agents",
+        "llms.txt",
+        "DeepWiki",
+        "Web Service Development",
+        "Microservices",
+        "Database ORM",
+        "Community Cases",
+        "Contribution Guide"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/preface.md",
+      "_goframe_section": "Quick Start",
+      "_goframe_category_path": [
+        "Quick Start",
+        "preface"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1427
+    },
+    {
       "id": "https://goframe.org/course/starbook/about-mvc",
       "url": "https://goframe.org/course/starbook/about-mvc",
       "title": "1.2 MVC",
@@ -851,77 +990,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 2208
-    },
-    {
-      "id": "https://goframe.org/ai/llms-txt",
-      "url": "https://goframe.org/ai/llms-txt",
-      "title": "AI Docs Index & LLMs Support (llms.txt)",
-      "summary": "The GoFrame documentation website ships a complete AI-native, machine-readable documentation layer with bilingual llms.txt indexes, clean per-page Markdown via .md suffixes, 9 domain-scoped Topic Bundles, a structured search-index.json, and Atom/JSON feeds. This guide explains every endpoint and how to integrate them into Cursor, Claude Projects, and custom Agent or RAG pipelines.",
-      "date_published": "2026-12-18T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "llms.txt",
-        "AI documentation index",
-        "LLMs",
-        "Topic Bundles",
-        "search-index.json",
-        "Markdown",
-        "Cursor",
-        "Claude Projects",
-        "RAG",
-        "AI Agent",
-        "MCP",
-        "context bundles",
-        "machine-readable docs",
-        "Atom Feed",
-        "JSON Feed",
-        "GoFrame Skills"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/ai/llms-txt.md",
-      "_goframe_section": "AI Assisted Development",
-      "_goframe_category_path": [
-        "AI Assisted Development",
-        "vibe-coding"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 2942
-    },
-    {
-      "id": "https://goframe.org/ai/vibe-coding",
-      "url": "https://goframe.org/ai/vibe-coding",
-      "title": "AI Vibe Coding",
-      "summary": "The future of software development is deeply integrated with AI. GoFrame delivers a complete AI-assisted development toolchain combining GoFrame Skills (the goframe-v2 skill set), the gf agents CLI command for symlinking AGENTS.md and .agents/ across 67 local AI coding tools, and AI-native website documentation endpoints (llms.txt, 9 Topic Bundles, per-page .md sources, and search-index.json).",
-      "date_published": "2026-02-28T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "AI",
-        "GoFrame",
-        "AI Vibe Coding",
-        "AI programming",
-        "GoFrame Skills",
-        "goframe-v2",
-        "gf agents",
-        "AGENTS.md",
-        "llms.txt",
-        "Topic Bundles",
-        "search-index.json",
-        "AI editor",
-        "code generation",
-        "best practices",
-        "AI toolchain",
-        "MCP",
-        "RAG",
-        "LLM"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/ai/vibe-coding.md",
-      "_goframe_section": "AI Assisted Development",
-      "_goframe_category_path": [
-        "AI Assisted Development",
-        "vibe-coding"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 893
     },
     {
       "id": "https://goframe.org/quick/scaffold-api",
@@ -12402,40 +12470,6 @@
       "_goframe_estimated_tokens": 1932
     },
     {
-      "id": "https://goframe.org/preface",
-      "url": "https://goframe.org/preface",
-      "title": "Preface",
-      "summary": "Official onboarding guide and learning roadmap for GoFrame. Covers recommended Go language learning resources, framework comparisons, Hello World quick start, standalone modules, project scaffolding, the AI Vibe Coding ecosystem (GoFrame Skills, gf agents, and llms.txt), and AI-powered Q&A channels including DeepWiki and community support.",
-      "date_published": "2025-05-06T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame Preface",
-        "Getting Started",
-        "Go Learning Resources",
-        "Quick Start",
-        "Project Scaffold",
-        "AI Vibe Coding",
-        "GoFrame Skills",
-        "gf agents",
-        "llms.txt",
-        "DeepWiki",
-        "Web Service Development",
-        "Microservices",
-        "Database ORM",
-        "Community Cases",
-        "Contribution Guide"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/preface.md",
-      "_goframe_section": "Quick Start",
-      "_goframe_category_path": [
-        "Quick Start",
-        "preface"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1424
-    },
-    {
       "id": "https://goframe.org/docs/micro-service/prepare-environment",
       "url": "https://goframe.org/docs/micro-service/prepare-environment",
       "title": "Preparation",
@@ -19108,40 +19142,6 @@
       "_goframe_estimated_tokens": 2767
     },
     {
-      "id": "https://goframe.org/articles/goframe-geo-ai-agent-guide",
-      "url": "https://goframe.org/articles/goframe-geo-ai-agent-guide",
-      "title": "GoFrame Official Website Now Supports GEO: Faster, Cleaner, and More Accurate Documentation for AI Agents",
-      "summary": "Feeding raw web pages to AI tools to look up GoFrame docs often brings noisy HTML, missing diagrams, or outdated APIs. goframe.org now fully supports GEO via llms.txt and clean .md mirrors so AI reads faster and more accurately with zero workflow changes.",
-      "date_published": "2026-11-30T00:00:00+08:00",
-      "date_modified": "2026-11-30T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GEO",
-        "Generative Engine Optimization",
-        "AI Agent",
-        "llms.txt",
-        "Markdown",
-        "JSON-LD",
-        "Mermaid",
-        "search-index.json",
-        "GoFrame Skills",
-        "Claude Code",
-        "Cursor",
-        "Codex",
-        "AI Coding",
-        "Documentation",
-        "Context Engineering"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/articles/goframe-geo-ai-agent-guide.md",
-      "_goframe_section": "Community",
-      "_goframe_category_path": [
-        "Community",
-        "社区投稿"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 2402
-    },
-    {
       "id": "https://goframe.org/articles/goframe-hailaz-golang-tools-pr700",
       "url": "https://goframe.org/articles/goframe-hailaz-golang-tools-pr700",
       "title": "From a GoFrame Performance Question to an Official Go Toolchain Merge: Congratulations to Core Member hailaz on a Go Toolchain PR",
@@ -23700,7 +23700,7 @@
       "id": "https://goframe.org/docs/changelog",
       "url": "https://goframe.org/docs/changelog",
       "title": "Docs Changelog",
-      "summary": "- 12-18 20 complete v2.10.6 bilingual sync for components, examples, courses and i18n",
+      "summary": "- 12-21 11 replace topic bundles with per-section llms.txt indexes and UI",
       "tags": [
         "Documentation"
       ],
@@ -23710,7 +23710,7 @@
         "Documentation"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 13153
+      "_goframe_estimated_tokens": 13011
     }
   ]
 }

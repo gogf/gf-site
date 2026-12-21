@@ -1,0 +1,104 @@
+# GoFrame — Data Validation
+
+> Introduction to the GoFrame gvalid data validation component, providing dozens of built-in validation rules, multi-data multi-rule batch validation, custom error messages, internationalization support, and struct tag binding.
+
+## Section Metadata
+
+- Section Path: Documentation / Core Components / Data Validation
+- Section Page: https://goframe.org/docs/core/gvalid
+- Section Overview (Markdown): https://goframe.org/docs/core/gvalid.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 17 docs (~30,478 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Core Components](https://goframe.org/en/docs/core.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Data Validation - Data Type](https://goframe.org/en/docs/core/gvalid-parameter-type.llms.txt) (5 docs, ~3,693 tokens): Overview of the parameter types supported by the GoFrame gvalid component, covering single-value validation, Struct validation, and Map…
+- [Data Validation - Custom](https://goframe.org/en/docs/core/gvalid-custom-rules.llms.txt) (2 docs, ~2,832 tokens): Overview of custom validation rules in the GoFrame gvalid component. Although gvalid includes dozens of built-in validation rules,…
+
+## Documents
+
+### Direct Documents
+
+- [Data Validation - Rules](https://goframe.org/docs/core/gvalid-rules.md) (updated: 2026-12-18, ~11,771 tokens)
+  - Summary: Comprehensive reference for all 67 built-in validation rules in the GoFrame gvalid component, covering modifier rules (ci, bail, foreach) and functional rules (required* series,…
+  - Sections: Modifier Rules | Functional Rules
+  - Keywords: GoFrame, GoFrame framework, data validation, validation rules, built-in rules, parameter validation, struct validation, joint validation
+- [Data Validation - Object](https://goframe.org/docs/core/gvalid-validator.md) (updated: 2026-12-18, ~1,202 tokens)
+  - Summary: A comprehensive overview of the Validator object and its complete chaining API in GoFrame gvalid. Covers New(cached ...bool) with optional tag parse caching, Assoc, Bail, Ci,…
+  - Sections: Validator Object | Usage Examples
+  - Keywords: GoFrame, GoFrame framework, gvalid, data validation, Validator object, Validator, chained operations, New
+- [Data Validation - Result](https://goframe.org/docs/core/gvalid-result-handling.md) (updated: 2026-12-18, ~1,105 tokens)
+  - Summary: A detailed guide to validation result handling in GoFrame gvalid, covering every method of the gvalid.Error interface (Code, Current, Error, FirstItem, FirstRule, FirstError,…
+  - Sections: Introduction | Support for gerror.Current
+  - Keywords: GoFrame, GoFrame framework, gvalid, data validation, validation result, Error interface, gvalid.Error, CodeValidationFailed
+- [Data Validation - Optional Rule](https://goframe.org/docs/core/gvalid-optional-rule.md) (updated: 2026-12-18, ~799 tokens)
+  - Summary: Comprehensive guide to optional validation rules in the GoFrame gvalid component. When validation rules do not contain required*, nil and empty string values are ignored while…
+  - Sections: Optional Validation Rules | Example 1: Empty String | Example 2: Null Pointer Attribute | Example 3: Empty Integer Attribute | Example 4: Parameter Passing Through map
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, gvalid, Optional Validation, Validation Rules, required rule, Empty String
+- [Data Validation - Recursive](https://goframe.org/docs/core/gvalid-recursive-validating.md) (updated: 2026-12-18, ~1,292 tokens)
+  - Summary: Comprehensive guide to recursive (nested) validation in the GoFrame gvalid component. Demonstrates automatic recursive validation for struct, slice, array, and map fields,…
+  - Sections: Example 1, Recursive Validation: struct | Example 2, Recursive Validation: slice | Example 3, Recursive Validation: map | Note: Impact of Empty Objects on Recursive Validation | Skipping Recursive Validation for Specific Fields
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, gvalid, Recursive Validation, Nested Validation, Struct Validation, Map Validation
+- [Data Validation - Skip Validation](https://goframe.org/docs/core/gvalid-skip-validation.md) (updated: 2026-12-18, ~2,179 tokens)
+  - Summary: A comprehensive guide to the two built-in mechanisms for skipping recursive validation in the GoFrame gvalid component: the struct field tag nv (gtag.NoValidation) and the…
+  - Sections: Approach 1: Skip Field Recursive Validation with the nv Tag | Approach 2: Implement the NoValidation() Interface | Comparison and Guidelines | Notes and Caveats
+  - Keywords: GoFrame, GoFrame framework, data validation, gvalid, skip validation, nv tag, NoValidation, iNoValidation
+- [Data Validation - Error Msg](https://goframe.org/docs/core/gvalid-custom-validating-message.md) (updated: 2026-12-18, ~1,835 tokens)
+  - Summary: Comprehensive guide to customizing validation error messages and i18n internationalization in the GoFrame gvalid component. Covers error message resolution priority, global built-…
+  - Sections: Error Message Resolution Priority | Configuration Conventions and Examples | Development Example
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, gvalid, Custom Error, i18n, gi18n, Internationalization
+- [Data Validation - Methods](https://goframe.org/docs/core/gvalid-funcs.md) (updated: 2026-12-18, ~3,236 tokens)
+  - Summary: A comprehensive reference to all Validator chaining methods and package-level exported functions in GoFrame gvalid. Covers New(cached ...bool), Run, Clone, I18n, Bail, Foreach, Ci…
+  - Sections: New | Run | Clone | I18n | Bail | Foreach ...
+  - Keywords: GoFrame, GoFrame framework, gvalid, Validator, data validation, validation rules, custom validation, Foreach
+- [Data Validation - FAQ](https://goframe.org/docs/core/gvalid-faq.md) (updated: 2026-12-18, ~339 tokens)
+  - Summary: Solutions for how Struct default values affect the required rule during data validation in the GoFrame framework. Covers three approaches: using pointer types to bypass default…
+  - Sections: Impact of Struct Default Values on the required Rule
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, Struct Default Value, required Rule, Pointer Type, Combined Validation Rules, Assoc Joint Validation
+
+### Data Validation - Data Type / Data Type - Map
+
+- [Map Validation - Example](https://goframe.org/docs/core/gvalid-parameter-type-map-example.md) (updated: 2026-12-18, ~514 tokens)
+  - Summary: A detailed guide to validating Map data with the GoFrame gvalid component. Includes two practical examples covering default error messages and custom error messages via chained…
+  - Sections: Default Error Messages | Custom Error Messages
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, gvalid, Parameter Validation, Map Validation, Custom Error Messages, Default Error Messages
+- [Map Validation - Sequence](https://goframe.org/docs/core/gvalid-parameter-type-map-sequence.md) (updated: 2026-12-18, ~566 tokens)
+  - Summary: Learn how to enforce deterministic validation order for Map validation in the GoFrame gvalid component. Because Go maps are unordered, changing the rules parameter to a []string…
+  - Sections: Introduction | Sequential Validation
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, gvalid, Map Validation, Validation Order, Sequential Validation, Parameter Validation
+
+### Data Validation - Data Type / Data Type - Struct
+
+- [Struct Validation - Example](https://goframe.org/docs/core/gvalid-parameter-type-struct-example.md) (updated: 2026-12-18, ~1,611 tokens)
+  - Summary: Comprehensive guide to validating Go structs with the GoFrame gvalid component. Explains the [FieldAlias@]ValidationRule[#ErrorMessage] tag format, v/valid validation tags,…
+  - Sections: Validation tag Rules Introduction | Validation tag Usage Example | Using map to Specify Validation Rules | Struct Recursive Validation (Nested Validation)
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, gvalid, Struct Validation, Parameter Validation, Field Alias, Validation Rules
+- [Struct Validation - Assoc](https://goframe.org/docs/core/gvalid-parameter-type-struct-assoc.md) (updated: 2026-12-18, ~278 tokens)
+  - Summary: Detailed guide to using the Assoc method (v2.0+) in the GoFrame gvalid component to avoid validation pitfalls caused by struct field default values. Assoc validates structs…
+  - Sections: Usage Example
+  - Keywords: GoFrame, GoFrame Framework, gvalid, Struct Validation, Assoc Method, Parameter Validation, Structure Validation, GoFrame v2.0
+
+### Data Validation - Data Type
+
+- [Data Type - Value](https://goframe.org/docs/core/gvalid-parameter-type-basic.md) (updated: 2026-12-18, ~724 tokens)
+  - Summary: Detailed guide to single-value data validation in the GoFrame gvalid component, using the Data method to specify the value to validate and the Rules method to specify validation…
+  - Sections: Validate Data Length With Default Error Messages | Validate Data Type and Size With Custom Error Messages | Use Custom Regex to Validate Data Format With Default Error Messages
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, Single Data Validation, Validation Rules, Error Messages, Data Length, Validation Types
+
+### Data Validation - Custom
+
+- [Custom Rule - Registration](https://goframe.org/docs/core/gvalid-custom-rules-register.md) (updated: 2026-12-18, ~2,352 tokens)
+  - Summary: A comprehensive guide to custom validation rule registration and management in GoFrame gvalid. Covers the RuleFunc signature and full RuleFuncInput struct (Rule, Message, Field,…
+  - Sections: Relevant Data Structures | Global Validation Rule Registration and Management | Local Validation Rule Registration
+  - Keywords: GoFrame, GoFrame framework, custom rules, data validation, gvalid, rule registration, global validation rules, local validation rules
+- [Custom Rule - Input Object](https://goframe.org/docs/core/gvalid-custom-rules-handle-input-parameters.md) (updated: 2026-12-18, ~480 tokens)
+  - Summary: Learn how to validate an entire Go struct object using custom rules in the GoFrame gvalid component. By embedding g.Meta metadata with a custom rule tag and running g.Validator().…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, Data Validation, gvalid, Custom Rule, Complete Data Validation, g.Meta, Metadata
+- [Data Validation - Custom](https://goframe.org/docs/core/gvalid-custom-rules.md) (updated: 2026-12-18, ~195 tokens)
+  - Summary: Overview of custom validation rules in the GoFrame gvalid component. Although gvalid includes dozens of built-in validation rules, developers can define reusable custom rules for…
+  - Sections: Directory Index
+  - Keywords: GoFrame, GoFrame Framework, gvalid, Custom Validation, Data Validation, Business Scenarios, Validation Rules, Flexibility

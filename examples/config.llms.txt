@@ -1,0 +1,58 @@
+# GoFrame — Configuration Management
+
+> A collection of configuration management examples in GoFrame demonstrating how to integrate various configuration center solutions. Covers Apollo distributed configuration center, Consul key-value store, Nacos configuration management, Polaris configuration,…
+
+## Section Metadata
+
+- Section Path: Examples / Configuration Management
+- Section Page: https://goframe.org/examples/config
+- Section Overview (Markdown): https://goframe.org/examples/config.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 6 docs (~5,065 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Examples](https://goframe.org/en/examples.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+### loader
+
+- [Generic Config Loader (gcfg.Loader)](https://goframe.org/examples/config/loader.md) (updated: 2026-12-18, ~1,563 tokens)
+  - Summary: Demonstrates a complete runnable example of GoFrame generic configuration loader gcfg.Loader[T] (v2.10.0+) and standard 12-Factor priority reader Config.GetEffective (v2.10.1+).…
+  - Sections: Description | Directory Structure | Core API Overview | Requirements | Usage | Example Output ...
+  - Keywords: GoFrame, GoFrame framework, configuration management, gcfg, Loader, generic config loader, NewLoader, NewLoaderWithAdapter
+
+### apollo
+
+- [Apollo](https://goframe.org/examples/config/apollo.md) (updated: 2026-02-11, ~788 tokens)
+  - Summary: Demonstrates seamless integration of Apollo configuration center with GoFrame applications for centralized configuration management. This example showcases Apollo client…
+  - Sections: Description | Directory Structure | Requirements | Features | Configuration | Usage ...
+  - Keywords: config, apollo, goframe
+
+### consul
+
+- [Consul](https://goframe.org/examples/config/consul.md) (updated: 2026-02-11, ~652 tokens)
+  - Summary: Demonstrates comprehensive integration of HashiCorp Consul configuration center with GoFrame applications for distributed configuration management. This example showcases Consul…
+  - Sections: Consul Configuration Center Example | Description | Directory Structure | Requirements | Features | Configuration ...
+  - Keywords: config, consul, goframe
+
+### kubecm
+
+- [Kubernetes ConfigMap](https://goframe.org/examples/config/kubecm.md) (updated: 2026-02-11, ~825 tokens)
+  - Summary: Demonstrates comprehensive integration of Kubernetes ConfigMap with GoFrame applications for cloud-native configuration management. This example showcases both in-pod and…
+  - Sections: Description | Directory Structure | Requirements | Features | Configuration | Usage ...
+  - Keywords: config, kubernetes, configmap, goframe
+
+### nacos
+
+- [Nacos](https://goframe.org/examples/config/nacos.md) (updated: 2026-02-11, ~519 tokens)
+  - Summary: Demonstrates seamless integration of Alibaba Nacos configuration center with GoFrame applications for dynamic configuration management. This example showcases Nacos client…
+  - Sections: Nacos Configuration Center Example | Description | Directory Structure | Requirements | Features | Configuration ...
+  - Keywords: config, nacos, goframe
+
+### polaris
+
+- [Polaris](https://goframe.org/examples/config/polaris.md) (updated: 2026-02-11, ~718 tokens)
+  - Summary: Demonstrates seamless integration of Tencent Cloud Polaris configuration center with GoFrame applications for service mesh configuration management. This example showcases Polaris…
+  - Sections: Description | Directory Structure | Requirements | Features | Configuration | Usage ...
+  - Keywords: config, polaris, goframe

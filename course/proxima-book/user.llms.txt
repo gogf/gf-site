@@ -1,0 +1,38 @@
+# GoFrame — Chapter 2 - User Service
+
+> This chapter provides a detailed guide on implementing a user service using the GoFrame framework, covering core functionalities such as user registration, login, and information retrieval.
+
+## Section Metadata
+
+- Section Path: Community Tutorials / Microservice Tutorial - Proxima Book / Chapter 2 - User Service
+- Section Page: https://goframe.org/course/proxima-book/user
+- Docs Version: 2.10.x(Latest)
+- Documents: 6 docs (~3,466 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Microservice Tutorial - Proxima Book](https://goframe.org/en/course/proxima-book.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [2.1 Prerequisites](https://goframe.org/course/proxima-book/user-overview.md) (updated: 2026-12-18, ~619 tokens)
+  - Summary: This section covers the prerequisites for the user service, including initializing the service with GoFrame CLI, configuring the database, and generating DAO and pbentity data…
+  - Sections: Code Initialization | Generating Data Models
+  - Keywords: GoFrame, microservice setup, user service initialization, database configuration, project structure, service preparation
+- [2.2 Business Logic](https://goframe.org/course/proxima-book/user-logic.md) (updated: 2026-12-18, ~308 tokens)
+  - Summary: Detailed guide to implementing the business logic layer for the Proxima Notebook user microservice in GoFrame v2.10.6, covering Register, Login, and Info functions under app/user/…
+  - Sections: Implementing Business Logic
+  - Keywords: GoFrame, GoFrame Framework, Proxima-Book, user service, business logic, internal/logic, account, Register
+- [2.3 Protocol Files](https://goframe.org/course/proxima-book/user-protocol.md) (updated: 2026-12-18, ~912 tokens)
+  - Summary: Introduces Protocol Buffers protocol file definitions in the user service, including protocol design for user registration, login, and query interfaces, along with gRPC service…
+  - Sections: User Registration | User Login/Query
+  - Keywords: GoFrame, Protocol Buffers, gRPC, API definition, microservices communication, proto files, user service protocol
+- [2.4 Controllers](https://goframe.org/course/proxima-book/user-controller.md) (updated: 2024-12-17, ~444 tokens)
+  - Summary: A detailed guide on using GoFrame's code generation tools to generate gRPC controllers and implementing various functional interfaces for the user service.
+  - Keywords: GoFrame, controller generation, gRPC controller, protobuf generation, microservices controller, service implementation
+- [2.5 Service Startup](https://goframe.org/course/proxima-book/user-run.md) (updated: 2024-12-17, ~818 tokens)
+  - Summary: A comprehensive guide on starting and running the user microservice, including service registration, gRPC service configuration, etcd integration, and service health checks.
+  - Sections: Importing Controllers in CMD | Main Entry File | Configuration File | Starting the Service | Testing Results
+  - Keywords: GoFrame, gRPC service, service startup, microservices deployment, service registration, etcd integration
+- [2.6 Service Registration](https://goframe.org/course/proxima-book/user-etcd-register.md) (updated: 2026-12-18, ~365 tokens)
+  - Summary: A guide on registering the user microservice with the etcd service registry, including configuration file setup, registration logic implementation, and verifying service discovery.
+  - Keywords: GoFrame, etcd, service registration, service discovery, microservices registry, configuration management

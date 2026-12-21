@@ -1,0 +1,73 @@
+# GoFrame — HTTPClient
+
+> A comprehensive overview of GoFrame's high-performance HTTP client component gclient. Covers constructors including g.Client, gclient.New, NewWithTimeout, and NewWithHttpClient, default 30-second timeout and Transport connection pool settings, Set*…
+
+## Section Metadata
+
+- Section Path: Documentation / WEB Service Development / HTTPClient
+- Section Page: https://goframe.org/docs/web/http-client
+- Section Overview (Markdown): https://goframe.org/docs/web/http-client.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 14 docs (~21,963 tokens, last updated: 2026-12-18)
+- Parent Section Index: [WEB Service Development](https://goframe.org/en/docs/web.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [HTTPClient - Examples](https://goframe.org/docs/web/http-client-example.md) (updated: 2026-12-18, ~1,732 tokens)
+  - Summary: A practical guide to basic HTTP client operations using gclient in the GoFrame framework, covering GET, POST, DELETE requests, file downloads, form parameters, map/struct payloads…
+  - Sections: Basic Usage | *Bytes and *Content Methods | *Var Method
+  - Keywords: HTTP, GoFrame, GoFrame Framework, HTTPClient, gclient, HTTP Client, GET Request, POST Request
+- [HTTPClient - File Uploading](https://goframe.org/docs/web/http-client-file-uploading.md) (updated: 2026-12-18, ~1,937 tokens)
+  - Summary: A comprehensive guide to HTTP client and server file uploading in the GoFrame framework, covering single and multiple file uploads using the @file: syntax. Explains…
+  - Sections: Server | Client | Custom File Name | Standardized Routing to Receive Uploaded Files
+  - Keywords: GoFrame, GoFrame Framework, HTTPClient, gclient, HTTP Client, File Uploading, Single File Upload, Multiple File Upload
+- [HTTPClient - Cookie](https://goframe.org/docs/web/http-client-cookie.md) (updated: 2026-12-18, ~1,032 tokens)
+  - Summary: A complete guide to customizing and managing Cookies with GoFrame's gclient HTTP client, including in-place SetCookie and SetCookieMap, chainable Cookie for per-request overrides,…
+  - Sections: Introduction | Usage Examples
+  - Keywords: HTTPClient, gclient, Custom Cookie, GoFrame, GoFrame Framework, SetCookie, SetCookieMap, Cookie
+- [HTTPClient - Header](https://goframe.org/docs/web/http-client-header.md) (updated: 2026-12-18, ~930 tokens)
+  - Summary: A complete guide to customizing HTTP request headers with GoFrame's gclient HTTP client, covering in-place methods SetHeader, SetHeaderMap, SetHeaderRaw, and SetAgent for…
+  - Sections: Introduction | Usage Examples
+  - Keywords: HTTPClient, gclient, Custom Header, GoFrame, GoFrame Framework, SetHeader, SetHeaderMap, SetHeaderRaw
+- [HTTPClient - ContentType](https://goframe.org/docs/web/http-client-content-type.md) (updated: 2026-12-18, ~1,109 tokens)
+  - Summary: A complete guide to customizing request Content-Type in GoFrame's HTTPClient (gclient) using SetContentType, ContentType, ContentJson, and ContentXml. Explains the…
+  - Sections: Methods & Encoding Rules | Example 1: Submit a JSON Request | Example 2: Submit an XML Request | Example 3: Custom ContentType
+  - Keywords: GoFrame, GoFrame Framework, HTTPClient, gclient, ContentType, SetContentType, ContentJson, ContentXml
+- [HTTPClient - Transport](https://goframe.org/docs/web/http-client-transport.md) (updated: 2026-12-18, ~1,751 tokens)
+  - Summary: A comprehensive guide to customizing the underlying Transport of GoFrame's HTTPClient (gclient). Explains default Transport settings and why DisableKeepAlives must be set to false…
+  - Sections: Introduction & Default Transport Settings | Core Configuration Methods | Configuring Connection Pooling & Keep-Alive | Configuring Fine-Grained Transport Timeouts (v2.10.3) | Configuring TLS Verification & Mutual TLS (mTLS) | Using Unix Socket
+  - Keywords: GoFrame, GoFrame Framework, HTTPClient, gclient, Transport, SetTransport, DisableKeepAlives, Client Connection Pool
+- [HTTPClient - Raw](https://goframe.org/docs/web/http-client-raw-request-response.md) (updated: 2026-12-18, ~465 tokens)
+  - Summary: A guide to inspecting and dumping raw HTTP request and response payloads using GoFrame's gclient HTTP client, covering Raw, RawDump, RawRequest, and RawResponse for debugging.…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, HTTPClient, gclient, HTTP Client, Request Information Printing, Raw Request, Raw Response
+- [HTTPClient - Proxy](https://goframe.org/docs/web/http-client-proxy.md) (updated: 2026-12-18, ~923 tokens)
+  - Summary: A practical guide to configuring HTTP and SOCKS5 proxy servers in GoFrame's HTTPClient (gclient). Covers SetProxy and chainable Proxy methods, authenticated proxy URL formats,…
+  - Sections: Proxy Settings | Normal Call Example | SOCKS5 Proxy Example | Chained Call Example
+  - Keywords: GoFrame, GoFrame Framework, HTTPClient, gclient, HTTP Client, Proxy Settings, SetProxy, Proxy Method
+- [HTTPClient - Middleware](https://goframe.org/docs/web/http-client-middleware.md) (updated: 2026-12-18, ~1,547 tokens)
+  - Summary: A detailed guide to GoFrame HTTPClient (gclient) interceptors and middleware. Covers the HandlerFunc signature, Use registration and Next chain execution model, pre-middleware…
+  - Sections: Introduction | Types of Middleware | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, HTTPClient, gclient, Interceptor, Middleware, HandlerFunc, Use
+- [HTTPClient - FAQ](https://goframe.org/docs/web/http-client-faq.md) (updated: 2024-11-24, ~437 tokens)
+  - Summary: Explain how to effectively use the gclient.Client object in the GoFrame framework to improve efficiency and reduce resource usage. Includes suggestions for reusing the…
+  - Sections: Should I preserve and reuse the created gclient.Client object? | invalid semicolon separator in query
+  - Keywords: HTTPClient, GoFrame, GoFrame Framework, gclient.Client, connection pool, efficient, resource usage, short connection request
+- [HTTPClient - Metrics](https://goframe.org/docs/web/http-client-metrics.md) (updated: 2026-12-18, ~1,162 tokens)
+  - Summary: A complete reference to the built-in monitoring metrics of GoFrame's HTTPClient (gclient). Covers the default opt-in behavior controlled by gmetric.SetGlobalProvider, exact metric…
+  - Sections: Metrics List | Attributes List | Per-Metric Label Bindings
+  - Keywords: GoFrame, GoFrame Framework, HTTPClient, gclient, HTTP Client, Monitoring Metrics, gmetric, OpenTelemetry
+- [HTTPClient - Timeout & Retry](https://goframe.org/docs/web/http-client-timeout-retry.md) (updated: 2026-12-18, ~2,430 tokens)
+  - Summary: A comprehensive guide to timeout controls and failure retries in GoFrame's HTTPClient (gclient). Covers overall client timeout defaults (30s), NewWithTimeout, SetTimeout,…
+  - Sections: Introduction | Overall Request Timeout | Fine-Grained Transport-Phase Timeouts (Added in v2.10.3) | Failure Retries
+  - Keywords: GoFrame, GoFrame Framework, HTTPClient, gclient, Timeout, Retry, NewWithTimeout, SetTimeout
+- [HTTPClient - Service Discovery & Load Balancing](https://goframe.org/docs/web/http-client-discovery.md) (updated: 2026-12-18, ~2,395 tokens)
+  - Summary: A detailed guide to configuring service discovery and client-side load balancing for HTTPClient (gclient) in GoFrame. Highlights the breaking default change since v2.9.0 where…
+  - Sections: Introduction | Important Behavior Change (Since v2.9.0) | Core Configuration APIs | Enabling Service Discovery | Disabling Service Discovery Per Request: Discovery(nil) | Client-Side Load Balancing ...
+  - Keywords: GoFrame, GoFrame Framework, HTTPClient, gclient, Service Discovery, Load Balancing, SetDiscovery, Discovery
+- [HTTPClient - Client SDK](https://goframe.org/docs/web/http-client-sdk.md) (updated: 2026-12-18, ~4,113 tokens)
+  - Summary: A comprehensive guide to the contrib/sdk/httpclient/v2 client SDK component in the GoFrame framework. Covers the complete workflow for generating strongly-typed HTTP client SDKs…
+  - Sections: Introduction | Generating Strongly-Typed SDKs with gf gen ctrl | Standalone Usage of httpclient.Client | httpclient.Config Reference | Handler Interface & Custom Response Handlers | Injecting a Custom *gclient.Client ...
+  - Keywords: GoFrame, GoFrame Framework, HTTPClient, Client SDK, httpclient, contrib/sdk/httpclient, gf gen ctrl, sdkPath

@@ -1,0 +1,25 @@
+# GoFrame — Array
+
+> Comprehensive overview of the garray array container package in the GoFrame framework. garray provides normal arrays and sorted arrays with an optional concurrency-safety switch, uniqueness enforcement, and rich slice operations. Alongside traditional Array,…
+
+## Section Metadata
+
+- Section Path: Documentation / Components Category / Container / Array
+- Section Page: https://goframe.org/docs/components/container-garray
+- Section Overview (Markdown): https://goframe.org/docs/components/container-garray.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 2 docs (~11,887 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Container](https://goframe.org/en/docs/components/container.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Array - Usage](https://goframe.org/docs/components/container-garray-example.md) (updated: 2026-12-18, ~3,190 tokens)
+  - Summary: Detailed guide to using garray containers in GoFrame, covering v2.10+ generic arrays TArray[T comparable] and SortedTArray[T comparable] as well as traditional array types.…
+  - Sections: Generic Arrays (Recommended) | Traditional Array Types
+  - Keywords: GoFrame, array, Go language, concurrency-safe, sorted array, array traversal, pop, random access
+- [Array - Methods](https://goframe.org/docs/components/container-garray-funcs.md) (updated: 2026-12-18, ~8,697 tokens)
+  - Summary: Comprehensive method reference for GoFrame's garray package, covering common array operations (illustrated with StrArray), v2.10+ generic array constructors (TArray[T comparable]…
+  - Sections: Append | At | Chunk | Clear | Clone | Contains ...
+  - Keywords: GoFrame, GoFrame Framework, garray, array manipulation, method reference, StrArray, TArray, SortedTArray

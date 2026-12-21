@@ -1,0 +1,92 @@
+# GoFrame — Community
+
+> GoFrame community channels, contributed engineering articles, and ways to support the project
+
+## Section Metadata
+
+- Section Path: Community
+- Docs Version: 2.10.x(Latest)
+- Documents: 16 docs (~70,806 tokens, last updated: 2026-12-21)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Community Exchange](https://goframe.org/en/share.llms.txt) (1 docs, ~153 tokens)
+- [Support Us](https://goframe.org/en/supportus.llms.txt) (3 docs, ~9,801 tokens)
+- [Community Articles](https://goframe.org/en/articles.llms.txt) (11 docs, ~58,896 tokens): Join the GoFrame community article submission program to share your practical GoFrame experience, technical insights, and innovative…
+
+## Documents
+
+### Community Exchange
+
+- [Online Chat Group](https://goframe.org/share/group.md) (updated: 2026-02-11, ~153 tokens)
+  - Summary: Join the technical exchange group of the GoFrame framework, participate in the GoFrame practical group and WeChat group, and get the latest updates and technical exchanges on the…
+  - Sections: Join the QQ Group | Join the WeChat Group | WeChat Official Account
+  - Keywords: GoFrame, GoFrame Framework, Technical Exchange Group, QQ Group, WeChat Group, Practical Group, Programming Community, Software Development
+
+### Support Us
+
+- [Warm Coffee☕️](https://goframe.org/supportus/donate.md) (updated: 2026-12-18, ~7,983 tokens)
+  - Summary: Support the GoFrame open-source project via WeChat, Alipay, or Gitee. Include your GitHub or Gitee account name in your payment note.
+  - Sections: Alipay | WeChat | Donations
+  - Keywords: GoFrame, GoFrame framework, donate, sponsorship, WeChat Pay, Alipay, Gitee, open source support
+- [Become a Contributor](https://goframe.org/supportus/pr.md) (updated: 2024-12-04, ~814 tokens)
+  - Summary: GoFrame is an open-source, free framework, welcoming all developers to contribute to its code and documentation. Through the main GitHub repository, you can take part in code…
+  - Sections: 1. Code Contribution | 2. Documentation Contribution | 3. Other Assistance
+  - Keywords: GoFrame, GoFrame framework, open source, code contribution, documentation contribution, GitHub, gitee, open source project
+- [Join the Community Team](https://goframe.org/supportus/team.md) (updated: 2024-11-23, ~1,004 tokens)
+  - Summary: As the GoFrame framework continues to grow, we are committed to further improvement, enhancing releases to attract more attention. Joining the community team allows you to solve…
+  - Sections: 1. Why Recruit for the Community? | 2. What Can You Gain by Joining the Community Team? | 3. We Also Have a Gentleman's Agreement! | 4. Criteria for Becoming a Community Team Member | 5. How to Become a Community Team Member
+  - Keywords: GoFrame, GoFrame Framework, Open Source Project, Community Team, Technical Sharing, Project Development, Open Source Contribution, Career Competitiveness
+
+### Community Articles
+
+- [Golang Framework Comparison: GoFrame, Beego, Iris, and Gin](https://goframe.org/articles/framework-comparison-goframe-beego-iris-gin.md) (updated: 2026-12-18, ~9,872 tokens)
+  - Summary: An in-depth comparison of the features, advantages, and practical experience of four major Golang Web frameworks—GoFrame, Beego, Iris, and Gin—analyzed across modular design, ease…
+  - Sections: Evaluation Criteria | Horizontal Comparison | Experience Sharing | Initial Pain Points | Further Pain Points | The Final Choice
+  - Keywords: GoFrame, Beego, Iris, Gin, Golang Framework Comparison, Web Framework, Framework Selection, Technology Selection
+- [Community Articles](https://goframe.org/articles.md) (updated: 2026-12-18, ~1,956 tokens)
+  - Summary: Join the GoFrame community article submission program to share your practical GoFrame experience, technical insights, and innovative applications. By contributing articles, you…
+  - Sections: 1. Why Contribute Community Articles? | 2. What Content Can You Submit? | 3. Submission Requirements and Guidelines | 4. Contributor Benefits | 5. Contact Us | 6. Featured Community Articles
+  - Keywords: GoFrame, Community Articles, Tech Sharing, Case Studies, Beginner Tutorials, Development Experience, Source Code Analysis, Open Source Contribution
+- [GoFrame Official Website Now Supports GEO: Faster, Cleaner, and More Accurate Documentation for AI Agents](https://goframe.org/articles/goframe-geo-ai-agent-guide.md) (updated: 2026-12-21, ~2,441 tokens)
+  - Summary: Feeding raw web pages to AI tools to look up GoFrame docs often brings noisy HTML, missing diagrams, or outdated APIs. goframe.org now fully supports GEO via llms.txt and clean…
+  - Sections: What Is GEO | What GEO Capabilities Does GoFrame's Website Support | What Changes When You Paste a Website URL Directly to an AI Agent | What Do Developers Need to Keep in Mind? Practically Nothing | Conclusion
+  - Keywords: GoFrame, GEO, Generative Engine Optimization, AI Agent, llms.txt, Markdown, JSON-LD, Mermaid
+- [Go Transaction Processing Best Practices: The Right Way to Ensure Data Consistency](https://goframe.org/articles/database-transaction-practice.md) (updated: 2025-03-31, ~5,140 tokens)
+  - Summary: An in-depth exploration of transaction processing best practices in Go, including basic transaction operations, isolation level selection, lock strategy optimization, modular…
+  - Sections: 1. Business Scenarios and Necessity of Transaction Processing | 2. GoFrame Transaction Processing Basics | 3. Case Study: E-commerce Order System Transaction Processing | 4. Transaction Processing Considerations and Best Practices | 5. Conclusion
+  - Keywords: GoFrame, Transaction Processing, Data Consistency, Isolation Levels, Optimistic Locking, Distributed Transactions, SAGA Pattern, Modular Design
+- [How to Use Error Codes Gracefully in Go Development](https://goframe.org/articles/use-error-code-gracefully-in-golang.md) (updated: 2026-12-18, ~4,467 tokens)
+  - Summary: This article explores the evolution, use cases, and best practices of error codes, along with practical guidance using GoFrame's gerror component.
+  - Sections: Evolution of Error Codes | Why Use Error Codes | Integer vs. String Error Codes | Comparison of Go Error Handling Patterns | Engineering Management of Error Codes | Best Practices for Error Codes ...
+  - Keywords: goframe, error code, gerror, error handling, go, best practices
+- [When to Use Panic? Deep Dive into Go Error Handling Best Practices](https://goframe.org/articles/when-to-use-panic-in-go.md) (updated: 2025-04-08, ~3,538 tokens)
+  - Summary: A deep dive into when to use panic instead of returning errors in Go, analyzing the differences between expected errors and code defects, and exploring best error handling…
+  - Sections: Comparing panic and Error Returns | Why is panic Considered Bad? | When is panic Appropriate? | Practical Case Analysis | Summary
+  - Keywords: GoFrame, panic, recover, error handling, code defects, expected errors, Go best practices, safety checks
+- [SQL Migrate Database Migration and Version Management: Effective Methods for Managing Database Structure Changes](https://goframe.org/articles/sql-migrate-database-migration.md) (updated: 2025-05-05, ~8,411 tokens)
+  - Summary: This article comprehensively analyzes key technologies for database migration and version management, from manual SQL scripts to professional tools like golang-migrate, and…
+  - Sections: 1. Business Scenarios and Necessity of Database Migration and Version Management | 2. Common Methods for Database Migration and Version Management | 3. Recommended Database Migration and Version Management Methods | 4. Best Practice Recommendations | 5. Conclusion
+  - Keywords: database migration, version management, golang-migrate, SQL audit, GoFrame, continuous integration, multi-environment deployment, database version control
+- [TechEmpower Web Benchmarks Latest Performance Evaluation](https://goframe.org/articles/techempower-web-benchmarks-r23.md) (updated: 2025-03-17, ~1,793 tokens)
+  - Summary: Detailed introduction to GoFrame's performance in TechEmpower Web Benchmarks Round 23 and performance comparison with other Go frameworks
+  - Sections: Introduction to TechEmpower Web Benchmarks | Benchmark Mechanism Analysis | GoFrame's Performance in Round 23 | Performance Evolution Trend | Test Environment Description | Conclusion
+  - Keywords: techempower, Web Benchmarks, performance evaluation, GoFrame performance, Go framework comparison
+- [Adding Complete Permission Authentication to Go Applications](https://goframe.org/articles/rbac-permission-authentication-in-go.md) (updated: 2026-12-18, ~6,948 tokens)
+  - Summary: Use Go middleware and metadata to implement unified API authorization, and design and build a complete RBAC permission authentication system covering both metadata-based unified…
+  - Sections: 1. Introduction | 2. Implementing API Authorization with Middleware | 3. Building a Permission Authentication System in Practice | 4. Best Practice Recommendations
+  - Keywords: permission authentication, RBAC, GoFrame, middleware, metadata, API authorization, Go permission management, access control
+- [From a GoFrame Performance Question to an Official Go Toolchain Merge: Congratulations to Core Member hailaz on a Go Toolchain PR](https://goframe.org/articles/goframe-hailaz-golang-tools-pr700.md) (updated: 2026-11-27, ~4,065 tokens)
+  - Summary: On November 26, 2026, GoFrame core member hailaz had golang/tools#700 merged into the official Go toolchain. This article follows a community performance report to the go env…
+  - Sections: 1. The Beginning: A Promise to Keep Investigating | 2. The Dive: One Unconditional go env, and How Many Generators It Slowed | 3. The Fix: A Zero-Subprocess Fast Path with sync.OnceValues | 4. Seven Years Side by Side: From PR #79 to a Pillar of the Core Team | 5. From a Spark to a Flame: Come Build GoFrame with Us
+  - Keywords: GoFrame, hailaz, golang/tools, goimports, imports.Process, performance, code generation, open source contribution
+- [Building High-Performance Real-Time Communication: Go Language SSE Implementation Guide](https://goframe.org/articles/go-sse-implementation-guide.md) (updated: 2025-03-30, ~6,976 tokens)
+  - Summary: This article reveals best practices for implementing high-performance real-time communication in Go, providing a detailed analysis of Server-Sent Events (SSE) technology…
+  - Sections: 1. What is SSE? | 2. SSE Application Scenarios | 3. SSE Applications in AI | 4. Implementing SSE with Go | 5. Best Practices for SSE Implementation | 6. Conclusion
+  - Keywords: Go, SSE, Server-Sent Events, real-time communication, AI streaming output, distributed messaging, Redis publish/subscribe, client push
+- [Breaking Performance Bottlenecks: Practical Database Sharding for Tens of Millions of Records in a Go E-commerce System](https://goframe.org/articles/go-ecommerce-database-sharding-millions.md) (updated: 2026-12-18, ~5,245 tokens)
+  - Summary: Using a real-world e-commerce system as a case study with Go and MySQL, this article details the design philosophy and practical implementation of database and table sharding to…
+  - Sections: Introduction | Database Sharding Business Scenarios | E-commerce Order System Case Study | Key Considerations in Database Sharding Implementation | Best Practices | Conclusion
+  - Keywords: GoFrame, Database Sharding, Database Partitioning, Horizontal Scaling, MySQL Sharding

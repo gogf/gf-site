@@ -1,0 +1,32 @@
+# GoFrame — Chapter 3 - Session Management
+
+> GoFrame is a highly efficient Go language development framework suitable for quickly building scalable applications. By using the GoFrame framework, developers can easily address complex project requirements while providing a rich set of functional modules to…
+
+## Section Metadata
+
+- Section Path: Community Tutorials / Practical Tutorial - Star English Book / Chapter 3 - Session Management
+- Section Page: https://goframe.org/course/starbook/session
+- Docs Version: 2.10.x(Latest)
+- Documents: 4 docs (~3,052 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Practical Tutorial - Star English Book](https://goframe.org/en/course/starbook.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [3.1 Preface](https://goframe.org/course/starbook/session-overview.md) (updated: 2024-11-24, ~362 tokens)
+  - Summary: We need to implement user session management functions, including login and user information retrieval. JWT is a modern solution for user authentication, transmitted through HTTP…
+  - Sections: Introduction to JWT | Install golang-jwt
+  - Keywords: GoFrame, User Session Management, JWT, HTTP Stateless Protocol, Cookie, Json Web Token, golang-jwt, User Login
+- [3.2 Login](https://goframe.org/course/starbook/session-login.md) (updated: 2026-12-18, ~807 tokens)
+  - Summary: Complete guide to implementing the StarBook login endpoint with GoFrame: validating username and password, querying the user via dao and comparing hashed passwords, signing a…
+  - Sections: Add API | Write Logic | Controller Calls Logic | API Testing
+  - Keywords: GoFrame, GoFrame Framework, Login API, User Authentication, JWT, golang-jwt, Generate Token, jwtClaims
+- [3.3 Get User Information](https://goframe.org/course/starbook/session-get-user-info.md) (updated: 2026-12-18, ~1,425 tokens)
+  - Summary: Explains how to implement an authenticated user info endpoint in GoFrame: building a pre-request Auth middleware to validate JWT tokens from HTTP headers, defining an Account Info…
+  - Sections: Auth Middleware | Add API | Write Logic | Controller Calls Logic | Register the New Controller | API Testing
+  - Keywords: GoFrame, GoFrame Framework, User Information API, Middleware, Auth Middleware, Authentication, Token Verification, ghttp
+- [3.4 Summary](https://goframe.org/course/starbook/session-summary.md) (updated: 2024-11-24, ~458 tokens)
+  - Summary: With GoFrame, accomplish user session management, implementing login and user information retrieval. Understand GoFrame in depth through token generation and user information…
+  - Sections: About Logging Out
+  - Keywords: GoFrame, User Session Management, Login Functionality, User Information Retrieval, Token Generation, Permission Authentication, Middleware Usage, Grouped Routing

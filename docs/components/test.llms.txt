@@ -1,0 +1,20 @@
+# GoFrame — Testing
+
+> Using the GoFrame framework for unit testing, covering basic concepts and practical methods of testing frameworks. By using automated testing tools and techniques, developers can effectively improve code quality and software performance, and promptly detect…
+
+## Section Metadata
+
+- Section Path: Documentation / Components Category / Testing
+- Section Page: https://goframe.org/docs/components/test
+- Docs Version: 2.10.x(Latest)
+- Documents: 1 docs (~3,913 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Components Category](https://goframe.org/en/docs/components.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Unit Testing](https://goframe.org/docs/components/test-gtest.md) (updated: 2026-12-18, ~3,913 tokens)
+  - Summary: Comprehensive guide to the GoFrame test/gtest unit testing module and its full API. Built on top of Go standard library testing, gtest provides isolated gtest.C case blocks, the…
+  - Sections: Introduction | Basic Assertion Methods | Comparison Assertion Methods | Inclusion Assertion Methods | Other Assertion Methods | Error Handling Methods ...
+  - Keywords: GoFrame, GoFrame framework, unit testing, gtest, test assertions, testing framework, test cases, Assert

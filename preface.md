@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "Quick Start"
 category: "Quick Start / preface"
 published: "2025-05-06"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "Official onboarding guide and learning roadmap for GoFrame. Covers recommended Go language learning resources, framework comparisons, Hello World quick start, standalone modules, project scaffolding, the AI Vibe Coding ecosystem (GoFrame Skills, gf agents, and llms.txt), and AI-powered Q&A channels including DeepWiki and community support."
 keywords: ["GoFrame", "GoFrame Preface", "Getting Started", "Go Learning Resources", "Quick Start", "Project Scaffold", "AI Vibe Coding", "GoFrame Skills", "gf agents", "llms.txt", "DeepWiki", "Web Service Development", "Microservices", "Database ORM", "Community Cases", "Contribution Guide"]
 ---
@@ -71,7 +71,7 @@ If you build `GoFrame` projects with `AI` coding assistants such as `Claude Code
 
 - **[GoFrame Skills](https://goframe.org/en/ai/goframe-skills)**: Official `goframe-v2` skill set (`npx skills add github.com/gogf/skills`) so your `AI` editor deeply understands `GoFrame` conventions and best practices;
 - **[Local Agent Setup (`gf agents`)](https://goframe.org/en/ai/local-agents)**: Built-in `gf CLI` command that maps your project's canonical `AGENTS.md` and `.agents/` directory to 67 local `AI` coding tools via relative symlinks;
-- **[AI Docs Index & LLMs Support (`llms.txt`)](https://goframe.org/en/ai/llms-txt)**: Machine-readable `/en/llms.txt`, 9 domain-scoped `Topic Bundles`, and per-page `.md` endpoints for `AI` editors and custom `Agent` / `RAG` workflows.
+- **[AI Docs Index & LLMs Support (`llms.txt`)](https://goframe.org/en/ai/llms-txt)**: Machine-readable `/en/llms.txt`, hierarchical per-section `.llms.txt` indexes, and per-page `.md` endpoints for `AI` editors and custom `Agent` / `RAG` workflows.
 
 ### Advanced
 

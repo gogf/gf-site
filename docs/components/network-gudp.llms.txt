@@ -1,0 +1,25 @@
+# GoFrame — UDP
+
+> Guide to the net/gudp UDP networking component in GoFrame, covering UDP servers built with gudp.Server and gudp.ServerConn as well as client communication via gudp.ClientConn and utility functions. Documents the FreePortAddress constant, ServerHandler type,…
+
+## Section Metadata
+
+- Section Path: Documentation / Components Category / Network / UDP
+- Section Page: https://goframe.org/docs/components/network-gudp
+- Section Overview (Markdown): https://goframe.org/docs/components/network-gudp.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 2 docs (~3,174 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Network](https://goframe.org/en/docs/components/network.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [UDP - Object](https://goframe.org/docs/components/network-gudp-conn.md) (updated: 2026-12-18, ~1,926 tokens)
+  - Summary: Detailed guide to the connection objects in GoFrame's net/gudp package: server-side gudp.ServerConn, client-side gudp.ClientConn, and the gudp.Retry configuration struct. Covers…
+  - Sections: Introduction | API Reference | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, gudp, gudp.ServerConn, gudp.ClientConn, gudp.Retry, NewServerConn, NewClientConn
+- [UDP - Methods](https://goframe.org/docs/components/network-gudp-funcs.md) (updated: 2026-12-18, ~1,248 tokens)
+  - Summary: Reference for package-level utility functions in GoFrame's net/gudp component, covering NewNetConn for creating standard library *net.UDPConn connections, Send and SendRecv for…
+  - Sections: Introduction | Utility Functions | Deprecated Port Discovery Functions | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, gudp, UDP Component, Utility Methods, NewNetConn, Send, SendRecv

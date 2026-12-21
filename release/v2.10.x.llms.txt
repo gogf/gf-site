@@ -1,0 +1,47 @@
+# GoFrame — v2.10.x Release Notes
+
+> Release notes and changelogs for the GoFrame v2.10.x series
+
+## Section Metadata
+
+- Section Path: Release Notes / v2.10.x
+- Docs Version: 2.10.x(Latest)
+- Documents: 8 docs (~18,948 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Release Notes](https://goframe.org/en/release.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [v2.10.7 2026-12-07](https://goframe.org/release/v2.10.7.md) (updated: 2026-12-07, ~2,118 tokens)
+  - Summary: GoFrame v2.10.7 release notes, rewriting gf doc as an interactive download wizard and adding an http.router attribute to the request duration metric, fixing ghttp response header…
+  - Sections: GoFrame v2.10.7 Release: gf doc Rewritten as an Interactive Download Wizard, an http.router Attribute for the Request Duration Metric, and Fixes in ghttp, gsession, gstr | New Features | Bug Fixes | Performance | Refactor | Documentation ...
+  - Keywords: GoFrame, v2.10.7, Version Release, cmd/gf, gf doc, ghttp, Metrics, gclient
+- [v2.10.6 2026-11-27](https://goframe.org/release/v2.10.6.md) (updated: 2026-12-18, ~2,348 tokens)
+  - Summary: GoFrame v2.10.6 release notes, adding the AutoDecodingBodyDisabled option for ghttp.Server and a server-side timeout for unary grpcx requests, hardening zip extraction against…
+  - Sections: GoFrame v2.10.6 Released: a Request Body Auto-Decoding Switch and grpcx Server Timeouts, Hardened Extraction and Static File Serving, and Fixes Across gdb, gtime, gcompress and More | New Features | Bug Fixes | Refactor | Tests & Quality | CI & Dependencies ...
+  - Keywords: GoFrame, v2.10.6, Version Release, ghttp, gdb, gcompress, gfile, gspath
+- [v2.10.5 2026-11-20](https://goframe.org/release/v2.10.5.md) (updated: 2026-12-18, ~1,902 tokens)
+  - Summary: GoFrame v2.10.5 release notes upgrading OpenTelemetry to v1.45.0 and Go to 1.25, adding a standard-library slog forwarding handler for glog, fixing issues across net/ghttp,…
+  - Sections: GoFrame v2.10.5 Released: Go 1.25 and OpenTelemetry v1.45 Upgrades, a slog Handler, and Fixes Across ghttp, gdb, gconv and More | New Features | Bug Fixes | Performance | Refactor | CI & Dependencies ...
+  - Keywords: GoFrame, v2.10.5, Version Release, OpenTelemetry, slog, Go 1.25, loong64, glog
+- [v2.10.4 2026-10-28](https://goframe.org/release/v2.10.4.md) (updated: 2026-12-18, ~2,518 tokens)
+  - Summary: GoFrame v2.10.4 release notes featuring JSON array request body support, HTTP header name constants, and local coding-agent setup, with extensive fixes across Dameng, GaussDB,…
+  - Sections: GoFrame v2.10.4 Released: JSON Array Bodies and HTTP Header Constants, with Comprehensive Fixes Across DM, GaussDB, Oracle and MSSQL Drivers | New Features | Bug Fixes | Performance | Refactor | Tests ...
+  - Keywords: GoFrame, v2.10.4, Version Release, JSON Array Body, HTTP Header Constants, Database Drivers, Dameng, GaussDB
+- [v2.10.3 2026-08-26](https://goframe.org/release/v2.10.3.md) (updated: 2026-12-18, ~1,894 tokens)
+  - Summary: GoFrame v2.10.3 release notes covering DM DAO generation, MSSQL uniqueidentifier to UUID mapping, dynamic goroutine pool resizing, red-black tree node popping, loong64…
+  - Sections: GoFrame v2.10.3 Released: DM DAO Generation, MSSQL UUID, Dynamic Pool Resizing, Red-Black Tree Node Popping and loong64 Support | New Features | Bug Fixes | Tests | New Contributors | Upgrade Guide
+  - Keywords: GoFrame, v2.10.3, Version Release, DM Database, MSSQL UUID, goroutine pool, grpool, red-black tree
+- [v2.10.2 2026-05-14](https://goframe.org/release/v2.10.2.md) (updated: 2026-12-07, ~270 tokens)
+  - Summary: GoFrame v2.10.2 release notes, including a CLI version update and a cmd/gf code structure refactor for better readability and maintainability.
+  - Sections: GoFrame v2.10.2 Released: CLI Version Update and cmd/gf Code Structure Refactor | Bug Fixes | Refactor | Upgrade Guide
+  - Keywords: GoFrame, v2.10.2, Version Release, CLI, Code Structure, Bug Fixes
+- [v2.10.1 2026-05-14](https://goframe.org/release/v2.10.1.md) (updated: 2026-12-18, ~1,485 tokens)
+  - Summary: GoFrame v2.10.1 release notes adding automatic i18n file decoding and loading by extension, config GetEffective priority lookup, and crypto/gsha512 hashing, fixing etcd registry,…
+  - Sections: GoFrame v2.10.1 Released: Automatic i18n Loading, Config GetEffective, SHA512 and Database Fixes | New Features | Bug Fixes | Refactor & Chore | Tests | New Contributors ...
+  - Keywords: GoFrame, v2.10.1, Version Release, i18n, gi18n, GetEffective, gcfg, SHA512
+- [v2.10.0 2026-01-28](https://goframe.org/release/v2.10.0.md) (updated: 2026-12-07, ~6,413 tokens)
+  - Summary: GoFrame v2.10 official release notes covering comprehensive generic container support, GaussDB database driver, automatic configuration binding and watching loader, database…
+  - Sections: Main Content | Special Thanks | Compatibility Notes | Component Improvements | Community Components | Development Tools ...
+  - Keywords: GoFrame, v2.10, v2.10.0, Version Release, Generic Containers, KVMap, TSet, TList

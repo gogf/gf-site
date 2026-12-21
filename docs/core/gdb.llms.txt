@@ -1,0 +1,361 @@
+# GoFrame — Database ORM
+
+> A comprehensive overview of the database ORM component implemented by the gdb module in GoFrame, covering installation and blank-import usage for all 12 official community drivers, connection pooling and prepared-statement safety, sharding, partition pruning,…
+
+## Section Metadata
+
+- Section Path: Documentation / Core Components / Database ORM
+- Section Page: https://goframe.org/docs/core/gdb
+- Section Overview (Markdown): https://goframe.org/docs/core/gdb.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 75 docs (~135,801 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Core Components](https://goframe.org/en/docs/core.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [ORM - Configuration](https://goframe.org/en/docs/core/gdb-config.llms.txt) (3 docs, ~6,580 tokens): In the GoFrame framework, perform ORM configuration to provide developers with a detailed database configuration guide, helping users…
+- [ORM - Model](https://goframe.org/en/docs/core/gdb-chaining.llms.txt) (33 docs, ~59,441 tokens): Overview of gdb ORM chaining operations in GoFrame, explaining how db.Model and tx.Model create *Model instances and detailing the latest…
+- [ORM - Transaction](https://goframe.org/en/docs/core/gdb-transaction.llms.txt) (6 docs, ~18,274 tokens): Using the ORM component of the GoFrame framework for transaction operations is very simple and safe, with two methods: conventional…
+- [ORM - Result Handling](https://goframe.org/en/docs/core/gdb-result.llms.txt) (3 docs, ~4,825 tokens): Using the functionality provided by the GoFrame framework for ORM result processing, this document details the process of retrieving and…
+- [ORM - Sharding](https://goframe.org/en/docs/core/gdb-sharding.llms.txt) (2 docs, ~6,392 tokens): GoFrame ORM sharding provides a flexible and efficient data sharding solution, supporting custom database and table sharding rules to…
+- [ORM - Senior Features](https://goframe.org/en/docs/core/gdb-senior.llms.txt) (12 docs, ~17,698 tokens): Advanced features of the GoFrame framework's ORM, mainly including advanced functions for database management and operations. These…
+- [ORM - Interface](https://goframe.org/en/docs/core/gdb-interface.llms.txt) (2 docs, ~4,037 tokens): A guide to ORM interface development in GoFrame gdb. Through its extensible DB and Driver interface design, developers can embed Core or an…
+- [ORM - Best Practices](https://goframe.org/en/docs/core/gdb-practice.llms.txt) (3 docs, ~2,013 tokens): The best practices for database operations using the GoFrame framework. GoFrame offers powerful and flexible database components,…
+
+## Documents
+
+### Direct Documents
+
+- [ORM - Context](https://goframe.org/docs/core/gdb-context.md) (updated: 2026-12-18, ~1,390 tokens)
+  - Summary: A detailed guide to context.Context propagation in GoFrame ORM, covering DB.Ctx and Model.Ctx chaining, request timeout control via native DB.Query, distributed trace propagation,…
+  - Sections: Binding Context | Request Timeout Control | Trace Information | Model Context Operations | Context Helper Functions | Nested Transaction Support
+  - Keywords: GoFrame, GoFrame Framework, ORM Context, gdb, context, DB.Ctx, Model.Ctx, WithDB
+- [ORM - FAQ](https://goframe.org/docs/core/gdb-faq.md) (updated: 2026-12-18, ~1,592 tokens)
+  - Summary: Frequently asked questions and solutions for GoFrame ORM (gdb), covering multi-statement SQL file execution, driver bad connection tuning with maxLifeTime and maxIdleTime, dryRun…
+  - Sections: Can ORM Execute a SQL File Directly? | driver: bad connection | update/insert Operations Do Not Take Effect | cannot find database driver for specified database type "xxx", did you misspell type name "xxx" or forget importing the database driver? | WHERE 0=1 Appears in SQL Statements When DEBUG Logging Is Enabled | Emoji Encoding Garbled When Querying MySQL ...
+  - Keywords: GoFrame, GoFrame Framework, ORM FAQ, gdb, Connection Pool, maxLifeTime, maxIdleTime, bad connection
+- [ORM - Method Ops (Native)](https://goframe.org/docs/core/gdb-funcs.md) (updated: 2026-12-18, ~1,786 tokens)
+  - Summary: A complete guide to native SQL and direct DB method operations in GoFrame gdb. Verified against GoFrame v2.10.6, covering accurate method signatures for Query, Exec, Prepare,…
+  - Sections: Method Operations | Operation Examples
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Native SQL, Method Operations, Query, Exec
+- [ORM - Timezone](https://goframe.org/docs/core/gdb-timezone.md) (updated: 2026-12-18, ~1,695 tokens)
+  - Summary: A detailed guide to timezone handling in GoFrame ORM, covering unified multi-driver configuration via ConfigNode.Timezone (MySQL, PostgreSQL, GaussDB, MSSQL, and Dameng DM), the…
+  - Sections: Introduction | Unified Timezone Configuration with timezone | Conversion Examples | Recommendations
+  - Keywords: GoFrame, GoFrame Framework, ORM Timezone, gdb, ConfigNode.Timezone, timezone configuration, MySQL timezone, time_zone
+- [ORM - Model Generation](https://goframe.org/docs/core/gdb-model-generating.md) (updated: 2026-12-18, ~409 tokens)
+  - Summary: Overview of automatic ORM database model generation in GoFrame via the gf gen dao CLI command, covering generated dao, do, entity, and optional table field metadata files (--genTa…
+  - Sections: Automatic Model Generation
+  - Keywords: GoFrame, GoFrame Framework, ORM, Model Generation, Database Table, gf CLI, gf gen dao, gen dao
+- [ORM - Drivers & Features](https://goframe.org/docs/core/gdb-drivers.md) (updated: 2026-12-18, ~5,485 tokens)
+  - Summary: A complete reference to all 12 official GoFrame ORM database drivers (mysql, mariadb, tidb, oceanbase, pgsql, gaussdb, dm, mssql, oracle, sqlite, sqlitecgo, clickhouse), covering…
+  - Sections: Driver Registration & Overview | MySQL Protocol Family (mysql / mariadb / tidb / oceanbase) | PostgreSQL and GaussDB (pgsql / gaussdb) | Dameng (dm) | SQL Server (mssql) | Oracle (oracle) ...
+  - Keywords: GoFrame, GoFrame Framework, ORM Drivers, gdb, MySQL, MariaDB, TiDB, OceanBase
+
+### ORM - Configuration
+
+- [ORM Configuration - File](https://goframe.org/docs/core/gdb-config-file.md) (updated: 2026-12-18, ~2,726 tokens)
+  - Summary: A complete guide to managing GoFrame ORM database configurations with config.yaml and other formats, covering link syntax for all 12 official drivers (including OceanBase, GaussDB…
+  - Sections: Simple Configuration | Complete Configuration | Cluster Mode | Log Configuration
+  - Keywords: GoFrame, GoFrame Framework, Database Configuration, Configuration File, ORM, gdb, config.yaml, link Configuration
+- [ORM Configuration - Methods](https://goframe.org/docs/core/gdb-config-funcs.md) (updated: 2026-12-18, ~2,670 tokens)
+  - Summary: A complete reference to programmatic database configuration in GoFrame gdb, detailing all 28 exported fields of ConfigNode and Role constants, package-level configuration…
+  - Sections: Data Structures | Package-Level Configuration Functions | Runtime DB Configuration Methods | Retrieving All Configurations
+  - Keywords: GoFrame, GoFrame Framework, ORM Configuration, ConfigNode, ConfigGroup, gdb.SetConfig, gdb.SetConfigGroup, gdb.GetConfigGroup
+- [ORM Configuration - FAQ](https://goframe.org/docs/core/gdb-config-faq.md) (updated: 2026-12-18, ~1,184 tokens)
+  - Summary: Frequently asked questions for GoFrame ORM database configuration, covering encrypted credentials via a custom Driver, pure-Go (sqlite) vs CGO (sqlitecgo) SQLite driver type and…
+  - Sections: How to Encrypt Database Credentials in Configuration Files | How to Configure Pure-Go (sqlite) vs CGO (sqlitecgo) Drivers | How to Configure Multiple Schemas in PostgreSQL / GaussDB (name vs namespace) | How to Configure Schema Case Sensitivity and Timezone for Dameng (dm)
+  - Keywords: GoFrame, GoFrame Framework, ORM Configuration FAQ, Database Encryption, Custom Driver, sqlite, sqlitecgo, SQLite Configuration
+
+### ORM - Model
+
+- [ORM Model - Insert/Save](https://goframe.org/docs/core/gdb-chaining-insert-save.md) (updated: 2026-12-18, ~2,247 tokens)
+  - Summary: Comprehensive guide to ORM chaining insert and save operations in GoFrame. Covers Insert, InsertIgnore, InsertAndGetId, Replace, Save, OnConflict, OnDuplicate, OnDuplicateEx,…
+  - Sections: Common Methods | Usage Examples | RawSQL Statement Embedding
+  - Keywords: GoFrame, GoFrame Framework, ORM, ORM Chained Operations, Data Insertion, Data Save, Insert, InsertIgnore
+- [ORM - Model 🔥](https://goframe.org/docs/core/gdb-chaining.md) (updated: 2026-12-18, ~1,916 tokens)
+  - Summary: Overview of gdb ORM chaining operations in GoFrame, explaining how db.Model and tx.Model create *Model instances and detailing the latest operation support matrix across all 12…
+  - Sections: Introduction | Database Operation Support | Documentation
+  - Keywords: GoFrame, GoFrame Framework, ORM Chaining Operation, gdb, Model, Replace, Save, InsertIgnore
+- [ORM Model - Object Input](https://goframe.org/docs/core/gdb-chaining-object-parameter.md) (updated: 2026-12-18, ~596 tokens)
+  - Summary: Detailed guide on object input parameters for ORM chaining operations in GoFrame. Explains how Data, Where, WherePri, and WhereOr accept string, map, slice, struct, and ordered…
+  - Sections: struct Mapping & Tag Priority | Ordered Container Input & Composite Indexes
+  - Keywords: GoFrame, GoFrame Framework, ORM, ORM Chaining Operations, Object Input, Struct Mapping, orm Tag, gconv Tag
+- [ORM Model - Fields Filtering](https://goframe.org/docs/core/gdb-chaining-fields-filtering.md) (updated: 2026-12-18, ~2,417 tokens)
+  - Summary: Detailed guide on field filtering in GoFrame ORM operations. Covers Fields, FieldsPrefix, FieldsEx, and FieldsExPrefix for single-table and JOIN queries, OmitEmpty and OmitNil…
+  - Sections: Fields/FieldsEx Field Filtering | OmitEmpty Empty Value Filtering | OmitNil Nil Value Filtering | Automatic Field Filtering (Built-in)
+  - Keywords: GoFrame, GoFrame Framework, ORM, ORM Chaining Operations, Field Filtering, Fields, FieldsPrefix, FieldsEx
+- [ORM Model - Fields Retrieval](https://goframe.org/docs/core/gdb-chaining-fields-retrieving.md) (updated: 2026-12-18, ~1,469 tokens)
+  - Summary: A detailed guide to retrieving table field lists and column metadata in GoFrame ORM, covering exact signatures and return-value differences between GetFieldsStr and GetFieldsExStr…
+  - Sections: GetFieldsStr and GetFieldsExStr | Field Checks & Table Metadata Methods
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Chaining Operations, Field Retrieval, GetFieldsStr, GetFieldsExStr
+- [ORM Model - Transaction](https://goframe.org/docs/core/gdb-chaining-transaction.md) (updated: 2026-12-18, ~1,777 tokens)
+  - Summary: A comprehensive guide to transactional chaining operations in GoFrame ORM, covering Model.Transaction and Model.TransactionWithOptions signatures and semantics, binding…
+  - Sections: 1. Method Signatures | 2. Example 1: Using the Transaction Closure (Recommended) | 3. Example 2: Using TX Chaining Operations | 4. Automatic Query Cache Disabling in Transactions
+  - Keywords: GoFrame, GoFrame Framework, ORM Chaining, Transaction Handling, Transaction, TransactionWithOptions, TxOptions, Model.TX
+- [ORM Model - Master/Slave](https://goframe.org/docs/core/gdb-chaining-master-slave.md) (updated: 2026-12-18, ~888 tokens)
+  - Summary: Implement application-layer master-slave routing, read-write separation, and explicit node switching with GoFrame gdb. Covers Model.Master()/Model.Slave() for handling replication…
+  - Sections: Introduction | Master/Slave Switching in Chaining Operations | Raw Connection Access and Health Checks
+  - Keywords: GoFrame, GoFrame Framework, gdb, ORM Chaining Operations, Master-Slave Switching, Read-Write Separation, Database Configuration, Master
+- [ORM Model - Schema](https://goframe.org/docs/core/gdb-chaining-schema.md) (updated: 2026-12-18, ~927 tokens)
+  - Summary: Detailed guide on dynamically switching databases (schemas) during ORM chaining operations in the GoFrame framework. Covers configuration group switching, creating…
+  - Sections: Switching Methods | Related Methods
+  - Keywords: GoFrame, GoFrame Framework, ORM, ORM Chaining Operations, Database Switching, Schema Switching, DB Object, Model Object
+- [ORM Model - Hook](https://goframe.org/docs/core/gdb-chaining-hook.md) (updated: 2026-12-18, ~1,919 tokens)
+  - Summary: Detailed guide on using the ORM Hook feature in GoFrame to attach Select, Insert, Update, and Delete hooks to a Model. Documents all four hook input structs, the IsTransaction…
+  - Sections: Definitions | Key Mechanisms | Usage Examples
+  - Keywords: GoFrame, GoFrame framework, ORM, ORM chaining operation, Hook feature, CRUD hooks, HookHandler, HookSelectInput
+- [ORM Model - Handler](https://goframe.org/docs/core/gdb-chaining-handler.md) (updated: 2026-12-18, ~824 tokens)
+  - Summary: Detailed guide on using the ORM Model Handler feature in GoFrame to reuse common query filters and pagination logic. Includes ModelHandler definitions, composable query and…
+  - Sections: Definitions | Example 1: Composable Queries | Example 2: Reusable Pagination
+  - Keywords: GoFrame, GoFrame Framework, ORM, ORM Chaining Operation, Handler Feature, ModelHandler, Safe Chain Mode, Query Reuse
+- [ORM Model - Lock](https://goframe.org/docs/core/gdb-chaining-locks.md) (updated: 2026-12-18, ~2,481 tokens)
+  - Summary: Comprehensive guide to implementing pessimistic and optimistic locking with GoFrame ORM chaining operations. Covers dialect-adaptive LockShared, exclusive LockUpdate,…
+  - Sections: Pessimistic Locks | Optimistic Locks | Summary
+  - Keywords: GoFrame, GoFrame Framework, ORM, ORM Chaining Operations, Pessimistic Lock, Optimistic Lock, Lock, LockUpdate
+- [ORM Model - Model](https://goframe.org/docs/core/gdb-chaining-model.md) (updated: 2026-12-18, ~1,398 tokens)
+  - Summary: Covers chaining operations with the GoFrame ORM tool, focusing on model creation, using Model objects, and approaches to achieving chaining safety. Demonstrates creating Model…
+  - Sections: Model Creation | Chaining Safety
+  - Keywords: GoFrame, GoFrame Framework, Chaining Operations, Model Creation, Model Object, g.Model, Raw Method, Chaining Safety
+- [ORM Model - Update/Delete](https://goframe.org/docs/core/gdb-chaining-update-delete.md) (updated: 2026-12-18, ~1,625 tokens)
+  - Summary: Detailed guide on performing ORM chaining update and delete operations in GoFrame. Covers Update, UpdateAndGetAffected, and Delete with mandatory WHERE safety checks, Counter…
+  - Sections: Update Method | Counter Update Feature | Increment/Decrement | RawSQL Statement Embedding | Delete Method | Soft Delete Feature
+  - Keywords: GoFrame, GoFrame framework, ORM, ORM chaining operations, data update, data delete, Update, UpdateAndGetAffected
+- [ORM Model - Query Cache](https://goframe.org/docs/core/gdb-chaining-query-cache.md) (updated: 2026-12-18, ~2,958 tokens)
+  - Summary: A comprehensive guide to ORM query caching in GoFrame, covering Cache and separate pagination caching via PageCache, CacheOption configuration, Force caching of empty results to…
+  - Sections: Query Cache | Pagination Query Cache (PageCache) | Important Behavior Notes | Cache Management | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Query Cache, Chaining Operations, Cache, PageCache
+
+### ORM - Transaction
+
+- [ORM Transaction - Methods](https://goframe.org/docs/core/gdb-transaction-basic.md) (updated: 2026-12-18, ~1,497 tokens)
+  - Summary: A detailed guide to basic ORM transaction operations in the GoFrame framework, covering Begin, BeginWithOptions, Commit, and Rollback for starting, committing, and rolling back…
+  - Sections: 1. Starting a Transaction | 2. Transaction Rollback | 3. Transaction Commit | 4. Transactional Chaining Operations | 5. Propagating Transactions via tx.GetCtx()
+  - Keywords: GoFrame, GoFrame Framework, ORM Transaction, Basic Transaction, Begin, BeginWithOptions, Commit, Rollback
+- [ORM Transaction - Closure](https://goframe.org/docs/core/gdb-transaction-closure.md) (updated: 2024-11-25, ~655 tokens)
+  - Summary: The advantages of using closure operations for ORM transaction handling in the GoFrame framework, including reducing redundant code, lowering operational risks, and simplifying…
+  - Sections: 1. Pain Points | 2. Closure Operation
+  - Keywords: GoFrame, GoFrame framework, ORM transaction handling, closure operation, transaction management, code simplification, nested transactions, automatic commit
+- [ORM Transaction - Nested](https://goframe.org/docs/core/gdb-transaction-nested.md) (updated: 2026-12-18, ~3,257 tokens)
+  - Summary: A comprehensive guide to handling nested transactions with GoFrame ORM, explaining implicit transaction propagation through context, the Transaction Save Point mechanism,…
+  - Sections: 1. Example SQL | 2. Manual Operations (Not Recommended) | 3. Closure Operations (Recommended) | 4. SavePoint / RollbackTo | 5. Reference Example of Nested Transactions in a Project
+  - Keywords: GoFrame, GoFrame Framework, ORM, Nested Transactions, Transaction Handling, Database, SQL, Transaction Save Point
+- [ORM - Transaction](https://goframe.org/docs/core/gdb-transaction.md) (updated: 2024-11-24, ~598 tokens)
+  - Summary: Using the ORM component of the GoFrame framework for transaction operations is very simple and safe, with two methods: conventional operation and closure operation. Conventional…
+  - Sections: Directory Index
+  - Keywords: GoFrame, GoFrame framework, ORM transaction, transaction handling, closure operation, transaction safety, nested transaction, database
+- [ORM Transactions - Propagation](https://goframe.org/docs/core/gdb-transaction-propagation.md) (updated: 2026-12-18, ~6,194 tokens)
+  - Summary: A comprehensive guide to GoFrame ORM transaction propagation, covering all 7 propagation behaviors (defaulting to PropagationNested), a quick comparison table, full API signatures…
+  - Sections: Basic Introduction | Core Types and Function Signatures | Advantages | Application Scenarios | Usage Examples | Conclusion
+  - Keywords: GoFrame, GoFrame Framework, ORM, Transaction, Transaction Propagation, Propagation, PropagationNested, PropagationRequired
+- [ORM Transactions - Isolation Levels](https://goframe.org/docs/core/gdb-transaction-isolation-level.md) (updated: 2026-12-18, ~3,225 tokens)
+  - Summary: A comprehensive guide to GoFrame ORM transaction isolation levels, covering dirty reads, non-repeatable reads, and phantom reads, standard SQL isolation levels mapped to Go…
+  - Sections: Basic Concepts | Types of Isolation Levels | Advantages and Application Scenarios | Using Transaction Isolation Levels in GoFrame | Important Considerations | Practical Application Examples ...
+  - Keywords: GoFrame, GoFrame Framework, ORM, Transaction, Isolation Level, Database, TxOptions, BeginWithOptions
+- [ORM Transactions - Read-Only Mode](https://goframe.org/docs/core/gdb-transaction-readonly.md) (updated: 2026-12-18, ~3,446 tokens)
+  - Summary: A comprehensive guide to GoFrame ORM transaction read-only mode (ReadOnly), covering BeginWithOptions and TransactionWithOptions with TxOptions, MySQL read-only transaction…
+  - Sections: Basic Introduction | Advantages of Read-Only Mode | Application Scenarios | Basic Usage | Read-Only Transactions in MySQL | Important Considerations ...
+  - Keywords: GoFrame, GoFrame Framework, ORM, Transaction, Read-Only Mode, ReadOnly, TxOptions, BeginWithOptions
+
+### ORM - Model / ORM Model - Query
+
+- [Model Query - Where](https://goframe.org/docs/core/gdb-chaining-query-where.md) (updated: 2026-12-18, ~4,446 tokens)
+  - Summary: A comprehensive guide to conditional query methods in GoFrame ORM, covering Where, WhereOr, Wheref, WhereOrf, WhereNot, WherePri, the complete WherePrefix and WhereOrPrefix method…
+  - Sections: Method Overview | Where/WhereOr Query Conditions | Wheref and WhereOrf Formatted Condition Strings | WherePri Primary Key Query Conditions | WherePrefix/WhereOrPrefix Prefixed Query Conditions | WhereBuilder Complex Condition Grouping ...
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Where, WhereOr, Wheref, WhereOrf
+- [Model Query - Methods](https://goframe.org/docs/core/gdb-chaining-query-all-one-array-value-count.md) (updated: 2026-12-18, ~1,264 tokens)
+  - Summary: A detailed guide to the six most common terminal query methods in GoFrame ORM: All, One, Array, Value, Count, and CountColumn, covering exact v2.10.6 method signatures, gdb.Array…
+  - Sections: Introduction | Usage Examples | Note: Multi-Column Validation in Array / Value / Count | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Data Query, All, One, Array
+- [Model Query - AllAndCount](https://goframe.org/docs/core/gdb-chaining-query-all-and-count.md) (updated: 2026-12-18, ~1,123 tokens)
+  - Summary: A detailed guide to Model.AllAndCount in GoFrame ORM, covering its method signature, execution flow, useFieldForCount rules for single-field, multi-field, and Distinct queries,…
+  - Sections: Introduction | Usage Examples | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, AllAndCount, Model.AllAndCount, Pagination Query, Total Count
+- [Model Query - Exist](https://goframe.org/docs/core/gdb-chaining-query-exist.md) (updated: 2026-12-18, ~551 tokens)
+  - Summary: A detailed guide to Model.Exist in the GoFrame ORM component, covering its method signature, underlying SELECT 1 with LIMIT 1 query optimization, sample MySQL table schema, and…
+  - Sections: Introduction | Example Table Schema | Usage Examples | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Exist, Model.Exist, Existence Check, Data Query
+- [Model Query - Scan](https://goframe.org/docs/core/gdb-chaining-query-scan.md) (updated: 2024-11-24, ~361 tokens)
+  - Summary: Techniques for using the Scan method for ORM queries in the GoFrame framework, mainly including how to convert query results to struct objects and struct arrays. Illustrated with…
+  - Sections: struct Object | struct Array
+  - Keywords: GoFrame, GoFrame framework, ORM query, Scan method, struct conversion, struct array, gdb, query result
+- [Model Query - ScanAndCount](https://goframe.org/docs/core/gdb-chaining-query-scan-and-count.md) (updated: 2026-12-18, ~1,128 tokens)
+  - Summary: A detailed guide to Model.ScanAndCount in GoFrame ORM, covering its method signature, parameters, pagination and join examples, early short-circuit behavior skipping Scan when…
+  - Sections: Introduction | Usage Examples | Execution Behavior and Notes | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, ScanAndCount, Model.ScanAndCount, Pagination Query, Struct Mapping
+- [Model Query - Join](https://goframe.org/docs/core/gdb-chaining-query-join.md) (updated: 2026-12-18, ~3,195 tokens)
+  - Summary: A comprehensive guide to Join queries in GoFrame ORM, covering LeftJoin/RightJoin/InnerJoin, custom table aliases, subquery joins, same-column joins via *JoinOnField,…
+  - Sections: *Join Series Methods | Custom Table Aliases | Joining with a Subquery | *JoinOnField Series Methods | *JoinOnFields Series Methods | Selecting and Excluding Columns in Join (FieldsPrefix / FieldsEx / FieldsExPrefix) ...
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Join Query, LeftJoin, RightJoin, InnerJoin
+- [Model Query - Group/Order](https://goframe.org/docs/core/gdb-chaining-query-group-order-having.md) (updated: 2026-12-18, ~1,220 tokens)
+  - Summary: A detailed guide to grouping, sorting, and result filtering in GoFrame ORM, covering variadic Group clauses, flexible Order syntax including multi-argument and gdb.Raw expressions…
+  - Sections: Methods Overview | Group Grouping Queries | Order Sorting Queries | Having Condition Filtering
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Group, Order, OrderAsc, OrderDesc
+- [Model Query - Union/UnionAll](https://goframe.org/docs/core/gdb-chaining-query-union.md) (updated: 2026-12-18, ~1,207 tokens)
+  - Summary: A complete guide to Union and UnionAll composite queries in the GoFrame ORM component, covering both Core.Union/UnionAll and Model.Union/UnionAll signatures, deduplication…
+  - Sections: Introduction | Method Definitions | Union | UnionAll | Branch Sorting and Outer Pagination | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Union, UnionAll, Core.Union, Core.UnionAll
+- [Model Query - Subquery](https://goframe.org/docs/core/gdb-chaining-query-sub-query.md) (updated: 2026-12-18, ~1,092 tokens)
+  - Summary: A complete guide to subquery features supported by GoFrame ORM, covering scalar and IN subqueries in Where, WhereExists and WhereNotExists existence subqueries, Having aggregate…
+  - Sections: Where Subquery | WhereExists / WhereNotExists Subquery | Having Subquery | From Subquery | Join Subquery | Related Reading
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Subquery, Where Subquery, WhereExists, WhereNotExists
+- [Model Query - Operators](https://goframe.org/docs/core/gdb-chaining-query-example.md) (updated: 2026-12-18, ~2,513 tokens)
+  - Summary: Common chaining query examples in GoFrame ORM covering IN, LIKE, BETWEEN, NULL, and DISTINCT filters, shortcut aggregate methods Min/Max/Avg/Sum/Count/CountColumn, and…
+  - Sections: in Query | like Query | min/max/avg/sum Aggregate Queries | count Query | distinct Query | between Query ...
+  - Keywords: GoFrame, GoFrame Framework, ORM Query, gdb, Chaining Queries, WhereIn, WhereLike, WhereBetween
+- [Model Query - Paging/Chunk](https://goframe.org/docs/core/gdb-chaining-query-page-chunk.md) (updated: 2026-12-18, ~3,610 tokens)
+  - Summary: A comprehensive guide to pagination and chunked querying in GoFrame ORM, covering Limit, Offset, and Page usage, negative and zero boundary handling, streaming large datasets with…
+  - Sections: Introduction | Limiting Queries with Limit and Offset | Page-Based Pagination with Page | Negative and Zero Boundary Handling | Streaming Large Datasets with Model.Chunk | Splitting In-Memory Results with Result.Chunk ...
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Pagination, Chunk Query, Limit, Offset
+- [Model Query - Partition](https://goframe.org/docs/core/gdb-chaining-query-partition.md) (updated: 2026-12-18, ~2,542 tokens)
+  - Summary: A complete guide to Model.Partition in GoFrame ORM, covering single- and multi-partition SELECT queries, SQL clause placement with As/Join/Count/Group/Clone, driver dialect…
+  - Sections: Introduction | Basic Usage Examples | SQL Clause Placement Rules in Complex Queries | Driver Dialect Differences (FormatPartitionClause) | Critical Safety Constraint: SELECT Queries Only | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Partition Query, Model.Partition, Partitioned Table, Partition Pruning
+
+### ORM - Result Handling
+
+- [ORM Result - Types](https://goframe.org/docs/core/gdb-result-types.md) (updated: 2026-12-18, ~2,778 tokens)
+  - Summary: A comprehensive overview of core ORM result types in GoFrame, covering Value, Array (gvar.Vars), Record, Result, Map, List, and write-operation SqlResult definitions and methods,…
+  - Sections: 1. Data Structures | 2. Record Data Record | 3. Result Data Collection
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Result Types, Data Structures, Value, Array
+- [ORM Result - Empty Check](https://goframe.org/docs/core/gdb-result-empty-check.md) (updated: 2026-12-18, ~1,481 tokens)
+  - Summary: A detailed guide to checking empty query results in GoFrame ORM, covering gdb.Result collections, gdb.Record single rows, gdb.Value single-column values, gdb.Array column value…
+  - Sections: I. Data Sets (Multiple Records) | II. Data Records (Single Record) | III. Data Field Value | IV. Field Value Array | V. Struct Object (🔥Note🔥) | VI. Struct Slice
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Result Processing, Empty Check, IsEmpty, IsNil
+- [ORM Result - Empty Array](https://goframe.org/docs/core/gdb-result-empty-array.md) (updated: 2024-11-24, ~566 tokens)
+  - Summary: Handling ORM query results in the GoFrame framework by initializing an empty array to avoid returning a null value when no data is queried, thereby enhancing user-friendly…
+  - Sections: Pain Point Description | Improvement Plan
+  - Keywords: GoFrame, ORM, Go Language, Database Operations, JSON Encoding, Frontend Development, Data Processing, Backend Development
+
+### ORM - Model / ORM Model - Association
+
+- [Model Association - ScanList](https://goframe.org/docs/core/gdb-chaining-relation-scan-list.md) (updated: 2026-12-18, ~2,283 tokens)
+  - Summary: Detailed guide to GoFrame ORM's dynamic model association via ScanList, featuring complete 1:1 and 1:N examples for users, user details, and user scores, covering transactional…
+  - Sections: Data Structure | Data Model | Data Insertion | Data Query | Core Methods
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Model Association, Dynamic Association, ScanList, Result.ScanList
+- [Model Association - With](https://goframe.org/docs/core/gdb-chaining-relation-with.md) (updated: 2026-12-18, ~5,585 tokens)
+  - Summary: Comprehensive guide to GoFrame ORM's With/WithAll static model association feature, covering table and struct definitions, transactional inserts, single and list association…
+  - Sections: 1. Design Background | 2. An Example | 3. Detailed Explanation | 4. Usage Restrictions | 5. Recursive Association | 6. Model Examples ...
+  - Keywords: GoFrame, GoFrame Framework, With Feature, WithAll, ORM, gdb, Model Association, Static Association
+
+### ORM - Sharding
+
+- [ORM - Sharding](https://goframe.org/docs/core/gdb-sharding.md) (updated: 2026-12-18, ~155 tokens)
+  - Summary: GoFrame ORM sharding provides a flexible and efficient data sharding solution, supporting custom database and table sharding rules to easily implement horizontal database scaling…
+  - Sections: Documentation List | Further Reading
+  - Keywords: Database Sharding, Horizontal Database Sharding, Horizontal Table Sharding, Sharding, sharding, database sharding, table sharding
+- [ORM Sharding - Table Sharding](https://goframe.org/docs/core/gdb-sharding-table.md) (updated: 2026-12-18, ~2,718 tokens)
+  - Summary: GoFrame ORM Table Sharding provides a simple and efficient horizontal table partitioning solution with a built-in hash-modulo DefaultShardingRule, custom ShardingRule support for…
+  - Sections: Basic Introduction | Advantages of Table Sharding | Application Scenarios | Basic Usage | Complete Example | Important Considerations ...
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Table Sharding, Horizontal Sharding, Table Partitioning, Sharding
+- [ORM Sharding - Database Sharding](https://goframe.org/docs/core/gdb-sharding-schema.md) (updated: 2026-12-18, ~3,674 tokens)
+  - Summary: GoFrame ORM Database Sharding (Schema Sharding) routes a logical table across multiple schemas within the same database configuration group using a built-in hash-modulo…
+  - Sections: Basic Introduction | Advantages of Database Sharding | Application Scenarios | Basic Usage | Complete Example | Using Hook for Dynamic Database Sharding ...
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Database Sharding, Horizontal Sharding, Schema Sharding, Sharding
+
+### ORM - Senior Features
+
+- [ORM Senior - RawSQL](https://goframe.org/docs/core/gdb-senior-raw-sql.md) (updated: 2026-12-18, ~1,524 tokens)
+  - Summary: A detailed guide to the RawSQL feature in GoFrame ORM using the gdb.Raw type, demonstrating how to embed raw SQL fragments and database functions directly into Insert, Update,…
+  - Sections: Using RawSQL in Insert | Using RawSQL in Update | Using RawSQL in Select / Where | Using RawSQL in Fields | Using RawSQL in Order | Using RawSQL in OnDuplicate
+  - Keywords: GoFrame, GoFrame Framework, ORM, RawSQL, SQL Injection, gdb.Raw, Insert, Update
+- [ORM Senior - SQL Capture](https://goframe.org/docs/core/gdb-senior-catch-sql.md) (updated: 2026-12-18, ~1,670 tokens)
+  - Summary: A detailed guide to SQL capture and SQL generation in GoFrame ORM, covering gdb.CatchSQL for recording executed SQL statements within a closure, gdb.ToSQL for previewing the final…
+  - Sections: CatchSQL | ToSQL
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, CatchSQL, ToSQL, SQL Capture, SQL Generation
+- [ORM Senior - Debug Mode](https://goframe.org/docs/core/gdb-senior-debugging.md) (updated: 2026-12-18, ~843 tokens)
+  - Summary: A detailed guide to Debug Mode in GoFrame ORM, explaining how to enable and toggle SQL debug logging via the debug configuration option or runtime methods db.SetDebug and…
+  - Sections: Introduction | Enable via Configuration File | Dynamic Control in Code | Log Output Example
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Debug Mode, Debug, SetDebug, GetDebug
+- [ORM Senior - Logging](https://goframe.org/docs/core/gdb-senior-logging.md) (updated: 2026-12-18, ~1,658 tokens)
+  - Summary: A comprehensive guide to ORM logging in the GoFrame framework, covering the correct Map syntax for database.logger in configuration files, programmatic logger customization via DB…
+  - Sections: Log Configuration | Configuring Logger in Code | Log Output Format Details
+  - Keywords: GoFrame, GoFrame Framework, ORM, ORM Logging, SQL Debugging, Log Configuration, database.logger, SetLogger
+- [ORM Senior - Field Mapping](https://goframe.org/docs/core/gdb-senior-fields-mapping.md) (updated: 2026-12-18, ~1,674 tokens)
+  - Summary: A detailed guide to automatic field mapping and table metadata management in GoFrame ORM. Explains case- and symbol-insensitive matching when passing maps or structs to Fields,…
+  - Sections: Introduction | Important Notes | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, ORM Senior Features, Field Mapping, Automatic Table Recognition, TableFields
+- [ORM Senior - Dry Run](https://goframe.org/docs/core/gdb-senior-dry-run.md) (updated: 2026-12-18, ~846 tokens)
+  - Summary: A comprehensive guide to the DryRun feature in GoFrame ORM, where read queries still execute normally while write, update, and delete executions are skipped and return an empty…
+  - Sections: Introduction | Enable via Configuration File | Enable via Command-Line Arguments and Environment Variables | Dynamic Control in Code
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Dry Run, DryRun, SetDryRun, GetDryRun
+- [ORM Senior - Type Recognition](https://goframe.org/docs/core/gdb-senior-type-recognization.md) (updated: 2026-12-18, ~1,785 tokens)
+  - Summary: A detailed explanation of automatic column type recognition in GoFrame ORM based on gdb_core_structure.go and gdb_core_underlying.go. Covers the two-stage recognition pipeline,…
+  - Sections: Introduction | Type Recognition Mechanism | Database Type to Go Type Mapping | Special Types & Notes
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Type Recognition, CheckLocalTypeForField, ConvertValueForLocal, ConvertColumnValueForLocal
+- [ORM Senior - Type Conversion](https://goframe.org/docs/core/gdb-senior-type-converting.md) (updated: 2026-12-18, ~594 tokens)
+  - Summary: A practical guide to record value type conversion in GoFrame gdb. Explains how gdb.Value aliases *gvar.Var to provide dozens of built-in conversion methods, and walks through a…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Type Conversion, Value, Record, Result
+- [ORM Senior - Connection Pool](https://goframe.org/docs/core/gdb-senior-connection-pool.md) (updated: 2026-12-18, ~1,086 tokens)
+  - Summary: A detailed guide to inspecting ORM database connection pool statistics in GoFrame via DB.Stats, covering the DB.Stats and StatsItem interface definitions (Node and Stats methods),…
+  - Sections: Method & Interface Definition | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Connection Pool, Connection Pool Stats, DB.Stats, StatsItem
+- [ORM Senior - Embedded Struct](https://goframe.org/docs/core/gdb-senior-nested-struct-support.md) (updated: 2024-11-24, ~141 tokens)
+  - Summary: The ORM component in the GoFrame framework supports advanced features for embedded structs, including parameter passing and result processing. Examples demonstrate how to apply…
+  - Keywords: GoFrame, GoFrame framework, ORM, embedded struct, parameter passing, result processing, struct, nested struct
+- [ORM Senior - Custom Type Conversion](https://goframe.org/docs/core/gdb-senior-custom-type-converting.md) (updated: 2026-12-18, ~2,516 tokens)
+  - Summary: A comprehensive guide to bidirectional custom type conversion in GoFrame ORM (gdb). Covers the read/scan path via gdb.GetConverter(), RegisterAnyConverterFunc,…
+  - Sections: Introduction | Read / Scan Path: Isolated Converter via gdb.GetConverter() | Read / Scan Path: Implementing UnmarshalValue | Write / Parameter Path: ConvertValueForField Interfaces
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Custom Type Conversion, GetConverter, gconv.Converter, RegisterTypeConverterFunc
+- [ORM Senior - Table Fields Registration](https://goframe.org/docs/core/gdb-senior-table-fields.md) (updated: 2026-12-18, ~3,361 tokens)
+  - Summary: A detailed guide to manual table field metadata registration in GoFrame ORM, covering Core.SetTableFields and TableField definitions, automated generation with gf gen dao…
+  - Sections: Introduction | Core Method & Data Structure | Automated Workflow with gf gen dao -genTable | Three Core Use Cases | Cache Invalidation & Interaction Notes | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, SetTableFields, TableField, Table Metadata, Metadata Registration
+
+### ORM - Interface
+
+- [ORM Interface - Callback](https://goframe.org/docs/core/gdb-interface-callback.md) (updated: 2026-12-18, ~1,640 tokens)
+  - Summary: When developing custom ORM interfaces in GoFrame, you can embed an official driver such as mysql.Driver and override DoCommit, DoFilter, DoQuery, or DoExec for SQL auditing,…
+  - Sections: Introduction | Example Usage | DoCommitInput and SqlType Reference | Notes
+  - Keywords: GoFrame, GoFrame Framework, ORM Interface, gdb Interface, Custom Callback, DoCommit, DoFilter, DoQuery
+- [ORM Interface - Driver](https://goframe.org/docs/core/gdb-interface-driver.md) (updated: 2026-12-18, ~2,397 tokens)
+  - Summary: A complete guide to developing and registering custom ORM database drivers in GoFrame. Covers embedding *gdb.Core to implement gdb.Driver and gdb.DB, automatic TableFields caching…
+  - Sections: Driver Registration | Driver Implementation | Required Core Interface Methods | Optional Dialect Extension Methods
+  - Keywords: GoFrame, GoFrame Framework, Database Driver, Custom Driver, Interface Development, Driver Development, gdb Module, Driver Interface
+- [ORM - Interface](https://goframe.org/docs/core/gdb-interface.md) (updated: 2026-12-18, ~1,222 tokens)
+  - Summary: A guide to ORM interface development in GoFrame gdb. Through its extensible DB and Driver interface design, developers can embed Core or an existing official driver and override…
+  - Sections: DB Interface | DB Interface Relationships | Driver Interface | Documentation
+  - Keywords: GoFrame, GoFrame Framework, ORM Interface, gdb Module, DB Interface, Driver Interface, Core, Link Interface
+
+### ORM - Best Practices
+
+- [Utilizing Pointer Properties and Do Objects for Flexible Modification Interfaces](https://goframe.org/docs/core/gdb-practice-using-pointer-and-do-for-update-api.md) (updated: 2026-12-18, ~765 tokens)
+  - Summary: Learn how to combine pointer-typed request fields with do objects generated by gf gen dao in GoFrame to build flexible partial-update APIs. Omitted fields remain nil and are…
+  - Sections: Data Structure | Request API Definition | Business Logic Implementation
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, do Object, gf gen dao, Pointer Properties, API Design
+- [Try to use JSON for complex types for storage, facilitating automatic conversion to objects upon scanning, avoiding custom parsing](https://goframe.org/docs/core/gdb-practice-using-json-for-complicated-field.md) (updated: 2024-11-24, ~792 tokens)
+  - Summary: The advantages of storing complex type data using JSON format in database design, primarily achieving automatic conversion through the GoFrame framework, thereby simplifying code.…
+  - Keywords: GoFrame, JSON Storage, Data Automatic Conversion, Complex Types, Database Design, ORM Component, Go Language, Product Sale Specification
+- [Avoid Object Initialization and sql.ErrNoRows Judgment in Queries](https://goframe.org/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error.md) (updated: 2026-12-18, ~456 tokens)
+  - Summary: Best practices for executing SQL queries in GoFrame ORM: avoid pre-initializing the returned struct object, pass the address of a nil pointer (&out) to Scan, and detect empty…
+  - Sections: Avoid Object Initialization and sql.ErrNoRows Judgment in Queries
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, SQL Queries, Object Initialization, Scan, sql.ErrNoRows
+- [ORM - Best Practices](https://goframe.org/docs/core/gdb-practice.md) (updated: 2024-11-24, ~293 tokens)
+  - Summary: The best practices for database operations using the GoFrame framework. GoFrame offers powerful and flexible database components, supporting database operations in various complex…
+  - Sections: Directory Index
+  - Keywords: GoFrame, GoFrame Framework, Database Operations, ORM Best Practices, Database Components, GoFrame Database, Business Projects, Flexible Operations
+
+### ORM - Model / ORM Model - Time Fields
+
+- [Time Fields - Intro](https://goframe.org/docs/core/gdb-chaining-soft-time-example.md) (updated: 2026-12-18, ~1,555 tokens)
+  - Summary: Detailed guide to basic usage of datetime time fields in GoFrame ORM chaining operations, covering automatic created_at and updated_at population, deleted_at soft deletion, multi-…
+  - Sections: Example SQL | created_at Creation Time | deleted_at Soft Delete | updated_at Update Time | Scenarios of Join Query | Unscoped Ignoring Time Features
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Time Maintenance, Soft Delete, Hard Delete, created_at
+- [Time Fields - Integer Fields](https://goframe.org/docs/core/gdb-chaining-soft-time-numeric-fields.md) (updated: 2026-12-18, ~1,339 tokens)
+  - Summary: Detailed guide on using integer time fields (created_at, updated_at, deleted_at) in GoFrame ORM chaining operations, covering automatic Unix second timestamp population,…
+  - Sections: Example SQL | created_at Creation Time | deleted_at Soft Delete | updated_at Update Time | Scenarios of Join Query | Controlling Time Writing Granularity
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Time Maintenance, Integer Fields, Unix Timestamp, created_at
+- [Time Fields - Boolean Fields](https://goframe.org/docs/core/gdb-chaining-soft-time-bool-fields.md) (updated: 2026-12-18, ~905 tokens)
+  - Summary: Detailed guide on using boolean fields for soft deletion in GoFrame ORM chaining operations, explaining Go bool parameter binding on insert/update, dialect-aware WHERE literals…
+  - Sections: Write and Filter Mechanism | Example SQL | created_at Creation Time | deleted_at Soft Delete
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Time Maintenance, Time Fields, Boolean Fields, bit(1)
+- [Time Fields - SoftTimeOption](https://goframe.org/docs/core/gdb-chaining-soft-time-option.md) (updated: 2026-12-18, ~955 tokens)
+  - Summary: Detailed guide on using Model.SoftTime and SoftTimeOption in GoFrame to customize ORM time field writing granularity, including struct and method signatures, SoftTimeType…
+  - Sections: Method and Struct Definitions | Example SQL | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Time Maintenance, SoftTimeOption, SoftTimeType, SoftTime
+- [ORM Model - Time Fields](https://goframe.org/docs/core/gdb-chaining-soft-time.md) (updated: 2026-12-18, ~1,041 tokens)
+  - Summary: Overview of the automatic time maintenance feature for ORM chaining operations in GoFrame's gdb module, covering default field naming conventions, supported time/integer/boolean…
+  - Sections: Introduction | Feature Configuration | Feature Activation | Auto-Fill Skip Rules | Documentation
+  - Keywords: GoFrame, GoFrame Framework, ORM, Chaining Operations, Time Maintenance, gdb, Auto-Fill, Soft Delete

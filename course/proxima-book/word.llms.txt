@@ -1,0 +1,36 @@
+# GoFrame — Chapter 3 - Word Service
+
+> This chapter provides a detailed guide on implementing the Word Service using the GoFrame framework, covering core functionalities such as CRUD operations for vocabulary management and integration with other microservices.
+
+## Section Metadata
+
+- Section Path: Community Tutorials / Microservice Tutorial - Proxima Book / Chapter 3 - Word Service
+- Section Page: https://goframe.org/course/proxima-book/word
+- Docs Version: 2.10.x(Latest)
+- Documents: 6 docs (~2,214 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Microservice Tutorial - Proxima Book](https://goframe.org/en/course/proxima-book.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [3.1 Prerequisites](https://goframe.org/course/proxima-book/word-prepare.md) (updated: 2026-12-18, ~558 tokens)
+  - Summary: A detailed guide to prerequisites for the Proxima Notebook Word microservice in GoFrame v2.10.6, covering sub-service initialization with gf init app/word -a, creating the words…
+  - Sections: Code Initialization | Generating Data Models
+  - Keywords: GoFrame, GoFrame Framework, Proxima-Book, word service, prerequisites, gf init, gf gen dao, gf gen pbentity
+- [3.2 Business Logic](https://goframe.org/course/proxima-book/word-logic.md) (updated: 2024-12-17, ~166 tokens)
+  - Summary: This section covers the implementation of core business logic for the Word Service, including basic functionalities such as word creation and retrieval.
+  - Keywords: GoFrame, business logic, word management, CRUD operations, microservices logic, vocabulary service
+- [3.3 Protocol Files](https://goframe.org/course/proxima-book/word-protocol.md) (updated: 2024-12-17, ~156 tokens)
+  - Summary: This section covers the Protocol Buffers protocol file definitions for the Word Service, including the design and implementation of interfaces for creating and retrieving words.
+  - Keywords: GoFrame, Protocol Buffers, gRPC, API definition, word service protocol, microservices communication
+- [3.4 Controllers](https://goframe.org/course/proxima-book/word-controller.md) (updated: 2024-12-17, ~311 tokens)
+  - Summary: A comprehensive guide on generating and implementing controllers for the Word Service, including using GoFrame's code generation tools and implementing specific business logic.
+  - Keywords: GoFrame, controller generation, gRPC controller, word service controller, protobuf generation, service implementation
+- [3.5 Service Startup](https://goframe.org/course/proxima-book/word-run.md) (updated: 2026-12-18, ~765 tokens)
+  - Summary: A comprehensive guide to starting and running the Proxima Notebook Word microservice with GoFrame v2.10.6, covering gRPC controller and validation interceptor registration in app/…
+  - Sections: Importing Controllers in CMD | Main Entry File | Configuration File | Starting the Service | Testing Results
+  - Keywords: GoFrame, GoFrame Framework, Proxima-Book, word service, service startup, gRPC server, grpcx, UnaryValidate
+- [3.6 Service Registration](https://goframe.org/course/proxima-book/word-etcd-register.md) (updated: 2024-12-17, ~258 tokens)
+  - Summary: Learn how to register the Word microservice with the etcd service registry, including configuration file setup and registration logic implementation.
+  - Keywords: GoFrame, etcd, service registration, word service discovery, microservices registry, configuration

@@ -1,0 +1,41 @@
+# GoFrame — NoSQL Redis
+
+> Comprehensive overview of the NoSQL Redis client component gredis in the GoFrame framework. Covers community adapter installation and blank import, unified connection pool configuration via gredis.Config, single-instance, Sentinel, and Cluster topologies, 8…
+
+## Section Metadata
+
+- Section Path: Documentation / Components Category / NoSQL Redis
+- Section Page: https://goframe.org/docs/components/contrib-nosql-redis
+- Section Overview (Markdown): https://goframe.org/docs/components/contrib-nosql-redis.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 6 docs (~14,605 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Components Category](https://goframe.org/en/docs/components.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Redis - Configuration](https://goframe.org/docs/components/contrib-nosql-redis-config.md) (updated: 2026-12-18, ~2,267 tokens)
+  - Summary: Detailed guide to Redis configuration management with GoFrame's gredis component, covering YAML examples for single-instance, Sentinel failover, and Cluster topologies, accurate…
+  - Sections: Configuration File (Recommended) | Programmatic Configuration (Advanced)
+  - Keywords: GoFrame, GoFrame framework, gredis, Redis configuration, configuration management, configuration file, single instance configuration, Sentinel configuration
+- [Redis - Examples](https://goframe.org/docs/components/contrib-nosql-redis-example.md) (updated: 2026-12-18, ~1,670 tokens)
+  - Summary: Practical examples of common Redis operations using GoFrame's gredis component, covering basic Set/Get, conditional Set with SetOption (NX/XX/TTLOption), SetEX expiration,…
+  - Sections: Set/Get Operation | Set with Options (SetOption) | SetEX Operation | HSet/HGetAll Operation | HMSet/HMGet Operation | ZAdd/ZRange Sorted Set Operations
+  - Keywords: GoFrame, GoFrame framework, gredis, Redis examples, NoSQL Redis, Set operation, Get operation, SetOption
+- [Redis - Do](https://goframe.org/docs/components/contrib-nosql-redis-do-and-serialization.md) (updated: 2026-12-18, ~736 tokens)
+  - Summary: Guide to executing arbitrary Redis commands via GoFrame gredis Do and MustDo methods, including the mandatory community adapter blank import, automatic JSON serialization for…
+  - Sections: Do Method | Automatic Serialization/Deserialization
+  - Keywords: GoFrame, GoFrame framework, gredis, Redis command interaction, Do method, MustDo, automatic serialization, automatic deserialization
+- [Redis - Conn](https://goframe.org/docs/components/contrib-nosql-redis-conn.md) (updated: 2026-12-18, ~2,149 tokens)
+  - Summary: Detailed guide to advanced features in GoFrame's gredis component, covering dedicated pinned physical connections via Conn and MustConn (supporting MULTI/EXEC, SELECT, and WATCH…
+  - Sections: Conn Object | Raw Client v2.9.4+
+  - Keywords: GoFrame, GoFrame framework, gredis, Redis, Conn object, MustConn, pinned connection, transaction
+- [Redis - Interface](https://goframe.org/docs/components/contrib-nosql-redis-interface.md) (updated: 2026-12-18, ~1,426 tokens)
+  - Summary: Detailed guide to the interface-based architecture of GoFrame's gredis component, presenting the complete Adapter, AdapterGroup, AdapterOperation, and RedisRawClient interfaces,…
+  - Sections: Interface Definition | Related Methods | Custom Redis Adapter
+  - Keywords: GoFrame, GoFrame framework, gredis, Redis, interface design, Adapter, AdapterOperation, AdapterGroup
+- [Redis - Group Operations](https://goframe.org/docs/components/contrib-nosql-redis-group.md) (updated: 2026-12-18, ~6,357 tokens)
+  - Summary: Comprehensive guide to the 8 operation group interfaces in GoFrame's gredis component, covering all 111 type-safe methods across IGroupGeneric, IGroupString, IGroupHash,…
+  - Sections: Introduction | Group Overview and Invocation Styles | IGroupGeneric (Generic & Database Operations, 23 Methods) | IGroupString (String Operations, 19 Methods) | IGroupHash (Hash Operations, 14 Methods) | IGroupList (List Operations, 17 Methods) ...
+  - Keywords: GoFrame, GoFrame Framework, gredis, Redis Group Operations, AdapterGroup, IGroupGeneric, IGroupString, IGroupHash

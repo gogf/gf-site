@@ -1,0 +1,49 @@
+# GoFrame — Service Metrics
+
+> Introduces the service monitoring and alerting capabilities of the GoFrame framework, available starting from v2.7. Developers can quickly implement monitoring metrics and metric exposure, covering built-in metrics, synchronous metrics, asynchronous metrics,…
+
+## Section Metadata
+
+- Section Path: Documentation / Service Observability / Service Metrics
+- Section Page: https://goframe.org/docs/obs/metrics
+- Section Overview (Markdown): https://goframe.org/docs/obs/metrics.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 8 docs (~19,546 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Service Observability](https://goframe.org/en/docs/obs.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Metrics - Intro](https://goframe.org/docs/obs/metrics-intro.md) (updated: 2026-12-18, ~1,787 tokens)
+  - Summary: Introduction to monitoring and alerting fundamentals in the GoFrame framework. Covers OpenTelemetry Metrics specifications and core components (Meter Provider, Meter, Instrument,…
+  - Sections: OpenTelemetry | Framework Monitoring Components | Reference Materials
+  - Keywords: GoFrame, GoFrame Framework, Monitoring Alerts, OpenTelemetry, Metric Types, Plugin Interface, Metrics Standard, Abstract Decoupling Design
+- [Metrics - Usage](https://goframe.org/docs/obs/metrics-example.md) (updated: 2026-12-18, ~3,722 tokens)
+  - Summary: Guide to developing monitoring metrics with gmetric in GoFrame v2.10.6. Covers global provider management and utility functions (GetGlobalProvider, SetGlobalProvider, IsEnabled,…
+  - Sections: Introduction | Creation of Metric Management Components | Creation of Monitoring Metric Objects | Initialization of Monitoring Metric Implementation | Usage of Monitoring Metric Objects | Data Reading of Monitoring Metrics
+  - Keywords: GoFrame, GoFrame Framework, Monitoring Metrics, otelmetric, OpenTelemetry, gmetric, Provider, NewProvider
+- [Metrics - Synchronous Metrics](https://goframe.org/docs/obs/metrics-sync.md) (updated: 2026-12-18, ~1,643 tokens)
+  - Summary: Guide to using synchronous monitoring metrics in GoFrame v2.10.6 with gmetric. Covers Counter, UpDownCounter (Inc, Dec, Add), and Histogram (Record, Buckets) interface definitions…
+  - Sections: Introduction | Counter & UpDownCounter | Histogram | Prometheus Exporter
+  - Keywords: GoFrame, GoFrame Framework, Monitoring Alerts, Synchronous Metrics, Counter, UpDownCounter, Histogram, UpDownCounterPerformer
+- [Metrics - Asynchronous Metrics](https://goframe.org/docs/obs/metrics-async.md) (updated: 2026-12-18, ~1,737 tokens)
+  - Summary: Guide to using asynchronous monitoring metrics in GoFrame v2.10.6 with gmetric. Covers ObservableCounter, ObservableUpDownCounter, and ObservableGauge, clarifies that Observe…
+  - Sections: Introduction | Meter Callback | Metric Callback | Prometheus Exporter
+  - Keywords: GoFrame, GoFrame Framework, Asynchronous Metrics, Monitoring Alerts, ObservableCounter, ObservableUpDownCounter, ObservableGauge, RegisterCallback
+- [Metrics - Attributes](https://goframe.org/docs/obs/metrics-attributes.md) (updated: 2026-12-18, ~3,557 tokens)
+  - Summary: Guide to using metric attributes (labels) in GoFrame v2.10.6 with gmetric. Explains constant attributes, variable (dynamic) attributes, and global attributes (including exact…
+  - Sections: Constant Attributes | Variable Attributes | Global Attributes | Attribute Helper APIs
+  - Keywords: GoFrame, GoFrame Framework, Monitoring Alerts, Metric Attributes, Constant Attributes, Variable Attributes, Global Attributes, SetGlobalAttributes
+- [Metrics - Built-in Metrics](https://goframe.org/docs/obs/metrics-builtin.md) (updated: 2026-12-18, ~2,361 tokens)
+  - Summary: Guide to enabling and using built-in Go runtime metrics in GoFrame v2.10.6 via otelmetric.WithBuiltInMetrics(). Covers the 8 default OpenTelemetry v1.45.0 / runtime v0.70.0 Go…
+  - Sections: Introduction | Default Built-in Metrics (OpenTelemetry Go Semantic Conventions) | Legacy Built-in Metrics Compatibility (Deprecated)
+  - Keywords: GoFrame, GoFrame Framework, Built-in Metrics, Monitoring Alerts, Go Runtime Metrics, WithBuiltInMetrics, OpenTelemetry, Prometheus
+- [Metrics - Component Metrics](https://goframe.org/docs/obs/metrics-components.md) (updated: 2026-12-18, ~513 tokens)
+  - Summary: Overview of GoFrame v2.10.6 framework components with built-in monitoring metrics, including HTTP Client (github.com/gogf/gf/v2/net/gclient.Client) and HTTP Server (github.com/gog…
+  - Sections: Supported Framework Component Metrics | Injecting Global Attributes for Built-in Component Metrics
+  - Keywords: GoFrame, GoFrame Framework, Monitoring Alerts, Component Metrics, HTTP Client, HTTP Server, gclient, ghttp
+- [Metrics - Export and Reporting](https://goframe.org/docs/obs/metrics-export.md) (updated: 2026-12-18, ~4,226 tokens)
+  - Summary: A comprehensive guide to configuring the otelmetric Provider and exporting metrics in production with GoFrame v2.10.6. Covers all 5 otelmetric options (WithReader, WithView,…
+  - Sections: Introduction | Complete otelmetric Provider Configuration | Two Production Ways to Expose Prometheus Pull Metrics | OTLP Push Reporting (OpenTelemetry v1.45.0) | Global Registration and Graceful Shutdown
+  - Keywords: GoFrame, GoFrame framework, service metrics, otelmetric, OpenTelemetry, Prometheus, PrometheusHandler, StartPrometheusMetricsServer

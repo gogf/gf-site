@@ -1,0 +1,106 @@
+# GoFrame — Codec
+
+> Comprehensive overview of all 13 subpackages under GoFrame's encoding module, covering structured format codecs (JSON, XML, YAML, TOML, INI, Properties), transport and web escaping codecs (Binary, BASE64, URL, HTML), classic non-cryptographic Hash functions,…
+
+## Section Metadata
+
+- Section Path: Documentation / Components Category / Codec
+- Section Page: https://goframe.org/docs/components/encoding
+- Section Overview (Markdown): https://goframe.org/docs/components/encoding.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 20 docs (~36,837 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Components Category](https://goframe.org/en/docs/components.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [General Codec](https://goframe.org/en/docs/components/encoding-gjson.llms.txt) (7 docs, ~17,069 tokens): The gjson module in the GoFrame framework provides powerful data encoding and parsing capabilities, supporting the mutual conversion of…
+
+## Documents
+
+### Direct Documents
+
+- [Binary](https://goframe.org/docs/components/encoding-gbinary.md) (updated: 2026-12-18, ~3,373 tokens)
+  - Summary: Complete guide to the encoding/gbinary package in GoFrame for converting between Go basic data types and byte slices as well as bit-level integer encoding. Covers default…
+  - Sections: Introduction | API Reference | Examples | Notes
+  - Keywords: GoFrame, GoFrame framework, gbinary, binary encoding, binary decoding, LittleEndian, BigEndian, Encode
+- [BASE64](https://goframe.org/docs/components/encoding-gbase64.md) (updated: 2026-12-18, ~1,367 tokens)
+  - Summary: Complete guide to the encoding/gbase64 package in GoFrame wrapping Go's base64.StdEncoding with 13 public functions for byte slice, string, and file BASE64 encoding and decoding,…
+  - Sections: Introduction | API Reference | Usage Notes | Examples | Related Components
+  - Keywords: GoFrame, GoFrame framework, gbase64, BASE64, BASE64 encoding, BASE64 decoding, Encode, EncodeString
+- [Classic Hash Functions](https://goframe.org/docs/components/encoding-ghash.md) (updated: 2024-11-24, ~558 tokens)
+  - Summary: Implementation of classic hash functions in Go language, providing ways to use hash functions for uint32 and uint64 types. Through the GoFrame framework, users can implement hash…
+  - Sections: Introduction | Benchmark | Repeated Tests
+  - Keywords: GoFrame, GoFrame Framework, Hash Functions, Go Language, ghash, Encoding, Benchmark, Repeated Tests
+- [HTML](https://goframe.org/docs/components/encoding-ghtml.md) (updated: 2026-12-18, ~1,508 tokens)
+  - Summary: Complete guide to the encoding/ghtml package in GoFrame for HTML tag stripping, HTML entity and special-character escaping/unescaping, and in-place escaping of string values in…
+  - Sections: Introduction | API Reference | Behavior Differences & Usage Notes | Examples | Related Components
+  - Keywords: GoFrame, GoFrame framework, ghtml, HTML encoding, HTML escaping, StripTags, Entities, EntitiesDecode
+- [URL](https://goframe.org/docs/components/encoding-gurl.md) (updated: 2026-12-18, ~1,557 tokens)
+  - Summary: Complete guide to the encoding/gurl package in GoFrame for URL query encoding and decoding, RFC 3986 raw encoding and decoding, query string construction, and URL component…
+  - Sections: Introduction | API Reference | Encode/Decode vs. RawEncode/RawDecode | Examples | Related Components
+  - Keywords: GoFrame, GoFrame framework, gurl, URL encoding, URL decoding, Encode, Decode, RawEncode
+- [XML](https://goframe.org/docs/components/encoding-gxml.md) (updated: 2026-12-18, ~1,892 tokens)
+  - Summary: Complete guide to the encoding/gxml package in GoFrame, built on github.com/clbanning/mxj/v2 for XML decoding, encoding, indented formatting, special character escaping, and JSON…
+  - Sections: Introduction | API Reference | Features & Behavior Notes | Examples | Related Components
+  - Keywords: GoFrame, GoFrame framework, gxml, XML, XML encoding, XML decoding, Decode, DecodeWithoutRoot
+- [INI](https://goframe.org/docs/components/encoding-gini.md) (updated: 2026-12-18, ~1,282 tokens)
+  - Summary: Complete guide to the encoding/gini package in GoFrame for decoding, encoding, and converting INI content to JSON. Covers Decode (requiring at least one [section] header,…
+  - Sections: Introduction | API Reference | Parsing & Encoding Rules | Examples | Related Components
+  - Keywords: GoFrame, GoFrame framework, gini, INI, INI encoding, INI decoding, configuration parsing, Decode
+- [YAML](https://goframe.org/docs/components/encoding-gyaml.md) (updated: 2026-12-18, ~1,375 tokens)
+  - Summary: Complete guide to the encoding/gyaml package in GoFrame for encoding, indented serialization, map decoding, struct unmarshaling, and YAML-to-JSON conversion. Covers Encode,…
+  - Sections: Introduction | API Reference | Underlying Engine & YAML 1.2 Notes | Examples | Related Components
+  - Keywords: GoFrame, GoFrame framework, gyaml, YAML, YAML encoding, YAML decoding, YAML 1.2, go.yaml.in/yaml/v3
+- [TOML](https://goframe.org/docs/components/encoding-gtoml.md) (updated: 2026-12-18, ~1,291 tokens)
+  - Summary: Complete guide to the encoding/gtoml package in GoFrame, built on github.com/BurntSushi/toml for encoding, decoding, struct unmarshaling, and converting TOML content to JSON.…
+  - Sections: Introduction | API Reference | Usage Notes | Examples | Related Components
+  - Keywords: GoFrame, GoFrame framework, gtoml, TOML, TOML encoding, TOML decoding, configuration parsing, Encode
+- [Charset Conversion](https://goframe.org/docs/components/encoding-gcharset.md) (updated: 2026-12-18, ~1,153 tokens)
+  - Summary: Complete guide to the encoding/gcharset package in GoFrame, built on golang.org/x/text/encoding/ianaindex for converting between Chinese (GBK/GB18030/GB2312/Big5), Japanese,…
+  - Sections: Introduction | API Reference | Usage Notes | Examples | Related Components
+  - Keywords: GoFrame, GoFrame framework, gcharset, charset conversion, character encoding conversion, Convert, ToUTF8, UTF8To
+- [Compression](https://goframe.org/docs/components/encoding-gcompress.md) (updated: 2026-12-18, ~2,547 tokens)
+  - Summary: Complete guide to the encoding/gcompress package in GoFrame supporting Zlib in-memory compression, GZip in-memory/stream/file compression, and Zip multi-path file and directory…
+  - Sections: Introduction | API Reference | Security & Resource Cleanup (v2.10.6+) | Examples | Related Components
+  - Keywords: GoFrame, GoFrame framework, gcompress, compression, decompression, Zlib, UnZlib, GZip
+- [Properties](https://goframe.org/docs/components/encoding-gproperties.md) (updated: 2026-12-18, ~1,248 tokens)
+  - Summary: Complete guide to the encoding/gproperties package in GoFrame for decoding, encoding, and converting .properties content to JSON. Covers Decode (UTF-8 parsing via…
+  - Sections: Introduction | API Reference | Parsing & Encoding Rules | Examples | Related Components
+  - Keywords: GoFrame, GoFrame framework, gproperties, Properties encoding, Properties decoding, .properties, configuration parsing, Decode
+
+### General Codec
+
+- [General Codec](https://goframe.org/docs/components/encoding-gjson.md) (updated: 2024-11-27, ~617 tokens)
+  - Summary: The gjson module in the GoFrame framework provides powerful data encoding and parsing capabilities, supporting the mutual conversion of multiple data formats, including JSON, XML,…
+  - Sections: Usage: | Documentation
+  - Keywords: GoFrame, GoFrame framework, gjson, data encoding, data parsing, data format conversion, JSON, XML
+- [General Codec - Creation](https://goframe.org/docs/components/encoding-gjson-creation.md) (updated: 2026-12-18, ~2,358 tokens)
+  - Summary: Detailed guide on creating and loading Json objects using the encoding/gjson module in the GoFrame framework. Covers in-memory creation via New, NewWithTag, and NewWithOptions,…
+  - Sections: Options and ContentType Constants | Creating with New* Functions | Creating with Load* Functions
+  - Keywords: GoFrame, GoFrame Framework, gjson, Object Creation, New, NewWithTag, NewWithOptions, LoadPath
+- [General Codec - Nested Visiting](https://goframe.org/docs/components/encoding-gjson-nested-visiting.md) (updated: 2026-12-18, ~1,078 tokens)
+  - Summary: Complete guide to hierarchical data access with gjson in the GoFrame framework. Covers querying unknown data structures with default or custom separators, resolving keys…
+  - Sections: Nested Visiting | Precautions
+  - Keywords: GoFrame, GoFrame Framework, gjson, Data Hierarchical Access, Get, SetSplitChar, SetViolenceCheck, Hierarchical Separator
+- [General Codec - Struct](https://goframe.org/docs/components/encoding-gjson-struct-converting.md) (updated: 2026-12-18, ~492 tokens)
+  - Summary: Guide to converting a gjson.Json object or nested node into Go structs and struct slices using the Scan method in GoFrame. Covers the Scan signature, automatic single-struct vs.…
+  - Sections: Converting to Struct with Scan
+  - Keywords: GoFrame, GoFrame Framework, gjson, Struct Conversion, Scan, Struct Mapping, Slice Conversion, JSON Parsing
+- [General Codec - Dynamic Creation and Modification](https://goframe.org/docs/components/encoding-gjson-dynamic-creating-and-editing.md) (updated: 2026-12-18, ~746 tokens)
+  - Summary: Complete guide to dynamically creating, modifying, and deleting hierarchical data structures with gjson in the GoFrame framework. Demonstrates Set/MustSet for building objects and…
+  - Sections: Dynamic Creation | Dynamic Modification | Dynamic Removal
+  - Keywords: GoFrame, GoFrame Framework, gjson, Dynamic Creation, Dynamic Modification, Dynamic Removal, Set, MustSet
+- [General Codec - Data Format](https://goframe.org/docs/components/encoding-gjson-format-converting.md) (updated: 2026-12-18, ~852 tokens)
+  - Summary: Guide to cross-format data conversion using gjson in the GoFrame framework, supporting mutual conversion among JSON, XML, YAML/YML, TOML, INI, Properties, and Struct. Includes a…
+  - Sections: Supported Formats & Conversion Methods | Multi-Format Conversion Example
+  - Keywords: GoFrame, GoFrame Framework, gjson, Data Format Conversion, JSON, XML, YAML, TOML
+- [General Codec - Methods](https://goframe.org/docs/components/encoding-gjson-funcs.md) (updated: 2026-12-18, ~11,339 tokens)
+  - Summary: Comprehensive API reference for the encoding/gjson package in the GoFrame framework. Covers Options and ContentType constants, object creation and loading via New*/Load* (includin…
+  - Sections: Core Types & Constants | Object Creation & Loading | Standard JSON Encoding & Decoding Helpers | Json Configuration Methods | Data Format Conversion Methods | Standard Interface Implementations ...
+  - Keywords: GoFrame, GoFrame Framework, gjson, Json Object, Method Reference, Options, ContentType, LoadPath
+- [General Codec - FAQ](https://goframe.org/docs/components/encoding-gjson-faq.md) (updated: 2024-11-24, ~204 tokens)
+  - Summary: The potential issue of loss of large number precision when handling JSON data with the GoFrame framework, along with specific solution example code. By adjusting gjson options,…
+  - Sections: Precision Loss of Large Numbers in JSON
+  - Keywords: GoFrame, GoFrame Framework, JSON, Encoding, Decoding, Large Number Precision, gjson, Go Language

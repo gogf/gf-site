@@ -1,0 +1,49 @@
+# GoFrame — Request
+
+> This document introduces HTTP request input processing in GoFrame through the ghttp.Request object, covering common parameter retrieval methods including Get, GetQuery, GetForm, GetRequest, GetBody, and GetJson, submission types, automatic type conversion via…
+
+## Section Metadata
+
+- Section Path: Documentation / WEB Service Development / Request
+- Section Page: https://goframe.org/docs/web/request
+- Section Overview (Markdown): https://goframe.org/docs/web/request.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 8 docs (~18,216 tokens, last updated: 2026-12-18)
+- Parent Section Index: [WEB Service Development](https://goframe.org/en/docs/web.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Request - Parameters](https://goframe.org/docs/web/request-parameters.md) (updated: 2026-12-18, ~3,325 tokens)
+  - Summary: Learn how ghttp.Request parses complex Query and Form parameters in GoFrame, including repeated query parameter auto-binding to struct slice fields (v2.10.4), array and nested Map…
+  - Sections: Complex Parameters | Parameters with the Same Name | Array Parameters | Map Parameters | Filtered GetQueryMap and Preserving GET Body Values | Header Parameters and Constants
+  - Keywords: GoFrame, GoFrame framework, complex parameters, request input, Query parameters, Form parameters, repeated parameters, slice binding
+- [Request - Parameter Binding](https://goframe.org/docs/web/request-struct-converting.md) (updated: 2026-12-18, ~3,663 tokens)
+  - Summary: This document details how to bind HTTP request parameters to structs and struct slices in GoFrame, covering default and custom parameter mapping rules, the in location tag (header…
+  - Sections: Parameter Binding | Parameter Mapping | Binding JSON Array Request Body (body:"*") | Parse Binding
+  - Keywords: GoFrame, GoFrame framework, parameter binding, request parsing, struct binding, parameter mapping, custom binding, in tag
+- [Request - Validation](https://goframe.org/docs/web/request-validation.md) (updated: 2026-12-18, ~1,555 tokens)
+  - Summary: This document explains how to implement automatic HTTP request parameter validation in GoFrame using the v struct tag and the gvalid module, covering the default Bail fast-fail…
+  - Sections: Example 1: Basic Usage | Example 2: Validation Error Handling
+  - Keywords: GoFrame, GoFrame framework, Request Validation, gvalid, Struct Validation, v tag, p tag, Bail mode
+- [Request - JSON/XML](https://goframe.org/docs/web/request-json-xml-parameter.md) (updated: 2026-12-18, ~3,156 tokens)
+  - Summary: Learn how GoFrame natively parses, binds, and validates client-submitted JSON and XML request bodies, including the v2.10.6 AutoDecodingBodyDisabled strict decoding setting,…
+  - Sections: Example 1, Simple Example | Example 2, Object Conversion and Validation | Controlling Automatic Body Decoding: AutoDecodingBodyDisabled | Invalid JSON/XML Body Error Reporting | Binding JSON Array Request Bodies | Parsing Dynamically with r.GetJson() and 64-Bit Integer Precision ...
+  - Keywords: GoFrame, GoFrame framework, request input, JSON, XML, AutoDecodingBodyDisabled, Content-Type, GetJson
+- [Request - Default Value](https://goframe.org/docs/web/request-default-value.md) (updated: 2026-12-18, ~1,144 tokens)
+  - Summary: Learn how to bind default values to request input struct fields using the d or default struct tag in GoFrame. Includes strict routing examples and a behavior matrix explaining…
+  - Sections: Parameter Object Definition | Parameter Object Usage | Rules and Considerations
+  - Keywords: GoFrame, GoFrame framework, request input, default value binding, struct tag, default tag, d tag, parameter struct
+- [Request - Custom Parameters](https://goframe.org/docs/web/request-custom-parameters.md) (updated: 2026-12-18, ~1,527 tokens)
+  - Summary: Learn how to set and retrieve custom request parameters on ghttp.Request in GoFrame, including exact signatures and return types for SetParam, SetParamMap, and GetParam, as well…
+  - Sections: Introduction | Method List | Usage Examples
+  - Keywords: GoFrame, GoFrame framework, ghttp, Request, custom parameters, request variables, parameter override, variable sharing
+- [Request - Context](https://goframe.org/docs/web/request-context.md) (updated: 2026-12-18, ~1,936 tokens)
+  - Summary: Learn how to use the Context object on ghttp.Request in GoFrame, covering Context, GetCtx, SetCtx, GetCtxVar, SetCtxVar, GetNeverDoneCtx and ghttp.MiddlewareNeverDoneCtx for…
+  - Sections: Introduction | Usage Examples
+  - Keywords: GoFrame, GoFrame framework, request context, Context object, context variable, GetCtx, SetCtx, GetCtxVar
+- [Request - File Uploading](https://goframe.org/docs/web/request-file-uploading.md) (updated: 2026-12-18, ~1,910 tokens)
+  - Summary: This document provides a server-side guide to handling multipart file uploads in GoFrame, covering r.GetUploadFile and r.GetUploadFiles, UploadFile and UploadFiles Save methods…
+  - Sections: Common Types and Methods | Receiving Files with Standard Router (Recommended) | Receiving Files Directly via Request | Server Upload Configuration
+  - Keywords: GoFrame, GoFrame framework, File Uploading, Request Input, UploadFile, UploadFiles, GetUploadFile, GetUploadFiles

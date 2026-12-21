@@ -1,0 +1,60 @@
+# GoFrame — Type Conversion
+
+> The gconv package in the GoFrame framework provides efficient type conversion functionality, supporting conversion from common data types to specified types, and can convert any type to a struct object. gconv extensively uses assertion, effectively enhancing…
+
+## Section Metadata
+
+- Section Path: Documentation / Core Components / Type Conversion
+- Section Page: https://goframe.org/docs/core/gconv
+- Section Overview (Markdown): https://goframe.org/docs/core/gconv.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 11 docs (~26,582 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Core Components](https://goframe.org/en/docs/core.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Type Conversion - Types](https://goframe.org/docs/core/gconv-basic.md) (updated: 2026-12-18, ~2,034 tokens)
+  - Summary: A comprehensive guide to basic scalar and primitive slice type conversion in the GoFrame gconv package. Covers signed/unsigned integers, floats, booleans, strings, Byte/Bytes,…
+  - Sections: Method Overview | Basic Examples | Notes
+  - Keywords: GoFrame, GoFrame framework, type conversion, basic types, gconv, Int conversion, Uint conversion, Float conversion
+- [Type Conversion - Map](https://goframe.org/docs/core/gconv-map.md) (updated: 2026-12-18, ~2,543 tokens)
+  - Summary: A detailed guide to map conversion functions in GoFrame gconv, covering Map, MapStrStr, Maps/SliceMap, MapToMap, and MapToMaps with MapOption configuration. Explains default…
+  - Sections: Method Signatures and MapOption | Basic Example | Property Tags and omitempty | Custom Tags | Recursive Conversion (Deep: true) | Other Map Conversion Functions ...
+  - Keywords: GoFrame, GoFrame Framework, Type Conversion, gconv, Map Conversion, MapOption, MapStrStr, Maps
+- [Type Conversion - Struct](https://goframe.org/docs/core/gconv-struct.md) (updated: 2026-12-18, ~2,632 tokens)
+  - Summary: A detailed guide to struct conversion in GoFrame gconv with Struct and StructTag. Explains v2 conversion rules (including automatic JSON string/[]byte unmarshaling, map/struct…
+  - Sections: Method Signatures | Conversion Rules | Matching Rules Priority (Map to Struct) | Priority Tag Matching with StructTag | Automatic Object Creation | Struct Recursive Conversion ...
+  - Keywords: GoFrame, GoFrame framework, gconv, type conversion, struct conversion, Struct, StructTag, data mapping
+- [Type Conversion - Structs](https://goframe.org/docs/core/gconv-structs.md) (updated: 2026-12-18, ~1,137 tokens)
+  - Summary: A detailed guide to batch struct slice conversion in GoFrame using gconv.Structs, gconv.SliceStruct, and gconv.StructsTag. Covers target pointer requirements, custom…
+  - Sections: Introduction | Method Definitions | Usage Examples
+  - Keywords: GoFrame, GoFrame framework, type conversion, gconv, Struct, Structs, SliceStruct, StructsTag
+- [Type Conversion - Scan](https://goframe.org/docs/core/gconv-scan.md) (updated: 2026-12-18, ~3,175 tokens)
+  - Summary: A comprehensive guide to gconv.Scan and gconv.ScanWithOptions in GoFrame for automatic type conversion across basic types, pointers, structs, struct slices, maps, and map slices.…
+  - Sections: Method Definition | Basic Data Type Conversion | Auto-Recognition Conversion to Struct | Auto-Recognition Conversion to Struct Slice | Auto-Recognition Conversion to Map | Auto-Recognition Conversion to Map Slice ...
+  - Keywords: GoFrame, GoFrame framework, type conversion, gconv, Scan, ScanWithOptions, ScanOption, OmitEmpty
+- [Type Conversion - Interface](https://goframe.org/docs/core/gconv-unmarshal-value.md) (updated: 2026-12-18, ~2,078 tokens)
+  - Summary: A comprehensive guide to custom unmarshalling interfaces in GoFrame gconv. Covers the exported gconv.IUnmarshalValue interface and pointer-receiver requirement, details all four…
+  - Sections: gconv.IUnmarshalValue Interface Definition | Automatically Recognized Unmarshalling and Assignment Interfaces | Usage Examples
+  - Keywords: GoFrame, GoFrame framework, gconv, IUnmarshalValue, UnmarshalValue, UnmarshalText, UnmarshalJSON, Set interface
+- [Type Conversion - ScanList](https://goframe.org/docs/core/gconv-scan-list.md) (updated: 2026-12-18, ~2,295 tokens)
+  - Summary: A comprehensive guide to gconv.ScanList in GoFrame for complex in-memory slice relational binding. Supports binding any struct or map slice into composite struct slices (*[]struct…
+  - Sections: Overview | Signature and Parameters | Usage Examples | Notes and Caveats | Related Documentation
+  - Keywords: GoFrame, GoFrame framework, type conversion, gconv, ScanList, slice binding, struct slice, one-to-one
+- [Type Conversion - Dynamic & Pointer](https://goframe.org/docs/core/gconv-dynamic-and-ptr.md) (updated: 2026-12-18, ~3,070 tokens)
+  - Summary: A systematic guide to four high-frequency conversion capabilities in GoFrame gconv: dynamic conversion by type name or reference value (Convert, ConvertWithRefer), the pointer…
+  - Sections: Dynamic Conversion: Convert and ConvertWithRefer | Pointer Conversion Family: Ptr* | Time and Duration Conversion: Time, Duration, GTime | Zero-Copy High-Performance Conversion: UnsafeStrToBytes and UnsafeBytesToStr | Related Documentation
+  - Keywords: GoFrame, GoFrame framework, type conversion, gconv, Convert, ConvertWithRefer, pointer conversion, PtrString
+- [Type Conversion - Converter](https://goframe.org/docs/core/gconv-converter.md) (updated: 2026-12-18, ~3,258 tokens)
+  - Summary: A comprehensive guide to the gconv.Converter interface and NewConverter constructor introduced in GoFrame v2.9+. Lists all 10 sub-interface method signatures and all 7 option…
+  - Sections: Interface Definitions | Conversion Option Struct Definitions | Creating a Converter Object | Basic Usage | Key Differences from Package-Level gconv Functions | Related Documentation
+  - Keywords: GoFrame, GoFrame framework, Type Conversion, gconv, Converter, NewConverter, Conversion Object, Strict Conversion
+- [Type Conversion - Custom Type Conversion](https://goframe.org/docs/core/gconv-register-converter-func.md) (updated: 2026-12-18, ~4,026 tokens)
+  - Summary: A complete guide to custom type conversion in GoFrame gconv using RegisterTypeConverterFunc for typed pairs and RegisterAnyConverterFunc for flexible multi-source or…
+  - Sections: RegisterTypeConverterFunc | RegisterAnyConverterFunc | Comparison of the Two Registration APIs | Best Practices | Related Documentation
+  - Keywords: GoFrame, GoFrame framework, type conversion, gconv, custom converter, RegisterTypeConverterFunc, RegisterAnyConverterFunc, AnyConvertFunc
+- [Type Conversion - Performance](https://goframe.org/docs/core/gconv-benchmark.md) (updated: 2026-12-18, ~334 tokens)
+  - Summary: Presents benchmark test results for the GoFrame framework's gconv type conversion component. Covers performance across various basic type conversion operations including String,…
+  - Keywords: GoFrame, Type Conversion, Performance Testing, Benchmark, gconv, GoFrame Framework, Basic Type Conversion, Go Language

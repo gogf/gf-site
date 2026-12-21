@@ -1,0 +1,29 @@
+# GoFrame — API Document
+
+> The feature of generating automated API documentation using the GoFrame framework. The GoFrame framework supports generating API documentation in a standardized manner through the OpenAPIv3 protocol, ensuring that the code and documentation are updated…
+
+## Section Metadata
+
+- Section Path: Documentation / WEB Service Development / API Document
+- Section Page: https://goframe.org/docs/web/api-document
+- Section Overview (Markdown): https://goframe.org/docs/web/api-document.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 3 docs (~10,945 tokens, last updated: 2026-12-18)
+- Parent Section Index: [WEB Service Development](https://goframe.org/en/docs/web.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [API Document - OpenAPIv3](https://goframe.org/docs/web/api-document-openapiv3.md) (updated: 2026-12-18, ~5,231 tokens)
+  - Summary: A complete guide to automatic OpenAPIv3 API documentation generation with GoFrame's goai component. Covers g.Meta metadata and protocol tags, response tags, x- extension tags,…
+  - Sections: I. OpenAPIv3 | II. g.Meta Metadata | III. Common Protocol Tags | IV. Request Body, Parameter, and Type Mapping | V. Automatic Validation Rule Conversion | VI. Extending OpenAPIv3 Information and goai.Config ...
+  - Keywords: OpenAPIv3, GoFrame, GoFrame Framework, goai, API Documentation, Standardized Routing, g.Meta, swagger
+- [API Document - Extending Response](https://goframe.org/docs/web/api-document-extendable-response.md) (updated: 2026-12-18, ~3,657 tokens)
+  - Summary: A comprehensive guide to extending OpenAPIv3 response documentation in GoFrame using the goai IEnhanceResponseStatus interface, covering custom HTTP status codes, per-status…
+  - Sections: I. Overview | II. Interface Definition | III. Interface Fields and Behavior | IV. Usage | V. Complete Example | VI. Common Status Code Usage Scenarios ...
+  - Keywords: OpenAPIv3, Swagger, Response, Status Code, API Documentation, GoFrame, GoFrame Framework, goai
+- [API Document - Custom UI](https://goframe.org/docs/web/api-document-swagger-ui.md) (updated: 2026-12-18, ~2,057 tokens)
+  - Summary: A complete guide to customizing the OpenAPI documentation UI in GoFrame, replacing the built-in Redoc v2.5.3 template with SwaggerUI, openapi-ui, or self-hosted internal assets…
+  - Sections: Introduction | Usage Examples | Common UI Templates
+  - Keywords: GoFrame, GoFrame Framework, SwaggerUI, API Documentation, OpenAPI, OpenAPIv3, UI Template, SetSwaggerUITemplate

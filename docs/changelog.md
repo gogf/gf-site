@@ -6,10 +6,15 @@ locale: "en"
 version: "2.10.x(Latest)"
 section: "Documentation"
 category: "Documentation"
-description: "- 12-18 20 complete v2.10.6 bilingual sync for components, examples, courses and i18n"
+description: "- 12-21 11 replace topic bundles with per-section llms.txt indexes and UI"
 ---
 
 # Docs Changelog
+
+- [12-21 11:12](https://github.com/gogf/gf-site/commit/c4c54c12654ec5e21e7678e16bd7b8d75a96187d) - [John] - feat(geo): replace topic bundles with per-section llms.txt indexes and UI
+    - [AI Docs Index & LLMs Support (llms.txt)](https://goframe.org/en/ai/llms-txt)
+    - [AI Vibe Coding](https://goframe.org/en/ai/vibe-coding)
+    - [Preface](https://goframe.org/en/preface)
 
 - [12-18 20:17](https://github.com/gogf/gf-site/commit/016f35e71bb104c677df704a910b233df7ffbf3c) - [John] - docs: complete v2.10.6 bilingual sync for components, examples, courses and i18n
     - [AI Docs Index & LLMs Support (llms.txt)](https://goframe.org/en/ai/llms-txt)
@@ -635,17 +640,6 @@ description: "- 12-18 20 complete v2.10.6 bilingual sync for components, example
     - [Redis - Examples](https://goframe.org/en/docs/components/contrib-nosql-redis-example)
 
 - [01-26 11:52](https://github.com/gogf/gf-site/commit/6dc1640f740ce1fef58448a7400a91cf86dae5ca) - [John Guo] - Revert "docs(container): 添加 NilChecker 与 typed nil 支持文档 (#295)" (#297)
-    - [Model Query - AllAndCount](https://goframe.org/en/docs/core/gdb-chaining-query-all-and-count)
-    - [Model Query - ScanAndCount](https://goframe.org/en/docs/core/gdb-chaining-query-scan-and-count)
-    - [ORM Model - Query Cache](https://goframe.org/en/docs/core/gdb-chaining-query-cache)
-    - [Map](https://goframe.org/en/docs/components/container-gmap)
-    - [Map - Methods](https://goframe.org/en/docs/components/container-gmap-funcs)
-    - [Tree](https://goframe.org/en/docs/components/container-gtree)
-    - [Tree - Methods](https://goframe.org/en/docs/components/container-gtree-funcs)
-    - [Set](https://goframe.org/en/docs/components/container-gset)
-    - [Set - Methods](https://goframe.org/en/docs/components/container-gset-funcs)
-
-- [01-22 17:50](https://github.com/gogf/gf-site/commit/c1cf21b75411a74346c34f352d90f7d7f4817448) - [Lance Add] - docs(container): 添加 NilChecker 与 typed nil 支持文档 (#295)
     - [Model Query - AllAndCount](https://goframe.org/en/docs/core/gdb-chaining-query-all-and-count)
     - [Model Query - ScanAndCount](https://goframe.org/en/docs/core/gdb-chaining-query-scan-and-count)
     - [ORM Model - Query Cache](https://goframe.org/en/docs/core/gdb-chaining-query-cache)

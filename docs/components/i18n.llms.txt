@@ -1,0 +1,19 @@
+# GoFrame — I18N
+
+> The I18N component is an important module in the GoFrame framework, providing internationalization and localization support to help developers implement multilingual websites or applications. With the I18N component, users can experience software…
+
+## Section Metadata
+
+- Section Path: Documentation / Components Category / I18N
+- Section Page: https://goframe.org/docs/components/i18n
+- Docs Version: 2.10.x(Latest)
+- Documents: 1 docs (~22 tokens, last updated: 2024-11-25)
+- Parent Section Index: [Components Category](https://goframe.org/en/docs/components.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [I18N](https://goframe.org/docs/components/i18n-gi18n.md) (updated: 2024-11-25, ~22 tokens)
+  - Summary: When building a website using the GoFrame framework, we provide a powerful internationalization support module, gi18n, designed to simplify the implementation of multilingual web…
+  - Keywords: GoFrame, GoFrame Framework, Internationalization, i18n, gi18n, Multilingual Support, Web Development, Framework

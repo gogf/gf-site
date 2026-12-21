@@ -1,0 +1,49 @@
+# GoFrame — Crypto
+
+> Overview of the built-in crypto components in the GoFrame framework, covering symmetric encryption (gaes for AES, gdes for DES/3DES), asymmetric encryption (grsa for RSA), cryptographic hashing (gsha256 for SHA-256, gsha512 for SHA-512), legacy digests (gsha1…
+
+## Section Metadata
+
+- Section Path: Documentation / Components Category / Crypto
+- Section Page: https://goframe.org/docs/components/crypto
+- Section Overview (Markdown): https://goframe.org/docs/components/crypto.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 8 docs (~15,990 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Components Category](https://goframe.org/en/docs/components.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [MD5](https://goframe.org/docs/components/crypto-gmd5.md) (updated: 2026-12-18, ~1,541 tokens)
+  - Summary: Use the gmd5 component in the GoFrame framework to compute MD5 digests. Built on Go standard library crypto/md5, gmd5 exports 8 functions—Encrypt, MustEncrypt, EncryptBytes,…
+  - Sections: Basic Introduction | Usage | API Documentation | Exported API Summary | Usage Examples | Important Notes ...
+  - Keywords: GoFrame, GoFrame Framework, gmd5, MD5, MD5 Algorithm, Hash Algorithm, Data Digest, Encrypt
+- [AES](https://goframe.org/docs/components/crypto-gaes.md) (updated: 2026-12-18, ~2,208 tokens)
+  - Summary: Use the gaes component in the GoFrame framework for AES symmetric encryption and decryption. Built on Go standard library crypto/aes and crypto/cipher, gaes supports…
+  - Sections: Basic Introduction | Usage | API Documentation | Constants and Exported API Summary | Usage Examples | Important Notes
+  - Keywords: GoFrame, GoFrame Framework, AES Algorithm, Symmetric Encryption, Encryption and Decryption, gaes, EncryptCBC, DecryptCBC
+- [DES](https://goframe.org/docs/components/crypto-gdes.md) (updated: 2026-12-18, ~1,870 tokens)
+  - Summary: Use the gdes component in the GoFrame framework for DES and 3DES (TripleDES) symmetric encryption and decryption. Built on Go standard library crypto/des, gdes supports ECB and…
+  - Sections: Basic Introduction | Usage | API Documentation | Constants and Exported API Summary | Usage Examples | Important Notes
+  - Keywords: GoFrame, GoFrame Framework, DES Algorithm, 3DES, TripleDES, gdes, Symmetric Encryption, EncryptECB
+- [SHA1](https://goframe.org/docs/components/crypto-gsha1.md) (updated: 2026-12-18, ~1,356 tokens)
+  - Summary: Use the gsha1 component in the GoFrame framework to compute SHA-1 digests. Built on Go standard library crypto/sha1, gsha1 exports Encrypt, EncryptFile, and MustEncryptFile for…
+  - Sections: Basic Introduction | Usage | API Documentation | Exported API Summary | Usage Examples | Important Notes ...
+  - Keywords: GoFrame, GoFrame Framework, gsha1, SHA1, SHA-1, Hash Algorithm, Data Digest, File Checksum
+- [CRC32](https://goframe.org/docs/components/crypto-gcrc32.md) (updated: 2026-12-18, ~970 tokens)
+  - Summary: Use the gcrc32 component in the GoFrame framework to compute CRC32 cyclic redundancy checksums using the IEEE polynomial. Built on Go standard library hash/crc32.ChecksumIEEE,…
+  - Sections: Basic Introduction | Usage | API Documentation | Exported API Summary | Usage Examples | Important Notes
+  - Keywords: GoFrame, GoFrame Framework, gcrc32, CRC32, CRC-32, IEEE, ChecksumIEEE, Cyclic Redundancy Check
+- [RSA Algorithm-grsa](https://goframe.org/docs/components/crypto-grsa.md) (updated: 2026-12-18, ~4,056 tokens)
+  - Summary: Use the grsa component in the GoFrame framework for RSA asymmetric encryption, decryption, and key management. Available since GoFrame v2.9.7, grsa supports generating PKCS#1 and…
+  - Sections: Basic Introduction | Usage | API Documentation | Constants and Exported API Summary | Usage Examples | Important Notes
+  - Keywords: GoFrame, GoFrame Framework, RSA Algorithm, Encryption and Decryption, grsa, Public Key Encryption, Private Key Decryption, Asymmetric Encryption
+- [SHA256 Algorithm-gsha256](https://goframe.org/docs/components/crypto-gsha256.md) (updated: 2026-12-18, ~2,231 tokens)
+  - Summary: Use the gsha256 component in the GoFrame framework to compute SHA-256 digests. Available since GoFrame v2.9.7 and built on top of Go standard library crypto/sha256, gsha256…
+  - Sections: Basic Introduction | Usage | API Documentation | Exported API Summary | Usage Examples | Important Notes ...
+  - Keywords: GoFrame, GoFrame Framework, gsha256, SHA256, SHA-256, Hash Algorithm, Data Digest, Cryptographic Hash
+- [SHA512 Algorithm-gsha512](https://goframe.org/docs/components/crypto-gsha512.md) (updated: 2026-12-18, ~1,758 tokens)
+  - Summary: Use the gsha512 component in the GoFrame framework to compute SHA-512 digests. Introduced in GoFrame v2.10.1 and built on top of Go standard library crypto/sha512, gsha512 exposes…
+  - Sections: Basic Introduction | Usage | API Documentation | Exported API Summary | Usage Examples | Important Notes ...
+  - Keywords: GoFrame, GoFrame Framework, gsha512, SHA512, SHA-512, Hash Algorithm, Data Digest, Cryptographic Hash

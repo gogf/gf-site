@@ -1,0 +1,25 @@
+# GoFrame — ORM - Interface
+
+> A guide to ORM interface development in GoFrame gdb. Through its extensible DB and Driver interface design, developers can embed Core or an existing official driver and override low-level methods like DoFilter, DoCommit, DoQuery, and DoExec to build custom…
+
+## Section Metadata
+
+- Section Path: Documentation / Core Components / Database ORM / ORM - Interface
+- Section Page: https://goframe.org/docs/core/gdb-interface
+- Section Overview (Markdown): https://goframe.org/docs/core/gdb-interface.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 2 docs (~4,037 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Database ORM](https://goframe.org/en/docs/core/gdb.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [ORM Interface - Callback](https://goframe.org/docs/core/gdb-interface-callback.md) (updated: 2026-12-18, ~1,640 tokens)
+  - Summary: When developing custom ORM interfaces in GoFrame, you can embed an official driver such as mysql.Driver and override DoCommit, DoFilter, DoQuery, or DoExec for SQL auditing,…
+  - Sections: Introduction | Example Usage | DoCommitInput and SqlType Reference | Notes
+  - Keywords: GoFrame, GoFrame Framework, ORM Interface, gdb Interface, Custom Callback, DoCommit, DoFilter, DoQuery
+- [ORM Interface - Driver](https://goframe.org/docs/core/gdb-interface-driver.md) (updated: 2026-12-18, ~2,397 tokens)
+  - Summary: A complete guide to developing and registering custom ORM database drivers in GoFrame. Covers embedding *gdb.Core to implement gdb.Driver and gdb.DB, automatic TableFields caching…
+  - Sections: Driver Registration | Driver Implementation | Required Core Interface Methods | Optional Dialect Extension Methods
+  - Keywords: GoFrame, GoFrame Framework, Database Driver, Custom Driver, Interface Development, Driver Development, gdb Module, Driver Interface

@@ -1,0 +1,29 @@
+# GoFrame — Generic
+
+> GoFrame's container/gvar package provides the runtime dynamic universal variable gvar.Var and the slice wrapper gvar.Vars, wrapping any with built-in gconv dynamic type conversions and optional concurrency safety, while clarifying its distinction from Go…
+
+## Section Metadata
+
+- Section Path: Documentation / Components Category / Container / Generic
+- Section Page: https://goframe.org/docs/components/container-gvar
+- Section Overview (Markdown): https://goframe.org/docs/components/container-gvar.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 3 docs (~7,839 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Container](https://goframe.org/en/docs/components/container.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Generic - Usage](https://goframe.org/docs/components/container-gvar-example.md) (updated: 2024-11-24, ~329 tokens)
+  - Summary: When using the GoFrame framework, utilize the gvar.Var container for the basic usage of generic types, including basic type conversion and slice conversion. It also demonstrates…
+  - Sections: Basic Usage | JSON Serialization/Deserialization
+  - Keywords: GoFrame, GoFrame Framework, Generic Type, JSON Serialization, JSON Deserialization, Basic Type Conversion, slice Conversion, gvar.Var
+- [Generic - Methods](https://goframe.org/docs/components/container-gvar-funcs.md) (updated: 2026-12-18, ~6,853 tokens)
+  - Summary: Complete API reference for GoFrame v2.10.6's container/gvar package, covering gvar.Var creation, read/write, shallow/deep copy (Copy/Clone/DeepCopy), full scalar and slice…
+  - Sections: Creation, Read/Write, and Copy | Basic Type Conversions | Time Conversions | Serialization and Deserialization | Type Checks | List and Struct Conversions ...
+  - Keywords: GoFrame, GoFrame Framework, gvar, gvar.Var, gvar.Vars, MapOption, Method Reference, Runtime Dynamic Type
+- [Generic - Precautions](https://goframe.org/docs/components/container-gvar-notice.md) (updated: 2026-12-18, ~657 tokens)
+  - Summary: Precautions for using GoFrame's gvar.Var runtime dynamic universal variable. While gvar.Var simplifies dynamic data handling, overusing it in business models obscures concrete…
+  - Sections: Precautions | Recommendations
+  - Keywords: GoFrame, GoFrame framework, gvar, gvar.Var, g.Var, runtime dynamic type, universal variable, generic types
