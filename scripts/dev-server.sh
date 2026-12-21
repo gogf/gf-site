@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start or stop the local Docusaurus dev server (yarn start, zh-Hans).
+# Start, stop, or restart the local Docusaurus dev server (yarn start, zh-Hans).
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -42,6 +42,11 @@ kill_group() {
 		else
 			kill -KILL "$pid" 2>/dev/null || true
 		fi
+		i=0
+		while is_alive "$pid" && [[ $i -lt 10 ]]; do
+			sleep 0.2
+			i=$((i + 1))
+		done
 	fi
 }
 
@@ -57,13 +62,13 @@ dev_pids() {
 		*) continue ;;
 		esac
 		case "$cmd" in
-		*"$root/node_modules/.bin/docusaurus start"* | *"$root/node_modules/.bin/cross-env "*)
+		*"$root/node_modules/.bin/docusaurus start"* | *"$root/node_modules/.bin/cross-env "*"docusaurus start"*)
 			echo "$pid"
 			continue
 			;;
 		esac
 		case "$cmd" in
-		*"/yarn start" | *" yarn start")
+		*"/yarn start" | *" yarn start" | *"/yarn start "* | *" yarn start "* | *"/yarn start-en" | *" yarn start-en" | *"/yarn start-en "* | *" yarn start-en "* | *"/yarn docusaurus start"* | *" yarn docusaurus start"*)
 			cwd="$(lsof -a -p "$pid" -d cwd -Fn 2>/dev/null | sed -n 's/^n//p' | head -1 || true)"
 			if [[ "$cwd" == "$root" ]]; then
 				echo "$pid"
@@ -121,7 +126,8 @@ cmd_start() {
 }
 
 cmd_stop() {
-	local pid stopped=0
+	local quiet="${1:-}"
+	local pid cmd stopped=0
 	if [[ -f "$pid_file" ]]; then
 		pid="$(cat "$pid_file" || true)"
 		if is_alive "$pid"; then
@@ -146,16 +152,37 @@ cmd_stop() {
 		fi
 	done
 
-	if [[ "$stopped" -eq 0 ]]; then
+	# Also stop any dev server for this repo still listening on the target port.
+	while IFS= read -r pid; do
+		[[ -z "$pid" ]] && continue
+		cmd="$(ps -p "$pid" -o command= || true)"
+		case "$cmd" in
+		*"$root/node_modules/.bin/docusaurus start"*)
+			if is_alive "$pid"; then
+				kill_group "$pid"
+				echo "stopped pid $pid"
+				stopped=1
+			fi
+			;;
+		esac
+	done < <(lsof -nP -iTCP:"$port" -sTCP:LISTEN -t 2>/dev/null || true)
+
+	if [[ "$stopped" -eq 0 && "$quiet" != "--quiet" ]]; then
 		echo "dev server is not running"
 	fi
+}
+
+cmd_restart() {
+	cmd_stop --quiet
+	cmd_start
 }
 
 case "${1:-}" in
 start) cmd_start ;;
 stop) cmd_stop ;;
+restart) cmd_restart ;;
 *)
-	echo "usage: $0 start|stop" >&2
+	echo "usage: $0 start|stop|restart" >&2
 	exit 1
 	;;
 esac

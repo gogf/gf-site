@@ -19,7 +19,7 @@ build-lite:
 	fi; \
 	GF_SITE_LITE=1 GF_SITE_LOCALE="$(LOCALE)" GF_SITE_VERSION="$(VERSION)" yarn run build
 
-# Verify AI Agent optimization artifacts in ./build (llms.txt, topic bundles,
+# Verify AI Agent optimization artifacts in ./build (llms.txt, per-column .llms.txt,
 # per-page .md mirrors, search-index.json, feeds, JSON-LD, Mermaid SSR, robots.txt).
 verify-ai:
 	node scripts/verify-ai-assets.js
@@ -32,12 +32,12 @@ examples:
 check:
 	bash .github/workflows/consistency-check.sh
 
-# Local docs server. `make dev` runs `yarn start` (zh-Hans) in the background.
+# Local docs server. `make dev` stops any existing instance and starts `yarn start` (zh-Hans) in the background.
 # Pid and log are written under temp/, which is gitignored. Override via DEV_PORT=3001.
 DEV_PORT ?= 3001
 .PHONY: dev stop
 dev:
-	@DEV_PORT=$(DEV_PORT) bash scripts/dev-server.sh start
+	@DEV_PORT=$(DEV_PORT) bash scripts/dev-server.sh restart
 
 stop:
 	@DEV_PORT=$(DEV_PORT) bash scripts/dev-server.sh stop
