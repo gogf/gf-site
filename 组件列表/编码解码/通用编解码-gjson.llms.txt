@@ -1,0 +1,37 @@
+# GoFrame — 通用编解码-gjson
+
+> gjson 模块实现了强大的数据编码/解析功能，支持数据层级检索、动态创建修改 Json 对象，并支持常见数据格式的解析和转换等特点。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：组件列表 / 通用编解码-gjson
+- 栏目主页：https://goframe.org/组件列表/编码解码/通用编解码-gjson
+- 栏目导读 (Markdown)：https://goframe.org/组件列表/编码解码/通用编解码-gjson.md
+- 文档版本：2.0.x
+- 收录文档：7 篇（总计约 11,891 tokens，最近更新：2024-10-31）
+- 上级栏目索引：[组件列表](https://goframe.org/组件列表.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [通用编解码-FAQ](https://goframe.org/组件列表/编码解码/通用编解码-gjson/通用编解码-FAQ.md)（更新：2024-10-31，约 202 tokens）
+  - 摘要：JSON中的大数字精度丢失问题
+  - 核心章节：JSON中的大数字精度丢失问题
+- [通用编解码-对象创建](https://goframe.org/组件列表/编码解码/通用编解码-gjson/通用编解码-对象创建.md)（更新：2024-10-31，约 618 tokens）
+  - 摘要：gjson 模块除了最基础支持的 JSON 数据格式创建 Json 对象，还支持常用的数据格式内容创建 Json 对象。支持的数据格式为： JSON, XML, INI, YAML, TOML, PROPERTIES。此外，也支持直接通过 struct 对象创建 Json 对象。
+  - 核心章节：使用 New 方法创建 | 使用 Load* 方法创建
+- [通用编解码-层级访问](https://goframe.org/组件列表/编码解码/通用编解码-gjson/通用编解码-层级访问.md)（更新：2024-10-31，约 648 tokens）
+  - 摘要：层级访问
+  - 核心章节：层级访问 | 注意事项
+- [通用编解码-Struct转换](https://goframe.org/组件列表/编码解码/通用编解码-gjson/通用编解码-Struct转换.md)（更新：2024-10-31，约 101 tokens）
+  - 摘要：Struct 转换
+  - 核心章节：Struct 转换
+- [通用编解码-动态创建修改](https://goframe.org/组件列表/编码解码/通用编解码-gjson/通用编解码-动态创建修改.md)（更新：2024-10-31，约 791 tokens）
+  - 摘要：gjson 除了能够灵活解析、检索未知数据结构内容，还能够动态创建和修改数据结构内容。
+  - 核心章节：动态创建 | 动态修改 | 动态创建 | 动态修改
+- [通用编解码-数据格式转换](https://goframe.org/组件列表/编码解码/通用编解码-gjson/通用编解码-数据格式转换.md)（更新：2024-10-31，约 339 tokens）
+  - 摘要：数据格式转换有很多方法，具体请查看接口文档： https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gjson
+- [通用编解码-方法介绍](https://goframe.org/组件列表/编码解码/通用编解码-gjson/通用编解码-方法介绍.md)（更新：2024-10-31，约 9,192 tokens）
+  - 摘要：以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： https://pkg.go.dev/github.com/gogf/gf/v2/encoding/gjson
+  - 核心章节：New | NewWithTag | NewWithOptions | Load | LoadJson | LoadXml 等

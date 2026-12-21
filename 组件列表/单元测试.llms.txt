@@ -1,0 +1,19 @@
+# GoFrame — 单元测试
+
+> - 单元测试-gtest
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：组件列表 / 单元测试
+- 栏目主页：https://goframe.org/组件列表/单元测试
+- 栏目导读 (Markdown)：https://goframe.org/组件列表/单元测试.md
+- 文档版本：2.0.x
+- 收录文档：1 篇（总计约 823 tokens，最近更新：2024-10-31）
+- 上级栏目索引：[组件列表](https://goframe.org/组件列表.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [单元测试-gtest](https://goframe.org/组件列表/单元测试/单元测试-gtest.md)（更新：2024-10-31，约 823 tokens）
+  - 摘要：gtest 模块提供了简便化的、轻量级的、常用的单元测试方法。是基于标准库 testing 的功能扩展封装，主要增加实现了以下特性：

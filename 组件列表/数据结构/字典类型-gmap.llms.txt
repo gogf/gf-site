@@ -1,0 +1,26 @@
+# GoFrame — 字典类型-gmap
+
+> 基本介绍
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：组件列表 / 字典类型-gmap
+- 栏目主页：https://goframe.org/组件列表/数据结构/字典类型-gmap
+- 栏目导读 (Markdown)：https://goframe.org/组件列表/数据结构/字典类型-gmap.md
+- 文档版本：2.0.x
+- 收录文档：3 篇（总计约 7,207 tokens，最近更新：2025-02-27）
+- 上级栏目索引：[组件列表](https://goframe.org/组件列表.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [字典类型-基本使用](https://goframe.org/组件列表/数据结构/字典类型-gmap/字典类型-基本使用.md)（更新：2024-10-31，约 1,432 tokens）
+  - 摘要：并发安全
+  - 核心章节：并发安全 | 使用示例
+- [字典类型-性能测试](https://goframe.org/组件列表/数据结构/字典类型-gmap/字典类型-性能测试.md)（更新：2025-02-27，约 938 tokens）
+  - 摘要：性能测试
+  - 核心章节：性能测试
+- [字典类型-方法介绍](https://goframe.org/组件列表/数据结构/字典类型-gmap/字典类型-方法介绍.md)（更新：2024-10-31，约 4,837 tokens）
+  - 摘要：以下常用方法列表，文档更新可能滞后于代码新特性，更多的方法及示例请参考代码文档： https://pkg.go.dev/github.com/gogf/gf/v2/container/gmap
+  - 核心章节：New | NewFrom | Iterator | Clone | Map | MapCopy 等
