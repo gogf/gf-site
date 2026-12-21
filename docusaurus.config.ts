@@ -18,6 +18,10 @@ import { themes as prismThemes } from 'prism-react-renderer';
 const { skipStaticMarkdownImages } = require('./plugins/static-image-exclude-plugin');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { buildSitemapMetadata } = require('./plugins/article-dates');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const remarkTableAutoNowrap = require('./plugins/remark-table-auto-nowrap');
+
+const sharedRemarkPlugins = [remarkTableAutoNowrap];
 
 function readLiteSidebarIds() {
   if (!LITE_ARCHIVED_VERSION) {
@@ -134,11 +138,16 @@ const config: Config = {
           // 在默认 remark 插件之前运行，跳过 /markdown/ 路径图片的 webpack 处理
           // 避免 static/markdown 的图片被重复打包到 build/assets/images/
           beforeDefaultRemarkPlugins: [skipStaticMarkdownImages],
+          remarkPlugins: sharedRemarkPlugins,
         },
         // Will be passed to @docusaurus/plugin-content-blog (false to disable)
-        blog: {},
+        blog: {
+          remarkPlugins: sharedRemarkPlugins,
+        },
         // Will be passed to @docusaurus/plugin-content-pages (false to disable)
-        pages: {},
+        pages: {
+          remarkPlugins: sharedRemarkPlugins,
+        },
         // Will be passed to @docusaurus/theme-classic.
         theme: {
           customCss: require.resolve('./src/css/custom.css'),

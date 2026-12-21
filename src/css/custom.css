@@ -155,6 +155,12 @@ table td {
   font-size: 96%;
 }
 
+.md-nowrap,
+table th.table-col-nowrap,
+table td.table-col-nowrap {
+  white-space: nowrap;
+}
+
 .markdown li > p {
   margin: 0 0 6px 0;
 }
