@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Category Landing Page Header (for pure DocCardList pages with hide_title)
+   ========================================================================== */
+
+.categoryHeader {
+  margin: 4px 0 22px !important;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.categoryHeaderTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.categoryTitleGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.categoryIconBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(47, 128, 237, 0.16);
+  background: #eff6ff;
+  color: var(--ifm-color-primary, #2f80ed);
+  flex-shrink: 0;
+}
+
+.categoryTitle {
+  margin: 0 !important;
+  font-size: 26px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.categoryStats {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.categoryDescription {
+  margin: 11px 0 0 !important;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: #475569;
+}
+
+/* Dark theme */
+[data-theme='dark'] .categoryHeader {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .categoryIconBox {
+  border-color: rgba(89, 153, 238, 0.28);
+  background: rgba(89, 153, 238, 0.14);
+  color: #7cb2f4;
+}
+
+[data-theme='dark'] .categoryTitle {
+  color: #f1f5f9;
+}
+
+[data-theme='dark'] .categoryStats {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #94a3b8;
+}
+
+[data-theme='dark'] .categoryDescription {
+  color: #94a3b8;
+}
+
+@media (max-width: 640px) {
+  .categoryHeader {
+    margin-bottom: 18px !important;
+    padding-bottom: 14px;
+  }
+
+  .categoryIconBox {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+
+  .categoryTitle {
+    font-size: 22px !important;
+  }
+
+  .categoryDescription {
+    font-size: 13.5px;
+  }
+}

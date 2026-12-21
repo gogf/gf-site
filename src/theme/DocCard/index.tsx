@@ -15,12 +15,9 @@ import {
   useDocById,
   useDocsVersion,
 } from '@docusaurus/plugin-content-docs/client';
-import {usePluralForm} from '@docusaurus/theme-common';
 import isInternalUrl from '@docusaurus/isInternalUrl';
-import {translate} from '@docusaurus/Translate';
-import Heading from '@theme/Heading';
-import type {Props} from '@theme/DocCard';
 import type {
+  PropSidebarItem,
   PropSidebarItemCategory,
   PropSidebarItemLink,
 } from '@docusaurus/plugin-content-docs';
@@ -32,83 +29,140 @@ import {
   writeClipboardText,
   type ColumnGeoItem,
 } from '@site/src/components/ColumnGeoButton/useColumnGeo';
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  ExternalLinkIcon,
+  FileTextIcon,
+  FolderOpenIcon,
+  LayersIcon,
+  SparklesIcon,
+  getSectionIcon,
+  sectionIconForPath,
+} from '@site/src/sectionIcons';
 
 import styles from './styles.module.css';
 
-function SparklesIcon({className}: {className?: string}): JSX.Element {
+export type DocCardVariant = 'card' | 'list';
+
+export interface DocCardProps {
+  item: PropSidebarItem;
+  variant?: DocCardVariant;
+  index?: number;
+}
+
+interface ParsedTitle {
+  badge?: string;
+  text: string;
+}
+
+function parseTitleParts(rawLabel: string): ParsedTitle {
+  const trimmed = rawLabel.trim();
+
+  // Matches "48 | Title..."
+  const pipeMatch = /^(\d{1,3})\s*\|\s*(.+)$/.exec(trimmed);
+  if (pipeMatch) {
+    return {badge: pipeMatch[1], text: pipeMatch[2].trim()};
+  }
+
+  // Matches "1.1.Title..." or "1.1 Title..."
+  const sectionMatch = /^(\d{1,2}\.\d{1,2})(?:\.\s*|\s+)(.+)$/.exec(trimmed);
+  if (sectionMatch) {
+    return {badge: sectionMatch[1], text: sectionMatch[2].trim()};
+  }
+
+  // Matches "一、Title..."
+  const cnMatch = /^([一二三四五六七八九十]+)、\s*(.+)$/.exec(trimmed);
+  if (cnMatch) {
+    return {badge: cnMatch[1], text: cnMatch[2].trim()};
+  }
+
+  return {text: trimmed};
+}
+
+function splitTitleColon(text: string): {lead: string; rest: string} | null {
+  const cnIdx = text.indexOf('：');
+  if (cnIdx >= 2 && cnIdx < text.length - 2) {
+    return {
+      lead: text.slice(0, cnIdx),
+      rest: text.slice(cnIdx),
+    };
+  }
+
+  const enIdx = text.indexOf(': ');
+  if (enIdx >= 2 && enIdx < text.length - 3) {
+    return {
+      lead: text.slice(0, enIdx),
+      rest: text.slice(enIdx),
+    };
+  }
+
+  return null;
+}
+
+function renderFormattedTitle(text: string): ReactNode {
+  const split = splitTitleColon(text);
+  if (!split) {
+    return <span className={styles.titleLead}>{text}</span>;
+  }
   return (
-    <svg
-      className={className}
-      width="11"
-      height="11"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true">
-      <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
-      <path d="M20 3v4" />
-      <path d="M22 5h-4" />
-      <path d="M4 17v2" />
-      <path d="M5 18H3" />
-    </svg>
+    <>
+      <span className={styles.titleLead}>{split.lead}</span>
+      <span className={styles.titleRest}>{split.rest}</span>
+    </>
   );
 }
 
-function CheckIcon({className}: {className?: string}): JSX.Element {
-  return (
-    <svg
-      className={className}
-      width="11"
-      height="11"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true">
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
-  );
+function countCategoryStats(items: PropSidebarItem[]): {
+  leafCount: number;
+  directSubCats: number;
+} {
+  let leafCount = 0;
+  let directSubCats = 0;
+
+  for (const child of items) {
+    if (child.type === 'category') {
+      directSubCats += 1;
+      leafCount += countCategoryStats(child.items).leafCount;
+    } else if (child.type === 'link') {
+      leafCount += 1;
+    }
+  }
+
+  return {leafCount, directSubCats};
 }
 
-function ExternalLinkIcon(): JSX.Element {
-  return (
-    <svg
-      width="11"
-      height="11"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true">
-      <path d="M15 3h6v6" />
-      <path d="M10 14 21 3" />
-      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-    </svg>
-  );
-}
+function buildCategoryPreview(
+  items: PropSidebarItem[],
+  isEn: boolean,
+): string | undefined {
+  let sourceItems = items;
+  if (sourceItems.length === 1 && sourceItems[0]?.type === 'category') {
+    sourceItems = sourceItems[0].items;
+  }
 
-function useCategoryItemsPlural() {
-  const {selectMessage} = usePluralForm();
-  return (count: number) =>
-    selectMessage(
-      count,
-      translate(
-        {
-          message: '1 item|{count} items',
-          id: 'theme.docs.DocCard.categoryDescription.plurals',
-          description:
-            'The default description for a category card in the generated index about how many items this category includes',
-        },
-        {count},
-      ),
-    );
+  const labels: string[] = [];
+  for (const child of sourceItems) {
+    if (child.type === 'link' || child.type === 'category') {
+      const cleaned = parseTitleParts(child.label).text;
+      if (cleaned) {
+        labels.push(cleaned);
+      }
+    }
+    if (labels.length >= 3) {
+      break;
+    }
+  }
+
+  if (labels.length === 0) {
+    return undefined;
+  }
+
+  const hasMore = sourceItems.length > labels.length;
+  if (isEn) {
+    return `Includes: ${labels.join(' · ')}${hasMore ? ' …' : ''}`;
+  }
+  return `收录：${labels.join(' · ')}${hasMore ? ' 等' : ''}`;
 }
 
 function GeoPill({
@@ -148,9 +202,9 @@ function GeoPill({
             : `复制 ${matchedGeo.shortLabel} 栏目 AI 索引链接`
         }>
         {copied ? (
-          <CheckIcon className={styles.geoIcon} />
+          <CheckIcon size={11} strokeWidth={2.4} className={styles.geoIcon} />
         ) : (
-          <SparklesIcon className={styles.geoIcon} />
+          <SparklesIcon size={11} strokeWidth={2} className={styles.geoIcon} />
         )}
         <span>{copied ? (isEn ? 'Copied' : '已复制') : 'llms.txt'}</span>
       </button>
@@ -167,91 +221,327 @@ function GeoPill({
             ? `Open ${matchedGeo.shortLabel} section AI index`
             : `打开 ${matchedGeo.shortLabel} 栏目 AI 索引`
         }>
-        <ExternalLinkIcon />
+        <ExternalLinkIcon size={11} strokeWidth={2} />
       </a>
     </div>
   );
 }
 
-function CardLayout({
-  href,
-  icon,
-  title,
-  description,
+interface CardRenderModel {
+  href: string;
+  rawTitle: string;
+  parsedTitle: ParsedTitle;
+  description?: string;
+  isPreviewDescription?: boolean;
+  metaText?: string;
+  isCategory: boolean;
+  isExternal: boolean;
+  hasSubCategories: boolean;
+}
+
+function useCategoryModel(
+  item: PropSidebarItemCategory,
+  matchedGeo: ColumnGeoItem | null,
+  isEn: boolean,
+): CardRenderModel | null {
+  const href = findFirstSidebarItemLink(item);
+
+  return useMemo(() => {
+    if (!href) {
+      return null;
+    }
+
+    const {leafCount, directSubCats} = countCategoryStats(item.items);
+    const articleCount =
+      matchedGeo && matchedGeo.docCount > 0 ? matchedGeo.docCount : leafCount;
+
+    let metaText: string | undefined;
+    if (directSubCats >= 2 && articleCount > 0) {
+      metaText = isEn
+        ? `${directSubCats} sections · ${articleCount} docs`
+        : `${directSubCats} 个子专题 · ${articleCount} 篇`;
+    } else if (articleCount > 0) {
+      metaText = isEn
+        ? `${articleCount} ${articleCount === 1 ? 'doc' : 'docs'}`
+        : `${articleCount} 篇文档`;
+    } else if (item.items.length > 0) {
+      metaText = isEn
+        ? `${item.items.length} ${item.items.length === 1 ? 'item' : 'items'}`
+        : `${item.items.length} 项内容`;
+    }
+
+    const explicitDescription =
+      item.description?.trim() || matchedGeo?.description?.trim() || '';
+    const previewDescription = explicitDescription
+      ? undefined
+      : buildCategoryPreview(item.items, isEn);
+
+    return {
+      href,
+      rawTitle: item.label,
+      parsedTitle: parseTitleParts(item.label),
+      description: explicitDescription || previewDescription,
+      isPreviewDescription: !explicitDescription && Boolean(previewDescription),
+      metaText,
+      isCategory: true,
+      isExternal: !isInternalUrl(href),
+      hasSubCategories: directSubCats > 0,
+    };
+  }, [href, isEn, item, matchedGeo]);
+}
+
+function useLinkModel(
+  item: PropSidebarItemLink,
+  isEn: boolean,
+): CardRenderModel {
+  const doc = useDocById(item.docId ?? undefined);
+
+  return useMemo(() => {
+    const isInternal = isInternalUrl(item.href);
+    const description =
+      (item.description ?? doc?.description)?.trim() || undefined;
+
+    return {
+      href: item.href,
+      rawTitle: item.label,
+      parsedTitle: parseTitleParts(item.label),
+      description,
+      metaText: isEn
+        ? isInternal
+          ? 'Read doc'
+          : 'External link'
+        : isInternal
+          ? '阅读全文'
+          : '外部链接',
+      isCategory: false,
+      isExternal: !isInternal,
+      hasSubCategories: false,
+    };
+  }, [doc?.description, isEn, item]);
+}
+
+function CardLeadingVisual({
+  model,
+  variant,
+  index,
+}: {
+  model: CardRenderModel;
+  variant: DocCardVariant;
+  index?: number;
+}): JSX.Element {
+  const {badge} = model.parsedTitle;
+
+  if (variant === 'list') {
+    if (badge) {
+      return (
+        <span className={clsx(styles.listIndex, styles.listIndexExplicit)}>
+          {badge}
+        </span>
+      );
+    }
+    if (model.isExternal) {
+      return (
+        <span className={styles.listIconBox} aria-hidden="true">
+          <ExternalLinkIcon size={14} strokeWidth={1.9} />
+        </span>
+      );
+    }
+    if (typeof index === 'number') {
+      return (
+        <span className={styles.listIndex}>
+          {String(index + 1).padStart(2, '0')}
+        </span>
+      );
+    }
+    const ListFallbackIcon = model.isCategory ? FolderOpenIcon : FileTextIcon;
+    return (
+      <span className={styles.listIconBox} aria-hidden="true">
+        <ListFallbackIcon size={14} strokeWidth={1.9} />
+      </span>
+    );
+  }
+
+  if (badge) {
+    return <span className={styles.cardIndexBadge}>{badge}</span>;
+  }
+
+  const sectionIconName = sectionIconForPath(model.href);
+  const IconComponent = sectionIconName
+    ? getSectionIcon(sectionIconName)
+    : model.isCategory
+      ? model.hasSubCategories
+        ? LayersIcon
+        : FolderOpenIcon
+      : model.isExternal
+        ? ExternalLinkIcon
+        : FileTextIcon;
+
+  return (
+    <span
+      className={clsx(
+        styles.cardIconBox,
+        !model.isCategory && styles.cardIconBoxDoc,
+      )}
+      aria-hidden="true">
+      <IconComponent size={17} strokeWidth={1.85} />
+    </span>
+  );
+}
+
+function CardVisual({
+  model,
+  variant,
+  index,
   matchedGeo,
   copied,
   isEn,
   onCopyGeo,
 }: {
-  href: string;
-  icon: ReactNode;
-  title: string;
-  description?: string;
+  model: CardRenderModel;
+  variant: DocCardVariant;
+  index?: number;
   matchedGeo: ColumnGeoItem | null;
   copied: boolean;
   isEn: boolean;
   onCopyGeo: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }): JSX.Element {
-  return (
-    <div className={clsx('card padding--lg', styles.cardContainer)}>
-      <div className={styles.cardHeader}>
-        <Heading
-          as="h2"
-          className={clsx('text--truncate', styles.cardTitle)}
-          title={title}>
-          <Link href={href} className={styles.cardLink}>
-            {icon} {title}
+  const externalBadge = model.isExternal ? (
+    <ExternalLinkIcon
+      size={13}
+      strokeWidth={1.9}
+      className={styles.externalTitleIcon}
+    />
+  ) : null;
+
+  if (variant === 'list') {
+    return (
+      <div className={styles.listRow}>
+        <CardLeadingVisual model={model} variant="list" index={index} />
+
+        <div className={styles.listBody}>
+          <Link
+            href={model.href}
+            className={styles.listLink}
+            title={model.rawTitle}>
+            <span className={styles.listTitle}>
+              {renderFormattedTitle(model.parsedTitle.text)}
+              {externalBadge}
+            </span>
           </Link>
-        </Heading>
-        {matchedGeo && (
-          <GeoPill
-            matchedGeo={matchedGeo}
-            copied={copied}
-            isEn={isEn}
-            onCopy={onCopyGeo}
+
+          {model.description && (
+            <p
+              className={clsx(
+                styles.listDescription,
+                model.isPreviewDescription && styles.descriptionPreview,
+              )}>
+              {model.description}
+            </p>
+          )}
+        </div>
+
+        <div className={styles.listAside}>
+          {model.isCategory && model.metaText && (
+            <span className={styles.listMetaChip}>{model.metaText}</span>
+          )}
+          {matchedGeo && (
+            <GeoPill
+              matchedGeo={matchedGeo}
+              copied={copied}
+              isEn={isEn}
+              onCopy={onCopyGeo}
+            />
+          )}
+          <ArrowRightIcon
+            size={16}
+            strokeWidth={1.9}
+            className={styles.arrowIcon}
           />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={clsx(
+        styles.card,
+        model.isCategory ? styles.cardCategory : styles.cardDoc,
+      )}>
+      <div className={styles.cardBody}>
+        <div className={styles.cardHeader}>
+          <CardLeadingVisual model={model} variant="card" index={index} />
+          <Link
+            href={model.href}
+            className={styles.cardLink}
+            title={model.rawTitle}>
+            <span className={styles.cardTitle}>
+              {renderFormattedTitle(model.parsedTitle.text)}
+              {externalBadge}
+            </span>
+          </Link>
+        </div>
+
+        {model.description && (
+          <p
+            className={clsx(
+              styles.cardDescription,
+              model.isPreviewDescription && styles.descriptionPreview,
+            )}>
+            {model.description}
+          </p>
         )}
       </div>
-      {description && (
-        <p
-          className={clsx('text--truncate', styles.cardDescription)}
-          title={description}>
-          {description}
-        </p>
-      )}
+
+      <div className={styles.cardFooter}>
+        <span className={styles.cardMeta}>{model.metaText}</span>
+
+        <div className={styles.cardFooterActions}>
+          {matchedGeo && (
+            <GeoPill
+              matchedGeo={matchedGeo}
+              copied={copied}
+              isEn={isEn}
+              onCopy={onCopyGeo}
+            />
+          )}
+          <ArrowRightIcon
+            size={15}
+            strokeWidth={2}
+            className={styles.arrowIcon}
+          />
+        </div>
+      </div>
     </div>
   );
 }
 
-function CardCategory({
+function CategoryDocCard({
   item,
+  variant,
+  index,
   matchedGeo,
   copied,
   isEn,
   onCopyGeo,
 }: {
   item: PropSidebarItemCategory;
+  variant: DocCardVariant;
+  index?: number;
   matchedGeo: ColumnGeoItem | null;
   copied: boolean;
   isEn: boolean;
   onCopyGeo: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }): JSX.Element | null {
-  const href = findFirstSidebarItemLink(item);
-  const categoryItemsPlural = useCategoryItemsPlural();
-  if (!href) {
+  const model = useCategoryModel(item, matchedGeo, isEn);
+  if (!model) {
     return null;
   }
-
   return (
-    <CardLayout
-      href={href}
-      icon="🗃️"
-      title={item.label}
-      description={
-        item.description ??
-        matchedGeo?.description?.trim() ??
-        categoryItemsPlural(item.items.length)
-      }
+    <CardVisual
+      model={model}
+      variant={variant}
+      index={index}
       matchedGeo={matchedGeo}
       copied={copied}
       isEn={isEn}
@@ -260,27 +550,29 @@ function CardCategory({
   );
 }
 
-function CardLink({
+function LinkDocCard({
   item,
+  variant,
+  index,
   matchedGeo,
   copied,
   isEn,
   onCopyGeo,
 }: {
   item: PropSidebarItemLink;
+  variant: DocCardVariant;
+  index?: number;
   matchedGeo: ColumnGeoItem | null;
   copied: boolean;
   isEn: boolean;
   onCopyGeo: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }): JSX.Element {
-  const icon = isInternalUrl(item.href) ? '📄️' : '🔗';
-  const doc = useDocById(item.docId ?? undefined);
+  const model = useLinkModel(item, isEn);
   return (
-    <CardLayout
-      href={item.href}
-      icon={icon}
-      title={item.label}
-      description={item.description ?? doc?.description}
+    <CardVisual
+      model={model}
+      variant={variant}
+      index={index}
       matchedGeo={matchedGeo}
       copied={copied}
       isEn={isEn}
@@ -289,7 +581,11 @@ function CardLink({
   );
 }
 
-export default function DocCard({item}: Props): JSX.Element | null {
+export default function DocCard({
+  item,
+  variant = 'card',
+  index,
+}: DocCardProps): JSX.Element | null {
   const {i18n} = useDocusaurusContext();
   const isEn = i18n.currentLocale === 'en';
   const {pathname} = useLocation();
@@ -345,28 +641,33 @@ export default function DocCard({item}: Props): JSX.Element | null {
     [matchedGeo],
   );
 
-  switch (item.type) {
-    case 'link':
-      return (
-        <CardLink
-          item={item}
-          matchedGeo={matchedGeo}
-          copied={copied}
-          isEn={isEn}
-          onCopyGeo={handleCopyGeo}
-        />
-      );
-    case 'category':
-      return (
-        <CardCategory
-          item={item}
-          matchedGeo={matchedGeo}
-          copied={copied}
-          isEn={isEn}
-          onCopyGeo={handleCopyGeo}
-        />
-      );
-    default:
-      throw new Error(`unknown item type ${JSON.stringify(item)}`);
+  if (item.type === 'category') {
+    return (
+      <CategoryDocCard
+        item={item}
+        variant={variant}
+        index={index}
+        matchedGeo={matchedGeo}
+        copied={copied}
+        isEn={isEn}
+        onCopyGeo={handleCopyGeo}
+      />
+    );
   }
+
+  if (item.type === 'link') {
+    return (
+      <LinkDocCard
+        item={item}
+        variant={variant}
+        index={index}
+        matchedGeo={matchedGeo}
+        copied={copied}
+        isEn={isEn}
+        onCopyGeo={handleCopyGeo}
+      />
+    );
+  }
+
+  return null;
 }

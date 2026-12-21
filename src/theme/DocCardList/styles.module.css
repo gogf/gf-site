@@ -1,0 +1,113 @@
+/* ==========================================================================
+   DocCardList Layout Styles (CSS Modules)
+   Replaces Infima .row/.col negative margins with clean CSS Grid & List Panel.
+   ========================================================================== */
+
+.wrapper {
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.mixedWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.groupHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.groupTitle {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  color: #475569;
+}
+
+.groupCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.gridSingle {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gridItem {
+  min-width: 0;
+  height: 100%;
+}
+
+.listPanel {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.03),
+    0 4px 14px rgba(15, 23, 42, 0.025);
+}
+
+/* Dark theme */
+[data-theme='dark'] .groupTitle {
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .groupCount {
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+}
+
+[data-theme='dark'] .listPanel {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: #1e222a;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.25),
+    0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .listPanel {
+    border-radius: 12px;
+  }
+}
+
+@media print {
+  .listPanel {
+    box-shadow: none;
+  }
+}
