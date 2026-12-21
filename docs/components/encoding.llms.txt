@@ -8,7 +8,7 @@
 - 栏目主页：https://goframe.org/docs/components/encoding
 - 栏目导读 (Markdown)：https://goframe.org/docs/components/encoding.md
 - 文档版本：2.10.x(Latest)
-- 收录文档：20 篇（总计约 36,275 tokens，最近更新：2026-12-18）
+- 收录文档：20 篇（总计约 36,334 tokens，最近更新：2026-12-21）
 - 上级栏目索引：[组件列表](https://goframe.org/docs/components.llms.txt)
 - 全站总索引：https://goframe.org/llms.txt
 - 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
@@ -33,7 +33,7 @@
   - 摘要：经典哈希函数在Go语言中的实现，并提供了用于uint32及uint64类型的哈希函数的使用方式。通过GoFrame框架，用户可以更高效地实现哈希功能，文档中包括了详细的接口文档和基准测试结果，帮助用户优化和理解编码性能。同时，通过简单的重复性测试，展示了不同哈希函数的特性和表现。
   - 核心章节：基本介绍 | 基准测试 | 重复测试
   - 关键词：GoFrame, GoFrame框架, 哈希函数, Go语言, ghash, 编码, 基准测试, 重复测试
-- [HTML编解码-ghtml](https://goframe.org/docs/components/encoding-ghtml.md)（更新：2026-12-18，约 1,508 tokens）
+- [HTML编解码-ghtml](https://goframe.org/docs/components/encoding-ghtml.md)（更新：2026-12-21，约 1,567 tokens）
   - 摘要：详细介绍 GoFrame 框架 encoding/ghtml 组件的 HTML 内容处理与转义功能，涵盖 StripTags 标签剥离、Entities 与 EntitiesDecode 实体编解码、SpecialChars 与 SpecialCharsDecode 特殊字符编解码，以及对 Map 或 Struct 字符串字段执行批量就地转义的…
   - 核心章节：基本介绍 | 接口列表 | 方法差异与使用注意 | 使用示例 | 相关组件
   - 关键词：GoFrame, GoFrame框架, ghtml, HTML编解码, HTML转义, StripTags, Entities, EntitiesDecode

@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "WEB 服务开发"
 category: "WEB 服务开发 / HTTPClient"
 published: "2024-10-21"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "详细介绍GoFrame框架内置的高性能HTTP客户端gclient组件，涵盖g.Client、gclient.New、NewWithTimeout与NewWithHttpClient构造方法、默认30秒超时与Transport连接池配置、常用Set*配置与链式调用方法、结构化请求DoRequestObj、Response返回对象操作与资源关闭规范，以及v2.9服务发现默认关闭等重要行为说明。"
 keywords: ["GoFrame", "GoFrame框架", "HTTP客户端", "gclient", "HTTP请求", "链式操作", "HTTP方法", "自定义请求", "连接池", "返回对象", "NewWithTimeout", "NewWithHttpClient", "DoRequestObj", "SetTransportTimeout", "SetDiscovery", "SetBodyContent"]
 ---
@@ -169,7 +169,7 @@ func (r *Response) Close() error
 **服务发现默认行为变更（`v2.9.0` 起）**：自 `GoFrame v2.9.0`（`#4174`）起，`gclient` 在初始化时默认将 `discovery` 设为 `nil`。即使应用中已通过 `gsvc.SetRegistry(...)` 注册了全局服务发现，通过 `g.Client()`、`gclient.New()`、`gclient.NewWithTimeout()` 或 `gclient.NewWithHttpClient()` 创建的客户端也**不再默认启用服务发现**。如需通过服务名发起调用，必须显式调用 `client.SetDiscovery(gsvc.GetRegistry())` 或链式调用 `client.Discovery(gsvc.GetRegistry())`，详见 [HTTPClient-服务发现与负载均衡](https://goframe.org/docs/web/http-client-discovery)。
 :::
 
-1. **默认 `Transport` 与连接池配置**：`gclient.New()` 与 `gclient.NewWithTimeout()` 会从标准库 `http.DefaultTransport` 克隆基础配置（继承 `Proxy`、`IdleConnTimeout`、`TLSHandshakeTimeout`、`ExpectContinueTimeout`、`ForceAttemptHTTP2` 等标准默认值），并默认设置 `TLSClientConfig: &tls.Config{InsecureSkipVerify: true}`（默认跳过服务端 HTTPS 证书校验）、`DisableKeepAlives: true`（默认关闭 `KeepAlive` 长连接复用）、`MaxIdleConnsPerHost: 50` 及 `MaxConnsPerHost: 100`。若需要启用长连接池复用或开启严格的 HTTPS 证书校验，请务必将 `DisableKeepAlives` 设为 `false` 或通过 `SetTLSConfig` / `SetTransport` 自定义配置，详见 [HTTPClient-自定义Transport](https://goframe.org/docs/web/http-client-transport)。
+1. **默认 `Transport` 与连接池配置**：`gclient.New()` 与 `gclient.NewWithTimeout()` 会从标准库 `http.DefaultTransport` 克隆基础配置（继承 `Proxy`、`IdleConnTimeout`、`TLSHandshakeTimeout`、`ExpectContinueTimeout`、`ForceAttemptHTTP2` 等标准默认值），并默认设置 `TLSClientConfig: &tls.Config{InsecureSkipVerify: true}`（默认跳过服务端 `HTTPS` 证书校验以兼容自签名证书，生产环境建议通过 `SetTLSConfig` 显式开启校验）、`DisableKeepAlives: true`（默认关闭 `KeepAlive` 长连接复用）、`MaxIdleConnsPerHost: 50` 及 `MaxConnsPerHost: 100`。若需要启用长连接池复用或开启严格的 `HTTPS` 证书校验，请务必将 `DisableKeepAlives` 设为 `false` 或通过 `SetTLSConfig` / `SetTransport` 自定义配置，详见 [HTTPClient-自定义Transport](https://goframe.org/docs/web/http-client-transport)。
 2. **默认超时与细粒度超时控制**：`g.Client()` 与 `gclient.New()` 默认整体超时为 **30 秒**；`v2.10.3` 起新增 `NewWithTimeout` 以及 `SetTransportTimeout`、`SetResponseHeaderTimeout`、`SetTLSHandshakeTimeout`、`SetExpectContinueTimeout` 等阶段级超时配置方法，详见 [HTTPClient-超时与重试](https://goframe.org/docs/web/http-client-timeout-retry)。
 3. **内置可观测性中间件**：通过 `NewWithHttpClient`（包含 `g.Client()`、`gclient.New()`、`gclient.NewWithTimeout()`）创建的客户端默认注册了内置可观测性中间件 `internalMiddlewareObservability`，在全局开启链路追踪或指标监控后会自动采集 Trace 与 Metric 数据，详见 [HTTPClient-监控指标](https://goframe.org/docs/web/http-client-metrics)。
 4. **高级能力**：**连接池参数设定**、**双向 TLS（mTLS）与证书校验**、**Unix Socket 通信**、**连接代理设置**及**强类型客户端 SDK** 等高级功能，可分别参考 [HTTPClient-自定义Transport](https://goframe.org/docs/web/http-client-transport)、[HTTPClient-代理Proxy设置](https://goframe.org/docs/web/http-client-proxy) 与 [HTTPClient-客户端SDK](https://goframe.org/docs/web/http-client-sdk)。

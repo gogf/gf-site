@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "组件列表"
 category: "组件列表 / 系统相关 / 时间管理-gtime"
 published: "2024-10-21"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "全面介绍 GoFrame 框架中 os/gtime 时间管理组件的核心公开方法与实用示例，系统涵盖时间对象构造系列、自定义与标准库时间格式化及原地转换、多精度时间戳获取与跨时区转换、时间加减与四舍五入截断运算、时间差值与深拷贝克隆、周期起止时间与纳秒精度控制、时间大小比较、闰年与 ISO 周数等日历统计，以及结构体 JSON 序列化和数据库读写接口实现。"
 keywords: ["GoFrame", "GoFrame框架", "gtime", "时间管理", "方法介绍", "NewFromStr", "FormatNew", "LayoutNew", "EndOfDay", "StartOfDay", "AddStr", "Round", "Truncate", "Sub", "Clone", "MarshalJSON", "UnmarshalJSON", "WeeksOfYear", "Scan", "Value"]
 ---
@@ -920,7 +920,7 @@ func ExampleTime_MarshalJSON() {
 
 ## `UnmarshalJSON`
 
-- 说明：`UnmarshalJSON` 实现 `json.Unmarshaler` 接口，用于 `json.Unmarshal` 反序列化（空字节切片会重置为零值时间，否则调用 `StrToTime` 解析）。
+- 说明：`UnmarshalJSON` 实现 `json.Unmarshaler` 接口，用于 `json.Unmarshal` 反序列化：空字节切片会重置为零值时间；自 `v2.10.7` 起，遇到 `JSON` 字面量 `null` 时与标准库 `time.Time` 保持一致，作为无操作（no-op）直接返回 `nil`；其余输入调用 `StrToTime` 解析。
 - 格式：
 
 ```go

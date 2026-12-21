@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "组件列表"
 category: "组件列表 / 数据结构 / 集合类型-gset"
 published: "2024-10-21"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "全面介绍GoFrame框架container/gset模块的常用方法，涵盖v2.10+泛型集合TSet[T comparable]的全部构造函数、NilChecker与SetNilChecker自定义空值检查器、DeepCopy深拷贝，以及集合增删、条件写入AddIfNotExist*、交差并补集运算、包含判断、遍历修改与JSON/UnmarshalValue序列化示例。"
 keywords: ["GoFrame", "GoFrame框架", "集合类型", "gset", "TSet", "Set", "IntSet", "StrSet", "NilChecker", "NewTSet", "NewTSetFrom", "NewTSetWithChecker", "NewTSetWithCheckerFrom", "SetNilChecker", "DeepCopy", "AddIfNotExist", "IsSubsetOf", "UnmarshalValue", "并发安全"]
 ---
@@ -15,7 +15,7 @@ keywords: ["GoFrame", "GoFrame框架", "集合类型", "gset", "TSet", "Set", "I
 # 集合类型-方法介绍
 
 :::tip
-以下常用方法列表基于 `GoFrame v2.10.6` 源码整理，更多细节及最新更新请参考代码文档：[https://pkg.go.dev/github.com/gogf/gf/v2/container/gset](https://pkg.go.dev/github.com/gogf/gf/v2/container/gset)。新项目推荐优先使用 `v2.10+` 提供的类型安全泛型集合 `TSet[T comparable]`。
+以下常用方法列表基于 `GoFrame v2.10.7` 源码整理，更多细节及最新更新请参考代码文档：[https://pkg.go.dev/github.com/gogf/gf/v2/container/gset](https://pkg.go.dev/github.com/gogf/gf/v2/container/gset)。新项目推荐优先使用 `v2.10+` 提供的类型安全泛型集合 `TSet[T comparable]`。
 :::
 
 ## 泛型集合类型与构造函数（`v2.10+`）
@@ -252,7 +252,7 @@ func ExampleStrSet_Clear() {
 
 ## `Intersect`
 
-- 说明：`Intersect` 执行集合 `set` 与 `others` 的交集，并返回一个新的集合 `newSet`，在 `newSet` 中的元素项同时存在于集合 `set` 与 `others` 中。
+- 说明：`Intersect` 执行集合 `set` 与一个或多个 `others` 的交集，并返回一个新的集合 `newSet`，`newSet` 中的元素项同时存在于 `set` 以及所有传入的非空 `others` 集合中（`v2.10.7` 已修复传入多个集合参数时的多集合交集计算）。
 - 格式：
 
 ```go
@@ -276,7 +276,7 @@ func ExampleStrSet_Intersect() {
 
 ## `Diff`
 
-- 说明：`Diff` 执行集合 `set` 与 `others` 的差集操作，并返回一个新的集合 `newSet`。在 `newSet` 中的元素项存在于 `set` 但不存在于集合 `others`。注意，参数 `others` 可以指定多个集合参数。
+- 说明：`Diff` 执行集合 `set` 与 `others` 的差集操作，并返回一个新的集合 `newSet`。`newSet` 中的元素项存在于 `set` 且不存在于任何传入的 `others` 集合中。参数 `others` 可指定多个集合（`v2.10.7` 已修复传入多个集合参数时的连续差集剔除逻辑）。
 - 格式：
 
 ```go

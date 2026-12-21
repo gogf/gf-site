@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "开发工具"
 category: "开发工具"
 published: "2024-10-21"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "GoFrame 框架提供了功能强大的 gf 命令行开发辅助工具，是框架工程生态的重要组成部分。工具涵盖项目初始化、代码生成、自动编译、交叉编译、资源打包、Docker 镜像构建、模板解析、离线文档服务、AI 编码助手链接、Golang 环境变量查看、框架一键升级与兼容修复等 14 个核心子命令，全面支持命令行参数与 hack/config.yaml 配置文件两种配置方式及调试模式，助力团队规范高效地推进工程开发。"
 keywords: ["GoFrame", "GoFrame框架", "gf命令行工具", "开发工具", "CLI工具", "框架设计规范", "命令行参数", "配置文件", "调试模式", "代码生成", "交叉编译", "自动编译", "模板解析", "离线文档", "编码助手", "环境变量"]
 ---
@@ -71,7 +71,7 @@ gf build main.go --debug
 
 ## 命令总览
 
-当前帮助文档以 `gf cli v2.10.6` 版本为例进行介绍，最新详细选项请以本地执行的命令行帮助信息为准。
+当前帮助文档以 `gf cli v2.10.7` 版本为例进行介绍，最新详细选项请以本地执行的命令行帮助信息为准。
 
 ```text
 $ gf -h
@@ -91,7 +91,7 @@ COMMAND
     docker     build docker image for current GoFrame project
     install    install gf binary to system (might need root/admin permission)
     version    show version information of current binary
-    doc        download https://pages.goframe.org/ to run locally
+    doc        download https://pages.goframe.org/ documentation with an interactive wizard
     agents     link local AI coding-agent paths to .agents and AGENTS.md
 
 OPTION
@@ -120,7 +120,7 @@ ADDITIONAL
 | `gf fix` | [兼容修复-fix](https://goframe.org/docs/cli/fix) | 升级到新版本 `GoFrame` 后自动修复代码不兼容变更 |
 | `gf -h` | [工具帮助-help](https://goframe.org/docs/cli/help) | 查看 `gf` 命令行工具及各子命令的详细帮助信息 |
 | `gf tpl` | [模板解析-tpl](https://goframe.org/docs/cli/tpl) | 基于 `gview` 模板引擎解析与构建单文件或目录模板 |
-| `gf doc` | [文档下载-doc](https://goframe.org/docs/cli/doc) | 下载官方静态文档并在本地启动离线 `HTTP` 文档服务 |
+| `gf doc` | [文档下载-doc](https://goframe.org/docs/cli/doc) | 交互式下载中文/英文/双语官方静态文档并在本地启动离线 `HTTP` 文档服务 |
 | `gf agents` | [编码助手-agents](https://goframe.org/docs/cli/agents) | 将本地 `AI` 编码助手配置路径软链至 `.agents` 与 `AGENTS.md` |
 | `gf env` | [环境变量-env](https://goframe.org/docs/cli/env) | 以表格形式展示当前 `Golang` 环境变量信息 |
 

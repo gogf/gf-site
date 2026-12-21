@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "组件列表"
 category: "组件列表 / 加密解密"
 published: "2026-01-27"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "在GoFrame框架中使用grsa组件进行RSA非对称加密解密与密钥管理。grsa自v2.9.7起提供，支持PKCS#1与PKCS#8格式PEM密钥对生成、公钥提取与私钥格式自动识别，同时提供推荐的OAEP填充（含自定义哈希与Base64封装）及用于历史兼容的PKCS#1 v1.5加解密方法，适用于安全密钥交换与敏感短数据加密场景。"
 keywords: ["GoFrame", "GoFrame框架", "RSA算法", "加密解密", "grsa", "公钥加密", "私钥解密", "非对称加密", "PKCS1", "PKCS8", "PKIX", "OAEP", "PEM", "Base64", "EncryptOAEP", "DecryptOAEP", "GenerateKeyPair", "crypto"]
 ---
@@ -71,7 +71,7 @@ import "github.com/gogf/gf/v2/crypto/grsa"
 | --- | --- |
 | `EncryptOAEP(plainText, publicKey []byte) ([]byte, error)` | 使用 `OAEP` 填充（默认 `SHA-256`、`label` 为 `nil`）加密数据。 |
 | `DecryptOAEP(cipherText, privateKey []byte) ([]byte, error)` | 使用 `OAEP` 填充（默认 `SHA-256`、`label` 为 `nil`）解密数据。 |
-| `EncryptOAEPWithHash(plainText, publicKey, label []byte, hash hash.Hash) ([]byte, error)` | 使用自定义 `label` 与哈希算法（如 `sha256.New()`、`sha512.New()`）执行 `OAEP` 加密。 |
+| `EncryptOAEPWithHash(plainText, publicKey, label []byte, hash hash.Hash) ([]byte, error)` | 使用自定义 `label` 与哈希算法（如 `sha256.New()`、`sha512.New()`）执行 `OAEP` 加密（自 `v2.10.7` 起，`hash` 为 `nil` 时返回 `gcode.CodeInvalidParameter` 错误）。 |
 | `DecryptOAEPWithHash(cipherText, privateKey, label []byte, hash hash.Hash) ([]byte, error)` | 使用与加密一致的 `label` 与哈希算法执行 `OAEP` 解密。 |
 | `EncryptOAEPBase64(plainText []byte, publicKeyBase64 string) (string, error)` | 使用 `Base64` 编码的 `PEM` 公钥执行 `OAEP`（`SHA-256`）加密，返回 `Base64` 编码密文。 |
 | `DecryptOAEPBase64(cipherTextBase64, privateKeyBase64 string) ([]byte, error)` | 使用 `Base64` 编码的 `PEM` 私钥解密 `Base64` 编码的 `OAEP` 密文。 |

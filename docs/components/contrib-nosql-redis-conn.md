@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "组件列表"
 category: "组件列表 / NoSQL Redis"
 published: "2024-10-21"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "详细介绍GoFrame框架gredis组件的高级特性，包括Conn与MustConn获取独占底层物理连接（v2.10.3+在单实例与哨兵模式下支持MULTI/EXEC、SELECT、WATCH等连接有状态命令及集群模式回退说明）、完整Conn/ConnCommand接口定义、发布/订阅示例，以及通过Client()获取原生go-redis UniversalClient执行Pipeline批量管道与PoolStats()连接池统计。"
 keywords: ["GoFrame", "GoFrame框架", "gredis", "Redis", "Conn对象", "MustConn", "独占连接", "事务", "MULTI", "EXEC", "SELECT", "WATCH", "订阅发布", "PubSub", "原始客户端", "Client", "UniversalClient", "Pipeline", "PoolStats"]
 ---
@@ -57,7 +57,7 @@ type ConnCommand interface {
     // PSubscribe 按通配符模式订阅频道
     PSubscribe(ctx context.Context, pattern string, patterns ...string) ([]*Subscription, error)
 
-    // ReceiveMessage 接收一条订阅消息
+    // ReceiveMessage 接收一条订阅消息（v2.10.7 起自动跳过 PubSub 控制类回复；未订阅时返回错误）
     ReceiveMessage(ctx context.Context) (*Message, error)
 
     // Receive 接收一条原始订阅回复（封装为 *gvar.Var）
@@ -131,7 +131,7 @@ exec results: [1 1]
 
 ### 订阅/发布
 
-可以通过 `Redis` 的 `Conn` 实现订阅/发布模式：
+可以通过 `Redis` 的 `Conn` 实现订阅/发布模式。自 `v2.10.7` 起，`conn.ReceiveMessage(ctx)` 底层委托 `go-redis` 的 `PubSub.ReceiveMessage` 实现，会自动忽略 `SUBSCRIBE`/`PSUBSCRIBE`/`UNSUBSCRIBE`/`PUNSUBSCRIBE` 订阅确认与 `Pong` 心跳等 `PubSub` 控制消息，仅返回实际数据消息；若连接尚未订阅就调用 `ReceiveMessage`，将安全返回明确错误而不再触发 `panic`。
 
 ```go
 package main
