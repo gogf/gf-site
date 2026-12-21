@@ -8,14 +8,14 @@
 - Section Page: https://goframe.org/docs/web/request
 - Section Overview (Markdown): https://goframe.org/docs/web/request.md
 - Docs Version: 2.10.x(Latest)
-- Documents: 8 docs (~18,216 tokens, last updated: 2026-12-18)
+- Documents: 8 docs (~18,637 tokens, last updated: 2026-12-21)
 - Parent Section Index: [WEB Service Development](https://goframe.org/en/docs/web.llms.txt)
 - Site Index: https://goframe.org/en/llms.txt
 - Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
 
 ## Documents
 
-- [Request - Parameters](https://goframe.org/docs/web/request-parameters.md) (updated: 2026-12-18, ~3,325 tokens)
+- [Request - Parameters](https://goframe.org/docs/web/request-parameters.md) (updated: 2026-12-21, ~3,656 tokens)
   - Summary: Learn how ghttp.Request parses complex Query and Form parameters in GoFrame, including repeated query parameter auto-binding to struct slice fields (v2.10.4), array and nested Map…
   - Sections: Complex Parameters | Parameters with the Same Name | Array Parameters | Map Parameters | Filtered GetQueryMap and Preserving GET Body Values | Header Parameters and Constants
   - Keywords: GoFrame, GoFrame framework, complex parameters, request input, Query parameters, Form parameters, repeated parameters, slice binding
@@ -43,7 +43,7 @@
   - Summary: Learn how to use the Context object on ghttp.Request in GoFrame, covering Context, GetCtx, SetCtx, GetCtxVar, SetCtxVar, GetNeverDoneCtx and ghttp.MiddlewareNeverDoneCtx for…
   - Sections: Introduction | Usage Examples
   - Keywords: GoFrame, GoFrame framework, request context, Context object, context variable, GetCtx, SetCtx, GetCtxVar
-- [Request - File Uploading](https://goframe.org/docs/web/request-file-uploading.md) (updated: 2026-12-18, ~1,910 tokens)
+- [Request - File Uploading](https://goframe.org/docs/web/request-file-uploading.md) (updated: 2026-12-21, ~2,000 tokens)
   - Summary: This document provides a server-side guide to handling multipart file uploads in GoFrame, covering r.GetUploadFile and r.GetUploadFiles, UploadFile and UploadFiles Save methods…
   - Sections: Common Types and Methods | Receiving Files with Standard Router (Recommended) | Receiving Files Directly via Request | Server Upload Configuration
   - Keywords: GoFrame, GoFrame framework, File Uploading, Request Input, UploadFile, UploadFiles, GetUploadFile, GetUploadFiles

@@ -6,10 +6,39 @@ locale: "en"
 version: "2.10.x(Latest)"
 section: "Documentation"
 category: "Documentation"
-description: "- 12-21 11 replace topic bundles with per-section llms.txt indexes and UI"
+description: "- 12-21 16 sync v2.10.7 component documentation in zh and en"
 ---
 
 # Docs Changelog
+
+- [12-21 16:14](https://github.com/gogf/gf-site/commit/0b99be668758eefed116917f362320e531583138) - [John] - docs: sync v2.10.7 component documentation in zh and en
+    - [Cookie](https://goframe.org/en/docs/web/cookie)
+    - [HTTPClient - Transport](https://goframe.org/en/docs/web/http-client-transport)
+    - [HTTPClient](https://goframe.org/en/docs/web/http-client)
+    - [Session - File](https://goframe.org/en/docs/web/session-file)
+    - [Request - Parameters](https://goframe.org/en/docs/web/request-parameters)
+    - [Request - File Uploading](https://goframe.org/en/docs/web/request-file-uploading)
+    - [HTTPServer - Metrics](https://goframe.org/en/docs/web/senior-server-metrics)
+    - [Dao/Do/Entity Generating](https://goframe.org/en/docs/cli/gen-dao)
+    - [CLI Tool](https://goframe.org/en/docs/cli)
+    - [Docs Download](https://goframe.org/en/docs/cli/doc)
+    - [Service Registry and Discovery](https://goframe.org/en/docs/micro-service/registry-discovery)
+    - [GRPC Server Configuration](https://goframe.org/en/docs/micro-service/config)
+    - [ORM - Drivers & Features](https://goframe.org/en/docs/core/gdb-drivers)
+    - [Type Conversion - Types](https://goframe.org/en/docs/core/gconv-basic)
+    - [Redis - Conn](https://goframe.org/en/docs/components/contrib-nosql-redis-conn)
+    - [AES](https://goframe.org/en/docs/components/crypto-gaes)
+    - [DES](https://goframe.org/en/docs/components/crypto-gdes)
+    - [RSA Algorithm-grsa](https://goframe.org/en/docs/components/crypto-grsa)
+    - [Map - Methods](https://goframe.org/en/docs/components/container-gmap-funcs)
+    - [Array - Methods](https://goframe.org/en/docs/components/container-garray-funcs)
+    - [Set - Methods](https://goframe.org/en/docs/components/container-gset-funcs)
+    - [String Processing](https://goframe.org/en/docs/components/text-gstr)
+    - [Regular Expressions - Methods](https://goframe.org/en/docs/components/text-gregex-funcs)
+    - [Cron Job - Expressions](https://goframe.org/en/docs/components/os-gcron-pattern)
+    - [Time - Methods](https://goframe.org/en/docs/components/os-gtime-funcs)
+    - [HTML](https://goframe.org/en/docs/components/encoding-ghtml)
+    - [Service Registry and Discovery](https://goframe.org/en/docs/components/net-gsvc)
 
 - [12-21 11:12](https://github.com/gogf/gf-site/commit/c4c54c12654ec5e21e7678e16bd7b8d75a96187d) - [John] - feat(geo): replace topic bundles with per-section llms.txt indexes and UI
     - [AI Docs Index & LLMs Support (llms.txt)](https://goframe.org/en/ai/llms-txt)
@@ -638,14 +667,3 @@ description: "- 12-21 11 replace topic bundles with per-section llms.txt indexes
 
 - [01-26 17:24](https://github.com/gogf/gf-site/commit/962300efb33358fd225f37687cb789326bbe32f1) - [hailaz] - fix: Redis-使用示例.md (#299)
     - [Redis - Examples](https://goframe.org/en/docs/components/contrib-nosql-redis-example)
-
-- [01-26 11:52](https://github.com/gogf/gf-site/commit/6dc1640f740ce1fef58448a7400a91cf86dae5ca) - [John Guo] - Revert "docs(container): 添加 NilChecker 与 typed nil 支持文档 (#295)" (#297)
-    - [Model Query - AllAndCount](https://goframe.org/en/docs/core/gdb-chaining-query-all-and-count)
-    - [Model Query - ScanAndCount](https://goframe.org/en/docs/core/gdb-chaining-query-scan-and-count)
-    - [ORM Model - Query Cache](https://goframe.org/en/docs/core/gdb-chaining-query-cache)
-    - [Map](https://goframe.org/en/docs/components/container-gmap)
-    - [Map - Methods](https://goframe.org/en/docs/components/container-gmap-funcs)
-    - [Tree](https://goframe.org/en/docs/components/container-gtree)
-    - [Tree - Methods](https://goframe.org/en/docs/components/container-gtree-funcs)
-    - [Set](https://goframe.org/en/docs/components/container-gset)
-    - [Set - Methods](https://goframe.org/en/docs/components/container-gset-funcs)

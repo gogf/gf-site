@@ -8,7 +8,7 @@
 - Section Page: https://goframe.org/docs/components/network
 - Section Overview (Markdown): https://goframe.org/docs/components/network.md
 - Docs Version: 2.10.x(Latest)
-- Documents: 18 docs (~24,121 tokens, last updated: 2026-12-18)
+- Documents: 18 docs (~24,206 tokens, last updated: 2026-12-21)
 - Parent Section Index: [Components Category](https://goframe.org/en/docs/components.llms.txt)
 - Site Index: https://goframe.org/en/llms.txt
 - Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
@@ -42,7 +42,7 @@
   - Summary: Complete introduction and standalone usage guide for GoFrame net/goai OpenAPIv3 generator, detailing goai.New(), every field of goai.Config (including CommonRequest,…
   - Sections: Introduction | Core Objects and Configuration | Standalone Usage Example (Without ghttp.Server) | Related Documentation
   - Keywords: GoFrame, GoFrame Framework, goai, OpenAPIv3, OpenAPI, API Document, Swagger, OpenApiV3
-- [Service Registry and Discovery](https://goframe.org/docs/components/net-gsvc.md) (updated: 2026-12-18, ~1,018 tokens)
+- [Service Registry and Discovery](https://goframe.org/docs/components/net-gsvc.md) (updated: 2026-12-21, ~1,103 tokens)
   - Summary: Overview and navigation bridge for GoFrame net/gsvc service registry and discovery abstraction, summarizing Registry, Registrar, Discovery, and Watcher interfaces along with…
   - Sections: Introduction | Core Interfaces and Data Structures | Related Documentation
   - Keywords: GoFrame, GoFrame Framework, gsvc, Service Registry, Service Discovery, Microservices, Registry, Registrar

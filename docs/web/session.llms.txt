@@ -8,14 +8,14 @@
 - Section Page: https://goframe.org/docs/web/session
 - Section Overview (Markdown): https://goframe.org/docs/web/session.md
 - Docs Version: 2.10.x(Latest)
-- Documents: 6 docs (~7,772 tokens, last updated: 2026-12-18)
+- Documents: 6 docs (~7,883 tokens, last updated: 2026-12-21)
 - Parent Section Index: [WEB Service Development](https://goframe.org/en/docs/web.llms.txt)
 - Site Index: https://goframe.org/en/llms.txt
 - Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
 
 ## Documents
 
-- [Session - File](https://goframe.org/docs/web/session-file.md) (updated: 2026-12-18, ~1,316 tokens)
+- [Session - File](https://goframe.org/docs/web/session-file.md) (updated: 2026-12-21, ~1,427 tokens)
   - Summary: A complete guide to persistent file-backed Session storage using StorageFile in GoFrame. Explains per-request lazy loading, 8-byte millisecond timestamp TTL verification,…
   - Sections: File Storage (StorageFile) | Usage Example
   - Keywords: GoFrame, GoFrame Framework, Session, File Storage, ghttp.Server, StorageFile, NewStorageFile, DefaultStorageFilePath

@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "Components"
 category: "Components / Data Structures / 字典类型-gmap"
 published: "2024-11-24"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "Comprehensive method reference for GoFrame's container/gmap module, covering v2.10+ generic map constructors (KVMap, ListKVMap, TreeKVMap), NilChecker and SetNilChecker APIs, v2.10.3+ error-returning lazy-loading methods (GetOrSetFuncWithError, SetIfNotExistFuncWithError), and full traditional AnyAnyMap and ListMap operations including iteration, diffing, deep copying, and JSON serialization."
 keywords: ["GoFrame", "GoFrame Framework", "gmap", "AnyAnyMap", "KVMap", "ListKVMap", "TreeKVMap", "NilChecker", "SetNilChecker", "GetOrSetFuncWithError", "SetIfNotExistFuncWithError", "Diff", "IsSubOf", "DeepCopy", "IteratorAsc", "IteratorDesc", "map methods", "concurrency safety"]
 ---
@@ -15,7 +15,7 @@ keywords: ["GoFrame", "GoFrame Framework", "gmap", "AnyAnyMap", "KVMap", "ListKV
 # Map - Methods
 
 :::tip
-This method reference is verified against `GoFrame v2.10.6`. For complete API details and latest updates, see [https://pkg.go.dev/github.com/gogf/gf/v2/container/gmap](https://pkg.go.dev/github.com/gogf/gf/v2/container/gmap). For new projects, prefer the `v2.10+` type-safe generic maps `KVMap[K, V]`, `ListKVMap[K, V]`, and `TreeKVMap[K, V]`.
+This method reference is verified against `GoFrame v2.10.7`. For complete API details and latest updates, see [https://pkg.go.dev/github.com/gogf/gf/v2/container/gmap](https://pkg.go.dev/github.com/gogf/gf/v2/container/gmap). For new projects, prefer the `v2.10+` type-safe generic maps `KVMap[K, V]`, `ListKVMap[K, V]`, and `TreeKVMap[K, V]`.
 :::
 
 ## Generic Map Types and Constructors (`v2.10+`)
@@ -405,7 +405,7 @@ func ExampleListKVMap_IteratorAscDesc() {
 
 ## `Clone`
 
-- Description: `Clone` returns a new `AnyAnyMap` (or corresponding `KVMap` / `ListKVMap`) containing a shallow copy of the current map data. Note that the cloned instance does not inherit a custom `NilChecker`.
+- Description: `Clone` returns a new `AnyAnyMap` (or corresponding `KVMap` / `ListKVMap`) containing a shallow copy of the current map data. For ordered maps (`ListMap` / `ListKVMap`), starting from `v2.10.7`, `Clone` strictly preserves the original insertion order. Note that the cloned instance does not inherit a custom `NilChecker`.
 - Signature:
 
 ```go
@@ -432,7 +432,7 @@ func ExampleAnyAnyMap_Clone() {
 
 ## `DeepCopy`
 
-- Description: `DeepCopy` implements `GoFrame`'s deep-copy interface (available on `AnyAnyMap`, `KVMap`, `ListMap`, `ListKVMap`, and all typed hash maps). It recursively deep-copies all values and returns a new container instance as `any` (type-assert to the target pointer type). Note that the copied instance does not inherit a custom `NilChecker`.
+- Description: `DeepCopy` implements `GoFrame`'s deep-copy interface (available on `AnyAnyMap`, `KVMap`, `ListMap`, `ListKVMap`, and all typed hash maps). It recursively deep-copies all values and returns a new container instance as `any` (type-assert to the target pointer type). For ordered maps (`ListMap` / `ListKVMap`), starting from `v2.10.7`, `DeepCopy` also strictly preserves the original insertion order. Note that the copied instance does not inherit a custom `NilChecker`.
 - Signature:
 
 ```go

@@ -7,7 +7,7 @@
 - Section Path: Documentation / WEB Service Development
 - Section Page: https://goframe.org/docs/web
 - Docs Version: 2.10.x(Latest)
-- Documents: 88 docs (~156,081 tokens, last updated: 2026-12-18)
+- Documents: 88 docs (~156,827 tokens, last updated: 2026-12-21)
 - Parent Section Index: [Documentation](https://goframe.org/en/docs.llms.txt)
 - Site Index: https://goframe.org/en/llms.txt
 - Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
@@ -16,19 +16,19 @@
 
 - [Router](https://goframe.org/en/docs/web/router.llms.txt) (15 docs, ~31,032 tokens): Route management in the GoFrame framework aims to help users gain a deeper understanding of the core concepts and application examples of…
 - [API Document](https://goframe.org/en/docs/web/api-document.llms.txt) (3 docs, ~10,945 tokens): The feature of generating automated API documentation using the GoFrame framework. The GoFrame framework supports generating API…
-- [Request](https://goframe.org/en/docs/web/request.llms.txt) (8 docs, ~18,216 tokens): This document introduces HTTP request input processing in GoFrame through the ghttp.Request object, covering common parameter retrieval…
+- [Request](https://goframe.org/en/docs/web/request.llms.txt) (8 docs, ~18,637 tokens): This document introduces HTTP request input processing in GoFrame through the ghttp.Request object, covering common parameter retrieval…
 - [Response](https://goframe.org/en/docs/web/response.llms.txt) (7 docs, ~7,897 tokens): A comprehensive guide to HTTP Server response handling in GoFrame using the ghttp.Response object. Covers the buffered output mechanism,…
 - [Configuration](https://goframe.org/en/docs/web/server-config.llms.txt) (3 docs, ~4,759 tokens): The WebServer configuration management of the GoFrame framework is very convenient, supporting configuration through configuration files,…
-- [Session](https://goframe.org/en/docs/web/session.llms.txt) (6 docs, ~7,772 tokens): A comprehensive overview of Session management via the gsession component in GoFrame. Covers core abstractions (Manager, Session, Storage),…
-- [HTTPClient](https://goframe.org/en/docs/web/http-client.llms.txt) (14 docs, ~21,963 tokens): A comprehensive overview of GoFrame's high-performance HTTP client component gclient. Covers constructors including g.Client, gclient.New,…
+- [Session](https://goframe.org/en/docs/web/session.llms.txt) (6 docs, ~7,883 tokens): A comprehensive overview of Session management via the gsession component in GoFrame. Covers core abstractions (Manager, Session, Storage),…
+- [HTTPClient](https://goframe.org/en/docs/web/http-client.llms.txt) (14 docs, ~22,072 tokens): A comprehensive overview of GoFrame's high-performance HTTP client component gclient. Covers constructors including g.Client, gclient.New,…
 - [Pagination](https://goframe.org/en/docs/web/paging.llms.txt) (5 docs, ~3,186 tokens): Overview of pagination management in the GoFrame framework implemented through util/gpage and ghttp.Request.GetPage, covering dynamic…
-- [Advanced Features](https://goframe.org/en/docs/web/senior.llms.txt) (14 docs, ~30,253 tokens): Advanced features in the GoFrame framework, suitable for developers with some programming experience. By learning these features, you will…
+- [Advanced Features](https://goframe.org/en/docs/web/senior.llms.txt) (14 docs, ~30,290 tokens): Advanced features in the GoFrame framework, suitable for developers with some programming experience. By learning these features, you will…
 
 ## Documents
 
 ### Direct Documents
 
-- [Cookie](https://goframe.org/docs/web/cookie.md) (updated: 2026-12-18, ~1,703 tokens)
+- [Cookie](https://goframe.org/docs/web/cookie.md) (updated: 2026-12-21, ~1,741 tokens)
   - Summary: A complete guide to HTTP Cookie management using ghttp.Cookie in GoFrame. Covers accurate API signatures and examples for Get, Set, SetCookie, SetHttpCookie, Remove, and SessionId…
   - Sections: Introduction | Basic Usage Example | Cookie Security Options and Global Configuration | Cookie Session Expiry
   - Keywords: Cookie, GoFrame, GoFrame Framework, ghttp, SessionId, gfsessionid, CookieOptions, SameSite
@@ -127,7 +127,7 @@
 
 ### Request
 
-- [Request - Parameters](https://goframe.org/docs/web/request-parameters.md) (updated: 2026-12-18, ~3,325 tokens)
+- [Request - Parameters](https://goframe.org/docs/web/request-parameters.md) (updated: 2026-12-21, ~3,656 tokens)
   - Summary: Learn how ghttp.Request parses complex Query and Form parameters in GoFrame, including repeated query parameter auto-binding to struct slice fields (v2.10.4), array and nested Map…
   - Sections: Complex Parameters | Parameters with the Same Name | Array Parameters | Map Parameters | Filtered GetQueryMap and Preserving GET Body Values | Header Parameters and Constants
   - Keywords: GoFrame, GoFrame framework, complex parameters, request input, Query parameters, Form parameters, repeated parameters, slice binding
@@ -159,7 +159,7 @@
   - Summary: Learn how to use the Context object on ghttp.Request in GoFrame, covering Context, GetCtx, SetCtx, GetCtxVar, SetCtxVar, GetNeverDoneCtx and ghttp.MiddlewareNeverDoneCtx for…
   - Sections: Introduction | Usage Examples
   - Keywords: GoFrame, GoFrame framework, request context, Context object, context variable, GetCtx, SetCtx, GetCtxVar
-- [Request - File Uploading](https://goframe.org/docs/web/request-file-uploading.md) (updated: 2026-12-18, ~1,910 tokens)
+- [Request - File Uploading](https://goframe.org/docs/web/request-file-uploading.md) (updated: 2026-12-21, ~2,000 tokens)
   - Summary: This document provides a server-side guide to handling multipart file uploads in GoFrame, covering r.GetUploadFile and r.GetUploadFiles, UploadFile and UploadFiles Save methods…
   - Sections: Common Types and Methods | Receiving Files with Standard Router (Recommended) | Receiving Files Directly via Request | Server Upload Configuration
   - Keywords: GoFrame, GoFrame framework, File Uploading, Request Input, UploadFile, UploadFiles, GetUploadFile, GetUploadFiles
@@ -238,7 +238,7 @@
 
 ### Session
 
-- [Session - File](https://goframe.org/docs/web/session-file.md) (updated: 2026-12-18, ~1,316 tokens)
+- [Session - File](https://goframe.org/docs/web/session-file.md) (updated: 2026-12-21, ~1,427 tokens)
   - Summary: A complete guide to persistent file-backed Session storage using StorageFile in GoFrame. Explains per-request lazy loading, 8-byte millisecond timestamp TTL verification,…
   - Sections: File Storage (StorageFile) | Usage Example
   - Keywords: GoFrame, GoFrame Framework, Session, File Storage, ghttp.Server, StorageFile, NewStorageFile, DefaultStorageFilePath
@@ -289,7 +289,7 @@
   - Summary: A complete guide to customizing request Content-Type in GoFrame's HTTPClient (gclient) using SetContentType, ContentType, ContentJson, and ContentXml. Explains the…
   - Sections: Methods & Encoding Rules | Example 1: Submit a JSON Request | Example 2: Submit an XML Request | Example 3: Custom ContentType
   - Keywords: GoFrame, GoFrame Framework, HTTPClient, gclient, ContentType, SetContentType, ContentJson, ContentXml
-- [HTTPClient - Transport](https://goframe.org/docs/web/http-client-transport.md) (updated: 2026-12-18, ~1,751 tokens)
+- [HTTPClient - Transport](https://goframe.org/docs/web/http-client-transport.md) (updated: 2026-12-21, ~1,860 tokens)
   - Summary: A comprehensive guide to customizing the underlying Transport of GoFrame's HTTPClient (gclient). Explains default Transport settings and why DisableKeepAlives must be set to false…
   - Sections: Introduction & Default Transport Settings | Core Configuration Methods | Configuring Connection Pooling & Keep-Alive | Configuring Fine-Grained Transport Timeouts (v2.10.3) | Configuring TLS Verification & Mutual TLS (mTLS) | Using Unix Socket
   - Keywords: GoFrame, GoFrame Framework, HTTPClient, gclient, Transport, SetTransport, DisableKeepAlives, Client Connection Pool
@@ -309,7 +309,7 @@
   - Summary: Explain how to effectively use the gclient.Client object in the GoFrame framework to improve efficiency and reduce resource usage. Includes suggestions for reusing the…
   - Sections: Should I preserve and reuse the created gclient.Client object? | invalid semicolon separator in query
   - Keywords: HTTPClient, GoFrame, GoFrame Framework, gclient.Client, connection pool, efficient, resource usage, short connection request
-- [HTTPClient](https://goframe.org/docs/web/http-client.md) (updated: 2026-12-18, ~4,070 tokens)
+- [HTTPClient](https://goframe.org/docs/web/http-client.md) (updated: 2026-12-21, ~4,100 tokens)
   - Summary: A comprehensive overview of GoFrame's high-performance HTTP client component gclient. Covers constructors including g.Client, gclient.New, NewWithTimeout, and NewWithHttpClient,…
   - Sections: Introduction | Configuration Methods | Chain Operations | Structured Requests | Return Objects | Important Notes ...
   - Keywords: GoFrame, GoFrame Framework, HTTP Client, gclient, HTTP Request, Chain Operations, HTTP Methods, Custom Requests
@@ -400,7 +400,7 @@
   - Summary: A complete guide to configuring the Cookie SameSite attribute in GoFrame HTTP Server using three approaches: global ServerConfig options (cookieSameSite, cookieSecure,…
   - Sections: Introduction to SameSite | How to Configure | Related Documentation
   - Keywords: SameSite Settings, GoFrame, GoFrame Framework, ghttp, Cookie, CookieOptions, ServerConfig, cookieSameSite
-- [HTTPServer - Metrics](https://goframe.org/docs/web/senior-server-metrics.md) (updated: 2026-12-18, ~1,246 tokens)
+- [HTTPServer - Metrics](https://goframe.org/docs/web/senior-server-metrics.md) (updated: 2026-12-21, ~1,283 tokens)
   - Summary: A complete reference to GoFrame HTTP Server built-in monitoring metrics, covering how gmetric enables collection, all 6 server metrics (including UpDownCounter and Histogram…
   - Sections: Metric List | Attribute List | Attribute Scope per Metric
   - Keywords: GoFrame, GoFrame Framework, HTTP Server, ghttp, gmetric, Monitoring Metrics, UpDownCounter, Histogram

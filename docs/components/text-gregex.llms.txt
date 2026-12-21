@@ -8,7 +8,7 @@
 - Section Page: https://goframe.org/docs/components/text-gregex
 - Section Overview (Markdown): https://goframe.org/docs/components/text-gregex.md
 - Docs Version: 2.10.x(Latest)
-- Documents: 2 docs (~1,995 tokens, last updated: 2026-12-18)
+- Documents: 2 docs (~2,047 tokens, last updated: 2026-12-21)
 - Parent Section Index: [Text](https://goframe.org/en/docs/components/text.llms.txt)
 - Site Index: https://goframe.org/en/llms.txt
 - Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
@@ -18,7 +18,7 @@
 - [Regular Expressions - Usage](https://goframe.org/docs/components/text-gregex-example.md) (updated: 2024-11-24, ~83 tokens)
   - Summary: Demonstrates how to use regular expressions in the GoFrame framework for basic text matching operations. Through a simple example code, you can learn how to extract and process…
   - Keywords: GoFrame, GoFrame framework, regular expressions, basic usage, programming example, Golang, text processing, software development
-- [Regular Expressions - Methods](https://goframe.org/docs/components/text-gregex-funcs.md) (updated: 2026-12-18, ~1,912 tokens)
+- [Regular Expressions - Methods](https://goframe.org/docs/components/text-gregex-funcs.md) (updated: 2026-12-21, ~1,964 tokens)
   - Summary: Complete reference for all public methods of the GoFrame text/gregex regular expression component, covering IsMatch/IsMatchString checks, Match/MatchAll subpattern extraction,…
   - Sections: IsMatch/IsMatchString | Match/MatchString | MatchAll/MatchAllString | Quote | Replace/ReplaceString | ReplaceFunc/ReplaceStringFunc ...
   - Keywords: GoFrame, GoFrame framework, gregex, regular expressions, IsMatch, IsMatchString, Match, MatchString

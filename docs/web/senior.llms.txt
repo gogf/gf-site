@@ -7,7 +7,7 @@
 - Section Path: Documentation / WEB Service Development / Advanced Features
 - Section Page: https://goframe.org/docs/web/senior
 - Docs Version: 2.10.x(Latest)
-- Documents: 14 docs (~30,253 tokens, last updated: 2026-12-18)
+- Documents: 14 docs (~30,290 tokens, last updated: 2026-12-21)
 - Parent Section Index: [WEB Service Development](https://goframe.org/en/docs/web.llms.txt)
 - Site Index: https://goframe.org/en/llms.txt
 - Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
@@ -58,7 +58,7 @@
   - Summary: A complete guide to configuring the Cookie SameSite attribute in GoFrame HTTP Server using three approaches: global ServerConfig options (cookieSameSite, cookieSecure,…
   - Sections: Introduction to SameSite | How to Configure | Related Documentation
   - Keywords: SameSite Settings, GoFrame, GoFrame Framework, ghttp, Cookie, CookieOptions, ServerConfig, cookieSameSite
-- [HTTPServer - Metrics](https://goframe.org/docs/web/senior-server-metrics.md) (updated: 2026-12-18, ~1,246 tokens)
+- [HTTPServer - Metrics](https://goframe.org/docs/web/senior-server-metrics.md) (updated: 2026-12-21, ~1,283 tokens)
   - Summary: A complete reference to GoFrame HTTP Server built-in monitoring metrics, covering how gmetric enables collection, all 6 server metrics (including UpDownCounter and Histogram…
   - Sections: Metric List | Attribute List | Attribute Scope per Metric
   - Keywords: GoFrame, GoFrame Framework, HTTP Server, ghttp, gmetric, Monitoring Metrics, UpDownCounter, Histogram

@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "Components"
 category: "Components / OS & System / 定时任务-gcron"
 published: "2024-11-24"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "Detailed guide to cron expression syntax and best practices in the GoFrame gcron module, covering 6-field second-level patterns, the # ignore-seconds mode for 5-field Linux crontab compatibility, allowed values including short and full month/weekday names, special characters with step validation rules, predefined aliases, and @every intervals powered by gtime.ParseDuration."
 keywords: ["GoFrame", "GoFrame Framework", "Scheduled Tasks", "gcron", "cron Expressions", "Linux Crontab", "Time Scheduling", "Special Characters", "Step Validation", "Predefined Formats", "Time Interval", "gtime.ParseDuration", "Full Month Names", "Expression Examples", "Second-Level Scheduling"]
 ---
@@ -60,6 +60,10 @@ A comma separates discrete items in a list. For example, using `MON,WED,FRI` (or
 ### Hyphen (`-`)
 
 A hyphen defines an inclusive continuous range. For example, using `9-17` in the 3rd field (`Hours`) matches every hour from `9` AM through `5` PM (inclusive) each day.
+
+:::warning
+Field Range Validation Rule (Since `v2.10.7`): All numeric values and ranges must stay within the allowed bounds for their field, and a range's start value must not exceed its end value. Out-of-range values (such as seconds/minutes beyond `0-59` or hours beyond `0-23`) and reversed ranges (such as `10-5`) are immediately rejected with a `gcode.CodeInvalidParameter` error, preventing jobs from being accepted silently yet never running.
+:::
 
 ### Ignore Sign (`#`)
 

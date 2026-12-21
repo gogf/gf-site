@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "Development Tools"
 category: "Development Tools / 代码生成-gen"
 published: "2024-11-24"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "Usage and configuration guide for GoFrame CLI's gf gen dao command, which automatically generates dao, do, entity, and optional table field definition Go files from database schemas. Built-in drivers support MySQL, MariaDB, TiDB, PostgreSQL, MSSQL, Oracle, SQLite, and ClickHouse out of the box, with Dameng (dm) enabled via -tags dm, plus wildcard table matching, fileNameCase, typeMapping, fieldMapping, shardingPattern, and genTable."
 keywords: ["GoFrame", "GoFrame Framework", "gf gen dao", "gen dao", "Data Access Object", "Data Transformation Model", "Entity Model", "Go Code Generation", "ORM Configuration", "fileNameCase", "shardingPattern", "typeMapping", "fieldMapping", "genTable", "Database Drivers", "DM Driver", "hack/config.yaml"]
 ---
@@ -292,7 +292,8 @@ decimal:
 ```
 
 :::info
-When an `import` path is configured in `typeMapping` or `fieldMapping` (including the built-in `uuid` -> `github.com/google/uuid` mapping) and that dependency is not yet listed in your project's `go.mod`, `gf gen dao` automatically runs `go get <import>` to fetch it during code generation.
+1. When an `import` path is configured in `typeMapping` or `fieldMapping` (including the built-in `uuid` -> `github.com/google/uuid` mapping) and that dependency is not yet listed in your project's `go.mod`, `gf gen dao` automatically runs `go get <import>` to fetch it during code generation.
+2. Starting from `v2.10.7`, imports configured in `typeMapping` are also automatically included in generated `DO` files, ensuring custom field types compile properly in both `DO` and `Entity` files.
 :::
 
 ### Parameter: `fieldMapping`

@@ -8,14 +8,14 @@
 - Section Page: https://goframe.org/docs/core/gconv
 - Section Overview (Markdown): https://goframe.org/docs/core/gconv.md
 - Docs Version: 2.10.x(Latest)
-- Documents: 11 docs (~26,582 tokens, last updated: 2026-12-18)
+- Documents: 11 docs (~26,649 tokens, last updated: 2026-12-21)
 - Parent Section Index: [Core Components](https://goframe.org/en/docs/core.llms.txt)
 - Site Index: https://goframe.org/en/llms.txt
 - Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
 
 ## Documents
 
-- [Type Conversion - Types](https://goframe.org/docs/core/gconv-basic.md) (updated: 2026-12-18, ~2,034 tokens)
+- [Type Conversion - Types](https://goframe.org/docs/core/gconv-basic.md) (updated: 2026-12-21, ~2,101 tokens)
   - Summary: A comprehensive guide to basic scalar and primitive slice type conversion in the GoFrame gconv package. Covers signed/unsigned integers, floats, booleans, strings, Byte/Bytes,…
   - Sections: Method Overview | Basic Examples | Notes
   - Keywords: GoFrame, GoFrame framework, type conversion, basic types, gconv, Int conversion, Uint conversion, Float conversion

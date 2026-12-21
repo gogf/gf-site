@@ -8,6 +8,22 @@
   <link rel="alternate" type="text/html" href="https://goframe.org/en/"/>
   <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
   <entry>
+    <id>https://goframe.org/docs/components/crypto-gaes</id>
+    <title>AES</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/crypto-gaes"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/crypto-gaes.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Use the gaes component in the GoFrame framework for AES symmetric encryption and decryption. Built on Go standard library crypto/aes and crypto/cipher, gaes supports AES-128/192/256 key lengths, CBC mode with PKCS#7 padding, CFB mode with ZeroPadding, standalone PKCS#5/PKCS#7/Zero padding utilities, and production best practices for random IVs and Base64 encoding.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="AES Algorithm"/>
+    <category term="Symmetric Encryption"/>
+    <category term="Encryption and Decryption"/>
+  </entry>
+  <entry>
     <id>https://goframe.org/ai/llms-txt</id>
     <title>AI Docs Index &amp; LLMs Support (llms.txt)</title>
     <link rel="alternate" type="text/html" href="https://goframe.org/ai/llms-txt"/>
@@ -40,6 +56,118 @@
     <category term="GoFrame Skills"/>
   </entry>
   <entry>
+    <id>https://goframe.org/docs/components/container-garray-funcs</id>
+    <title>Array - Methods</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-garray-funcs"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-garray-funcs.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Comprehensive method reference for GoFrame&apos;s garray package, covering common array operations (illustrated with StrArray), v2.10+ generic array constructors (TArray[T comparable] and SortedTArray[T comparable]), and sorted-array-specific methods (Add, SetUnique, SetComparator, SetSorter). Includes verified signatures and runnable examples for Append, InsertBefore/InsertAfter, Filter/FilterNil/FilterEmpty, RemoveValues, Range (including negative and omitted end), SubSlice, Sort, DeepCopy, and more.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="garray"/>
+    <category term="array manipulation"/>
+    <category term="method reference"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/cli</id>
+    <title>CLI Tool</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/cli"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/cli.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Overview of the powerful gf command-line development tool provided by the GoFrame framework. Covering 14 core subcommands—project scaffolding, code generation, auto compiling, cross-compiling, resource packing, Docker image building, template parsing, offline documentation serving, AI coding-agent linking, Golang environment inspection, framework upgrades, and compatibility fixing—gf supports both CLI flags and hack/config.yaml configuration along with debug mode to streamline engineering workflows.</summary>
+    <category term="Development Tools"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="gf command line tool"/>
+    <category term="development tools"/>
+    <category term="CLI tool"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/cookie</id>
+    <title>Cookie</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/cookie"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/cookie.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">A complete guide to HTTP Cookie management using ghttp.Cookie in GoFrame. Covers accurate API signatures and examples for Get, Set, SetCookie, SetHttpCookie, Remove, and SessionId helpers, explains CookieOptions (SameSite, Secure, HttpOnly) and global ServerConfig Cookie settings, and demonstrates how to configure browser-session cookies.</summary>
+    <category term="Web Server"/>
+    <category term="Cookie"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="ghttp"/>
+    <category term="SessionId"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/os-gcron-pattern</id>
+    <title>Cron Job - Expressions</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/os-gcron-pattern"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/os-gcron-pattern.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Detailed guide to cron expression syntax and best practices in the GoFrame gcron module, covering 6-field second-level patterns, the # ignore-seconds mode for 5-field Linux crontab compatibility, allowed values including short and full month/weekday names, special characters with step validation rules, predefined aliases, and @every intervals powered by gtime.ParseDuration.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Scheduled Tasks"/>
+    <category term="gcron"/>
+    <category term="cron Expressions"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/cli/gen-dao</id>
+    <title>Dao/Do/Entity Generating</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/cli/gen-dao"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/cli/gen-dao.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Usage and configuration guide for GoFrame CLI&apos;s gf gen dao command, which automatically generates dao, do, entity, and optional table field definition Go files from database schemas. Built-in drivers support MySQL, MariaDB, TiDB, PostgreSQL, MSSQL, Oracle, SQLite, and ClickHouse out of the box, with Dameng (dm) enabled via -tags dm, plus wildcard table matching, fileNameCase, typeMapping, fieldMapping, shardingPattern, and genTable.</summary>
+    <category term="Development Tools"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="gf gen dao"/>
+    <category term="gen dao"/>
+    <category term="Data Access Object"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/crypto-gdes</id>
+    <title>DES</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/crypto-gdes"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/crypto-gdes.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Use the gdes component in the GoFrame framework for DES and 3DES (TripleDES) symmetric encryption and decryption. Built on Go standard library crypto/des, gdes supports ECB and CBC modes for both DES and TripleDES, PKCS5PADDING and NOPADDING options, and automatic expansion of 16-byte TripleDES keys to 24 bytes for legacy system compatibility.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="DES Algorithm"/>
+    <category term="3DES"/>
+    <category term="TripleDES"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/cli/doc</id>
+    <title>Docs Download</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/cli/doc"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/cli/doc.md"/>
+    <published>2026-12-01T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Download the official GoFrame documentation from pages.goframe.org with gf doc and serve it locally for offline reading. Supports Chinese, English and bilingual docs, the latest and archived versions, a per-language lite archive and a full archive. The command runs an interactive wizard for version and download source selection, probes GitHub and built-in mirrors for connectivity, reuses downloaded copies and can download a corrupted archive again.</summary>
+    <category term="Development Tools"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="gf command line"/>
+    <category term="documentation download"/>
+    <category term="gf doc"/>
+  </entry>
+  <entry>
     <id>https://goframe.org/articles/goframe-geo-ai-agent-guide</id>
     <title>GoFrame Official Website Now Supports GEO: Faster, Cleaner, and More Accurate Documentation for AI Agents</title>
     <link rel="alternate" type="text/html" href="https://goframe.org/articles/goframe-geo-ai-agent-guide"/>
@@ -56,6 +184,118 @@
     <category term="llms.txt"/>
   </entry>
   <entry>
+    <id>https://goframe.org/docs/micro-service/config</id>
+    <title>GRPC Server Configuration</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/micro-service/config"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/micro-service/config.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">A comprehensive guide to gRPC server configuration in GoFrame v2.10.6. Covers all fields of GrpcServerConfig, default values returned by NewConfig(), batch updates via SetWithMap and MustSetWithMap, and the v2.10.6 server-side unary timeout controls (Timeout, MethodTimeouts, and the built-in UnaryTimeout interceptor) including cooperative cancellation notes. Also includes a complete YAML configuration template, logger extension settings, random port listening, and custom registration endpoints.</summary>
+    <category term="Microservices"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Configuration Management"/>
+    <category term="Server Configuration"/>
+    <category term="GrpcServerConfig"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/encoding-ghtml</id>
+    <title>HTML</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/encoding-ghtml"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/encoding-ghtml.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Complete guide to the encoding/ghtml package in GoFrame for HTML tag stripping, HTML entity and special-character escaping/unescaping, and in-place escaping of string values in maps and struct pointers via SpecialCharsMapOrStruct. Includes all 6 API signatures, behavioral differences, usage caveats, and runnable examples.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="ghtml"/>
+    <category term="HTML encoding"/>
+    <category term="HTML escaping"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/http-client</id>
+    <title>HTTPClient</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/http-client"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/http-client.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">A comprehensive overview of GoFrame&apos;s high-performance HTTP client component gclient. Covers constructors including g.Client, gclient.New, NewWithTimeout, and NewWithHttpClient, default 30-second timeout and Transport connection pool settings, Set* configuration and chainable methods, structured DoRequestObj requests, Response handling and closing rules, and key behavioral notes such as opt-in service discovery since v2.9.0.</summary>
+    <category term="Web Server"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="HTTP Client"/>
+    <category term="gclient"/>
+    <category term="HTTP Request"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/http-client-transport</id>
+    <title>HTTPClient - Transport</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/http-client-transport"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/http-client-transport.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">A comprehensive guide to customizing the underlying Transport of GoFrame&apos;s HTTPClient (gclient). Explains default Transport settings and why DisableKeepAlives must be set to false for connection pooling to take effect, plus SetTransport, v2.10.3 fine-grained transport timeouts, TLS verification and mTLS with SetTLSKeyCrt/SetTLSConfig/LoadKeyCrt, and Unix Socket transport.</summary>
+    <category term="Web Server"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="HTTPClient"/>
+    <category term="gclient"/>
+    <category term="Transport"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/senior-server-metrics</id>
+    <title>HTTPServer - Metrics</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/senior-server-metrics"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/senior-server-metrics.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">A complete reference to GoFrame HTTP Server built-in monitoring metrics, covering how gmetric enables collection, all 6 server metrics (including UpDownCounter and Histogram default millisecond buckets), all 8 attribute labels with accurate types (such as integer error.code and http.route fallback), and the exact per-metric attribute subsets (including http.route added to http.server.request.duration in v2.10.7).</summary>
+    <category term="Web Server"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="HTTP Server"/>
+    <category term="ghttp"/>
+    <category term="gmetric"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/container-gmap-funcs</id>
+    <title>Map - Methods</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-gmap-funcs"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-gmap-funcs.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Comprehensive method reference for GoFrame&apos;s container/gmap module, covering v2.10+ generic map constructors (KVMap, ListKVMap, TreeKVMap), NilChecker and SetNilChecker APIs, v2.10.3+ error-returning lazy-loading methods (GetOrSetFuncWithError, SetIfNotExistFuncWithError), and full traditional AnyAnyMap and ListMap operations including iteration, diffing, deep copying, and JSON serialization.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="gmap"/>
+    <category term="AnyAnyMap"/>
+    <category term="KVMap"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gdb-drivers</id>
+    <title>ORM - Drivers &amp; Features</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gdb-drivers"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gdb-drivers.md"/>
+    <published>2026-12-18T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">A complete reference to all 12 official GoFrame ORM database drivers (mysql, mariadb, tidb, oceanbase, pgsql, gaussdb, dm, mssql, oracle, sqlite, sqlitecgo, clickhouse), covering installation, link formats, type mappings, upsert implementations, row locks, and dialect-specific behaviors.</summary>
+    <category term="Core Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="ORM Drivers"/>
+    <category term="gdb"/>
+    <category term="MySQL"/>
+  </entry>
+  <entry>
     <id>https://goframe.org/preface</id>
     <title>Preface</title>
     <link rel="alternate" type="text/html" href="https://goframe.org/preface"/>
@@ -70,6 +310,198 @@
     <category term="Getting Started"/>
     <category term="Go Learning Resources"/>
     <category term="Quick Start"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/contrib-nosql-redis-conn</id>
+    <title>Redis - Conn</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/contrib-nosql-redis-conn"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/contrib-nosql-redis-conn.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Detailed guide to advanced features in GoFrame&apos;s gredis component, covering dedicated pinned physical connections via Conn and MustConn (supporting MULTI/EXEC, SELECT, and WATCH in single-instance and Sentinel modes since v2.10.3+, plus Cluster mode fallback caveats), full Conn and ConnCommand interfaces, Pub/Sub usage, and raw go-redis UniversalClient access via Client() for Pipeline and PoolStats().</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="gredis"/>
+    <category term="Redis"/>
+    <category term="Conn object"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/text-gregex-funcs</id>
+    <title>Regular Expressions - Methods</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/text-gregex-funcs"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/text-gregex-funcs.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Complete reference for all public methods of the GoFrame text/gregex regular expression component, covering IsMatch/IsMatchString checks, Match/MatchAll subpattern extraction, Quote metacharacter escaping, Replace/ReplaceFunc/ReplaceFuncMatch callback replacements, Split regex splitting, and Validate pattern validation with signatures and runnable examples.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="gregex"/>
+    <category term="regular expressions"/>
+    <category term="IsMatch"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/request-file-uploading</id>
+    <title>Request - File Uploading</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/request-file-uploading"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/request-file-uploading.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">This document provides a server-side guide to handling multipart file uploads in GoFrame, covering r.GetUploadFile and r.GetUploadFiles, UploadFile and UploadFiles Save methods with optional random renaming, structured single and multiple file receiving in standard routing using *ghttp.UploadFile and ghttp.UploadFiles with the type:&quot;file&quot; tag, and ClientMaxBodySize and FormParsingMemory server settings.</summary>
+    <category term="Web Server"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="File Uploading"/>
+    <category term="Request Input"/>
+    <category term="UploadFile"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/request-parameters</id>
+    <title>Request - Parameters</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/request-parameters"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/request-parameters.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Learn how ghttp.Request parses complex Query and Form parameters in GoFrame, including repeated query parameter auto-binding to struct slice fields (v2.10.4), array and nested Map parameters, filtered GetQueryMap preserving GET body values (v2.10.5), GetHeader default values (since v2.9.1), exported canonical ghttp.Header* constants (v2.10.4), deprecating HeaderXUrlPath in favor of RequestWithServePath for in-process route re-dispatch (v2.10.7), and strict-routing in:&quot;header&quot; / in:&quot;cookie&quot; struct tag binding.</summary>
+    <category term="Web Server"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="complex parameters"/>
+    <category term="request input"/>
+    <category term="Query parameters"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/crypto-grsa</id>
+    <title>RSA Algorithm-grsa</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/crypto-grsa"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/crypto-grsa.md"/>
+    <published>2026-01-27T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Use the grsa component in the GoFrame framework for RSA asymmetric encryption, decryption, and key management. Available since GoFrame v2.9.7, grsa supports generating PKCS#1 and PKCS#8 PEM key pairs, extracting PKCS#1 public keys, auto-detecting private key formats, and encrypting/decrypting with recommended OAEP padding (including custom hashes and Base64 helpers) as well as legacy PKCS#1 v1.5 compatibility.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="RSA Algorithm"/>
+    <category term="Encryption and Decryption"/>
+    <category term="grsa"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/micro-service/registry-discovery</id>
+    <title>Service Registry and Discovery</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/micro-service/registry-discovery"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/micro-service/registry-discovery.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Comprehensive guide to service registry and discovery in the GoFrame microservice framework managed by the gsvc component. Covers all 6 official registry implementations (file, etcd, polaris, zookeeper, consul, and nacos), highlighting consul.New error handling and functional options, nacos SDK v2.3.6 concurrency-safe functional options and deprecated Set* methods, and etcd inline auth and Option configuration. Also explains gsvc environment variable overrides, why gclient disables discovery by default and how to enable it via SetDiscovery or chained Discovery, and complete HTTP and gRPC examples.</summary>
+    <category term="Microservices"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="service registry"/>
+    <category term="service discovery"/>
+    <category term="microservice architecture"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/net-gsvc</id>
+    <title>Service Registry and Discovery</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/net-gsvc"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/net-gsvc.md"/>
+    <published>2026-12-18T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Overview and navigation bridge for GoFrame net/gsvc service registry and discovery abstraction, summarizing Registry, Registrar, Discovery, and Watcher interfaces along with LocalService, Endpoint, Endpoints, and Metadata data structures, linking to detailed microservices guides.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="gsvc"/>
+    <category term="Service Registry"/>
+    <category term="Service Discovery"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/web/session-file</id>
+    <title>Session - File</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/session-file"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/session-file.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">A complete guide to persistent file-backed Session storage using StorageFile in GoFrame. Explains per-request lazy loading, 8-byte millisecond timestamp TTL verification, dirty-only writes with Unix atomic snapshot replacement, asynchronous batched TTL refresh every 10 seconds, hourly expired file cleanup, custom directory paths, AES encryption options, and provides a runnable example.</summary>
+    <category term="Web Server"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Session"/>
+    <category term="File Storage"/>
+    <category term="ghttp.Server"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/container-gset-funcs</id>
+    <title>Set - Methods</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-gset-funcs"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-gset-funcs.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Comprehensive method reference for GoFrame&apos;s container/gset module, covering v2.10+ generic TSet[T comparable] constructors, NilChecker and SetNilChecker APIs, DeepCopy, conditional writes (AddIfNotExist*), set algebra (Intersect, Diff, Union, Complement), membership checks, Walk transformations, and JSON/UnmarshalValue serialization examples.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Framework"/>
+    <category term="Set Type"/>
+    <category term="gset"/>
+    <category term="TSet"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/text-gstr</id>
+    <title>String Processing</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/text-gstr"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/text-gstr.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Complete reference for the GoFrame text/gstr string processing component, providing rich string utilities beyond the Go standard library including NotFoundIndex, judgment and length, case and naming conversion (CaseConvert/CaseTypeMatch), splitting and destructuring (List2/List3), position lookup, callback replacement (ReplaceFunc/ReplaceIFunc), substring limiting, version validation and comparison (IsGNUVersion), and similarity calculation.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="gstr"/>
+    <category term="string processing"/>
+    <category term="text processing component"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/components/os-gtime-funcs</id>
+    <title>Time - Methods</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/os-gtime-funcs"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/os-gtime-funcs.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Comprehensive reference for core public methods of GoFrame&apos;s os/gtime component. Covers New and NewFrom* constructors, Format/FormatNew/FormatTo and Layout/LayoutNew/LayoutTo formatting, timestamps and time zone conversions (ToZone/ToLocation/Local/UTC), time arithmetic (Add/AddStr/AddDate/Round/Truncate/Sub/Clone), StartOf*/EndOf* boundaries with nanosecond precision options, comparisons, WeeksOfYear calendar helpers, and JSON/SQL Scan and Value interfaces.</summary>
+    <category term="Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="gtime"/>
+    <category term="time management"/>
+    <category term="methods"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/core/gconv-basic</id>
+    <title>Type Conversion - Types</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gconv-basic"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gconv-basic.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">A comprehensive guide to basic scalar and primitive slice type conversion in the GoFrame gconv package. Covers signed/unsigned integers, floats, booleans, strings, Byte/Bytes, Rune/Runes, and the complete slice conversion family (SliceAny, SliceBool, SliceInt*, SliceUint*, SliceFloat*, SliceStr and their plural aliases), along with exact numeric string parsing (hexadecimal 0x/0X and decimal) and boolean conversion rules.</summary>
+    <category term="Core Components"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="type conversion"/>
+    <category term="basic types"/>
+    <category term="gconv"/>
   </entry>
   <entry>
     <id>https://goframe.org/course/starbook/about-mvc</id>
@@ -472,22 +904,6 @@
     <category term="metadata"/>
   </entry>
   <entry>
-    <id>https://goframe.org/docs/components/crypto-gaes</id>
-    <title>AES</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/crypto-gaes"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/crypto-gaes.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Use the gaes component in the GoFrame framework for AES symmetric encryption and decryption. Built on Go standard library crypto/aes and crypto/cipher, gaes supports AES-128/192/256 key lengths, CBC mode with PKCS#7 padding, CFB mode with ZeroPadding, standalone PKCS#5/PKCS#7/Zero padding utilities, and production best practices for random IVs and Base64 encoding.</summary>
-    <category term="Components"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame Framework"/>
-    <category term="AES Algorithm"/>
-    <category term="Symmetric Encryption"/>
-    <category term="Encryption and Decryption"/>
-  </entry>
-  <entry>
     <id>https://goframe.org/quick/scaffold-api</id>
     <title>API Development Tutorial🌟</title>
     <link rel="alternate" type="text/html" href="https://goframe.org/quick/scaffold-api"/>
@@ -550,421 +966,5 @@
     <category term="Response"/>
     <category term="Status Code"/>
     <category term="API Documentation"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/web/api-document-openapiv3</id>
-    <title>API Document - OpenAPIv3</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/api-document-openapiv3"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/api-document-openapiv3.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">A complete guide to automatic OpenAPIv3 API documentation generation with GoFrame&apos;s goai component. Covers g.Meta metadata and protocol tags, response tags, x- extension tags, whole-body body:&quot;*&quot; request bodies, deepObject query serialization for objects, automatic Go type mappings including uuid.UUID, type enums, validation rule conversion, goai.Config options, and custom api.json authentication.</summary>
-    <category term="Web Server"/>
-    <category term="OpenAPIv3"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame Framework"/>
-    <category term="goai"/>
-    <category term="API Documentation"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/quick/api-doc</id>
-    <title>API Documentation</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/quick/api-doc"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/quick/api-doc.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Generate standards-compliant API documentation effortlessly with the GoFrame framework. This guide explains how to enrich API structs with g.Meta tags to automatically generate OpenAPIv3 specs and Swagger UI, and shows how to configure CommonResponse and CommonResponseDataField so generated docs accurately include your unified response wrapper.</summary>
-    <category term="Quick Start"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame Framework"/>
-    <category term="API Documentation Generation"/>
-    <category term="OpenAPIv3"/>
-    <category term="Swagger UI"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/other/system-signals</id>
-    <title>Appendix: System Signals List</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/other/system-signals"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/other/system-signals.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Quick reference for common Linux and Windows system signals, numeric values, default actions, and meanings, plus details on GoFrame os/gproc and ghttp.Server default shutdown signal handling (SIGINT, SIGQUIT, SIGKILL, SIGTERM, SIGABRT) and Unix graceful reload via SIGUSR1 for reliable service lifecycle management.</summary>
-    <category term="References"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame Framework"/>
-    <category term="system signals"/>
-    <category term="Linux signals"/>
-    <category term="Windows signals"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/components/container-garray</id>
-    <title>Array</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-garray"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-garray.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Comprehensive overview of the garray array container package in the GoFrame framework. garray provides normal arrays and sorted arrays with an optional concurrency-safety switch, uniqueness enforcement, and rich slice operations. Alongside traditional Array, IntArray, StrArray, and Sorted*Array types, v2.10+ introduces generic TArray[T comparable] and SortedTArray[T comparable] containers working with gutil.ComparatorT and gutil.ComparatorTStr for compile-time type safety.</summary>
-    <category term="Components"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame Framework"/>
-    <category term="garray"/>
-    <category term="array container"/>
-    <category term="concurrent safe"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/components/container-garray-funcs</id>
-    <title>Array - Methods</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-garray-funcs"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-garray-funcs.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Comprehensive method reference for GoFrame&apos;s garray package, covering common array operations (illustrated with StrArray), v2.10+ generic array constructors (TArray[T comparable] and SortedTArray[T comparable]), and sorted-array-specific methods (Add, SetUnique, SetComparator, SetSorter). Includes verified signatures and runnable examples for Append, InsertBefore/InsertAfter, Filter/FilterNil/FilterEmpty, RemoveValues, Range (including negative and omitted end), SubSlice, Sort, DeepCopy, and more.</summary>
-    <category term="Components"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame Framework"/>
-    <category term="garray"/>
-    <category term="array manipulation"/>
-    <category term="method reference"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/components/container-garray-example</id>
-    <title>Array - Usage</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-garray-example"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-garray-example.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Detailed guide to using garray containers in GoFrame, covering v2.10+ generic arrays TArray[T comparable] and SortedTArray[T comparable] as well as traditional array types. Demonstrates generic constructors (NewTArrayFrom*, NewTArraySize, NewSortedTArrayFrom*, NewSortedTArraySize), the comparable type constraint, gutil.ComparatorT/ComparatorTStr comparators, and common operations including search, traversal, pop, random access, filtering, reversal, merging, and JSON serialization.</summary>
-    <category term="Components"/>
-    <category term="GoFrame"/>
-    <category term="array"/>
-    <category term="Go language"/>
-    <category term="concurrency-safe"/>
-    <category term="sorted array"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/cli/run</id>
-    <title>Auto Compiling</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/cli/run"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/cli/run.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">The gf run command provided by the GoFrame CLI offers a hot-compiled-like experience for running Go applications. It watches .go file changes (write, create, remove, rename) in the working directory with debouncing, automatically rebuilds and restarts the process, and cleans up the temporary binary on exit. Developers can configure path, extra build flags, process args, watched directory paths (watchPaths), and ignored directory glob patterns (ignorePatterns) via CLI flags or the gfcli.run node in hack/config.yaml.</summary>
-    <category term="Development Tools"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame framework"/>
-    <category term="gf run"/>
-    <category term="auto compile"/>
-    <category term="hot reload"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error</id>
-    <title>Avoid Object Initialization and sql.ErrNoRows Judgment in Queries</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Best practices for executing SQL queries in GoFrame ORM: avoid pre-initializing the returned struct object, pass the address of a nil pointer (&amp;out) to Scan, and detect empty results uniformly via out == nil to eliminate unnecessary allocations and sql.ErrNoRows error-handling complexity.</summary>
-    <category term="Core Components"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame Framework"/>
-    <category term="ORM"/>
-    <category term="gdb"/>
-    <category term="SQL Queries"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/components/encoding-gbase64</id>
-    <title>BASE64</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/encoding-gbase64"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/encoding-gbase64.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Complete guide to the encoding/gbase64 package in GoFrame wrapping Go&apos;s base64.StdEncoding with 13 public functions for byte slice, string, and file BASE64 encoding and decoding, including Must* helpers. Covers all API signatures, standard alphabet and error handling guidelines, and runnable examples.</summary>
-    <category term="Components"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame framework"/>
-    <category term="gbase64"/>
-    <category term="BASE64"/>
-    <category term="BASE64 encoding"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/web/senior-basic-auth</id>
-    <title>BasicAuth Authentication</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/senior-basic-auth"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/senior-basic-auth.md"/>
-    <published>2026-12-18T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">A complete guide to HTTP Basic Authentication using GoFrame&apos;s built-in ghttp.Request.BasicAuth(user, pass, tips...) method. Covers Authorization header parsing and 401/403 response rules, complete usage examples in group middleware, HookBeforeServe (protecting OpenAPI/Swagger or PProf), and single handlers, testing via curl and GoFrame HTTPClient, plus security best practices with HTTPS/TLS and multi-user constant-time verification.</summary>
-    <category term="Web Server"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame Framework"/>
-    <category term="ghttp"/>
-    <category term="BasicAuth"/>
-    <category term="HTTP Basic Authentication"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/components/encoding-gbinary</id>
-    <title>Binary</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/encoding-gbinary"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/encoding-gbinary.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Complete guide to the encoding/gbinary package in GoFrame for converting between Go basic data types and byte slices as well as bit-level integer encoding. Covers default Little-Endian APIs (Encode, EncodeByLength, Decode, Encode*/DecodeTo*), explicit Little-Endian (Le*) and Big-Endian (Be*) families, LeFillUpSize/BeFillUpSize byte padding, Bit manipulation APIs, and runnable examples.</summary>
-    <category term="Components"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame framework"/>
-    <category term="gbinary"/>
-    <category term="binary encoding"/>
-    <category term="binary decoding"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/articles/go-ecommerce-database-sharding-millions</id>
-    <title>Breaking Performance Bottlenecks: Practical Database Sharding for Tens of Millions of Records in a Go E-commerce System</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/articles/go-ecommerce-database-sharding-millions"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/articles/go-ecommerce-database-sharding-millions.md"/>
-    <published>2025-03-18T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Using a real-world e-commerce system as a case study with Go and MySQL, this article details the design philosophy and practical implementation of database and table sharding to help developers tackle large-scale data challenges with ease.</summary>
-    <category term="Community"/>
-    <category term="GoFrame"/>
-    <category term="Database Sharding"/>
-    <category term="Database Partitioning"/>
-    <category term="Horizontal Scaling"/>
-    <category term="MySQL Sharding"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/components/os-gbuild</id>
-    <title>Build Information</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/os-gbuild"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/os-gbuild.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Complete guide to GoFrame&apos;s os/gbuild build information component, detailing all BuildInfo struct fields (GoFrame, Golang, Git, Time, Version, Data), built-in key constants (BuiltGit, BuiltTime, BuiltVersion), core API functions (Info, Get, Data), and end-to-end examples of injecting and reading build metadata and custom varMap values using gf build and hack/config.yaml.</summary>
-    <category term="Components"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame Framework"/>
-    <category term="gbuild"/>
-    <category term="Build Information"/>
-    <category term="gf build"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/core/gcache</id>
-    <title>Caching</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcache"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcache.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Overview of the gcache module in GoFrame, providing unified cache management with a lazily initialized high-speed in-memory adapter via sync.OnceValue and extensible adapters such as Redis. Explains *gvar.Var generic return values for safe type conversion, DurationNoExpire constant, and key type matching rules.</summary>
-    <category term="Core Components"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame Framework"/>
-    <category term="gcache"/>
-    <category term="cache management"/>
-    <category term="in-memory cache"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/components/os-gcache</id>
-    <title>Caching</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/os-gcache"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/os-gcache.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Cache management implemented by the gcache module in the GoFrame framework. gcache provides a concurrency-safe in-memory cache with support for expiration, LRU eviction, and extensible adapters to improve web application performance and efficiency in high-concurrency scenarios. Refer to the Caching section for in-depth guidance on caching strategies, configuration, and best practices.</summary>
-    <category term="Components"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame framework"/>
-    <category term="gcache"/>
-    <category term="cache management"/>
-    <category term="web development"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/core/gcache-memory</id>
-    <title>Caching - In-Memory</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcache-memory"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcache-memory.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Comprehensive guide to GoFrame gcache default high-speed in-memory adapter AdapterMemory, covering basic read/write usage, TTL expiration and asynchronous cleanup, GetOrSetFunc and GetOrSetFuncLock concurrency control, and synchronous LRU eviction where missed lookups do not evict live entries.</summary>
-    <category term="Core Components"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame Framework"/>
-    <category term="Cache Management"/>
-    <category term="In-Memory Cache"/>
-    <category term="AdapterMemory"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/core/gcache-interface</id>
-    <title>Caching - Interface</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcache-interface"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcache-interface.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Detailed guide to the interface-oriented design of GoFrame gcache component, listing the complete Adapter interface method signatures and Func type definition. Explains why NewWithAdapter is preferred over New plus SetAdapter to avoid unused memory adapter timers, along with SetAdapter and GetAdapter usage.</summary>
-    <category term="Core Components"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame framework"/>
-    <category term="cache management"/>
-    <category term="interface design"/>
-    <category term="Adapter interface"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/core/gcache-funcs</id>
-    <title>Caching - Methods</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcache-funcs"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcache-funcs.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Complete reference of exported types, constants, constructors, adapters, and methods in GoFrame v2.10.6 gcache package, covering Func, DurationNoExpire, New/NewWithAdapter, memory and Redis adapters, SetIfNotExistFunc/Lock, GetOrSetFunc/Lock mutex semantics, Close behavior, and all Must* methods.</summary>
-    <category term="Core Components"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame Framework"/>
-    <category term="cache management"/>
-    <category term="gcache"/>
-    <category term="methods reference"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/core/gcache-redis</id>
-    <title>Caching - Redis</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcache-redis"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcache-redis.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Detailed guide to GoFrame gcache Redis adapter AdapterRedis, showing how to initialize Redis caches cleanly with gcache.NewWithAdapter and gcache.NewAdapterRedis to avoid unused memory timers, alongside production caveats for Clear/Size, KEYS * in Data/Keys/Values, and lack of distributed locking in GetOrSetFuncLock.</summary>
-    <category term="Core Components"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame Framework"/>
-    <category term="Cache Management"/>
-    <category term="Redis Cache"/>
-    <category term="gcache"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/course/starbook/appendix</id>
-    <title>Chapter 6 - Postscript</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/course/starbook/appendix"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/course/starbook/appendix.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">This chapter provides further learning directions and optimization suggestions for the Star English Book project, including post-middleware and custom error messages, moving Jwtkey into config.yaml, implementing JWT whitelist/blacklist mechanisms, and validating word data before writing to the database.</summary>
-    <category term="Tutorials"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame framework"/>
-    <category term="Golang"/>
-    <category term="middleware"/>
-    <category term="JWT mechanism"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/components/encoding-gcharset</id>
-    <title>Charset Conversion</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/encoding-gcharset"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/encoding-gcharset.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Complete guide to the encoding/gcharset package in GoFrame, built on golang.org/x/text/encoding/ianaindex for converting between Chinese (GBK/GB18030/GB2312/Big5), Japanese, Korean, Unicode, and other international character encodings. Covers Supported, Convert, ToUTF8, and UTF8To, parameter ordering, GB2312 alias behavior, and runnable examples.</summary>
-    <category term="Components"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame framework"/>
-    <category term="gcharset"/>
-    <category term="charset conversion"/>
-    <category term="character encoding conversion"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/cli</id>
-    <title>CLI Tool</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/cli"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/cli.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Overview of the powerful gf command-line development tool provided by the GoFrame framework. Covering 14 core subcommands—project scaffolding, code generation, auto compiling, cross-compiling, resource packing, Docker image building, template parsing, offline documentation serving, AI coding-agent linking, Golang environment inspection, framework upgrades, and compatibility fixing—gf supports both CLI flags and hack/config.yaml configuration along with debug mode to streamline engineering workflows.</summary>
-    <category term="Development Tools"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame framework"/>
-    <category term="gf command line tool"/>
-    <category term="development tools"/>
-    <category term="CLI tool"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/cli/gen</id>
-    <title>Code Generating</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/cli/gen"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/cli/gen.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Core code generation module of the GoFrame CLI tool starting from v2, offering automated code generation for dao/do/entity ORM models, protobuf compilation, pbentity message files, HTTP controllers and SDKs, service interfaces, and enum maintenance. Designed to standardize project code structure, simplify development complexity, and let developers focus on business logic, it is especially beneficial for enterprise-level and team projects.</summary>
-    <category term="Development Tools"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame Framework"/>
-    <category term="gf gen"/>
-    <category term="Code Generation"/>
-    <category term="CLI Tool"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/components/encoding</id>
-    <title>Codec</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/encoding"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/encoding.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Comprehensive overview of all 13 subpackages under GoFrame&apos;s encoding module, covering structured format codecs (JSON, XML, YAML, TOML, INI, Properties), transport and web escaping codecs (Binary, BASE64, URL, HTML), classic non-cryptographic Hash functions, Charset conversion, and Zlib/GZip/Zip compression utilities to help developers choose the right package.</summary>
-    <category term="Components"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame framework"/>
-    <category term="encoding"/>
-    <category term="decoding"/>
-    <category term="codec"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/cli/agents</id>
-    <title>Coding Agents</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/cli/agents"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/cli/agents.md"/>
-    <published>2026-12-18T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Introduced in GoFrame v2.10.4, the gf agents CLI command links tool-specific configuration paths for 67 registered local AI coding agents—including Claude Code, Cursor, Codex, Gemini CLI, Antigravity, Windsurf, Trae, Qwen Code, Kimi Code CLI, Cline, and Roo Code—to the project canonical sources .agents/ and AGENTS.md via relative symlinks. This guide covers root discovery, TTY interactive and one-shot modes, all CLI flags, aliases, and safety guards.</summary>
-    <category term="Development Tools"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame framework"/>
-    <category term="gf agents"/>
-    <category term="AI coding agents"/>
-    <category term="AI Agent"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/core/gcmd</id>
-    <title>Command</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gcmd"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gcmd.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Introduces the gcmd command-line management component of the GoFrame framework, providing structured parameter management, multi-level commands, automatic type conversion, parameter validation, tracing, reading parameters from configuration components, and automatic help generation.</summary>
-    <category term="Core Components"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame Framework"/>
-    <category term="gcmd"/>
-    <category term="Command Line Management"/>
-    <category term="Command Line Arguments"/>
   </entry>
 </feed>

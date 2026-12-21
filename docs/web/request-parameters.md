@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "Web Server"
 category: "Web Server / Request Input"
 published: "2024-11-24"
-updated: "2026-12-18"
-description: "Learn how ghttp.Request parses complex Query and Form parameters in GoFrame, including repeated query parameter auto-binding to struct slice fields (v2.10.4), array and nested Map parameters, filtered GetQueryMap preserving GET body values (v2.10.5), GetHeader default values (since v2.9.1), exported canonical ghttp.Header* constants (v2.10.4), and strict-routing in:\"header\" / in:\"cookie\" struct tag binding."
-keywords: ["GoFrame", "GoFrame framework", "complex parameters", "request input", "Query parameters", "Form parameters", "repeated parameters", "slice binding", "array parameters", "Map parameters", "GetQueryMap", "Header parameters", "GetHeader", "Header constants", "in tag", "Cookie binding", "ghttp"]
+updated: "2026-12-21"
+description: "Learn how ghttp.Request parses complex Query and Form parameters in GoFrame, including repeated query parameter auto-binding to struct slice fields (v2.10.4), array and nested Map parameters, filtered GetQueryMap preserving GET body values (v2.10.5), GetHeader default values (since v2.9.1), exported canonical ghttp.Header* constants (v2.10.4), deprecating HeaderXUrlPath in favor of RequestWithServePath for in-process route re-dispatch (v2.10.7), and strict-routing in:\"header\" / in:\"cookie\" struct tag binding."
+keywords: ["GoFrame", "GoFrame framework", "complex parameters", "request input", "Query parameters", "Form parameters", "repeated parameters", "slice binding", "array parameters", "Map parameters", "GetQueryMap", "Header parameters", "GetHeader", "Header constants", "RequestWithServePath", "in tag", "Cookie binding", "ghttp"]
 ---
 
 # Request - Parameters
@@ -337,11 +337,30 @@ Starting from `v2.10.4`, `net/ghttp` (`ghttp_header.go`) exports commonly used `
 | `ghttp.HeaderAccessControlRequestHeaders` | `"Access-Control-Request-Headers"` |
 | `ghttp.HeaderAccessControlRequestMethod` | `"Access-Control-Request-Method"` |
 
-#### Custom Route Header
+#### In-Process Route Re-Dispatch (`v2.10.7` Security Change)
 
-| Constant | Value | Description |
-| --- | --- | --- |
-| `ghttp.HeaderXUrlPath` | `"X-Url-Path"` | Used by custom route handlers to specify the matching path without mutating `URL.Path` (canonicalized to `"X-Url-Path"` since `v2.10.4`). |
+| Constant / Function | Description |
+| --- | --- |
+| `ghttp.HeaderXUrlPath` | **Deprecated (since `v2.10.7`)**: Historical routing override header `"X-Url-Path"`. Starting from `v2.10.7`, `Server.ServeHTTP` ignores and deletes any client-supplied `X-Url-Path` header before routing to prevent external callers from forging the header to bypass path-based access controls. |
+| `ghttp.RequestWithServePath(r *http.Request, path string) *http.Request` | **Added in `v2.10.7`**: Safely attaches an application-chosen routing path to the request `context` for in-process re-dispatch (such as inside `s.SetHandler`), keeping the original client `r.URL.Path` unchanged while still executing middleware and hooks registered on the target route. Pass an empty string `""` to clear a previous override. |
+
+If your application previously used `ghttp.HeaderXUrlPath` inside `SetHandler` for in-process re-dispatch, migrate to `ghttp.RequestWithServePath`:
+
+```go
+s.SetHandler(func(w http.ResponseWriter, r *http.Request) {
+	// Before (no longer takes effect in v2.10.7+; header is ignored and stripped):
+	// r.Header.Set(ghttp.HeaderXUrlPath, "/internal")
+	// s.ServeHTTP(w, r)
+
+	// After (recommended in v2.10.7+):
+	r = ghttp.RequestWithServePath(r, "/internal")
+	s.ServeHTTP(w, r)
+})
+```
+
+:::warning Security Note
+The `path` passed to `ghttp.RequestWithServePath` must be determined strictly by server-side application code. **Never** pass a client header or any other client-controlled value directly, as doing so would still allow access control bypass.
+:::
 
 ### Binding Headers and Cookies with `in:"header"` and `in:"cookie"` Struct Tags
 

@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "Components"
 category: "Components / Encoding & Decoding"
 published: "2024-11-24"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "Complete guide to the encoding/ghtml package in GoFrame for HTML tag stripping, HTML entity and special-character escaping/unescaping, and in-place escaping of string values in maps and struct pointers via SpecialCharsMapOrStruct. Includes all 6 API signatures, behavioral differences, usage caveats, and runnable examples."
 keywords: ["GoFrame", "GoFrame framework", "ghtml", "HTML encoding", "HTML escaping", "StripTags", "Entities", "EntitiesDecode", "SpecialChars", "SpecialCharsDecode", "SpecialCharsMapOrStruct", "XSS prevention", "strip HTML tags", "html.EscapeString", "web security"]
 ---
@@ -48,7 +48,7 @@ import "github.com/gogf/gf/v2/encoding/ghtml"
    - **Supported types**: Accepts a `map` (such as `map[string]string`, `map[string]any`, or a pointer to a map; `any` values whose dynamic type is `string` are escaped as well) or a **pointer to a `struct`** (`&article`).
    - **Invalid inputs**: Passing a **non-pointer `struct` value** (e.g., `article`) or an unsupported type (slice, int, string, etc.) returns an error with code `gcode.CodeInvalidParameter`.
    - **Top-level only**: It only inspects top-level map entries or top-level struct fields; it does **not** recurse into nested structs, nested maps, or slices.
-   - **Exported struct fields**: In `v2.10.6`, every `string` field on the target struct must be **exported** (capitalized), as calling reflection `Set` on an unexported `string` field will panic.
+   - **Unexported fields & named string types**: Starting from `v2.10.7`, `SpecialCharsMapOrStruct` checks `CanSet()` and automatically skips unexported (unsettable) struct fields instead of panicking, and uses `SetString` so custom named types with underlying type `string` (e.g., `type Title string`) are supported as well. (In `v2.10.6` and earlier, unexported `string` fields caused a reflection panic.)
 
 ## Examples
 

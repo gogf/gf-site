@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "Microservices"
 category: "Microservices"
 published: "2024-11-24"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "A comprehensive guide to gRPC server configuration in GoFrame v2.10.6. Covers all fields of GrpcServerConfig, default values returned by NewConfig(), batch updates via SetWithMap and MustSetWithMap, and the v2.10.6 server-side unary timeout controls (Timeout, MethodTimeouts, and the built-in UnaryTimeout interceptor) including cooperative cancellation notes. Also includes a complete YAML configuration template, logger extension settings, random port listening, and custom registration endpoints."
 keywords: ["GoFrame", "GoFrame Framework", "Configuration Management", "Server Configuration", "GrpcServerConfig", "Timeout", "MethodTimeouts", "UnaryTimeout", "Options", "SetWithMap", "MustSetWithMap", "Log Configuration", "Log Component", "Server Listening", "Error Logging", "Access Logging", "gRPC Service", "Service Registration", "Endpoints"]
 ---
@@ -80,7 +80,7 @@ Calling `grpcx.Server.NewConfig()` initializes a `GrpcServerConfig` with default
 
 | Field | YAML Key | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `Name` | `name` | `string` | `"default"` | Service name used for service registration and discovery |
+| `Name` | `name` | `string` | `"default"` | Service name used for service registration and discovery (starting from `v2.10.7`, must not contain the `/` separator; otherwise initialization, registration, or client dialing fails) |
 | `Address` | `address` | `string` | `":0"` (note) | Listening address (must contain a port); empty in `NewConfig()`, automatically set to `":0"` (random free port) in `Server.New()` when empty |
 | `Logger` | `logger` | `*glog.Logger` | `glog.New()` | Logger instance for the server; supports all `glog` options via the `grpc.logger` sub-node |
 | `LogPath` | `logPath` | `string` | `""` | Directory path for storing access and error log files |
@@ -213,6 +213,13 @@ UnaryTracing -> UnaryLogger -> UnaryTimeout -> UnaryRecover -> UnaryAllowNilRes 
 :::
 
 ## Notes
+
+### Service Name Constraints (Since `v2.10.7`)
+
+Starting from `GoFrame v2.10.7`, `grpcx` prohibits service names from containing `gsvc.DefaultSeparator` (`/`) to avoid corrupting registry key paths:
+
+- On the server side, `grpcx.Server.New` and service registration panic if `GrpcServerConfig.Name` or any registered service name contains `/`;
+- On the client side, `grpcx.Client.NewGrpcClientConn` returns a `gcode.CodeInvalidParameter` error if the target service name contains `/`.
 
 ### Listening Port Configuration
 

@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "Components"
 category: "Components / Data Structures / 数组类型-garray"
 published: "2024-11-24"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "Comprehensive method reference for GoFrame's garray package, covering common array operations (illustrated with StrArray), v2.10+ generic array constructors (TArray[T comparable] and SortedTArray[T comparable]), and sorted-array-specific methods (Add, SetUnique, SetComparator, SetSorter). Includes verified signatures and runnable examples for Append, InsertBefore/InsertAfter, Filter/FilterNil/FilterEmpty, RemoveValues, Range (including negative and omitted end), SubSlice, Sort, DeepCopy, and more."
 keywords: ["GoFrame", "GoFrame Framework", "garray", "array manipulation", "method reference", "StrArray", "TArray", "SortedTArray", "Filter", "FilterNil", "RemoveValues", "DeepCopy", "Range", "SubSlice", "SetUnique", "SetComparator", "SetSorter"]
 ---
@@ -113,7 +113,7 @@ func ExampleStrArray_Clear() {
 
 ## `Clone`
 
-- Description: Clone the current array and return a new array with identical elements and concurrency-safety setting (shallow copy of slice elements).
+- Description: Clone the current array and return a new array with identical elements and concurrency-safety setting (shallow copy of slice elements). For sorted arrays (`SortedTArray` / `Sorted*Array`), starting from `v2.10.7`, the cloned instance also preserves the uniqueness flag (`SetUnique`) and custom sorter (`SetSorter`).
 - Format:
 
 ```go
@@ -207,7 +207,7 @@ func ExampleStrArray_CountValues() {
 
 ## `DeepCopy`
 
-- Description: Perform a deep copy of the array and every element inside it, returning the copied instance as `any` (assert to the concrete type when using; returns `nil` if the receiver is `nil`). Implemented by all array types including `TArray[T]` and `SortedTArray[T]`.
+- Description: Perform a deep copy of the array and every element inside it, returning the copied instance as `any` (assert to the concrete type when using; returns `nil` if the receiver is `nil`). Implemented by all array types including `TArray[T]` and `SortedTArray[T]`; for sorted arrays, starting from `v2.10.7`, `DeepCopy` also preserves the uniqueness flag (`SetUnique`) and custom sorter (`SetSorter`).
 - Format:
 
 ```go
@@ -793,7 +793,7 @@ func ExampleStrArray_PopLeft() {
 
 ## `PopLefts`
 
-- Description: Pop and return `size` items from the left side of the array. If `size` exceeds the array length, all items are popped and returned. If `size <= 0` or the array is empty, returns `nil`.
+- Description: Pop and return `size` items from the left side of the array. If `size` exceeds the array length, all items are popped and returned. If `size <= 0` or the array is empty, returns `nil`. Starting from `v2.10.7`, the returned slice no longer shares writable backing memory with the array (its capacity is capped or the array's backing slice is reallocated), so subsequent appends cannot overwrite each other.
 - Format:
 
 ```go
@@ -887,7 +887,7 @@ func ExampleStrArray_PopRight() {
 
 ## `PopRights`
 
-- Description: Pop and return `size` items from the right side of the array. If `size` exceeds the array length, all items are popped and returned. If `size <= 0` or the array is empty, returns `nil`.
+- Description: Pop and return `size` items from the right side of the array. If `size` exceeds the array length, all items are popped and returned. If `size <= 0` or the array is empty, returns `nil`. Starting from `v2.10.7`, the returned slice no longer shares writable backing memory with the array (cloned on partial pops, or reallocated on full pops), preventing subsequent appends from overwriting popped items.
 - Format:
 
 ```go

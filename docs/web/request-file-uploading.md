@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "Web Server"
 category: "Web Server / Request Input"
 published: "2024-11-24"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "This document provides a server-side guide to handling multipart file uploads in GoFrame, covering r.GetUploadFile and r.GetUploadFiles, UploadFile and UploadFiles Save methods with optional random renaming, structured single and multiple file receiving in standard routing using *ghttp.UploadFile and ghttp.UploadFiles with the type:\"file\" tag, and ClientMaxBodySize and FormParsingMemory server settings."
 keywords: ["GoFrame", "GoFrame framework", "File Uploading", "Request Input", "UploadFile", "UploadFiles", "GetUploadFile", "GetUploadFiles", "multipart", "standard router", "type tag", "ClientMaxBodySize", "FormParsingMemory", "single file upload", "multiple file upload", "Save method"]
 ---
@@ -42,7 +42,8 @@ In standard routing, you can receive uploaded files directly through request str
 - **API documentation tags**: Declare `mime:"multipart/form-data"` in `g.Meta` and add `type:"file"` on file fields so `OpenAPIv3` / `Swagger UI` renders file upload controls properly.
 
 :::note
-Uploaded files are received via `multipart/form-data` as ordinary request struct fields. Do **not** put `body:"*"` on `*ghttp.UploadFile` or `ghttp.UploadFiles` fields (`body:"*"` is strictly for top-level `JSON` array request bodies and rejects upload file types at route registration).
+1. Uploaded files are received via `multipart/form-data` as ordinary request struct fields. Do **not** put `body:"*"` on `*ghttp.UploadFile` or `ghttp.UploadFiles` fields (`body:"*"` is strictly for top-level `JSON` array request bodies and rejects upload file types at route registration).
+2. Starting from `v2.10.7`, if a client submits a non-file parameter (such as an empty string) under the name of a `*ghttp.UploadFile` or `ghttp.UploadFiles` field, the framework automatically filters out the non-file value during struct binding and leaves the field empty for subsequent validation (such as `v:"required"`), instead of panicking during struct conversion.
 :::
 
 ### Usage Example

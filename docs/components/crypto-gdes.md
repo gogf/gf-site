@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "Components"
 category: "Components / Cryptography"
 published: "2024-11-24"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "Use the gdes component in the GoFrame framework for DES and 3DES (TripleDES) symmetric encryption and decryption. Built on Go standard library crypto/des, gdes supports ECB and CBC modes for both DES and TripleDES, PKCS5PADDING and NOPADDING options, and automatic expansion of 16-byte TripleDES keys to 24 bytes for legacy system compatibility."
 keywords: ["GoFrame", "GoFrame Framework", "DES Algorithm", "3DES", "TripleDES", "gdes", "Symmetric Encryption", "EncryptECB", "DecryptECB", "EncryptECBTriple", "DecryptECBTriple", "EncryptCBC", "DecryptCBC", "EncryptCBCTriple", "DecryptCBCTriple", "PKCS5PADDING", "NOPADDING", "crypto"]
 ---
@@ -59,9 +59,9 @@ import "github.com/gogf/gf/v2/crypto/gdes"
 | Function Signature | Description |
 | --- | --- |
 | `Padding(text []byte, padding int) ([]byte, error)` | Pads input according to `NOPADDING` or `PKCS5PADDING` (returns an error for unsupported padding values). |
-| `UnPadding(text []byte, padding int) ([]byte, error)` | Removes padding according to `NOPADDING` or `PKCS5PADDING`. |
-| `PaddingPKCS5(text []byte, blockSize int) []byte` | Applies `PKCS#5` padding for the given `blockSize`. |
-| `UnPaddingPKCS5(text []byte) []byte` | Strips `PKCS#5` padding using the value of the final byte. |
+| `UnPadding(text []byte, padding int) ([]byte, error)` | Validates and removes padding according to `NOPADDING` or `PKCS5PADDING`; since `v2.10.7`, `PKCS5PADDING` verifies non-empty input, padding length bounds, and byte consistency, returning `gcode.CodeInvalidParameter` on invalid padding. |
+| `PaddingPKCS5(text []byte, blockSize int) []byte` | Applies `PKCS#5` padding for the given `blockSize` (since `v2.10.7`, always returns a newly allocated slice without mutating the caller's backing array). |
+| `UnPaddingPKCS5(text []byte) []byte` | Validates and strips `PKCS#5` padding (since `v2.10.7`, safely returns `nil` for empty input or invalid padding bytes). |
 
 ### Key and `IV` Rules
 
@@ -202,5 +202,5 @@ func main() {
 ## Important Notes
 
 1. **Binary Ciphertext Encoding**: Encryption functions return raw binary `[]byte`. Encode the output with `Base64` or `Hex` before text transport or storage, and decode back to raw `[]byte` before calling `Decrypt*`.
-2. **Block Alignment and Input Validation**: `DecryptECB`, `DecryptCBC`, `DecryptECBTriple`, and `DecryptCBCTriple` expect valid `8`-byte-aligned ciphertexts. Passing corrupted, empty, or misaligned ciphertext (or decrypting with the wrong key when using `UnPaddingPKCS5`) can produce invalid output or slice errors—validate inputs before decryption.
+2. **Block Alignment and Padding Validation**: `DecryptECB`, `DecryptCBC`, `DecryptECBTriple`, and `DecryptCBCTriple` require `8`-byte-aligned ciphertexts. Starting from `v2.10.7`, all decrypt methods validate ciphertext block alignment upfront and verify `PKCS5PADDING` bytes on unpadding, safely returning a `gcode.CodeInvalidParameter` error (`nil` for `UnPaddingPKCS5`) on misaligned or corrupted inputs instead of panicking.
 3. **Prefer Modern Algorithms**: Unless legacy protocol compatibility requires `DES` or `3DES`, migrate new systems to [AES](https://goframe.org/docs/components/crypto-gaes) or Go's standard library `AES-GCM`.
