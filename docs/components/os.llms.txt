@@ -1,0 +1,179 @@
+# GoFrame — System
+
+> Modules related to the operating system in the GoFrame framework, including how to manage and use operating system features on different platforms, providing system-level tools and components to help developers with more efficient software development.
+
+## Section Metadata
+
+- Section Path: Components Category / System
+- Section Page: https://goframe.org/docs/components/os
+- Docs Version: 2.9.x
+- Documents: 37 docs (~34,907 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Components Category](https://goframe.org/en/docs/components.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Time](https://goframe.org/en/docs/components/os-gtime.llms.txt) (5 docs, ~6,009 tokens): The gtime module is a general time management module of the GoFrame framework, which extends the functionality of Golang's standard library…
+- [Timer](https://goframe.org/en/docs/components/os-gtimer.llms.txt) (2 docs, ~1,067 tokens): gtimer is a concurrent safe and high-performance timer suitable for scenarios with a large number of scheduled tasks and delayed tasks. It…
+- [Cron Job](https://goframe.org/en/docs/components/os-gcron.llms.txt) (4 docs, ~3,804 tokens): Usage of the gcron module in the GoFrame framework, providing crontab-like scheduled task management features, supporting second-level…
+- [File Watching](https://goframe.org/en/docs/components/os-gfsnotify.llms.txt) (3 docs, ~1,257 tokens): Use the gfsnotify module in the GoFrame framework to implement the watching of files and directories. gfsnotify can detect changes such as…
+- [Process](https://goframe.org/en/docs/components/os-gproc.llms.txt) (4 docs, ~2,643 tokens): Methods for implementing process management and inter-process communication using the gproc module of the GoFrame framework. gproc uses…
+
+## Documents
+
+### Direct Documents
+
+- [Mutex](https://goframe.org/docs/components/os-gmutex.md) (updated: 2026-01-27, ~1,103 tokens)
+  - Summary: The gmutex mutex in the GoFrame framework supports concurrent read/write control, similar to the standard library's sync.RWMutex. It features Try* methods and *Func methods for…
+  - Sections: Benchmark | Example 1, Basic Usage | Example 2, *Func Usage
+  - Keywords: GoFrame Framework, gmutex mutex, mutex tutorial, concurrent read/write control, lock mechanism optimization, TryLock method, Func method example, benchmark
+- [Memory Lock](https://goframe.org/docs/components/os-gmlock.md) (updated: 2026-01-27, ~874 tokens)
+  - Summary: The memory lock module provides dynamic mutex lock functionality based on the GoFrame framework, supporting concurrent safety and the TryLock feature by dynamically generating…
+  - Sections: Example 1: Basic Usage | Example 2: TryLock Non-blocking Lock
+  - Keywords: memory lock, dynamic mutex lock, GoFrame, gmlock, concurrency safety, TryLock, Remove method, dynamic creation of mutex locks
+- [Context](https://goframe.org/docs/components/os-gctx.md) (updated: 2026-01-27, ~144 tokens)
+  - Summary: The basic concepts and common methods of the gctx component in the GoFrame framework. gctx is used to simplify trace tracing and context object management, facilitating process…
+  - Sections: Introduction | Common Methods
+  - Keywords: GoFrame, GoFrame framework, gctx, context management, trace tracing, process initialization, context object, component API
+- [Command](https://goframe.org/docs/components/os-gcmd.md) (updated: 2026-01-27, ~22 tokens)
+  - Summary: Use the command management component gcmd in the GoFrame framework for command line operations, including how to create and manage commands, execute commands, and configure…
+  - Keywords: GoFrame, GoFrame Framework, Command Management, gcmd, Core Component, Command Line Tool, Development Framework, Command Execution
+- [Goroutine](https://goframe.org/docs/components/os-grpool.md) (updated: 2026-01-27, ~2,428 tokens)
+  - Summary: A lightweight coroutine management tool in Go, grpool, discussing its performance advantages and resource reuse under high concurrency. Through pooling technology, it manages a…
+  - Sections: Introduction | Pain Points | Concept Introduction | Usage Introduction | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, goroutine, coroutine pool, high concurrency, grpool, task queue, resource management
+- [Logging](https://goframe.org/docs/components/os-glog.md) (updated: 2026-01-27, ~38 tokens)
+  - Summary: Implement the log management function through the glog module of the GoFrame framework, helping users master the methods and techniques for efficient log processing using the…
+  - Keywords: GoFrame, GoFrame framework, glog module, log management, log function, log component, log recording, log processing
+- [Caching](https://goframe.org/docs/components/os-gcache.md) (updated: 2026-01-27, ~36 tokens)
+  - Summary: Implement cache management through the gcache module in the GoFrame framework. Learn how to use this module in your web development projects to improve performance and efficiency,…
+  - Keywords: GoFrame, GoFrame Framework, gcache, Cache Management, Web Development, Backend Framework, Open Source, High Performance
+- [File](https://goframe.org/docs/components/os-gfile.md) (updated: 2026-01-27, ~11,041 tokens)
+  - Summary: The gfile component provides rich file and directory operations for the GoFrame framework, including file content reading, caching mechanism, file copying and moving, directory…
+  - Sections: Introduction | Content Management | Content Replacement | File Time | File Size | File Sorting ...
+  - Keywords: GoFrame, gfile, file management, caching mechanism, file operations, directory scanning, file copying, permission settings
+- [Resource](https://goframe.org/docs/components/os-gres.md) (updated: 2026-01-27, ~36 tokens)
+  - Summary: Resource management techniques in the GoFrame framework, discussing the usage of the gres module in detail. By referring to related core component documentation, users can…
+  - Keywords: resource management, GoFrame, gres module, component documentation, website performance, site resources, core components, module implementation
+- [Environment](https://goframe.org/docs/components/os-genv.md) (updated: 2026-01-27, ~575 tokens)
+  - Summary: The genv environment variable management component in the GoFrame framework, including how to batch set environment variables and how to obtain environment variables through…
+  - Sections: SetMap | GetWithCmd | All | Map | Get | Set ...
+  - Keywords: GoFrame, Environment Variable Management, genv, SetMap, GetWithCmd, GoFrame Framework, Environment Variable Setting, Command Line Options
+- [Object Information](https://goframe.org/docs/components/os-gstructs.md) (updated: 2026-01-27, ~501 tokens)
+  - Summary: The gstructs component is a low-level utility in the GoFrame framework used for obtaining structure information. It is mainly used in framework, basic library, and middleware…
+  - Sections: Introduction | Common Methods
+  - Keywords: GoFrame, GoFrame Framework, gstructs, Structure Information, Field Retrieval, TagMapName, Fields Method, GoFrame Framework
+- [Configuration](https://goframe.org/docs/components/os-gcfg.md) (updated: 2026-01-27, ~39 tokens)
+  - Summary: Use the gcfg module in the GoFrame framework for configuration management. The gcfg module supports flexible application and system configuration, helping developers to manage and…
+  - Keywords: Configuration Management, GoFrame, gcfg module, core components, application configuration, GoFrame framework, flexible configuration, development framework
+- [Template Engine](https://goframe.org/docs/components/os-gview.md) (updated: 2026-01-27, ~38 tokens)
+  - Summary: The template engine component gview in the GoFrame framework is detailed, explaining the functions and usage methods of the gview module. By explaining the core component template…
+  - Keywords: GoFrame, GoFrame Framework, Template Engine, gview, gview Module, Core Component, Template Engine Implementation, Module Implementation
+- [Build Information](https://goframe.org/docs/components/os-gbuild.md) (updated: 2026-01-27, ~70 tokens)
+  - Summary: Use the gbuild module in the GoFrame framework to obtain program build information. After building the program with the gf build command, you can access the build information…
+  - Keywords: GoFrame, GoFrame framework, gf build, build information, gbuild, program build, Go language, API documentation
+
+### Time
+
+- [Time](https://goframe.org/docs/components/os-gtime.md) (updated: 2026-01-27, ~421 tokens)
+  - Summary: The gtime module is a general time management module of the GoFrame framework, which extends the functionality of Golang's standard library time. It provides custom date…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame Framework, Time Management, gtime, Date Formatting, PHP date, General Time Module, Time Extension
+- [Time - Format](https://goframe.org/docs/components/os-gtime-format.md) (updated: 2026-01-27, ~626 tokens)
+  - Summary: The time management module in the GoFrame framework focuses on the custom time format feature of the gtime.Time object. By comparing it to the Format method of the standard…
+  - Keywords: time management, time format, GoFrame, gtime, time conversion, custom format, date format, time syntax
+- [Time - Object](https://goframe.org/docs/components/os-gtime-time.md) (updated: 2026-01-27, ~957 tokens)
+  - Summary: Create and manage time objects with GoFrame, including methods to create gtime.Time objects using standard library time.Time objects, Unix timestamps, and time strings. It also…
+  - Sections: Time Object | Creating Objects | Examples
+  - Keywords: time management, time object, GoFrame, timestamp, formatting, standard library, custom time, time string
+- [Time - Examples](https://goframe.org/docs/components/os-gtime-common-funcs.md) (updated: 2026-01-27, ~1,124 tokens)
+  - Summary: Time management utility methods using the GoFrame framework, including methods to get the current timestamp, date, and time settings such as Timestamp, Date, and SetTimeZone, as…
+  - Sections: Example 1: Basic Usage | Example 2: StrToTime
+  - Keywords: time management, GoFrame, timestamp, date processing, global timezone, time format parsing, gtime object, utility methods
+- [Time - Time Zone](https://goframe.org/docs/components/os-gtime-timezone.md) (updated: 2026-01-27, ~662 tokens)
+  - Summary: Use the gtime component in the GoFrame framework for global time zone settings, explain the usage limitations and precautions of the SetTimeZone method, and provide code examples…
+  - Sections: SetTimeZone Setting Global Time Zone | Time Zone Settings Precautions
+  - Keywords: GoFrame, Time Zone Settings, SetTimeZone, Time Management, gtime, Standard Library, Time Conversion, Log Output
+- [Time - Methods](https://goframe.org/docs/components/os-gtime-funcs.md) (updated: 2026-01-27, ~2,640 tokens)
+  - Summary: Methods related to time management in the GoFrame framework, including how to create time objects, format time, set timezones, and obtain timestamps, among other functionalities,…
+  - Sections: New | Now | Format | String | Timestamp | ToZone ...
+  - Keywords: Time Management, GoFrame, Time Object, Time Format, Timezone Setting, Timestamp, Time Operations, Time Comparison
+
+### Timer
+
+- [Timer - Usage](https://goframe.org/docs/components/os-gtimer-example.md) (updated: 2026-01-27, ~1,005 tokens)
+  - Summary: Using the timer component in the GoFrame framework, including basic usage, singleton tasks, delayed tasks, and scheduled operations through SetTimeout and SetInterval methods.…
+  - Sections: Basic Example | Singleton Task | Delayed Task | SetTimeout and SetInterval | Exit Method to Exit
+  - Keywords: Timer, Basic Usage, Singleton Task, Delayed Task, SetTimeout, SetInterval, Task Exit, GoFrame
+- [Timer](https://goframe.org/docs/components/os-gtimer.md) (updated: 2026-01-27, ~1,083 tokens)
+  - Summary: gtimer is a concurrent safe and high-performance timer suitable for scenarios with a large number of scheduled tasks and delayed tasks. It supports timeout control and frequency…
+  - Sections: Introduction | Default Timer | Precautions🔥 | Difference Between Timer and gcron | Documentation
+  - Keywords: Timer, Concurrent Safe, High Performance, GoFrame, Task Scheduling, Delayed Tasks, Timeout Control, Frequency Control
+- [Timer - Performance](https://goframe.org/docs/components/os-gtimer-benchmark.md) (updated: 2026-01-27, ~62 tokens)
+  - Summary: Detailed information on timer performance testing using the GoFrame framework in a Linux environment. By comparing Benchmark_Add and Benchmark_StartStop, we can more clearly…
+  - Sections: Performance Test
+  - Keywords: GoFrame, GoFrame Framework, Timer, Performance Test, Benchmark, Go, gtimer, linux
+
+### Cron Job
+
+- [Cron Job - Expressions](https://goframe.org/docs/components/os-gcron-pattern.md) (updated: 2026-01-27, ~1,017 tokens)
+  - Summary: cron expressions in the GoFrame framework and their usage tips. The cron expression consists of six fields, enabling time scheduling from seconds to weeks. It explains the…
+  - Sections: Introduction | Special Characters | Expression Examples | Notes 🔥
+  - Keywords: GoFrame, Scheduled Tasks, cron Expressions, Linux Crontab, Time Scheduling, Special Characters, Time Interval, Expression Examples
+- [Cron Job - Usage](https://goframe.org/docs/components/os-gcron-example.md) (updated: 2026-01-27, ~2,190 tokens)
+  - Summary: Manage cron jobs using gcron in the GoFrame framework. Learn how to add, start, stop, remove, and search cron jobs. Also covers advanced features like singleton cron jobs,…
+  - Sections: Basic Usage | AddSingleton Add Singleton Cron Job | AddOnce Add One-Time Cron Job | AddTimes Add Specified Number of Cron Jobs | Entries Get Registered Cron Job List | Search Search for a Cron Job ...
+  - Keywords: cron jobs, GoFrame, GoFrame framework, gcron, singleton cron job, one-time cron job, specified times job, job search
+- [Cron Job - Logging](https://goframe.org/docs/components/os-gcron-logging.md) (updated: 2026-01-27, ~308 tokens)
+  - Summary: Log management in the gcron component of the GoFrame framework. gcron supports setting log output files and levels, and by default, logs at the error level. Users can leverage all…
+  - Keywords: GoFrame, GoFrame Framework, gcron, Log Management, Scheduled Task, Log Component, Log Output, Log Level
+- [Cron Job](https://goframe.org/docs/components/os-gcron-differ-with-gtimer.md) (updated: 2026-01-27, ~289 tokens)
+  - Summary: The difference between the scheduled task module gcron and the timer module gtimer in the GoFrame framework. gtimer is a high-performance module suitable for various scheduling…
+  - Sections: Difference between gcron and gtimer
+  - Keywords: GoFrame, GoFrame Framework, Scheduled Task, gcron, gtimer, Performance Module, crontab, Time Interval
+- [Cron Job](https://goframe.org/docs/components/os-gcron.md) (updated: 2026-01-27, ~816 tokens)
+  - Summary: Usage of the gcron module in the GoFrame framework, providing crontab-like scheduled task management features, supporting second-level management. It introduces how to create, add…
+  - Sections: Introduction | Notes | Documentation
+  - Keywords: GoFrame, GoFrame Framework, gcron, Scheduled Task, crontab, CRON Syntax, Task Management, Programming Interface
+
+### File Watching
+
+- [File Watching - Add](https://goframe.org/docs/components/os-gfsnotify-add.md) (updated: 2026-01-27, ~364 tokens)
+  - Summary: Define and implement file watching functionality, using the gfsnotify library in the GoFrame framework to watch file creation, writing, deletion, renaming, and permission…
+  - Sections: Add Watch | Recursive Watching
+  - Keywords: Add Watch, File Watching, GoFrame Framework, gfsnotify, Recursive Watching, File Modification, Directory Watching, File Event
+- [File Watching - Remove](https://goframe.org/docs/components/os-gfsnotify-remove.md) (updated: 2026-01-27, ~524 tokens)
+  - Summary: This document details how to use the Remove method and the RemoveCallback method in the GoFrame framework to remove watching callback functions for files and directories. It uses…
+  - Sections: Example 1 | Example 2
+  - Keywords: File Watching, Remove Watching, GoFrame, Remove Method, RemoveCallback, File Callback, Directory Watching, gfsnotify
+- [File Watching - System Vars](https://goframe.org/docs/components/os-gfsnotify-system-variables.md) (updated: 2026-01-27, ~369 tokens)
+  - Summary: In the Linux system, the gfsnotify module implements file and directory watching through the inotify feature, limited by system kernel parameters such as…
+  - Sections: Impact of System Variables | Viewing and Modifying
+  - Keywords: GoFrame, GoFrame framework, gfsnotify, file watching, inotify, system parameters, linux, watching instance
+- [File Watching](https://goframe.org/docs/components/os-gfsnotify.md) (updated: 2026-01-27, ~372 tokens)
+  - Summary: Use the gfsnotify module in the GoFrame framework to implement the watching of files and directories. gfsnotify can detect changes such as addition, deletion, modification, and…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame framework, gfsnotify, file watching, Go framework, file operations, watching module, Go development
+
+### Process
+
+- [Process - Usage](https://goframe.org/docs/components/os-gproc-example.md) (updated: 2026-01-27, ~582 tokens)
+  - Summary: Process management under the GoFrame framework, including how to execute Shell commands, determine the relationship between the main process and the subprocess, and the basic…
+  - Sections: Execute Shell Commands | Main Process and Subprocess | Multi-process Management
+  - Keywords: GoFrame, GoFrame framework, process management, Shell commands, main process, subprocess, gproc, multi-process management
+- [Process - Communication](https://goframe.org/docs/components/os-gproc-communication-between-processes.md) (updated: 2026-01-27, ~752 tokens)
+  - Summary: The gproc component in the GoFrame framework is used for the mechanism of inter-process communication, including common inter-process communication methods such as signals,…
+  - Keywords: Process Management, Inter-process Communication, GoFrame, gproc, Socket Communication, Shared Memory, Signal, Pipeline
+- [Process - Signal](https://goframe.org/docs/components/os-gproc-signal.md) (updated: 2026-01-27, ~1,028 tokens)
+  - Summary: Using the gproc component in the GoFrame framework to implement signal listening and handling, addressing the issue of redundant signal processing logic among multiple components…
+  - Sections: Introduction | Example 1, Using Standard Library Signal Listening | Example 2, Using gproc Signal Listening
+  - Keywords: GoFrame, signal listening, process management, gproc component, GoFrame framework, signal handling, smooth program exit, Go language
+- [Process - Tracing](https://goframe.org/docs/components/os-gproc-tracing.md) (updated: 2026-01-27, ~281 tokens)
+  - Summary: Methods for process management and tracinging using the GoFrame framework. By utilizing the OpenTelemetry specification, it supports cross-process tracinging features, making it…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, Process Management, Tracing, OpenTelemetry, Cross-Process, Main Process, Subprocess
+- [Process](https://goframe.org/docs/components/os-gproc.md) (updated: 2026-01-27, ~490 tokens)
+  - Summary: Methods for implementing process management and inter-process communication using the gproc module of the GoFrame framework. gproc uses local socket mechanisms for communication…
+  - Sections: Introduction | Documentation
+  - Keywords: process management, inter-process communication, local socket, gproc module, GoFrame, shell commands, asynchronous execution, subprocess management

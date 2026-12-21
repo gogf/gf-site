@@ -1,0 +1,61 @@
+# GoFrame — HTTPClient
+
+> The powerful HTTP client component gclient provided by the GoFrame framework supports convenient chain operations for HTTP requests. The client supports custom request settings and return object operations, with detailed instructions on setting parameters…
+
+## Section Metadata
+
+- Section Path: WEB Service Development / HTTPClient
+- Section Page: https://goframe.org/docs/web/http-client
+- Section Overview (Markdown): https://goframe.org/docs/web/http-client.md
+- Docs Version: 2.9.x
+- Documents: 11 docs (~7,461 tokens, last updated: 2026-01-27)
+- Parent Section Index: [WEB Service Development](https://goframe.org/en/docs/web.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [HTTPClient - Examples](https://goframe.org/docs/web/http-client-example.md) (updated: 2026-01-27, ~1,175 tokens)
+  - Summary: Use the GoFrame framework to send GET, POST, DELETE requests through basic HTTP client operations and process the return values. This article also discusses how to send JSON data…
+  - Sections: Sending a GET request and printing the return value | Sending a GET request to download a remote file | Sending a POST request and printing the return value | Sending a POST request with parameters as a map type and printing the return value | Sending a POST request with parameters as JSON data and printing the return value | Sending a DELETE request and printing the return value ...
+  - Keywords: HTTP, GoFrame, GoFrame framework, HTTP client, GET request, POST request, JSON data, DELETE request
+- [HTTPClient - File Uploading](https://goframe.org/docs/web/http-client-file-uploading.md) (updated: 2026-01-27, ~1,585 tokens)
+  - Summary: Using the GoFrame framework for HTTP client file uploading, a convenient file upload feature is implemented, and three major APIs are provided to support single and multiple file…
+  - Sections: Server | Client | Custom File Name | Standardized Routing to Receive Uploaded Files
+  - Keywords: GoFrame, HTTP Client, File Uploading, Server API, Form File, GoFrame Framework, Single File Upload, Multiple File Upload
+- [HTTPClient - Cookie](https://goframe.org/docs/web/http-client-cookie.md) (updated: 2026-01-27, ~470 tokens)
+  - Summary: Customize the Cookie content sent to the server using the HTTP client in the GoFrame framework, mainly implemented through the SetCookie and SetCookieMap methods. Demonstrated…
+  - Sections: Server | Client
+  - Keywords: HTTPClient, Custom Cookie, GoFrame, GoFrame Framework, SetCookie, SetCookieMap, HTTP Client, ghttp
+- [HTTPClient - Header](https://goframe.org/docs/web/http-client-header.md) (updated: 2026-01-27, ~522 tokens)
+  - Summary: With the HTTPClient feature of the GoFrame framework, users can customize the Header information of HTTP requests. This article introduces how to set and send Headers using…
+  - Sections: Server | Client
+  - Keywords: HTTPClient, Custom Header, GoFrame, GoFrame Framework, SetHeader, Header Method, Span-Id, Trace-Id
+- [HTTPClient - ContentType](https://goframe.org/docs/web/http-client-content-type.md) (updated: 2026-01-27, ~531 tokens)
+  - Summary: Use HTTPClient in GoFrame framework to customize the request's ContentType. Through different operations like ContentJson and ContentXml, you can set the request's Content-Type to…
+  - Sections: Example 1, Submit Json Request | Example 2, Submit Xml Request | Example 3, Custom ContentType
+  - Keywords: GoFrame, GoFrame Framework, HTTPClient, ContentType, Json Request, Xml Request, Custom ContentType, PostContent
+- [HTTPClient - Transport](https://goframe.org/docs/web/http-client-transport.md) (updated: 2026-01-27, ~493 tokens)
+  - Summary: In the GoFrame framework, advanced usage of HTTPClient is achieved through custom Transport. This includes methods of client-server communication using Unix Socket and specific…
+  - Sections: Using Unix Socket | Setting Client Connection Pool Size Parameters
+  - Keywords: GoFrame, GoFrame framework, HTTPClient, Transport, Unix Socket, Custom Transport, http.Client, gclient.Client
+- [HTTPClient - Raw](https://goframe.org/docs/web/http-client-raw-request-response.md) (updated: 2026-01-27, ~365 tokens)
+  - Summary: Use the HTTP client feature in the GoFrame framework to obtain and print raw input and output information of HTTP requests. The main methods include Raw, RawDump, RawRequest, and…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, HTTP Client, Request Information Printing, Raw Request, Debugging, Response Information, HTTP Request
+- [HTTPClient - Proxy](https://goframe.org/docs/web/http-client-proxy.md) (updated: 2026-01-27, ~261 tokens)
+  - Summary: Set proxy server addresses in the HTTP client of GoFrame framework, supporting both http and socks5 forms. Users can easily configure proxies through SetProxy and Proxy methods to…
+  - Sections: Proxy Proxy Settings | Normal Call Example | Chained Call Example
+  - Keywords: GoFrame, GoFrame Framework, HTTP Client, Proxy Settings, SetProxy, Proxy Method, HTTP Proxy, SOCKS5 Proxy
+- [HTTPClient - Middleware](https://goframe.org/docs/web/http-client-middleware.md) (updated: 2026-01-27, ~1,239 tokens)
+  - Summary: The HTTPClient interceptor/middleware feature in the GoFrame framework can be used for global request interception and parameter validation. Through middleware, developers can…
+  - Sections: Introduction | Types of Middleware | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, HTTPClient, Interceptor, Middleware, Client Request, Parameter Validation, Signature Generation
+- [HTTPClient - FAQ](https://goframe.org/docs/web/http-client-faq.md) (updated: 2026-01-27, ~437 tokens)
+  - Summary: Explain how to effectively use the gclient.Client object in the GoFrame framework to improve efficiency and reduce resource usage. Includes suggestions for reusing the…
+  - Sections: Should I preserve and reuse the created gclient.Client object? | invalid semicolon separator in query
+  - Keywords: HTTPClient, GoFrame, GoFrame Framework, gclient.Client, connection pool, efficient, resource usage, short connection request
+- [HTTPClient - Metrics](https://goframe.org/docs/web/http-client-metrics.md) (updated: 2026-01-27, ~383 tokens)
+  - Summary: The monitoring metrics feature of the HTTP client is disabled by default to avoid performance impact. It provides a variety of metrics for users to reference, such as the time…
+  - Sections: Metrics List | Attributes List
+  - Keywords: HTTP Client, Monitoring Metrics, Performance Optimization, Request Time, GoFrame, Connection Time, Total Requests, Request Size

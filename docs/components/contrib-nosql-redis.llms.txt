@@ -1,0 +1,37 @@
+# GoFrame — NoSQL Redis
+
+> Implementation of NoSQL Redis client in the GoFrame framework, mainly through the gredis component for Redis operations, using connection pool design and command channel method, ensuring the component's universality and scalability. This article provides…
+
+## Section Metadata
+
+- Section Path: Components Category / NoSQL Redis
+- Section Page: https://goframe.org/docs/components/contrib-nosql-redis
+- Section Overview (Markdown): https://goframe.org/docs/components/contrib-nosql-redis.md
+- Docs Version: 2.9.x
+- Documents: 5 docs (~3,195 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Components Category](https://goframe.org/en/docs/components.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Redis - Configuration](https://goframe.org/docs/components/contrib-nosql-redis-config.md) (updated: 2026-01-27, ~1,229 tokens)
+  - Summary: Use the gredis component in the GoFrame framework for Redis configuration management. We recommend managing Redis configurations through configuration files, supporting both…
+  - Sections: Configuration File (Recommended) | Configuration Method (Advanced)
+  - Keywords: GoFrame, GoFrame framework, gredis, Redis configuration, configuration management, configuration file, singleton object, cluster configuration
+- [Redis - Examples](https://goframe.org/docs/components/contrib-nosql-redis-example.md) (updated: 2026-01-27, ~613 tokens)
+  - Summary: Examples of performing basic operations in Redis using the GoFrame framework, including Set/Get, SetEx, HSet/HGetAll, and HMSet/HMGet operations. These code examples demonstrate…
+  - Sections: Set/Get Operation | SetEx Operation | HSet/HGetAll Operation | HMSet/HMGet Operation
+  - Keywords: Redis example, GoFrame framework, NoSQL database, Set operation, Get operation, SetEx operation, HSet operation, HMSet operation
+- [Redis - Do](https://goframe.org/docs/components/contrib-nosql-redis-do-and-serialization.md) (updated: 2026-01-27, ~464 tokens)
+  - Summary: In applications built with the GoFrame framework, interact with Redis commands and automatically serialize and deserialize data. First, we explain the powerful extensibility of…
+  - Sections: Do Method | Automatic Serialization/Deserialization
+  - Keywords: Redis Command Interaction, Do Method, Automatic Serialization and Deserialization, GoFrame Framework, Struct Access, Map Access, gredis Library, JSON Serialization
+- [Redis - Conn](https://goframe.org/docs/components/contrib-nosql-redis-conn.md) (updated: 2026-01-27, ~356 tokens)
+  - Summary: Use the Conn object of Redis in the GoFrame framework for long connection operations, such as publish/subscribe functions. Obtain the connection object through a connection pool…
+  - Sections: Conn Object | Publish/Subscribe
+  - Keywords: GoFrame, GoFrame Framework, Redis, Conn Object, Publish/Subscribe, Connection Pool, Long Connection, Connection Timeout
+- [Redis - Interface](https://goframe.org/docs/components/contrib-nosql-redis-interface.md) (updated: 2026-01-27, ~533 tokens)
+  - Summary: Implement an interface-designed Redis component using gredis in the GoFrame framework, which has strong flexibility and extensibility. By implementing a custom Redis Adapter, you…
+  - Sections: Interface Definition | Related Methods | Custom Redis Adapter
+  - Keywords: Redis, Interface Design, GoFrame, GoFrame Framework, gredis, Custom Redis Adapter, Extend Redis Methods, Redis Community Component

@@ -1,0 +1,583 @@
+# GoFrame — Components Category
+
+> This document introduces the module list in the GoFrame framework, including core modules and community modules. Core modules are maintained by the gf main repository, simple and easy to use, while community modules are contributed by the community and stored…
+
+## Section Metadata
+
+- Section Path: Components Category
+- Section Page: https://goframe.org/docs/components
+- Section Overview (Markdown): https://goframe.org/docs/components.md
+- Docs Version: 2.9.x
+- Documents: 125 docs (~128,068 tokens, last updated: 2026-01-27)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Container](https://goframe.org/en/docs/components/container.llms.txt) (30 docs, ~46,574 tokens): How to create and manage data structures in the GoFrame framework. With container components, users can efficiently organize and optimize…
+- [System](https://goframe.org/en/docs/components/os.llms.txt) (37 docs, ~34,907 tokens): Modules related to the operating system in the GoFrame framework, including how to manage and use operating system features on different…
+- [Text](https://goframe.org/en/docs/components/text.llms.txt) (4 docs, ~11,735 tokens): Using the GoFrame framework for text processing, helping developers efficiently build and manage text content in the GoFrame environment.…
+- [Codec](https://goframe.org/en/docs/components/encoding.llms.txt) (19 docs, ~16,040 tokens): The fundamental concepts and applications of encoding and decoding, exploring how to achieve efficient data conversion and information…
+- [Database](https://goframe.org/en/docs/components/database.llms.txt) (2 docs, ~83 tokens): Manage data in the GoFrame framework, implement data storage, query, and analysis through the database component, and ensure data security…
+- [Network](https://goframe.org/en/docs/components/network.llms.txt) (10 docs, ~10,026 tokens): Using the GoFrame framework for network service development, covering the implementation of network protocols, RESTful API design, TCP/UDP…
+- [Crypto](https://goframe.org/en/docs/components/crypto.llms.txt) (5 docs, ~425 tokens): Routine methods for encryption and decryption using the GoFrame framework, including how to achieve data security and protection within…
+- [Utilities](https://goframe.org/en/docs/components/util.llms.txt) (7 docs, ~2,797 tokens): This page introduces the utility components in the GoFrame framework, which help developers improve development efficiency. The GoFrame…
+- [Testing](https://goframe.org/en/docs/components/test.llms.txt) (1 docs, ~999 tokens): Using the GoFrame framework for unit testing, covering basic concepts and practical methods of testing frameworks. By using automated…
+- [Errors](https://goframe.org/en/docs/components/error.llms.txt) (2 docs, ~71 tokens): In the GoFrame framework, error management and handling are conducted. By capturing and handling errors appropriately, the stability and…
+- [Debugging](https://goframe.org/en/docs/components/debug.llms.txt) (1 docs, ~392 tokens): Using the GoFrame framework for function debugging. By providing effective debugging tools and methods, it helps developers quickly…
+- [I18N](https://goframe.org/en/docs/components/i18n.llms.txt) (1 docs, ~22 tokens): The I18N component is an important module in the GoFrame framework, providing internationalization and localization support to help…
+- [NoSQL Redis](https://goframe.org/en/docs/components/contrib-nosql-redis.llms.txt) (5 docs, ~3,195 tokens): Implementation of NoSQL Redis client in the GoFrame framework, mainly through the gredis component for Redis operations, using connection…
+
+## Documents
+
+### Container / Map
+
+- [Map](https://goframe.org/docs/components/container-gmap.md) (updated: 2026-01-27, ~781 tokens)
+  - Summary: Basic methods and considerations for using the gmap dictionary type in the GoFrame framework. The gmap module provides various concurrent-safe map data structure options,…
+  - Sections: Introduction | NilChecker and Typed Nil Support | Documentation
+  - Keywords: GoFrame, GoFrame Framework, gmap, map container, HashMap, TreeMap, ListMap, concurrent safety
+- [Map - Usage](https://goframe.org/docs/components/container-gmap-example.md) (updated: 2026-01-27, ~1,565 tokens)
+  - Summary: Basic usage of the gmap module under the GoFrame framework, including switching operations of concurrent security features, setting, querying, and deleting key-value pairs, as…
+  - Sections: Concurrent Safety | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, gmap, Concurrent Safety, Data Structure, Key-Value Operations, Ordered Traversal, JSON Serialization
+- [Map - Performance](https://goframe.org/docs/components/container-gmap-benchmark.md) (updated: 2026-01-27, ~972 tokens)
+  - Summary: Detailed testing and analysis of the performance of dictionary types. By comparing the performance of gmap in the GoFrame framework with the standard library's sync.Map, the…
+  - Sections: Performance Testing
+  - Keywords: GoFrame, GoFrame Framework, Dictionary Type, Performance Testing, Concurrent Safe, Non-Concurrent Safe, map performance, gmap
+- [Map - Methods](https://goframe.org/docs/components/container-gmap-funcs.md) (updated: 2026-01-27, ~5,720 tokens)
+  - Summary: Various methods of the AnyAnyMap in the GoFrame framework, including operations such as creation, cloning, iteration, setting, deletion, and merging. Code examples are provided to…
+  - Sections: Generic NilChecker Related Methods | New | NewFrom | Iterator | Clone | Map ...
+  - Keywords: GoFrame, GoFrame Framework, AnyAnyMap, gmap, map operations, concurrency safety, map methods, GoFrame Documentation
+
+### System / Time
+
+- [Time](https://goframe.org/docs/components/os-gtime.md) (updated: 2026-01-27, ~421 tokens)
+  - Summary: The gtime module is a general time management module of the GoFrame framework, which extends the functionality of Golang's standard library time. It provides custom date…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame Framework, Time Management, gtime, Date Formatting, PHP date, General Time Module, Time Extension
+- [Time - Format](https://goframe.org/docs/components/os-gtime-format.md) (updated: 2026-01-27, ~626 tokens)
+  - Summary: The time management module in the GoFrame framework focuses on the custom time format feature of the gtime.Time object. By comparing it to the Format method of the standard…
+  - Keywords: time management, time format, GoFrame, gtime, time conversion, custom format, date format, time syntax
+- [Time - Object](https://goframe.org/docs/components/os-gtime-time.md) (updated: 2026-01-27, ~957 tokens)
+  - Summary: Create and manage time objects with GoFrame, including methods to create gtime.Time objects using standard library time.Time objects, Unix timestamps, and time strings. It also…
+  - Sections: Time Object | Creating Objects | Examples
+  - Keywords: time management, time object, GoFrame, timestamp, formatting, standard library, custom time, time string
+- [Time - Examples](https://goframe.org/docs/components/os-gtime-common-funcs.md) (updated: 2026-01-27, ~1,124 tokens)
+  - Summary: Time management utility methods using the GoFrame framework, including methods to get the current timestamp, date, and time settings such as Timestamp, Date, and SetTimeZone, as…
+  - Sections: Example 1: Basic Usage | Example 2: StrToTime
+  - Keywords: time management, GoFrame, timestamp, date processing, global timezone, time format parsing, gtime object, utility methods
+- [Time - Time Zone](https://goframe.org/docs/components/os-gtime-timezone.md) (updated: 2026-01-27, ~662 tokens)
+  - Summary: Use the gtime component in the GoFrame framework for global time zone settings, explain the usage limitations and precautions of the SetTimeZone method, and provide code examples…
+  - Sections: SetTimeZone Setting Global Time Zone | Time Zone Settings Precautions
+  - Keywords: GoFrame, Time Zone Settings, SetTimeZone, Time Management, gtime, Standard Library, Time Conversion, Log Output
+- [Time - Methods](https://goframe.org/docs/components/os-gtime-funcs.md) (updated: 2026-01-27, ~2,640 tokens)
+  - Summary: Methods related to time management in the GoFrame framework, including how to create time objects, format time, set timezones, and obtain timestamps, among other functionalities,…
+  - Sections: New | Now | Format | String | Timestamp | ToZone ...
+  - Keywords: Time Management, GoFrame, Time Object, Time Format, Timezone Setting, Timestamp, Time Operations, Time Comparison
+
+### Codec / General Codec
+
+- [General Codec](https://goframe.org/docs/components/encoding-gjson.md) (updated: 2026-01-27, ~614 tokens)
+  - Summary: The gjson module in the GoFrame framework provides powerful data encoding and parsing capabilities, supporting the mutual conversion of multiple data formats, including JSON, XML,…
+  - Sections: Usage: | Documentation
+  - Keywords: GoFrame, GoFrame framework, gjson, data encoding, data parsing, data format conversion, JSON, XML
+- [General Codec - Creation](https://goframe.org/docs/components/encoding-gjson-creation.md) (updated: 2026-01-27, ~673 tokens)
+  - Summary: Using the gjson module of the GoFrame framework to create JSON objects. Supports multiple data formats such as JSON and XML, and provides New and Load* methods for users to call.…
+  - Sections: Creating with the New Method | Creating with the Load* Method
+  - Keywords: GoFrame, GoFrame Framework, gjson, Object Creation, JSON, XML, Data Format, Struct Objects
+- [General Codec - Nested Visiting](https://goframe.org/docs/components/encoding-gjson-nested-visiting.md) (updated: 2026-01-27, ~706 tokens)
+  - Summary: Using gjson for hierarchical access in the GoFrame framework, accessing unknown data structures through flexible hierarchical separators. Includes setting custom separator…
+  - Sections: Nested Visiting | Precautions
+  - Keywords: GoFrame, GoFrame Framework, gjson, Data Hierarchical Access, JSON Decoding, Go Language, Encoding, Hierarchical Separator
+- [General Codec - Struct](https://goframe.org/docs/components/encoding-gjson-struct-converting.md) (updated: 2026-01-27, ~108 tokens)
+  - Summary: Using the Struct method in the GoFrame framework to convert JSON data into a specified data format or object. The example demonstrates how to parse JSON data and use the gjson…
+  - Sections: Struct Conversion
+  - Keywords: GoFrame Framework, Struct Conversion, JSON Parsing, Data Format Conversion, Object Conversion, gjson Library, Encoding, Go Language
+- [General Codec - Dynamic Creation and Modification](https://goframe.org/docs/components/encoding-gjson-dynamic-creating-and-editing.md) (updated: 2026-01-27, ~435 tokens)
+  - Summary: Using gjson in the GoFrame framework for dynamic data creation and modification. gjson not only parses and retrieves unknown data structures flexibly but also dynamically creates…
+  - Sections: Dynamic Creation | Dynamic Modification
+  - Keywords: GoFrame, GoFrame framework, gjson, dynamic creation, dynamic modification, data structure, JSON parsing, encoding
+- [General Codec - Data Format](https://goframe.org/docs/components/encoding-gjson-format-converting.md) (updated: 2026-01-27, ~356 tokens)
+  - Summary: Data format conversion using the GoFrame framework, including mutual conversion among JSON, XML, YAML, TOML, and other formats, with an example code provided. Using the gjson…
+  - Keywords: GoFrame, GoFrame Framework, Data Format Conversion, gjson, JSON, XML, YAML, TOML
+- [General Codec - Methods](https://goframe.org/docs/components/encoding-gjson-funcs.md) (updated: 2026-01-27, ~9,481 tokens)
+  - Summary: Various methods for general encoding and decoding using the GoFrame framework, including the creation of Json objects, data access, and format conversion. Provides detailed…
+  - Sections: New | NewWithTag | NewWithOptions | Load | LoadJson | LoadXml ...
+  - Keywords: GoFrame, Json Object, Encoding and Decoding, gjson Methods, GoFrame Framework, Data Level Access, Concurrency Safety, NewWithTag
+- [General Codec - FAQ](https://goframe.org/docs/components/encoding-gjson-faq.md) (updated: 2026-01-27, ~204 tokens)
+  - Summary: The potential issue of loss of large number precision when handling JSON data with the GoFrame framework, along with specific solution example code. By adjusting gjson options,…
+  - Sections: Precision Loss of Large Numbers in JSON
+  - Keywords: GoFrame, GoFrame Framework, JSON, Encoding, Decoding, Large Number Precision, gjson, Go Language
+
+### Network / TCP
+
+- [TCP](https://goframe.org/docs/components/network-gtcp.md) (updated: 2026-01-27, ~795 tokens)
+  - Summary: The gtcp module in the GoFrame framework implements an easy-to-use, lightweight TCPServer. By using gtcp, users can easily create and manage TCP services, supporting high…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame Framework, gtcp, TCPServer, Server, Programming, Network Connection, Lightweight
+- [TCP - Methods](https://goframe.org/docs/components/network-gtcp-funcs.md) (updated: 2026-01-27, ~568 tokens)
+  - Summary: The gtcp module in the GoFrame framework and some common utility methods allow for the creation of TCP connections, TLS secure encrypted communication, and data sending and…
+  - Keywords: GoFrame, GoFrame Framework, TCP Component, gtcp Module, Go Language, Network Programming, TLS Encryption, Data Communication
+- [TCP - TLS](https://goframe.org/docs/components/network-gtcp-tls.md) (updated: 2026-01-27, ~739 tokens)
+  - Summary: Using GoFrame framework's gtcp module to implement TLS encrypted communication in environments with high security requirements. Through provided sample code, we explain how to…
+  - Keywords: GoFrame, GoFrame Framework, gtcp, TLS Encryption, Network Communication, Go Language, Server, Client
+- [TCP - Connection Pool](https://goframe.org/docs/components/network-gtcp-connection-pool.md) (updated: 2026-01-27, ~1,541 tokens)
+  - Summary: The connection pool feature in the gtcp module of the GoFrame framework, implemented via gtcp.PoolConn, has a fixed lifespan of 600 seconds, with a reconnect mechanism upon data…
+  - Sections: Example 1, Basic Usage | Example 2, Connection Disconnection Scenario
+  - Keywords: GoFrame, GoFrame Framework, TCP Connection Pool, gtcp Module, Connection Pool Feature, Short Connection Operations, High Concurrency, Reconnect
+
+### Network / TCP / TCP - Object
+
+- [TCP - Object](https://goframe.org/docs/components/network-gtcp-conn.md) (updated: 2026-01-27, ~1,933 tokens)
+  - Summary: This page introduces the usage of gtcp module and its TCP connection object provided by the GoFrame framework. It includes how to use gtcp.Conn for reliable TCP communication and…
+  - Sections: Writing Operation | Reading Operation | Timeout Handling | Usage Examples
+  - Keywords: GoFrame, GoFrame framework, gtcp, TCP communication, connection object, timeout handling, data writing, data reading
+- [TCP Object - Package](https://goframe.org/docs/components/network-gtcp-conn-package.md) (updated: 2026-01-27, ~1,586 tokens)
+  - Summary: Solve the TCP message protocol's sticky packet problem using the gtcp module and its packaging and unpacking features. By using GoFrame's simple lightweight data interaction…
+  - Sections: Simple Protocol | Operation Methods | Usage Examples
+  - Keywords: TCP, Sticky Packet, gtcp, GoFrame, Data Protocol, Pack and Unpack, Message Package, Network Communication
+- [TCP Object - Senior](https://goframe.org/docs/components/network-gtcp-conn-senior.md) (updated: 2026-01-27, ~1,833 tokens)
+  - Summary: Advanced development of asynchronous full-duplex communication using gtcp in the GoFrame framework. The complete example demonstrates how to handle long connections in a program,…
+  - Sections: Advanced Development | Example
+  - Keywords: GoFrame, GoFrame Framework, gtcp, Long Connection, Asynchronous Communication, Full Duplex Communication, SendPkg, RecvPkg
+
+### Container / Array
+
+- [Array - Usage](https://goframe.org/docs/components/container-garray-example.md) (updated: 2026-01-27, ~1,949 tokens)
+  - Summary: Using array types in the GoFrame framework, including creating concurrency-safe arrays, sorted arrays, array traversal and modification, as well as random access and popping…
+  - Sections: Ordinary Array | Sorted Array | Iterate* Array Traversal | Pop* Array Item Pop | Rand/PopRand Random Access/Pop | Contains/ContainsI Containment Check ...
+  - Keywords: GoFrame, array, Go language, concurrency-safe, sorted array, array traversal, pop, random access
+- [Array](https://goframe.org/docs/components/container-garray.md) (updated: 2026-01-27, ~393 tokens)
+  - Summary: Array type garray in the GoFrame framework and its basic functions. Through the garray module, users can use concurrency-safe array containers, supporting regular arrays and…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame Framework, garray, array container, concurrent safe, sorted array, interface documentation, data type
+- [Array - Methods](https://goframe.org/docs/components/container-garray-funcs.md) (updated: 2026-01-27, ~7,203 tokens)
+  - Summary: Methods for handling array types using the GoFrame framework, including commonly used methods such as Append, At, Chunk, etc. You will learn how to add and access elements in…
+  - Sections: Append | At | Chunk | Clear | Clone | Contains ...
+  - Keywords: GoFrame, array manipulation, method introduction, string processing, data structures, array optimization, programming tips, code examples
+
+### Container / 注意事项
+
+- [NilChecker and Typed Nil](https://goframe.org/docs/components/container-nilchecker.md) (updated: 2026-01-27, ~2,097 tokens)
+  - Summary: Explains how to use NilChecker in GoFrame data structure containers to solve typed nil determination issues, with usage examples and best practices for gmap/gset/gtree.
+  - Sections: Scenario Example: Lazy Loading Cache Encounters Typed Nil | What is Typed Nil and Why Does it Cause Problems? | NilChecker Common Model | NilChecker in gmap | NilChecker in gset | NilChecker in gtree ...
+  - Keywords: GoFrame, GoFrame Framework, NilChecker, typed nil, container, generics, gmap, gset
+
+### Text / Regular Expression
+
+- [Regular Expressions - Usage](https://goframe.org/docs/components/text-gregex-example.md) (updated: 2026-01-27, ~83 tokens)
+  - Summary: Demonstrates how to use regular expressions in the GoFrame framework for basic text matching operations. Through a simple example code, you can learn how to extract and process…
+  - Keywords: GoFrame, GoFrame framework, regular expressions, basic usage, programming example, Golang, text processing, software development
+- [Regular Expression](https://goframe.org/docs/components/text-gregex.md) (updated: 2026-01-27, ~222 tokens)
+  - Summary: Basic functions and usage of the gregex library in the GoFrame framework. gregex is a wrapper around the standard library regexp, providing a simplified way to use regular…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame Framework, gregex, regular expression, regex library, regex parsing, parsing cache, execution efficiency
+- [Regular Expressions - Methods](https://goframe.org/docs/components/text-gregex-funcs.md) (updated: 2026-01-27, ~1,885 tokens)
+  - Summary: Using GoFrame framework for regular expression matching, including common methods such as IsMatch, Match, MatchAll, and more, with function definitions and examples. The GoFrame…
+  - Sections: IsMatch/IsMatchString | Match/MatchString | MatchAll/MatchAllString | Quote | Replace/ReplaceString | ReplaceFunc/ReplaceStringFunc ...
+  - Keywords: GoFrame, GoFrame framework, regular expressions, IsMatch, Match, MatchAll, Quote, Replace
+
+### System
+
+- [Mutex](https://goframe.org/docs/components/os-gmutex.md) (updated: 2026-01-27, ~1,103 tokens)
+  - Summary: The gmutex mutex in the GoFrame framework supports concurrent read/write control, similar to the standard library's sync.RWMutex. It features Try* methods and *Func methods for…
+  - Sections: Benchmark | Example 1, Basic Usage | Example 2, *Func Usage
+  - Keywords: GoFrame Framework, gmutex mutex, mutex tutorial, concurrent read/write control, lock mechanism optimization, TryLock method, Func method example, benchmark
+- [Memory Lock](https://goframe.org/docs/components/os-gmlock.md) (updated: 2026-01-27, ~874 tokens)
+  - Summary: The memory lock module provides dynamic mutex lock functionality based on the GoFrame framework, supporting concurrent safety and the TryLock feature by dynamically generating…
+  - Sections: Example 1: Basic Usage | Example 2: TryLock Non-blocking Lock
+  - Keywords: memory lock, dynamic mutex lock, GoFrame, gmlock, concurrency safety, TryLock, Remove method, dynamic creation of mutex locks
+- [Context](https://goframe.org/docs/components/os-gctx.md) (updated: 2026-01-27, ~144 tokens)
+  - Summary: The basic concepts and common methods of the gctx component in the GoFrame framework. gctx is used to simplify trace tracing and context object management, facilitating process…
+  - Sections: Introduction | Common Methods
+  - Keywords: GoFrame, GoFrame framework, gctx, context management, trace tracing, process initialization, context object, component API
+- [Command](https://goframe.org/docs/components/os-gcmd.md) (updated: 2026-01-27, ~22 tokens)
+  - Summary: Use the command management component gcmd in the GoFrame framework for command line operations, including how to create and manage commands, execute commands, and configure…
+  - Keywords: GoFrame, GoFrame Framework, Command Management, gcmd, Core Component, Command Line Tool, Development Framework, Command Execution
+- [Goroutine](https://goframe.org/docs/components/os-grpool.md) (updated: 2026-01-27, ~2,428 tokens)
+  - Summary: A lightweight coroutine management tool in Go, grpool, discussing its performance advantages and resource reuse under high concurrency. Through pooling technology, it manages a…
+  - Sections: Introduction | Pain Points | Concept Introduction | Usage Introduction | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, goroutine, coroutine pool, high concurrency, grpool, task queue, resource management
+- [Logging](https://goframe.org/docs/components/os-glog.md) (updated: 2026-01-27, ~38 tokens)
+  - Summary: Implement the log management function through the glog module of the GoFrame framework, helping users master the methods and techniques for efficient log processing using the…
+  - Keywords: GoFrame, GoFrame framework, glog module, log management, log function, log component, log recording, log processing
+- [Caching](https://goframe.org/docs/components/os-gcache.md) (updated: 2026-01-27, ~36 tokens)
+  - Summary: Implement cache management through the gcache module in the GoFrame framework. Learn how to use this module in your web development projects to improve performance and efficiency,…
+  - Keywords: GoFrame, GoFrame Framework, gcache, Cache Management, Web Development, Backend Framework, Open Source, High Performance
+- [File](https://goframe.org/docs/components/os-gfile.md) (updated: 2026-01-27, ~11,041 tokens)
+  - Summary: The gfile component provides rich file and directory operations for the GoFrame framework, including file content reading, caching mechanism, file copying and moving, directory…
+  - Sections: Introduction | Content Management | Content Replacement | File Time | File Size | File Sorting ...
+  - Keywords: GoFrame, gfile, file management, caching mechanism, file operations, directory scanning, file copying, permission settings
+- [Resource](https://goframe.org/docs/components/os-gres.md) (updated: 2026-01-27, ~36 tokens)
+  - Summary: Resource management techniques in the GoFrame framework, discussing the usage of the gres module in detail. By referring to related core component documentation, users can…
+  - Keywords: resource management, GoFrame, gres module, component documentation, website performance, site resources, core components, module implementation
+- [Environment](https://goframe.org/docs/components/os-genv.md) (updated: 2026-01-27, ~575 tokens)
+  - Summary: The genv environment variable management component in the GoFrame framework, including how to batch set environment variables and how to obtain environment variables through…
+  - Sections: SetMap | GetWithCmd | All | Map | Get | Set ...
+  - Keywords: GoFrame, Environment Variable Management, genv, SetMap, GetWithCmd, GoFrame Framework, Environment Variable Setting, Command Line Options
+- [Object Information](https://goframe.org/docs/components/os-gstructs.md) (updated: 2026-01-27, ~501 tokens)
+  - Summary: The gstructs component is a low-level utility in the GoFrame framework used for obtaining structure information. It is mainly used in framework, basic library, and middleware…
+  - Sections: Introduction | Common Methods
+  - Keywords: GoFrame, GoFrame Framework, gstructs, Structure Information, Field Retrieval, TagMapName, Fields Method, GoFrame Framework
+- [Configuration](https://goframe.org/docs/components/os-gcfg.md) (updated: 2026-01-27, ~39 tokens)
+  - Summary: Use the gcfg module in the GoFrame framework for configuration management. The gcfg module supports flexible application and system configuration, helping developers to manage and…
+  - Keywords: Configuration Management, GoFrame, gcfg module, core components, application configuration, GoFrame framework, flexible configuration, development framework
+- [Template Engine](https://goframe.org/docs/components/os-gview.md) (updated: 2026-01-27, ~38 tokens)
+  - Summary: The template engine component gview in the GoFrame framework is detailed, explaining the functions and usage methods of the gview module. By explaining the core component template…
+  - Keywords: GoFrame, GoFrame Framework, Template Engine, gview, gview Module, Core Component, Template Engine Implementation, Module Implementation
+- [Build Information](https://goframe.org/docs/components/os-gbuild.md) (updated: 2026-01-27, ~70 tokens)
+  - Summary: Use the gbuild module in the GoFrame framework to obtain program build information. After building the program with the gf build command, you can access the build information…
+  - Keywords: GoFrame, GoFrame framework, gf build, build information, gbuild, program build, Go language, API documentation
+
+### System / Timer
+
+- [Timer - Usage](https://goframe.org/docs/components/os-gtimer-example.md) (updated: 2026-01-27, ~1,005 tokens)
+  - Summary: Using the timer component in the GoFrame framework, including basic usage, singleton tasks, delayed tasks, and scheduled operations through SetTimeout and SetInterval methods.…
+  - Sections: Basic Example | Singleton Task | Delayed Task | SetTimeout and SetInterval | Exit Method to Exit
+  - Keywords: Timer, Basic Usage, Singleton Task, Delayed Task, SetTimeout, SetInterval, Task Exit, GoFrame
+- [Timer](https://goframe.org/docs/components/os-gtimer.md) (updated: 2026-01-27, ~1,083 tokens)
+  - Summary: gtimer is a concurrent safe and high-performance timer suitable for scenarios with a large number of scheduled tasks and delayed tasks. It supports timeout control and frequency…
+  - Sections: Introduction | Default Timer | Precautions🔥 | Difference Between Timer and gcron | Documentation
+  - Keywords: Timer, Concurrent Safe, High Performance, GoFrame, Task Scheduling, Delayed Tasks, Timeout Control, Frequency Control
+- [Timer - Performance](https://goframe.org/docs/components/os-gtimer-benchmark.md) (updated: 2026-01-27, ~62 tokens)
+  - Summary: Detailed information on timer performance testing using the GoFrame framework in a Linux environment. By comparing Benchmark_Add and Benchmark_StartStop, we can more clearly…
+  - Sections: Performance Test
+  - Keywords: GoFrame, GoFrame Framework, Timer, Performance Test, Benchmark, Go, gtimer, linux
+
+### Network / UDP
+
+- [UDP - Object](https://goframe.org/docs/components/network-gudp-conn.md) (updated: 2026-01-27, ~540 tokens)
+  - Summary: Using the GoFrame framework for UDP component development, specifically the use of the gudp.Conn connection object. The article provides detailed function interface descriptions…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, gudp.Conn, UDP Component, UDP Connection, gudp Module, Network Programming, Go Language
+- [UDP - Methods](https://goframe.org/docs/components/network-gudp-funcs.md) (updated: 2026-01-27, ~88 tokens)
+  - Summary: Common utility methods for UDP communication using the gudp module in the GoFrame framework, including how to create a UDP connection with NewNetConn, use Send and SendRecv…
+  - Keywords: GoFrame, GoFrame Framework, UDP Component, gudp Module, Utility Methods, UDP Communication, Data Transmission, Network Programming
+- [UDP](https://goframe.org/docs/components/network-gudp.md) (updated: 2026-01-27, ~403 tokens)
+  - Summary: UDP component in the GoFrame framework, implementing a simple unreliable information delivery service using gudp.Server and gudp.Conn for the UDP protocol. Provides example code…
+  - Sections: Introduction | Usage Example | Documentation
+  - Keywords: GoFrame, UDP Component, UDP Protocol, Connectionless Protocol, gudp.Server, gudp.Conn, API Documentation, gudp Usage
+
+### Container / Set
+
+- [Set - Usage](https://goframe.org/docs/components/container-gset-example.md) (updated: 2026-01-27, ~1,377 tokens)
+  - Summary: Using set types and their basic operation methods in the GoFrame framework, including creating, adding, deleting, and traversing sets, as well as exploring advanced operations…
+  - Sections: Basic Usage | Intersection, Difference, Union, Complement | Contains/ContainsI Inclusion Judgment | Pop/Pops Set Item Popping | Join Set Item Concatenation | IsSubsetOf Subset Judgment ...
+  - Keywords: GoFrame, GoFrame framework, set, gset, intersection, difference, union, complement
+- [Set - Performance](https://goframe.org/docs/components/container-gset-benchmark.md) (updated: 2026-01-27, ~350 tokens)
+  - Summary: Performance test results of collection types in the GoFrame framework, including benchmark tests for set operations with various data types such as integers, any data type, and…
+  - Keywords: GoFrame, Performance Test, Collection Type, Container, Benchmark, Test, GoFrame Framework, GSet
+- [Set](https://goframe.org/docs/components/container-gset.md) (updated: 2026-01-27, ~559 tokens)
+  - Summary: The gset collection type in the GoFrame framework is characterized by a set of non-repeating elements, supporting elements of any type. gset provides a concurrent safety option,…
+  - Sections: Introduction | NilChecker and Typed Nil Support | Documentation
+  - Keywords: GoFrame, GoFrame Framework, gset, Collection Type, Concurrent Safety, Element Collection, Go Language, Collection Operation
+- [Set - Methods](https://goframe.org/docs/components/container-gset-funcs.md) (updated: 2026-01-27, ~3,990 tokens)
+  - Summary: Implement basic set operations using the GoFrame library, including creating sets, adding elements, set operations, element checking and removal, set iteration, among others. It…
+  - Sections: Generic NilChecker Related Methods | NewStrSet | NewStrSetFrom | Add | AddIfNotExist | AddIfNotExistFunc ...
+  - Keywords: GoFrame, Set Type, StrSet, Method Introduction, Set Operations, Concurrent Safety, String Set, Code Examples
+
+### Text
+
+- [String Processing](https://goframe.org/docs/components/text-gstr.md) (updated: 2026-01-27, ~9,545 tokens)
+  - Summary: gstr provides powerful and convenient text processing components, including string judgment, case conversion, string comparison, splitting and joining, naming conversion, and more…
+  - Sections: String Judgment | String Length | String Creation | Case Conversion | String Comparison | Split and Join ...
+  - Keywords: GoFrame, String processing, Text processing component, String judgment, Case conversion, String comparison, Split and join, Naming conversion
+
+### Container / List
+
+- [List - Usage](https://goframe.org/docs/components/container-glist-example.md) (updated: 2026-01-27, ~1,478 tokens)
+  - Summary: Use the glist container in the GoFrame framework to perform linked list operations, including basic usage, list traversal, element push and pop, insertion and movement,…
+  - Sections: Basic Usage | Linked List Traversal | Push* Element Push | Pop* Element Pop | Move*/Insert* Element Movement and Insertion | Join Element Concatenation ...
+  - Keywords: GoFrame, GoFrame Framework, Linked List, glist, Concurrent Safety, Data Structure, JSON Serialization, Go Language
+- [List - Performance](https://goframe.org/docs/components/container-glist-benchmark.md) (updated: 2026-01-27, ~136 tokens)
+  - Summary: Under the GoFrame framework, the performance test results of the linked list (container/glist). A series of benchmark tests, including PushBack, PushFront, Len, PopFront, and…
+  - Keywords: GoFrame, GoFrame Framework, Linked List Performance Test, Go Language, Performance Benchmark, PushBack, PushFront, Len
+- [List](https://goframe.org/docs/components/container-glist.md) (updated: 2026-01-27, ~193 tokens)
+  - Summary: The glist component in the GoFrame framework supports concurrent safe doubly linked lists. glist provides data structures and concurrent control for linked lists, suitable for…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame Framework, Linked List, Doubly Linked List, Concurrent Safe, glist, Component, Go Language
+
+### Codec
+
+- [Binary](https://goframe.org/docs/components/encoding-gbinary.md) (updated: 2026-01-27, ~1,670 tokens)
+  - Summary: The gbinary package in the GoFrame framework provides encoding and decoding functionality for converting between binary data and various data types. It is widely used in network…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, gbinary, binary encoding/decoding, data conversion, network communication, data encoding, decoding
+- [BASE64](https://goframe.org/docs/components/encoding-gbase64.md) (updated: 2026-01-27, ~64 tokens)
+  - Summary: Use BASE64 encoding and decoding functions, based on the GoFrame framework's gbase64 package, providing encoding and decoding methods. Learn more through GitHub links and API…
+  - Keywords: BASE64, GoFrame, Encoding, Decoding, gbase64, GoFrame Framework, API Documentation, Encoding Parsing
+- [Classic Hash Functions](https://goframe.org/docs/components/encoding-ghash.md) (updated: 2026-01-27, ~558 tokens)
+  - Summary: Implementation of classic hash functions in Go language, providing ways to use hash functions for uint32 and uint64 types. Through the GoFrame framework, users can implement hash…
+  - Sections: Introduction | Benchmark | Repeated Tests
+  - Keywords: GoFrame, GoFrame Framework, Hash Functions, Go Language, ghash, Encoding, Benchmark, Repeated Tests
+- [HTML](https://goframe.org/docs/components/encoding-ghtml.md) (updated: 2026-01-27, ~62 tokens)
+  - Summary: Perform HTML encoding and decoding in projects built with the GoFrame framework. By importing relevant packages, HTML content can be easily processed. An official API…
+  - Keywords: GoFrame, GoFrame Framework, HTML Encoding, ghtml, Go Language, Encoding and Decoding, API Documentation, Web Development
+- [URL](https://goframe.org/docs/components/encoding-gurl.md) (updated: 2026-01-27, ~513 tokens)
+  - Summary: Perform URL encoding and decoding using the gurl package in the GoFrame framework, including how to construct URL parameters, encode and decode URL parameters, and parse URLs to…
+  - Sections: URL Parameter Construction | URL Parameter Encoding and Decoding | Parsing URL
+  - Keywords: GoFrame, GoFrame Framework, URL Encoding and Decoding, gurl, URL Parameter Construction, URL Parameter Encoding, URL Parameter Decoding, URL Parsing
+- [XML](https://goframe.org/docs/components/encoding-gxml.md) (updated: 2026-01-27, ~65 tokens)
+  - Summary: Using gxml in the GoFrame framework for encoding and decoding XML data formats. Provides basic usage of the gxml library and links to related interface documentation to help…
+  - Keywords: GoFrame, GoFrame framework, XML, XML encoding and decoding, data format, gxml, encoding parsing, Go language
+- [INI](https://goframe.org/docs/components/encoding-gini.md) (updated: 2026-01-27, ~64 tokens)
+  - Summary: Methods for encoding and decoding INI data format using the GoFrame framework. It provides a detailed explanation on how to perform INI encoding and decoding through the gini…
+  - Keywords: GoFrame, GoFrame Framework, INI, Data Format, Encoding, Decoding, gini, API Documentation
+- [YAML](https://goframe.org/docs/components/encoding-gyaml.md) (updated: 2026-01-27, ~65 tokens)
+  - Summary: Methods for encoding and decoding YAML data format, using the gyaml library under the GoFrame framework for encoding and parsing. By importing the…
+  - Keywords: GoFrame, GoFrame Framework, YAML, Encoding, Decoding, gyaml, Data Format, Go Language
+- [TOML](https://goframe.org/docs/components/encoding-gtoml.md) (updated: 2026-01-27, ~65 tokens)
+  - Summary: Methods for encoding and decoding the TOML data format using the GoFrame framework. By introducing the gogf gtoml package, it is easy to perform encoding and decoding operations…
+  - Keywords: TOML, Encoding and Decoding, gtoml, GoFrame, Data Format, GoFrame Framework, API Documentation, Decode
+- [Charset Conversion](https://goframe.org/docs/components/encoding-gcharset.md) (updated: 2026-01-27, ~259 tokens)
+  - Summary: The character encoding conversion module gcharset in the GoFrame framework supports conversions of common character sets such as GBK and UTF-8, providing developers with flexible…
+  - Keywords: GoFrame, GoFrame Framework, Character Encoding Conversion, gcharset, GBK, UTF-8, Character Set Conversion, Encoding Conversion Module
+- [Compression](https://goframe.org/docs/components/encoding-gcompress.md) (updated: 2026-01-27, ~78 tokens)
+  - Summary: Compression and decompression functionality for binary data, specifically the use of Zlib and GZip algorithms. Through the GoFrame framework, users can easily implement data…
+  - Keywords: GoFrame, GoFrame framework, gcompress, compression, decompression, binary data, Zlib, GZip
+
+### Database
+
+- [Database ORM](https://goframe.org/docs/components/database-gdb.md) (updated: 2026-01-27, ~38 tokens)
+  - Summary: The gdb module in the GoFrame framework is the core component for implementing database ORM functionality, responsible for efficient data operations and management. In the GoFrame…
+  - Keywords: GoFrame, GoFrame framework, database, ORM, gdb module, data interaction, data management, database operations
+- [Redis Client](https://goframe.org/docs/components/database-gredis.md) (updated: 2026-01-27, ~45 tokens)
+  - Summary: The Redis client - gredis module aims to provide efficient database caching operations through the GoFrame framework. Users can explore how to optimize Redis-related applications…
+  - Keywords: Redis client, gredis, GoFrame, database caching, NoSQL Redis, Redis functionality, caching operations, efficient
+
+### Container / Generic
+
+- [Generic - Usage](https://goframe.org/docs/components/container-gvar-example.md) (updated: 2026-01-27, ~329 tokens)
+  - Summary: When using the GoFrame framework, utilize the gvar.Var container for the basic usage of generic types, including basic type conversion and slice conversion. It also demonstrates…
+  - Sections: Basic Usage | JSON Serialization/Deserialization
+  - Keywords: GoFrame, GoFrame Framework, Generic Type, JSON Serialization, JSON Deserialization, Basic Type Conversion, slice Conversion, gvar.Var
+- [Generic - Methods](https://goframe.org/docs/components/container-gvar-funcs.md) (updated: 2026-01-27, ~5,365 tokens)
+  - Summary: Common methods in the GoFrame framework, including operations such as creating new variables, cloning variables, setting variables, and getting variable values. The usage of each…
+  - Sections: New | Clone | Set | Val | Interface | Bytes ...
+  - Keywords: Method Introduction, Generic Type, GoFrame, Method Usage, gvar Package, Data Type Conversion, Example Code, Variable Operation
+- [Generic - Precautions](https://goframe.org/docs/components/container-gvar-notice.md) (updated: 2026-01-27, ~395 tokens)
+  - Summary: Precautions for using generic types in the GoFrame framework. Although generics improve development convenience, they may affect long-term maintenance in complex business projects…
+  - Sections: Precautions | Recommendations
+  - Keywords: GoFrame, GoFrame framework, generic types, business models, long-term maintenance, foundational components, middleware projects, compiled languages
+- [Generic](https://goframe.org/docs/components/container-gvar.md) (updated: 2026-01-27, ~360 tokens)
+  - Summary: The gvar type in the GoFrame framework is a runtime generic implementation designed to enhance development convenience and efficiency. gvar supports built-in data type conversion…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame Framework, gvar, Generic Type, Runtime Generics, Concurrent Safe, Data Type Conversion, g.Var
+
+### Crypto
+
+- [MD5](https://goframe.org/docs/components/crypto-gmd5.md) (updated: 2026-01-27, ~56 tokens)
+  - Summary: Using the MD5 algorithm in the GoFrame framework by importing the gmd5 library for data encryption. MD5 is a commonly used hash function to ensure data integrity and security. In…
+  - Keywords: MD5 Algorithm, GoFrame, gmd5, Cryptography, Encryption Algorithm, Hash Function, Data Security, GoFrame Framework
+- [AES](https://goframe.org/docs/components/crypto-gaes.md) (updated: 2026-01-27, ~120 tokens)
+  - Summary: Use AES algorithm for data encryption and decryption in the GoFrame framework. By importing the go package and calling related functional functions, users can achieve secure data…
+  - Keywords: GoFrame, GoFrame Framework, AES Algorithm, Encryption and Decryption, gaes, Go Language, Data Encoding, base64
+- [DES](https://goframe.org/docs/components/crypto-gdes.md) (updated: 2026-01-27, ~129 tokens)
+  - Summary: The usage of the DES algorithm in the GoFrame framework, demonstrating how to perform encryption operations through the gdes package. Links to the official API documentation to…
+  - Keywords: GoFrame, GoFrame framework, DES algorithm, gdes, crypto, encryption, PKCS5PADDING, NOPADDING
+- [SHA1](https://goframe.org/docs/components/crypto-gsha1.md) (updated: 2026-01-27, ~60 tokens)
+  - Summary: The use of the SHA1 algorithm in the GoFrame framework, providing specific import package methods and related interface documentation links to help users effectively apply the…
+  - Keywords: SHA1, gsha1, GoFrame, GoFrame framework, crypto, algorithm, Go language, encryption
+- [CRC32](https://goframe.org/docs/components/crypto-gcrc32.md) (updated: 2026-01-27, ~60 tokens)
+  - Summary: Use the CRC32 algorithm in the GoFrame framework for data verification and encryption, including instructions on importing the library and links to relevant interface…
+  - Keywords: CRC32, gcrc32, GoFrame, GoFrame framework, cryptography, goframe crypto, Golang, Checksum
+
+### Container / Safe Type
+
+- [Safe Type - Usage](https://goframe.org/docs/components/container-gtype-example.md) (updated: 2026-01-27, ~435 tokens)
+  - Summary: Implement concurrent safe basic type operations using the gtype module in the GoFrame framework. The example code demonstrates how to create and operate on thread-safe basic types…
+  - Sections: Basic Usage | JSON Serialization/Deserialization
+  - Keywords: GoFrame, GoFrame framework, gtype, concurrent safety, JSON serialization, Go language, basic usage, thread safety
+- [Safe Type - Performance](https://goframe.org/docs/components/container-gtype-benchmark.md) (updated: 2026-01-27, ~496 tokens)
+  - Summary: The performance benchmark results of safe types in the gtype package of the GoFrame framework are presented, analyzing the execution efficiency of different data type methods…
+  - Keywords: GoFrame, GoFrame framework, benchmark, performance testing, safe types, concurrent programming, data types, Go language
+- [Safe Type](https://goframe.org/docs/components/container-gtype.md) (updated: 2026-01-27, ~452 tokens)
+  - Summary: The safe type gtype in the GoFrame framework is suitable for any scenario requiring concurrency safety. By providing concurrency safety support for the most commonly used basic…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, safe type, concurrent programming, concurrency safety, gtype, basic type, atomic operations, performance optimization
+
+### Utilities
+
+- [Random](https://goframe.org/docs/components/util-grand.md) (updated: 2026-01-27, ~600 tokens)
+  - Summary: The grand module in the GoFrame framework provides optimized encapsulation for random number operations, offering high performance and versatile random generation methods,…
+  - Sections: Characters | Random Integers | Random Strings | Probability Calculation
+  - Keywords: GoFrame, GoFrame Framework, Random Number, grand Module, Random Generation, Performance Optimization, API Documentation, Character List
+- [Unique Number](https://goframe.org/docs/components/util-guid.md) (updated: 2026-01-27, ~975 tokens)
+  - Summary: Generate high-performance and easy-to-use global unique numbers with the GUID module of the GoFrame framework. The string generated by GUID consists of numbers and lowercase…
+  - Sections: Introduction | Benchmark | Example 1, Basic Usage | Example 2, Custom Parameters
+  - Keywords: GoFrame, GoFrame Framework, GUID, Unique Identification, High Performance, Easy to Use, Global Unique Number, Unique Number Generation
+- [Metadata](https://goframe.org/docs/components/util-gmeta.md) (updated: 2026-01-27, ~389 tokens)
+  - Summary: Use the gmeta package in the GoFrame framework to add metadata tags to user-defined structs and dynamically retrieve these tags at runtime using specific methods, including how to…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, GoFrame framework, gmeta, metadata, tag, dynamic retrieval, struct, API documentation
+- [Type Conversion](https://goframe.org/docs/components/util-gconv.md) (updated: 2026-01-27, ~40 tokens)
+  - Summary: The type conversion feature in the GoFrame framework is implemented by the gconv module. By referring to specific sections, users can gain an in-depth understanding of how to…
+  - Keywords: GoFrame, GoFrame Framework, gconv Module, Type Conversion, GoFrame Type Conversion, gconv Type Conversion, GoFrame gconv, GoFrame Documentation
+- [Data Validation](https://goframe.org/docs/components/util-gvalid.md) (updated: 2026-01-27, ~39 tokens)
+  - Summary: GoFrame framework's gvalid module, which is the core component for implementing data and form validation. gvalid plays an important role in GoFrame, providing powerful data…
+  - Keywords: GoFrame, GoFrame framework, data validation, gvalid module, data verification, form validation, core component, gvalid usage
+- [Pagination](https://goframe.org/docs/components/util-gpage.md) (updated: 2026-01-27, ~39 tokens)
+  - Summary: This document explains how to use the gpage module of the GoFrame framework to achieve efficient pagination management. By reading this document, developers can learn the specific…
+  - Keywords: GoFrame, GoFrame framework, gpage module, pagination management, WEB service development, gpage functionality, programming guide, module usage
+- [Utility Functions](https://goframe.org/docs/components/util-gutil.md) (updated: 2026-01-27, ~715 tokens)
+  - Summary: The gutil component is a module in the GoFrame framework used to encapsulate commonly used development utility methods. It provides a series of convenient functions to support…
+  - Sections: Introduction | Common Methods
+  - Keywords: GoFrame, GoFrame Framework, gutil, utility methods, Go language, development components, data formatting, API documentation
+
+### Container / Queue
+
+- [Queue - Usage](https://goframe.org/docs/components/container-gqueue-example.md) (updated: 2026-01-27, ~680 tokens)
+  - Summary: Using the gqueue component in the GoFrame framework for basic queue operations, including enqueuing and dequeuing elements, obtaining queue length, and closing the queue. It…
+  - Sections: Basic Usage | Enqueue/Dequeue Elements | Queue Length | Queue Close | gqueue and glist
+  - Keywords: GoFrame, GoFrame framework, queue, gqueue, gtimer, Pop, Push, queue length
+- [Queue - Performance](https://goframe.org/docs/components/container-gqueue-benchmark.md) (updated: 2026-01-27, ~297 tokens)
+  - Summary: Performance testing of gqueue and the standard library channel in the GoFrame framework. Benchmark tests demonstrate gqueue's advantages in dynamic storage and elastic capacity,…
+  - Keywords: GoFrame, GoFrame framework, gqueue, performance testing, queue type, channel, benchmark, dynamic queue
+- [Queue](https://goframe.org/docs/components/container-gqueue.md) (updated: 2026-01-27, ~261 tokens)
+  - Summary: The dynamic size concurrency-safe queue gqueue in the GoFrame framework supports both fixed and dynamic size queue features, achieving efficiency comparable to the standard…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame framework, gqueue, queue, concurrency safe, dynamic queue, fixed queue, goroutine
+
+### Testing
+
+- [Unit Testing](https://goframe.org/docs/components/test-gtest.md) (updated: 2026-01-27, ~999 tokens)
+  - Summary: The usage of the gtest module under the GoFrame framework, providing convenient and lightweight unit testing methods. gtest extends the functionality of the standard library…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, unit testing, gtest, test assertions, GoFrame framework, test framework, test cases, Assert
+
+### Container / Tree
+
+- [Tree - Usage](https://goframe.org/docs/components/container-gtree-example.md) (updated: 2026-01-27, ~506 tokens)
+  - Summary: Basic operations using tree-type data structures in the GoFrame framework. Demonstrates how to create and operate on RedBlackTree and AVL trees through example code, including…
+  - Sections: Basic Usage | Pre-order/Post-order Traversal
+  - Keywords: GoFrame, GoFrame Framework, Tree Structure, RedBlackTree, AVL Tree, gtree, Data Structure, Traversal
+- [Tree - Methods](https://goframe.org/docs/components/container-gtree-funcs.md) (updated: 2026-01-27, ~6,460 tokens)
+  - Summary: A variety of operations for tree structures in the GoFrame framework, including NewBTree, Clone, Set, Get, etc. Detailed examples demonstrate how to use these methods for node…
+  - Sections: Generic NilChecker Related Methods | NewBTree | NewBTreeFrom | Clone | Set | Sets ...
+  - Keywords: GoFrame, tree structure, BTree, node management, concurrency safety, key-value operations, height calculation, search
+- [Tree](https://goframe.org/docs/components/container-gtree.md) (updated: 2026-01-27, ~977 tokens)
+  - Summary: This document introduces the tree container components provided by the GoFrame framework, including data structures such as RedBlackTree, AVLTree, and BTree. Tree containers…
+  - Sections: Introduction | NilChecker and Typed Nil Support | Documentation
+  - Keywords: GoFrame, tree container, gtree, concurrency-safe, Red-black tree, AVL tree, BTree, sorting
+
+### System / Cron Job
+
+- [Cron Job - Expressions](https://goframe.org/docs/components/os-gcron-pattern.md) (updated: 2026-01-27, ~1,017 tokens)
+  - Summary: cron expressions in the GoFrame framework and their usage tips. The cron expression consists of six fields, enabling time scheduling from seconds to weeks. It explains the…
+  - Sections: Introduction | Special Characters | Expression Examples | Notes 🔥
+  - Keywords: GoFrame, Scheduled Tasks, cron Expressions, Linux Crontab, Time Scheduling, Special Characters, Time Interval, Expression Examples
+- [Cron Job - Usage](https://goframe.org/docs/components/os-gcron-example.md) (updated: 2026-01-27, ~2,190 tokens)
+  - Summary: Manage cron jobs using gcron in the GoFrame framework. Learn how to add, start, stop, remove, and search cron jobs. Also covers advanced features like singleton cron jobs,…
+  - Sections: Basic Usage | AddSingleton Add Singleton Cron Job | AddOnce Add One-Time Cron Job | AddTimes Add Specified Number of Cron Jobs | Entries Get Registered Cron Job List | Search Search for a Cron Job ...
+  - Keywords: cron jobs, GoFrame, GoFrame framework, gcron, singleton cron job, one-time cron job, specified times job, job search
+- [Cron Job - Logging](https://goframe.org/docs/components/os-gcron-logging.md) (updated: 2026-01-27, ~308 tokens)
+  - Summary: Log management in the gcron component of the GoFrame framework. gcron supports setting log output files and levels, and by default, logs at the error level. Users can leverage all…
+  - Keywords: GoFrame, GoFrame Framework, gcron, Log Management, Scheduled Task, Log Component, Log Output, Log Level
+- [Cron Job](https://goframe.org/docs/components/os-gcron-differ-with-gtimer.md) (updated: 2026-01-27, ~289 tokens)
+  - Summary: The difference between the scheduled task module gcron and the timer module gtimer in the GoFrame framework. gtimer is a high-performance module suitable for various scheduling…
+  - Sections: Difference between gcron and gtimer
+  - Keywords: GoFrame, GoFrame Framework, Scheduled Task, gcron, gtimer, Performance Module, crontab, Time Interval
+- [Cron Job](https://goframe.org/docs/components/os-gcron.md) (updated: 2026-01-27, ~816 tokens)
+  - Summary: Usage of the gcron module in the GoFrame framework, providing crontab-like scheduled task management features, supporting second-level management. It introduces how to create, add…
+  - Sections: Introduction | Notes | Documentation
+  - Keywords: GoFrame, GoFrame Framework, gcron, Scheduled Task, crontab, CRON Syntax, Task Management, Programming Interface
+
+### Container / Pool
+
+- [Pool - Usage](https://goframe.org/docs/components/container-gpool-example.md) (updated: 2026-01-27, ~402 tokens)
+  - Summary: Using gpool for object reuse in the GoFrame framework. In the example, we create and operate an object pool, demonstrating methods for obtaining, returning, and handling expired…
+  - Sections: Basic Usage | Create and Destroy Methods
+  - Keywords: object reuse, GoFrame, GoFrame framework, gpool, object pool, Go language, golang, network connection
+- [Pool](https://goframe.org/docs/components/container-gpool.md) (updated: 2026-01-27, ~396 tokens)
+  - Summary: The basic functions and use cases of the object reuse pool gpool in the GoFrame framework, including providing object cache reuse, expiration time, and the definition of creation…
+  - Sections: Introduction | gpool vs sync.Pool | Documentation
+  - Keywords: object reuse, GoFrame framework, gpool, expiration time, creation method, destruction method, concurrency safety, sync.Pool
+
+### Errors
+
+- [Error Handling](https://goframe.org/docs/components/error-gerror.md) (updated: 2026-01-27, ~40 tokens)
+  - Summary: The gerror module in the GoFrame framework is used for error handling. As a core component of GoFrame, the gerror module provides a unified error handling mechanism that improves…
+  - Keywords: GoFrame, GoFrame framework, gerror, error handling, Go language, programming, software development, code readability
+- [Error Code](https://goframe.org/docs/components/error-gcode.md) (updated: 2026-01-27, ~31 tokens)
+  - Summary: Learn about the error code interface gcode in the GoFrame framework and how to effectively handle errors in your project. This document provides a detailed introduction to the…
+  - Keywords: GoFrame, GoFrame Framework, Error Code Interface, Error Handling, Core Components, Interface Reference, gcode, Component Development
+
+### Debugging
+
+- [Debugging](https://goframe.org/docs/components/debug-gdebug.md) (updated: 2026-01-27, ~392 tokens)
+  - Summary: The GoFrame framework provides rich debugging functionality through the gdebug component, suitable for stack and call chain analysis in the development environment. Although…
+  - Keywords: GoFrame, GoFrame framework, debugging functionality, gdebug, GoFrame debugging, gdebug component, stack analysis, call chain information
+
+### I18N
+
+- [I18N](https://goframe.org/docs/components/i18n-gi18n.md) (updated: 2026-01-27, ~22 tokens)
+  - Summary: When building a website using the GoFrame framework, we provide a powerful internationalization support module, gi18n, designed to simplify the implementation of multilingual web…
+  - Keywords: GoFrame, GoFrame Framework, Internationalization, i18n, gi18n, Multilingual Support, Web Development, Framework
+
+### NoSQL Redis
+
+- [Redis - Configuration](https://goframe.org/docs/components/contrib-nosql-redis-config.md) (updated: 2026-01-27, ~1,229 tokens)
+  - Summary: Use the gredis component in the GoFrame framework for Redis configuration management. We recommend managing Redis configurations through configuration files, supporting both…
+  - Sections: Configuration File (Recommended) | Configuration Method (Advanced)
+  - Keywords: GoFrame, GoFrame framework, gredis, Redis configuration, configuration management, configuration file, singleton object, cluster configuration
+- [Redis - Examples](https://goframe.org/docs/components/contrib-nosql-redis-example.md) (updated: 2026-01-27, ~613 tokens)
+  - Summary: Examples of performing basic operations in Redis using the GoFrame framework, including Set/Get, SetEx, HSet/HGetAll, and HMSet/HMGet operations. These code examples demonstrate…
+  - Sections: Set/Get Operation | SetEx Operation | HSet/HGetAll Operation | HMSet/HMGet Operation
+  - Keywords: Redis example, GoFrame framework, NoSQL database, Set operation, Get operation, SetEx operation, HSet operation, HMSet operation
+- [Redis - Do](https://goframe.org/docs/components/contrib-nosql-redis-do-and-serialization.md) (updated: 2026-01-27, ~464 tokens)
+  - Summary: In applications built with the GoFrame framework, interact with Redis commands and automatically serialize and deserialize data. First, we explain the powerful extensibility of…
+  - Sections: Do Method | Automatic Serialization/Deserialization
+  - Keywords: Redis Command Interaction, Do Method, Automatic Serialization and Deserialization, GoFrame Framework, Struct Access, Map Access, gredis Library, JSON Serialization
+- [Redis - Conn](https://goframe.org/docs/components/contrib-nosql-redis-conn.md) (updated: 2026-01-27, ~356 tokens)
+  - Summary: Use the Conn object of Redis in the GoFrame framework for long connection operations, such as publish/subscribe functions. Obtain the connection object through a connection pool…
+  - Sections: Conn Object | Publish/Subscribe
+  - Keywords: GoFrame, GoFrame Framework, Redis, Conn Object, Publish/Subscribe, Connection Pool, Long Connection, Connection Timeout
+- [Redis - Interface](https://goframe.org/docs/components/contrib-nosql-redis-interface.md) (updated: 2026-01-27, ~533 tokens)
+  - Summary: Implement an interface-designed Redis component using gredis in the GoFrame framework, which has strong flexibility and extensibility. By implementing a custom Redis Adapter, you…
+  - Sections: Interface Definition | Related Methods | Custom Redis Adapter
+  - Keywords: Redis, Interface Design, GoFrame, GoFrame Framework, gredis, Custom Redis Adapter, Extend Redis Methods, Redis Community Component
+- [NoSQL Redis](https://goframe.org/docs/components/contrib-nosql-redis.md) (updated: 2026-01-27, ~802 tokens)
+  - Summary: Implementation of NoSQL Redis client in the GoFrame framework, mainly through the gredis component for Redis operations, using connection pool design and command channel method,…
+  - Sections: Introduction | Features | Documentation
+  - Keywords: GoFrame framework, gredis component, Redis client, connection pool design, command channel, Redis operations, GoFrame documentation, interface design
+
+### System / File Watching
+
+- [File Watching - Add](https://goframe.org/docs/components/os-gfsnotify-add.md) (updated: 2026-01-27, ~364 tokens)
+  - Summary: Define and implement file watching functionality, using the gfsnotify library in the GoFrame framework to watch file creation, writing, deletion, renaming, and permission…
+  - Sections: Add Watch | Recursive Watching
+  - Keywords: Add Watch, File Watching, GoFrame Framework, gfsnotify, Recursive Watching, File Modification, Directory Watching, File Event
+- [File Watching - Remove](https://goframe.org/docs/components/os-gfsnotify-remove.md) (updated: 2026-01-27, ~524 tokens)
+  - Summary: This document details how to use the Remove method and the RemoveCallback method in the GoFrame framework to remove watching callback functions for files and directories. It uses…
+  - Sections: Example 1 | Example 2
+  - Keywords: File Watching, Remove Watching, GoFrame, Remove Method, RemoveCallback, File Callback, Directory Watching, gfsnotify
+- [File Watching - System Vars](https://goframe.org/docs/components/os-gfsnotify-system-variables.md) (updated: 2026-01-27, ~369 tokens)
+  - Summary: In the Linux system, the gfsnotify module implements file and directory watching through the inotify feature, limited by system kernel parameters such as…
+  - Sections: Impact of System Variables | Viewing and Modifying
+  - Keywords: GoFrame, GoFrame framework, gfsnotify, file watching, inotify, system parameters, linux, watching instance
+- [File Watching](https://goframe.org/docs/components/os-gfsnotify.md) (updated: 2026-01-27, ~372 tokens)
+  - Summary: Use the gfsnotify module in the GoFrame framework to implement the watching of files and directories. gfsnotify can detect changes such as addition, deletion, modification, and…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame framework, gfsnotify, file watching, Go framework, file operations, watching module, Go development
+
+### System / Process
+
+- [Process - Usage](https://goframe.org/docs/components/os-gproc-example.md) (updated: 2026-01-27, ~582 tokens)
+  - Summary: Process management under the GoFrame framework, including how to execute Shell commands, determine the relationship between the main process and the subprocess, and the basic…
+  - Sections: Execute Shell Commands | Main Process and Subprocess | Multi-process Management
+  - Keywords: GoFrame, GoFrame framework, process management, Shell commands, main process, subprocess, gproc, multi-process management
+- [Process - Communication](https://goframe.org/docs/components/os-gproc-communication-between-processes.md) (updated: 2026-01-27, ~752 tokens)
+  - Summary: The gproc component in the GoFrame framework is used for the mechanism of inter-process communication, including common inter-process communication methods such as signals,…
+  - Keywords: Process Management, Inter-process Communication, GoFrame, gproc, Socket Communication, Shared Memory, Signal, Pipeline
+- [Process - Signal](https://goframe.org/docs/components/os-gproc-signal.md) (updated: 2026-01-27, ~1,028 tokens)
+  - Summary: Using the gproc component in the GoFrame framework to implement signal listening and handling, addressing the issue of redundant signal processing logic among multiple components…
+  - Sections: Introduction | Example 1, Using Standard Library Signal Listening | Example 2, Using gproc Signal Listening
+  - Keywords: GoFrame, signal listening, process management, gproc component, GoFrame framework, signal handling, smooth program exit, Go language
+- [Process - Tracing](https://goframe.org/docs/components/os-gproc-tracing.md) (updated: 2026-01-27, ~281 tokens)
+  - Summary: Methods for process management and tracinging using the GoFrame framework. By utilizing the OpenTelemetry specification, it supports cross-process tracinging features, making it…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, Process Management, Tracing, OpenTelemetry, Cross-Process, Main Process, Subprocess
+- [Process](https://goframe.org/docs/components/os-gproc.md) (updated: 2026-01-27, ~490 tokens)
+  - Summary: Methods for implementing process management and inter-process communication using the gproc module of the GoFrame framework. gproc uses local socket mechanisms for communication…
+  - Sections: Introduction | Documentation
+  - Keywords: process management, inter-process communication, local socket, gproc module, GoFrame, shell commands, asynchronous execution, subprocess management

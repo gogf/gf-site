@@ -1,0 +1,33 @@
+# GoFrame — ORM Model - Time Fields
+
+> The time maintenance feature when using ORM chaining operations in the gdb module of the GoFrame framework. By automatically filling in creation, update, and deletion times, development efficiency is significantly improved. The article elaborates on how to…
+
+## Section Metadata
+
+- Section Path: Core Components / Database ORM / ORM - Model / ORM Model - Time Fields
+- Section Page: https://goframe.org/docs/core/gdb-chaining-soft-time
+- Section Overview (Markdown): https://goframe.org/docs/core/gdb-chaining-soft-time.md
+- Docs Version: 2.9.x
+- Documents: 4 docs (~3,415 tokens, last updated: 2026-01-27)
+- Parent Section Index: [ORM - Model](https://goframe.org/en/docs/core/gdb-chaining.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Time Fields - Intro](https://goframe.org/docs/core/gdb-chaining-soft-time-example.md) (updated: 2026-01-27, ~1,232 tokens)
+  - Summary: This article introduces the basic methods for managing database time fields using the GoFrame framework, including the mechanisms for writing and updating fields like created_at,…
+  - Sections: Example SQL | created_at Writing Time | deleted_at Data Soft Delete | updated_at Updating Time | Scenarios of Join Query | Unscoped Ignoring Time Features
+  - Keywords: GoFrame, Time Maintenance, Soft Delete, created_at, updated_at, deleted_at, Database Operations, Join Query
+- [Time Fields - Integer Fields](https://goframe.org/docs/core/gdb-chaining-soft-time-numeric-fields.md) (updated: 2026-01-27, ~1,227 tokens)
+  - Summary: If time fields such as created_at, updated_at, and deleted_at are integer fields, GoFrame's ORM component will automatically recognize and write second-level timestamps. During…
+  - Sections: Example SQL | created_at Writing Time | deleted_at Soft Delete | updated_at Update Time | Scenarios of Joint Table Queries | Control the Granularity of Time Writing
+  - Keywords: GoFrame, Time Maintenance, Integer Fields, created_at, updated_at, deleted_at, Soft Delete, ORM Component
+- [Time Fields - Boolean Fields](https://goframe.org/docs/core/gdb-chaining-soft-time-bool-fields.md) (updated: 2026-01-27, ~464 tokens)
+  - Summary: Introduces support for Boolean fields in time fields of the GoFrame framework, demonstrating through examples how to use a Boolean type 'deleted_at' field for data soft deletion.…
+  - Sections: Example SQL | created_at Write Time | deleted_at Data Soft Deletion
+  - Keywords: GoFrame, GoFrame Framework, Time Fields, Boolean Fields, ORM Component, Auto Recognition, MySQL Table Structure, Soft Delete
+- [Time Fields - SoftTimeOption](https://goframe.org/docs/core/gdb-chaining-soft-time-option.md) (updated: 2026-01-27, ~492 tokens)
+  - Summary: Introduction on how to use SoftTimeOption in the GoFrame framework to control time writing granularity, converting from second-level to millisecond-level timestamps, and providing…
+  - Sections: Example SQL | created_at Write Time
+  - Keywords: GoFrame, Time Maintenance, SoftTimeOption, Database Operation, Time Granularity, Millisecond Timestamp, MySQL Table Structure, ORM Operation

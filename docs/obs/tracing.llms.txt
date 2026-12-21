@@ -1,0 +1,61 @@
+# GoFrame — Service Tracing
+
+> The GoFrame framework supports service link tracing by implementing standardized distributed link tracing, helping developers monitor and analyze the interaction process between services. Utilizing this feature can effectively improve the system's performance…
+
+## Section Metadata
+
+- Section Path: Service Observability / Service Tracing
+- Section Page: https://goframe.org/docs/obs/tracing
+- Section Overview (Markdown): https://goframe.org/docs/obs/tracing.md
+- Docs Version: 2.9.x
+- Documents: 8 docs (~14,166 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Service Observability](https://goframe.org/en/docs/obs.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Tracing - HTTP Example](https://goframe.org/en/docs/obs/tracing-http-example.llms.txt) (2 docs, ~4,155 tokens): Trace the link when using the GoFrame framework. Through two examples, demonstrating the context data transfer between services and the…
+
+## Documents
+
+### Direct Documents
+
+- [Tracing - Intro](https://goframe.org/docs/obs/tracing-intro.md) (updated: 2026-01-27, ~2,409 tokens)
+  - Summary: The background and important concepts of the OpenTelemetry project, including components like TracerProvider, Tracer, Span, Attributes, Events, SpanContext, and Propagator, as…
+  - Sections: OpenTelemetry | Key Concepts | Supported Components | Reference Materials
+  - Keywords: OpenTelemetry, Distributed Tracing, OpenTracing, OpenCensus, Tracer, Span, Attributes, Events
+- [Tracing - Preparation](https://goframe.org/docs/obs/tracing-prepare.md) (updated: 2026-01-27, ~635 tokens)
+  - Summary: Implement tracing with Jaeger in the GoFrame framework. We will demonstrate how to introduce distributed tracing in a system through a combination of Jaeger and OpenTelemetry,…
+  - Sections: Jaeger | Preparation | Sample Code Address | Encapsulated Jaeger Registration (to be removed in version 2.6.0) | OTLP HTTP Encapsulation | OTLP GRPC Encapsulation
+  - Keywords: GoFrame, GoFrame framework, OpenTelemetry, Jaeger, Distributed Tracing, Tracing, docker, OTLP HTTP
+- [Tracing - Basic Example](https://goframe.org/docs/obs/tracing-example.md) (updated: 2026-01-27, ~1,193 tokens)
+  - Summary: Using GoFrame for tracing in a single process by creating a Root Span to trace method call chains and viewing results in Jaeger UI. It introduces how to create Spans between…
+  - Sections: Single Process Example | Root Span | Span Creation Between Methods | Result Viewing
+  - Keywords: GoFrame, Tracing, Single Process, Root Span, Jaeger UI, Span Creation, Method Call, GoFrame Framework
+- [Tracing - GRPC Example](https://goframe.org/docs/obs/tracing-grpc-example.md) (updated: 2026-01-27, ~2,372 tokens)
+  - Summary: Develop a simple GRPC server and client using the GoFrame framework, and add tracing features to GRPC microservices. The example code demonstrates how to initialize Jaeger,…
+  - Sections: Directory Structure | Protobuf | GRPC Server | GRPC Client | Effect Viewing
+  - Keywords: GoFrame, GRPC, Tracing, Microservices, Client, Server, Cache Adapter, Database
+
+### 链路跟踪-最佳实践
+
+- [TraceID Injection and Retrieval](https://goframe.org/docs/obs/tracing-practice-inject-traceid.md) (updated: 2026-01-27, ~3,240 tokens)
+  - Summary: How to inject and retrieve TraceID using the GoFrame framework in tracing. TraceID is an important identifier for associating requests between services, passed through the Context…
+  - Sections: 1. Introduction | 2. Injection of TraceID | 3. Retrieval of TraceID | 4. Examples of Use | 5. Common Questions
+  - Keywords: Tracing, TraceID, GoFrame, OpenTelemetry, Context, Client, Server, Log
+
+### Tracing - HTTP Example
+
+- [Tracing HTTP - Baggage](https://goframe.org/docs/obs/tracing-http-example-baggage.md) (updated: 2026-01-27, ~1,786 tokens)
+  - Summary: Using the GoFrame framework for tracing, focusing on demonstrating the method of transmitting Baggage data between services through an HTTP example. It provides a detailed…
+  - Sections: baggage Link Data Transmission | Client | Server | View the Effects
+  - Keywords: GoFrame, GoFrame framework, tracing, HTTP example, Baggage, client, server, Jaeger
+- [Tracing HTTP - Data Ops](https://goframe.org/docs/obs/tracing-http-example-with-database.md) (updated: 2026-01-27, ~2,369 tokens)
+  - Summary: This document provides a detailed introduction on how to implement tracing in the GoFrame framework, demonstrating end-to-end tracing using OTLP through HTTP and database…
+  - Sections: HTTP+DB+Redis+Logging | Client | Server | View Results
+  - Keywords: GoFrame, Tracing, HTTP Example, Database Operations, Cache Management, ORM, Redis, OTLP
+- [Tracing - HTTP Example](https://goframe.org/docs/obs/tracing-http-example.md) (updated: 2026-01-27, ~162 tokens)
+  - Summary: Trace the link when using the GoFrame framework. Through two examples, demonstrating the context data transfer between services and the full link tracing of HTTP, database, Redis,…
+  - Sections: Directory Index
+  - Keywords: GoFrame, GoFrame Framework, Tracing, HTTP Example, Baggage, Context Data Transfer, HTTP+DB+Redis+Logging, Service Link

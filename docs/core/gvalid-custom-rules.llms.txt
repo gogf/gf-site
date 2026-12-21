@@ -1,0 +1,25 @@
+# GoFrame — Data Validation - Custom
+
+> Using gvalid for data validation with custom rules in the GoFrame framework. By flexible configuration, developers can define validation standards needed by the business, improving code reusability and adaptability, offering stronger validation capabilities…
+
+## Section Metadata
+
+- Section Path: Core Components / Data Validation / Data Validation - Custom
+- Section Page: https://goframe.org/docs/core/gvalid-custom-rules
+- Section Overview (Markdown): https://goframe.org/docs/core/gvalid-custom-rules.md
+- Docs Version: 2.9.x
+- Documents: 2 docs (~2,320 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Data Validation](https://goframe.org/en/docs/core/gvalid.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Custom Rule - Registration](https://goframe.org/docs/core/gvalid-custom-rules-register.md) (updated: 2026-01-27, ~1,854 tokens)
+  - Summary: How to perform custom rule registration and data validation under the GoFrame framework. Detailed explanation on the definition method of custom rules, parameter descriptions, and…
+  - Sections: Relevant Data Structure | Global Validation Rule Registration | Local Validation Rule Registration
+  - Keywords: GoFrame, GoFrame Framework, Custom Rules, Data Validation, Rule Registration, Global Validation Rules, Local Validation Rules, i18n Feature
+- [Custom Rule - Input Object](https://goframe.org/docs/core/gvalid-custom-rules-handle-input-parameters.md) (updated: 2026-01-27, ~466 tokens)
+  - Summary: Use custom rules in the GoFrame framework to perform complete data validation on structs. By adding the metadata g.Meta to a struct, you can register and use custom validation…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, Custom Rule, Complete Data Validation, UserCreateReq, Validation Component, Struct Validation, GoFrame Framework, gvalid

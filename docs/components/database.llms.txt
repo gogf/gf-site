@@ -1,0 +1,22 @@
+# GoFrame — Database
+
+> Manage data in the GoFrame framework, implement data storage, query, and analysis through the database component, and ensure data security and reliability.
+
+## Section Metadata
+
+- Section Path: Components Category / Database
+- Section Page: https://goframe.org/docs/components/database
+- Docs Version: 2.9.x
+- Documents: 2 docs (~83 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Components Category](https://goframe.org/en/docs/components.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Database ORM](https://goframe.org/docs/components/database-gdb.md) (updated: 2026-01-27, ~38 tokens)
+  - Summary: The gdb module in the GoFrame framework is the core component for implementing database ORM functionality, responsible for efficient data operations and management. In the GoFrame…
+  - Keywords: GoFrame, GoFrame framework, database, ORM, gdb module, data interaction, data management, database operations
+- [Redis Client](https://goframe.org/docs/components/database-gredis.md) (updated: 2026-01-27, ~45 tokens)
+  - Summary: The Redis client - gredis module aims to provide efficient database caching operations through the GoFrame framework. Users can explore how to optimize Redis-related applications…
+  - Keywords: Redis client, gredis, GoFrame, database caching, NoSQL Redis, Redis functionality, caching operations, efficient

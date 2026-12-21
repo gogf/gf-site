@@ -1,0 +1,27 @@
+# GoFrame — Project Deployment
+
+> A detailed guide to project deployment using the GoFrame framework, including complete steps from preparing the server environment to launching the application, helping developers smoothly complete the deployment process.
+
+## Section Metadata
+
+- Section Path: Project Deployment
+- Section Page: https://goframe.org/docs/deploy
+- Docs Version: 2.9.x
+- Documents: 3 docs (~3,007 tokens, last updated: 2026-01-27)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Deployment - Standalone](https://goframe.org/docs/deploy/standalone.md) (updated: 2026-01-27, ~1,414 tokens)
+  - Summary: Standalone deployment of applications developed using the GoFrame framework, suitable for *nix series servers like Linux and MacOS. The article provides detailed explanations on…
+  - Sections: *nix | windows
+  - Keywords: GoFrame, GoFrame framework, standalone deployment, server deployment, nix server, Ubuntu deployment, background daemon process, process management
+- [Deployment - Proxy](https://goframe.org/docs/deploy/proxy.md) (updated: 2026-01-27, ~701 tokens)
+  - Summary: Deploy GoFrame applications using Nginx as a reverse proxy front-end access layer. By configuring static file extensions or directories, you can effectively separate static and…
+  - Sections: Nginx
+  - Keywords: Proxy Deployment, GoFrame, Reverse Proxy, Nginx, Static Files, Golang Application, WebServer, Dynamic Requests
+- [Deployment - Container](https://goframe.org/docs/deploy/container.md) (updated: 2026-01-27, ~892 tokens)
+  - Summary: Deploy Golang applications using Dockerization, exploring cross-compilation technology, and how to build and distribute Docker images on Alpine images. In enterprise environments,…
+  - Sections: 1. Compile Program | 2. Compile Image | 3. Run Image | 4. Image Distribution | 5. Container Orchestration
+  - Keywords: container deployment, docker, golang, cross-compilation, static compilation, alpine, Dockerfile, image distribution

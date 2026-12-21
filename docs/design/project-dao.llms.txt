@@ -1,0 +1,24 @@
+# GoFrame — DAO Encapsulation
+
+> This section explores DAO encapsulation design within the GoFrame framework, discussing various patterns and methods for designing data access objects. It helps developers achieve efficient code encapsulation and database operations, enhancing the modularity…
+
+## Section Metadata
+
+- Section Path: Framework Design / Engineering Design / DAO Encapsulation
+- Section Page: https://goframe.org/docs/design/project-dao
+- Docs Version: 2.9.x
+- Documents: 2 docs (~3,020 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Engineering Design](https://goframe.org/en/docs/design/project.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Pain Points and Improvements In ORM Component](https://goframe.org/docs/design/project-dao-pain.md) (updated: 2026-01-27, ~1,740 tokens)
+  - Summary: The advantages of using DAO design in the GoFrame framework, and the pain points and solutions in using existing ORM components. Through DAO design, it greatly improves…
+  - Sections: 1. Current ORM Usage Example | 2. Description of Current Pain Points | 3. Improvement Design
+  - Keywords: DAO, GoFrame, Data Access Object, ORM, GRPC, Database Optimization, Code Encapsulation, Automatic Mapping
+- [Pain Points and Improvements In Business Project](https://goframe.org/docs/design/project-dao-improvement.md) (updated: 2026-01-27, ~1,280 tokens)
+  - Summary: The DAO engineering pain points and corresponding improvement strategies in project development using the GoFrame framework. Enhance data operation management efficiency through…
+  - Sections: 1. Introduction | 2. Engineering Pain Points | 3. Engineering Improvements
+  - Keywords: GoFrame, GoFrame Framework, DAO Improvement, Database Operation, Data Model, Business Model, ORM Abstraction, Engineering Design

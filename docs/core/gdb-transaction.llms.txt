@@ -1,0 +1,41 @@
+# GoFrame — ORM - Transaction
+
+> Using the ORM component of the GoFrame framework for transaction operations is very simple and safe, with two methods: conventional operation and closure operation. Conventional operation begins a transaction with Begin, returning a transaction interface gdb.…
+
+## Section Metadata
+
+- Section Path: Core Components / Database ORM / ORM - Transaction
+- Section Page: https://goframe.org/docs/core/gdb-transaction
+- Section Overview (Markdown): https://goframe.org/docs/core/gdb-transaction.md
+- Docs Version: 2.9.x
+- Documents: 6 docs (~14,513 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Database ORM](https://goframe.org/en/docs/core/gdb.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [ORM Transaction - Methods](https://goframe.org/docs/core/gdb-transaction-basic.md) (updated: 2026-01-27, ~583 tokens)
+  - Summary: Basic operations for ORM transaction handling in the GoFrame framework, including how to use the Begin, Commit, and Rollback methods to start, commit, and rollback transactions.…
+  - Sections: 1. Initiating a Transaction | 2. Transaction Rollback Operation | 3. Transaction Commit Operation | 4. Transaction Chain Operations
+  - Keywords: transaction operations, Begin, Commit, Rollback, GoFrame, database operations, Transaction, closure method
+- [ORM Transaction - Closure](https://goframe.org/docs/core/gdb-transaction-closure.md) (updated: 2026-01-27, ~655 tokens)
+  - Summary: The advantages of using closure operations for ORM transaction handling in the GoFrame framework, including reducing redundant code, lowering operational risks, and simplifying…
+  - Sections: 1. Pain Points | 2. Closure Operation
+  - Keywords: GoFrame, GoFrame framework, ORM transaction handling, closure operation, transaction management, code simplification, nested transactions, automatic commit
+- [ORM Transaction - Nested](https://goframe.org/docs/core/gdb-transaction-nested.md) (updated: 2026-01-27, ~3,081 tokens)
+  - Summary: Using the ORM functionality in the GoFrame framework to handle nested transactions. The article explains in detail the basic principles, methods, and log information of nested…
+  - Sections: 1. Example SQL | 2. Regular Operations (Not Recommended) | 3. Closure Operations (Recommended) | 4. SavePoint/RollbackTo | 5. Reference Example of Nested Transactions in a Project
+  - Keywords: GoFrame, GoFrame Framework, ORM, Nested Transactions, Transaction Handling, Database, SQL, Transaction Save Point
+- [ORM Transactions - Propagation](https://goframe.org/docs/core/gdb-transaction-propagation.md) (updated: 2026-01-27, ~4,988 tokens)
+  - Summary: GoFrame ORM transaction propagation provides a flexible transaction management mechanism, supporting various transaction propagation behaviors to meet transaction processing…
+  - Sections: Basic Introduction | Advantages | Application Scenarios | Usage Examples | Conclusion
+  - Keywords: GoFrame, ORM, Transaction, Transaction Propagation, Nested Transaction, Distributed Transaction
+- [ORM Transactions - Isolation Levels](https://goframe.org/docs/core/gdb-transaction-isolation-level.md) (updated: 2026-01-27, ~2,549 tokens)
+  - Summary: A comprehensive guide to GoFrame ORM transaction isolation levels, including basic concepts, characteristics of different isolation levels, advantages and application scenarios,…
+  - Sections: Basic Concepts | Types of Isolation Levels | Advantages and Application Scenarios | Using Transaction Isolation Levels in GoFrame | Practical Application Examples | Conclusion
+  - Keywords: Transaction, Isolation Level, ORM, Database, Dirty Read, Non-repeatable Read, Phantom Read, Read Uncommitted
+- [ORM Transactions - Read-Only Mode](https://goframe.org/docs/core/gdb-transaction-readonly.md) (updated: 2026-01-27, ~2,657 tokens)
+  - Summary: A comprehensive guide to GoFrame ORM transaction read-only mode, including basic concepts, advantages, application scenarios, and code examples to help developers improve database…
+  - Sections: Basic Introduction | Advantages of Read-Only Mode | Application Scenarios | Basic Usage | Read-Only Transactions in MySQL | Important Considerations ...
+  - Keywords: Transaction, Read-Only Mode, ReadOnly, ORM, Database, Transaction Safety, Data Consistency

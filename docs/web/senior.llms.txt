@@ -1,0 +1,64 @@
+# GoFrame — Advanced Features
+
+> Advanced features in the GoFrame framework, suitable for developers with some programming experience. By learning these features, you will master more flexible API design techniques, improve code performance and maintainability, and achieve best practices in…
+
+## Section Metadata
+
+- Section Path: WEB Service Development / Advanced Features
+- Section Page: https://goframe.org/docs/web/senior
+- Docs Version: 2.9.x
+- Documents: 12 docs (~19,311 tokens, last updated: 2026-01-27)
+- Parent Section Index: [WEB Service Development](https://goframe.org/en/docs/web.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Static File Service](https://goframe.org/docs/web/senior-static-server.md) (updated: 2026-01-27, ~1,429 tokens)
+  - Summary: Learn how to configure and use static file services in the GoFrame framework, including setting up static file directories, enabling static file service conditions, mapping URIs…
+  - Sections: Static File Service Configuration | Example 1, Basic Usage | Example 2, Static Directory Mapping | Example 3, Static Directory Mapping, Priority Control | Example 4, URI Rewrite | Example 5, Cross-Origin
+  - Keywords: GoFrame, Static File Service, Static File Configuration, File Service Enablement, Static File Directory, Static File Mapping, URI Rewrite, Cross-Origin Support
+- [Logging](https://goframe.org/docs/web/senior-logging.md) (updated: 2026-01-27, ~1,411 tokens)
+  - Summary: Using the GoFrame framework for service log management, including the configuration and usage of access logs and error logs. It explains in detail the log configuration objects…
+  - Sections: Log Configuration | Log Format | Custom Log Handling | Server Logs and Business Logs
+  - Keywords: GoFrame, Server Log Management, access log, error log, log configuration, log format, error log, request log
+- [HTTPS & TLS](https://goframe.org/docs/web/senior-https.md) (updated: 2026-01-27, ~2,651 tokens)
+  - Summary: Build an HTTPS service using the GoFrame framework, including preparation, example code, and how to obtain a free SSL certificate via Let's Encrypt. Additionally, it discusses…
+  - Sections: HTTPS Service | Support for HTTPS and HTTP | Using Let’s Encrypt Free Certificates
+  - Keywords: GoFrame, HTTPS, TLS, WebServer, Certbot, Let’s Encrypt, SSL证书, ghttp
+- [Graceful Restart](https://goframe.org/docs/web/senior-hot-reload.md) (updated: 2026-01-27, ~2,554 tokens)
+  - Summary: Enable and manage graceful restart features while using the GoFrame framework. This feature allows the WebServer to update or restart without interrupting existing requests,…
+  - Sections: Feature Activation | Notes | Management Methods | Command Line Management | Other Management Methods
+  - Keywords: Graceful Restart, Hot Reload, GoFrame, WebServer, Service Management, Framework Support, Command Line Terminal, Feature Activation
+- [CORS](https://goframe.org/docs/web/senior-cors.md) (updated: 2026-01-27, ~1,735 tokens)
+  - Summary: Handling CORS cross-domain requests using the GoFrame framework, setting cross-domain rules with routing management and middleware, allowing WebSocket cross-domain access.…
+  - Sections: CORS Object | CORS Configuration | OPTIONS Request | Example 1, Basic Usage | Example 2, Authorizing Cross-Domain Origin | Example 3, Custom Detection and Authorization
+  - Keywords: CORS, Cross-Domain Requests, GoFrame, Middleware, AJAX, Origin, CORSOptions, Cross-Domain Access
+- [CSRF](https://goframe.org/docs/web/senior-csrf.md) (updated: 2026-01-27, ~785 tokens)
+  - Summary: Explains how to protect web application security through CSRF defense settings in the GoFrame framework. We will introduce the use of token verification mechanisms and implement…
+  - Sections: How to Defend | Usage | Code Example | Experience the Effect Through Request
+  - Keywords: CSRF Defense, GoFrame Framework, Cross-Site Request Forgery, CSRF Attack, XSRF, Token Verification, Middleware, Plugin Batch Processing
+- [HOOK Callbacks](https://goframe.org/docs/web/senior-hook.md) (updated: 2026-01-27, ~3,782 tokens)
+  - Summary: The HOOK event callback function provided by the ghttp.Server in the GoFrame framework, similar to middleware, allows custom event listening and handling. Event callbacks can be…
+  - Sections: Callback Priority | ExitHook Method | API Authentication Control | Middleware vs. Event Callback | Static File Events | Event Callback Examples
+  - Keywords: GoFrame, GoFrame Framework, HOOK Event, Event Callback, ghttp.Server, Middleware, Routing Priority, Permission Control
+- [WebSocket](https://goframe.org/docs/web/senior-websocket.md) (updated: 2026-01-27, ~1,963 tokens)
+  - Summary: Developing WebSocket services using the GoFrame framework, including HTML5 clients, WebSocket server, HTTPS support, and security validation. The example code demonstrates the…
+  - Sections: HTML5 Client | WebSocket Server | HTTPS WebSocket | Example Result Display | Websocket Security Validation | WebSocket Client
+  - Keywords: WebSocket, GoFrame, WebSocket Service, GoFrame Framework, WebSocket Development, WebSocket Client, HTTPS Support, WebSocket Security
+- [Status Code Handling](https://goframe.org/docs/web/senior-status-handler.md) (updated: 2026-01-27, ~773 tokens)
+  - Summary: Implement custom status code handling in the GoFrame framework. By using the BindStatusHandler method, developers can customize handling for specified status codes such as 404,…
+  - Sections: Basic Usage | Batch Settings | Precautions
+  - Keywords: GoFrame, GoFrame framework, status code handling, custom status codes, WebServer, error page, page redirect, status code callback
+- [PProf Performance Analysis](https://goframe.org/docs/web/senior-pprof.md) (updated: 2026-01-27, ~1,556 tokens)
+  - Summary: Utilizing the pprof tool for performance analysis in a Web Server built with the GoFrame framework. The GoFrame framework integrates pprof, allowing for easy activation of…
+  - Sections: PProf Activation | PProf Metrics | PProf Pages | Performance Data Collection and Analysis🔥
+  - Keywords: GoFrame, PProf, Performance Analysis, Web Server, pprof tool, EnablePProf, PProf Server, GoFrame framework
+- [SameSite](https://goframe.org/docs/web/senior-same-site.md) (updated: 2026-01-27, ~209 tokens)
+  - Summary: Set the SameSite attribute in servers built with the GoFrame framework. Through detailed code examples, you can learn how to configure SameSite to ensure cookie security,…
+  - Sections: Introduction to SameSite | How to Set?
+  - Keywords: SameSite Settings, GoFrame, cookie, chrome89, protocol, cross-site request, http, secure
+- [HTTPServer - Metrics](https://goframe.org/docs/web/senior-server-metrics.md) (updated: 2026-01-27, ~463 tokens)
+  - Summary: This document introduces how to enable the monitoring metrics feature of the HTTP Server in the GoFrame framework, providing a detailed list of metrics and attributes to help…
+  - Sections: Metric List | Attribute List
+  - Keywords: GoFrame, GoFrame Framework, HTTP Server, Monitoring Metrics, Performance Optimization, Request Execution Time, Total Requests, Active Requests

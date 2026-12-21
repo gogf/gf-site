@@ -1,0 +1,25 @@
+# GoFrame — Configuration - Interface
+
+> The interface design and high scalability of the gcfg component in the GoFrame framework. Through interface design, users can customize configuration retrieval methods, including the use of etcd, zookeeper, consul, kubernetes configmap, and apollo, meeting…
+
+## Section Metadata
+
+- Section Path: Core Components / Configuration / Configuration - Interface
+- Section Page: https://goframe.org/docs/core/gcfg-interface
+- Section Overview (Markdown): https://goframe.org/docs/core/gcfg-interface.md
+- Docs Version: 2.9.x
+- Documents: 2 docs (~773 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Configuration](https://goframe.org/en/docs/core/gcfg.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Configuration - AdapterFile](https://goframe.org/docs/core/gcfg-interface-adapter-file.md) (updated: 2026-01-27, ~476 tokens)
+  - Summary: In the GoFrame framework, configuration management is implemented primarily through AdapterFile for file-based configuration loading and reading. Users can conveniently use…
+  - Sections: AdapterFile | Use through g.Cfg Singleton Object | Use via gcfg.NewWithAdapter
+  - Keywords: GoFrame, GoFrame framework, configuration management, AdapterFile, g.Cfg object, file-based configuration, gcfg.NewWithAdapter, configuration component
+- [Configuration - AdapterContent](https://goframe.org/docs/core/gcfg-interface-adapter-content.md) (updated: 2026-01-27, ~297 tokens)
+  - Summary: Use the AdapterContent interface in the GoFrame framework to manage configurations. Users can generate the corresponding Adapter interface object by providing specific…
+  - Sections: AdapterContent | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, Configuration Management, AdapterContent, Configuration Content, Configuration Format, g.Cfg Singleton, gcfg

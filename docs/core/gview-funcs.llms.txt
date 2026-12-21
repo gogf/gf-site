@@ -1,0 +1,28 @@
+# GoFrame — Template Engine - Funcs
+
+> Use the template engine and template functions in the GoFrame framework to implement dynamic templates and view rendering in web applications. By customizing and extending template functions, developers can perform front-end development more efficiently and…
+
+## Section Metadata
+
+- Section Path: Core Components / Template Engine / Template Engine - Funcs
+- Section Page: https://goframe.org/docs/core/gview-funcs
+- Docs Version: 2.9.x
+- Documents: 3 docs (~2,645 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Template Engine](https://goframe.org/en/docs/core/gview.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Template Funcs - Intro](https://goframe.org/docs/core/gview-funcs-index.md) (updated: 2026-01-27, ~1,071 tokens)
+  - Summary: Basic functions from the Golang standard library and their improved usage in the GoFrame framework. Practical examples demonstrate how to pass parameters between different…
+  - Sections: and | call | index | len | not | or ...
+  - Keywords: Golang, GoFrame, template engine, basic functions, logical operations, data comparison, parameter passing, function call
+- [Template Funcs - Built-In](https://goframe.org/docs/core/gview-funcs-builtin.md) (updated: 2026-01-27, ~1,347 tokens)
+  - Summary: Introduction to the built-in functions used in templates within the GoFrame framework. These functions can be used for mathematical calculations, HTML and URL escaping, string…
+  - Sections: plus/minus/times/divide | text | htmlencode/encode/html | htmldecode/decode | urlencode/url | urldecode ...
+  - Keywords: GoFrame, template functions, built-in functions, plus function, minus function, times function, divide function, string operations
+- [Template Funcs - Custom](https://goframe.org/docs/core/gview-funcs-custom.md) (updated: 2026-01-27, ~227 tokens)
+  - Summary: In the GoFrame framework, developers can define custom template functions and globally bind them to specified view objects. Additionally, custom objects can be assigned to…
+  - Sections: Introduction | Example
+  - Keywords: GoFrame, GoFrame framework, template functions, custom functions, view object, global binding, object assignment, method invocation

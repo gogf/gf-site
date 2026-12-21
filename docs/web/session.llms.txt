@@ -1,0 +1,41 @@
+# GoFrame — Session
+
+> The Session management features in the GoFrame framework, including the basic concepts of Session, the implementation of the gsession module, and its applications in different scenarios. The document discusses in detail the methods of SessionId transmission,…
+
+## Section Metadata
+
+- Section Path: WEB Service Development / Session
+- Section Page: https://goframe.org/docs/web/session
+- Section Overview (Markdown): https://goframe.org/docs/web/session.md
+- Docs Version: 2.9.x
+- Documents: 6 docs (~4,495 tokens, last updated: 2026-01-27)
+- Parent Section Index: [WEB Service Development](https://goframe.org/en/docs/web.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Session - File](https://goframe.org/docs/web/session-file.md) (updated: 2026-01-27, ~655 tokens)
+  - Summary: Using the ghttp.Server of the GoFrame framework to implement file storage for sessions. By default, session storage uses a combination of memory and files through StorageFile for…
+  - Sections: File Storage | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, Session, File Storage, ghttp.Server, StorageFile, gcache, Serialization
+- [Session - Memory](https://goframe.org/docs/web/session-memory.md) (updated: 2026-01-27, ~377 tokens)
+  - Summary: Use memory storage to implement Session functionality in the GoFrame framework. Memory storage is simple and efficient, but does not support persistence, so Session data will be…
+  - Sections: Memory Storage | Example Usage
+  - Keywords: GoFrame, Session Storage, Memory Storage, Session Data, StorageMemory, gsession, GoFrame Framework, Session Example
+- [Session - Redis-KeyValue](https://goframe.org/docs/web/session-redis-key-value.md) (updated: 2026-01-27, ~669 tokens)
+  - Summary: Using Redis in the GoFrame framework for Session KeyValue storage to solve the issue of Session sharing across multiple nodes. By using the StorageRedis object to implement Redis…
+  - Sections: Redis KeyValue Storage | Usage Example
+  - Keywords: GoFrame, GoFrame framework, Redis, Session, KeyValue, multi-node deployment, StorageRedis, memory + Redis
+- [Session - Redis-HashTable](https://goframe.org/docs/web/session-redis-hash-table.md) (updated: 2026-01-27, ~491 tokens)
+  - Summary: In the GoFrame framework, use RedisHashTableStorage for session management. Unlike RedisKeyValueStorage, this method operates directly through the Redis service without needing a…
+  - Sections: RedisHashTableStorage | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, RedisHashTableStorage, Session, Redis Storage, Session Management, Go Development, Web Development
+- [Session - Storage Interface](https://goframe.org/docs/web/session-storage.md) (updated: 2026-01-27, ~841 tokens)
+  - Summary: Developing Session-Storage interfaces using the gsession component in the GoFrame framework. The built-in Storage implementation within the component can meet the needs of most…
+  - Sections: Storage Definition | Considerations
+  - Keywords: GoFrame, GoFrame Framework, gsession, Session-Storage, custom storage, interface development, Storage interface, TTL
+- [Session - RegenerateId](https://goframe.org/docs/web/session-regenerate-id.md) (updated: 2026-01-27, ~1,462 tokens)
+  - Summary: Session ID regeneration functionality in the GoFrame framework, preventing session fixation attacks through RegenerateId and MustRegenerateId methods to enhance web application…
+  - Sections: Introduction to Session Fixation Attacks | Preventing Session Fixation Attacks | RegenerateId Method
+  - Keywords: GoFrame, GoFrame Framework, Session Management, gsession, RegenerateId, Session Fixation, Session Security, User Authentication

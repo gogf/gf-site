@@ -1,0 +1,45 @@
+# GoFrame — Response
+
+> In the GoFrame framework, the HTTP Server's data return processing is handled through the ghttp.Response object and its various Write methods. These allow for efficient data output, including JSON and XML format returns, as well as template output.…
+
+## Section Metadata
+
+- Section Path: WEB Service Development / Response
+- Section Page: https://goframe.org/docs/web/response
+- Section Overview (Markdown): https://goframe.org/docs/web/response.md
+- Docs Version: 2.9.x
+- Documents: 7 docs (~3,852 tokens, last updated: 2026-01-27)
+- Parent Section Index: [WEB Service Development](https://goframe.org/en/docs/web.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Response - Buffering](https://goframe.org/docs/web/response-buffering.md) (updated: 2026-01-27, ~386 tokens)
+  - Summary: How to achieve data response buffering control in the GoFrame framework. Using a buffer can improve execution efficiency and provide more flexible output control. Example code…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame Framework, Response Buffering, Go Language, Service Efficiency, Output Control, Buffer, Error Handling, Middleware
+- [Response - JSON/XML](https://goframe.org/docs/web/response-json-xml.md) (updated: 2026-01-27, ~725 tokens)
+  - Summary: Using the Response object of the GoFrame framework to implement data return functions, supporting JSON and XML format output. Through methods such as WriteJson and WriteXml,…
+  - Sections: JSON | JSONP | XML
+  - Keywords: GoFrame, GoFrame Framework, JSON, XML, Data Return, JSONP, Response, WriteJson
+- [Response - Redirect](https://goframe.org/docs/web/response-redirect.md) (updated: 2026-01-27, ~423 tokens)
+  - Summary: Using RedirectTo and RedirectBack methods in the GoFrame framework to implement page redirect functions. It realizes page-to-page redirection through Location Header, including…
+  - Sections: RedirectTo | RedirectBack
+  - Keywords: GoFrame, GoFrame Framework, Data Return, Page Redirect, RedirectTo, RedirectBack, Location Header, Web Redirection
+- [Response - Exit](https://goframe.org/docs/web/response-exit-exitall-exithook.md) (updated: 2026-01-27, ~568 tokens)
+  - Summary: Data return control methods in the GoFrame framework, including Exit, ExitAll, and ExitHook. Exit is used to exit the current executing logic method, while ExitAll forcibly…
+  - Sections: Exit, ExitAll, and ExitHook | Exit Return Method
+  - Keywords: GoFrame, GoFrame framework, Exit, ExitAll, ExitHook, service function, HOOK event, flow control
+- [Response - File Downloading](https://goframe.org/docs/web/response-file-downloading.md) (updated: 2026-01-27, ~434 tokens)
+  - Summary: Implement file downloading in applications built with the GoFrame framework through the Response object. The ServeFile method can display file contents, while the…
+  - Sections: ServeFile | ServeFileDownload
+  - Keywords: GoFrame, GoFrame framework, file downloading, ServeFile, ServeFileDownload, response file downloading, Go language, ghttp
+- [Response - Template Parsing](https://goframe.org/docs/web/response-template.md) (updated: 2026-01-27, ~724 tokens)
+  - Summary: The operation of using Response methods for template parsing and data returns in the GoFrame framework, including methods such as WriteTpl and ParseTpl. Through these methods,…
+  - Sections: Built-in Variables | Usage Example
+  - Keywords: GoFrame, GoFrame framework, template parsing, Response, WriteTpl, ParseTpl, gview, config.toml
+- [Response - Streaming](https://goframe.org/docs/web/response-stream.md) (updated: 2026-01-27, ~592 tokens)
+  - Summary: Implement HTTP streaming data returns using the GoFrame framework, suitable for framework versions less than v2.4 and above. Achieve efficient streaming data transmission with…
+  - Sections: Framework version < v2.4 | Framework version >= v2.4 | Example Result | Precautions | References
+  - Keywords: GoFrame, GoFrame Framework, HTTP Streaming Data Return, Streaming Data, v2.4, SSE, Data Return, Stream Processing

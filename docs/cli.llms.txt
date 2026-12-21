@@ -1,0 +1,92 @@
+# GoFrame — CLI Tool
+
+> Detailed information about the gf command line development tool provided by the GoFrame framework, covering tool responsibilities, considerations, configuration support, tool debugging, and a command overview, among other aspects. The gf tool aims to simplify…
+
+## Section Metadata
+
+- Section Path: CLI Tool
+- Section Page: https://goframe.org/docs/cli
+- Section Overview (Markdown): https://goframe.org/docs/cli.md
+- Docs Version: 2.9.x
+- Documents: 17 docs (~20,440 tokens, last updated: 2026-01-27)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Code Generating](https://goframe.org/en/docs/cli/gen.llms.txt) (6 docs, ~13,770 tokens): Starting from version v2, the CLI tool is integrated with the latest version of the GoFrame framework, providing developers with code…
+
+## Documents
+
+### Direct Documents
+
+- [Cross-Compiling](https://goframe.org/docs/cli/build.md) (updated: 2026-01-27, ~1,252 tokens)
+  - Summary: Cross-compilation using the GoFrame framework. With the gf build command, you can quickly generate an executable file that includes information such as the current Go version,…
+  - Sections: Usage | Built-in Compile Variables | Compilation Configuration File | Usage Example
+  - Keywords: Cross-Compile, GoFrame, Compile Variables, Compilation Configuration, Built-in Variables, Build Information, gf build, Compilation Options
+- [Installation](https://goframe.org/docs/cli/install.md) (updated: 2026-01-27, ~609 tokens)
+  - Summary: Install GoFrame tools on different operating systems, including installation methods for MacOS and Windows. Provides download links for precompiled binary files and methods for…
+  - Sections: Download and Install | Usage | Usage Example
+  - Keywords: Tool Installation, GoFrame, GoFrame Framework, gf Tool, Command Line Tool, Precompiled Binary, System Environment Variable, MacOS
+- [Version Check](https://goframe.org/docs/cli/version.md) (updated: 2026-01-27, ~392 tokens)
+  - Summary: Use GoFrame command line tool to check version information, including usage of gf -v and gf version. The content covers examples of different version uses, showing specific…
+  - Sections: Usage | Usage Example | Notes
+  - Keywords: GoFrame, GoFrame framework, gf command line, version check, gf version, CLI tool, Golang version, technical documentation
+- [Version Upgrade](https://goframe.org/docs/cli/up.md) (updated: 2026-01-27, ~589 tokens)
+  - Summary: Use the GoFrame framework's gf up command for version upgrades. The gf up command can update both the main framework and the CLI tool versions and automatically fix incompatible…
+  - Sections: Usage | Usage Example | Precautions
+  - Keywords: GoFrame, GoFrame Framework, CLI Tools, Version Update, Auto Fix, Incompatible Changes, Main Framework, Community Components
+- [Project Scaffold](https://goframe.org/docs/cli/init.md) (updated: 2026-01-27, ~636 tokens)
+  - Summary: Use the gf init command provided by the GoFrame framework to create a project. Starting from version v2, project creation is faster and no longer relies on remote sources;…
+  - Sections: Usage | Examples of Use
+  - Keywords: GoFrame, GoFrame Framework, Project Creation, gf init, MonoRepo, GoFrame Empty Framework, Code Layer Design, go module
+- [Auto Compiling](https://goframe.org/docs/cli/run.md) (updated: 2026-01-27, ~774 tokens)
+  - Summary: When building a project with the GoFrame framework, learn how to achieve automatic compilation through the gf run command. Although Go language does not inherently support hot…
+  - Sections: Precautions | Usage Help | Usage Example | Common Issues
+  - Keywords: GoFrame, auto compile, hot compile feature, go file auto monitor, command line arguments, compile run, binary files, file path monitoring
+- [Resource Packing](https://goframe.org/docs/cli/pack.md) (updated: 2026-01-27, ~367 tokens)
+  - Summary: This document introduces how to use the gf pack command in the GoFrame framework to package any file into a resource file or Go code file. Through this tool, users can achieve…
+  - Sections: Usage | Examples | Further Reading
+  - Keywords: GoFrame, GoFrame framework, resource packaging, CLI tools, gf pack, resource files, go code files, file packaging
+- [Image Building](https://goframe.org/docs/cli/docker.md) (updated: 2026-01-27, ~944 tokens)
+  - Summary: Use the gf docker command of the GoFrame framework to compile and generate Docker images. After version 2.5, it is recommended to use gf build, gf gen enums, gf docker commands…
+  - Sections: Usage | Usage Example | Configuration File Example
+  - Keywords: GoFrame Framework, Docker Image Compilation, gf docker, Makefile Build, Binary Build, gf build, gf gen enums, Command Combination
+- [Compatibility Fix](https://goframe.org/docs/cli/fix.md) (updated: 2026-01-27, ~253 tokens)
+  - Summary: The compatibility fix command gf fix provided by the GoFrame framework helps solve backward compatibility issues during framework upgrades. This command has been available since…
+  - Sections: Usage Scenarios | Usage | Precautions
+  - Keywords: GoFrame, GoFrame framework, compatibility fix, CLI usage, code update, version upgrade, backward compatibility, gf fix
+- [Help Info](https://goframe.org/docs/cli/help.md) (updated: 2026-01-27, ~23 tokens)
+  - Summary: Use the help command of the CLI tool of the GoFrame framework to get help information by entering gf -h or gf [COMMAND] -h. If you encounter any problems during use, you can…
+  - Keywords: GoFrame, GoFrame Framework, CLI Tool, gf Command, Help Document, Command Line Tool, Software Help, Tool Usage
+
+### Code Generating
+
+- [Controller Generating](https://goframe.org/docs/cli/gen-ctrl.md) (updated: 2026-01-27, ~2,942 tokens)
+  - Summary: Generate API interface controllers and SDK code using GoFrame to help developers reduce repetitive code work, standardize API and controller code structure, and improve…
+  - Sections: Introduction | Pre-conditions | Command Usage | Usage Example | FAQ
+  - Keywords: GoFrame, API interface, HTTP development, GRPC, controller generation, SDK automation, code specification, collaborative development
+- [Dao/Do/Entity Generating](https://goframe.org/docs/cli/gen-dao.md) (updated: 2026-01-27, ~5,462 tokens)
+  - Summary: Usage and parameter configuration of the gen dao command in the GoFrame framework. The gen dao command is a key tool for generating data access objects, data transformation models…
+  - Sections: Usage | Configuration Example | Parameter Description | Usage Example | Notes
+  - Keywords: GoFrame, gen dao, data access object, data transformation model, Go code generation, configuration file management, command line tool, database connection
+- [Service Generating](https://goframe.org/docs/cli/gen-service.md) (updated: 2026-01-27, ~2,701 tokens)
+  - Summary: Encapsulate and manage business logic in the GoFrame framework by generating module API definitions and registration code to simplify the implementation process of separating…
+  - Sections: Introduction | Things to Note | Command Usage | Specific Usage: Step by Step | Common Issues FAQ
+  - Keywords: GoFrame, Golang, Business Logic, Module Management, API Definition, Code Generation, Circular Dependencies, Service Registration
+- [Enums Maintenance](https://goframe.org/docs/cli/gen-enums.md) (updated: 2026-01-27, ~902 tokens)
+  - Summary: Use GoFrame command line tool to maintain and generate enum value information, especially for enum parameters in OpenAPIv3 documents. Automatically generate and load enum values…
+  - Sections: Introduction | Addressed Pain Points | Command Usage | Usage of the Generated File | Further Reading
+  - Keywords: GoFrame, GoFrame framework, Enum maintenance, OpenAPIv3, API documentation, Enum values, Source code analysis, Command line tool
+- [Protobuf Compilation](https://goframe.org/docs/cli/gen-pb.md) (updated: 2026-01-27, ~387 tokens)
+  - Summary: Use the command line tool in the GoFrame framework to compile proto files, generating the corresponding protobuf Go files and controller files. With the gf gen pb command, users…
+  - Sections: Introduction | Command Usage | Precautions
+  - Keywords: GoFrame, GoFrame Framework, Protocol Compilation, protobuf, GoFrame gen pb, Protocol File, Controller File, Command Line Tool
+- [Code Generating](https://goframe.org/docs/cli/gen.md) (updated: 2026-01-27, ~831 tokens)
+  - Summary: Starting from version v2, the CLI tool is integrated with the latest version of the GoFrame framework, providing developers with code generation features to standardize project…
+  - Sections: Important Note🔥 | Usage | Documentation
+  - Keywords: Code Generation, GoFrame, CLI Tool, Project Development, Enterprise-Level Project, Code Standards, Team Collaboration, Development Efficiency
+- [DB Table To Protobuf](https://goframe.org/docs/cli/gen-pbentity.md) (updated: 2026-01-27, ~1,376 tokens)
+  - Summary: Use the GoFrame framework's command line tool gf to generate proto data structure files pbentity based on database tables. Includes details on command usage, option configuration,…
+  - Sections: Introduction | Command Usage | Differences from gen dao's entity
+  - Keywords: GoFrame, Golang entity object, proto data structure, GRPC services, database configuration, GF command line tools, data table generation, entity file generation

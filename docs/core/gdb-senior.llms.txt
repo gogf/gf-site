@@ -1,0 +1,52 @@
+# GoFrame — ORM - Senior Features
+
+> Advanced features of the GoFrame framework's ORM, mainly including advanced functions for database management and operations. These features help developers handle data modeling more efficiently, optimize query performance, and simplify data manipulation…
+
+## Section Metadata
+
+- Section Path: Core Components / Database ORM / ORM - Senior Features
+- Section Page: https://goframe.org/docs/core/gdb-senior
+- Docs Version: 2.9.x
+- Documents: 11 docs (~5,973 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Database ORM](https://goframe.org/en/docs/core/gdb.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [ORM Senior - RawSQL](https://goframe.org/docs/core/gdb-senior-raw-sql.md) (updated: 2026-01-27, ~572 tokens)
+  - Summary: Using the RawSQL feature of ORM in the GoFrame framework, by employing the gdb.Raw type, you can embed custom SQL fragments in generated SQL statements for more flexible database…
+  - Sections: Using RawSQL in Insert | Using RawSQL in Update | Using RawSQL in Select
+  - Keywords: GoFrame, ORM, RawSQL, SQL injection, gdb.Raw, data insertion, data updating, data querying
+- [ORM Senior - SQL Capture](https://goframe.org/docs/core/gdb-senior-catch-sql.md) (updated: 2026-01-27, ~1,157 tokens)
+  - Summary: Advanced ORM features in the GoFrame framework, focusing on SQL capture and translation functions. Through CatchSQL and ToSQL methods, it is possible to capture or estimate SQL…
+  - Sections: CatchSQL | ToSQL
+  - Keywords: GoFrame, CatchSQL, ToSQL, SQL Capture, SQL Translation, ORM Feature, Go Language, Database Operation
+- [ORM Senior - Debug Mode](https://goframe.org/docs/core/gdb-senior-debugging.md) (updated: 2026-01-27, ~365 tokens)
+  - Summary: Using debugging mode with ORM advanced features in GoFrame framework. During development, you can enable debugging mode through the Debug configuration file option or SetDebug…
+  - Keywords: GoFrame, GoFrame Framework, ORM, Debug Mode, SQL, Log, Database, Configuration Example
+- [ORM Senior - Logging](https://goframe.org/docs/core/gdb-senior-logging.md) (updated: 2026-01-27, ~836 tokens)
+  - Summary: The log output functionality of the ORM component in the GoFrame framework is highlighted, explaining how to set logs using SetLogger and GetLogger methods, and how to enable log…
+  - Keywords: GoFrame, GoFrame Framework, ORM Logging, SQL Debugging, Log Configuration, Transaction ID, Database Driver, SQL Statement
+- [ORM Senior - Field Mapping](https://goframe.org/docs/core/gdb-senior-fields-mapping.md) (updated: 2026-01-27, ~1,646 tokens)
+  - Summary: Through the advanced ORM features of the GoFrame framework, automatic field mapping and recognition can be achieved. When parameters of Map or Struct types are used, table field…
+  - Sections: Introduction | Important Notes | Usage Example
+  - Keywords: ORM Advanced Features, Field Mapping, Automatic Table Recognition, GoFrame Framework, Interface Design, Field Cache Management, Protobuf Interface, User Information Query
+- [ORM Senior - Dry Run](https://goframe.org/docs/core/gdb-senior-dry-run.md) (updated: 2026-01-27, ~219 tokens)
+  - Summary: The ORM dry run feature in the GoFrame framework can be enabled through the DryRun configuration, which allows developers to debug SQL statements without executing actual write,…
+  - Keywords: GoFrame, GoFrame Framework, ORM, Dry Run Feature, DryRun, SQL, Debug Mode, Log Output
+- [ORM Senior - Type Recognition](https://goframe.org/docs/core/gdb-senior-type-recognization.md) (updated: 2026-01-27, ~344 tokens)
+  - Summary: In advanced features of GoFrame framework ORM queries, - Type Recognition. Through the GoFrame framework, field values in the query results will be automatically recognized and…
+  - Keywords: GoFrame, GoFrame Framework, ORM, Type Recognition, Go Language, Database Mapping, Automatic Recognition, MySQL
+- [ORM Senior - Type Conversion](https://goframe.org/docs/core/gdb-senior-type-converting.md) (updated: 2026-01-27, ~286 tokens)
+  - Summary: Using the gdb module in the GoFrame framework to achieve advanced ORM features, focusing on the data type conversion function of database record results. The gdb module flexibly…
+  - Keywords: GoFrame, GoFrame Framework, ORM, Type Conversion, gdb, gvar.Var, Database Operations, Data Structures
+- [ORM Senior - Connection Pool](https://goframe.org/docs/core/gdb-senior-connection-pool.md) (updated: 2026-01-27, ~329 tokens)
+  - Summary: Use GoFrame framework's `DB.Stats` method to obtain the connection pool status of ORM objects. Through example code, developers can understand how to configure database…
+  - Keywords: GoFrame, GoFrame Framework, ORM, Connection Pool, DB Stats, Database Connection, gdb, mysql
+- [ORM Senior - Embedded Struct](https://goframe.org/docs/core/gdb-senior-nested-struct-support.md) (updated: 2026-01-27, ~141 tokens)
+  - Summary: The ORM component in the GoFrame framework supports advanced features for embedded structs, including parameter passing and result processing. Examples demonstrate how to apply…
+  - Keywords: GoFrame, GoFrame framework, ORM, embedded struct, parameter passing, result processing, struct, nested struct
+- [ORM Senior - UnmarshalValue](https://goframe.org/docs/core/gdb-senior-custom-type-converting.md) (updated: 2026-01-27, ~78 tokens)
+  - Summary: Utilize the custom type conversion features of ORM in the GoFrame framework to transform query results into desired types through specific interfaces, whether as direct types or…
+  - Keywords: GoFrame, GoFrame framework, ORM, custom type conversion, type conversion interface, query result processing, flexible expansion, efficient solutions

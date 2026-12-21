@@ -1,0 +1,52 @@
+# GoFrame — Type Conversion
+
+> The gconv package in the GoFrame framework provides efficient type conversion functionality, supporting conversion from common data types to specified types, and can convert any type to a struct object. gconv extensively uses assertion, effectively enhancing…
+
+## Section Metadata
+
+- Section Path: Core Components / Type Conversion
+- Section Page: https://goframe.org/docs/core/gconv
+- Section Overview (Markdown): https://goframe.org/docs/core/gconv.md
+- Docs Version: 2.9.x
+- Documents: 9 docs (~10,525 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Core Components](https://goframe.org/en/docs/core.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Type Conversion - Types](https://goframe.org/docs/core/gconv-basic.md) (updated: 2026-01-27, ~522 tokens)
+  - Summary: The method of common basic type conversion using the GoFrame framework. Focuses on the application of the gconv package in converting integers, floating-point numbers, booleans,…
+  - Sections: Basic Example | Precautions
+  - Keywords: GoFrame, GoFrame framework, type conversion, basic types, gconv, Int conversion, Uint conversion, Float conversion
+- [Type Conversion - Map](https://goframe.org/docs/core/gconv-map.md) (updated: 2026-01-27, ~1,081 tokens)
+  - Summary: Use the gconv.Map method in the GoFrame framework for type conversion, including converting any map or struct/*struct type to a map[string]interface{} type. It supports property…
+  - Sections: Basic Example | Property Tags | Custom Tags | Recursive Conversion
+  - Keywords: GoFrame, Type Conversion, Map Conversion, GoFrame Framework, Property Tags, Recursive Conversion, Custom Tags, MapDeep
+- [Type Conversion - Struct](https://goframe.org/docs/core/gconv-struct.md) (updated: 2026-01-27, ~1,908 tokens)
+  - Summary: Using the gconv module of GoFrame for struct conversion, including mapping from various data types to structs, automatic object creation, recursive conversion, and mapping rules,…
+  - Sections: Conversion Rules | Matching Rules Priority (only for map to struct conversion) | Automatic Object Creation | Struct Recursive Conversion | Example 1: Basic Usage | Example 2: Complex Attribute Types
+  - Keywords: GoFrame, gconv, struct conversion, data mapping, struct conversion, automatic object creation, recursive conversion, mapping rules
+- [Type Conversion - Structs](https://goframe.org/docs/core/gconv-structs.md) (updated: 2026-01-27, ~333 tokens)
+  - Summary: Type conversion methods in the GoFrame framework, focusing on using the Structs method for the conversion of struct arrays. The Structs method is similar to the Struct method and…
+  - Sections: Introduction | Method Definition | Usage Example
+  - Keywords: GoFrame, GoFrame framework, Type conversion, Struct, Structs, struct array, conversion method, gconv
+- [Type Conversion - Scan](https://goframe.org/docs/core/gconv-scan.md) (updated: 2026-01-27, ~663 tokens)
+  - Summary: Learn how to use the powerful Scan method in the GoFrame framework to automatically convert arbitrary parameters into structs, struct arrays, maps, and map arrays. This article…
+  - Sections: Auto-recognition Conversion Struct | Auto-recognition Conversion Struct Array | Auto-recognition Conversion to Map | Auto-recognition Conversion Map Array
+  - Keywords: GoFrame, GoFrame framework, type conversion, Scan method, struct conversion, map conversion, Go language, auto recognition
+- [Type Conversion - Interface](https://goframe.org/docs/core/gconv-unmarshal-value.md) (updated: 2026-01-27, ~1,570 tokens)
+  - Summary: Use the gconv module in the GoFrame framework for type conversions, especially custom conversions through the UnmarshalValue interface. A detailed discussion on the application of…
+  - Sections: Interface Definition | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, gconv, UnmarshalValue, type conversion, custom conversion, struct conversion, interface definition
+- [Type Conversion - Performance](https://goframe.org/docs/core/gconv-benchmark.md) (updated: 2026-01-27, ~334 tokens)
+  - Summary: A detailed introduction and analysis of the basic type conversion usage in the GoFrame framework through performance benchmark tests. By performing performance tests on multiple…
+  - Keywords: GoFrame, Type Conversion, Performance Testing, Benchmark, gconv, GoFrame Framework, Basic Type Conversion, Go Language
+- [Type Conversion - Converter](https://goframe.org/docs/core/gconv-converter.md) (updated: 2026-01-27, ~1,651 tokens)
+  - Summary: Implement rigorous type conversion using the gconv.Converter interface in the GoFrame framework, supporting error handling, custom conversion rules, and type registration.…
+  - Sections: Basic Introduction | Creating a Converter Object | Basic Usage | Differences from Traditional gconv Package Methods
+  - Keywords: GoFrame, GoFrame framework, Type Conversion, Converter, Conversion Object, Strict Conversion, Error Handling, Custom Conversion
+- [Type Conversion - Custom Type Conversion](https://goframe.org/docs/core/gconv-register-converter-func.md) (updated: 2026-01-27, ~2,463 tokens)
+  - Summary: GoFrame custom type conversion provides flexible mechanisms for implementing conversions between complex data types, enhancing application flexibility and maintainability.
+  - Sections: RegisterTypeConverterFunc | RegisterAnyConverterFunc | Comparison of Two Conversion Functions
+  - Keywords: GoFrame, gconv, custom conversion, type conversion, converter

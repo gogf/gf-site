@@ -1,0 +1,44 @@
+# GoFrame — Service Metrics
+
+> Using the GoFrame framework for service monitoring and alerts, from version 2.7 onwards, developers can quickly implement monitoring metrics and their exposure, facilitating comprehensive system monitoring and timely warnings.
+
+## Section Metadata
+
+- Section Path: Service Observability / Service Metrics
+- Section Page: https://goframe.org/docs/obs/metrics
+- Section Overview (Markdown): https://goframe.org/docs/obs/metrics.md
+- Docs Version: 2.9.x
+- Documents: 7 docs (~9,993 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Service Observability](https://goframe.org/en/docs/obs.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Metrics - Intro](https://goframe.org/docs/obs/metrics-intro.md) (updated: 2026-01-27, ~1,898 tokens)
+  - Summary: The fundamentals of monitoring alerts in the GoFrame framework, focusing on OpenTelemetry's design specifications and components related to monitoring and alerting. Covers the…
+  - Sections: OpenTelemetry | Framework Monitoring Components | Reference Materials
+  - Keywords: GoFrame, GoFrame Framework, Monitoring Alerts, OpenTelemetry, Metric Types, Plugin Interface, Metrics Standard, Abstract Decoupling Design
+- [Metrics - Usage](https://goframe.org/docs/obs/metrics-example.md) (updated: 2026-01-27, ~2,913 tokens)
+  - Summary: Use the gmetric component in the GoFrame framework to develop monitoring metrics. By introducing the otelmetric component, the OpenTelemetry can be used to implement the framework…
+  - Sections: Introduction | Creation of Metric Management Components | Creation of Monitoring Metric Objects | Initialization of Monitoring Metric Implementation | Usage of Monitoring Metric Objects | Data Reading of Monitoring Metrics
+  - Keywords: GoFrame, Monitoring Indicators, otelmetric, OpenTelemetry, Metric Management, Counter, MetricOption, gmetric
+- [Metrics - Synchronous Metrics](https://goframe.org/docs/obs/metrics-sync.md) (updated: 2026-01-27, ~969 tokens)
+  - Summary: Using synchronous metrics in the GoFrame framework to quickly expose and record HTTP request-related data through types such as Counter, UpDownCounter, and Histogram provided by…
+  - Sections: Introduction | Counter & UpDownCounter | Histogram | Prometheus Exporter
+  - Keywords: GoFrame, Monitoring, Synchronous Metrics, Counter, UpDownCounter, Histogram, Prometheus, OpenTelemetry
+- [Metrics - Asynchronous Metrics](https://goframe.org/docs/obs/metrics-async.md) (updated: 2026-01-27, ~1,079 tokens)
+  - Summary: Using asynchronous monitoring metrics in the GoFrame framework, this document details the usage of three types of asynchronous metrics: ObservableCounter, ObservableUpDownCounter,…
+  - Sections: Introduction | Meter Callback | Metric Callback | Prometheus Exporter
+  - Keywords: GoFrame, GoFrame Framework, Asynchronous Metrics, Monitoring Alerts, ObservableCounter, ObservableUpDownCounter, ObservableGauge, Callback Function
+- [Metrics - Attributes](https://goframe.org/docs/obs/metrics-attributes.md) (updated: 2026-01-27, ~2,269 tokens)
+  - Summary: Use metric attributes for filtering, aggregation, and statistics in the monitoring alerts component of the GoFrame framework. It provides three attribute injection methods:…
+  - Sections: Constant Attributes | Variable Attributes | Global Attributes
+  - Keywords: Monitoring Alerts, Metric Attributes, GoFrame, Constant Attributes, Variable Attributes, Global Attributes, OpenTelemetry, Prometheus
+- [Metrics - Built-in Metrics](https://goframe.org/docs/obs/metrics-builtin.md) (updated: 2026-01-27, ~776 tokens)
+  - Summary: Usage of built-in metrics for monitoring alerts in the GoFrame framework, including how to enable Go basic metrics with otelmetric, and how to integrate with Prometheus and…
+  - Sections: Introduction | Built-in Metrics Description
+  - Keywords: GoFrame, GoFrame Framework, Built-in Metrics, Monitoring Alerts, Metric Types, Performance Monitoring, Prometheus, OpenTelemetry
+- [Metrics - Component Metrics](https://goframe.org/docs/obs/metrics-components.md) (updated: 2026-01-27, ~89 tokens)
+  - Summary: Supported monitoring metrics for GoFrame framework components, including HTTP Client and HTTP Server. Readers can access more detailed monitoring metrics information through the…
+  - Keywords: Monitoring Alerts, Component Metrics, HTTP Client, HTTP Server, Monitoring Metrics, GoFrame, GoFrame Framework, WEB Service Development

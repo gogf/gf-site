@@ -1,0 +1,48 @@
+# GoFrame — Microservice Development
+
+> The microservice development features of the GoFrame framework, including microservice components supporting HTTP and GRPC protocols, low coupling design, use of service registration and discovery components, and traceability capabilities with example…
+
+## Section Metadata
+
+- Section Path: Microservice Development
+- Section Page: https://goframe.org/docs/micro-service
+- Section Overview (Markdown): https://goframe.org/docs/micro-service.md
+- Docs Version: 2.9.x
+- Documents: 8 docs (~12,536 tokens, last updated: 2026-01-27)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Preparation](https://goframe.org/docs/micro-service/prepare-environment.md) (updated: 2026-01-27, ~297 tokens)
+  - Summary: Prepare the environment for microservices development, mainly including the installation guide of GRPC protocol dependencies and GoFrame framework CLI tools. Learners need to…
+  - Sections: Dependency Installation | Framework Tools
+  - Keywords: environment preparation, microservices, GRPC protocol, GoFrame, GoFrame framework, dependency installation, CLI development tool, protoc tool
+- [Project Structure](https://goframe.org/docs/micro-service/structure.md) (updated: 2026-01-27, ~797 tokens)
+  - Summary: Standard project directory structure for microservices development using the GoFrame framework, including management of protocol and interface files. It describes in detail how to…
+  - Sections: Introduction | Protocol Files | Interface Files | Development Tools | Service Startup | Interface Implementation and Registration ...
+  - Keywords: GoFrame, GoFrame Framework, Microservices, Project Directory, Protocol Files, Interface Files, Development Tools, Service Launch
+- [Scaffold Components](https://goframe.org/docs/micro-service/scaffold.md) (updated: 2026-01-27, ~3,786 tokens)
+  - Summary: The scaffold module in the GoFrame framework provides convenient implementations of GRPC server and client, including features like context, load balancing, and service discovery.…
+  - Sections: Server - Server | Client - Client | Context - Ctx | Load Balancer - Balancer | Service Discovery - Resolver
+  - Keywords: GoFrame, Microservices, GRPC, Scaffold, Server, Client, Context, Load Balancing
+- [GRPC Server Configuration](https://goframe.org/docs/micro-service/config.md) (updated: 2026-01-27, ~863 tokens)
+  - Summary: Server configuration methods, including how to read and manage configuration files through the GoFrame Framework. Provides a complete configuration template example covering…
+  - Sections: Introduction | Configuration Template
+  - Keywords: GoFrame, GoFrame Framework, Configuration Management, Server Configuration, GrpcServerConfig, Log Configuration, Log Component, Server Listening
+- [GRPC Interceptor Component](https://goframe.org/docs/micro-service/interceptor.md) (updated: 2026-01-27, ~376 tokens)
+  - Summary: Methods for using GRPC interceptors in the GoFrame framework, detailing the implementation of server and client interceptors, including features such as link tracing, error…
+  - Sections: Interceptor Usage | Interceptor List
+  - Keywords: GoFrame, GoFrame Framework, GRPC Interceptor, Server Interceptor, Client Interceptor, grpcx Component, Link Tracing, Error Handling
+- [Service Registry and Discovery](https://goframe.org/docs/micro-service/registry-discovery.md) (updated: 2026-01-27, ~2,277 tokens)
+  - Summary: The use and implementation of the service registry and discovery components within the GoFrame framework, managed by the gsvc component, supports multiple implementations such as…
+  - Sections: Introduction | Component Activation | Common Components | Usage Example | Frequently Asked Questions
+  - Keywords: GoFrame framework, service registry, service discovery, microservice architecture, gsvc component, etcd, zookeeper, polaris
+- [Service Load Balancing](https://goframe.org/docs/micro-service/load-balance.md) (updated: 2026-01-27, ~2,664 tokens)
+  - Summary: The load balancing component in the GoFrame framework, the gsel component, provides multiple built-in load balancing strategies including LeastConnection, Random, RoundRobin, and…
+  - Sections: Introduction | Strategy List | Usage Example
+  - Keywords: load balancing, GoFrame, gsel component, LeastConnection, Random, RoundRobin, Weight, HTTP service
+- [Service Configuration](https://goframe.org/docs/micro-service/config-service.md) (updated: 2026-01-27, ~1,476 tokens)
+  - Summary: Using the configuration management component in the GoFrame framework, it supports various third-party configuration centers like Polaris, Apollo, Nacos, Consul, etc., through…
+  - Sections: Introduction | Component Activation | Common Components | Usage Example
+  - Keywords: GoFrame, configuration management, microservices, Polaris, Apollo, Nacos, Consul, Kubernetes

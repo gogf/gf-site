@@ -1,0 +1,33 @@
+# GoFrame — Caching
+
+> The gcache module in the GoFrame framework provides unified cache management functions, including in-memory cache adapter implementation. gcache supports custom key data types and stores any data type, using generic objects for type conversion to avoid risks…
+
+## Section Metadata
+
+- Section Path: Core Components / Caching
+- Section Page: https://goframe.org/docs/core/gcache
+- Section Overview (Markdown): https://goframe.org/docs/core/gcache.md
+- Docs Version: 2.9.x
+- Documents: 4 docs (~7,099 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Core Components](https://goframe.org/en/docs/core.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Caching - Interface](https://goframe.org/docs/core/gcache-interface.md) (updated: 2026-01-27, ~324 tokens)
+  - Summary: The interface design and implementation of the cache management component in the GoFrame framework provide the Adapter interface, allowing developers to flexibly register and…
+  - Sections: Interface Definition | Registering Interface Implementation | Obtaining Interface Implementation
+  - Keywords: GoFrame, GoFrame framework, cache management, interface design, Adapter interface, gcache, cache interface, custom implementation
+- [Caching - In-Memory](https://goframe.org/docs/core/gcache-memory.md) (updated: 2026-01-27, ~1,515 tokens)
+  - Summary: Using in-memory caching with the GoFrame framework for efficient cache management, including basic usage, expiration control, the use of GetOrSetFunc functions, and LRU cache…
+  - Sections: Usage Example | Performance Testing
+  - Keywords: GoFrame, GoFrame Framework, Cache Management, In-Memory Cache, Efficient Caching, gcache, Go Language, Performance Optimization
+- [Caching - Redis](https://goframe.org/docs/core/gcache-redis.md) (updated: 2026-01-27, ~433 tokens)
+  - Summary: The cache management module in the GoFrame framework focuses on the implementation and usage of the Redis cache adapter. It provides examples on ensuring data consistency in multi…
+  - Sections: Introduction | Usage Example | Notes
+  - Keywords: GoFrame, GoFrame Framework, Cache Management, Redis Cache, gcache, Redis Adapter, Session Sharing, Database Query Cache
+- [Caching - Methods](https://goframe.org/docs/core/gcache-funcs.md) (updated: 2026-01-27, ~4,827 tokens)
+  - Summary: Methods for using cache management in the GoFrame framework, including basic set and get operations, adapter setup methods, and cache update strategies. Users can learn how to…
+  - Sections: Set | SetAdapter | SetIfNotExist | SetMap | Size | Update ...
+  - Keywords: GoFrame, cache management, data storage, methods introduction, efficient caching, Go language, interface implementation, cache adapter

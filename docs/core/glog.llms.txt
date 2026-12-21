@@ -1,0 +1,75 @@
+# GoFrame — Logging
+
+> glog is the core log management module of the GoFrame framework, providing high-performance log management features. It supports file output, log levels, log categorization, and rich debugging and call-tracing features. Create custom Logger objects through…
+
+## Section Metadata
+
+- Section Path: Core Components / Logging
+- Section Page: https://goframe.org/docs/core/glog
+- Section Overview (Markdown): https://goframe.org/docs/core/glog.md
+- Docs Version: 2.9.x
+- Documents: 15 docs (~12,675 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Core Components](https://goframe.org/en/docs/core.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Logging - Configuration](https://goframe.org/docs/core/glog-config.md) (updated: 2026-01-27, ~1,518 tokens)
+  - Summary: Configuration management functionality of the log component in the GoFrame framework, including how to manage Logger objects through configuration files and configuration methods.…
+  - Sections: Configuration File (Recommended) | Configuration Method (Advanced) | Precautions
+  - Keywords: GoFrame, log component, configuration management, log output, log levels, configuration files, Logger, modular
+- [Logging - Log Level](https://goframe.org/docs/core/glog-level.md) (updated: 2026-01-27, ~1,138 tokens)
+  - Summary: Using the log component in the GoFrame framework to manage and set log levels, including specific usage examples of SetLevel, SetLevelStr, and SetLevelPrint methods. We also…
+  - Sections: Log Level | Level Name
+  - Keywords: GoFrame, Log Component, Log Level, GoFrame Framework, SetLevel, SetLevelStr, SetLevelPrint, Level Name
+- [Logging - File Directory](https://goframe.org/docs/core/glog-file-folder.md) (updated: 2026-01-27, ~709 tokens)
+  - Summary: Use the logging component in the GoFrame framework to set the name and directory path of log files. Through the SetFile method, users can customize the format of log files and…
+  - Sections: Log Files | Log Directory
+  - Keywords: GoFrame, Log Component, File Directory, Log File, SetFile Method, gtime Time Format, Chained Operation, SetPath Method
+- [Logging - Chaining Operations](https://goframe.org/docs/core/glog-chaining.md) (updated: 2026-01-27, ~804 tokens)
+  - Summary: The glog module in the GoFrame framework supports chaining operations for logging functionality. This includes setting log output paths, log file categorization, log levels,…
+  - Sections: Example 1, Basic Usage | Example 2, Print Call Line Number | Example 3, File Backtrack Skip
+  - Keywords: GoFrame, GoFrame Framework, Log Component, Chaining Operations, glog, Log Output, Log Level, File Backtrack
+- [Logging - Color Printing](https://goframe.org/docs/core/glog-color.md) (updated: 2026-01-27, ~410 tokens)
+  - Summary: Using the log component's color printing feature in the GoFrame framework to enhance log visibility. By adding font colors to highlight different log levels, including Debug, Info…
+  - Sections: Color Printing | Effect Example | Using Configuration | Default Color Correspondence Table
+  - Keywords: GoFrame, GoFrame framework, log component, color printing, log levels, log configuration, log visibility, terminal color output
+- [Logging - Context](https://goframe.org/docs/core/glog-context.md) (updated: 2026-01-27, ~575 tokens)
+  - Summary: Usage of glog log component in the GoFrame framework, particularly how to achieve log printing through Context variables. The article provides a detailed explanation on…
+  - Sections: Custom CtxKeys | Delivery to Handler | Trace Support
+  - Keywords: GoFrame, GoFrame framework, glog, log component, Context, CtxKeys, log output, OpenTelemetry
+- [Logging - Handler](https://goframe.org/docs/core/glog-handler.md) (updated: 2026-01-27, ~2,594 tokens)
+  - Summary: This article introduces the new customizable log processing Handler feature of the glog component in the GoFrame framework starting from version v2.0. Developers can implement…
+  - Sections: Related Definitions | Usage Example | Global Default Handler | General Component Handler
+  - Keywords: GoFrame, log component, Handler feature, log processing, custom output, Json format, Graylog service, log collection
+- [Logging - JSON Format](https://goframe.org/docs/core/glog-json.md) (updated: 2026-01-27, ~321 tokens)
+  - Summary: Using the glog component in the GoFrame framework to output logs in JSON format, suitable for parsing by log analysis tools. You will learn how to implement JSON log format output…
+  - Sections: Using map/struct Parameters | Combining gjson.MustEncode
+  - Keywords: Logging Component, JSON Format, GoFrame, GoFrame Framework, glog, Log Analysis, Struct Log, Log Output
+- [Logging - Asynchronous Output](https://goframe.org/docs/core/glog-async.md) (updated: 2026-01-27, ~726 tokens)
+  - Summary: Use the GoFrame framework for asynchronous log output to improve logging efficiency. You can set asynchronous output using SetAsync or chaining methods. Asynchronous output can…
+  - Sections: SetAsync | Async Chaining Operation
+  - Keywords: GoFrame, Log Component, Asynchronous Output, glog, goroutine, SetAsync, SetFlags, Chaining
+- [Logging - Stack Printing](https://goframe.org/docs/core/glog-stack.md) (updated: 2026-01-27, ~802 tokens)
+  - Summary: The stack printing feature in the GoFrame framework log component allows developers to automatically print the stack information of logging method invocations. This feature can be…
+  - Sections: Example 1, Triggered by Error Method | Example 2, Print via Stack Method | Example 3, Print gerror.Error
+  - Keywords: GoFrame, GoFrame framework, log component, stack printing, glog, GetStack, PrintStack, gerror
+- [Logging - Debug Info](https://goframe.org/docs/core/glog-debug.md) (updated: 2026-01-27, ~417 tokens)
+  - Summary: The way to record debug information using Debug/Debugf methods in GoFrame framework, suitable for development and testing environments. Demonstrates how to control the output of…
+  - Keywords: GoFrame, log component, debug information, Debug method, test environment, SetDebug, example code, log output
+- [Logging - Writer Interface](https://goframe.org/docs/core/glog-writer.md) (updated: 2026-01-27, ~851 tokens)
+  - Summary: Use the Writer interface of the glog module in the GoFrame framework to customize log output. By implementing a custom Writer object, logs can be flexibly output to different…
+  - Sections: Custom Writer Interface | Example 1: Implementing Log HOOK | Example 2: Integrating with Graylog
+  - Keywords: GoFrame, GoFrame Framework, Log Component, Writer Interface, Custom Log Output, Custom Writer, glog Module, Log HOOK
+- [Logging - Flags](https://goframe.org/docs/core/glog-flags.md) (updated: 2026-01-27, ~364 tokens)
+  - Summary: Flags feature of the log component in the GoFrame framework, explaining how to control additional log output features through different constant combinations, including…
+  - Keywords: GoFrame, GoFrame Framework, glog, Log Component, Flags Feature, Asynchronous Log Output, Line Number Information, Time Format
+- [Logging - Rotatation](https://goframe.org/docs/core/glog-rotate.md) (updated: 2026-01-27, ~1,289 tokens)
+  - Summary: Log rolling rotation feature of the glog component in GoFrame framework, including setting log file names to output by date, rolling rotation with RotateSize and RotateExpire,…
+  - Sections: Feature Activation | File Format | Configuration Examples | Considerations
+  - Keywords: GoFrame, GoFrame framework, glog, log component, log rotation, log rolling, log compression, log configuration
+- [Logging - FAQ](https://goframe.org/docs/core/glog-faq.md) (updated: 2026-01-27, ~157 tokens)
+  - Summary: When using the GoFrame framework for logging, print the stack information of the error variable instead of the stack when the log method is called. Provides specific Go code…
+  - Sections: How to print the stack of an error variable rather than the stack at the time the log method is called
+  - Keywords: GoFrame, GoFrame Framework, Log Component, FAQ, error variable, Error Stack, Log Method, Print Error

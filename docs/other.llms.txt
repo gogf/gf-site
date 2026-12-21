@@ -1,0 +1,52 @@
+# GoFrame — Other Documents
+
+> Various other materials related to the GoFrame framework, providing developers with comprehensive usage guides and technical references to help them deeply understand and efficiently use the GoFrame framework for programming development.
+
+## Section Metadata
+
+- Section Path: Other Documents
+- Section Page: https://goframe.org/docs/other
+- Docs Version: 2.9.x
+- Documents: 7 docs (~6,726 tokens, last updated: 2026-01-27)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Environment Preparation](https://goframe.org/en/docs/install-go.llms.txt) (4 docs, ~4,439 tokens): Preparation work for the GoFrame framework, including how to install GoFrame and configure the development environment. This guide provides…
+
+## Documents
+
+### Direct Documents
+
+- [Happily Upgrade from v1 to v2](https://goframe.org/docs/other/happy-upgrading-from-v1-to-v2.md) (updated: 2026-01-27, ~1,026 tokens)
+  - Summary: GoFrame framework has released version v2, and it is recommended to upgrade from v1 to v2 for new features and increased stability. Be sure to adjust import paths and handle…
+  - Sections: Preliminary Remarks | Compatibility Between v1 and v2 | Replace Dependencies with v2 | Download the Latest v2 Version | Project Directory Adjustments | Compilation and Running Modifications ...
+  - Keywords: GoFrame, GoFrame Framework, Upgrade Guide, Compatibility, Import Paths, gredis, v1, v2
+- [Appendix: System Signals List](https://goframe.org/docs/other/system-signals.md) (updated: 2026-01-27, ~577 tokens)
+  - Summary: This document lists common signals in Linux and Windows systems and their meanings, including how to handle these signals. For developers, understanding the role and reaction…
+  - Sections: Linux | Windows
+  - Keywords: system signals, Linux signals, Windows signals, signal handling, SIGHUP, SIGINT, SIGTERM, GoFrame
+- [Printing Placeholder Format](https://goframe.org/docs/other/printing-format.md) (updated: 2026-01-27, ~684 tokens)
+  - Summary: How to use the printf series of functions with placeholders in GoFrame framework for formatted printing according to data types, including general placeholders, booleans, integers…
+  - Sections: Placeholder List | References
+  - Keywords: GoFrame, GoFrame framework, formatted printing, printf, placeholder, data type, Go syntax, boolean
+
+### Environment Preparation
+
+- [Installation](https://goframe.org/docs/install-go/index.md) (updated: 2026-01-27, ~847 tokens)
+  - Summary: Step-by-step guide for setting up Golang development environment and IDE configuration, suitable for Golang beginners. Detailed instructions on downloading and installing the Go…
+  - Sections: Go Development Environment Installation | IDE Development Environment Installation
+  - Keywords: GoFrame, Go development, Golang installation, Go environment setup, Goland, VSCode, IDE settings, JetBrains
+- [Go Module](https://goframe.org/docs/install-go/go-module.md) (updated: 2026-01-27, ~1,311 tokens)
+  - Summary: The usage of the Go Module package management tool, covering how to perform dependency management through Goland IDE and the command line, and providing practical guidance on…
+  - Sections: About go.mod | Using go.mod
+  - Keywords: Go Module, GoFrame, package management tool, dependency management, go.mod, Goland IDE, vgo, package
+- [Configuration](https://goframe.org/docs/install-go/config-env.md) (updated: 2026-01-27, ~1,669 tokens)
+  - Summary: Configuration of the development environment under the GoFrame framework, mainly including the environment variable settings of Go language and tool configuration in Goland. It…
+  - Sections: Go Environment Variables | IDE Tool Configuration | IDE Code Style Configuration
+  - Keywords: GoFrame, GoFrame Framework, Development Environment Configuration, Go Environment Variables, Golang, go build, Goland, IDE Tool Configuration
+- [Private Modules](https://goframe.org/docs/install-go/private-go-module.md) (updated: 2026-01-27, ~612 tokens)
+  - Summary: Methods for managing private dependencies when developing projects with the GoFrame framework. It explains how to solve common issues like difficulty in downloading private…
+  - Sections: Version Selection Algorithm | Private Dependency Management
+  - Keywords: private dependency management, Go Modules, minimal version selection algorithm, GoFrame, third-party packages, GOPRIVATE, module dependencies, private library

@@ -1,0 +1,379 @@
+# GoFrame — WEB Service Development
+
+> Learn how to develop WEB services using the GoFrame framework, covering all aspects from basic concepts to advanced applications. Through this guide, you will master the techniques and methods for building efficient and reliable WEB applications using the Go…
+
+## Section Metadata
+
+- Section Path: WEB Service Development
+- Section Page: https://goframe.org/docs/web
+- Docs Version: 2.9.x
+- Documents: 80 docs (~88,290 tokens, last updated: 2026-01-27)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Router](https://goframe.org/en/docs/web/router.llms.txt) (12 docs, ~18,271 tokens): Route management in the GoFrame framework aims to help users gain a deeper understanding of the core concepts and application examples of…
+- [API Document](https://goframe.org/en/docs/web/api-document.llms.txt) (3 docs, ~7,378 tokens): The feature of generating automated API documentation using the GoFrame framework. The GoFrame framework supports generating API…
+- [Request](https://goframe.org/en/docs/web/request.llms.txt) (8 docs, ~6,675 tokens): In the GoFrame framework, request input processing is implemented through the ghttp.Request object. The parameter retrieval methods are…
+- [Response](https://goframe.org/en/docs/web/response.llms.txt) (7 docs, ~3,852 tokens): In the GoFrame framework, the HTTP Server's data return processing is handled through the ghttp.Response object and its various Write…
+- [Configuration](https://goframe.org/en/docs/web/server-config.llms.txt) (3 docs, ~3,271 tokens): The WebServer configuration management of the GoFrame framework is very convenient, supporting configuration through configuration files,…
+- [Session](https://goframe.org/en/docs/web/session.llms.txt) (6 docs, ~4,495 tokens): The Session management features in the GoFrame framework, including the basic concepts of Session, the implementation of the gsession…
+- [HTTPClient](https://goframe.org/en/docs/web/http-client.llms.txt) (11 docs, ~7,461 tokens): The powerful HTTP client component gclient provided by the GoFrame framework supports convenient chain operations for HTTP requests. The…
+- [Pagination](https://goframe.org/en/docs/web/paging.llms.txt) (5 docs, ~2,224 tokens): Pagination management in the GoFrame framework is mainly implemented through the gpage module. The gpage module supports dynamic and static…
+- [Advanced Features](https://goframe.org/en/docs/web/senior.llms.txt) (12 docs, ~19,311 tokens): Advanced features in the GoFrame framework, suitable for developers with some programming experience. By learning these features, you will…
+
+## Documents
+
+### Direct Documents
+
+- [Cookie](https://goframe.org/docs/web/cookie.md) (updated: 2026-01-27, ~858 tokens)
+  - Summary: Use Cookie for session management in the GoFrame framework. Developers can easily get, set, and delete cookies through the ghttp.Request object. It also discusses obtaining and…
+  - Sections: Introduction | Usage Example | Cookie Session Expiry
+  - Keywords: Cookie, GoFrame, GoFrame Framework, ghttp, SessionId, API Documentation, SetCookie, HTTP Server
+- [Getting Started](https://goframe.org/docs/web/start.md) (updated: 2026-01-27, ~1,824 tokens)
+  - Summary: GoFrame framework provides a powerful WebServer, implemented by the ghttp module, covering features such as routing, session management, and caching. It supports multiple port…
+  - Sections: Hello World | Static Service | Multiple Port Listening | Multi-instance Support | Domain Binding | Routing Features ...
+  - Keywords: GoFrame, GoFrame Framework, WebServer, ghttp, Router, Multiple Port Listening, Multi-instance Support, Domain Binding
+- [Exception Handling](https://goframe.org/docs/web/panic-handling.md) (updated: 2026-01-27, ~3,142 tokens)
+  - Summary: The strategy for handling HTTP request exceptions in the GoFrame framework. When an exception occurs during a request, GoFrame automatically captures the panic to prevent process…
+  - Sections: Introduction | Retrieving Exception Errors | Retrieving Exception Stacks
+  - Keywords: Exception Handling, GoFrame, WebServer, HTTP Request, Panic Capture, Logging, Middleware, Error Stack
+- [Performance](https://goframe.org/docs/web/performance.md) (updated: 2026-01-27, ~181 tokens)
+  - Summary: Performance testing of the HTTP Server component in the GoFrame framework. With its modular and low-coupling design philosophy, the GoFrame framework provides developers with a…
+  - Sections: About Performance Testing | Full Framework/Component Performance Test Reports | Go Framework/Component Performance Test Reports
+  - Keywords: GoFrame, GoFrame Framework, Performance Testing, HTTP Server, Modular Framework, Low Coupling, Basic Development Framework, Performance Report
+- [FAQ](https://goframe.org/docs/web/faq.md) (updated: 2026-01-27, ~219 tokens)
+  - Summary: Answer common questions about frequent context cancel errors on the server side when using the GoFrame framework. This error is usually caused by the client actively canceling the…
+  - Sections: Frequent context cancel Errors on the Server Side
+  - Keywords: GoFrame, GoFrame framework, context cancel, Golang, http server, client request, middleware, NeverDoneCtx
+
+### Router
+
+- [Router - Route Patterns](https://goframe.org/docs/web/router-pattern.md) (updated: 2026-01-27, ~2,639 tokens)
+  - Summary: Powerful routing functionality and optimization features in the GoFrame framework, including various routing rules such as named matching, fuzzy matching, and field matching.…
+  - Sections: An Example | Registration Rules | Priority Control
+  - Keywords: GoFrame, GoFrame framework, route management, route patterns, named matching rules, fuzzy matching rules, field matching rules, route priority
+- [Router 🔥](https://goframe.org/docs/web/router.md) (updated: 2026-01-27, ~194 tokens)
+  - Summary: Route management in the GoFrame framework aims to help users gain a deeper understanding of the core concepts and application examples of route management, thereby enhancing…
+  - Sections: Directory Index
+  - Keywords: GoFrame, GoFrame Framework, Route Management, HTTP Web Server, Development Efficiency, Project Quality, Example Explanation, Concept Application
+
+### Router / Router - Registration
+
+- [Registration - Function](https://goframe.org/docs/web/router-registering-callback.md) (updated: 2026-01-27, ~569 tokens)
+  - Summary: In the GoFrame framework, route registration mainly explores the flexibility of function registration methods. Through examples, it demonstrates how to use package methods and…
+  - Sections: Function Registration | Examples
+  - Keywords: GoFrame, GoFrame Framework, Route Registration, Function Registration, Object Methods, Package Methods, ghttp, Instantiated Methods
+- [Registration - Object](https://goframe.org/docs/web/router-registering-struct.md) (updated: 2026-01-27, ~3,753 tokens)
+  - Summary: Object registering executes route registration through an instantiated object. Each request is handled by the object, remaining in memory without being released. This document…
+  - Sections: Object Registering - BindObject | Binding Route Methods - BindObjectMethod | RESTful Object Registering - BindObjectRest | Constructor Method Init and Destructor Method Shut
+  - Keywords: route registering, object registering, GoFrame, GoFrame framework, bind method, RESTful, route variables, naming conventions
+- [Registration - Group Routing](https://goframe.org/docs/web/router-registering-group.md) (updated: 2026-01-27, ~2,553 tokens)
+  - Summary: Route registration using group routing in the GoFrame framework. Group routing is a recommended route registration method that supports hierarchical and batch registration. Users…
+  - Sections: Group Routing | Simple Example | Hierarchical Registration | Batch Registration
+  - Keywords: GoFrame, GoFrame Framework, Group Routing, Router Registration, Route Optimization, HTTP Method, Middleware, Batch Registration
+- [Router - Registration](https://goframe.org/docs/web/router-registering.md) (updated: 2026-01-27, ~430 tokens)
+  - Summary: How to perform route registration and management in the GoFrame framework. The WebServer provides multiple route registration modes through the ghttp package and offers powerful…
+  - Sections: Introduction | Considerations | Documentation
+  - Keywords: GoFrame, GoFrame框架, Route Management, Route Registration, WebServer, ghttp, Route Patterns, API Functionality
+
+### API Document
+
+- [API Document - OpenAPIv3](https://goframe.org/docs/web/api-document-openapiv3.md) (updated: 2026-01-27, ~2,888 tokens)
+  - Summary: Use the OpenAPIv3 protocol in the GoFrame framework to standardize the generation of API documentation. By embedding the g.Meta metadata structure, you can automatically generate…
+  - Sections: I. OpenAPIv3 | II. g.Meta Metadata | III. Common Protocol Tags | IV. Extending Response Structure Information | V. Expanding OpenAPIv3 Information | VI、Add api.json(swagger) custom authentication
+  - Keywords: OpenAPIv3, GoFrame, API Documentation, Standard Routing, g.Meta, swagger, API, Framework
+- [API Document - Custom UI](https://goframe.org/docs/web/api-document-swagger-ui.md) (updated: 2026-01-27, ~1,412 tokens)
+  - Summary: Use SwaggerUI in the GoFrame framework to customize the API documentation UI, replacing the default Redoc component UI. Demonstrate how to quickly implement API documentation…
+  - Sections: Introduction | Usage Example | Common UI Templates
+  - Keywords: GoFrame, GoFrame Framework, SwaggerUI, API Documentation, OpenAPI, UI Template, Custom API, gogf
+- [API Document](https://goframe.org/docs/web/api-document.md) (updated: 2026-01-27, ~308 tokens)
+  - Summary: The feature of generating automated API documentation using the GoFrame framework. The GoFrame framework supports generating API documentation in a standardized manner through the…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame Framework, API Document, Automation, OpenAPIv3, API Documentation Generation, Routing Features, Framework Specifications
+- [API Document - Extending Response](https://goframe.org/docs/web/api-document-extendable-response.md) (updated: 2026-01-27, ~3,078 tokens)
+  - Summary: Response extension functionality for OpenAPIv3 API documentation in the GoFrame framework, supporting custom HTTP status codes, response structures, and example data. By…
+  - Sections: I. Overview | II. Interface Definition | III. Interface Field Description | IV. Usage Method | V. Complete Example | VI. Common Status Code Usage Scenarios ...
+  - Keywords: OpenAPIv3, Swagger, Response, Status Code, API Documentation, GoFrame, IEnhanceResponseStatus
+
+### Router / Router - Middleware
+
+- [Middleware - Intro](https://goframe.org/docs/web/router-middleware-intro.md) (updated: 2026-01-27, ~1,843 tokens)
+  - Summary: Basic usage of middleware and interceptors in the GoFrame framework. GoFrame provides a flexible and powerful plugin mechanism for WebServer through an elegant middleware request…
+  - Sections: Middleware Definition | Middleware Types | Middleware Registration | Execution Priority | Execution Interruption
+  - Keywords: GoFrame, GoFrame framework, Middleware, Interceptor, HTTP HandlerFunc, CORS, Request Interception, Global Middleware
+- [Middleware - Examples](https://goframe.org/docs/web/router-middleware-example.md) (updated: 2026-01-27, ~2,650 tokens)
+  - Summary: Documentation developed with the GoFrame framework showcasing middleware and interceptor features. Demonstrates cross-origin requests, middleware authentication, error and log…
+  - Sections: Allowing Cross-Origin Requests | Request Authentication Handling | Handling Authentication Exceptions | Unified Error Handling | Custom Log Handling
+  - Keywords: GoFrame, GoFrame framework, middleware, CORS, authentication, routing, example, error handling
+- [Middleware - FAQ](https://goframe.org/docs/web/router-middleware-faq.md) (updated: 2026-01-27, ~511 tokens)
+  - Summary: Common issues and solutions for modifying request parameters and request Body through middleware when using the GoFrame framework to create websites. Special attention is given to…
+  - Sections: How to Modify Request Parameters through Middleware | Precautions for Modifying Request Body through Middleware
+  - Keywords: GoFrame, GoFrame framework, Middleware, Request parameters, Parameter overriding, Request Body, Custom parameters, Request modification
+
+### Request
+
+- [Request - Parameters](https://goframe.org/docs/web/request-parameters.md) (updated: 2026-01-27, ~877 tokens)
+  - Summary: In applications built with the GoFrame framework, complex parameter transmission is achieved through Query or Form parameters. The document details the submission formats and…
+  - Sections: Parameters | Parameters with the Same Name | Array Parameters | Map Parameters
+  - Keywords: GoFrame, GoFrame Framework, Complex Parameters, Request Input, Query Parameters, Form Parameters, JSON Data, HTTP Server
+- [Request - Parameter Binding](https://goframe.org/docs/web/request-struct-converting.md) (updated: 2026-01-27, ~1,330 tokens)
+  - Summary: This document details how to handle request parameter binding in the GoFrame framework. By binding request parameters to struct objects, it facilitates structured parameter…
+  - Sections: Parameter Binding | Parameter Mapping | Parse Binding
+  - Keywords: parameter binding, request parsing, struct binding, GoFrame framework, parameter mapping, custom binding, data validation, route registration
+- [Request - Validation](https://goframe.org/docs/web/request-validation.md) (updated: 2026-01-27, ~1,405 tokens)
+  - Summary: In the GoFrame framework, request input validation is implemented for struct attributes through the v tag. In the example, we explain how to use the gvalid module for validation,…
+  - Sections: Example 1, Basic Usage
+  - Keywords: GoFrame, Request Validation, GoFrame Framework, gvalid, Struct Validation, Route Registration, Request Parameters, Error Handling
+- [Request - JSON/XML](https://goframe.org/docs/web/request-json-xml-parameter.md) (updated: 2026-01-27, ~904 tokens)
+  - Summary: GoFrame framework's native support for JSON and XML data formats, detailing how to handle client-submitted data formats through the Request object of the GoFrame framework to…
+  - Sections: Example 1, Simple Example | Example 2, Object Conversion and Validation
+  - Keywords: GoFrame, GoFrame framework, request input, JSON, XML, data format, GoFrame documentation, data validation
+- [Request 🔥](https://goframe.org/docs/web/request.md) (updated: 2026-01-27, ~2,781 tokens)
+  - Summary: In the GoFrame framework, request input processing is implemented through the ghttp.Request object. The parameter retrieval methods are rich, including common methods like Get,…
+  - Sections: Brief Introduction | Submission Method | Parameter Type | Parameter Priority | Case Sensitivity | Documentation
+  - Keywords: GoFrame, GoFrame framework, ghttp.Request, parameter retrieval, route parameters, GET request, POST request, request methods
+- [Request - Default Value](https://goframe.org/docs/web/request-default-value.md) (updated: 2026-01-27, ~869 tokens)
+  - Summary: Functionality in GoFrame framework to bind default values to request input object attributes using struct tags. It demonstrates, through examples, how to define parameter objects…
+  - Sections: Parameter Object Definition | Parameter Object Usage | Considerations
+  - Keywords: GoFrame, GoFrame Framework, Request Input, Default Value Binding, struct tag, Parameter Object, Pagination, Server-side
+- [Request - Custom Parameters](https://goframe.org/docs/web/request-custom-parameters.md) (updated: 2026-01-27, ~475 tokens)
+  - Summary: Set and retrieve custom request parameters in the GoFrame framework. Custom variables have the highest priority and can override client-submitted parameters, making them suitable…
+  - Keywords: custom parameters, request variables, parameter override, GoFrame, variable sharing, middleware, SetParam, GetParam
+- [Request - Context](https://goframe.org/docs/web/request-context.md) (updated: 2026-01-27, ~776 tokens)
+  - Summary: Using the Context object in the GoFrame framework to handle context variable sharing in the request process. By providing necessary methods, developers can set custom variables at…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, GoFrame framework, request context, Context object, context variable, middleware, routing service, module method
+- [Request - File Uploading](https://goframe.org/docs/web/request-file-uploading.md) (updated: 2026-01-27, ~39 tokens)
+  - Summary: The basic steps and methods for implementing file uploads in the GoFrame framework. With the information provided in the HTTPClient section, developers can gain a deeper…
+  - Keywords: GoFrame, GoFrame framework, File Uploading, Request Input, HTTPClient, Upload Steps, Request Handling, Development Process
+
+### Router / Router - Registration / Standard Router
+
+- [Standard Router - Example](https://goframe.org/docs/web/router-registering-strict-router-example.md) (updated: 2026-01-27, ~1,140 tokens)
+  - Summary: Setting up and running a simple Hello service example using the GoFrame framework, highlighting the use of configuration files, route definitions, and automatic generation of…
+  - Sections: Configuration File | Sample Code | API Documentation | SwaggerUI | Return Middleware
+  - Keywords: GoFrame, GoFrame Framework, Router, API Documentation, SwaggerUI, OpenAPIv3, Middleware, Web Framework
+- [Standard Router - Usage](https://goframe.org/docs/web/router-registering-strict-router-usage.md) (updated: 2026-01-27, ~1,297 tokens)
+  - Summary: Define router methods, manage and register routers, and standardize request and response objects in the GoFrame framework. By using the grouped router's Bind method and the basic…
+  - Sections: Router Method Definition | Unified Router Registration | Standardized Parameter Structure | Input Data Validation | Unified Return Middleware | Extended Introduction
+  - Keywords: GoFrame, GoFrame Framework, Router Method Definition, Request Object, Response Object, Normalized Router, Bind Method, BindHandler
+- [Standard Router - FAQ](https://goframe.org/docs/web/router-registering-strict-router-faq.md) (updated: 2026-01-27, ~391 tokens)
+  - Summary: How to support multiple HTTP Method submissions for the same API under the strict routing of the GoFrame framework. When designing RESTful APIs, each API should correspond to a…
+  - Sections: How to support multiple HTTP Method submissions for the same API under strict routing | How to make the Data field return only as an array without a named key-value pair using the default provided Response structure
+  - Keywords: GoFrame, GoFrame Framework, Strict Routing, HTTP Method, RESTful API, API Design, User API, CRUD operations
+- [Standard Router](https://goframe.org/docs/web/router-registering-strict-router.md) (updated: 2026-01-27, ~495 tokens)
+  - Summary: Standardized router registration method of GoFrame framework, suitable for complex projects and team collaboration. Supported from version v2.0, covering features like structured…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame Framework, Router Registration, Specified Router, API Design, API Documentation, OpenAPIv3, SwaggerUI
+
+### Response
+
+- [Response - Buffering](https://goframe.org/docs/web/response-buffering.md) (updated: 2026-01-27, ~386 tokens)
+  - Summary: How to achieve data response buffering control in the GoFrame framework. Using a buffer can improve execution efficiency and provide more flexible output control. Example code…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame Framework, Response Buffering, Go Language, Service Efficiency, Output Control, Buffer, Error Handling, Middleware
+- [Response - JSON/XML](https://goframe.org/docs/web/response-json-xml.md) (updated: 2026-01-27, ~725 tokens)
+  - Summary: Using the Response object of the GoFrame framework to implement data return functions, supporting JSON and XML format output. Through methods such as WriteJson and WriteXml,…
+  - Sections: JSON | JSONP | XML
+  - Keywords: GoFrame, GoFrame Framework, JSON, XML, Data Return, JSONP, Response, WriteJson
+- [Response - Redirect](https://goframe.org/docs/web/response-redirect.md) (updated: 2026-01-27, ~423 tokens)
+  - Summary: Using RedirectTo and RedirectBack methods in the GoFrame framework to implement page redirect functions. It realizes page-to-page redirection through Location Header, including…
+  - Sections: RedirectTo | RedirectBack
+  - Keywords: GoFrame, GoFrame Framework, Data Return, Page Redirect, RedirectTo, RedirectBack, Location Header, Web Redirection
+- [Response - Exit](https://goframe.org/docs/web/response-exit-exitall-exithook.md) (updated: 2026-01-27, ~568 tokens)
+  - Summary: Data return control methods in the GoFrame framework, including Exit, ExitAll, and ExitHook. Exit is used to exit the current executing logic method, while ExitAll forcibly…
+  - Sections: Exit, ExitAll, and ExitHook | Exit Return Method
+  - Keywords: GoFrame, GoFrame framework, Exit, ExitAll, ExitHook, service function, HOOK event, flow control
+- [Response - File Downloading](https://goframe.org/docs/web/response-file-downloading.md) (updated: 2026-01-27, ~434 tokens)
+  - Summary: Implement file downloading in applications built with the GoFrame framework through the Response object. The ServeFile method can display file contents, while the…
+  - Sections: ServeFile | ServeFileDownload
+  - Keywords: GoFrame, GoFrame framework, file downloading, ServeFile, ServeFileDownload, response file downloading, Go language, ghttp
+- [Response](https://goframe.org/docs/web/response.md) (updated: 2026-01-27, ~1,126 tokens)
+  - Summary: In the GoFrame framework, the HTTP Server's data return processing is handled through the ghttp.Response object and its various Write methods. These allow for efficient data…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame Framework, HTTP Server, ghttp.Response, Data Return, Buffer Mechanism, Write Method, WriteJson
+- [Response - Template Parsing](https://goframe.org/docs/web/response-template.md) (updated: 2026-01-27, ~724 tokens)
+  - Summary: The operation of using Response methods for template parsing and data returns in the GoFrame framework, including methods such as WriteTpl and ParseTpl. Through these methods,…
+  - Sections: Built-in Variables | Usage Example
+  - Keywords: GoFrame, GoFrame framework, template parsing, Response, WriteTpl, ParseTpl, gview, config.toml
+- [Response - Streaming](https://goframe.org/docs/web/response-stream.md) (updated: 2026-01-27, ~592 tokens)
+  - Summary: Implement HTTP streaming data returns using the GoFrame framework, suitable for framework versions less than v2.4 and above. Achieve efficient streaming data transmission with…
+  - Sections: Framework version < v2.4 | Framework version >= v2.4 | Example Result | Precautions | References
+  - Keywords: GoFrame, GoFrame Framework, HTTP Streaming Data Return, Streaming Data, v2.4, SSE, Data Return, Stream Processing
+
+### Configuration
+
+- [Configuration - File](https://goframe.org/docs/web/server-config-file.md) (updated: 2026-01-27, ~1,162 tokens)
+  - Summary: Utilize the Server object of the GoFrame framework for service configuration, supporting configuration through a configuration file, including address, log settings, and upload…
+  - Sections: Example 1, Default Configuration Items | Example 2, Multiple Configuration Items | Example 3, More Complete Example | Upload Limit | Log Configuration
+  - Keywords: Service Configuration, Configuration File, GoFrame, Server Object, Singleton, http server, Upload Limit, Log Configuration
+- [Configuration - File Template](https://goframe.org/docs/web/server-config-file-template.md) (updated: 2026-01-27, ~1,637 tokens)
+  - Summary: A file template for GoFrame framework service configuration, detailing various configuration parameters such as address listening, TLS/HTTPS configuration, static service, Cookie…
+  - Keywords: GoFrame framework, service configuration, configuration file template, ServerConfig, HTTP Server, TLS/HTTPS, static file service, log configuration
+- [Configuration - Methods](https://goframe.org/docs/web/server-config-funcs.md) (updated: 2026-01-27, ~472 tokens)
+  - Summary: In the GoFrame framework, the server is configured using SetConfig and SetConfigWithMap methods, including the definition of the configuration object ServerConfig and specific…
+  - Sections: Configuration Object | Configuration Methods
+  - Keywords: GoFrame, GoFrame Framework, Server Configuration, SetConfig, SetConfigWithMap, ServerConfig, Configuration Methods, ghttp Library
+- [Configuration](https://goframe.org/docs/web/server-config.md) (updated: 2026-01-27, ~220 tokens)
+  - Summary: The WebServer configuration management of the GoFrame framework is very convenient, supporting configuration through configuration files, multiple configuration file formats,…
+  - Sections: Directory Index
+  - Keywords: GoFrame, GoFrame framework, WebServer, Service Configuration, Configuration Management, Configuration Files, Configuration Methods, Configuration Formats
+
+### Session
+
+- [Session - File](https://goframe.org/docs/web/session-file.md) (updated: 2026-01-27, ~655 tokens)
+  - Summary: Using the ghttp.Server of the GoFrame framework to implement file storage for sessions. By default, session storage uses a combination of memory and files through StorageFile for…
+  - Sections: File Storage | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, Session, File Storage, ghttp.Server, StorageFile, gcache, Serialization
+- [Session - Memory](https://goframe.org/docs/web/session-memory.md) (updated: 2026-01-27, ~377 tokens)
+  - Summary: Use memory storage to implement Session functionality in the GoFrame framework. Memory storage is simple and efficient, but does not support persistence, so Session data will be…
+  - Sections: Memory Storage | Example Usage
+  - Keywords: GoFrame, Session Storage, Memory Storage, Session Data, StorageMemory, gsession, GoFrame Framework, Session Example
+- [Session - Redis-KeyValue](https://goframe.org/docs/web/session-redis-key-value.md) (updated: 2026-01-27, ~669 tokens)
+  - Summary: Using Redis in the GoFrame framework for Session KeyValue storage to solve the issue of Session sharing across multiple nodes. By using the StorageRedis object to implement Redis…
+  - Sections: Redis KeyValue Storage | Usage Example
+  - Keywords: GoFrame, GoFrame framework, Redis, Session, KeyValue, multi-node deployment, StorageRedis, memory + Redis
+- [Session - Redis-HashTable](https://goframe.org/docs/web/session-redis-hash-table.md) (updated: 2026-01-27, ~491 tokens)
+  - Summary: In the GoFrame framework, use RedisHashTableStorage for session management. Unlike RedisKeyValueStorage, this method operates directly through the Redis service without needing a…
+  - Sections: RedisHashTableStorage | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, RedisHashTableStorage, Session, Redis Storage, Session Management, Go Development, Web Development
+- [Session - Storage Interface](https://goframe.org/docs/web/session-storage.md) (updated: 2026-01-27, ~841 tokens)
+  - Summary: Developing Session-Storage interfaces using the gsession component in the GoFrame framework. The built-in Storage implementation within the component can meet the needs of most…
+  - Sections: Storage Definition | Considerations
+  - Keywords: GoFrame, GoFrame Framework, gsession, Session-Storage, custom storage, interface development, Storage interface, TTL
+- [Session](https://goframe.org/docs/web/session.md) (updated: 2026-01-27, ~1,457 tokens)
+  - Summary: The Session management features in the GoFrame framework, including the basic concepts of Session, the implementation of the gsession module, and its applications in different…
+  - Sections: Introduction | gsession Module | Storage Implementations | Initialization of Session | Destruction/Logout of Session | Documentation
+  - Keywords: GoFrame, GoFrame framework, Session management, gsession, HTTP service, SessionId, Concurrency safety, ghttp.Request
+- [Session - RegenerateId](https://goframe.org/docs/web/session-regenerate-id.md) (updated: 2026-01-27, ~1,462 tokens)
+  - Summary: Session ID regeneration functionality in the GoFrame framework, preventing session fixation attacks through RegenerateId and MustRegenerateId methods to enhance web application…
+  - Sections: Introduction to Session Fixation Attacks | Preventing Session Fixation Attacks | RegenerateId Method
+  - Keywords: GoFrame, GoFrame Framework, Session Management, gsession, RegenerateId, Session Fixation, Session Security, User Authentication
+
+### HTTPClient
+
+- [HTTPClient - Examples](https://goframe.org/docs/web/http-client-example.md) (updated: 2026-01-27, ~1,175 tokens)
+  - Summary: Use the GoFrame framework to send GET, POST, DELETE requests through basic HTTP client operations and process the return values. This article also discusses how to send JSON data…
+  - Sections: Sending a GET request and printing the return value | Sending a GET request to download a remote file | Sending a POST request and printing the return value | Sending a POST request with parameters as a map type and printing the return value | Sending a POST request with parameters as JSON data and printing the return value | Sending a DELETE request and printing the return value ...
+  - Keywords: HTTP, GoFrame, GoFrame framework, HTTP client, GET request, POST request, JSON data, DELETE request
+- [HTTPClient - File Uploading](https://goframe.org/docs/web/http-client-file-uploading.md) (updated: 2026-01-27, ~1,585 tokens)
+  - Summary: Using the GoFrame framework for HTTP client file uploading, a convenient file upload feature is implemented, and three major APIs are provided to support single and multiple file…
+  - Sections: Server | Client | Custom File Name | Standardized Routing to Receive Uploaded Files
+  - Keywords: GoFrame, HTTP Client, File Uploading, Server API, Form File, GoFrame Framework, Single File Upload, Multiple File Upload
+- [HTTPClient - Cookie](https://goframe.org/docs/web/http-client-cookie.md) (updated: 2026-01-27, ~470 tokens)
+  - Summary: Customize the Cookie content sent to the server using the HTTP client in the GoFrame framework, mainly implemented through the SetCookie and SetCookieMap methods. Demonstrated…
+  - Sections: Server | Client
+  - Keywords: HTTPClient, Custom Cookie, GoFrame, GoFrame Framework, SetCookie, SetCookieMap, HTTP Client, ghttp
+- [HTTPClient - Header](https://goframe.org/docs/web/http-client-header.md) (updated: 2026-01-27, ~522 tokens)
+  - Summary: With the HTTPClient feature of the GoFrame framework, users can customize the Header information of HTTP requests. This article introduces how to set and send Headers using…
+  - Sections: Server | Client
+  - Keywords: HTTPClient, Custom Header, GoFrame, GoFrame Framework, SetHeader, Header Method, Span-Id, Trace-Id
+- [HTTPClient - ContentType](https://goframe.org/docs/web/http-client-content-type.md) (updated: 2026-01-27, ~531 tokens)
+  - Summary: Use HTTPClient in GoFrame framework to customize the request's ContentType. Through different operations like ContentJson and ContentXml, you can set the request's Content-Type to…
+  - Sections: Example 1, Submit Json Request | Example 2, Submit Xml Request | Example 3, Custom ContentType
+  - Keywords: GoFrame, GoFrame Framework, HTTPClient, ContentType, Json Request, Xml Request, Custom ContentType, PostContent
+- [HTTPClient - Transport](https://goframe.org/docs/web/http-client-transport.md) (updated: 2026-01-27, ~493 tokens)
+  - Summary: In the GoFrame framework, advanced usage of HTTPClient is achieved through custom Transport. This includes methods of client-server communication using Unix Socket and specific…
+  - Sections: Using Unix Socket | Setting Client Connection Pool Size Parameters
+  - Keywords: GoFrame, GoFrame framework, HTTPClient, Transport, Unix Socket, Custom Transport, http.Client, gclient.Client
+- [HTTPClient - Raw](https://goframe.org/docs/web/http-client-raw-request-response.md) (updated: 2026-01-27, ~365 tokens)
+  - Summary: Use the HTTP client feature in the GoFrame framework to obtain and print raw input and output information of HTTP requests. The main methods include Raw, RawDump, RawRequest, and…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, HTTP Client, Request Information Printing, Raw Request, Debugging, Response Information, HTTP Request
+- [HTTPClient - Proxy](https://goframe.org/docs/web/http-client-proxy.md) (updated: 2026-01-27, ~261 tokens)
+  - Summary: Set proxy server addresses in the HTTP client of GoFrame framework, supporting both http and socks5 forms. Users can easily configure proxies through SetProxy and Proxy methods to…
+  - Sections: Proxy Proxy Settings | Normal Call Example | Chained Call Example
+  - Keywords: GoFrame, GoFrame Framework, HTTP Client, Proxy Settings, SetProxy, Proxy Method, HTTP Proxy, SOCKS5 Proxy
+- [HTTPClient - Middleware](https://goframe.org/docs/web/http-client-middleware.md) (updated: 2026-01-27, ~1,239 tokens)
+  - Summary: The HTTPClient interceptor/middleware feature in the GoFrame framework can be used for global request interception and parameter validation. Through middleware, developers can…
+  - Sections: Introduction | Types of Middleware | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, HTTPClient, Interceptor, Middleware, Client Request, Parameter Validation, Signature Generation
+- [HTTPClient - FAQ](https://goframe.org/docs/web/http-client-faq.md) (updated: 2026-01-27, ~437 tokens)
+  - Summary: Explain how to effectively use the gclient.Client object in the GoFrame framework to improve efficiency and reduce resource usage. Includes suggestions for reusing the…
+  - Sections: Should I preserve and reuse the created gclient.Client object? | invalid semicolon separator in query
+  - Keywords: HTTPClient, GoFrame, GoFrame Framework, gclient.Client, connection pool, efficient, resource usage, short connection request
+- [HTTPClient](https://goframe.org/docs/web/http-client.md) (updated: 2026-01-27, ~1,974 tokens)
+  - Summary: The powerful HTTP client component gclient provided by the GoFrame framework supports convenient chain operations for HTTP requests. The client supports custom request settings…
+  - Sections: Introduction | Chain Operations | Return Objects | Important Notes | Documentation
+  - Keywords: GoFrame, GoFrame Framework, HTTP Client, gclient, HTTP Request, Chain Operations, HTTP Methods, Custom Requests
+- [HTTPClient - Metrics](https://goframe.org/docs/web/http-client-metrics.md) (updated: 2026-01-27, ~383 tokens)
+  - Summary: The monitoring metrics feature of the HTTP client is disabled by default to avoid performance impact. It provides a variety of metrics for users to reference, such as the time…
+  - Sections: Metrics List | Attributes List
+  - Keywords: HTTP Client, Monitoring Metrics, Performance Optimization, Request Time, GoFrame, Connection Time, Total Requests, Request Size
+
+### Pagination
+
+- [Pagination - Dynamic Paging](https://goframe.org/docs/web/paging-dynamic.md) (updated: 2026-01-27, ~266 tokens)
+  - Summary: This document introduces how to use dynamic paging in the GoFrame framework by passing paging configuration through GET parameters, with the default parameter name being 'page'.…
+  - Keywords: dynamic paging, GoFrame, paging management, GET parameters, QueryString, paging example, ghttp, gview
+- [Pagination - Static Paging](https://goframe.org/docs/web/paging-static.md) (updated: 2026-01-27, ~606 tokens)
+  - Summary: Implement static paging management in the GoFrame framework. Static paging is achieved by using route parameters, which has a high level of coupling. This example illustrates how…
+  - Sections: Example 1, Using Fuzzy Matching Route | Example 2, Using Field Matching Route
+  - Keywords: GoFrame, GoFrame Framework, Static Paging, Paging Management, Route Parameters, Fuzzy Matching, Named Matching, Field Matching
+- [Pagination - Ajax Paging](https://goframe.org/docs/web/paging-ajax.md) (updated: 2026-01-27, ~416 tokens)
+  - Summary: Technical details on implementing pagination management using the Ajax method. Unlike traditional pagination, Ajax pagination dynamically retrieves and renders pagination content…
+  - Keywords: Ajax Pagination, Pagination Management, Javascript Pagination, GoFrame, GoFrame Framework, Golang, Page Rendering, Front-end Development
+- [Pagination - URL Template](https://goframe.org/docs/web/paging-template.md) (updated: 2026-01-27, ~275 tokens)
+  - Summary: Use the gpage of the GoFrame framework for pagination management and realize dynamic page rendering by replacing page number content with built-in variables through the custom URL…
+  - Keywords: GoFrame, GoFrame framework, gpage, pagination management, URL template, custom URL, built-in variables, page rendering
+- [Pagination - Custom Paging](https://goframe.org/docs/web/paging-customization.md) (updated: 2026-01-27, ~661 tokens)
+  - Summary: Implement custom paging styles and tags in the GoFrame framework. Developers can achieve higher flexibility and personalization by replacing or organizing paging content through…
+  - Sections: Custom Tag Replacement | Define Paging Tag Names
+  - Keywords: Custom Paging, Paging Management, GoFrame, GoFrame Framework, Tag Replacement, Paging Style, Web Development, Regex Matching
+- [Pagination](https://goframe.org/docs/web/paging.md) (updated: 2026-01-27, ~1,068 tokens)
+  - Summary: Pagination management in the GoFrame framework is mainly implemented through the gpage module. The gpage module supports dynamic and static pagination and provides developers with…
+  - Sections: Introduction | Creating Pagination Objects | Predefined Pagination Styles | Using Ajax Pagination Feature | Documentation
+  - Keywords: GoFrame, GoFrame Framework, Pagination Management, gpage Module, Dynamic Pagination, Static Pagination, HTML Pagination, MVC Development
+
+### Advanced Features
+
+- [Static File Service](https://goframe.org/docs/web/senior-static-server.md) (updated: 2026-01-27, ~1,429 tokens)
+  - Summary: Learn how to configure and use static file services in the GoFrame framework, including setting up static file directories, enabling static file service conditions, mapping URIs…
+  - Sections: Static File Service Configuration | Example 1, Basic Usage | Example 2, Static Directory Mapping | Example 3, Static Directory Mapping, Priority Control | Example 4, URI Rewrite | Example 5, Cross-Origin
+  - Keywords: GoFrame, Static File Service, Static File Configuration, File Service Enablement, Static File Directory, Static File Mapping, URI Rewrite, Cross-Origin Support
+- [Logging](https://goframe.org/docs/web/senior-logging.md) (updated: 2026-01-27, ~1,411 tokens)
+  - Summary: Using the GoFrame framework for service log management, including the configuration and usage of access logs and error logs. It explains in detail the log configuration objects…
+  - Sections: Log Configuration | Log Format | Custom Log Handling | Server Logs and Business Logs
+  - Keywords: GoFrame, Server Log Management, access log, error log, log configuration, log format, error log, request log
+- [HTTPS & TLS](https://goframe.org/docs/web/senior-https.md) (updated: 2026-01-27, ~2,651 tokens)
+  - Summary: Build an HTTPS service using the GoFrame framework, including preparation, example code, and how to obtain a free SSL certificate via Let's Encrypt. Additionally, it discusses…
+  - Sections: HTTPS Service | Support for HTTPS and HTTP | Using Let’s Encrypt Free Certificates
+  - Keywords: GoFrame, HTTPS, TLS, WebServer, Certbot, Let’s Encrypt, SSL证书, ghttp
+- [Graceful Restart](https://goframe.org/docs/web/senior-hot-reload.md) (updated: 2026-01-27, ~2,554 tokens)
+  - Summary: Enable and manage graceful restart features while using the GoFrame framework. This feature allows the WebServer to update or restart without interrupting existing requests,…
+  - Sections: Feature Activation | Notes | Management Methods | Command Line Management | Other Management Methods
+  - Keywords: Graceful Restart, Hot Reload, GoFrame, WebServer, Service Management, Framework Support, Command Line Terminal, Feature Activation
+- [CORS](https://goframe.org/docs/web/senior-cors.md) (updated: 2026-01-27, ~1,735 tokens)
+  - Summary: Handling CORS cross-domain requests using the GoFrame framework, setting cross-domain rules with routing management and middleware, allowing WebSocket cross-domain access.…
+  - Sections: CORS Object | CORS Configuration | OPTIONS Request | Example 1, Basic Usage | Example 2, Authorizing Cross-Domain Origin | Example 3, Custom Detection and Authorization
+  - Keywords: CORS, Cross-Domain Requests, GoFrame, Middleware, AJAX, Origin, CORSOptions, Cross-Domain Access
+- [CSRF](https://goframe.org/docs/web/senior-csrf.md) (updated: 2026-01-27, ~785 tokens)
+  - Summary: Explains how to protect web application security through CSRF defense settings in the GoFrame framework. We will introduce the use of token verification mechanisms and implement…
+  - Sections: How to Defend | Usage | Code Example | Experience the Effect Through Request
+  - Keywords: CSRF Defense, GoFrame Framework, Cross-Site Request Forgery, CSRF Attack, XSRF, Token Verification, Middleware, Plugin Batch Processing
+- [HOOK Callbacks](https://goframe.org/docs/web/senior-hook.md) (updated: 2026-01-27, ~3,782 tokens)
+  - Summary: The HOOK event callback function provided by the ghttp.Server in the GoFrame framework, similar to middleware, allows custom event listening and handling. Event callbacks can be…
+  - Sections: Callback Priority | ExitHook Method | API Authentication Control | Middleware vs. Event Callback | Static File Events | Event Callback Examples
+  - Keywords: GoFrame, GoFrame Framework, HOOK Event, Event Callback, ghttp.Server, Middleware, Routing Priority, Permission Control
+- [WebSocket](https://goframe.org/docs/web/senior-websocket.md) (updated: 2026-01-27, ~1,963 tokens)
+  - Summary: Developing WebSocket services using the GoFrame framework, including HTML5 clients, WebSocket server, HTTPS support, and security validation. The example code demonstrates the…
+  - Sections: HTML5 Client | WebSocket Server | HTTPS WebSocket | Example Result Display | Websocket Security Validation | WebSocket Client
+  - Keywords: WebSocket, GoFrame, WebSocket Service, GoFrame Framework, WebSocket Development, WebSocket Client, HTTPS Support, WebSocket Security
+- [Status Code Handling](https://goframe.org/docs/web/senior-status-handler.md) (updated: 2026-01-27, ~773 tokens)
+  - Summary: Implement custom status code handling in the GoFrame framework. By using the BindStatusHandler method, developers can customize handling for specified status codes such as 404,…
+  - Sections: Basic Usage | Batch Settings | Precautions
+  - Keywords: GoFrame, GoFrame framework, status code handling, custom status codes, WebServer, error page, page redirect, status code callback
+- [PProf Performance Analysis](https://goframe.org/docs/web/senior-pprof.md) (updated: 2026-01-27, ~1,556 tokens)
+  - Summary: Utilizing the pprof tool for performance analysis in a Web Server built with the GoFrame framework. The GoFrame framework integrates pprof, allowing for easy activation of…
+  - Sections: PProf Activation | PProf Metrics | PProf Pages | Performance Data Collection and Analysis🔥
+  - Keywords: GoFrame, PProf, Performance Analysis, Web Server, pprof tool, EnablePProf, PProf Server, GoFrame framework
+- [SameSite](https://goframe.org/docs/web/senior-same-site.md) (updated: 2026-01-27, ~209 tokens)
+  - Summary: Set the SameSite attribute in servers built with the GoFrame framework. Through detailed code examples, you can learn how to configure SameSite to ensure cookie security,…
+  - Sections: Introduction to SameSite | How to Set?
+  - Keywords: SameSite Settings, GoFrame, cookie, chrome89, protocol, cross-site request, http, secure
+- [HTTPServer - Metrics](https://goframe.org/docs/web/senior-server-metrics.md) (updated: 2026-01-27, ~463 tokens)
+  - Summary: This document introduces how to enable the monitoring metrics feature of the HTTP Server in the GoFrame framework, providing a detailed list of metrics and attributes to help…
+  - Sections: Metric List | Attribute List
+  - Keywords: GoFrame, GoFrame Framework, HTTP Server, Monitoring Metrics, Performance Optimization, Request Execution Time, Total Requests, Active Requests

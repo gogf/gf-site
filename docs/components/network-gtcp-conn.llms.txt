@@ -1,0 +1,25 @@
+# GoFrame — TCP - Object
+
+> This page introduces the usage of gtcp module and its TCP connection object provided by the GoFrame framework. It includes how to use gtcp.Conn for reliable TCP communication and handling data sending and receiving. The text also describes the timeout…
+
+## Section Metadata
+
+- Section Path: Components Category / Network / TCP / TCP - Object
+- Section Page: https://goframe.org/docs/components/network-gtcp-conn
+- Section Overview (Markdown): https://goframe.org/docs/components/network-gtcp-conn.md
+- Docs Version: 2.9.x
+- Documents: 2 docs (~3,419 tokens, last updated: 2026-01-27)
+- Parent Section Index: [TCP](https://goframe.org/en/docs/components/network-gtcp.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [TCP Object - Package](https://goframe.org/docs/components/network-gtcp-conn-package.md) (updated: 2026-01-27, ~1,586 tokens)
+  - Summary: Solve the TCP message protocol's sticky packet problem using the gtcp module and its packaging and unpacking features. By using GoFrame's simple lightweight data interaction…
+  - Sections: Simple Protocol | Operation Methods | Usage Examples
+  - Keywords: TCP, Sticky Packet, gtcp, GoFrame, Data Protocol, Pack and Unpack, Message Package, Network Communication
+- [TCP Object - Senior](https://goframe.org/docs/components/network-gtcp-conn-senior.md) (updated: 2026-01-27, ~1,833 tokens)
+  - Summary: Advanced development of asynchronous full-duplex communication using gtcp in the GoFrame framework. The complete example demonstrates how to handle long connections in a program,…
+  - Sections: Advanced Development | Example
+  - Keywords: GoFrame, GoFrame Framework, gtcp, Long Connection, Asynchronous Communication, Full Duplex Communication, SendPkg, RecvPkg

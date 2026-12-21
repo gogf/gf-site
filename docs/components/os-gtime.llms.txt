@@ -1,0 +1,36 @@
+# GoFrame — Time
+
+> The gtime module is a general time management module of the GoFrame framework, which extends the functionality of Golang's standard library time. It provides custom date formatting syntax and has good compatibility with PHP's date function format, making it…
+
+## Section Metadata
+
+- Section Path: Components Category / System / Time
+- Section Page: https://goframe.org/docs/components/os-gtime
+- Section Overview (Markdown): https://goframe.org/docs/components/os-gtime.md
+- Docs Version: 2.9.x
+- Documents: 5 docs (~6,009 tokens, last updated: 2026-01-27)
+- Parent Section Index: [System](https://goframe.org/en/docs/components/os.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Time - Format](https://goframe.org/docs/components/os-gtime-format.md) (updated: 2026-01-27, ~626 tokens)
+  - Summary: The time management module in the GoFrame framework focuses on the custom time format feature of the gtime.Time object. By comparing it to the Format method of the standard…
+  - Keywords: time management, time format, GoFrame, gtime, time conversion, custom format, date format, time syntax
+- [Time - Object](https://goframe.org/docs/components/os-gtime-time.md) (updated: 2026-01-27, ~957 tokens)
+  - Summary: Create and manage time objects with GoFrame, including methods to create gtime.Time objects using standard library time.Time objects, Unix timestamps, and time strings. It also…
+  - Sections: Time Object | Creating Objects | Examples
+  - Keywords: time management, time object, GoFrame, timestamp, formatting, standard library, custom time, time string
+- [Time - Examples](https://goframe.org/docs/components/os-gtime-common-funcs.md) (updated: 2026-01-27, ~1,124 tokens)
+  - Summary: Time management utility methods using the GoFrame framework, including methods to get the current timestamp, date, and time settings such as Timestamp, Date, and SetTimeZone, as…
+  - Sections: Example 1: Basic Usage | Example 2: StrToTime
+  - Keywords: time management, GoFrame, timestamp, date processing, global timezone, time format parsing, gtime object, utility methods
+- [Time - Time Zone](https://goframe.org/docs/components/os-gtime-timezone.md) (updated: 2026-01-27, ~662 tokens)
+  - Summary: Use the gtime component in the GoFrame framework for global time zone settings, explain the usage limitations and precautions of the SetTimeZone method, and provide code examples…
+  - Sections: SetTimeZone Setting Global Time Zone | Time Zone Settings Precautions
+  - Keywords: GoFrame, Time Zone Settings, SetTimeZone, Time Management, gtime, Standard Library, Time Conversion, Log Output
+- [Time - Methods](https://goframe.org/docs/components/os-gtime-funcs.md) (updated: 2026-01-27, ~2,640 tokens)
+  - Summary: Methods related to time management in the GoFrame framework, including how to create time objects, format time, set timezones, and obtain timestamps, among other functionalities,…
+  - Sections: New | Now | Format | String | Timestamp | ToZone ...
+  - Keywords: Time Management, GoFrame, Time Object, Time Format, Timezone Setting, Timestamp, Time Operations, Time Comparison

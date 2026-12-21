@@ -1,0 +1,24 @@
+# GoFrame — List
+
+> The glist component in the GoFrame framework supports concurrent safe doubly linked lists. glist provides data structures and concurrent control for linked lists, suitable for scenarios requiring doubly linked lists, thereby improving the development…
+
+## Section Metadata
+
+- Section Path: Components Category / Container / List
+- Section Page: https://goframe.org/docs/components/container-glist
+- Section Overview (Markdown): https://goframe.org/docs/components/container-glist.md
+- Docs Version: 2.9.x
+- Documents: 2 docs (~1,614 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Container](https://goframe.org/en/docs/components/container.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [List - Usage](https://goframe.org/docs/components/container-glist-example.md) (updated: 2026-01-27, ~1,478 tokens)
+  - Summary: Use the glist container in the GoFrame framework to perform linked list operations, including basic usage, list traversal, element push and pop, insertion and movement,…
+  - Sections: Basic Usage | Linked List Traversal | Push* Element Push | Pop* Element Pop | Move*/Insert* Element Movement and Insertion | Join Element Concatenation ...
+  - Keywords: GoFrame, GoFrame Framework, Linked List, glist, Concurrent Safety, Data Structure, JSON Serialization, Go Language
+- [List - Performance](https://goframe.org/docs/components/container-glist-benchmark.md) (updated: 2026-01-27, ~136 tokens)
+  - Summary: Under the GoFrame framework, the performance test results of the linked list (container/glist). A series of benchmark tests, including PushBack, PushFront, Len, PopFront, and…
+  - Keywords: GoFrame, GoFrame Framework, Linked List Performance Test, Go Language, Performance Benchmark, PushBack, PushFront, Len

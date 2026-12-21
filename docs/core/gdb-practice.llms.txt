@@ -1,0 +1,28 @@
+# GoFrame — ORM - Best Practices
+
+> The best practices for database operations using the GoFrame framework. GoFrame offers powerful and flexible database components, supporting database operations in various complex business projects. This documentation includes multiple best practice examples…
+
+## Section Metadata
+
+- Section Path: Core Components / Database ORM / ORM - Best Practices
+- Section Page: https://goframe.org/docs/core/gdb-practice
+- Section Overview (Markdown): https://goframe.org/docs/core/gdb-practice.md
+- Docs Version: 2.9.x
+- Documents: 3 docs (~1,902 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Database ORM](https://goframe.org/en/docs/core/gdb.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Utilizing Pointer Properties and Do Objects for Flexible Modification Interfaces](https://goframe.org/docs/core/gdb-practice-using-pointer-and-do-for-update-api.md) (updated: 2026-01-27, ~756 tokens)
+  - Summary: Utilizing pointer and do objects in the GoFrame framework to implement flexible modification interface APIs. By using attributes with pointer types and do objects, developers can…
+  - Sections: Data Structure | Request API Definition | Business Logic Implementation
+  - Keywords: GoFrame, GoFrame framework, do objects, pointer, API, user information modification, database update, request parameters
+- [Try to use JSON for complex types for storage, facilitating automatic conversion to objects upon scanning, avoiding custom parsing](https://goframe.org/docs/core/gdb-practice-using-json-for-complicated-field.md) (updated: 2026-01-27, ~792 tokens)
+  - Summary: The advantages of storing complex type data using JSON format in database design, primarily achieving automatic conversion through the GoFrame framework, thereby simplifying code.…
+  - Keywords: GoFrame, JSON Storage, Data Automatic Conversion, Complex Types, Database Design, ORM Component, Go Language, Product Sale Specification
+- [Avoid Object Initialization and sql.ErrNoRows Judgment in Queries](https://goframe.org/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error.md) (updated: 2026-01-27, ~354 tokens)
+  - Summary: When using the GoFrame framework for SQL queries, avoid object initialization and sql.ErrNoRows error judgment issues. By not initializing query result objects and using nil…
+  - Sections: Avoid Object Initialization and sql.ErrNoRows Judgment in Queries
+  - Keywords: GoFrame, GoFrame Framework, SQL Queries, Object Initialization, sql.ErrNoRows, Error Handling, Pointer Judgment, ORM Result Handling

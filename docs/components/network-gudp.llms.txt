@@ -1,0 +1,24 @@
+# GoFrame — UDP
+
+> UDP component in the GoFrame framework, implementing a simple unreliable information delivery service using gudp.Server and gudp.Conn for the UDP protocol. Provides example code on creating and running a UDP server, along with related API documentation links…
+
+## Section Metadata
+
+- Section Path: Components Category / Network / UDP
+- Section Page: https://goframe.org/docs/components/network-gudp
+- Section Overview (Markdown): https://goframe.org/docs/components/network-gudp.md
+- Docs Version: 2.9.x
+- Documents: 2 docs (~628 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Network](https://goframe.org/en/docs/components/network.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [UDP - Object](https://goframe.org/docs/components/network-gudp-conn.md) (updated: 2026-01-27, ~540 tokens)
+  - Summary: Using the GoFrame framework for UDP component development, specifically the use of the gudp.Conn connection object. The article provides detailed function interface descriptions…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, gudp.Conn, UDP Component, UDP Connection, gudp Module, Network Programming, Go Language
+- [UDP - Methods](https://goframe.org/docs/components/network-gudp-funcs.md) (updated: 2026-01-27, ~88 tokens)
+  - Summary: Common utility methods for UDP communication using the gudp module in the GoFrame framework, including how to create a UDP connection with NewNetConn, use Send and SendRecv…
+  - Keywords: GoFrame, GoFrame Framework, UDP Component, gudp Module, Utility Methods, UDP Communication, Data Transmission, Network Programming

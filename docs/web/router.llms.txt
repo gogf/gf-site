@@ -1,0 +1,81 @@
+# GoFrame — Router
+
+> Route management in the GoFrame framework aims to help users gain a deeper understanding of the core concepts and application examples of route management, thereby enhancing efficiency and the quality standard of projects in Web Server development.
+
+## Section Metadata
+
+- Section Path: WEB Service Development / Router
+- Section Page: https://goframe.org/docs/web/router
+- Section Overview (Markdown): https://goframe.org/docs/web/router.md
+- Docs Version: 2.9.x
+- Documents: 12 docs (~18,271 tokens, last updated: 2026-01-27)
+- Parent Section Index: [WEB Service Development](https://goframe.org/en/docs/web.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Router - Registration](https://goframe.org/en/docs/web/router-registering.llms.txt) (7 docs, ~10,198 tokens): How to perform route registration and management in the GoFrame framework. The WebServer provides multiple route registration modes through…
+- [Router - Middleware](https://goframe.org/en/docs/web/router-middleware.llms.txt) (3 docs, ~5,004 tokens): Routing management in the GoFrame framework, especially the use of middleware and interceptors. Through these features, developers can…
+
+## Documents
+
+### Direct Documents
+
+- [Router - Route Patterns](https://goframe.org/docs/web/router-pattern.md) (updated: 2026-01-27, ~2,639 tokens)
+  - Summary: Powerful routing functionality and optimization features in the GoFrame framework, including various routing rules such as named matching, fuzzy matching, and field matching.…
+  - Sections: An Example | Registration Rules | Priority Control
+  - Keywords: GoFrame, GoFrame framework, route management, route patterns, named matching rules, fuzzy matching rules, field matching rules, route priority
+
+### Router - Registration
+
+- [Registration - Function](https://goframe.org/docs/web/router-registering-callback.md) (updated: 2026-01-27, ~569 tokens)
+  - Summary: In the GoFrame framework, route registration mainly explores the flexibility of function registration methods. Through examples, it demonstrates how to use package methods and…
+  - Sections: Function Registration | Examples
+  - Keywords: GoFrame, GoFrame Framework, Route Registration, Function Registration, Object Methods, Package Methods, ghttp, Instantiated Methods
+- [Registration - Object](https://goframe.org/docs/web/router-registering-struct.md) (updated: 2026-01-27, ~3,753 tokens)
+  - Summary: Object registering executes route registration through an instantiated object. Each request is handled by the object, remaining in memory without being released. This document…
+  - Sections: Object Registering - BindObject | Binding Route Methods - BindObjectMethod | RESTful Object Registering - BindObjectRest | Constructor Method Init and Destructor Method Shut
+  - Keywords: route registering, object registering, GoFrame, GoFrame framework, bind method, RESTful, route variables, naming conventions
+- [Registration - Group Routing](https://goframe.org/docs/web/router-registering-group.md) (updated: 2026-01-27, ~2,553 tokens)
+  - Summary: Route registration using group routing in the GoFrame framework. Group routing is a recommended route registration method that supports hierarchical and batch registration. Users…
+  - Sections: Group Routing | Simple Example | Hierarchical Registration | Batch Registration
+  - Keywords: GoFrame, GoFrame Framework, Group Routing, Router Registration, Route Optimization, HTTP Method, Middleware, Batch Registration
+- [Router - Registration](https://goframe.org/docs/web/router-registering.md) (updated: 2026-01-27, ~430 tokens)
+  - Summary: How to perform route registration and management in the GoFrame framework. The WebServer provides multiple route registration modes through the ghttp package and offers powerful…
+  - Sections: Introduction | Considerations | Documentation
+  - Keywords: GoFrame, GoFrame框架, Route Management, Route Registration, WebServer, ghttp, Route Patterns, API Functionality
+
+### Router - Middleware
+
+- [Middleware - Intro](https://goframe.org/docs/web/router-middleware-intro.md) (updated: 2026-01-27, ~1,843 tokens)
+  - Summary: Basic usage of middleware and interceptors in the GoFrame framework. GoFrame provides a flexible and powerful plugin mechanism for WebServer through an elegant middleware request…
+  - Sections: Middleware Definition | Middleware Types | Middleware Registration | Execution Priority | Execution Interruption
+  - Keywords: GoFrame, GoFrame framework, Middleware, Interceptor, HTTP HandlerFunc, CORS, Request Interception, Global Middleware
+- [Middleware - Examples](https://goframe.org/docs/web/router-middleware-example.md) (updated: 2026-01-27, ~2,650 tokens)
+  - Summary: Documentation developed with the GoFrame framework showcasing middleware and interceptor features. Demonstrates cross-origin requests, middleware authentication, error and log…
+  - Sections: Allowing Cross-Origin Requests | Request Authentication Handling | Handling Authentication Exceptions | Unified Error Handling | Custom Log Handling
+  - Keywords: GoFrame, GoFrame framework, middleware, CORS, authentication, routing, example, error handling
+- [Middleware - FAQ](https://goframe.org/docs/web/router-middleware-faq.md) (updated: 2026-01-27, ~511 tokens)
+  - Summary: Common issues and solutions for modifying request parameters and request Body through middleware when using the GoFrame framework to create websites. Special attention is given to…
+  - Sections: How to Modify Request Parameters through Middleware | Precautions for Modifying Request Body through Middleware
+  - Keywords: GoFrame, GoFrame framework, Middleware, Request parameters, Parameter overriding, Request Body, Custom parameters, Request modification
+
+### Router - Registration / Standard Router
+
+- [Standard Router - Example](https://goframe.org/docs/web/router-registering-strict-router-example.md) (updated: 2026-01-27, ~1,140 tokens)
+  - Summary: Setting up and running a simple Hello service example using the GoFrame framework, highlighting the use of configuration files, route definitions, and automatic generation of…
+  - Sections: Configuration File | Sample Code | API Documentation | SwaggerUI | Return Middleware
+  - Keywords: GoFrame, GoFrame Framework, Router, API Documentation, SwaggerUI, OpenAPIv3, Middleware, Web Framework
+- [Standard Router - Usage](https://goframe.org/docs/web/router-registering-strict-router-usage.md) (updated: 2026-01-27, ~1,297 tokens)
+  - Summary: Define router methods, manage and register routers, and standardize request and response objects in the GoFrame framework. By using the grouped router's Bind method and the basic…
+  - Sections: Router Method Definition | Unified Router Registration | Standardized Parameter Structure | Input Data Validation | Unified Return Middleware | Extended Introduction
+  - Keywords: GoFrame, GoFrame Framework, Router Method Definition, Request Object, Response Object, Normalized Router, Bind Method, BindHandler
+- [Standard Router - FAQ](https://goframe.org/docs/web/router-registering-strict-router-faq.md) (updated: 2026-01-27, ~391 tokens)
+  - Summary: How to support multiple HTTP Method submissions for the same API under the strict routing of the GoFrame framework. When designing RESTful APIs, each API should correspond to a…
+  - Sections: How to support multiple HTTP Method submissions for the same API under strict routing | How to make the Data field return only as an array without a named key-value pair using the default provided Response structure
+  - Keywords: GoFrame, GoFrame Framework, Strict Routing, HTTP Method, RESTful API, API Design, User API, CRUD operations
+- [Standard Router](https://goframe.org/docs/web/router-registering-strict-router.md) (updated: 2026-01-27, ~495 tokens)
+  - Summary: Standardized router registration method of GoFrame framework, suitable for complex projects and team collaboration. Supported from version v2.0, covering features like structured…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame Framework, Router Registration, Specified Router, API Design, API Documentation, OpenAPIv3, SwaggerUI

@@ -1,0 +1,173 @@
+# GoFrame — Container
+
+> How to create and manage data structures in the GoFrame framework. With container components, users can efficiently organize and optimize the code structure of projects. We also provide detailed development guides to help developers better understand and…
+
+## Section Metadata
+
+- Section Path: Components Category / Container
+- Section Page: https://goframe.org/docs/components/container
+- Docs Version: 2.9.x
+- Documents: 30 docs (~46,574 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Components Category](https://goframe.org/en/docs/components.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Map](https://goframe.org/en/docs/components/container-gmap.llms.txt) (3 docs, ~8,257 tokens): Basic methods and considerations for using the gmap dictionary type in the GoFrame framework. The gmap module provides various…
+- [Array](https://goframe.org/en/docs/components/container-garray.llms.txt) (2 docs, ~9,152 tokens): Array type garray in the GoFrame framework and its basic functions. Through the garray module, users can use concurrency-safe array…
+- [Set](https://goframe.org/en/docs/components/container-gset.llms.txt) (3 docs, ~5,717 tokens): The gset collection type in the GoFrame framework is characterized by a set of non-repeating elements, supporting elements of any type.…
+- [List](https://goframe.org/en/docs/components/container-glist.llms.txt) (2 docs, ~1,614 tokens): The glist component in the GoFrame framework supports concurrent safe doubly linked lists. glist provides data structures and concurrent…
+- [Generic](https://goframe.org/en/docs/components/container-gvar.llms.txt) (3 docs, ~6,089 tokens): The gvar type in the GoFrame framework is a runtime generic implementation designed to enhance development convenience and efficiency. gvar…
+- [Safe Type](https://goframe.org/en/docs/components/container-gtype.llms.txt) (2 docs, ~931 tokens): The safe type gtype in the GoFrame framework is suitable for any scenario requiring concurrency safety. By providing concurrency safety…
+- [Queue](https://goframe.org/en/docs/components/container-gqueue.llms.txt) (2 docs, ~977 tokens): The dynamic size concurrency-safe queue gqueue in the GoFrame framework supports both fixed and dynamic size queue features, achieving…
+- [Tree](https://goframe.org/en/docs/components/container-gtree.llms.txt) (2 docs, ~6,966 tokens): This document introduces the tree container components provided by the GoFrame framework, including data structures such as RedBlackTree,…
+- [Pool](https://goframe.org/en/docs/components/container-gpool.llms.txt) (1 docs, ~402 tokens): The basic functions and use cases of the object reuse pool gpool in the GoFrame framework, including providing object cache reuse,…
+
+## Documents
+
+### Map
+
+- [Map](https://goframe.org/docs/components/container-gmap.md) (updated: 2026-01-27, ~781 tokens)
+  - Summary: Basic methods and considerations for using the gmap dictionary type in the GoFrame framework. The gmap module provides various concurrent-safe map data structure options,…
+  - Sections: Introduction | NilChecker and Typed Nil Support | Documentation
+  - Keywords: GoFrame, GoFrame Framework, gmap, map container, HashMap, TreeMap, ListMap, concurrent safety
+- [Map - Usage](https://goframe.org/docs/components/container-gmap-example.md) (updated: 2026-01-27, ~1,565 tokens)
+  - Summary: Basic usage of the gmap module under the GoFrame framework, including switching operations of concurrent security features, setting, querying, and deleting key-value pairs, as…
+  - Sections: Concurrent Safety | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, gmap, Concurrent Safety, Data Structure, Key-Value Operations, Ordered Traversal, JSON Serialization
+- [Map - Performance](https://goframe.org/docs/components/container-gmap-benchmark.md) (updated: 2026-01-27, ~972 tokens)
+  - Summary: Detailed testing and analysis of the performance of dictionary types. By comparing the performance of gmap in the GoFrame framework with the standard library's sync.Map, the…
+  - Sections: Performance Testing
+  - Keywords: GoFrame, GoFrame Framework, Dictionary Type, Performance Testing, Concurrent Safe, Non-Concurrent Safe, map performance, gmap
+- [Map - Methods](https://goframe.org/docs/components/container-gmap-funcs.md) (updated: 2026-01-27, ~5,720 tokens)
+  - Summary: Various methods of the AnyAnyMap in the GoFrame framework, including operations such as creation, cloning, iteration, setting, deletion, and merging. Code examples are provided to…
+  - Sections: Generic NilChecker Related Methods | New | NewFrom | Iterator | Clone | Map ...
+  - Keywords: GoFrame, GoFrame Framework, AnyAnyMap, gmap, map operations, concurrency safety, map methods, GoFrame Documentation
+
+### Array
+
+- [Array - Usage](https://goframe.org/docs/components/container-garray-example.md) (updated: 2026-01-27, ~1,949 tokens)
+  - Summary: Using array types in the GoFrame framework, including creating concurrency-safe arrays, sorted arrays, array traversal and modification, as well as random access and popping…
+  - Sections: Ordinary Array | Sorted Array | Iterate* Array Traversal | Pop* Array Item Pop | Rand/PopRand Random Access/Pop | Contains/ContainsI Containment Check ...
+  - Keywords: GoFrame, array, Go language, concurrency-safe, sorted array, array traversal, pop, random access
+- [Array](https://goframe.org/docs/components/container-garray.md) (updated: 2026-01-27, ~393 tokens)
+  - Summary: Array type garray in the GoFrame framework and its basic functions. Through the garray module, users can use concurrency-safe array containers, supporting regular arrays and…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame Framework, garray, array container, concurrent safe, sorted array, interface documentation, data type
+- [Array - Methods](https://goframe.org/docs/components/container-garray-funcs.md) (updated: 2026-01-27, ~7,203 tokens)
+  - Summary: Methods for handling array types using the GoFrame framework, including commonly used methods such as Append, At, Chunk, etc. You will learn how to add and access elements in…
+  - Sections: Append | At | Chunk | Clear | Clone | Contains ...
+  - Keywords: GoFrame, array manipulation, method introduction, string processing, data structures, array optimization, programming tips, code examples
+
+### 注意事项
+
+- [NilChecker and Typed Nil](https://goframe.org/docs/components/container-nilchecker.md) (updated: 2026-01-27, ~2,097 tokens)
+  - Summary: Explains how to use NilChecker in GoFrame data structure containers to solve typed nil determination issues, with usage examples and best practices for gmap/gset/gtree.
+  - Sections: Scenario Example: Lazy Loading Cache Encounters Typed Nil | What is Typed Nil and Why Does it Cause Problems? | NilChecker Common Model | NilChecker in gmap | NilChecker in gset | NilChecker in gtree ...
+  - Keywords: GoFrame, GoFrame Framework, NilChecker, typed nil, container, generics, gmap, gset
+
+### Set
+
+- [Set - Usage](https://goframe.org/docs/components/container-gset-example.md) (updated: 2026-01-27, ~1,377 tokens)
+  - Summary: Using set types and their basic operation methods in the GoFrame framework, including creating, adding, deleting, and traversing sets, as well as exploring advanced operations…
+  - Sections: Basic Usage | Intersection, Difference, Union, Complement | Contains/ContainsI Inclusion Judgment | Pop/Pops Set Item Popping | Join Set Item Concatenation | IsSubsetOf Subset Judgment ...
+  - Keywords: GoFrame, GoFrame framework, set, gset, intersection, difference, union, complement
+- [Set - Performance](https://goframe.org/docs/components/container-gset-benchmark.md) (updated: 2026-01-27, ~350 tokens)
+  - Summary: Performance test results of collection types in the GoFrame framework, including benchmark tests for set operations with various data types such as integers, any data type, and…
+  - Keywords: GoFrame, Performance Test, Collection Type, Container, Benchmark, Test, GoFrame Framework, GSet
+- [Set](https://goframe.org/docs/components/container-gset.md) (updated: 2026-01-27, ~559 tokens)
+  - Summary: The gset collection type in the GoFrame framework is characterized by a set of non-repeating elements, supporting elements of any type. gset provides a concurrent safety option,…
+  - Sections: Introduction | NilChecker and Typed Nil Support | Documentation
+  - Keywords: GoFrame, GoFrame Framework, gset, Collection Type, Concurrent Safety, Element Collection, Go Language, Collection Operation
+- [Set - Methods](https://goframe.org/docs/components/container-gset-funcs.md) (updated: 2026-01-27, ~3,990 tokens)
+  - Summary: Implement basic set operations using the GoFrame library, including creating sets, adding elements, set operations, element checking and removal, set iteration, among others. It…
+  - Sections: Generic NilChecker Related Methods | NewStrSet | NewStrSetFrom | Add | AddIfNotExist | AddIfNotExistFunc ...
+  - Keywords: GoFrame, Set Type, StrSet, Method Introduction, Set Operations, Concurrent Safety, String Set, Code Examples
+
+### List
+
+- [List - Usage](https://goframe.org/docs/components/container-glist-example.md) (updated: 2026-01-27, ~1,478 tokens)
+  - Summary: Use the glist container in the GoFrame framework to perform linked list operations, including basic usage, list traversal, element push and pop, insertion and movement,…
+  - Sections: Basic Usage | Linked List Traversal | Push* Element Push | Pop* Element Pop | Move*/Insert* Element Movement and Insertion | Join Element Concatenation ...
+  - Keywords: GoFrame, GoFrame Framework, Linked List, glist, Concurrent Safety, Data Structure, JSON Serialization, Go Language
+- [List - Performance](https://goframe.org/docs/components/container-glist-benchmark.md) (updated: 2026-01-27, ~136 tokens)
+  - Summary: Under the GoFrame framework, the performance test results of the linked list (container/glist). A series of benchmark tests, including PushBack, PushFront, Len, PopFront, and…
+  - Keywords: GoFrame, GoFrame Framework, Linked List Performance Test, Go Language, Performance Benchmark, PushBack, PushFront, Len
+- [List](https://goframe.org/docs/components/container-glist.md) (updated: 2026-01-27, ~193 tokens)
+  - Summary: The glist component in the GoFrame framework supports concurrent safe doubly linked lists. glist provides data structures and concurrent control for linked lists, suitable for…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame Framework, Linked List, Doubly Linked List, Concurrent Safe, glist, Component, Go Language
+
+### Generic
+
+- [Generic - Usage](https://goframe.org/docs/components/container-gvar-example.md) (updated: 2026-01-27, ~329 tokens)
+  - Summary: When using the GoFrame framework, utilize the gvar.Var container for the basic usage of generic types, including basic type conversion and slice conversion. It also demonstrates…
+  - Sections: Basic Usage | JSON Serialization/Deserialization
+  - Keywords: GoFrame, GoFrame Framework, Generic Type, JSON Serialization, JSON Deserialization, Basic Type Conversion, slice Conversion, gvar.Var
+- [Generic - Methods](https://goframe.org/docs/components/container-gvar-funcs.md) (updated: 2026-01-27, ~5,365 tokens)
+  - Summary: Common methods in the GoFrame framework, including operations such as creating new variables, cloning variables, setting variables, and getting variable values. The usage of each…
+  - Sections: New | Clone | Set | Val | Interface | Bytes ...
+  - Keywords: Method Introduction, Generic Type, GoFrame, Method Usage, gvar Package, Data Type Conversion, Example Code, Variable Operation
+- [Generic - Precautions](https://goframe.org/docs/components/container-gvar-notice.md) (updated: 2026-01-27, ~395 tokens)
+  - Summary: Precautions for using generic types in the GoFrame framework. Although generics improve development convenience, they may affect long-term maintenance in complex business projects…
+  - Sections: Precautions | Recommendations
+  - Keywords: GoFrame, GoFrame framework, generic types, business models, long-term maintenance, foundational components, middleware projects, compiled languages
+- [Generic](https://goframe.org/docs/components/container-gvar.md) (updated: 2026-01-27, ~360 tokens)
+  - Summary: The gvar type in the GoFrame framework is a runtime generic implementation designed to enhance development convenience and efficiency. gvar supports built-in data type conversion…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame Framework, gvar, Generic Type, Runtime Generics, Concurrent Safe, Data Type Conversion, g.Var
+
+### Safe Type
+
+- [Safe Type - Usage](https://goframe.org/docs/components/container-gtype-example.md) (updated: 2026-01-27, ~435 tokens)
+  - Summary: Implement concurrent safe basic type operations using the gtype module in the GoFrame framework. The example code demonstrates how to create and operate on thread-safe basic types…
+  - Sections: Basic Usage | JSON Serialization/Deserialization
+  - Keywords: GoFrame, GoFrame framework, gtype, concurrent safety, JSON serialization, Go language, basic usage, thread safety
+- [Safe Type - Performance](https://goframe.org/docs/components/container-gtype-benchmark.md) (updated: 2026-01-27, ~496 tokens)
+  - Summary: The performance benchmark results of safe types in the gtype package of the GoFrame framework are presented, analyzing the execution efficiency of different data type methods…
+  - Keywords: GoFrame, GoFrame framework, benchmark, performance testing, safe types, concurrent programming, data types, Go language
+- [Safe Type](https://goframe.org/docs/components/container-gtype.md) (updated: 2026-01-27, ~452 tokens)
+  - Summary: The safe type gtype in the GoFrame framework is suitable for any scenario requiring concurrency safety. By providing concurrency safety support for the most commonly used basic…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, safe type, concurrent programming, concurrency safety, gtype, basic type, atomic operations, performance optimization
+
+### Queue
+
+- [Queue - Usage](https://goframe.org/docs/components/container-gqueue-example.md) (updated: 2026-01-27, ~680 tokens)
+  - Summary: Using the gqueue component in the GoFrame framework for basic queue operations, including enqueuing and dequeuing elements, obtaining queue length, and closing the queue. It…
+  - Sections: Basic Usage | Enqueue/Dequeue Elements | Queue Length | Queue Close | gqueue and glist
+  - Keywords: GoFrame, GoFrame framework, queue, gqueue, gtimer, Pop, Push, queue length
+- [Queue - Performance](https://goframe.org/docs/components/container-gqueue-benchmark.md) (updated: 2026-01-27, ~297 tokens)
+  - Summary: Performance testing of gqueue and the standard library channel in the GoFrame framework. Benchmark tests demonstrate gqueue's advantages in dynamic storage and elastic capacity,…
+  - Keywords: GoFrame, GoFrame framework, gqueue, performance testing, queue type, channel, benchmark, dynamic queue
+- [Queue](https://goframe.org/docs/components/container-gqueue.md) (updated: 2026-01-27, ~261 tokens)
+  - Summary: The dynamic size concurrency-safe queue gqueue in the GoFrame framework supports both fixed and dynamic size queue features, achieving efficiency comparable to the standard…
+  - Sections: Introduction | Documentation
+  - Keywords: GoFrame, GoFrame framework, gqueue, queue, concurrency safe, dynamic queue, fixed queue, goroutine
+
+### Tree
+
+- [Tree - Usage](https://goframe.org/docs/components/container-gtree-example.md) (updated: 2026-01-27, ~506 tokens)
+  - Summary: Basic operations using tree-type data structures in the GoFrame framework. Demonstrates how to create and operate on RedBlackTree and AVL trees through example code, including…
+  - Sections: Basic Usage | Pre-order/Post-order Traversal
+  - Keywords: GoFrame, GoFrame Framework, Tree Structure, RedBlackTree, AVL Tree, gtree, Data Structure, Traversal
+- [Tree - Methods](https://goframe.org/docs/components/container-gtree-funcs.md) (updated: 2026-01-27, ~6,460 tokens)
+  - Summary: A variety of operations for tree structures in the GoFrame framework, including NewBTree, Clone, Set, Get, etc. Detailed examples demonstrate how to use these methods for node…
+  - Sections: Generic NilChecker Related Methods | NewBTree | NewBTreeFrom | Clone | Set | Sets ...
+  - Keywords: GoFrame, tree structure, BTree, node management, concurrency safety, key-value operations, height calculation, search
+- [Tree](https://goframe.org/docs/components/container-gtree.md) (updated: 2026-01-27, ~977 tokens)
+  - Summary: This document introduces the tree container components provided by the GoFrame framework, including data structures such as RedBlackTree, AVLTree, and BTree. Tree containers…
+  - Sections: Introduction | NilChecker and Typed Nil Support | Documentation
+  - Keywords: GoFrame, tree container, gtree, concurrency-safe, Red-black tree, AVL tree, BTree, sorting
+
+### Pool
+
+- [Pool - Usage](https://goframe.org/docs/components/container-gpool-example.md) (updated: 2026-01-27, ~402 tokens)
+  - Summary: Using gpool for object reuse in the GoFrame framework. In the example, we create and operate an object pool, demonstrating methods for obtaining, returning, and handling expired…
+  - Sections: Basic Usage | Create and Destroy Methods
+  - Keywords: object reuse, GoFrame, GoFrame framework, gpool, object pool, Go language, golang, network connection
+- [Pool](https://goframe.org/docs/components/container-gpool.md) (updated: 2026-01-27, ~396 tokens)
+  - Summary: The basic functions and use cases of the object reuse pool gpool in the GoFrame framework, including providing object cache reuse, expiration time, and the definition of creation…
+  - Sections: Introduction | gpool vs sync.Pool | Documentation
+  - Keywords: object reuse, GoFrame framework, gpool, expiration time, creation method, destruction method, concurrency safety, sync.Pool

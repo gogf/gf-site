@@ -1,0 +1,47 @@
+# GoFrame — Request
+
+> In the GoFrame framework, request input processing is implemented through the ghttp.Request object. The parameter retrieval methods are rich, including common methods like Get, GetQuery, GetForm, and others, supporting various submission types and automatic…
+
+## Section Metadata
+
+- Section Path: WEB Service Development / Request
+- Section Page: https://goframe.org/docs/web/request
+- Section Overview (Markdown): https://goframe.org/docs/web/request.md
+- Docs Version: 2.9.x
+- Documents: 8 docs (~6,675 tokens, last updated: 2026-01-27)
+- Parent Section Index: [WEB Service Development](https://goframe.org/en/docs/web.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Request - Parameters](https://goframe.org/docs/web/request-parameters.md) (updated: 2026-01-27, ~877 tokens)
+  - Summary: In applications built with the GoFrame framework, complex parameter transmission is achieved through Query or Form parameters. The document details the submission formats and…
+  - Sections: Parameters | Parameters with the Same Name | Array Parameters | Map Parameters
+  - Keywords: GoFrame, GoFrame Framework, Complex Parameters, Request Input, Query Parameters, Form Parameters, JSON Data, HTTP Server
+- [Request - Parameter Binding](https://goframe.org/docs/web/request-struct-converting.md) (updated: 2026-01-27, ~1,330 tokens)
+  - Summary: This document details how to handle request parameter binding in the GoFrame framework. By binding request parameters to struct objects, it facilitates structured parameter…
+  - Sections: Parameter Binding | Parameter Mapping | Parse Binding
+  - Keywords: parameter binding, request parsing, struct binding, GoFrame framework, parameter mapping, custom binding, data validation, route registration
+- [Request - Validation](https://goframe.org/docs/web/request-validation.md) (updated: 2026-01-27, ~1,405 tokens)
+  - Summary: In the GoFrame framework, request input validation is implemented for struct attributes through the v tag. In the example, we explain how to use the gvalid module for validation,…
+  - Sections: Example 1, Basic Usage
+  - Keywords: GoFrame, Request Validation, GoFrame Framework, gvalid, Struct Validation, Route Registration, Request Parameters, Error Handling
+- [Request - JSON/XML](https://goframe.org/docs/web/request-json-xml-parameter.md) (updated: 2026-01-27, ~904 tokens)
+  - Summary: GoFrame framework's native support for JSON and XML data formats, detailing how to handle client-submitted data formats through the Request object of the GoFrame framework to…
+  - Sections: Example 1, Simple Example | Example 2, Object Conversion and Validation
+  - Keywords: GoFrame, GoFrame framework, request input, JSON, XML, data format, GoFrame documentation, data validation
+- [Request - Default Value](https://goframe.org/docs/web/request-default-value.md) (updated: 2026-01-27, ~869 tokens)
+  - Summary: Functionality in GoFrame framework to bind default values to request input object attributes using struct tags. It demonstrates, through examples, how to define parameter objects…
+  - Sections: Parameter Object Definition | Parameter Object Usage | Considerations
+  - Keywords: GoFrame, GoFrame Framework, Request Input, Default Value Binding, struct tag, Parameter Object, Pagination, Server-side
+- [Request - Custom Parameters](https://goframe.org/docs/web/request-custom-parameters.md) (updated: 2026-01-27, ~475 tokens)
+  - Summary: Set and retrieve custom request parameters in the GoFrame framework. Custom variables have the highest priority and can override client-submitted parameters, making them suitable…
+  - Keywords: custom parameters, request variables, parameter override, GoFrame, variable sharing, middleware, SetParam, GetParam
+- [Request - Context](https://goframe.org/docs/web/request-context.md) (updated: 2026-01-27, ~776 tokens)
+  - Summary: Using the Context object in the GoFrame framework to handle context variable sharing in the request process. By providing necessary methods, developers can set custom variables at…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, GoFrame framework, request context, Context object, context variable, middleware, routing service, module method
+- [Request - File Uploading](https://goframe.org/docs/web/request-file-uploading.md) (updated: 2026-01-27, ~39 tokens)
+  - Summary: The basic steps and methods for implementing file uploads in the GoFrame framework. With the information provided in the HTTPClient section, developers can gain a deeper…
+  - Keywords: GoFrame, GoFrame framework, File Uploading, Request Input, HTTPClient, Upload Steps, Request Handling, Development Process

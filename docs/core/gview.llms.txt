@@ -1,0 +1,61 @@
+# GoFrame — Template Engine
+
+> GoFrame framework's template engine offers simple, easy-to-use, and powerful features, supporting multiple template directory searches, layout template design, and automatic updates of template files, among others. Through the gview module, general view…
+
+## Section Metadata
+
+- Section Path: Core Components / Template Engine
+- Section Page: https://goframe.org/docs/core/gview
+- Section Overview (Markdown): https://goframe.org/docs/core/gview.md
+- Docs Version: 2.9.x
+- Documents: 9 docs (~7,591 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Core Components](https://goframe.org/en/docs/core.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Template Engine - Funcs](https://goframe.org/en/docs/core/gview-funcs.llms.txt) (3 docs, ~2,645 tokens): Use the template engine and template functions in the GoFrame framework to implement dynamic templates and view rendering in web…
+
+## Documents
+
+### Direct Documents
+
+- [Template Engine - XSS](https://goframe.org/docs/core/gview-xss.md) (updated: 2026-01-27, ~258 tokens)
+  - Summary: XSS handling when using the GoFrame framework's template engine. By default, output variables are not HTML encoded, which may lead to XSS vulnerabilities. However, the GoFrame…
+  - Keywords: GoFrame, GoFrame Framework, Template Engine, XSS Handling, HTML Encoding, AutoEncode, SetAutoEncode, Variable Output
+- [Template Engine - Others](https://goframe.org/docs/core/gview-more.md) (updated: 2026-01-27, ~1,265 tokens)
+  - Summary: Using different features of the template engine in the GoFrame framework, including support for I18N features and implementation in Http objects and controllers. Through example…
+  - Sections: I18N Support | HTTP Object View | Controller View Management
+  - Keywords: GoFrame, GoFrame Framework, Template Engine, I18N Support, HTTP Object View, Controller View Management, GoFrame Framework, gview
+- [Template Engine - Configuration](https://goframe.org/docs/core/gview-config.md) (updated: 2026-01-27, ~1,099 tokens)
+  - Summary: The view component of the GoFrame framework is one of its cores, supporting convenient configuration management. This article provides a detailed introduction on managing view…
+  - Sections: Configuration Object | Configuration File | Notes
+  - Keywords: GoFrame, GoFrame Framework, Template Engine, Configuration Management, View Component, Template Configuration, gview, Template Parsing
+- [Template Engine - Tags](https://goframe.org/docs/core/gview-tags.md) (updated: 2026-01-27, ~1,204 tokens)
+  - Summary: The basic usage of template engines and template tags in the GoFrame framework, including how to customize template delimiters, use pipelines to pass data in templates, usage of…
+  - Sections: if … else … end | range … end | with … end | define | template | include ...
+  - Keywords: GoFrame, GoFrame Framework, Template Engine, Template Tags, gview.SetDelimiters, pipeline, if...else, range
+- [Template Engine - Variables](https://goframe.org/docs/core/gview-variable.md) (updated: 2026-01-27, ~277 tokens)
+  - Summary: How to use custom objects as template variables in the template engine, and access object properties and call methods within the template. This is explained in detail through…
+  - Sections: Built-in Variables | Variable Objects
+  - Keywords: Template Engine, Template Variables, Custom Objects, Object Properties, Object Methods, GoFrame, GoFrame Framework, Template Parsing
+- [Template Engine - Layout](https://goframe.org/docs/core/gview-layout.md) (updated: 2026-01-27, ~843 tokens)
+  - Summary: The layout template layout method of the gview template engine in the GoFrame framework. gview supports two layout methods: content block management through define and template…
+  - Sections: define + template | include Template Embedding
+  - Keywords: GoFrame, GoFrame Framework, gview, Template Engine, layout, define, template, include
+
+### Template Engine - Funcs
+
+- [Template Funcs - Intro](https://goframe.org/docs/core/gview-funcs-index.md) (updated: 2026-01-27, ~1,071 tokens)
+  - Summary: Basic functions from the Golang standard library and their improved usage in the GoFrame framework. Practical examples demonstrate how to pass parameters between different…
+  - Sections: and | call | index | len | not | or ...
+  - Keywords: Golang, GoFrame, template engine, basic functions, logical operations, data comparison, parameter passing, function call
+- [Template Funcs - Built-In](https://goframe.org/docs/core/gview-funcs-builtin.md) (updated: 2026-01-27, ~1,347 tokens)
+  - Summary: Introduction to the built-in functions used in templates within the GoFrame framework. These functions can be used for mathematical calculations, HTML and URL escaping, string…
+  - Sections: plus/minus/times/divide | text | htmlencode/encode/html | htmldecode/decode | urlencode/url | urldecode ...
+  - Keywords: GoFrame, template functions, built-in functions, plus function, minus function, times function, divide function, string operations
+- [Template Funcs - Custom](https://goframe.org/docs/core/gview-funcs-custom.md) (updated: 2026-01-27, ~227 tokens)
+  - Summary: In the GoFrame framework, developers can define custom template functions and globally bind them to specified view objects. Additionally, custom objects can be assigned to…
+  - Sections: Introduction | Example
+  - Keywords: GoFrame, GoFrame framework, template functions, custom functions, view object, global binding, object assignment, method invocation

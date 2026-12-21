@@ -1,0 +1,24 @@
+# GoFrame — ORM Model - Association
+
+> Use ORM chaining operations in the GoFrame framework to implement model associations. Through detailed examples and explanations, help developers understand and apply the database processing capabilities in GoFrame, thereby improving development efficiency…
+
+## Section Metadata
+
+- Section Path: Core Components / Database ORM / ORM - Model / ORM Model - Association
+- Section Page: https://goframe.org/docs/core/gdb-chaining-relation
+- Docs Version: 2.9.x
+- Documents: 2 docs (~7,281 tokens, last updated: 2026-01-27)
+- Parent Section Index: [ORM - Model](https://goframe.org/en/docs/core/gdb-chaining.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Model Association - ScanList](https://goframe.org/docs/core/gdb-chaining-relation-scan-list.md) (updated: 2026-01-27, ~2,268 tokens)
+  - Summary: How the GoFrame framework handles model association design by simplifying tag content and association attributes, reducing cognitive load. It provides a detailed explanation of…
+  - Sections: Data Structure | Data Model | Data Insertion | Data Query
+  - Keywords: GoFrame, Dynamic Association, ScanList, Data Insertion, Data Query, Data Model, Transaction Handling, Binding Data
+- [Model Association - With](https://goframe.org/docs/core/gdb-chaining-relation-with.md) (updated: 2026-01-27, ~5,013 tokens)
+  - Summary: The With feature in the GoFrame framework demonstrates how to achieve model association and data queries through examples. It introduces data structure definition, transaction…
+  - Sections: 1. Design Background | 2. An Example | 3. Detailed Explanation | 4. Usage Restrictions | 5. Recursive Association | 6. Model Examples ...
+  - Keywords: GoFrame, With Feature, ORM, Model Association, Data Query, Transaction Operation, Data Structure, Go Language

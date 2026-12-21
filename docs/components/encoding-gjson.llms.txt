@@ -1,0 +1,44 @@
+# GoFrame — General Codec
+
+> The gjson module in the GoFrame framework provides powerful data encoding and parsing capabilities, supporting the mutual conversion of multiple data formats, including JSON, XML, INI, YAML, TOML, etc. The gjson module is especially suitable for scenarios…
+
+## Section Metadata
+
+- Section Path: Components Category / Codec / General Codec
+- Section Page: https://goframe.org/docs/components/encoding-gjson
+- Section Overview (Markdown): https://goframe.org/docs/components/encoding-gjson.md
+- Docs Version: 2.9.x
+- Documents: 7 docs (~11,963 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Codec](https://goframe.org/en/docs/components/encoding.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [General Codec - Creation](https://goframe.org/docs/components/encoding-gjson-creation.md) (updated: 2026-01-27, ~673 tokens)
+  - Summary: Using the gjson module of the GoFrame framework to create JSON objects. Supports multiple data formats such as JSON and XML, and provides New and Load* methods for users to call.…
+  - Sections: Creating with the New Method | Creating with the Load* Method
+  - Keywords: GoFrame, GoFrame Framework, gjson, Object Creation, JSON, XML, Data Format, Struct Objects
+- [General Codec - Nested Visiting](https://goframe.org/docs/components/encoding-gjson-nested-visiting.md) (updated: 2026-01-27, ~706 tokens)
+  - Summary: Using gjson for hierarchical access in the GoFrame framework, accessing unknown data structures through flexible hierarchical separators. Includes setting custom separator…
+  - Sections: Nested Visiting | Precautions
+  - Keywords: GoFrame, GoFrame Framework, gjson, Data Hierarchical Access, JSON Decoding, Go Language, Encoding, Hierarchical Separator
+- [General Codec - Struct](https://goframe.org/docs/components/encoding-gjson-struct-converting.md) (updated: 2026-01-27, ~108 tokens)
+  - Summary: Using the Struct method in the GoFrame framework to convert JSON data into a specified data format or object. The example demonstrates how to parse JSON data and use the gjson…
+  - Sections: Struct Conversion
+  - Keywords: GoFrame Framework, Struct Conversion, JSON Parsing, Data Format Conversion, Object Conversion, gjson Library, Encoding, Go Language
+- [General Codec - Dynamic Creation and Modification](https://goframe.org/docs/components/encoding-gjson-dynamic-creating-and-editing.md) (updated: 2026-01-27, ~435 tokens)
+  - Summary: Using gjson in the GoFrame framework for dynamic data creation and modification. gjson not only parses and retrieves unknown data structures flexibly but also dynamically creates…
+  - Sections: Dynamic Creation | Dynamic Modification
+  - Keywords: GoFrame, GoFrame framework, gjson, dynamic creation, dynamic modification, data structure, JSON parsing, encoding
+- [General Codec - Data Format](https://goframe.org/docs/components/encoding-gjson-format-converting.md) (updated: 2026-01-27, ~356 tokens)
+  - Summary: Data format conversion using the GoFrame framework, including mutual conversion among JSON, XML, YAML, TOML, and other formats, with an example code provided. Using the gjson…
+  - Keywords: GoFrame, GoFrame Framework, Data Format Conversion, gjson, JSON, XML, YAML, TOML
+- [General Codec - Methods](https://goframe.org/docs/components/encoding-gjson-funcs.md) (updated: 2026-01-27, ~9,481 tokens)
+  - Summary: Various methods for general encoding and decoding using the GoFrame framework, including the creation of Json objects, data access, and format conversion. Provides detailed…
+  - Sections: New | NewWithTag | NewWithOptions | Load | LoadJson | LoadXml ...
+  - Keywords: GoFrame, Json Object, Encoding and Decoding, gjson Methods, GoFrame Framework, Data Level Access, Concurrency Safety, NewWithTag
+- [General Codec - FAQ](https://goframe.org/docs/components/encoding-gjson-faq.md) (updated: 2026-01-27, ~204 tokens)
+  - Summary: The potential issue of loss of large number precision when handling JSON data with the GoFrame framework, along with specific solution example code. By adjusting gjson options,…
+  - Sections: Precision Loss of Large Numbers in JSON
+  - Keywords: GoFrame, GoFrame Framework, JSON, Encoding, Decoding, Large Number Precision, gjson, Go Language

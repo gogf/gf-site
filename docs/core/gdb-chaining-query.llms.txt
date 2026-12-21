@@ -1,0 +1,60 @@
+# GoFrame — ORM Model - Query
+
+> The ORM chained data query method for database operations using the GoFrame framework. Through chained operations, developers can more conveniently construct query statements, improving query efficiency and code readability. These features provide developers…
+
+## Section Metadata
+
+- Section Path: Core Components / Database ORM / ORM - Model / ORM Model - Query
+- Section Page: https://goframe.org/docs/core/gdb-chaining-query
+- Docs Version: 2.9.x
+- Documents: 11 docs (~9,621 tokens, last updated: 2026-01-27)
+- Parent Section Index: [ORM - Model](https://goframe.org/en/docs/core/gdb-chaining.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Model Query - Where](https://goframe.org/docs/core/gdb-chaining-query-where.md) (updated: 2026-01-27, ~2,234 tokens)
+  - Summary: A detailed discussion of the various conditional query methods provided by the ORM component in the GoFrame framework, including ways to use methods like Where, WhereOr, Wheref,…
+  - Sections: Where/WhereOr Query Conditions | Wheref Formatted Condition String | WherePri Supports Primary Key Query Conditions | WhereBuilder Complex Condition Combinations | Note: 0=1 Condition Triggered by Empty Array Condition
+  - Keywords: GoFrame, ORM, query, Where conditions, condition queries, database, conditional methods, Go language
+- [Model Query - Methods](https://goframe.org/docs/core/gdb-chaining-query-all-one-array-value-count.md) (updated: 2026-01-27, ~395 tokens)
+  - Summary: Five common data query methods in the GoFrame framework: All, One, Array, Value, and Count. These methods allow you to easily retrieve multiple or single records from the database…
+  - Sections: Introduction | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, ORM, Data Query, All Method, One Method, Array Method, Value Method
+- [Model Query - AllAndCount](https://goframe.org/docs/core/gdb-chaining-query-all-and-count.md) (updated: 2026-01-27, ~597 tokens)
+  - Summary: This document introduces the AllAndCount method provided in the GoFrame framework from version v2.5.0, which is used to simultaneously retrieve data record lists and total counts…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, ORM Query, AllAndCount, Paging Query, Data Query, Total Count Query, v2.5.0
+- [Model Query - Exist](https://goframe.org/docs/core/gdb-chaining-query-exist.md) (updated: 2026-01-27, ~227 tokens)
+  - Summary: Using the Exist method in the GoFrame framework can effectively determine whether data meeting specific conditions exists without needing to retrieve the complete data result.…
+  - Sections: Example SQL | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, ORM Query, Exist Method, Data Retrieval, MySQL Table Structure, Model Query, Where Condition
+- [Model Query - Scan](https://goframe.org/docs/core/gdb-chaining-query-scan.md) (updated: 2026-01-27, ~361 tokens)
+  - Summary: Techniques for using the Scan method for ORM queries in the GoFrame framework, mainly including how to convert query results to struct objects and struct arrays. Illustrated with…
+  - Sections: struct Object | struct Array
+  - Keywords: GoFrame, GoFrame framework, ORM query, Scan method, struct conversion, struct array, gdb, query result
+- [Model Query - ScanAndCount](https://goframe.org/docs/core/gdb-chaining-query-scan-and-count.md) (updated: 2026-01-27, ~859 tokens)
+  - Summary: When using the GoFrame framework for ORM queries, simplify pagination query scenarios. With the ScanAndCount method, data queries and total count queries can be completed in a…
+  - Sections: Introduction | Example Usage | Notes | With PageCache
+  - Keywords: GoFrame, GoFrame Framework, ORM Query, ScanAndCount, Pagination Query, Limit, Page, Data Query
+- [Model Query - Join](https://goframe.org/docs/core/gdb-chaining-query-join.md) (updated: 2026-01-27, ~1,260 tokens)
+  - Summary: How to use ORM for LeftJoin, RightJoin, and InnerJoin queries in the GoFrame framework, including different associated query methods and their application scenarios. The article…
+  - Sections: *Join Series Methods | Custom Table Alias | *JoinOnFields Series Methods | Example Usage with dao
+  - Keywords: ORM Query, LeftJoin, RightJoin, InnerJoin, GoFrame, Associated Query, Table Alias, Field Operator
+- [Model Query - Group/Order](https://goframe.org/docs/core/gdb-chaining-query-group-order-having.md) (updated: 2026-01-27, ~384 tokens)
+  - Summary: Use GoFrame framework's ORM for query operations including grouping, sorting, and condition filtering. Implement data grouping with the Group method, sorting with the Order method…
+  - Sections: Group/Order Grouping and Sorting | Having Condition Filtering
+  - Keywords: GoFrame, GoFrame Framework, ORM, Group, Order, Having, Sorting, Group Query
+- [Model Query - Union/UnionAll](https://goframe.org/docs/core/gdb-chaining-query-union.md) (updated: 2026-01-27, ~654 tokens)
+  - Summary: Use the ORM component in the GoFrame framework to perform Union and UnionAll query operations. The Union operator can remove duplicate data, while the UnionAll operator retains…
+  - Sections: Method Definition | Union | UnionAll
+  - Keywords: GoFrame, GoFrame Framework, ORM, Union, UnionAll, Chaining Operations, Method Operations, Query Optimization
+- [Model Query - Subquery](https://goframe.org/docs/core/gdb-chaining-query-sub-query.md) (updated: 2026-01-27, ~327 tokens)
+  - Summary: Three subquery features supported by the ORM component in the GoFrame framework: Where subquery, Having subquery, and From subquery. Examples demonstrate how to use subqueries in…
+  - Sections: Where Subquery | Having Subquery | From Subquery
+  - Keywords: ORM, Subquery, Where Subquery, Having Subquery, From Subquery, GoFrame, GoFrame Framework, Database Query
+- [Model Query - Operators](https://goframe.org/docs/core/gdb-chaining-query-example.md) (updated: 2026-01-27, ~2,323 tokens)
+  - Summary: Common operation examples for ORM queries using the GoFrame framework, including IN, LIKE, MIN/MAX/AVG/SUM operations. It also introduces the use of chaining query methods like…
+  - Sections: in Query | like Query | min/max/avg/sum | count Query | distinct Query | between Query ...
+  - Keywords: GoFrame, ORM Query, Database Operations, Chaining Queries, Common Conditions, Statistical Methods, Field Uniqueness, Query Examples

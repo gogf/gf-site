@@ -1,0 +1,25 @@
+# GoFrame — ORM - Interface
+
+> In the GoFrame framework, the ORM interface development of the gdb module allows developers to customize database operation implementations easily through flexible interface design. The DB interface serves as the core interface, providing methods for database…
+
+## Section Metadata
+
+- Section Path: Core Components / Database ORM / ORM - Interface
+- Section Page: https://goframe.org/docs/core/gdb-interface
+- Section Overview (Markdown): https://goframe.org/docs/core/gdb-interface.md
+- Docs Version: 2.9.x
+- Documents: 2 docs (~1,507 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Database ORM](https://goframe.org/en/docs/core/gdb.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [ORM Interface - Callback](https://goframe.org/docs/core/gdb-interface-callback.md) (updated: 2026-01-27, ~917 tokens)
+  - Summary: When developing ORM interfaces using the GoFrame framework, custom callback handling is used to log or authenticate SQL statements. By implementing and overriding interface…
+  - Sections: Introduction | Example Usage | Notes
+  - Keywords: GoFrame, ORM Interface, SQL Statements, Custom Callback, Logging, Authentication Operations, Database Driver, MySQL Driver
+- [ORM Interface - Driver](https://goframe.org/docs/core/gdb-interface-driver.md) (updated: 2026-01-27, ~590 tokens)
+  - Summary: ORM interface development in the GoFrame framework, specifically for database driver development and registration. By implementing the interface of the gdb module, you can add…
+  - Sections: Driver Registration | Driver Implementation | Considerations
+  - Keywords: GoFrame, GoFrame framework, database driver, custom driver, interface development, driver development, database component, gdb module

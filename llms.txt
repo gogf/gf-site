@@ -1,6 +1,6 @@
 # GoFrame (goframe.org)
 
-> GoFrame is a modular enterprise application framework for Go (`github.com/gogf/gf/v2`). This file is the AI entry index for the latest documentation version. AI agents can load a topic bundle or fetch individual clean Markdown pages directly.
+> GoFrame is a modular enterprise application framework for Go (`github.com/gogf/gf/v2`). This file is the AI entry index for the latest documentation version. AI agents can navigate lightweight per-section `.llms.txt` indexes or fetch individual clean Markdown pages directly.
 
 ## Machine-Readable Endpoints
 
@@ -9,20 +9,23 @@
 - [中文文档索引 (Chinese Documentation Index)](https://goframe.org/llms.txt)
 - [GoFrame Agent Skills Repository](https://github.com/gogf/skills): Official Agent Skills for Claude Code, Cursor, Codex, Copilot, and more (`npx skills add github.com/gogf/skills`)
 - Convention: Append `.md` to any latest public doc URL to retrieve its clean Markdown source (e.g. `https://goframe.org/en/quick/install.md`).
+- Section Indexes: 92 hierarchical lightweight section indexes (`<column-slug>.llms.txt` with summaries, heading outlines, and token estimates, e.g. `https://goframe.org/en/docs/core/gdb.llms.txt`) for focused retrieval.
 
-## Topic Bundles
+## Section Indexes (.llms.txt)
 
-> To avoid oversized single-file truncation in LLM context windows, the latest docs are partitioned into 9 cohesive topic bundles:
+> Core section entry points below — all 92 nested documentation sections publish their own lightweight `.llms.txt` index (metadata & outlines only, linking to child sections and listed completely in `search-index.json` under `site.columnIndexes`):
 
-- [Quick Start, Project Scaffold & AI Coding](https://goframe.org/en/llms/getting-started.txt): Framework preface, installation, Hello World, project scaffolding, and GoFrame Agent Skills guide (0 docs, 1 KB)
-- [Database ORM (gdb)](https://goframe.org/en/llms/orm.txt): Database configuration, chaining queries, transactions, associations, sharding, soft delete, hooks, and performance tuning (0 docs, 1 KB)
-- [Core Components (g, Config, Logging, Validation, Error, Cache & View)](https://goframe.org/en/llms/core-components.txt): Object manager (g), config (gcfg), logging (glog), validation (gvalid), error handling (gerror), type conversion (gconv), cache, view engine, CLI commands, and i18n (0 docs, 1 KB)
-- [Web Server Development (ghttp / HTTPClient / OpenAPIv3)](https://goframe.org/en/llms/web-server.txt): Strict routing, middleware, request parsing & validation, uniform responses, OpenAPIv3/Swagger docs, sessions, pagination, and HTTPClient (0 docs, 1 KB)
-- [Microservices & OpenTelemetry Observability](https://goframe.org/en/llms/microservice-and-observability.txt): gRPC microservices (grpcx), service discovery, load balancing, and OpenTelemetry tracing, metrics, and logging (0 docs, 1 KB)
-- [Utility Components Library (Containers, OS, Encoding, Network, Redis & Crypto)](https://goframe.org/en/llms/components.txt): Concurrency-safe containers, OS/file/cron utilities, JSON/YAML/XML codecs, gredis, TCP/UDP networking, cryptography, and testing utilities (0 docs, 1 KB)
-- [Framework Design, CLI Tools, Deployment & FAQ](https://goframe.org/en/llms/design-cli-and-ops.txt): GoFrame architecture & engineering design, gf CLI codegen/build tools (gen dao/service/ctrl/pb), deployment, environment setup, and FAQ (0 docs, 1 KB)
-- [Official Examples & Recipes](https://goframe.org/en/llms/examples.txt): Working examples for HTTP Server, gRPC, ORM, Redis, config centers, service registries, load balancers, observability, and best practices (0 docs, 1 KB)
-- [Tutorials, Community Articles & Release Notes](https://goframe.org/en/llms/tutorials-and-community.txt): StarBook & ProximaBook hands-on tutorials, community engineering articles, and GoFrame / Go release notes (471 docs, 2.48 MB)
+- [Quick Start](https://goframe.org/en/quick.llms.txt) (9 docs, ~6,388 tokens): Through this quick start guide, master the basic steps and techniques for web development using the…
+- [Project Scaffold](https://goframe.org/en/quick/scaffold.llms.txt) (11 docs, ~13,643 tokens): Learn how to leverage GoFrame's powerful project scaffolding to jumpstart your development. Perfect…
+- [CLI Tool](https://goframe.org/en/docs/cli.llms.txt) (17 docs, ~20,440 tokens): Detailed information about the gf command line development tool provided by the GoFrame framework,…
+- [Core Components](https://goframe.org/en/docs/core.llms.txt) (170 docs, ~186,086 tokens): Core components are an essential part of the GoFrame framework, providing fundamental development…
+- [Components Category](https://goframe.org/en/docs/components.llms.txt) (125 docs, ~128,068 tokens): This document introduces the module list in the GoFrame framework, including core modules and…
+- [WEB Service Development](https://goframe.org/en/docs/web.llms.txt) (80 docs, ~88,290 tokens): Learn how to develop WEB services using the GoFrame framework, covering all aspects from basic…
+- [Microservice Development](https://goframe.org/en/docs/micro-service.llms.txt) (8 docs, ~12,536 tokens): The microservice development features of the GoFrame framework, including microservice components…
+- [Service Observability](https://goframe.org/en/docs/obs.llms.txt) (17 docs, ~24,880 tokens): Service observability is an important aspect of modern software development. Using the GoFrame…
+- [Project Deployment](https://goframe.org/en/docs/deploy.llms.txt) (3 docs, ~3,007 tokens): A detailed guide to project deployment using the GoFrame framework, including complete steps from…
+- [Framework Design](https://goframe.org/en/docs/design.llms.txt) (16 docs, ~24,526 tokens): The design philosophy of the GoFrame framework is its soul and an indispensable inherent knowledge…
+- [Other Documents](https://goframe.org/en/docs/other.llms.txt) (7 docs, ~6,726 tokens): Various other materials related to the GoFrame framework, providing developers with comprehensive…
 
 ## Start Here
 

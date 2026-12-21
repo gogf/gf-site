@@ -1,0 +1,54 @@
+# GoFrame — Engineering Design
+
+> The GoFrame framework is a modular design utility library suitable for developing business projects, especially microservices projects. This documentation provides engineering development design and practice, helping developers solve common problems with rich…
+
+## Section Metadata
+
+- Section Path: Framework Design / Engineering Design
+- Section Page: https://goframe.org/docs/design/project
+- Section Overview (Markdown): https://goframe.org/docs/design/project.md
+- Docs Version: 2.9.x
+- Documents: 7 docs (~12,523 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Framework Design](https://goframe.org/en/docs/design.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [DAO Encapsulation](https://goframe.org/en/docs/design/project-dao.llms.txt) (2 docs, ~3,020 tokens): This section explores DAO encapsulation design within the GoFrame framework, discussing various patterns and methods for designing data…
+
+## Documents
+
+### Direct Documents
+
+- [Code Layering](https://goframe.org/docs/design/project-layer.md) (updated: 2026-01-27, ~2,076 tokens)
+  - Summary: The code layering design of the GoFrame framework, including the MVC design pattern and the 3-tier architecture design. The MVC design pattern is suitable for business scenarios…
+  - Sections: 1. Introduction | 2. MVC Design Pattern | 3. 3-Tier Architecture | 4. Further Understanding
+  - Keywords: GoFrame Framework, Code Layering Design, MVC Design Pattern, 3-Tier Architecture, Business Logic Layer, Data Access Layer, Presentation Layer UI, Model Definition Layer
+- [Project Structure🔥](https://goframe.org/docs/design/project-structure.md) (updated: 2026-01-27, ~3,491 tokens)
+  - Summary: The method of project directory design in the GoFrame framework, based on the three-layer architecture model and improved with modern engineering practices to provide a universal…
+  - Sections: 1. Project Directory Structure | 2. Request Layer Flow | 3. FAQ
+  - Keywords: GoFrame, project structure design, code layering, framework design, business logic, directory structure, project development, three-layer architecture
+- [Structured Programming](https://goframe.org/docs/design/project-struct-parameter.md) (updated: 2026-01-27, ~763 tokens)
+  - Summary: How to improve code design through structured programming in the GoFrame framework, detailed analysis of unstructured problems encountered in the controller and service layers,…
+  - Sections: I. Introduction | II. Structured Programming | III. Precautions
+  - Keywords: GoFrame framework, structured programming, parameter management, code design, interface optimization, automated documentation generation, code maintenance, parameter validation
+- [Data and Business Models](https://goframe.org/docs/design/project-models.md) (updated: 2026-01-27, ~696 tokens)
+  - Summary: Data models and business models in the GoFrame framework, including data models for databases like MySQL, Redis, and input/output models for interface interactions. Detailed…
+  - Sections: 1. Data Model | 2. Business Model | 3. Other Models
+  - Keywords: GoFrame, Data Model, Business Model, Interface Input/Output Model, Business Input/Output Model, ORM Component, DAO Operation, CLI Tool
+- [Mono-Repo Management](https://goframe.org/docs/design/project-mono-repo.md) (updated: 2026-01-27, ~2,477 tokens)
+  - Summary: GoFrame framework's support for microservices-mono-repo management mode, detailing how to conduct code development and service collaboration in this mode. Discusses the pros and…
+  - Sections: 1. Pre-reading | 2. Large Repo Management
+  - Keywords: GoFrame, Microservices, Single Repo Management, Code Development, Permission Management, Service Collaboration, Large Repo Management, Code Repository
+
+### DAO Encapsulation
+
+- [Pain Points and Improvements In ORM Component](https://goframe.org/docs/design/project-dao-pain.md) (updated: 2026-01-27, ~1,740 tokens)
+  - Summary: The advantages of using DAO design in the GoFrame framework, and the pain points and solutions in using existing ORM components. Through DAO design, it greatly improves…
+  - Sections: 1. Current ORM Usage Example | 2. Description of Current Pain Points | 3. Improvement Design
+  - Keywords: DAO, GoFrame, Data Access Object, ORM, GRPC, Database Optimization, Code Encapsulation, Automatic Mapping
+- [Pain Points and Improvements In Business Project](https://goframe.org/docs/design/project-dao-improvement.md) (updated: 2026-01-27, ~1,280 tokens)
+  - Summary: The DAO engineering pain points and corresponding improvement strategies in project development using the GoFrame framework. Enhance data operation management efficiency through…
+  - Sections: 1. Introduction | 2. Engineering Pain Points | 3. Engineering Improvements
+  - Keywords: GoFrame, GoFrame Framework, DAO Improvement, Database Operation, Data Model, Business Model, ORM Abstraction, Engineering Design

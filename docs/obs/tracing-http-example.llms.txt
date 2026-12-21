@@ -1,0 +1,25 @@
+# GoFrame — Tracing - HTTP Example
+
+> Trace the link when using the GoFrame framework. Through two examples, demonstrating the context data transfer between services and the full link tracing of HTTP, database, Redis, and logging components to help developers better understand the request…
+
+## Section Metadata
+
+- Section Path: Service Observability / Service Tracing / Tracing - HTTP Example
+- Section Page: https://goframe.org/docs/obs/tracing-http-example
+- Section Overview (Markdown): https://goframe.org/docs/obs/tracing-http-example.md
+- Docs Version: 2.9.x
+- Documents: 2 docs (~4,155 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Service Tracing](https://goframe.org/en/docs/obs/tracing.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Tracing HTTP - Baggage](https://goframe.org/docs/obs/tracing-http-example-baggage.md) (updated: 2026-01-27, ~1,786 tokens)
+  - Summary: Using the GoFrame framework for tracing, focusing on demonstrating the method of transmitting Baggage data between services through an HTTP example. It provides a detailed…
+  - Sections: baggage Link Data Transmission | Client | Server | View the Effects
+  - Keywords: GoFrame, GoFrame framework, tracing, HTTP example, Baggage, client, server, Jaeger
+- [Tracing HTTP - Data Ops](https://goframe.org/docs/obs/tracing-http-example-with-database.md) (updated: 2026-01-27, ~2,369 tokens)
+  - Summary: This document provides a detailed introduction on how to implement tracing in the GoFrame framework, demonstrating end-to-end tracing using OTLP through HTTP and database…
+  - Sections: HTTP+DB+Redis+Logging | Client | Server | View Results
+  - Keywords: GoFrame, Tracing, HTTP Example, Database Operations, Cache Management, ORM, Redis, OTLP

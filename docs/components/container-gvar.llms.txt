@@ -1,0 +1,29 @@
+# GoFrame — Generic
+
+> The gvar type in the GoFrame framework is a runtime generic implementation designed to enhance development convenience and efficiency. gvar supports built-in data type conversion and can serve as an alternative to interface{}, with its concurrency-safe…
+
+## Section Metadata
+
+- Section Path: Components Category / Container / Generic
+- Section Page: https://goframe.org/docs/components/container-gvar
+- Section Overview (Markdown): https://goframe.org/docs/components/container-gvar.md
+- Docs Version: 2.9.x
+- Documents: 3 docs (~6,089 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Container](https://goframe.org/en/docs/components/container.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Generic - Usage](https://goframe.org/docs/components/container-gvar-example.md) (updated: 2026-01-27, ~329 tokens)
+  - Summary: When using the GoFrame framework, utilize the gvar.Var container for the basic usage of generic types, including basic type conversion and slice conversion. It also demonstrates…
+  - Sections: Basic Usage | JSON Serialization/Deserialization
+  - Keywords: GoFrame, GoFrame Framework, Generic Type, JSON Serialization, JSON Deserialization, Basic Type Conversion, slice Conversion, gvar.Var
+- [Generic - Methods](https://goframe.org/docs/components/container-gvar-funcs.md) (updated: 2026-01-27, ~5,365 tokens)
+  - Summary: Common methods in the GoFrame framework, including operations such as creating new variables, cloning variables, setting variables, and getting variable values. The usage of each…
+  - Sections: New | Clone | Set | Val | Interface | Bytes ...
+  - Keywords: Method Introduction, Generic Type, GoFrame, Method Usage, gvar Package, Data Type Conversion, Example Code, Variable Operation
+- [Generic - Precautions](https://goframe.org/docs/components/container-gvar-notice.md) (updated: 2026-01-27, ~395 tokens)
+  - Summary: Precautions for using generic types in the GoFrame framework. Although generics improve development convenience, they may affect long-term maintenance in complex business projects…
+  - Sections: Precautions | Recommendations
+  - Keywords: GoFrame, GoFrame framework, generic types, business models, long-term maintenance, foundational components, middleware projects, compiled languages

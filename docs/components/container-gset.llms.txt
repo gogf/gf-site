@@ -1,0 +1,28 @@
+# GoFrame — Set
+
+> The gset collection type in the GoFrame framework is characterized by a set of non-repeating elements, supporting elements of any type. gset provides a concurrent safety option, making it an efficient tool for collection operations, suitable for application…
+
+## Section Metadata
+
+- Section Path: Components Category / Container / Set
+- Section Page: https://goframe.org/docs/components/container-gset
+- Section Overview (Markdown): https://goframe.org/docs/components/container-gset.md
+- Docs Version: 2.9.x
+- Documents: 3 docs (~5,717 tokens, last updated: 2026-01-27)
+- Parent Section Index: [Container](https://goframe.org/en/docs/components/container.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Set - Usage](https://goframe.org/docs/components/container-gset-example.md) (updated: 2026-01-27, ~1,377 tokens)
+  - Summary: Using set types and their basic operation methods in the GoFrame framework, including creating, adding, deleting, and traversing sets, as well as exploring advanced operations…
+  - Sections: Basic Usage | Intersection, Difference, Union, Complement | Contains/ContainsI Inclusion Judgment | Pop/Pops Set Item Popping | Join Set Item Concatenation | IsSubsetOf Subset Judgment ...
+  - Keywords: GoFrame, GoFrame framework, set, gset, intersection, difference, union, complement
+- [Set - Performance](https://goframe.org/docs/components/container-gset-benchmark.md) (updated: 2026-01-27, ~350 tokens)
+  - Summary: Performance test results of collection types in the GoFrame framework, including benchmark tests for set operations with various data types such as integers, any data type, and…
+  - Keywords: GoFrame, Performance Test, Collection Type, Container, Benchmark, Test, GoFrame Framework, GSet
+- [Set - Methods](https://goframe.org/docs/components/container-gset-funcs.md) (updated: 2026-01-27, ~3,990 tokens)
+  - Summary: Implement basic set operations using the GoFrame library, including creating sets, adding elements, set operations, element checking and removal, set iteration, among others. It…
+  - Sections: Generic NilChecker Related Methods | NewStrSet | NewStrSetFrom | Add | AddIfNotExist | AddIfNotExistFunc ...
+  - Keywords: GoFrame, Set Type, StrSet, Method Introduction, Set Operations, Concurrent Safety, String Set, Code Examples
