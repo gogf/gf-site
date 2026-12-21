@@ -285,7 +285,8 @@ decimal:
 ```
 
 :::info
-当 `typeMapping` 或 `fieldMapping` 中配置了 `import`（包括内置默认的 `uuid` -> `github.com/google/uuid`），且当前项目 `go.mod` 尚未引入该依赖包时，`gf gen dao` 会在代码生成过程中自动执行 `go get <import>` 拉取缺失依赖。
+1. 当 `typeMapping` 或 `fieldMapping` 中配置了 `import`（包括内置默认的 `uuid` -> `github.com/google/uuid`），且当前项目 `go.mod` 尚未引入该依赖包时，`gf gen dao` 会在代码生成过程中自动执行 `go get <import>` 拉取缺失依赖。
+2. 自 `v2.10.7` 起，`typeMapping` 中配置的 `import` 会同步自动写入生成的 `DO` 文件，确保自定义字段类型在 `DO` 与 `Entity` 中均能正常编译。
 :::
 
 ### 参数：`fieldMapping`

@@ -15,7 +15,7 @@ description: '详细介绍在GoFrame框架中自定义HTTPClient（gclient）底
 
 | **Transport 字段** | **默认值** | **说明** |
 | --- | --- | --- |
-| `TLSClientConfig` | `&tls.Config{InsecureSkipVerify: true}` | 默认跳过服务端 HTTPS 证书校验 |
+| `TLSClientConfig` | `&tls.Config{InsecureSkipVerify: true}` | 默认跳过服务端 `HTTPS` 证书校验（仅用于兼容自签名证书，生产环境建议通过 `SetTLSConfig` 显式开启校验） |
 | `DisableKeepAlives` | `true` | 默认关闭 `Keep-Alive` 长连接复用 |
 | `MaxIdleConnsPerHost` | `50` | 每个目标主机的最大空闲连接数（开启长连接后生效） |
 | `MaxConnsPerHost` | `100` | 每个目标主机的最大并发连接总数 |
@@ -132,7 +132,7 @@ if err := client.SetTLSConfig(&tls.Config{
 
 ### 2. 配置客户端证书实现双向 TLS（`mTLS`）
 
-使用 `SetTLSKeyCrt` 可快速加载客户端证书与私钥文件（内部调用 `gclient.LoadKeyCrt` 并通过 `gfile.Search` 查找文件路径，默认保持 `InsecureSkipVerify: true`）：
+使用 `SetTLSKeyCrt` 可快速加载客户端证书与私钥文件（内部调用 `gclient.LoadKeyCrt` 并通过 `gfile.Search` 查找文件路径）。自 `v2.10.7` 起，`SetTLSKeyCrt` 会**继承底层 `*http.Transport` 原有的 `TLSClientConfig.InsecureSkipVerify` 设置**，不再强制将其覆盖为 `true`——如果此前已通过 `SetTLSConfig` 或自定义 `Transport` 开启了服务端证书校验（`InsecureSkipVerify: false`），调用 `SetTLSKeyCrt` 后仍会保持严格校验：
 
 ```go
 client := g.Client()

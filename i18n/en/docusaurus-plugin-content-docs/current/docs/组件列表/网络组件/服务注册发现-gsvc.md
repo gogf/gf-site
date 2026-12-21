@@ -36,7 +36,7 @@ For complete guides and registry adapter configuration details, please refer to 
   - Prefix (`GetPrefix()`): `/{Head}/{Deployment}/{Namespace}/{Name}/{Version}`
   - Full Key (`GetKey()`): `/{Head}/{Deployment}/{Namespace}/{Name}/{Version}/{Endpoints}`
 - **Defaults and Environment Fallbacks**: Unset attributes fall back to CLI flags or environment variables (`GF_GSVC_PREFIX`, `GF_GSVC_DEPLOYMENT`, `GF_GSVC_NAMESPACE`, `GF_GSVC_Name`, `GF_GSVC_VERSION`), and finally to defaults `Head="service"`, `Deployment="default"`, `Namespace="default"`, and `Version="latest"`.
-- **Constructors**: `gsvc.NewServiceWithName(name)` and `gsvc.NewServiceWithKV(key, value)`.
+- **Constructors**: `gsvc.NewServiceWithName(name)` and `gsvc.NewServiceWithKV(key, value)`. Starting from `v2.10.7`, `NewServiceWithKV` validates that the service key contains exactly `6` `/`-delimited segments with a non-empty endpoint segment and valid endpoint addresses, returning a `gcode.CodeInvalidParameter` error instead of panicking on malformed input; service names (`Name`) must also not contain `/` (`gsvc.DefaultSeparator`).
 
 ### `Endpoint` and `Endpoints`
 

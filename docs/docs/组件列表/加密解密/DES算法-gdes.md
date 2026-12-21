@@ -51,9 +51,9 @@ import "github.com/gogf/gf/v2/crypto/gdes"
 | 方法签名 | 说明 |
 | --- | --- |
 | `Padding(text []byte, padding int) ([]byte, error)` | 按 `NOPADDING` 或 `PKCS5PADDING` 对输入字节执行补位（不支持的常量值返回错误）。 |
-| `UnPadding(text []byte, padding int) ([]byte, error)` | 按 `NOPADDING` 或 `PKCS5PADDING` 移除补位。 |
-| `PaddingPKCS5(text []byte, blockSize int) []byte` | 按指定分组长度 `blockSize` 执行 `PKCS#5` 补位。 |
-| `UnPaddingPKCS5(text []byte) []byte` | 依据最后一个字节的填充值移除 `PKCS#5` 补位。 |
+| `UnPadding(text []byte, padding int) ([]byte, error)` | 按 `NOPADDING` 或 `PKCS5PADDING` 校验并移除补位；自 `v2.10.7` 起，`PKCS5PADDING` 会校验空输入、填充值范围及各填充字节一致性，非法时返回 `gcode.CodeInvalidParameter` 错误。 |
+| `PaddingPKCS5(text []byte, blockSize int) []byte` | 按指定分组长度 `blockSize` 执行 `PKCS#5` 补位（自 `v2.10.7` 起始终返回新分配切片，不修改调用方原始底层数组）。 |
+| `UnPaddingPKCS5(text []byte) []byte` | 校验并移除 `PKCS#5` 补位（自 `v2.10.7` 起当输入为空或填充字节非法时安全返回 `nil`）。 |
 
 ### 关于密钥与 `IV` 的规则说明
 
@@ -194,5 +194,5 @@ func main() {
 ## 注意事项
 
 1. **密文编码规范**：加密返回的是原始二进制 `[]byte`，在文本协议传输或持久化存储前请先做 `Base64` 或 `Hex` 编码，解密前须先还原为原始 `[]byte`。
-2. **密文长度对齐校验**：`DecryptECB`、`DecryptCBC`、`DecryptECBTriple` 与 `DecryptCBCTriple` 要求密文为有效的 `8` 字节对齐数据；若传入损坏或非对齐密文（或使用错误密钥解密后执行 `UnPaddingPKCS5`），可能引发解密错误或越界风险，请确保输入合法。
+2. **密文长度对齐与填充校验**：`DecryptECB`、`DecryptCBC`、`DecryptECBTriple` 与 `DecryptCBCTriple` 要求密文长度必须为 `8` 字节整数倍。自 `v2.10.7` 起，上述解密方法会在解密前校验密文块长并在 `PKCS5PADDING` 去补位时全面校验填充字节合法性，输入非对齐密文或损坏填充时将安全返回 `gcode.CodeInvalidParameter` 错误（`UnPaddingPKCS5` 返回 `nil`），不再产生越界 `panic`。
 3. **新系统算法选型**：除非因对接旧协议而强制要求 `DES` / `3DES`，新项目建议统一迁移至 [AES算法-gaes](./AES算法-gaes.md) 或标准库 `AES-GCM`。

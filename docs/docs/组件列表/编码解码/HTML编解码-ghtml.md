@@ -41,7 +41,7 @@ import "github.com/gogf/gf/v2/encoding/ghtml"
    - **支持类型**：支持 `map`（如 `map[string]string`、`map[string]any` 或其指针，其中 `any` 底层为 `string` 的值也会被转义）以及**结构体指针**（如 `&article`）。
    - **错误处理**：若直接传入**非指针结构体值**（如 `article`）或其他不支持的类型（如切片、整型、字符串），会返回错误码为 `gcode.CodeInvalidParameter` 的错误。
    - **仅处理顶层字段**：该方法只遍历当前 `map` 的顶层键值或 `struct` 的顶层字段，**不会递归**处理嵌套的 `struct`、嵌套 `map` 或 `slice`。
-   - **结构体字段导出要求**：在 `v2.10.6` 中，对结构体反射赋值时要求结构体内的 `string` 类型字段均为**导出字段（首字母大写）**，避免对未导出字符串字段调用反射 `Set` 触发 `panic`。
+   - **结构体未导出字段与命名字符串类型**：自 `v2.10.7` 起，`SpecialCharsMapOrStruct` 会先通过反射 `CanSet()` 判断字段是否可设置，自动跳过结构体中的未导出（不可设置）字符串字段，不再触发 `panic`；同时改为调用 `SetString` 赋值，兼容底层类型为 `string` 的自定义命名字符串类型（如 `type Title string`）。（在 `v2.10.6` 及更早版本中，结构体存在未导出字符串字段会触发反射 `panic`。）
 
 ## 使用示例
 

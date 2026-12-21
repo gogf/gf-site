@@ -63,7 +63,7 @@ import "github.com/gogf/gf/v2/crypto/grsa"
 | --- | --- |
 | `EncryptOAEP(plainText, publicKey []byte) ([]byte, error)` | 使用 `OAEP` 填充（默认 `SHA-256`、`label` 为 `nil`）加密数据。 |
 | `DecryptOAEP(cipherText, privateKey []byte) ([]byte, error)` | 使用 `OAEP` 填充（默认 `SHA-256`、`label` 为 `nil`）解密数据。 |
-| `EncryptOAEPWithHash(plainText, publicKey, label []byte, hash hash.Hash) ([]byte, error)` | 使用自定义 `label` 与哈希算法（如 `sha256.New()`、`sha512.New()`）执行 `OAEP` 加密。 |
+| `EncryptOAEPWithHash(plainText, publicKey, label []byte, hash hash.Hash) ([]byte, error)` | 使用自定义 `label` 与哈希算法（如 `sha256.New()`、`sha512.New()`）执行 `OAEP` 加密（自 `v2.10.7` 起，`hash` 为 `nil` 时返回 `gcode.CodeInvalidParameter` 错误）。 |
 | `DecryptOAEPWithHash(cipherText, privateKey, label []byte, hash hash.Hash) ([]byte, error)` | 使用与加密一致的 `label` 与哈希算法执行 `OAEP` 解密。 |
 | `EncryptOAEPBase64(plainText []byte, publicKeyBase64 string) (string, error)` | 使用 `Base64` 编码的 `PEM` 公钥执行 `OAEP`（`SHA-256`）加密，返回 `Base64` 编码密文。 |
 | `DecryptOAEPBase64(cipherTextBase64, privateKeyBase64 string) ([]byte, error)` | 使用 `Base64` 编码的 `PEM` 私钥解密 `Base64` 编码的 `OAEP` 密文。 |

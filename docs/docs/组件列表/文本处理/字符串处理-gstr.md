@@ -521,7 +521,7 @@ func ExampleImplode() {
 
 ### `ChunkSplit`
 
-- 说明：`ChunkSplit` 将字符串拆分为单位为 `chunkLen` 长度更小的每一份，并用 `end` 连接每一份拆分出的字符串。
+- 说明：`ChunkSplit` 将字符串拆分为单位为 `chunkLen` 长度更小的每一份，并用 `end` 连接每一份拆分出的字符串。自 `v2.10.7` 起，当 `chunkLen <= 0`（或字符串字符数 `<= 1`、总字符数小于 `chunkLen`）时直接返回 `body + end`，不会陷入死循环。
 
 - 格式：
 
@@ -1497,7 +1497,7 @@ func ExampleReverse() {
 
 ### `NumberFormat`
 
-- 说明：`NumberFormat` 以千位分组来格式化数字。
+- 说明：`NumberFormat` 以千位分组来格式化数字。自 `v2.10.7` 起，与 `PHP` 的 `number_format` 保持一致，采用“远离零四舍五入”（`round half away from zero`，替代原先 `fmt.Sprintf` 的银行家舍入），且当负数四舍五入后结果为零时自动去除负号。
 
   - 参数 `decimals` 设置保留的小数位数。
   - 参数 `decPoint` 设置小数点的分隔符。
@@ -1818,7 +1818,7 @@ func ExamplePosRune() {
 
 ### `PosI`
 
-- 说明：`PosI` 返回 `needle` 在 `haystack` 中第一次出现的位置，不区分大小写。 如果没有找到，则返回-1。
+- 说明：`PosI` 返回 `needle` 在 `haystack` 中第一次出现的字节偏移位置，不区分大小写；如果没有找到，则返回 `-1`（`NotFoundIndex`）。自 `v2.10.7` 起，正确映射大小写转换后字节长度发生变化的 `Unicode` 字符（例如土耳其语 `İ` 转小写 `i`）的字节偏移。
 
 - 格式：
 
@@ -1948,7 +1948,7 @@ func ExamplePosRRune() {
 
 ### `PosRI`
 
-- 说明：`PosRI` 返回 `needle` 在 `haystack` 中最后一次出现的位置，不区分大小写。 如果没有找到，则返回-1。
+- 说明：`PosRI` 返回 `needle` 在 `haystack` 中最后一次出现的字节偏移位置，不区分大小写；如果没有找到，则返回 `-1`（`NotFoundIndex`）。自 `v2.10.7` 起，同样正确映射大小写转换后字节长度发生变化的 `Unicode` 字符的字节偏移。
 
 - 格式：
 
@@ -2038,7 +2038,7 @@ func ExampleReplace() {
 
 ### `ReplaceI`
 
-- 说明： `ReplaceI` 返回 `origin` 字符串中, `search` 被 `replace` 替换后的新字符串。 `search` 不区分大小写。
+- 说明：`ReplaceI` 返回 `origin` 字符串中将 `search` 替换为 `replace` 后的新字符串，`search` 匹配不区分大小写（自 `v2.10.7` 起，按原始字符串中的真实字节范围切片替换，正确处理大小写转换后字节长度变化的 `Unicode` 字符，如 `İ`）。
 
 - 格式：
 
@@ -2232,7 +2232,7 @@ func ExampleReplaceFunc() {
 
 ### `ReplaceIFunc`
 
-- 说明：`ReplaceIFunc` 与 `ReplaceFunc` 功能相同，但在查找 `search` 时**不区分大小写**，并将 `origin` 中实际匹配到的原始子串传入回调函数 `f` 进行替换。
+- 说明：`ReplaceIFunc` 与 `ReplaceFunc` 功能相同，但在查找 `search` 时**不区分大小写**，并将 `origin` 中实际匹配到的原始子串传入回调函数 `f` 进行替换（自 `v2.10.7` 起，按原始字符串真实字节范围截取匹配子串，正确处理大小写转换后字节长度变化的 `Unicode` 字符）。
 
 - 格式：
 

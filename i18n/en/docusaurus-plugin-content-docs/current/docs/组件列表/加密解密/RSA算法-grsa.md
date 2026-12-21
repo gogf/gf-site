@@ -63,7 +63,7 @@ All functions below automatically detect `PKIX`/`PKCS#1` public keys and `PKCS#8
 | --- | --- |
 | `EncryptOAEP(plainText, publicKey []byte) ([]byte, error)` | Encrypts with `OAEP` padding using `SHA-256` and a `nil` label. |
 | `DecryptOAEP(cipherText, privateKey []byte) ([]byte, error)` | Decrypts `OAEP` ciphertext using `SHA-256` and a `nil` label. |
-| `EncryptOAEPWithHash(plainText, publicKey, label []byte, hash hash.Hash) ([]byte, error)` | Encrypts with `OAEP` padding using a custom `label` and hash function (e.g., `sha256.New()`, `sha512.New()`). |
+| `EncryptOAEPWithHash(plainText, publicKey, label []byte, hash hash.Hash) ([]byte, error)` | Encrypts with `OAEP` padding using a custom `label` and hash function (e.g., `sha256.New()`, `sha512.New()`; since `v2.10.7`, returns `gcode.CodeInvalidParameter` if `hash` is `nil`). |
 | `DecryptOAEPWithHash(cipherText, privateKey, label []byte, hash hash.Hash) ([]byte, error)` | Decrypts `OAEP` ciphertext using the matching `label` and hash function. |
 | `EncryptOAEPBase64(plainText []byte, publicKeyBase64 string) (string, error)` | Encrypts with a `Base64`-encoded `PEM` public key using `OAEP` (`SHA-256`) and returns `Base64`-encoded ciphertext. |
 | `DecryptOAEPBase64(cipherTextBase64, privateKeyBase64 string) ([]byte, error)` | Decrypts `Base64`-encoded `OAEP` ciphertext using a `Base64`-encoded `PEM` private key. |

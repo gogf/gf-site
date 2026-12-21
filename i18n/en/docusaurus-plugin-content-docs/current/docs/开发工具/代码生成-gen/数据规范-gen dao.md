@@ -285,7 +285,8 @@ decimal:
 ```
 
 :::info
-When an `import` path is configured in `typeMapping` or `fieldMapping` (including the built-in `uuid` -> `github.com/google/uuid` mapping) and that dependency is not yet listed in your project's `go.mod`, `gf gen dao` automatically runs `go get <import>` to fetch it during code generation.
+1. When an `import` path is configured in `typeMapping` or `fieldMapping` (including the built-in `uuid` -> `github.com/google/uuid` mapping) and that dependency is not yet listed in your project's `go.mod`, `gf gen dao` automatically runs `go get <import>` to fetch it during code generation.
+2. Starting from `v2.10.7`, imports configured in `typeMapping` are also automatically included in generated `DO` files, ensuring custom field types compile properly in both `DO` and `Entity` files.
 :::
 
 ### Parameter: `fieldMapping`

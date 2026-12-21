@@ -36,7 +36,7 @@ description: 'GoFrame框架中net/gsvc服务注册与发现抽象组件的详细
   - 前缀（`GetPrefix()`）：`/{Head}/{Deployment}/{Namespace}/{Name}/{Version}`
   - 完整键（`GetKey()`）：`/{Head}/{Deployment}/{Namespace}/{Name}/{Version}/{Endpoints}`
 - **默认值与环境变量回退**：未显式配置字段时，依次尝试从命令行参数/环境变量（`GF_GSVC_PREFIX`、`GF_GSVC_DEPLOYMENT`、`GF_GSVC_NAMESPACE`、`GF_GSVC_Name`、`GF_GSVC_VERSION`）读取，最终默认回退为 `Head="service"`、`Deployment="default"`、`Namespace="default"`、`Version="latest"`。
-- **构造方法**：`gsvc.NewServiceWithName(name)` 与 `gsvc.NewServiceWithKV(key, value)`。
+- **构造方法**：`gsvc.NewServiceWithName(name)` 与 `gsvc.NewServiceWithKV(key, value)`。自 `v2.10.7` 起，`NewServiceWithKV` 严格校验服务键按 `/` 切分后必须恰好为 `6` 段且第 `6` 段端点地址非空，遇到非法服务键或非法端点地址格式时会返回 `gcode.CodeInvalidParameter` 错误，而不再触发 `panic`；此外服务名称（`Name`）不应包含 `/`（`gsvc.DefaultSeparator`）。
 
 ### `Endpoint` 与 `Endpoints`
 

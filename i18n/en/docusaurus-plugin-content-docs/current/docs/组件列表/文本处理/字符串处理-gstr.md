@@ -521,7 +521,7 @@ func ExampleImplode() {
 
 ### `ChunkSplit`
 
-- Description: `ChunkSplit` splits the string into smaller chunks of `chunkLen` and joins each chunk with `end`.
+- Description: `ChunkSplit` splits the string into smaller chunks of `chunkLen` and joins each chunk with `end`. Starting from `v2.10.7`, passing a non-positive `chunkLen <= 0` (as well as strings with `<= 1` rune or fewer runes than `chunkLen`) directly returns `body + end` without looping indefinitely.
 
 - Format:
 
@@ -1497,7 +1497,7 @@ func ExampleReverse() {
 
 ### `NumberFormat`
 
-- Description: `NumberFormat` formats a number with grouped thousands separators.
+- Description: `NumberFormat` formats a number with grouped thousands separators. Starting from `v2.10.7`, it matches `PHP`'s `number_format` by rounding half away from zero (replacing `fmt.Sprintf`'s round-half-to-even) and drops the minus sign when a negative number rounds to zero.
 
   - Parameter `decimals` sets the number of decimal places.
   - Parameter `decPoint` sets the decimal point separator.
@@ -1818,7 +1818,7 @@ func ExamplePosRune() {
 
 ### `PosI`
 
-- Description: `PosI` returns the first occurrence of `needle` in `haystack`, case-insensitively. If not found, returns -1.
+- Description: `PosI` returns the byte offset of the first occurrence of `needle` in `haystack`, case-insensitively; returns `-1` (`NotFoundIndex`) if not found. Starting from `v2.10.7`, byte offsets are accurately mapped for `Unicode` runes whose byte length changes during case folding (such as Turkish `İ` -> `i`).
 
 - Format:
 
@@ -1948,7 +1948,7 @@ func ExamplePosRRune() {
 
 ### `PosRI`
 
-- Description: `PosRI` returns the last occurrence of `needle` in `haystack`, case-insensitively. If not found, returns -1.
+- Description: `PosRI` returns the byte offset of the last occurrence of `needle` in `haystack`, case-insensitively; returns `-1` (`NotFoundIndex`) if not found. Starting from `v2.10.7`, byte offsets are accurately mapped for `Unicode` runes whose byte length changes during case folding.
 
 - Format:
 
@@ -2038,7 +2038,7 @@ func ExampleReplace() {
 
 ### `ReplaceI`
 
-- Description: `ReplaceI` returns a new string where `search` in `origin` is replaced by `replace`. `search` is case-insensitive.
+- Description: `ReplaceI` returns a new string where `search` in `origin` is replaced by `replace`, matching case-insensitively (starting from `v2.10.7`, slices by the true byte range in `origin`, properly handling `Unicode` runes whose byte length changes under case folding such as `İ`).
 
 - Format:
 
@@ -2232,7 +2232,7 @@ func ExampleReplaceFunc() {
 
 ### `ReplaceIFunc`
 
-- Description: `ReplaceIFunc` works like `ReplaceFunc`, except matching `search` **case-insensitively** while passing the actual matched substring from `origin` to callback `f`.
+- Description: `ReplaceIFunc` works like `ReplaceFunc`, except matching `search` **case-insensitively** while passing the actual matched substring from `origin` to callback `f` (starting from `v2.10.7`, slices by the true byte range in `origin` for `Unicode` runes whose case-folded byte length differs).
 
 - Format:
 

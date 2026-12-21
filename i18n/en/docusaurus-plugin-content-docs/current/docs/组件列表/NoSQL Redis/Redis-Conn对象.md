@@ -51,7 +51,8 @@ type ConnCommand interface {
     // PSubscribe subscribes the client to channels matching the given glob-style patterns.
     PSubscribe(ctx context.Context, pattern string, patterns ...string) ([]*Subscription, error)
 
-    // ReceiveMessage receives a single subscription message from the Redis server.
+    // ReceiveMessage receives a single subscription message from the Redis server
+    // (since v2.10.7, PubSub control replies are skipped automatically; returns an error if not subscribed).
     ReceiveMessage(ctx context.Context) (*Message, error)
 
     // Receive receives a single raw reply as *gvar.Var from the Redis server.
@@ -125,7 +126,7 @@ exec results: [1 1]
 
 ### Publish/Subscribe
 
-You can implement Publish/Subscribe using `Redis`'s `Conn`:
+You can implement Publish/Subscribe using `Redis`'s `Conn`. Starting from `v2.10.7`, `conn.ReceiveMessage(ctx)` delegates to `go-redis`'s `PubSub.ReceiveMessage`, automatically skipping `PubSub` control replies (`SUBSCRIBE`/`PSUBSCRIBE`/`UNSUBSCRIBE`/`PUNSUBSCRIBE` confirmations and `Pong` heartbeats) and returning only data messages; if called on an unsubscribed connection, it returns a clear error instead of panicking.
 
 ```go
 package main

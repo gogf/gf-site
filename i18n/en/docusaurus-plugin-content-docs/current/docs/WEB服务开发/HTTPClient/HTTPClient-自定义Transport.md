@@ -15,7 +15,7 @@ When creating a client via `g.Client()`, `gclient.New()`, or `gclient.NewWithTim
 
 | **Transport Field** | **Default Value** | **Description** |
 | --- | --- | --- |
-| `TLSClientConfig` | `&tls.Config{InsecureSkipVerify: true}` | Skips HTTPS server certificate verification by default |
+| `TLSClientConfig` | `&tls.Config{InsecureSkipVerify: true}` | Skips `HTTPS` server certificate verification by default (for compatibility with self-signed certificates; in production, enable verification explicitly via `SetTLSConfig`) |
 | `DisableKeepAlives` | `true` | Disables HTTP keep-alive connection reuse by default |
 | `MaxIdleConnsPerHost` | `50` | Maximum idle connections kept per host (effective once keep-alives are enabled) |
 | `MaxConnsPerHost` | `100` | Maximum total concurrent connections per host |
@@ -132,7 +132,7 @@ if err := client.SetTLSConfig(&tls.Config{
 
 ### 2. Configuring Client Certificates for Mutual TLS (`mTLS`)
 
-`SetTLSKeyCrt` loads a client certificate and private key pair (calling `gclient.LoadKeyCrt` internally with `gfile.Search` path lookup, keeping `InsecureSkipVerify: true`):
+`SetTLSKeyCrt` loads a client certificate and private key pair (calling `gclient.LoadKeyCrt` internally with `gfile.Search` path lookup). Starting from `v2.10.7`, `SetTLSKeyCrt` **inherits the existing `TLSClientConfig.InsecureSkipVerify` setting** of the underlying `*http.Transport` rather than forcing it to `true`—if server certificate verification was already enabled (`InsecureSkipVerify: false`) via `SetTLSConfig` or a custom `Transport`, it stays enabled after calling `SetTLSKeyCrt`:
 
 ```go
 client := g.Client()

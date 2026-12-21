@@ -155,7 +155,7 @@ Both `pgsql` and `gaussdb` support rich native array, UUID, binary, and time-zon
 
 - **No automatic quoting**: `GetChars()` returns `("", "")` so GoFrame does not wrap unquoted identifiers in double quotes (which would force case-sensitive matching in DM).
 - **Uppercase folding with quoted preservation**: `FoldIdentifier` folds unquoted identifiers to uppercase to match DM's default uppercase storage while preserving double-quoted case-sensitive identifiers such as `"user"` or `"SYSDBA"."user"`.
-- **`columnNameCase` compatibility**: Metadata lookups match result column names case-insensitively, so `TableFields` and `WherePri` continue working even when `columnNameCase=lower` or `upper` is set in `extra`.
+- **`columnNameCase` compatibility and schema-scoped `Tables`**: Metadata lookups match result column names case-insensitively, so `TableFields` and `WherePri` continue working even when `columnNameCase=lower` or `upper` is set in `extra`. Starting from `v2.10.7`, `Driver.Tables(ctx, schema...)` filters `ALL_TABLES` by `WHERE OWNER = ?` using the folded target schema and reads `TABLE_NAME`, avoiding returning tables across all accessible schemas (returns `gcode.CodeInvalidParameter` if the schema is empty).
 
 ### Write Atomicity & SQL Rewriting
 
@@ -178,6 +178,7 @@ Both `pgsql` and `gaussdb` support rich native array, UUID, binary, and time-zon
 
 - **`uniqueidentifier` mixed-endian conversion**: SQL Server transmits `UNIQUEIDENTIFIER` on the wire using mixed-endian COM/Win32 GUID byte ordering. The `mssql` driver converts it via `go-mssqldb`'s `UniqueIdentifier.Scan` into a canonical RFC 4122 `uuid.UUID`.
 - **Automatic `LastInsertId()` support**: On standard `INSERT` into tables with an `IDENTITY` column, the driver automatically injects `OUTPUT INSERTED."col"` after the column list and scans the first returned value as `LastInsertId()`.
+- **Optimized `TableFields` metadata lookup**: Supports tables, views, and same-database synonyms. Starting from `v2.10.7`, the driver resolves the target object ID once via `DECLARE @object_id` before filtering `sys.columns`, greatly reducing first-time schema metadata lookup latency in large databases.
 - **`MERGE`-based upserts**: `Save`, `Replace`, and `InsertIgnore` are implemented with `MERGE` (requiring a primary key or `OnConflict`; multi-record writes inside transactions use `SAVEPOINT gf_merge`).
 - **Row lock clauses rewritten to table hints**: Because SQL Server locks rows via table hints rather than trailing clauses, `DoFilter` automatically moves and converts lock clauses right after the table reference and its alias:
 

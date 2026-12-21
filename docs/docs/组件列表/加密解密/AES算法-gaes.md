@@ -44,7 +44,7 @@ import "github.com/gogf/gf/v2/crypto/gaes"
 | `EncryptCBC(plainText []byte, key []byte, iv ...[]byte) ([]byte, error)` | `AES-CBC` 加密，自动应用 `PKCS#7` 补位（分组大小 `16` 字节）。 |
 | `DecryptCBC(cipherText []byte, key []byte, iv ...[]byte) ([]byte, error)` | `AES-CBC` 解密并移除 `PKCS#7` 补位；密文长度不足 `16` 字节或非 `16` 字节倍数时返回错误。 |
 | `EncryptCFB(plainText []byte, key []byte, padding *int, iv ...[]byte) ([]byte, error)` | `AES-CFB` 加密，内部调用 `ZeroPadding` 并将补位字节数写入 `*padding`（`padding` 不可为 `nil`）。 |
-| `DecryptCFB(cipherText []byte, key []byte, unPadding int, iv ...[]byte) ([]byte, error)` | `AES-CFB` 解密并按 `unPadding` 移除末尾零填充字节。 |
+| `DecryptCFB(cipherText []byte, key []byte, unPadding int, iv ...[]byte) ([]byte, error)` | `AES-CFB` 解密并按 `unPadding` 移除末尾零填充字节（自 `v2.10.7` 起，若 `unPadding < 0` 或大于解密后明文长度，将返回 `gcode.CodeInvalidParameter` 错误）。 |
 
 ### 补位辅助函数
 
@@ -52,10 +52,10 @@ import "github.com/gogf/gf/v2/crypto/gaes"
 | --- | --- |
 | `PKCS5Padding(src []byte, blockSize ...int) []byte` | 按 `PKCS#5` 规则补位，`blockSize` 可选且默认值为 `8`（内部调用 `PKCS7Padding`）。 |
 | `PKCS5UnPadding(src []byte, blockSize ...int) ([]byte, error)` | 移除 `PKCS#5` 补位，`blockSize` 可选且默认值为 `8`（内部调用 `PKCS7UnPadding`）。 |
-| `PKCS7Padding(src []byte, blockSize int) []byte` | 按 `PKCS#7` 规则将 `src` 补齐至 `blockSize` 的整数倍。 |
+| `PKCS7Padding(src []byte, blockSize int) []byte` | 按 `PKCS#7` 规则将 `src` 补齐至 `blockSize` 的整数倍（自 `v2.10.7` 起始终返回新分配切片，不修改调用方原始底层数组）。 |
 | `PKCS7UnPadding(src []byte, blockSize int) ([]byte, error)` | 校验并移除 `PKCS#7` 补位，补位不合法时返回错误。 |
-| `ZeroPadding(cipherText []byte, blockSize int) ([]byte, int)` | 以 `0x00` 字节将输入补齐至 `blockSize` 的整数倍，返回补位后字节切片与补位字节数。 |
-| `ZeroUnPadding(plaintext []byte, unPadding int) []byte` | 截去末尾指定数量 `unPadding` 个字节。 |
+| `ZeroPadding(cipherText []byte, blockSize int) ([]byte, int)` | 以 `0x00` 字节将输入补齐至 `blockSize` 的整数倍，返回补位后新切片与补位字节数（自 `v2.10.7` 起不修改调用方原始底层数组）。 |
+| `ZeroUnPadding(plaintext []byte, unPadding int) []byte` | 截去末尾指定数量 `unPadding` 个字节（自 `v2.10.7` 起当 `unPadding < 0` 或大于 `len(plaintext)` 时返回 `nil`）。 |
 
 ### 密钥与 `IV` 长度要求
 

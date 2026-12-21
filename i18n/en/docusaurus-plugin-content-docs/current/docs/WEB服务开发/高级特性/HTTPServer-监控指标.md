@@ -4,7 +4,7 @@ title: 'HTTPServer - Metrics'
 sidebar_position: 11
 hide_title: true
 keywords: [GoFrame, GoFrame Framework, HTTP Server, ghttp, gmetric, Monitoring Metrics, UpDownCounter, Histogram, Counter, Metric Attributes, Labels, Performance Optimization, Request Duration, Active Requests, Byte Size, OpenTelemetry, Prometheus]
-description: "A complete reference to GoFrame HTTP Server built-in monitoring metrics, covering how gmetric enables collection, all 6 server metrics (including UpDownCounter and Histogram default millisecond buckets), all 8 attribute labels with accurate types (such as integer error.code and http.route fallback), and the exact per-metric attribute subsets."
+description: "A complete reference to GoFrame HTTP Server built-in monitoring metrics, covering how gmetric enables collection, all 6 server metrics (including UpDownCounter and Histogram default millisecond buckets), all 8 attribute labels with accurate types (such as integer error.code and http.route fallback), and the exact per-metric attribute subsets (including http.route added to http.server.request.duration in v2.10.7)."
 ---
 
 The `HTTP Server` natively supports monitoring metrics. By default, metrics collection is disabled to avoid any runtime overhead; `ghttp.Server` automatically collects and reports the metrics below only when metrics are globally enabled via `gmetric` (i.e., `gmetric.IsEnabled()` returns `true`, such as after registering an `OpenTelemetry` / `Prometheus` provider).
@@ -47,12 +47,12 @@ To control time-series cardinality and reflect the request lifecycle stage at wh
 
 | **Metrics** | **Recording Stage** | **Bound Attributes (Labels)** |
 | --- | --- | --- |
-| `http.server.request.duration` | Request completion | **Only 2 attributes**: `server.address`, `server.port` |
+| `http.server.request.duration` | Request completion | **3 attributes**: `server.address`, `server.port`, `http.route` (`http.route` added in `v2.10.7`) |
 | `http.server.request.active`<br />`http.server.request.body_size` | Request entry (`active` is decremented on completion) | **First 6 request attributes**: `server.address`, `server.port`, `http.route`, `url.schema`, `http.request.method`, `network.protocol.version` (excludes `error.code` and `http.response.status_code`) |
 | `http.server.request.total`<br />`http.server.request.duration_total`<br />`http.server.response.body_size` | Request completion | **All 8 attributes**: the 6 request attributes above + `error.code` + `http.response.status_code` |
 
 :::tip
-- Because `http.server.request.duration` is a multi-bucket `Histogram`, attaching high-cardinality dimensions such as `http.route` or `http.response.status_code` can cause time-series explosion. It therefore binds only `server.address` and `server.port`. To compute per-route or per-status average latency, combine `http.server.request.duration_total` and `http.server.request.total`.
+- Because `http.server.request.duration` is a multi-bucket `Histogram`, starting from `v2.10.7` it binds `http.route` in addition to `server.address` and `server.port` so latency quantiles (such as `P95`/`P99`) can be analyzed per route, while still omitting dimensions such as `http.response.status_code` and `error.code` to limit time-series cardinality. To compute average latency grouped by status code or error code, combine `http.server.request.duration_total` and `http.server.request.total`.
 - When a request matches no dynamic route, `http.route` falls back to the raw `r.URL.Path`. For public-facing servers exposed to random `404` scans, monitor or normalize high-cardinality paths at your gateway, middleware, or metrics collector layer.
 - To protect exposed metrics endpoints (such as `/metrics`), see [BasicAuth Authentication](./BasicAuth基础认证.md). To package reusable metrics routes and collectors across projects, see [Server Plugin Development](./Server插件开发.md).
 :::

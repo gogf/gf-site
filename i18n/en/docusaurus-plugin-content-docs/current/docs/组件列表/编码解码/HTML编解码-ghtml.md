@@ -41,7 +41,7 @@ import "github.com/gogf/gf/v2/encoding/ghtml"
    - **Supported types**: Accepts a `map` (such as `map[string]string`, `map[string]any`, or a pointer to a map; `any` values whose dynamic type is `string` are escaped as well) or a **pointer to a `struct`** (`&article`).
    - **Invalid inputs**: Passing a **non-pointer `struct` value** (e.g., `article`) or an unsupported type (slice, int, string, etc.) returns an error with code `gcode.CodeInvalidParameter`.
    - **Top-level only**: It only inspects top-level map entries or top-level struct fields; it does **not** recurse into nested structs, nested maps, or slices.
-   - **Exported struct fields**: In `v2.10.6`, every `string` field on the target struct must be **exported** (capitalized), as calling reflection `Set` on an unexported `string` field will panic.
+   - **Unexported fields & named string types**: Starting from `v2.10.7`, `SpecialCharsMapOrStruct` checks `CanSet()` and automatically skips unexported (unsettable) struct fields instead of panicking, and uses `SetString` so custom named types with underlying type `string` (e.g., `type Title string`) are supported as well. (In `v2.10.6` and earlier, unexported `string` fields caused a reflection panic.)
 
 ## Examples
 
