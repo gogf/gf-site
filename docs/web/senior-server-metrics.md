@@ -7,8 +7,8 @@ version: "2.10.x(Latest)"
 section: "WEB 服务开发"
 category: "WEB 服务开发 / 高级特性"
 published: "2024-10-21"
-updated: "2026-12-18"
-description: "详细介绍GoFrame框架HTTP Server内置监控指标功能的全局启用条件、六项核心请求指标（包含UpDownCounter类型活跃请求数与Histogram默认毫秒分桶配置）、八项指标属性Label及其真实数据类型（例如整型error.code与未匹配动态路由时http.route回退规则），并完整说明不同指标绑定的属性子集差异与高基数防护设计，帮助开发者快速搭建服务可观测性与性能监控体系。"
+updated: "2026-12-21"
+description: "详细介绍GoFrame框架HTTP Server内置监控指标功能的全局启用条件、六项核心请求指标（包含UpDownCounter类型活跃请求数与Histogram默认毫秒分桶配置）、八项指标属性Label及其真实数据类型（例如整型error.code与未匹配动态路由时http.route回退规则），并完整说明不同指标绑定的属性子集差异（包括v2.10.7起http.server.request.duration新增http.route属性）与高基数防护设计，帮助开发者快速搭建服务可观测性与性能监控体系。"
 keywords: ["GoFrame", "GoFrame框架", "HTTP Server", "ghttp", "gmetric", "监控指标", "UpDownCounter", "Histogram", "Counter", "指标属性", "Label", "性能优化", "请求耗时", "活跃请求", "字节大小", "OpenTelemetry", "Prometheus"]
 ---
 
@@ -54,12 +54,12 @@ keywords: ["GoFrame", "GoFrame框架", "HTTP Server", "ghttp", "gmetric", "监�
 
 | **指标集合** | **采集阶段** | **绑定的属性（Label）** |
 | --- | --- | --- |
-| `http.server.request.duration` | 请求完成 | **仅 2 个属性**：`server.address`、`server.port` |
+| `http.server.request.duration` | 请求完成 | **3 个属性**：`server.address`、`server.port`、`http.route`（`http.route` 自 `v2.10.7` 起新增） |
 | `http.server.request.active`<br />`http.server.request.body_size` | 请求进入（`active` 在完成时同步递减） | **请求前 6 个属性**：`server.address`、`server.port`、`http.route`、`url.schema`、`http.request.method`、`network.protocol.version`（不含 `error.code` 与 `http.response.status_code`） |
 | `http.server.request.total`<br />`http.server.request.duration_total`<br />`http.server.response.body_size` | 请求完成 | **全部 8 个属性**：上述 6 个请求属性 + `error.code` + `http.response.status_code` |
 
 :::tip
-- `http.server.request.duration` 属于多桶 `Histogram` 指标，若携带 `http.route`、`http.response.status_code` 等高基数维度极易造成监控存储时间序列膨胀，因此源码仅为其绑定 `server.address` 和 `server.port` 两个低基数维度；如需按路由和状态码维度统计平均耗时，可结合 `http.server.request.duration_total` 与 `http.server.request.total` 进行聚合计算。
+- `http.server.request.duration` 属于多桶 `Histogram` 指标，自 `v2.10.7` 起除 `server.address` 与 `server.port` 外新增绑定 `http.route` 属性，便于直接按路由维度统计请求耗时分位数（如 `P95`/`P99`），同时仍不包含 `http.response.status_code`、`error.code` 等维度以控制时间序列基数；如需按状态码或错误码维度统计平均耗时，可结合 `http.server.request.duration_total` 与 `http.server.request.total` 进行聚合计算。
 - 当未匹配到任何动态路由时，`http.route` 会回退为原始的 `r.URL.Path`。若服务直接暴露在公网且存在大量随机扫描 `404` 路径，建议在采集或指标告警侧关注高基数路径，或在网关/中间件层进行归类治理。
 - 如需为对外暴露的指标采集端点（如 `/metrics`）增加访问保护，可结合 [BasicAuth基础认证](https://goframe.org/docs/web/senior-basic-auth) 使用；如需将自定义监控采集与暴露路由封装为跨项目复用的独立模块，可参考 [Server插件开发](https://goframe.org/docs/web/senior-plugin)。
 :::

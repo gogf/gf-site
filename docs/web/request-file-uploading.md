@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "WEB 服务开发"
 category: "WEB 服务开发 / 请求输入"
 published: "2024-10-21"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "本文从服务端请求输入视角详细介绍在 GoFrame 框架中处理多部分表单文件上传的完整方式，涵盖 r.GetUploadFile 与 r.GetUploadFiles 方法、UploadFile 和 UploadFiles 对象的保存目录自动创建、同名覆盖与随机重命名能力、规范路由中使用 *ghttp.UploadFile 与 ghttp.UploadFiles 配合 type:\"file\" 标签结构化接收单文件与多文件，以及 ClientMaxBodySize 与 FormParsingMemory 服务端配置项详解。"
 keywords: ["GoFrame", "GoFrame框架", "文件上传", "请求输入", "UploadFile", "UploadFiles", "GetUploadFile", "GetUploadFiles", "multipart", "规范路由", "type标签", "ClientMaxBodySize", "FormParsingMemory", "单文件上传", "多文件上传", "Save方法"]
 ---
@@ -42,7 +42,8 @@ keywords: ["GoFrame", "GoFrame框架", "文件上传", "请求输入", "UploadFi
 - **接口文档标记**：在 `g.Meta` 中声明 `mime:"multipart/form-data"`，并为文件字段添加 `type:"file"` 标签，以便 `OpenAPIv3` / `Swagger UI` 正确识别为文件上传参数。
 
 :::note
-上传文件通过 `multipart/form-data` 作为请求结构体的普通字段接收，**不要**在 `*ghttp.UploadFile` 或 `ghttp.UploadFiles` 字段上添加 `body:"*"` 标签（`body:"*"` 仅用于接收顶层 `JSON` 数组请求体，若标注在文件字段上会在路由注册期直接报错）。
+1. 上传文件通过 `multipart/form-data` 作为请求结构体的普通字段接收，**不要**在 `*ghttp.UploadFile` 或 `ghttp.UploadFiles` 字段上添加 `body:"*"` 标签（`body:"*"` 仅用于接收顶层 `JSON` 数组请求体，若标注在文件字段上会在路由注册期直接报错）。
+2. 自 `v2.10.7` 起，若客户端向 `*ghttp.UploadFile` 或 `ghttp.UploadFiles` 对应字段提交了空字符串等非文件参数，框架在结构体参数绑定阶段会自动过滤该非文件值并保持字段为空（交由 `v:"required"` 等后续校验规则处理），不再触发结构体转换 `panic`。
 :::
 
 ### 使用示例

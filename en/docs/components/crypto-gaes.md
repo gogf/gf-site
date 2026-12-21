@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "Components"
 category: "Components / Cryptography"
 published: "2024-11-24"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "Use the gaes component in the GoFrame framework for AES symmetric encryption and decryption. Built on Go standard library crypto/aes and crypto/cipher, gaes supports AES-128/192/256 key lengths, CBC mode with PKCS#7 padding, CFB mode with ZeroPadding, standalone PKCS#5/PKCS#7/Zero padding utilities, and production best practices for random IVs and Base64 encoding."
 keywords: ["GoFrame", "GoFrame Framework", "AES Algorithm", "Symmetric Encryption", "Encryption and Decryption", "gaes", "EncryptCBC", "DecryptCBC", "EncryptCFB", "DecryptCFB", "PKCS7Padding", "PKCS5Padding", "ZeroPadding", "IVDefaultValue", "Base64", "crypto"]
 ---
@@ -52,7 +52,7 @@ import "github.com/gogf/gf/v2/crypto/gaes"
 | `EncryptCBC(plainText []byte, key []byte, iv ...[]byte) ([]byte, error)` | Encrypts using `AES-CBC` with automatic `PKCS#7` padding (`16`-byte block size). |
 | `DecryptCBC(cipherText []byte, key []byte, iv ...[]byte) ([]byte, error)` | Decrypts `AES-CBC` ciphertext and strips `PKCS#7` padding; returns an error if ciphertext is shorter than `16` bytes or not a multiple of `16`. |
 | `EncryptCFB(plainText []byte, key []byte, padding *int, iv ...[]byte) ([]byte, error)` | Encrypts using `AES-CFB`, applies `ZeroPadding`, and writes the padded byte count into `*padding` (`padding` must be non-nil). |
-| `DecryptCFB(cipherText []byte, key []byte, unPadding int, iv ...[]byte) ([]byte, error)` | Decrypts `AES-CFB` ciphertext and strips `unPadding` trailing bytes via `ZeroUnPadding`. |
+| `DecryptCFB(cipherText []byte, key []byte, unPadding int, iv ...[]byte) ([]byte, error)` | Decrypts `AES-CFB` ciphertext and strips `unPadding` trailing bytes via `ZeroUnPadding` (since `v2.10.7`, returns `gcode.CodeInvalidParameter` if `unPadding < 0` or exceeds the plaintext length). |
 
 ### Padding Helper Functions
 
@@ -60,10 +60,10 @@ import "github.com/gogf/gf/v2/crypto/gaes"
 | --- | --- |
 | `PKCS5Padding(src []byte, blockSize ...int) []byte` | Applies `PKCS#5` padding with an optional `blockSize` defaulting to `8` (delegates to `PKCS7Padding`). |
 | `PKCS5UnPadding(src []byte, blockSize ...int) ([]byte, error)` | Removes `PKCS#5` padding with an optional `blockSize` defaulting to `8` (delegates to `PKCS7UnPadding`). |
-| `PKCS7Padding(src []byte, blockSize int) []byte` | Pads `src` using `PKCS#7` to a multiple of `blockSize`. |
+| `PKCS7Padding(src []byte, blockSize int) []byte` | Pads `src` using `PKCS#7` to a multiple of `blockSize` (since `v2.10.7`, always returns a newly allocated slice without mutating the caller's backing array). |
 | `PKCS7UnPadding(src []byte, blockSize int) ([]byte, error)` | Validates and removes `PKCS#7` padding, returning an error if padding is invalid. |
-| `ZeroPadding(cipherText []byte, blockSize int) ([]byte, int)` | Pads input with `0x00` bytes to a multiple of `blockSize`, returning the padded slice and number of pad bytes added. |
-| `ZeroUnPadding(plaintext []byte, unPadding int) []byte` | Trims `unPadding` bytes from the end of `plaintext`. |
+| `ZeroPadding(cipherText []byte, blockSize int) ([]byte, int)` | Pads input with `0x00` bytes to a multiple of `blockSize`, returning a newly allocated padded slice and the pad byte count (since `v2.10.7`, does not mutate the caller's backing array). |
+| `ZeroUnPadding(plaintext []byte, unPadding int) []byte` | Trims `unPadding` bytes from the end of `plaintext` (since `v2.10.7`, safely returns `nil` when `unPadding < 0` or `unPadding > len(plaintext)`). |
 
 ### Key and `IV` Length Requirements
 

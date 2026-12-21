@@ -8,14 +8,14 @@
 - 栏目主页：https://goframe.org/docs/web/request
 - 栏目导读 (Markdown)：https://goframe.org/docs/web/request.md
 - 文档版本：2.10.x(Latest)
-- 收录文档：8 篇（总计约 17,338 tokens，最近更新：2026-12-18）
+- 收录文档：8 篇（总计约 17,704 tokens，最近更新：2026-12-21）
 - 上级栏目索引：[WEB服务开发](https://goframe.org/docs/web.llms.txt)
 - 全站总索引：https://goframe.org/llms.txt
 - 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
 
 ## 收录文档 (Documents)
 
-- [请求输入-参数处理](https://goframe.org/docs/web/request-parameters.md)（更新：2026-12-18，约 3,205 tokens）
+- [请求输入-参数处理](https://goframe.org/docs/web/request-parameters.md)（更新：2026-12-21，约 3,498 tokens）
   - 摘要：详细介绍 GoFrame 框架中 ghttp.Request 的复杂参数解析规则与常用参数处理特性，包括同名参数与 v2.10.4 结构体切片字段自动绑定、数组与多级 Map 参数、v2.10.5 过滤 GetQueryMap 保留 GET Body 参数值、v2.9.1 起支持默认值的 GetHeader、v2.10.4 导出的规范化…
   - 核心章节：复杂参数 | 同名参数 | 数组参数 | Map 参数 | GetQueryMap 过滤与 GET Body 参数保留 | Header 参数与常量
   - 关键词：GoFrame, GoFrame框架, 复杂参数, 请求输入, Query参数, Form参数, 同名参数, 切片绑定
@@ -43,7 +43,7 @@
   - 摘要：详细介绍 GoFrame 框架中 ghttp.Request 的 Context 上下文对象使用方法，包括 Context、GetCtx、SetCtx、GetCtxVar、SetCtxVar，以及用于异步协程防取消的 GetNeverDoneCtx 与内置中间件 ghttp.MiddlewareNeverDoneCtx，和用于在规范路由或业务层反取请求对象…
   - 核心章节：基本介绍 | 使用示例
   - 关键词：GoFrame, GoFrame框架, 请求上下文, Context对象, 上下文变量, GetCtx, SetCtx, GetCtxVar
-- [请求输入-文件上传](https://goframe.org/docs/web/request-file-uploading.md)（更新：2026-12-18，约 1,800 tokens）
+- [请求输入-文件上传](https://goframe.org/docs/web/request-file-uploading.md)（更新：2026-12-21，约 1,873 tokens）
   - 摘要：本文从服务端请求输入视角详细介绍在 GoFrame 框架中处理多部分表单文件上传的完整方式，涵盖 r.GetUploadFile 与 r.GetUploadFiles 方法、UploadFile 和 UploadFiles 对象的保存目录自动创建、同名覆盖与随机重命名能力、规范路由中使用 *ghttp.UploadFile 与…
   - 核心章节：常用类型与方法 | 规范路由接收文件（推荐） | Request 对象直接接收文件 | 服务端上传配置
   - 关键词：GoFrame, GoFrame框架, 文件上传, 请求输入, UploadFile, UploadFiles, GetUploadFile, GetUploadFiles

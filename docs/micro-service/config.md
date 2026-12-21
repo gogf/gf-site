@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "微服务开发"
 category: "微服务开发"
 published: "2024-10-21"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "详细介绍GoFrame v2.10.6框架gRPC服务端的配置管理方法和最佳实践。系统讲解GrpcServerConfig配置对象的全部字段、NewConfig()各项默认值、SetWithMap与MustSetWithMap批量赋值方式，以及v2.10.6新增的Unary服务端全局超时（Timeout）、方法级超时（MethodTimeouts）与内置UnaryTimeout拦截器的工作机制和协作式取消注意事项。同时提供完整的YAML配置模板、日志扩展配置、随机端口监听与自定义服务注册地址说明。"
 keywords: ["GoFrame", "GoFrame框架", "配置管理", "服务端配置", "GrpcServerConfig", "Timeout", "MethodTimeouts", "UnaryTimeout", "Options", "SetWithMap", "MustSetWithMap", "日志配置", "日志组件", "服务监听", "错误日志", "访问日志", "gRPC服务", "服务注册", "Endpoints"]
 ---
@@ -80,7 +80,7 @@ type GrpcServerConfig struct {
 
 | 字段名 | YAML 配置键 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
-| `Name` | `name` | `string` | `"default"` | 当前微服务名称，作为服务注册发现的标识 |
+| `Name` | `name` | `string` | `"default"` | 当前微服务名称，作为服务注册发现的标识（自 `v2.10.7` 起禁止包含 `/` 分隔符，否则在初始化、注册或客户端连接时会报错） |
 | `Address` | `address` | `string` | `":0"`（注） | 服务端监听地址，必须包含端口号；在 `NewConfig()` 中为空字符串，`Server.New()` 检测到为空时自动设为 `":0"`（随机空闲端口） |
 | `Logger` | `logger` | `*glog.Logger` | `glog.New()` | 服务端日志对象，支持通过 `grpc.logger` 子节点配置全部日志组件参数 |
 | `LogPath` | `logPath` | `string` | `""` | 访问日志与错误日志文件的存储目录路径 |
@@ -213,6 +213,13 @@ UnaryTracing -> UnaryLogger -> UnaryTimeout -> UnaryRecover -> UnaryAllowNilRes 
 :::
 
 ## 注意事项
+
+### 服务名称约束（`v2.10.7` 起）
+
+自 `GoFrame v2.10.7` 起，`grpcx` 禁止服务名称包含 `gsvc.DefaultSeparator`（`/`），以避免破坏注册中心服务键路径结构：
+
+- 服务端调用 `grpcx.Server.New` 或执行服务注册时，若 `GrpcServerConfig.Name` 或注册的服务名包含 `/`，会直接 `panic`；
+- 客户端调用 `grpcx.Client.NewGrpcClientConn` 传入包含 `/` 的服务名称时，会返回 `gcode.CodeInvalidParameter` 错误。
 
 ### 访问端口配置
 

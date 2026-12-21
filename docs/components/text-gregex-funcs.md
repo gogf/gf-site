@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "组件列表"
 category: "组件列表 / 文本处理 / 正则表达式-gregex"
 published: "2024-10-21"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "详细介绍GoFrame框架中text/gregex正则表达式组件的全部公开方法，涵盖IsMatch/IsMatchString匹配判断、Match/MatchAll子模式提取、Quote特殊符号转义、Replace/ReplaceFunc/ReplaceFuncMatch回调替换、Split正则切割以及Validate表达式校验，并提供完整函数签名与运行示例。"
 keywords: ["GoFrame", "GoFrame框架", "gregex", "正则表达式", "IsMatch", "IsMatchString", "Match", "MatchString", "MatchAll", "MatchAllString", "Quote", "Replace", "ReplaceString", "ReplaceFunc", "ReplaceStringFunc", "ReplaceFuncMatch", "ReplaceStringFuncMatch", "Split", "Validate"]
 ---
@@ -237,7 +237,7 @@ func ExampleReplaceFunc() {
 
 > `ReplaceFuncMatch` 返回 `src` 的拷贝，其中 `regexp` 的所有匹配都被应用于匹配字节切片的函数的返回值替换。 返回的替换直接替换。
 
-- 说明：用来替换所有匹配的字符串，返回一个源字符串的拷贝。该方法的强大之处在于可以在闭包中对查询进行二次判断或处理，且 `MatchString` 函数包含了所有子模式的查询结果，而非简单的替换。
+- 说明：用来替换所有匹配的字符串，返回一个源字符串的拷贝。该方法的强大之处在于可以在闭包回调中基于完整的匹配切片 `match`（`match[0]` 为完整匹配，`match[1:]` 为各捕获子模式分组）进行二次判断或定制替换。自 `v2.10.7` 起，子模式分组直接基于 `FindAllSubmatchIndex` 从原始输入 `src` 的上下文中提取，即使表达式包含 `^`、`$`、`\b`、`\B` 等位置锚点，回调接收到的子匹配结果同样保持准确。
 - 格式：
 
 ```go

@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "Development Tools"
 category: "Development Tools"
 published: "2024-11-24"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "Overview of the powerful gf command-line development tool provided by the GoFrame framework. Covering 14 core subcommands—project scaffolding, code generation, auto compiling, cross-compiling, resource packing, Docker image building, template parsing, offline documentation serving, AI coding-agent linking, Golang environment inspection, framework upgrades, and compatibility fixing—gf supports both CLI flags and hack/config.yaml configuration along with debug mode to streamline engineering workflows."
 keywords: ["GoFrame", "GoFrame framework", "gf command line tool", "development tools", "CLI tool", "framework design conventions", "command line options", "configuration file", "debug mode", "code generation", "cross-compiling", "auto compiling", "template parsing", "offline docs", "coding agents", "environment variables"]
 ---
@@ -71,7 +71,7 @@ Because `gf` itself is built with `GoFrame`, debug mode behaves identically to t
 
 ## Command Overview
 
-This overview is based on `gf cli v2.10.6`. For the latest options and details, always check the local command-line help output.
+This overview is based on `gf cli v2.10.7`. For the latest options and details, always check the local command-line help output.
 
 ```text
 $ gf -h
@@ -91,7 +91,7 @@ COMMAND
     docker     build docker image for current GoFrame project
     install    install gf binary to system (might need root/admin permission)
     version    show version information of current binary
-    doc        download https://pages.goframe.org/ to run locally
+    doc        download https://pages.goframe.org/ documentation with an interactive wizard
     agents     link local AI coding-agent paths to .agents and AGENTS.md
 
 OPTION
@@ -120,7 +120,7 @@ ADDITIONAL
 | `gf fix` | [Compatibility Fix](https://goframe.org/en/docs/cli/fix) | Automatically fix incompatible code changes after upgrading `GoFrame` |
 | `gf -h` | [Help Info](https://goframe.org/en/docs/cli/help) | View detailed help information for `gf` and its subcommands |
 | `gf tpl` | [Template Parsing](https://goframe.org/en/docs/cli/tpl) | Parse and render template files or folders via the `gview` template engine |
-| `gf doc` | [Docs Download](https://goframe.org/en/docs/cli/doc) | Download and serve the official `GoFrame` documentation locally over `HTTP` |
+| `gf doc` | [Docs Download](https://goframe.org/en/docs/cli/doc) | Interactively download Chinese/English/bilingual official `GoFrame` docs and serve them locally over `HTTP` |
 | `gf agents` | [Coding Agents](https://goframe.org/en/docs/cli/agents) | Symlink local `AI` coding-agent paths to `.agents` and `AGENTS.md` |
 | `gf env` | [Environment Variables](https://goframe.org/en/docs/cli/env) | Display current `Golang` environment variables in a formatted table |
 

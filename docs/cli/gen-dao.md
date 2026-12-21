@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "开发工具"
 category: "开发工具 / 代码生成-gen"
 published: "2024-10-21"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "GoFrame框架的gf gen dao命令用于根据数据库表结构自动生成dao数据访问对象、do数据转化模型、entity实体数据模型及可选的table字段定义Go代码文件。默认内置支持MySQL、MariaDB、TiDB、PostgreSQL、MSSQL、Oracle、SQLite与ClickHouse，支持通过-tags dm条件编译启用达梦驱动，并提供tables/tablesEx通配符、fileNameCase、typeMapping、fieldMapping、shardingPattern与genTable等完整能力。"
 keywords: ["GoFrame", "GoFrame框架", "gf gen dao", "gen dao", "数据访问对象", "数据转化模型", "entity实体", "Go代码生成", "ORM配置", "fileNameCase", "shardingPattern", "typeMapping", "fieldMapping", "genTable", "数据库驱动", "达梦dm", "hack/config.yaml"]
 ---
@@ -292,7 +292,8 @@ decimal:
 ```
 
 :::info
-当 `typeMapping` 或 `fieldMapping` 中配置了 `import`（包括内置默认的 `uuid` -> `github.com/google/uuid`），且当前项目 `go.mod` 尚未引入该依赖包时，`gf gen dao` 会在代码生成过程中自动执行 `go get <import>` 拉取缺失依赖。
+1. 当 `typeMapping` 或 `fieldMapping` 中配置了 `import`（包括内置默认的 `uuid` -> `github.com/google/uuid`），且当前项目 `go.mod` 尚未引入该依赖包时，`gf gen dao` 会在代码生成过程中自动执行 `go get <import>` 拉取缺失依赖。
+2. 自 `v2.10.7` 起，`typeMapping` 中配置的 `import` 会同步自动写入生成的 `DO` 文件，确保自定义字段类型在 `DO` 与 `Entity` 中均能正常编译。
 :::
 
 ### 参数：`fieldMapping`

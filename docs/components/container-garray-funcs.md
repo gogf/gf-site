@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "组件列表"
 category: "组件列表 / 数据结构 / 数组类型-garray"
 published: "2024-10-21"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "全面介绍GoFrame框架garray数组类型的常用方法，涵盖普通数组（以StrArray为例）、v2.10+泛型数组构造器（TArray[T comparable]与SortedTArray[T comparable]）以及排序数组特有方法（Add、SetUnique、SetComparator、SetSorter）。详细列出Append、InsertBefore/InsertAfter、Filter/FilterNil/FilterEmpty、RemoveValues、Range（含负数end与省略end语义）、SubSlice、Sort、DeepCopy等完整签名与可运行示例。"
 keywords: ["GoFrame", "GoFrame框架", "garray", "数组操作", "方法介绍", "StrArray", "TArray", "SortedTArray", "Filter", "FilterNil", "RemoveValues", "DeepCopy", "Range", "SubSlice", "SetUnique", "SetComparator", "SetSorter"]
 ---
@@ -113,7 +113,7 @@ func ExampleStrArray_Clear() {
 
 ## `Clone`
 
-- 说明：克隆当前数组，返回一个与当前数组内容及并发安全属性一致的新数组（浅拷贝底层切片元素）。
+- 说明：克隆当前数组，返回一个与当前数组内容及并发安全属性一致的新数组（浅拷贝底层切片元素）。对于排序数组（`SortedTArray` / `Sorted*Array`），自 `v2.10.7` 起克隆实例会同时保留原数组的唯一性标记（`SetUnique`）与自定义排序器（`SetSorter`）。
 - 格式：
 
 ```go
@@ -207,7 +207,7 @@ func ExampleStrArray_CountValues() {
 
 ## `DeepCopy`
 
-- 说明：实现深拷贝接口，对数组本身及其中的每个元素进行深拷贝并返回新实例（返回类型为 `any`，使用时按实际类型断言；当接收者为 `nil` 时返回 `nil`）。所有数组类型（含 `TArray[T]` 与 `SortedTArray[T]`）均实现了该方法。
+- 说明：实现深拷贝接口，对数组本身及其中的每个元素进行深拷贝并返回新实例（返回类型为 `any`，使用时按实际类型断言；当接收者为 `nil` 时返回 `nil`）。所有数组类型（含 `TArray[T]` 与 `SortedTArray[T]`）均实现了该方法；对于排序数组，自 `v2.10.7` 起深拷贝同样会保留原数组的唯一性标记（`SetUnique`）与自定义排序器（`SetSorter`）。
 - 格式：
 
 ```go
@@ -793,7 +793,7 @@ func ExampleStrArray_PopLeft() {
 
 ## `PopLefts`
 
-- 说明：从数组左侧弹出 `size` 个元素并返回。如果 `size` 大于数组长度，则弹出并返回全部元素；如果 `size <= 0` 或数组为空，则返回 `nil`。
+- 说明：从数组左侧弹出 `size` 个元素并返回。如果 `size` 大于数组长度，则弹出并返回全部元素；如果 `size <= 0` 或数组为空，则返回 `nil`。自 `v2.10.7` 起，返回的切片与原数组彻底隔离底层可写内存（限制返回切片容量或重分配原数组底层切片），向返回切片或原数组继续追加元素时不会互相覆盖数据。
 - 格式：
 
 ```go
@@ -887,7 +887,7 @@ func ExampleStrArray_PopRight() {
 
 ## `PopRights`
 
-- 说明：从数组右侧弹出 `size` 个元素并返回。如果 `size` 大于数组长度，则弹出并返回全部元素；如果 `size <= 0` 或数组为空，则返回 `nil`。
+- 说明：从数组右侧弹出 `size` 个元素并返回。如果 `size` 大于数组长度，则弹出并返回全部元素；如果 `size <= 0` 或数组为空，则返回 `nil`。自 `v2.10.7` 起，返回的切片与原数组彻底隔离底层可写内存（部分弹出时复制返回切片，全部弹出时重分配原数组底层切片），后续追加元素不会互相覆盖数据。
 - 格式：
 
 ```go

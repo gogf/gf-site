@@ -7,9 +7,9 @@ version: "2.10.x(Latest)"
 section: "Development Tools"
 category: "Development Tools"
 published: "2026-12-01"
-updated: "2026-12-02"
+updated: "2026-12-21"
 description: "Download the official GoFrame documentation from pages.goframe.org with gf doc and serve it locally for offline reading. Supports Chinese, English and bilingual docs, the latest and archived versions, a per-language lite archive and a full archive. The command runs an interactive wizard for version and download source selection, probes GitHub and built-in mirrors for connectivity, reuses downloaded copies and can download a corrupted archive again."
-keywords: ["GoFrame", "gf command line", "documentation download", "gf doc", "offline docs", "local documentation server", "mirror acceleration", "CLI tool", "GoFrame documentation"]
+keywords: ["GoFrame", "GoFrame framework", "gf command line", "documentation download", "gf doc", "offline docs", "local documentation server", "interactive wizard", "mirror acceleration", "proxy download", "multilingual docs", "archived docs", "CLI tool", "GoFrame documentation", "lite edition"]
 ---
 
 # Docs Download
@@ -19,7 +19,7 @@ keywords: ["GoFrame", "gf command line", "documentation download", "gf doc", "of
 The command ships with an interactive wizard: choose a language, a documentation version, an edition (`lite`/`full`) and a reachable download source, then it downloads the archive and serves it on `127.0.0.1`. Downloaded copies are reused, so repeated runs are fast; download and extraction failures are reported clearly, and a corrupted archive can be downloaded again.
 
 :::info
-This command is not part of a released `gf` binary yet; build the tool from the latest source. See [Tool Installation](https://goframe.org/en/docs/cli/install) for details.
+Starting from `v2.10.7`, the rewritten `gf doc` command with its interactive download wizard, multilingual/multi-version offline docs, and local cache reuse is officially included in released `gf` binaries. See [Tool Installation](https://goframe.org/en/docs/cli/install) for installation or upgrade instructions.
 :::
 
 ## Usage

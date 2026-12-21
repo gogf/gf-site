@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "Components"
 category: "Components / OS & System / 时间管理-gtime"
 published: "2024-11-24"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "Comprehensive reference for core public methods of GoFrame's os/gtime component. Covers New and NewFrom* constructors, Format/FormatNew/FormatTo and Layout/LayoutNew/LayoutTo formatting, timestamps and time zone conversions (ToZone/ToLocation/Local/UTC), time arithmetic (Add/AddStr/AddDate/Round/Truncate/Sub/Clone), StartOf*/EndOf* boundaries with nanosecond precision options, comparisons, WeeksOfYear calendar helpers, and JSON/SQL Scan and Value interfaces."
 keywords: ["GoFrame", "GoFrame framework", "gtime", "time management", "methods", "NewFromStr", "FormatNew", "LayoutNew", "EndOfDay", "StartOfDay", "AddStr", "Round", "Truncate", "Sub", "Clone", "MarshalJSON", "UnmarshalJSON", "WeeksOfYear", "Scan", "Value"]
 ---
@@ -920,7 +920,7 @@ func ExampleTime_MarshalJSON() {
 
 ## `UnmarshalJSON`
 
-- Description: Implements `json.Unmarshaler` for `json.Unmarshal`. Resets to zero time on empty input; otherwise parses the trimmed string via `StrToTime`.
+- Description: Implements `json.Unmarshaler` for `json.Unmarshal`. Resets to zero time on empty input; starting from `v2.10.7`, treats the `JSON` literal `null` as a no-op returning `nil` (consistent with `time.Time`); otherwise parses the trimmed string via `StrToTime`.
 - Signature:
 
 ```go

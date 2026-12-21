@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "组件列表"
 category: "组件列表 / 网络组件"
 published: "2026-12-18"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "GoFrame框架中net/gsvc服务注册与发现抽象组件的详细介绍与导航桥接页，梳理Registry、Registrar、Discovery、Watcher接口定义以及LocalService、Endpoint、Endpoints与Metadata核心数据结构，并引导至微服务服务注册发现与多注册中心配置详细章节。"
 keywords: ["GoFrame", "GoFrame框架", "gsvc", "服务注册", "服务发现", "微服务", "Registry", "Registrar", "Discovery", "Watcher", "Service", "LocalService", "Endpoint", "Endpoints", "Metadata", "SearchInput", "网络组件"]
 ---
@@ -43,7 +43,7 @@ keywords: ["GoFrame", "GoFrame框架", "gsvc", "服务注册", "服务发现", "
   - 前缀（`GetPrefix()`）：`/{Head}/{Deployment}/{Namespace}/{Name}/{Version}`
   - 完整键（`GetKey()`）：`/{Head}/{Deployment}/{Namespace}/{Name}/{Version}/{Endpoints}`
 - **默认值与环境变量回退**：未显式配置字段时，依次尝试从命令行参数/环境变量（`GF_GSVC_PREFIX`、`GF_GSVC_DEPLOYMENT`、`GF_GSVC_NAMESPACE`、`GF_GSVC_Name`、`GF_GSVC_VERSION`）读取，最终默认回退为 `Head="service"`、`Deployment="default"`、`Namespace="default"`、`Version="latest"`。
-- **构造方法**：`gsvc.NewServiceWithName(name)` 与 `gsvc.NewServiceWithKV(key, value)`。
+- **构造方法**：`gsvc.NewServiceWithName(name)` 与 `gsvc.NewServiceWithKV(key, value)`。自 `v2.10.7` 起，`NewServiceWithKV` 严格校验服务键按 `/` 切分后必须恰好为 `6` 段且第 `6` 段端点地址非空，遇到非法服务键或非法端点地址格式时会返回 `gcode.CodeInvalidParameter` 错误，而不再触发 `panic`；此外服务名称（`Name`）不应包含 `/`（`gsvc.DefaultSeparator`）。
 
 ### `Endpoint` 与 `Endpoints`
 

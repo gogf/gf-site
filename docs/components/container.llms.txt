@@ -8,16 +8,16 @@
 - 栏目主页：https://goframe.org/docs/components/container
 - 栏目导读 (Markdown)：https://goframe.org/docs/components/container.md
 - 文档版本：2.10.x(Latest)
-- 收录文档：36 篇（总计约 81,570 tokens，最近更新：2026-12-18）
+- 收录文档：36 篇（总计约 81,835 tokens，最近更新：2026-12-21）
 - 上级栏目索引：[组件列表](https://goframe.org/docs/components.llms.txt)
 - 全站总索引：https://goframe.org/llms.txt
 - 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
 
 ## 子栏目索引 (Sub-Column Indexes)
 
-- [字典类型-gmap](https://goframe.org/docs/components/container-gmap.llms.txt)（3 篇，约 13,578 tokens）：介绍GoFrame框架中gmap字典类型容器的设计与选型指南，涵盖传统HashMap（AnyAnyMap）、ListMap、TreeMap以及v2.10+泛型映射KVMap[K comparable, V any]、ListKVMap与TreeKVMap，同时说明并发安全开关、…
-- [数组类型-garray](https://goframe.org/docs/components/container-garray.llms.txt)（2 篇，约 11,292 tokens）：全面介绍GoFrame框架garray数组类型模块的功能与选型指南。garray提供并发安全开关控制的普通数组与排序数组，支持数据项唯一性矫正与丰富的切片操作方法。除传统的Array、IntArray、StrArray及Sorted*Array外，v2.10+新增满足compa…
-- [集合类型-gset](https://goframe.org/docs/components/container-gset.llms.txt)（3 篇，约 7,161 tokens）：介绍GoFrame框架中的集合类型gset，提供不可重复元素集合及可选并发安全开关。涵盖传统内置集合Set、IntSet、StrSet以及v2.10+泛型集合TSet[T comparable]，同时说明NewTSetFrom、NewTSetWithChecker、NewTSe…
+- [字典类型-gmap](https://goframe.org/docs/components/container-gmap.llms.txt)（3 篇，约 13,631 tokens）：介绍GoFrame框架中gmap字典类型容器的设计与选型指南，涵盖传统HashMap（AnyAnyMap）、ListMap、TreeMap以及v2.10+泛型映射KVMap[K comparable, V any]、ListKVMap与TreeKVMap，同时说明并发安全开关、…
+- [数组类型-garray](https://goframe.org/docs/components/container-garray.llms.txt)（2 篇，约 11,463 tokens）：全面介绍GoFrame框架garray数组类型模块的功能与选型指南。garray提供并发安全开关控制的普通数组与排序数组，支持数据项唯一性矫正与丰富的切片操作方法。除传统的Array、IntArray、StrArray及Sorted*Array外，v2.10+新增满足compa…
+- [集合类型-gset](https://goframe.org/docs/components/container-gset.llms.txt)（3 篇，约 7,202 tokens）：介绍GoFrame框架中的集合类型gset，提供不可重复元素集合及可选并发安全开关。涵盖传统内置集合Set、IntSet、StrSet以及v2.10+泛型集合TSet[T comparable]，同时说明NewTSetFrom、NewTSetWithChecker、NewTSe…
 - [链表类型-glist](https://goframe.org/docs/components/container-glist.llms.txt)（3 篇，约 4,693 tokens）：介绍GoFrame框架container/glist并发安全双向链表组件，包含传统List/Element与v2.10+新增的原生泛型链表TList[T]及节点类型TElement[T]，明确说明泛型构造函数glist.NewT与glist.NewTFrom的命名规范并提供快速…
 - [泛型类型-gvar](https://goframe.org/docs/components/container-gvar.llms.txt)（3 篇，约 7,566 tokens）：GoFrame框架中的container/gvar组件提供运行时动态万能变量gvar.Var及切片包装类型gvar.Vars，底层封装any与gconv动态类型转换能力，支持并发安全开关，适用于不固定数据结构或频繁类型转换场景，并明确区分其与Go编译期泛型及v2.10+泛型容器…
 - [安全类型-gtype](https://goframe.org/docs/components/container-gtype.llms.txt)（3 篇，约 3,782 tokens）：GoFrame框架中的并发安全基本类型组件gtype，基于sync/atomic原子操作实现，提供Any、Interface、Bool、Byte、Bytes、Float32、Float64、Int、Int32、Int64、String、Uint、Uint32、Uint64共14…
@@ -49,7 +49,7 @@
   - 摘要：展示GoFrame框架中gmap字典类型在不同场景下的性能基准测试与分析，包含v2.10+基于泛型KVMap[K, V]重构后的并发安全与非并发安全实测对比（KVMap、IntIntMap、AnyAnyMap、ListKVMap、TreeKVMap与sync.Map），以及仓库内置历史基准测试参考数据，助力开发者合理选型与优化性能。
   - 核心章节：v2.10+ 泛型重构与性能表现 | 仓库内置基准测试（历史参考数据）
   - 关键词：GoFrame, GoFrame框架, 字典类型, 性能测试, 并发安全, 非并发安全, map性能, gmap
-- [字典类型-方法介绍](https://goframe.org/docs/components/container-gmap-funcs.md)（更新：2026-12-18，约 8,198 tokens）
+- [字典类型-方法介绍](https://goframe.org/docs/components/container-gmap-funcs.md)（更新：2026-12-21，约 8,251 tokens）
   - 摘要：全面介绍GoFrame框架container/gmap模块的常用方法，涵盖v2.10+泛型字典KVMap、ListKVMap、TreeKVMap构造函数与NilChecker/SetNilChecker自定义空值检查器、v2.10.3+带错误返回的GetOrSetFuncWithError与SetIfNotExistFuncWithError系列方法，以及…
   - 核心章节：泛型字典类型与构造函数（v2.10+） | NilChecker 与 SetNilChecker | GetOrSetFuncWithError | GetOrSetFuncLockWithError | SetIfNotExistFuncWithError | SetIfNotExistFuncLockWithError 等
   - 关键词：GoFrame, GoFrame框架, gmap, AnyAnyMap, KVMap, ListKVMap, TreeKVMap, NilChecker
@@ -60,7 +60,7 @@
   - 摘要：详细介绍GoFrame框架garray数组类型的基本使用，涵盖v2.10+推荐的泛型数组TArray[T comparable]与SortedTArray[T comparable]以及传统数组类型。全面演示泛型构造器NewTArrayFrom*、NewTArraySize、NewSortedTArrayFrom*、NewSortedTArraySize、…
   - 核心章节：泛型数组（推荐使用） | 传统数组类型
   - 关键词：GoFrame, 数组, Go语言, 并发安全, 排序数组, 数组遍历, 出栈, 随机获取
-- [数组类型-方法介绍](https://goframe.org/docs/components/container-garray-funcs.md)（更新：2026-12-18，约 8,291 tokens）
+- [数组类型-方法介绍](https://goframe.org/docs/components/container-garray-funcs.md)（更新：2026-12-21，约 8,462 tokens）
   - 摘要：全面介绍GoFrame框架garray数组类型的常用方法，涵盖普通数组（以StrArray为例）、v2.10+泛型数组构造器（TArray[T comparable]与SortedTArray[T comparable]）以及排序数组特有方法（Add、SetUnique、SetComparator、SetSorter）。详细列出Append、InsertB…
   - 核心章节：Append | At | Chunk | Clear | Clone | Contains 等
   - 关键词：GoFrame, GoFrame框架, garray, 数组操作, 方法介绍, StrArray, TArray, SortedTArray
@@ -78,7 +78,7 @@
 - [集合类型-性能测试](https://goframe.org/docs/components/container-gset-benchmark.md)（更新：2025-02-27，约 350 tokens）
   - 摘要：在GoFrame框架中集合类型的性能测试结果，包含各种数据类型如整数、任意数据类型和字符串的集合操作的基准测试。这些基准测试展示了不同集合操作的性能指标，帮助开发者优化代码性能并在使用GoFrame框架构建高效应用时提高效率。
   - 关键词：GoFrame, 性能测试, 集合类型, container, benchmark, 测试, GoFrame框架, gset
-- [集合类型-方法介绍](https://goframe.org/docs/components/container-gset-funcs.md)（更新：2026-12-18，约 4,331 tokens）
+- [集合类型-方法介绍](https://goframe.org/docs/components/container-gset-funcs.md)（更新：2026-12-21，约 4,372 tokens）
   - 摘要：全面介绍GoFrame框架container/gset模块的常用方法，涵盖v2.10+泛型集合TSet[T comparable]的全部构造函数、NilChecker与SetNilChecker自定义空值检查器、DeepCopy深拷贝，以及集合增删、条件写入AddIfNotExist*、交差并补集运算、包含判断、遍历修改与JSON/UnmarshalVal…
   - 核心章节：泛型集合类型与构造函数（v2.10+） | NilChecker 与 SetNilChecker | NewStrSet | NewStrSetFrom | Add | AddIfNotExist 等
   - 关键词：GoFrame, GoFrame框架, 集合类型, gset, TSet, Set, IntSet, StrSet

@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "WEB 服务开发"
 category: "WEB 服务开发 / HTTPClient"
 published: "2024-10-21"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "详细介绍在GoFrame框架中自定义HTTPClient（gclient）底层Transport的完整用法。解析默认Transport配置与长连接池复用必须将DisableKeepAlives设为false的关键要点，涵盖SetTransport、v2.10.3新增的Transport细粒度超时配置方法、SetTLSKeyCrt/SetTLSConfig/LoadKeyCrt双向TLS认证与证书校验，以及Unix Socket通信实战示例。"
 keywords: ["GoFrame", "GoFrame框架", "HTTPClient", "gclient", "Transport", "SetTransport", "DisableKeepAlives", "客户端连接池", "MaxIdleConnsPerHost", "MaxConnsPerHost", "SetTransportTimeout", "SetResponseHeaderTimeout", "SetTLSHandshakeTimeout", "SetExpectContinueTimeout", "SetTLSKeyCrt", "SetTLSConfig", "LoadKeyCrt", "Unix Socket"]
 ---
@@ -22,7 +22,7 @@ keywords: ["GoFrame", "GoFrame框架", "HTTPClient", "gclient", "Transport", "Se
 
 | **Transport 字段** | **默认值** | **说明** |
 | --- | --- | --- |
-| `TLSClientConfig` | `&tls.Config{InsecureSkipVerify: true}` | 默认跳过服务端 HTTPS 证书校验 |
+| `TLSClientConfig` | `&tls.Config{InsecureSkipVerify: true}` | 默认跳过服务端 `HTTPS` 证书校验（仅用于兼容自签名证书，生产环境建议通过 `SetTLSConfig` 显式开启校验） |
 | `DisableKeepAlives` | `true` | 默认关闭 `Keep-Alive` 长连接复用 |
 | `MaxIdleConnsPerHost` | `50` | 每个目标主机的最大空闲连接数（开启长连接后生效） |
 | `MaxConnsPerHost` | `100` | 每个目标主机的最大并发连接总数 |
@@ -139,7 +139,7 @@ if err := client.SetTLSConfig(&tls.Config{
 
 ### 2. 配置客户端证书实现双向 TLS（`mTLS`）
 
-使用 `SetTLSKeyCrt` 可快速加载客户端证书与私钥文件（内部调用 `gclient.LoadKeyCrt` 并通过 `gfile.Search` 查找文件路径，默认保持 `InsecureSkipVerify: true`）：
+使用 `SetTLSKeyCrt` 可快速加载客户端证书与私钥文件（内部调用 `gclient.LoadKeyCrt` 并通过 `gfile.Search` 查找文件路径）。自 `v2.10.7` 起，`SetTLSKeyCrt` 会**继承底层 `*http.Transport` 原有的 `TLSClientConfig.InsecureSkipVerify` 设置**，不再强制将其覆盖为 `true`——如果此前已通过 `SetTLSConfig` 或自定义 `Transport` 开启了服务端证书校验（`InsecureSkipVerify: false`），调用 `SetTLSKeyCrt` 后仍会保持严格校验：
 
 ```go
 client := g.Client()

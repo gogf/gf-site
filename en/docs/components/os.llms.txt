@@ -8,16 +8,16 @@
 - Section Page: https://goframe.org/en/docs/components/os
 - Section Overview (Markdown): https://goframe.org/en/docs/components/os.md
 - Docs Version: 2.10.x(Latest)
-- Documents: 41 docs (~66,683 tokens, last updated: 2026-12-18)
+- Documents: 41 docs (~66,820 tokens, last updated: 2026-12-21)
 - Parent Section Index: [Components Category](https://goframe.org/en/docs/components.llms.txt)
 - Site Index: https://goframe.org/en/llms.txt
 - Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
 
 ## Sub-Section Indexes
 
-- [Time](https://goframe.org/en/docs/components/os-gtime.llms.txt) (5 docs, ~10,115 tokens): The gtime module is a general time management module of the GoFrame framework, which extends the functionality of Golang's standard library…
+- [Time](https://goframe.org/en/docs/components/os-gtime.llms.txt) (5 docs, ~10,143 tokens): The gtime module is a general time management module of the GoFrame framework, which extends the functionality of Golang's standard library…
 - [Timer](https://goframe.org/en/docs/components/os-gtimer.llms.txt) (2 docs, ~1,676 tokens): Comprehensive overview of gtimer, the concurrency-safe high-performance timer in the GoFrame framework backed by a priority queue. Covers…
-- [Cron Job](https://goframe.org/en/docs/components/os-gcron.llms.txt) (4 docs, ~6,564 tokens): Overview and core API reference for the gcron cron job module in the GoFrame framework, supporting Linux crontab-style 6-field and 5-field…
+- [Cron Job](https://goframe.org/en/docs/components/os-gcron.llms.txt) (4 docs, ~6,673 tokens): Overview and core API reference for the gcron cron job module in the GoFrame framework, supporting Linux crontab-style 6-field and 5-field…
 - [File Watching](https://goframe.org/en/docs/components/os-gfsnotify.llms.txt) (3 docs, ~3,073 tokens): Use the gfsnotify module in the GoFrame framework to implement the watching of files and directories. gfsnotify can detect changes such as…
 - [Process](https://goframe.org/en/docs/components/os-gproc.llms.txt) (4 docs, ~3,571 tokens): Overview of the os/gproc process management component in GoFrame. Covers the Manager multi-process controller, Process wrapper and…
 
@@ -113,7 +113,7 @@
   - Summary: Complete guide to setting the process-wide global time zone and converting individual time objects in GoFrame using os/gtime. Covers SetTimeZone single-call semantics, avoiding…
   - Sections: Setting the Global Time Zone with SetTimeZone | Time Zone Precautions
   - Keywords: GoFrame, GoFrame framework, gtime, time zone settings, SetTimeZone, ToLocation, ToZone, Local
-- [Time - Methods](https://goframe.org/en/docs/components/os-gtime-funcs.md) (updated: 2026-12-18, ~5,027 tokens)
+- [Time - Methods](https://goframe.org/en/docs/components/os-gtime-funcs.md) (updated: 2026-12-21, ~5,055 tokens)
   - Summary: Comprehensive reference for core public methods of GoFrame's os/gtime component. Covers New and NewFrom* constructors, Format/FormatNew/FormatTo and Layout/LayoutNew/LayoutTo…
   - Sections: New | Now | NewFrom* Constructors | Format | FormatNew / FormatTo | Layout ...
   - Keywords: GoFrame, GoFrame framework, gtime, time management, methods, NewFromStr, FormatNew, LayoutNew
@@ -135,7 +135,7 @@
 
 ### Cron Job
 
-- [Cron Job - Expressions](https://goframe.org/en/docs/components/os-gcron-pattern.md) (updated: 2026-12-18, ~1,384 tokens)
+- [Cron Job - Expressions](https://goframe.org/en/docs/components/os-gcron-pattern.md) (updated: 2026-12-21, ~1,493 tokens)
   - Summary: Detailed guide to cron expression syntax and best practices in the GoFrame gcron module, covering 6-field second-level patterns, the # ignore-seconds mode for 5-field Linux…
   - Sections: Introduction | Special Characters | Predefined Formats | Intervals | Expression Examples | Notes 🔥
   - Keywords: GoFrame, GoFrame Framework, Scheduled Tasks, gcron, cron Expressions, Linux Crontab, Time Scheduling, Special Characters

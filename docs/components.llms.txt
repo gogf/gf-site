@@ -8,26 +8,26 @@
 - 栏目主页：https://goframe.org/docs/components
 - 栏目导读 (Markdown)：https://goframe.org/docs/components.md
 - 文档版本：2.10.x(Latest)
-- 收录文档：158 篇（总计约 283,193 tokens，最近更新：2026-12-18）
+- 收录文档：158 篇（总计约 284,315 tokens，最近更新：2026-12-21）
 - 上级栏目索引：[开发手册](https://goframe.org/docs.llms.txt)
 - 全站总索引：https://goframe.org/llms.txt
 - 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
 
 ## 子栏目索引 (Sub-Column Indexes)
 
-- [数据结构](https://goframe.org/docs/components/container.llms.txt)（36 篇，约 81,570 tokens）：全面概览GoFrame框架container数据结构模块下的全部10个子包（garray、glist、gmap、gpool、gqueue、gring、gset、gtree、gtype、gvar），提供适用场景、并发安全safe开关约定、v2.10+编译期泛型类型名与约束对照表、…
-- [系统相关](https://goframe.org/docs/components/os.llms.txt)（41 篇，约 64,422 tokens）：全面概览GoFrame框架os系统相关目录下的全部23个子包组件及其文档导航，涵盖文件与路径管理（gfile、gspath、gfpool、gfsnotify）、进程与并发控制（gproc、grpool、gctx、gmlock、gmutex）、时间与调度（gtime、gtimer…
-- [文本处理](https://goframe.org/docs/components/text.llms.txt)（4 篇，约 12,981 tokens）：使用GoFrame框架进行文本处理，帮助开发者高效地在GoFrame环境中构建和管理文本内容。利用GoFrame的强大功能，简化编程过程，提高开发效率，让开发者专注于核心业务逻辑实现。
-- [编码解码](https://goframe.org/docs/components/encoding.llms.txt)（20 篇，约 36,275 tokens）：全面概览 GoFrame 框架 encoding 编码解码模块下的全部 13 个子包，涵盖 JSON、XML、YAML、TOML、INI、Properties 等结构化数据格式解析与互转，以及 Binary 二进制字节序、BASE64、URL、HTML 转义、经典 Hash 算…
+- [数据结构](https://goframe.org/docs/components/container.llms.txt)（36 篇，约 81,835 tokens）：全面概览GoFrame框架container数据结构模块下的全部10个子包（garray、glist、gmap、gpool、gqueue、gring、gset、gtree、gtype、gvar），提供适用场景、并发安全safe开关约定、v2.10+编译期泛型类型名与约束对照表、…
+- [系统相关](https://goframe.org/docs/components/os.llms.txt)（41 篇，约 64,546 tokens）：全面概览GoFrame框架os系统相关目录下的全部23个子包组件及其文档导航，涵盖文件与路径管理（gfile、gspath、gfpool、gfsnotify）、进程与并发控制（gproc、grpool、gctx、gmlock、gmutex）、时间与调度（gtime、gtimer…
+- [文本处理](https://goframe.org/docs/components/text.llms.txt)（4 篇，约 13,274 tokens）：使用GoFrame框架进行文本处理，帮助开发者高效地在GoFrame环境中构建和管理文本内容。利用GoFrame的强大功能，简化编程过程，提高开发效率，让开发者专注于核心业务逻辑实现。
+- [编码解码](https://goframe.org/docs/components/encoding.llms.txt)（20 篇，约 36,334 tokens）：全面概览 GoFrame 框架 encoding 编码解码模块下的全部 13 个子包，涵盖 JSON、XML、YAML、TOML、INI、Properties 等结构化数据格式解析与互转，以及 Binary 二进制字节序、BASE64、URL、HTML 转义、经典 Hash 算…
 - [数据管理](https://goframe.org/docs/components/database.llms.txt)（2 篇，约 259 tokens）：在GoFrame框架中进行数据管理，通过数据库组件实现数据的存储、查询和分析，并确保数据的安全性和可靠性。
-- [网络组件](https://goframe.org/docs/components/network.llms.txt)（18 篇，约 23,459 tokens）：全面汇总GoFrame框架net网络组件目录下的全部10个子包及其核心应用场景，涵盖传输层TCP与UDP通信组件（gtcp、gudp）、IPv4与IPv6地址工具（gipv4、gipv6）、企业级HTTP服务端与客户端（ghttp、gclient）、OpenAPIv3接口文档生…
-- [加密解密](https://goframe.org/docs/components/crypto.llms.txt)（8 篇，约 14,824 tokens）：介绍GoFrame框架内置的crypto加密解密组件集合，涵盖AES与DES/3DES对称加密（gaes、gdes）、RSA非对称加密（grsa）、SHA-256与SHA-512安全哈希摘要（gsha256、gsha512）、SHA-1与MD5传统哈希（gsha1、gmd5）以…
+- [网络组件](https://goframe.org/docs/components/network.llms.txt)（18 篇，约 23,536 tokens）：全面汇总GoFrame框架net网络组件目录下的全部10个子包及其核心应用场景，涵盖传输层TCP与UDP通信组件（gtcp、gudp）、IPv4与IPv6地址工具（gipv4、gipv6）、企业级HTTP服务端与客户端（ghttp、gclient）、OpenAPIv3接口文档生…
+- [加密解密](https://goframe.org/docs/components/crypto.llms.txt)（8 篇，约 15,025 tokens）：介绍GoFrame框架内置的crypto加密解密组件集合，涵盖AES与DES/3DES对称加密（gaes、gdes）、RSA非对称加密（grsa）、SHA-256与SHA-512安全哈希摘要（gsha256、gsha512）、SHA-1与MD5传统哈希（gsha1、gmd5）以…
 - [实用工具](https://goframe.org/docs/components/util.llms.txt)（9 篇，约 11,419 tokens）：全面介绍GoFrame框架util实用工具目录下的全部9个子包组件及其核心应用场景，涵盖高性能随机数模块grand、全局唯一数生成模块guid、结构体元数据模块gmeta、通用类型转换模块gconv、声明式数据校验模块gvalid、已废弃的服务端分页管理模块gpage、常用开发…
 - [单元测试](https://goframe.org/docs/components/test.llms.txt)（1 篇，约 3,751 tokens）：使用GoFrame框架进行单元测试，涵盖测试框架的基本概念和实践方法。通过使用自动化测试工具和技术，开发者可以有效地提高代码质量和软件性能，并在软件开发过程中及时检测和纠正错误。本文档旨在帮助开发者充分利用GoFrame框架进行高效的单元测试。
 - [错误管理](https://goframe.org/docs/components/error.llms.txt)（2 篇，约 57 tokens）：在GoFrame框架中进行错误管理和处理。通过适当的方法捕获和处理错误，可以提高Web应用的稳定性和用户体验。详细讲解了错误日志记录和异常捕获的方法，帮助开发者更好地应对运行时错误。
 - [功能调试](https://goframe.org/docs/components/debug.llms.txt)（1 篇，约 1,211 tokens）：使用GoFrame框架进行功能调试。通过提供有效的调试工具和方法，帮助开发者快速识别和解决代码中的错误问题，提升开发效率和性能。
 - [I18N组件](https://goframe.org/docs/components/i18n.llms.txt)（1 篇，约 19 tokens）：I18N组件是GoFrame框架中的重要模块，提供国际化和本地化支持，帮助开发者实现多语言网站或应用程序。通过I18N组件，用户可以在不同语言环境中更流畅地体验软件功能，提升全球用户的使用体验。
-- [NoSQL Redis](https://goframe.org/docs/components/contrib-nosql-redis.llms.txt)（6 篇，约 13,841 tokens）：详细介绍GoFrame框架中NoSQL Redis客户端组件gredis的架构设计与核心特性。涵盖社区驱动安装与匿名导入、通过gredis.Config统一管理连接池与单实例/主从哨兵/集群三种拓扑模式、8大操作分组111个类型安全方法、通用Do命令通道、独占Conn连接以及C…
+- [NoSQL Redis](https://goframe.org/docs/components/contrib-nosql-redis.llms.txt)（6 篇，约 13,944 tokens）：详细介绍GoFrame框架中NoSQL Redis客户端组件gredis的架构设计与核心特性。涵盖社区驱动安装与匿名导入、通过gredis.Config统一管理连接池与单实例/主从哨兵/集群三种拓扑模式、8大操作分组111个类型安全方法、通用Do命令通道、独占Conn连接以及C…
 - [框架管理](https://goframe.org/docs/components/frame.llms.txt)（2 篇，约 6,072 tokens）：该页面介绍了GoFrame框架中的框架管理组件（frame），包含高频门面包g（对象管理）与核心组件单例容器gins（单例管理）。通过框架管理模块，开发者可以以极简方式获取内置单例对象、复用常用类型别名与快捷函数，并享受基于配置中心的组件自动装配能力，显著提升Go工程开发效率。
 
 ## 收录文档 (Documents)
@@ -92,7 +92,7 @@
   - 摘要：展示GoFrame框架中gmap字典类型在不同场景下的性能基准测试与分析，包含v2.10+基于泛型KVMap[K, V]重构后的并发安全与非并发安全实测对比（KVMap、IntIntMap、AnyAnyMap、ListKVMap、TreeKVMap与sync.Map），以及仓库内置历史基准测试参考数据，助力开发者合理选型与优化性能。
   - 核心章节：v2.10+ 泛型重构与性能表现 | 仓库内置基准测试（历史参考数据）
   - 关键词：GoFrame, GoFrame框架, 字典类型, 性能测试, 并发安全, 非并发安全, map性能, gmap
-- [字典类型-方法介绍](https://goframe.org/docs/components/container-gmap-funcs.md)（更新：2026-12-18，约 8,198 tokens）
+- [字典类型-方法介绍](https://goframe.org/docs/components/container-gmap-funcs.md)（更新：2026-12-21，约 8,251 tokens）
   - 摘要：全面介绍GoFrame框架container/gmap模块的常用方法，涵盖v2.10+泛型字典KVMap、ListKVMap、TreeKVMap构造函数与NilChecker/SetNilChecker自定义空值检查器、v2.10.3+带错误返回的GetOrSetFuncWithError与SetIfNotExistFuncWithError系列方法，以及…
   - 核心章节：泛型字典类型与构造函数（v2.10+） | NilChecker 与 SetNilChecker | GetOrSetFuncWithError | GetOrSetFuncLockWithError | SetIfNotExistFuncWithError | SetIfNotExistFuncLockWithError 等
   - 关键词：GoFrame, GoFrame框架, gmap, AnyAnyMap, KVMap, ListKVMap, TreeKVMap, NilChecker
@@ -152,7 +152,7 @@
   - 摘要：详细介绍GoFrame框架garray数组类型的基本使用，涵盖v2.10+推荐的泛型数组TArray[T comparable]与SortedTArray[T comparable]以及传统数组类型。全面演示泛型构造器NewTArrayFrom*、NewTArraySize、NewSortedTArrayFrom*、NewSortedTArraySize、…
   - 核心章节：泛型数组（推荐使用） | 传统数组类型
   - 关键词：GoFrame, 数组, Go语言, 并发安全, 排序数组, 数组遍历, 出栈, 随机获取
-- [数组类型-方法介绍](https://goframe.org/docs/components/container-garray-funcs.md)（更新：2026-12-18，约 8,291 tokens）
+- [数组类型-方法介绍](https://goframe.org/docs/components/container-garray-funcs.md)（更新：2026-12-21，约 8,462 tokens）
   - 摘要：全面介绍GoFrame框架garray数组类型的常用方法，涵盖普通数组（以StrArray为例）、v2.10+泛型数组构造器（TArray[T comparable]与SortedTArray[T comparable]）以及排序数组特有方法（Add、SetUnique、SetComparator、SetSorter）。详细列出Append、InsertB…
   - 核心章节：Append | At | Chunk | Clear | Clone | Contains 等
   - 关键词：GoFrame, GoFrame框架, garray, 数组操作, 方法介绍, StrArray, TArray, SortedTArray
@@ -181,7 +181,7 @@
 - [正则表达式-基本使用](https://goframe.org/docs/components/text-gregex-example.md)（更新：2024-11-11，约 80 tokens）
   - 摘要：展示了如何在GoFrame框架中使用正则表达式进行基本的文本匹配操作。通过一个简单的示例代码，您可以了解如何提取和处理字符串中的信息，是开发者进行文本处理的重要参考。
   - 关键词：GoFrame, GoFrame框架, 正则表达式, 基本使用, 编程示例, Golang, 文本处理, 软件开发
-- [正则表达式-方法介绍](https://goframe.org/docs/components/text-gregex-funcs.md)（更新：2026-12-18，约 1,805 tokens）
+- [正则表达式-方法介绍](https://goframe.org/docs/components/text-gregex-funcs.md)（更新：2026-12-21，约 1,863 tokens）
   - 摘要：详细介绍GoFrame框架中text/gregex正则表达式组件的全部公开方法，涵盖IsMatch/IsMatchString匹配判断、Match/MatchAll子模式提取、Quote特殊符号转义、Replace/ReplaceFunc/ReplaceFuncMatch回调替换、Split正则切割以及Validate表达式校验，并提供完整函数签名与运行示…
   - 核心章节：IsMatch/IsMatchString | Match/MatchString | MatchAll/MatchAllString | Quote | Replace/ReplaceString | ReplaceFunc/ReplaceStringFunc 等
   - 关键词：GoFrame, GoFrame框架, gregex, 正则表达式, IsMatch, IsMatchString, Match, MatchString
@@ -272,7 +272,7 @@
 - [集合类型-性能测试](https://goframe.org/docs/components/container-gset-benchmark.md)（更新：2025-02-27，约 350 tokens）
   - 摘要：在GoFrame框架中集合类型的性能测试结果，包含各种数据类型如整数、任意数据类型和字符串的集合操作的基准测试。这些基准测试展示了不同集合操作的性能指标，帮助开发者优化代码性能并在使用GoFrame框架构建高效应用时提高效率。
   - 关键词：GoFrame, 性能测试, 集合类型, container, benchmark, 测试, GoFrame框架, gset
-- [集合类型-方法介绍](https://goframe.org/docs/components/container-gset-funcs.md)（更新：2026-12-18，约 4,331 tokens）
+- [集合类型-方法介绍](https://goframe.org/docs/components/container-gset-funcs.md)（更新：2026-12-21，约 4,372 tokens）
   - 摘要：全面介绍GoFrame框架container/gset模块的常用方法，涵盖v2.10+泛型集合TSet[T comparable]的全部构造函数、NilChecker与SetNilChecker自定义空值检查器、DeepCopy深拷贝，以及集合增删、条件写入AddIfNotExist*、交差并补集运算、包含判断、遍历修改与JSON/UnmarshalVal…
   - 核心章节：泛型集合类型与构造函数（v2.10+） | NilChecker 与 SetNilChecker | NewStrSet | NewStrSetFrom | Add | AddIfNotExist 等
   - 关键词：GoFrame, GoFrame框架, 集合类型, gset, TSet, Set, IntSet, StrSet
@@ -283,7 +283,7 @@
 
 ### 文本处理
 
-- [字符串处理-gstr](https://goframe.org/docs/components/text-gstr.md)（更新：2026-12-18，约 10,845 tokens）
+- [字符串处理-gstr](https://goframe.org/docs/components/text-gstr.md)（更新：2026-12-21，约 11,080 tokens）
   - 摘要：GoFrame框架text/gstr字符串处理组件完整方法参考，提供比Go标准库更丰富的字符串操作函数，涵盖常量NotFoundIndex、判断与长度、大小写与命名风格转换（CaseConvert/CaseTypeMatch）、切分组合与解构（List2/List3）、位置查找、正则外查找替换（ReplaceFunc/ReplaceIFunc）、子串截取、…
   - 核心章节：常量定义 | 字符串判断 | 字符串长度 | 字符串创建 | 大小写转换 | 字符串比较 等
   - 关键词：GoFrame, GoFrame框架, gstr, 字符串处理, 文本处理组件, 字符串判断, 大小写转换, 字符串比较
@@ -306,7 +306,7 @@
   - 摘要：经典哈希函数在Go语言中的实现，并提供了用于uint32及uint64类型的哈希函数的使用方式。通过GoFrame框架，用户可以更高效地实现哈希功能，文档中包括了详细的接口文档和基准测试结果，帮助用户优化和理解编码性能。同时，通过简单的重复性测试，展示了不同哈希函数的特性和表现。
   - 核心章节：基本介绍 | 基准测试 | 重复测试
   - 关键词：GoFrame, GoFrame框架, 哈希函数, Go语言, ghash, 编码, 基准测试, 重复测试
-- [HTML编解码-ghtml](https://goframe.org/docs/components/encoding-ghtml.md)（更新：2026-12-18，约 1,508 tokens）
+- [HTML编解码-ghtml](https://goframe.org/docs/components/encoding-ghtml.md)（更新：2026-12-21，约 1,567 tokens）
   - 摘要：详细介绍 GoFrame 框架 encoding/ghtml 组件的 HTML 内容处理与转义功能，涵盖 StripTags 标签剥离、Entities 与 EntitiesDecode 实体编解码、SpecialChars 与 SpecialCharsDecode 特殊字符编解码，以及对 Map 或 Struct 字符串字段执行批量就地转义的…
   - 核心章节：基本介绍 | 接口列表 | 方法差异与使用注意 | 使用示例 | 相关组件
   - 关键词：GoFrame, GoFrame框架, ghtml, HTML编解码, HTML转义, StripTags, Entities, EntitiesDecode
@@ -415,7 +415,7 @@
   - 摘要：全面汇总GoFrame框架net网络组件目录下的全部10个子包及其核心应用场景，涵盖传输层TCP与UDP通信组件（gtcp、gudp）、IPv4与IPv6地址工具（gipv4、gipv6）、企业级HTTP服务端与客户端（ghttp、gclient）、OpenAPIv3接口文档生成引擎（goai）、服务注册发现与负载均衡抽象（gsvc、gsel）以及基于Op…
   - 核心章节：基本介绍 | 组件索引 | 相关文档
   - 关键词：GoFrame, GoFrame框架, 网络组件, net, gtcp, gudp, gipv4, gipv6
-- [服务注册发现-gsvc](https://goframe.org/docs/components/net-gsvc.md)（更新：2026-12-18，约 970 tokens）
+- [服务注册发现-gsvc](https://goframe.org/docs/components/net-gsvc.md)（更新：2026-12-21，约 1,047 tokens）
   - 摘要：GoFrame框架中net/gsvc服务注册与发现抽象组件的详细介绍与导航桥接页，梳理Registry、Registrar、Discovery、Watcher接口定义以及LocalService、Endpoint、Endpoints与Metadata核心数据结构，并引导至微服务服务注册发现与多注册中心配置详细章节。
   - 核心章节：基本介绍 | 核心接口与数据结构 | 相关文档
   - 关键词：GoFrame, GoFrame框架, gsvc, 服务注册, 服务发现, 微服务, Registry, Registrar
@@ -434,7 +434,7 @@
   - 摘要：介绍GoFrame框架内置的crypto加密解密组件集合，涵盖AES与DES/3DES对称加密（gaes、gdes）、RSA非对称加密（grsa）、SHA-256与SHA-512安全哈希摘要（gsha256、gsha512）、SHA-1与MD5传统哈希（gsha1、gmd5）以及CRC32循环冗余校验（gcrc32），帮助开发者按业务场景正确选型并安全落地。
   - 核心章节：基本介绍 | 组件一览 | 相关文档
   - 关键词：GoFrame, GoFrame框架, 加密解密, crypto, gaes, AES, gdes, DES
-- [AES算法-gaes](https://goframe.org/docs/components/crypto-gaes.md)（更新：2026-12-18，约 2,026 tokens）
+- [AES算法-gaes](https://goframe.org/docs/components/crypto-gaes.md)（更新：2026-12-21，约 2,105 tokens）
   - 摘要：在GoFrame框架中使用gaes组件进行AES对称加密解密。gaes基于Go标准库crypto/aes与crypto/cipher封装，支持AES-128/192/256密钥长度，提供CBC模式（PKCS#7补位）、CFB模式（ZeroPadding补位）及PKCS#5/PKCS#7/Zero补位辅助函数，并结合随机IV生成与Base64编解码最佳实践保…
   - 核心章节：基本介绍 | 使用方式 | 接口文档 | 常量与 API 方法一览 | 使用示例 | 注意事项
   - 关键词：GoFrame, GoFrame框架, AES算法, 对称加密, 加解密, gaes, EncryptCBC, DecryptCBC
@@ -442,7 +442,7 @@
   - 摘要：在GoFrame框架中使用gcrc32组件计算数据的CRC32循环冗余校验和。gcrc32基于Go标准库hash/crc32的IEEE多项式封装，导出Encrypt(v any) uint32方法，支持将任意Go数据类型自动转换后快速生成32位无符号整数校验值，适用于数据传输误码检测、缓存分片路由与非安全场景下的快速指纹计算。
   - 核心章节：基本介绍 | 使用方式 | 接口文档 | API 方法一览 | 使用示例 | 注意事项
   - 关键词：GoFrame, GoFrame框架, gcrc32, CRC32, CRC-32, IEEE, ChecksumIEEE, 循环冗余校验
-- [DES算法-gdes](https://goframe.org/docs/components/crypto-gdes.md)（更新：2026-12-18，约 1,775 tokens）
+- [DES算法-gdes](https://goframe.org/docs/components/crypto-gdes.md)（更新：2026-12-21，约 1,877 tokens）
   - 摘要：在GoFrame框架中使用gdes组件进行DES与3DES（TripleDES）对称加密解密。gdes基于Go标准库crypto/des封装，完整支持ECB与CBC模式下的DES及3DES加解密、PKCS5PADDING与NOPADDING补位方式以及16字节自动扩展为24字节的3DES密钥处理，适用于历史系统协议对接与兼容场景。
   - 核心章节：基本介绍 | 使用方式 | 接口文档 | 常量与 API 方法一览 | 使用示例 | 注意事项
   - 关键词：GoFrame, GoFrame框架, DES算法, 3DES, TripleDES, gdes, 对称加密, EncryptECB
@@ -450,7 +450,7 @@
   - 摘要：在GoFrame框架中使用gmd5组件计算数据的MD5摘要。gmd5基于Go标准库crypto/md5封装，提供Encrypt、MustEncrypt、EncryptBytes、MustEncryptBytes、EncryptString、MustEncryptString、EncryptFile与MustEncryptFile共8个公开函数，输出32位小…
   - 核心章节：基本介绍 | 使用方式 | 接口文档 | API 方法一览 | 使用示例 | 注意事项 等
   - 关键词：GoFrame, GoFrame框架, gmd5, MD5, MD5算法, 哈希算法, 数据摘要, Encrypt
-- [RSA算法-grsa](https://goframe.org/docs/components/crypto-grsa.md)（更新：2026-12-18，约 3,780 tokens）
+- [RSA算法-grsa](https://goframe.org/docs/components/crypto-grsa.md)（更新：2026-12-21，约 3,800 tokens）
   - 摘要：在GoFrame框架中使用grsa组件进行RSA非对称加密解密与密钥管理。grsa自v2.9.7起提供，支持PKCS#1与PKCS#8格式PEM密钥对生成、公钥提取与私钥格式自动识别，同时提供推荐的OAEP填充（含自定义哈希与Base64封装）及用于历史兼容的PKCS#1 v1.5加解密方法，适用于安全密钥交换与敏感短数据加密场景。
   - 核心章节：基本介绍 | 使用方式 | 接口文档 | 常量与 API 方法一览 | 使用示例 | 注意事项
   - 关键词：GoFrame, GoFrame框架, RSA算法, 加密解密, grsa, 公钥加密, 私钥解密, 非对称加密
@@ -557,7 +557,7 @@
   - 摘要：详细说明在 GoFrame 框架中使用 os/gtime 组件设置进程全局时区与执行单个时间对象时区转换的完整方案，深入解释全局时区只允许设置一次的限制条件、标准库时间包提前初始化问题的产生原因与通过独立引导包在程序入口最先导入的规避做法，并结合示例展示如何灵活运用时区位置转换、按时区名称转换以及本地时区还原方法应对多时区业务场景。
   - 核心章节：SetTimeZone 设置全局时区 | 时区设置注意事项
   - 关键词：GoFrame, GoFrame框架, gtime, 时区设置, SetTimeZone, ToLocation, ToZone, Local
-- [时间管理-方法介绍](https://goframe.org/docs/components/os-gtime-funcs.md)（更新：2026-12-18，约 4,839 tokens）
+- [时间管理-方法介绍](https://goframe.org/docs/components/os-gtime-funcs.md)（更新：2026-12-21，约 4,871 tokens）
   - 摘要：全面介绍 GoFrame 框架中 os/gtime 时间管理组件的核心公开方法与实用示例，系统涵盖时间对象构造系列、自定义与标准库时间格式化及原地转换、多精度时间戳获取与跨时区转换、时间加减与四舍五入截断运算、时间差值与深拷贝克隆、周期起止时间与纳秒精度控制、时间大小比较、闰年与 ISO 周数等日历统计，以及结构体 JSON 序列化和数据库读写接口实现。
   - 核心章节：New | Now | NewFrom* 构造系列 | Format | FormatNew / FormatTo | Layout 等
   - 关键词：GoFrame, GoFrame框架, gtime, 时间管理, 方法介绍, NewFromStr, FormatNew, LayoutNew
@@ -590,7 +590,7 @@
 
 ### 系统相关 / 定时任务-gcron
 
-- [定时任务-表达式](https://goframe.org/docs/components/os-gcron-pattern.md)（更新：2026-12-18，约 1,331 tokens）
+- [定时任务-表达式](https://goframe.org/docs/components/os-gcron-pattern.md)（更新：2026-12-21，约 1,423 tokens）
   - 摘要：详细介绍GoFrame框架gcron模块中cron表达式的语法规则与使用技巧，涵盖6段秒级格式、忽略秒符号#转换为5段crontab格式、各字段允许值与月份星期英文缩写及全称、特殊字符与步长校验规则、预定义表达式以及基于gtime.ParseDuration的@every间隔语法。
   - 核心章节：基本介绍 | 特殊字符 | 预定义格式 | 间隔 | 表达式示例 | 注意事项🔥
   - 关键词：GoFrame, GoFrame框架, 定时任务, gcron, cron表达式, Linux Crontab, 时间调度, 特殊字符
@@ -677,7 +677,7 @@
   - 摘要：介绍在GoFrame框架中使用gredis组件的Do与MustDo通用命令通道执行任意Redis命令，详细说明引入社区适配器驱动的必要性，以及传入struct、map、slice、array时的自动JSON序列化机制、[]byte原样字节写入例外规则和借助gvar.Var进行类型安全反序列化的完整示例。
   - 核心章节：Do 方法 | 自动序列化/反序列化
   - 关键词：GoFrame, GoFrame框架, gredis, Redis命令交互, Do方法, MustDo, 自动序列化, 自动反序列化
-- [Redis-高级特性](https://goframe.org/docs/components/contrib-nosql-redis-conn.md)（更新：2026-12-18，约 1,992 tokens）
+- [Redis-高级特性](https://goframe.org/docs/components/contrib-nosql-redis-conn.md)（更新：2026-12-21，约 2,095 tokens）
   - 摘要：详细介绍GoFrame框架gredis组件的高级特性，包括Conn与MustConn获取独占底层物理连接（v2.10.3+在单实例与哨兵模式下支持MULTI/EXEC、SELECT、WATCH等连接有状态命令及集群模式回退说明）、完整Conn/ConnCommand接口定义、发布/订阅示例，以及通过Client()获取原生go-redis…
   - 核心章节：Conn 对象 | 原始客户端 v2.9.4+
   - 关键词：GoFrame, GoFrame框架, gredis, Redis, Conn对象, MustConn, 独占连接, 事务

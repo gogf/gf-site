@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "Components"
 category: "Components / Text Processing / 正则表达式-gregex"
 published: "2024-11-24"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "Complete reference for all public methods of the GoFrame text/gregex regular expression component, covering IsMatch/IsMatchString checks, Match/MatchAll subpattern extraction, Quote metacharacter escaping, Replace/ReplaceFunc/ReplaceFuncMatch callback replacements, Split regex splitting, and Validate pattern validation with signatures and runnable examples."
 keywords: ["GoFrame", "GoFrame framework", "gregex", "regular expressions", "IsMatch", "IsMatchString", "Match", "MatchString", "MatchAll", "MatchAllString", "Quote", "Replace", "ReplaceString", "ReplaceFunc", "ReplaceStringFunc", "ReplaceFuncMatch", "ReplaceStringFuncMatch", "Split", "Validate"]
 ---
@@ -237,7 +237,7 @@ func ExampleReplaceFunc() {
 
 > `ReplaceFuncMatch` returns a copy of `src`, where all matches of `regexp` are replaced by the function's return value applied to the matched byte slices. The returned replacement replaces directly.
 
-- Description: Used to replace all matching strings and return a copy of the source string. The power of this method lies in secondary evaluation or processing within a closure, where the `MatchString` function contains all sub-pattern query results, rather than simple replacement.
+- Description: Replaces all matches in `src` using a callback function and returns a copy of the source. The callback receives the full match slice `match` (`match[0]` is the full match, and `match[1:]` are all captured sub-pattern groups) for custom inspection or transformation. Starting from `v2.10.7`, sub-matches are extracted directly from the original `src` context via `FindAllSubmatchIndex`, so patterns containing anchors such as `^`, `$`, `\b`, or `\B` produce accurate sub-matches.
 - Format:
 
 ```go

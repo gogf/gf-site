@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "Web Server"
 category: "Web Server"
 published: "2024-11-24"
-updated: "2026-12-18"
+updated: "2026-12-21"
 description: "A complete guide to HTTP Cookie management using ghttp.Cookie in GoFrame. Covers accurate API signatures and examples for Get, Set, SetCookie, SetHttpCookie, Remove, and SessionId helpers, explains CookieOptions (SameSite, Secure, HttpOnly) and global ServerConfig Cookie settings, and demonstrates how to configure browser-session cookies."
 keywords: ["Cookie", "GoFrame", "GoFrame Framework", "ghttp", "SessionId", "gfsessionid", "CookieOptions", "SameSite", "Secure", "HttpOnly", "SetCookie", "SetHttpCookie", "HTTP Server", "ServerConfig", "Session Management", "Web Development"]
 ---
@@ -38,7 +38,7 @@ type Cookie
 // CookieOptions provides security config for cookies
 type CookieOptions struct {
     SameSite http.SameSite // Cookie SameSite property
-    Secure   bool          // Cookie Secure property
+    Secure   bool          // Cookie Secure property; enable it when the site is served over HTTPS
     HttpOnly bool          // Cookie HttpOnly property
 }
 ```
@@ -143,7 +143,7 @@ To apply consistent defaults across all cookies written with `r.Cookie.Set(...)`
 | `cookiePath` | `string` | `"/"` | Default `Cookie` valid path (also applies to the `SessionId` cookie) |
 | `cookieDomain` | `string` | `""` | Default `Cookie` valid domain; defaults to the current request domain when empty (also applies to the `SessionId` cookie) |
 | `cookieSameSite` | `string` | `""` | Global `SameSite` policy: `"lax"`, `"none"`, or `"strict"` (lowercase); empty uses default mode (also applies to the `SessionId` cookie) |
-| `cookieSecure` | `bool` | `false` | Whether cookies are only sent over `HTTPS` connections (also applies to the `SessionId` cookie) |
+| `cookieSecure` | `bool` | `false` | Whether cookies are only sent over `HTTPS` connections (also applies to the `SessionId` cookie; defaults to `false` for plain `HTTP` compatibility, and is recommended to enable in production `HTTPS` deployments) |
 | `cookieHttpOnly` | `bool` | `false` | Whether to prevent client-side `JavaScript` access to cookies (also applies to the `SessionId` cookie) |
 
 YAML configuration example:

@@ -8,7 +8,7 @@
 - 栏目主页：https://goframe.org/docs/core
 - 栏目导读 (Markdown)：https://goframe.org/docs/core.md
 - 文档版本：2.10.x(Latest)
-- 收录文档：184 篇（总计约 315,722 tokens，最近更新：2026-12-18）
+- 收录文档：184 篇（总计约 315,926 tokens，最近更新：2026-12-21）
 - 上级栏目索引：[开发手册](https://goframe.org/docs.llms.txt)
 - 全站总索引：https://goframe.org/llms.txt
 - 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
@@ -20,10 +20,10 @@
 - [日志组件](https://goframe.org/docs/core/glog.llms.txt)（16 篇，约 22,071 tokens）：介绍 GoFrame 框架的 glog 高性能日志管理模块，涵盖基本使用、通用日志接口 ILogger、默认日志对象管理与单例模式。支持文件输出、日志级别、颜色打印、链式操作、异步输出、堆栈打印、链路跟踪、自定义 Handler（含 JSON 与结构化输出）、Rotate 滚动…
 - [错误处理](https://goframe.org/docs/core/gerror.llms.txt)（14 篇，约 17,584 tokens）：GoFrame框架提供了强大的错误处理能力，通过gerror组件实现，所有组件在返回错误时带有堆栈信息，方便开发者快速定位问题。使用该框架能有效提升编程效率及程序稳定性。
 - [数据校验](https://goframe.org/docs/core/gvalid.llms.txt)（17 篇，约 28,790 tokens）：介绍 GoFrame 框架的 gvalid 数据校验组件，提供数十种内置校验规则、多数据多规则批量校验、自定义错误信息、国际化支持、结构体标签绑定等功能。
-- [类型转换](https://goframe.org/docs/core/gconv.llms.txt)（11 篇，约 25,634 tokens）：GoFrame框架中的gconv包，该包提供了高效的类型转换功能，支持从常用数据类型到指定类型的转换，并可将任意类型转换为struct对象。gconv广泛使用断言，有效提升程序性能，是开发者实现类型转换的理想选择。
+- [类型转换](https://goframe.org/docs/core/gconv.llms.txt)（11 篇，约 25,700 tokens）：GoFrame框架中的gconv包，该包提供了高效的类型转换功能，支持从常用数据类型到指定类型的转换，并可将任意类型转换为struct对象。gconv广泛使用断言，有效提升程序性能，是开发者实现类型转换的理想选择。
 - [缓存管理](https://goframe.org/docs/core/gcache.llms.txt)（4 篇，约 11,591 tokens）：GoFrame框架中的gcache模块提供统一的缓存管理功能，内置基于sync.OnceValue懒加载初始化的高速内存缓存适配实现，并支持灵活扩展自定义缓存适配器与Redis缓存。所有查询与更新方法统一返回*gvar.Var泛型对象以安全完成类型转换，同时支持Duration…
 - [模板引擎](https://goframe.org/docs/core/gview.llms.txt)（9 篇，约 10,168 tokens）：全面介绍 GoFrame 框架模板引擎 gview 的核心特性与通用视图管理方式。详细说明如何通过 gview.Instance、g.View 和 gview.New 获取与创建视图对象，使用 Parse、ParseDefault、ParseContent、ParseWithO…
-- [数据库ORM](https://goframe.org/docs/core/gdb.llms.txt)（75 篇，约 129,896 tokens）：详细介绍GoFrame框架中由gdb模块实现的数据库ORM组件，涵盖全部12个官方社区数据库驱动的安装与匿名引入方式、连接池与SQL预处理安全机制、分库分表/分区查询/事务传播/表字段元数据注册等核心特性，以及g.DB、gdb.New、gdb.NewByGroup与gdb.In…
+- [数据库ORM](https://goframe.org/docs/core/gdb.llms.txt)（75 篇，约 130,034 tokens）：详细介绍GoFrame框架中由gdb模块实现的数据库ORM组件，涵盖全部12个官方社区数据库驱动的安装与匿名引入方式、连接池与SQL预处理安全机制、分库分表/分区查询/事务传播/表字段元数据注册等核心特性，以及g.DB、gdb.New、gdb.NewByGroup与gdb.In…
 - [I18N国际化](https://goframe.org/docs/core/gi18n.llms.txt)（2 篇，约 5,090 tokens）：介绍 GoFrame 框架的 I18N 国际化组件 gi18n，支持多种配置文件格式与基于文件扩展名的自动解码识别、单文件与语言子目录双模式组织、本地文件自动热重载、gres 资源打包、基于 Context 的并发安全语言切换，以及与 gview 模板引擎和 gerror 国际…
 - [资源管理](https://goframe.org/docs/core/gres.llms.txt)（5 篇，约 7,572 tokens）：通过GoFrame框架进行资源管理，将任意文件或目录打包为Golang源码文件，实现高效的内存操作。资源文件支持自定义加解密和压缩，并可作为独立二进制资源文件，使得文件操作更快捷。
 
@@ -559,7 +559,7 @@
   - 摘要：GoFrame框架中的gconv包，该包提供了高效的类型转换功能，支持从常用数据类型到指定类型的转换，并可将任意类型转换为struct对象。gconv广泛使用断言，有效提升程序性能，是开发者实现类型转换的理想选择。
   - 核心章节：基本介绍 | 相关文档
   - 关键词：GoFrame, GoFrame框架, 类型转换, gconv, 高效转换, 结构体转换, 数据类型, 编程效率
-- [类型转换-基本类型](https://goframe.org/docs/core/gconv-basic.md)（更新：2026-12-18，约 1,959 tokens）
+- [类型转换-基本类型](https://goframe.org/docs/core/gconv-basic.md)（更新：2026-12-21，约 2,025 tokens）
   - 摘要：全面介绍 `GoFrame` 框架类型转换组件 `gconv` 的常用基本标量类型与基础切片类型转换功能。涵盖有符号整型、无符号整型、浮点型、布尔型、字符串、字节与字节切片（`Byte`/`Bytes`）、字符与字符切片（`Rune`/`Runes`）以及完整的基础切片转换函数族（`SliceAny`/`SliceBool`/`SliceInt*`/`Sl…
   - 核心章节：方法概览 | 基本示例 | 注意事项
   - 关键词：GoFrame, GoFrame框架, 类型转换, 基本类型, gconv, Int转换, Uint转换, Float转换
@@ -762,7 +762,7 @@
   - 摘要：详细介绍GoFrame框架ORM组件中context上下文变量的使用方式，包括DB.Ctx与Model.Ctx链式上下文绑定、原生DB.Query请求超时控制、链路跟踪信息透传、标准SQL调试日志输出格式，以及gdb.WithDB、DBFromCtx、WithTX、WithoutTX与TXFromCtx等上下文辅助函数的完整用法。
   - 核心章节：上下文绑定方法 | 请求超时控制 | 链路跟踪信息 | 模型上下文操作 | 上下文辅助函数 | 嵌套事务支持
   - 关键词：GoFrame, GoFrame框架, ORM上下文变量, gdb, context, DB.Ctx, Model.Ctx, WithDB
-- [ORM驱动支持与特性说明](https://goframe.org/docs/core/gdb-drivers.md)（更新：2026-12-18，约 5,195 tokens）
+- [ORM驱动支持与特性说明](https://goframe.org/docs/core/gdb-drivers.md)（更新：2026-12-21，约 5,333 tokens）
   - 摘要：一站式汇总GoFrame框架ORM模块官方支持的全部12个数据库驱动包，涵盖mysql、mariadb、tidb、oceanbase、pgsql、gaussdb、dm、mssql、oracle、sqlite、sqlitecgo与clickhouse的安装引入方式、配置link格式、类型映射、Upsert实现、行锁与方言特性差异。
   - 核心章节：驱动引入与总览 | MySQL 协议族驱动（mysql / mariadb / tidb / oceanbase） | PostgreSQL 与 GaussDB（pgsql / gaussdb） | 达梦数据库（dm） | SQL Server（mssql） | Oracle（oracle） 等
   - 关键词：GoFrame, GoFrame框架, ORM驱动, gdb, MySQL, MariaDB, TiDB, OceanBase

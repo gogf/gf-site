@@ -7,7 +7,7 @@
 - 栏目路径：开发手册 / WEB服务开发
 - 栏目主页：https://goframe.org/docs/web
 - 文档版本：2.10.x(Latest)
-- 收录文档：88 篇（总计约 151,325 tokens，最近更新：2026-12-18）
+- 收录文档：88 篇（总计约 151,953 tokens，最近更新：2026-12-21）
 - 上级栏目索引：[开发手册](https://goframe.org/docs.llms.txt)
 - 全站总索引：https://goframe.org/llms.txt
 - 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
@@ -16,19 +16,19 @@
 
 - [路由管理](https://goframe.org/docs/web/router.llms.txt)（15 篇，约 30,011 tokens）：GoFrame框架中的路由管理，旨在帮助用户更深入地理解路由管理的核心概念和应用示例，从而提升Web Server开发中的效率和项目的质量水准。
 - [接口文档](https://goframe.org/docs/web/api-document.llms.txt)（3 篇，约 10,567 tokens）：使用GoFrame框架生成自动化接口文档的功能。GoFrame框架支持通过OpenAPIv3协议的标准化方式生成接口文档，确保代码与文档同步更新。建议用户在使用此功能前，先了解框架的规范路由特性，以便于更好地管理路由和注册接口。
-- [请求输入](https://goframe.org/docs/web/request.llms.txt)（8 篇，约 17,338 tokens）：本文详细介绍在 GoFrame 框架中通过 ghttp.Request 对象处理各类 HTTP 请求输入参数的完整机制，涵盖 Get、GetQuery、GetForm、GetRequest、GetBody 与 GetJson 等常用获取方法，路由、查询字符串、表单、请求体和自定…
+- [请求输入](https://goframe.org/docs/web/request.llms.txt)（8 篇，约 17,704 tokens）：本文详细介绍在 GoFrame 框架中通过 ghttp.Request 对象处理各类 HTTP 请求输入参数的完整机制，涵盖 Get、GetQuery、GetForm、GetRequest、GetBody 与 GetJson 等常用获取方法，路由、查询字符串、表单、请求体和自定…
 - [数据返回](https://goframe.org/docs/web/response.llms.txt)（7 篇，约 7,488 tokens）：详细介绍GoFrame框架中HTTP服务器的数据返回处理机制与核心设计。围绕ghttp.Response响应对象、内存缓冲区输出控制、实时刷新方法Flush以及Write、WriteJson、WriteJsonP、WriteXml、WriteTpl和WriteStatus等常用…
 - [服务配置](https://goframe.org/docs/web/server-config.llms.txt)（3 篇，约 4,637 tokens）：GoFrame框架的WebServer配置管理非常方便，支持通过配置文件配置、多种配置文件格式、多种配置方式以及多种配置方法，实现灵活、高效的服务配置管理，为开发者提供简便的操作体验。
-- [Session](https://goframe.org/docs/web/session.llms.txt)（6 篇，约 7,311 tokens）：全面介绍GoFrame框架中基于gsession组件的Session管理功能，涵盖核心对象（Manager、Session、Storage）、四种内置存储实现对比、ghttp.Server常用Session配置项汇总、懒初始化与注销销毁机制、登录后通过RegenerateId防…
-- [HTTPClient](https://goframe.org/docs/web/http-client.llms.txt)（14 篇，约 21,075 tokens）：详细介绍GoFrame框架内置的高性能HTTP客户端gclient组件，涵盖g.Client、gclient.New、NewWithTimeout与NewWithHttpClient构造方法、默认30秒超时与Transport连接池配置、常用Set*配置与链式调用方法、结构化请…
+- [Session](https://goframe.org/docs/web/session.llms.txt)（6 篇，约 7,404 tokens）：全面介绍GoFrame框架中基于gsession组件的Session管理功能，涵盖核心对象（Manager、Session、Storage）、四种内置存储实现对比、ghttp.Server常用Session配置项汇总、懒初始化与注销销毁机制、登录后通过RegenerateId防…
+- [HTTPClient](https://goframe.org/docs/web/http-client.llms.txt)（14 篇，约 21,168 tokens）：详细介绍GoFrame框架内置的高性能HTTP客户端gclient组件，涵盖g.Client、gclient.New、NewWithTimeout与NewWithHttpClient构造方法、默认30秒超时与Transport连接池配置、常用Set*配置与链式调用方法、结构化请…
 - [分页管理](https://goframe.org/docs/web/paging.llms.txt)（5 篇，约 2,949 tokens）：详细介绍GoFrame框架中的分页管理功能，主要通过util/gpage模块与ghttp.Request.GetPage方法实现，支持动态分页、静态分页、Ajax分页、自定义URL模板以及灵活的分页样式定制，适用于传统服务端页面渲染与MVC开发场景。同时明确提示自v2.10.0…
-- [高级特性](https://goframe.org/docs/web/senior.llms.txt)（14 篇，约 29,207 tokens）：GoFrame框架中的高级特性，适用于有一定编程经验的开发者。通过学习这些特性，您将掌握更灵活的API设计技巧，提高代码的性能和可维护性，实现模块化和代码复用的最佳实践。
+- [高级特性](https://goframe.org/docs/web/senior.llms.txt)（14 篇，约 29,237 tokens）：GoFrame框架中的高级特性，适用于有一定编程经验的开发者。通过学习这些特性，您将掌握更灵活的API设计技巧，提高代码的性能和可维护性，实现模块化和代码复用的最佳实践。
 
 ## 收录文档 (Documents)
 
 ### 本栏目直属文档
 
-- [Cookie](https://goframe.org/docs/web/cookie.md)（更新：2026-12-18，约 1,630 tokens）
+- [Cookie](https://goframe.org/docs/web/cookie.md)（更新：2026-12-21，约 1,657 tokens）
   - 摘要：详细介绍在GoFrame框架中使用ghttp.Cookie进行HTTP Cookie读写与会话管理的完整方法，涵盖Get、Set、SetCookie、SetHttpCookie、Remove及SessionId相关API签名与使用示例，说明CookieOptions（SameSite、Secure、HttpOnly）安全属性及ServerConfig全局C…
   - 核心章节：基本介绍 | 基本使用示例 | Cookie 安全选项与全局配置 | Cookie 会话过期
   - 关键词：Cookie, GoFrame, GoFrame框架, ghttp, SessionId, gfsessionid, CookieOptions, SameSite
@@ -146,7 +146,7 @@
 
 ### 请求输入
 
-- [请求输入-参数处理](https://goframe.org/docs/web/request-parameters.md)（更新：2026-12-18，约 3,205 tokens）
+- [请求输入-参数处理](https://goframe.org/docs/web/request-parameters.md)（更新：2026-12-21，约 3,498 tokens）
   - 摘要：详细介绍 GoFrame 框架中 ghttp.Request 的复杂参数解析规则与常用参数处理特性，包括同名参数与 v2.10.4 结构体切片字段自动绑定、数组与多级 Map 参数、v2.10.5 过滤 GetQueryMap 保留 GET Body 参数值、v2.9.1 起支持默认值的 GetHeader、v2.10.4 导出的规范化…
   - 核心章节：复杂参数 | 同名参数 | 数组参数 | Map 参数 | GetQueryMap 过滤与 GET Body 参数保留 | Header 参数与常量
   - 关键词：GoFrame, GoFrame框架, 复杂参数, 请求输入, Query参数, Form参数, 同名参数, 切片绑定
@@ -178,7 +178,7 @@
   - 摘要：详细介绍 GoFrame 框架中 ghttp.Request 的 Context 上下文对象使用方法，包括 Context、GetCtx、SetCtx、GetCtxVar、SetCtxVar，以及用于异步协程防取消的 GetNeverDoneCtx 与内置中间件 ghttp.MiddlewareNeverDoneCtx，和用于在规范路由或业务层反取请求对象…
   - 核心章节：基本介绍 | 使用示例
   - 关键词：GoFrame, GoFrame框架, 请求上下文, Context对象, 上下文变量, GetCtx, SetCtx, GetCtxVar
-- [请求输入-文件上传](https://goframe.org/docs/web/request-file-uploading.md)（更新：2026-12-18，约 1,800 tokens）
+- [请求输入-文件上传](https://goframe.org/docs/web/request-file-uploading.md)（更新：2026-12-21，约 1,873 tokens）
   - 摘要：本文从服务端请求输入视角详细介绍在 GoFrame 框架中处理多部分表单文件上传的完整方式，涵盖 r.GetUploadFile 与 r.GetUploadFiles 方法、UploadFile 和 UploadFiles 对象的保存目录自动创建、同名覆盖与随机重命名能力、规范路由中使用 *ghttp.UploadFile 与…
   - 核心章节：常用类型与方法 | 规范路由接收文件（推荐） | Request 对象直接接收文件 | 服务端上传配置
   - 关键词：GoFrame, GoFrame框架, 文件上传, 请求输入, UploadFile, UploadFiles, GetUploadFile, GetUploadFiles
@@ -238,7 +238,7 @@
 
 ### Session
 
-- [Session-File](https://goframe.org/docs/web/session-file.md)（更新：2026-12-18，约 1,228 tokens）
+- [Session-File](https://goframe.org/docs/web/session-file.md)（更新：2026-12-21，约 1,321 tokens）
   - 摘要：详细介绍在GoFrame框架中使用StorageFile实现Session文件持久化存储的原理与配置方法。解析请求级懒加载、8字节毫秒时间戳TTL校验、脏写回与Unix原子快照落盘、每10秒异步批量刷新TTL及每小时自动清理过期文件的机制，说明默认目录、NewStorageFile及AES加密开关，并提供完整可运行示例。
   - 核心章节：文件存储（StorageFile） | 使用示例
   - 关键词：GoFrame, GoFrame框架, Session, 文件存储, ghttp.Server, StorageFile, NewStorageFile, DefaultStorageFilePath
@@ -289,7 +289,7 @@
   - 摘要：详细介绍在GoFrame框架HTTPClient（gclient）中使用SetContentType、ContentType、ContentJson与ContentXml配置请求Content-Type的方法，以及基于mime.ParseMediaType的自动参数编码规则：支持application/json与application/xml（含chars…
   - 核心章节：方法列表与编码规则 | 示例1，提交 JSON 请求 | 示例2，提交 XML 请求 | 示例3，自定义 ContentType
   - 关键词：GoFrame, GoFrame框架, HTTPClient, gclient, ContentType, SetContentType, ContentJson, ContentXml
-- [HTTPClient-自定义Transport](https://goframe.org/docs/web/http-client-transport.md)（更新：2026-12-18，约 1,670 tokens）
+- [HTTPClient-自定义Transport](https://goframe.org/docs/web/http-client-transport.md)（更新：2026-12-21，约 1,763 tokens）
   - 摘要：详细介绍在GoFrame框架中自定义HTTPClient（gclient）底层Transport的完整用法。解析默认Transport配置与长连接池复用必须将DisableKeepAlives设为false的关键要点，涵盖SetTransport、v2.10.3新增的Transport细粒度超时配置方法、SetTLSKeyCrt/SetTLSConfig/…
   - 核心章节：基本介绍与默认 Transport 配置 | 核心配套配置方法 | 设置客户端连接池与开启长连接复用 | 配置 Transport 阶段细粒度超时（v2.10.3） | 配置 TLS 证书校验与双向认证（mTLS） | 使用 Unix Socket
   - 关键词：GoFrame, GoFrame框架, HTTPClient, gclient, Transport, SetTransport, DisableKeepAlives, 客户端连接池
@@ -309,7 +309,7 @@
   - 摘要：解释如何有效使用GoFrame框架中的gclient.Client对象，以提高效率和降低资源使用。包含gclient.Client对象复用的建议以及如何处理非法字符问题，通过示例演示设置正确的ContentType。
   - 核心章节：是否需要保存复用创建的 gclient.Client 对象 | invalid semicolon separator in query
   - 关键词：HTTPClient, GoFrame, GoFrame框架, gclient.Client, 连接池, 高效, 资源使用, 短连接请求
-- [HTTPClient](https://goframe.org/docs/web/http-client.md)（更新：2026-12-18，约 4,352 tokens）
+- [HTTPClient](https://goframe.org/docs/web/http-client.md)（更新：2026-12-21，约 4,371 tokens）
   - 摘要：详细介绍GoFrame框架内置的高性能HTTP客户端gclient组件，涵盖g.Client、gclient.New、NewWithTimeout与NewWithHttpClient构造方法、默认30秒超时与Transport连接池配置、常用Set*配置与链式调用方法、结构化请求DoRequestObj、Response返回对象操作与资源关闭规范，以及v2…
   - 核心章节：基本介绍 | 常用配置方法 | 链式操作 | 结构化请求 | 返回对象 | 重要说明 等
   - 关键词：GoFrame, GoFrame框架, HTTP客户端, gclient, HTTP请求, 链式操作, HTTP方法, 自定义请求
@@ -400,8 +400,8 @@
   - 摘要：详细介绍在GoFrame框架HTTP服务器中配置Cookie SameSite跨站安全属性的三种完整方式，涵盖全局ServerConfig配置项（cookieSameSite、cookieSecure、cookieHttpOnly，自动作用于普通业务Cookie与框架默认Session Cookie）、单次写入使用r.Cookie.SetCookie配合g…
   - 核心章节：SameSite 介绍 | 设置方式 | 相关文档
   - 关键词：SameSite设置, GoFrame, GoFrame框架, ghttp, Cookie, CookieOptions, ServerConfig, cookieSameSite
-- [HTTPServer-监控指标](https://goframe.org/docs/web/senior-server-metrics.md)（更新：2026-12-18，约 1,154 tokens）
-  - 摘要：详细介绍GoFrame框架HTTP Server内置监控指标功能的全局启用条件、六项核心请求指标（包含UpDownCounter类型活跃请求数与Histogram默认毫秒分桶配置）、八项指标属性Label及其真实数据类型（例如整型error.code与未匹配动态路由时http.route回退规则），并完整说明不同指标绑定的属性子集差异与高基数防护设计，帮助…
+- [HTTPServer-监控指标](https://goframe.org/docs/web/senior-server-metrics.md)（更新：2026-12-21，约 1,184 tokens）
+  - 摘要：详细介绍GoFrame框架HTTP Server内置监控指标功能的全局启用条件、六项核心请求指标（包含UpDownCounter类型活跃请求数与Histogram默认毫秒分桶配置）、八项指标属性Label及其真实数据类型（例如整型error.code与未匹配动态路由时http.route回退规则），并完整说明不同指标绑定的属性子集差异（包括v2.10.7起…
   - 核心章节：指标列表 | 属性列表 | 各指标绑定的属性范围
   - 关键词：GoFrame, GoFrame框架, HTTP Server, ghttp, gmetric, 监控指标, UpDownCounter, Histogram
 - [BasicAuth基础认证](https://goframe.org/docs/web/senior-basic-auth.md)（更新：2026-12-18，约 1,711 tokens）

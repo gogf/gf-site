@@ -8,7 +8,7 @@
 - 栏目主页：https://goframe.org/docs/components/text-gregex
 - 栏目导读 (Markdown)：https://goframe.org/docs/components/text-gregex.md
 - 文档版本：2.10.x(Latest)
-- 收录文档：2 篇（总计约 1,885 tokens，最近更新：2026-12-18）
+- 收录文档：2 篇（总计约 1,943 tokens，最近更新：2026-12-21）
 - 上级栏目索引：[文本处理](https://goframe.org/docs/components/text.llms.txt)
 - 全站总索引：https://goframe.org/llms.txt
 - 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
@@ -18,7 +18,7 @@
 - [正则表达式-基本使用](https://goframe.org/docs/components/text-gregex-example.md)（更新：2024-11-11，约 80 tokens）
   - 摘要：展示了如何在GoFrame框架中使用正则表达式进行基本的文本匹配操作。通过一个简单的示例代码，您可以了解如何提取和处理字符串中的信息，是开发者进行文本处理的重要参考。
   - 关键词：GoFrame, GoFrame框架, 正则表达式, 基本使用, 编程示例, Golang, 文本处理, 软件开发
-- [正则表达式-方法介绍](https://goframe.org/docs/components/text-gregex-funcs.md)（更新：2026-12-18，约 1,805 tokens）
+- [正则表达式-方法介绍](https://goframe.org/docs/components/text-gregex-funcs.md)（更新：2026-12-21，约 1,863 tokens）
   - 摘要：详细介绍GoFrame框架中text/gregex正则表达式组件的全部公开方法，涵盖IsMatch/IsMatchString匹配判断、Match/MatchAll子模式提取、Quote特殊符号转义、Replace/ReplaceFunc/ReplaceFuncMatch回调替换、Split正则切割以及Validate表达式校验，并提供完整函数签名与运行示…
   - 核心章节：IsMatch/IsMatchString | Match/MatchString | MatchAll/MatchAllString | Quote | Replace/ReplaceString | ReplaceFunc/ReplaceStringFunc 等
   - 关键词：GoFrame, GoFrame框架, gregex, 正则表达式, IsMatch, IsMatchString, Match, MatchString
