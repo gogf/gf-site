@@ -1,0 +1,52 @@
+# GoFrame — 其他资料
+
+> 与GoFrame框架相关的各种其他资料，为开发人员提供了全面的使用指南和技术参考，帮助开发者深入理解并高效运用GoFrame框架进行编程开发。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：其他资料
+- 栏目主页：https://goframe.org/docs/other
+- 文档版本：2.8.x
+- 收录文档：7 篇（总计约 5,420 tokens，最近更新：2025-03-17）
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [准备开发环境](https://goframe.org/docs/install-go.llms.txt)（4 篇，约 3,467 tokens）：GoFrame框架的准备工作，包括如何安装GoFrame和配置开发环境。该指南为新手提供快速开始的步骤和GoFrame的基础知识，帮助您快速搭建GoFrame应用程序开发环境。
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [如何从v1愉快升级到v2](https://goframe.org/docs/other/happy-upgrading-from-v1-to-v2.md)（更新：2025-03-17，约 798 tokens）
+  - 摘要：GoFrame框架发布了v2版本，推荐从v1升级至v2以获取新功能和稳定性提升。注意调整import路径并处理可能的代码修改。gredis组件集群化支持带来配置变化，CLI工具亦有重要更新和精简，建议参考指南实现顺利过渡。
+  - 核心章节：写在前面 | v1与v2的兼容性 | 将依赖替换为v2 | 下载最新v2版本 | 工程目录的调整 | 编译运行修改 等
+  - 关键词：GoFrame, GoFrame框架, 升级指导, 兼容性, import路径, gredis, v1, v2
+- [格式化打印占位符](https://goframe.org/docs/other/printing-format.md)（更新：2025-03-17，约 625 tokens）
+  - 摘要：在使用GoFrame框架进行格式化打印时，如何通过printf系列函数的占位符根据数据类型输出不同格式，包括通用占位符、布尔型、整型、浮点数、字符串、指针等，帮助开发者更高效地进行Go编程和格式化输出。
+  - 核心章节：占位符列表 | 参考资料
+  - 关键词：GoFrame, GoFrame框架, 格式化打印, printf, 占位符, 数据类型, Go语法, 布尔型
+- [附录：系统信号列表](https://goframe.org/docs/other/system-signals.md)（更新：2025-03-17，约 530 tokens）
+  - 摘要：列举了Linux和Windows系统中的常见信号及其含义，包括如何处理这些信号。特别是对于开发者，理解各个信号的作用和反应机制是至关重要的，尤其是在使用GoFrame框架进行编程时。本文提供了一个方便的参考，可帮助快速定位并理解信号的用途。
+  - 核心章节：Linux | Window
+  - 关键词：系统信号, Linux信号, Windows信号, 信号处理, SIGHUP, SIGINT, SIGTERM, GoFrame
+
+### 准备开发环境
+
+- [环境安装](https://goframe.org/docs/install-go/index.md)（更新：2025-03-17，约 785 tokens）
+  - 摘要：手把手的Golang开发环境和IDE配置教程，适合Golang初学者。详细介绍了如何下载和安装Go开发包，并推荐使用JetBrains的Goland作为开发IDE，支持GoFrame框架开发。此外，还包括VSCode的安装和使用步骤，帮助用户快速构建第一个Go程序。
+  - 核心章节：Go开发环境安装 | IDE开发环境安装
+  - 关键词：GoFrame, Go开发, Golang安装, Go环境配置, Goland, VSCode, IDE设置, JetBrains
+- [Go Module](https://goframe.org/docs/install-go/go-module.md)（更新：2025-03-17，约 825 tokens）
+  - 摘要：Go Module这一包管理工具的使用方法，涵盖了如何通过Goland IDE和命令行进行依赖管理，并提供了设置go.mod文件及使用代理下载GoFrame框架的实用指导。通过开启Go Module特性和选择适当的Proxy地址，能够高效管理项目包依赖，从而提升开发效率。
+  - 核心章节：关于 go.mod | 使用 go.mod
+  - 关键词：Go Module, GoFrame, 包管理工具, 依赖管理, go.mod, Goland IDE, vgo, package
+- [开发环境配置](https://goframe.org/docs/install-go/config-env.md)（更新：2025-03-17，约 1,349 tokens）
+  - 摘要：在GoFrame框架下开发环境的配置，主要包括Go语言的环境变量设置以及Goland中工具的配置。详细讲解了如何设置GOROOT、GOPATH和PATH等环境变量，并提供了在*nix和Windows系统下的具体配置步骤。同时，还介绍了go fmt、golangci-lint、goimports和golint工具在Goland中的集成和配置方法，帮助开发者提…
+  - 核心章节：Go环境变量 | IDE工具配置 | IDE代码风格配置
+  - 关键词：GoFrame, GoFrame框架, 开发环境配置, Go环境变量, Golang, go build, Goland, IDE工具配置
+- [私有依赖管理](https://goframe.org/docs/install-go/private-go-module.md)（更新：2025-03-17，约 508 tokens）
+  - 摘要：在使用GoFrame框架进行项目开发时管理私有依赖的方法。它解释了如何解决私有库下载困难、版本不一致等常见问题，并提供了通过GOPRIVATE设置私有包有效域名的解决方案。这对于使用Go Modules进行依赖管理的开发者尤其重要。
+  - 核心章节：版本选择算法 | 私有依赖管理
+  - 关键词：私有依赖管理, Go Modules, 最小版本选择算法, GoFrame, 第三方包, GOPRIVATE, 模块依赖, 私有库

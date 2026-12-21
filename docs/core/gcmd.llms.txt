@@ -1,0 +1,45 @@
+# GoFrame — 命令管理
+
+> GoFrame框架中的命令行管理组件gcmd。gcmd提供了强大的命令行管理功能，包括灵活的参数管理、自定义解析、多层级命令管理、自动类型转换、参数校验、读取配置组件参数、链路跟踪和自动生成命令行帮助信息等特性。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：核心组件 / 命令管理
+- 栏目主页：https://goframe.org/docs/core/gcmd
+- 栏目导读 (Markdown)：https://goframe.org/docs/core/gcmd.md
+- 文档版本：2.8.x
+- 收录文档：7 篇（总计约 6,047 tokens，最近更新：2025-03-17）
+- 上级栏目索引：[核心组件](https://goframe.org/docs/core.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [命令管理-基本概念](https://goframe.org/docs/core/gcmd-intro.md)（更新：2025-03-17，约 503 tokens）
+  - 摘要：GoFrame框架中的命令行参数和选项的基本概念，讨论了参数与选项的定义、区别及其在命令行中的表现方式。详细解释了选项与参数的解析规则，包括使用等号连接选项与数据的情况。并提供了gcmd组件在GoFrame中的实现细节和使用示例，以帮助用户更好地管理命令行输入。
+  - 核心章节：基本概念 | 选项位置与 = 号 | 默认解析规则
+  - 关键词：GoFrame, GoFrame框架, 命令行参数, 选项管理, 参数和选项, 命令行解析, gcmd组件, 命令行优化
+- [命令管理-基础方法](https://goframe.org/docs/core/gcmd-funcs.md)（更新：2025-03-17，约 827 tokens）
+  - 摘要：GoFrame框架中的gcmd组件基本功能，包括如何获取命令行参数和选项及其常用方法。通过示例讲解如何使用Init方法自定义命令行数据，以及如何利用GetArg和GetOpt方法分别获取命令行参数和选项，详细展示了参数获取和选项获取的实现，帮助开发者快速掌握GoFrame中的命令管理功能。
+  - 核心章节：常用方法 | Init 自定义命令行 | GetArg* 参数获取 | GetOpt* 选项获取 | GetOptWithEnv 特性
+  - 关键词：GoFrame, GoFrame框架, 命令管理, gcmd组件, 基础方法, 命令行参数, 命令行选项, 参数获取
+- [命令管理-Parser解析](https://goframe.org/docs/core/gcmd-parser.md)（更新：2025-03-17，约 637 tokens）
+  - 摘要：GoFrame框架的命令行解析功能，重点讲解了gcmd组件的Parser解析方法。通过自定义选项名称和数值解析，能够高效管理和解析命令行选项。包括代码示例和详细的接口文档，帮助开发者理解和应用于实际项目中。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 命令行解析, gcmd, Parser解析, Go开发, 代码示例, 选项管理
+- [命令管理-命令行对象](https://goframe.org/docs/core/gcmd-command.md)（更新：2025-03-17，约 1,393 tokens）
+  - 摘要：使用GoFrame框架中的gcmd库管理命令行对象和命令，涵盖了Command对象的定义、回调方法的使用以及命令的层级管理。同时，提供了在GoFrame框架下启动HTTP和gRPC服务的命令行实现示例，展示了如何为命令增加子命令，并自动生成帮助信息。
+  - 核心章节：基本介绍 | 回调方法 | Func 回调 | 帮助信息生成 | 层级命令管理
+  - 关键词：GoFrame, 命令行管理, gcmd, Command对象, 回调方法, Parser解析, 启动命令, 层级命令
+- [命令管理-结构化参数](https://goframe.org/docs/core/gcmd-struct.md)（更新：2025-03-17，约 2,128 tokens）
+  - 摘要：通过GoFrame框架实现命令行管理的结构化参数处理。通过对象化管理父级及子级命令，定义规范化的输入参数对象，实现命令行的自动数据转换及校验功能。通过GoFrame的框架开发工具，用户可以轻松管理多个命令行项目，支持从配置中读取数据，提升项目的开发效率和稳定性。
+  - 核心章节：命令行管理痛点 | 对象化管理命令 | 结构化管理入参 | 完整使用案例 | 预定义的标签 | 高级特性
+  - 关键词：GoFrame, GoFrame框架, 命令行管理, 结构化参数, 自动数据转换, 参数校验, 命令行工具, 数据类型转换
+- [命令管理-终端交互](https://goframe.org/docs/core/gcmd-scan.md)（更新：2025-03-17，约 222 tokens）
+  - 摘要：GoFrame框架中的gcmd组件，用于在终端环境中实现与用户的交互。主要提供了Scan和Scanf两个核心方法，通过这些方法可以便捷地从终端读取用户输入，并在命令行界面中进行交互展示。这些实用功能适用于需要与用户数据输入交互的命令行程序开发。
+  - 核心章节：基本介绍 | Scan 使用 | Scanf 使用
+  - 关键词：GoFrame, GoFrame框架, 命令管理, 终端交互, gcmd组件, 用户输入, Scan方法, Scanf方法
+- [命令管理-链路跟踪](https://goframe.org/docs/core/gcmd-tracing.md)（更新：2025-03-17，约 337 tokens）
+  - 摘要：使用GoFrame框架的命令管理组件进行链路跟踪。通过OpenTelemetry规范，使用GoFrame可以实现跨进程的链路跟踪，特别适用于临时运行的进程。示例中展示了如何通过主进程调用子进程，并自动传递链路信息。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 命令管理, 链路跟踪, OpenTelemetry, 主进程, 子进程, gcmd

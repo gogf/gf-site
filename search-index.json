@@ -20,81 +20,1297 @@
     },
     "sourceRepo": "https://github.com/gogf/gf",
     "skillsRepo": "https://github.com/gogf/skills",
-    "topicBundles": [
+    "columnIndexes": [
       {
-        "id": "getting-started",
-        "title": "快速开始、项目脚手架与 AI 辅助开发",
-        "description": "涵盖框架简介、安装运行、Hello World、工程脚手架目录规范与 GoFrame Agent Skills 指南",
-        "url": "https://goframe.org/llms/getting-started.txt",
-        "docCount": 0,
-        "bytes": 301
+        "id": "/docs/obs/tracing",
+        "title": "服务链路跟踪",
+        "shortLabel": "服务链路跟踪",
+        "description": "GoFrame框架支持服务链路跟踪，通过实现标准化的分布式链路跟踪，帮助开发者监控和分析服务之间的交互过程。利用此功能可以有效提高系统的性能和可靠性，帮助定位问题源头，优化服务架构，保证系统在复杂环境中的高效运行。",
+        "url": "https://goframe.org/docs/obs/tracing.llms.txt",
+        "landingUrl": "https://goframe.org/docs/obs/tracing",
+        "parentId": "/docs/obs",
+        "childIds": [
+          "/docs/obs/tracing-http-example"
+        ],
+        "docCount": 8,
+        "estimatedTokens": 13268,
+        "bytes": 6969
       },
       {
-        "id": "orm",
-        "title": "数据库 ORM（gdb）",
-        "description": "涵盖 gdb 数据库连接配置、链式操作、事务管理、关联模型、分库分表、软删除、Hook 与性能优化",
-        "url": "https://goframe.org/llms/orm.txt",
-        "docCount": 0,
-        "bytes": 293
+        "id": "/docs/core/gdb-config",
+        "title": "ORM使用配置",
+        "shortLabel": "ORM使用配置",
+        "description": "在GoFrame框架中进行ORM配置，为开发者提供详细的数据库配置指南，帮助用户更好地使用GoFrame进行数据存储管理。",
+        "url": "https://goframe.org/docs/core/gdb-config.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gdb-config",
+        "parentId": "/docs/core/gdb",
+        "childIds": [],
+        "docCount": 3,
+        "estimatedTokens": 3298,
+        "bytes": 2823
       },
       {
-        "id": "core-components",
-        "title": "核心组件（对象管理、配置、日志、校验、错误、缓存与模板）",
-        "description": "涵盖 g 对象管理、gcfg 配置管理、glog 日志、gvalid 数据校验、gerror 错误处理、gconv 类型转换、gcache 缓存、gview 模板引擎、gcmd 命令行与 I18N",
-        "url": "https://goframe.org/llms/core-components.txt",
-        "docCount": 0,
-        "bytes": 410
+        "id": "/docs/install-go",
+        "title": "准备开发环境",
+        "shortLabel": "准备开发环境",
+        "description": "GoFrame框架的准备工作，包括如何安装GoFrame和配置开发环境。该指南为新手提供快速开始的步骤和GoFrame的基础知识，帮助您快速搭建GoFrame应用程序开发环境。",
+        "url": "https://goframe.org/docs/install-go.llms.txt",
+        "landingUrl": "https://goframe.org/docs/install-go",
+        "parentId": "/docs/other",
+        "childIds": [],
+        "docCount": 4,
+        "estimatedTokens": 3467,
+        "bytes": 3369
       },
       {
-        "id": "web-server",
-        "title": "WEB 服务开发（ghttp / HTTPClient / OpenAPIv3）",
-        "description": "涵盖规范路由、中间件、请求参数解析与校验、统一响应、OpenAPIv3/Swagger 自动文档、Session、分页与 HTTPClient",
-        "url": "https://goframe.org/llms/web-server.txt",
-        "docCount": 0,
-        "bytes": 337
+        "id": "/docs/components/encoding-gjson",
+        "title": "通用编解码-gjson",
+        "shortLabel": "通用编解码-gjson",
+        "description": "GoFrame框架中的gjson模块，它提供了强大的数据编码和解析功能，支持多种数据格式的相互转换，包括JSON、XML、INI、YAML、TOML等。gjson模块特别适合需要进行数据层级检索和动态创建或修改数据对象的场景，同时它还支持运行时的数据修改功能，是构建网站时的理想选择。",
+        "url": "https://goframe.org/docs/components/encoding-gjson.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/encoding-gjson",
+        "parentId": "/docs/components/encoding",
+        "childIds": [],
+        "docCount": 7,
+        "estimatedTokens": 11495,
+        "bytes": 5302
       },
       {
-        "id": "microservice-and-observability",
-        "title": "微服务开发与服务可观测性",
-        "description": "涵盖 gRPC 微服务（gf/contrib/rpc/grpcx）、服务注册发现、负载均衡与 OpenTelemetry 链路追踪/指标/日志可观测性",
-        "url": "https://goframe.org/llms/microservice-and-observability.txt",
-        "docCount": 0,
-        "bytes": 319
+        "id": "/docs/components/container",
+        "title": "数据结构",
+        "shortLabel": "数据结构",
+        "description": "在GoFrame框架中如何创建和管理数据结构。通过容器组件，用户可以高效地组织和优化项目的代码结构。同时，我们提供了详尽的开发指南，帮助开发者更好地理解和使用GoFrame框架的强大功能。",
+        "url": "https://goframe.org/docs/components/container.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/container",
+        "parentId": "/docs/components",
+        "childIds": [
+          "/docs/components/container-gmap",
+          "/docs/components/container-garray",
+          "/docs/components/container-gset",
+          "/docs/components/container-glist",
+          "/docs/components/container-gvar",
+          "/docs/components/container-gtype",
+          "/docs/components/container-gqueue",
+          "/docs/components/container-gtree",
+          "/docs/components/container-gpool"
+        ],
+        "docCount": 29,
+        "estimatedTokens": 39894,
+        "bytes": 22331
       },
       {
-        "id": "components",
-        "title": "实用组件库（数据结构、系统、编解码、网络、Redis 与加解密）",
-        "description": "涵盖并发安全容器（garray/gmap/gset/gtree）、文件与定时任务、JSON/YAML/XML 编解码、gredis、TCP/UDP 网络、加解密与单元测试工具",
-        "url": "https://goframe.org/llms/components.txt",
-        "docCount": 0,
-        "bytes": 389
+        "id": "/docs/components/container-gmap",
+        "title": "字典类型-gmap",
+        "shortLabel": "字典类型-gmap",
+        "description": "在GoFrame框架中使用gmap字典类型的基本方法和注意事项。gmap模块提供了多种并发安全的map数据结构选项，包括HashMap、TreeMap和ListMap。适用于在Go应用程序中任何涉及并发访问和哈希表操作的场景，并详细描述了每种类型的性能和特性。",
+        "url": "https://goframe.org/docs/components/container-gmap.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/container-gmap",
+        "parentId": "/docs/components/container",
+        "childIds": [],
+        "docCount": 3,
+        "estimatedTokens": 7209,
+        "bytes": 2890
       },
       {
-        "id": "design-cli-and-ops",
-        "title": "框架设计、CLI 开发工具、部署与 FAQ",
-        "description": "涵盖 GoFrame 工程架构设计思想、gf CLI 代码生成与构建工具（gen dao/service/ctrl/pb）、项目部署、开发环境准备与常见问题",
-        "url": "https://goframe.org/llms/design-cli-and-ops.txt",
-        "docCount": 0,
-        "bytes": 347
+        "id": "/docs/components/network-gtcp",
+        "title": "TCP组件",
+        "shortLabel": "TCP组件",
+        "description": "GoFrame框架中的gtcp模块，该模块实现了简便易用、轻量级的TCPServer服务端。通过使用gtcp，用户可以轻松创建和管理TCP服务，并支持高并发连接。文档中提供了简单的代码示例，以演示如何使用gtcp模块创建一个基本的echo服务器。",
+        "url": "https://goframe.org/docs/components/network-gtcp.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/network-gtcp",
+        "parentId": "/docs/components/network",
+        "childIds": [
+          "/docs/components/network-gtcp-conn"
+        ],
+        "docCount": 6,
+        "estimatedTokens": 7487,
+        "bytes": 5315
       },
       {
-        "id": "examples",
-        "title": "官方功能与工程示例 (Examples)",
-        "description": "涵盖 HTTP Server、gRPC、数据库 ORM、Redis、配置中心、服务注册发现、负载均衡、可观测性与工程最佳实践示例",
-        "url": "https://goframe.org/llms/examples.txt",
-        "docCount": 0,
-        "bytes": 324
+        "id": "/docs/components/network-gtcp-conn",
+        "title": "TCP组件-连接对象",
+        "shortLabel": "TCP组件-连接对象",
+        "description": "此页面介绍了GoFrame框架中的gtcp模块及其提供的TCP连接对象的使用方法。包括如何使用gtcp.Conn进行可靠的TCP通信，处理数据的发送和接收。文中还描述了超时处理机制以及通过简单示例演示如何使用这些功能，展示如何在GoFrame环境下灵活进行网络编程。",
+        "url": "https://goframe.org/docs/components/network-gtcp-conn.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/network-gtcp-conn",
+        "parentId": "/docs/components/network-gtcp",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 3109,
+        "bytes": 2357
       },
       {
-        "id": "tutorials-and-community",
-        "title": "实战教程、社区深度文章与版本发布记录",
-        "description": "涵盖星辰英语本与比邻微服务实战教程、社区架构实践投稿文章以及 GoFrame / Go 历史版本发布说明",
-        "url": "https://goframe.org/llms/tutorials-and-community.txt",
-        "docCount": 460,
-        "bytes": 2379531
+        "id": "/docs/components/os-gtimer",
+        "title": "定时器-gtimer",
+        "shortLabel": "定时器-gtimer",
+        "description": "gtimer是一个并发安全的高性能定时器，适用于大批量定时任务和延迟任务场景，支持超时控制和频率控制。gtimer提供多种任务管理方法，包括添加单例和运行一次的任务，并可自定义定时器参数。",
+        "url": "https://goframe.org/docs/components/os-gtimer.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/os-gtimer",
+        "parentId": "/docs/components/os",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 1018,
+        "bytes": 2300
+      },
+      {
+        "id": "/quick",
+        "title": "快速开始",
+        "shortLabel": "快速开始",
+        "description": "通过本快速开始指南，掌握使用GoFrame框架进行Web开发的基本步骤和技巧。本文提供了详细的项目搭建流程和重要的API参考，帮助开发者迅速上手GoFrame框架并提升编程效率。",
+        "url": "https://goframe.org/quick.llms.txt",
+        "landingUrl": "https://goframe.org/quick",
+        "parentId": null,
+        "childIds": [],
+        "docCount": 9,
+        "estimatedTokens": 6970,
+        "bytes": 6620
+      },
+      {
+        "id": "/docs/obs/metrics",
+        "title": "服务监控告警",
+        "shortLabel": "服务监控告警",
+        "description": "使用GoFrame框架进行服务监控告警，从v2.7版本开始，开发者可快速实现监控指标及其暴露，便于对系统进行全面的监控和及时预警。",
+        "url": "https://goframe.org/docs/obs/metrics.llms.txt",
+        "landingUrl": "https://goframe.org/docs/obs/metrics",
+        "parentId": "/docs/obs",
+        "childIds": [],
+        "docCount": 7,
+        "estimatedTokens": 9047,
+        "bytes": 5479
+      },
+      {
+        "id": "/docs/core/gdb-chaining",
+        "title": "ORM链式操作",
+        "shortLabel": "ORM链式操作",
+        "description": "GoFrame框架中gdb的链式操作方式，这是一种灵活且官方推荐的数据库操作方式。通过db.Model或tx.Model方法，可以基于数据表返回链式操作对象*Model，支持多种数据库操作，如Replace、Save、InsertGetId等，并详细说明了每种数据库的支持情况。",
+        "url": "https://goframe.org/docs/core/gdb-chaining.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gdb-chaining",
+        "parentId": "/docs/core/gdb",
+        "childIds": [
+          "/docs/core/gdb-chaining-query",
+          "/docs/core/gdb-chaining-relation",
+          "/docs/core/gdb-chaining-soft-time"
+        ],
+        "docCount": 31,
+        "estimatedTokens": 29631,
+        "bytes": 22879
+      },
+      {
+        "id": "/docs/components/container-garray",
+        "title": "数组类型-garray",
+        "shortLabel": "数组类型-garray",
+        "description": "GoFrame框架中的数组类型garray及其基本功能。通过garray模块，用户能够使用并发安全的数组容器，支持普通数组与排序数组，提供对数据项唯一性矫正、int/string/interface{}数据类型的支持及详细的接口文档等功能。",
+        "url": "https://goframe.org/docs/components/container-garray.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/container-garray",
+        "parentId": "/docs/components/container",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 8552,
+        "bytes": 2484
+      },
+      {
+        "id": "/docs/components/network-gudp",
+        "title": "UDP组件",
+        "shortLabel": "UDP组件",
+        "description": "GoFrame框架中的UDP组件，使用gudp.Server和gudp.Conn实现UDP协议的简单不可靠信息传送服务。通过示例代码展示如何创建和运行UDP服务器，并提供了相关接口文档链接供参考。",
+        "url": "https://goframe.org/docs/components/network-gudp.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/network-gudp",
+        "parentId": "/docs/components/network",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 582,
+        "bytes": 2029
+      },
+      {
+        "id": "/docs/components/text-gregex",
+        "title": "正则表达式-gregex",
+        "shortLabel": "正则表达式-gregex",
+        "description": "GoFrame框架中gregex库的基本功能和用法。gregex是对标准库regexp的封装，提供了简化的正则表达式使用方式，并通过解析缓存设计优化了执行效率，使得正则操作更加高效便捷。",
+        "url": "https://goframe.org/docs/components/text-gregex.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/text-gregex",
+        "parentId": "/docs/components/text",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 1853,
+        "bytes": 2222
+      },
+      {
+        "id": "/docs/components/os",
+        "title": "系统相关",
+        "shortLabel": "系统相关",
+        "description": "GoFrame框架中与操作系统相关的模块，包括如何在不同平台上管理和使用操作系统功能，提供系统级别的工具和组件，帮助开发者更有效地进行软件开发。",
+        "url": "https://goframe.org/docs/components/os.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/os",
+        "parentId": "/docs/components",
+        "childIds": [
+          "/docs/components/os-gtimer",
+          "/docs/components/os-gtime",
+          "/docs/components/os-gcron",
+          "/docs/components/os-gfsnotify",
+          "/docs/components/os-gproc"
+        ],
+        "docCount": 37,
+        "estimatedTokens": 33002,
+        "bytes": 25229
+      },
+      {
+        "id": "/docs/web/router",
+        "title": "路由管理",
+        "shortLabel": "路由管理",
+        "description": "GoFrame框架中的路由管理，旨在帮助用户更深入地理解路由管理的核心概念和应用示例，从而提升Web Server开发中的效率和项目的质量水准。",
+        "url": "https://goframe.org/docs/web/router.llms.txt",
+        "landingUrl": "https://goframe.org/docs/web/router",
+        "parentId": "/docs/web",
+        "childIds": [
+          "/docs/web/router-registering",
+          "/docs/web/router-middleware"
+        ],
+        "docCount": 12,
+        "estimatedTokens": 16608,
+        "bytes": 10141
+      },
+      {
+        "id": "/docs/web/router-registering",
+        "title": "路由管理-路由注册",
+        "shortLabel": "路由管理-路由注册",
+        "description": "在GoFrame框架中如何进行路由注册和管理。WebServer通过ghttp包提供多种路由注册模式，提供强大的接口功能。特别是从框架v2版本开始，加入了规范路由的特性，旨在增强项目的工程化能力和复杂业务场景的适配。建议开发者在复杂业务中使用规范路由。",
+        "url": "https://goframe.org/docs/web/router-registering.llms.txt",
+        "landingUrl": "https://goframe.org/docs/web/router-registering",
+        "parentId": "/docs/web/router",
+        "childIds": [
+          "/docs/web/router-registering-strict-router"
+        ],
+        "docCount": 7,
+        "estimatedTokens": 9309,
+        "bytes": 6567
+      },
+      {
+        "id": "/quick/scaffold",
+        "title": "项目脚手架",
+        "shortLabel": "项目脚手架",
+        "description": "利用GoFrame框架搭建项目脚手架，尤其适合希望通过Go语言与GoFrame框架高效结合，实现前端与后端技术的无缝集成的开发者，助力快速启动与灵活高效的项目开发。",
+        "url": "https://goframe.org/quick/scaffold.llms.txt",
+        "landingUrl": "https://goframe.org/quick/scaffold",
+        "parentId": null,
+        "childIds": [
+          "/quick/scaffold-api"
+        ],
+        "docCount": 11,
+        "estimatedTokens": 12938,
+        "bytes": 8405
+      },
+      {
+        "id": "/quick/scaffold-api",
+        "title": "接口开发",
+        "shortLabel": "接口开发",
+        "description": "学习使用GoFrame框架提供的工具开发CRUD接口，包括API开发的基本步骤和技巧，并提供完整示例源码以供参考，帮助初学者快速上手接口开发。",
+        "url": "https://goframe.org/quick/scaffold-api.llms.txt",
+        "landingUrl": "https://goframe.org/quick/scaffold-api",
+        "parentId": "/quick/scaffold",
+        "childIds": [],
+        "docCount": 7,
+        "estimatedTokens": 8781,
+        "bytes": 5729
+      },
+      {
+        "id": "/docs/core/gcmd",
+        "title": "命令管理",
+        "shortLabel": "命令管理",
+        "description": "GoFrame框架中的命令行管理组件gcmd。gcmd提供了强大的命令行管理功能，包括灵活的参数管理、自定义解析、多层级命令管理、自动类型转换、参数校验、读取配置组件参数、链路跟踪和自动生成命令行帮助信息等特性。",
+        "url": "https://goframe.org/docs/core/gcmd.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gcmd",
+        "parentId": "/docs/core",
+        "childIds": [],
+        "docCount": 7,
+        "estimatedTokens": 6047,
+        "bytes": 5676
+      },
+      {
+        "id": "/docs/design/project",
+        "title": "工程开发设计",
+        "shortLabel": "工程开发设计",
+        "description": "GoFrame框架是一个模块化设计的工具库，适用于开发业务项目特别是微服务项目。本文档提供了工程开发设计和实践，通过丰富的经验帮助开发者解决常见难题，同时强调理解设计背景和思路对推动团队开发的价值。",
+        "url": "https://goframe.org/docs/design/project.llms.txt",
+        "landingUrl": "https://goframe.org/docs/design/project",
+        "parentId": "/docs/design",
+        "childIds": [
+          "/docs/design/project-dao"
+        ],
+        "docCount": 7,
+        "estimatedTokens": 9888,
+        "bytes": 6474
+      },
+      {
+        "id": "/docs/design/project-dao",
+        "title": "DAO封装设计",
+        "shortLabel": "DAO封装设计",
+        "description": "在GoFrame框架中进行DAO封装设计，详细探讨了数据访问对象设计的各种模式和方法，帮助开发者实现高效的代码封装和数据库操作，提升软件架构的模块化和可维护性。",
+        "url": "https://goframe.org/docs/design/project-dao.llms.txt",
+        "landingUrl": "https://goframe.org/docs/design/project-dao",
+        "parentId": "/docs/design/project",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 2457,
+        "bytes": 2408
+      },
+      {
+        "id": "/docs/components/container-gset",
+        "title": "集合类型-gset",
+        "shortLabel": "集合类型-gset",
+        "description": "GoFrame框架中的集合类型gset，其特点是不重复元素集合，支持任意类型的元素。gset提供了并发安全的选项，是一种高效的集合操作工具，适合在Go语言中应用。提供了详细的使用方式及接口文档链接，便于开发者查阅。",
+        "url": "https://goframe.org/docs/components/container-gset.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/container-gset",
+        "parentId": "/docs/components/container",
+        "childIds": [],
+        "docCount": 3,
+        "estimatedTokens": 4943,
+        "bytes": 3026
+      },
+      {
+        "id": "/docs/components/text",
+        "title": "文本处理",
+        "shortLabel": "文本处理",
+        "description": "使用GoFrame框架进行文本处理，帮助开发者高效地在GoFrame环境中构建和管理文本内容。利用GoFrame的强大功能，简化编程过程，提高开发效率，让开发者专注于核心业务逻辑实现。",
+        "url": "https://goframe.org/docs/components/text.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/text",
+        "parentId": "/docs/components",
+        "childIds": [
+          "/docs/components/text-gregex"
+        ],
+        "docCount": 4,
+        "estimatedTokens": 11267,
+        "bytes": 3673
+      },
+      {
+        "id": "/docs/web/api-document",
+        "title": "接口文档",
+        "shortLabel": "接口文档",
+        "description": "使用GoFrame框架生成自动化接口文档的功能。GoFrame框架支持通过OpenAPIv3协议的标准化方式生成接口文档，确保代码与文档同步更新。建议用户在使用此功能前，先了解框架的规范路由特性，以便于更好地管理路由和注册接口。",
+        "url": "https://goframe.org/docs/web/api-document.llms.txt",
+        "landingUrl": "https://goframe.org/docs/web/api-document",
+        "parentId": "/docs/web",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 3822,
+        "bytes": 2388
+      },
+      {
+        "id": "/docs/web/router-middleware",
+        "title": "路由管理-中间件/拦截器",
+        "shortLabel": "路由管理-中间件/拦截器",
+        "description": "在GoFrame框架中进行路由管理，尤其是中间件和拦截器的使用方法。通过这些功能，开发者可以更好地控制HTTP请求的流程，增强Web应用的安全性和性能。",
+        "url": "https://goframe.org/docs/web/router-middleware.llms.txt",
+        "landingUrl": "https://goframe.org/docs/web/router-middleware",
+        "parentId": "/docs/web/router",
+        "childIds": [],
+        "docCount": 3,
+        "estimatedTokens": 4447,
+        "bytes": 2851
+      },
+      {
+        "id": "/docs/obs/tracing-http-example",
+        "title": "链路跟踪-HTTP示例",
+        "shortLabel": "链路跟踪-HTTP示例",
+        "description": "在使用GoFrame框架时进行链路跟踪。通过两个示例，演示服务间上下文数据传递以及HTTP、数据库、Redis和日志组件的完整链路跟踪，帮助开发者更好地掌握应用服务之间的请求处理过程，提高系统的监控和分析能力。",
+        "url": "https://goframe.org/docs/obs/tracing-http-example.llms.txt",
+        "landingUrl": "https://goframe.org/docs/obs/tracing-http-example",
+        "parentId": "/docs/obs/tracing",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 3857,
+        "bytes": 2495
+      },
+      {
+        "id": "/docs/core/gcfg",
+        "title": "配置管理",
+        "shortLabel": "配置管理",
+        "description": "GoFrame框架的配置管理组件gcfg，该组件支持并发安全操作，提供文件系统接口实现，支持多种配置文件格式如yaml、toml、json等，并允许在配置项缺失时读取环境变量或命令行参数，具有自动检测配置文件热更新、单例管理等特性。",
+        "url": "https://goframe.org/docs/core/gcfg.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gcfg",
+        "parentId": "/docs/core",
+        "childIds": [
+          "/docs/core/gcfg-interface"
+        ],
+        "docCount": 8,
+        "estimatedTokens": 8137,
+        "bytes": 6708
+      },
+      {
+        "id": "/docs/core/gcfg-interface",
+        "title": "配置管理-接口化设计",
+        "shortLabel": "配置管理-接口化设计",
+        "description": "GoFrame框架中gcfg组件的接口化设计及其高扩展性。通过接口化设计，用户可以自定义配置获取方式，包括使用etcd、zookeeper、consul、kubernetes configmap和apollo等，满足多样化的配置管理需求。详细的接口定义和实现设置指导为您提供配置功能的灵活性。",
+        "url": "https://goframe.org/docs/core/gcfg-interface.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gcfg-interface",
+        "parentId": "/docs/core/gcfg",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 697,
+        "bytes": 2389
+      },
+      {
+        "id": "/docs/core/gdb-chaining-query",
+        "title": "ORM链式操作-数据查询",
+        "shortLabel": "ORM链式操作-数据查询",
+        "description": "使用GoFrame框架进行数据库操作时的ORM链式数据查询方法。通过链式操作，开发者可以更加方便地构建查询语句，提高查询效率和代码可读性。这些功能为开发者提供了更丰富的查询能力。",
+        "url": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gdb-chaining-query",
+        "parentId": "/docs/core/gdb-chaining",
+        "childIds": [],
+        "docCount": 11,
+        "estimatedTokens": 8454,
+        "bytes": 8078
+      },
+      {
+        "id": "/docs/core/gdb-transaction",
+        "title": "ORM事务处理",
+        "shortLabel": "ORM事务处理",
+        "description": "使用GoFrame框架的ORM组件进行事务操作非常简便且安全，有两种方式：常规操作和闭包操作。常规操作通过Begin开启事务，返回一个事务接口gdb.TX，而闭包操作通过Transaction方法封装事务逻辑，并自动管理事务的关闭，支持嵌套事务，推荐使用闭包操作以确保事务安全。",
+        "url": "https://goframe.org/docs/core/gdb-transaction.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gdb-transaction",
+        "parentId": "/docs/core/gdb",
+        "childIds": [],
+        "docCount": 3,
+        "estimatedTokens": 3844,
+        "bytes": 3170
+      },
+      {
+        "id": "/docs/core/gvalid-parameter-type",
+        "title": "数据校验-参数类型",
+        "shortLabel": "数据校验-参数类型",
+        "description": "使用GoFrame框架进行数据校验的参数类型处理。本章节详细阐述了不同类型参数的数据验证方法，帮助开发者在后端开发中有效地处理和验证用户输入，提升应用程序的可靠性与安全性。",
+        "url": "https://goframe.org/docs/core/gvalid-parameter-type.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gvalid-parameter-type",
+        "parentId": "/docs/core/gvalid",
+        "childIds": [
+          "/docs/core/gvalid-parameter-type-map",
+          "/docs/core/gvalid-parameter-type-struct"
+        ],
+        "docCount": 5,
+        "estimatedTokens": 3063,
+        "bytes": 5313
+      },
+      {
+        "id": "/docs/cli",
+        "title": "开发工具",
+        "shortLabel": "开发工具",
+        "description": "GoFrame框架提供的gf命令行开发工具，涵盖了工具职责、注意事项、配置支持、工具调试和命令总览等方面的详细信息。gf工具旨在简化工程开发和提高效率，并支持通过命令行及配置文件方式进行参数配置，以增强工具的易用性。",
+        "url": "https://goframe.org/docs/cli.llms.txt",
+        "landingUrl": "https://goframe.org/docs/cli",
+        "parentId": null,
+        "childIds": [
+          "/docs/cli/gen"
+        ],
+        "docCount": 17,
+        "estimatedTokens": 16274,
+        "bytes": 11985
+      },
+      {
+        "id": "/docs/components/encoding",
+        "title": "编码解码",
+        "shortLabel": "编码解码",
+        "description": "编码和解码的基本概念及应用，探讨如何利用GoFrame框架实现高效的数据转换与信息处理。涵盖了各种编码标准及其在编程技术中的实际应用，帮助开发者掌握字符编码和数据压缩的技巧。",
+        "url": "https://goframe.org/docs/components/encoding.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/encoding",
+        "parentId": "/docs/components",
+        "childIds": [
+          "/docs/components/encoding-gjson"
+        ],
+        "docCount": 19,
+        "estimatedTokens": 15559,
+        "bytes": 12132
+      },
+      {
+        "id": "/docs/components/container-glist",
+        "title": "链表类型-glist",
+        "shortLabel": "链表类型-glist",
+        "description": "GoFrame框架中的glist组件，支持并发安全的双向链表。glist提供了链表的数据结构和并发控制，适用于需要使用双向链表的场景，从而提高Go语言程序的开发效率和运行性能。",
+        "url": "https://goframe.org/docs/components/container-glist.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/container-glist",
+        "parentId": "/docs/components/container",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 1541,
+        "bytes": 2257
+      },
+      {
+        "id": "/docs/web/router-registering-strict-router",
+        "title": "路由注册-规范路由",
+        "shortLabel": "路由注册-规范路由",
+        "description": "GoFrame框架的规范路由注册方式，适合复杂项目和团队协作。新版本从v2.0开始支持，涵盖API结构化设计、参数风格定义、接口文档自动生成及同步维护等特性。",
+        "url": "https://goframe.org/docs/web/router-registering-strict-router.llms.txt",
+        "landingUrl": "https://goframe.org/docs/web/router-registering-strict-router",
+        "parentId": "/docs/web/router-registering",
+        "childIds": [],
+        "docCount": 3,
+        "estimatedTokens": 2465,
+        "bytes": 3402
+      },
+      {
+        "id": "/docs/web/request",
+        "title": "请求输入",
+        "shortLabel": "请求输入",
+        "description": "在GoFrame框架中通过ghttp.Request对象实现对请求输入的处理。参数获取方式丰富，包括Get、GetQuery、GetForm等常用方法，支持多种提交类型和参数类型的自动转换。文档还探讨了参数名称大小写敏感的问题及其对API对象接受参数的影响，并提供了完整的使用示例，帮助开发者更好地理解与应用。",
+        "url": "https://goframe.org/docs/web/request.llms.txt",
+        "landingUrl": "https://goframe.org/docs/web/request",
+        "parentId": "/docs/web",
+        "childIds": [],
+        "docCount": 8,
+        "estimatedTokens": 5970,
+        "bytes": 6280
+      },
+      {
+        "id": "/docs/core",
+        "title": "核心组件",
+        "shortLabel": "核心组件",
+        "description": "核心组件是GoFrame框架的重要组成部分，提供了基础的开发工具和系统架构支持，为应用开发提供了坚实可靠的基础。本文档介绍核心组件及其在GoFrame框架中的应用，帮助开发者更好地理解和使用这些组件。",
+        "url": "https://goframe.org/docs/core.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core",
+        "parentId": null,
+        "childIds": [
+          "/docs/core/gcmd",
+          "/docs/core/gcfg",
+          "/docs/core/glog",
+          "/docs/core/gerror",
+          "/docs/core/gvalid",
+          "/docs/core/gconv",
+          "/docs/core/gcache",
+          "/docs/core/gview",
+          "/docs/core/gdb",
+          "/docs/core/gi18n",
+          "/docs/core/gres"
+        ],
+        "docCount": 163,
+        "estimatedTokens": 153681,
+        "bytes": 111113
+      },
+      {
+        "id": "/docs/core/glog",
+        "title": "日志组件",
+        "shortLabel": "日志组件",
+        "description": "glog 是 GoFrame 框架的核心日志管理模块，提供高性能的日志管理功能。它支持文件输出、日志级别、日志分类以及丰富的调试、调用跟踪特性。通过 glog.New 创建自定义 Logger 对象或使用默认方法打印日志。glog 组件的显著特性包括简便功能、支持颜色打印、异步输出、链式操作和自定义日志处理。",
+        "url": "https://goframe.org/docs/core/glog.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/glog",
+        "parentId": "/docs/core",
+        "childIds": [],
+        "docCount": 15,
+        "estimatedTokens": 11627,
+        "bytes": 10485
+      },
+      {
+        "id": "/docs/core/gdb-result",
+        "title": "ORM结果处理",
+        "shortLabel": "ORM结果处理",
+        "description": "使用GoFrame框架中提供的功能进行ORM结果的处理，详细讲解了数据库结果的检索与转换过程，帮助开发者更高效地进行数据操作与管理，提升Web应用的开发效率。",
+        "url": "https://goframe.org/docs/core/gdb-result.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gdb-result",
+        "parentId": "/docs/core/gdb",
+        "childIds": [],
+        "docCount": 3,
+        "estimatedTokens": 2701,
+        "bytes": 2768
+      },
+      {
+        "id": "/docs/core/gdb-chaining-relation",
+        "title": "ORM链式操作-模型关联",
+        "shortLabel": "ORM链式操作-模型关联",
+        "description": "在GoFrame框架中使用ORM链式操作来实现模型关联。通过详细的示例和解析，帮助开发者理解和应用GoFrame中的数据库处理能力，从而提高开发效率，实现复杂数据关系的轻松管理。",
+        "url": "https://goframe.org/docs/core/gdb-chaining-relation.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gdb-chaining-relation",
+        "parentId": "/docs/core/gdb-chaining",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 6666,
+        "bytes": 2412
+      },
+      {
+        "id": "/docs/components/database",
+        "title": "数据管理",
+        "shortLabel": "数据管理",
+        "description": "在GoFrame框架中进行数据管理，通过数据库组件实现数据的存储、查询和分析，并确保数据的安全性和可靠性。",
+        "url": "https://goframe.org/docs/components/database.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/database",
+        "parentId": "/docs/components",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 64,
+        "bytes": 1719
+      },
+      {
+        "id": "/docs/components/container-gvar",
+        "title": "泛型类型-gvar",
+        "shortLabel": "泛型类型-gvar",
+        "description": "GoFrame框架中的gvar类型，它是一种运行时泛型实现，旨在提高开发便捷性和效率。gvar支持内置数据类型转换，并可作为interface{}的替代类型，其与并发安全特性使其在需要频繁数据转换的场景下表现出色。此外，还介绍了gvar类型的使用方式和相关接口文档。",
+        "url": "https://goframe.org/docs/components/container-gvar.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/container-gvar",
+        "parentId": "/docs/components/container",
+        "childIds": [],
+        "docCount": 3,
+        "estimatedTokens": 5803,
+        "bytes": 2943
+      },
+      {
+        "id": "/docs/components/network",
+        "title": "网络组件",
+        "shortLabel": "网络组件",
+        "description": "使用GoFrame框架进行网络服务开发，涵盖网络协议的实现、RESTful API设计、TCP/UDP通讯、以及如何通过负载均衡优化网络服务性能。",
+        "url": "https://goframe.org/docs/components/network.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/network",
+        "parentId": "/docs/components",
+        "childIds": [
+          "/docs/components/network-gtcp",
+          "/docs/components/network-gudp"
+        ],
+        "docCount": 10,
+        "estimatedTokens": 9402,
+        "bytes": 7503
+      },
+      {
+        "id": "/docs/web/response",
+        "title": "数据返回",
+        "shortLabel": "数据返回",
+        "description": "GoFrame框架中HTTP Server的数据返回处理。通过使用ghttp.Response对象及其提供的多种Write方法，用户可以实现高效的数据输出，包括Json、Xml格式的返回以及模板输出。此外，文中还涉及数据缓冲区的使用和HTTP头部信息的设置，帮助开发者更好地处理HTTP响应。",
+        "url": "https://goframe.org/docs/web/response.llms.txt",
+        "landingUrl": "https://goframe.org/docs/web/response",
+        "parentId": "/docs/web",
+        "childIds": [],
+        "docCount": 7,
+        "estimatedTokens": 3495,
+        "bytes": 5434
+      },
+      {
+        "id": "/docs/core/gerror",
+        "title": "错误处理",
+        "shortLabel": "错误处理",
+        "description": "GoFrame框架提供了强大的错误处理能力，通过gerror组件实现，所有组件在返回错误时带有堆栈信息，方便开发者快速定位问题。使用该框架能有效提升编程效率及程序稳定性。",
+        "url": "https://goframe.org/docs/core/gerror.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gerror",
+        "parentId": "/docs/core",
+        "childIds": [
+          "/docs/core/gerror-code"
+        ],
+        "docCount": 11,
+        "estimatedTokens": 8260,
+        "bytes": 8419
+      },
+      {
+        "id": "/docs/cli/gen",
+        "title": "代码生成-gen",
+        "shortLabel": "代码生成-gen",
+        "description": "从v2版本开始，CLI工具结合GoFrame框架最新版本，为开发者提供代码生成功能，以规范化项目代码编写和简化开发复杂度。特别在企业级和团队项目中，CLI工具能明显提升开发效率，使得开发者专注于业务逻辑。",
+        "url": "https://goframe.org/docs/cli/gen.llms.txt",
+        "landingUrl": "https://goframe.org/docs/cli/gen",
+        "parentId": "/docs/cli",
+        "childIds": [],
+        "docCount": 6,
+        "estimatedTokens": 10082,
+        "bytes": 5100
+      },
+      {
+        "id": "/docs/components",
+        "title": "组件列表",
+        "shortLabel": "组件列表",
+        "description": "此文档介绍了GoFrame框架中的模块列表，包括核心模块和社区模块。核心模块由gf主仓库维护，简单易用，社区模块由社区贡献，存放于gogf空间下。详细信息请参阅源代码README文件和相关的核心模块文档。",
+        "url": "https://goframe.org/docs/components.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components",
+        "parentId": null,
+        "childIds": [
+          "/docs/components/container",
+          "/docs/components/os",
+          "/docs/components/text",
+          "/docs/components/encoding",
+          "/docs/components/database",
+          "/docs/components/network",
+          "/docs/components/crypto",
+          "/docs/components/util",
+          "/docs/components/test",
+          "/docs/components/error",
+          "/docs/components/debug",
+          "/docs/components/i18n",
+          "/docs/components/contrib-nosql-redis"
+        ],
+        "docCount": 124,
+        "estimatedTokens": 117128,
+        "bytes": 78573
+      },
+      {
+        "id": "/docs/components/crypto",
+        "title": "加密解密",
+        "shortLabel": "加密解密",
+        "description": "使用GoFrame框架进行加密解密的常规方法，包括如何在GoFrame中实现数据的安全性和保护。通过有效的加密技术，确保信息的机密性和完整性，为您的应用程序提供坚实的数据安全保障。",
+        "url": "https://goframe.org/docs/components/crypto.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/crypto",
+        "parentId": "/docs/components",
+        "childIds": [],
+        "docCount": 5,
+        "estimatedTokens": 398,
+        "bytes": 3286
+      },
+      {
+        "id": "/docs/components/container-gtype",
+        "title": "安全类型-gtype",
+        "shortLabel": "安全类型-gtype",
+        "description": "GoFrame框架中的安全类型gtype，适用于任何需要并发安全的场景。通过提供对最常用基本数据类型的并发安全支持，gtype具备比互斥锁更高的性能，使用atomic原子操作简化并发控制，方便开发者在复杂场景下进行高效的并发编程。",
+        "url": "https://goframe.org/docs/components/container-gtype.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/container-gtype",
+        "parentId": "/docs/components/container",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 893,
+        "bytes": 2215
+      },
+      {
+        "id": "/docs/web/server-config",
+        "title": "服务配置",
+        "shortLabel": "服务配置",
+        "description": "GoFrame框架的WebServer配置管理非常方便，支持通过配置文件配置、多种配置文件格式、多种配置方式以及多种配置方法，实现灵活、高效的服务配置管理，为开发者提供简便的操作体验。",
+        "url": "https://goframe.org/docs/web/server-config.llms.txt",
+        "landingUrl": "https://goframe.org/docs/web/server-config",
+        "parentId": "/docs/web",
+        "childIds": [],
+        "docCount": 3,
+        "estimatedTokens": 2788,
+        "bytes": 2738
+      },
+      {
+        "id": "/docs/core/gvalid",
+        "title": "数据校验",
+        "shortLabel": "数据校验",
+        "description": "GoFrame框架中的gvalid组件，它是一个功能强大且灵活易扩展的数据和表单校验工具。gvalid组件提供了多种常用校验规则、支持多数据多规则校验、自定义错误信息、国际化处理等功能，使其成为Go语言中最强大的数据校验模块。",
+        "url": "https://goframe.org/docs/core/gvalid.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gvalid",
+        "parentId": "/docs/core",
+        "childIds": [
+          "/docs/core/gvalid-parameter-type",
+          "/docs/core/gvalid-custom-rules"
+        ],
+        "docCount": 16,
+        "estimatedTokens": 21716,
+        "bytes": 12739
+      },
+      {
+        "id": "/docs/core/gvalid-custom-rules",
+        "title": "数据校验-自定义规则",
+        "shortLabel": "数据校验-自定义规则",
+        "description": "在GoFrame框架中使用gvalid进行数据校验的自定义规则。通过灵活配置，开发者可以定义业务需要的校验标准，提升代码的复用性和适应性，为各种业务场景提供更强的校验能力，有效满足复杂的数据校验需求。",
+        "url": "https://goframe.org/docs/core/gvalid-custom-rules.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gvalid-custom-rules",
+        "parentId": "/docs/core/gvalid",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 2164,
+        "bytes": 2479
+      },
+      {
+        "id": "/docs/micro-service",
+        "title": "微服务开发",
+        "shortLabel": "微服务开发",
+        "description": "GoFrame框架的微服务开发特性，包括支持HTTP和GRPC协议的微服务组件、低藕性设计、服务注册发现组件的使用以及链路跟踪能力的示例教程，帮助团队快速实现微服务的开发与转型。示例涵盖了如何使用GoFrame进行微服务架构的设置与通信。",
+        "url": "https://goframe.org/docs/micro-service.llms.txt",
+        "landingUrl": "https://goframe.org/docs/micro-service",
+        "parentId": null,
+        "childIds": [],
+        "docCount": 8,
+        "estimatedTokens": 11577,
+        "bytes": 6108
+      },
+      {
+        "id": "/docs/components/util",
+        "title": "实用工具",
+        "shortLabel": "实用工具",
+        "description": "该页面介绍了GoFrame框架中的实用工具组件，通过这些工具开发者可以提升开发效率。GoFrame框架提供了一系列高效的实用工具来帮助开发者更快、更轻松地完成项目，为开发者提供便捷的文档开发体验。",
+        "url": "https://goframe.org/docs/components/util.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/util",
+        "parentId": "/docs/components",
+        "childIds": [],
+        "docCount": 7,
+        "estimatedTokens": 2479,
+        "bytes": 4624
+      },
+      {
+        "id": "/docs/components/container-gqueue",
+        "title": "队列类型-gqueue",
+        "shortLabel": "队列类型-gqueue",
+        "description": "GoFrame框架中的动态大小并发安全队列gqueue，其支持固定和动态大小队列的功能，与标准库的channel效率相当。gqueue特别适合于多goroutine之间的数据通信，并为开发者提供了简便且强大的并发处理能力。",
+        "url": "https://goframe.org/docs/components/container-gqueue.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/container-gqueue",
+        "parentId": "/docs/components/container",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 876,
+        "bytes": 2224
+      },
+      {
+        "id": "/docs/components/os-gtime",
+        "title": "时间管理-gtime",
+        "shortLabel": "时间管理-gtime",
+        "description": "gtime模块是GoFrame框架的通用时间管理模块，拓展了Golang标准库time的功能，提供了自定义的日期格式化语法，对PHP的date函数格式有良好兼容性，使PHP开发者在Go中实现时间管理时更加便利。",
+        "url": "https://goframe.org/docs/components/os-gtime.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/os-gtime",
+        "parentId": "/docs/components/os",
+        "childIds": [],
+        "docCount": 5,
+        "estimatedTokens": 5612,
+        "bytes": 4065
+      },
+      {
+        "id": "/docs/core/gconv",
+        "title": "类型转换",
+        "shortLabel": "类型转换",
+        "description": "GoFrame框架中的gconv包，该包提供了高效的类型转换功能，支持从常用数据类型到指定类型的转换，并可将任意类型转换为struct对象。gconv广泛使用断言，有效提升程序性能，是开发者实现类型转换的理想选择。",
+        "url": "https://goframe.org/docs/core/gconv.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gconv",
+        "parentId": "/docs/core",
+        "childIds": [],
+        "docCount": 8,
+        "estimatedTokens": 7415,
+        "bytes": 6038
+      },
+      {
+        "id": "/docs/core/gdb-senior",
+        "title": "ORM高级特性",
+        "shortLabel": "ORM高级特性",
+        "description": "GoFrame框架的ORM高级特性，主要包括数据库管理和操作的高级功能。这些特性能帮助开发者更高效地处理数据建模、优化查询性能以及简化数据操作流程，进而提高使用GoFrame框架进行开发的效率和质量。",
+        "url": "https://goframe.org/docs/core/gdb-senior.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gdb-senior",
+        "parentId": "/docs/core/gdb",
+        "childIds": [],
+        "docCount": 11,
+        "estimatedTokens": 5343,
+        "bytes": 7409
+      },
+      {
+        "id": "/docs/components/test",
+        "title": "单元测试",
+        "shortLabel": "单元测试",
+        "description": "使用GoFrame框架进行单元测试，涵盖测试框架的基本概念和实践方法。通过使用自动化测试工具和技术，开发者可以有效地提高代码质量和软件性能，并在软件开发过程中及时检测和纠正错误。本文档旨在帮助开发者充分利用GoFrame框架进行高效的单元测试。",
+        "url": "https://goframe.org/docs/components/test.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/test",
+        "parentId": "/docs/components",
+        "childIds": [],
+        "docCount": 1,
+        "estimatedTokens": 847,
+        "bytes": 1635
+      },
+      {
+        "id": "/docs/components/container-gtree",
+        "title": "树形类型-gtree",
+        "shortLabel": "树形类型-gtree",
+        "description": "该文档介绍了GoFrame框架提供的树形容器组件，包括RedBlackTree、AVLTree和BTree等数据结构。树形容器支持并发安全和有序遍历，适合处理大数据量的存储需求。通过GoFrame框架，开发者可以高效地实现关联数组、排序键值对和大数据量内存CRUD等场景。",
+        "url": "https://goframe.org/docs/components/container-gtree.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/container-gtree",
+        "parentId": "/docs/components/container",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 5944,
+        "bytes": 2315
+      },
+      {
+        "id": "/docs/components/os-gcron",
+        "title": "定时任务-gcron",
+        "shortLabel": "定时任务-gcron",
+        "description": "GoFrame框架中gcron模块的使用，提供类似crontab的定时任务管理功能，支持秒级管理。介绍了如何创建、添加、管理和删除定时任务，并强调了全局时区对定时任务执行的影响，适用于需要编写定时任务的开发者。",
+        "url": "https://goframe.org/docs/components/os-gcron.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/os-gcron",
+        "parentId": "/docs/components/os",
+        "childIds": [],
+        "docCount": 4,
+        "estimatedTokens": 3568,
+        "bytes": 3686
+      },
+      {
+        "id": "/docs/web",
+        "title": "WEB服务开发",
+        "shortLabel": "WEB服务开发",
+        "description": "了解如何使用GoFrame框架进行WEB服务开发，涵盖从基本概念到高级应用的各个方面。通过本指南，您将掌握使用Go语言构建高效、可靠的WEB应用程序的技巧和方法。",
+        "url": "https://goframe.org/docs/web.llms.txt",
+        "landingUrl": "https://goframe.org/docs/web",
+        "parentId": null,
+        "childIds": [
+          "/docs/web/router",
+          "/docs/web/api-document",
+          "/docs/web/request",
+          "/docs/web/response",
+          "/docs/web/server-config",
+          "/docs/web/session",
+          "/docs/web/http-client",
+          "/docs/web/paging",
+          "/docs/web/senior"
+        ],
+        "docCount": 78,
+        "estimatedTokens": 77274,
+        "bytes": 55158
+      },
+      {
+        "id": "/docs/web/session",
+        "title": "Session",
+        "shortLabel": "Session",
+        "description": "GoFrame框架中Session管理的相关功能，包括Session的基本概念、gsession模块的实现方式及其在不同场景中的应用。详细讨论了SessionId的传递方式和Session的初始化、销毁等操作，提供了四种常见的Session存储实现方式及其特点，为开发者在HTTP等多种服务环境下的Session管理提供了丰富的工具支持。",
+        "url": "https://goframe.org/docs/web/session.llms.txt",
+        "landingUrl": "https://goframe.org/docs/web/session",
+        "parentId": "/docs/web",
+        "childIds": [],
+        "docCount": 5,
+        "estimatedTokens": 2825,
+        "bytes": 4305
+      },
+      {
+        "id": "/docs/core/gcache",
+        "title": "缓存管理",
+        "shortLabel": "缓存管理",
+        "description": "GoFrame框架中的gcache模块，它提供了统一的缓存管理功能，包括内存缓存适配实现。gcache支持自定义键名的数据类型和存储任意的数据类型，通过泛型对象进行类型转换，避免直接使用类型断言带来的风险。此外，gcache还提供了缓存过期时间设置，灵活适用于各种缓存应用场景。",
+        "url": "https://goframe.org/docs/core/gcache.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gcache",
+        "parentId": "/docs/core",
+        "childIds": [],
+        "docCount": 4,
+        "estimatedTokens": 6630,
+        "bytes": 3595
+      },
+      {
+        "id": "/docs/core/gdb-interface",
+        "title": "ORM接口开发",
+        "shortLabel": "ORM接口开发",
+        "description": "GoFrame框架中gdb模块的ORM接口开发，通过灵活的接口设计，开发者可以方便地自定义数据库操作实现。DB接口作为核心接口，提供了数据库连接创建、查询与执行等方法，而Driver接口则允许用户定义自己的驱动实现。详细的接口文档和方法说明将帮助您快速上手并进行二次开发。",
+        "url": "https://goframe.org/docs/core/gdb-interface.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gdb-interface",
+        "parentId": "/docs/core/gdb",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 1342,
+        "bytes": 2484
+      },
+      {
+        "id": "/docs/components/error",
+        "title": "错误管理",
+        "shortLabel": "错误管理",
+        "description": "在GoFrame框架中进行错误管理和处理。通过适当的方法捕获和处理错误，可以提高Web应用的稳定性和用户体验。详细讲解了错误日志记录和异常捕获的方法，帮助开发者更好地应对运行时错误。",
+        "url": "https://goframe.org/docs/components/error.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/error",
+        "parentId": "/docs/components",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 57,
+        "bytes": 1903
+      },
+      {
+        "id": "/docs/components/container-gpool",
+        "title": "对象复用-gpool",
+        "shortLabel": "对象复用-gpool",
+        "description": "GoFrame框架中的对象复用池gpool的基本功能和使用场景，包括提供对象缓存复用、过期时间、创建和销毁方法的定义。gpool设计与sync.Pool的区别在于对过期时间的支持和GC压力缓解功能的不同，是并发安全的。",
+        "url": "https://goframe.org/docs/components/container-gpool.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/container-gpool",
+        "parentId": "/docs/components/container",
+        "childIds": [],
+        "docCount": 1,
+        "estimatedTokens": 365,
+        "bytes": 1649
+      },
+      {
+        "id": "/docs/obs",
+        "title": "服务可观测性",
+        "shortLabel": "服务可观测性",
+        "description": "服务可观测性是现代软件开发中的重要环节，使用GoFrame框架可以让开发者轻松实现这一特性。GoFrame提供了强大的工具和方法，帮助开发者提升服务的监控和管理能力，从而确保系统的稳定与可靠性。",
+        "url": "https://goframe.org/docs/obs.llms.txt",
+        "landingUrl": "https://goframe.org/docs/obs",
+        "parentId": null,
+        "childIds": [
+          "/docs/obs/tracing",
+          "/docs/obs/metrics"
+        ],
+        "docCount": 17,
+        "estimatedTokens": 23421,
+        "bytes": 12768
+      },
+      {
+        "id": "/docs/core/gview",
+        "title": "模板引擎",
+        "shortLabel": "模板引擎",
+        "description": "GoFrame框架的模板引擎提供了简单、易用、强大的功能，支持多模板目录搜索、layout模板设计以及模板文件自动更新等特性。通过gview模块实现通用视图管理，支持模板对象单例模式及视图对象管理器的使用，方便进行模板目录配置和模板变量、函数渲染。",
+        "url": "https://goframe.org/docs/core/gview.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gview",
+        "parentId": "/docs/core",
+        "childIds": [
+          "/docs/core/gview-funcs"
+        ],
+        "docCount": 9,
+        "estimatedTokens": 6753,
+        "bytes": 7146
+      },
+      {
+        "id": "/docs/components/debug",
+        "title": "功能调试",
+        "shortLabel": "功能调试",
+        "description": "使用GoFrame框架进行功能调试。通过提供有效的调试工具和方法，帮助开发者快速识别和解决代码中的错误问题，提升开发效率和性能。",
+        "url": "https://goframe.org/docs/components/debug.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/debug",
+        "parentId": "/docs/components",
+        "childIds": [],
+        "docCount": 1,
+        "estimatedTokens": 359,
+        "bytes": 1339
+      },
+      {
+        "id": "/docs/web/http-client",
+        "title": "HTTPClient",
+        "shortLabel": "HTTPClient",
+        "description": "GoFrame框架提供的强大HTTP客户端gclient组件，支持HTTP请求的便捷链式操作。客户端支持自定义请求设置及返回对象操作，并详细介绍了超时、Cookie、Header等参数的设置方法。",
+        "url": "https://goframe.org/docs/web/http-client.llms.txt",
+        "landingUrl": "https://goframe.org/docs/web/http-client",
+        "parentId": "/docs/web",
+        "childIds": [],
+        "docCount": 11,
+        "estimatedTokens": 6750,
+        "bytes": 8033
+      },
+      {
+        "id": "/docs/core/gdb",
+        "title": "数据库ORM",
+        "shortLabel": "数据库ORM",
+        "description": "在GoFrame框架中使用gdb模块实现数据库的ORM功能，强调了连接池设计、预处理SQL参数以及自动识别Map/Struct的特点。GoFrame ORM组件支持事务嵌套、接口化设计，并兼容主流数据库驱动，具备强大的配置管理和调试特性。",
+        "url": "https://goframe.org/docs/core/gdb.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gdb",
+        "parentId": "/docs/core",
+        "childIds": [
+          "/docs/core/gdb-config",
+          "/docs/core/gdb-chaining",
+          "/docs/core/gdb-transaction",
+          "/docs/core/gdb-result",
+          "/docs/core/gdb-senior",
+          "/docs/core/gdb-interface",
+          "/docs/core/gdb-practice"
+        ],
+        "docCount": 65,
+        "estimatedTokens": 54257,
+        "bytes": 46232
+      },
+      {
+        "id": "/docs/core/gdb-practice",
+        "title": "ORM最佳实践",
+        "shortLabel": "ORM最佳实践",
+        "description": "使用GoFrame框架进行数据库操作的最佳实践。GoFrame提供了强大而灵活的数据库组件，支持各种复杂业务项目中的数据库操作。本文档中包含多个最佳实践案例，供开发者参考和学习，帮助您更高效地实现数据库操作。",
+        "url": "https://goframe.org/docs/core/gdb-practice.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gdb-practice",
+        "parentId": "/docs/core/gdb",
+        "childIds": [],
+        "docCount": 3,
+        "estimatedTokens": 1664,
+        "bytes": 3168
+      },
+      {
+        "id": "/docs/deploy",
+        "title": "项目部署",
+        "shortLabel": "项目部署",
+        "description": "使用GoFrame框架进行项目部署的详细指南，包括从准备服务器环境到将应用上线的完整步骤，帮助开发者顺利完成部署过程。",
+        "url": "https://goframe.org/docs/deploy.llms.txt",
+        "landingUrl": "https://goframe.org/docs/deploy",
+        "parentId": null,
+        "childIds": [],
+        "docCount": 3,
+        "estimatedTokens": 2580,
+        "bytes": 2454
+      },
+      {
+        "id": "/docs/components/i18n",
+        "title": "I18N组件",
+        "shortLabel": "I18N组件",
+        "description": "I18N组件是GoFrame框架中的重要模块，提供国际化和本地化支持，帮助开发者实现多语言网站或应用程序。通过I18N组件，用户可以在不同语言环境中更流畅地体验软件功能，提升全球用户的使用体验。",
+        "url": "https://goframe.org/docs/components/i18n.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/i18n",
+        "parentId": "/docs/components",
+        "childIds": [],
+        "docCount": 1,
+        "estimatedTokens": 19,
+        "bytes": 1413
+      },
+      {
+        "id": "/docs/web/paging",
+        "title": "分页管理",
+        "shortLabel": "分页管理",
+        "description": "GoFrame框架中的分页管理功能，主要通过gpage模块实现。gpage模块支持动态和静态分页，并为开发者提供灵活的分页样式自定义方式。文章详细说明了分页对象的创建和使用，支持在Web服务中便捷地获取分页对象。还涵盖了预定义分页样式的使用以及Ajax分页的实现方法，以便于开发人员快速集成和使用。",
+        "url": "https://goframe.org/docs/web/paging.llms.txt",
+        "landingUrl": "https://goframe.org/docs/web/paging",
+        "parentId": "/docs/web",
+        "childIds": [],
+        "docCount": 5,
+        "estimatedTokens": 2093,
+        "bytes": 4027
+      },
+      {
+        "id": "/docs/core/gdb-chaining-soft-time",
+        "title": "ORM链式操作-时间维护",
+        "shortLabel": "ORM链式操作-时间维护",
+        "description": "使用GoFrame框架中的gdb模块进行ORM链式操作时的时间维护特性。通过自动填充创建、更新和删除时间，有效提高了开发效率。文章详细讲解了如何启用这些特性以及在执行数据库操作如插入、更新和删除时的实现方式。此外，还提供了针对软删除和忽略时间维护等场景的解决方案。",
+        "url": "https://goframe.org/docs/core/gdb-chaining-soft-time.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gdb-chaining-soft-time",
+        "parentId": "/docs/core/gdb-chaining",
+        "childIds": [],
+        "docCount": 4,
+        "estimatedTokens": 3091,
+        "bytes": 4049
+      },
+      {
+        "id": "/docs/core/gi18n",
+        "title": "I18N国际化",
+        "shortLabel": "I18N国际化",
+        "description": "GoFrame框架中的I18N国际化组件，它由gi18n模块实现。通过导入相关模块，开发者能够在软件项目中轻松实现多语言支持，从而提高应用的国际化能力。详细接口文档可通过提供的网址查看，以获得更多技术细节。",
+        "url": "https://goframe.org/docs/core/gi18n.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gi18n",
+        "parentId": "/docs/core",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 2549,
+        "bytes": 2441
+      },
+      {
+        "id": "/docs/components/contrib-nosql-redis",
+        "title": "NoSQL Redis",
+        "shortLabel": "NoSQL Redis",
+        "description": "NoSQL Redis客户端在GoFrame框架中的实现，主要通过gredis组件进行Redis操作，采用连接池设计和命令通道方式，保证了组件的通用性和扩展性。本文提供安装和引用指南，强调gredis的显著特性，并链接至相关接口文档。开发者可通过社区组件实现100多项常用方法，并支持包括集群化操作在内的多种高级功能。",
+        "url": "https://goframe.org/docs/components/contrib-nosql-redis.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/contrib-nosql-redis",
+        "parentId": "/docs/components",
+        "childIds": [],
+        "docCount": 5,
+        "estimatedTokens": 2907,
+        "bytes": 4547
+      },
+      {
+        "id": "/docs/web/senior",
+        "title": "高级特性",
+        "shortLabel": "高级特性",
+        "description": "GoFrame框架中的高级特性，适用于有一定编程经验的开发者。通过学习这些特性，您将掌握更灵活的API设计技巧，提高代码的性能和可维护性，实现模块化和代码复用的最佳实践。",
+        "url": "https://goframe.org/docs/web/senior.llms.txt",
+        "landingUrl": "https://goframe.org/docs/web/senior",
+        "parentId": "/docs/web",
+        "childIds": [],
+        "docCount": 12,
+        "estimatedTokens": 17667,
+        "bytes": 9077
+      },
+      {
+        "id": "/docs/core/gres",
+        "title": "资源管理",
+        "shortLabel": "资源管理",
+        "description": "通过GoFrame框架进行资源管理，将任意文件或目录打包为Golang源码文件，实现高效的内存操作。资源文件支持自定义加解密和压缩，并可作为独立二进制资源文件，使得文件操作更快捷。",
+        "url": "https://goframe.org/docs/core/gres.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gres",
+        "parentId": "/docs/core",
+        "childIds": [],
+        "docCount": 5,
+        "estimatedTokens": 4920,
+        "bytes": 4046
+      },
+      {
+        "id": "/docs/components/os-gfsnotify",
+        "title": "文件监控-gfsnotify",
+        "shortLabel": "文件监控-gfsnotify",
+        "description": "使用GoFrame框架中gfsnotify模块来实现文件和目录的监控。gfsnotify能够检测文件的增加、删除、修改、重命名等变动操作，并提供方便的接口函数如Add和Remove进行监控和取消监控操作。适用于*nix系统的inotify机制，在使用时会受到系统内核参数的限制。通过实例代码展示如何设置、移除监控及进行文件操作监控。",
+        "url": "https://goframe.org/docs/components/os-gfsnotify.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/os-gfsnotify",
+        "parentId": "/docs/components/os",
+        "childIds": [],
+        "docCount": 3,
+        "estimatedTokens": 1119,
+        "bytes": 3031
+      },
+      {
+        "id": "/docs/components/os-gproc",
+        "title": "进程管理-gproc",
+        "shortLabel": "进程管理-gproc",
+        "description": "通过GoFrame框架的gproc模块实现进程管理和进程间通信的方法。gproc使用本地socket机制进行通信，提供了多种接口如Shell、ShellExec、ShellRun以不同方式执行Shell命令，可以借助goroutine实现异步执行。在本文档中，您将了解到如何使用Manager对象进行多子进程管理，以及如何获取和控制特定的进程资源。",
+        "url": "https://goframe.org/docs/components/os-gproc.llms.txt",
+        "landingUrl": "https://goframe.org/docs/components/os-gproc",
+        "parentId": "/docs/components/os",
+        "childIds": [],
+        "docCount": 4,
+        "estimatedTokens": 2313,
+        "bytes": 3660
+      },
+      {
+        "id": "/docs/design",
+        "title": "框架设计",
+        "shortLabel": "框架设计",
+        "description": "GoFrame框架的设计思想是其灵魂所在，是使用者不可或缺的内功心法。相比于简单的技巧性框架和组件使用，GoFrame更注重指导使用者理解设计理念。掌握了GoFrame的独特设计思想，就等于掌握了整个框架的精髓。",
+        "url": "https://goframe.org/docs/design.llms.txt",
+        "landingUrl": "https://goframe.org/docs/design",
+        "parentId": null,
+        "childIds": [
+          "/docs/design/project"
+        ],
+        "docCount": 16,
+        "estimatedTokens": 19978,
+        "bytes": 12801
+      },
+      {
+        "id": "/docs/other",
+        "title": "其他资料",
+        "shortLabel": "其他资料",
+        "description": "与GoFrame框架相关的各种其他资料，为开发人员提供了全面的使用指南和技术参考，帮助开发者深入理解并高效运用GoFrame框架进行编程开发。",
+        "url": "https://goframe.org/docs/other.llms.txt",
+        "landingUrl": "https://goframe.org/docs/other",
+        "parentId": null,
+        "childIds": [
+          "/docs/install-go"
+        ],
+        "docCount": 7,
+        "estimatedTokens": 5420,
+        "bytes": 5481
+      },
+      {
+        "id": "/docs/core/gerror-code",
+        "title": "错误处理-错误码特性",
+        "shortLabel": "错误处理-错误码特性",
+        "description": "在GoFrame框架中进行错误处理，特别是错误码特性的使用。通过详细的示例和指南，帮助开发者轻松识别和处理错误，提高代码的可靠性和可维护性。这是了解GoFrame框架错误处理机制的重要资源。",
+        "url": "https://goframe.org/docs/core/gerror-code.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gerror-code",
+        "parentId": "/docs/core/gerror",
+        "childIds": [],
+        "docCount": 5,
+        "estimatedTokens": 2497,
+        "bytes": 3980
+      },
+      {
+        "id": "/docs/core/gview-funcs",
+        "title": "模板引擎-模板函数",
+        "shortLabel": "模板引擎-模板函数",
+        "description": "在GoFrame框架中使用模板引擎与模板函数，以便在Web应用程序中实现动态模板和视图渲染。通过自定义和扩展模板函数，开发者可以更高效地进行前端开发，提升应用的灵活性。",
+        "url": "https://goframe.org/docs/core/gview-funcs.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gview-funcs",
+        "parentId": "/docs/core/gview",
+        "childIds": [],
+        "docCount": 3,
+        "estimatedTokens": 2395,
+        "bytes": 2870
+      },
+      {
+        "id": "/docs/core/gvalid-parameter-type-map",
+        "title": "数据校验-Map校验",
+        "shortLabel": "数据校验-Map校验",
+        "description": "使用GoFrame框架进行数据校验，特别是针对Map类型的数据校验方法。通过GoFrame框架，开发者可以轻松实现对输入数据的验证，确保数据的有效性和完整性。页面详细阐述了使用验证规则的步骤，以提升应用程序的安全性和可靠性。",
+        "url": "https://goframe.org/docs/core/gvalid-parameter-type-map.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gvalid-parameter-type-map",
+        "parentId": "/docs/core/gvalid-parameter-type",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 972,
+        "bytes": 2357
+      },
+      {
+        "id": "/docs/core/gvalid-parameter-type-struct",
+        "title": "数据校验-Struct校验",
+        "shortLabel": "数据校验-Struct校验",
+        "description": "在GoFrame框架中使用Struct校验功能进行数据校验，可以帮助开发者进行输入验证和参数类型检查。通过Struct校验，可以更高效地确保数据的正确性，提高服务器端的可靠性。",
+        "url": "https://goframe.org/docs/core/gvalid-parameter-type-struct.llms.txt",
+        "landingUrl": "https://goframe.org/docs/core/gvalid-parameter-type-struct",
+        "parentId": "/docs/core/gvalid-parameter-type",
+        "childIds": [],
+        "docCount": 2,
+        "estimatedTokens": 1452,
+        "bytes": 2354
       }
     ],
-    "generatedAt": "2026-12-20T12:50:11.768Z",
+    "generatedAt": "2026-12-21T03:18:02.307Z",
     "totalDocuments": 491
   },
   "documents": [
@@ -112,7 +1328,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": null,
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -233,7 +1449,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/obs/metrics.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -304,7 +1520,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/obs/metrics.llms.txt",
       "keywords": [
         "服务监控",
         "告警",
@@ -345,7 +1561,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/obs/metrics.llms.txt",
       "keywords": [
         "GoFrame",
         "监控指标",
@@ -411,7 +1627,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/obs/metrics.llms.txt",
       "keywords": [
         "GoFrame",
         "监控",
@@ -467,7 +1683,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/obs/metrics.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -523,7 +1739,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/obs/metrics.llms.txt",
       "keywords": [
         "监控告警",
         "指标属性",
@@ -574,7 +1790,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/obs/metrics.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -620,7 +1836,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/obs/metrics.llms.txt",
       "keywords": [
         "监控告警",
         "组件指标",
@@ -655,7 +1871,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/obs.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -696,7 +1912,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/obs/tracing.llms.txt",
       "keywords": [
         "服务链路跟踪",
         "分布式链路跟踪",
@@ -742,7 +1958,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/obs/tracing.llms.txt",
       "keywords": [
         "OpenTelemetry",
         "分布式链路跟踪",
@@ -833,7 +2049,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/obs/tracing.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -899,7 +2115,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/obs/tracing.llms.txt",
       "keywords": [
         "GoFrame",
         "链路跟踪",
@@ -955,7 +2171,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/obs/tracing.llms.txt",
       "keywords": [
         "链路跟踪",
         "TraceID",
@@ -1061,7 +2277,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/obs/tracing.llms.txt",
       "keywords": [
         "GoFrame",
         "GRPC",
@@ -1132,7 +2348,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/obs/tracing-http-example.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -1208,7 +2424,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/obs/tracing-http-example.llms.txt",
       "keywords": [
         "GoFrame",
         "链路跟踪",
@@ -1274,7 +2490,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/obs/tracing-http-example.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -1315,7 +2531,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gerror.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -1371,7 +2587,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gerror-code.llms.txt",
       "keywords": [
         "GoFrame框架",
         "错误处理",
@@ -1406,7 +2622,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gerror.llms.txt",
       "keywords": [
         "GoFrame",
         "错误处理",
@@ -1472,7 +2688,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gerror.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -1528,7 +2744,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gerror-code.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -1579,7 +2795,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gerror-code.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -1650,7 +2866,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gerror-code.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -1706,7 +2922,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gerror-code.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -1752,7 +2968,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gerror-code.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -1793,7 +3009,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gerror.llms.txt",
       "keywords": [
         "GoFrame",
         "错误处理",
@@ -1849,7 +3065,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gerror.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -1895,7 +3111,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gerror.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -1941,7 +3157,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gerror.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -1976,7 +3192,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core.llms.txt",
       "keywords": [
         "GoFrame",
         "对象管理",
@@ -2082,7 +3298,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -2143,7 +3359,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core.llms.txt",
       "keywords": [
         "GoFrame",
         "核心组件",
@@ -2184,7 +3400,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcache.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -2235,7 +3451,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcache.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -2311,7 +3527,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcache.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -2372,7 +3588,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcache.llms.txt",
       "keywords": [
         "GoFrame",
         "缓存管理",
@@ -2568,7 +3784,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcache.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -2629,7 +3845,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gconv.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -2680,7 +3896,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gconv.llms.txt",
       "keywords": [
         "GoFrame",
         "类型转换",
@@ -2736,7 +3952,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gconv.llms.txt",
       "keywords": [
         "GoFrame",
         "gconv",
@@ -2802,7 +4018,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gconv.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -2853,7 +4069,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gconv.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -2909,7 +4125,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gconv.llms.txt",
       "keywords": [
         "类型转换",
         "Converter特性",
@@ -2960,7 +4176,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gconv.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -3016,7 +4232,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gconv.llms.txt",
       "keywords": [
         "GoFrame",
         "类型转换",
@@ -3051,7 +4267,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gconv.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -3097,7 +4313,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcmd.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -3168,7 +4384,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcmd.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -3229,7 +4445,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcmd.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -3275,7 +4491,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcmd.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -3331,7 +4547,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcmd.llms.txt",
       "keywords": [
         "GoFrame",
         "命令行管理",
@@ -3402,7 +4618,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcmd.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -3483,7 +4699,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcmd.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -3534,7 +4750,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcmd.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -3595,7 +4811,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gview.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -3677,7 +4893,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gview.llms.txt",
       "keywords": [
         "模板引擎",
         "模板变量",
@@ -3723,7 +4939,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gview.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -3769,7 +4985,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gview-funcs.llms.txt",
       "keywords": [
         "Golang",
         "GoFrame",
@@ -3870,7 +5086,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gview-funcs.llms.txt",
       "keywords": [
         "GoFrame",
         "模板函数",
@@ -4006,7 +5222,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gview-funcs.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -4052,7 +5268,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gview-funcs.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -4093,7 +5309,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gview.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -4164,7 +5380,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gview.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -4199,7 +5415,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gview.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -4250,7 +5466,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gview.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -4331,7 +5547,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcfg.llms.txt",
       "keywords": [
         "GoFrame",
         "配置管理",
@@ -4417,7 +5633,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcfg-interface.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -4468,7 +5684,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcfg-interface.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -4514,7 +5730,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcfg-interface.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -4571,7 +5787,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcfg.llms.txt",
       "keywords": [
         "GoFrame",
         "配置管理",
@@ -4622,7 +5838,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcfg.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -4713,7 +5929,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcfg.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -4769,7 +5985,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcfg.llms.txt",
       "keywords": [
         "配置管理",
         "YAML格式",
@@ -4840,7 +6056,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gcfg.llms.txt",
       "keywords": [
         "GoFrame",
         "TOML配置",
@@ -4946,7 +6162,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/glog.llms.txt",
       "keywords": [
         "GoFrame",
         "日志组件",
@@ -5007,7 +6223,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/glog.llms.txt",
       "keywords": [
         "GoFrame",
         "日志组件",
@@ -5068,7 +6284,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/glog.llms.txt",
       "keywords": [
         "GoFrame",
         "日志组件",
@@ -5114,7 +6330,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/glog.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -5165,7 +6381,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/glog.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -5221,7 +6437,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/glog.llms.txt",
       "keywords": [
         "glog",
         "日志管理",
@@ -5282,7 +6498,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/glog.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -5348,7 +6564,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/glog.llms.txt",
       "keywords": [
         "GoFrame",
         "日志组件",
@@ -5439,7 +6655,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/glog.llms.txt",
       "keywords": [
         "日志组件",
         "JSON格式",
@@ -5485,7 +6701,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/glog.llms.txt",
       "keywords": [
         "GoFrame",
         "日志组件",
@@ -5531,7 +6747,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/glog.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -5582,7 +6798,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/glog.llms.txt",
       "keywords": [
         "GoFrame",
         "日志组件",
@@ -5617,7 +6833,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/glog.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -5668,7 +6884,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/glog.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -5703,7 +6919,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/glog.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -5759,7 +6975,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/glog.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -5800,7 +7016,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -5881,7 +7097,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -5957,7 +7173,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-senior.llms.txt",
       "keywords": [
         "GoFrame",
         "ORM",
@@ -6008,7 +7224,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-senior.llms.txt",
       "keywords": [
         "GoFrame",
         "CatchSQL",
@@ -6054,7 +7270,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-senior.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -6089,7 +7305,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-senior.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -6124,7 +7340,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-senior.llms.txt",
       "keywords": [
         "ORM高级特性",
         "字段映射",
@@ -6185,7 +7401,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-senior.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -6220,7 +7436,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-senior.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -6255,7 +7471,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-senior.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -6290,7 +7506,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-senior.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -6331,7 +7547,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-senior.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -6366,7 +7582,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-senior.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -6401,7 +7617,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-senior.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -6436,7 +7652,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-result.llms.txt",
       "keywords": [
         "GoFrame",
         "数据结构",
@@ -6487,7 +7703,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-result.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -6553,7 +7769,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-result.llms.txt",
       "keywords": [
         "GoFrame",
         "ORM",
@@ -6599,7 +7815,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-result.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -6640,7 +7856,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -6711,7 +7927,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -6777,7 +7993,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining.llms.txt",
       "keywords": [
         "GoFrame",
         "ORM",
@@ -6853,7 +8069,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-relation.llms.txt",
       "keywords": [
         "GoFrame",
         "动态关联",
@@ -6909,7 +8125,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-relation.llms.txt",
       "keywords": [
         "GoFrame",
         "With特性",
@@ -7055,7 +8271,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-relation.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -7096,7 +8312,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-soft-time.llms.txt",
       "keywords": [
         "GoFrame",
         "时间维护",
@@ -7162,7 +8378,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-soft-time.llms.txt",
       "keywords": [
         "GoFrame",
         "时间维护",
@@ -7228,7 +8444,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-soft-time.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -7279,7 +8495,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-soft-time.llms.txt",
       "keywords": [
         "GoFrame",
         "时间维护",
@@ -7325,7 +8541,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-soft-time.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -7381,7 +8597,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
       "keywords": [
         "GoFrame",
         "ORM",
@@ -7462,7 +8678,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -7508,7 +8724,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -7554,7 +8770,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -7600,7 +8816,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -7646,7 +8862,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -7687,7 +8903,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -7738,7 +8954,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -7784,7 +9000,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -7835,7 +9051,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
       "keywords": [
         "ORM",
         "子查询",
@@ -7886,7 +9102,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
       "keywords": [
         "GoFrame",
         "ORM查询",
@@ -7957,7 +9173,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining.llms.txt",
       "keywords": [
         "ORM链式操作",
         "数据写入",
@@ -8043,7 +9259,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -8078,7 +9294,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
       "keywords": [
         "ORM查询",
         "LeftJoin",
@@ -8134,7 +9350,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -8220,7 +9436,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining.llms.txt",
       "keywords": [
         "ORM",
         "链式操作",
@@ -8271,7 +9487,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining.llms.txt",
       "keywords": [
         "GoFrame",
         "事务处理",
@@ -8317,7 +9533,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -8373,7 +9589,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb.llms.txt",
       "keywords": [
         "ORM常见问题",
         "GoFrame",
@@ -8439,7 +9655,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-interface.llms.txt",
       "keywords": [
         "GoFrame",
         "ORM接口",
@@ -8490,7 +9706,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-interface.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -8541,7 +9757,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-interface.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -8597,7 +9813,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining.llms.txt",
       "keywords": [
         "GoFrame框架",
         "ORM链式操作",
@@ -8648,7 +9864,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -8683,7 +9899,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -8718,7 +9934,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining.llms.txt",
       "keywords": [
         "GoFrame框架",
         "ORM链式操作",
@@ -8764,7 +9980,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -8810,7 +10026,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining.llms.txt",
       "keywords": [
         "悲观锁",
         "乐观锁",
@@ -8861,7 +10077,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb.llms.txt",
       "keywords": [
         "GoFrame框架",
         "ORM时区处理",
@@ -8922,7 +10138,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -8963,7 +10179,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-config.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -9019,7 +10235,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-config.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -9060,7 +10276,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-config.llms.txt",
       "keywords": [
         "GoFrame",
         "ORM使用配置",
@@ -9106,7 +10322,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-config.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -9147,7 +10363,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-transaction.llms.txt",
       "keywords": [
         "事务操作",
         "Begin",
@@ -9203,7 +10419,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-transaction.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -9249,7 +10465,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-transaction.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -9335,7 +10551,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-transaction.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -9376,7 +10592,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-practice.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -9427,7 +10643,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-practice.llms.txt",
       "keywords": [
         "GoFrame",
         "JSON存储",
@@ -9462,7 +10678,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-practice.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -9503,7 +10719,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-practice.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -9544,7 +10760,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid-parameter-type.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -9595,7 +10811,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid-parameter-type.llms.txt",
       "keywords": [
         "数据校验",
         "参数类型",
@@ -9636,7 +10852,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid-parameter-type-map.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -9682,7 +10898,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid-parameter-type-map.llms.txt",
       "keywords": [
         "Map校验",
         "校验顺序性",
@@ -9728,7 +10944,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid-parameter-type-map.llms.txt",
       "keywords": [
         "GoFrame",
         "数据校验",
@@ -9769,7 +10985,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid-parameter-type-struct.llms.txt",
       "keywords": [
         "Struct校验",
         "GoFrame框架",
@@ -9825,7 +11041,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid-parameter-type-struct.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -9866,7 +11082,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid-parameter-type-struct.llms.txt",
       "keywords": [
         "数据校验",
         "Struct校验",
@@ -9907,7 +11123,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid.llms.txt",
       "keywords": [
         "GoFrame",
         "数据校验",
@@ -10258,7 +11474,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -10319,7 +11535,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid.llms.txt",
       "keywords": [
         "GoFrame框架",
         "数据校验",
@@ -10365,7 +11581,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -10426,7 +11642,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid.llms.txt",
       "keywords": [
         "数据校验",
         "递归校验",
@@ -10482,7 +11698,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid.llms.txt",
       "keywords": [
         "数据校验",
         "自定义错误",
@@ -10558,7 +11774,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid-custom-rules.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -10619,7 +11835,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid-custom-rules.llms.txt",
       "keywords": [
         "GoFrame",
         "自定义规则",
@@ -10665,7 +11881,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid-custom-rules.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -10706,7 +11922,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -10757,7 +11973,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid.llms.txt",
       "keywords": [
         "GoFrame框架",
         "Validator",
@@ -10853,7 +12069,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -10894,7 +12110,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gres.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -10955,7 +12171,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gres.llms.txt",
       "keywords": [
         "GoFrame",
         "资源管理",
@@ -11001,7 +12217,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gres.llms.txt",
       "keywords": [
         "GoFrame",
         "资源管理",
@@ -11092,7 +12308,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gres.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -11138,7 +12354,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gres.llms.txt",
       "keywords": [
         "资源管理",
         "GoFrame",
@@ -11194,7 +12410,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gres.llms.txt",
       "keywords": [
         "资源管理",
         "GoFrame",
@@ -11250,7 +12466,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gi18n.llms.txt",
       "keywords": [
         "I18N国际化",
         "配置管理",
@@ -11306,7 +12522,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gi18n.llms.txt",
       "keywords": [
         "GoFrame",
         "i18n",
@@ -11397,7 +12613,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/core/gi18n.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -11443,7 +12659,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/cli.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -11504,7 +12720,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/cli/gen.llms.txt",
       "keywords": [
         "GoFrame",
         "API接口",
@@ -11620,7 +12836,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/cli/gen.llms.txt",
       "keywords": [
         "GoFrame",
         "gen dao",
@@ -11701,7 +12917,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/cli/gen.llms.txt",
       "keywords": [
         "GoFrame",
         "Golang",
@@ -11827,7 +13043,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/cli/gen.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -11908,7 +13124,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/cli/gen.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -11959,7 +13175,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/cli/gen.llms.txt",
       "keywords": [
         "代码生成",
         "GoFrame",
@@ -12010,7 +13226,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/cli/gen.llms.txt",
       "keywords": [
         "GoFrame",
         "Golang实体对象",
@@ -12071,7 +13287,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/cli.llms.txt",
       "keywords": [
         "工具安装",
         "GoFrame",
@@ -12137,7 +13353,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/cli.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -12188,7 +13404,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/cli.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -12254,7 +13470,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/cli.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -12315,7 +13531,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/cli.llms.txt",
       "keywords": [
         "交叉编译",
         "GoFrame",
@@ -12371,7 +13587,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/cli.llms.txt",
       "keywords": [
         "GoFrame",
         "自动编译",
@@ -12427,7 +13643,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/cli.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -12478,7 +13694,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/cli.llms.txt",
       "keywords": [
         "GoFrame框架",
         "Docker镜像编译",
@@ -12529,7 +13745,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/cli.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -12580,7 +13796,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/cli.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -12614,7 +13830,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/design/project.llms.txt",
       "keywords": [
         "GoFrame框架",
         "代码分层设计",
@@ -12705,7 +13921,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/design/project.llms.txt",
       "keywords": [
         "GoFrame",
         "工程目录设计",
@@ -12836,7 +14052,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/design/project.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -12887,7 +14103,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/design/project.llms.txt",
       "keywords": [
         "GoFrame框架",
         "结构化编程",
@@ -12958,7 +14174,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/design/project.llms.txt",
       "keywords": [
         "GoFrame",
         "数据模型",
@@ -13024,7 +14240,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/design/project.llms.txt",
       "keywords": [
         "GoFrame",
         "微服务",
@@ -13090,7 +14306,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/design/project-dao.llms.txt",
       "keywords": [
         "DAO",
         "GoFrame",
@@ -13201,7 +14417,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/design/project-dao.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -13307,7 +14523,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/design/project-dao.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -13348,7 +14564,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/design.llms.txt",
       "keywords": [
         "模块化设计",
         "软件解耦",
@@ -13464,7 +14680,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/design.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -13530,7 +14746,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/design.llms.txt",
       "keywords": [
         "GoFrame",
         "全链路跟踪",
@@ -13616,7 +14832,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/design.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -13702,7 +14918,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/design.llms.txt",
       "keywords": [
         "GoFrame",
         "接口化",
@@ -13768,7 +14984,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/design.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -13819,7 +15035,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/design.llms.txt",
       "keywords": [
         "GoFrame框架",
         "Go语言",
@@ -13865,7 +15081,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/design.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -13941,7 +15157,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/design.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -13982,7 +15198,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/other.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -14058,7 +15274,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/other.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -14104,7 +15320,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/other.llms.txt",
       "keywords": [
         "系统信号",
         "Linux信号",
@@ -14150,7 +15366,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/other.llms.txt",
       "keywords": [
         "其他资料",
         "GoFrame",
@@ -14191,7 +15407,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/install-go.llms.txt",
       "keywords": [
         "GoFrame",
         "Go开发",
@@ -14257,7 +15473,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/install-go.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -14298,7 +15514,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/install-go.llms.txt",
       "keywords": [
         "Go Module",
         "GoFrame",
@@ -14354,7 +15570,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/install-go.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -14435,7 +15651,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/install-go.llms.txt",
       "keywords": [
         "私有依赖管理",
         "Go Modules",
@@ -14481,7 +15697,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/micro-service.llms.txt",
       "keywords": [
         "环境准备",
         "微服务",
@@ -14527,7 +15743,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/micro-service.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -14618,7 +15834,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/micro-service.llms.txt",
       "keywords": [
         "GoFrame",
         "微服务",
@@ -14679,7 +15895,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/micro-service.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -14725,7 +15941,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/micro-service.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -14781,7 +15997,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/micro-service.llms.txt",
       "keywords": [
         "GoFrame框架",
         "服务注册",
@@ -14857,7 +16073,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/micro-service.llms.txt",
       "keywords": [
         "负载均衡",
         "GoFrame",
@@ -14918,7 +16134,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/micro-service.llms.txt",
       "keywords": [
         "GoFrame",
         "微服务",
@@ -14979,7 +16195,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/micro-service.llms.txt",
       "keywords": [
         "GoFrame",
         "配置管理",
@@ -15055,7 +16271,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/deploy.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -15131,7 +16347,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/deploy.llms.txt",
       "keywords": [
         "代理部署",
         "GoFrame",
@@ -15182,7 +16398,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/deploy.llms.txt",
       "keywords": [
         "容器部署",
         "docker",
@@ -15243,7 +16459,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/deploy.llms.txt",
       "keywords": [
         "项目部署",
         "GoFrame",
@@ -15284,7 +16500,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/encoding.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -15330,7 +16546,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/encoding.llms.txt",
       "keywords": [
         "编码",
         "解码",
@@ -15371,7 +16587,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/encoding.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -15422,7 +16638,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/encoding-gjson.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -15468,7 +16684,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/encoding-gjson.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -15514,7 +16730,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/encoding-gjson.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -15575,7 +16791,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/encoding-gjson.llms.txt",
       "keywords": [
         "GoFrame框架",
         "Struct转换",
@@ -15616,7 +16832,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/encoding-gjson.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -15672,7 +16888,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/encoding-gjson.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -15707,7 +16923,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/encoding-gjson.llms.txt",
       "keywords": [
         "GoFrame",
         "Json对象",
@@ -16133,7 +17349,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/encoding-gjson.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -16189,7 +17405,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/encoding.llms.txt",
       "keywords": [
         "BASE64",
         "GoFrame",
@@ -16224,7 +17440,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/encoding.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -16259,7 +17475,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/encoding.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -16310,7 +17526,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/encoding.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -16345,7 +17561,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/encoding.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -16380,7 +17596,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/encoding.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -16415,7 +17631,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/encoding.llms.txt",
       "keywords": [
         "TOML",
         "编解码",
@@ -16450,7 +17666,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/encoding.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -16485,7 +17701,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/encoding.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -16520,7 +17736,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/error.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -16555,7 +17771,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/error.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -16590,7 +17806,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/error.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -16631,7 +17847,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/test.llms.txt",
       "keywords": [
         "GoFrame",
         "单元测试",
@@ -16677,7 +17893,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/test.llms.txt",
       "keywords": [
         "单元测试",
         "GoFrame",
@@ -16718,7 +17934,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/debug.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -16753,7 +17969,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/debug.llms.txt",
       "keywords": [
         "功能调试",
         "调试工具",
@@ -16794,7 +18010,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/crypto.llms.txt",
       "keywords": [
         "MD5算法",
         "GoFrame",
@@ -16829,7 +18045,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/crypto.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -16864,7 +18080,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/crypto.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -16899,7 +18115,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/crypto.llms.txt",
       "keywords": [
         "SHA1",
         "gsha1",
@@ -16934,7 +18150,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/crypto.llms.txt",
       "keywords": [
         "CRC32",
         "gcrc32",
@@ -16969,7 +18185,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/crypto.llms.txt",
       "keywords": [
         "加密",
         "解密",
@@ -17010,7 +18226,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/util.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -17066,7 +18282,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/util.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -17122,7 +18338,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/util.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -17178,7 +18394,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/util.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -17213,7 +18429,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/util.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -17248,7 +18464,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/util.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -17283,7 +18499,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/util.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -17344,7 +18560,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/util.llms.txt",
       "keywords": [
         "实用工具",
         "GoFrame",
@@ -17385,7 +18601,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/database.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -17420,7 +18636,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/database.llms.txt",
       "keywords": [
         "Redis客户端",
         "gredis",
@@ -17455,7 +18671,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/database.llms.txt",
       "keywords": [
         "数据管理",
         "数据库组件",
@@ -17496,7 +18712,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gtype.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -17542,7 +18758,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gtype.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -17577,7 +18793,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gtype.llms.txt",
       "keywords": [
         "GoFrame",
         "安全类型",
@@ -17623,7 +18839,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gqueue.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -17694,7 +18910,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gqueue.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -17729,7 +18945,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gqueue.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -17775,7 +18991,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gpool.llms.txt",
       "keywords": [
         "对象复用",
         "GoFrame",
@@ -17821,7 +19037,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gpool.llms.txt",
       "keywords": [
         "对象复用",
         "GoFrame框架",
@@ -17872,7 +19088,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gvar.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -17918,7 +19134,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gvar.llms.txt",
       "keywords": [
         "方法介绍",
         "泛型类型",
@@ -18229,7 +19445,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gvar.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -18275,7 +19491,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gvar.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -18320,7 +19536,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gset.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -18401,7 +19617,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gset.llms.txt",
       "keywords": [
         "GoFrame",
         "性能测试",
@@ -18436,7 +19652,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gset.llms.txt",
       "keywords": [
         "GoFrame",
         "集合类型",
@@ -18627,7 +19843,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gset.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -18673,7 +19889,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-glist.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -18749,7 +19965,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-glist.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -18784,7 +20000,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-glist.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -18830,7 +20046,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gtree.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -18876,7 +20092,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gtree.llms.txt",
       "keywords": [
         "GoFrame",
         "树形结构",
@@ -19112,7 +20328,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gtree.llms.txt",
       "keywords": [
         "GoFrame",
         "树形容器",
@@ -19158,7 +20374,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container.llms.txt",
       "keywords": [
         "数据结构",
         "GoFrame",
@@ -19199,7 +20415,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-garray.llms.txt",
       "keywords": [
         "GoFrame",
         "数组",
@@ -19305,7 +20521,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-garray.llms.txt",
       "keywords": [
         "GoFrame",
         "数组操作",
@@ -19631,7 +20847,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-garray.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -19677,7 +20893,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gmap.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -19768,7 +20984,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gmap.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -19814,7 +21030,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gmap.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -19875,7 +21091,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/container-gmap.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -20121,7 +21337,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/network.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -20162,7 +21378,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/network-gtcp.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -20208,7 +21424,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/network-gtcp-conn.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -20254,7 +21470,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/network-gtcp.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -20300,7 +21516,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/network-gtcp.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -20335,7 +21551,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/network-gtcp-conn.llms.txt",
       "keywords": [
         "TCP",
         "粘包",
@@ -20396,7 +21612,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/network-gtcp-conn.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -20467,7 +21683,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/network-gtcp.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -20502,7 +21718,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/network-gudp.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -20548,7 +21764,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/network-gudp.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -20583,7 +21799,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/network-gudp.llms.txt",
       "keywords": [
         "GoFrame",
         "UDP组件",
@@ -20634,7 +21850,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/text-gregex.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -20669,7 +21885,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/text-gregex.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -20751,7 +21967,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/text-gregex.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -20797,7 +22013,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/text.llms.txt",
       "keywords": [
         "GoFrame",
         "字符串处理",
@@ -21398,7 +22614,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/text.llms.txt",
       "keywords": [
         "文本处理",
         "GoFrame",
@@ -21439,7 +22655,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gtimer.llms.txt",
       "keywords": [
         "定时器",
         "基本使用",
@@ -21500,7 +22716,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gtimer.llms.txt",
       "keywords": [
         "定时器",
         "并发安全",
@@ -21561,7 +22777,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gtimer.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -21602,7 +22818,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gcron.llms.txt",
       "keywords": [
         "GoFrame",
         "定时任务",
@@ -21658,7 +22874,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gcron.llms.txt",
       "keywords": [
         "定时任务",
         "GoFrame",
@@ -21739,7 +22955,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gcron.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -21774,7 +22990,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gcron.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -21815,7 +23031,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gcron.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -21866,7 +23082,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gproc.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -21927,7 +23143,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os.llms.txt",
       "keywords": [
         "内存锁",
         "动态互斥锁",
@@ -21973,7 +23189,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os.llms.txt",
       "keywords": [
         "GoFrame框架",
         "gmutex互斥锁",
@@ -22024,7 +23240,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -22080,7 +23296,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -22115,7 +23331,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -22150,7 +23366,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -22185,7 +23401,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os.llms.txt",
       "keywords": [
         "GoFrame",
         "环境变量管理",
@@ -22271,7 +23487,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gproc.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -22322,7 +23538,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gproc.llms.txt",
       "keywords": [
         "GoFrame",
         "信号监听",
@@ -22373,7 +23589,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -22408,7 +23624,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -22443,7 +23659,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gproc.llms.txt",
       "keywords": [
         "进程管理",
         "进程通信",
@@ -22478,7 +23694,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gproc.llms.txt",
       "keywords": [
         "进程管理",
         "进程间通信",
@@ -22524,7 +23740,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os.llms.txt",
       "keywords": [
         "配置管理",
         "GoFrame",
@@ -22559,7 +23775,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gtime.llms.txt",
       "keywords": [
         "时间管理",
         "时间格式",
@@ -22594,7 +23810,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gtime.llms.txt",
       "keywords": [
         "时间管理",
         "时间对象",
@@ -22660,7 +23876,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gtime.llms.txt",
       "keywords": [
         "时间管理",
         "GoFrame",
@@ -22706,7 +23922,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gtime.llms.txt",
       "keywords": [
         "GoFrame",
         "时区设置",
@@ -22762,7 +23978,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gtime.llms.txt",
       "keywords": [
         "时间管理",
         "GoFrame",
@@ -22943,7 +24159,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gtime.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -22989,7 +24205,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os.llms.txt",
       "keywords": [
         "GoFrame",
         "gfile",
@@ -23450,7 +24666,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gfsnotify.llms.txt",
       "keywords": [
         "添加监控",
         "文件监控",
@@ -23496,7 +24712,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gfsnotify.llms.txt",
       "keywords": [
         "文件监控",
         "移除监控",
@@ -23542,7 +24758,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gfsnotify.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -23588,7 +24804,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os-gfsnotify.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -23634,7 +24850,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os.llms.txt",
       "keywords": [
         "系统管理",
         "操作系统",
@@ -23675,7 +24891,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os.llms.txt",
       "keywords": [
         "资源管理",
         "GoFrame",
@@ -23710,7 +24926,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -23816,7 +25032,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/os.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -23872,7 +25088,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -23923,7 +25139,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/i18n.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -23958,7 +25174,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/i18n.llms.txt",
       "keywords": [
         "I18N",
         "国际化",
@@ -23999,7 +25215,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/contrib-nosql-redis.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -24060,7 +25276,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/contrib-nosql-redis.llms.txt",
       "keywords": [
         "Redis示例",
         "GoFrame框架",
@@ -24116,7 +25332,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/contrib-nosql-redis.llms.txt",
       "keywords": [
         "Redis命令交互",
         "Do方法",
@@ -24172,7 +25388,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/contrib-nosql-redis.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -24218,7 +25434,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/contrib-nosql-redis.llms.txt",
       "keywords": [
         "Redis",
         "接口化设计",
@@ -24269,7 +25485,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/components/contrib-nosql-redis.llms.txt",
       "keywords": [
         "GoFrame框架",
         "gredis组件",
@@ -24320,7 +25536,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/paging.llms.txt",
       "keywords": [
         "动态分页",
         "GoFrame",
@@ -24355,7 +25571,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/paging.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -24401,7 +25617,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/paging.llms.txt",
       "keywords": [
         "Ajax分页",
         "分页管理",
@@ -24436,7 +25652,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/paging.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -24471,7 +25687,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/paging.llms.txt",
       "keywords": [
         "自定义分页",
         "分页管理",
@@ -24517,7 +25733,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/paging.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -24578,7 +25794,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/server-config.llms.txt",
       "keywords": [
         "服务配置",
         "配置文件",
@@ -24639,7 +25855,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/senior.llms.txt",
       "keywords": [
         "GoFrame",
         "静态文件服务",
@@ -24705,7 +25921,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/senior.llms.txt",
       "keywords": [
         "GoFrame",
         "Server日志管理",
@@ -24791,7 +26007,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/senior.llms.txt",
       "keywords": [
         "GoFrame",
         "HTTPS",
@@ -24872,7 +26088,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/senior.llms.txt",
       "keywords": [
         "平滑重启",
         "热重启",
@@ -24968,7 +26184,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/senior.llms.txt",
       "keywords": [
         "CORS",
         "跨域请求",
@@ -25034,7 +26250,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/senior.llms.txt",
       "keywords": [
         "CSRF防御",
         "GoFrame框架",
@@ -25115,7 +26331,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/senior.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -25221,7 +26437,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/senior.llms.txt",
       "keywords": [
         "WebSocket",
         "GoFrame",
@@ -25287,7 +26503,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/senior.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -25338,7 +26554,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/senior.llms.txt",
       "keywords": [
         "GoFrame",
         "PProf",
@@ -25419,7 +26635,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/senior.llms.txt",
       "keywords": [
         "SameSite设置",
         "GoFrame",
@@ -25475,7 +26691,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/senior.llms.txt",
       "keywords": [
         "高级特性",
         "GoFrame",
@@ -25516,7 +26732,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/senior.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -25562,7 +26778,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/api-document.llms.txt",
       "keywords": [
         "OpenAPIv3",
         "GoFrame",
@@ -25638,7 +26854,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/api-document.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -25699,7 +26915,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/api-document.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -25745,7 +26961,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -25831,7 +27047,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/router.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -25902,7 +27118,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/router-registering.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -25953,7 +27169,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/router-registering-strict-router.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -26014,7 +27230,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/router-registering-strict-router.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -26100,7 +27316,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/router-registering-strict-router.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -26146,7 +27362,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/router-registering-strict-router.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -26192,7 +27408,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/router-middleware.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -26283,7 +27499,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/router-middleware.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -26344,7 +27560,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/router-middleware.llms.txt",
       "keywords": [
         "路由管理",
         "中间件",
@@ -26385,7 +27601,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/router-middleware.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -26441,7 +27657,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/router.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -26482,7 +27698,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/response.llms.txt",
       "keywords": [
         "GoFrame框架",
         "Response缓冲",
@@ -26528,7 +27744,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/response.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -26579,7 +27795,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/response.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -26625,7 +27841,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/response.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -26671,7 +27887,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/response.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -26717,7 +27933,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/response.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -26763,7 +27979,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/response.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -26824,7 +28040,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web.llms.txt",
       "keywords": [
         "Cookie",
         "GoFrame",
@@ -26875,7 +28091,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web.llms.txt",
       "keywords": [
         "异常处理",
         "GoFrame",
@@ -26946,7 +28162,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -26997,7 +28213,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -27038,7 +28254,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/server-config.llms.txt",
       "keywords": [
         "GoFrame框架",
         "服务配置",
@@ -27073,7 +28289,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/server-config.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -27124,7 +28340,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/server-config.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -27165,7 +28381,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/router-registering.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -27226,7 +28442,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/router-registering.llms.txt",
       "keywords": [
         "路由注册",
         "对象注册",
@@ -27297,7 +28513,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/router-registering.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -27363,7 +28579,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/request.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -27419,7 +28635,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/request.llms.txt",
       "keywords": [
         "对象转换",
         "参数映射",
@@ -27480,7 +28696,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/request.llms.txt",
       "keywords": [
         "GoFrame",
         "请求校验",
@@ -27526,7 +28742,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/request.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -27572,7 +28788,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/request.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -27638,7 +28854,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/request.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -27689,7 +28905,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/request.llms.txt",
       "keywords": [
         "自定义参数",
         "请求变量",
@@ -27724,7 +28940,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/request.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -27780,7 +28996,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/request.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -27815,7 +29031,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/response.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -27891,7 +29107,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/http-client.llms.txt",
       "keywords": [
         "HTTP",
         "GoFrame",
@@ -27982,7 +29198,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/http-client.llms.txt",
       "keywords": [
         "GoFrame",
         "HTTP客户端",
@@ -28048,7 +29264,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/http-client.llms.txt",
       "keywords": [
         "HTTPClient",
         "自定义Cookie",
@@ -28094,7 +29310,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/http-client.llms.txt",
       "keywords": [
         "HTTPClient",
         "自定义Header",
@@ -28140,7 +29356,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/http-client.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -28191,7 +29407,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/http-client.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -28237,7 +29453,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/http-client.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -28283,7 +29499,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/http-client.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -28334,7 +29550,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/http-client.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -28410,7 +29626,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/http-client.llms.txt",
       "keywords": [
         "HTTPClient",
         "GoFrame",
@@ -28456,7 +29672,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/http-client.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -28517,7 +29733,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/http-client.llms.txt",
       "keywords": [
         "HTTP客户端",
         "监控指标",
@@ -28563,7 +29779,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/session.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -28609,7 +29825,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/session.llms.txt",
       "keywords": [
         "GoFrame",
         "Session存储",
@@ -28655,7 +29871,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/session.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -28701,7 +29917,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/session.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -28747,7 +29963,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/session.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -28793,7 +30009,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web/session.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -28859,7 +30075,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/docs/web.llms.txt",
       "keywords": [
         "WEB服务开发",
         "GoFrame框架",
@@ -28900,7 +30116,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick.llms.txt",
       "keywords": [
         "快速开始",
         "GoFrame框架",
@@ -28941,7 +30157,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -28992,7 +30208,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick.llms.txt",
       "keywords": [
         "GoFrame框架",
         "Web Server",
@@ -29043,7 +30259,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -29094,7 +30310,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -29150,7 +30366,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -29211,7 +30427,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick.llms.txt",
       "keywords": [
         "GoFrame",
         "中间件",
@@ -29267,7 +30483,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick.llms.txt",
       "keywords": [
         "GoFrame框架",
         "统一返回结构",
@@ -29338,7 +30554,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -29414,7 +30630,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -29460,7 +30676,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick/scaffold.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -29536,7 +30752,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick/scaffold-api.llms.txt",
       "keywords": [
         "GoFrame",
         "数据表设计",
@@ -29587,7 +30803,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick/scaffold-api.llms.txt",
       "keywords": [
         "接口开发",
         "Golang",
@@ -29628,7 +30844,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick/scaffold-api.llms.txt",
       "keywords": [
         "GoFrame",
         "CLI工具",
@@ -29694,7 +30910,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick/scaffold-api.llms.txt",
       "keywords": [
         "GoFrame",
         "接口定义",
@@ -29760,7 +30976,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick/scaffold-api.llms.txt",
       "keywords": [
         "GoFrame",
         "API代码生成",
@@ -29821,7 +31037,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick/scaffold-api.llms.txt",
       "keywords": [
         "GoFrame",
         "CRUD逻辑",
@@ -29897,7 +31113,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick/scaffold-api.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -29963,7 +31179,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick/scaffold-api.llms.txt",
       "keywords": [
         "GoFrame",
         "启动服务",
@@ -30039,7 +31255,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick/scaffold.llms.txt",
       "keywords": [
         "GoFrame框架",
         "项目启动",
@@ -30125,7 +31341,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick/scaffold.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame框架",
@@ -30166,7 +31382,7 @@
       "categoryPath": [
         "文档"
       ],
-      "topicBundle": "tutorials-and-community",
+      "columnLlmsUrl": "https://goframe.org/quick/scaffold.llms.txt",
       "keywords": [
         "GoFrame框架",
         "Web项目",

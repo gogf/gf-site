@@ -1,0 +1,36 @@
+# GoFrame — 时间管理-gtime
+
+> gtime模块是GoFrame框架的通用时间管理模块，拓展了Golang标准库time的功能，提供了自定义的日期格式化语法，对PHP的date函数格式有良好兼容性，使PHP开发者在Go中实现时间管理时更加便利。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：组件列表 / 系统相关 / 时间管理-gtime
+- 栏目主页：https://goframe.org/docs/components/os-gtime
+- 栏目导读 (Markdown)：https://goframe.org/docs/components/os-gtime.md
+- 文档版本：2.8.x
+- 收录文档：5 篇（总计约 5,612 tokens，最近更新：2025-03-17）
+- 上级栏目索引：[系统相关](https://goframe.org/docs/components/os.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [时间管理-时间格式](https://goframe.org/docs/components/os-gtime-format.md)（更新：2025-03-17，约 545 tokens）
+  - 摘要：GoFrame框架中的时间管理模块，重点讲解gtime.Time对象的时间格式自定义功能。通过对比标准库time.Time的Format方法，gtime提供了Layout方法以实现标准格式日期转换，同时列出了gtime模块支持的各种时间格式语法的细节，帮助开发者高效管理与转换日期时间。
+  - 关键词：时间管理, 时间格式, GoFrame, gtime, 时间转换, 自定义格式, 日期格式, 时间语法
+- [时间管理-时间对象](https://goframe.org/docs/components/os-gtime-time.md)（更新：2025-03-17，约 935 tokens）
+  - 摘要：通过GoFrame创建和管理时间对象，包括通过标准库time.Time对象、Unix时间戳、时间字符串等创建gtime.Time对象的方法。同时讲解了如何使用自定义和标准库格式对时间进行格式化，并展示了时间对象的链式操作示例，帮助开发者更高效地处理时间数据。
+  - 核心章节：时间对象 | 创建对象 | 使用示例
+  - 关键词：时间管理, 时间对象, GoFrame, 时间戳, 格式化, 标准库, 自定义时间, 时间字符串
+- [时间管理-工具方法](https://goframe.org/docs/components/os-gtime-common-funcs.md)（更新：2025-03-17，约 1,071 tokens）
+  - 摘要：使用GoFrame框架进行时间管理工具方法，包括获取当前时间戳、日期和时间设置的方法，如Timestamp、Date和SetTimeZone，以及如何通过StrToTime解析常见时间格式字符串为gtime.Time对象。通过GoFrame框架，开发者可以便利地进行多种时间格式转换和时区设置。
+  - 核心章节：示例1，基本使用 | 示例2， StrToTime
+  - 关键词：时间管理, GoFrame, 时间戳, 日期处理, 全球时区, 时间格式解析, gtime时间对象, 工具方法
+- [时间管理-时区设置](https://goframe.org/docs/components/os-gtime-timezone.md)（更新：2025-03-17，约 568 tokens）
+  - 摘要：使用GoFrame框架中的gtime组件进行全局时区设置，解释SetTimeZone方法的使用限制及注意事项，并提供代码示例展示程序中如何正确管理和转换时间，尤其是在涉及多个时区的业务场景中。
+  - 核心章节：SetTimeZone 设置全局时区 | 时区设置注意事项
+  - 关键词：GoFrame, 时区设置, SetTimeZone, 时间管理, gtime, 标准库, 时间转换, 日志输出
+- [时间管理-方法介绍](https://goframe.org/docs/components/os-gtime-funcs.md)（更新：2025-03-17，约 2,493 tokens）
+  - 摘要：GoFrame框架中与时间管理相关的方法，包括如何创建时间对象、格式化时间、设置时区与获取时间戳等多种功能的实现，可以帮助开发者更加方便地进行时间操作与管理。
+  - 核心章节：New | Now | Format | String | Timestamp | ToZone 等
+  - 关键词：时间管理, GoFrame, 时间对象, 时间格式, 时区设置, 时间戳, 时间操作, 时间比较

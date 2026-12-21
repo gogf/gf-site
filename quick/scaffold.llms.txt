@@ -1,0 +1,68 @@
+# GoFrame — 项目脚手架
+
+> 利用GoFrame框架搭建项目脚手架，尤其适合希望通过Go语言与GoFrame框架高效结合，实现前端与后端技术的无缝集成的开发者，助力快速启动与灵活高效的项目开发。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：项目脚手架
+- 栏目主页：https://goframe.org/quick/scaffold
+- 文档版本：2.8.x
+- 收录文档：11 篇（总计约 12,938 tokens，最近更新：2025-05-08）
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [接口开发](https://goframe.org/quick/scaffold-api.llms.txt)（7 篇，约 8,781 tokens）：学习使用GoFrame框架提供的工具开发CRUD接口，包括API开发的基本步骤和技巧，并提供完整示例源码以供参考，帮助初学者快速上手接口开发。
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [基本介绍](https://goframe.org/quick/scaffold-index.md)（更新：2025-03-17，约 1,614 tokens）
+  - 摘要：使用GoFrame框架的脚手架来构建一个简单且完整的业务项目。内容涵盖框架工具的安装与验证、创建工程项目模板、项目模板的运行以及如何升级框架版本等重要步骤。项目模板默认支持HTTP Web Server，并提供接口文档展示与Swagger页面查看功能。
+  - 核心章节：安装框架工具 | 创建项目模板 | 运行项目模板 | 升级框架版本 | 学习小结
+  - 关键词：GoFrame, GoFrame框架, 业务项目, 脚手架, 安装工具, 工程目录, 项目模板, 运行项目
+- [项目启动](https://goframe.org/quick/scaffold-boost.md)（更新：2025-03-17，约 1,361 tokens）
+  - 摘要：当您开始第一个项目时，可能对工程目录感到困惑，但通过本章节，您可以了解项目的启动过程及其涉及的目录。主要程序入口为main.go，通过调用internal/cmd包引导程序启动。默认创建的HTTP Server支持多种路由注册，使项目启动简单快捷。具体使用细节可参阅GoFrame框架的相关文档。
+  - 核心章节：main.go | 引导启动 | 路由注册 | 路由对象 | 运行服务 | 学习小结
+  - 关键词：GoFrame框架, 项目启动, 程序启动, main.go, 引导启动, 路由注册, HTTP Server, 分组路由
+- [What's Next](https://goframe.org/quick/scaffold-next.md)（更新：2025-05-08，约 523 tokens）
+  - 摘要：总结了使用GoFrame框架进行业务项目搭建、项目启动、配置组件使用、数据库组件使用的基础知识，并提供了Web项目和微服务开发的学习路径。建议通过丰富的示例项目，提高对GoFrame框架的掌握，特别是其核心组件的使用。
+  - 核心章节：简单总结 | 接下来的学习 | 重要的Tips
+  - 关键词：GoFrame框架, Web项目, 微服务开发, 核心组件, 业务项目, API项目, 服务组件, 配置组件
+
+### 接口开发
+
+- [Step1 - 设计数据表](https://goframe.org/quick/scaffold-api-sql.md)（更新：2025-03-17，约 483 tokens）
+  - 摘要：设计和应用MySQL数据表。我们通过定义用户信息的数据表结构并结合Docker运行MySQL进行数据表的实践操作，包括创建表结构和应用SQL语句，帮助您快速掌握数据库操作技能。
+  - 核心章节：设计数据表 | 应用数据表 | 学习小结
+  - 关键词：GoFrame, 数据表设计, MySQL数据库, Docker, SQL语句, InnoDB, 自动增量, varchar
+- [接口开发🌟](https://goframe.org/quick/scaffold-api.md)（更新：2025-03-17，约 659 tokens）
+  - 摘要：学习使用GoFrame框架提供的工具开发CRUD接口，包括API开发的基本步骤和技巧，并提供完整示例源码以供参考，帮助初学者快速上手接口开发。
+  - 核心章节：目录导航
+  - 关键词：接口开发, Golang, CRUD接口, GoFrame, GoFrame框架, API开发, 脚手架工具, 快速演示
+- [Step2 - 生成/dao/do/entity](https://goframe.org/quick/scaffold-api-gen-dao.md)（更新：2025-03-17，约 1,464 tokens）
+  - 摘要：使用GoFrame框架中的脚手架工具进行数据访问对象的自动生成，确保CLI工具配置正确，然后通过命令执行代码生成，创建数据库表后生成相应的dao、do和entity文件，以简化数据表的CRUD操作。展示了具体的文件结构和使用方式，以及不同类型文件的生成原理。
+  - 核心章节：检查工具配置 | 执行代码生成 | 学习小结
+  - 关键词：GoFrame, CLI工具, 数据访问对象, 自动化生成, 数据模型, 数据库配置, Make命令, 数据转换
+- [Step3 - 编写api接口定义](https://goframe.org/quick/scaffold-api-definition.md)（更新：2025-03-17，约 1,367 tokens）
+  - 摘要：在项目的api目录下定义CRUD接口，采用RESTful风格的接口设计，使用HTTP Method来规范接口请求。接口定义中使用g.Meta管理元数据信息，包括路由地址、请求方式和接口描述。请求参数和返回数据结构体定义了详细的参数校验规则。接口版本控制上开始使用v1版本，以便维护未来的兼容性。接口参数采用灵活接收方式，满足接口请求的多样化需求。
+  - 核心章节：创建接口 | 删除接口 | 更新接口 | 查询接口（单个） | 查询接口（列表） | 学习小结
+  - 关键词：GoFrame, 接口定义, RESTful, HTTP Method, 版本控制, 参数校验, 用户管理, 元数据管理
+- [Step4 - 生成controller代码](https://goframe.org/quick/scaffold-api-controller.md)（更新：2025-03-17，约 1,449 tokens）
+  - 摘要：根据API定义生成控制器代码，包括API接口文件、路由对象管理及路由实现代码等内容，利用GoFrame框架的命令工具快速生成相关代码模板，确保接口的完整实现，并展示如何通过一个个文件实现具体业务逻辑。
+  - 核心章节：根据api生成代码 | api接口抽象文件 | controller路由对象管理 | controller路由实现代码 | 学习小结
+  - 关键词：GoFrame, API代码生成, 控制器代码, 生成控制器, 代码自动生成, 接口实现, GoFrame框架, 路由对象管理
+- [Step5 - 完成接口逻辑实现](https://goframe.org/quick/scaffold-api-implements.md)（更新：2025-03-17，约 1,343 tokens）
+  - 摘要：使用GoFrame框架完成接口逻辑实现。通过项目脚手架，预先生成了与项目业务逻辑无关的代码，集中在业务逻辑实现。介绍了CRUD操作的具体实现过程，包括创建、更新、删除和查询接口的实现方法。详细阐述了数据操作过程中对参数的校验、表单数据的插入与更新、数据的智能映射和校验机制，以及如何高效地利用GoFrame框架的功能进行开发。
+  - 核心章节：创建接口 | 删除接口 | 更新接口 | 查询接口（单个） | 查询接口（列表） | 学习小结
+  - 关键词：GoFrame, CRUD逻辑, 接口创建, 参数校验, 更新接口, 删除接口, 查询接口, 数据表操作
+- [Step6 - 配置与路由](https://goframe.org/quick/scaffold-api-config-and-route.md)（更新：2025-03-17，约 1,081 tokens）
+  - 摘要：引入mysql数据库驱动、添加数据库配置和路由注册步骤。详细说明了脚手架项目模板中的配置，包括工具配置和业务配置，以及如何进行配置文件的修改。
+  - 核心章节：引入数据库驱动 | 添加数据库配置 | 添加路由注册 | 学习小结
+  - 关键词：GoFrame, GoFrame框架, 数据库驱动, mysql, 路由, 配置, API, 服务器配置
+- [Step7 - 启动与测试](https://goframe.org/quick/scaffold-api-run-and-test.md)（更新：2025-03-17，约 1,594 tokens）
+  - 摘要：通过命令行启动服务，并使用swagger生成接口文档。支持创建用户、查询用户信息、修改用户数据以及删除用户的RESTful API接口。同时支持使用curl命令进行接口测试，提供详细的校验规则和错误码以确保数据的准确性和可靠性。
+  - 核心章节：启动服务 | 接口文档 | 接口测试 | 学习小结
+  - 关键词：GoFrame, 启动服务, 接口文档, 接口测试, RESTful API, CRUD, 接口校验, 数据查询

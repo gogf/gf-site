@@ -1,0 +1,61 @@
+# GoFrame — HTTPClient
+
+> GoFrame框架提供的强大HTTP客户端gclient组件，支持HTTP请求的便捷链式操作。客户端支持自定义请求设置及返回对象操作，并详细介绍了超时、Cookie、Header等参数的设置方法。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：WEB服务开发 / HTTPClient
+- 栏目主页：https://goframe.org/docs/web/http-client
+- 栏目导读 (Markdown)：https://goframe.org/docs/web/http-client.md
+- 文档版本：2.8.x
+- 收录文档：11 篇（总计约 6,750 tokens，最近更新：2025-03-17）
+- 上级栏目索引：[WEB服务开发](https://goframe.org/docs/web.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [HTTPClient-基本使用](https://goframe.org/docs/web/http-client-example.md)（更新：2025-03-17，约 1,009 tokens）
+  - 摘要：使用GoFrame框架通过基本的HTTP客户端操作来发送GET、POST、DELETE请求，并处理返回值。本文还讨论了如何使用POST方法发送JSON数据、使用多参数、map类型参数进行请求。同时，提供了*Bytes、*Content和*Var方法的简要介绍，以帮助开发者更便捷地处理HTTP请求和响应内容。
+  - 核心章节：基本使用 | *Bytes 及 *Content 方法 | *Var 方法
+  - 关键词：HTTP, GoFrame, GoFrame框架, HTTP客户端, GET请求, POST请求, JSON数据, DELETE请求
+- [HTTPClient-文件上传](https://goframe.org/docs/web/http-client-file-uploading.md)（更新：2025-03-17，约 1,453 tokens）
+  - 摘要：使用GoFrame框架进行HTTP客户端文件上传，实现了方便的文件上传功能，并提供了三个主要的接口以支持单个和多个文件的上传。详细讲解了服务端及客户端的实现代码，并提供了自定义文件名称和规范路由接收上传文件的方法，适用于需要集成文件上传功能的开发场景。
+  - 核心章节：服务端 | 客户端 | 自定义文件名称 | 规范路由接收上传文件
+  - 关键词：GoFrame, HTTP客户端, 文件上传, 服务器接口, 表单文件, GoFrame框架, 单文件上传, 多文件上传
+- [HTTPClient-自定义Cookie](https://goframe.org/docs/web/http-client-cookie.md)（更新：2025-03-17，约 446 tokens）
+  - 摘要：在使用GoFrame框架的HTTP客户端中自定义发送给服务端的Cookie内容，主要通过SetCookie和SetCookieMap方法实现。通过简单的服务端和客户端示例展示了如何设置与接收自定义的Cookie参数，实现HTTP客户端的个性化请求。
+  - 核心章节：服务端 | 客户端
+  - 关键词：HTTPClient, 自定义Cookie, GoFrame, GoFrame框架, SetCookie, SetCookieMap, HTTP客户端, ghttp
+- [HTTPClient-自定义Header](https://goframe.org/docs/web/http-client-header.md)（更新：2025-03-17，约 490 tokens）
+  - 摘要：通过GoFrame框架的HTTPClient功能，用户可以自定义HTTP请求的Header信息。本文介绍了如何利用SetHeader、SetHeaderMap和SetHeaderRaw等方法设置和发送Header，从而实现自定义链路跟踪信息，如Span-Id和Trace-Id。通过简单的代码示例，展示了客户端如何与服务端交互并返回结果。
+  - 核心章节：服务端 | 客户端
+  - 关键词：HTTPClient, 自定义Header, GoFrame, GoFrame框架, SetHeader, Header方法, Span-Id, Trace-Id
+- [HTTPClient-自定义ContentType](https://goframe.org/docs/web/http-client-content-type.md)（更新：2025-03-17，约 489 tokens）
+  - 摘要：在GoFrame框架中使用HTTPClient自定义请求的ContentType。通过不同的操作方法如ContentJson和ContentXml，可以设置请求的Content-Type分别为application/json和application/xml。同时也提供了自定义ContentType的方法例子，帮助开发者灵活设置请求参数和编码方式，以满足不同…
+  - 核心章节：示例1，提交 Json 请求 | 示例2，提交 Xml 请求 | 示例3，自定义 ContentType
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, ContentType, Json请求, Xml请求, 自定义ContentType, PostContent
+- [HTTPClient-自定义Transport](https://goframe.org/docs/web/http-client-transport.md)（更新：2025-03-17，约 469 tokens）
+  - 摘要：在GoFrame框架中，通过自定义Transport实现HTTPClient的高级用法。包括使用Unix Socket进行客户端与服务端通信的方法，以及设置客户端连接池大小参数的具体实现。示例提供了大量真实代码片段，帮助开发者更好地理解并应用这些技术。
+  - 核心章节：使用 Unix Socket | 设置客户端连接池大小参数
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, Transport, Unix Socket, 自定义Transport, http.Client, gclient.Client
+- [HTTPClient-请求信息打印](https://goframe.org/docs/web/http-client-raw-request-response.md)（更新：2025-03-17，约 340 tokens）
+  - 摘要：使用GoFrame框架中的HTTP客户端功能获取和打印HTTP请求的原始输入和输出信息。主要方法包括Raw、RawDump、RawRequest和RawResponse，适用于调试HTTP请求。示例展示了使用GoFrame框架发送POST请求并打印请求和响应的具体方法。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, HTTP客户端, 请求信息打印, 原始请求, 调试, 响应信息, HTTP请求
+- [HTTPClient-代理Proxy设置](https://goframe.org/docs/web/http-client-proxy.md)（更新：2025-03-17，约 237 tokens）
+  - 摘要：在GoFrame框架的HTTP客户端中设置代理服务器地址，支持http和socks5两种形式。通过SetProxy和Proxy方法，用户可以轻松配置代理，实现对外网资源的访问，包括普通调用示例和链式调用示例，帮助用户快速掌握代理功能的使用。
+  - 核心章节：代理 Proxy 设置 | 普通调用示例 | 链式调用示例
+  - 关键词：GoFrame, GoFrame框架, HTTP客户端, 代理设置, SetProxy, Proxy方法, http代理, socks5代理
+- [HTTPClient-拦截器/中间件](https://goframe.org/docs/web/http-client-middleware.md)（更新：2025-03-17，约 1,112 tokens）
+  - 摘要：GoFrame框架中的HTTPClient拦截器/中间件特性，可用于全局请求拦截和参数校验。通过中间件，开发者可以在请求的前置和后置阶段插入自定义逻辑，修改提交参数或返回参数，实现签名参数注入等功能，确保接口参数的安全性。
+  - 核心章节：基本介绍 | 中间件类型 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, 拦截器, 中间件, 客户端请求, 参数校验, 签名生成
+- [HTTPClient-常见问题](https://goframe.org/docs/web/http-client-faq.md)（更新：2025-03-17，约 366 tokens）
+  - 摘要：解释如何有效使用GoFrame框架中的gclient.Client对象，以提高效率和降低资源使用。包含gclient.Client对象复用的建议以及如何处理非法字符问题，通过示例演示设置正确的ContentType。
+  - 核心章节：是否需要保存复用创建的 gclient.Client 对象 | invalid semicolon separator in query
+  - 关键词：HTTPClient, GoFrame, GoFrame框架, gclient.Client, 连接池, 高效, 资源使用, 短连接请求
+- [HTTPClient-监控指标](https://goframe.org/docs/web/http-client-metrics.md)（更新：2025-03-17，约 339 tokens）
+  - 摘要：HTTP客户端的监控指标功能，默认情况下是关闭状态，以免影响性能。它提供了多种指标供用户参考，如请求执行的时间开销、连接创建时间以及请求的字节总大小等，只有在metric特性全局开启时才会启用这些指标，帮助用户更好地进行性能分析。
+  - 核心章节：指标列表 | 属性列表
+  - 关键词：HTTP客户端, 监控指标, 性能优化, 请求时间, GoFrame, 连接时间, 请求总数, 请求大小

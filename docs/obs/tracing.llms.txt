@@ -1,0 +1,61 @@
+# GoFrame — 服务链路跟踪
+
+> GoFrame框架支持服务链路跟踪，通过实现标准化的分布式链路跟踪，帮助开发者监控和分析服务之间的交互过程。利用此功能可以有效提高系统的性能和可靠性，帮助定位问题源头，优化服务架构，保证系统在复杂环境中的高效运行。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：服务可观测性 / 服务链路跟踪
+- 栏目主页：https://goframe.org/docs/obs/tracing
+- 栏目导读 (Markdown)：https://goframe.org/docs/obs/tracing.md
+- 文档版本：2.8.x
+- 收录文档：8 篇（总计约 13,268 tokens，最近更新：2025-03-17）
+- 上级栏目索引：[服务可观测性](https://goframe.org/docs/obs.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [链路跟踪-HTTP示例](https://goframe.org/docs/obs/tracing-http-example.llms.txt)（2 篇，约 3,857 tokens）：在使用GoFrame框架时进行链路跟踪。通过两个示例，演示服务间上下文数据传递以及HTTP、数据库、Redis和日志组件的完整链路跟踪，帮助开发者更好地掌握应用服务之间的请求处理过程，提高系统的监控和分析能力。
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [链路跟踪-背景知识](https://goframe.org/docs/obs/tracing-intro.md)（更新：2025-03-17，约 2,121 tokens）
+  - 摘要：OpenTelemetry项目的背景和重要概念，包括TracerProvider、Tracer、Span、Attributes、Events、SpanContext和Propagator等组件，并说明了GoFrame框架在这些技术上的支持，以及如何使用gtrace模块实现链路跟踪。此外，还列举了支持OpenTelemetry标准的GoFrame核心组件，如…
+  - 核心章节：OpenTelemetry | 重要概念 | 支持组件 | 参考资料
+  - 关键词：OpenTelemetry, 分布式链路跟踪, OpenTracing, OpenCensus, Tracer, Span, Attributes, Events
+- [链路跟踪-准备工作](https://goframe.org/docs/obs/tracing-prepare.md)（更新：2025-03-17，约 646 tokens）
+  - 摘要：在GoFrame框架中使用Jaeger实现链路追踪。我们将通过Jaeger和OpenTelemetry结合的方式，展示如何在系统中引入分布式追踪，包括Jaeger的快速部署方法，以及GoFrame框架中示例代码的位置和封装好的注册模块。
+  - 核心章节：Jaeger | 准备工作 | 示例代码地址 | Jaeger注册封装（即将在2.6.0版本移除） | OTLP HTTP注册封装 | OTLP GRPC注册封装
+  - 关键词：GoFrame, GoFrame框架, OpenTelemetry, Jaeger, 分布式追踪, 链路跟踪, docker, OTLP HTTP
+- [链路跟踪-基本示例](https://goframe.org/docs/obs/tracing-example.md)（更新：2025-03-17，约 1,104 tokens）
+  - 摘要：在单进程中使用GoFrame进行链路跟踪，通过创建Root Span来追踪方法调用链，并在Jaeger UI中查看结果。介绍了如何在方法间创建Span以记录方法调用过程，并通过详细的示例代码展示了如何在GoFrame框架中实现链路的信息传递与性能监控，帮助用户快速定位系统异常和发现性能瓶颈。
+  - 核心章节：单进程示例 | Root Span | 方法间Span创建 | 效果查看
+  - 关键词：GoFrame, 链路跟踪, 单进程, Root Span, Jaeger UI, Span创建, 方法调用, GoFrame框架
+- [链路跟踪-GRPC示例](https://goframe.org/docs/obs/tracing-grpc-example.md)（更新：2025-03-17，约 2,204 tokens）
+  - 摘要：使用GoFrame框架开发一个简单的GRPC服务端和客户端，并为GRPC微服务增加链路跟踪特性。示例代码说明了如何初始化Jaeger，用Redis适配器实现缓存，以及在客户端与服务端间进行链路信息传递。
+  - 核心章节：目录结构 | Protobuf | GRPC Server | GRPC Client | 效果查看
+  - 关键词：GoFrame, GRPC, 链路跟踪, 微服务, 客户端, 服务端, 缓存适配器, 数据库
+
+### 链路跟踪-最佳实践
+
+- [链路跟踪-TraceID注入和获取](https://goframe.org/docs/obs/tracing-practice-inject-traceid.md)（更新：2025-03-17，约 3,102 tokens）
+  - 摘要：在链路跟踪中如何使用GoFrame框架进行TraceID的注入和获取。TraceID是服务间请求关联的重要标识，通过Context参数传递，可在客户端和服务端中自动生成、承接或自定义TraceID。使用glog日志组件可以自动记录TraceID，GoFrame的Client和Server拥有便捷的TraceID管理方法。并提供了一些实践示例，包括自定义Tr…
+  - 核心章节：一、基本介绍 | 二、TraceID的注入 | 三、TraceID的获取 | 四、使用示例 | 五、常见问题
+  - 关键词：链路跟踪, TraceID, GoFrame, OpenTelemetry, Context, 客户端, 服务端, 日志
+
+### 链路跟踪-HTTP示例
+
+- [链路跟踪-HTTP示例-Baggage](https://goframe.org/docs/obs/tracing-http-example-baggage.md)（更新：2025-03-17，约 1,633 tokens）
+  - 摘要：使用GoFrame框架进行链路跟踪，重点展示了通过HTTP示例实现Baggage数据在服务间传递的方法。详细说明了客户端和服务端的代码实现，包括如何设置和获取Baggage，并提供了Jaeger查看链路信息的方式，为开发者在分布式系统中实现高效的链路跟踪提供了实用指南。
+  - 核心章节：baggage 链路数据传递 | 客户端 | 服务端 | 效果查看
+  - 关键词：GoFrame, GoFrame框架, 链路跟踪, HTTP示例, Baggage, 客户端, 服务端, Jaeger
+- [链路跟踪-HTTP示例-数据操作](https://goframe.org/docs/obs/tracing-http-example-with-database.md)（更新：2025-03-17，约 2,224 tokens）
+  - 摘要：该文档详细介绍了如何在GoFrame框架中实现链路跟踪，通过HTTP和数据库操作示例，展示了如何使用OTLP进行端到端的追踪。在示例中集成了缓存管理、数据库操作和Redis使用，通过Jaeger查看详细的链路信息，并分析了跨越客户端和服务端的追踪数据，帮助开发者优化和调试全流程。
+  - 核心章节：HTTP+DB+Redis+Logging | 客户端 | 服务端 | 效果查看
+  - 关键词：GoFrame, 链路跟踪, HTTP示例, 数据库操作, 缓存管理, ORM, Redis, OTLP
+- [链路跟踪-HTTP示例](https://goframe.org/docs/obs/tracing-http-example.md)（更新：2025-03-17，约 234 tokens）
+  - 摘要：在使用GoFrame框架时进行链路跟踪。通过两个示例，演示服务间上下文数据传递以及HTTP、数据库、Redis和日志组件的完整链路跟踪，帮助开发者更好地掌握应用服务之间的请求处理过程，提高系统的监控和分析能力。
+  - 核心章节：目录导航
+  - 关键词：GoFrame, GoFrame框架, 链路跟踪, HTTP示例, baggage, 上下文数据传递, HTTP+DB+Redis+Logging, 服务链路
