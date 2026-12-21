@@ -1,0 +1,44 @@
+# GoFrame — 数据返回
+
+> GoFrame框架中HTTP Server的数据返回处理。通过使用ghttp.Response对象及其提供的多种Write方法，用户可以实现高效的数据输出，包括Json、Xml格式的返回以及模板输出。此外，文中还涉及数据缓冲区的使用和HTTP头部信息的设置，帮助开发者更好地处理HTTP响应。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：WEB服务开发 / 数据返回
+- 栏目主页：https://goframe.org/docs/web/response
+- 栏目导读 (Markdown)：https://goframe.org/docs/web/response.md
+- 文档版本：2.7.x
+- 收录文档：7 篇（总计约 3,510 tokens，最近更新：2024-11-13）
+- 上级栏目索引：[WEB服务开发](https://goframe.org/docs/web.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [数据返回-缓冲控制](https://goframe.org/docs/web/response-buffering.md)（更新：2024-11-13，约 358 tokens）
+  - 摘要：在GoFrame框架中如何实现数据返回的缓冲控制。通过使用缓冲区可以提高执行效率并提供更灵活的输出控制。示例代码展示了如何通过中间件统一处理返回数据，避免错误信息直接暴露给客户端，并提供自定义的错误信息提示。
+  - 关键词：GoFrame框架, Response缓冲, Go语言, 服务效率, 输出控制, 缓冲区, 错误处理, 中间件
+- [数据返回-JSON/XML](https://goframe.org/docs/web/response-json-xml.md)（更新：2024-11-13，约 704 tokens）
+  - 摘要：使用GoFrame框架的Response对象实现数据返回功能，支持JSON和XML格式输出。通过WriteJson、WriteXml等方法，可以轻松实现内容输出。示例代码展示了如何使用GoFrame构建HTTP服务器，并提供支持JSONP协议的实现方式。
+  - 核心章节：JSON | JSONP | XML
+  - 关键词：GoFrame, GoFrame框架, JSON, XML, 数据返回, JSONP, Response, WriteJson
+- [数据返回-Redirect](https://goframe.org/docs/web/response-redirect.md)（更新：2024-11-13，约 407 tokens）
+  - 摘要：在GoFrame框架中使用RedirectTo和RedirectBack方法实现页面跳转功能。通过Location Header实现页面之间的跳转，包括跳转到指定地址和返回到上一页面。本示例演示了如何在本地服务中设置页面重定向，帮助开发者理解HTTP地址处理及Referer Header的应用。
+  - 核心章节：RedirectTo | RedirectBack
+  - 关键词：GoFrame, GoFrame框架, 数据返回, 页面跳转, RedirectTo, RedirectBack, Location Header, 网页重定向
+- [数据返回-Exit控制](https://goframe.org/docs/web/response-exit-exitall-exithook.md)（更新：2024-11-13，约 479 tokens）
+  - 摘要：GoFrame框架中的数据返回控制方法，包括Exit、ExitAll和ExitHook。Exit用于退出当前执行的逻辑方法，而ExitAll会强行中断当前执行流程，非常适用于权限控制。ExitHook用于当路由匹配到多个HOOK方法时，控制其执行顺序。这些方法在服务函数和HOOK事件回调函数中有效，并通过极少的运行时开销来提高易用性。
+  - 核心章节：Exit, ExitAll 与 ExitHook | Exit 返回方法
+  - 关键词：GoFrame, GoFrame框架, Exit, ExitAll, ExitHook, 服务函数, HOOK事件, 流程控制
+- [数据返回-文件下载](https://goframe.org/docs/web/response-file-downloading.md)（更新：2024-11-13，约 389 tokens）
+  - 摘要：在使用GoFrame框架构建的应用程序中通过Response对象实现文件下载功能。通过ServeFile方法可以展示文件内容，而通过ServeFileDownload方法则可以引导客户端下载指定路径的文件，充分利用流式下载技术以减少内存占用，提升性能。
+  - 核心章节：ServeFile | ServeFileDownload
+  - 关键词：GoFrame, GoFrame框架, 文件下载, ServeFile, ServeFileDownload, 响应文件下载, Go语言, ghttp
+- [数据返回-Stream返回](https://goframe.org/docs/web/response-stream.md)（更新：2024-11-13，约 550 tokens）
+  - 摘要：使用GoFrame框架实现HTTP流式数据返回，适用于框架版本小于v2.4及以上的版本。通过简化的代码实现高效的流式数据传输，适用于需要长连接和持续数据更新的场景，并提供注意事项和相关资料的参考。
+  - 核心章节：框架版本 < v2.4 | 框架版本 >= v2.4 | 示例结果 | 注意事项 | 资料
+  - 关键词：GoFrame, GoFrame框架, HTTP流式数据返回, 流式数据, v2.4, SSE, 数据返回, 流式处理
+- [数据返回-模板解析](https://goframe.org/docs/web/response-template.md)（更新：2024-11-13，约 623 tokens）
+  - 摘要：在GoFrame框架中使用Response方法进行模板解析和数据返回的操作，包括WriteTpl和ParseTpl等方法。通过这些方法，可以将模板文件或内容进行解析并输出，同时支持使用内置变量如Config、Cookie、Session等，提供了灵活的模版操作方式。同时，包含详细的使用示例代码，帮助您更好地理解和应用。
+  - 核心章节：内置变量 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 模板解析, Response, WriteTpl, ParseTpl, gview, config.toml

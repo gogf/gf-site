@@ -1,0 +1,54 @@
+# GoFrame — 路由管理-路由注册
+
+> 在GoFrame框架中如何进行路由注册和管理。WebServer通过ghttp包提供多种路由注册模式，提供强大的接口功能。特别是从框架v2版本开始，加入了规范路由的特性，旨在增强项目的工程化能力和复杂业务场景的适配。建议开发者在复杂业务中使用规范路由。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：WEB服务开发 / 路由管理 / 路由管理-路由注册
+- 栏目主页：https://goframe.org/docs/web/router-registering
+- 栏目导读 (Markdown)：https://goframe.org/docs/web/router-registering.md
+- 文档版本：2.7.x
+- 收录文档：7 篇（总计约 9,309 tokens，最近更新：2024-12-09）
+- 上级栏目索引：[路由管理](https://goframe.org/docs/web/router.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [路由注册-规范路由](https://goframe.org/docs/web/router-registering-strict-router.llms.txt)（3 篇，约 2,465 tokens）：GoFrame框架的规范路由注册方式，适合复杂项目和团队协作。新版本从v2.0开始支持，涵盖API结构化设计、参数风格定义、接口文档自动生成及同步维护等特性。
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [路由注册-函数注册](https://goframe.org/docs/web/router-registering-callback.md)（更新：2024-11-13，约 510 tokens）
+  - 摘要：在GoFrame框架中进行路由注册，主要探讨了函数注册方法的灵活性。通过实例展示了如何利用包方法和对象方法进行路由函数的注册，以及如何确保并发安全。示例包括生成简单的“Hello World”和计算总访问量的方法，实现了通过并发安全类型gtype.Int的使用来维护访问计数。
+  - 核心章节：函数注册 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 路由注册, 函数注册, 对象方法, 包方法, ghttp, 实例化方法
+- [路由注册-对象注册](https://goframe.org/docs/web/router-registering-struct.md)（更新：2024-11-25，约 3,426 tokens）
+  - 摘要：对象注册通过实例化的对象来执行路由注册，每个请求交由该对象处理，保持常驻内存不释放。该文档介绍了GoFrame框架中对象注册的相关方法，例如BindObject、BindObjectMethod、BindObjectRest等，并详细说明了对象如何按照RESTful设计进行注册。此外，还讨论了路由内置变量、命名风格规则以及Init和Shut的构造与析构方法。
+  - 核心章节：对象注册- BindObject | 绑定路由方法- BindObjectMethod | RESTful 对象注册- BindObjectRest | 构造方法 Init 与析构方法 Shut
+  - 关键词：路由注册, 对象注册, GoFrame, GoFrame框架, 绑定方法, RESTful, 路由变量, 命名风格
+- [路由注册-分组路由](https://goframe.org/docs/web/router-registering-group.md)（更新：2024-11-25，约 2,404 tokens）
+  - 摘要：在GoFrame框架中使用分组路由进行路由注册。分组路由是一种推荐的路由注册方式，支持层级和批量注册。用户可以为每个路由设置独特的HTTP Method以及应用中间件。通过这些特性，开发者能更高效地管理和优化项目的路由结构。
+  - 核心章节：分组路由 | 简单示例 | 层级注册 | 批量注册
+  - 关键词：GoFrame, GoFrame框架, 分组路由, 路由注册, 路由优化, HTTP Method, 中间件, 批量注册
+
+### 路由注册-规范路由
+
+- [规范路由-基本示例](https://goframe.org/docs/web/router-registering-strict-router-example.md)（更新：2024-11-13，约 1,077 tokens）
+  - 摘要：使用GoFrame框架设置和运行一个简单的Hello服务示例，重点展示了配置文件的使用、路由定义和SwaggerUI页面的自动生成。此外，还探讨了接口文档生成、返回中间件处理以及如何定义规范化接口路径等问题，为开发者提供了一种便捷的方法来生成和测试API。
+  - 核心章节：配置文件 | 示例代码 | 接口文档 | SwaggerUI | 返回中间件
+  - 关键词：GoFrame, GoFrame框架, 路由, 接口文档, SwaggerUI, OpenAPIv3, 中间件, Web框架
+- [规范路由-如何使用](https://goframe.org/docs/web/router-registering-strict-router-usage.md)（更新：2024-11-13，约 1,042 tokens）
+  - 摘要：在GoFrame框架下定义路由方法、管理和注册路由，以及请求对象和返回对象的规范化结构。通过使用分组路由的Bind方法和基本的BindHandler方法，我们可以有效地管理路由。还包括如何进行输入数据校验以及使用统一的后置中间件进行数据处理。
+  - 核心章节：路由方法定义 | 路由统一注册 | 规范参数结构 | 输入数据校验 | 统一返回中间件 | 扩展介绍
+  - 关键词：GoFrame, GoFrame框架, 路由方法定义, 请求对象, 响应对象, 规范化路由, Bind方法, BindHandler
+- [规范路由-常见问题](https://goframe.org/docs/web/router-registering-strict-router-faq.md)（更新：2024-12-09，约 346 tokens）
+  - 摘要：在使用GoFrame框架的规范路由下，如何支持同一接口的多种HTTP Method提交方式。在设计RESTful接口时，每个API应有明确的HTTP Method对应，如创建用户、获取用户列表等。如果需要一个接口支持多个HTTP Method，可以通过Meta标签设置。此外，介绍如何使用类型别名让Response结构体的Data字段返回数组形式。
+  - 核心章节：在规范路由下，同一接口如何支持多种 HTTP Method 提交方式 | 使用默认提供的 Response 结构体，如何让 Data 字段只返回数组而无需指定名称的键值对
+  - 关键词：GoFrame, GoFrame框架, 规范路由, HTTP Method, RESTful接口, API设计, 用户接口, CRUD操作
+- [路由注册-规范路由](https://goframe.org/docs/web/router-registering-strict-router.md)（更新：2024-11-13，约 504 tokens）
+  - 摘要：GoFrame框架的规范路由注册方式，适合复杂项目和团队协作。新版本从v2.0开始支持，涵盖API结构化设计、参数风格定义、接口文档自动生成及同步维护等特性。
+  - 核心章节：基本介绍 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 路由注册, 规范路由, API设计, 接口文档, OpenAPIv3, SwaggerUI

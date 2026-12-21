@@ -1,0 +1,28 @@
+# GoFrame — ORM结果处理
+
+> 使用GoFrame框架中提供的功能进行ORM结果的处理，详细讲解了数据库结果的检索与转换过程，帮助开发者更高效地进行数据操作与管理，提升Web应用的开发效率。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：核心组件 / 数据库ORM / ORM结果处理
+- 栏目主页：https://goframe.org/docs/core/gdb-result
+- 文档版本：2.7.x
+- 收录文档：3 篇（总计约 2,701 tokens，最近更新：2024-11-13）
+- 上级栏目索引：[数据库ORM](https://goframe.org/docs/core/gdb.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [ORM结果处理-结果类型](https://goframe.org/docs/core/gdb-result-types.md)（更新：2024-11-13，约 1,266 tokens）
+  - 摘要：GoFrame框架中ORM结果处理的几种结果类型，包括Value、Record和Result的数据结构定义。通过示例详细讲解了如何将数据表记录转换为struct对象，以及Result/Record类型在特定字段检索场景下的应用。
+  - 核心章节：一、数据结构 | 二、 Record 数据记录 | 三、 Result 数据集合
+  - 关键词：GoFrame, 数据结构, ORM, 结果类型, Record, Result, gdb, 数据库
+- [ORM结果处理-为空判断](https://goframe.org/docs/core/gdb-result-empty-check.md)（更新：2024-11-13，约 925 tokens）
+  - 摘要：使用GoFrame框架进行ORM结果处理中的为空判断。包括处理数据集合、多条数据记录、数据字段值，以及Struct对象和Struct数组的结果处理方法。通过使用IsEmpty和IsNil等方法，可以轻松地判断查询结果是否为空。
+  - 核心章节：一、数据集合（多条） | 二、数据记录（单条） | 三、数据字段值 | 四、字段值数组 | 五、 Struct 对象（🔥注意🔥） | 六、 Struct 数组
+  - 关键词：GoFrame, GoFrame框架, ORM, 结果处理, 为空判断, 数据集合, 数据记录, 数据字段值
+- [ORM结果处理-空数组结构返回](https://goframe.org/docs/core/gdb-result-empty-array.md)（更新：2024-11-13，约 510 tokens）
+  - 摘要：在GoFrame框架中处理ORM查询结果，当未查询到数据时，通过初始化空数组避免返回null值，从而增强与前端的友好交互。这种改进可以在数据需要展示于网页时，确保返回格式的预测性与稳定性。
+  - 核心章节：痛点描述 | 改进方案
+  - 关键词：GoFrame, ORM, Go语言, 数据库操作, JSON编码, 前端开发, 数据处理, 后端开发

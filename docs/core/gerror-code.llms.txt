@@ -1,0 +1,35 @@
+# GoFrame — 错误处理-错误码特性
+
+> 在GoFrame框架中进行错误处理，特别是错误码特性的使用。通过详细的示例和指南，帮助开发者轻松识别和处理错误，提高代码的可靠性和可维护性。这是了解GoFrame框架错误处理机制的重要资源。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：核心组件 / 错误处理 / 错误处理-错误码特性
+- 栏目主页：https://goframe.org/docs/core/gerror-code
+- 文档版本：2.7.x
+- 收录文档：5 篇（总计约 1,710 tokens，最近更新：2024-11-13）
+- 上级栏目索引：[错误处理](https://goframe.org/docs/core/gerror.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [错误处理-错误码接口](https://goframe.org/docs/core/gerror-code-interface.md)（更新：2024-11-13，约 278 tokens）
+  - 摘要：GoFrame框架中用于错误处理的错误码接口，基本描述了错误码组件gcode的接口化设计和高扩展性。通过实现Code接口，开发者可以自定义错误码。框架提供了默认实现，开发者也可以根据需求自行扩展，实现自己的错误码逻辑。
+  - 核心章节：基本介绍 | 接口定义 | 默认实现
+  - 关键词：GoFrame, GoFrame框架, gcode, 错误处理, 错误码接口, 接口定义, 高扩展性, 错误码组件
+- [错误处理-内置错误码](https://goframe.org/docs/core/gerror-code-builtin.md)（更新：2024-11-13，约 83 tokens）
+  - 摘要：GoFrame框架提供的常见内置错误码定义，供开发者直接使用。注意，业务使用的整型错误码应定义在大于1000，以避免与框架预留错误码冲突。提供了错误码定义文件的链接，帮助开发者更好地进行错误处理与使用。
+  - 关键词：GoFrame框架, 错误处理, 内置错误码, 错误码定义, 业务错误码, gcode, GoFrame, 框架预留
+- [错误处理-错误码使用](https://goframe.org/docs/core/gerror-code-example.md)（更新：2024-11-13，约 544 tokens）
+  - 摘要：在GoFrame框架中使用NewCode和WrapCode方法进行错误处理，通过这些方法可以创建和包裹带有自定义错误码和堆栈信息的error对象。文档提供了基于GoFrame框架的示例代码，帮助开发者更好地理解错误码在程序中的应用。
+  - 核心章节：创建带错误码的 error | 获取 error 中的错误码接口
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 错误码, 堆栈信息, NewCode, WrapCode, error
+- [错误处理-错误码扩展](https://goframe.org/docs/core/gerror-code-extension.md)（更新：2024-11-13，约 436 tokens）
+  - 摘要：在GoFrame框架中进行错误处理，尤其是错误码的扩展。通过使用错误码的Detail参数，可以根据业务需求自定义错误码。在具体场景中，我们可以通过WithCode方法灵活地创建新的错误码，并在中间件中进行应用和处理。该解决方案不仅增强了业务逻辑的灵活性，还为上层提供了详细的错误信息。
+  - 核心章节：业务错误码 | 改写中间件
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 错误码扩展, 业务逻辑, 中间件, 自定义扩展, 错误码定义
+- [错误处理-错误码实现](https://goframe.org/docs/core/gerror-code-custom.md)（更新：2024-11-13，约 369 tokens）
+  - 摘要：在GoFrame框架中自定义实现业务的错误码，通过实现gcode.Code接口，可以定义复杂的错误码；并提供错误处理的代码实例，展示如何使用自定义错误码与中间件结合。
+  - 核心章节：自定义错误码 | 使用到中间件
+  - 关键词：GoFrame, GoFrame框架, 错误处理, 错误码, 自定义错误码, gcode, 业务错误码, HttpCode

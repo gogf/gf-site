@@ -1,0 +1,25 @@
+# GoFrame — TCP组件-连接对象
+
+> 此页面介绍了GoFrame框架中的gtcp模块及其提供的TCP连接对象的使用方法。包括如何使用gtcp.Conn进行可靠的TCP通信，处理数据的发送和接收。文中还描述了超时处理机制以及通过简单示例演示如何使用这些功能，展示如何在GoFrame环境下灵活进行网络编程。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：网络服务开发 / TCP组件 / TCP组件-连接对象
+- 栏目主页：https://goframe.org/docs/network/gtcp-conn
+- 栏目导读 (Markdown)：https://goframe.org/docs/network/gtcp-conn.md
+- 文档版本：2.7.x
+- 收录文档：2 篇（总计约 3,109 tokens，最近更新：2025-02-27）
+- 上级栏目索引：[TCP组件](https://goframe.org/docs/network/gtcp.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [连接对象-消息包处理](https://goframe.org/docs/network/gtcp-conn-package.md)（更新：2024-11-13，约 1,426 tokens）
+  - 摘要：使用gtcp模块及其封包解包处理功能解决TCP消息协议的粘包问题。通过使用GoFrame框架的简单轻量级数据交互协议，开发者可以更轻松地进行消息包交互，无需关注复杂的封包解包细节。此外，文档还提供了多个使用示例，以帮助开发者更好理解和实现自定义数据结构的消息传递。
+  - 核心章节：简单协议 | 操作方法 | 使用示例
+  - 关键词：TCP, 粘包, gtcp, GoFrame, 数据协议, 封包解包, 消息包, 网络通信
+- [连接对象-通信开发进阶](https://goframe.org/docs/network/gtcp-conn-senior.md)（更新：2025-02-27，约 1,683 tokens）
+  - 摘要：在GoFrame框架下使用gtcp实现异步全双工通信的高级开发。通过完整示例展示了如何在程序中处理长连接，利用SendPkg和RecvPkg方法进行数据传输，并确保并发安全。
+  - 核心章节：开发进阶 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, gtcp, 长连接, 异步通信, 全双工通信, SendPkg, RecvPkg

@@ -1,0 +1,29 @@
+# GoFrame — 泛型类型-gvar
+
+> GoFrame框架中的gvar类型，它是一种运行时泛型实现，旨在提高开发便捷性和效率。gvar支持内置数据类型转换，并可作为interface{}的替代类型，其与并发安全特性使其在需要频繁数据转换的场景下表现出色。此外，还介绍了gvar类型的使用方式和相关接口文档。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：组件列表 / 数据结构 / 泛型类型-gvar
+- 栏目主页：https://goframe.org/docs/components/container-gvar
+- 栏目导读 (Markdown)：https://goframe.org/docs/components/container-gvar.md
+- 文档版本：2.7.x
+- 收录文档：3 篇（总计约 5,803 tokens，最近更新：2024-11-13）
+- 上级栏目索引：[数据结构](https://goframe.org/docs/components/container.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [泛型类型-基本使用](https://goframe.org/docs/components/container-gvar-example.md)（更新：2024-11-13，约 307 tokens）
+  - 摘要：在使用GoFrame框架时，利用gvar.Var容器进行泛型类型的基本使用，包括基本类型转换和slice转换。还展示了如何实现JSON格式的数据序列化和反序列化操作，借助GoFrame框架提供的接口，用户能够轻松操作复杂数据结构，实现高效的数据处理。
+  - 核心章节：基本使用 | JSON 序列化/反序列
+  - 关键词：GoFrame, GoFrame框架, 泛型类型, JSON序列化, JSON反序列化, 基本类型转换, slice转换, gvar.Var
+- [泛型类型-方法介绍](https://goframe.org/docs/components/container-gvar-funcs.md)（更新：2024-11-13，约 5,162 tokens）
+  - 摘要：GoFrame框架中的常用方法，包括创建新变量、克隆变量、设置变量、获取变量值等操作。通过示例代码讲解每个方法的使用方式，帮助用户更好地理解和应用这些方法。
+  - 核心章节：New | Clone | Set | Val | Interface | Bytes 等
+  - 关键词：方法介绍, 泛型类型, GoFrame, 方法使用, gvar包, 数据类型转换, 示例代码, 变量操作
+- [泛型类型-注意事项](https://goframe.org/docs/components/container-gvar-notice.md)（更新：2024-11-13，约 334 tokens）
+  - 摘要：使用GoFrame框架中的泛型类型的注意事项。尽管泛型提高了开发便捷性，但在复杂业务项目中可能影响长期维护。建议在基础组件和中间件项目中使用泛型，同时明确业务模型的数据类型以发挥编译型语言的优势。
+  - 核心章节：注意事项 | 使用建议
+  - 关键词：GoFrame, GoFrame框架, 泛型类型, 业务模型, 长期维护, 基础组件, 中间件项目, 编译型语言

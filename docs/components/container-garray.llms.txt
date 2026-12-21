@@ -1,0 +1,25 @@
+# GoFrame — 数组类型-garray
+
+> GoFrame框架中的数组类型garray及其基本功能。通过garray模块，用户能够使用并发安全的数组容器，支持普通数组与排序数组，提供对数据项唯一性矫正、int/string/interface{}数据类型的支持及详细的接口文档等功能。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：组件列表 / 数据结构 / 数组类型-garray
+- 栏目主页：https://goframe.org/docs/components/container-garray
+- 栏目导读 (Markdown)：https://goframe.org/docs/components/container-garray.md
+- 文档版本：2.7.x
+- 收录文档：2 篇（总计约 8,556 tokens，最近更新：2024-11-13）
+- 上级栏目索引：[数据结构](https://goframe.org/docs/components/container.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [数组类型-基本使用](https://goframe.org/docs/components/container-garray-example.md)（更新：2024-11-13，约 1,863 tokens）
+  - 摘要：在 GoFrame 框架中使用数组类型，包括创建并发安全的数组、排序数组、数组遍历与修改以及数组的随机获取和出栈操作。通过示例代码演示了基本的数组操作，提供了数组的排序、过滤及翻转等高级用法，帮助开发者更好地理解和掌握 GoFrame 框架中的数组处理能力。
+  - 核心章节：普通数组 | 排序数组 | Iterate* 数组遍历 | Pop* 数组项出栈 | Rand/PopRand 数组项随机获取/出栈 | Contains/ContainsI 包含判断 等
+  - 关键词：GoFrame, 数组, Go语言, 并发安全, 排序数组, 数组遍历, 出栈, 随机获取
+- [数组类型-方法介绍](https://goframe.org/docs/components/container-garray-funcs.md)（更新：2024-11-13，约 6,693 tokens）
+  - 摘要：使用GoFrame框架处理数组类型的方法，包括Append、At、Chunk等常用方法。您将学习如何在数组中添加、访问元素，分割数组，清除数据，克隆数组及判定数组状态的方法。每个方法配有具体示例帮助理解和应用。
+  - 核心章节：Append | At | Chunk | Clear | Clone | Contains 等
+  - 关键词：GoFrame, 数组操作, 方法介绍, 字符串处理, 数据结构, 数组优化, 编程技巧, 代码示例

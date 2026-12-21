@@ -1,0 +1,24 @@
+# GoFrame — 队列类型-gqueue
+
+> GoFrame框架中的动态大小并发安全队列gqueue，其支持固定和动态大小队列的功能，与标准库的channel效率相当。gqueue特别适合于多goroutine之间的数据通信，并为开发者提供了简便且强大的并发处理能力。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：组件列表 / 数据结构 / 队列类型-gqueue
+- 栏目主页：https://goframe.org/docs/components/container-gqueue
+- 栏目导读 (Markdown)：https://goframe.org/docs/components/container-gqueue.md
+- 文档版本：2.7.x
+- 收录文档：2 篇（总计约 876 tokens，最近更新：2025-02-27）
+- 上级栏目索引：[数据结构](https://goframe.org/docs/components/container.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [队列类型-基本使用](https://goframe.org/docs/components/container-gqueue-example.md)（更新：2024-11-13，约 624 tokens）
+  - 摘要：使用GoFrame框架中的gqueue组件进行基本的队列操作，包括元素的入队和出队、队列长度的获取以及队列的关闭。详细演示了通过Push和Pop方法管理队列元素，并展示了队列与glist链表的关系，确保在GoFrame框架下高效构建并发安全的程序逻辑。
+  - 核心章节：基本使用 | 元素入队/出队 | 队列长度 | 队列关闭 | gqueue 与 glist
+  - 关键词：GoFrame, GoFrame框架, 队列, gqueue, gtimer, Pop, Push, 队列长度
+- [队列类型-性能测试](https://goframe.org/docs/components/container-gqueue-benchmark.md)（更新：2025-02-27，约 252 tokens）
+  - 摘要：在GoFrame框架中gqueue与标准库channel的性能测试。通过基准测试展示了gqueue在动态存储和弹性容量上的优势，相对于channel的固定内存分配和容量限制，gqueue在创建效率和灵活性表现更佳。
+  - 关键词：GoFrame, GoFrame框架, gqueue, 性能测试, 队列类型, channel, 基准测试, 动态队列

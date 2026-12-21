@@ -1,0 +1,25 @@
+# GoFrame — 并发安全环-gring
+
+> GoFrame框架中并发安全环结构gring的使用方法。该数据结构适用于需要固定大小的场景，如并发锁控制和缓冲区控制。文章提供了Gring的基本介绍，使用场景和方式，并给出了相关接口文档和链接。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：组件列表 / 数据结构 / 并发安全环-gring
+- 栏目主页：https://goframe.org/docs/components/container-gring
+- 栏目导读 (Markdown)：https://goframe.org/docs/components/container-gring.md
+- 文档版本：2.7.x
+- 收录文档：2 篇（总计约 2,493 tokens，最近更新：2024-11-13）
+- 上级栏目索引：[数据结构](https://goframe.org/docs/components/container.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [并发安全环-基本使用](https://goframe.org/docs/components/container-gring-example.md)（更新：2024-11-13，约 642 tokens）
+  - 摘要：使用GoFrame框架中的gring包来模拟约瑟夫问题，这是一个著名的数学和程序设计问题。通过环形数据结构来管理玩家的生存状态，演示报数淘汰的过程。示例代码详细展示了如何在Go环境中实现并发和非并发安全的环形缓冲机制，为了解决类似问题提供了基础。
+  - 核心章节：约瑟夫问题
+  - 关键词：GoFrame, 并发安全, 环数据结构, Josephus问题, GoFrame框架, 非并发安全, 程序设计, 环形缓冲
+- [并发安全环-方法介绍](https://goframe.org/docs/components/container-gring-funcs.md)（更新：2024-11-13，约 1,851 tokens）
+  - 摘要：GoFrame框架中并发安全环的数据结构的多种方法，并提供了详细的说明和代码示例。通过这些方法，用户能够创建和操作环形结构，实现对元素的安全读写、遍历及操作。这些功能在并发环境中尤其重要，便于开发者高效管理数据。
+  - 核心章节：New | Val | Len | Cap | Set | Put 等
+  - 关键词：GoFrame, 并发安全, 环形结构, 容器, 方法介绍, Go语言, 数据结构, 代码示例

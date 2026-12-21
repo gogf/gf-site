@@ -1,0 +1,33 @@
+# GoFrame — 缓存管理
+
+> GoFrame框架中的gcache模块，它提供了统一的缓存管理功能，包括内存缓存适配实现。gcache支持自定义键名的数据类型和存储任意的数据类型，通过泛型对象进行类型转换，避免直接使用类型断言带来的风险。此外，gcache还提供了缓存过期时间设置，灵活适用于各种缓存应用场景。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：核心组件 / 缓存管理
+- 栏目主页：https://goframe.org/docs/core/gcache
+- 栏目导读 (Markdown)：https://goframe.org/docs/core/gcache.md
+- 文档版本：2.7.x
+- 收录文档：4 篇（总计约 6,630 tokens，最近更新：2024-11-13）
+- 上级栏目索引：[核心组件](https://goframe.org/docs/core.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [缓存管理-接口设计](https://goframe.org/docs/core/gcache-interface.md)（更新：2024-11-13，约 275 tokens）
+  - 摘要：GoFrame框架中缓存管理组件的接口设计与实现，提供了Adapter接口，使得开发者可以灵活地注册并自定义缓存管理对象，实现不同缓存策略的无缝接入。详细描述了如何通过SetAdapter和GetAdapter方法进行接口实现的注册与获取。
+  - 核心章节：接口定义 | 注册接口实现 | 获取接口实现
+  - 关键词：GoFrame, GoFrame框架, 缓存管理, 接口设计, Adapter接口, gcache, 缓存接口, 自定义实现
+- [缓存管理-内存缓存](https://goframe.org/docs/core/gcache-memory.md)（更新：2024-11-13，约 1,386 tokens）
+  - 摘要：使用GoFrame框架的内存缓存进行高效缓存管理，包括缓存的基本使用方法、过期控制、GetOrSetFunc函数的使用以及LRU缓存淘汰控制。通过示例代码详细展示了如何设置缓存、获取缓存值以及进行并发控制等操作，旨在帮助用户优化程序性能。
+  - 核心章节：使用示例 | 性能测试
+  - 关键词：GoFrame, GoFrame框架, 缓存管理, 内存缓存, 高效缓存, gcache, Go语言, 性能优化
+- [缓存管理-Redis缓存](https://goframe.org/docs/core/gcache-redis.md)（更新：2024-11-13，约 395 tokens）
+  - 摘要：GoFrame框架中的缓存管理模块，重点讲解Redis缓存的适配实现及其使用方法，通过示例展示如何在多节点环境下确保数据一致性。文中提供了设置Redis客户端和使用Redis缓存适配器的详细步骤，同时探讨了Clear和Size方法在多对象连接情况下的操作注意事项，并建议针对不同业务配置独立的Redis db。
+  - 核心章节：基本介绍 | 使用示例 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, 缓存管理, Redis缓存, gcache, redis适配, Session共享, 数据库查询缓存
+- [缓存管理-方法介绍](https://goframe.org/docs/core/gcache-funcs.md)（更新：2024-11-13，约 4,574 tokens）
+  - 摘要：在GoFrame框架中使用缓存管理的方法，包括基本的设置和获取操作、适配器设置方法及缓存更新策略。用户可以通过示例代码了解如何在GoFrame框架中高效管理和操作缓存数据。
+  - 核心章节：Set | SetAdapter | SetIfNotExist | SetMap | Size | Update 等
+  - 关键词：GoFrame, 缓存管理, 数据存储, 方法介绍, 高效缓存, Go语言, 接口实现, 缓存适配器

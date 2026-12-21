@@ -1,0 +1,34 @@
+# GoFrame — 分页管理
+
+> GoFrame框架中的分页管理功能，主要通过gpage模块实现。gpage模块支持动态和静态分页，并为开发者提供灵活的分页样式自定义方式。文章详细说明了分页对象的创建和使用，支持在Web服务中便捷地获取分页对象。还涵盖了预定义分页样式的使用以及Ajax分页的实现方法，以便于开发人员快速集成和使用。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：WEB服务开发 / 分页管理
+- 栏目主页：https://goframe.org/docs/web/paging
+- 栏目导读 (Markdown)：https://goframe.org/docs/web/paging.md
+- 文档版本：2.7.x
+- 收录文档：5 篇（总计约 2,093 tokens，最近更新：2024-11-13）
+- 上级栏目索引：[WEB服务开发](https://goframe.org/docs/web.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [分页管理-动态分页](https://goframe.org/docs/web/paging-dynamic.md)（更新：2024-11-13，约 253 tokens）
+  - 摘要：该文档介绍了如何在GoFrame框架中使用动态分页，通过GET参数传递分页配置，默认参数名为“page”。通过提供的示例代码，用户可以了解如何在网页中集成四种预定义的分页样式，以及实现分页管理的过程。
+  - 关键词：动态分页, GoFrame, 分页管理, GET参数, QueryString, 分页示例, ghttp, gview
+- [分页管理-静态分页](https://goframe.org/docs/web/paging-static.md)（更新：2024-11-13，约 582 tokens）
+  - 摘要：在GoFrame框架中实现静态分页管理。静态分页通过使用路由传参的方式实现，具有较高的耦合性。通过示例说明了如何利用GoFrame框架中的模糊匹配路由、命名匹配路由以及字段匹配路由来实现分页功能，使得分页对象能够接受路由中的分页参数，从而实现页面的分开显示。
+  - 核心章节：示例1，使用模糊匹配路由 | 示例2，使用字段匹配路由
+  - 关键词：GoFrame, GoFrame框架, 静态分页, 分页管理, 路由传参, 模糊匹配, 命名匹配, 字段匹配
+- [分页管理-Ajax分页](https://goframe.org/docs/web/paging-ajax.md)（更新：2024-11-13，约 365 tokens）
+  - 摘要：使用Ajax方法实现分页管理的技术细节。区别于传统分页方式，Ajax分页通过Javascript方法动态获取并渲染分页内容，以实现更流畅的用户体验。示例代码展示了如何在GoFrame框架中集成Ajax分页功能，提供一个实用的后端分页解决方案。
+  - 关键词：Ajax分页, 分页管理, Javascript分页, GoFrame, GoFrame框架, Golang, 页面渲染, 前端开发
+- [分页管理-URL模板](https://goframe.org/docs/web/paging-template.md)（更新：2024-11-13，约 263 tokens）
+  - 摘要：使用GoFrame框架的gpage进行分页管理，并通过自定义URL模板功能，使用内置变量替换页码内容来实现页面的动态渲染。文章提供了详细的代码示例，展示了通过设置UrlTemplate属性实现分页URL的个性化配置，为开发者提供了灵活高效的解决方案。
+  - 关键词：GoFrame, GoFrame框架, gpage, 分页管理, URL模板, 自定义URL, 内置变量, 页面渲染
+- [分页管理-自定义分页](https://goframe.org/docs/web/paging-customization.md)（更新：2024-11-13，约 630 tokens）
+  - 摘要：在GoFrame框架中实现自定义分页样式和标签。通过分页对象公开的属性和方法，开发者可以通过正则匹配替换或自行组织分页内容的方式进行自定义，实现更高的灵活性和个性化。
+  - 核心章节：自定义标签替换 | 定义分页标签名称
+  - 关键词：自定义分页, 分页管理, GoFrame, GoFrame框架, 标签替换, 分页样式, 网页开发, 正则匹配

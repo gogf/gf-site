@@ -1,0 +1,19 @@
+# GoFrame — I18N组件
+
+> I18N组件是GoFrame框架中的重要模块，提供国际化和本地化支持，帮助开发者实现多语言网站或应用程序。通过I18N组件，用户可以在不同语言环境中更流畅地体验软件功能，提升全球用户的使用体验。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：组件列表 / I18N组件
+- 栏目主页：https://goframe.org/docs/components/i18n
+- 文档版本：2.7.x
+- 收录文档：1 篇（总计约 19 tokens，最近更新：2024-11-13）
+- 上级栏目索引：[组件列表](https://goframe.org/docs/components.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [国际化-gi18n](https://goframe.org/docs/components/i18n-gi18n.md)（更新：2024-11-13，约 19 tokens）
+  - 摘要：在使用GoFrame框架构建网站时，我们提供了强大的国际化支持模块gi18n，旨在简化Web应用程序的多语言实现。通过这种方式，开发者能够更高效地满足全球用户的语言需求，提高用户体验和产品的可接受度。
+  - 关键词：GoFrame, GoFrame框架, 国际化, i18n, gi18n, 多语言支持, Web开发, 框架
