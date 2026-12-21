@@ -1,0 +1,45 @@
+# GoFrame — Command
+
+> Introduces the gcmd command-line management component of the GoFrame framework, providing structured parameter management, multi-level commands, automatic type conversion, parameter validation, tracing, reading parameters from configuration components, and…
+
+## Section Metadata
+
+- Section Path: Documentation / Core Components / Command
+- Section Page: https://goframe.org/en/docs/core/gcmd
+- Section Overview (Markdown): https://goframe.org/en/docs/core/gcmd.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 7 docs (~11,284 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Core Components](https://goframe.org/en/docs/core.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Command - Concepts](https://goframe.org/en/docs/core/gcmd-intro.md) (updated: 2026-12-18, ~1,067 tokens)
+  - Summary: Systematic introduction to command-line Arguments and Options in GoFrame gcmd component, explaining argument ordering, option naming and shorthand aliases, space and equal-sign…
+  - Sections: Basic Concepts | Option Positioning and the = Sign | Default Parsing Rules
+  - Keywords: GoFrame, GoFrame Framework, Command Management, gcmd Component, Command Line Arguments, Command Line Options, Argument, Option
+- [Command - Methods](https://goframe.org/en/docs/core/gcmd-funcs.md) (updated: 2026-12-18, ~1,480 tokens)
+  - Summary: Comprehensive overview of package-level basic functions and context key constants in GoFrame gcmd, covering Init for custom command-line arguments, GetArg/GetArgAll for positional…
+  - Sections: Common Methods | Exported Context Key Constants | Init Custom Command Line | GetArg Argument Retrieval | GetOpt Option Retrieval | GetOptWithEnv Feature ...
+  - Keywords: GoFrame, GoFrame Framework, Command Management, gcmd Component, Basic Methods, Init, GetArg, GetArgAll
+- [Command - Args Parsing](https://goframe.org/en/docs/core/gcmd-parser.md) (updated: 2026-12-18, ~1,756 tokens)
+  - Summary: Detailed guide to the Parser in GoFrame gcmd component, covering Parse, ParseArgs, ParserFromCtx, and MarshalJSON methods, along with ParserOption case-sensitivity and strict mode…
+  - Sections: Introduction | Related Methods | Option Configuration and Parsing Features | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, Command Line Parsing, gcmd, Parser, Parse, ParseArgs, ParserOption
+- [Command - Object](https://goframe.org/en/docs/core/gcmd-command.md) (updated: 2026-12-18, ~2,995 tokens)
+  - Summary: Comprehensive guide to the Command object in GoFrame gcmd component, covering Command and Argument struct definitions, CaseSensitive option parsing, default value display in help…
+  - Sections: Introduction | Callback Methods | Public Methods | Help Information Generation | Hierarchical Command Management
+  - Keywords: GoFrame, GoFrame Framework, Command Line Management, gcmd, Command Object, Argument Struct, AddCommand, AddObject
+- [Command - Structure](https://goframe.org/en/docs/core/gcmd-struct.md) (updated: 2026-12-18, ~3,264 tokens)
+  - Summary: In-depth guide to object-oriented and structured command-line parameter management in GoFrame gcmd, covering NewFromObject and AddObject subcommand registration, method signature…
+  - Sections: Pain Points in Command-Line Management | Object-Oriented Command Management | Structured Parameter Management | Complete Usage Example | Predefined Tags | Advanced Features
+  - Keywords: GoFrame, GoFrame Framework, Command Line Management, gcmd, Structured Parameters, NewFromObject, AddObject, Input Struct
+- [Command - Interaction](https://goframe.org/en/docs/core/gcmd-scan.md) (updated: 2026-12-18, ~356 tokens)
+  - Summary: Detailed guide to terminal interaction in GoFrame gcmd component, explaining the Scan and Scanf function signatures, formatted prompt output, standard input reading, automatic…
+  - Sections: Introduction | Scan Usage | Scanf Usage
+  - Keywords: GoFrame, GoFrame Framework, Command Management, Terminal Interaction, gcmd Component, User Input, Scan Method, Scanf Method
+- [Command - Tracing](https://goframe.org/en/docs/core/gcmd-tracing.md) (updated: 2026-12-18, ~366 tokens)
+  - Summary: A detailed introduction to the cross-process tracing feature of the GoFrame framework's command management component. Based on the OpenTelemetry specification, it automatically…
+  - Sections: Introduction | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, Command Management, Tracing, OpenTelemetry, Main Process, Sub Process, gcmd

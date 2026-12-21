@@ -1,0 +1,29 @@
+# GoFrame — 接口文档
+
+> 使用GoFrame框架生成自动化接口文档的功能。GoFrame框架支持通过OpenAPIv3协议的标准化方式生成接口文档，确保代码与文档同步更新。建议用户在使用此功能前，先了解框架的规范路由特性，以便于更好地管理路由和注册接口。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / WEB服务开发 / 接口文档
+- 栏目主页：https://goframe.org/docs/web/api-document
+- 栏目导读 (Markdown)：https://goframe.org/docs/web/api-document.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：3 篇（总计约 10,567 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[WEB服务开发](https://goframe.org/docs/web.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [接口文档-OpenAPIv3](https://goframe.org/docs/web/api-document-openapiv3.md)（更新：2026-12-18，约 5,050 tokens）
+  - 摘要：全面介绍GoFrame框架中goai组件基于OpenAPIv3协议自动生成接口文档的机制与配置方法。涵盖g.Meta元数据与协议标签、响应标签、x-扩展标签、整体请求体body:"*"、对象类型Query参数deepObject序列化、uuid.UUID等特殊Go类型映射、类型枚举自动转换、数据校验规则映射、goai.Config配置及api.json自定…
+  - 核心章节：一、OpenAPIv3 | 二、g.Meta 元数据 | 三、常用协议标签 | 四、请求体、参数与类型自动映射 | 五、数据校验规则自动转换 | 六、扩展 OpenAPIv3 信息与 goai.Config 配置 等
+  - 关键词：OpenAPIv3, GoFrame, GoFrame框架, goai, 接口文档, 规范路由, g.Meta, swagger
+- [接口文档-扩展Response](https://goframe.org/docs/web/api-document-extendable-response.md)（更新：2026-12-18，约 3,525 tokens）
+  - 摘要：详细介绍GoFrame框架中goai组件OpenAPIv3接口文档的Response扩展功能，支持自定义默认响应状态码、多状态码响应结构体与示例数据以及通过resEg从外部资源文件加载示例。重点说明实现IEnhanceResponseStatus必须使用值接收者的关键约束，以及覆盖CommonResponse通用响应结构体的完整条件。
+  - 核心章节：一、概述 | 二、接口定义 | 三、接口字段与行为说明 | 四、使用方法 | 五、完整示例 | 六、常见状态码使用场景 等
+  - 关键词：OpenAPIv3, Swagger, Response, 状态码, 接口文档, GoFrame, GoFrame框架, goai
+- [接口文档-自定义UI](https://goframe.org/docs/web/api-document-swagger-ui.md)（更新：2026-12-18，约 1,992 tokens）
+  - 摘要：详细介绍在GoFrame框架中自定义OpenAPI接口文档UI的方法，替代默认内置的Redoc v2.5.3模板，支持切换为SwaggerUI、openapi-ui或接入企业内网静态资源以消除外网依赖。同时说明SetSwaggerUITemplate方法与config.yaml中server.swaggerUITemplate配置项的使用方式、内部Hook…
+  - 核心章节：基本介绍 | 使用示例 | 常见 UI 模板
+  - 关键词：GoFrame, GoFrame框架, SwaggerUI, 接口文档, OpenAPI, OpenAPIv3, UI模板, SetSwaggerUITemplate

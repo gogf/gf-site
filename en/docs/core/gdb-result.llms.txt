@@ -1,0 +1,28 @@
+# GoFrame — ORM - Result Handling
+
+> Using the functionality provided by the GoFrame framework for ORM result processing, this document details the process of retrieving and converting database results, helping developers perform data manipulation and management more efficiently, thereby…
+
+## Section Metadata
+
+- Section Path: Documentation / Core Components / Database ORM / ORM - Result Handling
+- Section Page: https://goframe.org/en/docs/core/gdb-result
+- Docs Version: 2.10.x(Latest)
+- Documents: 3 docs (~4,830 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Database ORM](https://goframe.org/en/docs/core/gdb.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [ORM Result - Types](https://goframe.org/en/docs/core/gdb-result-types.md) (updated: 2026-12-18, ~2,781 tokens)
+  - Summary: A comprehensive overview of core ORM result types in GoFrame, covering Value, Array (gvar.Vars), Record, Result, Map, List, and write-operation SqlResult definitions and methods,…
+  - Sections: 1. Data Structures | 2. Record Data Record | 3. Result Data Collection
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Result Types, Data Structures, Value, Array
+- [ORM Result - Empty Check](https://goframe.org/en/docs/core/gdb-result-empty-check.md) (updated: 2026-12-18, ~1,483 tokens)
+  - Summary: A detailed guide to checking empty query results in GoFrame ORM, covering gdb.Result collections, gdb.Record single rows, gdb.Value single-column values, gdb.Array column value…
+  - Sections: I. Data Sets (Multiple Records) | II. Data Records (Single Record) | III. Data Field Value | IV. Field Value Array | V. Struct Object (🔥Note🔥) | VI. Struct Slice
+  - Keywords: GoFrame, GoFrame Framework, ORM, gdb, Result Processing, Empty Check, IsEmpty, IsNil
+- [ORM Result - Empty Array](https://goframe.org/en/docs/core/gdb-result-empty-array.md) (updated: 2024-11-24, ~566 tokens)
+  - Summary: Handling ORM query results in the GoFrame framework by initializing an empty array to avoid returning a null value when no data is queried, thereby enhancing user-friendly…
+  - Sections: Pain Point Description | Improvement Plan
+  - Keywords: GoFrame, ORM, Go Language, Database Operations, JSON Encoding, Frontend Development, Data Processing, Backend Development

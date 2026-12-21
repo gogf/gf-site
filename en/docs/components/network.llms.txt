@@ -1,0 +1,105 @@
+# GoFrame — Network
+
+> Complete overview and index of all 10 sub-packages under GoFrame's net directory: transport-layer TCP and UDP packages (gtcp, gudp), IPv4 and IPv6 utilities (gipv4, gipv6), enterprise HTTP server and client (ghttp, gclient), OpenAPIv3 generator (goai),…
+
+## Section Metadata
+
+- Section Path: Documentation / Components Category / Network
+- Section Page: https://goframe.org/en/docs/components/network
+- Section Overview (Markdown): https://goframe.org/en/docs/components/network.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 18 docs (~24,169 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Components Category](https://goframe.org/en/docs/components.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [TCP](https://goframe.org/en/docs/components/network-gtcp.llms.txt) (6 docs, ~9,348 tokens): Detailed introduction to the gtcp network communication component in the GoFrame framework, which implements an easy-to-use, lightweight,…
+- [UDP](https://goframe.org/en/docs/components/network-gudp.llms.txt) (2 docs, ~3,175 tokens): Guide to the net/gudp UDP networking component in GoFrame, covering UDP servers built with gudp.Server and gudp.ServerConn as well as…
+
+## Documents
+
+### Direct Documents
+
+- [HTTP Client](https://goframe.org/en/docs/components/net-gclient.md) (updated: 2026-12-18, ~981 tokens)
+  - Summary: Overview and navigation entry for GoFrame net/gclient HTTP client component, summarizing Client constructors (New, NewWithTimeout, NewWithHttpClient, Clone), chainable request…
+  - Sections: Introduction | Client Constructors | Core Features | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, gclient, HTTP Client, HTTPClient, net/http, NewWithTimeout, NewWithHttpClient
+- [IPv4](https://goframe.org/en/docs/components/network-gipv4.md) (updated: 2026-12-18, ~2,106 tokens)
+  - Summary: Complete reference for the net/gipv4 package in GoFrame, covering IPv4 address validation and parsing (Validate, ParseAddress, GetSegment), big-endian and little-endian uint32…
+  - Sections: Introduction | Validation & Parsing | Big-Endian & Little-Endian Integer Conversion | Local Host & Intranet IP Detection | DNS Lookup & Reverse Lookup | Network Interface MAC Address Retrieval ...
+  - Keywords: GoFrame, GoFrame framework, gipv4, IPv4, network utilities, Validate, ParseAddress, GetSegment
+- [HTTP Server](https://goframe.org/en/docs/components/net-ghttp.md) (updated: 2026-12-18, ~825 tokens)
+  - Summary: Overview and navigation bridge for GoFrame net/ghttp HTTP server component, summarizing multi-instance management, strict/group/domain routing, middleware and hooks, request…
+  - Sections: Introduction | Core Capabilities | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, ghttp, HTTP Server, Web Development, ghttp.Server, GetServer, Strict Routing
+- [IPv6](https://goframe.org/en/docs/components/network-gipv6.md) (updated: 2026-12-18, ~684 tokens)
+  - Summary: Guide to the lightweight net/gipv6 IPv6 address utility package in GoFrame, covering Validate(ip string) bool for validating full 8-group hexadecimal IPv6 addresses as well as…
+  - Sections: Introduction | API Reference | Example | Related Components
+  - Keywords: GoFrame, GoFrame framework, gipv6, IPv6, IPv6 validation, Validate, address validation, compressed IPv6
+- [API Document](https://goframe.org/en/docs/components/net-goai.md) (updated: 2026-12-18, ~2,090 tokens)
+  - Summary: Complete introduction and standalone usage guide for GoFrame net/goai OpenAPIv3 generator, detailing goai.New(), every field of goai.Config (including CommonRequest,…
+  - Sections: Introduction | Core Objects and Configuration | Standalone Usage Example (Without ghttp.Server) | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, goai, OpenAPIv3, OpenAPI, API Document, Swagger, OpenApiV3
+- [Service Registry and Discovery](https://goframe.org/en/docs/components/net-gsvc.md) (updated: 2026-12-18, ~1,023 tokens)
+  - Summary: Overview and navigation bridge for GoFrame net/gsvc service registry and discovery abstraction, summarizing Registry, Registrar, Discovery, and Watcher interfaces along with…
+  - Sections: Introduction | Core Interfaces and Data Structures | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, gsvc, Service Registry, Service Discovery, Microservices, Registry, Registrar
+- [Load Balancing](https://goframe.org/en/docs/components/net-gsel.md) (updated: 2026-12-18, ~760 tokens)
+  - Summary: Overview and navigation bridge for GoFrame net/gsel load-balancing selector abstraction, detailing Builder, Selector, Node, and DoneFunc interfaces, global builder configuration,…
+  - Sections: Introduction | Core Interfaces and Global Configuration | Built-in Load Balancing Algorithms | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, gsel, Load Balancing, Selector, Builder, Node, DoneFunc
+- [Distributed Tracing](https://goframe.org/en/docs/components/net-gtrace.md) (updated: 2026-12-18, ~968 tokens)
+  - Summary: Overview and navigation bridge for GoFrame net/gtrace distributed tracing component built on OpenTelemetry, summarizing Tracer and Span helpers, TraceID/SpanID extraction and…
+  - Sections: Introduction | Core Objects and Common Functions | Runtime Configuration Flags | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, gtrace, Tracing, Distributed Tracing, OpenTelemetry, TraceID, SpanID
+
+### TCP
+
+- [TCP](https://goframe.org/en/docs/components/network-gtcp.md) (updated: 2026-12-18, ~1,005 tokens)
+  - Summary: Detailed introduction to the gtcp network communication component in the GoFrame framework, which implements an easy-to-use, lightweight, high-concurrency TCPServer. Covers core…
+  - Sections: Introduction | Usage Example | Documentation
+  - Keywords: GoFrame, GoFrame Framework, gtcp, TCP Component, TCPServer, TCP Server, Network Programming, High Concurrency
+- [TCP - Methods](https://goframe.org/en/docs/components/network-gtcp-funcs.md) (updated: 2026-12-18, ~964 tokens)
+  - Summary: Detailed introduction to the common utility methods provided by the gtcp module in GoFrame, covering standard library net.Conn creation, TLS encrypted client connections,…
+  - Sections: Introduction | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, TCP Component, gtcp Module, Utility Methods, NewNetConn, NewNetConnTLS, NewNetConnKeyCrt
+- [TCP - TLS](https://goframe.org/en/docs/components/network-gtcp-tls.md) (updated: 2026-12-18, ~1,004 tokens)
+  - Summary: Detailed guide on implementing secure TLS encrypted network communication with the gtcp module in GoFrame. Explains server and client creation APIs using certificate and key files…
+  - Sections: Introduction | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, gtcp, TLS Encryption, Secure Communication, Network Communication, NewServerTLS, NewServerKeyCrt
+- [TCP - Connection Pool](https://goframe.org/en/docs/components/network-gtcp-connection-pool.md) (updated: 2026-12-18, ~1,517 tokens)
+  - Summary: Detailed introduction to the connection pool feature in GoFrame's gtcp module implemented via PoolConn, which caches connections with a default TTL of 10 seconds and provides…
+  - Sections: Introduction | Example 1: Basic Usage | Example 2: Connection Disconnection Handling
+  - Keywords: GoFrame, GoFrame Framework, TCP Connection Pool, gtcp Module, PoolConn, NewPoolConn, Connection Pool Feature, Short Connection Operations
+
+### TCP / TCP - Object
+
+- [TCP - Object](https://goframe.org/en/docs/components/network-gtcp-conn.md) (updated: 2026-12-18, ~1,996 tokens)
+  - Summary: Detailed guide to the gtcp.Conn TCP connection object in GoFrame, covering connection creation, data writing with retry policies, reading by length/line/delimiter, read/write…
+  - Sections: Introduction | Writing Operations | Reading Operations | Timeout Handling | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, gtcp, TCP Connection Object, gtcp.Conn, NewConn, NewConnTLS, NewConnKeyCrt
+- [TCP Object - Senior](https://goframe.org/en/docs/components/network-gtcp-conn-senior.md) (updated: 2026-12-18, ~2,010 tokens)
+  - Summary: Detailed guide on building high-concurrency TCP long-lived connections and asynchronous full-duplex communication using gtcp in GoFrame. Covers read/write separation and…
+  - Sections: Advanced Development | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, gtcp, gtcp.Conn, TCP Long Connection, Asynchronous Communication, Full Duplex Communication, SendPkg
+- [TCP Object - Package](https://goframe.org/en/docs/components/network-gtcp-conn-package.md) (updated: 2026-12-18, ~1,857 tokens)
+  - Summary: Detailed guide to solving TCP sticky-packet issues with the simple message package protocol in GoFrame's gtcp module. Explains the big-endian length-prefix protocol format,…
+  - Sections: Simple Protocol | Operation Methods | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, TCP, Sticky Packet, Packet Framing, gtcp, Data Protocol, Pack and Unpack
+
+### UDP
+
+- [UDP - Object](https://goframe.org/en/docs/components/network-gudp-conn.md) (updated: 2026-12-18, ~1,926 tokens)
+  - Summary: Detailed guide to the connection objects in GoFrame's net/gudp package: server-side gudp.ServerConn, client-side gudp.ClientConn, and the gudp.Retry configuration struct. Covers…
+  - Sections: Introduction | API Reference | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, gudp, gudp.ServerConn, gudp.ClientConn, gudp.Retry, NewServerConn, NewClientConn
+- [UDP - Methods](https://goframe.org/en/docs/components/network-gudp-funcs.md) (updated: 2026-12-18, ~1,249 tokens)
+  - Summary: Reference for package-level utility functions in GoFrame's net/gudp component, covering NewNetConn for creating standard library *net.UDPConn connections, Send and SendRecv for…
+  - Sections: Introduction | Utility Functions | Deprecated Port Discovery Functions | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, gudp, UDP Component, Utility Methods, NewNetConn, Send, SendRecv
+- [UDP](https://goframe.org/en/docs/components/network-gudp.md) (updated: 2026-12-18, ~1,204 tokens)
+  - Summary: Guide to the net/gudp UDP networking component in GoFrame, covering UDP servers built with gudp.Server and gudp.ServerConn as well as client communication via gudp.ClientConn and…
+  - Sections: Introduction | Constants, Types, and Server API | Usage Examples | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, UDP Component, gudp, UDP Protocol, Connectionless Protocol, gudp.Server, gudp.ServerHandler

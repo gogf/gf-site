@@ -1,0 +1,32 @@
+# GoFrame — 第三章-会话管理
+
+> GoFrame是一个高效率的Go语言开发框架，适用于快速构建可扩展的应用程序。通过使用GoFrame框架，开发者能够轻松应对复杂的工程项目需求，同时提供丰富的功能模块以支持各种应用场景。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：社区教程 / 入门实战教程-星辰英语本 / 第三章-会话管理
+- 栏目主页：https://goframe.org/course/starbook/session
+- 文档版本：2.10.x(Latest)
+- 收录文档：4 篇（总计约 2,786 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[入门实战教程-星辰英语本](https://goframe.org/course/starbook.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [3.1.前置说明](https://goframe.org/course/starbook/session-overview.md)（更新：2024-11-23，约 301 tokens）
+  - 摘要：我们需要实现用户会话管理功能，包括登录和用户信息获取。JWT是一种用于用户身份验证的现代解决方案，通过HTTP头部传递，不依赖Cookie，并且支持跨域。JWT由Header、Payload和Signature组成，在前后端分离项目中广泛使用。
+  - 核心章节：JWT 简介 | 安装 golang-jwt
+  - 关键词：GoFrame, 用户会话管理, JWT, HTTP无状态协议, Cookie, Json Web Token, golang-jwt, 用户登录
+- [3.2.登录](https://goframe.org/course/starbook/session-login.md)（更新：2026-12-18，约 757 tokens）
+  - 摘要：详细讲解星辰英语本登录接口的完整实现：接收并校验用户名与密码，通过 dao 查询用户并比对加密后的密码，使用 golang-jwt/jwt/v5 结合自定义结构体 jwtClaims 与 consts.JwtKey 生成有效期 6 小时的 HS256 签名 Token，在 Controller 中调用 Logic 层方法并通过 curl 完成接口测试。
+  - 核心章节：添加 Api | 编写 Logic | Controller 调用 Logic | 接口测试
+  - 关键词：GoFrame, GoFrame框架, 登录接口, 用户认证, JWT, golang-jwt, 生成Token, jwtClaims
+- [3.3.获取用户信息](https://goframe.org/course/starbook/session-get-user-info.md)（更新：2026-12-18，约 1,355 tokens）
+  - 摘要：介绍如何在 GoFrame 中实现需要鉴权的用户信息接口：编写前置 Auth 中间件统一校验 HTTP Header 中的 JWT Token，定义包含 *gtime.Time 字段的 Account Info 接口，在 Logic 层通过 g.RequestFromCtx 与 consts.JwtKey 解析 Token 并查询用户信息，最后通过分组路由…
+  - 核心章节：Auth 中间件 | 添加 Api | 编写 Logic | Controller 调用 Logic | 注册新的控制器 | 接口测试
+  - 关键词：GoFrame, GoFrame框架, 用户信息接口, 中间件, Auth中间件, 权限认证, Token验证, ghttp
+- [3.4.总结](https://goframe.org/course/starbook/session-summary.md)（更新：2024-11-23，约 373 tokens）
+  - 摘要：使用GoFrame完成用户会话管理，实现登录和用户信息获取功能。通过声明用户结构体生成Token，以及Token解析用户信息接口，深入理解GoFrame。引入中间件完成用户权限认证，并应用于分组路由。在使用JWT时，介绍解决退出登录问题的黑白名单机制，讨论其优劣和实现方式。
+  - 核心章节：关于退出登录
+  - 关键词：GoFrame, 用户会话管理, 登录功能, 获取用户信息, Token生成, 权限认证, 中间件使用, 分组路由

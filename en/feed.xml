@@ -3,10 +3,74 @@
   <id>https://goframe.org/en/</id>
   <title>GoFrame Documentation</title>
   <subtitle>GoFrame is a modular, high-performance, enterprise-grade Go application framework offering comprehensive engineering conventions, core components (ORM, Web Server, Microservices, OpenTelemetry Observability, CLI codegen), and standalone utility libraries.</subtitle>
-  <updated>2026-12-18T00:00:00+08:00</updated>
+  <updated>2026-12-21T00:00:00+08:00</updated>
   <link rel="self" type="application/atom+xml" href="https://goframe.org/en/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://goframe.org/en/"/>
   <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+  <entry>
+    <id>https://goframe.org/en/ai/llms-txt</id>
+    <title>AI Docs Index &amp; LLMs Support (llms.txt)</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/ai/llms-txt"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/ai/llms-txt.md"/>
+    <published>2026-12-18T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The GoFrame documentation website ships a complete AI-native, machine-readable documentation layer with bilingual llms.txt indexes, hierarchical per-section .llms.txt indexes matching the docs structure, clean per-page Markdown via .md suffixes, a structured search-index.json, and Atom/JSON feeds. This guide explains every endpoint and how to integrate them into Cursor, Claude Projects, and custom Agent or RAG pipelines.</summary>
+    <category term="AI Assisted Development"/>
+    <category term="GoFrame"/>
+    <category term="llms.txt"/>
+    <category term="AI documentation index"/>
+    <category term="LLMs"/>
+    <category term="Section Indexes"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/ai/vibe-coding</id>
+    <title>AI Vibe Coding</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/ai/vibe-coding"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/ai/vibe-coding.md"/>
+    <published>2026-02-28T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The future of software development is deeply integrated with AI. GoFrame delivers a complete AI-assisted development toolchain combining GoFrame Skills (the goframe-v2 skill set), the gf agents CLI command for symlinking AGENTS.md and .agents/ across 67 local AI coding tools, and AI-native website documentation endpoints (llms.txt, hierarchical per-section .llms.txt indexes, per-page .md sources, and search-index.json).</summary>
+    <category term="AI Assisted Development"/>
+    <category term="AI"/>
+    <category term="GoFrame"/>
+    <category term="AI Vibe Coding"/>
+    <category term="AI programming"/>
+    <category term="GoFrame Skills"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/articles/goframe-geo-ai-agent-guide</id>
+    <title>GoFrame Official Website Now Supports GEO: Faster, Cleaner, and More Accurate Documentation for AI Agents</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/articles/goframe-geo-ai-agent-guide"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/articles/goframe-geo-ai-agent-guide.md"/>
+    <published>2026-11-30T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Feeding raw web pages to AI tools to look up GoFrame docs often brings noisy HTML, missing diagrams, or outdated APIs. goframe.org now fully supports GEO via llms.txt and clean .md mirrors so AI reads faster and more accurately with zero workflow changes.</summary>
+    <category term="Community"/>
+    <category term="GoFrame"/>
+    <category term="GEO"/>
+    <category term="Generative Engine Optimization"/>
+    <category term="AI Agent"/>
+    <category term="llms.txt"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/en/preface</id>
+    <title>Preface</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/preface"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/preface.md"/>
+    <published>2025-05-06T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Official onboarding guide and learning roadmap for GoFrame. Covers recommended Go language learning resources, framework comparisons, Hello World quick start, standalone modules, project scaffolding, the AI Vibe Coding ecosystem (GoFrame Skills, gf agents, and llms.txt), and AI-powered Q&amp;A channels including DeepWiki and community support.</summary>
+    <category term="Quick Start"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Preface"/>
+    <category term="Getting Started"/>
+    <category term="Go Learning Resources"/>
+    <category term="Quick Start"/>
+  </entry>
   <entry>
     <id>https://goframe.org/en/course/starbook/about-mvc</id>
     <title>1.2 MVC</title>
@@ -422,38 +486,6 @@
     <category term="AES Algorithm"/>
     <category term="Symmetric Encryption"/>
     <category term="Encryption and Decryption"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/ai/llms-txt</id>
-    <title>AI Docs Index &amp; LLMs Support (llms.txt)</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/ai/llms-txt"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/ai/llms-txt.md"/>
-    <published>2026-12-18T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">The GoFrame documentation website ships a complete AI-native, machine-readable documentation layer with bilingual llms.txt indexes, clean per-page Markdown via .md suffixes, 9 domain-scoped Topic Bundles, a structured search-index.json, and Atom/JSON feeds. This guide explains every endpoint and how to integrate them into Cursor, Claude Projects, and custom Agent or RAG pipelines.</summary>
-    <category term="AI Assisted Development"/>
-    <category term="GoFrame"/>
-    <category term="llms.txt"/>
-    <category term="AI documentation index"/>
-    <category term="LLMs"/>
-    <category term="Topic Bundles"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/ai/vibe-coding</id>
-    <title>AI Vibe Coding</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/ai/vibe-coding"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/ai/vibe-coding.md"/>
-    <published>2026-02-28T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">The future of software development is deeply integrated with AI. GoFrame delivers a complete AI-assisted development toolchain combining GoFrame Skills (the goframe-v2 skill set), the gf agents CLI command for symlinking AGENTS.md and .agents/ across 67 local AI coding tools, and AI-native website documentation endpoints (llms.txt, 9 Topic Bundles, per-page .md sources, and search-index.json).</summary>
-    <category term="AI Assisted Development"/>
-    <category term="AI"/>
-    <category term="GoFrame"/>
-    <category term="AI Vibe Coding"/>
-    <category term="AI programming"/>
-    <category term="GoFrame Skills"/>
   </entry>
   <entry>
     <id>https://goframe.org/en/quick/scaffold-api</id>
@@ -934,37 +966,5 @@
     <category term="gcmd"/>
     <category term="Command Line Management"/>
     <category term="Command Line Arguments"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/docs/components/os-gcmd</id>
-    <title>Command</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/components/os-gcmd"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/components/os-gcmd.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Guide to using GoFrame gcmd, a core command-line management component that provides powerful CLI capabilities. gcmd supports command creation, management, execution, and parameter configuration, including command objects, structured arguments, terminal interaction, and tracing. Suitable for various CLI application scenarios to improve development efficiency and user experience. Refer to the Command section for core concepts, basic methods, and best practices.</summary>
-    <category term="Components"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame framework"/>
-    <category term="command management"/>
-    <category term="gcmd"/>
-    <category term="core component"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/docs/core/gcmd-parser</id>
-    <title>Command - Args Parsing</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/docs/core/gcmd-parser"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/docs/core/gcmd-parser.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Detailed guide to the Parser in GoFrame gcmd component, covering Parse, ParseArgs, ParserFromCtx, and MarshalJSON methods, along with ParserOption case-sensitivity and strict mode settings, default parsing fallback when supportedOptions is nil, combined valueless short options parsing, and runnable Go examples.</summary>
-    <category term="Core Components"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame Framework"/>
-    <category term="Command Line Parsing"/>
-    <category term="gcmd"/>
-    <category term="Parser"/>
   </entry>
 </feed>

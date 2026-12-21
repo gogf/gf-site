@@ -1,0 +1,38 @@
+# GoFrame — 第二章-用户注册
+
+> 本节详细描述了如何在GoFrame框架中实现用户注册功能，包括账号创建、用户信息验证以及安全保障。用户可以通过该流程轻松注册并管理个人账号，享受优质的用户体验。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：社区教程 / 入门实战教程-星辰英语本 / 第二章-用户注册
+- 栏目主页：https://goframe.org/course/starbook/register
+- 文档版本：2.10.x(Latest)
+- 收录文档：6 篇（总计约 7,462 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[入门实战教程-星辰英语本](https://goframe.org/course/starbook.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [2.1.前置说明](https://goframe.org/course/starbook/register-overview.md)（更新：2026-12-18，约 1,345 tokens）
+  - 摘要：星辰英语本项目的用户注册功能前置说明，详细阐述了 GoFrame 框架的代码分层设计与 ORM（gdb）核心原理，提供 MySQL 以及 MariaDB、TiDB、GaussDB、OceanBase 等全部官方数据库驱动的安装与导入说明（含 MariaDB 独立驱动迁移提示），并演示如何通过配置文件与 PingMaster 检查数据库连接。
+  - 核心章节：代码分层 | ORM | 数据库驱动
+  - 关键词：星辰英语本, 用户注册, GoFrame, GoFrame框架, 代码分层, MVC思想, ORM, gdb
+- [2.2.数据模型](https://goframe.org/course/starbook/register-model.md)（更新：2024-12-17，约 459 tokens）
+  - 摘要：在数据库中创建名为users的数据表用于储存用户信息，包括用户名和密码等字段，支持自动递增主键标识。通过修改配置文件和执行GF-CLI命令生成数据模型和数据访问对象，生成的四个文件在model和dao层负责管理数据结构和数据访问，GoFrame框架通过ORM实现对数据表的操作。
+  - 核心章节：建立数据表 | 生成数据模型
+  - 关键词：GoFrame框架, 数据表, 数据库, 数据模型, GF-CLI, 数据访问对象, 创建时间, 用户信息
+- [2.3.注册接口](https://goframe.org/course/starbook/register-general.md)（更新：2026-12-18，约 1,681 tokens）
+  - 摘要：使用 GoFrame 框架从零开发用户注册接口，完整演示定义 Api 请求与响应结构体、通过 gf gen ctrl 生成控制器、编写 Logic 业务逻辑层、在 Controller 中调用 Logic、在 cmd 中注册分组路由，以及启动服务并通过 curl 与数据库查询验证注册结果的完整流程。
+  - 核心章节：添加 Api | 编写 Logic | Controller 调用 Logic | 注册控制器 | 运行项目
+  - 关键词：GoFrame, GoFrame框架, 用户注册接口, 数据模型, API开发, gf gen ctrl, 业务逻辑层, Logic层
+- [2.4.业务优化](https://goframe.org/course/starbook/register-optimization.md)（更新：2026-12-18，约 3,081 tokens）
+  - 摘要：详细讲解星辰英语本用户注册流程的四项核心优化：在请求结构体业务字段上使用 v 标签启用 gvalid 参数校验并配置包含 alpha、alpha-dash、alpha-num、lowercase、numeric、uppercase 等规则的 i18n 国际化文案、通过代码检查与唯一索引禁止重复用户名、使用 gmd5 对密码加密入库，以及通过…
+  - 核心章节：参数校验 | 禁止重复用户名 | 密码加密 | Register 函数优化
+  - 关键词：GoFrame, GoFrame框架, 注册流程优化, 接口参数校验, gvalid, 用户名校验, 密码加密, gmd5
+- [2.5.接口文档](https://goframe.org/course/starbook/register-api-doc.md)（更新：2026-12-18，约 809 tokens）
+  - 摘要：介绍如何使用 GoFrame 框架内置的 OpenAPIv3 与 Swagger UI 能力为前端自动生成接口文档。通过在 Api 请求结构体中添加 path、method、sm、tags、dc 等标签即可自动生成 /swagger 与 /api.json 文档，并汇总常见 OpenAPIv3 标签及 GoFrame v2.10.4 新增的整包 JSON…
+  - 关键词：GoFrame, GoFrame框架, 接口文档, 自动生成, API工具, 注册接口, Swagger, Swagger UI
+- [2.6.总结](https://goframe.org/course/starbook/register-summary.md)（更新：2024-11-23，约 87 tokens）
+  - 摘要：使用GoFrame完成注册接口的实践过程中，学习了安装数据库驱动、生成数据模型、通过DAO与数据库交互、编写API文件、使用gf gen ctrl生成控制器、以及接口参数校检和国际化处理方法，掌握了Controller层与Logic层的业务逻辑对接。
+  - 关键词：GoFrame, 注册接口, 数据库驱动, gf gen dao, 数据模型, GoFrame ORM, api文件, gf gen ctrl

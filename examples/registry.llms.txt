@@ -1,0 +1,58 @@
+# GoFrame — 注册发现
+
+> GoFrame 框架中的服务注册与发现示例集合，全面展示基于 gsvc 抽象接口集成多种主流注册中心方案的用法，涵盖 Etcd、Consul、Nacos、北极星 Polaris、ZooKeeper（contrib/registry/zookeeper）以及基于本地文件的 File 注册中心。包含 HTTP 与 gRPC 服务的自动注册、服务发现与变更监听、负载均衡集成及 v2.10.x 推荐配置实践。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：功能示例 / 注册发现
+- 栏目主页：https://goframe.org/examples/registry
+- 栏目导读 (Markdown)：https://goframe.org/examples/registry.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：6 篇（总计约 3,741 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[功能示例](https://goframe.org/examples.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+### consul
+
+- [Consul](https://goframe.org/examples/registry/consul.md)（更新：2026-02-11，约 415 tokens）
+  - 摘要：演示在GoFrame中全面集成HashiCorp Consul服务注册中心实现企业级服务发现和健康监控。本示例展示了向Consul代理注册服务包括健康检查配置、使用过滤器和基于标签的查询进行服务发现、内置健康监控和自动移除不健康服务、服务元数据和版本管理支持、多数据中心服务发现、以及与GoFrame服务器和客户端组件集成。主要功能包括:企业服务注册中心、自…
+  - 核心章节：简介 | 目录结构 | 环境要求 | 使用说明 | 实现说明 | 注意事项
+  - 关键词：注册中心, consul, 服务发现, goframe
+
+### etcd
+
+- [Etcd](https://goframe.org/examples/registry/etcd.md)（更新：2026-02-11，约 456 tokens）
+  - 摘要：演示在GoFrame中全面集成Etcd服务注册中心实现分布式服务发现和注册。本示例展示了使用自动心跳机制向Etcd注册服务、服务发现和监听实时更新、基于TTL的服务健康管理、服务元数据和端点配置、关闭时自动服务注销、以及与GoFrame服务器和客户端组件集成。主要功能包括:分布式服务注册中心、通过watch机制实现实时服务更新、健康检查集成、负载均衡器集成…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明
+  - 关键词：注册中心, etcd, 服务发现, goframe
+
+### file
+
+- [File](https://goframe.org/examples/registry/file.md)（更新：2026-02-11，约 383 tokens）
+  - 摘要：演示在GoFrame框架中实现基于文件系统的服务注册与发现机制。本示例展示了如何使用本地文件系统作为轻量级注册中心，支持服务自动注册、服务列表查询、服务实例管理、配置文件存储、以及无需外部依赖的简单部署。主要功能包括:本地文件存储服务信息、JSON/YAML格式服务描述、自动文件监听和刷新、多实例注册管理、简单的配置管理、零外部依赖部署。适合开发环境快速测…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明 等
+  - 关键词：注册中心, 文件, 服务发现, goframe
+
+### nacos
+
+- [Nacos](https://goframe.org/examples/registry/nacos.md)（更新：2026-02-11，约 482 tokens）
+  - 摘要：演示在GoFrame中全面集成阿里巴巴Nacos服务注册中心实现动态服务管理和配置。本示例展示了使用命名空间和分组隔离向Nacos注册服务、使用实例过滤和选择策略进行服务发现、内置健康监控和心跳机制、服务元数据和基于权重的负载均衡、与Nacos配置中心集成、以及无缝的GoFrame组件集成。主要功能包括:集中式服务注册中心、实时服务状态更新、健康检查自动化…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明
+  - 关键词：注册中心, nacos, 服务发现, goframe
+
+### polaris
+
+- [Polaris](https://goframe.org/examples/registry/polaris.md)（更新：2026-02-11，约 462 tokens）
+  - 摘要：演示在GoFrame中全面集成腾讯云Polaris服务注册中心实现服务网格和流量管理。本示例展示了使用高级配置选项向Polaris注册服务、与熔断器和限流集成的服务发现、健康检查配置和自动实例隔离、服务路由和流量管理、与Polaris网格集成实现统一治理、以及无缝的GoFrame组件集成。主要功能包括:服务网格注册中心、流量控制策略、熔断器模式、基于健康的…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明 等
+  - 关键词：注册中心, polaris, 服务发现, goframe
+
+### zookeeper
+
+- [ZooKeeper](https://goframe.org/examples/registry/zookeeper.md)（更新：2026-12-18，约 1,543 tokens）
+  - 摘要：演示在 GoFrame v2.10.6 中集成 Apache ZooKeeper 服务注册中心实现分布式服务注册与发现。涵盖 HTTP（ghttp/gclient）与 gRPC（grpcx）完整服务端与客户端示例，演示 zookeeper.New、WithRootPath 自定义命名空间根路径、WithDigestACL 摘要访问控制列表、临时节点（Eph…
+  - 核心章节：简介 | 目录结构 | 核心配置项 | 环境要求 | 使用说明 | 实现说明 等
+  - 关键词：GoFrame, GoFrame框架, 注册中心, ZooKeeper, 服务发现, 服务注册, gsvc, contrib/registry/zookeeper

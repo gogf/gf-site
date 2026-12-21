@@ -6,10 +6,15 @@ locale: "zh-Hans"
 version: "2.10.x(Latest)"
 section: "文档"
 category: "文档"
-description: "- 12-18 20 complete v2.10.6 bilingual sync for components, examples, courses and i18n"
+description: "- 12-21 11 replace topic bundles with per-section llms.txt indexes and UI"
 ---
 
 # 文档更新记录
+
+- [12-21 11:12](https://github.com/gogf/gf-site/commit/c4c54c12654ec5e21e7678e16bd7b8d75a96187d) - [John] - feat(geo): replace topic bundles with per-section llms.txt indexes and UI
+    - [AI文档索引与LLMs支持 (llms.txt)](https://goframe.org/ai/llms-txt)
+    - [AI Vibe Coding](https://goframe.org/ai/vibe-coding)
+    - [写在最前](https://goframe.org/preface)
 
 - [12-18 20:17](https://github.com/gogf/gf-site/commit/016f35e71bb104c677df704a910b233df7ffbf3c) - [John] - docs: complete v2.10.6 bilingual sync for components, examples, courses and i18n
     - [AI文档索引与LLMs支持 (llms.txt)](https://goframe.org/ai/llms-txt)
@@ -709,8 +714,3 @@ description: "- 12-18 20 complete v2.10.6 bilingual sync for components, example
     - [Warm Coffee☕️](https://goframe.org/supportus/donate)
     - [技术交流群](https://goframe.org/share/group)
     - [社区投稿](https://goframe.org/articles)
-
-- [02-09 15:03](https://github.com/gogf/gf-site/commit/c439fb2c3c4dbffed40d10f05df4989e40e6cc9a) - [John] - docs update
-    - [工程目录设计🔥](https://goframe.org/docs/design/project-structure)
-    - [基本介绍](https://goframe.org/quick/scaffold-index)
-    - [项目启动](https://goframe.org/quick/scaffold-boost)

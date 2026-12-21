@@ -1,0 +1,48 @@
+# GoFrame — Practices
+
+## Section Metadata
+
+- Section Path: Examples / Practices
+- Section Page: https://goframe.org/en/examples/practices
+- Docs Version: 2.10.x(Latest)
+- Documents: 5 docs (~9,463 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Examples](https://goframe.org/en/examples.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+### injection
+
+- [Dependency Injection](https://goframe.org/en/examples/practices/injection.md) (updated: 2026-02-11, ~929 tokens)
+  - Summary: Demonstrates dependency injection patterns using GoFrame with do package for testable and maintainable architecture. Features DI container setup, interface-based dependency…
+  - Sections: Introduction | Requirements | Directory Structure | Features | Installation | Usage ...
+  - Keywords: dependency injection, di, testing, goframe, do package, microservices, clean architecture, unit testing
+
+### mvc-demo-chat
+
+- [MVC Demo Chat](https://goframe.org/en/examples/practices/mvc-demo-chat.md) (updated: 2026-12-18, ~2,305 tokens)
+  - Summary: Full-stack real-time chat room example built with GoFrame v2.10.6 MVC pattern, demonstrating WebSocket upgrades via gorilla/websocket, type-safe concurrent connection tracking and…
+  - Sections: Introduction | Project Structure | Features | Requirements | Installation | Usage ...
+  - Keywords: GoFrame, MVC Pattern, WebSocket, gorilla/websocket, gmap.KVMap, Generic Container, Real-time Chat, Session Management
+
+### quick-demo
+
+- [Quick Demo](https://goframe.org/en/examples/practices/quick-demo.md) (updated: 2026-12-18, ~1,576 tokens)
+  - Summary: Quick-start HTTP RESTful API engineering practice built with GoFrame v2.10.6, comprehensively demonstrating standard project layout, g.Meta routing definitions, complete user CRUD…
+  - Sections: Introduction | Project Structure | Features | Requirements | Prerequisites | Installation ...
+  - Keywords: GoFrame, Quick Start, HTTP Server, RESTful API, MySQL, CRUD Operations, OpenAPI, Swagger
+
+### user-grpc-service
+
+- [gRPC Service](https://goframe.org/en/examples/practices/user-grpc-service.md) (updated: 2026-12-18, ~2,212 tokens)
+  - Summary: Demonstrates a complete user management gRPC microservice engineering practice built with GoFrame v2.10.6 and grpcx. Covers Protocol Buffers interface definitions,…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites | Configuration ...
+  - Keywords: gRPC, grpcx, user service, CRUD, MySQL, DAO, GoFrame, microservice
+
+### user-http-service
+
+- [User HTTP Service](https://goframe.org/en/examples/practices/user-http-service.md) (updated: 2026-12-18, ~2,441 tokens)
+  - Summary: Demonstrates a complete HTTP RESTful API user management service built with GoFrame, covering registration, sign-in, sign-out, profile retrieval, and passport/nickname…
+  - Sections: Description | Structure | Features | Requirements | Prerequisites | Configuration ...
+  - Keywords: http, user, service, crud, mysql, dao, goframe, rest api

@@ -1,0 +1,53 @@
+# GoFrame — 微服务开发
+
+> 全面介绍GoFrame框架的微服务开发能力与特性。系统讲解微服务的基本概念、低耦合组件化设计思想、服务注册与发现机制（支持etcd、consul、nacos、polaris、zookeeper、file）、gclient显式开启服务发现的方法，以及内置的分布式链路跟踪能力。通过HTTP和gRPC两个完整的实战示例，演示服务端和客户端的开发流程，涵盖protobuf协议定义、服务注册配置、接口实现、服务启动和客户端调用等关键环节，帮助开发团队快速构建GoFrame微服务架构。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 微服务开发
+- 栏目主页：https://goframe.org/docs/micro-service
+- 栏目导读 (Markdown)：https://goframe.org/docs/micro-service.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：9 篇（总计约 30,641 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[开发手册](https://goframe.org/docs.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [环境准备](https://goframe.org/docs/micro-service/prepare-environment.md)（更新：2026-12-18，约 796 tokens）
+  - 摘要：介绍GoFrame v2.10.6微服务开发的完整环境准备指南，涵盖Go 1.25.0及以上版本基线要求、macOS与Linux/Windows跨平台安装protoc编译器及protoc-gen-go、protoc-gen-go-grpc插件的通用方法（含go install与环境变量PATH配置），以及推荐升级至最新v2.10.x版本的GoFrame…
+  - 核心章节：Go 版本要求 | 依赖安装 | 框架工具
+  - 关键词：环境准备, 微服务, gRPC协议, GoFrame, GoFrame框架, Go 1.25.0, 依赖安装, CLI开发工具
+- [工程管理](https://goframe.org/docs/micro-service/structure.md)（更新：2026-12-18，约 2,086 tokens）
+  - 摘要：详细介绍GoFrame v2.10.6框架微服务开发的工程管理规范，包括单仓与大仓模式（template-mono）的项目初始化、统一的工程目录结构设计、protobuf协议文件与manifest/protobuf/pbentity目录组织规则。系统讲解如何使用gf gen pbentity自动生成数据表对应的protobuf定义，以及如何通过gf gen…
+  - 核心章节：基本介绍 | 协议文件 | 接口文件 | 开发工具 | 服务的启动 | 接口的实现与注册 等
+  - 关键词：GoFrame, GoFrame框架, 微服务, 工程目录, 协议文件, 接口文件, 开发工具, 服务启动
+- [脚手架模块](https://goframe.org/docs/micro-service/scaffold.md)（更新：2026-12-18，约 5,457 tokens）
+  - 摘要：全面介绍 GoFrame v2.10.6 框架 grpcx 脚手架组件的全部核心模块与导出方法，包括 Server 服务端生命周期管理与监听地址查询、Client 客户端连接创建（含服务名与直连地址自动区分及 grpc.NewClient 机制）、Ctx 上下文的 Incoming/Outgoing 元数据传递、Balancer 负载均衡策略（随机、轮询、…
+  - 核心章节：服务端 - Server | 客户端 - Client | 上下文 - Ctx | 负载均衡 - Balancer | 注册发现 - Resolver
+  - 关键词：GoFrame, GoFrame框架, 微服务, gRPC, grpcx, 脚手架, 服务端, 客户端
+- [服务端配置](https://goframe.org/docs/micro-service/config.md)（更新：2026-12-18，约 2,858 tokens）
+  - 摘要：详细介绍GoFrame v2.10.6框架gRPC服务端的配置管理方法和最佳实践。系统讲解GrpcServerConfig配置对象的全部字段、NewConfig()各项默认值、SetWithMap与MustSetWithMap批量赋值方式，以及v2.10.6新增的Unary服务端全局超时（Timeout）、方法级超时（MethodTimeouts）与内置U…
+  - 核心章节：基本介绍 | 配置模板 | 代码配置与 SetWithMap | 服务端 Unary 超时控制（v2.10.6） | 注意事项
+  - 关键词：GoFrame, GoFrame框架, 配置管理, 服务端配置, GrpcServerConfig, Timeout, MethodTimeouts, UnaryTimeout
+- [拦截器组件](https://goframe.org/docs/micro-service/interceptor.md)（更新：2026-12-18，约 2,073 tokens）
+  - 摘要：详细介绍 GoFrame 框架中 gRPC 拦截器的使用方法和内置拦截器机制。讲解如何在服务端和客户端使用 grpcx.Server.ChainUnary、grpcx.Server.ChainStream、grpcx.Client.ChainUnary 与 grpcx.Client.ChainStream 灵活编排一元和流式拦截器链，避免重复注册内置拦截器…
+  - 核心章节：拦截器使用 | 拦截器列表 | 服务端超时控制（UnaryTimeout）
+  - 关键词：GoFrame, GoFrame框架, gRPC拦截器, 服务端拦截器, 客户端拦截器, grpcx组件, ChainUnary, ChainStream
+- [服务注册发现](https://goframe.org/docs/micro-service/registry-discovery.md)（更新：2026-12-18，约 3,687 tokens）
+  - 摘要：全面介绍 GoFrame 框架微服务架构中服务注册发现组件 gsvc 的接口设计与使用方法。系统涵盖官方维护的全部 6 个注册中心实现（file、etcd、polaris、zookeeper、consul、nacos），重点说明 consul.New 的错误返回与函数式选项、nacos 升级至 SDK v2.3.6 后新增的并发安全 With* 选项及废弃…
+  - 核心章节：基本介绍 | 组件启用 | 常用组件 | 环境变量与服务键配置 | 使用示例 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 服务注册, 服务发现, 微服务架构, gsvc组件, etcd, zookeeper
+- [服务注册发现-组件配置](https://goframe.org/docs/micro-service/registry-discovery-components.md)（更新：2026-12-18，约 5,849 tokens）
+  - 摘要：全面介绍 GoFrame v2.10.6 官方提供的 6 个服务注册发现组件（consul、nacos、etcd、polaris、zookeeper、file）的初始化方法、函数式配置项、鉴权方式、健康检查与租约保活机制以及生产环境注意事项。同时系统说明 gsvc.LocalService 的默认路径规则、环境变量与命令行覆盖配置，以及标准元数据常量（pr…
+  - 核心章节：基本介绍 | Consul | Nacos | etcd | Polaris | ZooKeeper 等
+  - 关键词：GoFrame, GoFrame框架, 服务注册发现, gsvc, contrib/registry, consul, nacos, etcd
+- [服务负载均衡](https://goframe.org/docs/micro-service/load-balance.md)（更新：2026-12-18，约 3,829 tokens）
+  - 摘要：深入讲解 GoFrame 框架中客户端负载均衡组件 gsel 的使用方法与策略配置。完整对照四大内置策略（默认 RoundRobin 轮询、Random 随机、LeastConnection 最小连接数、Weight 权重）对应的 net/gsel 构建器函数与 grpcx.Balancer 选项。详细介绍 HTTP 客户端全局策略…
+  - 核心章节：基本介绍 | 策略列表 | 权重策略配置（Weight） | 使用示例 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 负载均衡, gsel组件, RoundRobin, Random, LeastConnection, Weight
+- [服务配置管理](https://goframe.org/docs/micro-service/config-service.md)（更新：2026-12-18，约 4,006 tokens）
+  - 摘要：全面介绍 GoFrame 框架配置管理组件 gcfg 在微服务架构中的应用，系统讲解全部 5 个官方远程配置中心与容器编排适配器（Polaris、Nacos、Apollo、Kubernetes ConfigMap 与 Consul）的 Config 参数与初始化方法。涵盖独立 boot 包置顶初始化规范、nacos.OnConfigChange 回调、ap…
+  - 核心章节：基本介绍 | 常用组件 | 组件启用与 boot 置顶初始化 | 其他主流配置中心接入 | 动态配置监听（WatcherAdapter 与 GetAdapterCtx） | Polaris 端到端运行示例 等
+  - 关键词：GoFrame, GoFrame框架, 配置管理, 微服务, Polaris, Apollo, Nacos, Consul

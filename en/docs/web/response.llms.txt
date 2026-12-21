@@ -1,0 +1,45 @@
+# GoFrame — Response
+
+> A comprehensive guide to HTTP Server response handling in GoFrame using the ghttp.Response object. Covers the buffered output mechanism, Flush for immediate output, accurate v2 method signatures for Write, WriteJson, WriteJsonP, WriteXml, WriteTpl, and…
+
+## Section Metadata
+
+- Section Path: Documentation / WEB Service Development / Response
+- Section Page: https://goframe.org/en/docs/web/response
+- Section Overview (Markdown): https://goframe.org/en/docs/web/response.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 7 docs (~7,897 tokens, last updated: 2026-12-18)
+- Parent Section Index: [WEB Service Development](https://goframe.org/en/docs/web.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Response - Buffering](https://goframe.org/en/docs/web/response-buffering.md) (updated: 2026-12-18, ~980 tokens)
+  - Summary: A detailed guide to response buffering control on ghttp.Response in GoFrame. Covers all key buffer and state-inspection methods including Buffer, BufferString, BufferLength,…
+  - Sections: Introduction | Related Methods | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, Response Buffering, Buffer Control, Buffer, ClearBuffer, SetBuffer, Flush
+- [Response - JSON/XML](https://goframe.org/en/docs/web/response-json-xml.md) (updated: 2026-12-18, ~985 tokens)
+  - Summary: A detailed guide to returning JSON, JSONP, and XML responses using ghttp.Response in GoFrame. Covers exact no-return-value method signatures for WriteJson, WriteJsonExit,…
+  - Sections: Related Methods | JSON | JSONP | XML
+  - Keywords: GoFrame, GoFrame Framework, JSON, XML, JSONP, Response Output, ghttp.Response, WriteJson
+- [Response - Redirect](https://goframe.org/en/docs/web/response-redirect.md) (updated: 2026-12-18, ~712 tokens)
+  - Summary: A practical guide to HTTP redirection in GoFrame using ghttp.Response's RedirectTo and RedirectBack methods. Explains how the Location and Referer headers work, the optional…
+  - Sections: Related Methods | RedirectTo | RedirectBack
+  - Keywords: GoFrame, GoFrame Framework, Response Output, Page Redirect, RedirectTo, RedirectBack, Location Header, HTTP Redirection
+- [Response - Exit](https://goframe.org/en/docs/web/response-exit-exitall-exithook.md) (updated: 2026-12-18, ~1,236 tokens)
+  - Summary: A detailed guide to request flow exit control in GoFrame using Exit, ExitAll, ExitHook, and IsExited on ghttp.Request. Clarifies exact execution scopes across route handlers,…
+  - Sections: Related Methods | Exit, ExitAll, ExitHook, and IsExited | Using Exit | Using ExitAll and IsExited in Middleware
+  - Keywords: GoFrame, GoFrame Framework, Exit, ExitAll, ExitHook, IsExited, ghttp.Request, Middleware Flow Control
+- [Response - File Downloading](https://goframe.org/en/docs/web/response-file-downloading.md) (updated: 2026-12-18, ~1,210 tokens)
+  - Summary: A complete guide to serving static files, attachment downloads, and in-memory streaming downloads via ghttp.Response in GoFrame. Covers ServeFile, ServeFileDownload, and…
+  - Sections: Related Methods | ServeFile | ServeFileDownload | ServeContent
+  - Keywords: GoFrame, GoFrame Framework, File Downloading, ServeFile, ServeFileDownload, ServeContent, gres, Content-Disposition
+- [Response - Template Parsing](https://goframe.org/en/docs/web/response-template.md) (updated: 2026-12-18, ~1,345 tokens)
+  - Summary: A complete guide to template parsing and rendering with ghttp.Response and ghttp.Request in GoFrame. Covers WriteTpl*/ParseTpl* methods, request-level template engine management (…
+  - Sections: Related Methods | Built-in Variables | Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, Template Parsing, ghttp.Response, ghttp.Request, WriteTpl, ParseTpl, Assign
+- [Response - Streaming](https://goframe.org/en/docs/web/response-stream.md) (updated: 2026-12-18, ~1,429 tokens)
+  - Summary: A complete guide to implementing HTTP streaming and SSE (Server-Sent Events) responses in GoFrame using r.Response.Flush(). Covers standard handler and strict-routing controller…
+  - Sections: Basic Usage (v2.4 and Later) | Using SSE with Strict Routing | Legacy Usage (Before v2.4) | Example Result | Further Reading | Precautions ...
+  - Keywords: GoFrame, GoFrame Framework, HTTP Streaming Response, Streaming Data, SSE, Server-Sent Events, Flush, Strict Routing

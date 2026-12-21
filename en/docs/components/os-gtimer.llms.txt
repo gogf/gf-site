@@ -1,0 +1,25 @@
+# GoFrame — Timer
+
+> Comprehensive overview of gtimer, the concurrency-safe high-performance timer in the GoFrame framework backed by a priority queue. Covers TimerOptions and DefaultOptions, standard and delayed job registration, SetTimeout and SetInterval, in-job Exit, status…
+
+## Section Metadata
+
+- Section Path: Documentation / Components Category / System / Timer
+- Section Page: https://goframe.org/en/docs/components/os-gtimer
+- Section Overview (Markdown): https://goframe.org/en/docs/components/os-gtimer.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 2 docs (~1,676 tokens, last updated: 2026-12-18)
+- Parent Section Index: [System](https://goframe.org/en/docs/components/os.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Timer - Usage](https://goframe.org/en/docs/components/os-gtimer-example.md) (updated: 2026-12-18, ~1,614 tokens)
+  - Summary: Practical usage examples for the GoFrame gtimer component, covering limited-times jobs, singleton tasks, DelayAdd delayed tasks, SetTimeout and SetInterval, in-job Exit, custom…
+  - Sections: Basic Example | Singleton Task | Delayed Task | SetTimeout and SetInterval | Exit Method to Exit | Custom Timer (TimerOptions and Quick Mode) ...
+  - Keywords: Timer, Basic Usage, Singleton Task, Delayed Task, SetTimeout, SetInterval, Task Exit, Exit
+- [Timer - Performance](https://goframe.org/en/docs/components/os-gtimer-benchmark.md) (updated: 2024-11-24, ~62 tokens)
+  - Summary: Detailed information on timer performance testing using the GoFrame framework in a Linux environment. By comparing Benchmark_Add and Benchmark_StartStop, we can more clearly…
+  - Sections: Performance Test
+  - Keywords: GoFrame, GoFrame Framework, Timer, Performance Test, Benchmark, Go, gtimer, linux

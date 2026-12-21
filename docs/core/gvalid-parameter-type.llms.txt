@@ -1,0 +1,49 @@
+# GoFrame — 数据校验-参数类型
+
+> 介绍`GoFrame`框架`gvalid`组件支持的各种参数类型校验方式，涵盖单数据校验、结构体校验、映射校验等不同场景。本章节作为数据校验参数类型的导航页面，帮助开发者根据实际业务需求选择合适的校验方式，有效处理和验证各种类型的输入数据，提升应用程序的数据可靠性和安全性。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 核心组件 / 数据校验 / 数据校验-参数类型
+- 栏目主页：https://goframe.org/docs/core/gvalid-parameter-type
+- 文档版本：2.10.x(Latest)
+- 收录文档：5 篇（总计约 3,326 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[数据校验](https://goframe.org/docs/core/gvalid.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [数据校验-Map校验](https://goframe.org/docs/core/gvalid-parameter-type-map.llms.txt)（2 篇，约 987 tokens）：介绍`GoFrame`框架`gvalid`组件中Map类型数据的校验方法，作为文档导航页面引导开发者学习Map校验的基本使用方法和校验顺序性。通过`GoFrame`框架，开发者可以轻松实现对Map类型输入数据的验证，确保数据的有效性和完整性，提升应用程序的安全性和可靠性。
+- [数据校验-Struct校验](https://goframe.org/docs/core/gvalid-parameter-type-struct.llms.txt)（2 篇，约 1,700 tokens）：介绍`GoFrame`框架`gvalid`组件中对Struct类型数据进行校验的功能，作为文档导航页面引导开发者学习Struct校验的基本使用方法和高级特性。通过Struct校验功能，开发者可以更高效地进行输入验证和参数类型检查，确保数据的正确性，提高服务器端的可靠性和安全性。
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [数据校验-单数据校验](https://goframe.org/docs/core/gvalid-parameter-type-basic.md)（更新：2026-02-11，约 639 tokens）
+  - 摘要：详细讲解`GoFrame`框架`gvalid`组件的单数据校验功能，通过`Data`方法指定被校验数据，`Rules`方法指定校验规则。包含三个实用示例：校验数据长度（`length`规则）、校验数据类型及大小（`integer`、`between`规则并自定义错误提示）、使用正则表达式校验数据格式（`regex`规则）。支持通过字符串或`map`方式自定…
+  - 核心章节：校验数据长度，使用默认的错误提示 | 校验数据类型及大小，并且使用自定义的错误提示 | 使用自定义正则校验数据格式，使用默认错误提示
+  - 关键词：GoFrame, GoFrame框架, 数据校验, 单数据校验, 校验规则, 错误提示, 数据长度, 校验类型
+
+### 数据校验-Map校验
+
+- [Map校验-基本使用](https://goframe.org/docs/core/gvalid-parameter-type-map-example.md)（更新：2026-12-18，约 483 tokens）
+  - 摘要：详细讲解 `GoFrame` 框架 `gvalid` 组件中对 `Map` 类型数据进行校验的基本使用方法。包括两个实用示例：使用默认错误提示进行校验，以及使用自定义错误提示进行校验。展示如何通过链式方法 `Rules` 和 `Messages` 传入校验规则与提示文案，对 `passport`、`password` 等字段应用 `required`、`l…
+  - 核心章节：默认错误提示 | 自定义错误提示
+  - 关键词：GoFrame, GoFrame框架, 数据校验, gvalid, 参数校验, Map校验, 自定义错误提示, 默认错误提示
+- [Map校验-校验顺序性](https://goframe.org/docs/core/gvalid-parameter-type-map-sequence.md)（更新：2026-12-18，约 504 tokens）
+  - 摘要：详细讲解 `GoFrame` 框架 `gvalid` 组件中实现 `Map` 校验顺序性的方法。由于 `Golang` 中 `map` 类型具有无序性导致校验结果随机，通过将 `rules` 参数类型修改为 `[]string` 切片类型，并按照 `字段@规则#错误提示` 的格式编写，即可确保返回的错误信息顺序与设定规则一致，同时支持通过链式方法 `.Me…
+  - 核心章节：基本介绍 | 顺序校验
+  - 关键词：GoFrame, GoFrame框架, 数据校验, gvalid, Map校验, 校验顺序性, 参数校验, golang
+
+### 数据校验-Struct校验
+
+- [Struct校验-基本使用](https://goframe.org/docs/core/gvalid-parameter-type-struct-example.md)（更新：2026-12-18，约 1,464 tokens）
+  - 摘要：全面讲解 `GoFrame` 框架 `gvalid` 组件中 `Struct` 类型数据的校验方法。详细介绍校验 `tag` 规则格式 `[属性别名@]校验规则[#错误提示]`、`v`/`valid` 校验标签、`p`/`param` 参数别名标签及 `nv` 跳过递归校验标签，并通过完整代码示例展示标签绑定、使用 `map` 指定规则，以及匿名嵌入结构体…
+  - 核心章节：校验 tag 规则介绍 | 校验 tag 使用示例 | 使用 map 指定校验规则 | 结构体递归校验（嵌套校验）
+  - 关键词：GoFrame, GoFrame框架, 数据校验, gvalid, Struct校验, 参数校验, 属性别名, 校验规则
+- [Struct校验-Assoc关联](https://goframe.org/docs/core/gvalid-parameter-type-struct-assoc.md)（更新：2026-02-11，约 236 tokens）
+  - 摘要：详细讲解`GoFrame`框架`gvalid`组件中`Assoc`方法的使用（`v2.0+`），用于解决结构体属性默认值导致的校验困惑问题。`Assoc`方法使结构体校验严格按照给定的参数进行，而不是按照结构体属性值，避免默认值影响校验结果。特别适用于接收客户端请求参数的校验场景，校验规则仍从结构体`gvalid tag`中读取。
+  - 核心章节：使用示例
+  - 关键词：GoFrame, GoFrame框架, gvalid, Struct校验, Assoc方法, 参数校验, 结构体校验, goframe v2.0

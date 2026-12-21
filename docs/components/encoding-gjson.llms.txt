@@ -1,0 +1,45 @@
+# GoFrame — 通用编解码-gjson
+
+> GoFrame框架中的gjson模块，它提供了强大的数据编码和解析功能，支持多种数据格式的相互转换，包括JSON、XML、INI、YAML、TOML等。gjson模块特别适合需要进行数据层级检索和动态创建或修改数据对象的场景，同时它还支持运行时的数据修改功能，是构建网站时的理想选择。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 组件列表 / 编码解码 / 通用编解码-gjson
+- 栏目主页：https://goframe.org/docs/components/encoding-gjson
+- 栏目导读 (Markdown)：https://goframe.org/docs/components/encoding-gjson.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：7 篇（总计约 16,653 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[编码解码](https://goframe.org/docs/components/encoding.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [通用编解码-对象创建](https://goframe.org/docs/components/encoding-gjson-creation.md)（更新：2026-12-18，约 2,246 tokens）
+  - 摘要：详细介绍如何在 GoFrame 框架中使用 encoding/gjson 模块创建和加载 Json 对象。涵盖 New、NewWithTag、NewWithOptions 等内存创建方式，以及推荐使用的 LoadPath、LoadWithOptions、LoadContent、LoadProperties 等文件与内容加载方法，并完整说明 Options…
+  - 核心章节：Options 配置项与 ContentType 常量 | 使用 New* 方法创建 | 使用 Load* 方法创建
+  - 关键词：GoFrame, GoFrame框架, gjson, 对象创建, New, NewWithTag, NewWithOptions, LoadPath
+- [通用编解码-层级访问](https://goframe.org/docs/components/encoding-gjson-nested-visiting.md)（更新：2026-12-18，约 1,043 tokens）
+  - 摘要：详细介绍在 GoFrame 框架中使用 gjson 进行数据层级访问的完整用法，包括基于默认分隔符与自定义分隔符检索未知数据结构、通过 SetViolenceCheck 处理键名自带分隔符的冲突场景，以及切片下标访问的非负整数边界约束与 map/slice 引用类型修改对底层数据的影响。
+  - 核心章节：层级访问 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, gjson, 数据层级访问, Get, SetSplitChar, SetViolenceCheck, 层级分隔符
+- [通用编解码-Struct转换](https://goframe.org/docs/components/encoding-gjson-struct-converting.md)（更新：2026-12-18，约 484 tokens）
+  - 摘要：介绍如何在 GoFrame 框架中使用 gjson 的 Scan 方法将 Json 对象或其子节点内容转换为目标结构体或结构体切片。详细说明 Scan 方法签名、自动区分单对象与切片映射的机制、可选字段映射参数 mapping，以及整对象转换、子节点转换与数组转结构体切片的完整示例代码。
+  - 核心章节：使用 Scan 转换为 Struct
+  - 关键词：GoFrame, GoFrame框架, gjson, Struct转换, Scan, 结构体映射, 切片转换, JSON解析
+- [通用编解码-动态创建修改](https://goframe.org/docs/components/encoding-gjson-dynamic-creating-and-editing.md)（更新：2026-12-18，约 719 tokens）
+  - 摘要：详细介绍在 GoFrame 框架中使用 gjson 动态创建、修改和删除层级数据结构的完整方法。通过 runnable 示例展示 Set/MustSet 动态构建对象与数组、Append/MustAppend 追加切片元素，并重点辨析 Set(pattern, nil)（设为 null）与 Remove/MustRemove（真正删除键或数组元素）的行为差…
+  - 核心章节：动态创建 | 动态修改 | 动态删除
+  - 关键词：GoFrame, GoFrame框架, gjson, 动态创建, 动态修改, 动态删除, Set, MustSet
+- [通用编解码-数据格式转换](https://goframe.org/docs/components/encoding-gjson-format-converting.md)（更新：2026-12-18，约 850 tokens）
+  - 摘要：详细介绍在 GoFrame 框架中使用 gjson 进行多数据格式相互转换的方法与示例，支持 JSON、XML、YAML/YML、TOML、INI、Properties 以及 Struct 之间的灵活互转。涵盖各类 To* 与 MustTo* 方法说明、完整的六种文本格式转换运行示例，以及数字精度选项对 YAML/TOML 输出的影响说明。
+  - 核心章节：支持的数据格式与转换方法 | 多格式转换示例
+  - 关键词：GoFrame, GoFrame框架, gjson, 数据格式转换, JSON, XML, YAML, TOML
+- [通用编解码-方法介绍](https://goframe.org/docs/components/encoding-gjson-funcs.md)（更新：2026-12-18，约 11,109 tokens）
+  - 摘要：全面介绍 GoFrame 框架 encoding/gjson 模块的所有公开类型、常量、函数及 Json 对象方法，涵盖 Options 与 ContentType 定义、New*/Load* 对象创建（含 LoadPath、LoadWithOptions、LoadProperties 与已废弃的 Load）、JSON 标准编解码函数、JSON/XML/Y…
+  - 核心章节：核心类型与常量 | 对象创建与加载 | JSON 标准编解码工具函数 | Json 对象配置 | 数据格式转换 | 标准接口实现 等
+  - 关键词：GoFrame, GoFrame框架, gjson, Json对象, 方法介绍, Options, ContentType, LoadPath
+- [通用编解码-FAQ](https://goframe.org/docs/components/encoding-gjson-faq.md)（更新：2024-11-11，约 202 tokens）
+  - 摘要：在使用GoFrame框架处理JSON数据时可能遇到的大数字精度丢失问题，并提供了具体的解决方案示例代码。通过调整gjson选项，可以避免精度丢失，确保数据的准确性。同时，文中还提供了相关链接供进一步参考。
+  - 核心章节：JSON中的大数字精度丢失问题
+  - 关键词：GoFrame, GoFrame框架, JSON, 编码, 解码, 大数字精度, gjson, Go语言

@@ -1,6 +1,6 @@
 # GoFrame (goframe.org)
 
-> GoFrame 是 Go 语言的模块化企业级应用开发框架（github.com/gogf/gf/v2）。本文件是当前最新版本文档的 AI 入口索引，AI Agent 可按主题分片或章节目录直接获取对应纯净 Markdown 原文。
+> GoFrame 是 Go 语言的模块化企业级应用开发框架（github.com/gogf/gf/v2）。本文件是当前最新版本文档的 AI 入口索引，AI Agent 可按多级栏目轻量索引或章节目录直接获取对应纯净 Markdown 原文。
 
 ## 机器可读入口 (Machine-Readable Endpoints)
 
@@ -9,20 +9,39 @@
 - [English Documentation Index](https://goframe.org/en/llms.txt)
 - [GoFrame Agent Skills 仓库](https://github.com/gogf/skills): 专为 Claude Code / Cursor / Codex / Copilot 等 AI 编辑器定制的 GoFrame 技能集（`npx skills add github.com/gogf/skills`）
 - 约定：当前版本任意公开文档页面 URL 追加 `.md` 即可获取对应的纯净 Markdown 原文（例如 `https://goframe.org/quick/install.md`）。
+- 栏目轻量索引：全站共生成 130 个层级栏目轻量索引（`<column-slug>.llms.txt`，含文档摘要、核心章节大纲与 Token 估算，例如 `https://goframe.org/docs/core/gdb.llms.txt`），适合按需精准检索。
 
-## 按主题打包的全文上下文 (Topic Bundles)
+## 按栏目划分的轻量索引 (Column Indexes)
 
-> 为避免单文件过大超过上下文窗口限制，全站当前版本正文按领域拆分为 9 个语义内聚的聚合文本：
+> 以下列出核心栏目入口，全站共 130 个多级栏目均提供独立的轻量 `.llms.txt` 索引（不含全文正文，可在任意栏目 `.llms.txt` 中继续下钻子栏目，或在 `search-index.json` 的 `site.columnIndexes` 中查看完整清单）：
 
-- [快速开始、项目脚手架与 AI 辅助开发](https://goframe.org/llms/getting-started.txt): 涵盖框架简介、安装运行、Hello World、工程脚手架目录规范与 GoFrame Agent Skills 指南 (26 篇, 166 KB)
-- [数据库 ORM（gdb）](https://goframe.org/llms/orm.txt): 涵盖 gdb 数据库连接配置、链式操作、事务管理、关联模型、分库分表、软删除、Hook 与性能优化 (76 篇, 631 KB)
-- [核心组件（对象管理、配置、日志、校验、错误、缓存与模板）](https://goframe.org/llms/core-components.txt): 涵盖 g 对象管理、gcfg 配置管理、glog 日志、gvalid 数据校验、gerror 错误处理、gconv 类型转换、gcache 缓存、gview 模板引擎、gcmd 命令行与 I18N (109 篇, 889 KB)
-- [WEB 服务开发（ghttp / HTTPClient / OpenAPIv3）](https://goframe.org/llms/web-server.txt): 涵盖规范路由、中间件、请求参数解析与校验、统一响应、OpenAPIv3/Swagger 自动文档、Session、分页与 HTTPClient (88 篇, 709 KB)
-- [微服务开发与服务可观测性](https://goframe.org/llms/microservice-and-observability.txt): 涵盖 gRPC 微服务（gf/contrib/rpc/grpcx）、服务注册发现、负载均衡与 OpenTelemetry 链路追踪/指标/日志可观测性 (30 篇, 334 KB)
-- [实用组件库（数据结构、系统、编解码、网络、Redis 与加解密）](https://goframe.org/llms/components.txt): 涵盖并发安全容器（garray/gmap/gset/gtree）、文件与定时任务、JSON/YAML/XML 编解码、gredis、TCP/UDP 网络、加解密与单元测试工具 (159 篇, 1.32 MB)
-- [框架设计、CLI 开发工具、部署与 FAQ](https://goframe.org/llms/design-cli-and-ops.txt): 涵盖 GoFrame 工程架构设计思想、gf CLI 代码生成与构建工具（gen dao/service/ctrl/pb）、项目部署、开发环境准备与常见问题 (51 篇, 490 KB)
-- [官方功能与工程示例 (Examples)](https://goframe.org/llms/examples.txt): 涵盖 HTTP Server、gRPC、数据库 ORM、Redis、配置中心、服务注册发现、负载均衡、可观测性与工程最佳实践示例 (67 篇, 254 KB)
-- [实战教程、社区深度文章与版本发布记录](https://goframe.org/llms/tutorials-and-community.txt): 涵盖星辰英语本与比邻微服务实战教程、社区架构实践投稿文章以及 GoFrame / Go 历史版本发布说明 (139 篇, 915 KB)
+- [快速开始与脚手架](https://goframe.org/quick-start.llms.txt)（22 篇，约 26,333 tokens）：涵盖框架简介、安装运行、Hello World 快速体验与官方工程脚手架目录结构规范
+  - [快速开始](https://goframe.org/quick.llms.txt)（9 篇，约 7,794 tokens）：通过本快速开始指南，掌握使用GoFrame框架进行Web开发的基本步骤和技巧。本文提供了详细的项目搭建流程和重要的API参考，帮助开发者迅速上手GoFrame框架并提升编程效率。
+  - [项目脚手架](https://goframe.org/quick/scaffold.llms.txt)（12 篇，约 17,332 tokens）：利用GoFrame框架搭建项目脚手架，尤其适合希望通过Go语言与GoFrame框架高效结合，实现前端与后端技术的无缝集成的开发者，助力快速启动与灵活高效的项目开发。
+- [开发手册](https://goframe.org/docs.llms.txt)（513 篇，约 935,881 tokens）：GoFrame 核心开发手册，涵盖核心组件、WEB 服务开发、微服务开发、服务可观测性、组件列表、框架设计、CLI 开发工具、项目部署与 FAQ
+  - [开发工具](https://goframe.org/docs/cli.llms.txt)（21 篇，约 37,681 tokens）：GoFrame 框架提供了功能强大的 gf 命令行开发辅助工具，是框架工程生态的重要组成部分。工具涵盖项目初始化、代码生成、自动编译、交叉编译、资源打包、Docker 镜像构建、模板解析、离线文档服…
+  - [核心组件](https://goframe.org/docs/core.llms.txt)（184 篇，约 315,722 tokens）：全面介绍 GoFrame 框架的核心组件模块，涵盖对象管理（frame/g）、调试模式、配置管理（gcfg）、日志组件（glog）、错误处理（gerror/gcode）、命令管理（gcmd）、数据校…
+  - [组件列表](https://goframe.org/docs/components.llms.txt)（158 篇，约 283,193 tokens）：全面介绍 GoFrame v2 框架的组件体系与全景索引，涵盖主仓库 github.com/gogf/gf/v2 下的 84 个核心模块（按应用框架、服务治理、工具库分类）以及主仓库 contrib…
+  - [微服务开发](https://goframe.org/docs/micro-service.llms.txt)（9 篇，约 30,641 tokens）：全面介绍GoFrame框架的微服务开发能力与特性。系统讲解微服务的基本概念、低耦合组件化设计思想、服务注册与发现机制（支持etcd、consul、nacos、polaris、zookeeper、fi…
+  - [WEB服务开发](https://goframe.org/docs/web.llms.txt)（88 篇，约 151,325 tokens）：了解如何使用GoFrame框架进行WEB服务开发，涵盖从基本概念到高级应用的各个方面。通过本指南，您将掌握使用Go语言构建高效、可靠的WEB应用程序的技巧和方法。
+  - [服务可观测性](https://goframe.org/docs/obs.llms.txt)（19 篇，约 40,387 tokens）：介绍GoFrame框架的服务可观测性能力，包括链路跟踪（OpenTelemetry/Jaeger）、监控告警（Prometheus/Grafana）、日志采集等特性的实现方法。通过框架提供的统一接口…
+  - [项目部署](https://goframe.org/docs/deploy.llms.txt)（3 篇，约 5,411 tokens）：介绍GoFrame框架应用的项目部署方式，包括代理部署（使用Nginx等WebServer作为反向代理）、容器部署（Docker化部署方式）、独立部署（直接运行可执行文件）等多种部署方案。从准备服务…
+  - [框架设计](https://goframe.org/docs/design.llms.txt)（16 篇，约 31,254 tokens）：介绍 GoFrame 框架的核心设计思想，包括全链路跟踪、全错误堆栈、接口化与泛型、模块化、统一框架、隐式与显式初始化等理念。
+  - [其他资料](https://goframe.org/docs/other.llms.txt)（7 篇，约 9,008 tokens）：与GoFrame框架相关的各种其他资料，为开发人员提供了全面的使用指南和技术参考，帮助开发者深入理解并高效运用GoFrame框架进行编程开发。
+- [AI Vibe Coding](https://goframe.org/ai/vibe-coding.llms.txt)（3 篇，约 7,470 tokens）：未来软件开发的大趋势是与 AI 的深度结合，GoFrame 框架提供完整的 AI 辅助开发工具链，串联 GoFrame Skills（goframe-v2 技能集）、gf agents 本地多编辑器…
+- [功能示例](https://goframe.org/examples.llms.txt)（67 篇，约 47,495 tokens）：涵盖 HTTP Server、gRPC、数据库 ORM、Redis、配置中心、服务注册发现、负载均衡、可观测性与工程最佳实践示例
+  - [gRPC](https://goframe.org/examples/grpc.llms.txt)（5 篇，约 1,098 tokens）：Github Source//github.com/gogf/examples/tree/main/grpc
+  - [NoSQL](https://goframe.org/examples/nosql.llms.txt)（2 篇，约 1,076 tokens）：GoFrame框架中NoSQL数据库集成全面示例集合，展示如何使用各种非SQL数据库解决方案。包含Redis缓存与数据存储、MongoDB文档型数据库等主流NoSQL方案。演示了Redis的键值操作…
+  - [数据库](https://goframe.org/examples/database.llms.txt)（2 篇，约 2,798 tokens）：GoFrame框架中的数据库操作全面示例集合，展示如何使用GoFrame的ORM组件进行各种数据库操作。包含ORM基础CRUD操作、复杂条件查询、联表查询、聚合查询、事务处理与回滚、数据库连接池配置…
+  - [HTTP Server](https://goframe.org/examples/httpserver.llms.txt)（13 篇，约 8,697 tokens）：GoFrame框架中的HTTP服务器全面功能示例集合，涵盖Web应用开发的各种常见场景。包含JWT身份认证、Basic Auth基础认证、反向代理实现、请求限流控制、Server-Sent…
+  - [配置管理](https://goframe.org/examples/config.llms.txt)（6 篇，约 2,437 tokens）：GoFrame框架中的配置管理功能示例集合，展示如何集成多种配置中心解决方案。包含Apollo分布式配置中心、Consul键值存储、Nacos配置管理、Polaris北极星配置、Kubernetes…
+  - [注册发现](https://goframe.org/examples/registry.llms.txt)（6 篇，约 3,741 tokens）：GoFrame 框架中的服务注册与发现示例集合，全面展示基于 gsvc 抽象接口集成多种主流注册中心方案的用法，涵盖 Etcd、Consul、Nacos、北极星 Polaris、ZooKeeper（…
+  - [负载均衡](https://goframe.org/examples/balancer.llms.txt)（2 篇，约 460 tokens）：GoFrame框架中的负载均衡功能全面示例集合，展示如何实现分布式系统中的服务负载均衡。包含HTTP服务负载均衡、北极星Polaris服务网格集成等多种方案。演示了服务实例管理、负载均衡算法(轮询、…
+  - [可观测性](https://goframe.org/examples/observability.llms.txt)（19 篇，约 14,853 tokens）：GoFrame框架中的可观测性功能全面示例集合，涵盖分布式链路追踪(Tracing)和指标监控(Metrics)两大核心领域。展示如何集成OpenTelemetry标准、Jaeger链路追踪、Pro…
+  - [工程实践](https://goframe.org/examples/practices.llms.txt)（5 篇，约 8,291 tokens）
+- [社区教程](https://goframe.org/course.llms.txt)（54 篇，约 31,639 tokens）：整合社区中优质的GoFrame框架学习资源，方便大家学习和使用。感谢社区老师们贡献的学习资料，欢迎为他们的努力续上一杯咖啡。本章节内容将不断更新，欢迎参与贡献。
+- [版本发布记录](https://goframe.org/release.llms.txt)（68 篇，约 99,251 tokens）：涵盖 GoFrame 各主/次版本发布说明、兼容性保证、升级指南与 Go 语言版本记录
+- [社区交流](https://goframe.org/community.llms.txt)（16 篇，约 60,115 tokens）：涵盖 GoFrame 社区交流群、社区实践投稿文章与开源赞助支持方式
 
 ## 从这里开始 (Start Here)
 
@@ -39,6 +58,8 @@
 
 ## 快速开始
 
+> 栏目轻量索引：[快速开始](https://goframe.org/quick.llms.txt)
+
 - [下载与使用](https://goframe.org/quick/install.md)：GoFrame 框架的快速开始与下载安装指南。GoFrame 是一款模块化、低耦合设计的 Go 语言开发框架，包含常用基础组件和开发工具，既可作为完整业务项目框架，也可按需引用独立组件。本文介绍 Go 1.25+ 环境…
 - [Hello World](https://goframe.org/quick/hello-world.md)：使用GoFrame框架构建一个简单的Hello World Web Server。GoFrame是一款模块化的Go语言框架，提供方便的Web服务器构建方式。本文详细解析了代码示例，包括Server对象的创建、路由绑定、…
 - [获取请求参数](https://goframe.org/quick/request-input.md)：使用 GoFrame 框架在 Web Server 中获取客户端提交的请求参数，重点讲解通过 r.Get 方法获取 Query String、Form 和 Body 等各类 HTTP 请求参数、设置参数默认值以及利用…
@@ -51,6 +72,8 @@
 - [写在最前](https://goframe.org/preface.md)：GoFrame 官方入门导读与学习路线指南。面向 Go 新手与工程开发者整理 Go 语言推荐学习资料、框架选型对比、Hello World 快速上手、模块化组件与脚手架工具、AI Vibe Coding 辅助开发生态（…
 
 ## 项目脚手架
+
+> 栏目轻量索引：[项目脚手架](https://goframe.org/quick/scaffold.llms.txt)
 
 - [基本介绍](https://goframe.org/quick/scaffold-index.md)：介绍如何使用 GoFrame 官方脚手架工具构建标准化业务项目，涵盖 CLI 工具的源码安装（含 Go 1.26.0 版本要求）与预编译安装、版本验证、gf init 单仓/大仓/交互式/远程模板初始化、单仓目录结构说…
 - [大仓模式脚手架 (Mono-Repo)](https://goframe.org/quick/scaffold-mono.md)：介绍如何使用 GoFrame 官方大仓模式脚手架（template-mono）与 gf init -m / -a 命令快速搭建多服务 Mono-Repo 工程。内容涵盖大仓目录结构、api-template、svc-t…
@@ -67,7 +90,11 @@
 
 ## 核心组件
 
+> 栏目轻量索引：[核心组件](https://goframe.org/docs/core.llms.txt)
+
 ### 错误处理
+
+> 栏目轻量索引：[错误处理](https://goframe.org/docs/core/gerror.llms.txt)
 
 - [错误处理-常用方法](https://goframe.org/docs/core/gerror-funcs.md)：深入介绍 `GoFrame` 框架 `gerror` 错误处理组件的常用错误创建与包裹方法，包括创建带堆栈信息的 `New/Newf`、构建多级错误链并继承错误码的 `Wrap/Wrapf`，以及支持自定义忽略调用栈层…
 - [错误处理-堆栈特性](https://goframe.org/docs/core/gerror-stack.md)：深入讲解 `GoFrame` 框架 `gerror` 组件的错误堆栈追溯功能与多层包装下的重复栈帧自动去重机制，展示通过 `New`、`Wrap` 等方法自动记录错误调用链的方式。详细说明 `HasStack`、`St…
@@ -93,6 +120,8 @@
 
 ### 缓存管理
 
+> 栏目轻量索引：[缓存管理](https://goframe.org/docs/core/gcache.llms.txt)
+
 - [缓存管理-接口设计](https://goframe.org/docs/core/gcache-interface.md)：详细介绍GoFrame框架缓存管理组件gcache的接口化设计，完整列出Adapter接口的全部方法签名及Func回调类型定义。重点说明如何通过NewWithAdapter构造函数避免默认内存适配器后台定时器残留，以及…
 - [缓存管理-内存缓存](https://goframe.org/docs/core/gcache-memory.md)：全面介绍GoFrame框架高速内存缓存组件gcache的默认适配器AdapterMemory，涵盖基本读写、过期控制与后台异步清理机制、GetOrSetFunc与GetOrSetFuncLock并发控制，以及基于同步立…
 - [缓存管理-Redis缓存](https://goframe.org/docs/core/gcache-redis.md)：详细介绍GoFrame框架gcache模块的Redis缓存适配器AdapterRedis，展示如何通过gcache.NewWithAdapter与gcache.NewAdapterRedis避免多余内存定时器开销并快速…
@@ -100,6 +129,8 @@
 - [缓存管理](https://goframe.org/docs/core/gcache.md)：GoFrame框架中的gcache模块提供统一的缓存管理功能，内置基于sync.OnceValue懒加载初始化的高速内存缓存适配实现，并支持灵活扩展自定义缓存适配器与Redis缓存。所有查询与更新方法统一返回*gvar…
 
 ### 类型转换
+
+> 栏目轻量索引：[类型转换](https://goframe.org/docs/core/gconv.llms.txt)
 
 - [类型转换](https://goframe.org/docs/core/gconv.md)：GoFrame框架中的gconv包，该包提供了高效的类型转换功能，支持从常用数据类型到指定类型的转换，并可将任意类型转换为struct对象。gconv广泛使用断言，有效提升程序性能，是开发者实现类型转换的理想选择。
 - [类型转换-基本类型](https://goframe.org/docs/core/gconv-basic.md)：全面介绍 `GoFrame` 框架类型转换组件 `gconv` 的常用基本标量类型与基础切片类型转换功能。涵盖有符号整型、无符号整型、浮点型、布尔型、字符串、字节与字节切片（`Byte`/`Bytes`）、字符与字符切…
@@ -116,6 +147,8 @@
 
 ### 命令管理
 
+> 栏目轻量索引：[命令管理](https://goframe.org/docs/core/gcmd.llms.txt)
+
 - [命令管理-基本概念](https://goframe.org/docs/core/gcmd-intro.md)：系统讲解GoFrame框架gcmd组件中命令行参数(Argument)与命令行选项(Option)的核心概念及本质区别，深入剖析位置参数的顺序性、选项的无序性与单字母缩写规则、空格与等号连接语法，并结合底层默认解析算法…
 - [命令管理-基础方法](https://goframe.org/docs/core/gcmd-funcs.md)：全面介绍GoFrame框架gcmd组件提供的常用包级基础方法与导出上下文键常量，涵盖Init自定义命令行数据初始化、GetArg与GetArgAll位置参数获取、GetOpt与GetOptAll选项读取、GetOptW…
 - [命令管理-Parser解析](https://goframe.org/docs/core/gcmd-parser.md)：详细介绍GoFrame框架gcmd组件的Parser命令行解析器，涵盖Parse、ParseArgs、ParserFromCtx、GetArg、GetOpt与MarshalJSON等核心方法，深入讲解ParserOpt…
@@ -126,6 +159,8 @@
 - [命令管理-链路跟踪](https://goframe.org/docs/core/gcmd-tracing.md)：详细介绍`GoFrame`框架命令管理组件的跨进程链路跟踪功能，基于`OpenTelemetry`规范实现主进程与子进程之间的链路信息自动传递，特别适用于临时运行的进程场景，通过`gctx.GetInitCtx()`获…
 
 ### 模板引擎
+
+> 栏目轻量索引：[模板引擎](https://goframe.org/docs/core/gview.llms.txt)
 
 - [模板引擎-模板标签](https://goframe.org/docs/core/gview-tags.md)：全面讲解 `GoFrame` 框架 `gview` 模板引擎的标签语法、上下文变量与使用方法。介绍如何通过视图实例方法 `SetDelimiters` 自定义左右模板闭合标签，使用 `.` 访问当前局部变量、`$` 访…
 - [模板引擎-模板变量](https://goframe.org/docs/core/gview-variable.md)：详细讲解 GoFrame 框架模板引擎 gview 中的内置模板变量与自定义变量对象用法。介绍 gview 自动注入的框架版本号变量 {{.version}} 和国际化语言变量 {{.I18nLanguage}}，并链…
@@ -139,6 +174,8 @@
 - [模板引擎](https://goframe.org/docs/core/gview.md)：全面介绍 GoFrame 框架模板引擎 gview 的核心特性与通用视图管理方式。详细说明如何通过 gview.Instance、g.View 和 gview.New 获取与创建视图对象，使用 Parse、ParseD…
 
 ### 配置管理
+
+> 栏目轻量索引：[配置管理](https://goframe.org/docs/core/gcfg.llms.txt)
 
 - [配置管理-常用方法](https://goframe.org/docs/core/gcfg-funcs.md)：全面介绍 GoFrame 框架 gcfg 配置管理组件的包级构造函数与常用读取方法，涵盖 New、NewWithAdapter、Instance、Available、Get/MustGet、v2.10.1 新增遵循…
 - [配置管理-AdapterFile](https://goframe.org/docs/core/gcfg-interface-adapter-file.md)：全面讲解`GoFrame`框架`gcfg`组件中`AdapterFile`的使用，作为框架默认的配置管理实现方式，基于文件进行配置加载和读取。介绍两种使用方式：通过`g.Cfg()`单例对象便捷使用，或通过`gcfg.…
@@ -154,6 +191,8 @@
 - [配置管理-Loader加载器](https://goframe.org/docs/core/gcfg-loader.md)：详细介绍 `GoFrame` 框架 `gcfg` 组件自 `v2.10.0` 引入的泛型配置加载器 `Loader[T]`，提供类似 `Spring Boot` `@ConfigurationProperties` 的…
 
 ### 日志组件
+
+> 栏目轻量索引：[日志组件](https://goframe.org/docs/core/glog.llms.txt)
 
 - [日志组件-配置管理](https://goframe.org/docs/core/glog-config.md)：详细介绍 `GoFrame` 框架 `glog` 日志组件的配置管理功能，涵盖通过统一配置文件与编程接口两种方式灵活管理日志对象。完整列出 `glog.Config` 支持配置文件绑定的全部配置项、字段说明与默认值，包…
 - [日志组件-日志级别](https://goframe.org/docs/core/glog-level.md)：详细介绍 GoFrame 框架日志组件 glog 的日志级别管理功能，涵盖全部日志级别常量（含 LEVEL_NONE、LEVEL_CRIT、LEVEL_PANI、LEVEL_FATA）与位运算组合过滤。讲解…
@@ -174,6 +213,8 @@
 - [日志组件-常见问题](https://goframe.org/docs/core/glog-faq.md)：解答`GoFrame`框架日志组件使用过程中的常见问题。重点讲解如何正确打印`error`变量的堆栈信息，区分使用`Error`方法和`Printf`方法的不同效果。使用`Error`方法仅打印`error`的字符串描…
 
 ### 数据库ORM
+
+> 栏目轻量索引：[数据库ORM](https://goframe.org/docs/core/gdb.llms.txt)
 
 - [ORM方法操作(原生)](https://goframe.org/docs/core/gdb-funcs.md)：使用 GoFrame 框架 gdb 模块进行原生 SQL 与基础方法操作的完整指南。基于 GoFrame v2.10.6 源码详解 Query、Exec、Prepare、GetAll/GetOne/GetArray/G…
 - [ORM时区处理](https://goframe.org/docs/core/gdb-timezone.md)：详细介绍GoFrame框架ORM组件中的时区处理原理与最佳实践，涵盖ConfigNode.Timezone统一多驱动时区配置（支持MySQL/PostgreSQL/GaussDB/MSSQL/达梦DM）、MySQL中l…
@@ -254,6 +295,8 @@
 
 ### 数据校验
 
+> 栏目轻量索引：[数据校验](https://goframe.org/docs/core/gvalid.llms.txt)
+
 - [数据校验-单数据校验](https://goframe.org/docs/core/gvalid-parameter-type-basic.md)：详细讲解`GoFrame`框架`gvalid`组件的单数据校验功能，通过`Data`方法指定被校验数据，`Rules`方法指定校验规则。包含三个实用示例：校验数据长度（`length`规则）、校验数据类型及大小（`in…
 - [Map校验-基本使用](https://goframe.org/docs/core/gvalid-parameter-type-map-example.md)：详细讲解 `GoFrame` 框架 `gvalid` 组件中对 `Map` 类型数据进行校验的基本使用方法。包括两个实用示例：使用默认错误提示进行校验，以及使用自定义错误提示进行校验。展示如何通过链式方法 `Rules…
 - [Map校验-校验顺序性](https://goframe.org/docs/core/gvalid-parameter-type-map-sequence.md)：详细讲解 `GoFrame` 框架 `gvalid` 组件中实现 `Map` 校验顺序性的方法。由于 `Golang` 中 `map` 类型具有无序性导致校验结果随机，通过将 `rules` 参数类型修改为 `[]st…
@@ -275,6 +318,8 @@
 
 ### 资源管理
 
+> 栏目轻量索引：[资源管理](https://goframe.org/docs/core/gres.llms.txt)
+
 - [资源管理-工具打包](https://goframe.org/docs/core/gres-pack-using-cli.md)：详细介绍如何使用 GoFrame 框架的 gf 命令行工具进行资源文件打包。通过 gf pack 命令可将项目的配置、静态文件、模板等目录打包到 GoFrame v2 标准工程的 internal/packed 目录中…
 - [资源管理-方法打包](https://goframe.org/docs/core/gres-pack-using-funcs.md)：详细讲解如何通过 GoFrame 框架资源管理组件 gres 的打包与解包方法实现自定义文件打包和解包功能。重点介绍推荐使用的 PackWithOption、PackToFileWithOption、PackToGoF…
 - [资源管理-方法介绍](https://goframe.org/docs/core/gres-funcs.md)：全面介绍 GoFrame 框架资源管理组件 gres 的核心结构体、包级函数与对象方法。涵盖资源管理器实例获取与创建（Instance、New）、打包与解包方法（Option、PackWithOption、PackTo…
@@ -284,11 +329,15 @@
 
 ### I18N国际化
 
+> 栏目轻量索引：[I18N国际化](https://goframe.org/docs/core/gi18n.llms.txt)
+
 - [I18N国际化-配置管理](https://goframe.org/docs/core/gi18n-config.md)：详细介绍 GoFrame 框架 gi18n 国际化组件的配置管理机制，包括支持的全量文件格式及 v2.10.1 起按文件扩展名自动检测解码特性、默认搜索路径优先级（manifest/i18n、manifest/conf…
 - [I18N国际化-使用介绍](https://goframe.org/docs/core/gi18n-example.md)：全面介绍在 GoFrame 框架中使用 gi18n 国际化组件的方法，涵盖单例对象（g.I18n / gi18n.Instance）、独立对象（gi18n.New）与包级快捷函数，SetLanguage/WithLan…
 - [I18N国际化](https://goframe.org/docs/core/gi18n.md)：介绍 GoFrame 框架的 I18N 国际化组件 gi18n，支持多种配置文件格式与基于文件扩展名的自动解码识别、单文件与语言子目录双模式组织、本地文件自动热重载、gres 资源打包、基于 Context 的并发安全…
 
 ## WEB 服务开发
+
+> 栏目轻量索引：[WEB服务开发](https://goframe.org/docs/web.llms.txt)
 
 ### 概览
 
@@ -300,6 +349,8 @@
 
 ### 分页管理
 
+> 栏目轻量索引：[分页管理](https://goframe.org/docs/web/paging.llms.txt)
+
 - [分页管理-动态分页](https://goframe.org/docs/web/paging-dynamic.md)：详细介绍如何在GoFrame框架中使用util/gpage组件实现动态分页功能，通过GET请求的QueryString查询字符串传递分页参数，默认参数名称为page，并结合完整可编译代码示例演示四种预定义分页样式的集成…
 - [分页管理-静态分页](https://goframe.org/docs/web/paging-static.md)：介绍在GoFrame框架中实现静态分页管理的方法。静态分页通过路由传参的方式传递页码，与Server路由定义具有较高的耦合性，本文通过完整示例说明如何结合模糊匹配路由、命名匹配路由以及字段匹配路由实现分页功能，并提示自…
 - [分页管理-Ajax分页](https://goframe.org/docs/web/paging-ajax.md)：详细介绍在GoFrame框架中使用util/gpage组件实现Ajax异步分页的技术细节。区别于传统整页刷新分页方式，Ajax分页通过设置AjaxActionName属性调用前端JavaScript分页处理函数，结合浏…
@@ -309,12 +360,16 @@
 
 ### 服务配置
 
+> 栏目轻量索引：[服务配置](https://goframe.org/docs/web/server-config.llms.txt)
+
 - [服务配置-配置文件](https://goframe.org/docs/web/server-config-file.md)：详细介绍使用配置文件管理GoFrame框架HTTP Server的方法，涵盖server与httpserver双配置节点兼容规则、默认与多实例单例配置加载机制、随机空闲端口行为、请求头/请求体与表单内存上传限制、v2.…
 - [服务配置-配置文件模板](https://goframe.org/docs/web/server-config-file-template.md)：提供GoFrame框架v2.10.6完整准确的HTTP Server配置文件模板，涵盖ServerConfig全部可配置参数及真实默认值，包括基本监听与服务发现配置、OpenAPI与SwaggerUI、静态文件与路由重…
 - [服务配置-配置方法](https://goframe.org/docs/web/server-config-funcs.md)：详细介绍在GoFrame框架中通过代码方法配置HTTP Server的方式，涵盖ServerConfig对象、SetConfig、SetConfigWithMap与ConfigFromMap的差异（包括可读大小字符串自…
 - [服务配置](https://goframe.org/docs/web/server-config.md)：GoFrame框架的WebServer配置管理非常方便，支持通过配置文件配置、多种配置文件格式、多种配置方式以及多种配置方法，实现灵活、高效的服务配置管理，为开发者提供简便的操作体验。
 
 ### 高级特性
+
+> 栏目轻量索引：[高级特性](https://goframe.org/docs/web/senior.llms.txt)
 
 - [静态文件服务](https://goframe.org/docs/web/senior-static-server.md)：详细介绍在GoFrame框架中配置与使用HTTP Server静态文件服务的完整能力，涵盖SetServerRoot、AddSearchPath、AddStaticPath、SetIndexFiles与GetIndex…
 - [服务日志管理](https://goframe.org/docs/web/senior-logging.md)：全面介绍GoFrame框架HTTP Server的服务日志管理，涵盖ServerConfig全部日志配置属性（含LogLevel与各属性默认值及配置方法差异）、SetLogPath自动开启访问与错误日志的行为说明、YA…
@@ -333,12 +388,16 @@
 
 ### 接口文档
 
+> 栏目轻量索引：[接口文档](https://goframe.org/docs/web/api-document.llms.txt)
+
 - [接口文档-OpenAPIv3](https://goframe.org/docs/web/api-document-openapiv3.md)：全面介绍GoFrame框架中goai组件基于OpenAPIv3协议自动生成接口文档的机制与配置方法。涵盖g.Meta元数据与协议标签、响应标签、x-扩展标签、整体请求体body:"*"、对象类型Query参数deepO…
 - [接口文档](https://goframe.org/docs/web/api-document.md)：使用GoFrame框架生成自动化接口文档的功能。GoFrame框架支持通过OpenAPIv3协议的标准化方式生成接口文档，确保代码与文档同步更新。建议用户在使用此功能前，先了解框架的规范路由特性，以便于更好地管理路由和…
 - [接口文档-扩展Response](https://goframe.org/docs/web/api-document-extendable-response.md)：详细介绍GoFrame框架中goai组件OpenAPIv3接口文档的Response扩展功能，支持自定义默认响应状态码、多状态码响应结构体与示例数据以及通过resEg从外部资源文件加载示例。重点说明实现IEnhance…
 - [接口文档-自定义UI](https://goframe.org/docs/web/api-document-swagger-ui.md)：详细介绍在GoFrame框架中自定义OpenAPI接口文档UI的方法，替代默认内置的Redoc v2.5.3模板，支持切换为SwaggerUI、openapi-ui或接入企业内网静态资源以消除外网依赖。同时说明SetS…
 
 ### 路由管理
+
+> 栏目轻量索引：[路由管理](https://goframe.org/docs/web/router.llms.txt)
 
 - [路由管理-路由规则](https://goframe.org/docs/web/router-pattern.md)：详细介绍 GoFrame 框架中强大的路由规则与匹配机制，涵盖精准匹配以及命名匹配、模糊匹配和字段匹配三种动态路由规则，说明 BindHandler 对标准处理函数与规范路由函数的支持、r.Router 结构体完整字段…
 - [路由注册-函数注册](https://goframe.org/docs/web/router-registering-callback.md)：详细介绍 GoFrame 框架中基于 BindHandler 的函数注册方式，涵盖标准请求处理函数与规范路由函数的双重支持，通过 Hello World、包方法、对象方法（结合并发安全类型 gtype.Int）及规范路…
@@ -359,6 +418,8 @@
 
 ### 请求输入
 
+> 栏目轻量索引：[请求输入](https://goframe.org/docs/web/request.llms.txt)
+
 - [请求输入-参数处理](https://goframe.org/docs/web/request-parameters.md)：详细介绍 GoFrame 框架中 ghttp.Request 的复杂参数解析规则与常用参数处理特性，包括同名参数与 v2.10.4 结构体切片字段自动绑定、数组与多级 Map 参数、v2.10.5 过滤…
 - [请求输入-对象处理](https://goframe.org/docs/web/request-struct-converting.md)：本文详细介绍在 GoFrame 框架中将 HTTP 请求参数绑定到结构体与结构体切片的完整方式，涵盖默认与自定义参数映射规则、规范路由中的 in 参数来源标签（header/cookie/path/query）与冲突检…
 - [请求输入-请求校验](https://goframe.org/docs/web/request-validation.md)：本文详细介绍在 GoFrame 框架中通过结构体 v 标签结合 gvalid 模块实现 HTTP 请求输入自动校验的方法，包括 r.Parse 与规范路由底层默认启用 Bail 快速失败模式的行为说明、使用 p 标签显…
@@ -371,6 +432,8 @@
 
 ### 数据返回
 
+> 栏目轻量索引：[数据返回](https://goframe.org/docs/web/response.llms.txt)
+
 - [数据返回-缓冲控制](https://goframe.org/docs/web/response-buffering.md)：详细介绍GoFrame框架中ghttp.Response响应对象的数据返回缓冲控制原理、内部机制与典型应用场景。全面梳理Buffer、BufferString、BufferLength、SetBuffer、ClearB…
 - [数据返回-JSON/XML](https://goframe.org/docs/web/response-json-xml.md)：详细介绍GoFrame框架中通过ghttp.Response响应对象实现JSON、JSONP与XML数据格式返回的常用方法与完整示例。涵盖WriteJson、WriteJsonExit、WriteJsonP、Write…
 - [数据返回-Redirect](https://goframe.org/docs/web/response-redirect.md)：详细介绍在GoFrame框架中使用ghttp.Response对象提供的RedirectTo和RedirectBack方法实现HTTP页面重定向与上一页跳转。文档清晰说明Location响应头与Referer请求头的工…
@@ -381,6 +444,8 @@
 - [数据返回-Stream返回](https://goframe.org/docs/web/response-stream.md)：详细介绍如何在GoFrame框架中基于响应刷新机制实现HTTP流式数据返回与SSE服务器推送事件流。文档提供基础路由写法、规范路由控制器完整示例以及早期版本兼容实现，深入讲解客户端断开连接监听、与内置统一响应处理中间件…
 
 ### HTTPClient
+
+> 栏目轻量索引：[HTTPClient](https://goframe.org/docs/web/http-client.llms.txt)
 
 - [HTTPClient-基本使用](https://goframe.org/docs/web/http-client-example.md)：详细介绍GoFrame框架中gclient HTTP客户端的基本使用方法，涵盖GET、POST、DELETE请求及文件下载，支持表单参数、map/struct与JSON数据自动识别提交。同时补充说明PostForm与规…
 - [HTTPClient-文件上传](https://goframe.org/docs/web/http-client-file-uploading.md)：详细介绍GoFrame框架中HTTP客户端与服务端的文件上传实现方案，涵盖单文件上传、多文件批量上传以及@file:参数语法。同时讲解了通过UploadFile.Filename自定义保存文件名、ClientMaxBo…
@@ -400,6 +465,8 @@
 
 ### Session
 
+> 栏目轻量索引：[Session](https://goframe.org/docs/web/session.llms.txt)
+
 - [Session-File](https://goframe.org/docs/web/session-file.md)：详细介绍在GoFrame框架中使用StorageFile实现Session文件持久化存储的原理与配置方法。解析请求级懒加载、8字节毫秒时间戳TTL校验、脏写回与Unix原子快照落盘、每10秒异步批量刷新TTL及每小时自…
 - [Session-Memory](https://goframe.org/docs/web/session-memory.md)：详细介绍在GoFrame框架中使用StorageMemory实现基于内存的Session存储。说明StorageMemory底层依托gcache内存缓存组件实现自动过期与续期，单节点访问性能极高但不支持持久化、应用重启…
 - [Session-Redis-KeyValue](https://goframe.org/docs/web/session-redis-key-value.md)：详细介绍在GoFrame框架中使用StorageRedis实现基于Redis Key-Value的分布式Session存储。解析请求级拉取、dirty写回SETEX、只读请求通过后台定时器每10秒批量异步EXPIRE续…
@@ -409,6 +476,8 @@
 - [Session-RegenerateId](https://goframe.org/docs/web/session-regenerate-id.md)：详细介绍GoFrame框架中通过RegenerateId和MustRegenerateId重新生成Session ID防止会话固定攻击的原理与用法。清晰区分默认Cookie模式（通过Set-Cookie响应头自动下发）…
 
 ## 微服务开发
+
+> 栏目轻量索引：[微服务开发](https://goframe.org/docs/micro-service.llms.txt)
 
 - [环境准备](https://goframe.org/docs/micro-service/prepare-environment.md)：介绍GoFrame v2.10.6微服务开发的完整环境准备指南，涵盖Go 1.25.0及以上版本基线要求、macOS与Linux/Windows跨平台安装protoc编译器及protoc-gen-go、protoc-g…
 - [工程管理](https://goframe.org/docs/micro-service/structure.md)：详细介绍GoFrame v2.10.6框架微服务开发的工程管理规范，包括单仓与大仓模式（template-mono）的项目初始化、统一的工程目录结构设计、protobuf协议文件与manifest/protobuf/p…
@@ -422,6 +491,8 @@
 - [服务配置管理](https://goframe.org/docs/micro-service/config-service.md)：全面介绍 GoFrame 框架配置管理组件 gcfg 在微服务架构中的应用，系统讲解全部 5 个官方远程配置中心与容器编排适配器（Polaris、Nacos、Apollo、Kubernetes ConfigMap 与…
 
 ## 服务可观测性
+
+> 栏目轻量索引：[服务可观测性](https://goframe.org/docs/obs.llms.txt)
 
 - [监控告警-基本介绍](https://goframe.org/docs/obs/metrics-intro.md)：全面介绍 GoFrame 框架服务监控与告警体系的基础知识，重点讲解业界可观测性标准 OpenTelemetry Metrics 的设计理念与核心组件结构，涵盖 Meter Provider、Meter、Instrum…
 - [服务监控告警](https://goframe.org/docs/obs/metrics.md)：介绍GoFrame框架的服务监控告警功能，从 v2.7 版本开始提供。开发者可以快速实现监控指标及其暴露，包括内置指标、同步指标、异步指标、指标属性等多个方面。支持 HTTP Client、HTTP Server 等组…
@@ -446,7 +517,11 @@
 
 ## 组件列表
 
+> 栏目轻量索引：[组件列表](https://goframe.org/docs/components.llms.txt)
+
 ### 编码解码
+
+> 栏目轻量索引：[编码解码](https://goframe.org/docs/components/encoding.llms.txt)
 
 - [二进制编解码-gbinary](https://goframe.org/docs/components/encoding-gbinary.md)：详细介绍 GoFrame 框架 encoding/gbinary 包的二进制数据编解码功能，支持各种基础数据类型与字节切片之间的双向转换及按位操作，广泛应用于网络协议通信与二进制文件处理。涵盖默认小端序方法族（Enco…
 - [BASE64编解码-gbase64](https://goframe.org/docs/components/encoding-gbase64.md)：详细介绍 GoFrame 框架 encoding/gbase64 组件的 BASE64 编解码能力，封装 Go 标准库 base64.StdEncoding，提供面向字节切片、字符串与本地文件的全部 13 个公开编解码…
@@ -472,18 +547,26 @@
 
 ### 错误管理
 
+> 栏目轻量索引：[错误管理](https://goframe.org/docs/components/error.llms.txt)
+
 - [错误处理-gerror](https://goframe.org/docs/components/error-gerror.md)：GoFrame框架下的gerror模块用于错误处理。gerror模块作为GoFrame的核心组件，提供了统一的错误处理机制，提升了代码的可读性和可维护性，适用于Go语言的软件开发。
 - [错误码接口-gcode](https://goframe.org/docs/components/error-gcode.md)：`GoFrame`框架`gcode`错误码接口组件的使用，作为错误处理核心组件之一。`gcode`提供标准化的错误码接口设计，支持自定义错误码实现、内置错误码、错误码方法和扩展等功能。帮助开发者构建稳定、可靠的应用程序…
 
 ### 单元测试
 
+> 栏目轻量索引：[单元测试](https://goframe.org/docs/components/test.llms.txt)
+
 - [单元测试-gtest](https://goframe.org/docs/components/test-gtest.md)：详细介绍GoFrame框架中test/gtest单元测试模块的使用方法与全部API。gtest基于标准库testing扩展，提供gtest.C用例隔离块、gtest.T测试对象以及Assert/AssertEQ/Ass…
 
 ### 功能调试
 
+> 栏目轻量索引：[功能调试](https://goframe.org/docs/components/debug.llms.txt)
+
 - [调试功能-gdebug](https://goframe.org/docs/components/debug-gdebug.md)：GoFrame框架通过debug/gdebug组件提供丰富的运行时调试能力，涵盖调用方包名、函数名与文件路径行号获取、支持自定义路径过滤的调用栈采集与打印、当前协程ID解析、函数路径与名称反射获取以及当前运行二进制版本…
 
 ### 加密解密
+
+> 栏目轻量索引：[加密解密](https://goframe.org/docs/components/crypto.llms.txt)
 
 - [加密解密](https://goframe.org/docs/components/crypto.md)：介绍GoFrame框架内置的crypto加密解密组件集合，涵盖AES与DES/3DES对称加密（gaes、gdes）、RSA非对称加密（grsa）、SHA-256与SHA-512安全哈希摘要（gsha256、gsha5…
 - [AES算法-gaes](https://goframe.org/docs/components/crypto-gaes.md)：在GoFrame框架中使用gaes组件进行AES对称加密解密。gaes基于Go标准库crypto/aes与crypto/cipher封装，支持AES-128/192/256密钥长度，提供CBC模式（PKCS#7补位）、…
@@ -497,10 +580,14 @@
 
 ### 框架管理
 
+> 栏目轻量索引：[框架管理](https://goframe.org/docs/components/frame.llms.txt)
+
 - [对象管理-g](https://goframe.org/docs/components/frame-g.md)：GoFrame框架frame/g门面包完整参考文档，涵盖基于any定义的核心类型别名（g.Var、g.Ctx、g.Meta、g.Map*、g.List*、g.Slice*、g.Array*），16个核心组件入口函数（含…
 - [单例管理-gins](https://goframe.org/docs/components/frame-gins.md)：全面介绍GoFrame框架frame/gins核心组件单例容器与自动配置装配层，详述Config、Database、HttpClient、I18n、Log、Redis、Resource、Server、View全部9个导…
 
 ### 实用工具
+
+> 栏目轻量索引：[实用工具](https://goframe.org/docs/components/util.llms.txt)
 
 - [随机数-grand](https://goframe.org/docs/components/util-grand.md)：详细介绍GoFrame框架实用工具中的高性能随机数模块util/grand，解析其基于加密随机源异步缓冲通道兼顾随机质量与高并发读取性能的底层设计。文章全面涵盖半开区间与闭区间随机整数生成方法、闭区间随机时间间隔生成及…
 - [唯一数-guid](https://goframe.org/docs/components/util-guid.md)：详细介绍GoFrame框架实用工具中的全局唯一数生成模块util/guid。说明guid.S生成32字节仅含数字与小写英文字母的高性能唯一字符串机制、默认与自定义参数两种字节组成结构、传入超过2个自定义切片参数触发pa…
@@ -515,10 +602,14 @@
 
 ### 数据管理
 
+> 栏目轻量索引：[数据管理](https://goframe.org/docs/components/database.llms.txt)
+
 - [数据库ORM-gdb](https://goframe.org/docs/components/database-gdb.md)：GoFrame框架中的gdb模块，该模块是实现数据库ORM功能的核心组件，负责高效的数据操作与管理。在GoFrame框架中，gdb扮演着至关重要的角色，有助于简化数据库的交互和管理。
 - [Redis客户端-gredis](https://goframe.org/docs/components/database-gredis.md)：介绍GoFrame框架中通用Redis客户端模块gredis的定位与导航，涵盖键值与多种数据结构操作、8大操作分组111个类型安全方法、通用Do命令通道、发布订阅、Lua脚本、事务与连接池管理及单实例/哨兵/集群模式，…
 
 ### 数据结构
+
+> 栏目轻量索引：[数据结构](https://goframe.org/docs/components/container.llms.txt)
 
 - [安全类型-基本使用](https://goframe.org/docs/components/container-gtype-example.md)：介绍GoFrame框架中gtype并发安全基本类型的基本使用方法，涵盖gtype.Int完整导出方法列表、数值类型与引用类型的方法能力差异（Add/Cas）、基础原子读写增减示例以及JSON序列化和反序列化操作，帮助开…
 - [安全类型-性能测试](https://goframe.org/docs/components/container-gtype-benchmark.md)：展示GoFrame框架中container/gtype并发安全类型的性能基准测试源码链接与测试结果，涵盖Int、Int32、Int64、Uint、Bool、String、Bytes、Interface与标准库atomi…
@@ -560,6 +651,8 @@
 
 ### 网络组件
 
+> 栏目轻量索引：[网络组件](https://goframe.org/docs/components/network.llms.txt)
+
 - [HTTP客户端-gclient](https://goframe.org/docs/components/net-gclient.md)：GoFrame框架中net/gclient HTTP客户端组件的导航入口与核心特性概览，介绍Client对象的创建方式（New、NewWithTimeout、NewWithHttpClient及Clone）、链式请求、…
 - [IPv4工具-gipv4](https://goframe.org/docs/components/network-gipv4.md)：GoFrame 框架中 net/gipv4 网络地址工具组件的完整使用参考文档，全面介绍 IPv4 地址合法性校验与主机端口解析及网段提取（Validate、ParseAddress、GetSegment）、大端序与小…
 - [HTTP服务-ghttp](https://goframe.org/docs/components/net-ghttp.md)：GoFrame框架中net/ghttp HTTP服务端组件的导航桥接与核心能力概览，涵盖多实例管理、规范路由与分组/域名路由、中间件与Hook机制、请求参数绑定与校验、自动化OpenAPIv3接口文档、Session会…
@@ -582,12 +675,16 @@
 
 ### 文本处理
 
+> 栏目轻量索引：[文本处理](https://goframe.org/docs/components/text.llms.txt)
+
 - [正则表达式-基本使用](https://goframe.org/docs/components/text-gregex-example.md)：展示了如何在GoFrame框架中使用正则表达式进行基本的文本匹配操作。通过一个简单的示例代码，您可以了解如何提取和处理字符串中的信息，是开发者进行文本处理的重要参考。
 - [正则表达式-方法介绍](https://goframe.org/docs/components/text-gregex-funcs.md)：详细介绍GoFrame框架中text/gregex正则表达式组件的全部公开方法，涵盖IsMatch/IsMatchString匹配判断、Match/MatchAll子模式提取、Quote特殊符号转义、Replace/R…
 - [正则表达式-gregex](https://goframe.org/docs/components/text-gregex.md)：GoFrame框架中gregex库的基本功能和用法。gregex是对标准库regexp的封装，提供了简化的正则表达式使用方式，并通过解析缓存设计优化了执行效率，使得正则操作更加高效便捷。
 - [字符串处理-gstr](https://goframe.org/docs/components/text-gstr.md)：GoFrame框架text/gstr字符串处理组件完整方法参考，提供比Go标准库更丰富的字符串操作函数，涵盖常量NotFoundIndex、判断与长度、大小写与命名风格转换（CaseConvert/CaseTypeMa…
 
 ### 系统相关
+
+> 栏目轻量索引：[系统相关](https://goframe.org/docs/components/os.llms.txt)
 
 - [定时器-基本使用](https://goframe.org/docs/components/os-gtimer-example.md)：详细介绍在GoFrame框架中使用gtimer定时器组件的各类实战示例，包括基础限次任务、单例任务、DelayAdd延迟任务、SetTimeout与SetInterval、Exit内部退出、使用TimerOptions…
 - [定时器-gtimer](https://goframe.org/docs/components/os-gtimer.md)：详细介绍GoFrame框架中并发安全的高性能定时器gtimer组件，基于优先级队列实现，适用于大批量定时任务、延迟任务、超时与频率控制场景。全面涵盖TimerOptions与DefaultOptions配置、任务与延迟…
@@ -638,9 +735,13 @@
 
 ### I18N组件
 
+> 栏目轻量索引：[I18N组件](https://goframe.org/docs/components/i18n.llms.txt)
+
 - [国际化-gi18n](https://goframe.org/docs/components/i18n-gi18n.md)：在使用GoFrame框架构建网站时，我们提供了强大的国际化支持模块gi18n，旨在简化Web应用程序的多语言实现。通过这种方式，开发者能够更高效地满足全球用户的语言需求，提高用户体验和产品的可接受度。
 
 ### NoSQL Redis
+
+> 栏目轻量索引：[NoSQL Redis](https://goframe.org/docs/components/contrib-nosql-redis.llms.txt)
 
 - [Redis-配置管理](https://goframe.org/docs/components/contrib-nosql-redis-config.md)：详细介绍GoFrame框架gredis组件的Redis配置管理方式，涵盖单实例、主从哨兵（Sentinel）与集群（Cluster）三种部署拓扑的YAML配置文件示例，全面说明gredis.Config各配置项名称、真…
 - [Redis-使用示例](https://goframe.org/docs/components/contrib-nosql-redis-example.md)：提供GoFrame框架gredis组件的常用操作示例，涵盖基础Set/Get、带SetOption（NX/XX/TTLOption）的条件写入、SetEX过期设置、HSet/HGetAll结构体扫描、HMSet/HMG…
@@ -651,6 +752,8 @@
 - [NoSQL Redis](https://goframe.org/docs/components/contrib-nosql-redis.md)：详细介绍GoFrame框架中NoSQL Redis客户端组件gredis的架构设计与核心特性。涵盖社区驱动安装与匿名导入、通过gredis.Config统一管理连接池与单实例/主从哨兵/集群三种拓扑模式、8大操作分组1…
 
 ## 框架设计
+
+> 栏目轻量索引：[框架设计](https://goframe.org/docs/design.llms.txt)
 
 - [代码分层设计](https://goframe.org/docs/design/project-layer.md)：GoFrame框架的代码分层设计，包括MVC设计模式和三层架构设计。MVC设计模式适合需要服务端渲染页面的业务场景，而三层架构设计强调高内聚低耦合的思想，通过将业务逻辑层与数据访问层进行分离，提高项目的维护性和灵活性。
 - [工程目录设计🔥](https://goframe.org/docs/design/project-structure.md)：详细介绍GoFrame框架的工程目录设计，基于三层架构模型并结合现代工程实践进行改进，为不同复杂度的业务项目提供通用且灵活的目录结构规范。涵盖api、controller、logic与service接口解耦分层、dao…
@@ -671,6 +774,8 @@
 - [框架设计](https://goframe.org/docs/design.md)：介绍 GoFrame 框架的核心设计思想，包括全链路跟踪、全错误堆栈、接口化与泛型、模块化、统一框架、隐式与显式初始化等理念。
 
 ## 开发工具
+
+> 栏目轻量索引：[开发工具](https://goframe.org/docs/cli.llms.txt)
 
 - [工具安装-install](https://goframe.org/docs/cli/install.md)：GoFrame 框架命令行工具 gf 的安装指南，介绍预编译二进制文件下载安装与通过 go install 从源码编译安装两种方式，涵盖 macOS、Linux 与 Windows 平台。详细说明 install 命令…
 - [版本查看-version](https://goframe.org/docs/cli/version.md)：GoFrame 框架命令行工具的版本信息查看命令使用指南，通过 gf -v 或 gf version 快速查看当前本地运行环境、项目依赖与 gf 二进制工具自身的详细版本信息。输出结果包含环境详情（当前 Go 编译器版…
@@ -697,26 +802,36 @@
 
 ## 项目部署
 
+> 栏目轻量索引：[项目部署](https://goframe.org/docs/deploy.llms.txt)
+
 - [独立部署](https://goframe.org/docs/deploy/standalone.md)：详细介绍如何将 GoFrame 应用程序独立部署到 *nix（Linux、macOS、*BSD）和 Windows 服务器，涵盖 nohup、tmux、supervisor、systemctl（systemd）、scr…
 - [代理部署](https://goframe.org/docs/deploy/proxy.md)：详细介绍使用 Nginx 作为反向代理前端接入层部署 GoFrame v2 应用的完整方案。配置对齐脚手架默认的 resource/public 静态资源目录，提供按后缀与按目录动静分离、WebSocket 协议升级透…
 - [容器部署](https://goframe.org/docs/deploy/container.md)：详细介绍 GoFrame 应用的 Docker 容器化部署最佳实践，涵盖 go build 与 gf build 静态交叉编译、基于官方活跃多架构镜像（alpine:3.20 / debian:bookworm-sli…
 
 ## AI 辅助开发
 
+> 栏目轻量索引：[AI Vibe Coding](https://goframe.org/ai/vibe-coding.llms.txt)
+
 - [GoFrame Skills](https://goframe.org/ai/goframe-skills.md)：GoFrame Skills（技能标识名 goframe-v2）是专为 GoFrame v2 框架定制的 AI 技能集，帮助 AI 编辑器深度理解 GoFrame 的开发规范与最佳实践，从而生成高质量、生产就绪的代码。…
 - [AI Vibe Coding](https://goframe.org/ai/vibe-coding.md)：未来软件开发的大趋势是与 AI 的深度结合，GoFrame 框架提供完整的 AI 辅助开发工具链，串联 GoFrame Skills（goframe-v2 技能集）、gf agents 本地多编辑器软链配置（支持 67…
 - [本地Agent配置 (gf agents)](https://goframe.org/ai/local-agents.md)：gf agents 是 GoFrame CLI 自 v2.10.4 起提供的本地 AI 编码助手配置工具，通过相对符号链接将各类编辑器的私有技能目录、斜杠命令目录与规则文件统一映射到项目的 AGENTS.md 与…
-- [AI文档索引与LLMs支持 (llms.txt)](https://goframe.org/ai/llms-txt.md)：GoFrame 官网内置了完整的 AI 原生机器可读文档体系，支持中英文 llms.txt 入口索引、任意文档 URL 追加 .md 获取纯净 Markdown 原文、9 个按领域聚合的 Topic Bundles 全…
+- [AI文档索引与LLMs支持 (llms.txt)](https://goframe.org/ai/llms-txt.md)：GoFrame 官网内置了完整的 AI 原生机器可读文档体系，支持中英文 llms.txt 入口索引、按文档层级自动生成的全站多级栏目 .llms.txt 轻量索引、任意文档 URL 追加 .md 获取纯净…
 
 ## 示例项目
 
-### balancer
+> 栏目轻量索引：[功能示例](https://goframe.org/examples.llms.txt)
+
+### 负载均衡
+
+> 栏目轻量索引：[负载均衡](https://goframe.org/examples/balancer.llms.txt)
 
 - [负载均衡](https://goframe.org/examples/balancer.md)：GoFrame框架中的负载均衡功能全面示例集合，展示如何实现分布式系统中的服务负载均衡。包含HTTP服务负载均衡、北极星Polaris服务网格集成等多种方案。演示了服务实例管理、负载均衡算法(轮询、加权轮询、最少连接、…
 - [HTTP负载均衡](https://goframe.org/examples/balancer/http.md)：演示如何使用GoFrame框架结合etcd实现HTTP服务的负载均衡功能。本示例展示了基于客户端的负载均衡实现，采用轮询策略进行请求分发，支持自动服务发现和动态路由。主要功能包括：使用etcd进行服务注册与发现、客户端…
 - [使用Polaris实现负载均衡](https://goframe.org/examples/balancer/polaris.md)：演示如何使用GoFrame框架集成Polaris服务网格平台实现HTTP服务的负载均衡功能。本示例展示了基于Polaris的服务注册与发现机制、客户端轮询负载均衡策略、本地缓存配置优化性能、以及集中式日志管理。主要功能…
 
-### config
+### 配置管理
+
+> 栏目轻量索引：[配置管理](https://goframe.org/examples/config.llms.txt)
 
 - [Apollo](https://goframe.org/examples/config/apollo.md)：演示如何在GoFrame应用程序中无缝集成Apollo配置中心实现集中式配置管理。本示例展示了Apollo客户端的初始化与配置、配置适配器的实现方法、动态配置加载与解析、实时配置更新机制、完善的错误处理和日志记录、以及…
 - [配置管理](https://goframe.org/examples/config.md)：GoFrame框架中的配置管理功能示例集合，展示如何集成多种配置中心解决方案。包含Apollo分布式配置中心、Consul键值存储、Nacos配置管理、Polaris北极星配置、Kubernetes ConfigMap…
@@ -726,12 +841,16 @@
 - [Nacos](https://goframe.org/examples/config/nacos.md)：演示如何在GoFrame应用程序中无缝集成阿里巴巴Nacos配置中心实现动态配置管理。本示例展示了Nacos客户端的初始化与配置、GoFrame配置组件适配器的实现、动态配置加载与热更新、实时配置监听与变更通知、命名空…
 - [Polaris](https://goframe.org/examples/config/polaris.md)：演示如何在GoFrame应用程序中无缝集成腾讯云Polaris配置中心实现服务网格配置管理。本示例展示了Polaris客户端的设置与初始化、GoFrame配置组件适配器的实现、动态配置加载与热更新、实时配置监听与同步、…
 
-### database
+### 数据库
+
+> 栏目轻量索引：[数据库](https://goframe.org/examples/database.llms.txt)
 
 - [加密密码数据库连接](https://goframe.org/examples/database/encoded-pass.md)：演示如何在GoFrame中实现自定义数据库驱动以处理加密的数据库密码，提升应用程序安全性。本示例展示了如何创建带有AES加密和Base64编码的自定义MySQL驱动、连接建立时的自动密码解密机制、配置文件中的安全凭据存…
 - [数据库分片与高级事务示例](https://goframe.org/examples/database/sharding-and-tx.md)：演示如何在 GoFrame v2.10.6 中使用数据库 ORM 高级特性，涵盖基于 Model.Sharding、ShardingConfig、DefaultShardingRule 与自定义…
 
-### grpc
+### gRPC
+
+> 栏目轻量索引：[gRPC](https://goframe.org/examples/grpc.llms.txt)
 
 - [负载均衡](https://goframe.org/examples/grpc/balancer.md)：演示在GoFrame中实现全面的gRPC负载均衡以构建弹性分布式系统。本示例展示了如何使用多种策略配置gRPC负载均衡器、实现客户端负载均衡以获得最佳性能、与etcd等服务发现机制集成、处理自动故障转移和服务健康检查、…
 - [基础示例](https://goframe.org/examples/grpc/basic.md)：演示GoFrame应用程序中gRPC的基础实现，涵盖协议缓冲区定义、服务创建和客户端-服务器通信。本示例展示了如何使用GoFrame创建gRPC服务器和客户端、定义和编译用于服务契约的协议缓冲区、实现带有业务逻辑的服务…
@@ -740,7 +859,9 @@
 - [原生 gRPC 示例](https://goframe.org/examples/grpc/rawgrpc.md)：演示在GoFrame中不使用框架抽象层直接实现原生gRPC，提供最大的控制力和灵活性。本示例展示了如何直接使用原生gRPC库创建gRPC服务器和客户端、不使用额外封装直接使用协议缓冲区、通过直接gRPC API访问实现…
 - [服务发现](https://goframe.org/examples/grpc/resolver.md)：演示在GoFrame中实现gRPC服务解析器并集成etcd以实现动态服务发现和解析。本示例展示了如何使用etcd作为服务注册中心配置服务解析器、通过自动心跳向etcd注册gRPC服务、使用解析器API动态发现和解析服务…
 
-### httpserver
+### HTTP Server
+
+> 栏目轻量索引：[HTTP Server](https://goframe.org/examples/httpserver.llms.txt)
 
 - [基本认证](https://goframe.org/examples/httpserver/basic-auth.md)：演示在GoFrame中实现HTTP基础认证，用于简单的凭据基础访问控制。本示例展示了基础认证中间件的设置和配置、针对配置凭据的用户名和密码验证、Base64凭据编码和解码、用于浏览器提示的WWW-Authenticat…
 - [HTTP Server](https://goframe.org/examples/httpserver.md)：GoFrame框架中的HTTP服务器全面功能示例集合，涵盖Web应用开发的各种常见场景。包含JWT身份认证、Basic Auth基础认证、反向代理实现、请求限流控制、Server-Sent Events(SSE)实时推…
@@ -757,13 +878,17 @@
 - [文件上传](https://goframe.org/examples/httpserver/upload-file.md)：演示在GoFrame HTTP服务器中处理文件上传用于多部分表单数据处理。本示例展示了单文件和多文件上传支持、多部分表单数据解析和处理、文件大小验证和限制、带有MIME类型检查的文件类型验证、带有唯一命名的安全文件存储…
 - [WebSocket](https://goframe.org/examples/httpserver/websocket.md)：演示使用GoFrame实现WebSocket服务器和客户端用于双向实时通信。本示例展示了带有连接处理的WebSocket服务器设置、客户端连接建立和管理、双向消息发送和接收、连接生命周期管理(连接、断开、错误)、从HT…
 
-### nosql
+### NoSQL
+
+> 栏目轻量索引：[NoSQL](https://goframe.org/examples/nosql.llms.txt)
 
 - [MongoDB](https://goframe.org/examples/nosql/mongodb.md)：演示在GoFrame中全面集成MongoDB用于基于文档的数据存储和检索。本示例展示了使用官方Go驱动的MongoDB连接设置和配置、文档的CRUD操作(创建、读取、更新、删除)、带有过滤器和投影的高级查询、用于数据分…
 - [NoSQL](https://goframe.org/examples/nosql.md)：GoFrame框架中NoSQL数据库集成全面示例集合，展示如何使用各种非SQL数据库解决方案。包含Redis缓存与数据存储、MongoDB文档型数据库等主流NoSQL方案。演示了Redis的键值操作、分布式锁、发布订阅…
 - [Redis](https://goframe.org/examples/nosql/redis.md)：演示在 GoFrame 应用中结合配置组件 g.Cfg() 与第三方客户端 github.com/redis/go-redis/v9 连接并操作 Redis。本示例展示了从 config.yaml 读取地址与密码配置、…
 
-### observability
+### 可观测性
+
+> 栏目轻量索引：[可观测性](https://goframe.org/examples/observability.llms.txt)
 
 - [基础用法](https://goframe.org/examples/observability/metric/basic.md)：演示在GoFrame中使用OpenTelemetry和Prometheus集成的全面基础指标类型及其用法。本示例展示了用于跟踪事件发生的计数器指标、用于测量分布的直方图指标、用于当前值的仪表指标、以及用于双向计数的Up…
 - [回调处理](https://goframe.org/examples/observability/metric/callback.md)：演示在GoFrame中使用OpenTelemetry和Prometheus实现基于回调的指标收集以进行异步指标更新。本示例展示了指标的回调函数注册、通过回调自动更新指标值、异步指标观察、可观察的计数器和仪表模式、系统资…
@@ -786,7 +911,9 @@
 - [OpenTelemetry Provider](https://goframe.org/examples/observability/trace/provider.md)：演示在GoFrame中配置包括gRPC和HTTP导出器的全面OpenTelemetry链路跟踪provider配置和不同设置模式。本示例展示了trace provider的初始化和配置、用于服务识别的资源属性管理、采样…
 - [链路跟踪](https://goframe.org/examples/observability/trace.md)：GoFrame框架中的分布式链路追踪功能全面示例集合，基于OpenTelemetry标准实现。涵盖HTTP服务追踪、HTTP请求与数据库联动追踪、gRPC服务链路追踪、进程内跨组件追踪、进程内gRPC调用追踪、OTLP…
 
-### practices
+### 工程实践
+
+> 栏目轻量索引：[工程实践](https://goframe.org/examples/practices.llms.txt)
 
 - [依赖注入](https://goframe.org/examples/practices/injection.md)：演示在GoFrame框架中使用do包实现依赖注入模式的全面示例。展示了如何通过接口抽象实现松耦合架构、使用do包管理依赖关系、注册和解析服务实例、单例模式管理、接口注入与实现替换、以及单元测试Mock实现。包含User…
 - [MVC开发实例](https://goframe.org/examples/practices/mvc-demo-chat.md)：基于 GoFrame v2.10.6 MVC 模式构建的实时聊天室全栈示例应用，全面演示使用 gorilla/websocket 升级 WebSocket 双向实时通信、通过泛型并发安全容器 gmap.KVMap 管理…
@@ -794,7 +921,9 @@
 - [gRPC项目示例](https://goframe.org/examples/practices/user-grpc-service.md)：演示基于 GoFrame v2.10.6 与 grpcx 组件构建的完整用户管理 gRPC 微服务工程实践，全面涵盖 Protocol Buffers 接口协议定义、按依赖顺序执行 pbentity 与 pb 代码生成…
 - [HTTP项目示例](https://goframe.org/examples/practices/user-http-service.md)：演示基于 GoFrame 与 HTTP RESTful API 构建的完整用户管理服务实践，涵盖用户注册、登录、登出、资料查询、账号与昵称可用性检查等功能。展示 Session 会话管理、自定义业务上下文、中间件认证授…
 
-### registry
+### 注册发现
+
+> 栏目轻量索引：[注册发现](https://goframe.org/examples/registry.llms.txt)
 
 - [Consul](https://goframe.org/examples/registry/consul.md)：演示在GoFrame中全面集成HashiCorp Consul服务注册中心实现企业级服务发现和健康监控。本示例展示了向Consul代理注册服务包括健康检查配置、使用过滤器和基于标签的查询进行服务发现、内置健康监控和自动…
 - [Etcd](https://goframe.org/examples/registry/etcd.md)：演示在GoFrame中全面集成Etcd服务注册中心实现分布式服务发现和注册。本示例展示了使用自动心跳机制向Etcd注册服务、服务发现和监听实时更新、基于TTL的服务健康管理、服务元数据和端点配置、关闭时自动服务注销、以…
@@ -805,6 +934,8 @@
 - [ZooKeeper](https://goframe.org/examples/registry/zookeeper.md)：演示在 GoFrame v2.10.6 中集成 Apache ZooKeeper 服务注册中心实现分布式服务注册与发现。涵盖 HTTP（ghttp/gclient）与 gRPC（grpcx）完整服务端与客户端示例，演示…
 
 ## 其他资料
+
+> 栏目轻量索引：[其他资料](https://goframe.org/docs/other.llms.txt)
 
 - [如何从v1愉快升级到v2](https://goframe.org/docs/other/happy-upgrading-from-v1-to-v2.md)：系统介绍如何将存量项目从 GoFrame 框架旧版平滑迁移升级至最新 v2.10.6 版本的完整实操指南，详细涵盖 Go 1.25.0 最低工具链版本前置检查、旧版最终兼容版本 v1.16.9 说明、全局包导入路径替换…
 - [格式化打印占位符](https://goframe.org/docs/other/printing-format.md)：系统汇总 Go 标准库格式化输出与错误包装函数的常用打印占位符完整速查表，按变量类型清晰覆盖通用格式、布尔值、整型进制、浮点数与复数、字符串与字节切片、指针地址、错误链包装占位符、输出宽度与小数精度标识符以及对齐填充修…
@@ -821,6 +952,8 @@
 ## Optional
 
 ### 实战教程 (Tutorials)
+
+> 栏目轻量索引：[社区教程](https://goframe.org/course.llms.txt)
 
 - [社区教程](https://goframe.org/course.md)：整合社区中优质的GoFrame框架学习资源，方便大家学习和使用。感谢社区老师们贡献的学习资料，欢迎为他们的努力续上一杯咖啡。本章节内容将不断更新，欢迎参与贡献。
 - [视频入门教程](https://goframe.org/course/bilibili-video.md)：无限十三年老师制作的入门系列视频教程，通过循序渐进的方式非常适合初学者学习，提供了构建GoFrame框架的基础知识和实践经验，帮助用户快速上手并掌握GoFrame的使用技巧。
@@ -880,6 +1013,8 @@
 
 ### 社区文章与交流 (Community)
 
+> 栏目轻量索引：[社区交流](https://goframe.org/community.llms.txt)
+
 - [技术交流群](https://goframe.org/share/group.md)：加入GoFrame框架的技术交流群，参与GoFrame实战群和微信群，获取最新的框架发展动态和技术交流。我们提供多个QQ群和微信群，供爱好者们分享经验和交流开发心得，并持续关注GoFrame的最新资讯。
 - [Golang框架选型比较: goframe, beego, iris和gin](https://goframe.org/articles/framework-comparison-goframe-beego-iris-gin.md)：深入对比GoFrame、Beego、Iris和Gin四大Golang Web框架的特性、优势和实践经验，从模块化设计、易用性、文档完善度、工程化等多个维度进行分析，为团队技术选型提供参考。包含实际项目经验分享及框架迁移…
 - [社区投稿](https://goframe.org/articles.md)：加入GoFrame社区投稿计划，分享您的GoFrame实践经验、技术心得与创新应用。通过投稿，您不仅可以帮助他人学习成长，还能建立个人技术影响力，获得官方渠道推广与技术支持，共同推动GoFrame生态繁荣发展。
@@ -898,6 +1033,8 @@
 - [加入社区团队](https://goframe.org/supportus/team.md)：随着GoFrame框架的不断壮大，我们致力于进一步改进，加强版发布吸引更多关注。加入社区团队能解决工作实际问题，掌握最新发展动态，参与内部设计和技术讨论，享受不定期分享带来的成就感和技术提升。此外，还能通过与志同道合的…
 
 ### 版本发布记录 (Release Notes)
+
+> 栏目轻量索引：[版本发布记录](https://goframe.org/release.llms.txt)
 
 - [版本发布说明](https://goframe.org/release/note.md)：GoFrame 框架的版本发布说明，详细介绍基于 GNU 风格的版本命名规则、主版本号与子版本号及修正版本号的定义、各版本间的向后兼容性保证，以及推荐的 go modules 与 gf CLI 版本升级方式，同时说明…
 - [v0.3 2018-08-07](https://goframe.org/release/v0.3.0.md)：GoFrame框架的v0.3版本的新增特性、功能改进和问题修复。新特性包括增加DES加密/解密算法包、Kafka的Gololang客户端、以及对象复用池等。功能改进涵盖了网络通信包的重构、数据库查询缓存特性、HTPP客…
@@ -968,7 +1105,7 @@
 - [v2.10.1 2026-05-14](https://goframe.org/release/v2.10.1.md)：GoFrame v2.10.1 版本发布说明，新增 i18n 文件按扩展名自动解码加载、配置管理 GetEffective 优先级取值方法与 crypto/gsha512 哈希算法实现，修复 etcd 注册中心、数据库…
 - [v2.10.0 2026-01-28](https://goframe.org/release/v2.10.0.md)：GoFrame v2.10 正式版本发布说明，涵盖容器组件全面泛型化支持、GaussDB 数据库驱动、配置自动绑定与监听加载器、数据库连接池与锁机制优化、RSA 加密与 SHA256 哈希算法、类型转换能力增强、命令行…
 
-- [文档更新记录](https://goframe.org/docs/changelog.md)：- 12-18 20 complete v2.10.6 bilingual sync for components, examples, courses and i18n
+- [文档更新记录](https://goframe.org/docs/changelog.md)：- 12-21 11 replace topic bundles with per-section llms.txt indexes and UI
 
 ### 外部资源 (External Resources)
 

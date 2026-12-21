@@ -1,0 +1,54 @@
+# GoFrame — 工程开发设计
+
+> GoFrame框架是一个模块化设计的工具库，适用于开发业务项目特别是微服务项目。本文档提供了工程开发设计和实践，通过丰富的经验帮助开发者解决常见难题，同时强调理解设计背景和思路对推动团队开发的价值。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 框架设计 / 工程开发设计
+- 栏目主页：https://goframe.org/docs/design/project
+- 栏目导读 (Markdown)：https://goframe.org/docs/design/project.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：7 篇（总计约 14,284 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[框架设计](https://goframe.org/docs/design.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [DAO封装设计](https://goframe.org/docs/design/project-dao.llms.txt)（2 篇，约 3,336 tokens）：在GoFrame框架中进行DAO封装设计，详细探讨了数据访问对象设计的各种模式和方法，帮助开发者实现高效的代码封装和数据库操作，提升软件架构的模块化和可维护性。
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [代码分层设计](https://goframe.org/docs/design/project-layer.md)（更新：2024-11-11，约 1,614 tokens）
+  - 摘要：GoFrame框架的代码分层设计，包括MVC设计模式和三层架构设计。MVC设计模式适合需要服务端渲染页面的业务场景，而三层架构设计强调高内聚低耦合的思想，通过将业务逻辑层与数据访问层进行分离，提高项目的维护性和灵活性。
+  - 核心章节：一、基本介绍 | 二、 MVC 设计模式 | 三、 3-Tier Architecture | 四、更进一步了解
+  - 关键词：GoFrame框架, 代码分层设计, MVC设计模式, 三层架构, 业务逻辑层, 数据访问层, 表示层UI, 模型定义层
+- [工程目录设计🔥](https://goframe.org/docs/design/project-structure.md)（更新：2026-12-18，约 3,433 tokens）
+  - 摘要：详细介绍GoFrame框架的工程目录设计，基于三层架构模型并结合现代工程实践进行改进，为不同复杂度的业务项目提供通用且灵活的目录结构规范。涵盖api、controller、logic与service接口解耦分层、dao、model、packed、manifest、utility及Makefile等目录与文件的完整职责说明。
+  - 核心章节：一、工程目录结构 | 二、请求分层流转 | 三、常见问题解答
+  - 关键词：GoFrame, GoFrame框架, 工程目录设计, 代码分层, 框架设计, 业务逻辑, 目录结构, 项目开发
+- [结构化编程设计](https://goframe.org/docs/design/project-struct-parameter.md)（更新：2026-12-18，约 1,637 tokens）
+  - 摘要：详细介绍在GoFrame框架下如何通过结构化编程提升工程代码质量，对比controller与service层的非结构化痛点，给出标准的GoFrame v2请求响应与业务入参出参结构体示例，讲解v2.10新增的body:"*"整包JSON数组请求体绑定能力，以及gf gen ctrl与gf gen service工具链自动化支撑。
+  - 核心章节：一、基本介绍 | 二、结构化编程 | 三、工具链自动化支撑 | 四、注意事项
+  - 关键词：GoFrame, GoFrame框架, 结构化编程, 参数管理, 代码设计, 接口优化, 自动化文档生成, 代码维护
+- [数据模型与业务模型](https://goframe.org/docs/design/project-models.md)（更新：2026-12-18，约 1,816 tokens）
+  - 摘要：全面介绍GoFrame框架中的数据模型与业务模型分类与规范，包括由gf gen dao自动生成的Entity数据模型（含orm与json标签）、api层版本化接口输入输出模型（XxxReq/XxxRes）、model层业务输入输出模型（XxxInput/XxxOutput），以及采用do:true元数据标签与any字段类型简化DAO操作的DO领域模型。
+  - 核心章节：一、数据模型 | 二、业务模型 | 三、其他模型
+  - 关键词：GoFrame, GoFrame框架, 数据模型, 业务模型, Entity, DO模型, 接口输入输出模型, 业务输入输出模型
+- [微服务大仓管理模式](https://goframe.org/docs/design/project-mono-repo.md)（更新：2026-12-18，约 2,448 tokens）
+  - 摘要：全面介绍GoFrame框架对微服务单仓管理（mono-repo）模式的支持，涵盖大仓与子服务的gf init脚手架初始化命令、go.work多模块协作、仓库职责划分、代码可见性管理、接口兼容性规范、Docker镜像构建与Kustomize部署，以及内置的Makefile工程开发指令。
+  - 核心章节：一、前置阅读 | 二、大仓管理
+  - 关键词：GoFrame, GoFrame框架, 微服务, 单仓管理, 大仓管理, mono-repo, 代码开发, 权限管理
+
+### DAO封装设计
+
+- [DAO-组件痛点及改进](https://goframe.org/docs/design/project-dao-pain.md)（更新：2026-12-18，约 1,970 tokens）
+  - 摘要：介绍在GoFrame框架中使用DAO设计的优点，以及现有ORM组件使用中的痛点与工程化解决方案。通过DAO对象封装、自动字段映射与过滤、Columns方法消除字符串硬编码、OpenTelemetry可观测性支持与模型解耦设计，大幅提升数据库开发维护效率并降低耦合与线上风险。
+  - 核心章节：一、现有 ORM 使用示例 | 二、现有痛点描述 | 三、改进方案设计
+  - 关键词：DAO, GoFrame, GoFrame框架, 数据访问对象, ORM, GRPC, 数据库优化, 代码封装
+- [DAO-工程痛点及改进](https://goframe.org/docs/design/project-dao-improvement.md)（更新：2026-12-18，约 1,366 tokens）
+  - 摘要：深入探讨在GoFrame框架业务项目开发中的DAO工程痛点及系统化改进策略。通过自动化数据模型管理、数据与业务模型隔离、自动化DAO代码生成、引入DO数据转换模型以及基于gf gen dao多分组配置的数据操作权限收口，全面提升数据操作效率并降低维护成本与线上风险。
+  - 核心章节：一、基本介绍 | 二、工程化痛点 | 三、工程化改进
+  - 关键词：GoFrame, GoFrame框架, DAO改进, 数据库操作, 数据模型, 业务模型, ORM抽象, 工程化设计

@@ -1,0 +1,41 @@
+# GoFrame — ORM事务处理
+
+> 使用GoFrame框架的ORM组件进行事务操作非常简便且安全，有两种方式：常规操作和闭包操作。常规操作通过Begin开启事务，返回一个事务接口gdb.TX，而闭包操作通过Transaction方法封装事务逻辑，并自动管理事务的关闭，支持嵌套事务，推荐使用闭包操作以确保事务安全。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 核心组件 / 数据库ORM / ORM事务处理
+- 栏目主页：https://goframe.org/docs/core/gdb-transaction
+- 栏目导读 (Markdown)：https://goframe.org/docs/core/gdb-transaction.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：6 篇（总计约 16,624 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[数据库ORM](https://goframe.org/docs/core/gdb.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [ORM事务处理-常规操作](https://goframe.org/docs/core/gdb-transaction-basic.md)（更新：2026-12-18，约 1,360 tokens）
+  - 摘要：详细介绍在 GoFrame 框架中进行 ORM 事务处理的基础操作，包括使用 Begin、BeginWithOptions、Commit 和 Rollback 方法开启、提交和回滚事务，以及通过 tx.GetCtx() 在常规事务中自动传播事务上下文、事务内链式操作与事务作用域查询缓存自动禁用的机制说明。
+  - 核心章节：一、开启事务操作 | 二、事务回滚操作 | 三、事务提交操作 | 四、事务链式操作 | 五、通过 tx.GetCtx() 传播事务
+  - 关键词：GoFrame, GoFrame框架, ORM事务处理, 常规事务操作, Begin, BeginWithOptions, Commit, Rollback
+- [ORM事务处理-闭包操作](https://goframe.org/docs/core/gdb-transaction-closure.md)（更新：2024-11-11，约 556 tokens）
+  - 摘要：在GoFrame框架中使用闭包操作进行ORM事务处理的优点，包括减少冗余代码、降低操作风险和简化嵌套事务，实现自动提交和回滚功能，并介绍了上下文参数在嵌套事务管理中的作用，确保事务处理的安全性和简便性。
+  - 核心章节：一、痛点描述 | 二、闭包操作
+  - 关键词：GoFrame, GoFrame框架, ORM事务处理, 闭包操作, 事务管理, 代码简化, 嵌套事务, 自动提交
+- [ORM事务处理-嵌套事务](https://goframe.org/docs/core/gdb-transaction-nested.md)（更新：2026-12-18，约 3,182 tokens）
+  - 摘要：详细讲解在 GoFrame 框架中使用 ORM 处理嵌套事务的原理与实践，包括通过上下文隐式传递事务、Transaction Save Point 机制、db.Begin 与 tx.Begin 的区别、闭包嵌套操作、SavePoint 与 RollbackTo 自定义保存点、工程三层架构实战示例以及事务作用域查询缓存禁用说明。
+  - 核心章节：一、示例 SQL | 二、常规操作（不推荐） | 三、闭包操作（推荐） | 四、SavePoint / RollbackTo | 五、嵌套事务在工程中的参考示例
+  - 关键词：GoFrame, GoFrame框架, ORM, 嵌套事务, 事务处理, 数据库, SQL, 事务保存点
+- [ORM事务处理-事务传播](https://goframe.org/docs/core/gdb-transaction-propagation.md)（更新：2026-12-18，约 5,603 tokens）
+  - 摘要：全面讲解 GoFrame ORM 事务传播机制，涵盖 7 种事务传播行为（默认 PropagationNested）的原理与对比表、TxOptions/DefaultTxOptions/TransactionWithOptions 及 WithTX/WithoutTX/TXFromCtx 完整 API 签名、各类传播策略的可运行示例与对应 SQL 执行流程。
+  - 核心章节：基本介绍 | 核心类型与函数签名 | 使用优势 | 应用场景 | 使用示例 | 总结
+  - 关键词：GoFrame, GoFrame框架, ORM, 事务, 事务传播, Propagation, PropagationNested, PropagationRequired
+- [ORM事务处理-隔离级别](https://goframe.org/docs/core/gdb-transaction-isolation-level.md)（更新：2026-12-18，约 2,873 tokens）
+  - 摘要：详细介绍 GoFrame ORM 的事务隔离级别特性，涵盖脏读、不可重复读与幻读等并发问题、各标准 SQL 隔离级别与 Go sql.IsolationLevel 常量对照、通过 TxOptions 在 BeginWithOptions 和 TransactionWithOptions 中设置隔离级别的方法，以及电商下单、银行转账等完整示例。
+  - 核心章节：基本概念 | 隔离级别类型 | 优势与应用场景 | 在 GoFrame 中使用事务隔离级别 | 注意事项 | 实际应用示例 等
+  - 关键词：GoFrame, GoFrame框架, ORM, 事务, 隔离级别, 数据库, TxOptions, BeginWithOptions
+- [ORM事务处理-只读模式](https://goframe.org/docs/core/gdb-transaction-readonly.md)（更新：2026-12-18，约 3,050 tokens）
+  - 摘要：详细介绍 GoFrame ORM 事务只读模式（ReadOnly），包括通过 TxOptions 在 BeginWithOptions 和 TransactionWithOptions 中开启只读事务、MySQL 只读事务底层机制、主节点连接行为说明、报表导出等实战示例，以及只读事务与 DryRun 空跑特性在实现与作用域上的完整对比。
+  - 核心章节：基本介绍 | 只读模式的优点 | 应用场景 | 基本使用 | MySQL 中的只读事务 | 注意事项 等
+  - 关键词：GoFrame, GoFrame框架, ORM, 事务, 只读模式, ReadOnly, TxOptions, BeginWithOptions

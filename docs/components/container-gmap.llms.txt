@@ -1,0 +1,29 @@
+# GoFrame — 字典类型-gmap
+
+> 介绍GoFrame框架中gmap字典类型容器的设计与选型指南，涵盖传统HashMap（AnyAnyMap）、ListMap、TreeMap以及v2.10+泛型映射KVMap[K comparable, V any]、ListKVMap与TreeKVMap，同时说明并发安全开关、时间复杂度、自定义NilChecker空值检查器与v2.10.3+带错误返回的惰性加载方法。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 组件列表 / 数据结构 / 字典类型-gmap
+- 栏目主页：https://goframe.org/docs/components/container-gmap
+- 栏目导读 (Markdown)：https://goframe.org/docs/components/container-gmap.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：3 篇（总计约 13,578 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[数据结构](https://goframe.org/docs/components/container.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [字典类型-基本使用](https://goframe.org/docs/components/container-gmap-example.md)（更新：2026-12-18，约 3,581 tokens）
+  - 摘要：GoFrame框架下gmap模块的基本使用方法，涵盖v2.10+泛型映射KVMap、ListKVMap、TreeKVMap的类型安全操作、自定义NilChecker空值检查器与SetNilChecker用法、v2.10.3+带错误返回的GetOrSetFuncWithError/SetIfNotExistFuncWithError惰性加载示例，以及传统映射…
+  - 核心章节：泛型映射（推荐使用） | 传统映射类型
+  - 关键词：GoFrame, GoFrame框架, gmap, 并发安全, 数据结构, 键值对操作, 有序遍历, JSON序列化
+- [字典类型-性能测试](https://goframe.org/docs/components/container-gmap-benchmark.md)（更新：2026-12-18，约 1,799 tokens）
+  - 摘要：展示GoFrame框架中gmap字典类型在不同场景下的性能基准测试与分析，包含v2.10+基于泛型KVMap[K, V]重构后的并发安全与非并发安全实测对比（KVMap、IntIntMap、AnyAnyMap、ListKVMap、TreeKVMap与sync.Map），以及仓库内置历史基准测试参考数据，助力开发者合理选型与优化性能。
+  - 核心章节：v2.10+ 泛型重构与性能表现 | 仓库内置基准测试（历史参考数据）
+  - 关键词：GoFrame, GoFrame框架, 字典类型, 性能测试, 并发安全, 非并发安全, map性能, gmap
+- [字典类型-方法介绍](https://goframe.org/docs/components/container-gmap-funcs.md)（更新：2026-12-18，约 8,198 tokens）
+  - 摘要：全面介绍GoFrame框架container/gmap模块的常用方法，涵盖v2.10+泛型字典KVMap、ListKVMap、TreeKVMap构造函数与NilChecker/SetNilChecker自定义空值检查器、v2.10.3+带错误返回的GetOrSetFuncWithError与SetIfNotExistFuncWithError系列方法，以及…
+  - 核心章节：泛型字典类型与构造函数（v2.10+） | NilChecker 与 SetNilChecker | GetOrSetFuncWithError | GetOrSetFuncLockWithError | SetIfNotExistFuncWithError | SetIfNotExistFuncLockWithError 等
+  - 关键词：GoFrame, GoFrame框架, gmap, AnyAnyMap, KVMap, ListKVMap, TreeKVMap, NilChecker

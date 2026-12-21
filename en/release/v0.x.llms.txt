@@ -1,0 +1,27 @@
+# GoFrame — Historical Version v0.x
+
+> This section provides a detailed record of all historical updates for the GoFrame framework v0.x versions, including feature improvements, performance optimizations, and issue fixes for each version, allowing developers to quickly understand version changes…
+
+## Section Metadata
+
+- Section Path: Release Notes / Historical Version v0.x
+- Section Page: https://goframe.org/en/release/v0.x
+- Docs Version: 2.10.x(Latest)
+- Documents: 3 docs (~2,759 tokens, last updated: 2024-11-24)
+- Parent Section Index: [Release Notes](https://goframe.org/en/release.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [v0.3 2018-08-07](https://goframe.org/en/release/v0.3.0.md) (updated: 2024-11-24, ~1,337 tokens)
+  - Summary: New features, improvements, and bug fixes in version v0.3 of the GoFrame framework. New features include the addition of a DES encryption/decryption package, Golang client for…
+  - Sections: New Features | New Features | Improvements | Bug Fixes
+  - Keywords: GoFrame, GoFrame framework, DES encryption, Kafka client, object reuse pool, network communication, concurrency safety, database debugging
+- [v0.2 2018-05-21](https://goframe.org/en/release/v0.2.0.md) (updated: 2024-11-24, ~914 tokens)
+  - Summary: This version v0.2 includes multiple new features and updates, such as the graceful restart feature for the GoFrame framework, the gflock file lock module, the gproc process…
+  - Sections: New Features | New Functions | Function Improvements | Issue Fixes
+  - Keywords: GoFrame, GoFrame framework, v0.2, graceful restart, gflock, gproc, gpage, ghttp
+- [v0.1 2018-04-23](https://goframe.org/en/release/v0.1.0.md) (updated: 2024-11-24, ~508 tokens)
+  - Summary: v0.1 version update release, adding multiple modules and improving existing features, including GoFrame framework's gfsnotify file monitoring, configuration and template engine…
+  - Keywords: GoFrame, GoFrame framework, gfsnotify, configuration management, template engine, gconv, gpage pagination, ghttp

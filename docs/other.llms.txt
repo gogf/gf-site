@@ -1,0 +1,53 @@
+# GoFrame — 其他资料
+
+> 与GoFrame框架相关的各种其他资料，为开发人员提供了全面的使用指南和技术参考，帮助开发者深入理解并高效运用GoFrame框架进行编程开发。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 其他资料
+- 栏目主页：https://goframe.org/docs/other
+- 文档版本：2.10.x(Latest)
+- 收录文档：7 篇（总计约 9,008 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[开发手册](https://goframe.org/docs.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [准备开发环境](https://goframe.org/docs/install-go.llms.txt)（4 篇，约 4,942 tokens）：GoFrame框架的准备工作，包括如何安装GoFrame和配置开发环境。该指南为新手提供快速开始的步骤和GoFrame的基础知识，帮助您快速搭建GoFrame应用程序开发环境。
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [如何从v1愉快升级到v2](https://goframe.org/docs/other/happy-upgrading-from-v1-to-v2.md)（更新：2026-12-18，约 1,804 tokens）
+  - 摘要：系统介绍如何将存量项目从 GoFrame 框架旧版平滑迁移升级至最新 v2.10.6 版本的完整实操指南，详细涵盖 Go 1.25.0 最低工具链版本前置检查、旧版最终兼容版本 v1.16.9 说明、全局包导入路径替换规则、数据库驱动与缓存适配器拆分为独立社区模块后的按需安装与匿名导入步骤、全链路上下文参数与工程目录结构适配、命令行升级与兼容修复工具的使用…
+  - 核心章节：写在前面 | v1 与 v2 的兼容性 | 升级前置检查：Go 工具链版本 | 将依赖替换为 v2 | 独立安装并引入数据库驱动与 Redis 适配器 | 工程目录的调整 等
+  - 关键词：GoFrame, GoFrame框架, 升级指导, v1升级v2, 兼容性, import路径, contrib驱动, gredis
+- [格式化打印占位符](https://goframe.org/docs/other/printing-format.md)（更新：2026-12-18，约 1,137 tokens）
+  - 摘要：系统汇总 Go 标准库格式化输出与错误包装函数的常用打印占位符完整速查表，按变量类型清晰覆盖通用格式、布尔值、整型进制、浮点数与复数、字符串与字节切片、指针地址、错误链包装占位符、输出宽度与小数精度标识符以及对齐填充修饰符，并深入补充 GoFrame 框架错误组件 gerror.Error 专有的错误文本与完整调用堆栈格式化动词及代码示例，帮助开发者高效编…
+  - 核心章节：标准库占位符列表 | GoFrame gerror 特有格式化动词 | 参考资料
+  - 关键词：GoFrame, GoFrame框架, 格式化打印, printf, fmt, 占位符, gerror, 错误堆栈
+- [附录：系统信号列表](https://goframe.org/docs/other/system-signals.md)（更新：2026-12-18，约 1,125 tokens）
+  - 摘要：完整汇总 Linux 与 Windows 操作系统中常见进程信号的跨架构数值编号、系统默认处理动作及触发原因速查参考表，同时详细解析 GoFrame 框架进程管理组件 os/gproc 与内置网络服务默认监听并处理的标准退出关闭信号集合，以及类 Unix 平台上用于触发服务无缝热重启的用户自定义信号机制，帮助开发者深入理解信号语义并可靠实现应用进程的优雅关…
+  - 核心章节：Linux | Windows | GoFrame 默认信号处理说明
+  - 关键词：GoFrame, GoFrame框架, 系统信号, Linux信号, Windows信号, 信号处理, gproc, ghttp
+
+### 准备开发环境
+
+- [环境安装](https://goframe.org/docs/install-go/index.md)（更新：2026-12-18，约 1,316 tokens）
+  - 摘要：手把手的 Golang 开发环境与 IDE 配置入门教程，明确说明 GoFrame v2.10.5+ 对 Go 1.25.0+ 及 gf CLI 源码编译对 Go 1.26.0+ 的最低版本要求，涵盖 Go SDK 下载安装、GoLand 与 VSCode 快速上手第一个程序，以及 Cursor、Trae、Windsurf 等 AI IDE 配合…
+  - 核心章节：Go 开发环境安装 | IDE 开发环境安装
+  - 关键词：GoFrame, GoFrame框架, Go开发, Golang安装, Go环境配置, Go 1.25, Go 1.26, GoLand
+- [Go Module](https://goframe.org/docs/install-go/go-module.md)（更新：2026-12-18，约 1,071 tokens）
+  - 摘要：详细介绍 Go Module 包管理工具的使用方法，涵盖 go.mod 与 go.sum 文件的作用、Go 1.25+ 环境要求、常见公共 GOPROXY 代理配置，以及通过 GoLand IDE 和命令行拉取最新 GoFrame v2.10.6 框架依赖的完整实践步骤，帮助开发者高效管理项目依赖并提升工程开发效率。
+  - 核心章节：关于 go.mod | 关于 GOPROXY | 使用 go.mod
+  - 关键词：Go Module, GoFrame, GoFrame框架, 包管理工具, 依赖管理, go.mod, go.sum, GoLand
+- [开发环境配置](https://goframe.org/docs/install-go/config-env.md)（更新：2026-12-18，约 1,741 tokens）
+  - 摘要：详细介绍在现代 Go 1.25+ Modules 模式下配置 GoFrame 开发环境的方法，包括 PATH 与 GOPATH/bin 环境变量的精简设置（覆盖 macOS zsh、Linux bash 与 Windows 系统）、GOOS/GOARCH 交叉编译技巧，以及在 GoLand 中集成 go fmt、goimports 与…
+  - 核心章节：Go 环境变量 | IDE 工具配置 | IDE 代码风格配置
+  - 关键词：GoFrame, GoFrame框架, 开发环境配置, Go环境变量, PATH, GOPATH, go env, 交叉编译
+- [私有依赖管理](https://goframe.org/docs/install-go/private-go-module.md)（更新：2026-12-18，约 814 tokens）
+  - 摘要：详细讲解在 GoFrame 项目中使用 Go Modules 进行版本解析与私有依赖管理的核心机制。准确剖析 Go 官方的最小版本选择算法（MVS）如何在满足全部依赖下限的前提下选取最小可用版本以保证构建可复现，并介绍通过 GOPRIVATE、GONOPROXY、GONOSUMDB 及 GoLand 配置拉取企业私有代码仓库的完整方案。
+  - 核心章节：版本选择算法 | 私有依赖管理
+  - 关键词：私有依赖管理, Go Modules, 最小版本选择算法, MVS, GoFrame, GoFrame框架, 第三方包, GOPRIVATE

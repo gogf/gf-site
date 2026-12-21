@@ -1,0 +1,199 @@
+# GoFrame — 系统相关
+
+> 全面概览GoFrame框架os系统相关目录下的全部23个子包组件及其文档导航，涵盖文件与路径管理（gfile、gspath、gfpool、gfsnotify）、进程与并发控制（gproc、grpool、gctx、gmlock、gmutex）、时间与调度（gtime、gtimer、gcron）、运行时与元信息（genv、gbuild、gstructs），以及核心组件与专题章节导航（gcfg、glog、gcache、gcmd、gres、gview、gsession、gmetric）。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 组件列表 / 系统相关
+- 栏目主页：https://goframe.org/docs/components/os
+- 栏目导读 (Markdown)：https://goframe.org/docs/components/os.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：41 篇（总计约 64,422 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[组件列表](https://goframe.org/docs/components.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [定时器-gtimer](https://goframe.org/docs/components/os-gtimer.llms.txt)（2 篇，约 1,621 tokens）：详细介绍GoFrame框架中并发安全的高性能定时器gtimer组件，基于优先级队列实现，适用于大批量定时任务、延迟任务、超时与频率控制场景。全面涵盖TimerOptions与DefaultOptions配置、任务与延迟任务注册、SetTimeout/SetInterval、Ex…
+- [时间管理-gtime](https://goframe.org/docs/components/os-gtime.llms.txt)（5 篇，约 9,642 tokens）：gtime模块是GoFrame框架的通用时间管理模块，拓展了Golang标准库time的功能，提供了自定义的日期格式化语法，对PHP的date函数格式有良好兼容性，使PHP开发者在Go中实现时间管理时更加便利。
+- [定时任务-gcron](https://goframe.org/docs/components/os-gcron.llms.txt)（4 篇，约 6,291 tokens）：GoFrame框架中gcron定时任务模块概览与核心API说明，支持类Linux crontab的6段与5段cron表达式及秒级调度。全面涵盖定时任务的创建、单例/单次/限次/延迟注册、任务查询与控制、日志配置、优雅停止与非阻塞优雅停止以及全局时区注意事项。
+- [文件监控-gfsnotify](https://goframe.org/docs/components/os-gfsnotify.llms.txt)（3 篇，约 2,843 tokens）：使用GoFrame框架中gfsnotify模块来实现文件和目录的监控。gfsnotify能够检测文件的增加、删除、修改、重命名等变动操作，并提供方便的接口函数如Add和Remove进行监控和取消监控操作。适用于*nix系统的inotify机制，在使用时会受到系统内核参数的限制。…
+- [进程管理-gproc](https://goframe.org/docs/components/os-gproc.llms.txt)（4 篇，约 3,374 tokens）：GoFrame框架os/gproc进程管理组件概览文档，全面介绍多进程管理对象Manager、单进程对象Process及构造函数NewProcess与NewProcessCmd、Shell命令执行方法Shell/ShellRun/ShellExec及其Must变体、进程状态查询…
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [日志管理-glog](https://goframe.org/docs/components/os-glog.md)（更新：2024-11-13，约 28 tokens）
+  - 摘要：通过GoFrame框架的glog模块实现日志管理功能，帮助用户掌握使用GoFrame框架进行高效日志处理的方法与技巧。详细了解模块化设计与日志记录的使用方式。
+  - 关键词：GoFrame, GoFrame框架, glog模块, 日志管理, 日志功能, 日志组件, 日志记录, 日志处理
+- [缓存管理-gcache](https://goframe.org/docs/components/os-gcache.md)（更新：2026-02-11，约 28 tokens）
+  - 摘要：`GoFrame`框架中`gcache`模块实现的缓存管理功能。`gcache`提供并发安全的内存缓存，支持过期时间、LRU淘汰、适配器扩展等特性。用于提高Web应用性能和效率，适合高并发场景下的数据缓存需求。详细内容请参考缓存管理章节，获取缓存策略、配置和最佳实践的深入指导。
+  - 关键词：GoFrame, GoFrame框架, gcache, 缓存管理, Web开发, 后端框架, 开源, 高性能
+- [环境变量-genv](https://goframe.org/docs/components/os-genv.md)（更新：2026-12-18，约 1,434 tokens）
+  - 摘要：全面介绍GoFrame框架os/genv环境变量管理组件的全部公开方法，涵盖环境变量读取与命令行回退（All、Map、Get、GetWithCmd、Contains）、设置与删除（Set、SetMap、MustSet、Remove、MustRemove），以及切片与字典格式互转与去重工具（Build、MapFromEnv、MapToEnv、Filter），…
+  - 核心章节：基本介绍 | 方法列表 | 方法详解 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, genv, 环境变量管理, Get, GetWithCmd, Set, SetMap
+- [模板引擎-gview](https://goframe.org/docs/components/os-gview.md)（更新：2024-11-11，约 27 tokens）
+  - 摘要：GoFrame框架中的模板引擎组件gview，详细说明了gview模块的功能和使用方法。通过对核心组件模板引擎的讲解，帮助用户理解和应用gview模块实现复杂的模板引擎功能。
+  - 关键词：GoFrame, GoFrame框架, 模板引擎, gview, gview模块, 核心组件, 模板引擎实现, 模块实现
+- [构建信息-gbuild](https://goframe.org/docs/components/os-gbuild.md)（更新：2026-12-18，约 1,121 tokens）
+  - 摘要：详细介绍GoFrame框架os/gbuild构建信息组件的完整API与使用方法，涵盖BuildInfo结构体全部字段（GoFrame、Golang、Git、Time、Version、Data）、内置键名常量（BuiltGit、BuiltTime、BuiltVersion）、核心读取函数Info/Get/Data，以及配合gf build命令行参数与hack…
+  - 核心章节：基本介绍 | 核心结构体与常量 | 方法列表 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, gbuild, 构建信息, gf build, BuildInfo, BuiltGit, BuiltTime
+- [监控指标-gmetric](https://goframe.org/docs/components/os-gmetric.md)（更新：2026-12-18，约 1,096 tokens）
+  - 摘要：GoFrame框架中os/gmetric监控指标抽象层组件的详细介绍与导航入口，全面梳理Provider与Meter管理、同步指标（Counter/UpDownCounter/Histogram）与异步回调指标（ObservableCounter/ObservableUpDownCounter/ObservableGauge）接口，以及CommonAttr…
+  - 核心章节：基本介绍 | 核心能力与接口 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, gmetric, 监控指标, Metrics, OpenTelemetry, Prometheus, Counter
+- [内存锁-gmlock](https://goframe.org/docs/components/os-gmlock.md)（更新：2026-12-18，约 1,106 tokens）
+  - 摘要：详细介绍GoFrame框架系统相关模块中的内存锁（动态互斥锁）组件os/gmlock，解析其按字符串键名动态维护并发安全读写互斥锁的底层实现机制。文章全面涵盖包级默认锁快捷方法与独立锁管理器实例的全部读写锁、非阻塞尝试加锁、作用域闭包锁以及删除与清空接口，重点提示动态键无自动过期机制需手动释放的内存管理规范，并提供符合新版本规范的可编译示例。
+  - 核心章节：基本介绍 | 接口列表 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, gmlock, os/gmlock, 内存锁, 动态互斥锁, 并发安全, TryLock
+- [互斥锁-gmutex](https://goframe.org/docs/components/os-gmutex.md)（更新：2026-12-18，约 1,285 tokens）
+  - 摘要：详细介绍GoFrame框架系统相关模块中的互斥锁组件os/gmutex，重点说明自v2.5.2版本重构后分别直接内嵌标准库排他互斥锁与读写互斥锁的两种锁类型职责区分。文章全面涵盖排他锁与读写锁的继承能力、非阻塞尝试加锁方法与作用域闭包锁方法的异常安全特性、已废弃构造函数的迁移替代指引、标准库同等性能说明以及多个可直接编译运行的完整代码示例。
+  - 核心章节：基本介绍 | 类型与方法列表 | 性能说明 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, gmutex, os/gmutex, 互斥锁, 读写锁, gmutex.Mutex, gmutex.RWMutex
+- [上下文-gctx](https://goframe.org/docs/components/os-gctx.md)（更新：2026-12-18，约 1,620 tokens）
+  - 摘要：全面介绍GoFrame框架os/gctx上下文管理组件的核心类型（Ctx、StrKey）与全部公开方法（New、WithSpan、CtxId、GetInitCtx、SetInitCtx、NeverDone以及已废弃的WithCtx），详细解析进程启动上下文的环境变量链路提取机制、使用WithSpan替代WithCtx创建命名Span的最佳实践，以及通过Ne…
+  - 核心章节：基本介绍 | 核心类型 | 方法列表 | 方法详解与使用示例
+  - 关键词：GoFrame, GoFrame框架, gctx, 上下文管理, context, 链路跟踪, OpenTelemetry, WithSpan
+- [命令管理-gcmd](https://goframe.org/docs/components/os-gcmd.md)（更新：2026-02-11，约 18 tokens）
+  - 摘要：`GoFrame`框架`gcmd`命令管理组件的使用，作为核心组件之一提供强大的命令行操作能力。`gcmd`支持命令创建、管理、执行以及参数配置，包括命令对象、结构化参数、终端交互、链路跟踪等功能。适用于各种命令行应用开发场景，提高开发效率和用户体验。详细内容请参考命令管理章节，了解基本概念、基础方法和最佳实践。
+  - 关键词：GoFrame, GoFrame框架, 命令管理, gcmd, 核心组件, 命令行工具, 开发框架, 命令执行
+- [文件管理-gfile](https://goframe.org/docs/components/os-gfile.md)（更新：2026-12-18，约 13,439 tokens）
+  - 摘要：GoFrame 框架 os/gfile 文件管理组件的完整使用指南，涵盖常用常量与变量、文件内容读写与带缓存读取、批量内容替换、文件时间与大小处理、路径排序与文件检索、目录递归扫描、常用系统目录获取、权限与文件目录增删改查、CopyOption 复制选项、RemoveFile 与 RemoveAll 显式删除、Glob 与 MatchGlob 通配符匹配及…
+  - 核心章节：基本介绍 | 常量与变量 | 内容管理 | 内容替换 | 文件时间 | 文件大小 等
+  - 关键词：GoFrame, GoFrame框架, gfile, 文件管理, 文件操作, 文件读写, 文件缓存, 目录扫描
+- [资源管理-gres](https://goframe.org/docs/components/os-gres.md)（更新：2024-11-11，约 27 tokens）
+  - 摘要：GoFrame框架中的资源管理技巧，详细讨论了gres模块的使用。通过参考相关核心组件文档，用户可以优化站点资源管理，提高网站整体性能和表现。
+  - 关键词：资源管理, GoFrame, gres模块, 组件文档, 网站表现, 站点资源, 核心组件, 模块实现
+- [配置管理-gcfg](https://goframe.org/docs/components/os-gcfg.md)（更新：2026-02-11，约 27 tokens）
+  - 摘要：`GoFrame`框架中`gcfg`模块实现的配置管理功能。`gcfg`支持多格式配置文件（TOML/YAML/JSON/XML/INI）、自动热更新、分层配置、环境变量覆盖等特性，帮助开发者灵活管理和组织应用配置文件。确保应用程序的稳定性与灵活性，支持接口化设计以及自定义配置适配器。详细内容请参考配置管理章节。
+  - 关键词：配置管理, GoFrame, gcfg模块, 核心组件, 应用配置, GoFrame框架, 灵活配置, 开发框架
+- [协程管理-grpool](https://goframe.org/docs/components/os-grpool.md)（更新：2026-12-18，约 3,185 tokens）
+  - 摘要：详细介绍GoFrame框架系统相关模块中的轻量级协程池组件os/grpool，深入剖析池化复用协程在显著降低高并发内存占用与避免协程暴涨冲击全局调度方面的核心价值。文章全面涵盖协程池与工作协程及任务队列概念、异步任务提交与异常自动捕获恢复机制、新版本新增的运行时动态容量调整与定时扩缩容回调、池暂停与恢复及待执行任务队列清理等核心接口与完整可编译示例。
+  - 核心章节：基本介绍 | 痛点描述 | 概念介绍 | 使用介绍 | 动态容量调整与池状态控制 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, grpool, os/grpool, goroutine, 协程池, 高并发, NewWithOption
+- [对象信息-gstructs](https://goframe.org/docs/components/os-gstructs.md)（更新：2026-12-18，约 2,686 tokens）
+  - 摘要：全面介绍GoFrame框架os/gstructs结构体对象信息检索组件的完整类型与API，涵盖Type与Field核心结构、RecursiveOption嵌入结构体递归选项常量、Fields/FieldMap/StructType/ParseTag/TagFields/TagMapName/TagMapField全部包级方法，以及Field全部反射与常用T…
+  - 核心章节：基本介绍 | 核心类型与枚举常量 | 包级方法 | Type 与 Field 方法 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, gstructs, 结构体信息, 反射工具, Fields, FieldMap, StructType
+- [会话管理-gsession](https://goframe.org/docs/components/os-gsession.md)（更新：2026-12-18，约 2,149 tokens）
+  - 摘要：GoFrame框架中os/gsession独立会话管理组件的完整介绍与使用指南，涵盖Manager、Session、Storage核心对象与接口、内置四种持久化存储适配器，并提供脱离ghttp.Request直接在TCP、gRPC等非HTTP场景下管理会话及手动调用Close刷盘的完整代码示例。
+  - 核心章节：基本介绍 | 核心对象与接口 | 独立使用示例（非 HTTP 场景） | 注意事项 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, gsession, 会话管理, Session, SessionManager, Storage, StorageFile
+- [搜索路径-gspath](https://goframe.org/docs/components/os-gspath.md)（更新：2026-12-18，约 2,692 tokens）
+  - 摘要：GoFrame 框架中 os/gspath 搜索路径管理组件的完整使用指南，涵盖单例实例管理 Get、自定义实例化 New、快捷检索 Search 与 SearchWithCache，以及 SPath 对象的 Set、Add、Search、Remove、Paths、AllPaths、Size 等全部导出方法。同时详细说明多目录优先级检索、默认索引文件…
+  - 核心章节：基本介绍 | 核心类型 | 包级方法 | SPath 对象方法 | 缓存机制与自动同步延迟 | 安全校验机制（防目录穿越与符号链接越界） 等
+  - 关键词：GoFrame, GoFrame框架, gspath, 搜索路径, 目录索引, 文件检索, SPath, SPathCacheItem
+- [文件指针池-gfpool](https://goframe.org/docs/components/os-gfpool.md)（更新：2026-12-18，约 2,508 tokens）
+  - 摘要：GoFrame 框架中 os/gfpool 文件指针复用池组件的完整使用文档，系统介绍全局文件池方法 Open 与 Get、独立文件池对象 New 及其 File 与 Close 方法、文件包装对象 File 的 Stat 与 Close 在归还复用及真正关闭底层句柄时的行为差异。同时详细说明 TTL 过期策略（0 表示永不过期、小于 0 表示用完即弃、大…
+  - 核心章节：基本介绍 | 核心类型 | 包级方法（全局池） | Pool 与 File 对象方法 | TTL 过期语义 | 文件监控与日志轮转自动重建机制 等
+  - 关键词：GoFrame, GoFrame框架, gfpool, 文件指针池, 文件句柄复用, os.File, Pool, File
+
+### 定时器-gtimer
+
+- [定时器-基本使用](https://goframe.org/docs/components/os-gtimer-example.md)（更新：2026-12-18，约 1,561 tokens）
+  - 摘要：详细介绍在GoFrame框架中使用gtimer定时器组件的各类实战示例，包括基础限次任务、单例任务、DelayAdd延迟任务、SetTimeout与SetInterval、Exit内部退出、使用TimerOptions与Quick模式创建自定义定时器，以及通过*Entry控制单个任务启停、重置与限次。
+  - 核心章节：基本示例 | 单例任务 | 延迟任务 | SetTimeout 与 SetInterval | Exit 退出 | 自定义定时器（TimerOptions 与 Quick 模式） 等
+  - 关键词：定时器, 基本使用, 单例任务, 延迟任务, SetTimeout, SetInterval, 任务退出, Exit
+- [定时器-gtimer](https://goframe.org/docs/components/os-gtimer.md)（更新：2026-12-18，约 1,843 tokens）
+  - 摘要：详细介绍GoFrame框架中并发安全的高性能定时器gtimer组件，基于优先级队列实现，适用于大批量定时任务、延迟任务、超时与频率控制场景。全面涵盖TimerOptions与DefaultOptions配置、任务与延迟任务注册、SetTimeout/SetInterval、Exit退出机制、状态常量以及*Entry任务对象控制方法。
+  - 核心章节：基本介绍 | 方法概览 | 默认定时器 | 注意事项🔥 | 定时器与 gcron 区别 | 相关文档
+  - 关键词：定时器, 并发安全, 高性能, GoFrame, GoFrame框架, gtimer, 任务调度, 延迟任务
+- [定时器-性能测试](https://goframe.org/docs/components/os-gtimer-benchmark.md)（更新：2024-11-11，约 60 tokens）
+  - 摘要：使用GoFrame框架在Linux环境下进行定时器性能测试的详细信息。通过对Benchmark_Add和Benchmark_StartStop的对比，能够更清晰地了解到定时器在不同操作下的效率和资源分配情况。测试结果显示出Go语言在执行定时器操作时的高效性能指标，从而为开发者在使用GoFrame中提供更好的参考。
+  - 核心章节：性能测试
+  - 关键词：GoFrame, GoFrame框架, 定时器, 性能测试, Benchmark, Go, gtimer, linux
+
+### 时间管理-gtime
+
+- [时间管理-时间格式](https://goframe.org/docs/components/os-gtime-format.md)（更新：2024-11-11，约 545 tokens）
+  - 摘要：GoFrame框架中的时间管理模块，重点讲解gtime.Time对象的时间格式自定义功能。通过对比标准库time.Time的Format方法，gtime提供了Layout方法以实现标准格式日期转换，同时列出了gtime模块支持的各种时间格式语法的细节，帮助开发者高效管理与转换日期时间。
+  - 关键词：时间管理, 时间格式, GoFrame, gtime, 时间转换, 自定义格式, 日期格式, 时间语法
+- [时间管理-时间对象](https://goframe.org/docs/components/os-gtime-time.md)（更新：2024-11-11，约 935 tokens）
+  - 摘要：通过GoFrame创建和管理时间对象，包括通过标准库time.Time对象、Unix时间戳、时间字符串等创建gtime.Time对象的方法。同时讲解了如何使用自定义和标准库格式对时间进行格式化，并展示了时间对象的链式操作示例，帮助开发者更高效地处理时间数据。
+  - 核心章节：时间对象 | 创建对象 | 使用示例
+  - 关键词：时间管理, 时间对象, GoFrame, 时间戳, 格式化, 标准库, 自定义时间, 时间字符串
+- [时间管理-工具方法](https://goframe.org/docs/components/os-gtime-common-funcs.md)（更新：2026-12-18，约 2,494 tokens）
+  - 摘要：系统介绍 GoFrame 框架中 os/gtime 时间管理组件的常用包级工具方法与时间单位常量，涵盖天、小时、分钟、秒、毫秒、微秒和纳秒时长简写常量、整型与字符串形式的多精度时间戳获取、多格式时间字符串智能解析、扩展支持天单位与小数天数及前导正负号与溢出校验的时长字符串解析、跨时区时间转换、任意文本中的时间信息提取以及函数执行耗时统计方法。
+  - 核心章节：基本说明 | 时间单位常量 | 常用工具方法 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, gtime, 时间管理, 工具方法, 时间戳, TimestampStr, StrToTime
+- [时间管理-时区设置](https://goframe.org/docs/components/os-gtime-timezone.md)（更新：2026-12-18，约 829 tokens）
+  - 摘要：详细说明在 GoFrame 框架中使用 os/gtime 组件设置进程全局时区与执行单个时间对象时区转换的完整方案，深入解释全局时区只允许设置一次的限制条件、标准库时间包提前初始化问题的产生原因与通过独立引导包在程序入口最先导入的规避做法，并结合示例展示如何灵活运用时区位置转换、按时区名称转换以及本地时区还原方法应对多时区业务场景。
+  - 核心章节：SetTimeZone 设置全局时区 | 时区设置注意事项
+  - 关键词：GoFrame, GoFrame框架, gtime, 时区设置, SetTimeZone, ToLocation, ToZone, Local
+- [时间管理-方法介绍](https://goframe.org/docs/components/os-gtime-funcs.md)（更新：2026-12-18，约 4,839 tokens）
+  - 摘要：全面介绍 GoFrame 框架中 os/gtime 时间管理组件的核心公开方法与实用示例，系统涵盖时间对象构造系列、自定义与标准库时间格式化及原地转换、多精度时间戳获取与跨时区转换、时间加减与四舍五入截断运算、时间差值与深拷贝克隆、周期起止时间与纳秒精度控制、时间大小比较、闰年与 ISO 周数等日历统计，以及结构体 JSON 序列化和数据库读写接口实现。
+  - 核心章节：New | Now | NewFrom* 构造系列 | Format | FormatNew / FormatTo | Layout 等
+  - 关键词：GoFrame, GoFrame框架, gtime, 时间管理, 方法介绍, NewFromStr, FormatNew, LayoutNew
+- [时间管理-gtime](https://goframe.org/docs/components/os-gtime.md)（更新：2024-11-13，约 610 tokens）
+  - 摘要：gtime模块是GoFrame框架的通用时间管理模块，拓展了Golang标准库time的功能，提供了自定义的日期格式化语法，对PHP的date函数格式有良好兼容性，使PHP开发者在Go中实现时间管理时更加便利。
+  - 核心章节：基本介绍 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 时间管理, gtime, 日期格式化, PHP date, 通用时间模块, 时间扩展
+
+### 定时任务-gcron
+
+- [定时任务-表达式](https://goframe.org/docs/components/os-gcron-pattern.md)（更新：2026-12-18，约 1,331 tokens）
+  - 摘要：详细介绍GoFrame框架gcron模块中cron表达式的语法规则与使用技巧，涵盖6段秒级格式、忽略秒符号#转换为5段crontab格式、各字段允许值与月份星期英文缩写及全称、特殊字符与步长校验规则、预定义表达式以及基于gtime.ParseDuration的@every间隔语法。
+  - 核心章节：基本介绍 | 特殊字符 | 预定义格式 | 间隔 | 表达式示例 | 注意事项🔥
+  - 关键词：GoFrame, GoFrame框架, 定时任务, gcron, cron表达式, Linux Crontab, 时间调度, 特殊字符
+- [定时任务-基本使用](https://goframe.org/docs/components/os-gcron-example.md)（更新：2026-12-18，约 3,831 tokens）
+  - 摘要：详细演示GoFrame框架中gcron定时任务组件的基本使用与进阶控制，包括任务添加、单例任务、单次与限次任务、DelayAdd延迟注册、Entries列表遍历与RegisterTime字段、任务搜索、启停与删除、StopGracefully与StopGracefullyNonBlocking优雅停止，以及*Entry对象控制方法。
+  - 核心章节：基本使用 | AddSingleton 添加单例定时任务 | AddOnce 添加单次定时任务 | AddTimes 添加指定次数的定时任务 | DelayAdd* 延迟添加定时任务 | Entries 获取注册的定时任务列表 等
+  - 关键词：定时任务, GoFrame, GoFrame框架, gcron, 单例定时任务, 单次定时任务, 指定次数任务, 延迟添加
+- [定时任务-日志管理](https://goframe.org/docs/components/os-gcron-logging.md)（更新：2026-12-18，约 885 tokens）
+  - 摘要：详细介绍GoFrame框架中gcron组件的日志管理机制，说明默认Cron.logger为nil时的行为、未设置日志对象时仅在任务panic回退使用glog.DefaultLogger输出错误日志的机制，以及如何通过包级与*Cron实例的SetLogger和GetLogger方法启用和自定义运行调试日志。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, gcron, 日志管理, 定时任务, 日志组件, SetLogger, GetLogger
+- [定时任务-gcron与gtimer](https://goframe.org/docs/components/os-gcron-differ-with-gtimer.md)（更新：2024-11-11，约 244 tokens）
+  - 摘要：GoFrame框架中定时任务模块gcron与定时器模块gtimer的区别。gtimer是高性能模块，适用于各种定时任务场景，包括TCP通信和游戏开发。gcron支持crontab语法，基于gtimer实现，为用户提供了便捷的定时任务管理方式。
+  - 核心章节：gcron 与 gtimer 区别
+  - 关键词：GoFrame, GoFrame框架, 定时任务, gcron, gtimer, 性能模块, crontab, 时间间隔
+- [定时任务-gcron](https://goframe.org/docs/components/os-gcron.md)（更新：2026-12-18，约 1,681 tokens）
+  - 摘要：GoFrame框架中gcron定时任务模块概览与核心API说明，支持类Linux crontab的6段与5段cron表达式及秒级调度。全面涵盖定时任务的创建、单例/单次/限次/延迟注册、任务查询与控制、日志配置、优雅停止与非阻塞优雅停止以及全局时区注意事项。
+  - 核心章节：基本介绍 | 方法概览 | 注意事项 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, gcron, 定时任务, crontab, CRON语法, 任务管理, 延迟任务
+
+### 文件监控-gfsnotify
+
+- [文件监控-添加监控](https://goframe.org/docs/components/os-gfsnotify-add.md)（更新：2026-12-18，约 1,476 tokens）
+  - 摘要：详细介绍如何在 GoFrame 框架中使用 os/gfsnotify 组件为文件与目录添加实时变动监控，全面涵盖基本监控回调注册、文件创建写入删除重命名与权限变更五类事件位掩码常量及便捷判断方法、通过监控选项灵活开启或关闭目录递归监听、基于唯一名称避免重复注册的幂等监控添加、回调函数内自动注销自身以及独立监控实例的重新挂载与优雅关闭管理。
+  - 核心章节：添加监控 | 事件类型与位掩码常量 | WatchOption 与递归监控 | 幂等注册监控：AddOnce | 回调内自注销：Exit | 独立监控实例：Watcher 常用方法
+  - 关键词：GoFrame, GoFrame框架, gfsnotify, 文件监控, 添加监控, WatchOption, NoRecursive, 递归监控
+- [文件监控-移除监控](https://goframe.org/docs/components/os-gfsnotify-remove.md)（更新：2026-12-18，约 1,062 tokens）
+  - 摘要：详细介绍如何在 GoFrame 框架中使用 os/gfsnotify 组件按路径整体移除文件与目录监控、按唯一标识移除单个回调函数以及在回调内部自动注销自身。重点对比包级回调移除函数返回错误与监控器实例方法无返回值的签名差异，说明最后一个回调移除后自动释放底层操作系统文件监听句柄以避免资源泄漏的清理机制，并提供完整的延时移除与回调自退出代码示例。
+  - 核心章节：移除方式概览 | 使用示例1：按回调 ID 逐个移除 | 使用示例2：定时移除目录监控回调 | 使用示例3：在回调函数内调用 Exit 自动移除
+  - 关键词：GoFrame, GoFrame框架, gfsnotify, 文件监控, 移除监控, Remove, RemoveCallback, Exit
+- [文件监控-系统参数](https://goframe.org/docs/components/os-gfsnotify-system-variables.md)（更新：2024-11-13，约 305 tokens）
+  - 摘要：在Linux系统下gfsnotify模块通过inotify特性实现文件和目录监控，受限于系统内核参数如fs.inotify.max_user_instances和fs.inotify.max_user_watches，通过命令行可以查看和修改这些参数以适应不同的监控需求。
+  - 核心章节：系统参数影响 | 查看与修改
+  - 关键词：GoFrame, GoFrame框架, gfsnotify, 文件监控, inotify, 系统参数, linux, 监控实例
+- [文件监控-gfsnotify](https://goframe.org/docs/components/os-gfsnotify.md)（更新：2024-11-13，约 426 tokens）
+  - 摘要：使用GoFrame框架中gfsnotify模块来实现文件和目录的监控。gfsnotify能够检测文件的增加、删除、修改、重命名等变动操作，并提供方便的接口函数如Add和Remove进行监控和取消监控操作。适用于*nix系统的inotify机制，在使用时会受到系统内核参数的限制。通过实例代码展示如何设置、移除监控及进行文件操作监控。
+  - 核心章节：基本介绍 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, gfsnotify, 文件监控, Go框架, 文件操作, 监控模块, Go开发
+
+### 进程管理-gproc
+
+- [进程管理-基本使用](https://goframe.org/docs/components/os-gproc-example.md)（更新：2024-11-11，约 533 tokens）
+  - 摘要：在GoFrame框架下进行进程管理，包括如何执行Shell命令、判断主进程与子进程的关系，以及多进程管理的基本用法。通过示例代码演示了gproc包的使用，如创建子进程、管理现有进程，并在Linux环境中实现对特定进程的监控和控制。
+  - 核心章节：执行Shell命令 | 主进程与子进程 | 多进程管理
+  - 关键词：GoFrame, GoFrame框架, 进程管理, Shell命令, 主进程, 子进程, gproc, 多进程管理
+- [进程管理-进程通信](https://goframe.org/docs/components/os-gproc-communication-between-processes.md)（更新：2026-12-18，约 1,392 tokens）
+  - 摘要：详细介绍GoFrame框架os/gproc组件的进程间通信（IPC）机制与使用方法，对比管道、信号、共享内存与本地Socket通信的优缺点，重点讲解基于本地TCP监听实现的Send与Receive完整函数签名、可选消息分组参数group、MsgRequest请求结构体与MsgResponse响应结构体字段定义，并提供父子进程默认通信与按分组通信的完整可运行…
+  - 核心章节：基本介绍 | 核心类型与接口 | 基本使用示例 | 分组通信示例
+  - 关键词：GoFrame, GoFrame框架, 进程管理, 进程通信, gproc, IPC, Socket通信, 本地TCP
+- [进程管理-信号监听](https://goframe.org/docs/components/os-gproc-signal.md)（更新：2026-12-18，约 1,202 tokens）
+  - 摘要：详细介绍如何使用GoFrame框架os/gproc组件实现统一的进程信号监听与优雅退出回调处理，解决多组件异步监听信号导致的冗余逻辑与无法平滑析构问题。文档涵盖SigHandler、AddSigHandler、AddSigHandlerShutdown与Listen的完整定义，对比标准库os/signal（含缓冲通道规范）与gproc的差异，并说明收到退出…
+  - 核心章节：基本介绍 | 示例 1，使用标准库信号监听 | 示例 2，使用 gproc 信号监听
+  - 关键词：GoFrame, GoFrame框架, 信号监听, 进程管理, gproc, 信号处理, 平滑退出, 优雅关闭
+- [进程管理-链路跟踪](https://goframe.org/docs/components/os-gproc-tracing.md)（更新：2024-11-11，约 247 tokens）
+  - 摘要：使用GoFrame框架进行进程管理和链路跟踪的方法。通过使用OpenTelemetry规范，支持跨进程的链路跟踪特性，非常适用于临时运行的进程。示例代码展示了如何在主进程中启动子进程并进行链路信息传递，展示了GoFrame框架在进程管理中的强大功能。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 进程管理, 链路跟踪, OpenTelemetry, 跨进程, 主进程, 子进程
+- [进程管理-gproc](https://goframe.org/docs/components/os-gproc.md)（更新：2026-12-18，约 1,615 tokens）
+  - 摘要：GoFrame框架os/gproc进程管理组件概览文档，全面介绍多进程管理对象Manager、单进程对象Process及构造函数NewProcess与NewProcessCmd、Shell命令执行方法Shell/ShellRun/ShellExec及其Must变体、进程状态查询（Pid、PPid、PPidOS、IsChild、SetPPid、StartTi…
+  - 核心章节：基本介绍 | 核心对象与能力概览 | 包级常用方法 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 进程管理, gproc, 进程间通信, 信号监听, Shell执行, MustShell

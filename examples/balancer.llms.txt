@@ -1,0 +1,30 @@
+# GoFrame — 负载均衡
+
+> GoFrame框架中的负载均衡功能全面示例集合，展示如何实现分布式系统中的服务负载均衡。包含HTTP服务负载均衡、北极星Polaris服务网格集成等多种方案。演示了服务实例管理、负载均衡算法(轮询、加权轮询、最少连接、随机、哈希)、健康检查机制、服务故障转移、动态权重调整、粘性会话保持、服务熟断隔离等高级功能。适合微服务架构中的服务调用、高可用服务设计、流量分发与管理、服务扩容与缩容、以及需要自动化负载均衡的企业级分布式系统。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：功能示例 / 负载均衡
+- 栏目主页：https://goframe.org/examples/balancer
+- 栏目导读 (Markdown)：https://goframe.org/examples/balancer.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：2 篇（总计约 460 tokens，最近更新：2026-02-11）
+- 上级栏目索引：[功能示例](https://goframe.org/examples.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+### http
+
+- [HTTP负载均衡](https://goframe.org/examples/balancer/http.md)（更新：2026-02-11，约 168 tokens）
+  - 摘要：演示如何使用GoFrame框架结合etcd实现HTTP服务的负载均衡功能。本示例展示了基于客户端的负载均衡实现，采用轮询策略进行请求分发，支持自动服务发现和动态路由。主要功能包括：使用etcd进行服务注册与发现、客户端轮询负载均衡策略、多服务实例请求分发、与GoFrame的HTTP服务器和客户端组件无缝集成，适用于构建高可用、可扩展的微服务架构系统。通过本…
+  - 核心章节：介绍 | 目录结构 | 环境要求 | 使用说明
+  - 关键词：负载均衡, http, 服务发现, goframe
+
+### polaris
+
+- [使用Polaris实现负载均衡](https://goframe.org/examples/balancer/polaris.md)（更新：2026-02-11，约 292 tokens）
+  - 摘要：演示如何使用GoFrame框架集成Polaris服务网格平台实现HTTP服务的负载均衡功能。本示例展示了基于Polaris的服务注册与发现机制、客户端轮询负载均衡策略、本地缓存配置优化性能、以及集中式日志管理。主要功能包括:使用Polaris作为服务注册中心、可配置的TTL(存活时间)心跳机制、自动服务发现、动态请求路由、与GoFrame的HTTP服务器和…
+  - 核心章节：介绍 | 目录结构 | 环境要求 | 配置说明 | 使用说明
+  - 关键词：负载均衡, polaris, 服务发现, goframe

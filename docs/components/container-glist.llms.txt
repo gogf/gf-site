@@ -1,0 +1,28 @@
+# GoFrame — 链表类型-glist
+
+> 介绍GoFrame框架container/glist并发安全双向链表组件，包含传统List/Element与v2.10+新增的原生泛型链表TList[T]及节点类型TElement[T]，明确说明泛型构造函数glist.NewT与glist.NewTFrom的命名规范并提供快速上手与方法文档导航。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 组件列表 / 数据结构 / 链表类型-glist
+- 栏目主页：https://goframe.org/docs/components/container-glist
+- 栏目导读 (Markdown)：https://goframe.org/docs/components/container-glist.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：3 篇（总计约 4,693 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[数据结构](https://goframe.org/docs/components/container.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [链表类型-基本使用](https://goframe.org/docs/components/container-glist-example.md)（更新：2026-12-18，约 2,009 tokens）
+  - 摘要：提供GoFrame框架container/glist链表容器的完整可运行示例，涵盖v2.10+泛型链表TList[T]（NewT/NewTFrom）以及传统List的基本操作、读写锁遍历、Push与Pop入栈出栈、Move与Insert位置调整、Join串连、Remove移除及JSON序列化反序列化。
+  - 核心章节：泛型链表（推荐使用） | 传统链表类型 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 链表, 双向链表, glist, TList, TElement, NewT
+- [链表类型-性能测试](https://goframe.org/docs/components/container-glist-benchmark.md)（更新：2025-02-27，约 136 tokens）
+  - 摘要：在GoFrame框架下，链表(container/glist)的性能测试结果。通过一系列基准测试，包括PushBack、PushFront、Len、PopFront和PopBack，评估了链表操作的效率和性能，以帮助开发者优化代码性能。
+  - 关键词：GoFrame, GoFrame框架, 链表性能测试, Go语言, 性能基准, PushBack, PushFront, Len
+- [链表类型-方法介绍](https://goframe.org/docs/components/container-glist-funcs.md)（更新：2026-12-18，约 2,548 tokens）
+  - 摘要：全面梳理GoFrame框架container/glist组件中传统List/Element与v2.10+泛型TList[T]/TElement[T]的完整方法参考，重点说明泛型构造函数NewT与NewTFrom的命名规范，按功能分组详解40+导出方法的签名、行为差异（含标准库list.List互操作方法）及完整可运行代码示例。
+  - 核心章节：类型定义与构造函数 | 写入与入队方法（Push*） | 弹出与出队方法（Pop*） | 读取与长度查询方法 | 相对位置插入与移动方法 | 删除与清空方法 等
+  - 关键词：GoFrame, GoFrame框架, glist, 链表类型, 双向链表, 方法介绍, TList, TElement

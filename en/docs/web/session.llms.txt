@@ -1,0 +1,41 @@
+# GoFrame — Session
+
+> A comprehensive overview of Session management via the gsession component in GoFrame. Covers core abstractions (Manager, Session, Storage), a comparison of the four built-in storage backends, common ghttp.Server Session configuration options, lazy…
+
+## Section Metadata
+
+- Section Path: Documentation / WEB Service Development / Session
+- Section Page: https://goframe.org/en/docs/web/session
+- Section Overview (Markdown): https://goframe.org/en/docs/web/session.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 6 docs (~7,775 tokens, last updated: 2026-12-18)
+- Parent Section Index: [WEB Service Development](https://goframe.org/en/docs/web.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Session - File](https://goframe.org/en/docs/web/session-file.md) (updated: 2026-12-18, ~1,316 tokens)
+  - Summary: A complete guide to persistent file-backed Session storage using StorageFile in GoFrame. Explains per-request lazy loading, 8-byte millisecond timestamp TTL verification,…
+  - Sections: File Storage (StorageFile) | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, Session, File Storage, ghttp.Server, StorageFile, NewStorageFile, DefaultStorageFilePath
+- [Session - Memory](https://goframe.org/en/docs/web/session-memory.md) (updated: 2026-12-18, ~482 tokens)
+  - Summary: A guide to in-memory Session storage using StorageMemory in GoFrame. Explains how StorageMemory is backed by the gcache in-memory cache component for automatic TTL expiration and…
+  - Sections: Memory Storage (StorageMemory) | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, Session Storage, Memory Storage, Session Data, StorageMemory, NewStorageMemory, gsession
+- [Session - Redis-KeyValue](https://goframe.org/en/docs/web/session-redis-key-value.md) (updated: 2026-12-18, ~1,203 tokens)
+  - Summary: A complete guide to distributed Session storage using StorageRedis (Key-Value mode) in GoFrame. Explains per-request loading, dirty-only SETEX persistence, asynchronous batched…
+  - Sections: StorageRedis (Key-Value Storage) | Configuration | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, Redis, Session, KeyValue, Multi-Node Deployment, StorageRedis, DefaultStorageRedisLoopInterval
+- [Session - Redis-HashTable](https://goframe.org/en/docs/web/session-redis-hash-table.md) (updated: 2026-12-18, ~1,189 tokens)
+  - Summary: A complete guide to distributed Session management using StorageRedisHashTable backed by Redis HashTable in GoFrame. Explains how it differs from StorageRedis, per-field direct…
+  - Sections: StorageRedisHashTable | Configuration | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, StorageRedisHashTable, StorageRedis, Session, Redis Storage, HashTable, Session Management
+- [Session - Storage Interface](https://goframe.org/en/docs/web/session-storage.md) (updated: 2026-12-18, ~1,873 tokens)
+  - Summary: A complete guide to developing custom Session storage implementations using the gsession.Storage interface in GoFrame. Provides the exact v2.10.6 Storage interface signatures (inc…
+  - Sections: Storage Interface Definition | StorageBase and the ErrorDisabled Mechanism | Custom Storage Example | Notes
+  - Keywords: GoFrame, GoFrame Framework, gsession, Session-Storage, Storage Interface, StorageBase, ErrorDisabled, Custom Storage
+- [Session - RegenerateId](https://goframe.org/en/docs/web/session-regenerate-id.md) (updated: 2026-12-18, ~1,712 tokens)
+  - Summary: A complete guide to regenerating Session IDs with RegenerateId and MustRegenerateId in GoFrame to prevent session fixation attacks. Clearly distinguishes default Cookie mode (auto…
+  - Sections: Introduction to Session Fixation Attacks | Preventing Session Fixation Attacks | RegenerateId and MustRegenerateId
+  - Keywords: GoFrame, GoFrame Framework, Session Management, gsession, RegenerateId, MustRegenerateId, Session Fixation, Session Security

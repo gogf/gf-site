@@ -1,0 +1,83 @@
+# GoFrame — Historical Version v1.x
+
+> Learn about the historical changes of the GoFrame framework V1.x versions, covering feature improvements and bug fixes across multiple versions. Detailed records of each version's release content help developers quickly understand the changes and potential…
+
+## Section Metadata
+
+- Section Path: Release Notes / Historical Version v1.x
+- Section Page: https://goframe.org/en/release/v1.x
+- Docs Version: 2.10.x(Latest)
+- Documents: 17 docs (~31,607 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Release Notes](https://goframe.org/en/release.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [v1.16 2021-06-01](https://goframe.org/en/release/v1.16.0.md) (updated: 2024-11-25, ~2,766 tokens)
+  - Summary: GoFrame v1.16 version is newly released, introducing full tracing features, with multiple improvements such as database ORM model association, nested transactions, subqueries, and…
+  - Sections: Important Features | Functionality Improvements | Development Toolchain
+  - Keywords: GoFrame, GoFrame framework, Golang, Full tracing, Database ORM, HTTP client, Data validation, Timer component
+- [v1.15 2020-12-31](https://goframe.org/en/release/v1.15.0.md) (updated: 2024-12-17, ~2,798 tokens)
+  - Summary: GoFrame v1.15 version offers a series of new features and improvements, providing efficient and modular framework support for enterprise-level Golang development. This update…
+  - Sections: GoFrame | Features | Change Logs | Bug Fix
+  - Keywords: GoFrame, Golang, enterprise development framework, web development, high-performance framework, modular design, active community, open source project
+- [v1.14 2020-10-27](https://goframe.org/en/release/v1.14.0.md) (updated: 2024-11-24, ~2,988 tokens)
+  - Summary: GoFrame is a modular, high-performance Go development framework that provides rich foundational development modules and Web service core components, including cache, logging, data…
+  - Sections: GoFrame | Change Log
+  - Keywords: GoFrame, Go framework, high performance, Web service, modularity, cache, ORM, development tools
+- [v1.13 2020-06-10](https://goframe.org/en/release/v1.13.0.md) (updated: 2024-11-24, ~3,206 tokens)
+  - Summary: GoFrame is a modular, high-performance Go development framework that provides comprehensive basic and web service development components, such as cache management, logging,…
+  - Sections: GoFrame | Change Log
+  - Keywords: GoFrame, Go development framework, modular design, Web service components, cache management, database ORM, TCP/UDP components, middleware support
+- [v1.12 2020-03-31](https://goframe.org/en/release/v1.12.0.md) (updated: 2024-11-24, ~4,494 tokens)
+  - Summary: GoFrame is a modular, high-performance, production-grade Golang basic development framework, offering essential modules such as caching, logging, queues, and containers, and…
+  - Sections: GoFrame | Change Log | Bug Fix
+  - Keywords: GoFrame, High Performance, Modular, Basic Development Framework, Unit Testing, Cache, Logging, Data Validation
+- [v1.11 2020-01-14](https://goframe.org/en/release/v1.11.0.md) (updated: 2024-11-24, ~2,045 tokens)
+  - Summary: GoFrame is a modular, high-performance, production-grade Go development framework that offers a rich set of core components such as caching, logging, file handling, timing, and…
+  - Sections: New Features | Feature Improvements | Bug Fix
+  - Keywords: GoFrame, GoFrame framework, modular, high performance, production-grade, microservices, IoT, blockchain
+- [v1.10 2019-12-05](https://goframe.org/en/release/v1.10.0.md) (updated: 2024-11-24, ~2,249 tokens)
+  - Summary: The GoFrame framework releases version v1.10, bringing several new features and improvements for developers. This update includes optimizations in middleware and routing…
+  - Sections: New Features | Feature Improvements | Bug Fix
+  - Keywords: GoFrame, WebServer, Session Storage, Log Component, JSON Data Format, guuid Module, Database Improvement, ghttp Improvement
+- [v1.9 2019-09-24](https://goframe.org/en/release/v1.9.0.md) (updated: 2024-11-24, ~1,382 tokens)
+  - Summary: GoFrame framework released v1.9 version, including important new features and improvements. Added gf command line tool, gres resource manager, and gsession module, and enabled a…
+  - Sections: New Features | Major Adjustments | Functional Improvements | Bug Fix
+  - Keywords: GoFrame, GoFrame Framework, gf Command Line, gres Resource Manager, gsession Module, gi18n Localization, gini Module, gcmd Parsing
+- [v1.8 2019-07-15](https://goframe.org/en/release/v1.8.0.md) (updated: 2026-12-18, ~1,538 tokens)
+  - Summary: A new version of the GoFrame framework has been released with numerous improvements and new features, including a new error handling module, expanded character encoding conversion…
+  - Sections: New Features and Improvements | Bug Fixes | Notes
+  - Keywords: GoFrame, gerror, gcharset, gmutex, glog, gdb, gconv, ghttp
+- [v1.7 2019-06-10](https://goframe.org/en/release/v1.7.0.md) (updated: 2024-11-24, ~1,415 tokens)
+  - Summary: The GoFrame framework v1.7 version was released on June 10, 2019. It includes multiple module reconstructions and improvements, such as enhancing the performance of the glog…
+  - Sections: New Features/Improvements | Bug Fixes
+  - Keywords: GoFrame, GoFrame framework, glog, gmap, gtime, gdb, gtcp, gconv
+- [v1.6 2019-04-09](https://goframe.org/en/release/v1.6.0.md) (updated: 2024-11-24, ~1,091 tokens)
+  - Summary: Version 1.6 brings several features and improvements, including the operation log record for the gcron scheduled task module, global group configuration for the gredis module,…
+  - Sections: New Features/Improvements | Bug Fix
+  - Keywords: GoFrame, GoFrame framework, gcron, gredis, gcfg, gview, ghttp, gdb
+- [v1.5 2019-02-28](https://goframe.org/en/release/v1.5.0.md) (updated: 2024-11-24, ~1,056 tokens)
+  - Summary: GoFrame framework v1.5 version released, main repository migrated to GitHub with multiple module improvements including garray, gset, gmap, gstr container modules, and parameter…
+  - Sections: New Features | New Features/Improvements | Bug Fixes
+  - Keywords: GoFrame, GoFrame Framework, v1.5 Update, Module Improvements, Container Modules, New Features, Bug Fixes, ghttp
+- [v1.4 2019-01-24](https://goframe.org/en/release/v1.4.0.md) (updated: 2024-11-24, ~727 tokens)
+  - Summary: This GoFrame framework v1.4 release brings several new features and improvements. A new high-performance task timer module gtimer has been added, along with a refactor and…
+  - Sections: New Features | New Functions | Function Improvements | Bug Fix
+  - Keywords: GoFrame, GoFrame framework, v1.4 update, gtimer timer, gcron refactor, gconv type conversion, gform automatic recognition, Travis CI support
+- [v1.3 2018-12-26](https://goframe.org/en/release/v1.3.0.md) (updated: 2024-11-24, ~707 tokens)
+  - Summary: The GoFrame framework v1.3 release covers multiple new features, including the refactoring of gform, WebServer group routing, and rewrite routing feature, and improves the…
+  - Sections: New Features | New Functions | Function Improvements | Bug Fixes
+  - Keywords: GoFrame, GoFrame Framework, v1.3, gform, WebServer, gcache, gredis, Travis CI
+- [v1.2 2018-11-26](https://goframe.org/en/release/v1.2.0.md) (updated: 2024-11-24, ~1,099 tokens)
+  - Summary: New features, new functionalities, and improvements in GoFrame framework version v1.2. This version adds support for SQLServer and Oracle databases, enhances the sequential…
+  - Sections: New Features | New Functionalities | Functional Improvements | Bug Fixes
+  - Keywords: GoFrame framework, SQLServer support, Oracle support, gvalid validation, ghttp improvement, template engine functions, gconv improvement, gform configuration
+- [v1.1 2018-11-26](https://goframe.org/en/release/v1.1.0.md) (updated: 2026-12-18, ~33 tokens)
+  - Summary: This document introduces GoFrame v1.1, whose features were merged and released together with v1.2. Through this changelog, users can learn about version improvements and feature…
+  - Keywords: GoFrame, GoFrame framework, v1.1, version update, feature merge, v1.2, changelog, software release
+- [v1.0 2018-10-24](https://goframe.org/en/release/v1.0.0.md) (updated: 2024-11-24, ~2,013 tokens)
+  - Summary: GoFrame v1.0 released, including new features such as gf-orm support for SQLite, addition of gkafka module, gcron task scheduling module, and improvements on singleton operations…
+  - Sections: New Features | New Features | Feature Improvements | Bug Fixes | Other Changes
+  - Keywords: GoFrame, GoFrame framework, gf-orm, gkafka, gcron, gredis, gmlock, gaes

@@ -1,0 +1,53 @@
+# GoFrame — Other Documents
+
+> Various additional resources related to the GoFrame framework, providing developers with comprehensive usage guides and technical references to help them deeply understand and efficiently use the GoFrame framework for development.
+
+## Section Metadata
+
+- Section Path: Documentation / Other Documents
+- Section Page: https://goframe.org/en/docs/other
+- Docs Version: 2.10.x(Latest)
+- Documents: 7 docs (~9,572 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Documentation](https://goframe.org/en/docs.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Environment Preparation](https://goframe.org/en/docs/install-go.llms.txt) (4 docs, ~5,238 tokens): Preparation guide for the GoFrame framework, including how to install GoFrame and configure the development environment. This guide…
+
+## Documents
+
+### Direct Documents
+
+- [Happily Upgrade from v1 to v2](https://goframe.org/en/docs/other/happy-upgrading-from-v1-to-v2.md) (updated: 2026-12-18, ~1,980 tokens)
+  - Summary: Comprehensive guide to smoothly upgrading from GoFrame v1 to the latest v2 release (such as v2.10.6). Covers the Go 1.25.0 minimum toolchain requirement, the final v1.16.9…
+  - Sections: Overview | Compatibility Between v1 and v2 | Prerequisite: Check Your Go Toolchain Version | Replace Dependencies with v2 | Install and Import Decoupled Database Drivers and Redis Adapter | Project Directory Adjustments ...
+  - Keywords: GoFrame, GoFrame Framework, Upgrade Guide, v1 to v2, Compatibility, Import Paths, contrib drivers, gredis
+- [Printing Placeholder Format](https://goframe.org/en/docs/other/printing-format.md) (updated: 2026-12-18, ~1,162 tokens)
+  - Summary: Quick reference for Go standard library fmt (*printf and fmt.Errorf) formatting verbs covering general, boolean, integer, floating-point and complex, string and byte slice,…
+  - Sections: Standard Library Format Verbs | GoFrame gerror Custom Format Verbs | References
+  - Keywords: GoFrame, GoFrame Framework, Formatted Printing, printf, fmt, Placeholders, gerror, Error Stack
+- [Appendix: System Signals List](https://goframe.org/en/docs/other/system-signals.md) (updated: 2026-12-18, ~1,192 tokens)
+  - Summary: Quick reference for common Linux and Windows system signals, numeric values, default actions, and meanings, plus details on GoFrame os/gproc and ghttp.Server default shutdown…
+  - Sections: Linux | Windows | Default Signal Handling in GoFrame
+  - Keywords: GoFrame, GoFrame Framework, system signals, Linux signals, Windows signals, signal handling, gproc, ghttp
+
+### Environment Preparation
+
+- [Installation](https://goframe.org/en/docs/install-go/index.md) (updated: 2026-12-18, ~1,402 tokens)
+  - Summary: Step-by-step guide to installing the Golang SDK and configuring an IDE for GoFrame development. Covers minimum Go version requirements (Go 1.25.0+ for GoFrame v2.10.5+ and Go 1.26…
+  - Sections: Go Development Environment Installation | IDE Development Environment Installation
+  - Keywords: GoFrame, GoFrame framework, Go development, Golang installation, Go environment setup, Go 1.25, Go 1.26, GoLand
+- [Go Module](https://goframe.org/en/docs/install-go/go-module.md) (updated: 2026-12-18, ~1,149 tokens)
+  - Summary: Comprehensive guide to using Go Modules with GoFrame, covering go.mod and go.sum fundamentals, Go 1.25+ version requirements, public GOPROXY configuration, and step-by-step…
+  - Sections: About go.mod | About GOPROXY | Using go.mod
+  - Keywords: Go Module, GoFrame, GoFrame framework, package management, dependency management, go.mod, go.sum, GoLand
+- [Configuration](https://goframe.org/en/docs/install-go/config-env.md) (updated: 2026-12-18, ~1,802 tokens)
+  - Summary: Complete guide to configuring a modern Go 1.25+ Modules development environment for GoFrame, covering minimal PATH and GOPATH/bin setup across macOS zsh, Linux bash, and Windows,…
+  - Sections: Go Environment Variables | IDE Tool Configuration | IDE Code Style Configuration
+  - Keywords: GoFrame, GoFrame framework, development environment configuration, Go environment variables, PATH, GOPATH, go env, cross-compilation
+- [Private Modules](https://goframe.org/en/docs/install-go/private-go-module.md) (updated: 2026-12-18, ~885 tokens)
+  - Summary: Detailed guide to version resolution and private dependency management with Go Modules in GoFrame projects. Accurately explains how Minimal Version Selection (MVS) picks the…
+  - Sections: Version Selection Algorithm | Private Dependency Management
+  - Keywords: private dependency management, Go Modules, Minimal Version Selection, MVS, GoFrame, GoFrame framework, third-party packages, GOPRIVATE

@@ -1,0 +1,81 @@
+# GoFrame — Logging
+
+> An overview of the high-performance glog logging module in the GoFrame framework, covering basic usage, the ILogger interface, default logger management, and singleton mode. Supports file output, log levels, color printing, chaining operations, asynchronous…
+
+## Section Metadata
+
+- Section Path: Documentation / Core Components / Logging
+- Section Page: https://goframe.org/en/docs/core/glog
+- Section Overview (Markdown): https://goframe.org/en/docs/core/glog.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 16 docs (~23,000 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Core Components](https://goframe.org/en/docs/core.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Logging - Configuration](https://goframe.org/en/docs/core/glog-config.md) (updated: 2026-12-18, ~2,139 tokens)
+  - Summary: A comprehensive guide to configuring the GoFrame glog logging component via configuration files and programmatic APIs. Documents every configuration field bound to glog.Config…
+  - Sections: Configuration File (Recommended) | Configuration Methods (Advanced) | Precautions
+  - Keywords: GoFrame, GoFrame framework, glog, logging component, configuration management, Config, DefaultConfig, SetConfig
+- [Logging - Log Level](https://goframe.org/en/docs/core/glog-level.md) (updated: 2026-12-18, ~1,366 tokens)
+  - Summary: A comprehensive guide to log level management in the GoFrame glog component, covering all log level constants (including LEVEL_NONE, LEVEL_CRIT, LEVEL_PANI, and LEVEL_FATA) and…
+  - Sections: Log Level | Level Name
+  - Keywords: GoFrame, GoFrame framework, logging component, log level, glog, SetLevel, GetLevel, SetLevelStr
+- [Logging - File Directory](https://goframe.org/en/docs/core/glog-file-folder.md) (updated: 2026-12-18, ~840 tokens)
+  - Summary: Learn how to configure log file naming patterns and output directories in GoFrame glog. Customize log filenames with gtime date placeholders using SetFile or chained File (default…
+  - Sections: Log Files | Log Directory
+  - Keywords: GoFrame, GoFrame framework, logging component, file directory, log file, glog, SetFile, File
+- [Logging - Chaining Operations](https://goframe.org/en/docs/core/glog-chaining.md) (updated: 2026-12-18, ~947 tokens)
+  - Summary: A detailed guide to chaining operations in the GoFrame glog component, listing full signatures and usage for Expose, To, Path, Cat, File, Level, LevelStr, Skip, Stack,…
+  - Sections: Chaining Methods | Example 1: Basic Usage | Example 2: Print Call Line Number | Example 3: File Backtrack Skip
+  - Keywords: GoFrame, GoFrame framework, logging component, chaining operations, glog, Expose, To, Path
+- [Logging - Color Printing](https://goframe.org/en/docs/core/glog-color.md) (updated: 2026-12-18, ~921 tokens)
+  - Summary: A detailed guide to color printing in the GoFrame glog component, explaining how leveled logs default to colored terminal output while unleveled Print/Printf and file/writer…
+  - Sections: Color Printing | Effect Example | Configuration | Color Constants and Default Mapping
+  - Keywords: GoFrame, GoFrame framework, logging component, color printing, glog, log level, log configuration, stdoutColorDisabled
+- [Logging - Context](https://goframe.org/en/docs/core/glog-context.md) (updated: 2026-12-18, ~1,282 tokens)
+  - Summary: A detailed guide to context-aware logging with the GoFrame glog component, where ctx is a mandatory first parameter starting from v2. Covers configuring custom CtxKeys via config…
+  - Sections: Custom CtxKeys | Delivery to Handler | Trace Support
+  - Keywords: GoFrame, GoFrame framework, glog, logging component, Context, CtxKeys, SetCtxKeys, AppendCtxKeys
+- [Logging - Handler](https://goframe.org/en/docs/core/glog-handler.md) (updated: 2026-12-18, ~3,527 tokens)
+  - Summary: A detailed guide to the middleware-style Handler feature in the GoFrame glog component. Covers Handler and HandlerInput definitions along with ValuesContent, String, and Next…
+  - Sections: Definitions | Usage Examples | Global Default Handler | Built-in General Handlers | Standard Library log/slog Bridge (SlogHandler)
+  - Keywords: GoFrame, GoFrame framework, logging component, glog, Handler, HandlerInput, ValuesContent, SetHandlers
+- [Logging - JSON Format](https://goframe.org/en/docs/core/glog-json.md) (updated: 2026-12-18, ~1,123 tokens)
+  - Summary: A detailed guide to outputting JSON-formatted logs with the GoFrame glog component. Highlights the built-in glog.HandlerJson for pure single-line JSON (JSONL) output—including v2.…
+  - Sections: Pure Single-Line JSON with glog.HandlerJson (Recommended) | Using map/struct Parameters in Default Text Mode | Combining with gjson.MustEncode
+  - Keywords: GoFrame, GoFrame framework, logging component, JSON format, glog, HandlerJson, SetDefaultHandler, SetHandlers
+- [Logging - Asynchronous Output](https://goframe.org/en/docs/core/glog-async.md) (updated: 2026-12-18, ~1,247 tokens)
+  - Summary: Learn how to use asynchronous logging in the GoFrame glog component, backed by a single-worker grpool to reduce resource usage while preserving async log order. Covers global…
+  - Sections: SetAsync | Async Chaining Operation | Synchronous Output for Fatal / Fatalf
+  - Keywords: GoFrame, GoFrame framework, logging component, asynchronous output, glog, goroutine, grpool, SetAsync
+- [Logging - Stack Printing](https://goframe.org/en/docs/core/glog-stack.md) (updated: 2026-12-18, ~1,936 tokens)
+  - Summary: A detailed guide to stack trace printing in the GoFrame glog component. Clarifies that only Error*, Critical*, Panic*, and Fatal* automatically print stacks when StStatus == 1 (No…
+  - Sections: Automatic Trigger Scope | Stack Control Methods and Filtering | Usage Examples
+  - Keywords: GoFrame, GoFrame framework, logging component, stack printing, glog, GetStack, PrintStack, SetStack
+- [Logging - Debug Info](https://goframe.org/en/docs/core/glog-debug.md) (updated: 2026-12-18, ~658 tokens)
+  - Summary: Learn how to record and control debug logs using Debug and Debugf in the GoFrame glog component for development and testing environments. Covers dynamically toggling debug output…
+  - Sections: Basic Usage | Disabling via Command-Line Flag or Environment Variable
+  - Keywords: GoFrame, GoFrame framework, logging component, debug information, glog, Debug, Debugf, SetDebug
+- [Logging - Writer Interface](https://goframe.org/en/docs/core/glog-writer.md) (updated: 2026-12-18, ~1,318 tokens)
+  - Summary: A comprehensive guide to customizing log output using the io.Writer interface in the GoFrame glog module. Explains the three independent output channels (StdoutPrint, Path file…
+  - Sections: Custom Writer Interface | Three Independent Output Channels | Example 1: Implementing a Log HOOK | Example 2: Integrating with Graylog
+  - Keywords: GoFrame, GoFrame framework, logging component, Writer interface, io.Writer, SetWriter, GetWriter, NewWithWriter
+- [Logging - Flags](https://goframe.org/en/docs/core/glog-flags.md) (updated: 2026-12-18, ~1,046 tokens)
+  - Summary: A comprehensive guide to the Flags feature of the GoFrame glog component. Covers all exported flag constants including F_ASYNC, F_FILE_LONG, F_FILE_SHORT, F_CALLER_FN, F_TIME_DATE…
+  - Sections: Flag Constants | Precedence Between TimeFormat and F_TIME_* | Configuration Methods | Usage Example
+  - Keywords: GoFrame, GoFrame framework, glog, logging component, Flags, SetFlags, GetFlags, F_ASYNC
+- [Logging - Rotation](https://goframe.org/en/docs/core/glog-rotate.md) (updated: 2026-12-18, ~1,719 tokens)
+  - Summary: A detailed guide to the Rotate log rotation feature of the glog component in GoFrame, covering size-based rotation (RotateSize), time-based expiration rotation (RotateExpire),…
+  - Sections: Feature Activation | File Format | Configuration Examples | Considerations
+  - Keywords: GoFrame, GoFrame framework, glog, logging component, log rotation, log rolling, RotateSize, RotateExpire
+- [Logging - Slog Integration](https://goframe.org/en/docs/core/glog-slog.md) (updated: 2026-12-18, ~2,771 tokens)
+  - Summary: A detailed guide to glog.SlogHandler and glog.NewSlogHandler introduced in GoFrame v2.10.5 for bridging Go standard library log/slog with glog. Covers basic usage and…
+  - Sections: Overview | Core API | Basic Usage | Log Level Mapping Rules | Structured Attribute and Group Flattening | Accurate Caller Location and Error Stack Restoration ...
+  - Keywords: GoFrame, GoFrame framework, logging, glog, slog, log/slog, SlogHandler, NewSlogHandler
+- [Logging - FAQ](https://goframe.org/en/docs/core/glog-faq.md) (updated: 2026-12-18, ~160 tokens)
+  - Summary: Frequently asked questions when using the GoFrame logging component. Explains how to print the stack trace of an error variable by contrasting Error and Printf: Error logs only…
+  - Sections: How to Print an error Variable's Own Stack Trace Instead of the Log Method Call Stack
+  - Keywords: GoFrame, GoFrame Framework, Logging Component, FAQ, error Variable, Error Stack, Log Method, Print Error

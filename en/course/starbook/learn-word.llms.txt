@@ -1,0 +1,30 @@
+# GoFrame — Chapter 5 - Learning Words
+
+> This chapter covers the application of the GoFrame framework in Starbook, providing a detailed course guide and learning tutorial to help developers master the use of the GoFrame framework, enhance programming skills and development efficiency, suitable for…
+
+## Section Metadata
+
+- Section Path: Community Tutorials / Practical Tutorial - Star English Book / Chapter 5 - Learning Words
+- Section Page: https://goframe.org/en/course/starbook/learn-word
+- Docs Version: 2.10.x(Latest)
+- Documents: 4 docs (~1,221 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Practical Tutorial - Star English Book](https://goframe.org/en/course/starbook.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [5.1 Preface](https://goframe.org/en/course/starbook/learn-word-overview.md) (updated: 2024-11-24, ~74 tokens)
+  - Summary: This chapter explores two features of the Star English Book, where users can randomly retrieve words for review and set the level of word mastery to better clarify their review…
+  - Keywords: GoFrame, Word Review, Star English Book, Word Mastery Level, RESTful Interface, Random Word Retrieval, User Functionality, Review Target
+- [5.2 Randomly Retrieve Words](https://goframe.org/en/course/starbook/learn-word-rand.md) (updated: 2025-01-02, ~610 tokens)
+  - Summary: Design a random word retrieval API using the GoFrame framework. Provide a path words/rand API that supports retrieving a limited number of words between 1 and 300. Use OrderRandom…
+  - Sections: Add Api | Write Logic | Controller Calls Logic | API Testing
+  - Keywords: GoFrame, API, Random Words, Word Query, GoFrame Framework, Paginated List, API Design, Programming Logic
+- [5.3 Set Proficiency Level](https://goframe.org/en/course/starbook/learn-word-set-level.md) (updated: 2026-12-18, ~491 tokens)
+  - Summary: Implements the word proficiency level update endpoint in GoFrame using the PATCH method and hierarchical words/{id}/level route style. Validates the level with between:1,5 in the…
+  - Sections: Add API | Write Logic | Controller Calls Logic | API Testing
+  - Keywords: GoFrame, GoFrame Framework, ProficiencyLevel, PATCH Method, RESTful, API Design, Route Style, Parameter Validation
+- [5.4 Summary](https://goframe.org/en/course/starbook/learn-word-summary.md) (updated: 2024-11-24, ~46 tokens)
+  - Summary: This chapter developed functions for obtaining random words and understanding RESTful through the PATCH method. This includes random query techniques and enhances understanding of…
+  - Keywords: GoFrame, word learning, feature development, random query, RESTful, PATCH method, programming technology, web application

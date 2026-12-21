@@ -1,0 +1,73 @@
+# GoFrame — HTTPClient
+
+> 详细介绍GoFrame框架内置的高性能HTTP客户端gclient组件，涵盖g.Client、gclient.New、NewWithTimeout与NewWithHttpClient构造方法、默认30秒超时与Transport连接池配置、常用Set*配置与链式调用方法、结构化请求DoRequestObj、Response返回对象操作与资源关闭规范，以及v2.9服务发现默认关闭等重要行为说明。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / WEB服务开发 / HTTPClient
+- 栏目主页：https://goframe.org/docs/web/http-client
+- 栏目导读 (Markdown)：https://goframe.org/docs/web/http-client.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：14 篇（总计约 21,075 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[WEB服务开发](https://goframe.org/docs/web.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [HTTPClient-基本使用](https://goframe.org/docs/web/http-client-example.md)（更新：2026-12-18，约 1,647 tokens）
+  - 摘要：详细介绍GoFrame框架中gclient HTTP客户端的基本使用方法，涵盖GET、POST、DELETE请求及文件下载，支持表单参数、map/struct与JSON数据自动识别提交。同时补充说明PostForm与规范路由DoRequestObj方法、*Bytes/*Content/*Var快捷方法，以及自v2.9.0起使用服务名URL时需显式开启服务发…
+  - 核心章节：基本使用 | *Bytes 及 *Content 方法 | *Var 方法
+  - 关键词：HTTP, GoFrame, GoFrame框架, HTTPClient, gclient, HTTP客户端, GET请求, POST请求
+- [HTTPClient-文件上传](https://goframe.org/docs/web/http-client-file-uploading.md)（更新：2026-12-18，约 1,990 tokens）
+  - 摘要：详细介绍GoFrame框架中HTTP客户端与服务端的文件上传实现方案，涵盖单文件上传、多文件批量上传以及@file:参数语法。同时讲解了通过UploadFile.Filename自定义保存文件名、ClientMaxBodySize大小限制，以及规范路由通过*ghttp.UploadFile与ghttp.UploadFiles自动识别OpenAPI文件类型的…
+  - 核心章节：服务端 | 客户端 | 自定义文件名称 | 规范路由接收上传文件
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, gclient, HTTP客户端, 文件上传, 单文件上传, 多文件上传
+- [HTTPClient-自定义Cookie](https://goframe.org/docs/web/http-client-cookie.md)（更新：2026-12-18，约 971 tokens）
+  - 摘要：详细介绍GoFrame框架中gclient HTTP客户端自定义和管理Cookie的方法，包括原地设置SetCookie/SetCookieMap、链式克隆设置Cookie，以及自动保存与回传服务端Cookie的浏览器模式SetBrowserMode。通过完整的服务端和客户端示例演示如何正确发送、接收Cookie并及时关闭响应对象。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：HTTPClient, gclient, 自定义Cookie, GoFrame, GoFrame框架, SetCookie, SetCookieMap, Cookie
+- [HTTPClient-自定义Header](https://goframe.org/docs/web/http-client-header.md)（更新：2026-12-18，约 900 tokens）
+  - 摘要：详细介绍GoFrame框架中gclient HTTP客户端自定义HTTP请求Header的方法，涵盖原地设置的SetHeader、SetHeaderMap、SetHeaderRaw和快捷设置User-Agent的SetAgent，以及链式调用方法Header与HeaderRaw。通过完整的服务端和客户端代码示例，展示如何传递自定义Header并正确关闭响应。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：HTTPClient, gclient, 自定义Header, GoFrame, GoFrame框架, SetHeader, SetHeaderMap, SetHeaderRaw
+- [HTTPClient-自定义ContentType](https://goframe.org/docs/web/http-client-content-type.md)（更新：2026-12-18，约 1,068 tokens）
+  - 摘要：详细介绍在GoFrame框架HTTPClient（gclient）中使用SetContentType、ContentType、ContentJson与ContentXml配置请求Content-Type的方法，以及基于mime.ParseMediaType的自动参数编码规则：支持application/json与application/xml（含chars…
+  - 核心章节：方法列表与编码规则 | 示例1，提交 JSON 请求 | 示例2，提交 XML 请求 | 示例3，自定义 ContentType
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, gclient, ContentType, SetContentType, ContentJson, ContentXml
+- [HTTPClient-自定义Transport](https://goframe.org/docs/web/http-client-transport.md)（更新：2026-12-18，约 1,670 tokens）
+  - 摘要：详细介绍在GoFrame框架中自定义HTTPClient（gclient）底层Transport的完整用法。解析默认Transport配置与长连接池复用必须将DisableKeepAlives设为false的关键要点，涵盖SetTransport、v2.10.3新增的Transport细粒度超时配置方法、SetTLSKeyCrt/SetTLSConfig/…
+  - 核心章节：基本介绍与默认 Transport 配置 | 核心配套配置方法 | 设置客户端连接池与开启长连接复用 | 配置 Transport 阶段细粒度超时（v2.10.3） | 配置 TLS 证书校验与双向认证（mTLS） | 使用 Unix Socket
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, gclient, Transport, SetTransport, DisableKeepAlives, 客户端连接池
+- [HTTPClient-请求信息打印](https://goframe.org/docs/web/http-client-raw-request-response.md)（更新：2026-12-18，约 448 tokens）
+  - 摘要：详细介绍GoFrame框架中gclient HTTP客户端获取和打印原始HTTP请求与响应信息的方法，包括Raw、RawDump、RawRequest和RawResponse，便于开发与接口调试。示例展示如何发送POST请求、及时关闭Response对象，以及当前版本默认User-Agent格式的完整终端输出。
+  - 核心章节：基本介绍 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, gclient, HTTP客户端, 请求信息打印, 原始请求, 原始响应
+- [HTTPClient-代理Proxy设置](https://goframe.org/docs/web/http-client-proxy.md)（更新：2026-12-18，约 902 tokens）
+  - 摘要：详细介绍在GoFrame框架HTTPClient（gclient）中配置HTTP与SOCKS5代理服务器地址的方法。涵盖SetProxy配置方法与Proxy链式调用、支持鉴权的代理URL格式、默认环境变量代理继承机制，重点提示SOCKS5代理下必须先调用SetTimeout再调用SetProxy（或先Timeout后Proxy）的顺序要求，并提供完整的错误…
+  - 核心章节：代理 Proxy 设置 | 普通调用示例 | SOCKS5 代理示例 | 链式调用示例
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, gclient, HTTP客户端, 代理设置, SetProxy, Proxy方法
+- [HTTPClient-拦截器/中间件](https://goframe.org/docs/web/http-client-middleware.md)（更新：2026-12-18，约 1,490 tokens）
+  - 摘要：详细介绍GoFrame框架中HTTPClient（gclient）拦截器与中间件机制，包括HandlerFunc签名、Use注册与Next链式执行模型、前置中间件修改请求体与后置中间件配合SetBodyContent改写响应体的标准写法，并通过完整的服务端与客户端签名注入可编译示例演示如何安全实现接口参数签名校验。
+  - 核心章节：基本介绍 | 中间件类型 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, gclient, 拦截器, 中间件, HandlerFunc, Use
+- [HTTPClient-常见问题](https://goframe.org/docs/web/http-client-faq.md)（更新：2024-11-11，约 366 tokens）
+  - 摘要：解释如何有效使用GoFrame框架中的gclient.Client对象，以提高效率和降低资源使用。包含gclient.Client对象复用的建议以及如何处理非法字符问题，通过示例演示设置正确的ContentType。
+  - 核心章节：是否需要保存复用创建的 gclient.Client 对象 | invalid semicolon separator in query
+  - 关键词：HTTPClient, GoFrame, GoFrame框架, gclient.Client, 连接池, 高效, 资源使用, 短连接请求
+- [HTTPClient-监控指标](https://goframe.org/docs/web/http-client-metrics.md)（更新：2026-12-18，约 1,124 tokens）
+  - 摘要：详细介绍GoFrame框架HTTPClient（gclient）内置监控指标体系，包括默认关闭策略与全局gmetric启用条件、7项核心指标的准确名称与指标类型（含http.client.connection_duration下划线命名及UpDownCounter类型）、Histogram默认分桶配置，以及各指标绑定的Label属性集合与http.resp…
+  - 核心章节：指标列表 | 属性列表 | 各指标绑定的 Label 集合
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, gclient, HTTP客户端, 监控指标, gmetric, OpenTelemetry
+- [HTTPClient-超时与重试](https://goframe.org/docs/web/http-client-timeout-retry.md)（更新：2026-12-18，约 2,294 tokens）
+  - 摘要：全面介绍GoFrame框架中HTTPClient（gclient）客户端的超时控制与请求失败重试配置机制。详细说明客户端整体超时默认值（30秒）、NewWithTimeout构造方法、SetTimeout与链式Timeout调用以及context.WithTimeout的协作规则，强调配置SOCKS5代理时必须先设置超时的顺序要求；深入讲解v2.10.3新…
+  - 核心章节：基本介绍 | 整体请求超时控制 | Transport 阶段细粒度超时（v2.10.3 新增） | 请求失败重试
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, gclient, 超时控制, 请求重试, NewWithTimeout, SetTimeout
+- [HTTPClient-服务发现与负载均衡](https://goframe.org/docs/web/http-client-discovery.md)（更新：2026-12-18，约 2,310 tokens）
+  - 摘要：详细介绍GoFrame框架中HTTPClient（gclient）的服务发现与客户端负载均衡配置方法。重点说明自v2.9.0起的重要行为变更：即使全局调用了gsvc.SetRegistry，gclient默认也不再自动启用服务发现，必须显式调用SetDiscovery或链式Discovery开启。同时介绍使用Discovery(nil)针对单次请求关闭服务…
+  - 核心章节：基本介绍 | 重要行为变更（v2.9.0 起） | 核心配置方法 | 开启服务发现 | 单次请求临时关闭服务发现：Discovery(nil) | 客户端负载均衡策略 等
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, gclient, 服务发现, 负载均衡, SetDiscovery, Discovery
+- [HTTPClient-客户端SDK](https://goframe.org/docs/web/http-client-sdk.md)（更新：2026-12-18，约 3,895 tokens）
+  - 摘要：详细介绍GoFrame框架中contrib/sdk/httpclient/v2客户端SDK组件的完整用法。涵盖配合gf gen ctrl自动生成强类型HTTP客户端SDK的完整流程与配置项，详解httpclient.Config各项配置、Handler接口与内置DefaultHandler响应解析及错误码转换机制、自定义响应解析器编写、注入自定义gclie…
+  - 核心章节：基本介绍 | 配合 gf gen ctrl 生成强类型 SDK | 独立使用 httpclient.Client | httpclient.Config 配置详解 | Handler 响应处理机制与自定义扩展 | 注入自定义 *gclient.Client 等
+  - 关键词：GoFrame, GoFrame框架, HTTPClient, 客户端SDK, httpclient, contrib/sdk/httpclient, gf gen ctrl, sdkPath

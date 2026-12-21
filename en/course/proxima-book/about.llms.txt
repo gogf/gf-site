@@ -1,0 +1,33 @@
+# GoFrame — Chapter 1 - Basic Information
+
+## Section Metadata
+
+- Section Path: Community Tutorials / Microservice Tutorial - Proxima Book / Chapter 1 - Basic Information
+- Section Page: https://goframe.org/en/course/proxima-book/about
+- Docs Version: 2.10.x(Latest)
+- Documents: 5 docs (~2,306 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Microservice Tutorial - Proxima Book](https://goframe.org/en/course/proxima-book.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [1.1 Writing Conventions](https://goframe.org/en/course/proxima-book/about-convention.md) (updated: 2024-12-17, ~182 tokens)
+  - Summary: This chapter introduces the writing conventions used in the GoFrame microservices tutorial, including code simplification principles, command line usage standards, and code…
+  - Sections: Simplified Code Examples | Command Line Usage | Code Omissions
+  - Keywords: GoFrame, proxima-book, writing convention, code examples, command line usage, code simplification, microservices development
+- [1.2 Architecture Overview](https://goframe.org/en/course/proxima-book/about-arch.md) (updated: 2024-12-17, ~471 tokens)
+  - Summary: An overview of the Proxima Notebook project's microservices architecture, including the functional separation of user and word services, and the role and responsibilities of the…
+  - Sections: Code Repository
+  - Keywords: GoFrame, microservices, architecture design, API gateway, user service, word service, gRPC, HTTP
+- [1.3 Environment Setup](https://goframe.org/en/course/proxima-book/about-prepare.md) (updated: 2026-12-18, ~1,041 tokens)
+  - Summary: A comprehensive guide to setting up the development environment for the Proxima Notebook microservices tutorial with GoFrame v2.10.6, covering the Go >= 1.25.0 and GoFrame CLI…
+  - Sections: GoFrame | gRPC | Protocol Buffers | etcd | Database
+  - Keywords: GoFrame, GoFrame Framework, Proxima-Book, microservices environment setup, Go 1.25.0, GoFrame v2.10.6, gRPC, Protocol Buffers
+- [1.4 Project Initialization](https://goframe.org/en/course/proxima-book/about-init.md) (updated: 2024-12-17, ~317 tokens)
+  - Summary: A detailed guide on initializing a microservices project using the GoFrame CLI tool, including creating a Monorepo repository, configuring dependencies, and setting up the project…
+  - Sections: Repository Initialization | Installing Microservice Components | Installing Database Drivers | Installing etcd Components
+  - Keywords: GoFrame, project initialization, Monorepo, project structure, dependency management, go.mod, microservices setup
+- [1.5 Source Code](https://goframe.org/en/course/proxima-book/about-source.md) (updated: 2024-12-17, ~295 tokens)
+  - Summary: Access the tutorial project's source code, including the GitHub repository link and detailed information about the MIT open source license.
+  - Keywords: GoFrame, source code, GitHub repository, MIT license, open source, proxima project

@@ -1,0 +1,30 @@
+# GoFrame — NoSQL
+
+> GoFrame框架中NoSQL数据库集成全面示例集合，展示如何使用各种非SQL数据库解决方案。包含Redis缓存与数据存储、MongoDB文档型数据库等主流NoSQL方案。演示了Redis的键值操作、分布式锁、发布订阅模式、缓存策略、MongoDB的CRUD操作、聚合查询、索引管理、事务处理等功能。展示了连接池管理、数据序列化、错误处理、性能优化等最佳实践。适合高性能缓存应用、实时数据处理、灵活数据模型存储、大规模数据应用、以及需要NoSQL数据库特性的各类场景。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：功能示例 / NoSQL
+- 栏目主页：https://goframe.org/examples/nosql
+- 栏目导读 (Markdown)：https://goframe.org/examples/nosql.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：2 篇（总计约 1,076 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[功能示例](https://goframe.org/examples.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+### redis
+
+- [Redis](https://goframe.org/examples/nosql/redis.md)（更新：2026-12-18，约 647 tokens）
+  - 摘要：演示在 GoFrame 应用中结合配置组件 g.Cfg() 与第三方客户端 github.com/redis/go-redis/v9 连接并操作 Redis。本示例展示了从 config.yaml 读取地址与密码配置、使用 gctx 上下文初始化 Redis 客户端、执行 PING 连通性检查以及完成基础 SET/GET 键值读写与日志输出的完整流程。
+  - 核心章节：概述 | 环境要求 | 代码结构 | 功能特性 | 配置说明 | 使用 Docker 运行 Redis 等
+  - 关键词：nosql, redis, go-redis, 缓存, cache, database, 数据库, goframe
+
+### mongodb
+
+- [MongoDB](https://goframe.org/examples/nosql/mongodb.md)（更新：2026-02-11，约 429 tokens）
+  - 摘要：演示在GoFrame中全面集成MongoDB用于基于文档的数据存储和检索。本示例展示了使用官方Go驱动的MongoDB连接设置和配置、文档的CRUD操作(创建、读取、更新、删除)、带有过滤器和投影的高级查询、用于数据分析的聚合管道使用、用于性能优化的索引创建和管理、用于数据一致性的事务支持、以及连接池配置。主要功能包括:自动连接管理、错误处理模式、在适用情…
+  - 核心章节：概述 | 环境要求 | 代码结构 | 配置说明 | 使用 Docker 运行 MongoDB | 运行示例 等
+  - 关键词：nosql, mongodb, database, goframe

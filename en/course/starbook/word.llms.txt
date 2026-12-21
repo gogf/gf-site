@@ -1,0 +1,47 @@
+# GoFrame — Chapter 4 - Word Management
+
+> Course content for building word management using GoFrame, providing a detailed guide to help users better understand and apply the GoFrame framework.
+
+## Section Metadata
+
+- Section Path: Community Tutorials / Practical Tutorial - Star English Book / Chapter 4 - Word Management
+- Section Page: https://goframe.org/en/course/starbook/word
+- Docs Version: 2.10.x(Latest)
+- Documents: 8 docs (~5,287 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Practical Tutorial - Star English Book](https://goframe.org/en/course/starbook.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [4.1 Preface](https://goframe.org/en/course/starbook/word-overview.md) (updated: 2026-12-18, ~501 tokens)
+  - Summary: Learn the core programmer skill of CRUD operations—Create, Read, Update, and Delete—to implement word management, along with an introduction to RESTful web service design…
+  - Sections: Introduction to RESTful
+  - Keywords: GoFrame, CRUD Operations, Word Management, RESTful Architecture, Web Services, HTTP Methods, Create Read Update Delete, Resource Management
+- [4.2 Data Model](https://goframe.org/en/course/starbook/word-model.md) (updated: 2026-12-18, ~377 tokens)
+  - Summary: Create a new database table named words to store word information with a composite unique index on (uid, word) to prevent duplicate entries by the same user, and generate the…
+  - Sections: Create Data Table | Generate Word Data Model
+  - Keywords: Create Data Table, Word Management, GoFrame Framework, Generate Data Model, Word Definition, Chinese Translation, Pronunciation, Proficiency Level
+- [4.3 Add Word](https://goframe.org/en/course/starbook/word-create.md) (updated: 2026-12-18, ~1,551 tokens)
+  - Summary: Implement a RESTful word creation POST API using GoFrame: define the ProficiencyLevel custom enum and CreateReq in the API layer, enforce per-user uniqueness in the Logic layer,…
+  - Sections: Add API | Write Logic | Controller Calls Logic | Register Controller | API Testing
+  - Keywords: GoFrame, RESTful, API, Word Creation, ProficiencyLevel, Logic Layer, CreateInput, Database Consistency
+- [4.4 Edit Word](https://goframe.org/en/course/starbook/word-update.md) (updated: 2026-12-18, ~900 tokens)
+  - Summary: Implement a RESTful PUT API to update word information in GoFrame, including definition, example sentence, Chinese translation, pronunciation, and proficiency level, with…
+  - Sections: Add API | Write Logic | Controller Calls Logic | API Testing
+  - Keywords: GoFrame, Word Update, REST API, PUT Request, Word Definition, Uniqueness Check, Update Logic, Authorization Check
+- [4.5 Word Pagination](https://goframe.org/en/course/starbook/word-list.md) (updated: 2026-12-18, ~917 tokens)
+  - Summary: Implements a paginated word listing GET endpoint with fuzzy search in GoFrame: defines the List struct reusing the package-local ProficiencyLevel enum and adds d:"1" and d:"10"…
+  - Sections: Add API | Write Logic | Controller Calls Logic | API Testing
+  - Keywords: GoFrame, GoFrame Framework, Word Query, API Pagination, Fuzzy Search, WhereLike, ScanAndCount, Default Value Tag
+- [4.6 Word Detail](https://goframe.org/en/course/starbook/word-detail.md) (updated: 2025-01-02, ~631 tokens)
+  - Summary: The word detail interface obtains detailed information of a word not in the list through a GET request, including fields such as example sentence, Chinese translation, and…
+  - Sections: Add Api | Write Logic | Controller Calls Logic | Interface Testing
+  - Keywords: GoFrame, Word Detail, Chinese Translation, Fuzzy Routing, Example Sentence, Pronunciation, Interface Testing, GoFrame Framework
+- [4.7 Delete Word](https://goframe.org/en/course/starbook/word-delete.md) (updated: 2025-01-02, ~255 tokens)
+  - Summary: Implement word deletion functionality through API using DELETE method to request the deletion of a word with a specified ID. The Logic layer performs database deletion operations…
+  - Sections: Add Api | Write Logic | Controller Invokes Logic | Interface Testing
+  - Keywords: GoFrame Framework, DELETE Method, API Delete Word, Logic Layer Implementation, Interface Development, Controller Invocation, Request-Response, Context Management
+- [4.8 Summary](https://goframe.org/en/course/starbook/word-summary.md) (updated: 2024-11-24, ~155 tokens)
+  - Summary: Developing word management functions based on RESTful, including creating, reading, updating, and deleting words, implementing enumeration value management status, using a layered…
+  - Keywords: GoFrame, Word Management, Create Word, Read Word, Update Word, Delete Word, RESTful API, Database Operations

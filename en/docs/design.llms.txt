@@ -1,0 +1,93 @@
+# GoFrame — Framework Design
+
+> Introduces the core design philosophy of the GoFrame framework, including full-link tracing, full error stack, interface-based and generic design, modularity, unified framework design, and implicit vs. explicit initialization.
+
+## Section Metadata
+
+- Section Path: Documentation / Framework Design
+- Section Page: https://goframe.org/en/docs/design
+- Section Overview (Markdown): https://goframe.org/en/docs/design.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 16 docs (~35,284 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Documentation](https://goframe.org/en/docs.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Sub-Section Indexes
+
+- [Engineering Design](https://goframe.org/en/docs/design/project.llms.txt) (7 docs, ~17,054 tokens): The GoFrame framework is a modular utility library suitable for developing business applications, especially microservices projects. This…
+
+## Documents
+
+### Direct Documents
+
+- [OpenTelemetry Tracing](https://goframe.org/en/docs/design/tracing.md) (updated: 2026-12-18, ~1,451 tokens)
+  - Summary: Explore the end-to-end distributed tracing architecture in GoFrame, including native OpenTelemetry (OTEL) standard support, consistent ctx propagation across all core components,…
+  - Sections: I. Pain Points in Project Practices | II. Full-Link Tracing Design in GoFrame | III. Integration Guide and Related Components
+  - Keywords: GoFrame, Distributed Tracing, OpenTelemetry, OTEL, Observability, gtrace, gctx, glog
+- [Error Stack](https://goframe.org/en/docs/design/error-stack.md) (updated: 2026-12-18, ~983 tokens)
+  - Summary: Introduces the full error stack design of the GoFrame framework, including a unified error handling component, a unified error handling solution, full-component support for…
+  - Sections: I. Pain Points in Project Error Handling | II. Full Error Stack Design in the Framework
+  - Keywords: GoFrame, GoFrame Framework, Error Handling, Error Stack, Unified Error Handling, Scattered Logging, Error Component, Stack Trace
+- [Golang Enums](https://goframe.org/en/docs/design/enums.md) (updated: 2026-12-18, ~1,916 tokens)
+  - Summary: Learn idiomatic enum design in Go using custom named types and const groups, together with GoFrame v2.10 automated enum lifecycle management: AST parsing constraints of gf gen…
+  - Sections: 1. Implementing Enum Values in Go | 2. GoFrame Enum Conventions and Recognition Constraints | 3. Automated Generation and Startup Registration (gf gen enums) | 4. Dual Closed Loop: OpenAPIv3 Docs & Parameter Validation | 5. Further Reading
+  - Keywords: GoFrame, GoFrame Framework, Golang Enums, const Enums, Custom Named Type, Exported Constants, gf gen enums, packed_enums.go
+- [Context Shared Variables](https://goframe.org/en/docs/design/context-variable.md) (updated: 2026-12-18, ~3,058 tokens)
+  - Summary: Learn how to propagate and manage request-scoped shared variables using Go standard context.Context in GoFrame v2 projects. Covers using gctx.StrKey to avoid staticcheck SA1029…
+  - Sections: 1. Key and Structure Definition | 2. Business Logic Encapsulation (internal/logic/bizctx + gf gen service) | 3. Context Variable Injection | 4. Context Variable Usage | 5. Nil-Pointer Protection and Concurrency Safety | 6. Additional Precautions
+  - Keywords: GoFrame, GoFrame Framework, Context, Context Variables, Shared Variables, gctx.StrKey, SA1029, internal/logic/bizctx
+- [Modular Design](https://goframe.org/en/docs/design/modular.md) (updated: 2026-12-18, ~2,757 tokens)
+  - Summary: Explore software modular design principles and the modular architecture evolution of GoFrame v2, covering REP (Reuse/Release Equivalency), CCP (Common Closure), and CRP (Common…
+  - Sections: I. What is a Module | II. Goals of Modularity | III. Principles of Module Reuse | IV. Framework Module Design | V. Common FAQs
+  - Keywords: Modular Design, Software Decoupling, Code Reuse, GoFrame Framework, GoFrame v2, Golang Modules, go.mod, contrib Submodules
+- [Unified Framework Design](https://goframe.org/en/docs/design/unified.md) (updated: 2026-12-18, ~2,272 tokens)
+  - Summary: Introduces the significance and necessity of GoFrame's unified framework design across six dimensions—technical systematization (comprehensive architecture, rich components,…
+  - Sections: 1. Technical Systematization | 2. Development Standardization | 3. Component Unification | 4. Version Consistency | 5. Solution Consolidation | 6. Avoiding Resource Waste
+  - Keywords: GoFrame, GoFrame framework, development framework, software architecture, technical systematization, development standardization, component unification, version consistency
+- [Interface and Generic](https://goframe.org/en/docs/design/interface-generic.md) (updated: 2026-12-18, ~3,498 tokens)
+  - Summary: Explore the three complementary abstraction layers in GoFrame v2.10: interface-driven component design (Adapter, Driver, Storage, Registry, Selector, Provider), dynamic variables…
+  - Sections: 1. Introduction | 2. Component Interface Design | 3. Dynamic Variable Across Storage Boundaries (gvar.Var) | 4. Go Native Compile-Time Generics ([T]) | 5. Best Practices and Recommendations
+  - Keywords: GoFrame, Interface Design, Go Native Generics, Dynamic Variable, gvar, KVMap, TArray, SortedTArray
+- [Implicit and Explicit Init](https://goframe.org/en/docs/design/initialization.md) (updated: 2026-12-18, ~1,705 tokens)
+  - Summary: Understand implicit vs explicit initialization during application startup and the standard GoFrame v2 initialization paradigm. Covers init() ordering caveats in Go 1.21+,…
+  - Sections: 1. Implicit Initialization | 2. Explicit Initialization (Standard GoFrame v2 Paradigm) | 3. How to Choose | 4. Further Reading
+  - Keywords: GoFrame, GoFrame Framework, Implicit Initialization, Explicit Initialization, init Function, gcmd.Command, gctx.GetInitCtx, Blank Import
+
+### Engineering Design
+
+- [Code Layering](https://goframe.org/en/docs/design/project-layer.md) (updated: 2024-11-25, ~2,077 tokens)
+  - Summary: The code layering design of the GoFrame framework, including the MVC design pattern and the 3-tier architecture design. The MVC design pattern is suitable for business scenarios…
+  - Sections: 1. Introduction | 2. MVC Design Pattern | 3. 3-Tier Architecture | 4. Further Understanding
+  - Keywords: GoFrame Framework, Code Layering Design, MVC Design Pattern, 3-Tier Architecture, Business Logic Layer, Data Access Layer, Presentation Layer UI, Model Definition Layer
+- [Project Structure🔥](https://goframe.org/en/docs/design/project-structure.md) (updated: 2026-12-18, ~4,197 tokens)
+  - Summary: Comprehensive guide to project directory design in the GoFrame framework, refined from the three-tier architecture with modern engineering practices. Covers the complete…
+  - Sections: 1. Project Directory Structure | 2. Request Layer Flow | 3. FAQ
+  - Keywords: GoFrame, GoFrame Framework, Project Structure, Code Layering, Framework Design, Business Logic, Directory Structure, Project Development
+- [Engineering Design 🔥](https://goframe.org/en/docs/design/project.md) (updated: 2026-12-18, ~590 tokens)
+  - Summary: The GoFrame framework is a modular utility library suitable for developing business applications, especially microservices projects. This guide provides engineering development…
+  - Sections: Introduction | Notes | Documentation
+  - Keywords: GoFrame, GoFrame Framework, Engineering Development, Design Practice, Microservices Project, Modular Design, Utility Library, Out-of-the-Box
+- [Structured Programming](https://goframe.org/en/docs/design/project-struct-parameter.md) (updated: 2026-12-18, ~1,882 tokens)
+  - Summary: Explains how structured programming improves code quality in GoFrame by contrasting unstructured controller and service pain points with clean GoFrame v2 struct-based…
+  - Sections: I. Introduction | II. Structured Programming | III. CLI Toolchain Automation Support | IV. Precautions
+  - Keywords: GoFrame, GoFrame Framework, Structured Programming, Parameter Management, Code Design, Interface Optimization, Automated Documentation, Code Maintenance
+- [Data and Business Models](https://goframe.org/en/docs/design/project-models.md) (updated: 2026-12-18, ~1,894 tokens)
+  - Summary: Comprehensive guide to data models and business models in the GoFrame framework, covering CLI-generated Entity models with orm and json tags, versioned api layer Req/Res models,…
+  - Sections: 1. Data Model | 2. Business Model | 3. Other Models
+  - Keywords: GoFrame, GoFrame Framework, Data Model, Business Model, Entity, DO Model, Interface Input/Output Model, Business Input/Output Model
+- [Mono-Repo Management](https://goframe.org/en/docs/design/project-mono-repo.md) (updated: 2026-12-18, ~2,995 tokens)
+  - Summary: Comprehensive guide to GoFrame framework's support for microservices mono-repo management, covering gf init scaffolding commands for mono-repos and sub-services, go.work…
+  - Sections: 1. Pre-reading | 2. Large Repo Management
+  - Keywords: GoFrame, GoFrame Framework, Microservices, Mono-Repo Management, Single Repo Management, Code Development, Permission Management, Service Collaboration
+
+### Engineering Design / DAO Encapsulation
+
+- [Pain Points and Improvements In ORM Component](https://goframe.org/en/docs/design/project-dao-pain.md) (updated: 2026-12-18, ~2,374 tokens)
+  - Summary: Introduces the advantages of DAO design in the GoFrame framework alongside common ORM component pain points and engineering solutions. Through DAO encapsulation, automatic field…
+  - Sections: 1. Current ORM Usage Example | 2. Description of Current Pain Points | 3. Improvement Design
+  - Keywords: DAO, GoFrame, GoFrame Framework, Data Access Object, ORM, GRPC, Database Optimization, Code Encapsulation
+- [Pain Points and Improvements In Business Project](https://goframe.org/en/docs/design/project-dao-improvement.md) (updated: 2026-12-18, ~1,635 tokens)
+  - Summary: Explores DAO engineering pain points and systematic improvement strategies in GoFrame business projects. Enhance data operation efficiency while reducing maintenance costs and…
+  - Sections: 1. Introduction | 2. Engineering Pain Points | 3. Engineering Improvements
+  - Keywords: GoFrame, GoFrame Framework, DAO Improvement, Database Operation, Data Model, Business Model, ORM Abstraction, Engineering Design

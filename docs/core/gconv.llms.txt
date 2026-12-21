@@ -1,0 +1,60 @@
+# GoFrame — 类型转换
+
+> GoFrame框架中的gconv包，该包提供了高效的类型转换功能，支持从常用数据类型到指定类型的转换，并可将任意类型转换为struct对象。gconv广泛使用断言，有效提升程序性能，是开发者实现类型转换的理想选择。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 核心组件 / 类型转换
+- 栏目主页：https://goframe.org/docs/core/gconv
+- 栏目导读 (Markdown)：https://goframe.org/docs/core/gconv.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：11 篇（总计约 25,634 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[核心组件](https://goframe.org/docs/core.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [类型转换-基本类型](https://goframe.org/docs/core/gconv-basic.md)（更新：2026-12-18，约 1,959 tokens）
+  - 摘要：全面介绍 `GoFrame` 框架类型转换组件 `gconv` 的常用基本标量类型与基础切片类型转换功能。涵盖有符号整型、无符号整型、浮点型、布尔型、字符串、字节与字节切片（`Byte`/`Bytes`）、字符与字符切片（`Rune`/`Runes`）以及完整的基础切片转换函数族（`SliceAny`/`SliceBool`/`SliceInt*`/`Sl…
+  - 核心章节：方法概览 | 基本示例 | 注意事项
+  - 关键词：GoFrame, GoFrame框架, 类型转换, 基本类型, gconv, Int转换, Uint转换, Float转换
+- [类型转换-Map转换](https://goframe.org/docs/core/gconv-map.md)（更新：2026-12-18，约 2,501 tokens）
+  - 摘要：详细讲解 `GoFrame` 框架类型转换组件中的映射系列转换方法，全面覆盖 `Map`、`MapStrStr`、`Maps`/`SliceMap`、`MapToMap` 与 `MapToMaps` 的最新方法签名、适用场景与 `MapOption` 选项配置。深入剖析结构体默认标签识别优先级顺序（`gconv, param, c, p, json`）、空…
+  - 核心章节：方法定义与 MapOption | 基本示例 | 属性标签与 omitempty | 自定义标签 | 递归转换（Deep: true） | 其他常用 Map 转换方法 等
+  - 关键词：GoFrame, GoFrame框架, 类型转换, gconv, Map转换, MapOption, MapStrStr, Maps
+- [类型转换-Struct转换](https://goframe.org/docs/core/gconv-struct.md)（更新：2026-12-18，约 2,594 tokens）
+  - 摘要：详细讲解 `GoFrame` 框架类型转换模块中的结构体转换方法 `Struct` 与 `StructTag`，完整说明最新版本的字段映射与转换规则（包括字符串与字节切片自动反序列化、映射与结构体字段优先级匹配、普通标量输入错误返回行为）、自动创建多级指针对象、匿名嵌入结构体递归赋值、复杂嵌套属性自动初始化，以及通过 `StructTag` 指定自定义优先…
+  - 核心章节：方法定义 | 转换规则 | 匹配规则优先级说明（Map 到 Struct） | StructTag 指定优先标签 | 自动创建对象 | Struct 递归转换 等
+  - 关键词：GoFrame, GoFrame框架, gconv, 类型转换, 结构体转换, Struct, StructTag, 数据映射
+- [类型转换-Structs转换](https://goframe.org/docs/core/gconv-structs.md)（更新：2026-12-18，约 1,095 tokens）
+  - 摘要：详细介绍 `GoFrame` 框架类型转换组件 `gconv` 中用于结构体切片批量转换的 `Structs`、`SliceStruct` 与 `StructsTag` 核心方法。系统说明目标指针参数类型要求、自定义参数键名到结构体属性名的字段映射规则、通过 `priorityTag` 指定多级优先级标签匹配字段的用法，以及直接传入 `JSON` 数组字符…
+  - 核心章节：基本介绍 | 方法定义 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, 类型转换, gconv, Struct, Structs, SliceStruct, StructsTag
+- [类型转换-Scan转换](https://goframe.org/docs/core/gconv-scan.md)（更新：2026-12-18，约 2,965 tokens）
+  - 摘要：全面介绍 `GoFrame` 框架 `gconv` 组件中的 `Scan` 与 `ScanWithOptions` 自动类型转换方法。涵盖基础数据类型、多级指针、结构体、结构体切片、映射以及映射切片的自动识别与安全赋值转换，完整呈现 `gconv.ScanOption` 结构体字段定义（包括 `ParamKeyToAttrMap`、`ContinueOnE…
+  - 核心章节：方法定义 | 基础数据类型转换 | 自动识别转换 Struct | 自动识别转换 Struct 数组 | 自动识别转换 Map | 自动识别转换 Map 数组 等
+  - 关键词：GoFrame, GoFrame框架, 类型转换, gconv, Scan, ScanWithOptions, ScanOption, OmitEmpty
+- [类型转换-ScanList转换](https://goframe.org/docs/core/gconv-scan-list.md)（更新：2026-12-18，约 2,219 tokens）
+  - 摘要：详细介绍 `GoFrame` 框架类型转换组件中的 `gconv.ScanList` 复杂切片关联转换方法。支持将任意内存结构体切片或映射切片按一对一或一对多关联关系绑定到目标复合结构体切片的具名属性或匿名嵌入结构体上，支持等号与冒号两种关联键映射语法以及智能字段名称匹配，广泛适用于微服务远程调用结果聚合、批量缓存数据组装及多数据源内存合并等非数据库对象关…
+  - 核心章节：基本介绍 | 方法定义与参数说明 | 使用示例 | 注意事项 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 类型转换, gconv, ScanList, 切片关联, 结构体切片, 一对一
+- [类型转换-动态与指针转换](https://goframe.org/docs/core/gconv-dynamic-and-ptr.md)（更新：2026-12-18，约 2,985 tokens）
+  - 摘要：系统介绍 `GoFrame` 框架类型转换组件 `gconv` 提供的四组高频实用转换能力：依据类型名称字符串或参考值执行动态转换的 `Convert` 与 `ConvertWithRefer` 方法、直接返回基础类型指针的 `Ptr` 系列指针构造函数族、支持自定义格式与 `v2.10` 时区保留特性的时间与时长转换函数，以及基于底层内存共享的零拷贝高性…
+  - 核心章节：动态类型转换：Convert 与 ConvertWithRefer | 指针构造转换函数族：Ptr* | 时间与时长转换：Time、Duration、GTime | 零拷贝高性能转换：UnsafeStrToBytes 与 UnsafeBytesToStr | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 类型转换, gconv, Convert, ConvertWithRefer, 指针转换, PtrString
+- [类型转换-Converter](https://goframe.org/docs/core/gconv-converter.md)（更新：2026-12-18，约 3,095 tokens）
+  - 摘要：详细介绍 `GoFrame` 框架新增的 `gconv.Converter` 类型转换接口与 `NewConverter` 独立实例构造方法，完整列出包含基本类型、整数、浮点数、时间、切片与结构体在内的十个子接口方法签名，以及 `StructOption`、`StructsOption`、`MapOption`、`SliceOption`、`SliceMa…
+  - 核心章节：接口定义 | 转换选项结构体定义 | 创建 Converter 对象 | 基本用法 | 与包级 gconv 方法的核心区别 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 类型转换, gconv, Converter, NewConverter, 转换对象, 严谨转换
+- [类型转换-自定义类型转换](https://goframe.org/docs/core/gconv-register-converter-func.md)（更新：2026-12-18，约 3,921 tokens）
+  - 摘要：全面介绍 `GoFrame` 框架 `gconv` 组件的自定义类型转换机制，涵盖特定类型对注册的 `RegisterTypeConverterFunc` 与通用目标类型注册的 `RegisterAnyConverterFunc`（含接口类型匹配）。详细说明非指针入参校验规则、废弃函数 `RegisterConverter` 的迁移提示、嵌套结构体值类型与…
+  - 核心章节：RegisterTypeConverterFunc | RegisterAnyConverterFunc | 两种转换函数的比较 | 最佳实践 | 相关文档
+  - 关键词：GoFrame, GoFrame框架, 类型转换, gconv, 自定义类型转换, RegisterTypeConverterFunc, RegisterAnyConverterFunc, AnyConvertFunc
+- [类型转换-UnmarshalValue](https://goframe.org/docs/core/gconv-unmarshal-value.md)（更新：2026-12-18，约 1,969 tokens）
+  - 摘要：详细介绍 `GoFrame` 框架 `gconv` 模块的自定义反序列化接口机制。展示官方导出接口 `gconv.IUnmarshalValue` 定义及指针接收者规范，全面解析 `gconv` 自动识别的四大接口（`UnmarshalValue`、`UnmarshalText`、`UnmarshalJSON`、`Set`）及其匹配优先级，说明结构体定长数…
+  - 核心章节：gconv.IUnmarshalValue 接口定义 | 自动识别的反序列化与赋值接口 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, gconv, IUnmarshalValue, UnmarshalValue, UnmarshalText, UnmarshalJSON, Set接口
+- [类型转换-性能测试](https://goframe.org/docs/core/gconv-benchmark.md)（更新：2026-02-11，约 331 tokens）
+  - 摘要：展示`GoFrame`框架`gconv`类型转换组件的性能基准测试结果。测试涵盖多种基本类型转换操作，包括`String`、`Int`系列、`Uint`系列、`Float`系列、`Time`、`Bytes`、切片类型等转换的性能表现。每个测试项显示了执行次数、每次操作耗时、内存分配大小和分配次数，为开发者使用`gconv`进行类型转换时提供性能参考和优化指…
+  - 关键词：GoFrame, 类型转换, 性能测试, 基准测试, gconv, GoFrame框架, 基本类型转换, Go语言

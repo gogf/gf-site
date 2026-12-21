@@ -1,0 +1,34 @@
+# GoFrame — Pagination
+
+> Overview of pagination management in the GoFrame framework implemented through util/gpage and ghttp.Request.GetPage, covering dynamic pagination, static pagination, Ajax pagination, URL templates, and custom pagination styles. Note that gpage and…
+
+## Section Metadata
+
+- Section Path: Documentation / WEB Service Development / Pagination
+- Section Page: https://goframe.org/en/docs/web/paging
+- Section Overview (Markdown): https://goframe.org/en/docs/web/paging.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 5 docs (~3,186 tokens, last updated: 2026-12-18)
+- Parent Section Index: [WEB Service Development](https://goframe.org/en/docs/web.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Pagination - Dynamic Paging](https://goframe.org/en/docs/web/paging-dynamic.md) (updated: 2026-12-18, ~458 tokens)
+  - Summary: This document introduces how to use dynamic paging with util/gpage in the GoFrame framework by passing pagination parameters through GET QueryString (default parameter name 'page'…
+  - Keywords: dynamic paging, GoFrame, GoFrame framework, paging management, gpage, util/gpage, Request.GetPage, GET parameters
+- [Pagination - Static Paging](https://goframe.org/en/docs/web/paging-static.md) (updated: 2026-12-18, ~785 tokens)
+  - Summary: Guide to implementing static paging management in the GoFrame framework using route parameters. Complete examples demonstrate fuzzy matching, named matching, and field matching…
+  - Sections: Example 1: Using Fuzzy Matching Route | Example 2: Using Field Matching Route
+  - Keywords: GoFrame, GoFrame Framework, Static Paging, Paging Management, gpage, util/gpage, Request.GetPage, Route Parameters
+- [Pagination - Ajax Paging](https://goframe.org/en/docs/web/paging-ajax.md) (updated: 2026-12-18, ~638 tokens)
+  - Summary: Technical details on implementing Ajax pagination in the GoFrame framework with util/gpage. By configuring AjaxActionName, pagination links invoke a frontend JavaScript handler…
+  - Keywords: Ajax Pagination, Pagination Management, JavaScript Pagination, fetch, GoFrame, GoFrame Framework, gpage, util/gpage
+- [Pagination - URL Template](https://goframe.org/en/docs/web/paging-template.md) (updated: 2026-12-18, ~461 tokens)
+  - Summary: Guide to configuring custom pagination URL templates in GoFrame's util/gpage module via the UrlTemplate property and the built-in page placeholder variable, with a complete…
+  - Keywords: GoFrame, GoFrame framework, gpage, util/gpage, pagination management, URL template, UrlTemplate, custom URL
+- [Pagination - Custom Paging](https://goframe.org/en/docs/web/paging-customization.md) (updated: 2026-12-18, ~844 tokens)
+  - Summary: Guide to customizing pagination styles and tag labels with util/gpage in the GoFrame framework. Because all fields and methods on gpage.Page are public, developers can wrap or…
+  - Sections: Custom Tag Replacement | Define Paging Tag Names
+  - Keywords: Custom Paging, Paging Management, GoFrame, GoFrame Framework, gpage, util/gpage, Request.GetPage, Tag Replacement

@@ -1,0 +1,29 @@
+# GoFrame — File Watching
+
+> Use the gfsnotify module in the GoFrame framework to implement the watching of files and directories. gfsnotify can detect changes such as addition, deletion, modification, and renaming of files, and provides convenient interface functions like Add and Remove…
+
+## Section Metadata
+
+- Section Path: Documentation / Components Category / System / File Watching
+- Section Page: https://goframe.org/en/docs/components/os-gfsnotify
+- Section Overview (Markdown): https://goframe.org/en/docs/components/os-gfsnotify.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 3 docs (~3,073 tokens, last updated: 2026-12-18)
+- Parent Section Index: [System](https://goframe.org/en/docs/components/os.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [File Watching - Add](https://goframe.org/en/docs/components/os-gfsnotify-add.md) (updated: 2026-12-18, ~1,541 tokens)
+  - Summary: Detailed guide to adding file and directory watches in GoFrame with os/gfsnotify. Covers basic Add usage, CREATE/WRITE/REMOVE/RENAME/CHMOD event bitmask constants and helpers,…
+  - Sections: Add Watch | Event Types and Bitmask Constants | WatchOption and Recursive Watching | Idempotent Registration: AddOnce | Self-Unregistering Inside a Callback: Exit | Standalone Watcher: Watcher Methods
+  - Keywords: GoFrame, GoFrame framework, gfsnotify, file watching, add watch, WatchOption, NoRecursive, recursive watching
+- [File Watching - Remove](https://goframe.org/en/docs/components/os-gfsnotify-remove.md) (updated: 2026-12-18, ~1,163 tokens)
+  - Summary: Complete guide to removing file and directory watches in GoFrame with os/gfsnotify using Remove, RemoveCallback, and Exit. Explains the signature difference between package-level…
+  - Sections: Removal Methods Overview | Example 1: Removing Callbacks by ID | Example 2: Timed Removal of Directory Watch Callback | Example 3: Auto-Removing Inside a Callback via Exit
+  - Keywords: GoFrame, GoFrame framework, gfsnotify, file watching, remove watch, Remove, RemoveCallback, Exit
+- [File Watching - System Vars](https://goframe.org/en/docs/components/os-gfsnotify-system-variables.md) (updated: 2024-11-24, ~369 tokens)
+  - Summary: In the Linux system, the gfsnotify module implements file and directory watching through the inotify feature, limited by system kernel parameters such as…
+  - Sections: Impact of System Variables | Viewing and Modifying
+  - Keywords: GoFrame, GoFrame framework, gfsnotify, file watching, inotify, system parameters, linux, watching instance

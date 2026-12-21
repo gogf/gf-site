@@ -1,0 +1,36 @@
+# GoFrame — 时间管理-gtime
+
+> gtime模块是GoFrame框架的通用时间管理模块，拓展了Golang标准库time的功能，提供了自定义的日期格式化语法，对PHP的date函数格式有良好兼容性，使PHP开发者在Go中实现时间管理时更加便利。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 组件列表 / 系统相关 / 时间管理-gtime
+- 栏目主页：https://goframe.org/docs/components/os-gtime
+- 栏目导读 (Markdown)：https://goframe.org/docs/components/os-gtime.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：5 篇（总计约 9,642 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[系统相关](https://goframe.org/docs/components/os.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [时间管理-时间格式](https://goframe.org/docs/components/os-gtime-format.md)（更新：2024-11-11，约 545 tokens）
+  - 摘要：GoFrame框架中的时间管理模块，重点讲解gtime.Time对象的时间格式自定义功能。通过对比标准库time.Time的Format方法，gtime提供了Layout方法以实现标准格式日期转换，同时列出了gtime模块支持的各种时间格式语法的细节，帮助开发者高效管理与转换日期时间。
+  - 关键词：时间管理, 时间格式, GoFrame, gtime, 时间转换, 自定义格式, 日期格式, 时间语法
+- [时间管理-时间对象](https://goframe.org/docs/components/os-gtime-time.md)（更新：2024-11-11，约 935 tokens）
+  - 摘要：通过GoFrame创建和管理时间对象，包括通过标准库time.Time对象、Unix时间戳、时间字符串等创建gtime.Time对象的方法。同时讲解了如何使用自定义和标准库格式对时间进行格式化，并展示了时间对象的链式操作示例，帮助开发者更高效地处理时间数据。
+  - 核心章节：时间对象 | 创建对象 | 使用示例
+  - 关键词：时间管理, 时间对象, GoFrame, 时间戳, 格式化, 标准库, 自定义时间, 时间字符串
+- [时间管理-工具方法](https://goframe.org/docs/components/os-gtime-common-funcs.md)（更新：2026-12-18，约 2,494 tokens）
+  - 摘要：系统介绍 GoFrame 框架中 os/gtime 时间管理组件的常用包级工具方法与时间单位常量，涵盖天、小时、分钟、秒、毫秒、微秒和纳秒时长简写常量、整型与字符串形式的多精度时间戳获取、多格式时间字符串智能解析、扩展支持天单位与小数天数及前导正负号与溢出校验的时长字符串解析、跨时区时间转换、任意文本中的时间信息提取以及函数执行耗时统计方法。
+  - 核心章节：基本说明 | 时间单位常量 | 常用工具方法 | 使用示例
+  - 关键词：GoFrame, GoFrame框架, gtime, 时间管理, 工具方法, 时间戳, TimestampStr, StrToTime
+- [时间管理-时区设置](https://goframe.org/docs/components/os-gtime-timezone.md)（更新：2026-12-18，约 829 tokens）
+  - 摘要：详细说明在 GoFrame 框架中使用 os/gtime 组件设置进程全局时区与执行单个时间对象时区转换的完整方案，深入解释全局时区只允许设置一次的限制条件、标准库时间包提前初始化问题的产生原因与通过独立引导包在程序入口最先导入的规避做法，并结合示例展示如何灵活运用时区位置转换、按时区名称转换以及本地时区还原方法应对多时区业务场景。
+  - 核心章节：SetTimeZone 设置全局时区 | 时区设置注意事项
+  - 关键词：GoFrame, GoFrame框架, gtime, 时区设置, SetTimeZone, ToLocation, ToZone, Local
+- [时间管理-方法介绍](https://goframe.org/docs/components/os-gtime-funcs.md)（更新：2026-12-18，约 4,839 tokens）
+  - 摘要：全面介绍 GoFrame 框架中 os/gtime 时间管理组件的核心公开方法与实用示例，系统涵盖时间对象构造系列、自定义与标准库时间格式化及原地转换、多精度时间戳获取与跨时区转换、时间加减与四舍五入截断运算、时间差值与深拷贝克隆、周期起止时间与纳秒精度控制、时间大小比较、闰年与 ISO 周数等日历统计，以及结构体 JSON 序列化和数据库读写接口实现。
+  - 核心章节：New | Now | NewFrom* 构造系列 | Format | FormatNew / FormatTo | Layout 等
+  - 关键词：GoFrame, GoFrame框架, gtime, 时间管理, 方法介绍, NewFromStr, FormatNew, LayoutNew

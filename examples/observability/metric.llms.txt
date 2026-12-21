@@ -1,0 +1,72 @@
+# GoFrame — 指标收集
+
+> GoFrame框架中的指标收集功能全面示例集合，基于OpenTelemetry标准和Prometheus实现。涵盖基础指标类型(Counter/Gauge/Histogram/UpDownCounter)、HTTP客户端指标收集、HTTP服务器指标收集、原生Prometheus直接集成、基于回调的异步指标、全局属性管理、仪表级属性作用域、动态属性注入等多种场景。展示了自动埋点、自定义指标创建、标签管理、指标聚合、Prometheus端点暴露、多种导出器配置等核心功能。适合服务性能监控、资源使用跟踪、SLA指标采集…
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：功能示例 / 可观测性 / 指标收集
+- 栏目主页：https://goframe.org/examples/observability/metric
+- 栏目导读 (Markdown)：https://goframe.org/examples/observability/metric.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：8 篇（总计约 4,911 tokens，最近更新：2026-02-11）
+- 上级栏目索引：[可观测性](https://goframe.org/examples/observability.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+### basic
+
+- [基础用法](https://goframe.org/examples/observability/metric/basic.md)（更新：2026-02-11，约 664 tokens）
+  - 摘要：演示在GoFrame中使用OpenTelemetry和Prometheus集成的全面基础指标类型及其用法。本示例展示了用于跟踪事件发生的计数器指标、用于测量分布的直方图指标、用于当前值的仪表指标、以及用于双向计数的UpDownCounter。主要功能包括:指标创建和注册、属性配置和标签、指标值记录和观察、与Prometheus导出器集成、OpenTelem…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明
+  - 关键词：指标, 基础, prometheus, opentelemetry, goframe
+
+### callback
+
+- [回调处理](https://goframe.org/examples/observability/metric/callback.md)（更新：2026-02-11，约 473 tokens）
+  - 摘要：演示在GoFrame中使用OpenTelemetry和Prometheus实现基于回调的指标收集以进行异步指标更新。本示例展示了指标的回调函数注册、通过回调自动更新指标值、异步指标观察、可观察的计数器和仪表模式、系统资源指标收集、以及定时指标更新。主要功能包括:非阻塞指标收集、周期性回调执行、系统指标集成(CPU、内存、goroutines)、延迟指标评估…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明
+  - 关键词：指标, 回调, prometheus, opentelemetry, goframe
+
+### dynamic_attributes
+
+- [动态属性](https://goframe.org/examples/observability/metric/dynamic_attributes.md)（更新：2026-02-11，约 615 tokens）
+  - 摘要：演示在GoFrame中使用OpenTelemetry和Prometheus管理动态指标属性以实现运行时属性更新。本示例展示了运行时属性修改、基于上下文的属性注入、请求作用域的指标标签、动态属性值解析、每请求指标自定义、以及灵活的标签模式。主要功能包括:在指标记录时更新属性、从请求上下文提取属性、注入用户/租户/会话ID、动态标签值计算、属性值缓存、生产级模…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明
+  - 关键词：指标, 动态属性, prometheus, opentelemetry, goframe
+
+### global_attributes
+
+- [全局属性](https://goframe.org/examples/observability/metric/global_attributes.md)（更新：2026-02-11，约 574 tokens）
+  - 摘要：演示在GoFrame中使用OpenTelemetry和Prometheus管理全局指标属性以实现一致的指标标签。本示例展示了全局属性配置和管理、跨所有指标自动应用属性、服务级元数据(service.name、service.version)、环境识别属性、一致的指标标签、以及属性继承模式。主要功能包括:集中式属性管理、自动属性传播、语义约定支持、多租户标签…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明
+  - 关键词：指标, 全局属性, prometheus, opentelemetry, goframe
+
+### http_client
+
+- [HTTP客户端](https://goframe.org/examples/observability/metric/http_client.md)（更新：2026-02-11，约 674 tokens）
+  - 摘要：演示在GoFrame中使用OpenTelemetry和Prometheus收集全面的HTTP客户端指标以监控出站HTTP请求。本示例展示了自动HTTP客户端埋点、请求持续时间直方图、按状态码和方法分类的请求计数指标、错误率跟踪、连接池指标、以及重试尝试监控。主要功能包括:无需代码更改的自动指标收集、详细的请求/响应属性、与GoFrame HTTP客户端集成…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明
+  - 关键词：指标, http客户端, prometheus, opentelemetry, goframe
+
+### http_server
+
+- [HTTP服务器](https://goframe.org/examples/observability/metric/http_server.md)（更新：2026-02-11，约 768 tokens）
+  - 摘要：演示在GoFrame中使用OpenTelemetry和Prometheus收集全面的HTTP服务器指标以监控入站HTTP请求。本示例展示了自动HTTP服务器埋点、请求延迟直方图、按端点和方法分类的吞吐量指标、HTTP状态码分布、并发请求跟踪、以及错误率监控。主要功能包括:通过中间件自动收集指标、详细的请求属性(路径、方法、状态)、与GoFrame HTTP…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明
+  - 关键词：指标, http服务器, prometheus, opentelemetry, goframe
+
+### meter_attributes
+
+- [指标计量器属性](https://goframe.org/examples/observability/metric/meter_attributes.md)（更新：2026-02-11，约 607 tokens）
+  - 摘要：演示在GoFrame中使用OpenTelemetry和Prometheus管理仪表级属性以实现作用域指标标签。本示例展示了仪表特定的属性配置、仪表内的属性作用域、隔离的指标标签、仪表级元数据管理、从仪表到指标的属性继承、以及精细的属性控制。主要功能包括:创建带有自定义属性的仪表、将属性作用域限制在特定指标组、隔离的属性命名空间、自动将属性应用于仪表指标、基…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明
+  - 关键词：指标, 计量器属性, prometheus, opentelemetry, goframe
+
+### prometheus
+
+- [Prometheus集成](https://goframe.org/examples/observability/metric/prometheus.md)（更新：2026-02-11，约 536 tokens）
+  - 摘要：演示在GoFrame中不使用OpenTelemetry直接集成Prometheus指标以实现轻量级监控解决方案。本示例展示了原生Prometheus客户端库的使用、直接向Prometheus注册表注册指标、counter、gauge、histogram和summary指标类型、自定义指标收集器、用于/metrics端点暴露的HTTP处理器、以及标签管理。主…
+  - 核心章节：简介 | 目录结构 | 功能特性 | 环境要求 | 使用说明 | 实现说明
+  - 关键词：指标, prometheus, 直接集成, goframe

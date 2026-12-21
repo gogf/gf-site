@@ -1,0 +1,53 @@
+# GoFrame — Microservice Development
+
+> A comprehensive overview of microservice development capabilities in the GoFrame framework. Covers core microservice concepts, loosely coupled componentized design, official service registry and discovery backends (etcd, consul, nacos, polaris, zookeeper,…
+
+## Section Metadata
+
+- Section Path: Documentation / Microservice Development
+- Section Page: https://goframe.org/en/docs/micro-service
+- Section Overview (Markdown): https://goframe.org/en/docs/micro-service.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 9 docs (~31,883 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Documentation](https://goframe.org/en/docs.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Preparation](https://goframe.org/en/docs/micro-service/prepare-environment.md) (updated: 2026-12-18, ~844 tokens)
+  - Summary: A complete environment preparation guide for microservice development with GoFrame v2.10.6. Covers the Go >= 1.25.0 baseline requirement, cross-platform installation of protoc and…
+  - Sections: Go Version Requirement | Dependency Installation | Framework Tools
+  - Keywords: environment preparation, microservices, gRPC protocol, GoFrame, GoFrame framework, Go 1.25.0, dependency installation, CLI development tool
+- [Project Structure](https://goframe.org/en/docs/micro-service/structure.md) (updated: 2026-12-18, ~2,169 tokens)
+  - Summary: A detailed guide to project structure and engineering conventions for microservice development in GoFrame v2.10.6. Covers single-repo and mono-repo (template-mono) project…
+  - Sections: Introduction | Protocol Files | Interface Files | Development Tools | Service Startup | Interface Implementation and Registration ...
+  - Keywords: GoFrame, GoFrame Framework, Microservices, Project Directory, Protocol Files, Interface Files, Development Tools, Service Startup
+- [Scaffold Components](https://goframe.org/en/docs/micro-service/scaffold.md) (updated: 2026-12-18, ~5,584 tokens)
+  - Summary: A complete guide to the grpcx scaffold package in GoFrame v2.10.6, covering all five core modules and exported APIs: Server lifecycle management and listened address queries,…
+  - Sections: Server - Server | Client - Client | Context - Ctx | Load Balancer - Balancer | Service Discovery - Resolver
+  - Keywords: GoFrame, GoFrame Framework, Microservices, gRPC, grpcx, Scaffold, Server, Client
+- [GRPC Server Configuration](https://goframe.org/en/docs/micro-service/config.md) (updated: 2026-12-18, ~2,977 tokens)
+  - Summary: A comprehensive guide to gRPC server configuration in GoFrame v2.10.6. Covers all fields of GrpcServerConfig, default values returned by NewConfig(), batch updates via SetWithMap…
+  - Sections: Introduction | Configuration Template | Programmatic Configuration and SetWithMap | Server-Side Unary Timeout Control (v2.10.6) | Notes
+  - Keywords: GoFrame, GoFrame Framework, Configuration Management, Server Configuration, GrpcServerConfig, Timeout, MethodTimeouts, UnaryTimeout
+- [GRPC Interceptor Component](https://goframe.org/en/docs/micro-service/interceptor.md) (updated: 2026-12-18, ~2,220 tokens)
+  - Summary: Comprehensive guide to using gRPC interceptors in the GoFrame framework with the grpcx component. Covers chaining unary and streaming interceptors on both server and client sides…
+  - Sections: Interceptor Usage | Interceptor List | Server Timeout Control (UnaryTimeout)
+  - Keywords: GoFrame, GoFrame Framework, gRPC Interceptor, Server Interceptor, Client Interceptor, grpcx Component, ChainUnary, ChainStream
+- [Service Registry and Discovery](https://goframe.org/en/docs/micro-service/registry-discovery.md) (updated: 2026-12-18, ~3,825 tokens)
+  - Summary: Comprehensive guide to service registry and discovery in the GoFrame microservice framework managed by the gsvc component. Covers all 6 official registry implementations (file,…
+  - Sections: Introduction | Component Activation | Common Components | Environment Variables and Service Key Configuration | Usage Examples | Related Documentation
+  - Keywords: GoFrame, GoFrame framework, service registry, service discovery, microservice architecture, gsvc component, etcd, zookeeper
+- [Service Registry and Discovery - Component Configuration](https://goframe.org/en/docs/micro-service/registry-discovery-components.md) (updated: 2026-12-18, ~6,232 tokens)
+  - Summary: A comprehensive configuration guide for all 6 official service registry and discovery components in GoFrame v2.10.6 (consul, nacos, etcd, polaris, zookeeper, and file), covering…
+  - Sections: Introduction | Consul | Nacos | etcd | Polaris | ZooKeeper ...
+  - Keywords: GoFrame, GoFrame framework, service registry, service discovery, gsvc, contrib/registry, consul, nacos
+- [Service Load Balancing](https://goframe.org/en/docs/micro-service/load-balance.md) (updated: 2026-12-18, ~3,903 tokens)
+  - Summary: In-depth guide to client-side load balancing with the GoFrame gsel component. Maps all four built-in strategies (default RoundRobin, Random, LeastConnection, and Weight) to their…
+  - Sections: Introduction | Strategy List | Configuring the Weight Strategy | Usage Examples | Related Documentation
+  - Keywords: GoFrame, GoFrame Framework, load balancing, gsel component, RoundRobin, Random, LeastConnection, Weight
+- [Service Configuration](https://goframe.org/en/docs/micro-service/config-service.md) (updated: 2026-12-18, ~4,129 tokens)
+  - Summary: Comprehensive guide to microservice configuration management in GoFrame using gcfg and all five official community config center adapters (Polaris, Nacos, Apollo, Kubernetes…
+  - Sections: Introduction | Common Components | Component Activation and Top-Level boot Initialization | Other Official Config Center Adapters | Dynamic Configuration Watching (WatcherAdapter and GetAdapterCtx) | End-to-End Polaris Walkthrough ...
+  - Keywords: GoFrame, GoFrame Framework, configuration management, microservices, Polaris, Apollo, Nacos, Consul

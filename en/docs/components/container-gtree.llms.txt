@@ -1,0 +1,25 @@
+# GoFrame — Tree
+
+> Comprehensive overview of GoFrame's gtree tree container package, covering both traditional and v2.10+ compile-time generic tree structures: Red-Black Tree (RedBlackTree/RedBlackKVTree), AVL Tree (AVLTree/AVLKVTree), and B-Tree (BTree/BKVTree). Details the [K…
+
+## Section Metadata
+
+- Section Path: Documentation / Components Category / Container / Tree
+- Section Page: https://goframe.org/en/docs/components/container-gtree
+- Section Overview (Markdown): https://goframe.org/en/docs/components/container-gtree.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 2 docs (~10,184 tokens, last updated: 2026-12-18)
+- Parent Section Index: [Container](https://goframe.org/en/docs/components/container.llms.txt)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [Tree - Usage](https://goframe.org/en/docs/components/container-gtree-example.md) (updated: 2026-12-18, ~2,102 tokens)
+  - Summary: Practical guide to using GoFrame's gtree containers, covering CRUD and ascending/descending in-order traversal on traditional RedBlackTree and AVLTree, as well as v2.10+ generic…
+  - Sections: Basic Usage | Ascending/Descending Traversal | Generic Usage Examples
+  - Keywords: GoFrame, GoFrame Framework, Tree Structure, RedBlackTree, AVLTree, RedBlackKVTree, AVLKVTree, gtree
+- [Tree - Methods](https://goframe.org/en/docs/components/container-gtree-funcs.md) (updated: 2026-12-18, ~8,082 tokens)
+  - Summary: Comprehensive method reference for GoFrame's gtree package, covering BTree, RedBlackTree, AVLTree, and v2.10+ generic trees RedBlackKVTree, AVLKVTree, and BKVTree with NilChecker/…
+  - Sections: NewBTree | NewBTreeFrom | Clone | Set | Sets | Get ...
+  - Keywords: GoFrame, GoFrame Framework, gtree, tree structure, BTree, RedBlackTree, AVLTree, RedBlackKVTree

@@ -1,0 +1,91 @@
+# GoFrame — 社区交流
+
+> 涵盖 GoFrame 社区交流群、社区实践投稿文章与开源赞助支持方式
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：社区交流
+- 文档版本：2.10.x(Latest)
+- 收录文档：16 篇（总计约 60,115 tokens，最近更新：2026-12-21）
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [社区交流](https://goframe.org/share.llms.txt)（1 篇，约 128 tokens）
+- [社区投稿](https://goframe.org/articles.llms.txt)（11 篇，约 49,460 tokens）：加入GoFrame社区投稿计划，分享您的GoFrame实践经验、技术心得与创新应用。通过投稿，您不仅可以帮助他人学习成长，还能建立个人技术影响力，获得官方渠道推广与技术支持，共同推动GoFrame生态繁荣发展。
+- [支持我们](https://goframe.org/supportus.llms.txt)（3 篇，约 8,744 tokens）
+
+## 收录文档 (Documents)
+
+### 社区交流
+
+- [技术交流群](https://goframe.org/share/group.md)（更新：2026-02-11，约 128 tokens）
+  - 摘要：加入GoFrame框架的技术交流群，参与GoFrame实战群和微信群，获取最新的框架发展动态和技术交流。我们提供多个QQ群和微信群，供爱好者们分享经验和交流开发心得，并持续关注GoFrame的最新资讯。
+  - 核心章节：加入QQ群 | 加入微信群 | 微信公众号
+  - 关键词：GoFrame, GoFrame框架, 技术交流群, QQ群, 微信群, 实战群, 编程社区, 软件开发
+
+### 社区投稿
+
+- [Golang框架选型比较: goframe, beego, iris和gin](https://goframe.org/articles/framework-comparison-goframe-beego-iris-gin.md)（更新：2025-05-08，约 8,572 tokens）
+  - 摘要：深入对比GoFrame、Beego、Iris和Gin四大Golang Web框架的特性、优势和实践经验，从模块化设计、易用性、文档完善度、工程化等多个维度进行分析，为团队技术选型提供参考。包含实际项目经验分享及框架迁移案例。
+  - 核心章节：评估指标 | 横向比较 | 经验分享 | 团队最初痛点 | 进一步的痛点 | 最终的抉择
+  - 关键词：GoFrame, Beego, Iris, Gin, Golang框架对比, Web框架, 框架选型, 技术选型
+- [社区投稿](https://goframe.org/articles.md)（更新：2026-02-11，约 1,783 tokens）
+  - 摘要：加入GoFrame社区投稿计划，分享您的GoFrame实践经验、技术心得与创新应用。通过投稿，您不仅可以帮助他人学习成长，还能建立个人技术影响力，获得官方渠道推广与技术支持，共同推动GoFrame生态繁荣发展。
+  - 核心章节：1. 为什么要参与社区投稿？ | 2. 可以投稿哪些内容？ | 3. 投稿要求和指南 | 4. 投稿福利 | 5. 联系我们 | 6. 精选投稿展示
+  - 关键词：GoFrame, 社区投稿, 技术分享, 实战案例, 入门教程, 开发经验, 源码解析, 开源贡献
+- [从GoFrame的一个性能追问到Golang官方代码合入：祝贺核心成员hailaz为Go官方工具链贡献PR](https://goframe.org/articles/goframe-hailaz-golang-tools-pr700.md)（更新：2026-11-27，约 4,198 tokens）
+  - 摘要：2026年11月26日，GoFrame核心成员hailaz提交的golang/tools#700正式合入Go官方工具链。文章从社区性能反馈出发，讲清go env子进程如何拖慢代码生成，以及这次优化如何反哺全球Go开发者。
+  - 核心章节：一、缘起：一句“还需要深入排查”的工程承诺 | 二、深潜：一行无条件执行的go env，拖慢了多少代码生成器？ | 三、破局：用sync.OnceValues打造零子进程快路径 | 四、七年同行：从第79号PR到核心团队的中坚力量 | 五、星火成炬：期待更多的你，一起参与GoFrame建设
+  - 关键词：GoFrame, hailaz, golang/tools, goimports, imports.Process, 性能优化, 代码生成, 开源贡献
+- [打造高性能实时通信：Go语言SSE实现指南](https://goframe.org/articles/go-sse-implementation-guide.md)（更新：2025-03-30，约 5,888 tokens）
+  - 摘要：使用Go语言实现高性能实时通信的最佳实践，详细剖析SSE技术的原理、应用场景及AI领域的实践。从基础实现到分布式架构，覆盖单客户端消息发送、广播消息、Redis集成以及多协程并发处理等核心技术，并提供完整代码示例和性能优化策略。
+  - 核心章节：1. 什么是SSE？ | 2. SSE的应用场景 | 3. SSE在AI领域的应用 | 4. 使用Go实现SSE | 5. SSE实现的最佳实践 | 6. 总结
+  - 关键词：Go, SSE, Server-Sent Events, 实时通信, AI流式输出, 分布式消息, Redis发布订阅, 客户端推送
+- [突破性能瓶颈：Go语言实现电商系统千万级数据分库分表实战](https://goframe.org/articles/go-ecommerce-database-sharding-millions.md)（更新：2025-03-20，约 4,223 tokens）
+  - 摘要：本文从电商系统业务实战场景出发，以Go语言和MySQL数据库为例，详细介绍针对业务数据库分库分表的设计思路和具体实现方法，帮助开发者轻松应对大数据量挑战。
+  - 核心章节：前言 | 分库分表的业务场景 | 电商订单系统案例 | 分库分表实现中的关键点 | 最佳实践 | 总结
+  - 关键词：GoFrame, 分库分表, 数据库分片, 水平扩展, MySQL分库分表
+- [为Go应用增加完整的权限认证能力](https://goframe.org/articles/rbac-permission-authentication-in-go.md)（更新：2026-01-29，约 5,863 tokens）
+  - 摘要：使用Go中间件和元数据实现统一的接口鉴权控制，设计并实现一个完整的RBAC权限认证系统，包括基于元数据的统一中间件实现和基于数据库的动态权限管理方案
+  - 核心章节：1. 引言 | 2. 使用中间件实现接口鉴权 | 3. 权限认证系统实战 | 4. 一些最佳实践建议
+  - 关键词：权限认证, RBAC, GoFrame, 中间件, 元数据, 接口鉴权, Go权限管理, 权限控制
+- [Go开发中如何优雅地使用错误码](https://goframe.org/articles/use-error-code-gracefully-in-golang.md)（更新：2025-03-18，约 3,701 tokens）
+  - 摘要：本文详细探讨了错误码的发展历史、使用场景及最佳实践，并结合 GoFrame 框架的 gerror 组件进行实践指导
+  - 核心章节：错误码的发展历史 | 为什么要使用错误码 | 整型与字符串错误码 | Go错误处理模式对比 | 错误码的工程管理方式 | 错误码的最佳实践 等
+  - 关键词：goframe, error code, gerror, error handling, go, best practices
+- [Go事务处理最佳实践：保证数据一致性的正确方法](https://goframe.org/articles/database-transaction-practice.md)（更新：2025-03-31，约 4,217 tokens）
+  - 摘要：深入探讨Go语言中事务处理的最佳实践，包括基本事务操作、隔离级别选择、锁策略优化、模块化设计以及分布式事务解决方案。通过电商订单系统实战案例，演示如何构建高性能、高可靠的事务处理模块，确保数据一致性和系统稳定性
+  - 核心章节：1. 事务处理的业务场景与必要性 | 2. GoFrame事务处理基础 | 3. 实战案例：电商订单系统的事务处理 | 4. 事务处理的注意事项与最佳实践 | 5. 总结
+  - 关键词：GoFrame, 事务处理, 数据一致性, 隔离级别, 乐观锁, 分布式事务, SAGA模式, 模块化设计
+- [何时使用panic？深入理解Go错误处理的最佳实践](https://goframe.org/articles/when-to-use-panic-in-go.md)（更新：2025-04-08，约 3,024 tokens）
+  - 摘要：深入探讨Go语言中何时应该使用panic而非返回错误，通过实例分析了预期错误与代码缺陷的区别，以及在安全检查、配置加载等场景中的最佳错误处理策略。
+  - 核心章节：panic与返回错误的对比 | 为什么panic被认为是不好的？ | 什么时候panic是合适的？ | 实际案例分析 | 总结
+  - 关键词：GoFrame, panic, recover, 错误处理, 代码缺陷, 预期错误, Go最佳实践, 安全检查
+- [GoFrame官网正式支持GEO：让AI Agent读文档更快、更准、效果更好](https://goframe.org/articles/goframe-geo-ai-agent-guide.md)（更新：2026-12-21，约 1,932 tokens）
+  - 摘要：直接将网页链接喂给AI查GoFrame文档，常因HTML噪音多、图表丢失或抓到旧版本导致回答不准。goframe.org现已全面支持GEO，通过llms.txt与.md镜像让AI自动高效读取，无需改变习惯即可提升开发准确率。
+  - 核心章节：什么是GEO | GoFrame官网已支持哪些GEO能力 | 直接拷贝官网URL喂给AI Agent，会发生什么变化 | 开发同学需要注意什么？几乎零负担 | 结语
+  - 关键词：GoFrame, GEO, 生成式引擎优化, AI Agent, llms.txt, Markdown, JSON-LD, Mermaid
+- [SQL Migrate数据库迁移与版本管理：管理数据库结构变更的有效方法](https://goframe.org/articles/sql-migrate-database-migration.md)（更新：2025-05-05，约 6,502 tokens）
+  - 摘要：本文全面剖析了数据库迁移与版本管理的关键技术，从手动SQL脚本到golang-migrate等专业工具，并提供了实用的最佳实践和生产环境安全审核方案，帮助团队实现可控、可追踪的数据库变更管理。
+  - 核心章节：1. 数据库迁移与版本管理的业务场景与必要性 | 2. 数据库迁移与版本管理的常见方式 | 3. 推荐的数据库迁移与版本管理方式 | 4. 最佳实践建议 | 5. 总结
+  - 关键词：数据库迁移, 版本管理, golang-migrate, SQL审核, GoFrame, 持续集成, 多环境部署, 数据库版本控制
+- [TechEmpower Web Benchmarks最新性能评测](https://goframe.org/articles/techempower-web-benchmarks-r23.md)（更新：2025-03-17，约 1,340 tokens）
+  - 摘要：详细介绍GoFrame框架在TechEmpower Web Benchmarks Round 23中的表现及与其他Go框架的性能对比
+  - 核心章节：TechEmpower Web Benchmarks简介 | 评测机制解析 | GoFrame在Round 23中的表现 | 性能演进趋势 | 测试环境说明 | 结论
+  - 关键词：techempower, Web Benchmarks, 性能评测, GoFrame性能, Go框架对比
+
+### 支持我们
+
+- [Warm Coffee☕️](https://goframe.org/supportus/donate.md)（更新：2026-07-13，约 7,271 tokens）
+  - 摘要：We currently accept donation by Wechat/ Alipay/ Gitee, please note your github/ gitee account in your payment bill.
+  - 核心章节：Alipay | Wechat | Donates
+- [代码文档贡献](https://goframe.org/supportus/pr.md)（更新：2024-11-19，约 661 tokens）
+  - 摘要：GoFrame 是一个开源、免费的框架，欢迎所有开发者为其代码和文档贡献力量。通过GitHub主库，您可以参与代码贡献，加入我们开发的史册。此外，您还能通过完善官网文档、撰写博客或录制视频的方式帮助推广GoFrame框架。
+  - 核心章节：一、代码贡献 | 二、文档贡献 | 三、其他帮助
+  - 关键词：GoFrame, GoFrame框架, 开源, 代码贡献, 文档贡献, GitHub, gitee, 开源项目
+- [加入社区团队](https://goframe.org/supportus/team.md)（更新：2024-11-08，约 812 tokens）
+  - 摘要：随着GoFrame框架的不断壮大，我们致力于进一步改进，加强版发布吸引更多关注。加入社区团队能解决工作实际问题，掌握最新发展动态，参与内部设计和技术讨论，享受不定期分享带来的成就感和技术提升。此外，还能通过与志同道合的技术大佬开拓交际，增强简历竞争力。积极参与项目开发和推广，共同处理社区问题，分享经验。严格条件确保成员质量，欢迎成熟企业贡献力量。
+  - 核心章节：一、为什么要向社区招募呢？ | 二、成为社区团队成员能获得什么呢？ | 三、我们之间也有君子约定哦！ | 四、成为社区团队成员的条件 | 五、如何成为社区团队成员呢
+  - 关键词：GoFrame, GoFrame框架, 开源项目, 社区团队, 技术分享, 项目开发, 开源参与, 职场竞争力

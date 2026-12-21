@@ -1,0 +1,49 @@
+# GoFrame — 服务监控告警
+
+> 介绍GoFrame框架的服务监控告警功能，从 v2.7 版本开始提供。开发者可以快速实现监控指标及其暴露，包括内置指标、同步指标、异步指标、指标属性等多个方面。支持 HTTP Client、HTTP Server 等组件的监控指标，便于对系统进行全面监控、及时预警和性能分析。
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发手册 / 服务可观测性 / 服务监控告警
+- 栏目主页：https://goframe.org/docs/obs/metrics
+- 栏目导读 (Markdown)：https://goframe.org/docs/obs/metrics.md
+- 文档版本：2.10.x(Latest)
+- 收录文档：8 篇（总计约 18,924 tokens，最近更新：2026-12-18）
+- 上级栏目索引：[服务可观测性](https://goframe.org/docs/obs.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [监控告警-基本介绍](https://goframe.org/docs/obs/metrics-intro.md)（更新：2026-12-18，约 1,663 tokens）
+  - 摘要：全面介绍 GoFrame 框架服务监控与告警体系的基础知识，重点讲解业界可观测性标准 OpenTelemetry Metrics 的设计理念与核心组件结构，涵盖 Meter Provider、Meter、Instrument、Measurements、View、Metric Reader 与 Metric Exporter 及其数据流转关系。详细对比同步指…
+  - 核心章节：OpenTelemetry | 框架监控组件 | 参考资料
+  - 关键词：GoFrame, GoFrame框架, 监控告警, OpenTelemetry, 指标类型, 插件接口化, Metrics标准, 抽象解耦设计
+- [监控告警-基本使用](https://goframe.org/docs/obs/metrics-example.md)（更新：2026-12-18，约 3,666 tokens）
+  - 摘要：详细介绍在 GoFrame v2.10.6 框架中使用 gmetric 组件开发业务监控指标的完整流程。内容涵盖全局指标提供者与常用工具函数（获取与设置全局提供者、启用状态检测及全量指标查询）、Meter 组件对象与同步异步指标对象的创建及 MetricOption 配置项说明、otelmetric.NewProvider 与全部 5 个初始化选项（包含…
+  - 核心章节：基本介绍 | 指标管理组件的创建 | 监控指标对象的创建 | 初始化监控指标实现 | 监控指标对象的使用 | 监控指标的数据读取
+  - 关键词：GoFrame, GoFrame框架, 监控指标, otelmetric, OpenTelemetry, gmetric, Provider, NewProvider
+- [监控告警-同步指标](https://goframe.org/docs/obs/metrics-sync.md)（更新：2026-12-18，约 1,578 tokens）
+  - 摘要：详细介绍在 GoFrame v2.10.6 框架中使用 gmetric 同步监控指标的开发实践，深入讲解 Counter、UpDownCounter（递增、递减与任意增减操作）以及 Histogram（直方图样本记录与分桶边界查询）三种同步指标类型的接口定义、适用场景与 Prometheus 指标类型映射关系，并结合完整示例对比通过…
+  - 核心章节：基本介绍 | Counter & UpDownCounter | Histogram | Prometheus Exporter
+  - 关键词：GoFrame, GoFrame框架, 监控告警, 同步指标, Counter, UpDownCounter, Histogram, UpDownCounterPerformer
+- [监控告警-异步指标](https://goframe.org/docs/obs/metrics-async.md)（更新：2026-12-18，约 1,633 tokens）
+  - 摘要：详细介绍在 GoFrame v2.10.6 框架下使用 gmetric 异步监控指标的开发方法与核心规范，系统讲解 ObservableCounter、ObservableUpDownCounter 与 ObservableGauge 三种异步指标类型的特点、Prometheus 映射关系与典型业务场景，重点澄清回调函数中 Observe 传入的是当前累计…
+  - 核心章节：基本介绍 | Meter Callback | Metric Callback | Prometheus Exporter
+  - 关键词：GoFrame, GoFrame框架, 异步指标, 监控告警, ObservableCounter, ObservableUpDownCounter, ObservableGauge, RegisterCallback
+- [监控告警-指标属性](https://goframe.org/docs/obs/metrics-attributes.md)（更新：2026-12-18，约 3,566 tokens）
+  - 摘要：详细介绍 GoFrame v2.10.6 监控告警组件中指标属性（即 Prometheus 标签）的完整使用方法，涵盖常量属性、运行时变量属性与全局属性（包括按组件名精确匹配、基于 InstrumentPattern 正则表达式批量匹配框架内置指标及空配置全局默认生效）三种灵活的属性注入方式，同时深入讲解内置环境通用属性构造函数…
+  - 核心章节：常量属性 | 变量属性 | 全局属性 | 常用属性辅助 API
+  - 关键词：GoFrame, GoFrame框架, 监控告警, 指标属性, 常量属性, 变量属性, 全局属性, SetGlobalAttributes
+- [监控告警-内置指标](https://goframe.org/docs/obs/metrics-builtin.md)（更新：2026-12-18，约 2,266 tokens）
+  - 摘要：详细介绍 GoFrame v2.10.6 框架内置的 Go 运行时基础监控指标开启与使用方法。重点说明升级至 OpenTelemetry v1.45.0 与 runtime v0.70.0 后，通过 otelmetric.WithBuiltInMetrics() 默认采集并暴露的 8 项新版 go.* 标准语义约定指标（涵盖运行内存、内存上限、堆分配字节与…
+  - 核心章节：基本介绍 | 默认内置指标说明（OpenTelemetry Go 标准指标） | 旧版内置指标兼容说明（已废弃）
+  - 关键词：GoFrame, GoFrame框架, 内置指标, 监控告警, Go运行时指标, WithBuiltInMetrics, OpenTelemetry, Prometheus
+- [监控告警-组件指标](https://goframe.org/docs/obs/metrics-components.md)（更新：2026-12-18，约 487 tokens）
+  - 摘要：列举 GoFrame v2.10.6 框架中已内置支持可观测性监控指标的核心组件清单，明确列出 HTTP Client（github.com/gogf/gf/v2/net/gclient.Client）与 HTTP Server（github.com/gogf/gf/v2/net/ghttp.Server）对应的组件标识名称、版本号及详细指标文档入口，并提…
+  - 核心章节：框架组件指标列表 | 为内置组件指标注入全局属性
+  - 关键词：GoFrame, GoFrame框架, 监控告警, 组件指标, HTTP Client, HTTP Server, gclient, ghttp
+- [监控告警-指标暴露与上报](https://goframe.org/docs/obs/metrics-export.md)（更新：2026-12-18，约 4,065 tokens）
+  - 摘要：系统介绍 GoFrame v2.10.6 监控指标社区组件 otelmetric 的 Provider 完整配置项与多种生产导出模式。详细说明 WithReader、WithView、WithResource、WithBuiltInMetrics 及 v2.9 新增的 WithExemplarFilter（实现指标与链路 TraceID 的…
+  - 核心章节：基本介绍 | otelmetric Provider 完整配置项 | Prometheus Pull 暴露的两种生产方式 | OTLP Push 主动上报（OpenTelemetry v1.45.0） | 全局注册与优雅退出实践
+  - 关键词：GoFrame, GoFrame框架, 监控告警, otelmetric, OpenTelemetry, Prometheus, PrometheusHandler, StartPrometheusMetricsServer
