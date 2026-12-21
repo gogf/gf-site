@@ -1,0 +1,58 @@
+# GoFrame — 开发工具
+
+> GoFrame 框架提供了功能强大的 gf 命令行开发辅助工具，是框架发展的一个重要组成部分，工具开源项目地址： https://github.com/gogf/gf-cli
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：开发工具
+- 栏目主页：https://goframe.org/开发工具
+- 栏目导读 (Markdown)：https://goframe.org/开发工具.md
+- 文档版本：1.16.x
+- 收录文档：15 篇（总计约 6,536 tokens，最近更新：2024-12-09）
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 子栏目索引 (Sub-Column Indexes)
+
+- [gen 代码生成](https://goframe.org/开发工具/gen 代码生成.llms.txt)（2 篇，约 2,231 tokens）：最新的 CLI 工具版本功能会随着 GoFrame 框架的最新版本编译，引入如果本地的 CLI 工具自动化生成的代码与项目的 GoFrame 框架版本出现兼容性问题时，建议升级项目框架版本，或者自定义安装旧版本的 CLI 工具。旧版本CLI工具安装方式参考仓库首页介绍：…
+
+## 收录文档 (Documents)
+
+### 本栏目直属文档
+
+- [version 版本查看](https://goframe.org/开发工具/version 版本查看.md)（更新：2024-10-31，约 75 tokens）
+  - 摘要：使用方式：
+- [build 交叉编译](https://goframe.org/开发工具/build 交叉编译.md)（更新：2024-10-31，约 1,355 tokens）
+  - 摘要：使用方式：
+- [docker 镜像编译](https://goframe.org/开发工具/docker 镜像编译.md)（更新：2024-10-31，约 606 tokens）
+  - 摘要：使用方式：
+- [install 工具安装](https://goframe.org/开发工具/install 工具安装.md)（更新：2024-10-31，约 203 tokens）
+  - 摘要：项目地址： https://github.com/gogf/gf-cli
+- [init 项目创建](https://goframe.org/开发工具/init 项目创建.md)（更新：2024-10-31，约 230 tokens）
+  - 摘要：使用方式：
+- [run 热编译(自动编译)](https://goframe.org/开发工具/run 热编译-自动编译.md)（更新：2024-10-31，约 527 tokens）
+  - 摘要：注意
+  - 核心章节：注意 | 查看命令使用帮助 | 使用示例 | 常见问题
+- [swagger API文档生成](https://goframe.org/开发工具/swagger API文档生成.md)（更新：2024-10-31，约 373 tokens）
+  - 摘要：使用方式：
+- [pack 资源打包](https://goframe.org/开发工具/pack 资源打包.md)（更新：2024-10-31，约 293 tokens）
+  - 摘要：使用方式：
+- [get 依赖包下载](https://goframe.org/开发工具/get 依赖包下载.md)（更新：2024-10-31，约 125 tokens）
+  - 摘要：使用方式：
+- [mod 包管理扩展功能](https://goframe.org/开发工具/mod 包管理扩展功能.md)（更新：2024-10-31，约 106 tokens）
+  - 摘要：使用方式：
+- [update 工具更新](https://goframe.org/开发工具/update 工具更新.md)（更新：2024-10-31，约 81 tokens）
+  - 摘要：使用方式： gf update
+- [help 命令行帮助](https://goframe.org/开发工具/help 命令行帮助.md)（更新：2024-10-31，约 26 tokens）
+  - 摘要：使用方式：
+
+### gen 代码生成
+
+- [gen dao(重点)](https://goframe.org/开发工具/gen 代码生成/gen dao-重点.md)（更新：2024-11-04，约 1,568 tokens）
+  - 摘要：dao 命令用于生成 dao 数据访问对象文件，以及 model 数据结构定义文件。推荐使用配置文件来管理生成规则。
+  - 核心章节：使用方式 | 配置示例 | 参数说明
+- [gen model](https://goframe.org/开发工具/gen 代码生成/gen model.md)（更新：2024-12-09，约 663 tokens）
+  - 摘要：gen model 命令生成的 model 采用包管理方式维护数据表操作及数据结构定义，一张数据表一个包。
+- [gen 代码生成](https://goframe.org/开发工具/gen 代码生成.md)（更新：2024-10-31，约 305 tokens）
+  - 摘要：最新的 CLI 工具版本功能会随着 GoFrame 框架的最新版本编译，引入如果本地的 CLI 工具自动化生成的代码与项目的 GoFrame 框架版本出现兼容性问题时，建议升级项目框架版本，或者自定义安装旧版本的 CLI 工具。旧版本CLI工具安装方式参考仓库首页介绍： https://github.com/gogf/gf-cli
+  - 核心章节：使用方式 | 注意事项

@@ -1,0 +1,19 @@
+# GoFrame — 错误管理
+
+> - gerror (错误处理)
+
+## 栏目元信息 (Column Metadata)
+
+- 栏目路径：模块列表 / 错误管理
+- 栏目主页：https://goframe.org/模块列表/错误管理
+- 栏目导读 (Markdown)：https://goframe.org/模块列表/错误管理.md
+- 文档版本：1.16.x
+- 收录文档：1 篇（总计约 32 tokens，最近更新：2024-10-31）
+- 上级栏目索引：[模块列表](https://goframe.org/模块列表.llms.txt)
+- 全站总索引：https://goframe.org/llms.txt
+- 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
+
+## 收录文档 (Documents)
+
+- [gerror (错误处理)](https://goframe.org/模块列表/错误管理/gerror -错误处理.md)（更新：2024-10-31，约 32 tokens）
+  - 摘要：错误处理功能由 gerror 模块实现，具体请参考 错误处理 章节。
