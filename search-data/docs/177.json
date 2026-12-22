@@ -1,0 +1,1 @@
+[["如何打印error变量，打印出error对应的堆栈而不是日志方法调用时的堆栈","如何打印error变量打印出error对应的堆栈而不是日志方法调用时的堆栈","通过以下方法只会打印error的字符串描述信息，并且堆栈只是日志方法Error调用时的堆栈： g.Log().Error(ctx, err) 如果想要打印error变量的堆栈，并不想打印Error方法调用时的堆栈，可以通过以下方式： g.Log().Printf(ctx, \"%+v\", err) 参考连接： https://github.com/gogf/gf/issues/1640 错误处理-其他特性"]]

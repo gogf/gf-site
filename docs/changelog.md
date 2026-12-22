@@ -6,10 +6,19 @@ locale: "zh-Hans"
 version: "2.10.x(Latest)"
 section: "文档"
 category: "文档"
-description: "- 12-21 16 sync v2.10.7 component documentation in zh and en"
+description: "- 12-22 17:01 - [John] - up"
 ---
 
 # 文档更新记录
+
+- [12-22 17:01](https://github.com/gogf/gf-site/commit/8fc9df237c04f6c3b6ea5ec48cd49a1556ca8756) - [John] - up
+    - [AI文档索引与LLMs支持 (llms.txt)](https://goframe.org/ai/llms-txt)
+    - [GoFrame Skills](https://goframe.org/ai/goframe-skills)
+    - [AI Coding](https://goframe.org/ai)
+    - [本地Agent配置 (gf agents)](https://goframe.org/ai/local-agents)
+    - [环境安装](https://goframe.org/docs/install-go/index)
+    - [编码助手-agents](https://goframe.org/docs/cli/agents)
+    - [写在最前](https://goframe.org/preface)
 
 - [12-21 16:14](https://github.com/gogf/gf-site/commit/0b99be668758eefed116917f362320e531583138) - [John] - docs: sync v2.10.7 component documentation in zh and en
     - [Cookie](https://goframe.org/docs/web/cookie)
@@ -41,12 +50,9 @@ description: "- 12-21 16 sync v2.10.7 component documentation in zh and en"
     - [服务注册发现-gsvc](https://goframe.org/docs/components/net-gsvc)
 
 - [12-21 11:12](https://github.com/gogf/gf-site/commit/c4c54c12654ec5e21e7678e16bd7b8d75a96187d) - [John] - feat(geo): replace topic bundles with per-section llms.txt indexes and UI
-    - [AI文档索引与LLMs支持 (llms.txt)](https://goframe.org/ai/llms-txt)
-    - [AI Vibe Coding](https://goframe.org/ai/vibe-coding)
     - [写在最前](https://goframe.org/preface)
 
 - [12-18 20:17](https://github.com/gogf/gf-site/commit/016f35e71bb104c677df704a910b233df7ffbf3c) - [John] - docs: complete v2.10.6 bilingual sync for components, examples, courses and i18n
-    - [AI文档索引与LLMs支持 (llms.txt)](https://goframe.org/ai/llms-txt)
     - [1.3.环境准备](https://goframe.org/course/proxima-book/about-prepare)
     - [3.1.前置准备](https://goframe.org/course/proxima-book/word-prepare)
     - [3.5.启动运行](https://goframe.org/course/proxima-book/word-run)
@@ -144,10 +150,6 @@ description: "- 12-21 16 sync v2.10.7 component documentation in zh and en"
     - [ZooKeeper](https://goframe.org/examples/registry/zookeeper)
 
 - [12-18 15:58](https://github.com/gogf/gf-site/commit/2f51b272bc9c585ee4b66d0d9016aa143a1fad00) - [John] - up
-    - [AI文档索引与LLMs支持 (llms.txt)](https://goframe.org/ai/llms-txt)
-    - [GoFrame Skills](https://goframe.org/ai/goframe-skills)
-    - [AI Vibe Coding](https://goframe.org/ai/vibe-coding)
-    - [本地Agent配置 (gf agents)](https://goframe.org/ai/local-agents)
     - [Cookie](https://goframe.org/docs/web/cookie)
     - [HTTPClient-代理Proxy设置](https://goframe.org/docs/web/http-client-proxy)
     - [HTTPClient-基本使用](https://goframe.org/docs/web/http-client-example)
@@ -581,11 +583,8 @@ description: "- 12-21 16 sync v2.10.7 component documentation in zh and en"
     - [Warm Coffee☕️](https://goframe.org/supportus/donate)
 
 - [02-28 19:28](https://github.com/gogf/gf-site/commit/53165cc0c6ba93c88e46458e91fbd3b8b6997b18) - [John] - ai docs update
-    - [GoFrame Skills](https://goframe.org/ai/goframe-skills)
 
 - [02-28 10:42](https://github.com/gogf/gf-site/commit/4360ff2eac6572dbecd6d26c3310c1f93272329e) - [John] - add ai docs
-    - [GoFrame Skills](https://goframe.org/ai/goframe-skills)
-    - [AI Vibe Coding](https://goframe.org/ai/vibe-coding)
 
 - [02-11 15:54](https://github.com/gogf/gf-site/commit/a54beeb9a900502e40cde8e6b81e9f3341468f1f) - [John Guo] - docs update for agent skills purpose (#310)
     - [交叉编译-build](https://goframe.org/docs/cli/build)
@@ -736,5 +735,3 @@ description: "- 12-21 16 sync v2.10.7 component documentation in zh and en"
     - [项目部署](https://goframe.org/docs/deploy)
     - [MVC开发实例](https://goframe.org/examples/practices/mvc-demo-chat)
     - [快速开发示例](https://goframe.org/examples/practices/quick-demo)
-
-- [02-11 10:55](https://github.com/gogf/gf-site/commit/0c83db0d4add08819d650c57b9cffc7aca1cf368) - [hailaz] - docs: 添加 Go 1.26 发布说明文档 (#312)

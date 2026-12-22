@@ -1,0 +1,1 @@
+[["","","在本章节中，我们使用GoFrame完成了一个注册接口。初步接触了GoFrame并学会了以下内容： 安装数据库驱动； 使用gf gen dao生成数据模型； 通过dao调用GoFrame ORM与数据库交互； 编写api文件并使用gf gen ctrl生成控制器； Controller层调用Logic层完成业务逻辑； 接口参数校检与i18n。"]]
