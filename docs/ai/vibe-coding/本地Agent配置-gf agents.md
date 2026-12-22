@@ -186,7 +186,7 @@ make agents agent=claude
 
 ### 1. 维护项目单一规范源
 
-在项目根目录创建 `AGENTS.md`（记录团队代码规范、目录约定、构建与测试命令），并建立 `.agents/skills/`（及可选的 `.agents/prompts/`）。使用 `npx skills` 安装官方 `GoFrame Skills` 并将其纳入规范源：
+在项目根目录创建 `AGENTS.md`（记录团队代码规范、目录约定、构建与测试命令），并建立 `.agents/skills/`（及可选的 `.agents/prompts/`）。推荐直接使用 [项目 AGENTS.md 模板与初始化提示词](./项目AGENTS模板与初始化提示词.md) 生成并合并业务项目规范，也可以手动使用 `npx skills` 安装官方 `GoFrame Skills` 并将其纳入规范源：
 
 ```bash
 npx skills add github.com/gogf/skills
@@ -209,6 +209,7 @@ npx skills add github.com/gogf/skills
 
 ## 相关文档
 
+- [项目 AGENTS.md 模板与初始化提示词](./项目AGENTS模板与初始化提示词.md)
 - [GoFrame Skills](./GoFrame%20Skills.md)
 - [AI文档索引与LLMs支持 (llms.txt)](./AI文档索引与LLMs支持.md)
 - [框架开发工具 CLI](../../docs/开发工具/开发工具.md)

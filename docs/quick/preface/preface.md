@@ -63,6 +63,7 @@ description: 'GoFrame 官方入门导读与学习路线指南。面向 Go 新手
 
 如果你日常使用 `Claude Code`、`Cursor`、`Codex`、`GitHub Copilot`、`Gemini CLI`、`Windsurf`、`Antigravity` 等 `AI` 编码工具开发 `GoFrame` 项目，推荐先浏览官方的 [AI Vibe Coding](/ai/vibe-coding) 栏目：
 
+- **[项目 AGENTS.md 模板与初始化提示词](/ai/project-agents)**：通过官方模板与一条提示词为依赖 `github.com/gogf/gf/v2` 的项目完成 `AGENTS.md`、`.agents/`、Skills、`gf agents` 与 `gf mcp` 配置；
 - **[GoFrame Skills](/ai/goframe-skills)**：官方 `goframe-v2` 技能集（`npx skills add github.com/gogf/skills`），让 `AI` 编辑器深度理解 `GoFrame` 开发规范与最佳实践；
 - **[本地 Agent 配置 (`gf agents`)](/ai/local-agents)**：`gf CLI` 内置命令，将项目的 `AGENTS.md` 与 `.agents/` 规范源通过相对软链统一接入 67 款本地 `AI` 编程工具；
 - **[AI 文档索引与 LLMs 支持 (`llms.txt`)](/ai/llms-txt)**：提供 `/llms.txt`、覆盖全站层级目录的栏目 `.llms.txt` 轻量索引与单页 `.md` 原文端点，便于 `AI` 编辑器与自定义 `Agent` / `RAG` 高精度查证官方文档。

@@ -326,6 +326,7 @@ After saving the configuration, reconnect or restart the client so it loads the 
 - [Coding Agents](./编码助手-agents.md)
 - [Local Agent Setup (gf agents)](../../ai/vibe-coding/本地Agent配置-gf%20agents.md)
 - [GoFrame Skills](../../ai/vibe-coding/GoFrame%20Skills.md)
+- [Project AGENTS.md Template & Init Prompt](../../ai/vibe-coding/项目AGENTS模板与初始化提示词.md)
 
 ## References
 

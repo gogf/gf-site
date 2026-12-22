@@ -62,6 +62,7 @@ To improve development efficiency, we've also developed a [scaffold tool](/quick
 
 If you build `GoFrame` projects with `AI` coding assistants such as `Claude Code`, `Cursor`, `Codex`, `GitHub Copilot`, `Gemini CLI`, `Windsurf`, or `Antigravity`, check out our [AI Vibe Coding](/ai/vibe-coding) section:
 
+- **[Project AGENTS.md Template & Init Prompt](/ai/project-agents)**: Bootstrap `AGENTS.md`, `.agents/`, Skills, `gf agents`, and `gf mcp` for any project depending on `github.com/gogf/gf/v2` with one official prompt;
 - **[GoFrame Skills](/ai/goframe-skills)**: Official `goframe-v2` skill set (`npx skills add github.com/gogf/skills`) so your `AI` editor deeply understands `GoFrame` conventions and best practices;
 - **[Local Agent Setup (`gf agents`)](/ai/local-agents)**: Built-in `gf CLI` command that maps your project's canonical `AGENTS.md` and `.agents/` directory to 67 local `AI` coding tools via relative symlinks;
 - **[AI Docs Index & LLMs Support (`llms.txt`)](/ai/llms-txt)**: Machine-readable `/en/llms.txt`, hierarchical per-section `.llms.txt` indexes, and per-page `.md` endpoints for `AI` editors and custom `Agent` / `RAG` workflows.

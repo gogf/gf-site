@@ -49,6 +49,10 @@ skip: current project is missing .agents/ or AGENTS.md; gf agents did nothing
 ```
 :::
 
+:::tip One-Step Project Bootstrap
+If a business project does not yet have `AGENTS.md` and `.agents/`, use the official [Project AGENTS.md Template & Init Prompt](../../ai/vibe-coding/项目AGENTS模板与初始化提示词.md) to create the rules, install skills, link your local tool, and verify the build.
+:::
+
 ## Usage
 
 Check command help:
@@ -168,6 +172,7 @@ make agents agent=claude
 
 ## Related Documentation
 
+- [Project AGENTS.md Template & Init Prompt](../../ai/vibe-coding/项目AGENTS模板与初始化提示词.md)
 - [Local Agent Setup (gf agents)](../../ai/vibe-coding/本地Agent配置-gf%20agents.md) (full tool mapping tables and team collaboration workflow)
 - [GoFrame Skills](../../ai/vibe-coding/GoFrame%20Skills.md)
 - [CLI Tool](./开发工具.md)

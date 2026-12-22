@@ -147,6 +147,10 @@ initialization done!
 you can now run "cd myapp && gf run main.go" to start your journey, enjoy!
 ```
 
+:::tip AI Initialization
+After creating the project, use the [Project AGENTS.md Template & Init Prompt](../../ai/vibe-coding/项目AGENTS模板与初始化提示词.md) to generate `AGENTS.md` and `.agents/` and connect GoFrame Skills, gf agents, and gf mcp.
+:::
+
 ## Remote Templates
 
 In addition to built-in templates, `gf init` can pull project templates from remote repositories via `-r`. Two remote sources are supported:

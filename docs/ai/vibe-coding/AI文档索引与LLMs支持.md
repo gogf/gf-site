@@ -183,8 +183,9 @@ func main() {
 
 ## 与 GoFrame Skills 及 gf agents 的配合
 
-`GoFrame` 的三项 `AI` 基础设施各有侧重、相互补充：
+`GoFrame` 的四项 `AI` 基础设施各有侧重、相互补充：
 
+- **[项目 AGENTS.md 模板与初始化提示词](./项目AGENTS模板与初始化提示词.md)**：提供业务项目规范模板与一条式初始化提示词，将 `AGENTS.md`、`.agents/`、`GoFrame Skills`、`gf agents`、`llms.txt` 与 `gf mcp` 串联为完整初始化流程。
 - **[GoFrame Skills](./GoFrame%20Skills.md)**：面向日常编码提炼的框架规范、代码分层约定与高频最佳实践，以较低 Token 占用主动指导代码生成。
 - **[本地Agent配置 (gf agents)](./本地Agent配置-gf%20agents.md)**：将项目本地的 `AGENTS.md` 与 `.agents/` 统一软链到团队成员各自使用的 `AI` 编辑器。
 - **`llms.txt` / 栏目 `.llms.txt` / `.md` / `search-index.json`**：提供官网最新全量文档的权威查证、分级导航与自定义 `RAG`/`Agent` 检索入口。

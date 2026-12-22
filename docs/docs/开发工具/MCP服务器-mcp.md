@@ -326,6 +326,7 @@ gf mcp --root /path/to/your/project --timeout 2m
 - [编码助手-agents](./编码助手-agents.md)
 - [本地Agent配置 (gf agents)](../../ai/vibe-coding/本地Agent配置-gf%20agents.md)
 - [GoFrame Skills](../../ai/vibe-coding/GoFrame%20Skills.md)
+- [项目 AGENTS.md 模板与初始化提示词](../../ai/vibe-coding/项目AGENTS模板与初始化提示词.md)
 
 ## 参考资料
 

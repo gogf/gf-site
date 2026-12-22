@@ -69,7 +69,7 @@ npx skills add github.com/gogf/skills -g
 
 推荐结合 `GoFrame CLI` 的 `gf agents` 命令采用**单一规范源**方案：
 
-1. 将 `goframe-v2` 等团队共享技能统一安装到规范目录 `.agents/skills/`，并在项目根目录维护 `AGENTS.md`，将二者一并提交至 `Git` 仓库：
+1. 将 `goframe-v2` 等团队共享技能统一安装到规范目录 `.agents/skills/`，并在项目根目录维护 `AGENTS.md`，将二者一并提交至 `Git` 仓库；首次接入可直接使用 [项目 AGENTS.md 模板与初始化提示词](./项目AGENTS模板与初始化提示词.md) 完成初始化：
 
 ```text
 .
@@ -195,5 +195,6 @@ npx skills update
 
 - `GoFrame Skills` 仓库：[https://github.com/gogf/skills](https://github.com/gogf/skills)
 - 通用 `skills` 安装工具：[https://github.com/vercel-labs/skills](https://github.com/vercel-labs/skills)
+- [项目 AGENTS.md 模板与初始化提示词](./项目AGENTS模板与初始化提示词.md)
 - [本地Agent配置 (gf agents)](./本地Agent配置-gf%20agents.md)
 - [AI文档索引与LLMs支持 (llms.txt)](./AI文档索引与LLMs支持.md)

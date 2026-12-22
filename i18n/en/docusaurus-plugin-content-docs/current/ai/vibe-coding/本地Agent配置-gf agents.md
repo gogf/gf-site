@@ -186,7 +186,7 @@ Combining `gf agents` with [GoFrame Skills](./GoFrame%20Skills.md) establishes a
 
 ### 1. Maintain One Canonical Source
 
-Create `AGENTS.md` at the repository root (documenting coding conventions, module boundaries, build and test commands) alongside `.agents/skills/` (and optionally `.agents/prompts/`). Install the official `GoFrame Skills` into the shared skills source:
+Create `AGENTS.md` at the repository root (documenting coding conventions, module boundaries, build and test commands) alongside `.agents/skills/` (and optionally `.agents/prompts/`). We recommend using the [Project AGENTS.md Template & Init Prompt](./项目AGENTS模板与初始化提示词.md) to generate and merge business-project rules, or manually installing the official `GoFrame Skills` into the shared skills source:
 
 ```bash
 npx skills add github.com/gogf/skills
@@ -209,6 +209,7 @@ Whenever the team updates `AGENTS.md`, adds project-specific skills, or runs `np
 
 ## Related Documentation
 
+- [Project AGENTS.md Template & Init Prompt](./项目AGENTS模板与初始化提示词.md)
 - [GoFrame Skills](./GoFrame%20Skills.md)
 - [AI Docs Index & LLMs Support (llms.txt)](./AI文档索引与LLMs支持.md)
 - [GoFrame CLI Tools](../../docs/开发工具/开发工具.md)

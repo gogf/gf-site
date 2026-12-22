@@ -147,6 +147,10 @@ initialization done!
 you can now run "cd myapp && gf run main.go" to start your journey, enjoy!
 ```
 
+:::tip AI 初始化
+项目创建完成后，可以继续使用 [项目 AGENTS.md 模板与初始化提示词](../../ai/vibe-coding/项目AGENTS模板与初始化提示词.md) 为项目生成 `AGENTS.md` 与 `.agents/` 规范源，接入 GoFrame Skills、gf agents 与 gf mcp。
+:::
+
 ## 远程模板
 
 除了使用内置模板外，`gf init` 还支持从远程仓库拉取模板来创建项目，通过 `-r` 选项指定远程仓库地址。远程模板支持以下两种来源：
