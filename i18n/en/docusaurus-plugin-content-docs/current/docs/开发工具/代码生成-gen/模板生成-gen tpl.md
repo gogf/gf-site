@@ -339,6 +339,8 @@ The built-in CRUD templates also provide server-side pagination and query suppor
 - `Get` / `Update` / `Delete`: read table primary key values from request parameters as the condition, supporting composite primary keys; tables without a primary key fall back to the `where` request parameter. `Update` removes primary key fields from the update data automatically.
 - `List`: supports `page` (default `1`) and `size` (default `10`, maximum `100`) pagination parameters and allows any table field to be passed as a request parameter for equality filtering; returns `data.list`, `data.total`, `data.page`, and `data.size`, ordered by primary key descending by default.
 
+The generated `dao` file is marked `DO NOT EDIT` in its header. To extend DAO methods, add a new `.go` file in the same `dao` package instead of editing the generated file.
+
 Common command examples:
 
 ```bash
