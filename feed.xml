@@ -3,10 +3,74 @@
   <id>https://goframe.org/</id>
   <title>GoFrame Documentation</title>
   <subtitle>GoFrame 是一款模块化、高性能、企业级的 Go 语言开发框架，提供完整的工程规范、丰富的核心组件（ORM、Web Server、微服务、OpenTelemetry 可观测性、CLI 代码生成）与开箱即用的基础库。</subtitle>
-  <updated>2026-12-21T00:00:00+08:00</updated>
+  <updated>2026-12-22T00:00:00+08:00</updated>
   <link rel="self" type="application/atom+xml" href="https://goframe.org/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://goframe.org/"/>
   <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+  <entry>
+    <id>https://goframe.org/docs/cli/agents</id>
+    <title>编码助手-agents</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/cli/agents"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/cli/agents.md"/>
+    <published>2026-12-18T00:00:00+08:00</published>
+    <updated>2026-12-22T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame CLI 工具自 v2.10.4 版本起提供 gf agents 命令，用于将 Claude Code、Cursor、Codex、Gemini CLI、Antigravity、Windsurf、Trae、Qwen Code、Kimi Code CLI、Cline、Roo Code 等 67 款主流本地 AI 编码助手的私有配置路径通过相对符号链接统一映射到项目的 .agents/ 与 AGENTS.md 规范源。本文详细介绍项目根目录自动探测约定、TTY 交互式菜单与单次非交互两种模式、全部命令行选项、工具分组与别名以及安全保护机制。</summary>
+    <category term="开发工具"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="gf agents"/>
+    <category term="AI编码助手"/>
+    <category term="AI Agent"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/install-go/index</id>
+    <title>环境安装</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/install-go/index"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/install-go/index.md"/>
+    <published>2024-10-27T00:00:00+08:00</published>
+    <updated>2026-12-22T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">手把手的 Golang 开发环境与 IDE 配置入门教程，明确说明 GoFrame v2.10.5+ 对 Go 1.25.0+ 及 gf CLI 源码编译对 Go 1.26.0+ 的最低版本要求，涵盖 Go SDK 下载安装、GoLand 与 VSCode 快速上手第一个程序，以及 Cursor、Trae、Windsurf 等 AI IDE 配合 GoFrame Skills 与 gf agents 的高效开发指引。</summary>
+    <category term="其他资料"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame框架"/>
+    <category term="Go开发"/>
+    <category term="Golang安装"/>
+    <category term="Go环境配置"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/preface</id>
+    <title>写在最前</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/preface"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/preface.md"/>
+    <published>2025-05-06T00:00:00+08:00</published>
+    <updated>2026-12-22T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">GoFrame 官方入门导读与学习路线指南。面向 Go 新手与工程开发者整理 Go 语言推荐学习资料、框架选型对比、Hello World 快速上手、模块化组件与脚手架工具、AI Coding 辅助开发生态（GoFrame Skills、gf agents 与 llms.txt）以及 DeepWiki 等 AI 问答与社区交流入口。</summary>
+    <category term="快速开始"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame入门"/>
+    <category term="写在最前"/>
+    <category term="Go语言学习"/>
+    <category term="快速开始"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/ai</id>
+    <title>AI Coding</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/ai"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/ai.md"/>
+    <published>2026-02-28T00:00:00+08:00</published>
+    <updated>2026-12-22T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">未来软件开发的大趋势是与 AI 的深度结合，GoFrame 框架提供完整的 AI 辅助开发工具链，串联 GoFrame Skills（goframe-v2 技能集）、gf agents 本地多编辑器软链配置（支持 67 款工具）以及官网 AI 原生文档服务（llms.txt、多级栏目 .llms.txt 轻量索引、单页 .md 原文与 search-index.json），助力开发者高效完成代码生成、架构设计与工程排查。</summary>
+    <category term="AI 辅助开发"/>
+    <category term="AI"/>
+    <category term="GoFrame"/>
+    <category term="AI Coding"/>
+    <category term="AI编程"/>
+    <category term="GoFrame Skills"/>
+  </entry>
   <entry>
     <id>https://goframe.org/docs/components/os-gcron-pattern</id>
     <title>定时任务-表达式</title>
@@ -216,22 +280,6 @@
     <category term="gf doc"/>
   </entry>
   <entry>
-    <id>https://goframe.org/preface</id>
-    <title>写在最前</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/preface"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/preface.md"/>
-    <published>2025-05-06T00:00:00+08:00</published>
-    <updated>2026-12-21T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">GoFrame 官方入门导读与学习路线指南。面向 Go 新手与工程开发者整理 Go 语言推荐学习资料、框架选型对比、Hello World 快速上手、模块化组件与脚手架工具、AI Vibe Coding 辅助开发生态（GoFrame Skills、gf agents 与 llms.txt）以及 DeepWiki 等 AI 问答与社区交流入口。</summary>
-    <category term="快速开始"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame入门"/>
-    <category term="写在最前"/>
-    <category term="Go语言学习"/>
-    <category term="快速开始"/>
-  </entry>
-  <entry>
     <id>https://goframe.org/docs/components/text-gregex-funcs</id>
     <title>正则表达式-方法介绍</title>
     <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/text-gregex-funcs"/>
@@ -294,22 +342,6 @@
     <category term="AES算法"/>
     <category term="对称加密"/>
     <category term="加解密"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/ai/vibe-coding</id>
-    <title>AI Vibe Coding</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/ai/vibe-coding"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/ai/vibe-coding.md"/>
-    <published>2026-02-28T00:00:00+08:00</published>
-    <updated>2026-12-21T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">未来软件开发的大趋势是与 AI 的深度结合，GoFrame 框架提供完整的 AI 辅助开发工具链，串联 GoFrame Skills（goframe-v2 技能集）、gf agents 本地多编辑器软链配置（支持 67 款工具）以及官网 AI 原生文档服务（llms.txt、多级栏目 .llms.txt 轻量索引、单页 .md 原文与 search-index.json），助力开发者高效完成代码生成、架构设计与工程排查。</summary>
-    <category term="AI 辅助开发"/>
-    <category term="AI"/>
-    <category term="GoFrame"/>
-    <category term="AI Vibe Coding"/>
-    <category term="AI编程"/>
-    <category term="GoFrame Skills"/>
   </entry>
   <entry>
     <id>https://goframe.org/ai/llms-txt</id>
@@ -856,22 +888,6 @@
     <category term="gjson"/>
   </entry>
   <entry>
-    <id>https://goframe.org/docs/cli/agents</id>
-    <title>编码助手-agents</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/cli/agents"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/cli/agents.md"/>
-    <published>2026-12-18T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">GoFrame CLI 工具自 v2.10.4 版本起提供 gf agents 命令，用于将 Claude Code、Cursor、Codex、Gemini CLI、Antigravity、Windsurf、Trae、Qwen Code、Kimi Code CLI、Cline、Roo Code 等 67 款主流本地 AI 编码助手的私有配置路径通过相对符号链接统一映射到项目的 .agents/ 与 AGENTS.md 规范源。本文详细介绍项目根目录自动探测约定、TTY 交互式菜单与单次非交互两种模式、全部命令行选项、工具分组与别名以及安全保护机制。</summary>
-    <category term="开发工具"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame框架"/>
-    <category term="gf agents"/>
-    <category term="AI编码助手"/>
-    <category term="AI Agent"/>
-  </entry>
-  <entry>
     <id>https://goframe.org/docs/components/util-gtag</id>
     <title>标签管理-gtag</title>
     <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/util-gtag"/>
@@ -950,21 +966,5 @@
     <category term="GoFrame框架"/>
     <category term="gring"/>
     <category term="TRing"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error</id>
-    <title>查询时避免返回对象初始化及sql.ErrNoRows判断</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/core/gdb-practice-avoid-object-initialization-and-sql-errnorows-error.md"/>
-    <published>2024-10-21T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">介绍在使用GoFrame框架ORM执行SQL查询时的最佳实践：避免提前初始化返回的结构体对象，直接传递空指针地址(&amp;out)给Scan方法，并通过out == nil统一判断空结果，从而避免sql.ErrNoRows判断带来的错误处理复杂度与不必要的内存分配。</summary>
-    <category term="核心组件"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame框架"/>
-    <category term="ORM"/>
-    <category term="gdb"/>
-    <category term="SQL查询"/>
   </entry>
 </feed>

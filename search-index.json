@@ -35,17 +35,17 @@
         "bytes": 6544
       },
       {
-        "id": "/ai/vibe-coding",
-        "title": "AI Vibe Coding",
-        "shortLabel": "AI Vibe Coding",
+        "id": "/ai",
+        "title": "AI Coding",
+        "shortLabel": "AI Coding",
         "description": "未来软件开发的大趋势是与 AI 的深度结合，GoFrame 框架提供完整的 AI 辅助开发工具链，串联 GoFrame Skills（goframe-v2 技能集）、gf agents 本地多编辑器软链配置（支持 67 款工具）以及官网 AI 原生文档服务（llms.txt、多级栏目 .llms.txt 轻量索引、单页 .md 原文与 search-index.json），助力开发者高效完成代码生成、架构设计与工程排查。",
-        "url": "https://goframe.org/ai/vibe-coding.llms.txt",
-        "landingUrl": "https://goframe.org/ai/vibe-coding",
+        "url": "https://goframe.org/ai.llms.txt",
+        "landingUrl": "https://goframe.org/ai",
         "parentId": null,
         "childIds": [],
         "docCount": 3,
         "estimatedTokens": 7470,
-        "bytes": 3467
+        "bytes": 3433
       },
       {
         "id": "/share",
@@ -114,7 +114,7 @@
         "parentId": "/docs/other",
         "childIds": [],
         "docCount": 4,
-        "estimatedTokens": 4942,
+        "estimatedTokens": 4937,
         "bytes": 3414
       },
       {
@@ -247,8 +247,8 @@
           "/quick/scaffold"
         ],
         "docCount": 22,
-        "estimatedTokens": 26333,
-        "bytes": 15990
+        "estimatedTokens": 26329,
+        "bytes": 15980
       },
       {
         "id": "/articles",
@@ -346,8 +346,8 @@
           "/docs/other"
         ],
         "docCount": 513,
-        "estimatedTokens": 938556,
-        "bytes": 362809
+        "estimatedTokens": 938482,
+        "bytes": 362776
       },
       {
         "id": "/docs/obs/metrics",
@@ -1748,7 +1748,7 @@
           "/docs/install-go"
         ],
         "docCount": 7,
-        "estimatedTokens": 9008,
+        "estimatedTokens": 9003,
         "bytes": 6300
       },
       {
@@ -1869,10 +1869,75 @@
         "bytes": 7178
       }
     ],
-    "generatedAt": "2026-12-21T08:23:09.477Z",
+    "generatedAt": "2026-12-22T09:14:33.153Z",
     "totalDocuments": 784
   },
   "documents": [
+    {
+      "id": "ai",
+      "slug": "/ai",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "AI Coding",
+      "description": "未来软件开发的大趋势是与 AI 的深度结合，GoFrame 框架提供完整的 AI 辅助开发工具链，串联 GoFrame Skills（goframe-v2 技能集）、gf agents 本地多编辑器软链配置（支持 67 款工具）以及官网 AI 原生文档服务（llms.txt、多级栏目 .llms.txt 轻量索引、单页 .md 原文与 search-index.json），助力开发者高效完成代码生成、架构设计与工程排查。",
+      "url": "https://goframe.org/ai",
+      "markdownUrl": "https://goframe.org/ai.md",
+      "section": "AI 辅助开发",
+      "categoryPath": [
+        "AI 辅助开发",
+        "AI Coding"
+      ],
+      "columnLlmsUrl": "https://goframe.org/ai.llms.txt",
+      "keywords": [
+        "AI",
+        "GoFrame",
+        "AI Coding",
+        "AI编程",
+        "GoFrame Skills",
+        "goframe-v2",
+        "gf agents",
+        "AGENTS.md",
+        "llms.txt",
+        "栏目索引",
+        "search-index.json",
+        "AI编辑器",
+        "代码生成",
+        "最佳实践",
+        "AI工具链",
+        "MCP",
+        "RAG",
+        "大模型"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "关于本栏目",
+          "text": "关于本栏目"
+        },
+        {
+          "level": 2,
+          "id": "goframe-ai-能力全景",
+          "text": "GoFrame AI 能力全景"
+        },
+        {
+          "level": 2,
+          "id": "推荐上手路径",
+          "text": "推荐上手路径"
+        },
+        {
+          "level": 2,
+          "id": "相关内容",
+          "text": "相关内容"
+        }
+      ],
+      "publishedAt": "2026-02-28",
+      "updatedAt": "2026-12-22",
+      "charCount": 2296,
+      "estimatedTokens": 890,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
     {
       "id": "ai/goframe-skills",
       "slug": "/ai/goframe-skills",
@@ -1886,9 +1951,9 @@
       "section": "AI 辅助开发",
       "categoryPath": [
         "AI 辅助开发",
-        "vibe-coding"
+        "AI Coding"
       ],
-      "columnLlmsUrl": "https://goframe.org/ai/vibe-coding.llms.txt",
+      "columnLlmsUrl": "https://goframe.org/ai.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame Skills",
@@ -2016,71 +2081,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "ai/vibe-coding",
-      "slug": "/ai/vibe-coding",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "AI Vibe Coding",
-      "description": "未来软件开发的大趋势是与 AI 的深度结合，GoFrame 框架提供完整的 AI 辅助开发工具链，串联 GoFrame Skills（goframe-v2 技能集）、gf agents 本地多编辑器软链配置（支持 67 款工具）以及官网 AI 原生文档服务（llms.txt、多级栏目 .llms.txt 轻量索引、单页 .md 原文与 search-index.json），助力开发者高效完成代码生成、架构设计与工程排查。",
-      "url": "https://goframe.org/ai/vibe-coding",
-      "markdownUrl": "https://goframe.org/ai/vibe-coding.md",
-      "section": "AI 辅助开发",
-      "categoryPath": [
-        "AI 辅助开发",
-        "vibe-coding"
-      ],
-      "columnLlmsUrl": "https://goframe.org/ai/vibe-coding.llms.txt",
-      "keywords": [
-        "AI",
-        "GoFrame",
-        "AI Vibe Coding",
-        "AI编程",
-        "GoFrame Skills",
-        "goframe-v2",
-        "gf agents",
-        "AGENTS.md",
-        "llms.txt",
-        "栏目索引",
-        "search-index.json",
-        "AI编辑器",
-        "代码生成",
-        "最佳实践",
-        "AI工具链",
-        "MCP",
-        "RAG",
-        "大模型"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "关于本栏目",
-          "text": "关于本栏目"
-        },
-        {
-          "level": 2,
-          "id": "goframe-ai-能力全景",
-          "text": "GoFrame AI 能力全景"
-        },
-        {
-          "level": 2,
-          "id": "推荐上手路径",
-          "text": "推荐上手路径"
-        },
-        {
-          "level": 2,
-          "id": "相关内容",
-          "text": "相关内容"
-        }
-      ],
-      "publishedAt": "2026-02-28",
-      "updatedAt": "2026-12-21",
-      "charCount": 2296,
-      "estimatedTokens": 890,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "ai/local-agents",
       "slug": "/ai/local-agents",
       "type": "doc",
@@ -2093,9 +2093,9 @@
       "section": "AI 辅助开发",
       "categoryPath": [
         "AI 辅助开发",
-        "vibe-coding"
+        "AI Coding"
       ],
-      "columnLlmsUrl": "https://goframe.org/ai/vibe-coding.llms.txt",
+      "columnLlmsUrl": "https://goframe.org/ai.llms.txt",
       "keywords": [
         "GoFrame",
         "gf agents",
@@ -2218,9 +2218,9 @@
       "section": "AI 辅助开发",
       "categoryPath": [
         "AI 辅助开发",
-        "vibe-coding"
+        "AI Coding"
       ],
-      "columnLlmsUrl": "https://goframe.org/ai/vibe-coding.llms.txt",
+      "columnLlmsUrl": "https://goframe.org/ai.llms.txt",
       "keywords": [
         "GoFrame",
         "llms.txt",
@@ -26223,7 +26223,7 @@
         }
       ],
       "publishedAt": "2026-12-18",
-      "updatedAt": "2026-12-18",
+      "updatedAt": "2026-12-22",
       "charCount": 5948,
       "estimatedTokens": 2096,
       "hasMermaid": false,
@@ -28198,9 +28198,9 @@
         }
       ],
       "publishedAt": "2024-10-27",
-      "updatedAt": "2026-12-18",
-      "charCount": 3890,
-      "estimatedTokens": 1316,
+      "updatedAt": "2026-12-22",
+      "charCount": 3873,
+      "estimatedTokens": 1311,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -45295,7 +45295,7 @@
       "locale": "zh-Hans",
       "version": "2.10.x(Latest)",
       "title": "文档更新记录",
-      "description": "- 12-21 16 sync v2.10.7 component documentation in zh and en",
+      "description": "- 12-22 17:01 - [John] - up",
       "url": "https://goframe.org/docs/changelog",
       "markdownUrl": "https://goframe.org/docs/changelog.md",
       "section": "文档",
@@ -45307,8 +45307,8 @@
       "headings": [],
       "publishedAt": null,
       "updatedAt": null,
-      "charCount": 50199,
-      "estimatedTokens": 14300,
+      "charCount": 49933,
+      "estimatedTokens": 14231,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -58716,7 +58716,7 @@
       "locale": "zh-Hans",
       "version": "2.10.x(Latest)",
       "title": "写在最前",
-      "description": "GoFrame 官方入门导读与学习路线指南。面向 Go 新手与工程开发者整理 Go 语言推荐学习资料、框架选型对比、Hello World 快速上手、模块化组件与脚手架工具、AI Vibe Coding 辅助开发生态（GoFrame Skills、gf agents 与 llms.txt）以及 DeepWiki 等 AI 问答与社区交流入口。",
+      "description": "GoFrame 官方入门导读与学习路线指南。面向 Go 新手与工程开发者整理 Go 语言推荐学习资料、框架选型对比、Hello World 快速上手、模块化组件与脚手架工具、AI Coding 辅助开发生态（GoFrame Skills、gf agents 与 llms.txt）以及 DeepWiki 等 AI 问答与社区交流入口。",
       "url": "https://goframe.org/preface",
       "markdownUrl": "https://goframe.org/preface.md",
       "section": "快速开始",
@@ -58732,7 +58732,7 @@
         "Go语言学习",
         "快速开始",
         "项目脚手架",
-        "AI Vibe Coding",
+        "AI Coding",
         "GoFrame Skills",
         "gf agents",
         "llms.txt",
@@ -58811,9 +58811,9 @@
         }
       ],
       "publishedAt": "2025-05-06",
-      "updatedAt": "2026-12-21",
-      "charCount": 3333,
-      "estimatedTokens": 1207,
+      "updatedAt": "2026-12-22",
+      "charCount": 3316,
+      "estimatedTokens": 1203,
       "hasMermaid": false,
       "isCategoryIndex": false
     },

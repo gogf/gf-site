@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "其他资料"
 category: "其他资料 / 准备开发环境"
 published: "2024-10-27"
-updated: "2026-12-18"
+updated: "2026-12-22"
 description: "手把手的 Golang 开发环境与 IDE 配置入门教程，明确说明 GoFrame v2.10.5+ 对 Go 1.25.0+ 及 gf CLI 源码编译对 Go 1.26.0+ 的最低版本要求，涵盖 Go SDK 下载安装、GoLand 与 VSCode 快速上手第一个程序，以及 Cursor、Trae、Windsurf 等 AI IDE 配合 GoFrame Skills 与 gf agents 的高效开发指引。"
 keywords: ["GoFrame", "GoFrame框架", "Go开发", "Golang安装", "Go环境配置", "Go 1.25", "Go 1.26", "GoLand", "VSCode", "Cursor", "Trae", "Windsurf", "AI IDE", "GoFrame Skills", "gf agents", "Hello World"]
 ---
@@ -63,7 +63,7 @@ go version
 1. **安装 [GoFrame Skills](https://goframe.org/ai/goframe-skills)**：执行 `npx skills add github.com/gogf/skills` 安装官方 `goframe-v2` 技能集，让 `AI` 深度理解 `GoFrame` 目录规范、接口化设计、ORM 与组件最佳实践，生成符合工程标准的高质量代码。
 2. **统一团队配置 [本地Agent配置 (gf agents)](https://goframe.org/ai/local-agents)**：使用 `gf agents` 命令将不同 `AI` 编码工具的私有配置目录通过相对软链统一映射到项目的 `AGENTS.md` 与 `.agents/` 规范源，方便多人多编辑器协同开发。
 
-更多 `AI` 辅助开发资源（包括 `llms.txt` 与机器可读文档）可参考 [AI Vibe Coding](https://goframe.org/ai/vibe-coding)。
+更多 `AI` 辅助开发资源（包括 `llms.txt` 与机器可读文档）可参考 [AI Coding](https://goframe.org/ai)。
 
 ### `GoLand` 的使用
 

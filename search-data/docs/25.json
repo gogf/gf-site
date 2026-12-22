@@ -1,0 +1,1 @@
+[["","","HTTP服务的控制器由gf gen ctrl生成，微服务也有控制器，由gf gen pb生成。 $ gf gen pb gen pb命令需要各类依赖都正常。如果执行成功，会生成若干go文件。我们只需要关注控制器文件即可，其他由框架维护。后续的开发过程，和HTTP服务一样——调用logic。 app/user/internal/controller/account/account.go"]]

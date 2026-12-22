@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "开发工具"
 category: "开发工具"
 published: "2026-12-18"
-updated: "2026-12-18"
+updated: "2026-12-22"
 description: "GoFrame CLI 工具自 v2.10.4 版本起提供 gf agents 命令，用于将 Claude Code、Cursor、Codex、Gemini CLI、Antigravity、Windsurf、Trae、Qwen Code、Kimi Code CLI、Cline、Roo Code 等 67 款主流本地 AI 编码助手的私有配置路径通过相对符号链接统一映射到项目的 .agents/ 与 AGENTS.md 规范源。本文详细介绍项目根目录自动探测约定、TTY 交互式菜单与单次非交互两种模式、全部命令行选项、工具分组与别名以及安全保护机制。"
 keywords: ["GoFrame", "GoFrame框架", "gf agents", "AI编码助手", "AI Agent", "CLI工具", "AGENTS.md", ".agents", "符号链接", "symlink", "Claude Code", "Cursor", "Codex", "Gemini CLI", "Antigravity", "Windsurf", "Trae", "Qwen Code", "Roo Code"]
 ---

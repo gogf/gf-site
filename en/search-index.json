@@ -35,17 +35,17 @@
         "bytes": 5346
       },
       {
-        "id": "/ai/vibe-coding",
-        "title": "AI Vibe Coding",
-        "shortLabel": "AI Vibe Coding",
+        "id": "/ai",
+        "title": "AI Coding",
+        "shortLabel": "AI Coding",
         "description": "The future of software development is deeply integrated with AI. GoFrame delivers a complete AI-assisted development toolchain combining GoFrame Skills (the goframe-v2 skill set), the gf agents CLI command for symlinking AGENTS.md and .agents/ across 67 local AI coding tools, and AI-native website documentation endpoints (llms.txt, hierarchical per-section .llms.txt indexes, per-page .md sources, and search-index.json).",
-        "url": "https://goframe.org/en/ai/vibe-coding.llms.txt",
-        "landingUrl": "https://goframe.org/en/ai/vibe-coding",
+        "url": "https://goframe.org/en/ai.llms.txt",
+        "landingUrl": "https://goframe.org/en/ai",
         "parentId": null,
         "childIds": [],
         "docCount": 3,
         "estimatedTokens": 7963,
-        "bytes": 2638
+        "bytes": 2604
       },
       {
         "id": "/share",
@@ -86,7 +86,7 @@
         "parentId": "/docs/other",
         "childIds": [],
         "docCount": 4,
-        "estimatedTokens": 5238,
+        "estimatedTokens": 5233,
         "bytes": 2988
       },
       {
@@ -247,8 +247,8 @@
           "/quick/scaffold"
         ],
         "docCount": 22,
-        "estimatedTokens": 27456,
-        "bytes": 12989
+        "estimatedTokens": 27452,
+        "bytes": 12984
       },
       {
         "id": "/supportus",
@@ -359,8 +359,8 @@
           "/docs/other"
         ],
         "docCount": 513,
-        "estimatedTokens": 974254,
-        "bytes": 283205
+        "estimatedTokens": 974170,
+        "bytes": 283172
       },
       {
         "id": "/docs/web/router",
@@ -1748,7 +1748,7 @@
           "/docs/install-go"
         ],
         "docCount": 7,
-        "estimatedTokens": 9572,
+        "estimatedTokens": 9567,
         "bytes": 4925
       },
       {
@@ -1869,10 +1869,75 @@
         "bytes": 4995
       }
     ],
-    "generatedAt": "2026-12-21T08:39:57.603Z",
+    "generatedAt": "2026-12-22T09:50:01.982Z",
     "totalDocuments": 784
   },
   "documents": [
+    {
+      "id": "ai",
+      "slug": "/ai",
+      "type": "doc",
+      "locale": "en",
+      "version": "2.10.x(Latest)",
+      "title": "AI Coding",
+      "description": "The future of software development is deeply integrated with AI. GoFrame delivers a complete AI-assisted development toolchain combining GoFrame Skills (the goframe-v2 skill set), the gf agents CLI command for symlinking AGENTS.md and .agents/ across 67 local AI coding tools, and AI-native website documentation endpoints (llms.txt, hierarchical per-section .llms.txt indexes, per-page .md sources, and search-index.json).",
+      "url": "https://goframe.org/en/ai",
+      "markdownUrl": "https://goframe.org/en/ai.md",
+      "section": "AI Assisted Development",
+      "categoryPath": [
+        "AI Assisted Development",
+        "AI Coding"
+      ],
+      "columnLlmsUrl": "https://goframe.org/en/ai.llms.txt",
+      "keywords": [
+        "AI",
+        "GoFrame",
+        "AI Coding",
+        "AI programming",
+        "GoFrame Skills",
+        "goframe-v2",
+        "gf agents",
+        "AGENTS.md",
+        "llms.txt",
+        "Section Indexes",
+        "search-index.json",
+        "AI editor",
+        "code generation",
+        "best practices",
+        "AI toolchain",
+        "MCP",
+        "RAG",
+        "LLM"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "about-this-section",
+          "text": "About This Section"
+        },
+        {
+          "level": 2,
+          "id": "goframe-ai-toolchain-overview",
+          "text": "GoFrame AI Toolchain Overview"
+        },
+        {
+          "level": 2,
+          "id": "recommended-workflow",
+          "text": "Recommended Workflow"
+        },
+        {
+          "level": 2,
+          "id": "related-content",
+          "text": "Related Content"
+        }
+      ],
+      "publishedAt": "2026-02-28",
+      "updatedAt": "2026-12-22",
+      "charCount": 3737,
+      "estimatedTokens": 914,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
     {
       "id": "ai/goframe-skills",
       "slug": "/ai/goframe-skills",
@@ -1886,9 +1951,9 @@
       "section": "AI Assisted Development",
       "categoryPath": [
         "AI Assisted Development",
-        "vibe-coding"
+        "AI Coding"
       ],
-      "columnLlmsUrl": "https://goframe.org/en/ai/vibe-coding.llms.txt",
+      "columnLlmsUrl": "https://goframe.org/en/ai.llms.txt",
       "keywords": [
         "GoFrame",
         "GoFrame Skills",
@@ -2016,71 +2081,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "ai/vibe-coding",
-      "slug": "/ai/vibe-coding",
-      "type": "doc",
-      "locale": "en",
-      "version": "2.10.x(Latest)",
-      "title": "AI Vibe Coding",
-      "description": "The future of software development is deeply integrated with AI. GoFrame delivers a complete AI-assisted development toolchain combining GoFrame Skills (the goframe-v2 skill set), the gf agents CLI command for symlinking AGENTS.md and .agents/ across 67 local AI coding tools, and AI-native website documentation endpoints (llms.txt, hierarchical per-section .llms.txt indexes, per-page .md sources, and search-index.json).",
-      "url": "https://goframe.org/en/ai/vibe-coding",
-      "markdownUrl": "https://goframe.org/en/ai/vibe-coding.md",
-      "section": "AI Assisted Development",
-      "categoryPath": [
-        "AI Assisted Development",
-        "vibe-coding"
-      ],
-      "columnLlmsUrl": "https://goframe.org/en/ai/vibe-coding.llms.txt",
-      "keywords": [
-        "AI",
-        "GoFrame",
-        "AI Vibe Coding",
-        "AI programming",
-        "GoFrame Skills",
-        "goframe-v2",
-        "gf agents",
-        "AGENTS.md",
-        "llms.txt",
-        "Section Indexes",
-        "search-index.json",
-        "AI editor",
-        "code generation",
-        "best practices",
-        "AI toolchain",
-        "MCP",
-        "RAG",
-        "LLM"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "about-this-section",
-          "text": "About This Section"
-        },
-        {
-          "level": 2,
-          "id": "goframe-ai-toolchain-overview",
-          "text": "GoFrame AI Toolchain Overview"
-        },
-        {
-          "level": 2,
-          "id": "recommended-workflow",
-          "text": "Recommended Workflow"
-        },
-        {
-          "level": 2,
-          "id": "related-content",
-          "text": "Related Content"
-        }
-      ],
-      "publishedAt": "2026-02-28",
-      "updatedAt": "2026-12-21",
-      "charCount": 3737,
-      "estimatedTokens": 914,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "ai/local-agents",
       "slug": "/ai/local-agents",
       "type": "doc",
@@ -2093,9 +2093,9 @@
       "section": "AI Assisted Development",
       "categoryPath": [
         "AI Assisted Development",
-        "vibe-coding"
+        "AI Coding"
       ],
-      "columnLlmsUrl": "https://goframe.org/en/ai/vibe-coding.llms.txt",
+      "columnLlmsUrl": "https://goframe.org/en/ai.llms.txt",
       "keywords": [
         "GoFrame",
         "gf agents",
@@ -2217,9 +2217,9 @@
       "section": "AI Assisted Development",
       "categoryPath": [
         "AI Assisted Development",
-        "vibe-coding"
+        "AI Coding"
       ],
-      "columnLlmsUrl": "https://goframe.org/en/ai/vibe-coding.llms.txt",
+      "columnLlmsUrl": "https://goframe.org/en/ai.llms.txt",
       "keywords": [
         "GoFrame",
         "llms.txt",
@@ -7163,7 +7163,7 @@
       "locale": "en",
       "version": "2.10.x(Latest)",
       "title": "Docs Changelog",
-      "description": "- 12-21 16 sync v2.10.7 component documentation in zh and en",
+      "description": "- 12-22 17:01 - [John] - up",
       "url": "https://goframe.org/en/docs/changelog",
       "markdownUrl": "https://goframe.org/en/docs/changelog.md",
       "section": "Documentation",
@@ -7175,8 +7175,8 @@
       "headings": [],
       "publishedAt": null,
       "updatedAt": null,
-      "charCount": 52864,
-      "estimatedTokens": 13341,
+      "charCount": 52549,
+      "estimatedTokens": 13262,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -14213,9 +14213,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 5658,
-      "estimatedTokens": 1402,
+      "updatedAt": "2026-12-22",
+      "charCount": 5641,
+      "estimatedTokens": 1397,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -16660,7 +16660,7 @@
         }
       ],
       "publishedAt": "2026-12-18",
-      "updatedAt": "2026-12-18",
+      "updatedAt": "2026-12-22",
       "charCount": 9207,
       "estimatedTokens": 2193,
       "hasMermaid": false,
@@ -57662,7 +57662,7 @@
       "locale": "en",
       "version": "2.10.x(Latest)",
       "title": "Preface",
-      "description": "Official onboarding guide and learning roadmap for GoFrame. Covers recommended Go language learning resources, framework comparisons, Hello World quick start, standalone modules, project scaffolding, the AI Vibe Coding ecosystem (GoFrame Skills, gf agents, and llms.txt), and AI-powered Q&A channels including DeepWiki and community support.",
+      "description": "Official onboarding guide and learning roadmap for GoFrame. Covers recommended Go language learning resources, framework comparisons, Hello World quick start, standalone modules, project scaffolding, the AI Coding ecosystem (GoFrame Skills, gf agents, and llms.txt), and AI-powered Q&A channels including DeepWiki and community support.",
       "url": "https://goframe.org/en/preface",
       "markdownUrl": "https://goframe.org/en/preface.md",
       "section": "Quick Start",
@@ -57678,7 +57678,7 @@
         "Go Learning Resources",
         "Quick Start",
         "Project Scaffold",
-        "AI Vibe Coding",
+        "AI Coding",
         "GoFrame Skills",
         "gf agents",
         "llms.txt",
@@ -57757,9 +57757,9 @@
         }
       ],
       "publishedAt": "2025-05-06",
-      "updatedAt": "2026-12-21",
-      "charCount": 5795,
-      "estimatedTokens": 1427,
+      "updatedAt": "2026-12-22",
+      "charCount": 5778,
+      "estimatedTokens": 1423,
       "hasMermaid": false,
       "isCategoryIndex": false
     },

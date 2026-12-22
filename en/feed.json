@@ -13,6 +13,146 @@
   ],
   "items": [
     {
+      "id": "https://goframe.org/en/ai",
+      "url": "https://goframe.org/en/ai",
+      "title": "AI Coding",
+      "summary": "The future of software development is deeply integrated with AI. GoFrame delivers a complete AI-assisted development toolchain combining GoFrame Skills (the goframe-v2 skill set), the gf agents CLI command for symlinking AGENTS.md and .agents/ across 67 local AI coding tools, and AI-native website documentation endpoints (llms.txt, hierarchical per-section .llms.txt indexes, per-page .md sources, and search-index.json).",
+      "date_published": "2026-02-28T00:00:00+08:00",
+      "date_modified": "2026-12-22T00:00:00+08:00",
+      "tags": [
+        "AI",
+        "GoFrame",
+        "AI Coding",
+        "AI programming",
+        "GoFrame Skills",
+        "goframe-v2",
+        "gf agents",
+        "AGENTS.md",
+        "llms.txt",
+        "Section Indexes",
+        "search-index.json",
+        "AI editor",
+        "code generation",
+        "best practices",
+        "AI toolchain",
+        "MCP",
+        "RAG",
+        "LLM"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/ai.md",
+      "_goframe_section": "AI Assisted Development",
+      "_goframe_category_path": [
+        "AI Assisted Development",
+        "AI Coding"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 914
+    },
+    {
+      "id": "https://goframe.org/en/docs/cli/agents",
+      "url": "https://goframe.org/en/docs/cli/agents",
+      "title": "Coding Agents",
+      "summary": "Introduced in GoFrame v2.10.4, the gf agents CLI command links tool-specific configuration paths for 67 registered local AI coding agents—including Claude Code, Cursor, Codex, Gemini CLI, Antigravity, Windsurf, Trae, Qwen Code, Kimi Code CLI, Cline, and Roo Code—to the project canonical sources .agents/ and AGENTS.md via relative symlinks. This guide covers root discovery, TTY interactive and one-shot modes, all CLI flags, aliases, and safety guards.",
+      "date_published": "2026-12-18T00:00:00+08:00",
+      "date_modified": "2026-12-22T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame framework",
+        "gf agents",
+        "AI coding agents",
+        "AI Agent",
+        "CLI tool",
+        "AGENTS.md",
+        ".agents",
+        "symlink",
+        "symbolic link",
+        "Claude Code",
+        "Cursor",
+        "Codex",
+        "Gemini CLI",
+        "Antigravity",
+        "Windsurf",
+        "Trae",
+        "Qwen Code",
+        "Roo Code"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/cli/agents.md",
+      "_goframe_section": "Development Tools",
+      "_goframe_category_path": [
+        "Development Tools"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 2193
+    },
+    {
+      "id": "https://goframe.org/en/docs/install-go/index",
+      "url": "https://goframe.org/en/docs/install-go/index",
+      "title": "Installation",
+      "summary": "Step-by-step guide to installing the Golang SDK and configuring an IDE for GoFrame development. Covers minimum Go version requirements (Go 1.25.0+ for GoFrame v2.10.5+ and Go 1.26.0+ for building the gf CLI from source), GoLand and VSCode setup, and AI IDEs such as Cursor, Trae, and Windsurf with GoFrame Skills and gf agents.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-22T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame framework",
+        "Go development",
+        "Golang installation",
+        "Go environment setup",
+        "Go 1.25",
+        "Go 1.26",
+        "GoLand",
+        "VSCode",
+        "Cursor",
+        "Trae",
+        "Windsurf",
+        "AI IDE",
+        "GoFrame Skills",
+        "gf agents",
+        "Hello World"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/docs/install-go/index.md",
+      "_goframe_section": "References",
+      "_goframe_category_path": [
+        "References",
+        "准备开发环境"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1397
+    },
+    {
+      "id": "https://goframe.org/en/preface",
+      "url": "https://goframe.org/en/preface",
+      "title": "Preface",
+      "summary": "Official onboarding guide and learning roadmap for GoFrame. Covers recommended Go language learning resources, framework comparisons, Hello World quick start, standalone modules, project scaffolding, the AI Coding ecosystem (GoFrame Skills, gf agents, and llms.txt), and AI-powered Q&A channels including DeepWiki and community support.",
+      "date_published": "2025-05-06T00:00:00+08:00",
+      "date_modified": "2026-12-22T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame Preface",
+        "Getting Started",
+        "Go Learning Resources",
+        "Quick Start",
+        "Project Scaffold",
+        "AI Coding",
+        "GoFrame Skills",
+        "gf agents",
+        "llms.txt",
+        "DeepWiki",
+        "Web Service Development",
+        "Microservices",
+        "Database ORM",
+        "Community Cases",
+        "Contribution Guide"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/en/preface.md",
+      "_goframe_section": "Quick Start",
+      "_goframe_category_path": [
+        "Quick Start",
+        "preface"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 1423
+    },
+    {
       "id": "https://goframe.org/en/docs/components/crypto-gaes",
       "url": "https://goframe.org/en/docs/components/crypto-gaes",
       "title": "AES",
@@ -76,46 +216,10 @@
       "_goframe_section": "AI Assisted Development",
       "_goframe_category_path": [
         "AI Assisted Development",
-        "vibe-coding"
+        "AI Coding"
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 2935
-    },
-    {
-      "id": "https://goframe.org/en/ai/vibe-coding",
-      "url": "https://goframe.org/en/ai/vibe-coding",
-      "title": "AI Vibe Coding",
-      "summary": "The future of software development is deeply integrated with AI. GoFrame delivers a complete AI-assisted development toolchain combining GoFrame Skills (the goframe-v2 skill set), the gf agents CLI command for symlinking AGENTS.md and .agents/ across 67 local AI coding tools, and AI-native website documentation endpoints (llms.txt, hierarchical per-section .llms.txt indexes, per-page .md sources, and search-index.json).",
-      "date_published": "2026-02-28T00:00:00+08:00",
-      "date_modified": "2026-12-21T00:00:00+08:00",
-      "tags": [
-        "AI",
-        "GoFrame",
-        "AI Vibe Coding",
-        "AI programming",
-        "GoFrame Skills",
-        "goframe-v2",
-        "gf agents",
-        "AGENTS.md",
-        "llms.txt",
-        "Section Indexes",
-        "search-index.json",
-        "AI editor",
-        "code generation",
-        "best practices",
-        "AI toolchain",
-        "MCP",
-        "RAG",
-        "LLM"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/ai/vibe-coding.md",
-      "_goframe_section": "AI Assisted Development",
-      "_goframe_category_path": [
-        "AI Assisted Development",
-        "vibe-coding"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 914
     },
     {
       "id": "https://goframe.org/en/docs/components/container-garray-funcs",
@@ -636,40 +740,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 5640
-    },
-    {
-      "id": "https://goframe.org/en/preface",
-      "url": "https://goframe.org/en/preface",
-      "title": "Preface",
-      "summary": "Official onboarding guide and learning roadmap for GoFrame. Covers recommended Go language learning resources, framework comparisons, Hello World quick start, standalone modules, project scaffolding, the AI Vibe Coding ecosystem (GoFrame Skills, gf agents, and llms.txt), and AI-powered Q&A channels including DeepWiki and community support.",
-      "date_published": "2025-05-06T00:00:00+08:00",
-      "date_modified": "2026-12-21T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame Preface",
-        "Getting Started",
-        "Go Learning Resources",
-        "Quick Start",
-        "Project Scaffold",
-        "AI Vibe Coding",
-        "GoFrame Skills",
-        "gf agents",
-        "llms.txt",
-        "DeepWiki",
-        "Web Service Development",
-        "Microservices",
-        "Database ORM",
-        "Community Cases",
-        "Contribution Guide"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/preface.md",
-      "_goframe_section": "Quick Start",
-      "_goframe_category_path": [
-        "Quick Start",
-        "preface"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1427
     },
     {
       "id": "https://goframe.org/en/docs/components/contrib-nosql-redis-conn",
@@ -2771,42 +2841,6 @@
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 1836
-    },
-    {
-      "id": "https://goframe.org/en/docs/cli/agents",
-      "url": "https://goframe.org/en/docs/cli/agents",
-      "title": "Coding Agents",
-      "summary": "Introduced in GoFrame v2.10.4, the gf agents CLI command links tool-specific configuration paths for 67 registered local AI coding agents—including Claude Code, Cursor, Codex, Gemini CLI, Antigravity, Windsurf, Trae, Qwen Code, Kimi Code CLI, Cline, and Roo Code—to the project canonical sources .agents/ and AGENTS.md via relative symlinks. This guide covers root discovery, TTY interactive and one-shot modes, all CLI flags, aliases, and safety guards.",
-      "date_published": "2026-12-18T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame framework",
-        "gf agents",
-        "AI coding agents",
-        "AI Agent",
-        "CLI tool",
-        "AGENTS.md",
-        ".agents",
-        "symlink",
-        "symbolic link",
-        "Claude Code",
-        "Cursor",
-        "Codex",
-        "Gemini CLI",
-        "Antigravity",
-        "Windsurf",
-        "Trae",
-        "Qwen Code",
-        "Roo Code"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/cli/agents.md",
-      "_goframe_section": "Development Tools",
-      "_goframe_category_path": [
-        "Development Tools"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 2193
     },
     {
       "id": "https://goframe.org/en/docs/core/gcmd",
@@ -6679,7 +6713,7 @@
       "_goframe_section": "AI Assisted Development",
       "_goframe_category_path": [
         "AI Assisted Development",
-        "vibe-coding"
+        "AI Coding"
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 2375
@@ -7901,40 +7935,6 @@
       "_goframe_estimated_tokens": 1287
     },
     {
-      "id": "https://goframe.org/en/docs/install-go/index",
-      "url": "https://goframe.org/en/docs/install-go/index",
-      "title": "Installation",
-      "summary": "Step-by-step guide to installing the Golang SDK and configuring an IDE for GoFrame development. Covers minimum Go version requirements (Go 1.25.0+ for GoFrame v2.10.5+ and Go 1.26.0+ for building the gf CLI from source), GoLand and VSCode setup, and AI IDEs such as Cursor, Trae, and Windsurf with GoFrame Skills and gf agents.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame framework",
-        "Go development",
-        "Golang installation",
-        "Go environment setup",
-        "Go 1.25",
-        "Go 1.26",
-        "GoLand",
-        "VSCode",
-        "Cursor",
-        "Trae",
-        "Windsurf",
-        "AI IDE",
-        "GoFrame Skills",
-        "gf agents",
-        "Hello World"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/en/docs/install-go/index.md",
-      "_goframe_section": "References",
-      "_goframe_category_path": [
-        "References",
-        "准备开发环境"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1402
-    },
-    {
       "id": "https://goframe.org/en/docs/cli/install",
       "url": "https://goframe.org/en/docs/cli/install",
       "title": "Installation",
@@ -8366,7 +8366,7 @@
       "_goframe_section": "AI Assisted Development",
       "_goframe_category_path": [
         "AI Assisted Development",
-        "vibe-coding"
+        "AI Coding"
       ],
       "_goframe_version": "2.10.x(Latest)",
       "_goframe_estimated_tokens": 2653
@@ -23707,7 +23707,7 @@
       "id": "https://goframe.org/en/docs/changelog",
       "url": "https://goframe.org/en/docs/changelog",
       "title": "Docs Changelog",
-      "summary": "- 12-21 16 sync v2.10.7 component documentation in zh and en",
+      "summary": "- 12-22 17:01 - [John] - up",
       "tags": [
         "Documentation"
       ],
@@ -23717,7 +23717,7 @@
         "Documentation"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 13341
+      "_goframe_estimated_tokens": 13262
     }
   ]
 }
