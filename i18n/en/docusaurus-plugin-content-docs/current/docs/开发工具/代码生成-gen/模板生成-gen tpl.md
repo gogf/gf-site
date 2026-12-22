@@ -328,13 +328,13 @@ templates/
 
 The built-in `CRUD` templates do not use a `service` layer and follow the `controller -> dao -> model` layering:
 
-- `controller`: parses `ghttp.Request` and writes the response without calling `g.DB()` directly; it provides primary-key-based `Get`/`Update`/`Delete` and a `List` handler with `page`/`size` pagination and table field filtering.
-- `dao` and `dao/internal`: encapsulate table names, columns, and `g.DB()` access; this is the only layer that obtains the database object directly.
+- `controller`: only parses `ghttp.Request` parameters, validates primary key and pagination parameters, calls `dao`, and writes the response; it never executes database queries directly.
+- `dao` and `dao/internal`: the `dao` template provides `Create`, `Update`, `Delete`, `Get`, and `List` data access methods, encapsulating table names, columns, and `g.DB()` access as the only layer that obtains the database object directly.
 - `model/do` and `model/entity`: map write data and query results respectively.
 
-The built-in `controller` template builds import paths for `dao` and `model/entity` from `{{.table.ImportPrefix}}`, so `importPrefix` must be provided when generating code with it.
+The built-in `controller` and `dao` templates build import paths for `dao` and `model/entity` from `{{.table.ImportPrefix}}`, so `importPrefix` must be provided when generating code with them.
 
-The built-in `controller` template also provides server-side pagination and query support:
+The built-in CRUD templates also provide server-side pagination and query support:
 
 - `Get` / `Update` / `Delete`: read table primary key values from request parameters as the condition, supporting composite primary keys; tables without a primary key fall back to the `where` request parameter. `Update` removes primary key fields from the update data automatically.
 - `List`: supports `page` (default `1`) and `size` (default `10`, maximum `100`) pagination parameters and allows any table field to be passed as a request parameter for equality filtering; returns `data.list`, `data.total`, `data.page`, and `data.size`, ordered by primary key descending by default.
@@ -446,11 +446,11 @@ templates/
 └── model/entity/{{.table.OutputName}}.gen.tpl
 ```
 
-- `controller`: parses `ghttp.Request` and writes the response without calling `g.DB()` directly; it provides primary-key-based `Get`/`Update`/`Delete` and a `List` handler with `page`/`size` pagination and table field filtering.
-- `dao` and `dao/internal`: encapsulate table names, columns, and `g.DB()` access; this is the only layer that obtains the database object directly.
+- `controller`: only parses `ghttp.Request` parameters, validates primary key and pagination parameters, calls `dao`, and writes the response; it never executes database queries directly.
+- `dao` and `dao/internal`: the `dao` template provides `Create`, `Update`, `Delete`, `Get`, and `List` data access methods, encapsulating table names, columns, and `g.DB()` access as the only layer that obtains the database object directly.
 - `model/do` and `model/entity`: map write data and query results respectively.
 
-The built-in `controller` template builds import paths for `dao` and `model/entity` from `{{.table.ImportPrefix}}`, so `importPrefix` must be provided when generating code with the built-in `CRUD` templates:
+The built-in `controller` and `dao` templates build import paths for `dao` and `model/entity` from `{{.table.ImportPrefix}}`, so `importPrefix` must be provided when generating code with the built-in `CRUD` templates:
 
 ```bash
 gf gen tpl -l "mysql:root:12345678@tcp(127.0.0.1:3306)/test" -tp ./templates -p ./internal -t table_user -i github.com/example/project/internal

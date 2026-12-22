@@ -328,13 +328,13 @@ templates/
 
 内置`CRUD`模板不使用`service`层，遵循`controller -> dao -> model`分层：
 
-- `controller`：负责解析`ghttp.Request`并输出响应，不直接调用`g.DB()`；提供按主键的`Get`/`Update`/`Delete`，以及支持`page`/`size`分页和表字段筛选的`List`。
-- `dao`与`dao/internal`：封装表名、字段以及`g.DB()`访问，是唯一直接获取数据库对象的层。
+- `controller`：只负责解析`ghttp.Request`、校验主键/分页参数、调用`dao`并输出响应，不直接执行数据库查询。
+- `dao`与`dao/internal`：`dao`模板提供`Create`、`Update`、`Delete`、`Get`、`List`数据访问方法，封装表名、字段以及`g.DB()`访问，是唯一直接获取数据库对象的层。
 - `model/do`与`model/entity`：分别用于写入数据与查询结果映射。
 
-内置`controller`模板通过`{{.table.ImportPrefix}}`拼接`dao`、`model/entity`的导入路径，因此使用内置模板生成代码时需要传入`importPrefix`。
+内置`controller`与`dao`模板通过`{{.table.ImportPrefix}}`拼接`dao`、`model/entity`的导入路径，因此使用内置模板生成代码时需要传入`importPrefix`。
 
-内置`controller`模板还提供服务端分页与查询能力：
+内置 CRUD 模板还提供服务端分页与查询能力：
 
 - `Get`/`Update`/`Delete`：从请求参数读取表主键作为查询条件，支持联合主键；无主键表回退读取`where`请求参数。`Update`会自动从更新数据中移除主键字段。
 - `List`：支持`page`（默认`1`）、`size`（默认`10`，最大`100`）分页参数，并可将表中字段作为请求参数进行等值筛选；返回`data.list`、`data.total`、`data.page`、`data.size`，默认按主键倒序排列。
@@ -446,11 +446,11 @@ templates/
 └── model/entity/{{.table.OutputName}}.gen.tpl
 ```
 
-- `controller`：负责解析`ghttp.Request`并输出响应，不直接调用`g.DB()`；提供按主键的`Get`/`Update`/`Delete`，以及支持`page`/`size`分页和表字段筛选的`List`。
-- `dao`与`dao/internal`：封装表名、字段以及`g.DB()`访问，是唯一直接获取数据库对象的层。
+- `controller`：只负责解析`ghttp.Request`、校验主键/分页参数、调用`dao`并输出响应，不直接执行数据库查询。
+- `dao`与`dao/internal`：`dao`模板提供`Create`、`Update`、`Delete`、`Get`、`List`数据访问方法，封装表名、字段以及`g.DB()`访问，是唯一直接获取数据库对象的层。
 - `model/do`与`model/entity`：分别用于写入数据与查询结果映射。
 
-内置`controller`模板通过`{{.table.ImportPrefix}}`拼接`dao`、`model/entity`的导入路径，因此使用内置`CRUD`模板生成代码时需要传入`importPrefix`：
+内置`controller`与`dao`模板通过`{{.table.ImportPrefix}}`拼接`dao`、`model/entity`的导入路径，因此使用内置`CRUD`模板生成代码时需要传入`importPrefix`：
 
 ```bash
 gf gen tpl -l "mysql:root:12345678@tcp(127.0.0.1:3306)/test" -tp ./templates -p ./internal -t table_user -i github.com/example/project/internal
