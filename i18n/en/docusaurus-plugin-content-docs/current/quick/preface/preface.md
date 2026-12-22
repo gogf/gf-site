@@ -3,8 +3,8 @@ slug: '/preface'
 title: 'Preface'
 sidebar_position: 0
 hide_title: true
-keywords: ['GoFrame', 'GoFrame Preface', 'Getting Started', 'Go Learning Resources', 'Quick Start', 'Project Scaffold', 'AI Vibe Coding', 'GoFrame Skills', 'gf agents', 'llms.txt', 'DeepWiki', 'Web Service Development', 'Microservices', 'Database ORM', 'Community Cases', 'Contribution Guide']
-description: 'Official onboarding guide and learning roadmap for GoFrame. Covers recommended Go language learning resources, framework comparisons, Hello World quick start, standalone modules, project scaffolding, the AI Vibe Coding ecosystem (GoFrame Skills, gf agents, and llms.txt), and AI-powered Q&A channels including DeepWiki and community support.'
+keywords: ['GoFrame', 'GoFrame Preface', 'Getting Started', 'Go Learning Resources', 'Quick Start', 'Project Scaffold', 'AI Coding', 'GoFrame Skills', 'gf agents', 'llms.txt', 'DeepWiki', 'Web Service Development', 'Microservices', 'Database ORM', 'Community Cases', 'Contribution Guide']
+description: 'Official onboarding guide and learning roadmap for GoFrame. Covers recommended Go language learning resources, framework comparisons, Hello World quick start, standalone modules, project scaffolding, the AI Coding ecosystem (GoFrame Skills, gf agents, and llms.txt), and AI-powered Q&A channels including DeepWiki and community support.'
 ---
 
 Friend, you're a bit late, but that's okay. Our story begins now, and we've prepared some guides to help you quickly understand `GoFrame`.
@@ -60,7 +60,7 @@ To improve development efficiency, we've also developed a [scaffold tool](/quick
 
 ### AI-Assisted Development
 
-If you build `GoFrame` projects with `AI` coding assistants such as `Claude Code`, `Cursor`, `Codex`, `GitHub Copilot`, `Gemini CLI`, `Windsurf`, or `Antigravity`, check out our [AI Vibe Coding](/ai/vibe-coding) section:
+If you build `GoFrame` projects with `AI` coding assistants such as `Claude Code`, `Cursor`, `Codex`, `GitHub Copilot`, `Gemini CLI`, `Windsurf`, or `Antigravity`, check out our [AI Coding](/ai) section:
 
 - **[GoFrame Skills](/ai/goframe-skills)**: Official `goframe-v2` skill set (`npx skills add github.com/gogf/skills`) so your `AI` editor deeply understands `GoFrame` conventions and best practices;
 - **[Local Agent Setup (`gf agents`)](/ai/local-agents)**: Built-in `gf CLI` command that maps your project's canonical `AGENTS.md` and `.agents/` directory to 67 local `AI` coding tools via relative symlinks;

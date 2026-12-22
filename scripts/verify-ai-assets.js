@@ -466,6 +466,30 @@ function verifyLocale(locale) {
     }
   }
 
+  // 4.6 Verify canonical /ai section assets and legacy /ai/vibe-coding static redirect
+  const expectedAiTarget = `${locale.prefix}/ai`;
+  assert(
+    fs.existsSync(slugToHtmlPath(locale.outDir, '/ai')) &&
+      fs.existsSync(slugToMdPath(locale.outDir, '/ai')) &&
+      fs.existsSync(path.join(locale.outDir, 'ai.llms.txt')),
+    `${tag} Missing canonical /ai HTML, .md, or ai.llms.txt artifact`,
+  );
+  for (const redirectRel of ['ai/vibe-coding.html', 'ai/vibe-coding/index.html']) {
+    const redirectPath = path.join(locale.outDir, redirectRel);
+    assert(
+      fs.existsSync(redirectPath),
+      `${tag} Missing legacy redirect artifact: ${path.relative(ROOT_DIR, redirectPath)}`,
+    );
+    if (fs.existsSync(redirectPath)) {
+      const redirectHtml = fs.readFileSync(redirectPath, 'utf8');
+      assert(
+        redirectHtml.includes(`url=${expectedAiTarget}`) &&
+          redirectHtml.includes(`${SITE_URL}${expectedAiTarget}`),
+        `${tag} Legacy redirect ${redirectRel} does not point to ${expectedAiTarget}`,
+      );
+    }
+  }
+
   // 5. Verify historical version pages do NOT emit broken .md/.llms.txt alternate links or GEO widgets
   const legacySample = path.join(locale.outDir, '2.9.x/quick/install.html');
   if (fs.existsSync(legacySample)) {
@@ -503,6 +527,89 @@ function verifyLocale(locale) {
     `${tag} Sitemap should exclude /search page`,
   );
 
+  // 7. Verify custom BM25F sharded site search assets (`search.html` + `search-data/`)
+  const searchHtmlPath = slugToHtmlPath(locale.outDir, '/search');
+  assert(
+    fs.existsSync(searchHtmlPath),
+    `${tag} Missing built /search page: ${path.relative(ROOT_DIR, searchHtmlPath)}`,
+  );
+  if (fs.existsSync(searchHtmlPath)) {
+    const searchHtml = fs.readFileSync(searchHtmlPath, 'utf8');
+    assert(
+      /noindex/i.test(searchHtml),
+      `${tag} /search page should emit robots noindex meta tag`,
+    );
+  }
+
+  const searchDataDir = path.join(locale.outDir, 'search-data');
+  const metaPath = path.join(searchDataDir, 'meta.json');
+  const vocabPath = path.join(searchDataDir, 'vocab.json');
+  assert(
+    fs.existsSync(metaPath) && fs.existsSync(vocabPath),
+    `${tag} Missing search-data/meta.json or search-data/vocab.json`,
+  );
+
+  let searchDocsCount = 0;
+  let searchShardCount = 0;
+  let searchMetaBytes = 0;
+  let searchVocabBytes = 0;
+  if (fs.existsSync(metaPath) && fs.existsSync(vocabPath)) {
+    const metaRaw = fs.readFileSync(metaPath, 'utf8');
+    const vocabRaw = fs.readFileSync(vocabPath, 'utf8');
+    searchMetaBytes = Buffer.byteLength(metaRaw, 'utf8');
+    searchVocabBytes = Buffer.byteLength(vocabRaw, 'utf8');
+    const metaJson = JSON.parse(metaRaw);
+    const vocabJson = JSON.parse(vocabRaw);
+    searchDocsCount = Array.isArray(metaJson.docs) ? metaJson.docs.length : 0;
+    searchShardCount = Number(metaJson.shardCount) || 0;
+
+    assert(
+      metaJson.locale === locale.id,
+      `${tag} search-data/meta.json locale mismatch: ${metaJson.locale}`,
+    );
+    assert(
+      searchDocsCount >= 650,
+      `${tag} Unexpected search-data/meta.json doc count: ${searchDocsCount}`,
+    );
+    assert(
+      searchShardCount >= 16,
+      `${tag} Unexpected search-data/meta.json shardCount: ${searchShardCount}`,
+    );
+    assert(
+      typeof vocabJson.a === 'string' && vocabJson.a.length > 1000,
+      `${tag} search-data/vocab.json ASCII vocab unexpectedly small`,
+    );
+    if (locale.id !== 'en') {
+      assert(
+        typeof vocabJson.c === 'string' && vocabJson.c.length > 1000,
+        `${tag} search-data/vocab.json CJK vocab unexpectedly small`,
+      );
+    }
+
+    let missingShards = 0;
+    for (let s = 0; s < searchShardCount; s += 1) {
+      if (!fs.existsSync(path.join(searchDataDir, `postings-${s}.json`))) {
+        missingShards += 1;
+      }
+    }
+    assert(
+      missingShards === 0,
+      `${tag} Missing ${missingShards} search-data posting shard(s)`,
+    );
+
+    const searchDocsDir = path.join(searchDataDir, 'docs');
+    let missingDocContexts = 0;
+    for (let i = 0; i < searchDocsCount; i += 1) {
+      if (!fs.existsSync(path.join(searchDocsDir, `${i}.json`))) {
+        missingDocContexts += 1;
+      }
+    }
+    assert(
+      missingDocContexts === 0,
+      `${tag} Missing ${missingDocContexts} search-data per-doc context file(s)`,
+    );
+  }
+
   return {
     locale: locale.id,
     mdChecked,
@@ -513,6 +620,10 @@ function verifyLocale(locale) {
     columnIndexCount: (columnIndexes || []).length,
     columnLlmsLinkCount,
     sitemapLastmods: sitemapLastmods.length,
+    searchDocsCount,
+    searchShardCount,
+    searchMetaBytes,
+    searchVocabBytes,
     sizeComparisons,
   };
 }
@@ -571,6 +682,9 @@ function main() {
       `  Column .llms.txt verified:       ${s.columnIndexCount} files (${s.columnLlmsLinkCount} links)`,
     );
     console.log(`  Sitemap lastmod entries:         ${s.sitemapLastmods}`);
+    console.log(
+      `  Site search index verified:      ${s.searchDocsCount} docs, ${s.searchShardCount} shards (meta ${(s.searchMetaBytes / 1024).toFixed(1)} KB, vocab ${(s.searchVocabBytes / 1024).toFixed(1)} KB)`,
+    );
     if (s.sizeComparisons.length > 0) {
       const top3 = s.sizeComparisons
         .sort((a, b) => b.htmlBytes - a.htmlBytes)

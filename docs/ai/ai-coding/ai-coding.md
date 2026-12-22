@@ -1,10 +1,10 @@
 ---
-slug: '/ai/vibe-coding'
-title: 'AI Vibe Coding'
+slug: '/ai'
+title: 'AI Coding'
 sidebar_position: 0
 hide_title: true
 description: '未来软件开发的大趋势是与 AI 的深度结合，GoFrame 框架提供完整的 AI 辅助开发工具链，串联 GoFrame Skills（goframe-v2 技能集）、gf agents 本地多编辑器软链配置（支持 67 款工具）以及官网 AI 原生文档服务（llms.txt、多级栏目 .llms.txt 轻量索引、单页 .md 原文与 search-index.json），助力开发者高效完成代码生成、架构设计与工程排查。'
-keywords: ['AI', 'GoFrame', 'AI Vibe Coding', 'AI编程', 'GoFrame Skills', 'goframe-v2', 'gf agents', 'AGENTS.md', 'llms.txt', '栏目索引', 'search-index.json', 'AI编辑器', '代码生成', '最佳实践', 'AI工具链', 'MCP', 'RAG', '大模型']
+keywords: ['AI', 'GoFrame', 'AI Coding', 'AI编程', 'GoFrame Skills', 'goframe-v2', 'gf agents', 'AGENTS.md', 'llms.txt', '栏目索引', 'search-index.json', 'AI编辑器', '代码生成', '最佳实践', 'AI工具链', 'MCP', 'RAG', '大模型']
 ---
 
 ## 关于本栏目

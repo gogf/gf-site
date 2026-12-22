@@ -1,0 +1,82 @@
+.badgeGroups {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.badgeLink {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  border-radius: 4px;
+  text-decoration: none;
+  transition:
+    transform 160ms ease,
+    filter 160ms ease,
+    opacity 160ms ease;
+}
+
+.badgeLink:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.badgeLink:active {
+  transform: translateY(0);
+}
+
+.badgeLink:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.badgeImage {
+  display: block;
+  height: 20px;
+  width: auto;
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+:global(html[data-theme='dark']) .badgeLink {
+  opacity: 0.94;
+}
+
+:global(html[data-theme='dark']) .badgeLink:hover {
+  opacity: 1;
+}
+
+:global(html[data-theme='dark']) .badgeImage {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 768px) {
+  .badgeGroups {
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .badgeRow {
+    gap: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badgeLink {
+    transition: none;
+  }
+
+  .badgeLink:hover {
+    transform: none;
+  }
+}

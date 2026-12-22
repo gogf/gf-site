@@ -571,5 +571,17 @@
   "theme.tags.tagsPageTitle": {
     "message": "Tags",
     "description": "The title of the tag list page"
+  },
+  "theme.SearchBar.openPageAria": {
+    "message": "Open site search page"
+  },
+  "theme.SearchBar.titleWithShortcut": {
+    "message": "Site Search ({shortcut})"
+  },
+  "searchLocator.toc.badgeMulti": {
+    "message": "Jump to matches in \"{title}\" ({count} total, click to cycle)"
+  },
+  "searchLocator.toc.badgeSingle": {
+    "message": "Jump to match in \"{title}\""
   }
 }

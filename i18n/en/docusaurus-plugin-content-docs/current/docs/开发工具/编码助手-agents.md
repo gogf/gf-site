@@ -168,6 +168,6 @@ make agents agent=claude
 
 ## Related Documentation
 
-- [Local Agent Setup (gf agents)](../../ai/vibe-coding/本地Agent配置-gf%20agents.md) (full tool mapping tables and team collaboration workflow)
-- [GoFrame Skills](../../ai/vibe-coding/GoFrame%20Skills.md)
+- [Local Agent Setup (gf agents)](../../ai/ai-coding/本地Agent配置-gf%20agents.md) (full tool mapping tables and team collaboration workflow)
+- [GoFrame Skills](../../ai/ai-coding/GoFrame%20Skills.md)
 - [CLI Tool](./开发工具.md)

@@ -42,5 +42,9 @@
   "item.label.微服务实战教程-比邻英语本": {
     "message": "Microservice Tutorial - Proxima Book",
     "description": "Navbar item with label 微服务实战教程-比邻英语本"
+  },
+  "item.label.AI Coding": {
+    "message": "AI Coding",
+    "description": "Navbar item with label AI Coding"
   }
 }

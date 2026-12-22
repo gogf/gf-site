@@ -16,10 +16,6 @@
   margin-top: 10px;
 }
 
-.logo-container .logo-badges img {
-  padding: 0 2px 0 2px;
-}
-
 :root {
   --ifm-color-primary: #2f80ed;
   --ifm-color-primary-dark: #135ec0;
@@ -33,6 +29,7 @@
   --ifm-font-size-base: 16px;
   --ifm-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, Segoe UI,
     Helvetica, Arial, sans-serif;
+  --ifm-font-color-base: #172b4d;
   --ifm-font-color-subtle: #777e90;
   --ifm-button-font-weight: 500;
   --ifm-background-surface-color: #f9f9f9;
@@ -51,6 +48,8 @@
   --ifm-color-primary-lighter: #8daeda;
   --ifm-color-primary-lightest: #91b4e2;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  /* Restore Infima dark mode base font color instead of inheriting light mode #172b4d. */
+  --ifm-font-color-base: var(--ifm-color-content);
 }
 
 [data-theme='dark'] .footer {
@@ -149,6 +148,19 @@ html[data-theme='dark'] .header-github-link:before {
 .menu__link {
   font-size: 98%;
 }
+
+/* Subtle vertical hierarchy guide line for expanded nested sidebar menus */
+.theme-doc-sidebar-menu.menu__list .menu__list {
+  margin-top: 0.15rem;
+  margin-left: 0.4rem;
+  padding-left: 0.45rem;
+  border-left: 1px solid rgba(59, 91, 134, 0.05);
+}
+
+html[data-theme='dark'] .theme-doc-sidebar-menu.menu__list .menu__list {
+  border-left-color: rgba(148, 163, 184, 0.06);
+}
+
 table th,
 table td {
   padding: 0.88rem;
@@ -272,4 +284,143 @@ pre {
 /* 外链箭头图标 */
 .navbar-new-link svg {
   display: none;
+}
+
+/* Single-line ellipsis TOC links with inline search match badges */
+.table-of-contents li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.table-of-contents li > a.table-of-contents__link {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table-of-contents li > ul {
+  flex: 1 0 100%;
+  min-width: 0;
+  width: 100%;
+  margin-right: 0;
+  padding-right: 0;
+  margin-bottom: calc(-1 * var(--ifm-toc-padding-vertical));
+}
+
+.table-of-contents li > ul li {
+  margin-right: 0;
+}
+
+/* Fallback <mark> highlight styles when CSS Custom Highlight API is unavailable */
+mark.gf-search-mark {
+  background-color: #fef08a;
+  color: #0f172a;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+mark.gf-search-mark[data-gf-search-active='1'] {
+  background-color: #fbbf24;
+  color: #0f172a;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.32);
+}
+
+html[data-theme='dark'] mark.gf-search-mark {
+  background-color: rgba(251, 191, 36, 0.34);
+  color: #fef3c7;
+}
+
+html[data-theme='dark'] mark.gf-search-mark[data-gf-search-active='1'] {
+  background-color: #f59e0b;
+  color: #0f172a;
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.38);
+}
+
+/* TOC per-section match count badge shown while SearchMatchLocator is active */
+.gf-toc-match-badge {
+  appearance: none;
+  flex: 0 0 auto;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 17px;
+  margin-left: 6px;
+  padding: 0 5px;
+  border: 1px solid rgba(217, 119, 6, 0.24);
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    transform 120ms ease;
+}
+
+.gf-toc-match-badge:hover {
+  background: #fde68a;
+  border-color: rgba(217, 119, 6, 0.45);
+  color: #78350f;
+}
+
+.gf-toc-match-badge:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 1px;
+}
+
+.gf-toc-match-badge--active {
+  background: #f59e0b;
+  border-color: #d97706;
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22);
+}
+
+.gf-toc-match-badge--active:hover {
+  background: #d97706;
+  border-color: #b45309;
+  color: #ffffff;
+}
+
+html[data-theme='dark'] .gf-toc-match-badge {
+  background: rgba(251, 191, 36, 0.16);
+  border-color: rgba(251, 191, 36, 0.3);
+  color: #fde68a;
+}
+
+html[data-theme='dark'] .gf-toc-match-badge:hover {
+  background: rgba(251, 191, 36, 0.28);
+  border-color: rgba(251, 191, 36, 0.5);
+  color: #fef3c7;
+}
+
+html[data-theme='dark'] .gf-toc-match-badge--active {
+  background: #f59e0b;
+  border-color: #fbbf24;
+  color: #0f172a;
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.26);
+}
+
+html[data-theme='dark'] .gf-toc-match-badge--active:hover {
+  background: #fbbf24;
+  border-color: #fde68a;
+  color: #0f172a;
+}
+
+@media print {
+  .gf-toc-match-badge {
+    display: none !important;
+  }
 }

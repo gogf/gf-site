@@ -6,6 +6,10 @@ const {
   loadArticleDates,
   resolveArticleDates,
 } = require('./article-dates');
+const {
+  buildSearchBootstrap,
+  buildSearchPayload,
+} = require('./site-search-builder');
 
 const SITE_URL = 'https://goframe.org';
 const SCHEMA_VERSION = '1.0';
@@ -1836,7 +1840,7 @@ function buildLlmsTxt({
     const rootOrder = [
       '/quick-start',
       '/docs',
-      '/ai/vibe-coding',
+      '/ai',
       '/examples',
       '/course',
       '/release',
@@ -1929,7 +1933,7 @@ function buildLlmsTxt({
       }
     }
     if (!sectionCol && section.id === 'ai') {
-      sectionCol = colByDir.get('ai/vibe-coding') || null;
+      sectionCol = colByDir.get('ai/ai-coding') || null;
     }
     if (sectionCol) {
       lines.push(
@@ -2187,7 +2191,11 @@ function resolveSectionInfo(relDocPath, localeId) {
           continue;
         }
         const label =
-          localeId === 'en' ? SUBDIR_EN_LABELS[seg] || seg : seg;
+          seg === 'ai-coding'
+            ? 'AI Coding'
+            : localeId === 'en'
+              ? SUBDIR_EN_LABELS[seg] || seg
+              : seg;
         extra.push(label);
       }
       return {
@@ -2247,6 +2255,28 @@ function aiReadyPlugin(context) {
   let collectedDocs = [];
   let columnGeoState = null;
   let versionLabel = 'current';
+  let devSearchCache = null;
+
+  function getDevSearchPayload() {
+    if (!devSearchCache && collectedDocs.length > 0) {
+      const payload = buildSearchPayload({
+        collectedDocs,
+        columnGeoState,
+        localeId: localeCfg.id,
+        versionLabel,
+        stripNowrapWrappersInLine,
+      });
+      devSearchCache = {
+        metaJson: JSON.stringify(payload.meta),
+        vocabJson: JSON.stringify(payload.vocab),
+        postingsJson: payload.postingsShards.map((shard) =>
+          JSON.stringify(shard),
+        ),
+        docsJson: payload.docSections.map((sec) => JSON.stringify(sec)),
+      };
+    }
+    return devSearchCache;
+  }
 
   function renderDevDocumentMarkdown(doc) {
     const absPathToDoc = new Map(collectedDocs.map((d) => [d.absSource, d]));
@@ -2380,6 +2410,47 @@ function aiReadyPlugin(context) {
                   }
                 }
 
+                // 1.75 Live site search engine endpoints (`meta.json`, `vocab.json`, `postings-<id>.json`, `docs/<id>.json`)
+                const searchDataPrefix = `${localeCfg.prefix}/search-data/`;
+                if (decodedPath.startsWith(searchDataPrefix)) {
+                  const subPath = decodedPath.slice(searchDataPrefix.length);
+                  const cache = getDevSearchPayload();
+                  if (cache) {
+                    if (subPath === 'meta.json') {
+                      sendText('application/json', cache.metaJson);
+                      return;
+                    }
+                    if (subPath === 'vocab.json') {
+                      sendText('application/json', cache.vocabJson);
+                      return;
+                    }
+                    const shardMatch = /^postings-(\d+)\.json$/.exec(subPath);
+                    if (shardMatch) {
+                      const idx = Number(shardMatch[1]);
+                      if (
+                        Number.isInteger(idx) &&
+                        idx >= 0 &&
+                        idx < cache.postingsJson.length
+                      ) {
+                        sendText('application/json', cache.postingsJson[idx]);
+                        return;
+                      }
+                    }
+                    const docMatch = /^docs\/(\d+)\.json$/.exec(subPath);
+                    if (docMatch) {
+                      const idx = Number(docMatch[1]);
+                      if (
+                        Number.isInteger(idx) &&
+                        idx >= 0 &&
+                        idx < cache.docsJson.length
+                      ) {
+                        sendText('application/json', cache.docsJson[idx]);
+                        return;
+                      }
+                    }
+                  }
+                }
+
                 // 2. Serve built static AI index files from build/ if available
                 const buildBacked = {
                   [`${localeCfg.prefix}/llms.txt`]: 'text/plain',
@@ -2418,7 +2489,12 @@ function aiReadyPlugin(context) {
     },
 
     getPathsToWatch() {
-      return [path.join(siteDir, 'plugins/ai-ready.js')];
+      return [
+        path.join(siteDir, 'plugins/ai-ready.js'),
+        path.join(siteDir, 'plugins/site-search-builder.js'),
+        path.join(siteDir, 'plugins/search-lexicon.js'),
+        path.join(siteDir, 'src/data/search-lexicon.json'),
+      ];
     },
 
     async allContentLoaded({allContent, actions}) {
@@ -2507,6 +2583,7 @@ function aiReadyPlugin(context) {
 
       records.sort((a, b) => compareDocsOrder(a, b, localeCfg.id));
       collectedDocs = records;
+      devSearchCache = null;
 
       const articlesOnly = collectedDocs.filter((d) => !d.isCategoryIndex);
       const sectionCounts = {};
@@ -2535,6 +2612,30 @@ function aiReadyPlugin(context) {
 
       columnGeoState = collectColumnGeoEntries(collectedDocs, localeCfg);
       const columnGeo = buildColumnGeoGlobalData(columnGeoState);
+
+      const searchBootstrap = buildSearchBootstrap({
+        collectedDocs,
+        columnGeoState,
+        localeId: localeCfg.id,
+        versionLabel,
+        stripNowrapWrappersInLine,
+      });
+      const searchBootstrapPath = await actions.createData(
+        'search-bootstrap.json',
+        JSON.stringify(searchBootstrap),
+      );
+      const baseUrl = context.baseUrl || '/';
+      const searchRoutePath = baseUrl.endsWith('/')
+        ? `${baseUrl}search`
+        : `${baseUrl}/search`;
+      actions.addRoute({
+        path: searchRoutePath,
+        component: '@site/src/components/SearchPage',
+        modules: {
+          searchBootstrap: searchBootstrapPath,
+        },
+        exact: true,
+      });
 
       actions.setGlobalData({
         locale: localeCfg.id,
@@ -2737,8 +2838,37 @@ function aiReadyPlugin(context) {
         `${JSON.stringify(buildJsonFeed(sortedArticles, localeCfg), null, 2)}\n`,
       );
 
+      // 6. Emit BM25F sharded site search index & on-demand per-doc contexts under `search-data/`
+      const searchPayload = buildSearchPayload({
+        collectedDocs,
+        columnGeoState,
+        localeId: localeCfg.id,
+        versionLabel,
+        stripNowrapWrappersInLine,
+      });
+      ensureWriteFile(
+        path.join(outDir, 'search-data', 'meta.json'),
+        JSON.stringify(searchPayload.meta),
+      );
+      ensureWriteFile(
+        path.join(outDir, 'search-data', 'vocab.json'),
+        JSON.stringify(searchPayload.vocab),
+      );
+      for (let i = 0; i < searchPayload.postingsShards.length; i += 1) {
+        ensureWriteFile(
+          path.join(outDir, 'search-data', `postings-${i}.json`),
+          JSON.stringify(searchPayload.postingsShards[i]),
+        );
+      }
+      for (let i = 0; i < searchPayload.docSections.length; i += 1) {
+        ensureWriteFile(
+          path.join(outDir, 'search-data', 'docs', `${i}.json`),
+          JSON.stringify(searchPayload.docSections[i]),
+        );
+      }
+
       console.log(
-        `[ai-ready:${localeCfg.id}] Generated ${collectedDocs.length} .md files, ${columnIndexSummaries.length} column .llms.txt indexes, ${localeCfg.prefix}/llms.txt, ${localeCfg.prefix}/search-index.json, ${localeCfg.prefix}/feed.xml, and ${localeCfg.prefix}/feed.json.`,
+        `[ai-ready:${localeCfg.id}] Generated ${collectedDocs.length} .md files, ${columnIndexSummaries.length} column .llms.txt indexes, ${localeCfg.prefix}/llms.txt, ${localeCfg.prefix}/search-index.json, ${localeCfg.prefix}/search-data (${searchPayload.postingsShards.length} BM25F shards + ${searchPayload.docSections.length} per-doc contexts), ${localeCfg.prefix}/feed.xml, and ${localeCfg.prefix}/feed.json.`,
       );
     },
   };

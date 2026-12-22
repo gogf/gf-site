@@ -200,6 +200,7 @@ const config: Config = {
   plugins: [
     require.resolve('./plugins/article-dates'),
     require.resolve('./plugins/ai-ready'),
+    require.resolve('./plugins/legacy-redirects'),
     require.resolve('docusaurus-plugin-image-zoom'),
     [
       'ideal-image',
@@ -326,7 +327,7 @@ const config: Config = {
         ...(AI_SIDEBAR_ID
           ? [
               {
-                label: 'AI Vibe Coding',
+                label: 'AI Coding',
                 position: 'left' as const,
                 className: 'navbar-new-link',
                 type: 'docSidebar' as const,
@@ -378,30 +379,6 @@ const config: Config = {
       additionalLanguages: ['bash', 'javascript', 'toml', 'ini', 'sql', 'docker', 'nginx', 'protobuf'], // 添加语言
       // 默认支持的语言 https://github.com/FormidableLabs/prism-react-renderer/blob/master/packages/generate-prism-languages/index.ts#L9-L23
       // 默认支持的语言 "markup","jsx","tsx","swift","kotlin","objectivec","js-extras","reason","rust","graphql","yaml","go","cpp","markdown","python","json"
-    },
-    // 搜索配置
-    algolia: {
-      // The application ID provided by Algolia
-      appId: 'ZQUL8VI47R',
-
-      // Public API key: it is safe to commit it
-      apiKey: '35fbd44a6d7dfae18587c435bc6a0d01',
-
-      indexName: 'goframe',
-
-      // Optional: see doc section below
-      contextualSearch: true,
-
-      // Optional: Algolia search parameters
-      searchParameters: {},
-
-      // Optional: path for search page that enabled by default (`false` to disable it)
-      searchPagePath: 'search',
-
-      // Optional: whether the insights feature is enabled or not on Docsearch (`false` by default)
-      insights: false,
-
-      //... other Algolia params
     },
   } satisfies Preset.ThemeConfig,
   scripts: [

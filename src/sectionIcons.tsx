@@ -294,7 +294,6 @@ const iconByPath: Record<string, SectionIconName> = {
   '/docs/other': 'book',
   '/docs/install-go': 'terminal',
   '/ai': 'bot',
-  '/ai/vibe-coding': 'bot',
   '/course': 'graduation',
   '/course/starbook': 'graduation',
   '/course/proxima-book': 'graduation',

@@ -25,11 +25,12 @@
   - `versioned_docs/` 与 `versioned_sidebars/`：归档的历史版本文档（如 `version-2.9.x/`）。
   - `i18n/en/`：英文站本地化资源（当前版本文档位于 `i18n/en/docusaurus-plugin-content-docs/current/`）。
 - **站点定制与 AI 资产**：
-  - `src/components/`：自定义 React 组件（如 `AdBanner`、`Comments`、`CopyMarkdownButton`）。
-  - `src/theme/`：Swizzled 主题组件。
+  - `src/components/`：自定义 React 组件（如 `AdBanner`、`Comments`、`CopyMarkdownButton`、`SearchPage`、`SearchMatchLocator`）。
+  - `src/theme/`：Swizzled 主题组件（含 `SearchBar`、`TOCItems/Tree`、`Layout` 等）。
+  - `src/data/`：站点结构化配置数据（含 AI 辅助维护的搜索词库 `search-lexicon.json`）。
   - `src/css/`：自定义样式（`custom.css`、`output.css`）。
-  - `plugins/`：自定义 Docusaurus 插件（包含 `ai-ready.js` 生成 `llms.txt`、多级栏目 `.llms.txt` 轻量索引与 `.md` 原文镜像，`article-dates.js`、`version-filter-plugin.js` 等）。
-  - `scripts/`：开发与校验脚本（`dev-server.sh`、`verify-ai-assets.js`、`prune-lite-build.js`）。
+  - `plugins/`：自定义 Docusaurus 插件（包含 `ai-ready.js`、`site-search-builder.js`、`search-lexicon.js` 生成 `llms.txt`、多级栏目 `.llms.txt`、`.md` 原文镜像与 BM25F 分片站内搜索索引 `search-data/`，以及 `article-dates.js`、`version-filter-plugin.js` 等）。
+  - `scripts/`：开发与校验脚本（`dev-server.sh`、`verify-ai-assets.js`、`prune-lite-build.js`、`sync-search-lexicon.js`）。
 
 ## 关键工作流
 
@@ -41,7 +42,8 @@
 - **一致性检查**：运行 `make check`（调用 `.github/workflows/consistency-check.sh` 双向检查 `docs/` 与 `i18n/en/docusaurus-plugin-content-docs/current/`，发现缺失英文翻译或英文侧孤儿文件即报错）。
 - **生产构建**：运行 `make build` 生成全版本生产产物。
 - **轻量单版本构建**：运行 `make build-lite LOCALE=zh|en|zh-en VERSION=current|<archived version>`。
-- **AI 资产校验**：运行 `make verify-ai`（执行 `scripts/verify-ai-assets.js` 校验 `./build` 下的 `llms.txt`、`.md` 镜像、检索索引与结构化数据）。
+- **AI 资产与搜索校验**：运行 `make verify-ai`（执行 `scripts/verify-ai-assets.js` 校验 `./build` 下的 `llms.txt`、`.md` 镜像、`search-data/` 分片搜索索引、检索索引与结构化数据）。
+- **站内搜索词库维护**：`src/data/search-lexicon.json` 维护 GoFrame 基础领域专词、双向同义词组与误报黑名单，全站分词词典在编译期由 `plugins/search-lexicon.js` 实时聚合生成（无需提交派生词典文件）。新增或修订大量文档后可运行 `make sync-search`（或 `yarn sync:search` / `make check-search`）扫描并校验双语同义词候选。
 - **示例生成**：运行 `make examples`（执行 `./make-examples.sh` 从 `gogf/examples` 重新拉取并生成中英文示例文档）。
 
 ## 语言与编写规范

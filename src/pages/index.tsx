@@ -1,5 +1,6 @@
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import HomeBadges from '@site/src/components/HomeBadges';
 import StructuredData from '@site/src/components/StructuredData';
 import ContributorsSVG from '@site/static/img/contributors.svg';
 import Layout from '@theme/Layout';
@@ -51,46 +52,8 @@ function HomepageHeader() {
         <header>
             <div className="container logo-container">
                 <div>
-                    <img src='/img/logo_full.png' className='logo' />
-                    <div className="logo-badges">
-                        <a href="https://pkg.go.dev/github.com/gogf/gf/v2" target="_blank">
-                            <img src="https://godoc.org/github.com/gogf/gf?status.svg" alt="Go Doc" />
-                        </a>
-                        <a href="https://travis-ci.com/github/gogf/gf" target="_blank">
-                            <img src="https://api.travis-ci.com/gogf/gf.svg?branch=master" alt="Build Status" />
-                        </a>
-                        <a href="https://goreportcard.com/report/github.com/gogf/gf" target="_blank">
-                            <img src="https://goreportcard.com/badge/github.com/gogf/gf" alt="Go Report" />
-                        </a>
-                        <a href="https://codecov.io/gh/gogf/gf/branch/master" target="_blank">
-                            <img src="https://codecov.io/gh/gogf/gf/branch/master/graph/badge.svg" alt="Code Coverage" />
-                        </a>
-                        <a href="https://github.com/gogf/gf" target="_blank">
-                            <img src="https://img.shields.io/badge/production-ready-blue.svg" alt="Production Ready" />
-                        </a>
-                        <a href="https://github.com/gogf/gf" target="_blank">
-                            <img src="https://img.shields.io/github/license/gogf/gf.svg?style=flat" alt="License" />
-                        </a>
-                        <br />
-                        <a href="https://github.com/gogf/gf/releases" target="_blank">
-                            <img src="https://img.shields.io/github/v/release/gogf/gf" alt="Release" />
-                        </a>
-                        <a href="https://github.com/gogf/gf/pulls" target="_blank">
-                            <img src="https://img.shields.io/github/issues-pr/gogf/gf" alt="GitHub pull requests" />
-                        </a>
-                        <a href="https://github.com/gogf/gf/pulls?q=is%3Apr+is%3Aclosed" target="_blank">
-                            <img src="https://img.shields.io/github/issues-pr-closed/gogf/gf"
-                                alt="GitHub closed pull requests" />
-                        </a>
-                        <a href="https://github.com/gogf/gf/issues" target="_blank">
-                            <img src="https://img.shields.io/github/issues/gogf/gf" alt="GitHub issues" />
-                        </a>
-                        <a href="https://github.com/gogf/gf/issues?q=is%3Aissue+is%3Aclosed" target="_blank">
-                            <img src="https://img.shields.io/github/issues-closed/gogf/gf" alt="GitHub closed issues" />
-                        </a>
-                        <img src="https://img.shields.io/github/stars/gogf/gf?style=flat" alt="Stars" />
-                        <img src="https://img.shields.io/github/forks/gogf/gf?style=flat" alt="Forks" />
-                    </div>
+                    <img src='/img/logo_full.png' alt='GoFrame' className='logo' />
+                    <HomeBadges ariaLabel="GoFrame 项目状态徽章" />
                 </div>
 
                 <div className="container mt-5 text-left">

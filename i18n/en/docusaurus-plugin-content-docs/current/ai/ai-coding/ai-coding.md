@@ -1,10 +1,10 @@
 ---
-slug: '/ai/vibe-coding'
-title: 'AI Vibe Coding'
+slug: '/ai'
+title: 'AI Coding'
 sidebar_position: 0
 hide_title: true
 description: 'The future of software development is deeply integrated with AI. GoFrame delivers a complete AI-assisted development toolchain combining GoFrame Skills (the goframe-v2 skill set), the gf agents CLI command for symlinking AGENTS.md and .agents/ across 67 local AI coding tools, and AI-native website documentation endpoints (llms.txt, hierarchical per-section .llms.txt indexes, per-page .md sources, and search-index.json).'
-keywords: ['AI', 'GoFrame', 'AI Vibe Coding', 'AI programming', 'GoFrame Skills', 'goframe-v2', 'gf agents', 'AGENTS.md', 'llms.txt', 'Section Indexes', 'search-index.json', 'AI editor', 'code generation', 'best practices', 'AI toolchain', 'MCP', 'RAG', 'LLM']
+keywords: ['AI', 'GoFrame', 'AI Coding', 'AI programming', 'GoFrame Skills', 'goframe-v2', 'gf agents', 'AGENTS.md', 'llms.txt', 'Section Indexes', 'search-index.json', 'AI editor', 'code generation', 'best practices', 'AI toolchain', 'MCP', 'RAG', 'LLM']
 ---
 
 ## About This Section

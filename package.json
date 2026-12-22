@@ -15,6 +15,9 @@
     "write-heading-ids": "docusaurus write-heading-ids",
     "version": "node version.js",
     "verify-ai": "node scripts/verify-ai-assets.js",
+    "sync:search": "node scripts/sync-search-lexicon.js --show-candidates",
+    "sync:search:ai": "node scripts/sync-search-lexicon.js --ai",
+    "check:search": "node scripts/sync-search-lexicon.js --check",
     "typecheck": "tsc"
   },
   "dependencies": {
@@ -31,6 +34,8 @@
     "@petercatai/assistant": "^1.0.16",
     "clsx": "^2.0.0",
     "docusaurus-plugin-image-zoom": "^2.0.0",
+    "github-slugger": "^1.5.0",
+    "lucide-react": "^0.288.0",
     "prism-react-renderer": "^2.4.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0"

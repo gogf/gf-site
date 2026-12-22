@@ -20,9 +20,26 @@ build-lite:
 	GF_SITE_LITE=1 GF_SITE_LOCALE="$(LOCALE)" GF_SITE_VERSION="$(VERSION)" yarn run build
 
 # Verify AI Agent optimization artifacts in ./build (llms.txt, per-column .llms.txt,
-# per-page .md mirrors, search-index.json, feeds, JSON-LD, Mermaid SSR, robots.txt).
+# per-page .md mirrors, search-index.json, search-data/, feeds, JSON-LD, Mermaid SSR, robots.txt).
 verify-ai:
 	node scripts/verify-ai-assets.js
+
+.PHONY: sync-search check-search
+# AI-assisted curation for src/data/search-lexicon.json [tool|t=claude|codex] [model|m=<model>]
+sync-search:
+	@AI_TOOL="$(strip $(or $(tool),$(t),claude))"; \
+	AI_MODEL="$(strip $(or $(model),$(m)))"; \
+	if [ "$$AI_TOOL" = "codex" ] && [ -z "$$AI_MODEL" ]; then \
+		AI_MODEL="gpt-5.4"; \
+	fi; \
+	if [ -n "$$AI_MODEL" ]; then \
+		node scripts/sync-search-lexicon.js --ai --tool "$$AI_TOOL" --model "$$AI_MODEL"; \
+	else \
+		node scripts/sync-search-lexicon.js --ai --tool "$$AI_TOOL"; \
+	fi
+
+check-search:
+	node scripts/sync-search-lexicon.js --check
 
 .PHONY: examples
 examples:
