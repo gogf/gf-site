@@ -309,24 +309,33 @@ EXAMPLE
 | `tplPath` | `./templates` | 模板文件输出目录。 |
 | `force` | `false` | 是否覆盖已存在的模板文件；默认跳过已存在文件，避免覆盖用户修改。 |
 
-内置模板包含基础模板与`CRUD`示例模板：
+内置模板包含基础模板与`CRUD`示例模板。模板文件名统一使用`{{.table.OutputName}}.gen.tpl`表达式，因此默认生成带`.gen.go`后缀的文件：
 
 ```text
 templates/
 ├── controller/
-│   └── controller.tpl
+│   └── {{.table.OutputName}}.gen.tpl
 ├── dao/
-│   ├── dao.tpl
+│   ├── {{.table.OutputName}}.gen.tpl
 │   └── internal/
-│       └── dao_internal.tpl
+│       └── {{.table.OutputName}}.gen.tpl
 ├── model/
 │   ├── do/
-│   │   └── do.tpl
+│   │   └── {{.table.OutputName}}.gen.tpl
 │   └── entity/
-│       └── entity.tpl
+│       └── {{.table.OutputName}}.gen.tpl
 └── service/
-    └── service.tpl
+    └── {{.table.OutputName}}.gen.tpl
 ```
+
+内置`CRUD`模板遵循`controller -> service -> dao -> model`分层：
+
+- `controller`：只负责解析`ghttp.Request`、调用`service`并写回响应，不直接访问数据库。
+- `service`：承载业务逻辑，通过`dao`执行`CRUD`，并返回`model/entity`数据。
+- `dao`与`dao/internal`：封装表名、字段以及`g.DB()`访问，是唯一直接获取数据库对象的层。
+- `model/do`与`model/entity`：分别用于写入数据与查询结果映射。
+
+内置`controller`与`service`模板通过`{{.table.ImportPrefix}}`拼接`service`、`dao`、`model/entity`的导入路径，因此使用内置模板生成代码时需要传入`importPrefix`。
 
 常用命令示例：
 
@@ -340,8 +349,8 @@ gf gen tpl init -tp ./templates
 # 强制覆盖已存在的模板文件
 gf gen tpl init -tp ./templates -f
 
-# 使用初始化后的模板生成代码
-gf gen tpl -tp ./templates -p ./output -l "mysql:root:12345678@tcp(127.0.0.1:3306)/test" -t table_user
+# 使用初始化后的模板生成代码，默认生成 table_user.gen.go 等文件
+gf gen tpl -tp ./templates -p ./internal -l "mysql:root:12345678@tcp(127.0.0.1:3306)/test" -t table_user -i github.com/example/project/internal
 ```
 
 ## 模板数据
@@ -363,6 +372,7 @@ gf gen tpl -tp ./templates -p ./output -l "mysql:root:12345678@tcp(127.0.0.1:330
 | --- | --- |
 | `.Name` | 数据库中的原始表名。 |
 | `.OutputName` | 经过`prefix`与`removePrefix`处理后的输出表名。 |
+| `.ImportPrefix` | 当前生成任务的导入路径前缀，对应`importPrefix`配置。 |
 | `.PackageName` | 当前模板输出目录对应的导入路径，由`importPrefix`与模板相对目录拼接而成。 |
 | `.Fields` | 当前表的字段列表。 |
 | `.Imports` | 当前表字段类型需要的导入路径集合。 |
@@ -423,61 +433,45 @@ type TableUser struct {
 
 ## CRUD 多模板示例
 
-可以直接使用`gf gen tpl init`生成内置的基础模板与`CRUD`示例模板；也可以以生成`CRUD`相关的控制器与服务接口为例，在`templates`目录下组织多个模板：
+可以直接使用`gf gen tpl init`生成内置的基础模板与`CRUD`示例模板。内置模板统一使用`{{.table.OutputName}}.gen.tpl`命名，遵循`controller -> service -> dao -> model`分层：
 
 ```text
 templates/
-└── controller/
-    ├── controller.tpl
-    └── service.tpl
+├── controller/{{.table.OutputName}}.gen.tpl
+├── service/{{.table.OutputName}}.gen.tpl
+├── dao/{{.table.OutputName}}.gen.tpl
+├── dao/internal/{{.table.OutputName}}.gen.tpl
+├── model/do/{{.table.OutputName}}.gen.tpl
+└── model/entity/{{.table.OutputName}}.gen.tpl
 ```
 
-`controller.tpl`示例：
+- `controller`：只负责解析`ghttp.Request`、调用`service`并输出响应，不直接调用`g.DB()`。
+- `service`：承载业务逻辑，通过`dao.<Table>.Ctx(ctx)`执行`CRUD`，并返回`model/entity`数据。
+- `dao`与`dao/internal`：封装表名、字段以及`g.DB()`访问，是唯一直接获取数据库对象的层。
+- `model/do`与`model/entity`：分别用于写入数据与查询结果映射。
 
-```gotemplate
-package controller
-
-import "context"
-
-// {{.table.NameCaseCamel}}Controller handles HTTP requests for table {{.table.Name}}.
-type {{.table.NameCaseCamel}}Controller struct{}
-
-// New{{.table.NameCaseCamel}} creates and returns a new controller.
-func New{{.table.NameCaseCamel}}() *{{.table.NameCaseCamel}}Controller {
-	return &{{.table.NameCaseCamel}}Controller{}
-}
-
-// List returns records of table {{.table.Name}}.
-func (c *{{.table.NameCaseCamel}}Controller) List(ctx context.Context) error {
-	return nil
-}
-```
-
-`service.tpl`示例：
-
-```gotemplate
-package controller
-
-import "context"
-
-// {{.table.NameCaseCamel}}Service defines business operations for table {{.table.Name}}.
-type {{.table.NameCaseCamel}}Service interface {
-	List(ctx context.Context) error
-}
-```
-
-配置`fileNamePattern`为`{{.table.OutputName}}_{{.tpl.Name}}.gen.go`后执行生成命令：
+内置`controller`与`service`模板通过`{{.table.ImportPrefix}}`拼接`service`、`dao`、`model/entity`的导入路径，因此使用内置`CRUD`模板生成代码时需要传入`importPrefix`：
 
 ```bash
-gf gen tpl -l "mysql:root:12345678@tcp(127.0.0.1:3306)/test" -tp ./templates -p ./internal -t table_user -i github.com/example/project/internal -fp '{{.table.OutputName}}_{{.tpl.Name}}.gen.go'
+gf gen tpl -l "mysql:root:12345678@tcp(127.0.0.1:3306)/test" -tp ./templates -p ./internal -t table_user -i github.com/example/project/internal
 ```
 
 执行完成后将生成：
 
 ```text
-internal/controller/table_user_controller.gen.go
-internal/controller/table_user_service.gen.go
+internal/controller/table_user.gen.go
+internal/dao/table_user.gen.go
+internal/dao/internal/table_user.gen.go
+internal/model/do/table_user.gen.go
+internal/model/entity/table_user.gen.go
+internal/service/table_user.gen.go
 ```
+
+:::info
+`gf gen service`命令已标记为废弃，它废弃的是从`logic`包自动解析结构体并生成`service`文件的旧命令与工作流。`service`分层本身仍是推荐做法，可直接在`internal/service/<module>`下维护业务模块包；内置模板保留`service`层与`gf gen service`的废弃并不冲突。
+:::
+
+如果只需要自定义多模板输出命名，也可以在`fileNamePattern`中使用`{{.tpl.Name}}`区分同目录下的多个模板，例如`{{.table.OutputName}}_{{.tpl.Name}}.gen.go`。
 
 ## 注意事项
 
