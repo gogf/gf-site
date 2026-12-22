@@ -49,6 +49,10 @@ skip: current project is missing .agents/ or AGENTS.md; gf agents did nothing
 ```
 :::
 
+:::tip 一键初始化业务项目
+如果业务项目尚未建立 `AGENTS.md` 与 `.agents/`，可直接使用官方 [项目 AGENTS.md 模板与初始化提示词](../../ai/vibe-coding/项目AGENTS模板与初始化提示词.md) 完成规范创建、技能安装、工具绑定与编译验证。
+:::
+
 ## 使用方式
 
 查看帮助信息：
@@ -168,6 +172,7 @@ make agents agent=claude
 
 ## 相关文档
 
+- [项目 AGENTS.md 模板与初始化提示词](../../ai/vibe-coding/项目AGENTS模板与初始化提示词.md)
 - [本地Agent配置 (gf agents)](../../ai/vibe-coding/本地Agent配置-gf%20agents.md)（含完整工具对照表与团队协作工作流）
 - [GoFrame Skills](../../ai/vibe-coding/GoFrame%20Skills.md)
 - [开发工具](./开发工具.md)

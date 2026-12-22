@@ -69,7 +69,7 @@ In collaborative repositories, teammates often use different `AI` editors (for e
 
 We recommend pairing `GoFrame Skills` with the `gf agents` CLI command using a **single canonical source**:
 
-1. Install shared skills such as `goframe-v2` into the canonical `.agents/skills/` directory, maintain project guidelines in `AGENTS.md` at the repository root, and commit both to `Git`:
+1. Install shared skills such as `goframe-v2` into the canonical `.agents/skills/` directory, maintain project guidelines in `AGENTS.md` at the repository root, and commit both to `Git`; for initial setup, use the [Project AGENTS.md Template & Init Prompt](./项目AGENTS模板与初始化提示词.md):
 
 ```text
 .
@@ -196,5 +196,6 @@ using GoFrame's recommended testing approach and covering both the happy path an
 - `GoFrame Skills` repository: [https://github.com/gogf/skills](https://github.com/gogf/skills)
 - General `skills` installer: [https://github.com/vercel-labs/skills](https://github.com/vercel-labs/skills)
 - Supported editors list: [Supported Agents](https://github.com/vercel-labs/skills?tab=readme-ov-file#supported-agents)
+- [Project AGENTS.md Template & Init Prompt](./项目AGENTS模板与初始化提示词.md)
 - [Local Agent Setup (gf agents)](./本地Agent配置-gf%20agents.md)
 - [AI Docs Index & LLMs Support (llms.txt)](./AI文档索引与LLMs支持.md)

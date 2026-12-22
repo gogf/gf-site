@@ -183,8 +183,9 @@ For incremental `RAG` indexing, poll `https://goframe.org/en/feed.json` (or diff
 
 ## Working Together with GoFrame Skills and gf agents
 
-The three `AI` pillars in `GoFrame` complement each other:
+The four `AI` foundations in `GoFrame` complement each other:
 
+- **[Project AGENTS.md Template & Init Prompt](./项目AGENTS模板与初始化提示词.md)**: Provides the business-project rules template and one-shot initialization prompt that chain `AGENTS.md`, `.agents/`, `GoFrame Skills`, `gf agents`, `llms.txt`, and `gf mcp` into a single bootstrap flow.
 - **[GoFrame Skills](./GoFrame%20Skills.md)**: Curated, token-efficient engineering skills encoding framework conventions and best practices for day-to-day code generation.
 - **[Local Agent Setup (gf agents)](./本地Agent配置-gf%20agents.md)**: Symlinks your repository's canonical `AGENTS.md` and `.agents/` directory into each developer's preferred local `AI` tool.
 - **`llms.txt` / per-section `.llms.txt` / `.md` / `search-index.json`**: Authoritative, always-up-to-date access to the full official documentation for lookup, hierarchical navigation, and custom `Agent`/`RAG` pipelines.
