@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "Development Tools"
 category: "Development Tools"
 published: "2026-12-18"
-updated: "2026-12-18"
+updated: "2026-12-22"
 description: "Introduced in GoFrame v2.10.4, the gf agents CLI command links tool-specific configuration paths for 67 registered local AI coding agents—including Claude Code, Cursor, Codex, Gemini CLI, Antigravity, Windsurf, Trae, Qwen Code, Kimi Code CLI, Cline, and Roo Code—to the project canonical sources .agents/ and AGENTS.md via relative symlinks. This guide covers root discovery, TTY interactive and one-shot modes, all CLI flags, aliases, and safety guards."
 keywords: ["GoFrame", "GoFrame framework", "gf agents", "AI coding agents", "AI Agent", "CLI tool", "AGENTS.md", ".agents", "symlink", "symbolic link", "Claude Code", "Cursor", "Codex", "Gemini CLI", "Antigravity", "Windsurf", "Trae", "Qwen Code", "Roo Code"]
 ---

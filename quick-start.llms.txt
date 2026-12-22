@@ -6,7 +6,7 @@
 
 - 栏目路径：快速开始与脚手架
 - 文档版本：2.10.x(Latest)
-- 收录文档：22 篇（总计约 26,333 tokens，最近更新：2026-12-21）
+- 收录文档：22 篇（总计约 26,329 tokens，最近更新：2026-12-22）
 - 全站总索引：https://goframe.org/llms.txt
 - 阅读协议：本文件为轻量级栏目导航索引（不含文档全文）。建议 AI Agent 先根据下方文档摘要与核心章节大纲筛选 1~3 篇最相关文档，再直接拉取对应的 `.md` 原文链接。
 
@@ -19,10 +19,10 @@
 
 ### preface
 
-- [写在最前](https://goframe.org/preface.md)（更新：2026-12-21，约 1,207 tokens）
-  - 摘要：GoFrame 官方入门导读与学习路线指南。面向 Go 新手与工程开发者整理 Go 语言推荐学习资料、框架选型对比、Hello World 快速上手、模块化组件与脚手架工具、AI Vibe Coding 辅助开发生态（GoFrame Skills、gf agents 与 llms.txt）以及 DeepWiki 等 AI 问答与社区交流入口。
+- [写在最前](https://goframe.org/preface.md)（更新：2026-12-22，约 1,203 tokens）
+  - 摘要：GoFrame 官方入门导读与学习路线指南。面向 Go 新手与工程开发者整理 Go 语言推荐学习资料、框架选型对比、Hello World 快速上手、模块化组件与脚手架工具、AI Coding 辅助开发生态（GoFrame Skills、gf agents 与 llms.txt）以及 DeepWiki 等 AI 问答与社区交流入口。
   - 核心章节：初次见面 | 开始使用 | 遇到问题 | 参与改进
-  - 关键词：GoFrame, GoFrame入门, 写在最前, Go语言学习, 快速开始, 项目脚手架, AI Vibe Coding, GoFrame Skills
+  - 关键词：GoFrame, GoFrame入门, 写在最前, Go语言学习, 快速开始, 项目脚手架, AI Coding, GoFrame Skills
 
 ### 快速开始
 

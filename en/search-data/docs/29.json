@@ -1,0 +1,1 @@
+[["","","Execute the following command to generate the controllers: $ gf gen pb Now, let's implement the logic for the word microservice: app/word/internal/controller/words/words.go"]]
