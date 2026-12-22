@@ -6,10 +6,19 @@ locale: "en"
 version: "2.10.x(Latest)"
 section: "Documentation"
 category: "Documentation"
-description: "- 12-21 16 sync v2.10.7 component documentation in zh and en"
+description: "- 12-22 17:01 - [John] - up"
 ---
 
 # Docs Changelog
+
+- [12-22 17:01](https://github.com/gogf/gf-site/commit/8fc9df237c04f6c3b6ea5ec48cd49a1556ca8756) - [John] - up
+    - [AI Docs Index & LLMs Support (llms.txt)](https://goframe.org/en/ai/llms-txt)
+    - [GoFrame Skills](https://goframe.org/en/ai/goframe-skills)
+    - [AI Coding](https://goframe.org/en/ai)
+    - [Local Agent Setup (gf agents)](https://goframe.org/en/ai/local-agents)
+    - [Installation](https://goframe.org/en/docs/install-go/index)
+    - [Coding Agents](https://goframe.org/en/docs/cli/agents)
+    - [Preface](https://goframe.org/en/preface)
 
 - [12-21 16:14](https://github.com/gogf/gf-site/commit/0b99be668758eefed116917f362320e531583138) - [John] - docs: sync v2.10.7 component documentation in zh and en
     - [Cookie](https://goframe.org/en/docs/web/cookie)
@@ -41,12 +50,9 @@ description: "- 12-21 16 sync v2.10.7 component documentation in zh and en"
     - [Service Registry and Discovery](https://goframe.org/en/docs/components/net-gsvc)
 
 - [12-21 11:12](https://github.com/gogf/gf-site/commit/c4c54c12654ec5e21e7678e16bd7b8d75a96187d) - [John] - feat(geo): replace topic bundles with per-section llms.txt indexes and UI
-    - [AI Docs Index & LLMs Support (llms.txt)](https://goframe.org/en/ai/llms-txt)
-    - [AI Vibe Coding](https://goframe.org/en/ai/vibe-coding)
     - [Preface](https://goframe.org/en/preface)
 
 - [12-18 20:17](https://github.com/gogf/gf-site/commit/016f35e71bb104c677df704a910b233df7ffbf3c) - [John] - docs: complete v2.10.6 bilingual sync for components, examples, courses and i18n
-    - [AI Docs Index & LLMs Support (llms.txt)](https://goframe.org/en/ai/llms-txt)
     - [Warm Coffee☕️](https://goframe.org/en/supportus/donate)
     - [2021-03-12 First Meeting](https://goframe.org/en/share/2021-03-12)
     - [2021-04-17 GoCN Gopher Meetup](https://goframe.org/en/share/2021-04-17)
@@ -213,10 +219,6 @@ description: "- 12-21 16 sync v2.10.7 component documentation in zh and en"
     - [v1.8 2019-07-15](https://goframe.org/en/release/v1.8.0)
 
 - [12-18 15:58](https://github.com/gogf/gf-site/commit/2f51b272bc9c585ee4b66d0d9016aa143a1fad00) - [John] - up
-    - [AI Docs Index & LLMs Support (llms.txt)](https://goframe.org/en/ai/llms-txt)
-    - [GoFrame Skills](https://goframe.org/en/ai/goframe-skills)
-    - [AI Vibe Coding](https://goframe.org/en/ai/vibe-coding)
-    - [Local Agent Setup (gf agents)](https://goframe.org/en/ai/local-agents)
     - [Cookie](https://goframe.org/en/docs/web/cookie)
     - [HTTPClient - Proxy](https://goframe.org/en/docs/web/http-client-proxy)
     - [HTTPClient - Examples](https://goframe.org/en/docs/web/http-client-example)
@@ -641,8 +643,6 @@ description: "- 12-21 16 sync v2.10.7 component documentation in zh and en"
 - [11-20 11:18](https://github.com/gogf/gf-site/commit/90123ee1bb5e2f1cf7ea0b23d027293f8fa2bc12) - [码到功成] - docs: add Go 1.27 release notes (2026-08-19) (#329)
 
 - [02-28 10:42](https://github.com/gogf/gf-site/commit/4360ff2eac6572dbecd6d26c3310c1f93272329e) - [John] - add ai docs
-    - [GoFrame Skills](https://goframe.org/en/ai/goframe-skills)
-    - [AI Vibe Coding](https://goframe.org/en/ai/vibe-coding)
 
 - [02-11 15:54](https://github.com/gogf/gf-site/commit/a54beeb9a900502e40cde8e6b81e9f3341468f1f) - [John Guo] - docs update for agent skills purpose (#310)
     - [MVC Demo Chat](https://goframe.org/en/examples/practices/mvc-demo-chat)
@@ -664,6 +664,3 @@ description: "- 12-21 16 sync v2.10.7 component documentation in zh and en"
     - [Concurrency-Safe Ring-gring](https://goframe.org/en/docs/components/container-gring)
     - [Concurrency-Safe Ring-Basic Usage](https://goframe.org/en/docs/components/container-gring-example)
     - [Concurrency-Safe Ring-Methods](https://goframe.org/en/docs/components/container-gring-funcs)
-
-- [01-26 17:24](https://github.com/gogf/gf-site/commit/962300efb33358fd225f37687cb789326bbe32f1) - [hailaz] - fix: Redis-使用示例.md (#299)
-    - [Redis - Examples](https://goframe.org/en/docs/components/contrib-nosql-redis-example)

@@ -3,10 +3,74 @@
   <id>https://goframe.org/en/</id>
   <title>GoFrame Documentation</title>
   <subtitle>GoFrame is a modular, high-performance, enterprise-grade Go application framework offering comprehensive engineering conventions, core components (ORM, Web Server, Microservices, OpenTelemetry Observability, CLI codegen), and standalone utility libraries.</subtitle>
-  <updated>2026-12-21T00:00:00+08:00</updated>
+  <updated>2026-12-22T00:00:00+08:00</updated>
   <link rel="self" type="application/atom+xml" href="https://goframe.org/en/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://goframe.org/en/"/>
   <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+  <entry>
+    <id>https://goframe.org/ai</id>
+    <title>AI Coding</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/ai"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/ai.md"/>
+    <published>2026-02-28T00:00:00+08:00</published>
+    <updated>2026-12-22T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">The future of software development is deeply integrated with AI. GoFrame delivers a complete AI-assisted development toolchain combining GoFrame Skills (the goframe-v2 skill set), the gf agents CLI command for symlinking AGENTS.md and .agents/ across 67 local AI coding tools, and AI-native website documentation endpoints (llms.txt, hierarchical per-section .llms.txt indexes, per-page .md sources, and search-index.json).</summary>
+    <category term="AI Assisted Development"/>
+    <category term="AI"/>
+    <category term="GoFrame"/>
+    <category term="AI Coding"/>
+    <category term="AI programming"/>
+    <category term="GoFrame Skills"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/cli/agents</id>
+    <title>Coding Agents</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/cli/agents"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/cli/agents.md"/>
+    <published>2026-12-18T00:00:00+08:00</published>
+    <updated>2026-12-22T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Introduced in GoFrame v2.10.4, the gf agents CLI command links tool-specific configuration paths for 67 registered local AI coding agents—including Claude Code, Cursor, Codex, Gemini CLI, Antigravity, Windsurf, Trae, Qwen Code, Kimi Code CLI, Cline, and Roo Code—to the project canonical sources .agents/ and AGENTS.md via relative symlinks. This guide covers root discovery, TTY interactive and one-shot modes, all CLI flags, aliases, and safety guards.</summary>
+    <category term="Development Tools"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="gf agents"/>
+    <category term="AI coding agents"/>
+    <category term="AI Agent"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/docs/install-go/index</id>
+    <title>Installation</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/docs/install-go/index"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/install-go/index.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-22T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Step-by-step guide to installing the Golang SDK and configuring an IDE for GoFrame development. Covers minimum Go version requirements (Go 1.25.0+ for GoFrame v2.10.5+ and Go 1.26.0+ for building the gf CLI from source), GoLand and VSCode setup, and AI IDEs such as Cursor, Trae, and Windsurf with GoFrame Skills and gf agents.</summary>
+    <category term="References"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="Go development"/>
+    <category term="Golang installation"/>
+    <category term="Go environment setup"/>
+  </entry>
+  <entry>
+    <id>https://goframe.org/preface</id>
+    <title>Preface</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/preface"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/preface.md"/>
+    <published>2025-05-06T00:00:00+08:00</published>
+    <updated>2026-12-22T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Official onboarding guide and learning roadmap for GoFrame. Covers recommended Go language learning resources, framework comparisons, Hello World quick start, standalone modules, project scaffolding, the AI Coding ecosystem (GoFrame Skills, gf agents, and llms.txt), and AI-powered Q&amp;A channels including DeepWiki and community support.</summary>
+    <category term="Quick Start"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Preface"/>
+    <category term="Getting Started"/>
+    <category term="Go Learning Resources"/>
+    <category term="Quick Start"/>
+  </entry>
   <entry>
     <id>https://goframe.org/docs/components/crypto-gaes</id>
     <title>AES</title>
@@ -38,22 +102,6 @@
     <category term="AI documentation index"/>
     <category term="LLMs"/>
     <category term="Section Indexes"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/ai/vibe-coding</id>
-    <title>AI Vibe Coding</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/ai/vibe-coding"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/ai/vibe-coding.md"/>
-    <published>2026-02-28T00:00:00+08:00</published>
-    <updated>2026-12-21T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">The future of software development is deeply integrated with AI. GoFrame delivers a complete AI-assisted development toolchain combining GoFrame Skills (the goframe-v2 skill set), the gf agents CLI command for symlinking AGENTS.md and .agents/ across 67 local AI coding tools, and AI-native website documentation endpoints (llms.txt, hierarchical per-section .llms.txt indexes, per-page .md sources, and search-index.json).</summary>
-    <category term="AI Assisted Development"/>
-    <category term="AI"/>
-    <category term="GoFrame"/>
-    <category term="AI Vibe Coding"/>
-    <category term="AI programming"/>
-    <category term="GoFrame Skills"/>
   </entry>
   <entry>
     <id>https://goframe.org/docs/components/container-garray-funcs</id>
@@ -294,22 +342,6 @@
     <category term="ORM Drivers"/>
     <category term="gdb"/>
     <category term="MySQL"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/preface</id>
-    <title>Preface</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/preface"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/preface.md"/>
-    <published>2025-05-06T00:00:00+08:00</published>
-    <updated>2026-12-21T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Official onboarding guide and learning roadmap for GoFrame. Covers recommended Go language learning resources, framework comparisons, Hello World quick start, standalone modules, project scaffolding, the AI Vibe Coding ecosystem (GoFrame Skills, gf agents, and llms.txt), and AI-powered Q&amp;A channels including DeepWiki and community support.</summary>
-    <category term="Quick Start"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame Preface"/>
-    <category term="Getting Started"/>
-    <category term="Go Learning Resources"/>
-    <category term="Quick Start"/>
   </entry>
   <entry>
     <id>https://goframe.org/docs/components/contrib-nosql-redis-conn</id>
@@ -934,37 +966,5 @@
     <category term="goai"/>
     <category term="OpenAPIv3"/>
     <category term="OpenAPI"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/web/api-document-swagger-ui</id>
-    <title>API Document - Custom UI</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/api-document-swagger-ui"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/api-document-swagger-ui.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">A complete guide to customizing the OpenAPI documentation UI in GoFrame, replacing the built-in Redoc v2.5.3 template with SwaggerUI, openapi-ui, or self-hosted internal assets without external CDN dependencies. Covers both SetSwaggerUITemplate and the server.swaggerUITemplate config option, internal HookBeforeServe behavior, and ready-to-use templates.</summary>
-    <category term="Web Server"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame Framework"/>
-    <category term="SwaggerUI"/>
-    <category term="API Documentation"/>
-    <category term="OpenAPI"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/web/api-document-extendable-response</id>
-    <title>API Document - Extending Response</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/web/api-document-extendable-response"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/web/api-document-extendable-response.md"/>
-    <published>2025-03-17T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">A comprehensive guide to extending OpenAPIv3 response documentation in GoFrame using the goai IEnhanceResponseStatus interface, covering custom HTTP status codes, per-status response schemas, inline and external resEg example files, the mandatory value-receiver requirement, and all conditions for overriding CommonResponse.</summary>
-    <category term="Web Server"/>
-    <category term="OpenAPIv3"/>
-    <category term="Swagger"/>
-    <category term="Response"/>
-    <category term="Status Code"/>
-    <category term="API Documentation"/>
   </entry>
 </feed>

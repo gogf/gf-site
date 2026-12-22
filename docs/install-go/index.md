@@ -7,7 +7,7 @@ version: "2.10.x(Latest)"
 section: "References"
 category: "References / 准备开发环境"
 published: "2024-11-24"
-updated: "2026-12-18"
+updated: "2026-12-22"
 description: "Step-by-step guide to installing the Golang SDK and configuring an IDE for GoFrame development. Covers minimum Go version requirements (Go 1.25.0+ for GoFrame v2.10.5+ and Go 1.26.0+ for building the gf CLI from source), GoLand and VSCode setup, and AI IDEs such as Cursor, Trae, and Windsurf with GoFrame Skills and gf agents."
 keywords: ["GoFrame", "GoFrame framework", "Go development", "Golang installation", "Go environment setup", "Go 1.25", "Go 1.26", "GoLand", "VSCode", "Cursor", "Trae", "Windsurf", "AI IDE", "GoFrame Skills", "gf agents", "Hello World"]
 ---
@@ -63,7 +63,7 @@ If you use `Cursor`, `Trae`, `Windsurf`, `Antigravity`, `Claude Code`, `GitHub C
 1. **Install [GoFrame Skills](https://goframe.org/ai/goframe-skills)**: Run `npx skills add github.com/gogf/skills` to install the official `goframe-v2` skill set, helping AI editors deeply understand `GoFrame` project layout, interface-driven design, ORM, and component best practices.
 2. **Unify team setup with [Local Agent Setup (gf agents)](https://goframe.org/ai/local-agents)**: Use `gf agents` to symlink tool-specific configuration directories to your repository's canonical `AGENTS.md` and `.agents/` source of truth for seamless multi-editor collaboration.
 
-For more AI-assisted development resources (including `llms.txt` and machine-readable docs), see [AI Vibe Coding](https://goframe.org/ai/vibe-coding).
+For more AI-assisted development resources (including `llms.txt` and machine-readable docs), see [AI Coding](https://goframe.org/ai).
 
 ### Using `GoLand`
 

@@ -1,0 +1,28 @@
+# GoFrame — AI Coding
+
+> The future of software development is deeply integrated with AI. GoFrame delivers a complete AI-assisted development toolchain combining GoFrame Skills (the goframe-v2 skill set), the gf agents CLI command for symlinking AGENTS.md and .agents/ across 67 local…
+
+## Section Metadata
+
+- Section Path: AI Coding
+- Section Page: https://goframe.org/ai
+- Section Overview (Markdown): https://goframe.org/ai.md
+- Docs Version: 2.10.x(Latest)
+- Documents: 3 docs (~7,954 tokens, last updated: 2026-12-21)
+- Site Index: https://goframe.org/en/llms.txt
+- Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
+
+## Documents
+
+- [GoFrame Skills](https://goframe.org/ai/goframe-skills.md) (updated: 2026-12-18, ~2,371 tokens)
+  - Summary: GoFrame Skills (skill identifier: goframe-v2) is a curated AI skill set tailored for the GoFrame v2 framework, enabling AI editors to deeply understand GoFrame conventions and…
+  - Sections: About GoFrame Skills | Supported AI Editors | Installing GoFrame Skills | Updating GoFrame Skills | Common Usage Scenarios | FAQ ...
+  - Keywords: GoFrame, GoFrame Skills, goframe-v2, Skills, AI programming, AI editor, gf agents, AGENTS.md
+- [Local Agent Setup (gf agents)](https://goframe.org/ai/local-agents.md) (updated: 2026-12-18, ~2,650 tokens)
+  - Summary: gf agents is a built-in GoFrame CLI command introduced in v2.10.4 that maps local AI coding-assistant paths to canonical project sources (AGENTS.md and .agents/) via relative…
+  - Sections: About gf agents | Canonical Project Directory Layout | Supported AI Tools and Grouping | Flags and Usage | Team Workflow with GoFrame Skills | Related Documentation
+  - Keywords: GoFrame, gf agents, AI programming, AI Agent, AGENTS.md, .agents, symlink, Claude Code
+- [AI Docs Index & LLMs Support (llms.txt)](https://goframe.org/ai/llms-txt.md) (updated: 2026-12-21, ~2,933 tokens)
+  - Summary: The GoFrame documentation website ships a complete AI-native, machine-readable documentation layer with bilingual llms.txt indexes, hierarchical per-section .llms.txt indexes…
+  - Sections: Overview | Machine-Readable Endpoints | LLMs.txt Entry Index | Clean Single-Page Markdown (.md) | Per-Section Lightweight Indexes (.llms.txt) & Page GEO Actions | Structured Search Index (search-index.json) ...
+  - Keywords: GoFrame, llms.txt, AI documentation index, LLMs, Section Indexes, search-index.json, Markdown, Cursor
