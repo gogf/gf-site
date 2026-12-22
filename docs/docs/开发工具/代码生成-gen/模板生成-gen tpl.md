@@ -319,23 +319,20 @@ templates/
 │   ├── {{.table.OutputName}}.gen.tpl
 │   └── internal/
 │       └── {{.table.OutputName}}.gen.tpl
-├── model/
-│   ├── do/
-│   │   └── {{.table.OutputName}}.gen.tpl
-│   └── entity/
-│       └── {{.table.OutputName}}.gen.tpl
-└── service/
-    └── {{.table.OutputName}}.gen.tpl
+└── model/
+    ├── do/
+    │   └── {{.table.OutputName}}.gen.tpl
+    └── entity/
+        └── {{.table.OutputName}}.gen.tpl
 ```
 
-内置`CRUD`模板遵循`controller -> service -> dao -> model`分层：
+内置`CRUD`模板不使用`service`层，遵循`controller -> dao -> model`分层：
 
-- `controller`：只负责解析`ghttp.Request`、调用`service`并写回响应，不直接访问数据库。
-- `service`：承载业务逻辑，通过`dao`执行`CRUD`，并返回`model/entity`数据。
+- `controller`：只负责解析`ghttp.Request`、通过`dao`执行`CRUD`并写回响应，不直接调用`g.DB()`。
 - `dao`与`dao/internal`：封装表名、字段以及`g.DB()`访问，是唯一直接获取数据库对象的层。
 - `model/do`与`model/entity`：分别用于写入数据与查询结果映射。
 
-内置`controller`与`service`模板通过`{{.table.ImportPrefix}}`拼接`service`、`dao`、`model/entity`的导入路径，因此使用内置模板生成代码时需要传入`importPrefix`。
+内置`controller`模板通过`{{.table.ImportPrefix}}`拼接`dao`、`model/entity`的导入路径，因此使用内置模板生成代码时需要传入`importPrefix`。
 
 常用命令示例：
 
@@ -433,24 +430,22 @@ type TableUser struct {
 
 ## CRUD 多模板示例
 
-可以直接使用`gf gen tpl init`生成内置的基础模板与`CRUD`示例模板。内置模板统一使用`{{.table.OutputName}}.gen.tpl`命名，遵循`controller -> service -> dao -> model`分层：
+可以直接使用`gf gen tpl init`生成内置的基础模板与`CRUD`示例模板。内置模板统一使用`{{.table.OutputName}}.gen.tpl`命名，不使用`service`层，遵循`controller -> dao -> model`分层：
 
 ```text
 templates/
 ├── controller/{{.table.OutputName}}.gen.tpl
-├── service/{{.table.OutputName}}.gen.tpl
 ├── dao/{{.table.OutputName}}.gen.tpl
 ├── dao/internal/{{.table.OutputName}}.gen.tpl
 ├── model/do/{{.table.OutputName}}.gen.tpl
 └── model/entity/{{.table.OutputName}}.gen.tpl
 ```
 
-- `controller`：只负责解析`ghttp.Request`、调用`service`并输出响应，不直接调用`g.DB()`。
-- `service`：承载业务逻辑，通过`dao.<Table>.Ctx(ctx)`执行`CRUD`，并返回`model/entity`数据。
+- `controller`：只负责解析`ghttp.Request`、通过`dao`执行`CRUD`并输出响应，不直接调用`g.DB()`。
 - `dao`与`dao/internal`：封装表名、字段以及`g.DB()`访问，是唯一直接获取数据库对象的层。
 - `model/do`与`model/entity`：分别用于写入数据与查询结果映射。
 
-内置`controller`与`service`模板通过`{{.table.ImportPrefix}}`拼接`service`、`dao`、`model/entity`的导入路径，因此使用内置`CRUD`模板生成代码时需要传入`importPrefix`：
+内置`controller`模板通过`{{.table.ImportPrefix}}`拼接`dao`、`model/entity`的导入路径，因此使用内置`CRUD`模板生成代码时需要传入`importPrefix`：
 
 ```bash
 gf gen tpl -l "mysql:root:12345678@tcp(127.0.0.1:3306)/test" -tp ./templates -p ./internal -t table_user -i github.com/example/project/internal
@@ -464,11 +459,10 @@ internal/dao/table_user.gen.go
 internal/dao/internal/table_user.gen.go
 internal/model/do/table_user.gen.go
 internal/model/entity/table_user.gen.go
-internal/service/table_user.gen.go
 ```
 
 :::info
-`gf gen service`命令已标记为废弃，它废弃的是从`logic`包自动解析结构体并生成`service`文件的旧命令与工作流。`service`分层本身仍是推荐做法，可直接在`internal/service/<module>`下维护业务模块包；内置模板保留`service`层与`gf gen service`的废弃并不冲突。
+`gf gen service`命令已标记为废弃，内置`CRUD`模板不依赖该命令，也不生成`service`层。如果项目仍保留自己的`service`分层，可按项目规范自行调整模板。
 :::
 
 如果只需要自定义多模板输出命名，也可以在`fileNamePattern`中使用`{{.tpl.Name}}`区分同目录下的多个模板，例如`{{.table.OutputName}}_{{.tpl.Name}}.gen.go`。

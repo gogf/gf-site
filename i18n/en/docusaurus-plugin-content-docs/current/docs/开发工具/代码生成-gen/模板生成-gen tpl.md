@@ -319,23 +319,20 @@ templates/
 │   ├── {{.table.OutputName}}.gen.tpl
 │   └── internal/
 │       └── {{.table.OutputName}}.gen.tpl
-├── model/
-│   ├── do/
-│   │   └── {{.table.OutputName}}.gen.tpl
-│   └── entity/
-│       └── {{.table.OutputName}}.gen.tpl
-└── service/
-    └── {{.table.OutputName}}.gen.tpl
+└── model/
+    ├── do/
+    │   └── {{.table.OutputName}}.gen.tpl
+    └── entity/
+        └── {{.table.OutputName}}.gen.tpl
 ```
 
-The built-in `CRUD` templates follow the `controller -> service -> dao -> model` layering:
+The built-in `CRUD` templates do not use a `service` layer and follow the `controller -> dao -> model` layering:
 
-- `controller`: only parses `ghttp.Request`, calls `service`, and writes the response; it never accesses the database directly.
-- `service`: holds business logic, performs `CRUD` through `dao`, and returns `model/entity` data.
+- `controller`: only parses `ghttp.Request`, performs `CRUD` through `dao`, and writes the response; it never calls `g.DB()` directly.
 - `dao` and `dao/internal`: encapsulate table names, columns, and `g.DB()` access; this is the only layer that obtains the database object directly.
 - `model/do` and `model/entity`: map write data and query results respectively.
 
-The built-in `controller` and `service` templates build import paths for `service`, `dao`, and `model/entity` from `{{.table.ImportPrefix}}`, so `importPrefix` must be provided when generating code with them.
+The built-in `controller` template builds import paths for `dao` and `model/entity` from `{{.table.ImportPrefix}}`, so `importPrefix` must be provided when generating code with it.
 
 Common command examples:
 
@@ -433,24 +430,22 @@ type TableUser struct {
 
 ## CRUD Multi-Template Example
 
-You can use `gf gen tpl init` directly to generate the built-in base templates and `CRUD` example templates. All built-in templates use the `{{.table.OutputName}}.gen.tpl` naming convention and follow the `controller -> service -> dao -> model` layering:
+You can use `gf gen tpl init` directly to generate the built-in base templates and `CRUD` example templates. All built-in templates use the `{{.table.OutputName}}.gen.tpl` naming convention, do not use a `service` layer, and follow the `controller -> dao -> model` layering:
 
 ```text
 templates/
 ├── controller/{{.table.OutputName}}.gen.tpl
-├── service/{{.table.OutputName}}.gen.tpl
 ├── dao/{{.table.OutputName}}.gen.tpl
 ├── dao/internal/{{.table.OutputName}}.gen.tpl
 ├── model/do/{{.table.OutputName}}.gen.tpl
 └── model/entity/{{.table.OutputName}}.gen.tpl
 ```
 
-- `controller`: only parses `ghttp.Request`, calls `service`, and writes the response; it never calls `g.DB()` directly.
-- `service`: holds business logic, performs `CRUD` through `dao.<Table>.Ctx(ctx)`, and returns `model/entity` data.
+- `controller`: only parses `ghttp.Request`, performs `CRUD` through `dao`, and writes the response; it never calls `g.DB()` directly.
 - `dao` and `dao/internal`: encapsulate table names, columns, and `g.DB()` access; this is the only layer that obtains the database object directly.
 - `model/do` and `model/entity`: map write data and query results respectively.
 
-The built-in `controller` and `service` templates build import paths for `service`, `dao`, and `model/entity` from `{{.table.ImportPrefix}}`, so `importPrefix` must be provided when generating code with the built-in `CRUD` templates:
+The built-in `controller` template builds import paths for `dao` and `model/entity` from `{{.table.ImportPrefix}}`, so `importPrefix` must be provided when generating code with the built-in `CRUD` templates:
 
 ```bash
 gf gen tpl -l "mysql:root:12345678@tcp(127.0.0.1:3306)/test" -tp ./templates -p ./internal -t table_user -i github.com/example/project/internal
@@ -464,11 +459,10 @@ internal/dao/table_user.gen.go
 internal/dao/internal/table_user.gen.go
 internal/model/do/table_user.gen.go
 internal/model/entity/table_user.gen.go
-internal/service/table_user.gen.go
 ```
 
 :::info
-The `gf gen service` command is marked as deprecated. What is deprecated is the legacy command/workflow that parses structs from the `logic` package and generates `service` files automatically. The `service` layer itself is still recommended; maintain business module packages directly under `internal/service/<module>`. Keeping the `service` layer in the built-in templates does not conflict with the deprecation of `gf gen service`.
+The `gf gen service` command is marked as deprecated. The built-in `CRUD` templates do not depend on that command and do not generate a `service` layer. If your project still keeps its own `service` layer, adjust the templates according to your project conventions.
 :::
 
 If you only need custom output naming for multiple templates, you can also use `{{.tpl.Name}}` in `fileNamePattern` to distinguish multiple templates in the same directory, for example `{{.table.OutputName}}_{{.tpl.Name}}.gen.go`.
