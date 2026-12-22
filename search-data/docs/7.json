@@ -1,0 +1,1 @@
+[["","","框架提供了常见的一些错误码定义，开发者可直接使用： https://github.com/gogf/gf/blob/master/errors/gcode/gcode.go 需要注意，如果业务使用整型错误码， 1000。"]]

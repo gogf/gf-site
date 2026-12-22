@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkgf_site=self.webpackChunkgf_site||[]).push([["6867"],{98975(e){e.exports=JSON.parse('{"name":"ai-ready","id":"default"}')}}]);
