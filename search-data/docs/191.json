@@ -1,0 +1,1 @@
+[["","","用于获取采用 gf build 命令构建程序的构建信息。 使用方式： import \"github.com/gogf/gf/os/gbuild\" 接口文档： https://godoc.org/github.com/gogf/gf/os/gbuild"]]
