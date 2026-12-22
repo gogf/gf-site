@@ -6,8 +6,8 @@ hide_title: true
 date: "2026-12-22"
 last_update:
   date: "2026-12-22"
-keywords: [GoFrame, GoFrame Framework, gf gen tpl, Template Generation, Custom Templates, Code Generation, Database Table Metadata, gdb, Template Engine, Field Mapping, Type Mapping, Custom Tags, fileNameCase, fileNamePattern, jsonOmitempty, withOrmTag, CRUD, hack/config.yaml]
-description: 'GoFrame CLI command gf gen tpl generates Go source files in batches from database table metadata and user-defined *.tpl templates. It supports recursive template scanning, table filtering, type and field mappings, custom struct tags, omitempty controls, ORM tag switching, and fileNameCase/fileNamePattern output file naming for multi-file CRUD code generation.'
+keywords: [GoFrame, GoFrame Framework, gf gen tpl, gf gen tpl init, Template Generation, Custom Templates, Code Generation, Database Table Metadata, gdb, Template Engine, Field Mapping, Type Mapping, Custom Tags, fileNameCase, fileNamePattern, template file name, jsonOmitempty, withOrmTag, CRUD, hack/config.yaml]
+description: 'GoFrame CLI command gf gen tpl generates Go source files in batches from database table metadata and user-defined *.tpl templates. It supports recursive template scanning, table filtering, type and field mappings, custom struct tags, omitempty controls, ORM tag switching, fileNameCase/fileNamePattern output file naming, template file name expressions for custom suffixes, and gf gen tpl init to initialize built-in base and CRUD templates.'
 ---
 
 ## Introduction
@@ -29,6 +29,9 @@ The `gf gen tpl` command reads database table metadata and user-defined `*.tpl` 
 $ gf gen tpl -h
 USAGE
     gf gen tpl [OPTION]
+
+COMMAND
+    init    initialize built-in template files
 
 OPTION
     -p, --path                 directory path for generated files (default: "./output")
@@ -76,6 +79,7 @@ OPTION
                                | KebabScreaming  | ANY-KIND-OF-STRING |
                                By default, the table output name is used unchanged.
     -fp, --fileNamePattern     custom output file name pattern rendered as a Go template, e.g. "{{.table.OutputName}}_{{.tpl.Name}}.go".
+                               It takes precedence over Go template expressions in template file names like "{{.table.OutputName}}.gen.tpl".
                                The ".go" suffix is appended automatically when omitted.
                                Available template data: table, tables, tagInput and tpl (fields: Name, FileName,
                                RelativePath).
@@ -91,6 +95,7 @@ EXAMPLE
     gf gen tpl -r user_
     gf gen tpl -fc CamelLower
     gf gen tpl -fp "{{.table.OutputName}}_{{.tpl.Name}}.go"
+    gf gen tpl init
 
 CONFIGURATION SUPPORT
     Options are also supported by configuration file.
@@ -119,6 +124,12 @@ CONFIGURATION SUPPORT
               tags:
                 json: "field_name,omitempty"
                 validate: "required"
+
+TEMPLATE FILE NAMING
+    A template file name may itself be a Go template expression, for example
+    "{{.table.OutputName}}.gen.tpl" generates "table_user.gen.go", while ordinary
+    template names keep the default "<output table name>.go" naming.
+    fileNamePattern takes precedence over template file name expressions.
 ```
 
 ## Configuration
@@ -162,7 +173,7 @@ gfcli:
 | Name | Default | Description | Example |
 | --- | --- | --- | --- |
 | `gfcli.gen.tpl` | - | Template generation configuration node. Supports a single object or an array of configurations so multiple databases can have their own generation rules. | - |
-| `tplPath` | - | Template directory path. Required. Recursively scans all `*.tpl` files in this directory. | `./templates` |
+| `tplPath` | - | Template directory path. Required. Recursively scans all `*.tpl` files in this directory; use `gf gen tpl init` to initialize built-in templates into this directory. | `./templates` |
 | `path` | `./output` | Output directory for generated files. Relative template directories are preserved under this directory. | `./internal` |
 | `link` | - | Database connection configuration in the same format as `GoFrame` `ORM` configuration. When omitted, falls back to project database configuration by `group`. | `mysql:root:12345678@tcp(127.0.0.1:3306)/test` |
 | `group` | `default` | Database configuration group name used when reading project database configuration. | `default` |
@@ -177,7 +188,7 @@ gfcli:
 | `gJsonSupport` | `false` | Use `*gjson.Json` instead of `string` for `json`/`jsonb` fields. | `true` |
 | `clear` | `false` | Delete the entire output directory `path` and recreate it before generation. Make sure `path` points to a dedicated output directory. | `true` |
 | `fileNameCase` | - | Naming conversion rule for the table name in output file names. The raw output table name is used when omitted. | `CamelLower` |
-| `fileNamePattern` | - | Render output file names with a `Go` template. See the [Generated File Names](#generated-file-names) section. | `{{.table.OutputName}}.gen.go` |
+| `fileNamePattern` | - | Render output file names with a `Go` template. Takes precedence over template file name expressions. See the [Generated File Names](#generated-file-names) section. | `{{.table.OutputName}}.gen.go` |
 
 ### Tags and Mapping Configuration
 
@@ -205,7 +216,7 @@ The `removeFieldPrefix`, `withTime`, `overwriteDao`, and `noModelComment` option
 
 ## Generated File Names
 
-By default, each template generates a file named `<output table name>.go` for each table, where the output table name is adjusted by `prefix` and `removePrefix`. Use `fileNameCase` and `fileNamePattern` to customize output file names.
+By default, each template generates a file named `<output table name>.go` for each table, where the output table name is adjusted by `prefix` and `removePrefix`. Use `fileNameCase`, `fileNamePattern`, or template file name expressions to customize output file names. The priority is: `fileNamePattern` > template file name expression > `fileNameCase`/default table name.
 
 ### fileNameCase
 
@@ -233,7 +244,7 @@ For example, table `table_user` generates `tableUser.go` when `fileNameCase: "Ca
 | `tpl.FileName` | Current template file name including the `.tpl` suffix. |
 | `tpl.RelativePath` | Directory of the current template relative to `tplPath`, separated by `/`. |
 
-The `.go` suffix is appended automatically when the rendered result does not end with `.go`. An empty result or a result containing path separators, `.`, or `..` returns an error. When both `fileNameCase` and `fileNamePattern` are configured, `fileNamePattern` takes precedence.
+The `.go` suffix is appended automatically when the rendered result does not end with `.go`. An empty result, a template parse failure, or a result containing path separators, `.`, or `..` returns an error. When both `fileNameCase` and `fileNamePattern` are configured, `fileNamePattern` takes precedence.
 
 ```yaml
 gfcli:
@@ -243,13 +254,94 @@ gfcli:
       fileNamePattern: "{{.table.OutputName}}.gen.go"
 ```
 
-When multiple templates live in the same directory, include `tpl.Name` to generate distinct file names and avoid overwriting each other:
+When multiple templates live in the same directory, include `tpl.Name` to generate distinct file names and avoid producing the same output path:
 
 ```yaml
 gfcli:
   gen:
     tpl:
       fileNamePattern: "{{.table.OutputName}}_{{.tpl.Name}}.gen.go"
+```
+
+### Template File Name Expressions
+
+In addition to `fileNamePattern`, a template file name may itself be a `Go` template expression, whose rendered result becomes the base output file name. For example, a template directory may contain:
+
+```text
+templates/
+└── model/
+    └── entity/
+        ├── entity.tpl
+        └── {{.table.OutputName}}.gen.tpl
+```
+
+Here `entity.tpl` is an ordinary template file name and keeps the default naming, while `{{.table.OutputName}}.gen.tpl` renders its file name from the expression. Generating for table `table_user` produces:
+
+```text
+output/model/entity/table_user.go
+output/model/entity/table_user.gen.go
+```
+
+Template file name expressions support the same `table`, `tables`, `tagInput`, and `tpl` data as template content. The `.go` suffix is appended automatically when the rendered result does not end with `.go`. If the rendered result is empty, has a template syntax error, contains `/` or `\`, or equals `.` or `..`, the command returns an error and stops generation without writing an invalid file. When both are configured, `fileNamePattern` takes precedence over template file name expressions.
+
+## Initialize Built-in Templates
+
+Use `gf gen tpl init` to write the built-in base templates and `CRUD` example templates into `tplPath` in one step. When `tplPath` is omitted, it defaults to `./templates`.
+
+```text
+$ gf gen tpl init -h
+USAGE
+    gf gen tpl init [OPTION]
+
+OPTION
+    -tp, --tplPath   directory path for template files (default: "./templates")
+    -f, --force      overwrite existing template files
+    -h, --help       more information about this command
+
+EXAMPLE
+    gf gen tpl init
+    gf gen tpl init -tp ./templates
+    gf gen tpl init -tp ./templates -f
+```
+
+| Name | Default | Description |
+| --- | --- | --- |
+| `tplPath` | `./templates` | Output directory for template files. |
+| `force` | `false` | Whether to overwrite existing template files. Existing files are skipped by default to avoid overwriting user modifications. |
+
+The built-in templates include base templates and `CRUD` example templates:
+
+```text
+templates/
+├── controller/
+│   └── controller.tpl
+├── dao/
+│   ├── dao.tpl
+│   └── internal/
+│       └── dao_internal.tpl
+├── model/
+│   ├── do/
+│   │   └── do.tpl
+│   └── entity/
+│       └── entity.tpl
+└── service/
+    └── service.tpl
+```
+
+Common command examples:
+
+```bash
+# Generate into the default ./templates and skip existing files
+gf gen tpl init
+
+# Generate into a custom directory
+gf gen tpl init -tp ./templates
+
+# Force overwrite existing template files
+gf gen tpl init -tp ./templates -f
+
+# Generate code using the initialized templates
+gf gen tpl -tp ./templates -p ./output -l "mysql:root:12345678@tcp(127.0.0.1:3306)/test" -t table_user
 ```
 
 ## Template Data
@@ -331,7 +423,7 @@ type TableUser struct {
 
 ## CRUD Multi-Template Example
 
-To generate CRUD-related controllers and service interfaces, organize multiple templates under `templates`:
+You can use `gf gen tpl init` directly to generate the built-in base templates and `CRUD` example templates, or organize multiple templates under `templates` as in the following controller and service interface example:
 
 ```text
 templates/
@@ -389,7 +481,9 @@ internal/controller/table_user_service.gen.go
 
 ## Notes
 
-- `fileNamePattern` applies to every template file. When multiple templates share a directory, include distinguishing information such as `tpl.Name`; otherwise a later template overwrites files generated by an earlier one.
+- `fileNamePattern` applies to every template file. When multiple templates share a directory, include distinguishing information such as `tpl.Name`; otherwise generation returns a duplicate output path error. Template file name expressions can also assign different output file names to different templates, and `fileNamePattern` still takes precedence.
+- Rendered template file names are validated. Empty file names, template syntax errors, path separators, or `.`/`..` return an error directly without writing an invalid file.
+- `gf gen tpl init` skips existing template files by default and overwrites them only when `-f`/`--force` is passed.
 - When `clear` is `true`, the entire output directory `path` is deleted and recreated. Avoid pointing `path` at a directory containing other source files.
 - Template files must be valid `Go` code parseable by `gofmt`; the tool formats the output directory after generation.
 - `fieldMapping` keys should preferably use the `table.field` form such as `table_user.password`; the legacy `field` key remains supported as a fallback.

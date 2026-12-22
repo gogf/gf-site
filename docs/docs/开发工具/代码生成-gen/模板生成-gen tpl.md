@@ -6,8 +6,8 @@ hide_title: true
 date: "2026-12-22"
 last_update:
   date: "2026-12-22"
-keywords: [GoFrame, GoFrame框架, gf gen tpl, 模板生成, 自定义模板, 代码生成, 数据库表结构, gdb, 模板引擎, 字段映射, 类型映射, 自定义标签, fileNameCase, fileNamePattern, jsonOmitempty, withOrmTag, CRUD, hack/config.yaml]
-description: 'GoFrame框架CLI工具提供的模板化代码生成命令gf gen tpl，通过读取数据库表结构与用户自定义*.tpl模板批量生成Go代码文件。支持递归扫描模板目录、按表过滤、类型与字段映射、自定义结构体标签、omitempty控制、ORM标签开关，以及fileNameCase与fileNamePattern自定义输出文件名，可用于生成完整CRUD等多文件工程代码。'
+keywords: [GoFrame, GoFrame框架, gf gen tpl, gf gen tpl init, 模板生成, 自定义模板, 代码生成, 数据库表结构, gdb, 模板引擎, 字段映射, 类型映射, 自定义标签, fileNameCase, fileNamePattern, 模板文件名, jsonOmitempty, withOrmTag, CRUD, hack/config.yaml]
+description: 'GoFrame框架CLI工具提供的模板化代码生成命令gf gen tpl，通过读取数据库表结构与用户自定义*.tpl模板批量生成Go代码文件。支持递归扫描模板目录、按表过滤、类型与字段映射、自定义结构体标签、omitempty控制、ORM标签开关、fileNameCase与fileNamePattern自定义输出文件名、模板文件名表达式自定义后缀，以及gf gen tpl init一键生成基础与CRUD内置模板。'
 ---
 
 ## 基本介绍
@@ -29,6 +29,9 @@ description: 'GoFrame框架CLI工具提供的模板化代码生成命令gf gen t
 $ gf gen tpl -h
 USAGE
     gf gen tpl [OPTION]
+
+COMMAND
+    init    initialize built-in template files
 
 OPTION
     -p, --path                 directory path for generated files (default: "./output")
@@ -76,6 +79,7 @@ OPTION
                                | KebabScreaming  | ANY-KIND-OF-STRING |
                                By default, the table output name is used unchanged.
     -fp, --fileNamePattern     custom output file name pattern rendered as a Go template, e.g. "{{.table.OutputName}}_{{.tpl.Name}}.go".
+                               It takes precedence over Go template expressions in template file names like "{{.table.OutputName}}.gen.tpl".
                                The ".go" suffix is appended automatically when omitted.
                                Available template data: table, tables, tagInput and tpl (fields: Name, FileName,
                                RelativePath).
@@ -91,6 +95,7 @@ EXAMPLE
     gf gen tpl -r user_
     gf gen tpl -fc CamelLower
     gf gen tpl -fp "{{.table.OutputName}}_{{.tpl.Name}}.go"
+    gf gen tpl init
 
 CONFIGURATION SUPPORT
     Options are also supported by configuration file.
@@ -119,6 +124,12 @@ CONFIGURATION SUPPORT
               tags:
                 json: "field_name,omitempty"
                 validate: "required"
+
+TEMPLATE FILE NAMING
+    A template file name may itself be a Go template expression, for example
+    "{{.table.OutputName}}.gen.tpl" generates "table_user.gen.go", while ordinary
+    template names keep the default "<output table name>.go" naming.
+    fileNamePattern takes precedence over template file name expressions.
 ```
 
 ## 配置说明
@@ -162,7 +173,7 @@ gfcli:
 | 名称 | 默认值 | 含义 | 示例 |
 | --- | --- | --- | --- |
 | `gfcli.gen.tpl` | - | 模板生成配置节点，支持单个配置对象或由多个配置项构成的数组，可为多个数据库分别设置生成规则。 | - |
-| `tplPath` | - | 模板文件目录路径，必填。递归扫描该目录下的所有`*.tpl`文件。 | `./templates` |
+| `tplPath` | - | 模板文件目录路径，必填。递归扫描该目录下的所有`*.tpl`文件；可使用`gf gen tpl init`一键生成内置模板到该目录。 | `./templates` |
 | `path` | `./output` | 生成文件的输出目录。模板的相对目录结构会保留在该目录下。 | `./internal` |
 | `link` | - | 数据库连接配置，格式与`GoFrame`的`ORM`配置一致。未配置时会按`group`回退读取项目数据库配置。 | `mysql:root:12345678@tcp(127.0.0.1:3306)/test` |
 | `group` | `default` | 从项目数据库配置读取连接时使用的分组名称。 | `default` |
@@ -177,7 +188,7 @@ gfcli:
 | `gJsonSupport` | `false` | `json`/`jsonb`类型字段使用`*gjson.Json`，而不是`string`。 | `true` |
 | `clear` | `false` | 生成前删除整个输出目录`path`再重新创建。请确保`path`指向专用输出目录。 | `true` |
 | `fileNameCase` | - | 输出文件名的表名命名转换规则。未配置时使用原始输出表名。 | `CamelLower` |
-| `fileNamePattern` | - | 使用`Go`模板自定义输出文件名，详见[生成文件名](#生成文件名)章节。 | `{{.table.OutputName}}.gen.go` |
+| `fileNamePattern` | - | 使用`Go`模板自定义输出文件名，优先于模板文件名表达式，详见[生成文件名](#生成文件名)章节。 | `{{.table.OutputName}}.gen.go` |
 
 ### 标签与映射配置
 
@@ -205,7 +216,7 @@ gfcli:
 
 ## 生成文件名
 
-默认情况下，每个模板为每张表生成的文件名为`<输出表名>.go`，其中输出表名由`prefix`与`removePrefix`调整。可以通过`fileNameCase`与`fileNamePattern`自定义输出文件名。
+默认情况下，每个模板为每张表生成的文件名为`<输出表名>.go`，其中输出表名由`prefix`与`removePrefix`调整。可以通过`fileNameCase`、`fileNamePattern`或模板文件名表达式自定义输出文件名，优先级为：`fileNamePattern` > 模板文件名表达式 > `fileNameCase`/默认表名。
 
 ### fileNameCase
 
@@ -233,7 +244,7 @@ gfcli:
 | `tpl.FileName` | 当前模板文件名（含`.tpl`后缀）。 |
 | `tpl.RelativePath` | 当前模板文件相对`tplPath`的目录路径，使用`/`分隔。 |
 
-渲染结果未以`.go`结尾时会自动补齐`.go`。渲染结果为空，或包含路径分隔符、`.`、`..`时命令会返回错误。同时配置`fileNameCase`与`fileNamePattern`时，以`fileNamePattern`为准。
+渲染结果未以`.go`结尾时会自动补齐`.go`。渲染结果为空，或包含路径分隔符、`.`、`..`时命令会返回错误；模板解析失败也会返回错误。同时配置`fileNameCase`与`fileNamePattern`时，以`fileNamePattern`为准。
 
 ```yaml
 gfcli:
@@ -243,13 +254,94 @@ gfcli:
       fileNamePattern: "{{.table.OutputName}}.gen.go"
 ```
 
-同一目录下存在多个模板文件时，可以借助`tpl.Name`生成不同文件名，避免互相覆盖：
+同一目录下存在多个模板文件时，可以借助`tpl.Name`生成不同文件名，避免生成相同输出路径：
 
 ```yaml
 gfcli:
   gen:
     tpl:
       fileNamePattern: "{{.table.OutputName}}_{{.tpl.Name}}.gen.go"
+```
+
+### 模板文件名表达式
+
+除了`fileNamePattern`，模板文件名本身也可以写成`Go`模板表达式，渲染结果作为输出文件名的基础名称。例如模板目录中包含：
+
+```text
+templates/
+└── model/
+    └── entity/
+        ├── entity.tpl
+        └── {{.table.OutputName}}.gen.tpl
+```
+
+其中`entity.tpl`为普通模板文件名，保持默认命名；`{{.table.OutputName}}.gen.tpl`会按表达式渲染文件名。为表`table_user`生成后得到：
+
+```text
+output/model/entity/table_user.go
+output/model/entity/table_user.gen.go
+```
+
+模板文件名表达式支持与模板内容相同的`table`、`tables`、`tagInput`与`tpl`数据，渲染结果未以`.go`结尾时会自动补齐`.go`。如果渲染结果为空、模板语法错误、包含`/`或`\`，或者结果为`.`、`..`，命令会返回错误并停止生成，不会写出非法文件名。同时配置`fileNamePattern`时，`fileNamePattern`优先于模板文件名表达式。
+
+## 一键生成内置模板
+
+使用`gf gen tpl init`可以将内置的基础模板与`CRUD`示例模板一键写入`tplPath`目录。未指定`tplPath`时默认写入`./templates`。
+
+```text
+$ gf gen tpl init -h
+USAGE
+    gf gen tpl init [OPTION]
+
+OPTION
+    -tp, --tplPath   directory path for template files (default: "./templates")
+    -f, --force      overwrite existing template files
+    -h, --help       more information about this command
+
+EXAMPLE
+    gf gen tpl init
+    gf gen tpl init -tp ./templates
+    gf gen tpl init -tp ./templates -f
+```
+
+| 名称 | 默认值 | 含义 |
+| --- | --- | --- |
+| `tplPath` | `./templates` | 模板文件输出目录。 |
+| `force` | `false` | 是否覆盖已存在的模板文件；默认跳过已存在文件，避免覆盖用户修改。 |
+
+内置模板包含基础模板与`CRUD`示例模板：
+
+```text
+templates/
+├── controller/
+│   └── controller.tpl
+├── dao/
+│   ├── dao.tpl
+│   └── internal/
+│       └── dao_internal.tpl
+├── model/
+│   ├── do/
+│   │   └── do.tpl
+│   └── entity/
+│       └── entity.tpl
+└── service/
+    └── service.tpl
+```
+
+常用命令示例：
+
+```bash
+# 生成到默认 ./templates，已有文件跳过
+gf gen tpl init
+
+# 生成到指定目录
+gf gen tpl init -tp ./templates
+
+# 强制覆盖已存在的模板文件
+gf gen tpl init -tp ./templates -f
+
+# 使用初始化后的模板生成代码
+gf gen tpl -tp ./templates -p ./output -l "mysql:root:12345678@tcp(127.0.0.1:3306)/test" -t table_user
 ```
 
 ## 模板数据
@@ -331,7 +423,7 @@ type TableUser struct {
 
 ## CRUD 多模板示例
 
-以生成`CRUD`相关的控制器与服务接口为例，可以在`templates`目录下组织多个模板：
+可以直接使用`gf gen tpl init`生成内置的基础模板与`CRUD`示例模板；也可以以生成`CRUD`相关的控制器与服务接口为例，在`templates`目录下组织多个模板：
 
 ```text
 templates/
@@ -389,7 +481,9 @@ internal/controller/table_user_service.gen.go
 
 ## 注意事项
 
-- `fileNamePattern`会应用于每个模板文件；同目录存在多个模板时必须包含`tpl.Name`等区分信息，否则后生成的模板会覆盖先生成的文件。
+- `fileNamePattern`会应用于每个模板文件；同目录存在多个模板时必须包含`tpl.Name`等区分信息，否则会因生成相同输出文件路径而返回重名错误。也可以通过模板文件名表达式为不同模板指定不同输出文件名，且`fileNamePattern`优先级更高。
+- 模板文件名表达式渲染结果会被校验，空文件名、模板语法错误、包含路径分隔符或`.`、`..`时会直接返回错误，不会写出非法文件。
+- `gf gen tpl init`默认跳过已存在的模板文件，只有传入`-f`/`--force`时才会覆盖。
 - `clear`为`true`时会先删除整个输出目录`path`再重新创建，请避免将`path`指向包含其他代码的目录。
 - 模板文件必须是可被`gofmt`解析的`Go`代码；生成完成后工具会对输出目录执行格式化。
 - `fieldMapping`的key推荐使用`表名.字段名`格式（例如`table_user.password`），旧的`字段名`key仍作为兼容回退逻辑生效。
