@@ -293,6 +293,14 @@
     "message": "Toggle word wrap",
     "description": "The title attribute for toggle word wrapping button of code block lines"
   },
+  "theme.CodeBlock.expand": {
+    "message": "Expand code",
+    "description": "The expand button label on collapsible code blocks"
+  },
+  "theme.CodeBlock.collapse": {
+    "message": "Collapse code",
+    "description": "The collapse button label on collapsible code blocks"
+  },
   "theme.DocSidebarItem.expandCategoryAriaLabel": {
     "message": "Expand sidebar category '{label}'",
     "description": "The ARIA label to expand the sidebar category"

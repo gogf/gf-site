@@ -1,0 +1,147 @@
+.shell {
+  min-width: 0;
+}
+
+/* One card: the preview and the button share the code block's dark ground.
+   These two colors are the plain backgrounds of prismThemes.okaidia and
+   prismThemes.vsDark in docusaurus.config.ts. */
+.collapsible {
+  margin-bottom: var(--ifm-leading);
+  border-radius: var(--ifm-code-border-radius);
+  background: #272822;
+  box-shadow: var(--ifm-global-shadow-lw);
+  overflow: hidden;
+}
+
+:global(html[data-theme='dark']) .collapsible {
+  background: #1e1e1e;
+}
+
+.collapsible :global(.theme-code-block) {
+  margin-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow: none;
+}
+
+.collapsible :global(.theme-code-block) :global(pre),
+.collapsible :global(pre.theme-code-block) {
+  margin-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.clip {
+  position: relative;
+}
+
+/* The pre's own padding is 0; the line padding lives on the inner code.
+   Keep overflow clipped on the block axis so the floated code stays contained
+   and long lines can still scroll sideways. */
+.clip[data-collapsed='true'] :global(.theme-code-block) :global(pre),
+.clip[data-collapsed='true'] :global(pre.theme-code-block) {
+  max-height: calc(
+    var(--ifm-pre-padding) * 2 + 1.45em * var(--code-preview-lines, 15)
+  );
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.fade {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  height: var(--code-preview-fade, 5rem);
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(39, 40, 34, 0) 0%,
+    rgba(39, 40, 34, 0.12) 28%,
+    rgba(39, 40, 34, 0.42) 58%,
+    rgba(39, 40, 34, 0.78) 82%,
+    #272822 100%
+  );
+}
+
+:global(html[data-theme='dark']) .fade {
+  background: linear-gradient(
+    to bottom,
+    rgba(30, 30, 30, 0) 0%,
+    rgba(30, 30, 30, 0.12) 28%,
+    rgba(30, 30, 30, 0.42) 58%,
+    rgba(30, 30, 30, 0.78) 82%,
+    #1e1e1e 100%
+  );
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 2.25rem;
+  margin: 0;
+  padding: 0.3rem 0.75rem;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  background: #272822;
+  color: rgba(248, 248, 242, 0.82);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  appearance: none;
+}
+
+:global(html[data-theme='dark']) .toggle {
+  background: #1e1e1e;
+}
+
+.toggle:hover {
+  background-image: linear-gradient(
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.08)
+  );
+  color: #f8f8f2;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+.chevron {
+  flex: none;
+  transition: transform 160ms ease;
+}
+
+.toggleExpanded .chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}
+
+@media print {
+  .clip[data-collapsed='true'] :global(pre) {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .fade,
+  .toggle {
+    display: none !important;
+  }
+
+  .collapsible :global(.theme-code-block) {
+    margin-bottom: var(--ifm-leading);
+    border-radius: var(--ifm-code-border-radius);
+  }
+}
