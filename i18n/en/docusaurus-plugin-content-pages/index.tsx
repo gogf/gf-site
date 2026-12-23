@@ -1,6 +1,7 @@
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import HomeBadges from '@site/src/components/HomeBadges';
+import HomeFeatures, {type HomeFeatureItem} from '@site/src/components/HomeFeatures';
 import StructuredData from '@site/src/components/StructuredData';
 import ContributorsSVG from '@site/static/img/contributors.svg';
 import Layout from '@theme/Layout';
@@ -91,148 +92,108 @@ function HomepageHeader() {
     );
 }
 
+const HOME_FEATURES: HomeFeatureItem[] = [
+    {
+        icon: 'engineering',
+        title: 'Comprehensive Engineering',
+        description:
+            'Built on years of experience, covering project setup to code organization, ensuring efficient and stable delivery.',
+    },
+    {
+        icon: 'outOfBox',
+        title: 'Out Of Box',
+        description:
+            'Offers components like database, cache, validation, and logging, supporting enterprise application development.',
+    },
+    {
+        icon: 'performance',
+        title: 'Outstanding Performance',
+        description:
+            'Efficiently handles high-concurrency requests with optimized algorithms and data structures, ensuring faster operations.',
+    },
+    {
+        icon: 'crossPlatform',
+        title: 'Cross-Platform',
+        description:
+            'Provides excellent cross-platform compatibility, running seamlessly on Windows, Linux, and Mac OS, ensuring versatility.',
+    },
+    {
+        icon: 'looseCoupling',
+        title: 'Loose Coupling',
+        description:
+            'Independent modules with clear interfaces enable easy modification, enhancing flexibility and stability.',
+    },
+    {
+        icon: 'scalability',
+        title: 'High Scalability',
+        description:
+            'Flexible interface design enables developers to easily add features, integrate modules, and use third-party libraries to meet business needs.',
+    },
+    {
+        icon: 'documentation',
+        title: 'Comprehensive Documentation',
+        description:
+            'Provides detailed documentation covering from basic usage to advanced features, offering clear and thorough references for developers.',
+    },
+    {
+        icon: 'community',
+        title: 'Active Community Support',
+        description:
+            'A vibrant community where members collaborate, share resources, and provide timely support to developers.',
+    },
+    {
+        icon: 'configuration',
+        title: 'Convenient Configuration',
+        description:
+            'Flexible configuration management supports formats, environments, and dynamic loading, improving development ease.',
+    },
+    {
+        icon: 'errorHandling',
+        title: 'Robust Error Handling',
+        description:
+            'Clearly captures, categorizes, and reports errors, helping developers locate issues and improve program stability.',
+    },
+    {
+        icon: 'validation',
+        title: 'Input Validation and Filtering',
+        description:
+            'Built-in validation and filtering prevent malicious inputs like SQL injection and XSS attacks effectively.',
+    },
+    {
+        icon: 'codeGen',
+        title: 'Code Generation Toolchain',
+        description:
+            'Efficient code generation toolchain boosts development, reduces repetitive tasks, and ensures code consistency.',
+    },
+    {
+        icon: 'apiDoc',
+        title: 'Automated API Documentation',
+        description:
+            'Generates clear API documentation from code, reducing manual work and ensuring accuracy and synchronization.',
+    },
+    {
+        icon: 'webMicroservice',
+        title: 'Web & Microservice Development',
+        description:
+            'Provides powerful tools to efficiently build stable, high-performance, and scalable web applications and microservices.',
+    },
+    {
+        icon: 'observability',
+        title: 'OpenTelemetry Observability',
+        description:
+            'Tracks application metrics and behaviors, offering insights to optimize performance and reliability for developers.',
+    },
+];
+
 function Features() {
     return (
-        <section>
-            <div className="container mt-20">
-                <h1 className="text-center largest font-bold">
-                    Features
-                </h1>
-                <div className="text-center mb-10">
-                A powerful framework for faster, easier, and more efficient project development.
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    <div>
-                        <div className="card p-8 box-border">
-                            <h3 className="mb-2">Comprehensive Engineering</h3>
-                            <div className="mb-2">
-                            Built on years of experience, covering project setup to code organization, ensuring efficient and stable delivery.
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <div className="card p-8 box-border">
-                            <h3 className="mb-2">Out Of Box</h3>
-                            <div className="mb-2">
-                            Offers components like database, cache, validation, and logging, supporting enterprise application development.
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <div className="card p-8 box-border">
-                            <h3 className="mb-2">Outstanding Performance</h3>
-                            <div className="mb-2">
-                            Efficiently handles high-concurrency requests with optimized algorithms and data structures, ensuring faster operations.
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <div className="card p-8 box-border">
-                            <h3 className="mb-2">Cross-Platform</h3>
-                            <div className="mb-2">
-                            Provides excellent cross-platform compatibility, running seamlessly on Windows, Linux, and Mac OS, ensuring versatility.
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <div className="card p-8 box-border">
-                            <h3 className="mb-2">Loose Coupling</h3>
-                            <div className="mb-2">
-                            Independent modules with clear interfaces enable easy modification, enhancing flexibility and stability.
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <div className="card p-8 box-border">
-                            <h3 className="mb-2">High Scalability</h3>
-                            <div className="mb-2">
-                            Flexible interface design enables developers to easily add features, integrate modules, and use third-party libraries to meet business needs.
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <div className="card p-8 box-border">
-                            <h3 className="mb-2">Comprehensive Documentation</h3>
-                            <div className="mb-2">
-                            Provides detailed documentation covering from basic usage to advanced features, offering clear and thorough references for developers.
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <div className="card p-8 box-border">
-                            <h3 className="mb-2">Active Community Support</h3>
-                            <div className="mb-2">
-                            A vibrant community where members collaborate, share resources, and provide timely support to developers.
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <div className="card p-8 box-border">
-                            <h3 className="mb-2">Convenient Configuration</h3>
-                            <div className="mb-2">
-                            Flexible configuration management supports formats, environments, and dynamic loading, improving development ease.
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div>
-                        <div className="card p-8 box-border">
-                            <h3 className="mb-2">Robust Error Handling</h3>
-                            <div className="mb-2">
-                            Clearly captures, categorizes, and reports errors, helping developers locate issues and improve program stability.
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <div className="card p-8 box-border">
-                            <h3 className="mb-2">Input Validation and Filtering</h3>
-                            <div className="mb-2">
-                            Built-in validation and filtering prevent malicious inputs like SQL injection and XSS attacks effectively.
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <div className="card p-8 box-border">
-                            <h3 className="mb-2">Code Generation Toolchain</h3>
-                            <div className="mb-2">
-                            Efficient code generation toolchain boosts development, reduces repetitive tasks, and ensures code consistency.
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <div className="card p-8 box-border">
-                            <h3 className="mb-2">Automated API Documentation</h3>
-                            <div className="mb-2">
-                            Generates clear API documentation from code, reducing manual work and ensuring accuracy and synchronization.
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <div className="card p-8 box-border">
-                            <h3 className="mb-2">Web & Microservice Development</h3>
-                            <div className="mb-2">
-                            Provides powerful tools to efficiently build stable, high-performance, and scalable web applications and microservices.
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <div className="card p-8 box-border">
-                            <h3 className="mb-2">OpenTelemetry Observability</h3>
-                            <div className="mb-2">
-                            Tracks application metrics and behaviors, offering insights to optimize performance and reliability for developers.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div className="container mt-5 text-center">
-                <Link
-                    className="button button--secondary button--md hover:bg-gray-200"
-                    to="/docs/cli" style={{ width: '200px' }}>
-                    Learn More →
-                </Link>
-            </div>
-        </section>
+        <HomeFeatures
+            title="Features"
+            subtitle="A powerful framework for faster, easier, and more efficient project development."
+            items={HOME_FEATURES}
+            moreLabel="Learn More →"
+            moreTo="/docs/cli"
+        />
     );
 }
 
