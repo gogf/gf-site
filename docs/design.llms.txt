@@ -21,6 +21,10 @@
 
 ### Direct Documents
 
+- [Modular Design](https://goframe.org/docs/design/modular.md) (updated: 2026-12-18, ~2,757 tokens)
+  - Summary: Explore software modular design principles and the modular architecture evolution of GoFrame v2, covering REP (Reuse/Release Equivalency), CCP (Common Closure), and CRP (Common…
+  - Sections: I. What is a Module | II. Goals of Modularity | III. Principles of Module Reuse | IV. Framework Module Design | V. Common FAQs
+  - Keywords: Modular Design, Software Decoupling, Code Reuse, GoFrame Framework, GoFrame v2, Golang Modules, go.mod, contrib Submodules
 - [OpenTelemetry Tracing](https://goframe.org/docs/design/tracing.md) (updated: 2026-12-18, ~1,447 tokens)
   - Summary: Explore the end-to-end distributed tracing architecture in GoFrame, including native OpenTelemetry (OTEL) standard support, consistent ctx propagation across all core components,…
   - Sections: I. Pain Points in Project Practices | II. Full-Link Tracing Design in GoFrame | III. Integration Guide and Related Components
@@ -37,10 +41,6 @@
   - Summary: Learn how to propagate and manage request-scoped shared variables using Go standard context.Context in GoFrame v2 projects. Covers using gctx.StrKey to avoid staticcheck SA1029…
   - Sections: 1. Key and Structure Definition | 2. Business Logic Encapsulation (internal/logic/bizctx + gf gen service) | 3. Context Variable Injection | 4. Context Variable Usage | 5. Nil-Pointer Protection and Concurrency Safety | 6. Additional Precautions
   - Keywords: GoFrame, GoFrame Framework, Context, Context Variables, Shared Variables, gctx.StrKey, SA1029, internal/logic/bizctx
-- [Modular Design](https://goframe.org/docs/design/modular.md) (updated: 2026-12-18, ~2,757 tokens)
-  - Summary: Explore software modular design principles and the modular architecture evolution of GoFrame v2, covering REP (Reuse/Release Equivalency), CCP (Common Closure), and CRP (Common…
-  - Sections: I. What is a Module | II. Goals of Modularity | III. Principles of Module Reuse | IV. Framework Module Design | V. Common FAQs
-  - Keywords: Modular Design, Software Decoupling, Code Reuse, GoFrame Framework, GoFrame v2, Golang Modules, go.mod, contrib Submodules
 - [Unified Framework Design](https://goframe.org/docs/design/unified.md) (updated: 2026-12-18, ~2,269 tokens)
   - Summary: Introduces the significance and necessity of GoFrame's unified framework design across six dimensions—technical systematization (comprehensive architecture, rich components,…
   - Sections: 1. Technical Systematization | 2. Development Standardization | 3. Component Unification | 4. Version Consistency | 5. Solution Consolidation | 6. Avoiding Resource Waste

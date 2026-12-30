@@ -13,6 +13,42 @@
   ],
   "items": [
     {
+      "id": "https://goframe.org/articles/goframe-2026-annual-summary",
+      "url": "https://goframe.org/articles/goframe-2026-annual-summary",
+      "title": "GoFrame 2026 Year-End Summary: Strengthening the Foundation and Embracing the AI Engineering Era",
+      "summary": "A look back at GoFrame's steady evolution through 2026: 9 official releases, 356 commits merged into master, nearly 300,000 lines of new unit tests, 5 major milestones built alongside 63 global contributors, and our 2027 roadmap for framework stability and an open-source AI software ecosystem.",
+      "date_published": "2026-12-30T00:00:00+08:00",
+      "date_modified": "2026-12-30T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame Annual Summary",
+        "2026 Year in Review",
+        "Golang",
+        "Go Framework",
+        "Go 1.25",
+        "Generic Containers",
+        "Database Drivers",
+        "Unit Testing",
+        "Defense in Depth Security",
+        "AI Engineering",
+        "Agent Skills",
+        "gf agents",
+        "Open Source Community",
+        "Contributors",
+        "2027 Roadmap",
+        "Micro-kernel Architecture",
+        "ORM"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/articles/goframe-2026-annual-summary.md",
+      "_goframe_section": "Community",
+      "_goframe_category_path": [
+        "Community",
+        "社区投稿"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 7012
+    },
+    {
       "id": "https://goframe.org/ai",
       "url": "https://goframe.org/ai",
       "title": "AI Coding",
@@ -3158,7 +3194,7 @@
         "社区投稿"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1956
+      "_goframe_estimated_tokens": 2026
     },
     {
       "id": "https://goframe.org/docs/cli/fix",
@@ -23707,7 +23743,7 @@
       "id": "https://goframe.org/docs/changelog",
       "url": "https://goframe.org/docs/changelog",
       "title": "Docs Changelog",
-      "summary": "- 12-22 17:01 - [John] - up",
+      "summary": "- 12-30 20:55 - [John] - up",
       "tags": [
         "Documentation"
       ],
@@ -23717,7 +23753,7 @@
         "Documentation"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 13262
+      "_goframe_estimated_tokens": 13095
     }
   ]
 }

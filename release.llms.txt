@@ -21,6 +21,14 @@
 
 ### Direct Documents
 
+- [v2.1 2022-06-22](https://goframe.org/release/v2.1.0.md) (updated: 2026-12-18, ~2,249 tokens)
+  - Summary: GoFrame v2.1 introduces multiple practical business features, including improvements to the database and network components with more flexible SQL condition building and custom…
+  - Sections: New Features | Major Improvements | Development Tools | Breaking Changes
+  - Keywords: GoFrame, Version Update, Feature Improvements, Bug Fixes, Database Component, Service Registration, Load Balancing, Network Component
+- [v2.0 2022-03-09](https://goframe.org/release/v2.0.0.md) (updated: 2026-12-18, ~4,941 tokens)
+  - Summary: GoFrame v2.0 has been officially released, enhancing engineering design and full-link tracing capabilities with strict naming conventions and parameter-passing standards. New…
+  - Sections: 1. Key Features | 2. Feature Improvements | 3. CLI Toolchain
+  - Keywords: GoFrame, GoFrame Framework, v2.0 Release, Full-Link Tracing, ORM Improvements, Component Interfacing, New Features, Development Efficiency
 - [v2.9 2025-03-18](https://goframe.org/release/v2.9.0.md) (updated: 2026-12-18, ~2,580 tokens)
   - Summary: GoFrame v2.9 release notes featuring major additions and improvements including ORM database/table sharding, transaction propagation, OpenAPIv3.1 support, gzip middleware, the…
   - Sections: Main Content | Special Thanks | Compatibility Notes | Component Improvements | Community Components | Development Tools
@@ -53,14 +61,6 @@
   - Summary: The GoFrame Framework v2.2.0 release includes a restructured validation component and improved database component interface design, with support for Dameng Database and new…
   - Sections: New Features | Major Improvements | Bug Fixes | Development Tools
   - Keywords: GoFrame, GoFrame Framework, v2.2.0, Validation Component, Database Component, Dameng Database, Apollo, Polaris
-- [v2.1 2022-06-22](https://goframe.org/release/v2.1.0.md) (updated: 2026-12-18, ~2,249 tokens)
-  - Summary: GoFrame v2.1 introduces multiple practical business features, including improvements to the database and network components with more flexible SQL condition building and custom…
-  - Sections: New Features | Major Improvements | Development Tools | Breaking Changes
-  - Keywords: GoFrame, Version Update, Feature Improvements, Bug Fixes, Database Component, Service Registration, Load Balancing, Network Component
-- [v2.0 2022-03-09](https://goframe.org/release/v2.0.0.md) (updated: 2026-12-18, ~4,941 tokens)
-  - Summary: GoFrame v2.0 has been officially released, enhancing engineering design and full-link tracing capabilities with strict naming conventions and parameter-passing standards. New…
-  - Sections: 1. Key Features | 2. Feature Improvements | 3. CLI Toolchain
-  - Keywords: GoFrame, GoFrame Framework, v2.0 Release, Full-Link Tracing, ORM Improvements, Component Interfacing, New Features, Development Efficiency
 - [Version Release Notes](https://goframe.org/release/note.md) (updated: 2026-12-18, ~867 tokens)
   - Summary: GoFrame framework version release notes covering GNU-style version naming rules, definitions of major, minor, and revision versions, backward compatibility guarantees, recommended…
   - Sections: Version Naming | Compatibility Guarantee | Version Upgrade Method | Using Specific Versions

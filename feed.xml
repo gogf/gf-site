@@ -3,10 +3,26 @@
   <id>https://goframe.org/en/</id>
   <title>GoFrame Documentation</title>
   <subtitle>GoFrame is a modular, high-performance, enterprise-grade Go application framework offering comprehensive engineering conventions, core components (ORM, Web Server, Microservices, OpenTelemetry Observability, CLI codegen), and standalone utility libraries.</subtitle>
-  <updated>2026-12-22T00:00:00+08:00</updated>
+  <updated>2026-12-30T00:00:00+08:00</updated>
   <link rel="self" type="application/atom+xml" href="https://goframe.org/en/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://goframe.org/en/"/>
   <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+  <entry>
+    <id>https://goframe.org/articles/goframe-2026-annual-summary</id>
+    <title>GoFrame 2026 Year-End Summary: Strengthening the Foundation and Embracing the AI Engineering Era</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/articles/goframe-2026-annual-summary"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/articles/goframe-2026-annual-summary.md"/>
+    <published>2026-12-30T00:00:00+08:00</published>
+    <updated>2026-12-30T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">A look back at GoFrame&apos;s steady evolution through 2026: 9 official releases, 356 commits merged into master, nearly 300,000 lines of new unit tests, 5 major milestones built alongside 63 global contributors, and our 2027 roadmap for framework stability and an open-source AI software ecosystem.</summary>
+    <category term="Community"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame Annual Summary"/>
+    <category term="2026 Year in Review"/>
+    <category term="Golang"/>
+    <category term="Go Framework"/>
+  </entry>
   <entry>
     <id>https://goframe.org/ai</id>
     <title>AI Coding</title>
@@ -950,21 +966,5 @@
     <category term="CRUD API"/>
     <category term="GoFrame"/>
     <category term="GoFrame framework"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/components/net-goai</id>
-    <title>API Document</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/net-goai"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/net-goai.md"/>
-    <published>2026-12-18T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Complete introduction and standalone usage guide for GoFrame net/goai OpenAPIv3 generator, detailing goai.New(), every field of goai.Config (including CommonRequest, CommonResponse, IgnorePkgPath), and a complete programmatic example using oai.Add(goai.AddInput) without ghttp.Server.</summary>
-    <category term="Components"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame Framework"/>
-    <category term="goai"/>
-    <category term="OpenAPIv3"/>
-    <category term="OpenAPI"/>
   </entry>
 </feed>

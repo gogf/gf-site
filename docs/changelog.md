@@ -6,10 +6,12 @@ locale: "en"
 version: "2.10.x(Latest)"
 section: "Documentation"
 category: "Documentation"
-description: "- 12-22 17:01 - [John] - up"
+description: "- 12-30 20:55 - [John] - up"
 ---
 
 # Docs Changelog
+
+- [12-30 20:55](https://github.com/gogf/gf-site/commit/5a54a4fed12f4165c0e16af5a5998636a0857796) - [John] - up
 
 - [12-22 17:01](https://github.com/gogf/gf-site/commit/8fc9df237c04f6c3b6ea5ec48cd49a1556ca8756) - [John] - up
     - [AI Docs Index & LLMs Support (llms.txt)](https://goframe.org/en/ai/llms-txt)
@@ -655,12 +657,3 @@ description: "- 12-22 17:01 - [John] - up"
 
 - [02-10 14:47](https://github.com/gogf/gf-site/commit/a2b33fa7a2dad6286b0ba48d02a286bbab0279cf) - [shown] - chore: update en communty excnahe label (#308)
     - [Support Us](https://goframe.org/en/supportus)
-
-- [01-27 10:27](https://github.com/gogf/gf-site/commit/523c96e0a6ab42c6be9d61a03bf4a90b6ed68c45) - [John Guo] - new version v2.10.0 (#301)
-    - [Configuration - Loader](https://goframe.org/en/docs/core/gcfg-loader)
-    - [Error Handling - i18n Support](https://goframe.org/en/docs/core/gerror-i18n)
-    - [RSA Algorithm-grsa](https://goframe.org/en/docs/components/crypto-grsa)
-    - [SHA256 Algorithm-gsha256](https://goframe.org/en/docs/components/crypto-gsha256)
-    - [Concurrency-Safe Ring-gring](https://goframe.org/en/docs/components/container-gring)
-    - [Concurrency-Safe Ring-Basic Usage](https://goframe.org/en/docs/components/container-gring-example)
-    - [Concurrency-Safe Ring-Methods](https://goframe.org/en/docs/components/container-gring-funcs)
