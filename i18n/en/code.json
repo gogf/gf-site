@@ -591,5 +591,68 @@
   },
   "searchLocator.toc.badgeSingle": {
     "message": "Jump to match in \"{title}\""
+  },
+  "theme.imageZoom.close": {
+    "message": "Close"
+  },
+  "theme.imageZoom.toolbarAriaLabel": {
+    "message": "Image viewer controls"
+  },
+  "theme.imageZoom.zoomOut": {
+    "message": "Zoom out"
+  },
+  "theme.imageZoom.zoomIn": {
+    "message": "Zoom in"
+  },
+  "theme.imageZoom.fitToPage": {
+    "message": "Fit to page"
+  },
+  "theme.imageZoom.actualSize": {
+    "message": "Actual size (1:1)"
+  },
+  "theme.imageZoom.viewerAriaLabelWithAlt": {
+    "message": "Image: {alt}"
+  },
+  "theme.imageZoom.viewerAriaLabel": {
+    "message": "Image viewer"
+  },
+  "theme.imageZoom.previous": {
+    "message": "Previous image"
+  },
+  "theme.imageZoom.next": {
+    "message": "Next image"
+  },
+  "theme.imageZoom.loading": {
+    "message": "Opening image..."
+  },
+  "theme.imageZoom.loadError": {
+    "message": "Unable to open this image"
+  },
+  "theme.imageZoom.galleryStatus": {
+    "message": "Image {current} of {total}"
+  },
+  "theme.mermaid.viewerAriaLabel": {
+    "message": "Mermaid diagram fullscreen viewer"
+  },
+  "theme.mermaid.toolbarAriaLabel": {
+    "message": "Diagram viewer controls"
+  },
+  "theme.mermaid.zoomOut": {
+    "message": "Zoom out"
+  },
+  "theme.mermaid.zoomIn": {
+    "message": "Zoom in"
+  },
+  "theme.mermaid.reset": {
+    "message": "Reset zoom"
+  },
+  "theme.mermaid.close": {
+    "message": "Close"
+  },
+  "theme.mermaid.expandAriaLabel": {
+    "message": "View Mermaid diagram in fullscreen"
+  },
+  "theme.mermaid.expandTitle": {
+    "message": "View fullscreen"
   }
 }

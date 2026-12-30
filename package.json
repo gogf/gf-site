@@ -33,12 +33,14 @@
     "@node-rs/jieba": "^1.9.2",
     "@petercatai/assistant": "^1.0.16",
     "clsx": "^2.0.0",
-    "docusaurus-plugin-image-zoom": "^2.0.0",
     "github-slugger": "^1.5.0",
     "lucide-react": "^0.288.0",
     "prism-react-renderer": "^2.4.0",
     "react": "^18.0.0",
-    "react-dom": "^18.0.0"
+    "react-dom": "^18.0.0",
+    "react-zoom-pan-pinch": "^4.0.4",
+    "remark-cjk-friendly": "^2.3.4",
+    "remark-cjk-friendly-gfm-strikethrough": "^2.3.3"
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "3.6.3",

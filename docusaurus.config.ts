@@ -14,6 +14,8 @@ import type { Options as IdealImageOptions } from '@docusaurus/plugin-ideal-imag
 import type * as Preset from '@docusaurus/preset-classic';
 import type { Config } from '@docusaurus/types';
 import { themes as prismThemes } from 'prism-react-renderer';
+import remarkCjkFriendly from 'remark-cjk-friendly/parseOnly';
+import remarkCjkFriendlyGfmStrikethrough from 'remark-cjk-friendly-gfm-strikethrough/parseOnly';
 
 const { skipStaticMarkdownImages } = require('./plugins/static-image-exclude-plugin');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -21,7 +23,15 @@ const { buildSitemapMetadata } = require('./plugins/article-dates');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const remarkTableAutoNowrap = require('./plugins/remark-table-auto-nowrap');
 
-const sharedRemarkPlugins = [remarkTableAutoNowrap];
+// CommonMark treats CJK letters as neither spaces nor punctuation, so ** and ~~
+// fail to open or close when one side is CJK and the other is a symbol
+// (backtick, fullwidth bracket, period, quote). These plugins only relax that
+// flanking rule. Docs, blog, and pages each own their Markdown pipeline.
+const sharedRemarkPlugins = [
+  remarkCjkFriendly,
+  remarkCjkFriendlyGfmStrikethrough,
+  remarkTableAutoNowrap,
+];
 
 function readLiteSidebarIds() {
   if (!LITE_ARCHIVED_VERSION) {
@@ -103,6 +113,13 @@ const config: Config = {
       },
     },
   },
+  headTags: [
+    {
+      tagName: 'script',
+      attributes: {},
+      innerHTML: `(function(){try{var d=document.documentElement;d.dataset.mermaidJs='1';var raw=sessionStorage.getItem('goframe:mermaid-heights:v1');if(!raw)return;var data=JSON.parse(raw);if(!data||typeof data!=='object'||Math.abs((window.innerWidth||0)-(data.vw||0))>120)return;var map=data.h;if(!map||typeof map!=='object')return;var css='';for(var k in map){var v=map[k];if(/^[a-z0-9]+$/.test(k)&&typeof v==='number'&&v>=60&&v<=3000){css+='html[data-mermaid-js="1"] [data-mermaid-key="'+k+'"]{--mermaid-cached-height:'+Math.round(v)+'px}';}}if(css){var st=document.createElement('style');st.id='mermaid-height-cache';st.textContent=css;document.head.appendChild(st);}}catch(e){}})();`,
+    },
+  ],
   // https://www.docusaurus.cn/blog/releases/3.6#docusaurus-faster
   future: {
     experimental_faster: true,
@@ -201,7 +218,6 @@ const config: Config = {
     require.resolve('./plugins/article-dates'),
     require.resolve('./plugins/ai-ready'),
     require.resolve('./plugins/legacy-redirects'),
-    require.resolve('docusaurus-plugin-image-zoom'),
     [
       'ideal-image',
       {
@@ -232,16 +248,6 @@ const config: Config = {
       defaultMode: 'light',
       disableSwitch: false,
       respectPrefersColorScheme: false,
-    },
-    zoom: {
-      selector: '.markdown :not(em) > img',
-      config: {
-        // options you can specify via https://github.com/francoischalifour/medium-zoom#usage
-        background: {
-          light: 'rgb(255, 255, 255)',
-          dark: 'rgb(50, 50, 50)',
-        },
-      },
     },
     navbar: {
       title: '',

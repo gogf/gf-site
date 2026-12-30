@@ -291,25 +291,33 @@ pre {
   display: none;
 }
 
-/* Single-line ellipsis TOC links with inline search match badges */
+/* Single-line ellipsis TOC links with inline search match badges.
+ * Use CSS Grid instead of flex-wrap so nested <ul> always starts on its own
+ * full-width row: with flex-wrap and flex: 1 1 0 on <a>, a link without a
+ * preceding marker or sibling badge has 0 flex-basis, so 0 + 100% (<ul>) fits
+ * on one flex line and collapses <a> to 0px width. */
 .table-of-contents li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   min-width: 0;
 }
 
 .table-of-contents li > a.table-of-contents__link {
   display: block;
-  flex: 1 1 0;
+  grid-column: 1;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.table-of-contents li > .gf-toc-match-badge {
+  grid-column: 2;
+}
+
 .table-of-contents li > ul {
-  flex: 1 0 100%;
+  grid-column: 1 / -1;
   min-width: 0;
   width: 100%;
   margin-right: 0;

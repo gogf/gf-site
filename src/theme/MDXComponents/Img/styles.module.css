@@ -1,0 +1,7 @@
+.img {
+  height: auto;
+}
+
+:global(.markdown) :not(em) > .img {
+  cursor: zoom-in;
+}
