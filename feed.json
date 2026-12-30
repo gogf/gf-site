@@ -13,6 +13,42 @@
   ],
   "items": [
     {
+      "id": "https://goframe.org/articles/goframe-2026-annual-summary",
+      "url": "https://goframe.org/articles/goframe-2026-annual-summary",
+      "title": "GoFrame 2026年终总结：筑牢基石，拥抱AI工程新时代",
+      "summary": "回顾2026年GoFrame在稳定演进与AI工程化浪潮中的笃行之路：全年发布9个正式版本、主分支合入356次提交、新增近30万行单元测试、携手63位全球贡献者完成五大里程碑跃迁，并展望2027年稳固基石与开源AI软件生态的新航程。",
+      "date_published": "2026-12-30T00:00:00+08:00",
+      "date_modified": "2026-12-30T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame年终总结",
+        "2026年度总结",
+        "Golang",
+        "Go框架",
+        "Go 1.25",
+        "泛型容器",
+        "数据库驱动",
+        "单元测试",
+        "纵深安全",
+        "AI工程",
+        "Agent Skills",
+        "gf agents",
+        "开源社区",
+        "贡献者",
+        "2027规划",
+        "微内核架构",
+        "ORM"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/articles/goframe-2026-annual-summary.md",
+      "_goframe_section": "社区交流",
+      "_goframe_category_path": [
+        "社区交流",
+        "社区投稿"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 6746
+    },
+    {
       "id": "https://goframe.org/docs/cli/agents",
       "url": "https://goframe.org/docs/cli/agents",
       "title": "编码助手-agents",
@@ -18263,7 +18299,7 @@
         "社区投稿"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 1783
+      "_goframe_estimated_tokens": 1881
     },
     {
       "id": "https://goframe.org/examples/balancer/polaris",
@@ -23702,7 +23738,7 @@
       "id": "https://goframe.org/docs/changelog",
       "url": "https://goframe.org/docs/changelog",
       "title": "文档更新记录",
-      "summary": "- 12-22 17:01 - [John] - up",
+      "summary": "- 12-30 20:55 - [John] - up",
       "tags": [
         "文档"
       ],
@@ -23712,7 +23748,7 @@
         "文档"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 14231
+      "_goframe_estimated_tokens": 11415
     }
   ]
 }

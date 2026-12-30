@@ -43,6 +43,10 @@
   - 摘要：详细介绍在 GoFrame 框架中使用 ORM 链式操作的对象输入能力，说明 Data、Where、WherePri、WhereOr 等方法对 string/map/slice/struct 及有序容器的支持规则，解析 struct 字段的 orm/gconv/param/c/p/json 标签优先级以及通过 gmap.ListMap/TreeMap 保持…
   - 核心章节：struct 对象映射与标签优先级 | 有序容器输入与复合索引匹配
   - 关键词：GoFrame, GoFrame框架, ORM, ORM链式操作, 对象输入, struct映射, orm标签, gconv标签
+- [ORM链式操作-事务处理](https://goframe.org/docs/core/gdb-chaining-transaction.md)（更新：2026-12-18，约 1,648 tokens）
+  - 摘要：详细介绍在 GoFrame 框架 ORM 链式操作中进行事务处理的方法，包括 Model.Transaction 与 Model.TransactionWithOptions 方法签名及行为、通过 tx.Model 与 Model.TX 绑定事务对象、通过 tx.GetCtx() 传播事务上下文，以及事务作用域内自动禁用查询缓存的机制说明。
+  - 核心章节：一、相关方法签名 | 二、示例 1：通过 Transaction 闭包操作（推荐） | 三、示例 2：通过 TX 链式操作 | 四、事务中的查询缓存自动禁用
+  - 关键词：GoFrame, GoFrame框架, ORM链式操作, 事务处理, Transaction, TransactionWithOptions, TxOptions, Model.TX
 - [ORM链式操作-字段过滤](https://goframe.org/docs/core/gdb-chaining-fields-filtering.md)（更新：2026-12-18，约 2,358 tokens）
   - 摘要：详细介绍在 GoFrame 框架中进行 ORM 数据库操作时的字段过滤机制，包括 Fields、FieldsPrefix、FieldsEx、FieldsExPrefix 在单表与 Join 联表查询中的字段筛选与排除用法，OmitEmpty 与 OmitNil 系列空值过滤方法、do 对象自动过滤以及内置表结构自动字段过滤特性。
   - 核心章节：Fields/FieldsEx 字段过滤 | OmitEmpty 空值过滤 | OmitNil 空值过滤 | 自动字段过滤（内置特性）
@@ -51,10 +55,6 @@
   - 摘要：详细介绍 GoFrame 框架 ORM 链式操作中的字段获取与表元数据查询方法，包括 GetFieldsStr 与 GetFieldsExStr 的完整方法签名、返回值差异、标识符安全引号与表别名前缀（如 u.）拼接规则，以及 HasField、Model.TableFields 和 Core.GetPrimaryKeys 等同类实用方法的示例用法。
   - 核心章节：GetFieldsStr 与 GetFieldsExStr | 字段判断与表元数据获取方法
   - 关键词：GoFrame, GoFrame框架, ORM, gdb, 链式操作, 字段获取, GetFieldsStr, GetFieldsExStr
-- [ORM链式操作-事务处理](https://goframe.org/docs/core/gdb-chaining-transaction.md)（更新：2026-12-18，约 1,648 tokens）
-  - 摘要：详细介绍在 GoFrame 框架 ORM 链式操作中进行事务处理的方法，包括 Model.Transaction 与 Model.TransactionWithOptions 方法签名及行为、通过 tx.Model 与 Model.TX 绑定事务对象、通过 tx.GetCtx() 传播事务上下文，以及事务作用域内自动禁用查询缓存的机制说明。
-  - 核心章节：一、相关方法签名 | 二、示例 1：通过 Transaction 闭包操作（推荐） | 三、示例 2：通过 TX 链式操作 | 四、事务中的查询缓存自动禁用
-  - 关键词：GoFrame, GoFrame框架, ORM链式操作, 事务处理, Transaction, TransactionWithOptions, TxOptions, Model.TX
 - [ORM链式操作-主从切换](https://goframe.org/docs/core/gdb-chaining-master-slave.md)（更新：2026-12-18，约 817 tokens）
   - 摘要：在 GoFrame 框架中使用 gdb 实现应用层主从配置、读写分离与手动节点切换。详细讲解链式操作 Model.Master()/Model.Slave() 解决主从同步延迟问题的实战用法，并补充原生连接层 DB.Master()/DB.Slave() 获取底层连接以及 DB.PingMaster()/DB.PingSlave() 健康检查方法。
   - 核心章节：基本介绍 | 链式操作主从切换 | 原生连接获取与健康检查
@@ -86,34 +86,10 @@
   - 摘要：详细介绍GoFrame框架ORM组件中最常用的六个数据查询方法：All、One、Array、Value、Count与CountColumn，包含最新方法签名、gdb.Array(gvar.Vars)便捷类型转换、直接传参用法、可编译示例代码以及Array/Value/Count在多列结果下的CodeInvalidParameter校验规则。
   - 核心章节：基本介绍 | 使用示例 | 注意事项：Array / Value / Count 的多列校验规则 | 相关阅读
   - 关键词：GoFrame, GoFrame框架, ORM, gdb, 数据查询, All, One, Array
-- [ORM查询-AllAndCount](https://goframe.org/docs/core/gdb-chaining-query-all-and-count.md)（更新：2026-12-18，约 1,088 tokens）
-  - 摘要：详细介绍GoFrame框架ORM组件中Model.AllAndCount方法的签名、执行流程与使用示例，涵盖useFieldForCount参数在单字段与多字段以及Distinct场景下的COUNT表达式生成规则、总数为0时的短路返回优化、自动忽略Limit/Page/Order以及结合PageCache实现独立分页缓存的最佳实践。
-  - 核心章节：基本介绍 | 使用示例 | 相关阅读
-  - 关键词：GoFrame, GoFrame框架, ORM, gdb, AllAndCount, Model.AllAndCount, 分页查询, 总数量查询
-- [ORM查询-Exist](https://goframe.org/docs/core/gdb-chaining-query-exist.md)（更新：2026-12-18，约 511 tokens）
-  - 摘要：详细介绍GoFrame框架ORM组件中Model.Exist方法的作用、方法签名、底层SELECT 1与LIMIT 1查询优化原理以及MySQL示例表结构与使用方式，帮助开发者高效判断满足指定Where条件的数据记录是否存在，避免查询完整数据行带来的额外网络与内存开销。
-  - 核心章节：基本介绍 | 示例表结构 | 使用示例 | 相关阅读
-  - 关键词：GoFrame, GoFrame框架, ORM, gdb, Exist, Model.Exist, 存在性判断, 数据查询
-- [ORM查询-Scan](https://goframe.org/docs/core/gdb-chaining-query-scan.md)（更新：2024-11-11，约 320 tokens）
-  - 摘要：在GoFrame框架中使用Scan方法进行ORM查询的技巧，主要包括如何将查询结果转换为struct对象和struct数组。通过示例代码说明了Scan方法的用法，如单条记录转换为struct对象、多条记录转换为struct数组等，帮助用户有效地处理数据库查询结果。
-  - 核心章节：struct 对象 | struct 数组
-  - 关键词：GoFrame, GoFrame框架, ORM查询, Scan方法, 结构体转换, struct数组, gdb, 查询结果
-- [ORM查询-ScanAndCount](https://goframe.org/docs/core/gdb-chaining-query-scan-and-count.md)（更新：2026-12-18，约 1,088 tokens）
-  - 摘要：详细介绍GoFrame框架ORM组件中Model.ScanAndCount方法的定义、参数说明、分页查询示例与底层执行逻辑，包含先执行Count并在totalCount为0时自动跳过Scan的短路机制、useFieldForCount仅在单字段表达式生效的规则以及与Join和PageCache配合使用的最佳实践。
-  - 核心章节：基本介绍 | 使用示例 | 执行机制与注意事项 | 相关阅读
-  - 关键词：GoFrame, GoFrame框架, ORM, gdb, ScanAndCount, Model.ScanAndCount, 分页查询, 结构体映射
-- [ORM查询-Join查询](https://goframe.org/docs/core/gdb-chaining-query-join.md)（更新：2026-12-18，约 3,049 tokens）
-  - 摘要：全面介绍GoFrame框架ORM组件中的Join联表查询能力，涵盖LeftJoin/RightJoin/InnerJoin、自定义表别名、子查询联表、同名字段关联JoinOnField、自定义操作符关联JoinOnFields、v2.10.6新增的Join场景FieldsEx与FieldsExPrefix字段排除特性以及结合dao和WherePrefix的…
-  - 核心章节：*Join 系列方法 | 自定义数据表别名 | 子查询联表 | *JoinOnField 系列方法 | *JoinOnFields 系列方法 | Join 查询的字段选择与排除（FieldsPrefix / FieldsEx / FieldsExPrefix） 等
-  - 关键词：GoFrame, GoFrame框架, ORM, gdb, Join查询, LeftJoin, RightJoin, InnerJoin
 - [ORM查询-分组排序过滤](https://goframe.org/docs/core/gdb-chaining-query-group-order-having.md)（更新：2026-12-18，约 1,167 tokens）
   - 摘要：详细讲解GoFrame框架ORM中的分组、排序与结果过滤查询用法，涵盖Group多字段分组、Order单参数与多参数排序、gdb.Raw自定义排序表达式、OrderAsc与OrderDesc快捷排序、OrderRandom多数据库方言随机排序适配，以及Having聚合条件过滤的标准SQL拼装顺序。
   - 核心章节：方法概览 | Group 分组查询 | Order 排序查询 | Having 条件过滤
   - 关键词：GoFrame, GoFrame框架, ORM, gdb, Group, Order, OrderAsc, OrderDesc
-- [ORM查询-Union/UnionAll](https://goframe.org/docs/core/gdb-chaining-query-union.md)（更新：2026-12-18，约 1,166 tokens）
-  - 摘要：详细介绍GoFrame框架ORM组件中Union和UnionAll组合查询的用法，涵盖Core.Union/UnionAll与Model.Union/UnionAll的方法签名、去重与不去重行为差异、结合dao的v2标准链式写法、子查询与外层排序分页示例以及使用注意事项。
-  - 核心章节：基本介绍 | 方法定义 | Union | UnionAll | 子查询分支排序与分页 | 相关阅读
-  - 关键词：GoFrame, GoFrame框架, ORM, gdb, Union, UnionAll, Core.Union, Core.UnionAll
 - [ORM查询-子查询特性](https://goframe.org/docs/core/gdb-chaining-query-sub-query.md)（更新：2026-12-18，约 1,060 tokens）
   - 摘要：全面介绍GoFrame框架ORM组件支持的多种子查询特性，包括Where标量与IN子查询、WhereExists与WhereNotExists存在性子查询、Having聚合过滤子查询、From派生表子查询以及LeftJoin/RightJoin/InnerJoin关联子查询的用法与示例。
   - 核心章节：Where 子查询 | WhereExists / WhereNotExists 子查询 | Having 子查询 | From 子查询 | Join 子查询 | 相关阅读
@@ -130,6 +106,30 @@
   - 摘要：详细介绍GoFrame框架ORM模块中Model.Partition分区查询特性的使用方法、单分区与多分区SQL生成规则、与表别名As/Join/Count/Group/Clone组合时的子句插入机制、驱动方言FormatPartitionClause差异以及Partition仅限SELECT查询的重要安全约束。
   - 核心章节：基本介绍 | 基础使用示例 | 复杂查询中的子句插入规则 | 驱动方言差异（FormatPartitionClause） | 重要安全约束：仅限 SELECT 查询 | 相关文档
   - 关键词：GoFrame, GoFrame框架, ORM, gdb, 分区查询, Partition, 分区表, 分区裁剪
+- [ORM查询-AllAndCount](https://goframe.org/docs/core/gdb-chaining-query-all-and-count.md)（更新：2026-12-18，约 1,088 tokens）
+  - 摘要：详细介绍GoFrame框架ORM组件中Model.AllAndCount方法的签名、执行流程与使用示例，涵盖useFieldForCount参数在单字段与多字段以及Distinct场景下的COUNT表达式生成规则、总数为0时的短路返回优化、自动忽略Limit/Page/Order以及结合PageCache实现独立分页缓存的最佳实践。
+  - 核心章节：基本介绍 | 使用示例 | 相关阅读
+  - 关键词：GoFrame, GoFrame框架, ORM, gdb, AllAndCount, Model.AllAndCount, 分页查询, 总数量查询
+- [ORM查询-Exist](https://goframe.org/docs/core/gdb-chaining-query-exist.md)（更新：2026-12-18，约 511 tokens）
+  - 摘要：详细介绍GoFrame框架ORM组件中Model.Exist方法的作用、方法签名、底层SELECT 1与LIMIT 1查询优化原理以及MySQL示例表结构与使用方式，帮助开发者高效判断满足指定Where条件的数据记录是否存在，避免查询完整数据行带来的额外网络与内存开销。
+  - 核心章节：基本介绍 | 示例表结构 | 使用示例 | 相关阅读
+  - 关键词：GoFrame, GoFrame框架, ORM, gdb, Exist, Model.Exist, 存在性判断, 数据查询
+- [ORM查询-ScanAndCount](https://goframe.org/docs/core/gdb-chaining-query-scan-and-count.md)（更新：2026-12-18，约 1,088 tokens）
+  - 摘要：详细介绍GoFrame框架ORM组件中Model.ScanAndCount方法的定义、参数说明、分页查询示例与底层执行逻辑，包含先执行Count并在totalCount为0时自动跳过Scan的短路机制、useFieldForCount仅在单字段表达式生效的规则以及与Join和PageCache配合使用的最佳实践。
+  - 核心章节：基本介绍 | 使用示例 | 执行机制与注意事项 | 相关阅读
+  - 关键词：GoFrame, GoFrame框架, ORM, gdb, ScanAndCount, Model.ScanAndCount, 分页查询, 结构体映射
+- [ORM查询-Join查询](https://goframe.org/docs/core/gdb-chaining-query-join.md)（更新：2026-12-18，约 3,049 tokens）
+  - 摘要：全面介绍GoFrame框架ORM组件中的Join联表查询能力，涵盖LeftJoin/RightJoin/InnerJoin、自定义表别名、子查询联表、同名字段关联JoinOnField、自定义操作符关联JoinOnFields、v2.10.6新增的Join场景FieldsEx与FieldsExPrefix字段排除特性以及结合dao和WherePrefix的…
+  - 核心章节：*Join 系列方法 | 自定义数据表别名 | 子查询联表 | *JoinOnField 系列方法 | *JoinOnFields 系列方法 | Join 查询的字段选择与排除（FieldsPrefix / FieldsEx / FieldsExPrefix） 等
+  - 关键词：GoFrame, GoFrame框架, ORM, gdb, Join查询, LeftJoin, RightJoin, InnerJoin
+- [ORM查询-Scan](https://goframe.org/docs/core/gdb-chaining-query-scan.md)（更新：2024-11-11，约 320 tokens）
+  - 摘要：在GoFrame框架中使用Scan方法进行ORM查询的技巧，主要包括如何将查询结果转换为struct对象和struct数组。通过示例代码说明了Scan方法的用法，如单条记录转换为struct对象、多条记录转换为struct数组等，帮助用户有效地处理数据库查询结果。
+  - 核心章节：struct 对象 | struct 数组
+  - 关键词：GoFrame, GoFrame框架, ORM查询, Scan方法, 结构体转换, struct数组, gdb, 查询结果
+- [ORM查询-Union/UnionAll](https://goframe.org/docs/core/gdb-chaining-query-union.md)（更新：2026-12-18，约 1,166 tokens）
+  - 摘要：详细介绍GoFrame框架ORM组件中Union和UnionAll组合查询的用法，涵盖Core.Union/UnionAll与Model.Union/UnionAll的方法签名、去重与不去重行为差异、结合dao的v2标准链式写法、子查询与外层排序分页示例以及使用注意事项。
+  - 核心章节：基本介绍 | 方法定义 | Union | UnionAll | 子查询分支排序与分页 | 相关阅读
+  - 关键词：GoFrame, GoFrame框架, ORM, gdb, Union, UnionAll, Core.Union, Core.UnionAll
 
 ### ORM链式操作-模型关联
 

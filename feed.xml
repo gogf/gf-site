@@ -3,10 +3,26 @@
   <id>https://goframe.org/</id>
   <title>GoFrame Documentation</title>
   <subtitle>GoFrame 是一款模块化、高性能、企业级的 Go 语言开发框架，提供完整的工程规范、丰富的核心组件（ORM、Web Server、微服务、OpenTelemetry 可观测性、CLI 代码生成）与开箱即用的基础库。</subtitle>
-  <updated>2026-12-22T00:00:00+08:00</updated>
+  <updated>2026-12-30T00:00:00+08:00</updated>
   <link rel="self" type="application/atom+xml" href="https://goframe.org/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://goframe.org/"/>
   <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+  <entry>
+    <id>https://goframe.org/articles/goframe-2026-annual-summary</id>
+    <title>GoFrame 2026年终总结：筑牢基石，拥抱AI工程新时代</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/articles/goframe-2026-annual-summary"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/articles/goframe-2026-annual-summary.md"/>
+    <published>2026-12-30T00:00:00+08:00</published>
+    <updated>2026-12-30T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">回顾2026年GoFrame在稳定演进与AI工程化浪潮中的笃行之路：全年发布9个正式版本、主分支合入356次提交、新增近30万行单元测试、携手63位全球贡献者完成五大里程碑跃迁，并展望2027年稳固基石与开源AI软件生态的新航程。</summary>
+    <category term="社区交流"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame年终总结"/>
+    <category term="2026年度总结"/>
+    <category term="Golang"/>
+    <category term="Go框架"/>
+  </entry>
   <entry>
     <id>https://goframe.org/docs/cli/agents</id>
     <title>编码助手-agents</title>
@@ -944,22 +960,6 @@
     <updated>2026-12-18T00:00:00+08:00</updated>
     <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
     <summary type="text">提供GoFrame框架container/gring并发安全环的完整可运行示例，涵盖约瑟夫问题、循环缓冲区、滑动窗口统计与并发写入场景，并说明传统Ring/New及整个gring包的Deprecated废弃状态以及未写满环时SliceNext与Move的正确配合方式。</summary>
-    <category term="组件列表"/>
-    <category term="并发安全环"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame框架"/>
-    <category term="gring"/>
-    <category term="TRing"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/components/container-gring</id>
-    <title>并发安全环-gring</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-gring"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-gring.md"/>
-    <published>2024-10-21T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">介绍GoFrame框架container/gring并发安全环组件的特性、使用场景与v2.10+泛型类型TRing[T]。需特别注意：整个gring包及传统类型Ring与构造函数New在源码中均已标记为Deprecated不再维护，文档同时说明未写满环时的指针与nil槽位截断行为及推荐替代方案。</summary>
     <category term="组件列表"/>
     <category term="并发安全环"/>
     <category term="GoFrame"/>
