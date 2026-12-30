@@ -259,9 +259,9 @@
         "landingUrl": "https://goframe.org/articles",
         "parentId": "/community",
         "childIds": [],
-        "docCount": 11,
-        "estimatedTokens": 49460,
-        "bytes": 8889
+        "docCount": 12,
+        "estimatedTokens": 56206,
+        "bytes": 9734
       },
       {
         "id": "/course/proxima-book",
@@ -346,7 +346,7 @@
           "/docs/other"
         ],
         "docCount": 513,
-        "estimatedTokens": 938482,
+        "estimatedTokens": 935666,
         "bytes": 362776
       },
       {
@@ -1059,9 +1059,9 @@
           "/articles",
           "/supportus"
         ],
-        "docCount": 16,
-        "estimatedTokens": 60115,
-        "bytes": 12225
+        "docCount": 17,
+        "estimatedTokens": 66959,
+        "bytes": 13070
       },
       {
         "id": "/course/starbook/learn-word",
@@ -1869,8 +1869,8 @@
         "bytes": 7178
       }
     ],
-    "generatedAt": "2026-12-23T02:45:05.946Z",
-    "totalDocuments": 784
+    "generatedAt": "2026-12-30T13:02:44.729Z",
+    "totalDocuments": 785
   },
   "documents": [
     {
@@ -2560,8 +2560,8 @@
       ],
       "publishedAt": "2025-02-21",
       "updatedAt": "2026-02-11",
-      "charCount": 3979,
-      "estimatedTokens": 1783,
+      "charCount": 4192,
+      "estimatedTokens": 1881,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -3435,6 +3435,146 @@
       "charCount": 6831,
       "estimatedTokens": 3024,
       "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "articles/goframe-2026-annual-summary",
+      "slug": "/articles/goframe-2026-annual-summary",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "GoFrame 2026年终总结：筑牢基石，拥抱AI工程新时代",
+      "description": "回顾2026年GoFrame在稳定演进与AI工程化浪潮中的笃行之路：全年发布9个正式版本、主分支合入356次提交、新增近30万行单元测试、携手63位全球贡献者完成五大里程碑跃迁，并展望2027年稳固基石与开源AI软件生态的新航程。",
+      "url": "https://goframe.org/articles/goframe-2026-annual-summary",
+      "markdownUrl": "https://goframe.org/articles/goframe-2026-annual-summary.md",
+      "section": "社区交流",
+      "categoryPath": [
+        "社区交流",
+        "社区投稿"
+      ],
+      "columnLlmsUrl": "https://goframe.org/articles.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame年终总结",
+        "2026年度总结",
+        "Golang",
+        "Go框架",
+        "Go 1.25",
+        "泛型容器",
+        "数据库驱动",
+        "单元测试",
+        "纵深安全",
+        "AI工程",
+        "Agent Skills",
+        "gf agents",
+        "开源社区",
+        "贡献者",
+        "2027规划",
+        "微内核架构",
+        "ORM"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "这一年数字背后的每一次提交",
+          "text": "这一年，数字背后的每一次提交"
+        },
+        {
+          "level": 3,
+          "id": "版本发布与项目成长",
+          "text": "版本发布与项目成长"
+        },
+        {
+          "level": 3,
+          "id": "pr与issue的处理节奏",
+          "text": "PR与Issue的处理节奏"
+        },
+        {
+          "level": 3,
+          "id": "代码变动背后的30万行测试投入",
+          "text": "代码变动背后的30万行测试投入"
+        },
+        {
+          "level": 3,
+          "id": "每一份pr都在打磨哪些角落",
+          "text": "每一份PR，都在打磨哪些角落"
+        },
+        {
+          "level": 2,
+          "id": "2026年值得记住的五大演进",
+          "text": "2026年值得记住的五大演进"
+        },
+        {
+          "level": 3,
+          "id": "容器全面泛型化与go-125升级",
+          "text": "容器全面泛型化与Go 1.25升级"
+        },
+        {
+          "level": 3,
+          "id": "十余款数据库驱动的测试大基建",
+          "text": "十余款数据库驱动的测试大基建"
+        },
+        {
+          "level": 3,
+          "id": "核心能力增强与热路径性能优化",
+          "text": "核心能力增强与热路径性能优化"
+        },
+        {
+          "level": 3,
+          "id": "筑牢企业级纵深安全防线",
+          "text": "筑牢企业级纵深安全防线"
+        },
+        {
+          "level": 3,
+          "id": "拥抱ai时代的工具链与技能体系",
+          "text": "拥抱AI时代的工具链与技能体系"
+        },
+        {
+          "level": 2,
+          "id": "致敬2026年度全球贡献者们",
+          "text": "致敬2026年度全球贡献者们"
+        },
+        {
+          "level": 3,
+          "id": "年度贡献前十二名",
+          "text": "年度贡献前十二名"
+        },
+        {
+          "level": 2,
+          "id": "展望2027守牢基石奔赴ai新生态",
+          "text": "展望2027：守牢基石，奔赴AI新生态"
+        },
+        {
+          "level": 3,
+          "id": "守牢基础框架稳定性",
+          "text": "守牢基础框架稳定性"
+        },
+        {
+          "level": 3,
+          "id": "聚焦ai工程脚手架与软件生态",
+          "text": "聚焦AI工程脚手架与软件生态"
+        },
+        {
+          "level": 3,
+          "id": "让框架更懂ai协作",
+          "text": "让框架更懂AI协作"
+        },
+        {
+          "level": 2,
+          "id": "写在最后感恩同行共赴新章",
+          "text": "写在最后：感恩同行，共赴新章"
+        },
+        {
+          "level": 2,
+          "id": "参考资料",
+          "text": "参考资料"
+        }
+      ],
+      "publishedAt": "2026-12-30",
+      "updatedAt": "2026-12-30",
+      "charCount": 16672,
+      "estimatedTokens": 6746,
+      "hasMermaid": true,
       "isCategoryIndex": false
     },
     {
@@ -8870,6 +9010,66 @@
       "isCategoryIndex": false
     },
     {
+      "id": "docs/core/gerror-code-builtin",
+      "slug": "/docs/core/gerror-code-builtin",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "错误处理-内置错误码",
+      "description": "完整列出 `GoFrame` 框架 `gcode` 组件中预定义的全部 22 个内置错误码（覆盖从 `CodeNil` 到 `CodeBusinessValidationFailed` 的所有常见系统与业务状态），详述每个内置错误码对应的整型编号、默认提示消息与使用语义，并提供结合 `NewCode` 和 `WithCode` 扩展详情的代码示例，同时明确框架编码规范：小于 `1000` 的整型错误码由框架内部预留，业务自定义错误码请统一定义为 `>= 1000` 以避免冲突。",
+      "url": "https://goframe.org/docs/core/gerror-code-builtin",
+      "markdownUrl": "https://goframe.org/docs/core/gerror-code-builtin.md",
+      "section": "核心组件",
+      "categoryPath": [
+        "核心组件",
+        "错误处理",
+        "错误处理-错误码特性"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/core/gerror-code.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "错误处理",
+        "内置错误码",
+        "错误码定义",
+        "业务错误码",
+        "gcode",
+        "框架预留",
+        "错误码使用",
+        "整型错误码",
+        "CodeNil",
+        "CodeOK",
+        "CodeInternalError",
+        "CodeValidationFailed",
+        "CodeInvalidParameter",
+        "CodeNotFound",
+        "CodeBusinessValidationFailed"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "预留编码规范",
+          "text": "预留编码规范"
+        },
+        {
+          "level": 2,
+          "id": "内置错误码列表",
+          "text": "内置错误码列表"
+        },
+        {
+          "level": 2,
+          "id": "使用示例",
+          "text": "使用示例"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-12-18",
+      "charCount": 2700,
+      "estimatedTokens": 776,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
       "id": "docs/core/gerror-stack",
       "slug": "/docs/core/gerror-stack",
       "type": "doc",
@@ -9301,66 +9501,6 @@
       "updatedAt": "2026-12-18",
       "charCount": 2580,
       "estimatedTokens": 655,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/core/gerror-code-builtin",
-      "slug": "/docs/core/gerror-code-builtin",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "错误处理-内置错误码",
-      "description": "完整列出 `GoFrame` 框架 `gcode` 组件中预定义的全部 22 个内置错误码（覆盖从 `CodeNil` 到 `CodeBusinessValidationFailed` 的所有常见系统与业务状态），详述每个内置错误码对应的整型编号、默认提示消息与使用语义，并提供结合 `NewCode` 和 `WithCode` 扩展详情的代码示例，同时明确框架编码规范：小于 `1000` 的整型错误码由框架内部预留，业务自定义错误码请统一定义为 `>= 1000` 以避免冲突。",
-      "url": "https://goframe.org/docs/core/gerror-code-builtin",
-      "markdownUrl": "https://goframe.org/docs/core/gerror-code-builtin.md",
-      "section": "核心组件",
-      "categoryPath": [
-        "核心组件",
-        "错误处理",
-        "错误处理-错误码特性"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/core/gerror-code.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "错误处理",
-        "内置错误码",
-        "错误码定义",
-        "业务错误码",
-        "gcode",
-        "框架预留",
-        "错误码使用",
-        "整型错误码",
-        "CodeNil",
-        "CodeOK",
-        "CodeInternalError",
-        "CodeValidationFailed",
-        "CodeInvalidParameter",
-        "CodeNotFound",
-        "CodeBusinessValidationFailed"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "预留编码规范",
-          "text": "预留编码规范"
-        },
-        {
-          "level": 2,
-          "id": "内置错误码列表",
-          "text": "内置错误码列表"
-        },
-        {
-          "level": 2,
-          "id": "使用示例",
-          "text": "使用示例"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 2700,
-      "estimatedTokens": 776,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -15696,83 +15836,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "docs/core/gdb-timezone",
-      "slug": "/docs/core/gdb-timezone",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "ORM时区处理",
-      "description": "详细介绍GoFrame框架ORM组件中的时区处理原理与最佳实践，涵盖ConfigNode.Timezone统一多驱动时区配置（支持MySQL/PostgreSQL/GaussDB/MSSQL/达梦DM）、MySQL中loc参数与服务端会话变量time_zone的区分与兼容机制，以及time.Time参数在不同时区配置下的转换示例。",
-      "url": "https://goframe.org/docs/core/gdb-timezone",
-      "markdownUrl": "https://goframe.org/docs/core/gdb-timezone.md",
-      "section": "核心组件",
-      "categoryPath": [
-        "核心组件",
-        "数据库ORM"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/core/gdb.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "ORM时区处理",
-        "gdb",
-        "ConfigNode.Timezone",
-        "timezone配置",
-        "MySQL时区",
-        "time_zone",
-        "loc参数",
-        "time.Time",
-        "time.Parse",
-        "time.ParseInLocation",
-        "数据库驱动",
-        "时区转换",
-        "parseTime"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "基本介绍",
-          "text": "基本介绍"
-        },
-        {
-          "level": 2,
-          "id": "使用-timezone-统一配置多驱动时区",
-          "text": "使用 timezone 统一配置多驱动时区"
-        },
-        {
-          "level": 3,
-          "id": "mysql-timezoneloc与会话变量-time_zone-的区别",
-          "text": "MySQL timezone（loc）与会话变量 time_zone 的区别"
-        },
-        {
-          "level": 2,
-          "id": "转换示例",
-          "text": "转换示例"
-        },
-        {
-          "level": 3,
-          "id": "示例-1设置-loclocal或-timezone-local",
-          "text": "示例 1：设置 loc=Local（或 timezone: \"Local\"）"
-        },
-        {
-          "level": 3,
-          "id": "示例-2不设置-loc-与-timezone-参数",
-          "text": "示例 2：不设置 loc 与 timezone 参数"
-        },
-        {
-          "level": 2,
-          "id": "改进建议",
-          "text": "改进建议"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 5181,
-      "estimatedTokens": 1649,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "docs/core/gdb",
       "slug": "/docs/core/gdb",
       "type": "doc",
@@ -15867,94 +15930,6 @@
       "updatedAt": "2026-12-18",
       "charCount": 8567,
       "estimatedTokens": 3064,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/core/gdb-faq",
-      "slug": "/docs/core/gdb-faq",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "ORM常见问题",
-      "description": "汇总在GoFrame框架中使用gdb模块进行ORM开发时的常见问题与解决方案，涵盖多条SQL文件执行、driver bad connection连接池与maxIdleTime配置、dryRun导致写操作不生效、未引入数据库驱动报错、空数组条件出现WHERE 0=1、MySQL表情乱码以及UUID原生驱动支持与gdb.GetConverter自定义类型转换器正确注册方式。",
-      "url": "https://goframe.org/docs/core/gdb-faq",
-      "markdownUrl": "https://goframe.org/docs/core/gdb-faq.md",
-      "section": "核心组件",
-      "categoryPath": [
-        "核心组件",
-        "数据库ORM"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/core/gdb.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "ORM常见问题",
-        "gdb",
-        "数据库连接池",
-        "maxLifeTime",
-        "maxIdleTime",
-        "bad connection",
-        "数据库驱动",
-        "dryRun",
-        "WHERE 0=1",
-        "utf8mb4",
-        "UUID",
-        "gdb.GetConverter",
-        "RegisterTypeConverterFunc",
-        "multiStatements"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "orm-是否可以直接执行-sql-文件",
-          "text": "ORM 是否可以直接执行 SQL 文件"
-        },
-        {
-          "level": 2,
-          "id": "driver-bad-connection",
-          "text": "driver: bad connection"
-        },
-        {
-          "level": 2,
-          "id": "updateinsert-操作不生效",
-          "text": "update/insert 操作不生效"
-        },
-        {
-          "level": 2,
-          "id": "cannot-find-database-driver-for-specified-database-type-xxx-did-you-misspell-type-name-xxx-or-forget-importing-the-database-driver",
-          "text": "cannot find database driver for specified database type \"xxx\", did you misspell type name \"xxx\" or forget importing the database driver?"
-        },
-        {
-          "level": 2,
-          "id": "数据库打开-debug-日志后查询的-sql-语句中发现出现-where-01-的语句",
-          "text": "数据库打开 DEBUG 日志后，查询的 SQL 语句中发现出现 WHERE 0=1 的语句"
-        },
-        {
-          "level": 2,
-          "id": "mysql-中的表情用-sql-查询后乱码问题",
-          "text": "MySQL 中的表情，用 SQL 查询后乱码问题"
-        },
-        {
-          "level": 2,
-          "id": "怎么让有-uuid-类型的数据库支持-uuid-处理",
-          "text": "怎么让有 UUID 类型的数据库支持 UUID 处理"
-        },
-        {
-          "level": 3,
-          "id": "1-官方驱动已内置原生-uuid-支持",
-          "text": "1. 官方驱动已内置原生 UUID 支持"
-        },
-        {
-          "level": 3,
-          "id": "2-自定义-uuid或其他类型转换器注册方式",
-          "text": "2. 自定义 UUID（或其他类型）转换器注册方式"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 4810,
-      "estimatedTokens": 1605,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -17295,97 +17270,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "docs/core/gdb-result-types",
-      "slug": "/docs/core/gdb-result-types",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "ORM结果处理-结果类型",
-      "description": "全面介绍GoFrame框架ORM结果处理的核心数据类型，涵盖Value、Array(gvar.Vars)、Record、Result、Map、List以及写操作结果SqlResult的定义与常用方法，详细说明Record/Result转Struct与Map切片映射规则、gdb.GetConverter转换器机制及JSON/XML序列化特性。",
-      "url": "https://goframe.org/docs/core/gdb-result-types",
-      "markdownUrl": "https://goframe.org/docs/core/gdb-result-types.md",
-      "section": "核心组件",
-      "categoryPath": [
-        "核心组件",
-        "数据库ORM",
-        "ORM结果处理"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-result.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "ORM",
-        "gdb",
-        "结果类型",
-        "数据结构",
-        "Value",
-        "Array",
-        "gvar.Vars",
-        "Record",
-        "Result",
-        "Map",
-        "List",
-        "SqlResult",
-        "Structs",
-        "GetConverter",
-        "JSON序列化",
-        "数据库查询"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "一数据结构",
-          "text": "一、数据结构"
-        },
-        {
-          "level": 2,
-          "id": "二record-数据记录",
-          "text": "二、Record 数据记录"
-        },
-        {
-          "level": 3,
-          "id": "常用方法概览",
-          "text": "常用方法概览"
-        },
-        {
-          "level": 3,
-          "id": "转换为-struct-示例",
-          "text": "转换为 Struct 示例"
-        },
-        {
-          "level": 2,
-          "id": "三result-数据集合",
-          "text": "三、Result 数据集合"
-        },
-        {
-          "level": 3,
-          "id": "常用方法概览-1",
-          "text": "常用方法概览"
-        },
-        {
-          "level": 3,
-          "id": "原生类型与-json--xml-序列化说明",
-          "text": "原生类型与 JSON / XML 序列化说明"
-        },
-        {
-          "level": 3,
-          "id": "转换为-struct-切片示例",
-          "text": "转换为 Struct 切片示例"
-        },
-        {
-          "level": 3,
-          "id": "扫描到-map-切片map--map",
-          "text": "扫描到 Map 切片（*[]map / *[]*map）"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 8389,
-      "estimatedTokens": 2647,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "docs/core/gdb-result-empty-check",
       "slug": "/docs/core/gdb-result-empty-check",
       "type": "doc",
@@ -18711,213 +18595,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "docs/core/gdb-chaining-query-all-and-count",
-      "slug": "/docs/core/gdb-chaining-query-all-and-count",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "ORM查询-AllAndCount",
-      "description": "详细介绍GoFrame框架ORM组件中Model.AllAndCount方法的签名、执行流程与使用示例，涵盖useFieldForCount参数在单字段与多字段以及Distinct场景下的COUNT表达式生成规则、总数为0时的短路返回优化、自动忽略Limit/Page/Order以及结合PageCache实现独立分页缓存的最佳实践。",
-      "url": "https://goframe.org/docs/core/gdb-chaining-query-all-and-count",
-      "markdownUrl": "https://goframe.org/docs/core/gdb-chaining-query-all-and-count.md",
-      "section": "核心组件",
-      "categoryPath": [
-        "核心组件",
-        "数据库ORM",
-        "ORM链式操作",
-        "ORM链式操作-数据查询"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "ORM",
-        "gdb",
-        "AllAndCount",
-        "Model.AllAndCount",
-        "分页查询",
-        "总数量查询",
-        "useFieldForCount",
-        "COUNT",
-        "PageCache",
-        "短路返回",
-        "Limit",
-        "Page",
-        "数据查询"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "基本介绍",
-          "text": "基本介绍"
-        },
-        {
-          "level": 3,
-          "id": "方法定义",
-          "text": "方法定义"
-        },
-        {
-          "level": 3,
-          "id": "执行机制与-usefieldforcount-规则",
-          "text": "执行机制与 useFieldForCount 规则"
-        },
-        {
-          "level": 2,
-          "id": "使用示例",
-          "text": "使用示例"
-        },
-        {
-          "level": 3,
-          "id": "多字段分页查询",
-          "text": "多字段分页查询"
-        },
-        {
-          "level": 3,
-          "id": "单字段去重计数",
-          "text": "单字段去重计数"
-        },
-        {
-          "level": 2,
-          "id": "相关阅读",
-          "text": "相关阅读"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 3657,
-      "estimatedTokens": 1088,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/core/gdb-chaining-query-exist",
-      "slug": "/docs/core/gdb-chaining-query-exist",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "ORM查询-Exist",
-      "description": "详细介绍GoFrame框架ORM组件中Model.Exist方法的作用、方法签名、底层SELECT 1与LIMIT 1查询优化原理以及MySQL示例表结构与使用方式，帮助开发者高效判断满足指定Where条件的数据记录是否存在，避免查询完整数据行带来的额外网络与内存开销。",
-      "url": "https://goframe.org/docs/core/gdb-chaining-query-exist",
-      "markdownUrl": "https://goframe.org/docs/core/gdb-chaining-query-exist.md",
-      "section": "核心组件",
-      "categoryPath": [
-        "核心组件",
-        "数据库ORM",
-        "ORM链式操作",
-        "ORM链式操作-数据查询"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "ORM",
-        "gdb",
-        "Exist",
-        "Model.Exist",
-        "存在性判断",
-        "数据查询",
-        "SELECT 1",
-        "LIMIT 1",
-        "MySQL表结构",
-        "Where条件",
-        "链式操作",
-        "查询优化",
-        "Go语言"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "基本介绍",
-          "text": "基本介绍"
-        },
-        {
-          "level": 3,
-          "id": "方法定义",
-          "text": "方法定义"
-        },
-        {
-          "level": 2,
-          "id": "示例表结构",
-          "text": "示例表结构"
-        },
-        {
-          "level": 2,
-          "id": "使用示例",
-          "text": "使用示例"
-        },
-        {
-          "level": 3,
-          "id": "与完整查询对比",
-          "text": "与完整查询对比"
-        },
-        {
-          "level": 3,
-          "id": "直接传入条件参数",
-          "text": "直接传入条件参数"
-        },
-        {
-          "level": 2,
-          "id": "相关阅读",
-          "text": "相关阅读"
-        }
-      ],
-      "publishedAt": "2024-11-13",
-      "updatedAt": "2026-12-18",
-      "charCount": 1661,
-      "estimatedTokens": 511,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/core/gdb-chaining-query-scan",
-      "slug": "/docs/core/gdb-chaining-query-scan",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "ORM查询-Scan",
-      "description": "在GoFrame框架中使用Scan方法进行ORM查询的技巧，主要包括如何将查询结果转换为struct对象和struct数组。通过示例代码说明了Scan方法的用法，如单条记录转换为struct对象、多条记录转换为struct数组等，帮助用户有效地处理数据库查询结果。",
-      "url": "https://goframe.org/docs/core/gdb-chaining-query-scan",
-      "markdownUrl": "https://goframe.org/docs/core/gdb-chaining-query-scan.md",
-      "section": "核心组件",
-      "categoryPath": [
-        "核心组件",
-        "数据库ORM",
-        "ORM链式操作",
-        "ORM链式操作-数据查询"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "ORM查询",
-        "Scan方法",
-        "结构体转换",
-        "struct数组",
-        "gdb",
-        "查询结果",
-        "结构体对象",
-        "Go框架"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "struct-对象",
-          "text": "struct 对象"
-        },
-        {
-          "level": 2,
-          "id": "struct-数组",
-          "text": "struct 数组"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2024-11-11",
-      "charCount": 906,
-      "estimatedTokens": 320,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "docs/core/gdb-chaining-query",
       "slug": "/docs/core/gdb-chaining-query",
       "type": "doc",
@@ -18960,211 +18637,6 @@
       "estimatedTokens": 1031,
       "hasMermaid": false,
       "isCategoryIndex": true
-    },
-    {
-      "id": "docs/core/gdb-chaining-query-scan-and-count",
-      "slug": "/docs/core/gdb-chaining-query-scan-and-count",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "ORM查询-ScanAndCount",
-      "description": "详细介绍GoFrame框架ORM组件中Model.ScanAndCount方法的定义、参数说明、分页查询示例与底层执行逻辑，包含先执行Count并在totalCount为0时自动跳过Scan的短路机制、useFieldForCount仅在单字段表达式生效的规则以及与Join和PageCache配合使用的最佳实践。",
-      "url": "https://goframe.org/docs/core/gdb-chaining-query-scan-and-count",
-      "markdownUrl": "https://goframe.org/docs/core/gdb-chaining-query-scan-and-count.md",
-      "section": "核心组件",
-      "categoryPath": [
-        "核心组件",
-        "数据库ORM",
-        "ORM链式操作",
-        "ORM链式操作-数据查询"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "ORM",
-        "gdb",
-        "ScanAndCount",
-        "Model.ScanAndCount",
-        "分页查询",
-        "结构体映射",
-        "总数量查询",
-        "useFieldForCount",
-        "短路返回",
-        "PageCache",
-        "Limit",
-        "Page",
-        "链式操作"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "基本介绍",
-          "text": "基本介绍"
-        },
-        {
-          "level": 3,
-          "id": "方法定义",
-          "text": "方法定义"
-        },
-        {
-          "level": 2,
-          "id": "使用示例",
-          "text": "使用示例"
-        },
-        {
-          "level": 3,
-          "id": "传统写法与-scanandcount-对比",
-          "text": "传统写法与 ScanAndCount 对比"
-        },
-        {
-          "level": 3,
-          "id": "结合-join-多表分页查询",
-          "text": "结合 Join 多表分页查询"
-        },
-        {
-          "level": 2,
-          "id": "执行机制与注意事项",
-          "text": "执行机制与注意事项"
-        },
-        {
-          "level": 2,
-          "id": "相关阅读",
-          "text": "相关阅读"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 3558,
-      "estimatedTokens": 1088,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/core/gdb-chaining-query-join",
-      "slug": "/docs/core/gdb-chaining-query-join",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "ORM查询-Join查询",
-      "description": "全面介绍GoFrame框架ORM组件中的Join联表查询能力，涵盖LeftJoin/RightJoin/InnerJoin、自定义表别名、子查询联表、同名字段关联JoinOnField、自定义操作符关联JoinOnFields、v2.10.6新增的Join场景FieldsEx与FieldsExPrefix字段排除特性以及结合dao和WherePrefix的实战示例。",
-      "url": "https://goframe.org/docs/core/gdb-chaining-query-join",
-      "markdownUrl": "https://goframe.org/docs/core/gdb-chaining-query-join.md",
-      "section": "核心组件",
-      "categoryPath": [
-        "核心组件",
-        "数据库ORM",
-        "ORM链式操作",
-        "ORM链式操作-数据查询"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "ORM",
-        "gdb",
-        "Join查询",
-        "LeftJoin",
-        "RightJoin",
-        "InnerJoin",
-        "LeftJoinOnField",
-        "LeftJoinOnFields",
-        "FieldsPrefix",
-        "FieldsEx",
-        "FieldsExPrefix",
-        "子查询联表",
-        "表别名",
-        "关联查询",
-        "DAO"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "join-系列方法",
-          "text": "*Join 系列方法"
-        },
-        {
-          "level": 3,
-          "id": "方法定义",
-          "text": "方法定义"
-        },
-        {
-          "level": 3,
-          "id": "使用示例",
-          "text": "使用示例"
-        },
-        {
-          "level": 2,
-          "id": "自定义数据表别名",
-          "text": "自定义数据表别名"
-        },
-        {
-          "level": 2,
-          "id": "子查询联表",
-          "text": "子查询联表"
-        },
-        {
-          "level": 2,
-          "id": "joinonfield-系列方法",
-          "text": "*JoinOnField 系列方法"
-        },
-        {
-          "level": 3,
-          "id": "方法定义-1",
-          "text": "方法定义"
-        },
-        {
-          "level": 3,
-          "id": "使用示例-1",
-          "text": "使用示例"
-        },
-        {
-          "level": 2,
-          "id": "joinonfields-系列方法",
-          "text": "*JoinOnFields 系列方法"
-        },
-        {
-          "level": 3,
-          "id": "方法定义-2",
-          "text": "方法定义"
-        },
-        {
-          "level": 3,
-          "id": "使用示例-2",
-          "text": "使用示例"
-        },
-        {
-          "level": 2,
-          "id": "join-查询的字段选择与排除fieldsprefix--fieldsex--fieldsexprefix",
-          "text": "Join 查询的字段选择与排除（FieldsPrefix / FieldsEx / FieldsExPrefix）"
-        },
-        {
-          "level": 3,
-          "id": "方法定义-3",
-          "text": "方法定义"
-        },
-        {
-          "level": 3,
-          "id": "在-join-中使用-fieldsex-与-fieldsexprefix",
-          "text": "在 Join 中使用 FieldsEx 与 FieldsExPrefix"
-        },
-        {
-          "level": 2,
-          "id": "结合-dao-使用示例",
-          "text": "结合 dao 使用示例"
-        },
-        {
-          "level": 2,
-          "id": "相关阅读",
-          "text": "相关阅读"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 10548,
-      "estimatedTokens": 3049,
-      "hasMermaid": false,
-      "isCategoryIndex": false
     },
     {
       "id": "docs/core/gdb-chaining-query-group-order-having",
@@ -19239,111 +18711,6 @@
       "updatedAt": "2026-12-18",
       "charCount": 3817,
       "estimatedTokens": 1167,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/core/gdb-chaining-query-union",
-      "slug": "/docs/core/gdb-chaining-query-union",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "ORM查询-Union/UnionAll",
-      "description": "详细介绍GoFrame框架ORM组件中Union和UnionAll组合查询的用法，涵盖Core.Union/UnionAll与Model.Union/UnionAll的方法签名、去重与不去重行为差异、结合dao的v2标准链式写法、子查询与外层排序分页示例以及使用注意事项。",
-      "url": "https://goframe.org/docs/core/gdb-chaining-query-union",
-      "markdownUrl": "https://goframe.org/docs/core/gdb-chaining-query-union.md",
-      "section": "核心组件",
-      "categoryPath": [
-        "核心组件",
-        "数据库ORM",
-        "ORM链式操作",
-        "ORM链式操作-数据查询"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "ORM",
-        "gdb",
-        "Union",
-        "UnionAll",
-        "Core.Union",
-        "Core.UnionAll",
-        "Model.Union",
-        "Model.UnionAll",
-        "组合查询",
-        "链式操作",
-        "DAO查询",
-        "去重查询",
-        "MySQL",
-        "SQL"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "基本介绍",
-          "text": "基本介绍"
-        },
-        {
-          "level": 2,
-          "id": "方法定义",
-          "text": "方法定义"
-        },
-        {
-          "level": 3,
-          "id": "db--core-方法",
-          "text": "DB / Core 方法"
-        },
-        {
-          "level": 3,
-          "id": "model-链式方法",
-          "text": "Model 链式方法"
-        },
-        {
-          "level": 2,
-          "id": "union",
-          "text": "Union"
-        },
-        {
-          "level": 3,
-          "id": "使用-db-对象",
-          "text": "使用 DB 对象"
-        },
-        {
-          "level": 3,
-          "id": "结合-dao-链式操作",
-          "text": "结合 dao 链式操作"
-        },
-        {
-          "level": 2,
-          "id": "unionall",
-          "text": "UnionAll"
-        },
-        {
-          "level": 3,
-          "id": "使用-db-对象-1",
-          "text": "使用 DB 对象"
-        },
-        {
-          "level": 3,
-          "id": "结合-dao-链式操作-1",
-          "text": "结合 dao 链式操作"
-        },
-        {
-          "level": 2,
-          "id": "子查询分支排序与分页",
-          "text": "子查询分支排序与分页"
-        },
-        {
-          "level": 2,
-          "id": "相关阅读",
-          "text": "相关阅读"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 4151,
-      "estimatedTokens": 1166,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -19874,6 +19241,1032 @@
       "isCategoryIndex": false
     },
     {
+      "id": "docs/core/gdb-chaining-object-parameter",
+      "slug": "/docs/core/gdb-chaining-object-parameter",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "ORM链式操作-对象输入",
+      "description": "详细介绍在 GoFrame 框架中使用 ORM 链式操作的对象输入能力，说明 Data、Where、WherePri、WhereOr 等方法对 string/map/slice/struct 及有序容器的支持规则，解析 struct 字段的 orm/gconv/param/c/p/json 标签优先级以及通过 gmap.ListMap/TreeMap 保持 WHERE 条件字段顺序以命中复合索引的技巧。",
+      "url": "https://goframe.org/docs/core/gdb-chaining-object-parameter",
+      "markdownUrl": "https://goframe.org/docs/core/gdb-chaining-object-parameter.md",
+      "section": "核心组件",
+      "categoryPath": [
+        "核心组件",
+        "数据库ORM",
+        "ORM链式操作"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "ORM",
+        "ORM链式操作",
+        "对象输入",
+        "struct映射",
+        "orm标签",
+        "gconv标签",
+        "json标签",
+        "Data",
+        "Where",
+        "WherePri",
+        "WhereOr",
+        "有序容器",
+        "ListMap",
+        "TreeMap",
+        "复合索引"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "struct-对象映射与标签优先级",
+          "text": "struct 对象映射与标签优先级"
+        },
+        {
+          "level": 2,
+          "id": "有序容器输入与复合索引匹配",
+          "text": "有序容器输入与复合索引匹配"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-12-18",
+      "charCount": 1869,
+      "estimatedTokens": 588,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/core/gdb-chaining-transaction",
+      "slug": "/docs/core/gdb-chaining-transaction",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "ORM链式操作-事务处理",
+      "description": "详细介绍在 GoFrame 框架 ORM 链式操作中进行事务处理的方法，包括 Model.Transaction 与 Model.TransactionWithOptions 方法签名及行为、通过 tx.Model 与 Model.TX 绑定事务对象、通过 tx.GetCtx() 传播事务上下文，以及事务作用域内自动禁用查询缓存的机制说明。",
+      "url": "https://goframe.org/docs/core/gdb-chaining-transaction",
+      "markdownUrl": "https://goframe.org/docs/core/gdb-chaining-transaction.md",
+      "section": "核心组件",
+      "categoryPath": [
+        "核心组件",
+        "数据库ORM",
+        "ORM链式操作"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "ORM链式操作",
+        "事务处理",
+        "Transaction",
+        "TransactionWithOptions",
+        "TxOptions",
+        "Model.TX",
+        "gdb.TX",
+        "Begin",
+        "Commit",
+        "Rollback",
+        "GetCtx",
+        "查询缓存",
+        "TXFromCtx"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "一相关方法签名",
+          "text": "一、相关方法签名"
+        },
+        {
+          "level": 2,
+          "id": "二示例-1通过-transaction-闭包操作推荐",
+          "text": "二、示例 1：通过 Transaction 闭包操作（推荐）"
+        },
+        {
+          "level": 2,
+          "id": "三示例-2通过-tx-链式操作",
+          "text": "三、示例 2：通过 TX 链式操作"
+        },
+        {
+          "level": 2,
+          "id": "四事务中的查询缓存自动禁用",
+          "text": "四、事务中的查询缓存自动禁用"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-12-18",
+      "charCount": 5239,
+      "estimatedTokens": 1648,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/core/gdb-chaining-query-all-and-count",
+      "slug": "/docs/core/gdb-chaining-query-all-and-count",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "ORM查询-AllAndCount",
+      "description": "详细介绍GoFrame框架ORM组件中Model.AllAndCount方法的签名、执行流程与使用示例，涵盖useFieldForCount参数在单字段与多字段以及Distinct场景下的COUNT表达式生成规则、总数为0时的短路返回优化、自动忽略Limit/Page/Order以及结合PageCache实现独立分页缓存的最佳实践。",
+      "url": "https://goframe.org/docs/core/gdb-chaining-query-all-and-count",
+      "markdownUrl": "https://goframe.org/docs/core/gdb-chaining-query-all-and-count.md",
+      "section": "核心组件",
+      "categoryPath": [
+        "核心组件",
+        "数据库ORM",
+        "ORM链式操作",
+        "ORM链式操作-数据查询"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "ORM",
+        "gdb",
+        "AllAndCount",
+        "Model.AllAndCount",
+        "分页查询",
+        "总数量查询",
+        "useFieldForCount",
+        "COUNT",
+        "PageCache",
+        "短路返回",
+        "Limit",
+        "Page",
+        "数据查询"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "基本介绍",
+          "text": "基本介绍"
+        },
+        {
+          "level": 3,
+          "id": "方法定义",
+          "text": "方法定义"
+        },
+        {
+          "level": 3,
+          "id": "执行机制与-usefieldforcount-规则",
+          "text": "执行机制与 useFieldForCount 规则"
+        },
+        {
+          "level": 2,
+          "id": "使用示例",
+          "text": "使用示例"
+        },
+        {
+          "level": 3,
+          "id": "多字段分页查询",
+          "text": "多字段分页查询"
+        },
+        {
+          "level": 3,
+          "id": "单字段去重计数",
+          "text": "单字段去重计数"
+        },
+        {
+          "level": 2,
+          "id": "相关阅读",
+          "text": "相关阅读"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-12-18",
+      "charCount": 3657,
+      "estimatedTokens": 1088,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/core/gdb-chaining-query-exist",
+      "slug": "/docs/core/gdb-chaining-query-exist",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "ORM查询-Exist",
+      "description": "详细介绍GoFrame框架ORM组件中Model.Exist方法的作用、方法签名、底层SELECT 1与LIMIT 1查询优化原理以及MySQL示例表结构与使用方式，帮助开发者高效判断满足指定Where条件的数据记录是否存在，避免查询完整数据行带来的额外网络与内存开销。",
+      "url": "https://goframe.org/docs/core/gdb-chaining-query-exist",
+      "markdownUrl": "https://goframe.org/docs/core/gdb-chaining-query-exist.md",
+      "section": "核心组件",
+      "categoryPath": [
+        "核心组件",
+        "数据库ORM",
+        "ORM链式操作",
+        "ORM链式操作-数据查询"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "ORM",
+        "gdb",
+        "Exist",
+        "Model.Exist",
+        "存在性判断",
+        "数据查询",
+        "SELECT 1",
+        "LIMIT 1",
+        "MySQL表结构",
+        "Where条件",
+        "链式操作",
+        "查询优化",
+        "Go语言"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "基本介绍",
+          "text": "基本介绍"
+        },
+        {
+          "level": 3,
+          "id": "方法定义",
+          "text": "方法定义"
+        },
+        {
+          "level": 2,
+          "id": "示例表结构",
+          "text": "示例表结构"
+        },
+        {
+          "level": 2,
+          "id": "使用示例",
+          "text": "使用示例"
+        },
+        {
+          "level": 3,
+          "id": "与完整查询对比",
+          "text": "与完整查询对比"
+        },
+        {
+          "level": 3,
+          "id": "直接传入条件参数",
+          "text": "直接传入条件参数"
+        },
+        {
+          "level": 2,
+          "id": "相关阅读",
+          "text": "相关阅读"
+        }
+      ],
+      "publishedAt": "2024-11-13",
+      "updatedAt": "2026-12-18",
+      "charCount": 1661,
+      "estimatedTokens": 511,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/core/gdb-chaining-query-scan-and-count",
+      "slug": "/docs/core/gdb-chaining-query-scan-and-count",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "ORM查询-ScanAndCount",
+      "description": "详细介绍GoFrame框架ORM组件中Model.ScanAndCount方法的定义、参数说明、分页查询示例与底层执行逻辑，包含先执行Count并在totalCount为0时自动跳过Scan的短路机制、useFieldForCount仅在单字段表达式生效的规则以及与Join和PageCache配合使用的最佳实践。",
+      "url": "https://goframe.org/docs/core/gdb-chaining-query-scan-and-count",
+      "markdownUrl": "https://goframe.org/docs/core/gdb-chaining-query-scan-and-count.md",
+      "section": "核心组件",
+      "categoryPath": [
+        "核心组件",
+        "数据库ORM",
+        "ORM链式操作",
+        "ORM链式操作-数据查询"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "ORM",
+        "gdb",
+        "ScanAndCount",
+        "Model.ScanAndCount",
+        "分页查询",
+        "结构体映射",
+        "总数量查询",
+        "useFieldForCount",
+        "短路返回",
+        "PageCache",
+        "Limit",
+        "Page",
+        "链式操作"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "基本介绍",
+          "text": "基本介绍"
+        },
+        {
+          "level": 3,
+          "id": "方法定义",
+          "text": "方法定义"
+        },
+        {
+          "level": 2,
+          "id": "使用示例",
+          "text": "使用示例"
+        },
+        {
+          "level": 3,
+          "id": "传统写法与-scanandcount-对比",
+          "text": "传统写法与 ScanAndCount 对比"
+        },
+        {
+          "level": 3,
+          "id": "结合-join-多表分页查询",
+          "text": "结合 Join 多表分页查询"
+        },
+        {
+          "level": 2,
+          "id": "执行机制与注意事项",
+          "text": "执行机制与注意事项"
+        },
+        {
+          "level": 2,
+          "id": "相关阅读",
+          "text": "相关阅读"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-12-18",
+      "charCount": 3558,
+      "estimatedTokens": 1088,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/core/gdb-chaining-query-join",
+      "slug": "/docs/core/gdb-chaining-query-join",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "ORM查询-Join查询",
+      "description": "全面介绍GoFrame框架ORM组件中的Join联表查询能力，涵盖LeftJoin/RightJoin/InnerJoin、自定义表别名、子查询联表、同名字段关联JoinOnField、自定义操作符关联JoinOnFields、v2.10.6新增的Join场景FieldsEx与FieldsExPrefix字段排除特性以及结合dao和WherePrefix的实战示例。",
+      "url": "https://goframe.org/docs/core/gdb-chaining-query-join",
+      "markdownUrl": "https://goframe.org/docs/core/gdb-chaining-query-join.md",
+      "section": "核心组件",
+      "categoryPath": [
+        "核心组件",
+        "数据库ORM",
+        "ORM链式操作",
+        "ORM链式操作-数据查询"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "ORM",
+        "gdb",
+        "Join查询",
+        "LeftJoin",
+        "RightJoin",
+        "InnerJoin",
+        "LeftJoinOnField",
+        "LeftJoinOnFields",
+        "FieldsPrefix",
+        "FieldsEx",
+        "FieldsExPrefix",
+        "子查询联表",
+        "表别名",
+        "关联查询",
+        "DAO"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "join-系列方法",
+          "text": "*Join 系列方法"
+        },
+        {
+          "level": 3,
+          "id": "方法定义",
+          "text": "方法定义"
+        },
+        {
+          "level": 3,
+          "id": "使用示例",
+          "text": "使用示例"
+        },
+        {
+          "level": 2,
+          "id": "自定义数据表别名",
+          "text": "自定义数据表别名"
+        },
+        {
+          "level": 2,
+          "id": "子查询联表",
+          "text": "子查询联表"
+        },
+        {
+          "level": 2,
+          "id": "joinonfield-系列方法",
+          "text": "*JoinOnField 系列方法"
+        },
+        {
+          "level": 3,
+          "id": "方法定义-1",
+          "text": "方法定义"
+        },
+        {
+          "level": 3,
+          "id": "使用示例-1",
+          "text": "使用示例"
+        },
+        {
+          "level": 2,
+          "id": "joinonfields-系列方法",
+          "text": "*JoinOnFields 系列方法"
+        },
+        {
+          "level": 3,
+          "id": "方法定义-2",
+          "text": "方法定义"
+        },
+        {
+          "level": 3,
+          "id": "使用示例-2",
+          "text": "使用示例"
+        },
+        {
+          "level": 2,
+          "id": "join-查询的字段选择与排除fieldsprefix--fieldsex--fieldsexprefix",
+          "text": "Join 查询的字段选择与排除（FieldsPrefix / FieldsEx / FieldsExPrefix）"
+        },
+        {
+          "level": 3,
+          "id": "方法定义-3",
+          "text": "方法定义"
+        },
+        {
+          "level": 3,
+          "id": "在-join-中使用-fieldsex-与-fieldsexprefix",
+          "text": "在 Join 中使用 FieldsEx 与 FieldsExPrefix"
+        },
+        {
+          "level": 2,
+          "id": "结合-dao-使用示例",
+          "text": "结合 dao 使用示例"
+        },
+        {
+          "level": 2,
+          "id": "相关阅读",
+          "text": "相关阅读"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-12-18",
+      "charCount": 10548,
+      "estimatedTokens": 3049,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/core/gdb-timezone",
+      "slug": "/docs/core/gdb-timezone",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "ORM时区处理",
+      "description": "详细介绍GoFrame框架ORM组件中的时区处理原理与最佳实践，涵盖ConfigNode.Timezone统一多驱动时区配置（支持MySQL/PostgreSQL/GaussDB/MSSQL/达梦DM）、MySQL中loc参数与服务端会话变量time_zone的区分与兼容机制，以及time.Time参数在不同时区配置下的转换示例。",
+      "url": "https://goframe.org/docs/core/gdb-timezone",
+      "markdownUrl": "https://goframe.org/docs/core/gdb-timezone.md",
+      "section": "核心组件",
+      "categoryPath": [
+        "核心组件",
+        "数据库ORM"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "ORM时区处理",
+        "gdb",
+        "ConfigNode.Timezone",
+        "timezone配置",
+        "MySQL时区",
+        "time_zone",
+        "loc参数",
+        "time.Time",
+        "time.Parse",
+        "time.ParseInLocation",
+        "数据库驱动",
+        "时区转换",
+        "parseTime"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "基本介绍",
+          "text": "基本介绍"
+        },
+        {
+          "level": 2,
+          "id": "使用-timezone-统一配置多驱动时区",
+          "text": "使用 timezone 统一配置多驱动时区"
+        },
+        {
+          "level": 3,
+          "id": "mysql-timezoneloc与会话变量-time_zone-的区别",
+          "text": "MySQL timezone（loc）与会话变量 time_zone 的区别"
+        },
+        {
+          "level": 2,
+          "id": "转换示例",
+          "text": "转换示例"
+        },
+        {
+          "level": 3,
+          "id": "示例-1设置-loclocal或-timezone-local",
+          "text": "示例 1：设置 loc=Local（或 timezone: \"Local\"）"
+        },
+        {
+          "level": 3,
+          "id": "示例-2不设置-loc-与-timezone-参数",
+          "text": "示例 2：不设置 loc 与 timezone 参数"
+        },
+        {
+          "level": 2,
+          "id": "改进建议",
+          "text": "改进建议"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-12-18",
+      "charCount": 5181,
+      "estimatedTokens": 1649,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/core/gdb-model-generating",
+      "slug": "/docs/core/gdb-model-generating",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "ORM模型生成",
+      "description": "介绍GoFrame框架基于gf gen dao工具链命令的ORM数据表模型自动生成能力，涵盖自动生成的dao数据访问对象、do数据转化模型、entity数据实体以及通过-genTable选项生成的表字段元数据定义，并关联详细CLI工具文档与表字段元数据手动注册指南。",
+      "url": "https://goframe.org/docs/core/gdb-model-generating",
+      "markdownUrl": "https://goframe.org/docs/core/gdb-model-generating.md",
+      "section": "核心组件",
+      "categoryPath": [
+        "核心组件",
+        "数据库ORM"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "ORM",
+        "模型生成",
+        "数据表",
+        "gf工具链",
+        "gf gen dao",
+        "gen dao",
+        "DAO",
+        "DO",
+        "Entity",
+        "genTable",
+        "表字段元数据",
+        "代码生成",
+        "数据库"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "模型自动生成",
+          "text": "模型自动生成"
+        },
+        {
+          "level": 3,
+          "id": "快速使用",
+          "text": "快速使用"
+        },
+        {
+          "level": 3,
+          "id": "相关文档",
+          "text": "相关文档"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-12-18",
+      "charCount": 1009,
+      "estimatedTokens": 391,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/core/gdb-context",
+      "slug": "/docs/core/gdb-context",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "ORM上下文变量",
+      "description": "详细介绍GoFrame框架ORM组件中context上下文变量的使用方式，包括DB.Ctx与Model.Ctx链式上下文绑定、原生DB.Query请求超时控制、链路跟踪信息透传、标准SQL调试日志输出格式，以及gdb.WithDB、DBFromCtx、WithTX、WithoutTX与TXFromCtx等上下文辅助函数的完整用法。",
+      "url": "https://goframe.org/docs/core/gdb-context",
+      "markdownUrl": "https://goframe.org/docs/core/gdb-context.md",
+      "section": "核心组件",
+      "categoryPath": [
+        "核心组件",
+        "数据库ORM"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "ORM上下文变量",
+        "gdb",
+        "context",
+        "DB.Ctx",
+        "Model.Ctx",
+        "WithDB",
+        "DBFromCtx",
+        "WithTX",
+        "WithoutTX",
+        "TXFromCtx",
+        "请求超时",
+        "链路跟踪",
+        "嵌套事务",
+        "SQL日志"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "上下文绑定方法",
+          "text": "上下文绑定方法"
+        },
+        {
+          "level": 2,
+          "id": "请求超时控制",
+          "text": "请求超时控制"
+        },
+        {
+          "level": 2,
+          "id": "链路跟踪信息",
+          "text": "链路跟踪信息"
+        },
+        {
+          "level": 2,
+          "id": "模型上下文操作",
+          "text": "模型上下文操作"
+        },
+        {
+          "level": 2,
+          "id": "上下文辅助函数",
+          "text": "上下文辅助函数"
+        },
+        {
+          "level": 3,
+          "id": "使用示例",
+          "text": "使用示例"
+        },
+        {
+          "level": 2,
+          "id": "嵌套事务支持",
+          "text": "嵌套事务支持"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-12-18",
+      "charCount": 4291,
+      "estimatedTokens": 1315,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/core/gdb-faq",
+      "slug": "/docs/core/gdb-faq",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "ORM常见问题",
+      "description": "汇总在GoFrame框架中使用gdb模块进行ORM开发时的常见问题与解决方案，涵盖多条SQL文件执行、driver bad connection连接池与maxIdleTime配置、dryRun导致写操作不生效、未引入数据库驱动报错、空数组条件出现WHERE 0=1、MySQL表情乱码以及UUID原生驱动支持与gdb.GetConverter自定义类型转换器正确注册方式。",
+      "url": "https://goframe.org/docs/core/gdb-faq",
+      "markdownUrl": "https://goframe.org/docs/core/gdb-faq.md",
+      "section": "核心组件",
+      "categoryPath": [
+        "核心组件",
+        "数据库ORM"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "ORM常见问题",
+        "gdb",
+        "数据库连接池",
+        "maxLifeTime",
+        "maxIdleTime",
+        "bad connection",
+        "数据库驱动",
+        "dryRun",
+        "WHERE 0=1",
+        "utf8mb4",
+        "UUID",
+        "gdb.GetConverter",
+        "RegisterTypeConverterFunc",
+        "multiStatements"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "orm-是否可以直接执行-sql-文件",
+          "text": "ORM 是否可以直接执行 SQL 文件"
+        },
+        {
+          "level": 2,
+          "id": "driver-bad-connection",
+          "text": "driver: bad connection"
+        },
+        {
+          "level": 2,
+          "id": "updateinsert-操作不生效",
+          "text": "update/insert 操作不生效"
+        },
+        {
+          "level": 2,
+          "id": "cannot-find-database-driver-for-specified-database-type-xxx-did-you-misspell-type-name-xxx-or-forget-importing-the-database-driver",
+          "text": "cannot find database driver for specified database type \"xxx\", did you misspell type name \"xxx\" or forget importing the database driver?"
+        },
+        {
+          "level": 2,
+          "id": "数据库打开-debug-日志后查询的-sql-语句中发现出现-where-01-的语句",
+          "text": "数据库打开 DEBUG 日志后，查询的 SQL 语句中发现出现 WHERE 0=1 的语句"
+        },
+        {
+          "level": 2,
+          "id": "mysql-中的表情用-sql-查询后乱码问题",
+          "text": "MySQL 中的表情，用 SQL 查询后乱码问题"
+        },
+        {
+          "level": 2,
+          "id": "怎么让有-uuid-类型的数据库支持-uuid-处理",
+          "text": "怎么让有 UUID 类型的数据库支持 UUID 处理"
+        },
+        {
+          "level": 3,
+          "id": "1-官方驱动已内置原生-uuid-支持",
+          "text": "1. 官方驱动已内置原生 UUID 支持"
+        },
+        {
+          "level": 3,
+          "id": "2-自定义-uuid或其他类型转换器注册方式",
+          "text": "2. 自定义 UUID（或其他类型）转换器注册方式"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-12-18",
+      "charCount": 4810,
+      "estimatedTokens": 1605,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/core/gdb-result-types",
+      "slug": "/docs/core/gdb-result-types",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "ORM结果处理-结果类型",
+      "description": "全面介绍GoFrame框架ORM结果处理的核心数据类型，涵盖Value、Array(gvar.Vars)、Record、Result、Map、List以及写操作结果SqlResult的定义与常用方法，详细说明Record/Result转Struct与Map切片映射规则、gdb.GetConverter转换器机制及JSON/XML序列化特性。",
+      "url": "https://goframe.org/docs/core/gdb-result-types",
+      "markdownUrl": "https://goframe.org/docs/core/gdb-result-types.md",
+      "section": "核心组件",
+      "categoryPath": [
+        "核心组件",
+        "数据库ORM",
+        "ORM结果处理"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-result.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "ORM",
+        "gdb",
+        "结果类型",
+        "数据结构",
+        "Value",
+        "Array",
+        "gvar.Vars",
+        "Record",
+        "Result",
+        "Map",
+        "List",
+        "SqlResult",
+        "Structs",
+        "GetConverter",
+        "JSON序列化",
+        "数据库查询"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "一数据结构",
+          "text": "一、数据结构"
+        },
+        {
+          "level": 2,
+          "id": "二record-数据记录",
+          "text": "二、Record 数据记录"
+        },
+        {
+          "level": 3,
+          "id": "常用方法概览",
+          "text": "常用方法概览"
+        },
+        {
+          "level": 3,
+          "id": "转换为-struct-示例",
+          "text": "转换为 Struct 示例"
+        },
+        {
+          "level": 2,
+          "id": "三result-数据集合",
+          "text": "三、Result 数据集合"
+        },
+        {
+          "level": 3,
+          "id": "常用方法概览-1",
+          "text": "常用方法概览"
+        },
+        {
+          "level": 3,
+          "id": "原生类型与-json--xml-序列化说明",
+          "text": "原生类型与 JSON / XML 序列化说明"
+        },
+        {
+          "level": 3,
+          "id": "转换为-struct-切片示例",
+          "text": "转换为 Struct 切片示例"
+        },
+        {
+          "level": 3,
+          "id": "扫描到-map-切片map--map",
+          "text": "扫描到 Map 切片（*[]map / *[]*map）"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-12-18",
+      "charCount": 8389,
+      "estimatedTokens": 2647,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/core/gdb-chaining-query-scan",
+      "slug": "/docs/core/gdb-chaining-query-scan",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "ORM查询-Scan",
+      "description": "在GoFrame框架中使用Scan方法进行ORM查询的技巧，主要包括如何将查询结果转换为struct对象和struct数组。通过示例代码说明了Scan方法的用法，如单条记录转换为struct对象、多条记录转换为struct数组等，帮助用户有效地处理数据库查询结果。",
+      "url": "https://goframe.org/docs/core/gdb-chaining-query-scan",
+      "markdownUrl": "https://goframe.org/docs/core/gdb-chaining-query-scan.md",
+      "section": "核心组件",
+      "categoryPath": [
+        "核心组件",
+        "数据库ORM",
+        "ORM链式操作",
+        "ORM链式操作-数据查询"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "ORM查询",
+        "Scan方法",
+        "结构体转换",
+        "struct数组",
+        "gdb",
+        "查询结果",
+        "结构体对象",
+        "Go框架"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "struct-对象",
+          "text": "struct 对象"
+        },
+        {
+          "level": 2,
+          "id": "struct-数组",
+          "text": "struct 数组"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2024-11-11",
+      "charCount": 906,
+      "estimatedTokens": 320,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/core/gdb-chaining-query-union",
+      "slug": "/docs/core/gdb-chaining-query-union",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "ORM查询-Union/UnionAll",
+      "description": "详细介绍GoFrame框架ORM组件中Union和UnionAll组合查询的用法，涵盖Core.Union/UnionAll与Model.Union/UnionAll的方法签名、去重与不去重行为差异、结合dao的v2标准链式写法、子查询与外层排序分页示例以及使用注意事项。",
+      "url": "https://goframe.org/docs/core/gdb-chaining-query-union",
+      "markdownUrl": "https://goframe.org/docs/core/gdb-chaining-query-union.md",
+      "section": "核心组件",
+      "categoryPath": [
+        "核心组件",
+        "数据库ORM",
+        "ORM链式操作",
+        "ORM链式操作-数据查询"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining-query.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "ORM",
+        "gdb",
+        "Union",
+        "UnionAll",
+        "Core.Union",
+        "Core.UnionAll",
+        "Model.Union",
+        "Model.UnionAll",
+        "组合查询",
+        "链式操作",
+        "DAO查询",
+        "去重查询",
+        "MySQL",
+        "SQL"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "基本介绍",
+          "text": "基本介绍"
+        },
+        {
+          "level": 2,
+          "id": "方法定义",
+          "text": "方法定义"
+        },
+        {
+          "level": 3,
+          "id": "db--core-方法",
+          "text": "DB / Core 方法"
+        },
+        {
+          "level": 3,
+          "id": "model-链式方法",
+          "text": "Model 链式方法"
+        },
+        {
+          "level": 2,
+          "id": "union",
+          "text": "Union"
+        },
+        {
+          "level": 3,
+          "id": "使用-db-对象",
+          "text": "使用 DB 对象"
+        },
+        {
+          "level": 3,
+          "id": "结合-dao-链式操作",
+          "text": "结合 dao 链式操作"
+        },
+        {
+          "level": 2,
+          "id": "unionall",
+          "text": "UnionAll"
+        },
+        {
+          "level": 3,
+          "id": "使用-db-对象-1",
+          "text": "使用 DB 对象"
+        },
+        {
+          "level": 3,
+          "id": "结合-dao-链式操作-1",
+          "text": "结合 dao 链式操作"
+        },
+        {
+          "level": 2,
+          "id": "子查询分支排序与分页",
+          "text": "子查询分支排序与分页"
+        },
+        {
+          "level": 2,
+          "id": "相关阅读",
+          "text": "相关阅读"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-12-18",
+      "charCount": 4151,
+      "estimatedTokens": 1166,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
       "id": "docs/core/gdb-chaining",
       "slug": "/docs/core/gdb-chaining",
       "type": "doc",
@@ -19930,61 +20323,6 @@
       "updatedAt": "2026-12-18",
       "charCount": 5928,
       "estimatedTokens": 2183,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/core/gdb-chaining-object-parameter",
-      "slug": "/docs/core/gdb-chaining-object-parameter",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "ORM链式操作-对象输入",
-      "description": "详细介绍在 GoFrame 框架中使用 ORM 链式操作的对象输入能力，说明 Data、Where、WherePri、WhereOr 等方法对 string/map/slice/struct 及有序容器的支持规则，解析 struct 字段的 orm/gconv/param/c/p/json 标签优先级以及通过 gmap.ListMap/TreeMap 保持 WHERE 条件字段顺序以命中复合索引的技巧。",
-      "url": "https://goframe.org/docs/core/gdb-chaining-object-parameter",
-      "markdownUrl": "https://goframe.org/docs/core/gdb-chaining-object-parameter.md",
-      "section": "核心组件",
-      "categoryPath": [
-        "核心组件",
-        "数据库ORM",
-        "ORM链式操作"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "ORM",
-        "ORM链式操作",
-        "对象输入",
-        "struct映射",
-        "orm标签",
-        "gconv标签",
-        "json标签",
-        "Data",
-        "Where",
-        "WherePri",
-        "WhereOr",
-        "有序容器",
-        "ListMap",
-        "TreeMap",
-        "复合索引"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "struct-对象映射与标签优先级",
-          "text": "struct 对象映射与标签优先级"
-        },
-        {
-          "level": 2,
-          "id": "有序容器输入与复合索引匹配",
-          "text": "有序容器输入与复合索引匹配"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 1869,
-      "estimatedTokens": 588,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -20165,69 +20503,6 @@
       "updatedAt": "2026-12-18",
       "charCount": 4692,
       "estimatedTokens": 1417,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/core/gdb-chaining-transaction",
-      "slug": "/docs/core/gdb-chaining-transaction",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "ORM链式操作-事务处理",
-      "description": "详细介绍在 GoFrame 框架 ORM 链式操作中进行事务处理的方法，包括 Model.Transaction 与 Model.TransactionWithOptions 方法签名及行为、通过 tx.Model 与 Model.TX 绑定事务对象、通过 tx.GetCtx() 传播事务上下文，以及事务作用域内自动禁用查询缓存的机制说明。",
-      "url": "https://goframe.org/docs/core/gdb-chaining-transaction",
-      "markdownUrl": "https://goframe.org/docs/core/gdb-chaining-transaction.md",
-      "section": "核心组件",
-      "categoryPath": [
-        "核心组件",
-        "数据库ORM",
-        "ORM链式操作"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/core/gdb-chaining.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "ORM链式操作",
-        "事务处理",
-        "Transaction",
-        "TransactionWithOptions",
-        "TxOptions",
-        "Model.TX",
-        "gdb.TX",
-        "Begin",
-        "Commit",
-        "Rollback",
-        "GetCtx",
-        "查询缓存",
-        "TXFromCtx"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "一相关方法签名",
-          "text": "一、相关方法签名"
-        },
-        {
-          "level": 2,
-          "id": "二示例-1通过-transaction-闭包操作推荐",
-          "text": "二、示例 1：通过 Transaction 闭包操作（推荐）"
-        },
-        {
-          "level": 2,
-          "id": "三示例-2通过-tx-链式操作",
-          "text": "三、示例 2：通过 TX 链式操作"
-        },
-        {
-          "level": 2,
-          "id": "四事务中的查询缓存自动禁用",
-          "text": "四、事务中的查询缓存自动禁用"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 5239,
-      "estimatedTokens": 1648,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -20598,141 +20873,6 @@
       "updatedAt": "2026-12-18",
       "charCount": 7351,
       "estimatedTokens": 2328,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/core/gdb-model-generating",
-      "slug": "/docs/core/gdb-model-generating",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "ORM模型生成",
-      "description": "介绍GoFrame框架基于gf gen dao工具链命令的ORM数据表模型自动生成能力，涵盖自动生成的dao数据访问对象、do数据转化模型、entity数据实体以及通过-genTable选项生成的表字段元数据定义，并关联详细CLI工具文档与表字段元数据手动注册指南。",
-      "url": "https://goframe.org/docs/core/gdb-model-generating",
-      "markdownUrl": "https://goframe.org/docs/core/gdb-model-generating.md",
-      "section": "核心组件",
-      "categoryPath": [
-        "核心组件",
-        "数据库ORM"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/core/gdb.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "ORM",
-        "模型生成",
-        "数据表",
-        "gf工具链",
-        "gf gen dao",
-        "gen dao",
-        "DAO",
-        "DO",
-        "Entity",
-        "genTable",
-        "表字段元数据",
-        "代码生成",
-        "数据库"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "模型自动生成",
-          "text": "模型自动生成"
-        },
-        {
-          "level": 3,
-          "id": "快速使用",
-          "text": "快速使用"
-        },
-        {
-          "level": 3,
-          "id": "相关文档",
-          "text": "相关文档"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 1009,
-      "estimatedTokens": 391,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/core/gdb-context",
-      "slug": "/docs/core/gdb-context",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "ORM上下文变量",
-      "description": "详细介绍GoFrame框架ORM组件中context上下文变量的使用方式，包括DB.Ctx与Model.Ctx链式上下文绑定、原生DB.Query请求超时控制、链路跟踪信息透传、标准SQL调试日志输出格式，以及gdb.WithDB、DBFromCtx、WithTX、WithoutTX与TXFromCtx等上下文辅助函数的完整用法。",
-      "url": "https://goframe.org/docs/core/gdb-context",
-      "markdownUrl": "https://goframe.org/docs/core/gdb-context.md",
-      "section": "核心组件",
-      "categoryPath": [
-        "核心组件",
-        "数据库ORM"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/core/gdb.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "ORM上下文变量",
-        "gdb",
-        "context",
-        "DB.Ctx",
-        "Model.Ctx",
-        "WithDB",
-        "DBFromCtx",
-        "WithTX",
-        "WithoutTX",
-        "TXFromCtx",
-        "请求超时",
-        "链路跟踪",
-        "嵌套事务",
-        "SQL日志"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "上下文绑定方法",
-          "text": "上下文绑定方法"
-        },
-        {
-          "level": 2,
-          "id": "请求超时控制",
-          "text": "请求超时控制"
-        },
-        {
-          "level": 2,
-          "id": "链路跟踪信息",
-          "text": "链路跟踪信息"
-        },
-        {
-          "level": 2,
-          "id": "模型上下文操作",
-          "text": "模型上下文操作"
-        },
-        {
-          "level": 2,
-          "id": "上下文辅助函数",
-          "text": "上下文辅助函数"
-        },
-        {
-          "level": 3,
-          "id": "使用示例",
-          "text": "使用示例"
-        },
-        {
-          "level": 2,
-          "id": "嵌套事务支持",
-          "text": "嵌套事务支持"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 4291,
-      "estimatedTokens": 1315,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -23156,6 +23296,103 @@
       "isCategoryIndex": false
     },
     {
+      "id": "docs/core/gvalid-custom-rules-handle-input-parameters",
+      "slug": "/docs/core/gvalid-custom-rules-handle-input-parameters",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "自定义规则-完整数据校验",
+      "description": "详细讲解 `GoFrame` 框架 `gvalid` 组件如何使用自定义规则对结构体进行完整数据校验。通过在结构体中嵌入 `g.Meta` 元数据并绑定自定义校验规则名称，调用 `g.Validator().RuleFunc(...).Data(user).Run(ctx)` 即可实现对整个结构体对象的自定义校验。以 `UserCreateReq` 为例，演示如何编写自定义规则函数并结合数据库查询校验用户名唯一性。",
+      "url": "https://goframe.org/docs/core/gvalid-custom-rules-handle-input-parameters",
+      "markdownUrl": "https://goframe.org/docs/core/gvalid-custom-rules-handle-input-parameters.md",
+      "section": "核心组件",
+      "categoryPath": [
+        "核心组件",
+        "数据校验",
+        "数据校验-自定义规则"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid-custom-rules.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "数据校验",
+        "gvalid",
+        "自定义规则",
+        "完整数据校验",
+        "g.Meta",
+        "元数据",
+        "RuleFunc",
+        "RuleFuncInput",
+        "结构体校验",
+        "UserCreateReq",
+        "唯一性校验",
+        "数据库校验",
+        "Validator",
+        "Run"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "基本介绍",
+          "text": "基本介绍"
+        },
+        {
+          "level": 2,
+          "id": "使用示例",
+          "text": "使用示例"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-12-18",
+      "charCount": 1696,
+      "estimatedTokens": 465,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/core/gvalid-custom-rules",
+      "slug": "/docs/core/gvalid-custom-rules",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "数据校验-自定义规则",
+      "description": "介绍`GoFrame`框架`gvalid`组件的自定义校验规则功能，虽然`gvalid`已内置几十种常用校验规则，但在特殊业务场景下开发者可以自定义可重复使用的校验规则。本章节作为自定义规则的导航页面，引导开发者掌握高灵活性、高复用性的校验特性，满足复杂的业务数据校验需求。",
+      "url": "https://goframe.org/docs/core/gvalid-custom-rules",
+      "markdownUrl": "https://goframe.org/docs/core/gvalid-custom-rules.md",
+      "section": "核心组件",
+      "categoryPath": [
+        "核心组件",
+        "数据校验",
+        "数据校验-自定义规则"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid-custom-rules.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "gvalid",
+        "自定义校验",
+        "数据校验",
+        "业务场景",
+        "校验规则",
+        "灵活性",
+        "可复用性",
+        "校验特性"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "目录导航",
+          "text": "目录导航"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-02-11",
+      "charCount": 559,
+      "estimatedTokens": 241,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
       "id": "docs/core/gvalid",
       "slug": "/docs/core/gvalid",
       "type": "doc",
@@ -23528,103 +23765,6 @@
       "updatedAt": "2026-12-18",
       "charCount": 7833,
       "estimatedTokens": 2293,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/core/gvalid-custom-rules-handle-input-parameters",
-      "slug": "/docs/core/gvalid-custom-rules-handle-input-parameters",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "自定义规则-完整数据校验",
-      "description": "详细讲解 `GoFrame` 框架 `gvalid` 组件如何使用自定义规则对结构体进行完整数据校验。通过在结构体中嵌入 `g.Meta` 元数据并绑定自定义校验规则名称，调用 `g.Validator().RuleFunc(...).Data(user).Run(ctx)` 即可实现对整个结构体对象的自定义校验。以 `UserCreateReq` 为例，演示如何编写自定义规则函数并结合数据库查询校验用户名唯一性。",
-      "url": "https://goframe.org/docs/core/gvalid-custom-rules-handle-input-parameters",
-      "markdownUrl": "https://goframe.org/docs/core/gvalid-custom-rules-handle-input-parameters.md",
-      "section": "核心组件",
-      "categoryPath": [
-        "核心组件",
-        "数据校验",
-        "数据校验-自定义规则"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid-custom-rules.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "数据校验",
-        "gvalid",
-        "自定义规则",
-        "完整数据校验",
-        "g.Meta",
-        "元数据",
-        "RuleFunc",
-        "RuleFuncInput",
-        "结构体校验",
-        "UserCreateReq",
-        "唯一性校验",
-        "数据库校验",
-        "Validator",
-        "Run"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "基本介绍",
-          "text": "基本介绍"
-        },
-        {
-          "level": 2,
-          "id": "使用示例",
-          "text": "使用示例"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 1696,
-      "estimatedTokens": 465,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/core/gvalid-custom-rules",
-      "slug": "/docs/core/gvalid-custom-rules",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "数据校验-自定义规则",
-      "description": "介绍`GoFrame`框架`gvalid`组件的自定义校验规则功能，虽然`gvalid`已内置几十种常用校验规则，但在特殊业务场景下开发者可以自定义可重复使用的校验规则。本章节作为自定义规则的导航页面，引导开发者掌握高灵活性、高复用性的校验特性，满足复杂的业务数据校验需求。",
-      "url": "https://goframe.org/docs/core/gvalid-custom-rules",
-      "markdownUrl": "https://goframe.org/docs/core/gvalid-custom-rules.md",
-      "section": "核心组件",
-      "categoryPath": [
-        "核心组件",
-        "数据校验",
-        "数据校验-自定义规则"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/core/gvalid-custom-rules.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "gvalid",
-        "自定义校验",
-        "数据校验",
-        "业务场景",
-        "校验规则",
-        "灵活性",
-        "可复用性",
-        "校验特性"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "目录导航",
-          "text": "目录导航"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-02-11",
-      "charCount": 559,
-      "estimatedTokens": 241,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -24356,78 +24496,6 @@
       "updatedAt": "2026-12-18",
       "charCount": 2038,
       "estimatedTokens": 854,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/cli/install",
-      "slug": "/docs/cli/install",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "工具安装-install",
-      "description": "GoFrame 框架命令行工具 gf 的安装指南，介绍预编译二进制文件下载安装与通过 go install 从源码编译安装两种方式，涵盖 macOS、Linux 与 Windows 平台。详细说明 install 命令将二进制安装到系统环境变量路径的用法、当前 v2.10.6 版本使用 go install 所需的 Go 1.26+ 环境要求、启用达梦数据库（dm）gen dao 支持的 -tags dm 编译选项，以及 zsh 环境下自动追加 ~/.zshrc 别名配置的冲突解决方案。",
-      "url": "https://goframe.org/docs/cli/install",
-      "markdownUrl": "https://goframe.org/docs/cli/install.md",
-      "section": "开发工具",
-      "categoryPath": [
-        "开发工具"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/cli.llms.txt",
-      "keywords": [
-        "工具安装",
-        "GoFrame",
-        "GoFrame框架",
-        "gf工具",
-        "命令行工具",
-        "预编译二进制",
-        "系统环境变量",
-        "macOS",
-        "Linux",
-        "Windows安装",
-        "go install",
-        "Go 1.26",
-        "zshrc",
-        "alias",
-        "达梦数据库",
-        "dm"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "下载安装",
-          "text": "下载安装"
-        },
-        {
-          "level": 3,
-          "id": "最新版下载",
-          "text": "最新版下载"
-        },
-        {
-          "level": 3,
-          "id": "通过-go-install-安装",
-          "text": "通过 go install 安装"
-        },
-        {
-          "level": 3,
-          "id": "其它版本下载",
-          "text": "其它版本下载"
-        },
-        {
-          "level": 2,
-          "id": "使用方式",
-          "text": "使用方式"
-        },
-        {
-          "level": 2,
-          "id": "使用示例",
-          "text": "使用示例"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 2561,
-      "estimatedTokens": 831,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -25200,6 +25268,78 @@
       "updatedAt": "2026-12-18",
       "charCount": 9717,
       "estimatedTokens": 2658,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/cli/install",
+      "slug": "/docs/cli/install",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "工具安装-install",
+      "description": "GoFrame 框架命令行工具 gf 的安装指南，介绍预编译二进制文件下载安装与通过 go install 从源码编译安装两种方式，涵盖 macOS、Linux 与 Windows 平台。详细说明 install 命令将二进制安装到系统环境变量路径的用法、当前 v2.10.6 版本使用 go install 所需的 Go 1.26+ 环境要求、启用达梦数据库（dm）gen dao 支持的 -tags dm 编译选项，以及 zsh 环境下自动追加 ~/.zshrc 别名配置的冲突解决方案。",
+      "url": "https://goframe.org/docs/cli/install",
+      "markdownUrl": "https://goframe.org/docs/cli/install.md",
+      "section": "开发工具",
+      "categoryPath": [
+        "开发工具"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/cli.llms.txt",
+      "keywords": [
+        "工具安装",
+        "GoFrame",
+        "GoFrame框架",
+        "gf工具",
+        "命令行工具",
+        "预编译二进制",
+        "系统环境变量",
+        "macOS",
+        "Linux",
+        "Windows安装",
+        "go install",
+        "Go 1.26",
+        "zshrc",
+        "alias",
+        "达梦数据库",
+        "dm"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "下载安装",
+          "text": "下载安装"
+        },
+        {
+          "level": 3,
+          "id": "最新版下载",
+          "text": "最新版下载"
+        },
+        {
+          "level": 3,
+          "id": "通过-go-install-安装",
+          "text": "通过 go install 安装"
+        },
+        {
+          "level": 3,
+          "id": "其它版本下载",
+          "text": "其它版本下载"
+        },
+        {
+          "level": 2,
+          "id": "使用方式",
+          "text": "使用方式"
+        },
+        {
+          "level": 2,
+          "id": "使用示例",
+          "text": "使用示例"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-12-18",
+      "charCount": 2561,
+      "estimatedTokens": 831,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -39338,162 +39478,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "docs/components/network-gtcp-conn-package",
-      "slug": "/docs/components/network-gtcp-conn-package",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "连接对象-消息包处理",
-      "description": "详细介绍 GoFrame 框架中 gtcp 模块用于解决网络字节流粘包与拆包问题的简单消息包协议与封包解包操作方法。本文完整说明了大端字节序长度头协议结构、PkgOption 头部长度与最大包体大小自动推导规则，并通过基础收发与自定义结构体上报示例演示 SendPkg、RecvPkg 及 SendRecvPkg 的实战应用。",
-      "url": "https://goframe.org/docs/components/network-gtcp-conn-package",
-      "markdownUrl": "https://goframe.org/docs/components/network-gtcp-conn-package.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "网络组件",
-        "TCP组件",
-        "TCP组件-连接对象"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/components/network-gtcp-conn.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "TCP",
-        "粘包",
-        "拆包",
-        "gtcp",
-        "数据协议",
-        "封包解包",
-        "消息包",
-        "SendPkg",
-        "RecvPkg",
-        "SendRecvPkg",
-        "PkgOption",
-        "HeaderSize",
-        "MaxDataSize",
-        "BigEndian"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "简单协议",
-          "text": "简单协议"
-        },
-        {
-          "level": 2,
-          "id": "操作方法",
-          "text": "操作方法"
-        },
-        {
-          "level": 2,
-          "id": "使用示例",
-          "text": "使用示例"
-        },
-        {
-          "level": 3,
-          "id": "示例-1基本使用",
-          "text": "示例 1：基本使用"
-        },
-        {
-          "level": 3,
-          "id": "示例-2自定义数据结构",
-          "text": "示例 2：自定义数据结构"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 6168,
-      "estimatedTokens": 1843,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/components/network-gtcp-conn",
-      "slug": "/docs/components/network-gtcp-conn",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "TCP组件-连接对象",
-      "description": "详细介绍 GoFrame 框架中 gtcp 模块提供的核心连接对象 Conn 的接口定义与使用方法，全面覆盖连接创建、数据写入与错误重试、按长度及按行或指定分隔符读取、读写超时与缓冲区等待时间控制等能力，并通过简单收发、回显服务与原始 HTTP 客户端三个示例展示实战用法。",
-      "url": "https://goframe.org/docs/components/network-gtcp-conn",
-      "markdownUrl": "https://goframe.org/docs/components/network-gtcp-conn.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "网络组件",
-        "TCP组件",
-        "TCP组件-连接对象"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/components/network-gtcp-conn.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "gtcp",
-        "TCP连接对象",
-        "gtcp.Conn",
-        "NewConn",
-        "NewConnTLS",
-        "NewConnKeyCrt",
-        "Recv",
-        "RecvLine",
-        "RecvTill",
-        "Send",
-        "SendRecv",
-        "SetDeadlineRecv",
-        "SetDeadlineSend",
-        "SetBufferWaitRecv",
-        "网络编程"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "基本介绍",
-          "text": "基本介绍"
-        },
-        {
-          "level": 2,
-          "id": "写入操作",
-          "text": "写入操作"
-        },
-        {
-          "level": 2,
-          "id": "读取操作",
-          "text": "读取操作"
-        },
-        {
-          "level": 2,
-          "id": "超时处理",
-          "text": "超时处理"
-        },
-        {
-          "level": 2,
-          "id": "使用示例",
-          "text": "使用示例"
-        },
-        {
-          "level": 3,
-          "id": "示例-1简单使用",
-          "text": "示例 1：简单使用"
-        },
-        {
-          "level": 3,
-          "id": "示例-2回显服务",
-          "text": "示例 2：回显服务"
-        },
-        {
-          "level": 3,
-          "id": "示例-3http-客户端",
-          "text": "示例 3：HTTP 客户端"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-12-18",
-      "charCount": 6840,
-      "estimatedTokens": 2014,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "docs/components/network-gtcp",
       "slug": "/docs/components/network-gtcp",
       "type": "doc",
@@ -39671,6 +39655,162 @@
       "updatedAt": "2026-12-18",
       "charCount": 5118,
       "estimatedTokens": 1474,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/network-gtcp-conn-package",
+      "slug": "/docs/components/network-gtcp-conn-package",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "连接对象-消息包处理",
+      "description": "详细介绍 GoFrame 框架中 gtcp 模块用于解决网络字节流粘包与拆包问题的简单消息包协议与封包解包操作方法。本文完整说明了大端字节序长度头协议结构、PkgOption 头部长度与最大包体大小自动推导规则，并通过基础收发与自定义结构体上报示例演示 SendPkg、RecvPkg 及 SendRecvPkg 的实战应用。",
+      "url": "https://goframe.org/docs/components/network-gtcp-conn-package",
+      "markdownUrl": "https://goframe.org/docs/components/network-gtcp-conn-package.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "网络组件",
+        "TCP组件",
+        "TCP组件-连接对象"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/components/network-gtcp-conn.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "TCP",
+        "粘包",
+        "拆包",
+        "gtcp",
+        "数据协议",
+        "封包解包",
+        "消息包",
+        "SendPkg",
+        "RecvPkg",
+        "SendRecvPkg",
+        "PkgOption",
+        "HeaderSize",
+        "MaxDataSize",
+        "BigEndian"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "简单协议",
+          "text": "简单协议"
+        },
+        {
+          "level": 2,
+          "id": "操作方法",
+          "text": "操作方法"
+        },
+        {
+          "level": 2,
+          "id": "使用示例",
+          "text": "使用示例"
+        },
+        {
+          "level": 3,
+          "id": "示例-1基本使用",
+          "text": "示例 1：基本使用"
+        },
+        {
+          "level": 3,
+          "id": "示例-2自定义数据结构",
+          "text": "示例 2：自定义数据结构"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-12-18",
+      "charCount": 6168,
+      "estimatedTokens": 1843,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/network-gtcp-conn",
+      "slug": "/docs/components/network-gtcp-conn",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "TCP组件-连接对象",
+      "description": "详细介绍 GoFrame 框架中 gtcp 模块提供的核心连接对象 Conn 的接口定义与使用方法，全面覆盖连接创建、数据写入与错误重试、按长度及按行或指定分隔符读取、读写超时与缓冲区等待时间控制等能力，并通过简单收发、回显服务与原始 HTTP 客户端三个示例展示实战用法。",
+      "url": "https://goframe.org/docs/components/network-gtcp-conn",
+      "markdownUrl": "https://goframe.org/docs/components/network-gtcp-conn.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "网络组件",
+        "TCP组件",
+        "TCP组件-连接对象"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/components/network-gtcp-conn.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "gtcp",
+        "TCP连接对象",
+        "gtcp.Conn",
+        "NewConn",
+        "NewConnTLS",
+        "NewConnKeyCrt",
+        "Recv",
+        "RecvLine",
+        "RecvTill",
+        "Send",
+        "SendRecv",
+        "SetDeadlineRecv",
+        "SetDeadlineSend",
+        "SetBufferWaitRecv",
+        "网络编程"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "基本介绍",
+          "text": "基本介绍"
+        },
+        {
+          "level": 2,
+          "id": "写入操作",
+          "text": "写入操作"
+        },
+        {
+          "level": 2,
+          "id": "读取操作",
+          "text": "读取操作"
+        },
+        {
+          "level": 2,
+          "id": "超时处理",
+          "text": "超时处理"
+        },
+        {
+          "level": 2,
+          "id": "使用示例",
+          "text": "使用示例"
+        },
+        {
+          "level": 3,
+          "id": "示例-1简单使用",
+          "text": "示例 1：简单使用"
+        },
+        {
+          "level": 3,
+          "id": "示例-2回显服务",
+          "text": "示例 2：回显服务"
+        },
+        {
+          "level": 3,
+          "id": "示例-3http-客户端",
+          "text": "示例 3：HTTP 客户端"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-12-18",
+      "charCount": 6840,
+      "estimatedTokens": 2014,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -40154,54 +40294,6 @@
       "updatedAt": "2026-12-21",
       "charCount": 7588,
       "estimatedTokens": 1863,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/components/text-gregex",
-      "slug": "/docs/components/text-gregex",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "正则表达式-gregex",
-      "description": "GoFrame框架中gregex库的基本功能和用法。gregex是对标准库regexp的封装，提供了简化的正则表达式使用方式，并通过解析缓存设计优化了执行效率，使得正则操作更加高效便捷。",
-      "url": "https://goframe.org/docs/components/text-gregex",
-      "markdownUrl": "https://goframe.org/docs/components/text-gregex.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "文本处理",
-        "正则表达式-gregex"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/components/text-gregex.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "gregex",
-        "正则表达式",
-        "正则库",
-        "正则解析",
-        "解析缓存",
-        "执行效率",
-        "项目文档",
-        "golang"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "基本介绍",
-          "text": "基本介绍"
-        },
-        {
-          "level": 2,
-          "id": "相关文档",
-          "text": "相关文档"
-        }
-      ],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2024-11-11",
-      "charCount": 641,
-      "estimatedTokens": 251,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -40917,6 +41009,54 @@
       "isCategoryIndex": true
     },
     {
+      "id": "docs/components/text-gregex",
+      "slug": "/docs/components/text-gregex",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "正则表达式-gregex",
+      "description": "GoFrame框架中gregex库的基本功能和用法。gregex是对标准库regexp的封装，提供了简化的正则表达式使用方式，并通过解析缓存设计优化了执行效率，使得正则操作更加高效便捷。",
+      "url": "https://goframe.org/docs/components/text-gregex",
+      "markdownUrl": "https://goframe.org/docs/components/text-gregex.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "文本处理",
+        "正则表达式-gregex"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/components/text-gregex.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "gregex",
+        "正则表达式",
+        "正则库",
+        "正则解析",
+        "解析缓存",
+        "执行效率",
+        "项目文档",
+        "golang"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "基本介绍",
+          "text": "基本介绍"
+        },
+        {
+          "level": 2,
+          "id": "相关文档",
+          "text": "相关文档"
+        }
+      ],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2024-11-11",
+      "charCount": 641,
+      "estimatedTokens": 251,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
       "id": "docs/components/os-gtimer-example",
       "slug": "/docs/components/os-gtimer-example",
       "type": "doc",
@@ -41615,6 +41755,42 @@
       "updatedAt": "2026-02-11",
       "charCount": 72,
       "estimatedTokens": 28,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/os-gcfg",
+      "slug": "/docs/components/os-gcfg",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "配置管理-gcfg",
+      "description": "`GoFrame`框架中`gcfg`模块实现的配置管理功能。`gcfg`支持多格式配置文件（TOML/YAML/JSON/XML/INI）、自动热更新、分层配置、环境变量覆盖等特性，帮助开发者灵活管理和组织应用配置文件。确保应用程序的稳定性与灵活性，支持接口化设计以及自定义配置适配器。详细内容请参考配置管理章节。",
+      "url": "https://goframe.org/docs/components/os-gcfg",
+      "markdownUrl": "https://goframe.org/docs/components/os-gcfg.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "系统相关"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/components/os.llms.txt",
+      "keywords": [
+        "配置管理",
+        "GoFrame",
+        "gcfg模块",
+        "核心组件",
+        "应用配置",
+        "GoFrame框架",
+        "灵活配置",
+        "开发框架",
+        "系统配置",
+        "配置文件"
+      ],
+      "headings": [],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2026-02-11",
+      "charCount": 68,
+      "estimatedTokens": 27,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -43641,78 +43817,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "docs/components/os-gres",
-      "slug": "/docs/components/os-gres",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "资源管理-gres",
-      "description": "GoFrame框架中的资源管理技巧，详细讨论了gres模块的使用。通过参考相关核心组件文档，用户可以优化站点资源管理，提高网站整体性能和表现。",
-      "url": "https://goframe.org/docs/components/os-gres",
-      "markdownUrl": "https://goframe.org/docs/components/os-gres.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "系统相关"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/components/os.llms.txt",
-      "keywords": [
-        "资源管理",
-        "GoFrame",
-        "gres模块",
-        "组件文档",
-        "网站表现",
-        "站点资源",
-        "核心组件",
-        "模块实现",
-        "框架技术",
-        "性能优化"
-      ],
-      "headings": [],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2024-11-11",
-      "charCount": 70,
-      "estimatedTokens": 27,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "docs/components/os-gcfg",
-      "slug": "/docs/components/os-gcfg",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "配置管理-gcfg",
-      "description": "`GoFrame`框架中`gcfg`模块实现的配置管理功能。`gcfg`支持多格式配置文件（TOML/YAML/JSON/XML/INI）、自动热更新、分层配置、环境变量覆盖等特性，帮助开发者灵活管理和组织应用配置文件。确保应用程序的稳定性与灵活性，支持接口化设计以及自定义配置适配器。详细内容请参考配置管理章节。",
-      "url": "https://goframe.org/docs/components/os-gcfg",
-      "markdownUrl": "https://goframe.org/docs/components/os-gcfg.md",
-      "section": "组件列表",
-      "categoryPath": [
-        "组件列表",
-        "系统相关"
-      ],
-      "columnLlmsUrl": "https://goframe.org/docs/components/os.llms.txt",
-      "keywords": [
-        "配置管理",
-        "GoFrame",
-        "gcfg模块",
-        "核心组件",
-        "应用配置",
-        "GoFrame框架",
-        "灵活配置",
-        "开发框架",
-        "系统配置",
-        "配置文件"
-      ],
-      "headings": [],
-      "publishedAt": "2024-10-21",
-      "updatedAt": "2026-02-11",
-      "charCount": 68,
-      "estimatedTokens": 27,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "docs/components/os-grpool",
       "slug": "/docs/components/os-grpool",
       "type": "doc",
@@ -44372,6 +44476,42 @@
       "updatedAt": "2024-11-13",
       "charCount": 1019,
       "estimatedTokens": 426,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "docs/components/os-gres",
+      "slug": "/docs/components/os-gres",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "资源管理-gres",
+      "description": "GoFrame框架中的资源管理技巧，详细讨论了gres模块的使用。通过参考相关核心组件文档，用户可以优化站点资源管理，提高网站整体性能和表现。",
+      "url": "https://goframe.org/docs/components/os-gres",
+      "markdownUrl": "https://goframe.org/docs/components/os-gres.md",
+      "section": "组件列表",
+      "categoryPath": [
+        "组件列表",
+        "系统相关"
+      ],
+      "columnLlmsUrl": "https://goframe.org/docs/components/os.llms.txt",
+      "keywords": [
+        "资源管理",
+        "GoFrame",
+        "gres模块",
+        "组件文档",
+        "网站表现",
+        "站点资源",
+        "核心组件",
+        "模块实现",
+        "框架技术",
+        "性能优化"
+      ],
+      "headings": [],
+      "publishedAt": "2024-10-21",
+      "updatedAt": "2024-11-11",
+      "charCount": 70,
+      "estimatedTokens": 27,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -45295,7 +45435,7 @@
       "locale": "zh-Hans",
       "version": "2.10.x(Latest)",
       "title": "文档更新记录",
-      "description": "- 12-22 17:01 - [John] - up",
+      "description": "- 12-30 20:55 - [John] - up",
       "url": "https://goframe.org/docs/changelog",
       "markdownUrl": "https://goframe.org/docs/changelog.md",
       "section": "文档",
@@ -45307,8 +45447,8 @@
       "headings": [],
       "publishedAt": null,
       "updatedAt": null,
-      "charCount": 49933,
-      "estimatedTokens": 14231,
+      "charCount": 40283,
+      "estimatedTokens": 11415,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -62187,609 +62327,6 @@
       "isCategoryIndex": false
     },
     {
-      "id": "release/v2.9.0",
-      "slug": "/release/v2.9.0",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "v2.9 2025-03-18",
-      "description": "GoFrame v2.9版本发布说明，包含多项重要特性和改进，如ORM分库分表、事务传播、OpenAPIv3.1支持、gzip中间件、Converter类型转换等功能增强，以及多项问题修复和命令行工具改进。",
-      "url": "https://goframe.org/release/v2.9.0",
-      "markdownUrl": "https://goframe.org/release/v2.9.0.md",
-      "section": "版本发布记录",
-      "categoryPath": [
-        "版本发布记录"
-      ],
-      "columnLlmsUrl": "https://goframe.org/release.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "v2.9",
-        "版本发布",
-        "分库分表",
-        "事务传播",
-        "OpenAPIv3.1",
-        "中间件",
-        "gzip",
-        "类型转换",
-        "Converter"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "主要内容",
-          "text": "主要内容"
-        },
-        {
-          "level": 2,
-          "id": "特别致谢",
-          "text": "特别致谢"
-        },
-        {
-          "level": 2,
-          "id": "兼容提示",
-          "text": "兼容提示"
-        },
-        {
-          "level": 2,
-          "id": "组件改进",
-          "text": "组件改进"
-        },
-        {
-          "level": 2,
-          "id": "社区组件",
-          "text": "社区组件"
-        },
-        {
-          "level": 2,
-          "id": "开发工具",
-          "text": "开发工具"
-        }
-      ],
-      "publishedAt": "2025-03-17",
-      "updatedAt": "2025-12-09",
-      "charCount": 5518,
-      "estimatedTokens": 2132,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.8.0",
-      "slug": "/release/v2.8.0",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "v2.8 2024-11-18",
-      "description": "此版本更新包含多个重要改进，包括最低Golang版本要求从1.18调整为1.20，废弃gring组件，删除jaeger组件，改进gjson参数形式，以及提高ghttp和gudp的灵活性。新特性包括数据库连接支持unix socket，支持time字段类型，gdb增加Exist方法，提升gconv转换性能，改进gvalid校验规则与gtest断言方法，增强gcron定时任务管理，并显著提升GoFrame开发工具的功能和扩展性。",
-      "url": "https://goframe.org/release/v2.8.0",
-      "markdownUrl": "https://goframe.org/release/v2.8.0.md",
-      "section": "版本发布记录",
-      "categoryPath": [
-        "版本发布记录"
-      ],
-      "columnLlmsUrl": "https://goframe.org/release.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "Golang",
-        "v2.8",
-        "组件改进",
-        "兼容提示",
-        "数据库",
-        "网络服务",
-        "文件监听",
-        "数据校验",
-        "开发工具"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "版本亮点",
-          "text": "版本亮点"
-        },
-        {
-          "level": 2,
-          "id": "未来展望",
-          "text": "未来展望"
-        },
-        {
-          "level": 2,
-          "id": "特别致谢",
-          "text": "特别致谢"
-        },
-        {
-          "level": 2,
-          "id": "兼容提示",
-          "text": "兼容提示"
-        },
-        {
-          "level": 2,
-          "id": "组件改进",
-          "text": "组件改进"
-        },
-        {
-          "level": 2,
-          "id": "社区组件",
-          "text": "社区组件"
-        },
-        {
-          "level": 2,
-          "id": "开发工具",
-          "text": "开发工具"
-        }
-      ],
-      "publishedAt": "2024-11-12",
-      "updatedAt": "2025-03-17",
-      "charCount": 4711,
-      "estimatedTokens": 1816,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.7.0",
-      "slug": "/release/v2.7.0",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "v2.7 2024-04-09",
-      "description": "GoFrame框架发布v2.7.0版本，新增metric监控组件并提供HTTP Client和Server的监控指标实现，支持多个数据库的Save操作，改进gcron定时任务组件，增强gdb数据库组件功能。同时，修复若干系统问题，提升框架性能和稳定性。",
-      "url": "https://goframe.org/release/v2.7.0",
-      "markdownUrl": "https://goframe.org/release/v2.7.0.md",
-      "section": "版本发布记录",
-      "categoryPath": [
-        "版本发布记录"
-      ],
-      "columnLlmsUrl": "https://goframe.org/release.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "metric监控",
-        "OpenTelemetry",
-        "数据库支持",
-        "定时任务",
-        "gcron",
-        "HTTP监控",
-        "中间件",
-        "代码生成",
-        "gmetric组件"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "组件改进",
-          "text": "组件改进"
-        },
-        {
-          "level": 2,
-          "id": "社区组件",
-          "text": "社区组件"
-        },
-        {
-          "level": 2,
-          "id": "开发工具",
-          "text": "开发工具"
-        }
-      ],
-      "publishedAt": "2024-11-04",
-      "updatedAt": "2024-11-18",
-      "charCount": 5234,
-      "estimatedTokens": 1941,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.6.0",
-      "slug": "/release/v2.6.0",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "v2.6 2023-12-19",
-      "description": "GoFrame框架发布v2.6.0版本，升级Golang版本，改善异步goroutine、新增日志打印结构化功能，扩展数据库实现和服务注册组件，优化开发工具及错误处理模块。此外，改进gmutex互斥操作和gcfg配置管理，提升框架的稳定性和功能丰富性。",
-      "url": "https://goframe.org/release/v2.6.0",
-      "markdownUrl": "https://goframe.org/release/v2.6.0.md",
-      "section": "版本发布记录",
-      "categoryPath": [
-        "版本发布记录"
-      ],
-      "columnLlmsUrl": "https://goframe.org/release.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "v2.6.0",
-        "代码改进",
-        "Bug修复",
-        "数据库实现",
-        "服务注册发现",
-        "微服务组件",
-        "开发工具",
-        "异步goroutine",
-        "日志打印"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "功能改进",
-          "text": "功能改进"
-        },
-        {
-          "level": 2,
-          "id": "社区组件",
-          "text": "社区组件"
-        },
-        {
-          "level": 3,
-          "id": "配置管理",
-          "text": "配置管理"
-        },
-        {
-          "level": 3,
-          "id": "数据库实现",
-          "text": "数据库实现"
-        },
-        {
-          "level": 3,
-          "id": "服务注册发现",
-          "text": "服务注册发现"
-        },
-        {
-          "level": 3,
-          "id": "微服务组件",
-          "text": "微服务组件"
-        },
-        {
-          "level": 2,
-          "id": "开发工具",
-          "text": "开发工具"
-        }
-      ],
-      "publishedAt": "2024-11-04",
-      "updatedAt": "2024-11-18",
-      "charCount": 5133,
-      "estimatedTokens": 1823,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.5.0",
-      "slug": "/release/v2.5.0",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "v2.5 2023-07-17",
-      "description": "GoFrame框架发布了v2.5.0版本，提升开发工具和功能组件，新增gf gen ctrl命令以规范化API接口开发和代码生成，支持Golang工程界面规范化，并改进日志、数据库等核心模块。社区组件亦有多项优化。",
-      "url": "https://goframe.org/release/v2.5.0",
-      "markdownUrl": "https://goframe.org/release/v2.5.0.md",
-      "section": "版本发布记录",
-      "categoryPath": [
-        "版本发布记录"
-      ],
-      "columnLlmsUrl": "https://goframe.org/release.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "v2.5",
-        "Golang",
-        "gf gen ctrl",
-        "API接口",
-        "代码生成",
-        "数据库",
-        "日志组件",
-        "OpenTelemetry"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "功能改进",
-          "text": "功能改进"
-        },
-        {
-          "level": 2,
-          "id": "社区组件",
-          "text": "社区组件"
-        },
-        {
-          "level": 2,
-          "id": "开发工具",
-          "text": "开发工具"
-        },
-        {
-          "level": 2,
-          "id": "兼容提示",
-          "text": "兼容提示"
-        }
-      ],
-      "publishedAt": "2024-11-04",
-      "updatedAt": "2025-12-09",
-      "charCount": 3937,
-      "estimatedTokens": 1515,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.4.0",
-      "slug": "/release/v2.4.0",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "v2.4 2023-04-24",
-      "description": "GoFrame框架发布v2.4.0版本，重点推出微服务开发功能特性及工具，丰富的开发文档强调框架的灵活性与扩展性。该版本修复多项功能改进，对数据库、网络和系统组件进行优化。新增命令帮助开发者更高效地构建微服务应用。",
-      "url": "https://goframe.org/release/v2.4.0",
-      "markdownUrl": "https://goframe.org/release/v2.4.0.md",
-      "section": "版本发布记录",
-      "categoryPath": [
-        "版本发布记录"
-      ],
-      "columnLlmsUrl": "https://goframe.org/release.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "微服务",
-        "开发工具",
-        "工程脚手架",
-        "数据库组件",
-        "网络组件",
-        "系统组件",
-        "社区组件",
-        "服务注册发现",
-        "框架更新"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "新特性",
-          "text": "新特性"
-        },
-        {
-          "level": 2,
-          "id": "功能改进",
-          "text": "功能改进"
-        },
-        {
-          "level": 3,
-          "id": "数据库组件",
-          "text": "数据库组件"
-        },
-        {
-          "level": 3,
-          "id": "容器组件",
-          "text": "容器组件"
-        },
-        {
-          "level": 3,
-          "id": "网络组件",
-          "text": "网络组件"
-        },
-        {
-          "level": 3,
-          "id": "系统组件",
-          "text": "系统组件"
-        },
-        {
-          "level": 3,
-          "id": "工具组件",
-          "text": "工具组件"
-        },
-        {
-          "level": 3,
-          "id": "社区组件",
-          "text": "社区组件"
-        },
-        {
-          "level": 2,
-          "id": "开发工具",
-          "text": "开发工具"
-        }
-      ],
-      "publishedAt": "2024-11-04",
-      "updatedAt": "2024-11-18",
-      "charCount": 5010,
-      "estimatedTokens": 1938,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.3.0",
-      "slug": "/release/v2.3.0",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "v2.3 2023-01-18",
-      "description": "此次的GoFrame框架更新包括接口化设计以减少对第三方组件耦合，提升系统灵活性。同时引入如redis的社区组件，增强易用性和性能。新增nacos和zookeeper组件接口实现以支持常用服务，升级工具提升框架使用体验。这些更新为未来微服务组件的拓展铺平了道路。",
-      "url": "https://goframe.org/release/v2.3.0",
-      "markdownUrl": "https://goframe.org/release/v2.3.0.md",
-      "section": "版本发布记录",
-      "categoryPath": [
-        "版本发布记录"
-      ],
-      "columnLlmsUrl": "https://goframe.org/release.llms.txt",
-      "keywords": [
-        "GoFrame框架",
-        "接口化设计",
-        "微服务开发",
-        "redis组件",
-        "数据库ORM",
-        "配置管理",
-        "注册发现",
-        "nacos",
-        "zookeeper",
-        "ghttp"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "新特性",
-          "text": "新特性"
-        },
-        {
-          "level": 2,
-          "id": "功能改进",
-          "text": "功能改进"
-        },
-        {
-          "level": 3,
-          "id": "社区组件",
-          "text": "社区组件"
-        },
-        {
-          "level": 3,
-          "id": "数据库组件",
-          "text": "数据库组件"
-        },
-        {
-          "level": 3,
-          "id": "容器组件",
-          "text": "容器组件"
-        },
-        {
-          "level": 3,
-          "id": "错误处理",
-          "text": "错误处理"
-        },
-        {
-          "level": 3,
-          "id": "对象管理",
-          "text": "对象管理"
-        },
-        {
-          "level": 3,
-          "id": "网络组件",
-          "text": "网络组件"
-        },
-        {
-          "level": 3,
-          "id": "系统组件",
-          "text": "系统组件"
-        },
-        {
-          "level": 3,
-          "id": "文本处理",
-          "text": "文本处理"
-        },
-        {
-          "level": 3,
-          "id": "工具组件",
-          "text": "工具组件"
-        },
-        {
-          "level": 2,
-          "id": "功能修复",
-          "text": "功能修复"
-        },
-        {
-          "level": 2,
-          "id": "开发工具",
-          "text": "开发工具"
-        },
-        {
-          "level": 2,
-          "id": "兼容提示",
-          "text": "兼容提示"
-        },
-        {
-          "level": 2,
-          "id": "下一版本目标",
-          "text": "下一版本目标"
-        }
-      ],
-      "publishedAt": "2024-11-04",
-      "updatedAt": "2024-11-18",
-      "charCount": 6443,
-      "estimatedTokens": 2585,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
-      "id": "release/v2.2.0",
-      "slug": "/release/v2.2.0",
-      "type": "doc",
-      "locale": "zh-Hans",
-      "version": "2.10.x(Latest)",
-      "title": "v2.2 2022-10-11",
-      "description": "GoFrame框架v2.2.0版本发布，重构校验组件和改进数据库组件接口设计，支持达梦数据库，并新增多种配置中心实现。感谢超过44位代码贡献者的支持，使得GoFrame框架更加强大与灵活。",
-      "url": "https://goframe.org/release/v2.2.0",
-      "markdownUrl": "https://goframe.org/release/v2.2.0.md",
-      "section": "版本发布记录",
-      "categoryPath": [
-        "版本发布记录"
-      ],
-      "columnLlmsUrl": "https://goframe.org/release.llms.txt",
-      "keywords": [
-        "GoFrame",
-        "GoFrame框架",
-        "v2.2.0",
-        "校验组件",
-        "数据库组件",
-        "达梦数据库",
-        "Apollo",
-        "Polaris",
-        "Kubernetes ConfigMap",
-        "open source"
-      ],
-      "headings": [
-        {
-          "level": 2,
-          "id": "新特性",
-          "text": "新特性"
-        },
-        {
-          "level": 2,
-          "id": "主要改进",
-          "text": "主要改进"
-        },
-        {
-          "level": 3,
-          "id": "社区组件",
-          "text": "社区组件"
-        },
-        {
-          "level": 3,
-          "id": "数据库orm",
-          "text": "数据库ORM"
-        },
-        {
-          "level": 3,
-          "id": "编解码组件",
-          "text": "编解码组件"
-        },
-        {
-          "level": 3,
-          "id": "错误处理",
-          "text": "错误处理"
-        },
-        {
-          "level": 3,
-          "id": "网络组件",
-          "text": "网络组件"
-        },
-        {
-          "level": 3,
-          "id": "系统组件",
-          "text": "系统组件"
-        },
-        {
-          "level": 3,
-          "id": "文本处理",
-          "text": "文本处理"
-        },
-        {
-          "level": 3,
-          "id": "工具方法",
-          "text": "工具方法"
-        },
-        {
-          "level": 2,
-          "id": "功能修复",
-          "text": "功能修复"
-        },
-        {
-          "level": 2,
-          "id": "开发工具",
-          "text": "开发工具"
-        }
-      ],
-      "publishedAt": "2024-11-04",
-      "updatedAt": "2024-11-18",
-      "charCount": 6048,
-      "estimatedTokens": 2308,
-      "hasMermaid": false,
-      "isCategoryIndex": false
-    },
-    {
       "id": "release/v2.1.0",
       "slug": "/release/v2.1.0",
       "type": "doc",
@@ -64003,6 +63540,609 @@
       "updatedAt": "2026-12-07",
       "charCount": 17628,
       "estimatedTokens": 5676,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.9.0",
+      "slug": "/release/v2.9.0",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "v2.9 2025-03-18",
+      "description": "GoFrame v2.9版本发布说明，包含多项重要特性和改进，如ORM分库分表、事务传播、OpenAPIv3.1支持、gzip中间件、Converter类型转换等功能增强，以及多项问题修复和命令行工具改进。",
+      "url": "https://goframe.org/release/v2.9.0",
+      "markdownUrl": "https://goframe.org/release/v2.9.0.md",
+      "section": "版本发布记录",
+      "categoryPath": [
+        "版本发布记录"
+      ],
+      "columnLlmsUrl": "https://goframe.org/release.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "v2.9",
+        "版本发布",
+        "分库分表",
+        "事务传播",
+        "OpenAPIv3.1",
+        "中间件",
+        "gzip",
+        "类型转换",
+        "Converter"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "主要内容",
+          "text": "主要内容"
+        },
+        {
+          "level": 2,
+          "id": "特别致谢",
+          "text": "特别致谢"
+        },
+        {
+          "level": 2,
+          "id": "兼容提示",
+          "text": "兼容提示"
+        },
+        {
+          "level": 2,
+          "id": "组件改进",
+          "text": "组件改进"
+        },
+        {
+          "level": 2,
+          "id": "社区组件",
+          "text": "社区组件"
+        },
+        {
+          "level": 2,
+          "id": "开发工具",
+          "text": "开发工具"
+        }
+      ],
+      "publishedAt": "2025-03-17",
+      "updatedAt": "2025-12-09",
+      "charCount": 5518,
+      "estimatedTokens": 2132,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.8.0",
+      "slug": "/release/v2.8.0",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "v2.8 2024-11-18",
+      "description": "此版本更新包含多个重要改进，包括最低Golang版本要求从1.18调整为1.20，废弃gring组件，删除jaeger组件，改进gjson参数形式，以及提高ghttp和gudp的灵活性。新特性包括数据库连接支持unix socket，支持time字段类型，gdb增加Exist方法，提升gconv转换性能，改进gvalid校验规则与gtest断言方法，增强gcron定时任务管理，并显著提升GoFrame开发工具的功能和扩展性。",
+      "url": "https://goframe.org/release/v2.8.0",
+      "markdownUrl": "https://goframe.org/release/v2.8.0.md",
+      "section": "版本发布记录",
+      "categoryPath": [
+        "版本发布记录"
+      ],
+      "columnLlmsUrl": "https://goframe.org/release.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "Golang",
+        "v2.8",
+        "组件改进",
+        "兼容提示",
+        "数据库",
+        "网络服务",
+        "文件监听",
+        "数据校验",
+        "开发工具"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "版本亮点",
+          "text": "版本亮点"
+        },
+        {
+          "level": 2,
+          "id": "未来展望",
+          "text": "未来展望"
+        },
+        {
+          "level": 2,
+          "id": "特别致谢",
+          "text": "特别致谢"
+        },
+        {
+          "level": 2,
+          "id": "兼容提示",
+          "text": "兼容提示"
+        },
+        {
+          "level": 2,
+          "id": "组件改进",
+          "text": "组件改进"
+        },
+        {
+          "level": 2,
+          "id": "社区组件",
+          "text": "社区组件"
+        },
+        {
+          "level": 2,
+          "id": "开发工具",
+          "text": "开发工具"
+        }
+      ],
+      "publishedAt": "2024-11-12",
+      "updatedAt": "2025-03-17",
+      "charCount": 4711,
+      "estimatedTokens": 1816,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.7.0",
+      "slug": "/release/v2.7.0",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "v2.7 2024-04-09",
+      "description": "GoFrame框架发布v2.7.0版本，新增metric监控组件并提供HTTP Client和Server的监控指标实现，支持多个数据库的Save操作，改进gcron定时任务组件，增强gdb数据库组件功能。同时，修复若干系统问题，提升框架性能和稳定性。",
+      "url": "https://goframe.org/release/v2.7.0",
+      "markdownUrl": "https://goframe.org/release/v2.7.0.md",
+      "section": "版本发布记录",
+      "categoryPath": [
+        "版本发布记录"
+      ],
+      "columnLlmsUrl": "https://goframe.org/release.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "metric监控",
+        "OpenTelemetry",
+        "数据库支持",
+        "定时任务",
+        "gcron",
+        "HTTP监控",
+        "中间件",
+        "代码生成",
+        "gmetric组件"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "组件改进",
+          "text": "组件改进"
+        },
+        {
+          "level": 2,
+          "id": "社区组件",
+          "text": "社区组件"
+        },
+        {
+          "level": 2,
+          "id": "开发工具",
+          "text": "开发工具"
+        }
+      ],
+      "publishedAt": "2024-11-04",
+      "updatedAt": "2024-11-18",
+      "charCount": 5234,
+      "estimatedTokens": 1941,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.6.0",
+      "slug": "/release/v2.6.0",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "v2.6 2023-12-19",
+      "description": "GoFrame框架发布v2.6.0版本，升级Golang版本，改善异步goroutine、新增日志打印结构化功能，扩展数据库实现和服务注册组件，优化开发工具及错误处理模块。此外，改进gmutex互斥操作和gcfg配置管理，提升框架的稳定性和功能丰富性。",
+      "url": "https://goframe.org/release/v2.6.0",
+      "markdownUrl": "https://goframe.org/release/v2.6.0.md",
+      "section": "版本发布记录",
+      "categoryPath": [
+        "版本发布记录"
+      ],
+      "columnLlmsUrl": "https://goframe.org/release.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "v2.6.0",
+        "代码改进",
+        "Bug修复",
+        "数据库实现",
+        "服务注册发现",
+        "微服务组件",
+        "开发工具",
+        "异步goroutine",
+        "日志打印"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "功能改进",
+          "text": "功能改进"
+        },
+        {
+          "level": 2,
+          "id": "社区组件",
+          "text": "社区组件"
+        },
+        {
+          "level": 3,
+          "id": "配置管理",
+          "text": "配置管理"
+        },
+        {
+          "level": 3,
+          "id": "数据库实现",
+          "text": "数据库实现"
+        },
+        {
+          "level": 3,
+          "id": "服务注册发现",
+          "text": "服务注册发现"
+        },
+        {
+          "level": 3,
+          "id": "微服务组件",
+          "text": "微服务组件"
+        },
+        {
+          "level": 2,
+          "id": "开发工具",
+          "text": "开发工具"
+        }
+      ],
+      "publishedAt": "2024-11-04",
+      "updatedAt": "2024-11-18",
+      "charCount": 5133,
+      "estimatedTokens": 1823,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.5.0",
+      "slug": "/release/v2.5.0",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "v2.5 2023-07-17",
+      "description": "GoFrame框架发布了v2.5.0版本，提升开发工具和功能组件，新增gf gen ctrl命令以规范化API接口开发和代码生成，支持Golang工程界面规范化，并改进日志、数据库等核心模块。社区组件亦有多项优化。",
+      "url": "https://goframe.org/release/v2.5.0",
+      "markdownUrl": "https://goframe.org/release/v2.5.0.md",
+      "section": "版本发布记录",
+      "categoryPath": [
+        "版本发布记录"
+      ],
+      "columnLlmsUrl": "https://goframe.org/release.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "v2.5",
+        "Golang",
+        "gf gen ctrl",
+        "API接口",
+        "代码生成",
+        "数据库",
+        "日志组件",
+        "OpenTelemetry"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "功能改进",
+          "text": "功能改进"
+        },
+        {
+          "level": 2,
+          "id": "社区组件",
+          "text": "社区组件"
+        },
+        {
+          "level": 2,
+          "id": "开发工具",
+          "text": "开发工具"
+        },
+        {
+          "level": 2,
+          "id": "兼容提示",
+          "text": "兼容提示"
+        }
+      ],
+      "publishedAt": "2024-11-04",
+      "updatedAt": "2025-12-09",
+      "charCount": 3937,
+      "estimatedTokens": 1515,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.4.0",
+      "slug": "/release/v2.4.0",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "v2.4 2023-04-24",
+      "description": "GoFrame框架发布v2.4.0版本，重点推出微服务开发功能特性及工具，丰富的开发文档强调框架的灵活性与扩展性。该版本修复多项功能改进，对数据库、网络和系统组件进行优化。新增命令帮助开发者更高效地构建微服务应用。",
+      "url": "https://goframe.org/release/v2.4.0",
+      "markdownUrl": "https://goframe.org/release/v2.4.0.md",
+      "section": "版本发布记录",
+      "categoryPath": [
+        "版本发布记录"
+      ],
+      "columnLlmsUrl": "https://goframe.org/release.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "微服务",
+        "开发工具",
+        "工程脚手架",
+        "数据库组件",
+        "网络组件",
+        "系统组件",
+        "社区组件",
+        "服务注册发现",
+        "框架更新"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "新特性",
+          "text": "新特性"
+        },
+        {
+          "level": 2,
+          "id": "功能改进",
+          "text": "功能改进"
+        },
+        {
+          "level": 3,
+          "id": "数据库组件",
+          "text": "数据库组件"
+        },
+        {
+          "level": 3,
+          "id": "容器组件",
+          "text": "容器组件"
+        },
+        {
+          "level": 3,
+          "id": "网络组件",
+          "text": "网络组件"
+        },
+        {
+          "level": 3,
+          "id": "系统组件",
+          "text": "系统组件"
+        },
+        {
+          "level": 3,
+          "id": "工具组件",
+          "text": "工具组件"
+        },
+        {
+          "level": 3,
+          "id": "社区组件",
+          "text": "社区组件"
+        },
+        {
+          "level": 2,
+          "id": "开发工具",
+          "text": "开发工具"
+        }
+      ],
+      "publishedAt": "2024-11-04",
+      "updatedAt": "2024-11-18",
+      "charCount": 5010,
+      "estimatedTokens": 1938,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.3.0",
+      "slug": "/release/v2.3.0",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "v2.3 2023-01-18",
+      "description": "此次的GoFrame框架更新包括接口化设计以减少对第三方组件耦合，提升系统灵活性。同时引入如redis的社区组件，增强易用性和性能。新增nacos和zookeeper组件接口实现以支持常用服务，升级工具提升框架使用体验。这些更新为未来微服务组件的拓展铺平了道路。",
+      "url": "https://goframe.org/release/v2.3.0",
+      "markdownUrl": "https://goframe.org/release/v2.3.0.md",
+      "section": "版本发布记录",
+      "categoryPath": [
+        "版本发布记录"
+      ],
+      "columnLlmsUrl": "https://goframe.org/release.llms.txt",
+      "keywords": [
+        "GoFrame框架",
+        "接口化设计",
+        "微服务开发",
+        "redis组件",
+        "数据库ORM",
+        "配置管理",
+        "注册发现",
+        "nacos",
+        "zookeeper",
+        "ghttp"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "新特性",
+          "text": "新特性"
+        },
+        {
+          "level": 2,
+          "id": "功能改进",
+          "text": "功能改进"
+        },
+        {
+          "level": 3,
+          "id": "社区组件",
+          "text": "社区组件"
+        },
+        {
+          "level": 3,
+          "id": "数据库组件",
+          "text": "数据库组件"
+        },
+        {
+          "level": 3,
+          "id": "容器组件",
+          "text": "容器组件"
+        },
+        {
+          "level": 3,
+          "id": "错误处理",
+          "text": "错误处理"
+        },
+        {
+          "level": 3,
+          "id": "对象管理",
+          "text": "对象管理"
+        },
+        {
+          "level": 3,
+          "id": "网络组件",
+          "text": "网络组件"
+        },
+        {
+          "level": 3,
+          "id": "系统组件",
+          "text": "系统组件"
+        },
+        {
+          "level": 3,
+          "id": "文本处理",
+          "text": "文本处理"
+        },
+        {
+          "level": 3,
+          "id": "工具组件",
+          "text": "工具组件"
+        },
+        {
+          "level": 2,
+          "id": "功能修复",
+          "text": "功能修复"
+        },
+        {
+          "level": 2,
+          "id": "开发工具",
+          "text": "开发工具"
+        },
+        {
+          "level": 2,
+          "id": "兼容提示",
+          "text": "兼容提示"
+        },
+        {
+          "level": 2,
+          "id": "下一版本目标",
+          "text": "下一版本目标"
+        }
+      ],
+      "publishedAt": "2024-11-04",
+      "updatedAt": "2024-11-18",
+      "charCount": 6443,
+      "estimatedTokens": 2585,
+      "hasMermaid": false,
+      "isCategoryIndex": false
+    },
+    {
+      "id": "release/v2.2.0",
+      "slug": "/release/v2.2.0",
+      "type": "doc",
+      "locale": "zh-Hans",
+      "version": "2.10.x(Latest)",
+      "title": "v2.2 2022-10-11",
+      "description": "GoFrame框架v2.2.0版本发布，重构校验组件和改进数据库组件接口设计，支持达梦数据库，并新增多种配置中心实现。感谢超过44位代码贡献者的支持，使得GoFrame框架更加强大与灵活。",
+      "url": "https://goframe.org/release/v2.2.0",
+      "markdownUrl": "https://goframe.org/release/v2.2.0.md",
+      "section": "版本发布记录",
+      "categoryPath": [
+        "版本发布记录"
+      ],
+      "columnLlmsUrl": "https://goframe.org/release.llms.txt",
+      "keywords": [
+        "GoFrame",
+        "GoFrame框架",
+        "v2.2.0",
+        "校验组件",
+        "数据库组件",
+        "达梦数据库",
+        "Apollo",
+        "Polaris",
+        "Kubernetes ConfigMap",
+        "open source"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "新特性",
+          "text": "新特性"
+        },
+        {
+          "level": 2,
+          "id": "主要改进",
+          "text": "主要改进"
+        },
+        {
+          "level": 3,
+          "id": "社区组件",
+          "text": "社区组件"
+        },
+        {
+          "level": 3,
+          "id": "数据库orm",
+          "text": "数据库ORM"
+        },
+        {
+          "level": 3,
+          "id": "编解码组件",
+          "text": "编解码组件"
+        },
+        {
+          "level": 3,
+          "id": "错误处理",
+          "text": "错误处理"
+        },
+        {
+          "level": 3,
+          "id": "网络组件",
+          "text": "网络组件"
+        },
+        {
+          "level": 3,
+          "id": "系统组件",
+          "text": "系统组件"
+        },
+        {
+          "level": 3,
+          "id": "文本处理",
+          "text": "文本处理"
+        },
+        {
+          "level": 3,
+          "id": "工具方法",
+          "text": "工具方法"
+        },
+        {
+          "level": 2,
+          "id": "功能修复",
+          "text": "功能修复"
+        },
+        {
+          "level": 2,
+          "id": "开发工具",
+          "text": "开发工具"
+        }
+      ],
+      "publishedAt": "2024-11-04",
+      "updatedAt": "2024-11-18",
+      "charCount": 6048,
+      "estimatedTokens": 2308,
       "hasMermaid": false,
       "isCategoryIndex": false
     }
