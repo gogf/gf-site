@@ -29,13 +29,6 @@
   - Summary: A complete guide to template tags and syntax in GoFrame gview, including customizing delimiters via View.SetDelimiters, accessing local and root contexts, pipelines, if...else…
   - Sections: if … else … end | range … end | with … end | define | template | block ...
   - Keywords: GoFrame, GoFrame Framework, Template Engine, gview, Template Tags, SetDelimiters, pipeline, if...else
-- [Template Engine - XSS](https://goframe.org/en/docs/core/gview-xss.md) (updated: 2024-11-24, ~258 tokens)
-  - Summary: XSS handling when using the GoFrame framework's template engine. By default, output variables are not HTML encoded, which may lead to XSS vulnerabilities. However, the GoFrame…
-  - Keywords: GoFrame, GoFrame Framework, Template Engine, XSS Handling, HTML Encoding, AutoEncode, SetAutoEncode, Variable Output
-- [Template Engine - Others](https://goframe.org/en/docs/core/gview-more.md) (updated: 2026-12-18, ~1,663 tokens)
-  - Summary: Advanced usage of the GoFrame gview template engine for internationalization and WebServer integration. Covers I18N multi-language rendering, binding custom gi18n.Manager…
-  - Sections: I18N Support | HTTP Object View | Request-Scoped View Variables and Route Rendering
-  - Keywords: GoFrame, GoFrame Framework, Template Engine, gview, I18N Support, SetI18n, I18nLanguage, HTTP Object View
 - [Template Engine - Variables](https://goframe.org/en/docs/core/gview-variable.md) (updated: 2026-12-18, ~715 tokens)
   - Summary: Detailed guide on built-in template variables and custom struct variable objects in the GoFrame gview template engine. Covers the engine's built-in {{.version}} and {{.I18nLanguag…
   - Sections: Built-in Variables | Variable Objects
@@ -44,6 +37,13 @@
   - Summary: A comprehensive introduction to the two layout approaches in the GoFrame framework's gview template engine. The first combines define and template tags—defining template content…
   - Sections: define + template | include Template Embedding
   - Keywords: GoFrame, GoFrame Framework, gview, Template Engine, layout, define, template, include
+- [Template Engine - XSS](https://goframe.org/en/docs/core/gview-xss.md) (updated: 2024-11-24, ~258 tokens)
+  - Summary: XSS handling when using the GoFrame framework's template engine. By default, output variables are not HTML encoded, which may lead to XSS vulnerabilities. However, the GoFrame…
+  - Keywords: GoFrame, GoFrame Framework, Template Engine, XSS Handling, HTML Encoding, AutoEncode, SetAutoEncode, Variable Output
+- [Template Engine - Others](https://goframe.org/en/docs/core/gview-more.md) (updated: 2026-12-18, ~1,663 tokens)
+  - Summary: Advanced usage of the GoFrame gview template engine for internationalization and WebServer integration. Covers I18N multi-language rendering, binding custom gi18n.Manager…
+  - Sections: I18N Support | HTTP Object View | Request-Scoped View Variables and Route Rendering
+  - Keywords: GoFrame, GoFrame Framework, Template Engine, gview, I18N Support, SetI18n, I18nLanguage, HTTP Object View
 
 ### Template Engine - Funcs
 

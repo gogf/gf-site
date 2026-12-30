@@ -1,1 +1,1 @@
-[["","","Execute the following command to generate the controllers: $ gf gen pb Now, let's implement the logic for the word microservice: app/word/internal/controller/words/words.go"]]
+[["","","For simplicity, we'll focus on the basic Create and Get operations as examples, omitting update and delete operations. app/word/manifest/protobuf/words/v1/words.proto"]]

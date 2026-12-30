@@ -21,14 +21,14 @@
 
 ### 本栏目直属文档
 
-- [工具安装-install](https://goframe.org/docs/cli/install.md)（更新：2026-12-18，约 831 tokens）
-  - 摘要：GoFrame 框架命令行工具 gf 的安装指南，介绍预编译二进制文件下载安装与通过 go install 从源码编译安装两种方式，涵盖 macOS、Linux 与 Windows 平台。详细说明 install 命令将二进制安装到系统环境变量路径的用法、当前 v2.10.6 版本使用 go install 所需的 Go 1.26+ 环境要求、启用达梦数据…
-  - 核心章节：下载安装 | 使用方式 | 使用示例
-  - 关键词：工具安装, GoFrame, GoFrame框架, gf工具, 命令行工具, 预编译二进制, 系统环境变量, macOS
 - [版本查看-version](https://goframe.org/docs/cli/version.md)（更新：2026-12-18，约 605 tokens）
   - 摘要：GoFrame 框架命令行工具的版本信息查看命令使用指南，通过 gf -v 或 gf version 快速查看当前本地运行环境、项目依赖与 gf 二进制工具自身的详细版本信息。输出结果包含环境详情（当前 Go 编译器版本以及自动解析 go.mod 列出的 GoFrame 主框架与全部 contrib 社区组件版本 GF Version(go.mod)）、工…
   - 核心章节：使用方式 | 使用示例 | 注意事项
   - 关键词：GoFrame, GoFrame框架, gf命令行, 版本查看, gf version, gf -v, CLI工具, Env Detail
+- [工具安装-install](https://goframe.org/docs/cli/install.md)（更新：2026-12-18，约 831 tokens）
+  - 摘要：GoFrame 框架命令行工具 gf 的安装指南，介绍预编译二进制文件下载安装与通过 go install 从源码编译安装两种方式，涵盖 macOS、Linux 与 Windows 平台。详细说明 install 命令将二进制安装到系统环境变量路径的用法、当前 v2.10.6 版本使用 go install 所需的 Go 1.26+ 环境要求、启用达梦数据…
+  - 核心章节：下载安装 | 使用方式 | 使用示例
+  - 关键词：工具安装, GoFrame, GoFrame框架, gf工具, 命令行工具, 预编译二进制, 系统环境变量, macOS
 - [框架升级-up](https://goframe.org/docs/cli/up.md)（更新：2026-12-18，约 958 tokens）
   - 摘要：GoFrame CLI 工具提供的 gf up 命令从 v2.3 版本开始支持一键升级当前项目中的 GoFrame 主框架及社区组件依赖至最新版本，并可选同步升级 gf CLI 工具及自动执行代码兼容修复。支持通过 -m/--cli-download-method 在 HTTP 预编译下载（http）与 go install 源码编译安装（install）…
   - 核心章节：使用方式 | 配置文件支持 | 使用示例 | 注意事项

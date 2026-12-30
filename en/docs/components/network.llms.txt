@@ -80,14 +80,14 @@
   - Summary: Detailed guide to the gtcp.Conn TCP connection object in GoFrame, covering connection creation, data writing with retry policies, reading by length/line/delimiter, read/write…
   - Sections: Introduction | Writing Operations | Reading Operations | Timeout Handling | Usage Examples
   - Keywords: GoFrame, GoFrame Framework, gtcp, TCP Connection Object, gtcp.Conn, NewConn, NewConnTLS, NewConnKeyCrt
-- [TCP Object - Senior](https://goframe.org/en/docs/components/network-gtcp-conn-senior.md) (updated: 2026-12-18, ~2,010 tokens)
-  - Summary: Detailed guide on building high-concurrency TCP long-lived connections and asynchronous full-duplex communication using gtcp in GoFrame. Covers read/write separation and…
-  - Sections: Advanced Development | Usage Example
-  - Keywords: GoFrame, GoFrame Framework, gtcp, gtcp.Conn, TCP Long Connection, Asynchronous Communication, Full Duplex Communication, SendPkg
 - [TCP Object - Package](https://goframe.org/en/docs/components/network-gtcp-conn-package.md) (updated: 2026-12-18, ~1,857 tokens)
   - Summary: Detailed guide to solving TCP sticky-packet issues with the simple message package protocol in GoFrame's gtcp module. Explains the big-endian length-prefix protocol format,…
   - Sections: Simple Protocol | Operation Methods | Usage Examples
   - Keywords: GoFrame, GoFrame Framework, TCP, Sticky Packet, Packet Framing, gtcp, Data Protocol, Pack and Unpack
+- [TCP Object - Senior](https://goframe.org/en/docs/components/network-gtcp-conn-senior.md) (updated: 2026-12-18, ~2,010 tokens)
+  - Summary: Detailed guide on building high-concurrency TCP long-lived connections and asynchronous full-duplex communication using gtcp in GoFrame. Covers read/write separation and…
+  - Sections: Advanced Development | Usage Example
+  - Keywords: GoFrame, GoFrame Framework, gtcp, gtcp.Conn, TCP Long Connection, Asynchronous Communication, Full Duplex Communication, SendPkg
 
 ### UDP
 

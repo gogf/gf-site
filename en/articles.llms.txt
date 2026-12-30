@@ -8,7 +8,7 @@
 - Section Page: https://goframe.org/en/articles
 - Section Overview (Markdown): https://goframe.org/en/articles.md
 - Docs Version: 2.10.x(Latest)
-- Documents: 11 docs (~58,896 tokens, last updated: 2026-12-21)
+- Documents: 12 docs (~65,908 tokens, last updated: 2026-12-30)
 - Parent Section Index: [Community](https://goframe.org/en/community.llms.txt)
 - Site Index: https://goframe.org/en/llms.txt
 - Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
@@ -19,6 +19,10 @@
   - Summary: An in-depth comparison of the features, advantages, and practical experience of four major Golang Web frameworks—GoFrame, Beego, Iris, and Gin—analyzed across modular design, ease…
   - Sections: Evaluation Criteria | Horizontal Comparison | Experience Sharing | Initial Pain Points | Further Pain Points | The Final Choice
   - Keywords: GoFrame, Beego, Iris, Gin, Golang Framework Comparison, Web Framework, Framework Selection, Technology Selection
+- [GoFrame 2026 Year-End Summary: Strengthening the Foundation and Embracing the AI Engineering Era](https://goframe.org/en/articles/goframe-2026-annual-summary.md) (updated: 2026-12-30, ~7,012 tokens)
+  - Summary: A look back at GoFrame's steady evolution through 2026: 9 official releases, 356 commits merged into master, nearly 300,000 lines of new unit tests, 5 major milestones built…
+  - Sections: Every Commit Behind the Numbers | Five Milestones Worth Remembering from 2026 | Community Spotlight: Honoring Our 2026 Global Contributors | Looking Ahead to 2027: Solid Foundation, New AI Ecosystem | Closing Words: Grateful to Walk Together Into a New Chapter | References
+  - Keywords: GoFrame, GoFrame Annual Summary, 2026 Year in Review, Golang, Go Framework, Go 1.25, Generic Containers, Database Drivers
 - [GoFrame Official Website Now Supports GEO: Faster, Cleaner, and More Accurate Documentation for AI Agents](https://goframe.org/en/articles/goframe-geo-ai-agent-guide.md) (updated: 2026-12-21, ~2,441 tokens)
   - Summary: Feeding raw web pages to AI tools to look up GoFrame docs often brings noisy HTML, missing diagrams, or outdated APIs. goframe.org now fully supports GEO via llms.txt and clean…
   - Sections: What Is GEO | What GEO Capabilities Does GoFrame's Website Support | What Changes When You Paste a Website URL Directly to an AI Agent | What Do Developers Need to Keep in Mind? Practically Nothing | Conclusion

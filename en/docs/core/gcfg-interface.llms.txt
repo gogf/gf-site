@@ -19,11 +19,11 @@
   - Summary: Comprehensive guide to AdapterFile in the GoFrame gcfg component, the default file-based configuration management implementation. Covers two usage approaches: convenient access…
   - Sections: AdapterFile | Using via the g.Cfg Singleton Object | Using via gcfg.NewWithAdapter
   - Keywords: GoFrame, GoFrame Framework, Configuration Management, AdapterFile, g.Cfg Object, File-Based Configuration, gcfg.NewWithAdapter, Configuration Component
-- [Configuration - Config Center Adapters](https://goframe.org/en/docs/core/gcfg-interface-adapter-contrib.md) (updated: 2026-12-18, ~4,070 tokens)
-  - Summary: A comprehensive reference for all five official community config center adapters in GoFrame contrib/config (apollo, consul, kubecm, nacos, polaris). Covers module installation…
-  - Sections: Overview | Installation and Top-Level boot Initialization Convention | Adapter Configuration Reference | Dynamic Watching, Hot Reload, and AdapterCtx Metadata | Related Documentation
-  - Keywords: GoFrame, GoFrame framework, configuration management, gcfg, config center, Adapter, WatcherAdapter, Apollo
 - [Configuration - AdapterContent](https://goframe.org/en/docs/core/gcfg-interface-adapter-content.md) (updated: 2026-12-18, ~1,044 tokens)
   - Summary: A detailed guide to AdapterContent in GoFrame gcfg, an in-memory configuration adapter supporting YAML, JSON, TOML, XML, INI, and PROPERTIES without external files. Shows how to…
   - Sections: AdapterContent | Basic Usage Example | Dynamic Updates and Watcher Callbacks (SetContent) | Related Documentation
   - Keywords: GoFrame, GoFrame framework, configuration management, gcfg, AdapterContent, NewAdapterContent, SetContent, NewWithAdapter
+- [Configuration - Config Center Adapters](https://goframe.org/en/docs/core/gcfg-interface-adapter-contrib.md) (updated: 2026-12-18, ~4,070 tokens)
+  - Summary: A comprehensive reference for all five official community config center adapters in GoFrame contrib/config (apollo, consul, kubecm, nacos, polaris). Covers module installation…
+  - Sections: Overview | Installation and Top-Level boot Initialization Convention | Adapter Configuration Reference | Dynamic Watching, Hot Reload, and AdapterCtx Metadata | Related Documentation
+  - Keywords: GoFrame, GoFrame framework, configuration management, gcfg, config center, Adapter, WatcherAdapter, Apollo
