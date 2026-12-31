@@ -6,15 +6,15 @@
 
 - Section Path: Community
 - Docs Version: 2.10.x(Latest)
-- Documents: 17 docs (~77,898 tokens, last updated: 2026-12-30)
+- Documents: 17 docs (~78,154 tokens, last updated: 2026-12-31)
 - Site Index: https://goframe.org/en/llms.txt
 - Reading Protocol: This file is a lightweight section index (without full document bodies). AI agents should first pick 1-3 relevant docs using the summaries and heading outlines below, then fetch their `.md` URLs on demand.
 
 ## Sub-Section Indexes
 
 - [Community Exchange](https://goframe.org/en/share.llms.txt) (1 docs, ~153 tokens)
-- [Support Us](https://goframe.org/en/supportus.llms.txt) (3 docs, ~9,801 tokens)
-- [Community Articles](https://goframe.org/en/articles.llms.txt) (12 docs, ~65,908 tokens): Join the GoFrame community article submission program to share your practical GoFrame experience, technical insights, and innovative…
+- [Support Us](https://goframe.org/en/supportus.llms.txt) (3 docs, ~10,053 tokens)
+- [Community Articles](https://goframe.org/en/articles.llms.txt) (12 docs, ~65,912 tokens): Join the GoFrame community article submission program to share your practical GoFrame experience, technical insights, and innovative…
 
 ## Documents
 
@@ -27,7 +27,7 @@
 
 ### Support Us
 
-- [Warm Coffee☕️](https://goframe.org/en/supportus/donate.md) (updated: 2026-12-18, ~7,983 tokens)
+- [Warm Coffee☕️](https://goframe.org/en/supportus/donate.md) (updated: 2026-12-31, ~8,235 tokens)
   - Summary: Support the GoFrame open-source project via WeChat, Alipay, or Gitee. Include your GitHub or Gitee account name in your payment note.
   - Sections: Alipay | WeChat | Donations
   - Keywords: GoFrame, GoFrame framework, donate, sponsorship, WeChat Pay, Alipay, Gitee, open source support
@@ -50,7 +50,7 @@
   - Summary: Join the GoFrame community article submission program to share your practical GoFrame experience, technical insights, and innovative applications. By contributing articles, you…
   - Sections: 1. Why Contribute Community Articles? | 2. What Content Can You Submit? | 3. Submission Requirements and Guidelines | 4. Contributor Benefits | 5. Contact Us | 6. Featured Community Articles
   - Keywords: GoFrame, Community Articles, Tech Sharing, Case Studies, Beginner Tutorials, Development Experience, Source Code Analysis, Open Source Contribution
-- [GoFrame 2026 Year-End Summary: Strengthening the Foundation and Embracing the AI Engineering Era](https://goframe.org/en/articles/goframe-2026-annual-summary.md) (updated: 2026-12-30, ~7,012 tokens)
+- [GoFrame 2026 Year-End Summary: Strengthening the Foundation and Embracing the AI Engineering Era](https://goframe.org/en/articles/goframe-2026-annual-summary.md) (updated: 2026-12-30, ~7,016 tokens)
   - Summary: A look back at GoFrame's steady evolution through 2026: 9 official releases, 356 commits merged into master, nearly 300,000 lines of new unit tests, 5 major milestones built…
   - Sections: Every Commit Behind the Numbers | Five Milestones Worth Remembering from 2026 | Community Spotlight: Honoring Our 2026 Global Contributors | Looking Ahead to 2027: Solid Foundation, New AI Ecosystem | Closing Words: Grateful to Walk Together Into a New Chapter | References
   - Keywords: GoFrame, GoFrame Annual Summary, 2026 Year in Review, Golang, Go Framework, Go 1.25, Generic Containers, Database Drivers

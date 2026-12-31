@@ -3,10 +3,21 @@
   <id>https://goframe.org/</id>
   <title>GoFrame Documentation</title>
   <subtitle>GoFrame 是一款模块化、高性能、企业级的 Go 语言开发框架，提供完整的工程规范、丰富的核心组件（ORM、Web Server、微服务、OpenTelemetry 可观测性、CLI 代码生成）与开箱即用的基础库。</subtitle>
-  <updated>2026-12-30T00:00:00+08:00</updated>
+  <updated>2026-12-31T00:00:00+08:00</updated>
   <link rel="self" type="application/atom+xml" href="https://goframe.org/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://goframe.org/"/>
   <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+  <entry>
+    <id>https://goframe.org/supportus/donate</id>
+    <title>Warm Coffee☕️</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/supportus/donate"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/supportus/donate.md"/>
+    <published>2024-11-04T00:00:00+08:00</published>
+    <updated>2026-12-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">We currently accept donation by Wechat/ Alipay/ Gitee, please note your github/ gitee account in your payment bill.</summary>
+    <category term="社区交流"/>
+  </entry>
   <entry>
     <id>https://goframe.org/articles/goframe-2026-annual-summary</id>
     <title>GoFrame 2026年终总结：筑牢基石，拥抱AI工程新时代</title>
@@ -950,21 +961,5 @@
     <category term="GoFrame框架"/>
     <category term="gring"/>
     <category term="方法介绍"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/docs/components/container-gring-example</id>
-    <title>并发安全环-基本使用</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/docs/components/container-gring-example"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/docs/components/container-gring-example.md"/>
-    <published>2024-10-21T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">提供GoFrame框架container/gring并发安全环的完整可运行示例，涵盖约瑟夫问题、循环缓冲区、滑动窗口统计与并发写入场景，并说明传统Ring/New及整个gring包的Deprecated废弃状态以及未写满环时SliceNext与Move的正确配合方式。</summary>
-    <category term="组件列表"/>
-    <category term="并发安全环"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame框架"/>
-    <category term="gring"/>
-    <category term="TRing"/>
   </entry>
 </feed>

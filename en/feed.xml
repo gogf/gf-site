@@ -3,10 +3,26 @@
   <id>https://goframe.org/en/</id>
   <title>GoFrame Documentation</title>
   <subtitle>GoFrame is a modular, high-performance, enterprise-grade Go application framework offering comprehensive engineering conventions, core components (ORM, Web Server, Microservices, OpenTelemetry Observability, CLI codegen), and standalone utility libraries.</subtitle>
-  <updated>2026-12-30T00:00:00+08:00</updated>
+  <updated>2026-12-31T00:00:00+08:00</updated>
   <link rel="self" type="application/atom+xml" href="https://goframe.org/en/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://goframe.org/en/"/>
   <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+  <entry>
+    <id>https://goframe.org/en/supportus/donate</id>
+    <title>Warm Coffee☕️</title>
+    <link rel="alternate" type="text/html" href="https://goframe.org/en/supportus/donate"/>
+    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/supportus/donate.md"/>
+    <published>2024-11-24T00:00:00+08:00</published>
+    <updated>2026-12-31T00:00:00+08:00</updated>
+    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
+    <summary type="text">Support the GoFrame open-source project via WeChat, Alipay, or Gitee. Include your GitHub or Gitee account name in your payment note.</summary>
+    <category term="Community"/>
+    <category term="GoFrame"/>
+    <category term="GoFrame framework"/>
+    <category term="donate"/>
+    <category term="sponsorship"/>
+    <category term="WeChat Pay"/>
+  </entry>
   <entry>
     <id>https://goframe.org/en/articles/goframe-2026-annual-summary</id>
     <title>GoFrame 2026 Year-End Summary: Strengthening the Foundation and Embracing the AI Engineering Era</title>
@@ -950,21 +966,5 @@
     <category term="GoFrame"/>
     <category term="middleware"/>
     <category term="metadata"/>
-  </entry>
-  <entry>
-    <id>https://goframe.org/en/quick/scaffold-api</id>
-    <title>API Development Tutorial🌟</title>
-    <link rel="alternate" type="text/html" href="https://goframe.org/en/quick/scaffold-api"/>
-    <link rel="alternate" type="text/markdown" href="https://goframe.org/en/quick/scaffold-api.md"/>
-    <published>2024-11-24T00:00:00+08:00</published>
-    <updated>2026-12-18T00:00:00+08:00</updated>
-    <author><name>GoFrame Team</name><uri>https://github.com/gogf/gf</uri></author>
-    <summary type="text">Learn how to build CRUD APIs using the scaffolding tools provided by the GoFrame framework, covering essential steps, practical techniques, and complete example source code to help beginners quickly get started with API development.</summary>
-    <category term="Project Scaffold"/>
-    <category term="API development"/>
-    <category term="Golang"/>
-    <category term="CRUD API"/>
-    <category term="GoFrame"/>
-    <category term="GoFrame framework"/>
   </entry>
 </feed>
