@@ -37,7 +37,7 @@ Throughout this year, [`GoFrame`](https://github.com/gogf/gf) did not chase hype
 
 If 2026 could be captured in a single snapshot, it would be this annual report card co-created by developers around the world.
 
-![GoFrame 2026 Annual Core Data Overview](/markdown/goframe-2026-annual-summary/image.webp)
+![GoFrame 2026 Annual Core Data Overview](/markdown/goframe-2026-annual-summary/image-en.webp)
 
 ## Every Commit Behind the Numbers
 
@@ -96,7 +96,7 @@ Nearly **`300,000` lines of newly written unit tests** account for **`88.9%`** o
 
 Using the repository's `Conventional Commits` standard, breaking down all `356` commits merged into `master` in 2026 makes the community's engineering priorities unmistakable.
 
-![2026 PR Type Distribution and Key Touched Modules](/markdown/goframe-2026-annual-summary/image-1.webp)
+![2026 PR Type Distribution and Key Touched Modules](/markdown/goframe-2026-annual-summary/image-1-en.webp)
 
 | Commit Type | Focus Area | Master Merges | Share | Representative Work |
 | :--- | :--- | :---: | :---: | :--- |
@@ -115,7 +115,7 @@ This distribution captures [`GoFrame`](https://github.com/gogf/gf)'s temperament
 
 Every single fix among the 300+ merged `PR`s matters. To keep this review focused and readable, here are the **five milestones** that best define [`GoFrame`](https://github.com/gogf/gf)'s journey in 2026.
 
-![GoFrame 2026 Five Major Evolution Milestones](/markdown/goframe-2026-annual-summary/image-2.webp)
+![GoFrame 2026 Five Major Evolution Milestones](/markdown/goframe-2026-annual-summary/image-2-en.webp)
 
 ### Full Generic Containers and Go 1.25 Modernization
 
@@ -201,7 +201,7 @@ A Top 12 list can never hold all the warmth of 2026. Our heartfelt thanks also g
 
 Closing a fulfilling 2026 and stepping into 2027, we are clearer than ever on what [`GoFrame`](https://github.com/gogf/gf) must safeguard and where it should boldly go next. In the coming year, the project and community will advance along **three steady, interconnected tracks**.
 
-![GoFrame 2027 Three Core Evolution Directions](/markdown/goframe-2026-annual-summary/image-4.webp)
+![GoFrame 2027 Three Core Evolution Directions](/markdown/goframe-2026-annual-summary/image-4-en.webp)
 
 ### Safeguarding Core Framework Stability
 
