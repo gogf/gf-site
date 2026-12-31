@@ -6,10 +6,13 @@ locale: "zh-Hans"
 version: "2.10.x(Latest)"
 section: "文档"
 category: "文档"
-description: "- 12-30 20:55 - [John] - up"
+description: "- 12-31 10:16 - [John] - up"
 ---
 
 # 文档更新记录
+
+- [12-31 10:16](https://github.com/gogf/gf-site/commit/fed044410ff4dbc0d238c7514e56758785d083d2) - [John] - up
+    - [Warm Coffee☕️](https://goframe.org/supportus/donate)
 
 - [12-30 20:55](https://github.com/gogf/gf-site/commit/5a54a4fed12f4165c0e16af5a5998636a0857796) - [John] - up
 
@@ -585,5 +588,3 @@ description: "- 12-30 20:55 - [John] - up"
     - [Warm Coffee☕️](https://goframe.org/supportus/donate)
 
 - [02-28 19:28](https://github.com/gogf/gf-site/commit/53165cc0c6ba93c88e46458e91fbd3b8b6997b18) - [John] - ai docs update
-
-- [02-28 10:42](https://github.com/gogf/gf-site/commit/4360ff2eac6572dbecd6d26c3310c1f93272329e) - [John] - add ai docs

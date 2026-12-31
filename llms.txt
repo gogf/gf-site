@@ -18,7 +18,7 @@
 - [快速开始与脚手架](https://goframe.org/quick-start.llms.txt)（22 篇，约 26,329 tokens）：涵盖框架简介、安装运行、Hello World 快速体验与官方工程脚手架目录结构规范
   - [快速开始](https://goframe.org/quick.llms.txt)（9 篇，约 7,794 tokens）：通过本快速开始指南，掌握使用GoFrame框架进行Web开发的基本步骤和技巧。本文提供了详细的项目搭建流程和重要的API参考，帮助开发者迅速上手GoFrame框架并提升编程效率。
   - [项目脚手架](https://goframe.org/quick/scaffold.llms.txt)（12 篇，约 17,332 tokens）：利用GoFrame框架搭建项目脚手架，尤其适合希望通过Go语言与GoFrame框架高效结合，实现前端与后端技术的无缝集成的开发者，助力快速启动与灵活高效的项目开发。
-- [开发手册](https://goframe.org/docs.llms.txt)（513 篇，约 935,666 tokens）：GoFrame 核心开发手册，涵盖核心组件、WEB 服务开发、微服务开发、服务可观测性、组件列表、框架设计、CLI 开发工具、项目部署与 FAQ
+- [开发手册](https://goframe.org/docs.llms.txt)（513 篇，约 935,679 tokens）：GoFrame 核心开发手册，涵盖核心组件、WEB 服务开发、微服务开发、服务可观测性、组件列表、框架设计、CLI 开发工具、项目部署与 FAQ
   - [开发工具](https://goframe.org/docs/cli.llms.txt)（21 篇，约 37,735 tokens）：GoFrame 框架提供了功能强大的 gf 命令行开发辅助工具，是框架工程生态的重要组成部分。工具涵盖项目初始化、代码生成、自动编译、交叉编译、资源打包、Docker 镜像构建、模板解析、离线文档服…
   - [核心组件](https://goframe.org/docs/core.llms.txt)（184 篇，约 315,926 tokens）：全面介绍 GoFrame 框架的核心组件模块，涵盖对象管理（frame/g）、调试模式、配置管理（gcfg）、日志组件（glog）、错误处理（gerror/gcode）、命令管理（gcmd）、数据校…
   - [组件列表](https://goframe.org/docs/components.llms.txt)（158 篇，约 284,315 tokens）：全面介绍 GoFrame v2 框架的组件体系与全景索引，涵盖主仓库 github.com/gogf/gf/v2 下的 84 个核心模块（按应用框架、服务治理、工具库分类）以及主仓库 contrib…
@@ -41,7 +41,7 @@
   - [工程实践](https://goframe.org/examples/practices.llms.txt)（5 篇，约 8,291 tokens）
 - [社区教程](https://goframe.org/course.llms.txt)（54 篇，约 31,639 tokens）：整合社区中优质的GoFrame框架学习资源，方便大家学习和使用。感谢社区老师们贡献的学习资料，欢迎为他们的努力续上一杯咖啡。本章节内容将不断更新，欢迎参与贡献。
 - [版本发布记录](https://goframe.org/release.llms.txt)（68 篇，约 99,251 tokens）：涵盖 GoFrame 各主/次版本发布说明、兼容性保证、升级指南与 Go 语言版本记录
-- [社区交流](https://goframe.org/community.llms.txt)（17 篇，约 66,959 tokens）：涵盖 GoFrame 社区交流群、社区实践投稿文章与开源赞助支持方式
+- [社区交流](https://goframe.org/community.llms.txt)（17 篇，约 67,206 tokens）：涵盖 GoFrame 社区交流群、社区实践投稿文章与开源赞助支持方式
 
 ## 从这里开始 (Start Here)
 
@@ -1106,7 +1106,7 @@
 - [v2.3 2023-01-18](https://goframe.org/release/v2.3.0.md)：此次的GoFrame框架更新包括接口化设计以减少对第三方组件耦合，提升系统灵活性。同时引入如redis的社区组件，增强易用性和性能。新增nacos和zookeeper组件接口实现以支持常用服务，升级工具提升框架使用体验…
 - [v2.2 2022-10-11](https://goframe.org/release/v2.2.0.md)：GoFrame框架v2.2.0版本发布，重构校验组件和改进数据库组件接口设计，支持达梦数据库，并新增多种配置中心实现。感谢超过44位代码贡献者的支持，使得GoFrame框架更加强大与灵活。
 
-- [文档更新记录](https://goframe.org/docs/changelog.md)：- 12-30 20:55 - [John] - up
+- [文档更新记录](https://goframe.org/docs/changelog.md)：- 12-31 10:16 - [John] - up
 
 ### 外部资源 (External Resources)
 
