@@ -13,6 +13,25 @@
   ],
   "items": [
     {
+      "id": "https://goframe.org/supportus/donate",
+      "url": "https://goframe.org/supportus/donate",
+      "title": "Warm Coffee☕️",
+      "summary": "We currently accept donation by Wechat/ Alipay/ Gitee, please note your github/ gitee account in your payment bill.",
+      "date_published": "2024-11-04T00:00:00+08:00",
+      "date_modified": "2026-12-31T00:00:00+08:00",
+      "tags": [
+        "社区交流"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/supportus/donate.md",
+      "_goframe_section": "社区交流",
+      "_goframe_category_path": [
+        "社区交流",
+        "支持我们"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 7518
+    },
+    {
       "id": "https://goframe.org/articles/goframe-2026-annual-summary",
       "url": "https://goframe.org/articles/goframe-2026-annual-summary",
       "title": "GoFrame 2026年终总结：筑牢基石，拥抱AI工程新时代",
@@ -17356,25 +17375,6 @@
       "_goframe_estimated_tokens": 537
     },
     {
-      "id": "https://goframe.org/supportus/donate",
-      "url": "https://goframe.org/supportus/donate",
-      "title": "Warm Coffee☕️",
-      "summary": "We currently accept donation by Wechat/ Alipay/ Gitee, please note your github/ gitee account in your payment bill.",
-      "date_published": "2024-11-04T00:00:00+08:00",
-      "date_modified": "2026-07-13T00:00:00+08:00",
-      "tags": [
-        "社区交流"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/supportus/donate.md",
-      "_goframe_section": "社区交流",
-      "_goframe_category_path": [
-        "社区交流",
-        "支持我们"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 7271
-    },
-    {
       "id": "https://goframe.org/docs/core/gerror-code",
       "url": "https://goframe.org/docs/core/gerror-code",
       "title": "错误处理-错误码特性",
@@ -23738,7 +23738,7 @@
       "id": "https://goframe.org/docs/changelog",
       "url": "https://goframe.org/docs/changelog",
       "title": "文档更新记录",
-      "summary": "- 12-30 20:55 - [John] - up",
+      "summary": "- 12-31 10:16 - [John] - up",
       "tags": [
         "文档"
       ],
@@ -23748,7 +23748,7 @@
         "文档"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 11415
+      "_goframe_estimated_tokens": 11428
     }
   ]
 }

@@ -346,7 +346,7 @@
           "/docs/other"
         ],
         "docCount": 513,
-        "estimatedTokens": 935666,
+        "estimatedTokens": 935679,
         "bytes": 362776
       },
       {
@@ -1060,7 +1060,7 @@
           "/supportus"
         ],
         "docCount": 17,
-        "estimatedTokens": 66959,
+        "estimatedTokens": 67206,
         "bytes": 13070
       },
       {
@@ -1705,7 +1705,7 @@
         "parentId": "/community",
         "childIds": [],
         "docCount": 3,
-        "estimatedTokens": 8744,
+        "estimatedTokens": 8991,
         "bytes": 2518
       },
       {
@@ -1869,7 +1869,7 @@
         "bytes": 7178
       }
     ],
-    "generatedAt": "2026-12-30T13:02:33.288Z",
+    "generatedAt": "2026-12-31T02:26:06.514Z",
     "totalDocuments": 785
   },
   "documents": [
@@ -3869,9 +3869,9 @@
         }
       ],
       "publishedAt": "2024-11-04",
-      "updatedAt": "2026-07-13",
-      "charCount": 27116,
-      "estimatedTokens": 7271,
+      "updatedAt": "2026-12-31",
+      "charCount": 28056,
+      "estimatedTokens": 7518,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -45435,7 +45435,7 @@
       "locale": "zh-Hans",
       "version": "2.10.x(Latest)",
       "title": "文档更新记录",
-      "description": "- 12-30 20:55 - [John] - up",
+      "description": "- 12-31 10:16 - [John] - up",
       "url": "https://goframe.org/docs/changelog",
       "markdownUrl": "https://goframe.org/docs/changelog.md",
       "section": "文档",
@@ -45447,8 +45447,8 @@
       "headings": [],
       "publishedAt": null,
       "updatedAt": null,
-      "charCount": 40283,
-      "estimatedTokens": 11415,
+      "charCount": 40334,
+      "estimatedTokens": 11428,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
