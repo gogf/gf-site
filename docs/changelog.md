@@ -6,10 +6,15 @@ locale: "en"
 version: "2.10.x(Latest)"
 section: "Documentation"
 category: "Documentation"
-description: "- 12-30 20:55 - [John] - up"
+description: "- 12-31 10:19 - [John] - up"
 ---
 
 # Docs Changelog
+
+- [12-31 10:19](https://github.com/gogf/gf-site/commit/7c1bb7fc35ee406971d9e60cdc3e9a3ac4acf0cd) - [John] - up
+
+- [12-31 10:16](https://github.com/gogf/gf-site/commit/fed044410ff4dbc0d238c7514e56758785d083d2) - [John] - up
+    - [Warm Coffee☕️](https://goframe.org/en/supportus/donate)
 
 - [12-30 20:55](https://github.com/gogf/gf-site/commit/5a54a4fed12f4165c0e16af5a5998636a0857796) - [John] - up
 
@@ -651,9 +656,3 @@ description: "- 12-30 20:55 - [John] - up"
     - [Quick Demo](https://goframe.org/en/examples/practices/quick-demo)
 
 - [02-11 10:55](https://github.com/gogf/gf-site/commit/0c83db0d4add08819d650c57b9cffc7aca1cf368) - [hailaz] - docs: 添加 Go 1.26 发布说明文档 (#312)
-
-- [02-11 09:58](https://github.com/gogf/gf-site/commit/8fa04f0a00d4d241c7e4cbe618795d0dcebf8af2) - [hailaz] - fix: 修复重复图片问题 (#311)
-    - [Online Chat Group](https://goframe.org/en/share/group)
-
-- [02-10 14:47](https://github.com/gogf/gf-site/commit/a2b33fa7a2dad6286b0ba48d02a286bbab0279cf) - [shown] - chore: update en communty excnahe label (#308)
-    - [Support Us](https://goframe.org/en/supportus)

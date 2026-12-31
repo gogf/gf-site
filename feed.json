@@ -13,6 +13,33 @@
   ],
   "items": [
     {
+      "id": "https://goframe.org/supportus/donate",
+      "url": "https://goframe.org/supportus/donate",
+      "title": "Warm Coffee☕️",
+      "summary": "Support the GoFrame open-source project via WeChat, Alipay, or Gitee. Include your GitHub or Gitee account name in your payment note.",
+      "date_published": "2024-11-24T00:00:00+08:00",
+      "date_modified": "2026-12-31T00:00:00+08:00",
+      "tags": [
+        "GoFrame",
+        "GoFrame framework",
+        "donate",
+        "sponsorship",
+        "WeChat Pay",
+        "Alipay",
+        "Gitee",
+        "open source support",
+        "community support"
+      ],
+      "_goframe_markdown_url": "https://goframe.org/supportus/donate.md",
+      "_goframe_section": "Community",
+      "_goframe_category_path": [
+        "Community",
+        "支持我们"
+      ],
+      "_goframe_version": "2.10.x(Latest)",
+      "_goframe_estimated_tokens": 8235
+    },
+    {
       "id": "https://goframe.org/articles/goframe-2026-annual-summary",
       "url": "https://goframe.org/articles/goframe-2026-annual-summary",
       "title": "GoFrame 2026 Year-End Summary: Strengthening the Foundation and Embracing the AI Engineering Era",
@@ -46,7 +73,7 @@
         "社区投稿"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 7012
+      "_goframe_estimated_tokens": 7016
     },
     {
       "id": "https://goframe.org/ai",
@@ -18900,33 +18927,6 @@
       "_goframe_estimated_tokens": 1034
     },
     {
-      "id": "https://goframe.org/supportus/donate",
-      "url": "https://goframe.org/supportus/donate",
-      "title": "Warm Coffee☕️",
-      "summary": "Support the GoFrame open-source project via WeChat, Alipay, or Gitee. Include your GitHub or Gitee account name in your payment note.",
-      "date_published": "2024-11-24T00:00:00+08:00",
-      "date_modified": "2026-12-18T00:00:00+08:00",
-      "tags": [
-        "GoFrame",
-        "GoFrame framework",
-        "donate",
-        "sponsorship",
-        "WeChat Pay",
-        "Alipay",
-        "Gitee",
-        "open source support",
-        "community support"
-      ],
-      "_goframe_markdown_url": "https://goframe.org/supportus/donate.md",
-      "_goframe_section": "Community",
-      "_goframe_category_path": [
-        "Community",
-        "支持我们"
-      ],
-      "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 7983
-    },
-    {
       "id": "https://goframe.org/docs/web/senior-websocket",
       "url": "https://goframe.org/docs/web/senior-websocket",
       "title": "WebSocket",
@@ -23743,7 +23743,7 @@
       "id": "https://goframe.org/docs/changelog",
       "url": "https://goframe.org/docs/changelog",
       "title": "Docs Changelog",
-      "summary": "- 12-30 20:55 - [John] - up",
+      "summary": "- 12-31 10:19 - [John] - up",
       "tags": [
         "Documentation"
       ],
@@ -23753,7 +23753,7 @@
         "Documentation"
       ],
       "_goframe_version": "2.10.x(Latest)",
-      "_goframe_estimated_tokens": 13095
+      "_goframe_estimated_tokens": 13064
     }
   ]
 }

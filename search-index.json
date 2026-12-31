@@ -260,8 +260,8 @@
         "parentId": "/community",
         "childIds": [],
         "docCount": 3,
-        "estimatedTokens": 9801,
-        "bytes": 2209
+        "estimatedTokens": 10053,
+        "bytes": 2210
       },
       {
         "id": "/articles",
@@ -273,7 +273,7 @@
         "parentId": "/community",
         "childIds": [],
         "docCount": 12,
-        "estimatedTokens": 65908,
+        "estimatedTokens": 65912,
         "bytes": 9621
       },
       {
@@ -359,7 +359,7 @@
           "/docs/other"
         ],
         "docCount": 513,
-        "estimatedTokens": 972642,
+        "estimatedTokens": 972611,
         "bytes": 281633
       },
       {
@@ -1073,8 +1073,8 @@
           "/articles"
         ],
         "docCount": 17,
-        "estimatedTokens": 77888,
-        "bytes": 12517
+        "estimatedTokens": 78144,
+        "bytes": 12518
       },
       {
         "id": "/course/starbook/learn-word",
@@ -1869,7 +1869,7 @@
         "bytes": 4965
       }
     ],
-    "generatedAt": "2026-12-30T13:02:41.235Z",
+    "generatedAt": "2026-12-31T02:28:32.710Z",
     "totalDocuments": 785
   },
   "documents": [
@@ -2348,9 +2348,9 @@
         }
       ],
       "publishedAt": "2024-11-24",
-      "updatedAt": "2026-12-18",
-      "charCount": 33599,
-      "estimatedTokens": 7983,
+      "updatedAt": "2026-12-31",
+      "charCount": 34596,
+      "estimatedTokens": 8235,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
@@ -2982,8 +2982,8 @@
       ],
       "publishedAt": "2026-12-30",
       "updatedAt": "2026-12-30",
-      "charCount": 28771,
-      "estimatedTokens": 7012,
+      "charCount": 28783,
+      "estimatedTokens": 7016,
       "hasMermaid": true,
       "isCategoryIndex": false
     },
@@ -7303,7 +7303,7 @@
       "locale": "en",
       "version": "2.10.x(Latest)",
       "title": "Docs Changelog",
-      "description": "- 12-30 20:55 - [John] - up",
+      "description": "- 12-31 10:19 - [John] - up",
       "url": "https://goframe.org/docs/changelog",
       "markdownUrl": "https://goframe.org/docs/changelog.md",
       "section": "Documentation",
@@ -7315,8 +7315,8 @@
       "headings": [],
       "publishedAt": null,
       "updatedAt": null,
-      "charCount": 51895,
-      "estimatedTokens": 13095,
+      "charCount": 51778,
+      "estimatedTokens": 13064,
       "hasMermaid": false,
       "isCategoryIndex": false
     },
